@@ -133,17 +133,20 @@ describe("the overview", { timeout: 480_000 }, () => {
 
   it("shows every exhibit in the list with its own drawing, held still until the card is pointed at", async () => {
     await renderList();
-    const list = document.body;
-    // The headings are found in one pass: a search of the whole page by role once
-    // per exhibit outlasted 480 s with 420 of them under coverage (2026-12-24).
+    // The headings and the drawings are each found in one pass: a search of the whole
+    // page by role once per exhibit outlasted 480 s with 420 of them under coverage
+    // (2026-12-24), one by attribute with 745 (2026-12-25).
     const found = screen.getAllByRole("heading", { level: 3 });
     const headings = new Map(found.map((heading) => [heading.textContent, heading]));
     expect(headings.size).toBe(found.length); // no title twice
+    const stills = [...document.querySelectorAll<HTMLElement>("[data-still]")];
+    const drawings = new Map(stills.map((still) => [still.dataset.still, still]));
+    expect(drawings.size).toBe(stills.length); // no drawing twice
     for (const entry of EXHIBITS) {
       const heading = headings.get(E.exhibits[entry.exhibit].title);
       expect(heading, entry.exhibit).toBeDefined();
-      const drawing = list.querySelector(`[data-still="${entry.exhibit}"]`);
-      expect(drawing?.querySelector("svg, canvas"), entry.exhibit).not.toBeNull();
+      const drawing = drawings.get(entry.exhibit) ?? null;
+      expect(drawing?.querySelector("svg, canvas"), entry.exhibit).toBeInstanceOf(Element);
       // In the exhibit's own card: the smallest box holding both holds no other title.
       let card = heading?.parentElement;
       while (card && !card.contains(drawing)) card = card.parentElement;

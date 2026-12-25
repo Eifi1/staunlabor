@@ -72,7 +72,7 @@ def test_the_page_tells_the_experiments_as_the_sources_have_them():
     # The model's own limit for their noise, in dB of another kind than theirs.
     assert f"{_with(noise_db=80.0, wide_oct=1 / 3).limit_db:.1f}" == "73.2"
     words = Path(__file__).parents[3] / "frontend/src/shared/i18n/locales/exhibits/tonethroughnoise/en.json"
-    page = json.loads(words.read_text(encoding="utf8"))["experiments"]["tonethroughnoise"]
+    page = json.loads(words.read_text(encoding="utf8").replace("\u00a0", " "))["experiments"]["tonethroughnoise"]
     low, high = WARREN["hole_hz"]
     assert f"from {low} to {high} Hz" in page["model"]["notch"]
     assert f"{WARREN['sounds_ms']} ms" in page["model"]["time"]
@@ -121,6 +121,7 @@ def test_the_effect_is_clear_from_50_to_250_ms():
     tone = re.search(r"const TONE_MS = (\d+);", rounds)
     assert tone and engine.CLEAR_MS[0] <= int(tone[1]) <= engine.CLEAR_MS[1]
     words = (front / "shared/i18n/locales/exhibits/tonethroughnoise/en.json").read_text(encoding="utf8")
+    words = words.replace("\u00a0", " ")
     assert f"The tone in between lasts {tone[1]} ms" in words
     assert f"the tone between two gaps lasts {tone[1]} ms" in words
     # The formula itself knows no time.
