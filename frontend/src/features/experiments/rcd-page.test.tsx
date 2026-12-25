@@ -101,7 +101,7 @@ describe("the switch that counts", () => {
     const at = (ms: string) => fill(X.scene.time, { ms });
     expect(screen.getByText(at("−40"))).toBeInTheDocument();
     vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
-    press(DEFAULT_PLAY_CONTROLS_LABELS.run);
+    press(DEFAULT_PLAY_CONTROLS_LABELS.start);
     // 120 ms of the circuit at 25 ms a second: 4.8 s.
     for (let i = 0; i < 400; i += 1) act(() => void vi.advanceTimersByTime(16));
     vi.useRealTimers();

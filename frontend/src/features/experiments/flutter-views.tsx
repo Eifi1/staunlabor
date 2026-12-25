@@ -4,24 +4,14 @@
  * Apart from `flutter-page.tsx` from the first line (the size limits, Marcel, 2026-12-11): the page holds
  * the state and the play, `flutter-sections.tsx` the text below it, and this file the drawings. Every
  * angle is the port's (`simulate/flutter.ts`). The deck is to scale, 11.9 m wide with girders 2.4 m high;
- * the swirls are a sketch after Larsen's picture, their places the port's.
+ * the swirls are a sketch after Larsen's picture, worked out here: no figure comes from them.
  */
 
 import { useTranslation } from "react-i18next";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import {
-  DEPTH_M,
-  MOST_RAD,
-  WIDTH_M,
-  WINDS_M_S,
-  figures,
-  swirls,
-  type Deck,
-  type Swirl,
-  type Twist,
-} from "./simulate/flutter";
+import { DEPTH_M, MOST_RAD, WIDTH_M, WINDS_M_S, figures, type Deck, type Twist } from "./simulate/flutter";
 import { STAGE, VIEW_FRAME } from "./stage";
 
 const WIND_HUE = 2;
@@ -44,6 +34,30 @@ export interface Moment {
 const SCENE = { width: 480, height: 300, x: 240, y: 145, half: 115, deep: (115 * DEPTH_M) / WIDTH_M } as const;
 /** The twist from which the swirls are drawn in full, rad. */
 const FULL_SWIRL = 0.17;
+/** How fast a swirl drifts over the deck, as a share of the wind (Larsen, in Green and Unruh 2006), and how many of the
+ *  newest the drawing keeps on either face. */
+const DRIFT = 0.25;
+const SWIRLS = 2;
+
+/** A swirl on the deck: on its upper face or its lower one, and how far from the windward edge, 0 to 1. */
+interface Swirl {
+  above: boolean;
+  along: number;
+}
+
+/** The swirls on the deck at this moment; none without wind. The twist is `size·cos(phase)`, the windward edge up, so
+ *  that edge rises through the level at three quarters of a turn, when one forms above, and sinks through it at one. */
+function swirls(deck: Deck, twist: Twist): Swirl[] {
+  const speed = DRIFT * figures(deck).reduced;
+  if (speed === 0) return [];
+  return [true, false]
+    .flatMap((above) => {
+      const turns = twist.phase / (2 * Math.PI) - (above ? 0.75 : 0.25);
+      const since = turns - Math.floor(turns);
+      return Array.from({ length: SWIRLS }, (_, older) => ({ above, along: speed * (since + older) }));
+    })
+    .filter((swirl) => swirl.along <= 1);
+}
 
 /** Three arrows from the left, as long as the wind is strong; none without wind. */
 function Wind({ wind }: { wind: number }) {

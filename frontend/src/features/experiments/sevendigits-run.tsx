@@ -25,7 +25,6 @@ import {
   TEST_GROUP,
   cut,
   drawn,
-  nextLength,
   result,
   type Result,
   type Trial,
@@ -56,7 +55,7 @@ const groupOf = (mode: Mode) => (mode === "single" ? 1 : TEST_GROUP);
 
 /** The run with its next list on the card. */
 function withList(run: Run): Run {
-  const list = drawn(run.seed, nextLength(run.trials), KINDS.digits);
+  const list = drawn(run.seed, result(run.trials).next, KINDS.digits);
   return { ...run, phase: "show", seed: run.seed + 1, tick: 0, list, typed: [] };
 }
 

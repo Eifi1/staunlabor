@@ -7,15 +7,15 @@ const PENNIES = { tex: "n_1, n_2", key: "ruin_n12" };
 
 export const CHECKS = exhibitChecks(cases, {
   pennies: {
-    tex: String.raw`P_1 = \frac{n_2}{n_1 + n_2} = \frac{5}{8 + 5} = 0.3846`,
+    tex: String.raw`\begin{gathered} P_1 = \frac{n_2}{n_1 + n_2} \\ {} = \frac{5}{8 + 5} = 0.3846 \end{gathered}`,
     symbols: [{ tex: "P_1", key: "ruin_P1" }, PENNIES],
   },
   long: {
-    tex: String.raw`g(x) = x\,(a - x), \quad p = \tfrac{1}{2}, \qquad g(50) = 2500`,
+    tex: String.raw`\begin{gathered} g(x) = x\,(a - x), \quad p = \tfrac{1}{2} \\ g(50) = 2500 \end{gathered}`,
     symbols: [{ tex: "g(x)", key: "ruin_g" }, { tex: "x", key: "ruin_x" }, { tex: "a", key: "ruin_a" }, WIN],
   },
   zero: {
-    tex: String.raw`\begin{aligned} 1 - q_z &= \frac{(q/p)^z - 1}{(q/p)^M - 1} \\ \frac{q}{p} &= \frac{19}{18}, \quad z = 10, \quad M = 40 \end{aligned}`,
+    tex: String.raw`\begin{aligned} 1 - q_z &= \frac{(q/p)^z - 1}{(q/p)^M - 1} \\ \frac{q}{p} &= \frac{19}{18} \\ z &= 10, \quad M = 40 \end{aligned}`,
     symbols: [{ tex: "q_z", key: "ruin_qz" }, { tex: "z", key: "ruin_x" }, { tex: "M", key: "ruin_a" }, WIN, LOSE],
   },
   finer: {
@@ -27,7 +27,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "F_p", key: "ruin_F" }, WIN],
   },
   drawn: {
-    tex: String.raw`P_2 = \frac{n_1}{n_1 + n_2} = \frac{5}{5 + 15} = 0.25`,
+    tex: String.raw`\begin{gathered} P_2 = \frac{n_1}{n_1 + n_2} \\ {} = \frac{5}{5 + 15} = 0.25 \end{gathered}`,
     symbols: [{ tex: "P_2", key: "ruin_P2" }, PENNIES],
   },
 });

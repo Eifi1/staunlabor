@@ -54,7 +54,7 @@ describe("a telescope as large as the earth", () => {
     expect(status()).toContain(fill(S.ring, { n: "250" }));
     choose(X.play.clean_on);
     expect(status()).toContain(fill(S.ring, { n: "250" }));
-    typeIn(X.play.wave, "3.5");
+    typeIn(`${X.play.wave} (mm)`, "3.5");
     expect(status()).toContain(fill(S.coarse, { uas: "66" }));
     press(X.play.two);
     expect(status()).toContain(S.one);
@@ -74,7 +74,7 @@ describe("a telescope as large as the earth", () => {
   it("does not claim the ring for two dishes after a whole night, nor for the two spots", async () => {
     renderWithProviders(<RadiodishPage />);
     await dishes();
-    typeIn(X.play.hours, "12");
+    typeIn(`${X.play.hours} (h)`, "12");
     expect(status()).toContain(fill(S.not_yet, { n: "26" }));
     choose(X.play.scene_spots);
     expect(status()).toContain(fill(S.spots, { n: "26" }));

@@ -63,7 +63,8 @@ def test_a_digit_is_worth_three_bits_and_a_third_and_seven_make_23():
 
 
 def test_the_spans_found_are_not_those_a_fixed_information_would_give():
-    found = {kind: (f"{engine.same_bits_span(choices):.1f}", span) for kind, choices, span in engine.SPANS}
+    seven = engine.SEVEN * engine.bits_each(10)
+    found = {kind: (f"{seven / engine.bits_each(choices):.1f}", span) for kind, choices, span in engine.SPANS}
     assert found == {"binary": ("23.3", 9), "digits": ("7.0", 7), "letters": ("4.9", 6), "words": ("2.3", 5)}
 
 
@@ -100,7 +101,7 @@ def _run(knows, group: int = 1) -> list[Trial]:
     """A run of a made-up visitor: ``knows(length, k)`` says whether list ``k`` comes back."""
     trials: list[Trial] = []
     for k in range(engine.LISTS):
-        length = engine.next_length(trials)
+        length = engine.result(trials).next
         trials.append(Trial(length, knows(length, k)))
     return trials
 
@@ -118,7 +119,7 @@ def test_the_test_starts_with_five_digits_and_settles_between_right_and_wrong():
 def test_a_run_without_a_mistake_or_without_a_right_answer_has_no_result():
     perfect = _run(lambda n, _: True)
     assert [t.length for t in perfect] == [5, 7, 9, 11, 13, 15, 17, 19, 20, 20]
-    assert engine.result(perfect) == engine.Result(turns=0, span=None, low=None, high=None)
+    assert engine.result(perfect) == engine.Result(turns=0, span=None, low=None, high=None, next=20)
     never = _run(lambda n, _: False)
     assert [t.length for t in never][:5] == [5, 4, 3, 2, 2]
     assert engine.result(never).span is None

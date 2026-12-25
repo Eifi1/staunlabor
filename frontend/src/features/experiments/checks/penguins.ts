@@ -32,7 +32,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   peclet: {
-    tex: String.raw`\begin{aligned} \mathit{Pe} &= \frac{U L}{D} = w\,\frac{L}{a}, \qquad \frac{L}{a} = \sqrt{\frac{\sqrt3\,N}{2\pi}} \\ w &= 1.9, \quad N = 100 \end{aligned}`,
+    tex: String.raw`\begin{aligned} \mathit{Pe} &= \frac{U L}{D} = w\,\frac{L}{a} \\ \frac{L}{a} &= \sqrt{\frac{\sqrt3\,N}{2\pi}} \\ w &= 1.9, \quad N = 100 \end{aligned}`,
     symbols: [
       { tex: String.raw`\mathit{Pe}`, key: "penguins_Pe" },
       { tex: "U", key: "penguins_U", unit: "m/s" },

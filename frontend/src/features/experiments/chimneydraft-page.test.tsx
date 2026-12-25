@@ -20,7 +20,7 @@ const status = () =>
     .map((element) => element.textContent)
     .join(" ");
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
-/** Types `value` into a slider's number. */
+/** Types `value` into a slider's number, whose name carries its unit. */
 const typeIn = (name: string, value: string) => {
   const box = screen.getByRole("textbox", { name });
   act(() => fireEvent.change(box, { target: { value } }));
@@ -47,7 +47,7 @@ describe("the chimney that draws", () => {
   it("lets less through beyond the best heat, though it pulls harder", async () => {
     renderWithProviders(<ChimneydraftPage />);
     await scene();
-    typeIn(X.play.inside, "800");
+    typeIn(`${X.play.inside} (°C)`, "800");
     expect(status()).toContain(fill(S.up, { pa: "73.8", v: "5.48", kg: "3.40" }));
     expect(status()).toContain(fill(S.best, { best: "283", share: "88" }));
   });
@@ -57,7 +57,7 @@ describe("the chimney that draws", () => {
     await scene();
     press(X.play.summer);
     expect(status()).toContain(fill(S.down, { pa: "3.12", v: "0.59", kg: "1.34" }));
-    typeIn(X.play.outside, "20");
+    typeIn(`${X.play.outside} (°C)`, "20");
     expect(status()).toContain(S.still);
     press(X.play.winter);
     expect(status()).toContain(fill(S.up, { pa: "34.1", v: "2.34", kg: "3.68" }));

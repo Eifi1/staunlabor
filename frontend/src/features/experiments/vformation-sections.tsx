@@ -30,7 +30,7 @@ function AirEquations() {
     <>
       <p>{p("model.intro")}</p>
       <Equation
-        tex={String.raw`\Gamma(y) = \Gamma_0\sqrt{1 - \left(\frac{2y}{b}\right)^2}, \qquad w_0 = \frac{\Gamma_0}{2b}`}
+        tex={String.raw`\begin{aligned} \Gamma(y) &= \Gamma_0\sqrt{1 - \left(\frac{2y}{b}\right)^2} \\ w_0 &= \frac{\Gamma_0}{2b} \end{aligned}`}
         reads={p("model.wing")}
         symbols={[
           symbol(String.raw`\Gamma`, "Gamma", "m²/s"),
@@ -41,7 +41,7 @@ function AirEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`${FAR}(u) = \begin{cases} -2\,w_0 & u < 1 \\ 2\,w_0\left(\dfrac{u}{\sqrt{u^2 - 1}} - 1\right) & u > 1 \end{cases}`}
+        tex={String.raw`\frac{${FAR}(u)}{2\,w_0} = \begin{cases} -1 & u < 1 \\ \dfrac{u}{\sqrt{u^2 - 1}} - 1 & u > 1 \end{cases}`}
         reads={p("model.air")}
         symbols={[symbol(FAR, "wfar", "m/s"), symbol("u", "u"), symbol("w_0", "w0", "m/s")]}
       />
@@ -110,7 +110,7 @@ export function VformationComputed() {
     <>
       <p>{p("computed.system")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} w(x, u) &= ${FAR}(u) \\ &\quad + \frac{w_0}{\pi}\int_0^\pi \frac{v\,\cos\theta}{x\left(\sqrt{x^2 + v^2} + x\right)}\,\mathrm{d}\theta \\ v &= u - \cos\theta \end{aligned}`}
+        tex={String.raw`\begin{aligned} w(x, u) &= ${FAR}(u) \\ &\quad + \frac{w_0}{\pi}\int_0^\pi \frac{v\,\cos\theta\ \mathrm{d}\theta}{x\left(\sqrt{x^2 + v^2} + x\right)} \\ v &= u - \cos\theta \end{aligned}`}
         reads={p("computed.near")}
         symbols={[
           symbol("w", "w", "m/s"),

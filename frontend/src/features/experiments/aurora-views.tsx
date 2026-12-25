@@ -168,7 +168,7 @@ export function SceneView({ sky }: { sky: Sky }) {
 
 /** The chart's frame, in its own units, and the hues of the two lines. */
 const CHART = { width: 340, height: 196, left: 38, right: 328, top: 30, base: 158 };
-const HUES = { green: 2, red: 4 } as const;
+const HUES = { green: 0, red: 4 } as const;
 
 /**
  * The trick: of a hundred excited atoms, how many shine before a hit takes their energy, by height. Green's line (drawn through) is

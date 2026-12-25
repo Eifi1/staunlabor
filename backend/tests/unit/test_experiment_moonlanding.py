@@ -287,3 +287,11 @@ def test_the_functions_refuse() -> None:
         e.braking_m(PAGE, 0.5)
     with pytest.raises(ValueError, match="below the start"):
         e.later_m(PAGE, 151.0, 1.0)
+
+
+def test_the_page_s_figures_are_the_last_moment_a_second_later_and_a_second_in_the_air() -> None:
+    f = e.figures(PAGE)
+    assert f.latest_m == f.gentlest_m == e.latest_m(PAGE) and f.latest_m is not None
+    assert (round(f.latest_m, 1), round(f.second_late_m or 0.0), round(f.second_kg, 1)) == (43.4, 23, 4.0)
+    low = e.figures(e.Lander(10.0, 9.5))
+    assert (low.latest_m, low.second_late_m, low.gentlest_m) == (None, None, 10.0)

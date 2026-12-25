@@ -65,7 +65,7 @@ export function LakefreezeModel() {
     <>
       <p>{m("intro")}</p>
       <Formula
-        tex={String.raw`\rho(T) = \rho_\mathrm{m}\left(1 - \frac{(T - T_\mathrm{m})^2\,(T + a_2)}{a_3\,(T + a_4)}\right)`}
+        tex={String.raw`\begin{aligned} \rho(T) &= \rho_\mathrm{m} \\ &\quad \cdot \left(1 - \frac{(T - T_\mathrm{m})^2\,(T + a_2)}{a_3\,(T + a_4)}\right) \end{aligned}`}
         reads={m("density")}
         names={["rho", "T", "rhom", "Tm", "a"]}
       />
@@ -76,7 +76,7 @@ export function LakefreezeModel() {
       />
       <p>{m("mixing")}</p>
       <Formula
-        tex={String.raw`t_1 = \frac{\rho_\mathrm{w}\,c}{\gamma}\left(D\,\ln\frac{T_0 - T_\mathrm{a}}{T_\mathrm{m} - T_\mathrm{a}} + d\,\ln\frac{T_\mathrm{m} - T_\mathrm{a}}{0 - T_\mathrm{a}}\right)`}
+        tex={String.raw`\begin{aligned} t_1 &= \frac{\rho_\mathrm{w}\,c}{\gamma}\left(D\,\ln\frac{T_0 - T_\mathrm{a}}{T_\mathrm{m} - T_\mathrm{a}}\right. \\ &\qquad \left. +\, d\,\ln\frac{T_\mathrm{m} - T_\mathrm{a}}{0 - T_\mathrm{a}}\right) \end{aligned}`}
         reads={m("skin")}
         names={["tice", "d", "Tm"]}
       />

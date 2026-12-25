@@ -137,7 +137,7 @@ CASES: tuple[Case, ...] = (
         key="half",
         unit="HRC",
         expected=lambda: 54.0,
-        measured=lambda: engine.figures(_HALF_BLADE).hrc[0],
+        measured=lambda: engine.middle_hrc(_HALF_BLADE.medium, _HALF_BLADE.thickness_mm),
         # 55.3: the mixture by share, between the hardnesses of the two pure structures.
         tolerance=0.04,
         sources=(_HALF,),

@@ -53,7 +53,7 @@ describe("the figure eight of the noon sun", () => {
     expect(screen.getByRole("img", { name: X.view_trick })).toBeInTheDocument();
     // Six in the model, one in how it is computed, six check cases.
     expect(legends()).toHaveLength(13);
-    expect(status()).toContain(fill(S.behind, { date: dateText(0, "en"), time: "11:57", min: "3.3", deg: "0.8" }));
+    expect(status()).toContain(fill(S.behind, { date: dateText(0, "en-GB"), time: "11:57", min: "3.3", deg: "0.8" }));
     expect(status()).toContain(EIGHT);
   });
 
@@ -61,11 +61,11 @@ describe("the figure eight of the noon sun", () => {
     renderWithProviders(<AnalemmaPage />);
     await sky();
     setSlider(X.play.day, 42);
-    expect(status()).toContain(fill(S.behind, { date: dateText(42, "en"), time: "11:46", min: "14.2", deg: "3.5" }));
+    expect(status()).toContain(fill(S.behind, { date: dateText(42, "en-GB"), time: "11:46", min: "14.2", deg: "3.5" }));
     setSlider(X.play.day, 306);
-    expect(status()).toContain(fill(S.ahead, { date: dateText(306, "en"), time: "12:16", min: "16.4", deg: "4.0" }));
+    expect(status()).toContain(fill(S.ahead, { date: dateText(306, "en-GB"), time: "12:16", min: "16.4", deg: "4.0" }));
     setSlider(X.play.day, 103);
-    expect(status()).toContain(fill(S.right, { date: dateText(103, "en") }));
+    expect(status()).toContain(fill(S.right, { date: dateText(103, "en-GB") }));
   });
 
   it("takes the eight from the tilt, a line from the ellipse and a loop from Mars", async () => {

@@ -68,7 +68,7 @@ function EdgeEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`p_{S,N} = \frac{4W}{\pi D^2}\left(1 \pm \frac{8e}{D}\right), \qquad e = h \sin\alpha`}
+        tex={String.raw`\begin{gathered} p_{S,N} = \frac{4W}{\pi D^2}\left(1 \pm \frac{8e}{D}\right) \\ e = h \sin\alpha \end{gathered}`}
         reads={m("push")}
         symbols={[
           { tex: "p_S", meaning: s("pS"), unit: "Pa" },

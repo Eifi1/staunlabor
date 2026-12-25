@@ -92,7 +92,7 @@ export function SolderComputed() {
         symbols={["mu", "i"]}
       />
       <Formula
-        tex={String.raw`\begin{aligned} G ={}& (1 - x)\,G_{\mathrm{Pb}} + x\,G_{\mathrm{Sn}} \\ &+ R T\,[(1 - x)\ln(1 - x) + x \ln x] \\ &+ x (1 - x)\,[L_0 + L_1 (1 - 2x)] \end{aligned}`}
+        tex={String.raw`\begin{aligned} G ={}& (1 - x)\,G_{\mathrm{Pb}} + x\,G_{\mathrm{Sn}} \\ &+ RT[(1 - x)\ln(1 - x) + x \ln x] \\ &+ x (1 - x)\,[L_0 + L_1 (1 - 2x)] \end{aligned}`}
         reads="computed.gibbs"
         symbols={["G", "x", "Gi", "R", "T", "L"]}
       />

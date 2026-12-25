@@ -291,14 +291,14 @@ export function SpeedChart({ course, t, end }: { course: Course; t: number; end:
       <text x={4} y={12} fontSize={9} className="fill-current">
         m/s
       </text>
-      <text x={CHART.left - 4} y={CHART.top + 5} fontSize={9} textAnchor="end" className="fill-current">
+      <text x={CHART.left - 8} y={CHART.top + 5} fontSize={9} textAnchor="end" className="fill-current">
         {number(high)}
       </text>
-      <text x={CHART.left - 4} y={y(0) + 3} fontSize={9} textAnchor="end" className="fill-current">
+      <text x={CHART.left - 8} y={y(0) + 3} fontSize={9} textAnchor="end" className="fill-current">
         0
       </text>
       {CHART.base - y(0) > 12 && (
-        <text x={CHART.left - 4} y={CHART.base + 3} fontSize={9} textAnchor="end" className="fill-current">
+        <text x={CHART.left - 8} y={CHART.base + 3} fontSize={9} textAnchor="end" className="fill-current">
           {number(low)}
         </text>
       )}

@@ -20,7 +20,7 @@ export const CHECKS = exhibitChecks(cases, {
   carbon: { tex: MEAN, symbols: MEAN_SYMBOLS },
   phosphorus: { tex: MEAN, symbols: MEAN_SYMBOLS },
   pull: {
-    tex: String.raw`\begin{aligned} F &\approx \frac{2\pi\eta}{1 - e^{-2\pi\eta}}\,(1.002037 - 0.001427\,\beta) \\ \eta &= \frac{\alpha Z}{\beta} \end{aligned}`,
+    tex: String.raw`\begin{aligned} F &\approx \frac{2\pi\eta}{1 - e^{-2\pi\eta}} \\ &\quad \cdot (1.002037 - 0.001427\,\beta) \\ \eta &= \frac{\alpha Z}{\beta} \end{aligned}`,
     symbols: [
       { tex: "F", key: "betadecay_F" },
       { tex: String.raw`\eta`, key: "betadecay_eta" },

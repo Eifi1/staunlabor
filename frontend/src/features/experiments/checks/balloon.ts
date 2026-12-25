@@ -11,11 +11,11 @@ const DENSITIES: CheckSymbol = {
 
 export const CHECKS = exhibitChecks(cases, {
   ninety_nine: {
-    tex: String.raw`\begin{aligned} m &= V(\varrho_\mathrm{o} - \varrho_\mathrm{i}) \\ &= 2831.7\ \text{m}^3 \cdot (1.2041 - 0.9486)\ \text{kg/m}^3 \end{aligned}`,
+    tex: String.raw`\begin{aligned} m &= V(\varrho_\mathrm{o} - \varrho_\mathrm{i}) \\ &= 2831.7\ \text{m}^3 \\ & \cdot (1.2041 - 0.9486)\ \text{kg/m}^3 \end{aligned}`,
     symbols: [LIFT, VOLUME, DENSITIES],
   },
   hottest: {
-    tex: String.raw`\begin{aligned} m &= V(\varrho_\mathrm{o} - \varrho_\mathrm{i}) \\ &= 2831.7\ \text{m}^3 \cdot (1.2041 - 0.8978)\ \text{kg/m}^3 \end{aligned}`,
+    tex: String.raw`\begin{aligned} m &= V(\varrho_\mathrm{o} - \varrho_\mathrm{i}) \\ &= 2831.7\ \text{m}^3 \\ & \cdot (1.2041 - 0.8978)\ \text{kg/m}^3 \end{aligned}`,
     symbols: [LIFT, VOLUME, DENSITIES],
   },
   standard_air: {
@@ -29,7 +29,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   helium: {
-    tex: String.raw`\frac{m}{V} = \varrho_\mathrm{o} - \varrho_\mathrm{He} = (1.292 - 0.178)\ \text{kg/m}^3`,
+    tex: String.raw`\begin{aligned} \frac{m}{V} &= \varrho_\mathrm{o} - \varrho_\mathrm{He} \\ &= (1.292 - 0.178)\ \text{kg/m}^3 \end{aligned}`,
     symbols: [
       LIFT,
       VOLUME,

@@ -117,6 +117,9 @@ function Places({ rope }: { rope: Rope }) {
   const [orbit, end] = [across(GEO_KM), across(rope.top_km)];
   // On a short rope the weight's word stands right of the orbit's line, not across it.
   const near = end < 400;
+  // Close above the rope's end, over the widest part of the rope the word stands above.
+  const under = Array.from({ length: 21 }, (_, k) => rope.top_km - (near ? 0 : (k / 20) * 95 * km));
+  const half = Math.min(most, SCENE.foot * Math.max(...under.map((at) => areaRatio(rope, at))));
   return (
     <g>
       <circle
@@ -145,7 +148,7 @@ function Places({ rope }: { rope: Rope }) {
       <rect x={end - 8} y={axis - 8} width={16} height={16} className="fill-current" />
       <text
         x={near ? end - 8 : Math.min(end + 8, 552)}
-        y={axis - most - 14}
+        y={axis - Math.max(8, half) - 9}
         fontSize={13}
         textAnchor={near ? "start" : "end"}
         className="fill-current"

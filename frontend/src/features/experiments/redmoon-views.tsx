@@ -249,10 +249,10 @@ export function ShadowChart({ shadow, offArcmin }: { shadow: readonly Place[]; o
       <text x={4} y={12} fontSize={9} className="fill-current">
         {t("experiments.redmoon.chart.light")}
       </text>
-      <text x={CHART.right - 4} y={CHART.base - 24} fontSize={10} textAnchor="end" fill={RED_INK}>
+      <text x={CHART.right - 4} y={CHART.base - 16} fontSize={10} textAnchor="end" fill={RED_INK}>
         {t("experiments.redmoon.chart.red")}
       </text>
-      <text x={CHART.right - 4} y={CHART.base - 10} fontSize={10} textAnchor="end" fill={BLUE_INK}>
+      <text x={CHART.right - 4} y={CHART.base - 5} fontSize={10} textAnchor="end" fill={BLUE_INK}>
         {t("experiments.redmoon.chart.blue")}
       </text>
     </svg>

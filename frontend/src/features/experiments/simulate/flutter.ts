@@ -1,8 +1,7 @@
 /**
  * The bridge that twisted, in the browser: a line-for-line port of
  * `backend/staunlabor/domain/experiments/bridge_flutter.py` (what the air feeds into the twist or takes out of it, the
- * critical wind, the twist a while later, the swirls the drawing shows and the page's figures), held to it by
- * `simulate.test.ts`.
+ * critical wind, the twist a while later and the page's figures), held to it by `simulate.test.ts`.
  *
  * Why here: the deck swings frame by frame and the figures follow the sliders at once. A change to the
  * model is made in Python first.
@@ -34,8 +33,6 @@ const AIR_KG_M3 = 1.23;
 const STROUHAL = 0.11;
 export const LEAST_RAD = (0.5 * Math.PI) / 180;
 const STEADY = 1e-5;
-const DRIFT = 0.25;
-const SWIRLS = 2;
 const AIR_SHARE = (AIR_KG_M3 * WIDTH_M ** 4) / (2 * INERTIA_KGM);
 const TURN = 2 * Math.PI;
 
@@ -50,12 +47,6 @@ export interface Deck {
 export interface Twist {
   size: number;
   phase: number;
-}
-
-/** The engine's `Swirl`. */
-export interface Swirl {
-  above: boolean;
-  along: number;
 }
 
 /** The engine's `FlutterFigures`. */
@@ -126,20 +117,4 @@ export function advance(deck: Deck, twist: Twist, seconds: number): Twist {
   const size = twist.size * Math.exp(Math.min(50, -shown.net * omega * seconds));
   const phase = (twist.phase + omega * Math.sqrt(1 - shown.net ** 2) * seconds) % TURN;
   return { size: Math.min(MOST_RAD, Math.max(LEAST_RAD, size)), phase };
-}
-
-export function swirls(deck: Deck, twist: Twist): Swirl[] {
-  const speed = DRIFT * figures(deck).reduced;
-  if (speed === 0) return [];
-  const found: Swirl[] = [];
-  for (const above of [true, false]) {
-    const born = (above ? 1.5 : 0.5) * Math.PI;
-    // The engine's %, which is never below naught.
-    const since = (((twist.phase - born) % TURN) + TURN) % TURN;
-    for (let older = 0; older < SWIRLS; older += 1) {
-      const along = speed * (since / TURN + older);
-      if (along <= 1) found.push({ above, along });
-    }
-  }
-  return found;
 }

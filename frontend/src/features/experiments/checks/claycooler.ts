@@ -7,7 +7,7 @@ const AIR = [
 ];
 /** What the settled pot's balance is written with, for a square metre. */
 const BALANCE = {
-  tex: String.raw`\begin{aligned} L\,h_m\big(\rho_s(T_p) - \varphi\,\rho_s(T)\big) &= h\,(T - T_p) \\ &\quad + \varepsilon\sigma\,(T^4 - T_p^4) \end{aligned}`,
+  tex: String.raw`\begin{aligned} &L\,h_m\big(\rho_s(T_p) - \varphi\,\rho_s(T)\big) \\ &\quad = h\,(T - T_p) \\ &\qquad + \varepsilon\sigma\,(T^4 - T_p^4) \end{aligned}`,
   symbols: [
     { tex: "L", key: "claycooler_L", unit: "J/kg" },
     { tex: "h_m", key: "claycooler_hm", unit: "m/s" },
@@ -33,7 +33,7 @@ const LOSS = {
 
 export const CHECKS = exhibitChecks(cases, {
   wet: {
-    tex: String.raw`r\big(\varphi\,p_{\text{sat}}(T)\big) = r\big(p_{\text{sat}}(T_w)\big) - \beta\,(T - T_w)`,
+    tex: String.raw`\begin{aligned} &r\big(\varphi\,p_{\text{sat}}(T)\big) \\ &\quad = r\big(p_{\text{sat}}(T_w)\big) - \beta\,(T - T_w) \end{aligned}`,
     symbols: [
       { tex: "r", key: "claycooler_r", unit: "g/kg" },
       { tex: String.raw`p_{\text{sat}}`, key: "claycooler_psat", unit: "kPa" },

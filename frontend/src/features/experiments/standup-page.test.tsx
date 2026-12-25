@@ -90,7 +90,7 @@ describe("getting up from a chair", () => {
     await scene();
     setSlider(X.play.load, 10);
     expect(status()).toContain(fill(S.back, { away: "18.7", lean: "55" }));
-    press(X.play.in_hands);
+    act(() => fireEvent.click(screen.getByRole("radio", { name: X.play.in_hands })));
     expect(status()).toContain(fill(S.back, { away: "8.2", lean: "19" }));
   });
 

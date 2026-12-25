@@ -323,11 +323,11 @@ export function AlarmChart({ smoke }: { smoke: Smoke }) {
       ))}
       <polyline points={curve(ion).join(" ")} fill="none" stroke={hue(ION_HUE)} strokeWidth={2.5} />
       <polyline points={curve(LIGHT_CURVE).join(" ")} fill="none" stroke={hue(LIGHT_HUE)} strokeWidth={2.5} />
-      <text x={138} y={36} fontSize={11} className="fill-current">
+      <text x={138} y={36} fontSize={11} fontWeight={600} fill={hue(LIGHT_HUE)}>
         {w("names.light")}
       </text>
       {/* Under its curve wherever the threshold puts it, and above the dot of clean air. */}
-      <text x={118} y={176} fontSize={11} className="fill-current">
+      <text x={118} y={174} fontSize={11} fontWeight={600} fill={hue(ION_HUE)}>
         {w("names.ion")}
       </text>
       <circle

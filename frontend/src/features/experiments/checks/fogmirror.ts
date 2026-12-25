@@ -31,7 +31,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   warming: {
-    tex: String.raw`T = T_R\left(1 - e^{-t/\tau}\right), \qquad \tau = \frac{C}{h + h_s}`,
+    tex: String.raw`\begin{gathered} T = T_R\left(1 - e^{-t/\tau}\right), \\ \tau = \frac{C}{h + h_s} \end{gathered}`,
     symbols: [
       T_GLASS,
       T_ROOM,
@@ -57,7 +57,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   gone: {
-    tex: String.raw`\begin{gathered} \int_0^{t_K} j\,\mathrm{d}t = 0 \\ C\,\frac{\mathrm{d}T}{\mathrm{d}t} = (h + h_s)(T_R - T) + L\,j \end{gathered}`,
+    tex: String.raw`\begin{gathered} \int_0^{t_K} j\,\mathrm{d}t = 0 \\ \begin{aligned} C\,\frac{\mathrm{d}T}{\mathrm{d}t} ={} & (h + h_s)(T_R - T) \\ & + L\,j \end{aligned} \end{gathered}`,
     symbols: [
       { tex: "t_K", key: "fogmirror_tg", unit: "s" },
       SETTLES,

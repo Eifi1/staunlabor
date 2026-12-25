@@ -145,9 +145,6 @@ function Words({ joint, shown }: { joint: Joint; shown: JointFigures }) {
       <text x={30} y={22}>
         {w("block")}
       </text>
-      <text x={CUBE.x + CUBE.side / 2} y={CUBE.y + CUBE.side / 2 + 4} textAnchor="middle">
-        {`${formatNumber(1, 0, locale)} cm`}
-      </text>
       <text x={LENS.x} y={26}>
         {w("gap", { gap: writeLength(joint.gap_nm, locale) })}
       </text>
@@ -184,6 +181,7 @@ export function JointView({
   sway?: number;
 }) {
   const { t } = useTranslation();
+  const locale = useLocale();
   const hue = useChartHue();
   const side = 16 + 7.5 * Math.cbrt(joint.load_kg);
   const bottom = CUBE.y + CUBE.side + 14 + side;
@@ -230,6 +228,9 @@ export function JointView({
           fillOpacity={0.18}
           stroke="currentColor"
         />
+        <text x={middle} y={CUBE.y + CUBE.side / 2 + 4} fontSize={12} textAnchor="middle" className="fill-current">
+          {`${formatNumber(1, 0, locale)} cm`}
+        </text>
         <g transform={`rotate(${sway} ${middle} ${CUBE.y + CUBE.side})`}>
           <Load kg={joint.load_kg} side={side} />
         </g>
@@ -243,6 +244,9 @@ export function JointView({
     </svg>
   );
 }
+
+/** Keeps a word legible where a line runs behind it. */
+const HALO = { stroke: "var(--bg-surface-2)", strokeWidth: 3, paintOrder: "stroke", strokeLinejoin: "round" } as const;
 
 // ── the pull over the gap ────────────────────────────────────────────────────
 
@@ -285,6 +289,11 @@ export function PullChart({ joint, shown }: { joint: Joint; shown: JointFigures 
   const { left, right, top, foot } = CHART;
   const pull = chartY(shown.weight_n);
   const watery = chartY(heldN("water", GAP_NM[0]));
+  const wateryEnd = chartY(heldN("water", GAP_NM[1]));
+  const glued = chartY(heldN("glue", 1));
+  // Names step aside where another line would run through them: the weight's from water's end, the glue's from the weight.
+  const weightBelow = wateryEnd < pull + 3 && wateryEnd > pull - 32;
+  const glueBelow = pull < glued + 2 && pull > glued - 20;
   return (
     <svg
       viewBox={`0 0 ${CHART.width} ${CHART.height}`}
@@ -337,17 +346,17 @@ export function PullChart({ joint, shown }: { joint: Joint; shown: JointFigures 
         <text x={4} y={13}>
           {c("up")}
         </text>
-        <text x={left + 8} y={chartY(heldN("glue", 1)) - 6}>
+        <text x={glueBelow ? chartX(1e3) : left + 8} y={glueBelow ? glued + 14 : glued - 6}>
           {c("glue")}
         </text>
         {/* On the side of the water's line that the dashed line is not on. */}
         <text x={chartX(100)} y={pull > watery ? watery - 6 : watery + 14}>
           {c("water")}
         </text>
-        <text x={chartX(75)} y={158}>
+        <text x={chartX(75)} y={158} {...HALO}>
           {c("none")}
         </text>
-        <text x={right} y={pull - 6} textAnchor="end">
+        <text x={right} y={weightBelow ? pull + 14 : pull - 6} textAnchor="end">
           {c("weight")}
         </text>
         <text x={right} y={foot + 33} textAnchor="end">

@@ -221,11 +221,11 @@ export function PowerChart({ lift, shown, share }: { lift: Lift; shown: LiftFigu
         <text x={8} y={29}>
           {w("power.middle", { kw: formatNumber(shown.middle_kw, 1, locale) })}
         </text>
-        <text x={left - 5} y={y(0) + 3} textAnchor="end">
+        <text x={left - 9} y={y(0) + 3} textAnchor="end">
           0
         </text>
         {ticked && (
-          <text x={left - 5} y={y(DRIVE_KW) + 3} textAnchor="end">
+          <text x={left - 9} y={y(DRIVE_KW) + 3} textAnchor="end">
             {formatNumber(DRIVE_KW, 1, locale)}
           </text>
         )}

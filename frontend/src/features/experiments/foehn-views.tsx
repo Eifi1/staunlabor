@@ -93,7 +93,7 @@ function Under({
 }) {
   return (
     <g textAnchor={anchor} className="fill-current">
-      <text x={x} y={226} fontSize={9.5}>
+      <text x={x} y={226} fontSize={11}>
         {name}
       </text>
       <text x={x} y={241} fontSize={12} fontWeight={600}>
@@ -160,20 +160,29 @@ export function SceneView({
       <polygon points={points(hill)} fill={ROCK} fillOpacity={0.4} />
       <polyline points={points(path)} fill="none" stroke="currentColor" strokeOpacity={0.6} strokeDasharray="4 3" />
       {f.cloud_base_m !== null && <CloudOnSlope base={f.cloud_base_m} crest={c.crest_m} />}
-      <text x={HILL.left} y={14} fontSize={9.5} className="fill-current">
+      <text x={HILL.left} y={14} fontSize={11} className="fill-current">
         {s("wind")}
       </text>
-      <text x={HILL.left} y={from - LIFT - 4} fontSize={9.5} className="fill-current" {...HALO}>
+      <text x={HILL.left} y={from - LIFT - 4} fontSize={11} className="fill-current" {...HALO}>
         {metres(c.source_m)}
       </text>
       {/* The words only where the standing air is deep enough to hold them. */}
       {SCENE.ground - from > 24 && (
-        <text x={HILL.left + 6} y={SCENE.ground - 8} fontSize={9.5} className="fill-current">
+        <text x={HILL.left + 6} y={SCENE.ground - 8} fontSize={11} className="fill-current">
           {s("stays")}
         </text>
       )}
       <circle cx={x} cy={y} r={RADIUS} fill={warmth(air.temp_c)} stroke="currentColor" />
-      <text x={x} y={y - 13} fontSize={11} fontWeight={600} textAnchor="middle" className="fill-current" {...HALO}>
+      {/* Never so far left that it runs into the height the air comes from. */}
+      <text
+        x={Math.max(x, 86)}
+        y={y - 13}
+        fontSize={11}
+        fontWeight={600}
+        textAnchor="middle"
+        className="fill-current"
+        {...HALO}
+      >
         {degrees(air.temp_c)}
       </text>
       <Under x={HILL.left} anchor="start" name={s("before")} value={degrees(c.temp_c)} />

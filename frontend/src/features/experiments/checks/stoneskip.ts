@@ -46,7 +46,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   brake: {
-    tex: String.raw`\Delta v_x = \left(v_\mathrm{down} + v_\mathrm{up} + g\,T\right) \tan\alpha`,
+    tex: String.raw`\begin{aligned} \Delta v_x = {}& \bigl(v_\mathrm{down} + v_\mathrm{up} \\ &+ g\,T\bigr) \tan\alpha \end{aligned}`,
     symbols: [
       { tex: String.raw`\Delta v_x`, key: "stoneskip_dvx", unit: "m/s" },
       { tex: String.raw`v_\mathrm{down}`, key: "stoneskip_vdown", unit: "m/s" },

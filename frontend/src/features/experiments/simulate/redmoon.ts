@@ -3,9 +3,10 @@
  * `backend/staunlabor/domain/experiments/lunar_eclipse_colour.py` — how far the
  * earth's air bends a ray and how much of it the ray crosses, where it lands,
  * what comes through at each wavelength, the light at a place in the shadow,
- * the glowing edge as the moon sees it, the profile across the shadow, the
- * whole moon's brightness and the page's figures — held to it by
- * `simulate.test.ts`.
+ * the profile across the shadow, the whole moon's brightness and the page's
+ * figures — held to it by `simulate.test.ts`. The glowing edge as the moon sees
+ * it (`ringLight`) is only drawn, so the engine has none: its pieces, summed
+ * round the earth, must be the engine's light at that place.
  *
  * Why here: the moon crosses the shadow frame by frame, and the profile is
  * worked out again whenever the air changes. The figures take the profile from
@@ -173,6 +174,7 @@ function lightAt(air: Air, etaRad: number): number[] {
   return out;
 }
 
+/** What the edge of the earth shows a point `etaRad` from the axis at the angle `phi` from the sun's side: km of undimmed sun. */
 export function ringLight(air: Air, etaRad: number, phi: number): number[] {
   const out = WAVELENGTHS_NM.map(() => 0.0);
   const low = air.cloud_km;

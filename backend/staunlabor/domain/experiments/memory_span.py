@@ -14,7 +14,7 @@ Seven, Plus or Minus Two", *Psychological Review* 63, 1956). A last item left al
 limit"; Cowan's review finds "a single, central capacity limit averaging about four chunks" where neither rehearsal nor
 grouping can help (N. Cowan, *Behavioral and Brain Sciences* 24, 2001). So the places are the reader's to set.
 
-**Pieces, not information** (:func:`bits_each`, :func:`same_bits_span`). An item drawn from ``a`` is worth ``log₂ a``
+**Pieces, not information** (:func:`bits_each`). An item drawn from ``a`` is worth ``log₂ a``
 bits. Were the bits what is limited, the 23 bits of seven digits would allow 23 binary digits and only two or three words
 out of a thousand; found were nine and five (Miller, after Hayes). The price of a group is in :attr:`Figures.names`:
 ``a^g`` different pieces there are to know.
@@ -110,12 +110,6 @@ def bits_each(choices: int) -> float:
     return math.log2(choices)
 
 
-def same_bits_span(choices: int) -> float:
-    """How many items out of ``choices`` carry as many bits as seven digits: the span there would be if memory were
-    limited by the information."""
-    return SEVEN * bits_each(10) / bits_each(choices)
-
-
 @dataclass(frozen=True)
 class Figures:
     #: u: the pieces; how many have no place; whether all fit.
@@ -192,11 +186,15 @@ class Result:
     span: float | None
     low: float | None
     high: float | None
+    #: How long the list after these is.
+    next: int
 
 
 def result(trials: Sequence[Trial]) -> Result:
-    """Where the lists of one run turned between right and wrong."""
+    """Where the lists of one run turned between right and wrong, and how long the next one is."""
     middles = [(a.length + b.length) / 2 for a, b in itertools.pairwise(trials) if a.right != b.right]
+    after = next_length(trials)
     if len(middles) < 2:
-        return Result(turns=len(middles), span=None, low=None, high=None)
-    return Result(turns=len(middles), span=sum(middles) / len(middles), low=min(middles), high=max(middles))
+        return Result(turns=len(middles), span=None, low=None, high=None, next=after)
+    span = sum(middles) / len(middles)
+    return Result(turns=len(middles), span=span, low=min(middles), high=max(middles), next=after)

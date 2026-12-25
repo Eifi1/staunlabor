@@ -18,15 +18,15 @@ export const CHECKS = exhibitChecks(cases, {
   middle: flipped,
   higher: flipped,
   behind: {
-    tex: String.raw`\Delta\varphi = 0,\ \rho = 1 \ \Rightarrow\ G = 10\,\lg\frac{k - 1}{k - 1} = 0`,
+    tex: String.raw`\begin{gathered} \Delta\varphi = 0,\ \rho = 1 \\ \Rightarrow\ G = 10\,\lg\frac{k - 1}{k - 1} = 0 \end{gathered}`,
     symbols: [PHASE, RHO, G, K],
   },
   echo: {
-    tex: String.raw`\Delta\varphi = 180°,\ \rho = 0 \ \Rightarrow\ G = 10\,\lg\frac{k + 1}{k}`,
+    tex: String.raw`\begin{gathered} \Delta\varphi = 180°,\ \rho = 0 \\ \Rightarrow\ G = 10\,\lg\frac{k + 1}{k} \end{gathered}`,
     symbols: [PHASE, RHO, G, K],
   },
   errors: {
-    tex: String.raw`\begin{gathered} P(\alpha) = 2\,(1 + 0.25^2) - 2\,\overline{\cos(\alpha + 2\pi f\,\delta)} \\ G = 10\,\lg\frac{P(\Delta\varphi)}{P(0)} \end{gathered}`,
+    tex: String.raw`\begin{aligned} P(\alpha) &= 2\,(1 + 0.25^2) \\ &\quad - 2\,\overline{\cos(\alpha + 2\pi f\,\delta)} \\ G &= 10\,\lg\frac{P(\Delta\varphi)}{P(0)} \end{aligned}`,
     symbols: [
       { tex: "P", key: "cocktail_P" },
       { tex: String.raw`\alpha`, key: "cocktail_alpha", unit: "°" },

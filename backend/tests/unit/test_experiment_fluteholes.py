@@ -188,7 +188,7 @@ def test_the_checks_hold_and_say_what_the_page_says():
     said = {key: (f"{r.expected:.1f}", f"{r.measured:.1f}") for key, r in found.items()}
     assert said == {
         "whole": ("392.0", "392.0"),
-        "lowest": ("440.0", "441.6"),
+        "drilled": ("305.0", "306.8"),
         "all_open": ("740.0", "734.6"),
         "coltman": ("438.0", "441.6"),
         "forked": ("500.6", "500.6"),
@@ -197,4 +197,5 @@ def test_the_checks_hold_and_say_what_the_page_says():
     # The manual's rule: the tube ends 37 mm beyond the hole, the end's addition included, and 0.8 % off the page's.
     rule = 350_000 / (2 * found["coltman"].expected) - 305 - tone_holes.MOUTH_MM
     assert f"{rule:.0f}" == "37" and f"{found['coltman'].measured / found['coltman'].expected - 1:.1%}" == "0.8%"
+    assert f"{found['drilled'].measured / found['drilled'].expected - 1:.1%}" == "0.6%"
     assert [key for key, r in found.items() if r.derived] == ["forked", "forked_high"]

@@ -170,7 +170,7 @@ function Sliders({ lamp, onChange }: { lamp: Lamp; onChange: (next: Partial<Lamp
         min={RATE_HZ[0]}
         max={RATE_HZ[1]}
         step={1}
-        digits={lamp.rate_hz < 100 ? 1 : 0}
+        digits={1}
         log
         marks={[24, 48, 100]}
         hint={p("rate_hint")}
@@ -183,7 +183,7 @@ function Sliders({ lamp, onChange }: { lamp: Lamp; onChange: (next: Partial<Lamp
         min={LUMINANCE[0]}
         max={LUMINANCE[1]}
         step={1}
-        digits={lamp.luminance < 10 ? 1 : 0}
+        digits={1}
         log
         marks={[20, 200]}
         hint={p("luminance_hint")}

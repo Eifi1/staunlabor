@@ -14,7 +14,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   tunnel: {
-    tex: String.raw`C_L = 0.35\left(1 - e^{-0.000\,0239\,\mathrm{Re}\,S}\right)`,
+    tex: String.raw`C_L = 0.35\,(1 - e^{-0.0000239\,\mathrm{Re}\,S})`,
     symbols: [
       { tex: "C_L", key: "freekick_CL" },
       { tex: String.raw`\mathrm{Re}`, key: "freekick_Re" },
@@ -39,7 +39,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   bar: {
-    tex: String.raw`z(T) = h - r = 2.44\ \text{m} - 0.11\ \text{m}`,
+    tex: String.raw`\begin{aligned} z(T) &= h - r \\ &= 2.44\ \text{m} - 0.11\ \text{m} \end{aligned}`,
     symbols: [
       { tex: "z", key: "freekick_z", unit: "m" },
       { tex: "T", key: "freekick_T", unit: "s" },

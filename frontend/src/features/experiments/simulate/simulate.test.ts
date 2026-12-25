@@ -25193,7 +25193,7 @@ describe("the port of every sunset on the moon (redmoon)", () => {
 
   it("bends the rays and lets the light through as the engine does", () => {
     const own = "MOON_KM MOON_AWAY_KM SUN_AWAY_KM SUN_KM EARTH_KM SCALE_KM REFRACTIVITY HAZE HAZE_POWER MONTH_D";
-    expectEngineConstants([redmoon], c.constants, [...own.split(" "), "STEPS", "RING_STEPS", "DISC_STEPS"]);
+    expectEngineConstants([redmoon], c.constants, [...own.split(" "), "STEPS", "DISC_STEPS"]);
     for (const [h, masses, , bent, straight, left] of c.rays as [number, number, number, number, number, number[]][]) {
       expect(redmoon.airMasses(h)).toBeCloseTo(masses, 9);
       expect(redmoon.landsRad(h, true)).toBeCloseTo(bent, 12);
@@ -25206,8 +25206,8 @@ describe("the port of every sunset on the moon (redmoon)", () => {
     expect(redmoon.speedRadH()).toBeCloseTo(c.speed_rad_h, 12);
   });
 
-  it("lights the shadow, the ring and the moon as the engine does, in every air", () => {
-    for (const { air, profile, ring, ways } of c.airs) {
+  it("lights the shadow and the moon as the engine does, in every air", () => {
+    for (const { air, profile, ways } of c.airs) {
       const name = JSON.stringify(air);
       const shadow = redmoon.profile(air);
       const near = (engine: number, mine: number, what: string) =>
@@ -25219,11 +25219,6 @@ describe("the port of every sunset on the moon (redmoon)", () => {
         engine.hue.forEach((channel, k) => expect(mine.hue[k], `${name}, ${what} hue`).toBeCloseTo(channel, 6));
       };
       profile.forEach((place, k) => samePlace(place, shadow[7 * k], `${7 * k}′`));
-      for (const [arcmin, phi, bright, hue] of ring as [number, number, number, number[], ...number[]][]) {
-        const light = redmoon.ringLight(air, arcmin * redmoon.ARCMIN, phi);
-        near(bright, redmoon.bright(light), `ring at ${arcmin}′`);
-        hue.forEach((channel, k) => expect(redmoon.hue(light)[k], `${name}, ring's hue`).toBeCloseTo(channel, 6));
-      }
       for (const [way, engine] of ways as [redmoon.Eclipse, redmoon.RedmoonFigures][]) {
         const mine = redmoon.figures(way, shadow);
         const { phase, middle, ...numbers } = engine;
@@ -25233,6 +25228,27 @@ describe("the port of every sunset on the moon (redmoon)", () => {
         for (const [key, value] of Object.entries(numbers) as [keyof typeof numbers, number][]) {
           near(value, mine[key], `${what} ${key}`);
         }
+      }
+    }
+  });
+
+  it("draws a ring whose pieces, summed round the earth, are the engine's light in the shadow", () => {
+    const pieces = 360;
+    const { EARTH_KM, MOON_AWAY_KM, SUN_RAD, ARCMIN } = c.constants;
+    // Every piece's share of the sky, over the sun's.
+    const each = ((2 * Math.PI) / pieces) * (EARTH_KM / (MOON_AWAY_KM ** 2 * Math.PI * SUN_RAD ** 2));
+    for (const { air, profile } of c.airs) {
+      for (const place of [0, 2, 5]) {
+        const arcmin = 7 * place;
+        const sum = redmoon.ringLight(air, 0, 0).map(() => 0);
+        for (let k = 0; k < pieces / 2; k++) {
+          const light = redmoon.ringLight(air, arcmin * ARCMIN, ((k + 0.5) * 2 * Math.PI) / pieces);
+          light.forEach((l, i) => (sum[i] += 2 * each * l));
+        }
+        const { bright, hue } = profile[place];
+        const what = `${JSON.stringify(air)} at ${arcmin}′`;
+        expect(Math.abs(redmoon.bright(sum) - bright), what).toBeLessThanOrEqual(0.03 * bright);
+        redmoon.hue(sum).forEach((channel, k) => expect(Math.abs(channel - hue[k]), what).toBeLessThan(0.03));
       }
     }
   });
@@ -25513,26 +25529,27 @@ describe("the port of the race with the soup can (souprace)", () => {
   const c = cases.souprace;
   const setupOf = (setup: (typeof c.races)[number]["setup"]) => setup as souprace.Setup;
 
-  it("has the engine's constants, figures and ways", () => {
+  it("has the engine's constants, figures, ties and ways", () => {
     expectEngineConstants([souprace], c.constants, ["G0", "BETAS", "POLES"]);
     for (const { setup: raw, figures, ways } of c.races) {
       const setup = setupOf(raw);
-      expect(differences(figures, souprace.figures(setup)), JSON.stringify(setup)).toEqual([]);
+      const { inner_turned, ties, ...race } = figures;
+      expect(differences(race, souprace.figures(setup)), JSON.stringify(setup)).toEqual([]);
+      const level = (["ball", "cylinder", "ring"] as const).map((who) => souprace.tieMm2S(setup, who));
+      expect(differences(ties, level), JSON.stringify(setup)).toEqual([]);
+      const inner = souprace.turnedPart(setup, 0.3, souprace.finishS(setup, "can"));
+      expect(Math.abs(inner - inner_turned), JSON.stringify(setup)).toBeLessThan(1e-8);
       const here = ways.map(([t]) => [t, ...souprace.RACERS.map((who) => souprace.wayM(setup, who, t))]);
       expect(differences(ways, here), JSON.stringify(setup)).toEqual([]);
     }
   });
 
-  it("turns the soup along as far as the engine does, and ties at the same soups", () => {
+  it("turns the soup along as far as the engine does", () => {
     for (const { setup: raw, seen } of c.turned) {
       for (const [at, t, part] of seen) {
         // A part of a turn, compared as such: soup that hardly turns stands near naught.
         expect(Math.abs(souprace.turnedPart(setupOf(raw), at, t) - part)).toBeLessThan(1e-8);
       }
-    }
-    for (const { setup: raw, at } of c.ties) {
-      const here = (["ball", "cylinder", "ring"] as const).map((who) => souprace.tieMm2S(setupOf(raw), who));
-      expect(differences(at, here)).toEqual([]);
     }
   });
 
@@ -25738,6 +25755,9 @@ describe("the port of the stone that skips (stoneskip)", () => {
 
   it("counts the skips and finds the least speed over the tilt as the engine does", () => {
     expect(stoneskip.skipsByTilt(page, c.tilts)).toEqual(c.skips);
+    for (const { throw: thrown, figures } of c.throws) {
+      expect(stoneskip.skipsByTilt(thrown, [thrown.tilt_deg]), JSON.stringify(thrown)).toEqual([figures.skips]);
+    }
     expect(differences(c.valley, stoneskip.valley(page, c.tilts))).toEqual([]);
   });
 
@@ -25776,7 +25796,7 @@ describe("the port of the digits in the head (sevendigits)", () => {
       expect(sevendigits.drawn(seed, 20, choices), `${seed} of ${choices}`).toEqual(list);
     }
     for (const { trials, result } of c.runs) {
-      trials.forEach((trial, k) => expect(sevendigits.nextLength(trials.slice(0, k))).toBe(trial.length));
+      trials.forEach((trial, k) => expect(sevendigits.result(trials.slice(0, k)).next).toBe(trial.length));
       expect(differences(result, sevendigits.result(trials))).toEqual([]);
     }
   });
@@ -27416,7 +27436,7 @@ describe("the port of the penguins' huddle (penguins)", () => {
   const c = cases.penguins;
 
   it("has the engine's constants", () => {
-    const kept = ["SEEDS", "MIDDLE", "OVER_FLOW", "OVER_WARMTH", "FINE", "COARSE", "DENSITY"];
+    const kept = ["SEEDS", "MIDDLE", "OVER_FLOW", "OVER_WARMTH", "FINE", "COARSE", "DENSITY", "LONG_TURNS"];
     expectEngineConstants([penguins], c.constants, kept);
   });
 
@@ -27659,8 +27679,6 @@ describe("the port of the bridge that twisted (flutter)", () => {
       "AIR_KG_M3",
       "STROUHAL",
       "STEADY",
-      "DRIFT",
-      "SWIRLS",
     ]);
     for (const { deck, figures } of c.runs) {
       const { net, ...rest } = flutter.figures(deck);
@@ -27671,13 +27689,12 @@ describe("the port of the bridge that twisted (flutter)", () => {
     }
   });
 
-  it("twists as the engine does, up to its limits, and has its swirls", () => {
-    for (const { deck, twists, swirls } of c.runs) {
+  it("twists as the engine does, up to its limits", () => {
+    for (const { deck, twists } of c.runs) {
       let twist: flutter.Twist = { size: flutter.START_RAD, phase: 0 };
       [0, 0, 0.0833, 1.7, 60, 900].forEach((seconds, i) => {
         twist = flutter.advance(deck, twist, seconds);
         expect(differences(twists[i], twist), JSON.stringify(deck)).toEqual([]);
-        expect(differences(swirls[i], flutter.swirls(deck, twist)), JSON.stringify(deck)).toEqual([]);
       });
     }
   });
@@ -27911,17 +27928,14 @@ describe("the port of the quarter car (shockabsorber)", () => {
 
   it("drives every car over the bump as the engine does, on the engine's constants", () => {
     expectEngineConstants([shockabsorber], c.constants);
-    for (const { ride, figures, best, moments } of c.rows) {
+    for (const { ride, figures, best, curves } of c.rows) {
       const name = JSON.stringify(ride);
       const drive = shockabsorber.drive(ride);
       expect(drive, name).toHaveLength(2001);
-      expect(
-        differences(
-          moments,
-          drive.filter((_, i) => i % 150 === 1),
-        ),
-        name,
-      ).toEqual([]);
+      // Each curve to its own scale: once the car is at rest, what is left of the wheel's way is rounding.
+      const keys = ["t", "body", "wheel", "road", "load", "push", "heat"] as const;
+      const own = Object.fromEntries(keys.map((key) => [key, drive.map((moment) => moment[key])]));
+      expect(differences(curves, own), name).toEqual([]);
       expect(differences(figures, shockabsorber.figures(ride, drive)), name).toEqual([]);
       expect(differences(best, [shockabsorber.comfortNsm(ride), shockabsorber.gripNsm(ride)]), name).toEqual([]);
     }

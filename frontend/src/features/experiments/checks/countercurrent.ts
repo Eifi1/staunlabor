@@ -13,15 +13,15 @@ const GIVEN = { tex: String.raw`\varphi`, key: "countercurrent_phi" };
 
 export const CHECKS = exhibitChecks(cases, {
   half: {
-    tex: String.raw`\varepsilon = \frac{1 - e^{-2N}}{2} \to \frac12, \qquad N = \frac{k}{C} = 162`,
+    tex: String.raw`\begin{gathered} \varepsilon = \frac{1 - e^{-2N}}{2} \to \frac12 \\ N = \frac{k}{C} = 162 \end{gathered}`,
     symbols: [EPSILON, UNITS, CONTACT, STREAM],
   },
   same: {
-    tex: String.raw`\varepsilon = \frac{1 - e^{-2N}}{2}, \qquad N = \frac{k}{C} = 0.97`,
+    tex: String.raw`\begin{gathered} \varepsilon = \frac{1 - e^{-2N}}{2} \\ N = \frac{k}{C} = 0.97 \end{gathered}`,
     symbols: [EPSILON, UNITS, CONTACT, STREAM],
   },
   opposite: {
-    tex: String.raw`\varepsilon = \frac{N}{1 + N}, \qquad N = \frac{k}{C} = 9.70`,
+    tex: String.raw`\begin{gathered} \varepsilon = \frac{N}{1 + N} \\ N = \frac{k}{C} = 9.70 \end{gathered}`,
     symbols: [EPSILON, UNITS, CONTACT, STREAM],
   },
   apart: {

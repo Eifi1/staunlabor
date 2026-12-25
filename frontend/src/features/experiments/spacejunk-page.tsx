@@ -199,6 +199,13 @@ function Tiles({ shown }: { shown: ShellFigures }) {
           digits: Math.abs(shown.change_per_year) < 100 ? 1 : 0,
           note: p(shown.change_per_year > 1e6 ? "change_over" : "change_note"),
         },
+        {
+          key: "in_1000",
+          label: p("in_1000"),
+          value: shown.in_1000_years > 1e6 ? null : shown.in_1000_years,
+          digits: 0,
+          note: p(shown.in_1000_years > 1e6 ? "change_over" : "in_1000_note"),
+        },
         years("doubles", shown.double_years, p(shown.double_years === null ? "doubles_never" : "doubles_note")),
         { key: "chance", label: p("chance"), value: 100 * shown.chance, digits: 1, unit: "%", note: p("chance_note") },
         years("lifetime", shown.lifetime_years, p("lifetime_note")),
@@ -327,6 +334,7 @@ function SpacejunkPlay({ start, preview = false, paused = false }: { start: Shel
         <>
           <RunPauseButton
             running={running}
+            started={year > 0}
             onRunningChange={(on) => {
               if (on && year >= YEARS) restart();
               setRunning(on);

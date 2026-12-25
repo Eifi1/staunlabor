@@ -38,7 +38,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   after: {
-    tex: String.raw`\begin{aligned} x_s(t) &= \sum_{D(p) = 0} \frac{k_t\,(c\,p + k)}{D'(p)}\,R(p)\,e^{p t} \\ D(p) &= m_s m_u p^4 + c M p^3 \\ &\quad + (k M + k_t m_s)\,p^2 + c\,k_t\,p + k\,k_t \end{aligned}`,
+    tex: String.raw`\begin{aligned} x_s(t) &= \\ \sum_{D(p) = 0} &\frac{k_t\,(c\,p + k)}{D'(p)}\,R(p)\,e^{p t} \\ D(p) &= m_s m_u p^4 + c M p^3 \\ &\quad + (k M + k_t m_s)\,p^2 \\ &\quad + c\,k_t\,p + k\,k_t \end{aligned}`,
     symbols: [
       { tex: "x_s", key: "shockabsorber_xs", unit: "m" },
       { tex: "t", key: "shockabsorber_t", unit: "s" },

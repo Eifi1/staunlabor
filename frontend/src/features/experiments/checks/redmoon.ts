@@ -40,7 +40,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   deep: {
-    tex: String.raw`\begin{aligned} m &= \frac{\delta}{n_0 - 1}, \qquad \delta = \frac{R}{D} + \frac{R}{D_s} \\ &= \frac{0.016617}{2.8\cdot10^{-4}} \end{aligned}`,
+    tex: String.raw`\begin{aligned} \delta &= \frac{R}{D} + \frac{R}{D_s} = 0.016617 \\ m &= \frac{\delta}{n_0 - 1} = \frac{0.016617}{2.8\cdot10^{-4}} \end{aligned}`,
     symbols: [
       { tex: "m", key: "redmoon_m" },
       { tex: String.raw`\delta`, key: "redmoon_delta", unit: "rad" },

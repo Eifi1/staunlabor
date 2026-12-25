@@ -62,7 +62,7 @@ function SheetEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{aligned} \frac{\partial v}{\partial t} &= f(u) - v \\ f(u) &= \begin{cases} 0, & u < \tfrac13 \\ 1 - 6.75\,u\,(u - 1)^2, & \tfrac13 \le u \le 1 \\ 1, & u > 1 \end{cases} \end{aligned}`}
+        tex={String.raw`\begin{aligned} \frac{\partial v}{\partial t} &= f(u) - v \\ f(u) &= 0, \quad u < \tfrac13 \\ f(u) &= 1 - 6.75\,u\,(u - 1)^2, \\ &\qquad \tfrac13 \le u \le 1 \\ f(u) &= 1, \quad u > 1 \end{aligned}`}
         reads={p("model.recovery")}
         symbols={[symbol("v", "v"), symbol("f", "f"), symbol("u", "u"), symbol("t", "t")]}
       />

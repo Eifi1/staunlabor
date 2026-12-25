@@ -10,7 +10,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   red_wait: {
-    tex: String.raw`\begin{aligned} \tau &= \frac{1}{A} \\ A &= (5.63 + 0.0211 + 1.82 \\ &\quad + 0.00339 + 0.00086)\cdot 10^{-3}\ \text{s}^{-1} \end{aligned}`,
+    tex: String.raw`\begin{aligned} \tau &= \frac{1}{A} \\ A &= (5.63 + 0.0211 + 1.82 \\ &\quad + 0.00339 + 0.00086) \\ &\quad \cdot 10^{-3}\ \text{s}^{-1} \end{aligned}`,
     symbols: [
       { tex: String.raw`\tau`, key: "aurora_tau", unit: "s" },
       { tex: "A", key: "aurora_A", unit: "1/s" },
@@ -26,7 +26,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   red_hit: {
-    tex: String.raw`\begin{aligned} t &= \frac{1}{k_1 n_\mathrm{N_2} + k_2 n_\mathrm{O_2} + k_3 n_\mathrm{O}} \\ k_1 &= 2\cdot10^{-11}\,e^{107.8/T} \\ k_2 &= 2.9\cdot10^{-11}\,e^{67.5/T} \\ k_3 &= (3.73 + 0.11965\sqrt{T} \\ &\quad - 6.5898\cdot10^{-4}\,T)\cdot10^{-12} \end{aligned}`,
+    tex: String.raw`\begin{aligned} \frac{1}{t} &= k_1 n_\mathrm{N_2} + k_2 n_\mathrm{O_2} + k_3 n_\mathrm{O} \\ k_1 &= 2\cdot10^{-11}\,e^{107.8/T} \\ k_2 &= 2.9\cdot10^{-11}\,e^{67.5/T} \\ k_3 &= (3.73 + 0.11965\sqrt{T} \\ &\ \ - 6.5898\cdot10^{-4}\,T)\cdot10^{-12} \end{aligned}`,
     symbols: [
       { tex: "t", key: "aurora_t", unit: "s" },
       { tex: "k", key: "aurora_k", unit: "cm³/s" },
@@ -47,7 +47,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   pairs: {
-    tex: String.raw`N = \frac{E}{\varepsilon}, \qquad E = 1000\ \text{eV}, \quad \varepsilon = 35\ \text{eV}`,
+    tex: String.raw`\begin{aligned} N &= \frac{E}{\varepsilon} \\ E &= 1000\ \text{eV}, \quad \varepsilon = 35\ \text{eV} \end{aligned}`,
     symbols: [
       { tex: "N", key: "aurora_N" },
       { tex: "E", key: "aurora_E", unit: "eV" },

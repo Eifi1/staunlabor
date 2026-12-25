@@ -23,7 +23,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   farm: {
-    tex: String.raw`y = \frac{1}{1 - d^2} \cdot \frac{1 - d}{N} + \frac{d}{1 + d} \cdot \frac{m}{N}`,
+    tex: String.raw`\begin{aligned} y ={} & \frac{1}{1 - d^2} \cdot \frac{1 - d}{N} \\ & + \frac{d}{1 + d} \cdot \frac{m}{N} \end{aligned}`,
     symbols: [
       { tex: "y", key: "pagerank_y", unit: "%" },
       { tex: "d", key: "pagerank_d" },

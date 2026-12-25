@@ -141,12 +141,12 @@ describe("the hole that shortens the flute", () => {
     };
     renderWithProviders(<FluteholesPage />);
     await scene();
-    press("Run");
+    press("Start");
     run(1.2);
     expect(status()).toContain(fill(S.beyond, { note: "A4", hz: "442", mm: "28", hole: "6" }));
     run(6);
     expect(status()).toContain(fill(S.beyond, { note: "F♯5", hz: "735", mm: "23", hole: "1" }));
-    expect(screen.getByRole("button", { name: "Run" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start" })).toBeInTheDocument();
   });
 
   it("previews the scale, no controls", async () => {

@@ -155,7 +155,7 @@ function Picture({ contrast }: { contrast: number }) {
         <rect x={middle - 15} y={y + 66} width={30} height={7} rx={3.5} />
         <rect x={middle - bone} y={y + 70} width={2 * bone} height={height - 70} />
       </g>
-      <text x={x} y={y + height + 16} fontSize={11} className="fill-current">
+      <text x={x + width + 6} y={y + height + 16} fontSize={11} textAnchor="end" className="fill-current">
         {w("view.contrast", { share: n(100 * contrast, 0) })}
       </text>
     </g>

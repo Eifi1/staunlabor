@@ -21,7 +21,7 @@ const status = () =>
     .map((element) => element.textContent)
     .join(" ");
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
-/** Types `value` into a slider's number. */
+/** Types `value` into a slider's number, whose name carries its unit. */
 const typeIn = (name: string, value: string) => {
   const box = screen.getByRole("textbox", { name });
   act(() => fireEvent.change(box, { target: { value } }));
@@ -68,7 +68,7 @@ describe("the stone that skips over water", () => {
     expect(status()).toContain(`${S.sinks_none} ${fill(S.too_slow, { least: "3.3" })}`);
     press(X.play.lazy);
     expect(status()).toContain(fill(S.topples_many, { n: "2", way: "4.2" }));
-    typeIn(X.play.spin, "0");
+    typeIn(`${X.play.spin} (${X.play.per_second})`, "0");
     expect(status()).toContain(S.topples_none);
     press(X.play.flat);
     expect(status()).toContain(TEN);

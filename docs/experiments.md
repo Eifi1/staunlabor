@@ -46155,8 +46155,8 @@ player's lips and breath.
 `fluteholes-page.test.tsx` (8 tests) and four tests in `simulate.test.ts` are written, not yet run; the port was held to the engine's cases with
 node (worst difference 8e-13).
 
-**Its checks** (six, `domain/checks/fluteholes.py`; read on 2026-12-25). Sourced: `whole`, 392.0 Hz, which the blow hole is fitted to; `lowest`,
-441.6 Hz for the manual's A4; `all_open`, 734.6 for its F♯5 of 740.0; `coltman`, the manual's rule, 438.0. Derived, from Joly's equation of a tube with one
+**Its checks** (six, `domain/checks/fluteholes.py`; read on 2026-12-25). Sourced: `whole`, 392.0 Hz, which the blow hole is fitted to; `drilled`,
+the lowest hole's place in tune, 306.8 mm against the manual's 305; `all_open`, 734.6 for its F♯5 of 740.0; `coltman`, the manual's rule, 438.0. Derived, from Joly's equation of a tube with one
 hole (arXiv:1106.0655): `forked`, 500.6 Hz; `forked_high`, 904.2. **Not read**: Coltman 1979, Benade, Hopkin, Nederveen, which the manual and
 the paper cite.
 

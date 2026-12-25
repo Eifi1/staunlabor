@@ -7,7 +7,7 @@ const WAVE = { tex: String.raw`\lambda`, key: "soundbeam_lambda", unit: "cm" };
 
 export const CHECKS = exhibitChecks(cases, {
   radar: {
-    tex: String.raw`\begin{aligned} \Delta\varphi &= 360^\circ \cdot \frac{d}{\lambda} \sin\theta \\ d &= 15\ \text{cm}, \quad \lambda = 10\ \text{cm}, \quad \theta = 40^\circ \end{aligned}`,
+    tex: String.raw`\begin{aligned} \Delta\varphi &= 360^\circ \cdot \frac{d}{\lambda} \sin\theta \\ d &= 15\ \text{cm}, \quad \lambda = 10\ \text{cm} \\ \theta &= 40^\circ \end{aligned}`,
     symbols: [{ tex: String.raw`\Delta\varphi`, key: "soundbeam_dphi", unit: "°" }, D, WAVE, THETA],
   },
   second: {
@@ -15,7 +15,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [THETA, { tex: String.raw`\theta_0`, key: "soundbeam_theta0", unit: "°" }, WAVE, D],
   },
   direction: {
-    tex: String.raw`\begin{aligned} \sin\theta &= \frac{c\,\tau}{d} \\ \tau &= 250\ \text{µs}, \quad d = 17.15\ \text{cm} \end{aligned}`,
+    tex: String.raw`\begin{aligned} \sin\theta &= \frac{c\,\tau}{d} \\ \tau &= 250\ \text{µs} \\ d &= 17.15\ \text{cm} \end{aligned}`,
     symbols: [
       THETA,
       { tex: "c", key: "soundbeam_c", unit: "m/s" },
@@ -24,7 +24,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   silence: {
-    tex: String.raw`\sin\theta = \frac{\lambda}{N d}, \qquad N = 8, \quad \frac{\lambda}{d} = 2`,
+    tex: String.raw`\begin{gathered} \sin\theta = \frac{\lambda}{N d} \\ N = 8, \quad \frac{\lambda}{d} = 2 \end{gathered}`,
     symbols: [THETA, WAVE, { tex: "N", key: "soundbeam_N" }, D],
   },
   sidebeam: {

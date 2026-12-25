@@ -80,7 +80,7 @@ function CanEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`\frac{\partial u}{\partial t} = \nu\,\frac{\partial}{\partial r}\left(\frac{1}{r}\,\frac{\partial (r\,u)}{\partial r}\right), \qquad u(R) = v`}
+        tex={String.raw`\begin{gathered} \frac{\partial u}{\partial t} = \nu\,\frac{\partial}{\partial r}\left(\frac{1}{r}\,\frac{\partial (r\,u)}{\partial r}\right) \\ u(R) = v \end{gathered}`}
         reads={m("liquid")}
         symbols={[
           { tex: "u", meaning: s("u"), unit: "m/s" },

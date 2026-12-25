@@ -24,7 +24,7 @@ const status = () =>
     .join(" ");
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
-/** Types `value` into a slider's number. */
+/** Types `value` into a slider's number, whose name carries its unit. */
 const typeIn = (name: string, value: string) => {
   const box = screen.getByRole("textbox", { name });
   act(() => fireEvent.change(box, { target: { value } }));
@@ -73,10 +73,10 @@ describe("the pucks that part at a right angle", () => {
   it("keeps the right angle at any offset and speed while the pucks weigh the same", async () => {
     renderWithProviders(<RightanglePage />);
     await scene();
-    typeIn(X.play.offset, "20");
+    typeIn(`${X.play.offset} (%)`, "20");
     expect(status()).toContain(right("78.5", "11.5"));
-    typeIn(X.play.offset, "80");
-    typeIn(X.play.speed, "1");
+    typeIn(`${X.play.offset} (%)`, "80");
+    typeIn(`${X.play.speed} (m/s)`, "1");
     expect(status()).toContain(right("36.9", "53.1"));
   });
 
@@ -96,7 +96,7 @@ describe("the pucks that part at a right angle", () => {
   it("tells a full hit apart: the puck stops, runs on or comes back", async () => {
     renderWithProviders(<RightanglePage />);
     await scene();
-    typeIn(X.play.offset, "0");
+    typeIn(`${X.play.offset} (%)`, "0");
     expect(status()).toContain(S.stops);
     expect(screen.getByText(X.play.no_fork)).toBeInTheDocument();
     pick(X.play.light);
@@ -128,7 +128,7 @@ describe("the pucks that part at a right angle", () => {
     expect(under).toBeGreaterThan(start);
     pass(2);
     expect(await pushedX()).toBeGreaterThan(under);
-    typeIn(X.play.speed, "0.6");
+    typeIn(`${X.play.speed} (m/s)`, "0.6");
     expect(await pushedX()).toBeCloseTo(start, 6);
   });
 

@@ -8,7 +8,7 @@ const WALL = [
 
 export const CHECKS = exhibitChecks(cases, {
   curve: {
-    tex: String.raw`\begin{aligned} \tau_w &= \tau_0 + K\,\dot\gamma^{\,n} \\ &= 8.544\ \text{Pa} + 22.5047 \cdot 210^{0.2131}\ \text{Pa} \end{aligned}`,
+    tex: String.raw`\begin{aligned} \tau_w &= \tau_0 + K\,\dot\gamma^{\,n} \\ &= 8.544\ \text{Pa} \\ &\quad + 22.5047 \cdot 210^{0.2131}\ \text{Pa} \end{aligned}`,
     symbols: [
       { tex: String.raw`\tau_w`, key: "ketchup_tauw", unit: "Pa" },
       { tex: String.raw`\tau_0`, key: "ketchup_tau0", unit: "Pa" },
@@ -27,7 +27,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   speed: {
-    tex: String.raw`\begin{aligned} \bar U &= \frac{n D}{2}\left(\frac{\tau_w}{K}\right)^{1/n} J, \qquad \varphi = \frac{\tau_0}{\tau_w} \\ J &= (1-\varphi)^{\frac{n+1}{n}} \left[\frac{(1-\varphi)^2}{3n+1}\right. \\ &\quad \left. + \frac{2\varphi(1-\varphi)}{2n+1} + \frac{\varphi^2}{n+1}\right] \end{aligned}`,
+    tex: String.raw`\begin{aligned} \bar U &= \frac{n D}{2}\left(\frac{\tau_w}{K}\right)^{1/n} J \\ \varphi &= \frac{\tau_0}{\tau_w} \\ J &= (1-\varphi)^{\frac{n+1}{n}} \left[\frac{(1-\varphi)^2}{3n+1}\right. \\ &\quad \left. + \frac{2\varphi(1-\varphi)}{2n+1} + \frac{\varphi^2}{n+1}\right] \end{aligned}`,
     symbols: [
       { tex: String.raw`\bar U`, key: "ketchup_U", unit: "m/s" },
       { tex: "D", key: "ketchup_D", unit: "m" },

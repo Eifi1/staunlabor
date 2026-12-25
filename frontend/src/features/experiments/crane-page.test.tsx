@@ -20,9 +20,9 @@ const status = () =>
     .map((element) => element.textContent)
     .join(" ");
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
-/** Types `value` into a slider's number. */
-const typeIn = (name: string, value: string) => {
-  const box = screen.getByRole("textbox", { name });
+/** Types `value` into a slider's number; the field's name carries the unit. */
+const typeIn = (name: string, unit: string, value: string) => {
+  const box = screen.getByRole("textbox", { name: `${name} (${unit})` });
   act(() => fireEvent.change(box, { target: { value } }));
   act(() => fireEvent.blur(box));
 };
@@ -45,7 +45,7 @@ describe("the crane that leans back when empty", () => {
   it("is pulled forwards when full and by nothing at half the load moment", async () => {
     renderWithProviders(<CranePage />);
     await scene();
-    typeIn(X.play.reach, "50");
+    typeIn(X.play.reach, "m", "50");
     press(X.play.hang_full);
     expect(sliderText(X.play.load)).toMatch(/^1\.30\b/);
     expect(status()).toContain(fill(S.front, { tm: "42.7", x: "1.02" }));
@@ -59,11 +59,11 @@ describe("the crane that leans back when empty", () => {
   it("tips forwards over its load curve, stands with ballast, and says the load is too much either way", async () => {
     renderWithProviders(<CranePage />);
     await scene();
-    typeIn(X.play.reach, "50");
-    typeIn(X.play.load, "2.5");
+    typeIn(X.play.reach, "m", "50");
+    typeIn(X.play.load, "t", "2.5");
     expect(status()).toContain(S.falls_front.split("{{x}}")[0]);
     expect(status()).toContain(fill(S.over, { allowed: "1.30" }));
-    typeIn(X.play.ballast, "40");
+    typeIn(X.play.ballast, "t", "40");
     expect(status()).toContain(S.front.split("{{tm}}")[0]);
     expect(status()).toContain(fill(S.over, { allowed: "1.30" }));
   });
@@ -71,11 +71,11 @@ describe("the crane that leans back when empty", () => {
   it("falls forwards without its counterweight and backwards with too much of it", async () => {
     renderWithProviders(<CranePage />);
     await scene();
-    typeIn(X.play.counter, "0");
+    typeIn(X.play.counter, "t", "0");
     expect(status()).toContain(S.falls_front.split("{{x}}")[0]);
     expect(screen.getByText(X.play.tips_bare)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: X.play.hang_even })).toBeDisabled();
-    typeIn(X.play.counter, "20");
+    typeIn(X.play.counter, "t", "20");
     expect(status()).toContain(S.falls_back.split("{{x}}")[0]);
   });
 

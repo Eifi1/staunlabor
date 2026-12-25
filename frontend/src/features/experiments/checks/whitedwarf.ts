@@ -3,7 +3,7 @@ import cases from "./whitedwarf.json";
 
 export const CHECKS = exhibitChecks(cases, {
   limit: {
-    tex: String.raw`\frac{M_\text{max}}{M_\odot} \approx 1.46\left(\frac{\mu_e}{2}\right)^{-2}, \qquad \mu_e = 2`,
+    tex: String.raw`\begin{gathered} \frac{M_\text{max}}{M_\odot} \approx 1.46\left(\frac{\mu_e}{2}\right)^{-2} \\ \mu_e = 2 \end{gathered}`,
     symbols: [
       { tex: String.raw`M_\text{max}`, key: "whitedwarf_Mmax", unit: "kg" },
       { tex: String.raw`M_\odot`, key: "whitedwarf_Msun", unit: "kg" },
@@ -11,7 +11,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   iron: {
-    tex: String.raw`\frac{M_\text{max}}{M_\odot} \approx 1.46\left(\frac{\mu_e}{2}\right)^{-2}, \qquad \mu_e = \frac{56}{26}`,
+    tex: String.raw`\begin{gathered} \frac{M_\text{max}}{M_\odot} \approx 1.46\left(\frac{\mu_e}{2}\right)^{-2} \\ \mu_e = \frac{56}{26} \end{gathered}`,
     symbols: [
       { tex: String.raw`M_\text{max}`, key: "whitedwarf_Mmax", unit: "kg" },
       { tex: String.raw`M_\odot`, key: "whitedwarf_Msun", unit: "kg" },
@@ -19,14 +19,14 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   sirius: {
-    tex: String.raw`R = 0.008098\,R_\odot, \qquad R_\odot = 695\,700\ \text{km}`,
+    tex: String.raw`\begin{aligned} R &= 0.008098\,R_\odot \\ R_\odot &= 695\,700\ \text{km} \end{aligned}`,
     symbols: [
       { tex: "R", key: "whitedwarf_R", unit: "km" },
       { tex: String.raw`R_\odot`, key: "whitedwarf_Rsun", unit: "km" },
     ],
   },
   eridani: {
-    tex: String.raw`R = 0.01308\,R_\odot, \qquad R_\odot = 695\,700\ \text{km}`,
+    tex: String.raw`\begin{aligned} R &= 0.01308\,R_\odot \\ R_\odot &= 695\,700\ \text{km} \end{aligned}`,
     symbols: [
       { tex: "R", key: "whitedwarf_R", unit: "km" },
       { tex: String.raw`R_\odot`, key: "whitedwarf_Rsun", unit: "km" },

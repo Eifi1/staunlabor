@@ -3,14 +3,14 @@ import cases from "./softener.json";
 
 export const CHECKS = exhibitChecks(cases, {
   sodium: {
-    tex: String.raw`m = 4.6\ \frac{\text{mg/L}}{°\text{fH}} \cdot h, \qquad h = 30\ °\text{fH}`,
+    tex: String.raw`\begin{gathered} m = 4.6\ \frac{\text{mg/L}}{°\text{fH}} \cdot h \\ h = 30\ °\text{fH} \end{gathered}`,
     symbols: [
       { tex: "m", key: "softener_m", unit: "mg/L" },
       { tex: "h", key: "softener_h", unit: "°fH" },
     ],
   },
   brine: {
-    tex: String.raw`\begin{aligned} \frac{y}{(1-y)^2} &= K\,\frac{Q}{C}\,\frac{x}{(1-x)^2} \\ K &= 3, \quad x = 0.01879 \\ Q &= 2, \quad C = 1.709\ \text{eq/L} \end{aligned}`,
+    tex: String.raw`\begin{aligned} \frac{y}{(1-y)^2} &= K\,\frac{Q}{C}\,\frac{x}{(1-x)^2} \\ K &= 3, \quad x = 0.01879 \\ Q &= 2\ \text{eq/L} \\ C &= 1.709\ \text{eq/L} \end{aligned}`,
     symbols: [
       { tex: "y", key: "softener_y" },
       { tex: "x", key: "softener_x" },

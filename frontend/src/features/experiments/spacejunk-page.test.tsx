@@ -88,7 +88,7 @@ describe("junk that makes junk", () => {
     renderWithProviders(<SpacejunkPage />);
     await scene();
     vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
-    press(DEFAULT_PLAY_CONTROLS_LABELS.run);
+    press(DEFAULT_PLAY_CONTROLS_LABELS.start);
     // One frame an `act`, so that each sees the last one's year: 25 seconds of them.
     for (let i = 0; i < 1700; i += 1) act(() => void vi.advanceTimersByTime(16));
     expect(screen.getByText(fill(J.scene.year, { year: "1000" }))).toBeInTheDocument();

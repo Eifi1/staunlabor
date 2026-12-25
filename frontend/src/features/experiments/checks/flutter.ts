@@ -22,7 +22,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: CRITICAL,
   },
   tunnel: {
-    tex: String.raw`U_c = \sqrt{50}\;U_m, \qquad U_m = 3.3\ \text{ft/s}`,
+    tex: String.raw`\begin{aligned} U_c &= \sqrt{50}\;U_m \\ U_m &= 3.3\ \text{ft/s} \end{aligned}`,
     symbols: [
       { tex: String.raw`U_c`, key: "flutter_Uc", unit: "m/s" },
       { tex: String.raw`U_m`, key: "flutter_Um", unit: "m/s" },

@@ -402,10 +402,10 @@ export function LossChart({ leg }: { leg: Leg }) {
         <text x={CHART.right} y={upwards(0.56)} textAnchor="end">
           {c("same")}
         </text>
-        <text x={across(0.2)} y={upwards(0.24)}>
+        <text x={across(0.2)} y={upwards(0.28)}>
           {c("opposite")}
         </text>
-        <text x={CHART.right} y={upwards(0.12)} textAnchor="end">
+        <text x={CHART.right} y={upwards(0.155)} textAnchor="end">
           {c("measured", { watts: watts(MEASURED_W, locale) })}
         </text>
       </g>

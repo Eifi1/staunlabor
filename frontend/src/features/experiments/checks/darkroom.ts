@@ -3,7 +3,7 @@ import cases from "./darkroom.json";
 
 export const CHECKS = exhibitChecks(cases, {
   one_hit: {
-    tex: String.raw`q = N\,(1 - e^{-m S}), \qquad m\,S = 1`,
+    tex: String.raw`\begin{gathered} q = N\,(1 - e^{-m S}), \\ m\,S = 1 \end{gathered}`,
     symbols: [
       { tex: "q", key: "darkroom_q" },
       { tex: "N", key: "darkroom_N" },
@@ -28,7 +28,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   stray: {
-    tex: String.raw`P = e^{-\lambda}\left(\frac{\lambda^4}{4!} + \frac{\lambda^5}{5!} + \dots\right), \quad \lambda = 0.1`,
+    tex: String.raw`\begin{gathered} P = e^{-\lambda}\left(\frac{\lambda^4}{4!} + \frac{\lambda^5}{5!} + \dots\right), \\ \lambda = 0.1 \end{gathered}`,
     symbols: [
       { tex: "P", key: "darkroom_P" },
       { tex: String.raw`\lambda`, key: "darkroom_lambda" },
@@ -45,7 +45,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   blackest: {
-    tex: String.raw`T = e^{-c}, \qquad D = -\log_{10} T = \frac{c}{\ln 10}, \qquad c = 3`,
+    tex: String.raw`\begin{gathered} T = e^{-c}, \\ D = -\log_{10} T = \frac{c}{\ln 10}, \\ c = 3 \end{gathered}`,
     symbols: [
       { tex: "T", key: "darkroom_T" },
       { tex: "D", key: "darkroom_D" },

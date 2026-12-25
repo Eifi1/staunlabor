@@ -28,8 +28,9 @@ describe("sulphur makes the tyre", () => {
   it("draws the net, the charts and the bars, every equation explained, raw at first", async () => {
     renderWithProviders(<VulcanisePage />);
     await scene();
-    for (const name of [V.view_chart, V.view_bars, V.view_wood])
-      expect(screen.getByRole("img", { name })).toBeInTheDocument();
+    for (const name of [V.view_chart, V.view_bars]) expect(screen.getByRole("img", { name })).toBeInTheDocument();
+    // In a folded part, where jsdom gives a drawing no role.
+    expect(screen.getByLabelText(V.view_wood)).toBeInTheDocument();
     // Four in the model, two in how it is computed, six check cases.
     expect(legends()).toHaveLength(12);
     expect(await screen.findByText(P.status.raw)).toBeInTheDocument();

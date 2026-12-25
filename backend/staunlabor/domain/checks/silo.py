@@ -10,7 +10,7 @@ His constant for run 4 was taken from that run's last weighing, so ``midway`` is
 ``bigger`` one of a silo he had not fitted.
 
 There is no route: the page draws the browser port (``simulate/silo.ts``), held to this engine by ``simulate/cases``;
-what is measured here is the engine's :func:`figures`.
+what is measured here is the engine's :func:`figures`, and for run 4 its :func:`box_floor_kg`.
 """
 
 from __future__ import annotations
@@ -153,7 +153,9 @@ CASES: tuple[Case, ...] = (
         unit="%",
         # 50 of 106.8 kg on the floor, 46.8 %; the model has 48.2 %.
         expected=lambda: 100 * 50 / 106.8,
-        measured=lambda: _share(_MIDWAY),
+        # His formula in his own words, by the corn poured in: the page draws it through all of run 4's weighings. The round
+        # silo that "Set it up" builds has the same share on its floor.
+        measured=lambda: 100 * engine.box_floor_kg(106.8) / 106.8,
         # Janssen's balance, his screws and one constant for the whole run.
         tolerance=0.05,
         sources=(_RUN_4, _CONSTANT, _FRICTION),

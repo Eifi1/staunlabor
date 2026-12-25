@@ -3,7 +3,7 @@ import cases from "./souprace.json";
 
 export const CHECKS = exhibitChecks(cases, {
   ball: {
-    tex: String.raw`\begin{aligned} a &= \frac{g\sin\alpha}{1 + I/(m r^2)}, \quad \frac{I}{m r^2} = \frac25 \\ v &= \sqrt{2\,a\,L}, \quad L = 2\ \text{m}, \ \alpha = 10^\circ \end{aligned}`,
+    tex: String.raw`\begin{aligned} a &= \frac{g\sin\alpha}{1 + I/(m r^2)} \\ \frac{I}{m r^2} &= \frac25 \\ v &= \sqrt{2\,a\,L} \\ L &= 2\ \text{m}, \quad \alpha = 10^\circ \end{aligned}`,
     symbols: [
       { tex: "v", key: "souprace_v", unit: "m/s" },
       { tex: "a", key: "souprace_a", unit: "m/s²" },
@@ -16,7 +16,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   ring: {
-    tex: String.raw`v = \sqrt{g\,h}, \qquad h = 2\ \text{m}\cdot\sin 10^\circ`,
+    tex: String.raw`\begin{aligned} v &= \sqrt{g\,h} \\ h &= 2\ \text{m}\cdot\sin 10^\circ \end{aligned}`,
     symbols: [
       { tex: "v", key: "souprace_v", unit: "m/s" },
       { tex: "g", key: "souprace_g", unit: "m/s²" },
@@ -46,7 +46,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   settled: {
-    tex: String.raw`\frac{a}{g\sin\alpha} = \frac{2 + 2\pi_m}{3 + 4\pi_m}, \qquad \pi_m = \frac{51\ \text{g}}{296\ \text{g}}`,
+    tex: String.raw`\begin{aligned} \frac{a}{g\sin\alpha} &= \frac{2 + 2\pi_m}{3 + 4\pi_m} \\ \pi_m &= \frac{51\ \text{g}}{296\ \text{g}} \end{aligned}`,
     symbols: [
       { tex: "a", key: "souprace_a", unit: "m/s²" },
       { tex: "g", key: "souprace_g", unit: "m/s²" },
@@ -55,7 +55,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   oil: {
-    tex: String.raw`\begin{aligned} \hat x(s) &= \frac{M\,g\sin\alpha}{s^3\left(M + S + 4 m_f \sum_n \frac{1}{\lambda_n^2 + s R^2/\nu}\right)} \\ x(t) &= 2\ \text{m} \end{aligned}`,
+    tex: String.raw`\begin{gathered} \frac{M\,g\sin\alpha}{s^3\,\hat x(s)} = M + S \\ {} + 4 m_f \sum_n \frac{1}{\lambda_n^2 + s R^2/\nu} \\ x(t) = 2\ \text{m} \end{gathered}`,
     symbols: [
       { tex: "x", key: "souprace_x", unit: "m" },
       { tex: "t", key: "souprace_t", unit: "s" },

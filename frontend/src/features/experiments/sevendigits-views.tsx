@@ -197,6 +197,8 @@ export function RunView({
 
 /** The count's drawing: six places to a row, and under them what found none. */
 const COUNT = { width: 400, height: 214, left: 10, place: 60, tall: 38, gap: 4, row: 6 } as const;
+/** How large a piece without a place is drawn, the largest first. */
+const OUTSIDE_SCALES = [1.7, 1.35, 1] as const;
 /** The list drawn: always the same one, so that a slider changes only what it says. */
 const LIST_SEED = 1956;
 
@@ -210,8 +212,13 @@ export function CountView({ setup, shown = setup.items }: { setup: Setup; shown?
   const list = drawn(LIST_SEED, setup.items, KINDS[setup.kind]).slice(0, shown);
   const pieces = cut(list, setup.group).map((piece) => piece.map((i) => written(setup, i)).join(""));
   const outside = pieces.slice(setup.slots);
-  const chip = setup.group * 7 + 6;
-  const across = Math.floor((COUNT.width - 2 * COUNT.left + 2) / (chip + 2));
+  // The pieces left over are drawn as large as they all fit.
+  const chips = OUTSIDE_SCALES.map((scale) => {
+    const chip = (setup.group * 7 + 6) * scale;
+    const across = Math.floor((COUNT.width - 2 * COUNT.left + 2) / (chip + 2));
+    return { scale, chip, across, down: Math.ceil(outside.length / across) * 24 * scale };
+  });
+  const { scale, chip, across } = chips.find(({ down }) => down <= COUNT.height - 136) ?? chips[chips.length - 1];
   const placeX = (k: number) => COUNT.left + (k % COUNT.row) * (COUNT.place + COUNT.gap);
   const placeY = (k: number) => 24 + Math.floor(k / COUNT.row) * (COUNT.tall + COUNT.gap);
   return (
@@ -261,11 +268,26 @@ export function CountView({ setup, shown = setup.items }: { setup: Setup; shown?
       )}
       {outside.map((piece, k) => {
         const x = COUNT.left + (k % across) * (chip + 2);
-        const y = 136 + Math.floor(k / across) * 24;
+        const y = 136 + Math.floor(k / across) * 24 * scale;
         return (
           <g key={k} data-testid="outside">
-            <rect x={x} y={y} width={chip} height={20} rx={3} fill="none" stroke={hue(GROUPED_HUE)} strokeWidth={1.4} />
-            <text x={x + chip / 2} y={y + 14} fontSize={11} textAnchor="middle" className="fill-current font-mono">
+            <rect
+              x={x}
+              y={y}
+              width={chip}
+              height={20 * scale}
+              rx={3}
+              fill="none"
+              stroke={hue(GROUPED_HUE)}
+              strokeWidth={1.4}
+            />
+            <text
+              x={x + chip / 2}
+              y={y + 14 * scale}
+              fontSize={11 * scale}
+              textAnchor="middle"
+              className="fill-current font-mono"
+            >
               {piece}
             </text>
           </g>

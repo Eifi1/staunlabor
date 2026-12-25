@@ -87,9 +87,9 @@ describe("why coffee spills", () => {
   it("stays dry at a slower pace, and at the fastest only the start spills it", async () => {
     renderWithProviders(<CoffeespillPage />);
     await scene();
-    typeIn(X.play.pace, "1.4");
+    typeIn(`${X.play.pace} (1/s)`, "1.4");
     expect(status()).toContain(fill(S.dry, { most: "4.2", rim: "15" }));
-    typeIn(X.play.pace, "2.5");
+    typeIn(`${X.play.pace} (1/s)`, "2.5");
     expect(status()).toContain(fill(S.start, { most: "11.7" }));
   });
 

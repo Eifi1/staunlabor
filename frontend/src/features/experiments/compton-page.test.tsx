@@ -75,7 +75,7 @@ describe("the light that bounces like a ball", () => {
     await scene();
     pick(X.play.gamma);
     expect(status()).toContain(said(S.kicked, { shift: "2.43", share: "110", energy: "296 keV" }));
-    typeIn(X.play.angle, "180");
+    typeIn(`${X.play.angle} (°)`, "180");
     expect(status()).toContain(said(S.kicked, { shift: "4.85", share: "221", energy: "388 keV" }));
   });
 
@@ -87,7 +87,7 @@ describe("the light that bounces like a ball", () => {
     expect(screen.getByText(X.play.too_weak)).toBeInTheDocument();
     // The lengthening, its share and the wavelength after are a free electron's.
     expect(screen.getAllByText(X.play.free_only)).toHaveLength(3);
-    typeIn(X.play.angle, "0");
+    typeIn(`${X.play.angle} (°)`, "0");
     expect(status()).toContain(S.straight);
     expect(screen.getByText(X.play.untouched)).toBeInTheDocument();
   });
@@ -117,7 +117,7 @@ describe("the light that bounces like a ball", () => {
     expect(still).toBeLessThan(kicked);
     pass(3);
     expect(await electronX()).toBeCloseTo(kicked, 6);
-    typeIn(X.play.angle, "90");
+    typeIn(`${X.play.angle} (°)`, "90");
     expect(await electronX()).toBeCloseTo(kicked, 6);
   });
 

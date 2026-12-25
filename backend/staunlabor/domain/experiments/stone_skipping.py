@@ -218,24 +218,6 @@ def follow(throw: Throw) -> Flight:
     return Flight(touches, "topples")
 
 
-def skips(throw: Throw) -> int:
-    """How many times the stone leaves the water; as :func:`follow`, without the way down at the end."""
-    forward = throw.speed_m_s * math.cos(math.radians(throw.down_deg))
-    down = throw.speed_m_s * math.sin(math.radians(throw.down_deg))
-    held = math.floor(spin_limit(throw))
-    for count in range(held):
-        touch = _touch(throw, forward, down, (0.0, 0.0), to_the_end=False)
-        if not touch.out:
-            return count
-        forward, down = touch.forward_out_m_s, touch.up_m_s
-    return held
-
-
-def skips_by_tilt(throw: Throw, tilts_deg: Sequence[float]) -> list[int]:
-    """The same throw at other tilts: how many times it leaves the water."""
-    return [skips(replace(throw, tilt_deg=tilt)) for tilt in tilts_deg]
-
-
 def _once(throw: Throw, speed_m_s: float) -> bool:
     """Whether the tilted stone, thrown at ``speed_m_s``, leaves the water at least once, its tilt held."""
     angle = math.radians(throw.down_deg)

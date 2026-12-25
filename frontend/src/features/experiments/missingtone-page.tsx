@@ -181,7 +181,7 @@ function ToneChoices({
       />
       <div role="group" aria-label={p("partials")} className="space-y-1">
         <p className="text-sm text-secondary">{p("partials")}</p>
-        <div className="flex flex-wrap gap-1">
+        <div className="grid grid-cols-6 gap-1 sm:grid-cols-12">
           {NUMBERS.map((n) => (
             <Button
               key={n}

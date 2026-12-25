@@ -17,6 +17,8 @@ from staunlabor.domain.experiments import bridge_flutter as engine
 START = engine.Deck()
 MPH = 0.44704
 FT = 0.3048
+#: How fast a swirl drifts over the deck, as a share of the wind (Larsen, in Green and Unruh): the drawing's too.
+LARSENS_DRIFT = 0.25
 
 
 def _kmh(m_s: float) -> str:
@@ -120,7 +122,7 @@ def test_the_wind_tunnel_and_larsens_picture_give_about_the_same_wind():
     width_a_second = engine.TWIST_HZ * engine.WIDTH_M
     assert [_kmh(reduced * width_a_second) for reduced in (3.6, 4.0)] == ["31", "34"]
     # A swirl that drifts at a quarter of the wind crosses in one swing at a reduced wind of 4.
-    assert engine.DRIFT * 4 == 1
+    assert LARSENS_DRIFT * 4 == 1
     assert [_kmh(mph * MPH) for mph in (18, 27)] == ["29", "43"]
 
 
@@ -131,21 +133,6 @@ def test_the_bridge_stood_four_months():
 
 def test_the_new_bridges_truss_is_ten_metres_deep():
     assert f"{33 * FT:.0f}" == "10"
-
-
-def test_a_swirl_forms_above_as_the_windward_edge_rises_through_the_level():
-    just_risen = engine.swirls(START, engine.Twist(0.3, 1.5 * math.pi + 1e-6))
-    young = [s for s in just_risen if s.along < 1e-3]
-    assert [s.above for s in young] == [True]
-    # Half a swing later the one below forms, and the upper one has gone as far as the wind took it.
-    later = engine.swirls(START, engine.Twist(0.3, 0.5 * math.pi + 1e-6))
-    assert [s.above for s in later if s.along < 1e-3] == [False]
-    upper = [s.along for s in later if s.above]
-    reduced = engine.figures(START).reduced
-    assert upper == ([pytest.approx(reduced / 8, rel=1e-5)] if reduced / 8 <= 1 else [])
-    assert engine.swirls(replace(START, wind_m_s=0.0), engine.Twist(0.3, 1.0)) == ()
-    slow = engine.swirls(replace(START, wind_m_s=2.0), engine.Twist(0.3, 1.0))
-    assert len(slow) == 2 * engine.SWIRLS and all(0 <= s.along <= 1 for s in slow)
 
 
 def test_time_passed_in_pieces_is_the_same_time():

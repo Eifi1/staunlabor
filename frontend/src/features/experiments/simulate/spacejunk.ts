@@ -62,6 +62,7 @@ export interface ShellFigures {
   collisions_per_year: number;
   chance: number;
   double_years: number | null;
+  in_1000_years: number;
 }
 
 /** The engine's `Shell.__post_init__`: the same bounds, the same refusals. */
@@ -147,5 +148,6 @@ export function figures(s: Shell): ShellFigures {
     collisions_per_year: collisions,
     chance: -Math.expm1(-collisions * CHANCE_YEARS),
     double_years: doubleYears(s, change),
+    in_1000_years: fragmentsAfter(s, YEARS),
   };
 }

@@ -7,7 +7,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: String.raw`\varphi`, key: "dome_phi", unit: "°" }],
   },
   foot: {
-    tex: String.raw`\frac{H}{t} = \varrho\, g\, a, \qquad a = 10\ \text{m}, \quad \varphi = 90^\circ`,
+    tex: String.raw`\begin{gathered} \frac{H}{t} = \varrho\, g\, a \\ a = 10\ \text{m}, \quad \varphi = 90^\circ \end{gathered}`,
     symbols: [
       { tex: "H", key: "dome_H", unit: "N/m" },
       { tex: "t", key: "dome_t", unit: "m" },
@@ -18,7 +18,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   concrete: {
-    tex: String.raw`\begin{aligned} H &= \gamma\, t\, a \left(\frac{1}{1 + \cos\varphi} - \cos\varphi\right), \\ \gamma &= 25\ \text{kN/m}^3, \quad t = 0.3\ \text{m}, \\ a &= 10\ \text{m}, \quad \varphi = 60^\circ \end{aligned}`,
+    tex: String.raw`\begin{aligned} H &= \gamma\, t\, a \\ &\quad \cdot \left(\frac{1}{1 + \cos\varphi} - \cos\varphi\right), \\ \gamma &= 25\ \text{kN/m}^3, \\ t &= 0.3\ \text{m}, \\ a &= 10\ \text{m}, \quad \varphi = 60^\circ \end{aligned}`,
     symbols: [
       { tex: "H", key: "dome_H", unit: "kN/m" },
       { tex: String.raw`\gamma`, key: "dome_gamma", unit: "kN/m³" },
@@ -37,7 +37,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   hole: {
-    tex: String.raw`\frac{\cos\varphi_0 - \cos\varphi}{\sin^2\varphi} = \cos\varphi, \qquad \cos\varphi_0 = \tfrac{7}{8}`,
+    tex: String.raw`\begin{gathered} \frac{\cos\varphi_0 - \cos\varphi}{\sin^2\varphi} = \cos\varphi \\ \cos\varphi_0 = \tfrac{7}{8} \end{gathered}`,
     symbols: [
       { tex: String.raw`\varphi`, key: "dome_phi", unit: "°" },
       { tex: String.raw`\varphi_0`, key: "dome_phi0", unit: "°" },

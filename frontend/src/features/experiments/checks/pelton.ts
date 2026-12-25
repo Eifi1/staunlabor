@@ -11,7 +11,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [CAUGHT, BUCKET, JET],
   },
   usual: {
-    tex: String.raw`\eta = \frac{2\,u\,(v - u)\,(1 - \cos\theta)}{v^2}, \qquad u = \frac{v}{2}`,
+    tex: String.raw`\begin{gathered} \eta = \frac{2\,u\,(v - u)\,(1 - \cos\theta)}{v^2} \\ u = \frac{v}{2} \end{gathered}`,
     symbols: [CAUGHT, BUCKET, JET, { tex: String.raw`\theta`, key: "pelton_theta", unit: "°" }],
   },
   jet: {
@@ -28,11 +28,11 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   free: {
-    tex: String.raw`\frac{v}{u} = \frac{1}{0.46} = 2.17, \qquad \frac{800}{428.6} = 1.87`,
+    tex: String.raw`\begin{gathered} \frac{v}{u} = \frac{1}{0.46} = 2.17 \\ \frac{800}{428.6} = 1.87 \end{gathered}`,
     symbols: [JET, BUCKET],
   },
   board: {
-    tex: String.raw`\eta = 1 - \frac{w^2}{v^2}, \qquad w^2 = \left(\frac{v}{2}\right)^2 + \left(\frac{v}{2}\right)^2`,
+    tex: String.raw`\begin{gathered} \eta = 1 - \frac{w^2}{v^2} \\ w^2 = \left(\frac{v}{2}\right)^2 + \left(\frac{v}{2}\right)^2 \end{gathered}`,
     symbols: [CAUGHT, { tex: "w", key: "pelton_w", unit: "m/s" }, JET],
   },
 });

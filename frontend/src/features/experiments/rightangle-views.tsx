@@ -168,7 +168,7 @@ export function TriangleView({ shown }: { shown: RightangleFigures }) {
 }
 
 /** The chart's frame, in its own units. */
-const CHART = { width: 320, height: 186, left: 40, right: 306, top: 14, base: 144 };
+const CHART = { width: 320, height: 186, left: 40, right: 300, top: 14, base: 144 };
 /** The offsets the chart's line is worked out at. */
 const STEPS = 48;
 

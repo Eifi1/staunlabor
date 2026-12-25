@@ -21,7 +21,7 @@ const status = () =>
     .join(" ");
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const choose = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
-/** Types `value` into a slider's number. */
+/** Types `value` into a slider's number, whose name carries its unit. */
 const typeIn = (name: string, value: string) => {
   const box = screen.getByRole("textbox", { name });
   act(() => fireEvent.change(box, { target: { value } }));
@@ -60,9 +60,9 @@ describe("music as a groove", () => {
     await lens();
     press(X.play.high);
     expect(status()).toContain(fill(S.cuts, { share: "36.2" }));
-    typeIn(X.play.level, "-20");
+    typeIn(`${X.play.level} (dB)`, "-20");
     expect(status()).toContain(S.tight);
-    typeIn(X.play.level, "-30");
+    typeIn(`${X.play.level} (dB)`, "-30");
     expect(status()).toContain(S.clean);
   });
 
@@ -70,9 +70,9 @@ describe("music as a groove", () => {
     renderWithProviders(<VinylPage />);
     await lens();
     choose(X.play.sides_opposed);
-    typeIn(X.play.freq, "100");
+    typeIn(`${X.play.freq} (Hz)`, "100");
     expect(status()).toContain(fill(S.narrow, { um: "6" }));
-    typeIn(X.play.freq, "50");
+    typeIn(`${X.play.freq} (Hz)`, "50");
     expect(status()).toContain(S.shut);
     choose(X.play.sides_same);
     expect(status()).toContain(S.clean);
@@ -81,7 +81,7 @@ describe("music as a groove", () => {
   it("says when a wave is too fine for the lens", async () => {
     renderWithProviders(<VinylPage />);
     await lens();
-    typeIn(X.play.freq, "20000");
+    typeIn(`${X.play.freq} (Hz)`, "20000");
     expect(screen.queryByText(X.play.too_fine)).not.toBeInTheDocument();
     choose("5 mm");
     expect(screen.getByText(X.play.too_fine)).toBeInTheDocument();

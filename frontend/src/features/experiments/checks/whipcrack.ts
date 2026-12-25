@@ -18,7 +18,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [GAIN, HEIGHT, LENGTH],
   },
   thin_rod: {
-    tex: String.raw`\gamma \approx 9, \qquad \frac{A_1}{A_0} = \tfrac{1}{20}, \quad h = \tfrac{1}{10}\,L`,
+    tex: String.raw`\begin{gathered} \gamma \approx 9 \\ \frac{A_1}{A_0} = \tfrac{1}{20}, \quad h = \tfrac{1}{10}\,L \end{gathered}`,
     symbols: [GAIN, { tex: "A_0,\\ A_1", key: "whipcrack_A", unit: "m²" }, HEIGHT, LENGTH],
   },
   quarter: {

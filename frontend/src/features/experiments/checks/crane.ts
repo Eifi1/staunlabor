@@ -22,7 +22,7 @@ export const CHECKS = exhibitChecks(cases, {
   thirty: curve("30"),
   twenty: curve("20"),
   half: {
-    tex: String.raw`(m + m_T)\,r = \tfrac12\,C, \qquad r = 50\ \text{m}`,
+    tex: String.raw`\begin{gathered} (m + m_T)\,r = \tfrac12\,C \\ r = 50\ \text{m} \end{gathered}`,
     symbols: [{ tex: "m", key: "crane_even", unit: "t" }, HOOK, REACH, LIMIT],
   },
   full: {
@@ -39,7 +39,7 @@ export const CHECKS = exhibitChecks(cases, {
   backwards: {
     tex: String.raw`\begin{aligned}
       &G\,(a - h) \\
-      &\quad = m_K\,h + M_0 + m_T\,(r + h)
+      &\;\, = m_K\,h + M_0 + m_T\,(r + h)
     \end{aligned}`,
     symbols: [{ tex: "G", key: "crane_Gmost", unit: "t" }, ARM, HALF, CRANE, OWN, HOOK, REACH],
   },

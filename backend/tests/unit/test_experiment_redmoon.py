@@ -1,8 +1,8 @@
 """Every sunset on the moon (the page ``redmoon``): every figure its prose states, and what the model must hold.
 
 The bend at the ground and the ray to the shadow's middle; the three rays of the trick; how much fainter the moon and its
-colours are, in clear air, after Pinatubo and under clouds; the black moon of an airless earth; the times; the sum over the
-edge against itself done another way; the refusals; and the checks' figures held to their words.
+colours are, in clear air, after Pinatubo and under clouds; the black moon of an airless earth; the times; the sun beside
+a bare edge, counted another way; the refusals; and the checks' figures held to their words.
 """
 
 from __future__ import annotations
@@ -121,7 +121,6 @@ def test_without_air_the_umbra_is_black_and_the_penumbra_is_not():
     airless = engine.profile(engine.Air(there=False))
     assert all(place.bright == 0 for place in airless[:42])
     assert airless[42].bright > 0 and airless[42].red == pytest.approx(airless[42].blue)
-    assert engine.ring_light(engine.Air(there=False), 0, 0) == [0.0] * len(WAVELENGTHS_NM)
 
 
 def test_an_eclipse_is_total_for_101_minutes_at_most_and_89_on_the_page():
@@ -134,14 +133,6 @@ def test_an_eclipse_is_total_for_101_minutes_at_most_and_89_on_the_page():
 def test_the_phases_follow_the_moon_out_of_the_shadow():
     phases = [engine.phase(engine.offset_rad(engine.Eclipse(hours=h))) for h in (0, 0.7, 0.8, 1.7, 1.9, 2.8, 2.9)]
     assert phases == ["total", "total", "partial", "partial", "penumbral", "penumbral", "out"]
-
-
-def test_the_edge_s_pieces_summed_round_the_earth_are_the_light():
-    """The ring's glow at every angle, summed round the edge, over the sun's solid angle: the light in the shadow."""
-    eta, pieces = 20 * engine.ARCMIN, 720
-    ring = 2 * sum(engine.ring_light(CLEAR, eta, (k + 0.5) * math.pi / pieces)[54] for k in range(pieces))
-    share = ring * math.pi / pieces * engine.EARTH_KM / (engine.MOON_AWAY_KM**2 * math.pi * engine.SUN_RAD**2)
-    assert share == pytest.approx(engine.light_at(CLEAR, eta)[54], rel=2e-2)
 
 
 def test_the_sun_beside_a_bare_edge_is_the_lens_of_two_circles():

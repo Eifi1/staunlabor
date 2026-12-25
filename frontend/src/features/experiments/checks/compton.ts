@@ -8,7 +8,7 @@ const AFTER = { tex: String.raw`\lambda'`, key: "compton_lambda_after", unit: "p
 
 export const CHECKS = exhibitChecks(cases, {
   right: {
-    tex: String.raw`\Delta\lambda = \frac{h}{m\,c} = 2.42631\ \text{pm} \quad (\theta = 90^\circ)`,
+    tex: String.raw`\begin{aligned} \Delta\lambda &= \frac{h}{m\,c} = 2.42631\ \text{pm} \\ \theta &= 90^\circ \end{aligned}`,
     symbols: [
       SHIFT,
       { tex: "h", key: "compton_h", unit: "J·s" },

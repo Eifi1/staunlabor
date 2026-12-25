@@ -67,6 +67,8 @@ export interface Result {
   span: number | null;
   low: number | null;
   high: number | null;
+  /** How long the list after these is. */
+  next: number;
 }
 
 function whole(what: string, value: number, most: number): void {
@@ -144,24 +146,26 @@ export function drawn(seed: number, count: number, choices: number): number[] {
 }
 
 /** How long the next list is: one digit up after a right answer, one down after a wrong one; two up until the first mistake. */
-export function nextLength(trials: readonly Trial[]): number {
+function nextLength(trials: readonly Trial[]): number {
   if (trials.length === 0) return FIRST;
   const last = trials[trials.length - 1];
   if (!last.right) return Math.max(SHORTEST, last.length - 1);
   return Math.min(LONGEST, last.length + (trials.every((t) => t.right) ? BIG_STEP : 1));
 }
 
-/** Where the lists of one run turned between right and wrong. */
+/** Where the lists of one run turned between right and wrong, and how long the next one is. */
 export function result(trials: readonly Trial[]): Result {
   const middles = trials
     .slice(1)
     .flatMap((b, k) => (trials[k].right !== b.right ? [(trials[k].length + b.length) / 2] : []));
-  if (middles.length < 2) return { turns: middles.length, span: null, low: null, high: null };
+  const next = nextLength(trials);
+  if (middles.length < 2) return { turns: middles.length, span: null, low: null, high: null, next };
   const sum = middles.reduce((a, b) => a + b, 0);
   return {
     turns: middles.length,
     span: sum / middles.length,
     low: Math.min(...middles),
     high: Math.max(...middles),
+    next,
   };
 }

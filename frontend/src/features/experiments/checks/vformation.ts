@@ -3,7 +3,7 @@ import cases from "./vformation.json";
 
 export const CHECKS = exhibitChecks(cases, {
   wide: {
-    tex: String.raw`\begin{aligned} S_2 &= -\frac{2}{\pi^2}\Bigg(\ln\left[1 - \left(\frac{\pi/4}{\eta}\right)^2\right]^2 \\ &\quad - \frac{2R_0 - R_- - R_+}{\xi} \\ &\quad - \ln\frac{(\xi + R_-)(\xi + R_+)}{(\xi + R_0)^2}\Bigg) \\ R_0 &= \sqrt{\xi^2 + \eta^2}, \quad \eta = 2 \\ R_\pm &= \sqrt{\xi^2 + (\eta \pm \pi/4)^2}, \quad \xi = \tfrac{2}{1.5} \end{aligned}`,
+    tex: String.raw`\begin{aligned} S_2 &= -\frac{2}{\pi^2}\Bigg(2\ln\left|1 - \frac{(\pi/4)^2}{\eta^2}\right| \\ &\quad - \frac{2R_0 - R_- - R_+}{\xi} \\ & - \ln\frac{(\xi + R_-)(\xi + R_+)}{(\xi + R_0)^2}\Bigg) \\ R_0 &= \sqrt{\xi^2 + \eta^2}, \quad \eta = 2 \\ R_\pm &= \sqrt{\xi^2 + (\eta \pm \pi/4)^2} \\ \xi &= \tfrac{2}{1.5} \end{aligned}`,
     symbols: [
       { tex: "S_2", key: "vformation_S2" },
       { tex: String.raw`\xi`, key: "vformation_xi" },

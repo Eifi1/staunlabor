@@ -73,8 +73,8 @@ describe("the lander that brakes until its tank is empty", () => {
   it("says when nothing helps, and offers no last moment then", async () => {
     renderWithProviders(<MoonlandingPage />);
     await scene();
-    typeIn(X.play.height, "10");
-    typeIn(X.play.start_speed, "20");
+    typeIn(`${X.play.height} (m)`, "10");
+    typeIn(`${X.play.start_speed} (m/s)`, "20");
     expect(screen.getByRole("button", { name: X.play.last_moment })).toBeDisabled();
     press(X.play.at_once);
     expect(status()).toContain(`${fill(S.crash_late, { v: "17.7" })} ${S.hopeless}`);
@@ -83,14 +83,14 @@ describe("the lander that brakes until its tank is empty", () => {
   it("says how the legs still hold where no brake gets down to 1 m/s", async () => {
     renderWithProviders(<MoonlandingPage />);
     await scene();
-    typeIn(X.play.height, "35");
-    typeIn(X.play.start_speed, "17");
-    typeIn(X.play.fuel, "50");
+    typeIn(`${X.play.height} (m)`, "35");
+    typeIn(`${X.play.start_speed} (m/s)`, "17");
+    typeIn(`${X.play.fuel} (kg)`, "50");
     press(X.play.at_once);
     expect(status()).toContain(`${fill(S.crash_dry, { v: "3.6" })} ${fill(S.gentlest, { at: "32.4", v: "1.6" })}`);
-    typeIn(X.play.height, "10");
-    typeIn(X.play.start_speed, "9.5");
-    typeIn(X.play.fuel, "400");
+    typeIn(`${X.play.height} (m)`, "10");
+    typeIn(`${X.play.start_speed} (m/s)`, "9.5");
+    typeIn(`${X.play.fuel} (kg)`, "400");
     press(X.play.at_once);
     expect(status()).toContain(fill(S.landed, { v: "2.3", t: "1.7", kg: "25" }));
   });

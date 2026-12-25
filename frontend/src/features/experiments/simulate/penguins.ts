@@ -24,7 +24,7 @@ const DENSITY = 10;
 export const SPACING_M = Math.sqrt(2 / (Math.sqrt(3) * DENSITY));
 export const ROW = Math.sqrt(3) / 2;
 export const MOST_TURNS = 2000;
-export const LONG_TURNS = 300;
+// What each of 60 birds has lost after 300 turns, over the mean: the engine's `LONG_TURNS` and its three runs.
 // prettier-ignore
 export const LONG_STILL = [
   4.548, 4.384, 4.357, 3.389, 3.343, 2.707, 2.692, 2.666, 2.659, 2.654, 2.59, 2.581, 2.538, 2.53, 2.491, 2.417,

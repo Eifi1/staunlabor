@@ -10,11 +10,11 @@ const T0 = { tex: "T_0", key: "seismometer_T0", unit: "s" };
 
 export const CHECKS = exhibitChecks(cases, {
   fast: {
-    tex: String.raw`\begin{aligned} Z &= X\,\left|\frac{\omega^2}{\omega_0^2 - \omega^2 + 2\mathrm{j}\,h\,\omega\omega_0}\right| \\ X &= 5\ \text{mm}, \quad \omega = 10\,\omega_0, \quad h = 0.7 \end{aligned}`,
+    tex: String.raw`\begin{aligned} Z &= X\,\left|\frac{\omega^2}{\omega_0^2 - \omega^2 + 2\mathrm{j}\,h\,\omega\omega_0}\right| \\ X &= 5\ \text{mm}, \quad \omega = 10\,\omega_0 \\ h &= 0.7 \end{aligned}`,
     symbols: [Z, X, OMEGA, OMEGA0, H, { tex: String.raw`\mathrm{j}`, key: "seismometer_j" }],
   },
   mass: {
-    tex: String.raw`\begin{aligned} Y &= X\,\left|1 + \frac{\omega^2}{\omega_0^2 - \omega^2 + 2\mathrm{j}\,h\,\omega\omega_0}\right| \\ X &= 5\ \text{mm}, \quad \omega = 10\,\omega_0, \quad h = 0.7 \end{aligned}`,
+    tex: String.raw`\begin{aligned} Y &= X\,\biggl|1 \\ &\quad + \frac{\omega^2}{\omega_0^2 - \omega^2 + 2\mathrm{j}\,h\,\omega\omega_0}\biggr| \\ X &= 5\ \text{mm}, \quad \omega = 10\,\omega_0 \\ h &= 0.7 \end{aligned}`,
     symbols: [
       { tex: "Y", key: "seismometer_Y", unit: "mm" },
       X,
@@ -25,7 +25,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   corner: {
-    tex: String.raw`\frac{Z}{X} = \frac{\omega_0 M}{D} = \frac{1}{2h}, \qquad h = 0.05`,
+    tex: String.raw`\begin{gathered} \frac{Z}{X} = \frac{\omega_0 M}{D} = \frac{1}{2h} \\[4pt] h = 0.05 \end{gathered}`,
     symbols: [
       Z,
       X,
@@ -36,7 +36,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   slow: {
-    tex: String.raw`\begin{aligned} \ddot x &= \left(\frac{2\pi}{T_0}\right)^2 \Delta z = \left(\frac{2\pi}{T}\right)^2 X \\ T_0 &= 0.5\ \text{s}, \quad T = 10\ \text{s}, \quad X = 10\ \text{mm} \end{aligned}`,
+    tex: String.raw`\begin{aligned} \ddot x &= \left(\frac{2\pi}{T_0}\right)^2 \Delta z = \left(\frac{2\pi}{T}\right)^2 X \\ T_0 &= 0.5\ \text{s}, \quad T = 10\ \text{s} \\ X &= 10\ \text{mm} \end{aligned}`,
     symbols: [
       { tex: String.raw`\ddot x`, key: "seismometer_xdd", unit: "m/s²" },
       { tex: String.raw`\Delta z`, key: "seismometer_dz", unit: "m" },
@@ -46,7 +46,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   halfwave: {
-    tex: String.raw`q = e^{-\pi h/\sqrt{1 - h^2}} = e^{-\pi}, \qquad h = \frac{1}{\sqrt 2}`,
+    tex: String.raw`\begin{gathered} q = e^{-\pi h/\sqrt{1 - h^2}} = e^{-\pi} \\[4pt] h = \frac{1}{\sqrt 2} \end{gathered}`,
     symbols: [{ tex: "q", key: "seismometer_q" }, H],
   },
   string: {

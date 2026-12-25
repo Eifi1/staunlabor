@@ -315,7 +315,7 @@ export function PressureChart({ kernel, shown }: { kernel: Kernel; shown: Kernel
       {!cracked && (
         <>
           <line x1={CHART.left} x2={CHART.right} y1={hull} y2={hull} stroke={hue(HULL_HUE)} strokeWidth={2} />
-          <text x={CHART.left + 6} y={hull - 4} fontSize={10} className="fill-current">
+          <text x={CHART.left + 6} y={hull - 8} fontSize={10} className="fill-current">
             {t("experiments.popcorn.chart.hull")}
           </text>
         </>

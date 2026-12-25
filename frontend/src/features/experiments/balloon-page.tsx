@@ -265,7 +265,11 @@ function BalloonPlay({ start, preview = false, paused = false }: { start: Balloo
       hint={p("play.hint")}
       actions={
         <>
-          <RunPauseButton running={burning} onRunningChange={(on) => setRunning(on && balloon.inside_c < HOTTEST_C)} />
+          <RunPauseButton
+            running={burning}
+            onRunningChange={(on) => setRunning(on && balloon.inside_c < HOTTEST_C)}
+            started={balloon.inside_c > balloon.outside_c && balloon.inside_c !== start.inside_c}
+          />
           <IconAction icon={Snowflake} label={p("play.cool")} onClick={() => set({ inside_c: balloon.outside_c })} />
         </>
       }

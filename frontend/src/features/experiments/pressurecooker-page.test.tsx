@@ -58,7 +58,7 @@ describe("hotter than boiling", () => {
     mockExperiments();
     renderWithProviders(<PressurecookerPage />);
     await scene();
-    press("Run");
+    press("Start");
     await act(async () => {
       vi.advanceTimersByTime(2000);
     });

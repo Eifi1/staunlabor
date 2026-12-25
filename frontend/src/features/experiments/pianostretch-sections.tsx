@@ -127,7 +127,7 @@ export function PianostretchComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`d(m + 12) = d(m) + s_{\rho(m)}, \qquad d(69) = 0`}
+        tex={String.raw`\begin{aligned} d(m + 12) &= d(m) + s_{\rho(m)} \\ d(69) &= 0 \end{aligned}`}
         reads={m("sum")}
         symbols={[
           { tex: "d", meaning: s("d"), unit: "ct" },

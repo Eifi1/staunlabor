@@ -114,7 +114,7 @@ export function NeckercubeComputed() {
     <>
       <p>{c("system")}</p>
       <Formula
-        tex={String.raw`n' = q\,n + \sigma\sqrt{1 - q^2}\;\xi, \qquad q = e^{-\Delta t/\tau_n}`}
+        tex={String.raw`\begin{gathered} n' = q\,n + \sigma\sqrt{1 - q^2}\;\xi \\ q = e^{-\Delta t/\tau_n} \end{gathered}`}
         reads="computed.jolt"
         symbols={["n", "q", "sigma", "xi", "dt", "tn"]}
       />

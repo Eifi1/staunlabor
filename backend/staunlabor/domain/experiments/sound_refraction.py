@@ -107,6 +107,8 @@ class NightsoundFigures:
     gain_db: float | None
     #: How far the wave's edge at the layer's top is ahead of its edge at the water once it is there, m.
     lead_m: float
+    #: How high the ray that sets out level is at the listener's distance, m.
+    flat_m: float
 
 
 def speed(celsius: float) -> float:
@@ -239,6 +241,7 @@ def figures(s: Setup) -> NightsoundFigures:
         limit_deg=math.degrees(limit(g)) if g > 0 else None,
         gain_db=gain_db(g, s.distance_m),
         lead_m=s.distance_m * g * LAYER_M / c0,
+        flat_m=flat_ray(s, s.distance_m),
     )
 
 

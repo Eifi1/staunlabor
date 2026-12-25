@@ -58,7 +58,7 @@ describe("the way home from space", () => {
   it("melts any metal behind a pointed nose only, which also hits the ground", async () => {
     renderWithProviders(<HeatshieldPage />);
     await scene();
-    const [melts, holds] = [S.melts, S.holds].map((line) => line.slice(line.lastIndexOf("abzustrahlen.") + 13));
+    const [melts, holds] = [S.melts, S.holds].map((line) => line.split("{{wall}}")[1]);
     expect(status()).toContain(holds);
     press(X.play.pointed);
     expect(status()).toContain(melts);

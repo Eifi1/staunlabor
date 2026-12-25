@@ -207,6 +207,8 @@ function TreewindPlay({ start }: { start: TreewindRequest }) {
   // It waits for its button: a storm that rises by itself would run away with the slider.
   const { running, setRunning } = useRunning({ initially: false });
   const [tree, setTree] = useState<Tree>(start);
+  /** Whether the storm has been let loose: the wind of the start is no storm paused. */
+  const [begun, setBegun] = useState(false);
   const shown = useMemo(() => figures(tree), [tree]);
   const done = tree.wind_ms >= WIND_MS[1];
 
@@ -218,12 +220,14 @@ function TreewindPlay({ start }: { start: TreewindRequest }) {
   /** Run at the strongest wind starts from calm. */
   const go = (on: boolean) => {
     if (on && done) change({ wind_ms: 0 });
+    if (on) setBegun(true);
     setRunning(on);
   };
 
   // A check case's "Set it up": the case's tree in the case's wind, held there.
   useCheckSetting("treewind", (setting) => {
     setTree(treeFrom(tree, setting));
+    setBegun(false);
     setRunning(false);
     return true;
   });
@@ -235,7 +239,7 @@ function TreewindPlay({ start }: { start: TreewindRequest }) {
       hint={p("hint")}
       actions={
         <>
-          <RunPauseButton running={running && !done} onRunningChange={go} />
+          <RunPauseButton running={running && !done} onRunningChange={go} started={begun && !done} />
           <RestartButton onClick={() => change({ wind_ms: 0 })} onRunningChange={setRunning} />
         </>
       }

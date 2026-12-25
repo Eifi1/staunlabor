@@ -107,7 +107,7 @@ describe("iron's hidden magnets", () => {
     renderWithProviders(<DomainsPage />);
     await scene();
     vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
-    press(DEFAULT_PLAY_CONTROLS_LABELS.run);
+    press(DEFAULT_PLAY_CONTROLS_LABELS.start);
     expect(status()).toContain(S.moving);
     // One frame an `act`, so that each sees the last one's field: a second, some 1.5 of field.
     for (let i = 0; i < 63; i += 1) act(() => void vi.advanceTimersByTime(16));

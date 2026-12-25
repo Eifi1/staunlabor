@@ -162,3 +162,7 @@ def test_klug_s_evening_was_about_10_db_louder_at_825_m():
     quote = next(c for c in CASES if c.key == "gain").sources[1].quote
     # The bang came in many knocks over more than 10 ms; Klug's two measurements are of one November afternoon.
     assert "825 m" in quote and "increased about 10 dB" in quote
+
+
+def test_the_level_ray_at_the_listener_s_distance_is_the_trick_s():
+    assert f"{lake.figures(lake.Setup(warmer_k=-1.0, distance_m=300.0)).flat_m:.1f}" == "9.4"

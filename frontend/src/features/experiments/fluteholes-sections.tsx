@@ -71,7 +71,7 @@ export function FluteholesComputed() {
   return (
     <>
       <Equation
-        tex={String.raw`\begin{gathered} p'' = -k^2\,p, \qquad k = \frac{2\pi f}{v} \\ p'_{\text{+}} - p'_{\text{-}} = \frac{p}{h_k}, \qquad h_k = \left(\frac{a}{b}\right)^{2} \frac{\tan\!\big(k\,(t + 1.5\,b)\big)}{k} \end{gathered}`}
+        tex={String.raw`\begin{gathered} p'' = -k^2\,p, \qquad k = \frac{2\pi f}{v} \\ p'_{\text{+}} - p'_{\text{-}} = \frac{p}{h_k} \\ h_k = \left(\frac{a}{b}\right)^{2} \frac{\tan\!\big(k\,(t + 1.5\,b)\big)}{k} \end{gathered}`}
         reads={p("computed.wave")}
         symbols={[
           symbol("p", "p", "Pa"),

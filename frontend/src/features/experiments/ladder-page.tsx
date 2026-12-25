@@ -323,7 +323,7 @@ function LadderPlay({ start, preview = false, paused = false }: { start: Setup }
       hint={p("play.hint")}
       actions={
         <>
-          <RunPauseButton running={running && !over} onRunningChange={run} />
+          <RunPauseButton running={running && !over} onRunningChange={run} started={place > 0 && !over} />
           <RestartButton onClick={back} onRunningChange={setRunning} />
         </>
       }

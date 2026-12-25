@@ -27,7 +27,7 @@ function MapEquations() {
     <>
       <p>{m("intro")}</p>
       <Equation
-        tex={String.raw`f_0(x) = 165.4\ \text{Hz} \cdot \left(10^{\,2.1\,(1 - x/L)} - 0.88\right)`}
+        tex={String.raw`\begin{aligned} f_0(x) &= 165.4\ \text{Hz} \\ &\quad \cdot \left(10^{\,2.1\,(1 - x/L)} - 0.88\right) \end{aligned}`}
         reads={m("map")}
         symbols={[
           { tex: "f_0", meaning: s("f0"), unit: "Hz" },

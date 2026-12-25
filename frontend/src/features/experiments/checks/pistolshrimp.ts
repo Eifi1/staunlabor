@@ -8,7 +8,7 @@ const LEVEL = [
 
 export const CHECKS = exhibitChecks(cases, {
   radius: {
-    tex: String.raw`R_m\,(P_a = 220\ \text{kPa},\ \sigma = 360\ \text{µs})`,
+    tex: String.raw`\begin{gathered} R_m(P_a, \sigma) \\ P_a = 220\ \text{kPa}, \quad \sigma = 360\ \text{µs} \end{gathered}`,
     symbols: [
       { tex: "R_m", key: "pistolshrimp_Rm", unit: "m" },
       { tex: "P_a", key: "pistolshrimp_Pa", unit: "Pa" },
@@ -34,7 +34,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   near: {
-    tex: String.raw`L = 20 \lg \frac{p}{1\ \text{µPa}}, \quad p = 80\ \text{kPa}`,
+    tex: String.raw`\begin{gathered} L = 20 \lg \frac{p}{1\ \text{µPa}} \\ p = 80\ \text{kPa} \end{gathered}`,
     symbols: LEVEL,
   },
   metre: {

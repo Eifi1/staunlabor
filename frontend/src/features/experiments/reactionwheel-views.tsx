@@ -33,6 +33,9 @@ const around = (r: number, angle: number) => [SCENE.cx + r * Math.cos(angle), SC
 /** A four-pointed star with its name beside it. */
 function Star({ angle, name, faint = false }: { angle: number; name?: string; faint?: boolean }) {
   const [x, y] = around(SCENE.star, angle);
+  // Left of the telescope the line of sight comes from the right: the name stands above or below the star instead.
+  const left = Math.cos(angle) < -0.5;
+  const above = y < SCENE.cy + 1;
   return (
     <g fillOpacity={faint ? 0.4 : 1}>
       <path
@@ -40,7 +43,13 @@ function Star({ angle, name, faint = false }: { angle: number; name?: string; fa
         className="fill-current"
       />
       {name && (
-        <text x={x + 11} y={y + 4} fontSize={12} className="fill-current">
+        <text
+          x={left ? x : x + 11}
+          y={left ? y + (above ? -12 : 20) : y + 4}
+          fontSize={12}
+          textAnchor={left ? "middle" : "start"}
+          className="fill-current"
+        >
           {name}
         </text>
       )}
@@ -266,7 +275,18 @@ export function CourseChart({ setup, t: seconds }: { setup: Setup; t: number }) 
       </text>
       <polyline points={lines.angle} fill="none" stroke={hue(SCOPE_HUE)} strokeWidth={2} />
       <polyline points={lines.speed} fill="none" stroke={hue(WHEEL_HUE)} strokeWidth={2} />
-      <line x1={x(seconds)} y1={top - 4} x2={x(seconds)} y2={below + 4} stroke="currentColor" strokeWidth={1.5} />
+      {/* In two pieces, so that it does not cross the lower half's heading. */}
+      {[COURSE.upper, COURSE.lower].map(([from, to]) => (
+        <line
+          key={from}
+          x1={x(seconds)}
+          y1={from - 4}
+          x2={x(seconds)}
+          y2={to + 4}
+          stroke="currentColor"
+          strokeWidth={1.5}
+        />
+      ))}
     </svg>
   );
 }

@@ -31,7 +31,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: String.raw`S_\mathrm{F}`, key: "fmradio_T", unit: "dB" }, IN_HEIGHT, LEAD, SPREAD],
   },
   thirty: {
-    tex: String.raw`\tan\alpha = \frac{r\,\sin\theta}{1 + r\,\cos\theta}, \quad \alpha_\mathrm{max} = \max_\theta \alpha`,
+    tex: String.raw`\begin{aligned} \tan\alpha &= \frac{r\,\sin\theta}{1 + r\,\cos\theta} \\ \alpha_\mathrm{max} &= \max_\theta \alpha \end{aligned}`,
     symbols: [
       { tex: String.raw`\alpha_\mathrm{max}`, key: "fmradio_alpha", unit: "°" },
       STRENGTH,

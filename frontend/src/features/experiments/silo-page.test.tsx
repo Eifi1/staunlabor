@@ -24,8 +24,9 @@ describe("more grain, but no more pressure below", () => {
   it("draws the silos, the charts and the layers, every equation explained, full at first", async () => {
     renderWithProviders(<SiloPage />);
     await scene();
+    // By their labels: a drawing in a part still folded has no role to be found by.
     for (const name of [S.view_chart, S.view_layers, S.view_box])
-      expect(screen.getByRole("img", { name })).toBeInTheDocument();
+      expect(screen.getByLabelText(name)).toBeInTheDocument();
     // Four in the model, one in how it is computed, six check cases.
     expect(legends()).toHaveLength(11);
     expect(await screen.findByText(START)).toBeInTheDocument();

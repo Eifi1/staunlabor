@@ -50,7 +50,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   air: {
-    tex: String.raw`\varrho(525\ \text{km}) \approx \sqrt{\varrho(500\ \text{km})\,\varrho(550\ \text{km})}`,
+    tex: String.raw`\begin{aligned} &\varrho(525\ \text{km}) \\ &\quad \approx \sqrt{\varrho(500\ \text{km})\,\varrho(550\ \text{km})} \end{aligned}`,
     symbols: [{ tex: String.raw`\varrho`, key: "spacejunk_rho", unit: "kg/m³" }],
   },
 });

@@ -48,7 +48,7 @@ function RaceEquations() {
   return (
     <>
       <Equation
-        tex={String.raw`\begin{aligned} \tau_1(T) &= \frac{F}{2^{0.32\,G}\,(T_1 - T)^3\,e^{-Q/(T + 273.15)}} \\ \tau(X, T) &= S(X)\,\tau_1(T) \end{aligned}`}
+        tex={String.raw`\begin{aligned} \tau_1(T) &= \frac{F\,e^{Q/(T + 273.15)}}{2^{0.32\,G}\,(T_1 - T)^3} \\ \tau(X, T) &= S(X)\,\tau_1(T) \end{aligned}`}
         reads={m("held")}
         symbols={[
           { tex: String.raw`\tau`, meaning: s("tau"), unit: "s" },
@@ -128,7 +128,7 @@ export function SteelComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} T &= T_\text{b} + (T_0 - T_\text{b}) \sum_n C_n \cos\!\left(\mu_n \tfrac{x}{l}\right) e^{-\mu_n^2 a t/l^2} \\ \mu_n \tan\mu_n &= \frac{h\,l}{k} \end{aligned}`}
+        tex={String.raw`\begin{aligned} T &= T_\text{b} + (T_0 - T_\text{b}) \\ &\quad \cdot \sum_n C_n \cos\!\left(\mu_n \tfrac{x}{l}\right) e^{-\mu_n^2 a t/l^2} \\ \mu_n \tan\mu_n &= \frac{h\,l}{k} \end{aligned}`}
         reads={c("series")}
         symbols={[
           T,

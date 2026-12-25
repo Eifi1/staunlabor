@@ -231,7 +231,7 @@ function KnotsPlay({ start }: { start: Setup }) {
         hint={p("hint")}
         actions={
           <>
-            <RunPauseButton running={running} onRunningChange={run} />
+            <RunPauseButton running={running} onRunningChange={run} started={(slipped > 0 && !undone) || tugged > 0} />
             <RestartButton onClick={back} onRunningChange={setRunning} />
           </>
         }

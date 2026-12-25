@@ -62,6 +62,7 @@ export interface PistolshrimpFigures {
   lasts_s: number | null;
   fall_s: number | null;
   rayleigh_s: number | null;
+  half_s: number | null;
   wall_m_s: number | null;
   energy_j: number | null;
   ship_s: number | null;
@@ -195,6 +196,7 @@ export function figures(snap: Snap, moments: readonly Moment[]): PistolshrimpFig
   const top = moments.reduce((most, m) => (m.radius_m > most.radius_m ? m : most));
   const end = moments[moments.length - 1];
   const bang = begun !== null && end.radius_m <= LEAST_SHARE * top.radius_m * 1.001;
+  const rayleigh = RAYLEIGH * top.radius_m * Math.sqrt(RHO / margin);
   const energy = (4 / 3) * Math.PI * top.radius_m ** 3 * margin;
   return {
     drop_pa: drop,
@@ -205,7 +207,8 @@ export function figures(snap: Snap, moments: readonly Moment[]): PistolshrimpFig
     largest_m: begun !== null ? top.radius_m : null,
     lasts_s: begun !== null && bang ? end.t_s - begun : null,
     fall_s: bang ? end.t_s - top.t_s : null,
-    rayleigh_s: bang ? RAYLEIGH * top.radius_m * Math.sqrt(RHO / margin) : null,
+    rayleigh_s: bang ? rayleigh : null,
+    half_s: bang ? rayleigh * timeShare(0.5) : null,
     wall_m_s: bang ? -end.wall_m_s : null,
     energy_j: bang ? energy : null,
     ship_s: bang ? energy / loudness().ship_w : null,

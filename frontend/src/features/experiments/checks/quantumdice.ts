@@ -6,7 +6,7 @@ const LET_THROUGH = { tex: "p", key: "quantumdice_p" };
 
 export const CHECKS = exhibitChecks(cases, {
   minstd: {
-    tex: String.raw`\begin{gathered} X_{i+1} = 16807 \cdot X_i \bmod (2^{31} - 1) \\ X_0 = 1, \quad X_{10000} = 1043618065 \end{gathered}`,
+    tex: String.raw`\begin{aligned} X_{i+1} &= 16807 \cdot X_i \\ &\quad \bmod (2^{31} - 1) \\ X_0 &= 1 \\ X_{10000} &= 1043618065 \end{aligned}`,
     symbols: [{ tex: "X_i", key: "quantumdice_X" }],
   },
   frequency: {

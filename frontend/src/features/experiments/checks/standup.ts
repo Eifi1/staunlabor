@@ -11,7 +11,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [HIP, KNEE, { tex: "M", key: "standup_mass", unit: "kg" }],
   },
   young: {
-    tex: String.raw`\begin{aligned} x' &= x + v\sqrt{l/g}, \\ x &= -4.0\ \text{cm}, \quad v = 39.9\ \text{cm/s} \end{aligned}`,
+    tex: String.raw`\begin{aligned} x' &= x + v\sqrt{l/g}, \\ x &= -4.0\ \text{cm} \\ v &= 39.9\ \text{cm/s} \end{aligned}`,
     symbols: [
       { tex: "x'", key: "standup_reach", unit: "m" },
       X,
@@ -45,7 +45,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   anywhere: {
-    tex: String.raw`\begin{aligned} M_{\text{H}} + M_{\text{K}} &= \tfrac12\,g\,\cos\tau \\ &\quad\cdot\left(m_{\text{S}}\,k + (m_{\text{T}} + m_{\text{L}})\,\ell\right) \end{aligned}`,
+    tex: String.raw`\begin{aligned} M_{\text{H}} + M_{\text{K}} &= \tfrac12\,g\,\cos\tau \\ &\quad\cdot\left(m_{\text{S}}\,k\right. \\ &\quad\left. + (m_{\text{T}} + m_{\text{L}})\,\ell\right) \end{aligned}`,
     symbols: [
       HIP,
       KNEE,

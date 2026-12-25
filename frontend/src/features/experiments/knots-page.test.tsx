@@ -11,7 +11,12 @@ import { KnotsPage, KnotsPreview } from "./knots-page";
 import { useTried } from "./tried";
 
 const K = E.knots;
-const status = () => screen.getByRole("status").textContent ?? "";
+/** Whether the knot holds: the frame has a status region of its own. */
+const status = () =>
+  screen
+    .getAllByRole("status")
+    .map((element) => element.textContent)
+    .join(" ");
 const says = (part: string) => waitFor(() => expect(status()).toContain(part));
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 const drawn = (name: string) => screen.findByRole("img", { name });

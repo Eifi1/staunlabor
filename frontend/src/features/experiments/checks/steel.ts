@@ -1,7 +1,7 @@
 import { exhibitChecks } from "../check-types";
 import cases from "./steel.json";
 
-const tau = String.raw`\tau(X, T) &= \frac{F\,S(X)}{2^{0.32\,G}\,(T_1 - T)^3\,e^{-Q/(T + 273.15)}}`;
+const tau = String.raw`\tau &= \frac{F\,S(X)}{2^{0.32\,G}} \cdot \frac{e^{Q/(T + 273.15)}}{(T_1 - T)^3}`;
 const race = [
   { tex: String.raw`\tau`, key: "steel_tau", unit: "s" },
   { tex: "X", key: "steel_X" },
@@ -13,7 +13,7 @@ const race = [
   { tex: "Q", key: "steel_Q", unit: "K" },
 ];
 const plate = {
-  tex: String.raw`\begin{aligned} v &= (T_0 - T_\text{b}) \sum_n C_n\,\mu_n^2\,\frac{a}{l^2}\,e^{-\mu_n^2 a t/l^2} \\ \mu_n \tan\mu_n &= \frac{h\,l}{k} \end{aligned}`,
+  tex: String.raw`\begin{aligned} v &= (T_0 - T_\text{b})\,\frac{a}{l^2} \\ &\ \cdot \sum_n C_n\,\mu_n^2\,e^{-\mu_n^2 a t/l^2} \\ \mu_n \tan\mu_n &= \frac{h\,l}{k} \end{aligned}`,
   symbols: [
     { tex: "v", key: "steel_v", unit: "K/s" },
     { tex: "T_0", key: "steel_T0", unit: "°C" },
@@ -59,7 +59,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   held: {
-    tex: String.raw`\begin{aligned} ${tau} \\ S(X) &= \int_0^X \frac{\mathrm{d}x}{x^{0.4(1-x)}\,(1-x)^{0.4x}} \end{aligned}`,
+    tex: String.raw`\begin{aligned} ${tau} \\ S(X) &= \int_0^X x^{-0.4(1-x)} \\ &\ \cdot (1-x)^{-0.4x}\,\mathrm{d}x \end{aligned}`,
     symbols: [...race, { tex: "x", key: "steel_x" }],
   },
 });

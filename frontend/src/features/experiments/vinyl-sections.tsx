@@ -78,8 +78,8 @@ export function VinylComputed() {
       <p>{c("sources")}</p>
       <Equation
         tex={String.raw`\begin{aligned}
-          \frac{v(f)}{v(1000\ \text{Hz})} &= \frac{H(f)}{H(1000\ \text{Hz})} \\
-          H(f) &= \sqrt{\frac{(1 + \omega^2 T_1^2)(1 + \omega^2 T_3^2)}{1 + \omega^2 T_2^2}}
+          &\frac{v(f)}{v(1000\ \text{Hz})} = \frac{H(f)}{H(1000\ \text{Hz})} \\
+          &H(f) = \sqrt{\frac{(1 + \omega^2 T_1^2)(1 + \omega^2 T_3^2)}{1 + \omega^2 T_2^2}}
         \end{aligned}`}
         reads={c("curve")}
         symbols={[

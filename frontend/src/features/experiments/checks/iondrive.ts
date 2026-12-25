@@ -23,7 +23,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   xips: {
-    tex: String.raw`T = 1.65\,\gamma\,I\,\sqrt{V}, \quad I = 3\ \text{A}, \quad V = 1200\ \text{V}`,
+    tex: String.raw`\begin{gathered} T = 1.65\,\gamma\,I\,\sqrt{V} \\ I = 3\ \text{A}, \quad V = 1200\ \text{V} \end{gathered}`,
     symbols: [
       { tex: "T", key: "iondrive_T", unit: "mN" },
       { tex: String.raw`\gamma`, key: "iondrive_gamma" },

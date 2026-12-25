@@ -122,7 +122,7 @@ export function PopcornComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`\frac{\mathrm{d}T}{\mathrm{d}t} = \frac{T_\text{L} - T}{\tau} \ \Rightarrow\ T = T_\text{L} - (T_\text{L} - T_0)\,e^{-t/\tau}`}
+        tex={String.raw`\begin{aligned} \frac{\mathrm{d}T}{\mathrm{d}t} &= \frac{T_\text{L} - T}{\tau} \\ \Rightarrow\ T &= T_\text{L} - (T_\text{L} - T_0)\,e^{-t/\tau} \end{aligned}`}
         reads={c("heating")}
         symbols={[
           { tex: "T", meaning: s("Tk"), unit: "°C" },

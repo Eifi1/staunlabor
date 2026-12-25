@@ -15,7 +15,8 @@ const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{{${key}}}`, value), line);
 /** The two cards' own lines: the visitor's first, then the model's. */
 const statuses = () => [...document.querySelectorAll("p[role=status]")].map((line) => line.textContent ?? "");
-const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
+/** Presses the first button of that name: the visitor's card comes before the model's, which has a Start too. */
+const press = (name: string) => act(() => fireEvent.click(screen.getAllByRole("button", { name })[0]));
 const cube = () => screen.findByRole("img", { name: C.view_cube });
 const NEEDS = fill(C.play.status.needs, { mean: "4.8", shape: "3.7" });
 
@@ -101,7 +102,7 @@ describe("the cube that flips by itself", () => {
     press(C.run.stop);
     expect(screen.queryByRole("button", { name: C.run.pad })).not.toBeInTheDocument();
     expect(statuses()[0]).toBe(C.run.status.idle);
-    press(C.run.task_hurry);
+    act(() => fireEvent.click(screen.getByRole("radio", { name: C.run.task_hurry })));
     press(C.run.start);
     frameAt(1000);
     expect(statuses()[0]).toBe(C.run.status.on_hurry);

@@ -206,7 +206,11 @@ function OceanacidPlay({ start }: { start: Sea }) {
       hint={p("hint")}
       actions={
         <>
-          <RunPauseButton running={running} onRunningChange={run} started={sea.co2_ppm > BEFORE_PPM} />
+          <RunPauseButton
+            running={running}
+            onRunningChange={run}
+            started={sea.co2_ppm > BEFORE_PPM && sea.co2_ppm !== start.co2_ppm}
+          />
           <RestartButton onClick={() => setSea({ ...sea, co2_ppm: BEFORE_PPM })} onRunningChange={setRunning} />
         </>
       }

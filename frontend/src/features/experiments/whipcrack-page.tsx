@@ -353,7 +353,7 @@ function WhipcrackPlay({ start, preview = false, paused = false }: { start: Whip
       hint={p("play.hint")}
       actions={
         <>
-          <RunPauseButton running={running && !over} onRunningChange={run} />
+          <RunPauseButton running={running && !over} onRunningChange={run} started={shown > 0 && !over} />
           <RestartButton onClick={() => setShown(0)} onRunningChange={setRunning} />
         </>
       }

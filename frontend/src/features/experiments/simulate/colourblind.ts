@@ -157,6 +157,8 @@ export interface ColourblindFigures {
   number: Triple;
   ground: Triple;
   apart: Triple;
+  number_ink: Triple;
+  ground_ink: Triple;
   told: boolean;
   brighter: number;
   men: number;
@@ -282,6 +284,8 @@ export function figures(setup: Setup): ColourblindFigures {
     number: shareOf(half),
     ground: shareOf(-half),
     apart,
+    number_ink: paint(setup, true, 0),
+    ground_ink: paint(setup, false, 0),
     told: setup.strength > 0 && LACKS[setup.eye] !== k,
     brighter: (apart[0] * brown[0] + apart[1] * brown[1]) / (brown[0] + brown[1]),
     men: p + q,

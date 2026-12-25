@@ -3,7 +3,7 @@ import cases from "./magiceye.json";
 
 export const CHECKS = exhibitChecks(cases, {
   background: {
-    tex: String.raw`s = \frac{e}{2} \ \Rightarrow\ d = \frac{D\,s}{e - s} = D, \qquad D = 500\ \text{mm}`,
+    tex: String.raw`\begin{gathered} s = \frac{e}{2} \ \Rightarrow\ d = \frac{D\,s}{e - s} = D \\[4pt] D = 500\ \text{mm} \end{gathered}`,
     symbols: [
       { tex: "s", key: "magiceye_s", unit: "mm" },
       { tex: "e", key: "magiceye_e", unit: "mm" },
@@ -12,7 +12,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   near_plane: {
-    tex: String.raw`\begin{aligned} s &= \frac{1 - \mu z}{2 - \mu z}\,e, \quad d = (1 - \mu z)\,D \\ \mu &= \tfrac{1}{3}, \quad z = 1, \quad D = 500\ \text{mm} \end{aligned}`,
+    tex: String.raw`\begin{aligned} s &= \frac{1 - \mu z}{2 - \mu z}\,e \\ d &= (1 - \mu z)\,D \\ \mu &= \tfrac{1}{3}, \quad z = 1 \\ D &= 500\ \text{mm} \end{aligned}`,
     symbols: [
       { tex: "s", key: "magiceye_s", unit: "mm" },
       { tex: "e", key: "magiceye_e", unit: "mm" },
@@ -23,7 +23,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   planes: {
-    tex: String.raw`N = n_0 - n_1 + 1, \qquad n_0 = 80, \quad n_1 = 64`,
+    tex: String.raw`\begin{gathered} N = n_0 - n_1 + 1 \\ n_0 = 80, \quad n_1 = 64 \end{gathered}`,
     symbols: [
       { tex: "N", key: "magiceye_N" },
       { tex: "n_0", key: "magiceye_n0" },
@@ -31,7 +31,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   crossed: {
-    tex: String.raw`\begin{aligned} \frac{s}{e} &= \frac{q}{D - q} \ \Rightarrow\ q = \frac{D\,s}{e + s} \\ s &= 32.5\ \text{mm}, \quad e = 65\ \text{mm}, \quad D = 500\ \text{mm} \end{aligned}`,
+    tex: String.raw`\begin{aligned} \frac{s}{e} &= \frac{q}{D - q} \ \Rightarrow\ q = \frac{D\,s}{e + s} \\ s &= 32.5\ \text{mm}, \quad e = 65\ \text{mm} \\ D &= 500\ \text{mm} \end{aligned}`,
     symbols: [
       { tex: "q", key: "magiceye_q", unit: "mm" },
       { tex: "s", key: "magiceye_s", unit: "mm" },
@@ -40,7 +40,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   farther: {
-    tex: String.raw`\Delta d = \mu\,D, \qquad \mu = \tfrac{1}{3}, \quad D = 1000\ \text{mm}`,
+    tex: String.raw`\begin{gathered} \Delta d = \mu\,D \\ \mu = \tfrac{1}{3}, \quad D = 1000\ \text{mm} \end{gathered}`,
     symbols: [
       { tex: String.raw`\Delta d`, key: "magiceye_dd", unit: "mm" },
       { tex: String.raw`\mu`, key: "magiceye_mu" },

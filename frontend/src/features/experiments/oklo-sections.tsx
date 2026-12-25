@@ -80,7 +80,7 @@ export function OkloComputed() {
     <>
       <p>{c("halving")}</p>
       <Formula
-        tex={String.raw`\begin{aligned} 0.7031 \cdot 0.58\,(A + 0.33\,f_\mathrm{b}) &= 0.33\,f_\mathrm{b}^{\,1.58} \\ k(f_\mathrm{m}) &= 1, \quad f_\mathrm{m} \le f_\mathrm{b} \end{aligned}`}
+        tex={String.raw`\begin{aligned} &0.7031 \cdot 0.58\,(A + 0.33\,f_\mathrm{b}) \\ &\quad = 0.33\,f_\mathrm{b}^{\,1.58} \\ &k(f_\mathrm{m}) = 1, \quad f_\mathrm{m} \le f_\mathrm{b} \end{aligned}`}
         reads={c("ends")}
         names={["best", "least", "A", "k"]}
       />

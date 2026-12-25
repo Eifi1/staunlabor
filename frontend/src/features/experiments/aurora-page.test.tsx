@@ -19,7 +19,7 @@ const press = (name: string) => act(() => fireEvent.click(screen.getByRole("butt
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 const scene = () => screen.findByRole("img", { name: T.view_scene });
 /** A tile's text: its label and its number. */
-const tile = (label: string) => screen.getByText(label).parentElement?.textContent ?? "";
+const tile = (label: string) => screen.getByText(label).closest(".\\@container")?.textContent ?? "";
 
 const LOW = fill(S.wait, { km: "110", green: "30 s", red: "16 ms", green_share: "98 %", red_share: "0.012 %" });
 

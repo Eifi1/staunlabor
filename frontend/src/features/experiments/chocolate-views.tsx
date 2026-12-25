@@ -66,12 +66,12 @@ function Thermometer({ tempC }: { tempC: number }) {
   return (
     <g>
       <rect
-        x={mercury + 10}
+        x={mercury + 6}
         y={tempY(FIVE_C)}
-        width={78}
+        width={18}
         height={tempY(QUICK_C) - tempY(FIVE_C)}
         fill={hue(FIVE_HUE)}
-        fillOpacity={0.18}
+        fillOpacity={0.4}
       />
       <rect
         x={mercury - 5}

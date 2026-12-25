@@ -75,7 +75,7 @@ describe("the shrimp with the bang", () => {
     press(X.play.page);
     expect(status()).toContain(BANG);
     // At 14 m/s the jet comes down to the vapour pressure, no further.
-    typeIn(X.play.speed, "14");
+    typeIn(`${X.play.speed} (m/s)`, "14");
     expect(status()).toContain(fill(S.none, { lowest: "2.0", vapour: "2" }));
   });
 

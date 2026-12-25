@@ -129,9 +129,10 @@ export function FlightView({ flown, spun, now }: { flown: Flights; spun: boolean
   const k = Math.min((SCENE.right - SCENE.left) / far, (SCENE.ground - SCENE.top - 16) / top);
   // The disc lies on the ground, not in it.
   const place = (m: Moment) => [SCENE.left + k * m.x_m, SCENE.ground - 6 - k * m.y_m] as const;
-  const disc = (m: Moment, hueOf: number, faint = false) => {
+  // Named by its part and not its moment: two discs in the air at one time are two.
+  const disc = (key: string, m: Moment, hueOf: number, faint = false) => {
     const [x, y] = place(m);
-    return <Disc key={m.t_s} x={x} y={y} at={m} hue={hue(hueOf)} faint={faint} />;
+    return <Disc key={key} x={x} y={y} at={m} hue={hue(hueOf)} faint={faint} />;
   };
   return (
     <svg
@@ -147,10 +148,10 @@ export function FlightView({ flown, spun, now }: { flown: Flights; spun: boolean
         <polyline points={wayOf(shown, place)} stroke={hue(SPUN_HUE)} />
       </g>
       {Array.from({ length: STATIONS }, (_, i) =>
-        disc(momentAt(shown, (i / (STATIONS - 1)) * shown.time_s), SPUN_HUE, true),
+        disc(`station ${i}`, momentAt(shown, (i / (STATIONS - 1)) * shown.time_s), SPUN_HUE, true),
       )}
-      {spun && disc(momentAt(still, now), STILL_HUE)}
-      {disc(momentAt(shown, now), SPUN_HUE)}
+      {spun && disc("still", momentAt(still, now), STILL_HUE)}
+      {disc("shown", momentAt(shown, now), SPUN_HUE)}
       <SceneLegend flown={flown} spun={spun} />
       <text x={546} y={22} fontSize={14} textAnchor="end" className="fill-current">
         {t("experiments.frisbee.scene.time", { t: formatNumber(Math.min(now, shown.time_s), 1, locale) })}

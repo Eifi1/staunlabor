@@ -150,7 +150,8 @@ CASES: tuple[Case, ...] = (
         key="wet",
         unit="°C",
         expected=lambda: 16.0,
-        measured=lambda: engine.figures(_WIKI).wet_c,
+        # Read off the trick's chart, whose row at 15 % this air is.
+        measured=lambda: next(wet_c for pct, _, wet_c in engine.by_humidity(_WIKI) if pct == _WIKI.humidity_pct),
         # "nearly 16": 15.5 here; half a degree is the source's rounding.
         tolerance=0.035,
         sources=(_WIKI_WET,),

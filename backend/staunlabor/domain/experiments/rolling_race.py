@@ -55,6 +55,8 @@ BETAS = {"ball": 2 / 5, "cylinder": 1 / 2, "ring": 1.0}
 #: Every racer, in the lanes' order.
 RACERS = ("ball", "cylinder", "ring", "can")
 CONTENTS = ("free", "liquid", "solid")
+#: The place of the innermost bit of soup the page draws, as a part of the radius.
+INNER = 0.3
 #: How many poles the liquid's sums take.
 POLES = 100
 #: The bounds: the slope, degrees, the ramp, m, the viscosity, mm²/s.
@@ -332,6 +334,10 @@ class Figures:
     can_end: float
     #: The friction coefficient the ramp needs so that none of the four slides.
     grip: float
+    #: How far the soup near the middle has turned at the foot, as a part of the can's turning.
+    inner_turned: float
+    #: The viscosities with which the can is level with each of the others, in the lanes' order.
+    ties: tuple[float | None, ...]
 
 
 def figures(setup: Setup) -> Figures:
@@ -349,4 +355,6 @@ def figures(setup: Setup) -> Figures:
         can_foot=share_now(setup, "can", finish_s(setup, "can")),
         can_end=end_share(setup),
         grip=max(grip(setup, who) for who in RACERS),
+        inner_turned=turned_part(setup, INNER, finish_s(setup, "can")),
+        ties=tuple(tie_mm2_s(setup, who) for who in RACERS if who != "can"),
     )

@@ -3,7 +3,7 @@ import cases from "./neckercube.json";
 
 export const CHECKS = exhibitChecks(cases, {
   still: {
-    tex: String.raw`\sigma = 0 \ \Rightarrow\ N = 0, \qquad \beta = 1.75, \quad \varphi = 0.25`,
+    tex: String.raw`\begin{gathered} \sigma = 0 \ \Rightarrow\ N = 0 \\ \beta = 1.75, \quad \varphi = 0.25 \end{gathered}`,
     symbols: [
       { tex: "N", key: "neckercube_N" },
       { tex: String.raw`\sigma`, key: "neckercube_sigma" },

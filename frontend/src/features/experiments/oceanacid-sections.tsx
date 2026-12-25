@@ -96,7 +96,7 @@ export function OceanacidComputed() {
     <>
       <p>{c("system")}</p>
       <Formula
-        tex={String.raw`\begin{aligned} A_\mathrm{C} &= A - [\mathrm{B(OH)_4^-}] - [\mathrm{OH^-}] + [\mathrm{H^+}] \\ K_0\,p &= \frac{A_\mathrm{C}\,[\mathrm{H^+}]^2}{K_1\left([\mathrm{H^+}] + 2K_2\right)} \end{aligned}`}
+        tex={String.raw`\begin{aligned} A_\mathrm{C} &= A - [\mathrm{B(OH)_4^-}] \\ &\quad - [\mathrm{OH^-}] + [\mathrm{H^+}] \\ K_0\,p &= \frac{A_\mathrm{C}\,[\mathrm{H^+}]^2}{K_1\left([\mathrm{H^+}] + 2K_2\right)} \end{aligned}`}
         reads={c("solve")}
         symbols={["Ac", "A", "borate", "OH", "H", "K0", "p", "K12"]}
       />

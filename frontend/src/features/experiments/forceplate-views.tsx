@@ -249,7 +249,7 @@ export function ReadingChart({ setup, clock }: { setup: Setup; clock: number }) 
       <line x1={CHART.left} y1={CHART.base} x2={CHART.right} y2={CHART.base} stroke="currentColor" />
       <line x1={CHART.left} y1={CHART.top} x2={CHART.left} y2={CHART.base} stroke="currentColor" />
       {Array.from({ length: Math.floor(top / step) + 1 }, (_, k) => k * step).map((share) => (
-        <text key={share} x={CHART.left - 4} y={y(share) + 3} fontSize={9.5} textAnchor="end" className="fill-current">
+        <text key={share} x={CHART.left - 8} y={y(share) + 3} fontSize={9.5} textAnchor="end" className="fill-current">
           {formatNumber(share, 0, locale)}×
         </text>
       ))}

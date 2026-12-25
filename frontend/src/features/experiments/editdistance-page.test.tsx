@@ -146,7 +146,7 @@ describe("how far one word is from another", () => {
     const run = frames();
     renderWithProviders(<EditdistancePage />);
     await view();
-    press("Run");
+    press("Start");
     run(100);
     expect(statuses()[0]).toMatch(/42/);
     expect(screen.queryByTestId("lined-up")).not.toBeInTheDocument();

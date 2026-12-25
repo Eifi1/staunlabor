@@ -114,7 +114,7 @@ export function GeostationComputed() {
     <>
       <p>{p("computed.system")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} u &= u_0 + \frac{2\pi t}{T} \\ \sin\beta &= \sin i\,\sin u \\ \lambda &= \lambda_0 + \operatorname{atan2}(\cos i\,\sin u,\ \cos u) - \frac{2\pi t}{T_E} \end{aligned}`}
+        tex={String.raw`\begin{aligned} u &= u_0 + \frac{2\pi t}{T} \\ \sin\beta &= \sin i\,\sin u \\ \lambda &= \lambda_0 + \operatorname{atan2}(\cos i\,\sin u,\ \cos u) \\ &\quad - \frac{2\pi t}{T_E} \end{aligned}`}
         reads={p("computed.place")}
         symbols={[
           symbol("u", "u", "rad"),

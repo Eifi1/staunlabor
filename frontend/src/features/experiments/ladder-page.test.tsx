@@ -67,13 +67,13 @@ describe("when the ladder slips", () => {
     vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
     renderWithProviders(<LadderPage />);
     await scene();
-    press("Run");
+    press("Start");
     await passes(30);
     expect(status()).not.toContain(SLIPPED);
     await passes(70);
     expect(status()).toContain(SLIPPED);
     // The slide is over: the button offers the climb again, from the foot.
-    press("Run");
+    press("Start");
     expect(status()).toContain(S.lower.split(":")[0]);
   });
 

@@ -219,7 +219,7 @@ function Chart({
           {level}
         </text>
         {heights.map((value) => (
-          <text key={value} x={CHART.left - 5} y={y(value) + 3} textAnchor="end">
+          <text key={value} x={CHART.left - 8} y={y(value) + 3} textAnchor="end">
             {formatNumber(value, digits, locale)}
           </text>
         ))}

@@ -1,4 +1,4 @@
-import { useDeferredValue, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
@@ -189,6 +189,34 @@ function FmradioChoices({
   );
 }
 
+/** How often, at most, the receivers follow a dragged slider, ms. */
+const FOLLOW_MS = 60;
+
+/**
+ * The setting the receivers work on: the hand's, at most every `FOLLOW_MS`. Not `useDeferredValue`: the running clock's
+ * updates interrupt a deferred render again and again, and the figures then came up to nine seconds late.
+ */
+function useFollowed(broadcast: Broadcast): Broadcast {
+  const [settled, setSettled] = useState(broadcast);
+  const wanted = useRef(broadcast);
+  const timer = useRef<number | null>(null);
+  useEffect(() => {
+    wanted.current = broadcast;
+    timer.current ??= window.setTimeout(() => {
+      timer.current = null;
+      setSettled(wanted.current);
+    }, FOLLOW_MS);
+  }, [broadcast]);
+  useEffect(
+    () => () => {
+      if (timer.current !== null) window.clearTimeout(timer.current);
+      timer.current = null;
+    },
+    [],
+  );
+  return settled;
+}
+
 function FmradioPlay({ start, preview = false, paused = false }: { start: Broadcast } & PreviewMode) {
   const { t } = useTranslation();
   const locale = useLocale();
@@ -198,7 +226,7 @@ function FmradioPlay({ start, preview = false, paused = false }: { start: Broadc
   const [soundOn, setSound] = useState(false);
   const [from, setFrom] = useState(FROM_S);
   // Both receivers take some 40 ms a setting: a dragged slider goes ahead of them.
-  const settled = useDeferredValue(broadcast);
+  const settled = useFollowed(broadcast);
   const { inHeight, inBeat, figures } = useMemo(() => {
     const [byHeight, byBeat] = [height(settled, 0), beat(settled, 0)];
     return { inHeight: byHeight, inBeat: byBeat, figures: figuresOf(settled, byHeight, byBeat) };

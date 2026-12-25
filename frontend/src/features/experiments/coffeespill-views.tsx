@@ -14,7 +14,7 @@ import { useChartHue } from "@/shared/state/palette-store";
 import { ROOT, STEPS_HZ, TALL_CM, figures, mostMm, waveOf, type SpillFigures, type Walk } from "./simulate/coffeespill";
 import { STAGE, VIEW_FRAME } from "./stage";
 
-const COFFEE_HUE = 1;
+const COFFEE_HUE = 3;
 const STEPS_HUE = 0;
 const RIM_HUE = 4;
 
@@ -123,7 +123,7 @@ export function SceneView({ walk, shown, t }: { walk: Walk; shown: SpillFigures;
         DROPS.map(([out, down, r]) => (
           <circle key={down} cx={x + side * (half + 3 + out)} cy={top + down} r={r} fill={hue(COFFEE_HUE)} />
         ))}
-      <RimGauge x={middle + half + 58} top={top} level={level} rim={formatNumber(shown.rim_mm, 0, locale)} />
+      <RimGauge x={middle + half + 48} top={top} level={level} rim={formatNumber(shown.rim_mm, 0, locale)} />
       <line x1={8} y1={floor + 3} x2={SCENE.width - 8} y2={floor + 3} stroke="currentColor" strokeWidth={1.5} />
       <path
         d={`M12,${floor + 14} v8 M12,${floor + 18} h${scale} M${12 + scale},${floor + 14} v8`}

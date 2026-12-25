@@ -20,6 +20,12 @@ const status = () =>
     .getAllByRole("status")
     .map((element) => element.textContent)
     .join(" ");
+/** Types `value` into a slider's number: a logarithmic track counts in its own steps. */
+const typeIn = (name: string, value: string) => {
+  const box = screen.getByRole("textbox", { name });
+  act(() => fireEvent.change(box, { target: { value } }));
+  act(() => fireEvent.blur(box));
+};
 const scene = () => screen.findByRole("img", { name: X.view_scene });
 
 beforeEach(() => {
@@ -40,9 +46,9 @@ describe("when all atoms do the same", () => {
   it("fills the lowest state below the threshold", async () => {
     renderWithProviders(<CondensatePage />);
     const view = await scene();
-    setSlider(X.play.temperature, "260");
+    typeIn(`${X.play.temperature} (nK)`, "260");
     await waitFor(() => expect(status()).toContain(fill(S.some, { nk: "260", share: "22" })));
-    setSlider(X.play.temperature, "150");
+    typeIn(`${X.play.temperature} (nK)`, "150");
     const most = fill(S.most, { nk: "150", share: "84", atoms: "40,000", ordinary: "7.8" });
     await waitFor(() => expect(status()).toContain(most));
     expect(within(view).getByText(fill(X.scene.share, { share: "84" }))).toBeInTheDocument();
@@ -51,7 +57,7 @@ describe("when all atoms do the same", () => {
   it("begins earlier with more atoms and later in a wider trap", async () => {
     renderWithProviders(<CondensatePage />);
     await scene();
-    setSlider(X.play.atoms, "1000000");
+    typeIn(X.play.atoms, "1000000");
     await waitFor(() => expect(status()).toContain("89 %"));
     setSlider(X.play.trap, "50");
     await waitFor(() => expect(status()).toContain(S.cloud.split("{{nk}}")[1].split("{{ground}}")[0]));
@@ -60,7 +66,7 @@ describe("when all atoms do the same", () => {
   it("cools until nearly all share it, and starts again warm", { timeout: 180_000 }, async () => {
     renderWithProviders(<CondensatePage />);
     await scene();
-    setSlider(X.play.temperature, "31");
+    typeIn(`${X.play.temperature} (nK)`, "31");
     await waitFor(() => expect(sliderText(X.play.temperature)).toMatch(/^31\b/));
     act(() => fireEvent.click(screen.getByRole("button", { name: "Run" })));
     await waitFor(() => expect(sliderText(X.play.temperature)).toMatch(/^29\b/), { timeout: 60_000 });

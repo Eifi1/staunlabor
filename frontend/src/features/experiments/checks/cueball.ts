@@ -17,11 +17,12 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   arrives: {
-    tex: String.raw`\begin{aligned} R\omega_{\text{drag}} &= R\omega + \tfrac{5}{2}\left(v - \sqrt{v^2 - 2\mu_s g x}\right) \\ v &= 3\ \text{m/s}, \quad R\omega = -3\ \text{m/s} \\ x &= 0.6\ \text{m}, \quad \mu_s = 0.2 \end{aligned}`,
+    tex: String.raw`\begin{aligned} R\omega_{\text{drag}} &= R\omega + \tfrac{5}{2}\,(v - v') \\ v' &= \sqrt{v^2 - 2\mu_s g x} \\ v &= 3\ \text{m/s} \\ R\omega &= -3\ \text{m/s} \\ x &= 0.6\ \text{m}, \quad \mu_s = 0.2 \end{aligned}`,
     symbols: [
       { tex: String.raw`R\omega_{\text{drag}}`, key: "cueball_rimdrag", unit: "m/s" },
       RIM,
       V,
+      { tex: "v'", key: "cueball_v1", unit: "m/s" },
       MU,
       G,
       { tex: "x", key: "cueball_x", unit: "m" },
@@ -48,7 +49,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "d_s", key: "cueball_ds", unit: "m" }, V, RIM, MU, G],
   },
   draw: {
-    tex: String.raw`\begin{aligned} d_{\text{draw}} &= \frac{2\,(R\omega')^2}{49\,\mu_s g} + \frac{\left(\tfrac{2}{7}R\omega'\right)^2}{2\,\mu_r g} \\ R\omega' &= -1.945\ \text{m/s}, \quad \mu_r = 0.01 \end{aligned}`,
+    tex: String.raw`\begin{aligned} d_{\text{draw}} &= \frac{2\,(R\omega')^2}{49\,\mu_s g} \\ &\quad + \frac{\left(\tfrac{2}{7}R\omega'\right)^2}{2\,\mu_r g} \\ R\omega' &= -1.945\ \text{m/s} \\ \mu_r &= 0.01 \end{aligned}`,
     symbols: [
       { tex: String.raw`d_{\text{draw}}`, key: "cueball_ddraw", unit: "m" },
       { tex: String.raw`R\omega'`, key: "cueball_rimhit", unit: "m/s" },

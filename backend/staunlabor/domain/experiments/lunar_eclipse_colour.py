@@ -66,9 +66,8 @@ DUST_KM = (15.0, 25.0)
 MONTH_D = 29.530589
 #: Where the profile across the shadow is worked out, minutes of arc from its axis: every one of them, to 90.
 PROFILE_ARCMIN = tuple(range(91))
-#: The pieces a point's light, one place of the ring and the moon's disc are summed from.
+#: The pieces a point's light and the moon's disc are summed from.
 STEPS = 120
-RING_STEPS = 60
 DISC_STEPS = 60
 
 ARCMIN = math.pi / 180 / 60
@@ -215,22 +214,6 @@ def light_at(air: Air, eta_rad: float) -> list[float]:
         if half > 0:
             share = 2 * half * (EARTH_KM + h) * step / (MOON_AWAY_KM**2 * math.pi * SUN_RAD**2)
             out = [o + share * t for o, t in zip(out, through(air, h), strict=True)]
-    return out
-
-
-def ring_light(air: Air, eta_rad: float, phi: float) -> list[float]:
-    """What the edge of the earth shows a point ``eta_rad`` from the axis at the angle ``phi`` from the sun's side:
-    the air's glow summed over the height, each wavelength, as km of undimmed sun."""
-    out = [0.0] * len(WAVELENGTHS_NM)
-    low, high = air.cloud_km, height_for(eta_rad + SUN_RAD)
-    if not air.there or high <= low:
-        return out
-    step = (high - low) / RING_STEPS
-    for k in range(RING_STEPS):
-        h = low + (k + 0.5) * step
-        a = lands_rad(h, True)
-        if a * a - 2 * a * eta_rad * math.cos(phi) + eta_rad**2 < SUN_RAD**2:
-            out = [o + step * t for o, t in zip(out, through(air, h), strict=True)]
     return out
 
 

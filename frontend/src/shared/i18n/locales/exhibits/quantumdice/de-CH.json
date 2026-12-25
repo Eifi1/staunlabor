@@ -53,7 +53,7 @@
         "seed": "Ihr geheimer Startwert",
         "seed_hint": "Mit dieser Zahl beginnt der Computer zu rechnen. Derselbe Startwert gibt immer dieselbe Reihe.",
         "seed_bits": "Länge des Startwerts",
-        "seed_bits_hint": "Mit k Bits gibt es 2^k Startwerte: bei 16 Bits 65 536. Die Maschine probiert sie alle. Die Marke bei 15: so viele Schlüssel liess ein Fehler in Debian übrig.",
+        "seed_bits_hint": "Mit k Bits gibt es 2ᵏ Startwerte: bei 16 Bits 65 536. Die Maschine probiert sie alle. Die Marke bei 15: so viele Schlüssel liess ein Fehler in Debian übrig.",
         "bits": "Bits bisher",
         "one": "Ein Bit weiter",
         "status": {
@@ -77,9 +77,9 @@
       },
       "model": {
         "answer": "Gibt es echten Zufall? Nach der üblichen Lesart der Quantentheorie: ja. Welchen Weg ein einzelnes Photon am halbdurchlässigen Spiegel nimmt, steht ihr zufolge vorher nirgends fest. Beweisen kann das keine Zahlenreihe. Der gewöhnliche Zufall eines Computers ist dagegen gerechnet: Wer die Regel und den Startwert kennt, kennt jedes Bit im Voraus.",
-        "generator": "Die Rechenregel von Park und Miller (1988): Jede Zahl ist die vorige mal 16 807, davon der Rest beim Teilen durch m. Das Bit ist 1, wenn die Zahl in der oberen Hälfte liegt. X₀ ist der Startwert; das erste Bit kommt aus X₂, weil X₁ bei kleinen Startwerten immer klein ist.",
+        "generator": "Die Rechenregel von Park und Miller (1988): Jede Zahl ist die vorige mal 16 807, davon der Rest beim Teilen durch m. Das Bit ist 1, wenn die Zahl in der oberen Hälfte liegt. X₀ ist der Startwert; das erste Bit kommt aus X₂, weil X₁ bei kleinen Startwerten immer klein ist.",
         "left": "Ein falscher Startwert übersteht jedes Bit etwa mit Chance ½. So viele Startwerte passen nach n Bits im Mittel noch. Beim Startwert 1905 sind es nach 8 Bits 273, nach 18 nur noch der richtige.",
-        "usual": "So viele Bits braucht es im Mittel, bis der richtige allein übrig ist: bei 16 Bits Länge 17.3. Nach spätestens 33 Bits ist jeder der 65 536 Startwerte gefunden, und die Maschine gewinnt jede weitere Wette.",
+        "usual": "So viele Bits braucht es im Mittel, bis der richtige allein übrig ist: bei 16 Bits Länge 17.3. Nach spätestens 33 Bits ist jeder der 65 536 Startwerte gefunden, und die Maschine gewinnt jede weitere Wette.",
         "photon": "Am halbdurchlässigen Spiegel gibt es keinen Startwert zu finden. Bei den ersten Photonen dieser Seite passt nach Bit 18 zufällig noch einer, nach Bit 21 keiner mehr. Ab Bit 34 gewinnt die Maschine 80 von 167 Wetten, rund die Hälfte. Das einzelne Photon ist nicht vorherzusagen, das Muster von vielen schon:",
         "independent": "Die Aussage der Quantentheorie für einen Spiegel, der genau die Hälfte durchlässt: Jede Reihe von n Bits ist gleich wahrscheinlich. Was vorher fiel, sagt nichts über das nächste Bit. Darum hilft keine Wettregel.",
         "bell": "Entschieden ist die Deutung nicht. In jener von de Broglie und Bohm liegt alles fest, und doch kommen dieselben Häufigkeiten heraus; vorhersagen lässt sich das Photon auch dort nicht, weil sein genauer Anfangsort unbekannt bleibt. Dass Teilchen ihre Antworten einfach fertig bei sich tragen, dagegen sprechen Versuche mit verschränkten Paaren:",
@@ -97,12 +97,12 @@
       "sweet": {
         "trick": "Der gerechnete Zufall verrät sich nicht durch sein Aussehen. Es gibt nur so viele Reihen wie Startwerte, und jedes Bit streicht etwa die Hälfte. Doppelt so viele Startwerte kosten die Maschine darum nur ein Bit mehr. Was sie wirklich bremst, ist die Zeit zum Probieren.",
         "caption": "Alle Startwerte einmal probiert, angenommen eine Milliarde in der Sekunde. Der Balken ist die Länge des Startwerts, daneben steht die Zeit. Das gilt nur, wenn der Generator keine Abkürzung zulässt.",
-        "debian": "Zu wenige Startwerte gab es wirklich: Eine Änderung am Programm OpenSSL in Debian Linux liess nur noch 32 768 verschiedene private Schlüssel zu, so viele wie 15 Bits. Sie stand in der Ausgabe vom September 2006."
+        "debian": "Zu wenige Startwerte gab es wirklich: Eine Änderung am Programm OpenSSL in Debian Linux liess nur noch 32 768 verschiedene private Schlüssel zu, so viele wie 15 Bits. Sie stand in der Ausgabe vom September 2006."
       },
       "symbols": {
         "X": "Zahl Nummer i des Generators, X₀ ist der Startwert",
         "b": "Bit Nummer i, 0 oder 1",
-        "m": "Zahl, durch die geteilt wird, 2 147 483 647",
+        "m": "Zahl, durch die geteilt wird, 2 147 483 647",
         "R": "Startwerte, die nach n Bits im Mittel passen",
         "k": "Länge des Startwerts in Bits",
         "n": "Zahl der Bits",
@@ -124,7 +124,7 @@
           "minstd": {
             "title": "Die zehntausendste Zahl",
             "setting": "Startwert 1, zehntausend Schritte der Rechenregel.",
-            "reads": "Der C++-Standard verlangt für diesen Generator die Zahl 1 043 618 065.",
+            "reads": "Der C++-Standard verlangt für diesen Generator die Zahl 1 043 618 065.",
             "why": "Prüft die Rechenregel des Computers Schritt für Schritt."
           },
           "frequency": {

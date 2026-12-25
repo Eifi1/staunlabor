@@ -216,7 +216,7 @@ function Frame({
       {ups.map((v) => (
         <g key={v}>
           <line x1={CHART.left} y1={y(v)} x2={CHART.right} y2={y(v)} stroke="currentColor" strokeOpacity={0.25} />
-          <text x={CHART.left - 4} y={y(v) + 3} fontSize={9} textAnchor="end" className="fill-current">
+          <text x={CHART.left - 7} y={y(v) + 3} fontSize={9} textAnchor="end" className="fill-current">
             {formatNumber(v, 0, locale)}
           </text>
         </g>

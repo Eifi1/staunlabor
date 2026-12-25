@@ -15,7 +15,7 @@ const MB = { tex: "m_b", key: "moonlanding_mb", unit: "kg" };
 
 export const CHECKS = exhibitChecks(cases, {
   seconds: {
-    tex: String.raw`\Delta v = g\,t = 85\ \text{ft/s}, \qquad t = 120\ \text{s} - 104\ \text{s}`,
+    tex: String.raw`\begin{gathered} \Delta v = g\,t = 85\ \text{ft/s} \\ t = 120\ \text{s} - 104\ \text{s} \end{gathered}`,
     symbols: [DV, G, T],
   },
   margin: {
@@ -35,7 +35,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "h_z", key: "moonlanding_hz", unit: "m" }, M0, F, G, H0, V0, V1],
   },
   empty: {
-    tex: String.raw`\begin{gathered} \Delta v = v_e \ln\frac{m_0}{m_1} = v_0 - v_1 + g\,(t_b + t_s) \\ t_b = \frac{v_0 - v_1}{F/m_0 - g}, \quad s_b = \frac{v_0 + v_1}{2}\,t_b \\ h_d = h_0 - s_b - v_1 t_s, \quad v = \sqrt{v_1^2 + 2\,g\,h_d} \end{gathered}`,
+    tex: String.raw`\begin{gathered} \Delta v = v_e \ln\frac{m_0}{m_1} \\ \Delta v = v_0 - v_1 + g\,(t_b + t_s) \\ t_b = \frac{v_0 - v_1}{F/m_0 - g} \\ s_b = \frac{v_0 + v_1}{2}\,t_b \\ h_d = h_0 - s_b - v_1 t_s \\ v = \sqrt{v_1^2 + 2\,g\,h_d} \end{gathered}`,
     symbols: [
       DV,
       VE,

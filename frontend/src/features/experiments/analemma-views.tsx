@@ -28,7 +28,7 @@ const MIRROR = 344;
 const LETTERS_FROM_DEG = 8;
 
 /** The sky's panel and the stretched one, in the drawing's units; `perDeg` is both panels' scale upwards. */
-const SCENE = { width: 400, height: 300, ground: 272, perDeg: 2.9, top: 12 };
+const SCENE = { width: 400, height: 300, ground: 272, perDeg: 2.75, top: 12 };
 const SKY = { left: 8, right: 132, middle: 68 };
 const WIDE = { left: 148, right: 392, middle: 270, half: 100 };
 /** How high the sky's equator stands in the south at 47.5° north, degrees. */
@@ -115,6 +115,9 @@ function Sky({ path, day, now }: { path: Moment[]; day: number; now: Moment }) {
   );
 }
 
+/** How far a month's letter stands off the line. */
+const LETTER_OFF = 10;
+
 /** The same figure pulled wide: the sundial's lead in minutes sideways, the months at its edge. */
 function Stretched({ orbit, path, day, now }: { orbit: Orbit; path: Moment[]; day: number; now: Moment }) {
   const { t } = useTranslation();
@@ -124,10 +127,16 @@ function Stretched({ orbit, path, day, now }: { orbit: Orbit; path: Moment[]; da
   const x = (at: Moment) => WIDE.middle + (at.ahead_min / reach) * WIDE.half;
   const y = (at: Moment) => EQUATOR_Y - SCENE.perDeg * at.declination_deg;
   const letters = orbit.tilt_deg < LETTERS_FROM_DEG ? [] : monthLetters(locale);
-  /** A letter stands on the figure's outside: right where the other half of the year lies left. */
-  const side = (first: number) => {
-    const other = MIRROR - first;
-    return path[first].ahead_min >= path[other].ahead_min ? 1 : -1;
+  /** A letter stands beside the line, square to it, on the figure's outside: right where the other half of the year
+   *  lies left, down where the line runs level at the foot and up where it does at the top. */
+  const beside = (first: number) => {
+    const [before, after] = [path[Math.max(0, first - 3)], path[first + 3]];
+    const [along, down] = [x(after) - x(before), y(after) - y(before)];
+    const long = Math.hypot(along, down) || 1;
+    const right = path[first].ahead_min >= path[MIRROR - first].ahead_min ? 1 : -1;
+    const low = path[first].declination_deg < 0 ? 0.5 : -0.5;
+    const out = (down * right - along * low >= 0 ? LETTER_OFF : -LETTER_OFF) / long;
+    return { x: x(path[first]) + out * down, y: y(path[first]) - out * along + 3 };
   };
   return (
     <g>
@@ -161,14 +170,7 @@ function Stretched({ orbit, path, day, now }: { orbit: Orbit; path: Moment[]; da
       ))}
       <circle cx={x(now)} cy={y(now)} r={5.5} fill={sun} />
       {letters.map((letter, k) => (
-        <text
-          key={k}
-          x={x(path[MONTHS[k]]) + 10 * side(MONTHS[k])}
-          y={y(path[MONTHS[k]]) + 3}
-          fontSize={9}
-          textAnchor="middle"
-          className="fill-current"
-        >
+        <text key={k} {...beside(MONTHS[k])} fontSize={9} textAnchor="middle" className="fill-current">
           {letter}
         </text>
       ))}

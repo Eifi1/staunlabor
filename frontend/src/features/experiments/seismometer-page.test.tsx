@@ -19,6 +19,12 @@ const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
 const says = (text: string) =>
   waitFor(() => expect(screen.getAllByRole("status").map((element) => element.textContent)).toContain(text));
+/** Types the floor's beat: its slider is logarithmic, so the track's own number is not the beat. */
+const typeBeat = (value: string) => {
+  const box = screen.getByRole("textbox", { name: `${T.play.ground} (s)` });
+  act(() => fireEvent.change(box, { target: { value } }));
+  act(() => fireEvent.blur(box));
+};
 const scene = () => screen.findByRole("img", { name: T.view_scene });
 
 beforeEach(() => {
@@ -69,10 +75,10 @@ describe("the mass that stays put", () => {
   it("does not call a line true that is as large as the floor's way but shifted in time", async () => {
     renderWithProviders(<SeismometerPage />);
     await scene();
-    setSlider(T.play.ground, "5");
+    typeBeat("5");
     setSlider(T.play.damping, "50");
     await says(fill(S.late, { written: "5.0", floor: "5.0", mass: "7.1" }));
-    setSlider(T.play.ground, "7");
+    typeBeat("7");
     setSlider(T.play.damping, "5");
     await says(fill(S.late, { written: "5.2", floor: "5.0", mass: "10.1" }));
   });

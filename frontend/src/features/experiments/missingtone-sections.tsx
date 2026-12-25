@@ -47,7 +47,7 @@ function PartialEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`\Delta = 0 \ \Rightarrow\ r\!\left(\tfrac{1}{f_0}\right) = \frac{1}{N} \sum_{n} \cos(2\pi n) = 1`}
+        tex={String.raw`\begin{gathered} \Delta = 0 \ \Rightarrow \\ r\!\left(\tfrac{1}{f_0}\right) = \frac{1}{N} \sum_{n} \cos(2\pi n) = 1 \end{gathered}`}
         reads={m("exact")}
         symbols={[
           { tex: "r", meaning: s("r") },

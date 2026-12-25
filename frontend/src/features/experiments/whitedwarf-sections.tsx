@@ -91,7 +91,7 @@ function StarEquations() {
       />
       <p>{m("numbers")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} M_\text{max} &= 2.018\,\frac{\sqrt{3\pi}}{2}\left(\frac{\hbar c}{G}\right)^{3/2}\frac{1}{(\mu_e m_u)^2} \\ &= 1.456\left(\frac{2}{\mu_e}\right)^{2} M_\odot \end{aligned}`}
+        tex={String.raw`\begin{aligned} M_\text{max} &= 2.018\,\frac{\sqrt{3\pi}}{2}\left(\frac{\hbar c}{G}\right)^{3/2} \\ &\quad \cdot \frac{1}{(\mu_e m_u)^2} \\ &= 1.456\left(\frac{2}{\mu_e}\right)^{2} M_\odot \end{aligned}`}
         reads={m("limit")}
         symbols={[
           { tex: String.raw`M_\text{max}`, meaning: s("Mmax"), unit: "kg" },

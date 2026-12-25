@@ -206,7 +206,7 @@ function RadiodishChoices({ watch, onChange }: { watch: Watch; onChange: (next: 
         onChange={(next: string[]) => onChange({ places: PLACES.filter((place) => next.includes(place)) })}
         options={PLACES.map((place) => ({ value: place, label: t(`experiments.radiodish.places.${place}`) }))}
       />
-      <div className="flex flex-wrap items-end gap-3">
+      <div className="flex flex-wrap items-end gap-3 pt-2">
         <ToggleGroup
           label={p("clean")}
           labelPlacement="above"

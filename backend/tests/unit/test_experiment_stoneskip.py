@@ -98,7 +98,7 @@ def test_at_25_m_s_the_spin_ends_it_after_19():
 
 def test_at_12_m_s_16_to_24_degrees_give_the_most_skips():
     tilts = [2.0 + 2 * i for i in range(35)]
-    counts = engine.skips_by_tilt(PAGE, tilts)
+    counts = [_shown(replace(PAGE, tilt_deg=tilt)).skips for tilt in tilts]
     assert max(counts) == 10
     assert [tilt for tilt, count in zip(tilts, counts, strict=True) if count == 10] == [16, 18, 20, 22, 24]
     assert counts[0] == 0 and counts[tilts.index(4)] == 3 and counts[tilts.index(50)] == 3
@@ -142,17 +142,6 @@ def test_the_wet_part_is_half_the_disc_at_half_its_length():
     assert engine.wet_m2(PAGE, way * math.sin(math.radians(PAGE.tilt_deg))) == pytest.approx(summed, rel=1e-6)
 
 
-def test_the_count_alone_is_the_flight_s():
-    """The count stops as the disc turns downwards again; the flight goes on, and never comes out after all."""
-    throws = [
-        Throw(v, b, a, d, h, 20.0)
-        for v, b, a in itertools.product((3.0, 12.0, 25.0), (2.0, 10.0, 45.0), (5.0, 20.0, 45.0))
-        for d, h in ((0.05, 0.00275), (0.12, 0.002))
-    ]
-    counts = [engine.skips(t) for t in throws]
-    assert counts == [len(follow(t).touches) - 1 for t in throws]
-
-
 def test_the_time_loop_s_step_is_fine_enough(monkeypatch):
     coarse = _shown(PAGE)
     monkeypatch.setattr(engine, "STEPS_A_RADIUS", 80)
@@ -171,13 +160,13 @@ def test_thinner_and_smaller_discs_skip_more_often_at_the_same_speed():
 
 def test_a_wider_disc_of_the_same_thickness_skips_less_often_while_the_spin_lasts():
     widths = (0.03, 0.04, 0.05, 0.06, 0.08, 0.10, 0.12)
-    assert [engine.skips(replace(PAGE, diameter_m=d, spin_hz=20.0)) for d in widths] == [13, 11, 10, 9, 8, 7, 7]
-    assert [engine.skips(replace(PAGE, diameter_m=d)) for d in widths] == [11, 11, 10, 9, 8, 7, 7]
+    assert [_shown(replace(PAGE, diameter_m=d, spin_hz=20.0)).skips for d in widths] == [13, 11, 10, 9, 8, 7, 7]
+    assert [_shown(replace(PAGE, diameter_m=d)).skips for d in widths] == [11, 11, 10, 9, 8, 7, 7]
     # The weight grows as the area: the speed that carries it is the same.
     carried = [engine.carry_speed_m_s(replace(PAGE, diameter_m=d)) for d in widths]
     assert carried == pytest.approx([carried[0]] * len(widths), rel=1e-12)
     # Where the spin ends it, the wider one holds its tilt longer.
-    assert [engine.skips(replace(PAGE, diameter_m=d, spin_hz=5.0)) for d in (0.05, 0.12)] == [2, 6]
+    assert [_shown(replace(PAGE, diameter_m=d, spin_hz=5.0)).skips for d in (0.05, 0.12)] == [2, 6]
 
 
 def test_the_engine_refuses_what_no_throw_can_be():

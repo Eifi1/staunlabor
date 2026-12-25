@@ -8,7 +8,7 @@ const DT = { tex: String.raw`\Delta T`, key: "foehn_dT", unit: "K" };
 
 export const CHECKS = exhibitChecks(cases, {
   aloft: {
-    tex: String.raw`\Delta T = T_L - T_0, \qquad T_0 = 15\ {}^\circ\text{C}, \quad T_L = 27\ {}^\circ\text{C}`,
+    tex: String.raw`\begin{aligned} \Delta T &= T_L - T_0 \\ T_0 &= 15\ {}^\circ\text{C} \\ T_L &= 27\ {}^\circ\text{C} \end{aligned}`,
     symbols: [DT, T0, TL],
   },
   poisson: {
@@ -23,7 +23,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   kilometre: {
-    tex: String.raw`\Delta T = (\Gamma_d - \gamma)\,z_B, \qquad \Gamma_d = 9.8\ \tfrac{\text{K}}{\text{km}}, \quad z_B = 1\ \text{km}`,
+    tex: String.raw`\begin{aligned} \Delta T &= (\Gamma_d - \gamma)\,z_B \\ \Gamma_d &= 9.8\ \tfrac{\text{K}}{\text{km}} \\ z_B &= 1\ \text{km} \end{aligned}`,
     symbols: [
       DT,
       { tex: String.raw`\Gamma_d`, key: "foehn_Gd", unit: "K/km" },
@@ -42,7 +42,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   rain: {
-    tex: String.raw`\begin{aligned} c_{pd}T_0 + L_v r_0 &= c_{pd}T_K + g z_K + L_v r_K \\ \Delta T &= \frac{L_v\,(r_0 - r_K)}{c_{pd}} \end{aligned}`,
+    tex: String.raw`\begin{aligned} c_{pd}T_0 + L_v r_0 &= c_{pd}T_K + g z_K \\ &\quad + L_v r_K \\ \Delta T &= \frac{L_v\,(r_0 - r_K)}{c_{pd}} \end{aligned}`,
     symbols: [
       { tex: String.raw`c_{pd}`, key: "foehn_cpd", unit: "J/(kg·K)" },
       T0,

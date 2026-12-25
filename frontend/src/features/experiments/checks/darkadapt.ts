@@ -5,7 +5,7 @@ const TIME = { tex: "t", key: "darkadapt_t", unit: "min" };
 
 export const CHECKS = exhibitChecks(cases, {
   slope: {
-    tex: String.raw`s = \frac{\lg T(14\ \text{min}) - \lg T(20\ \text{min})}{6\ \text{min}}`,
+    tex: String.raw`s = \tfrac{\lg T(14\ \text{min})\, -\, \lg T(20\ \text{min})}{6\ \text{min}}`,
     symbols: [
       { tex: "s", key: "darkadapt_s", unit: "1/min" },
       { tex: "T", key: "darkadapt_T" },
@@ -38,7 +38,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   flash: {
-    tex: String.raw`O = 1 - e^{-H/Q}, \qquad H = 10^{4.7}\ \text{Td·s}`,
+    tex: String.raw`\begin{gathered} O = 1 - e^{-H/Q}, \\ H = 10^{4.7}\ \text{Td·s} \end{gathered}`,
     symbols: [
       { tex: "O", key: "darkadapt_O" },
       { tex: "H", key: "darkadapt_H", unit: "Td·s" },

@@ -117,6 +117,8 @@ class Figures:
     lasts_s: float | None
     fall_s: float | None
     rayleigh_s: float | None
+    #: How much of Rayleigh's time is over when the bubble is half as wide.
+    half_s: float | None
     #: The wall's speed at a twentieth of the radius; the work the water does on the bubble; how long the ship takes for it.
     wall_m_s: float | None
     energy_j: float | None
@@ -241,6 +243,7 @@ def figures(snap: Snap, moments: list[Moment]) -> Figures:
     grown = begun is not None
     bang = grown and end.radius_m <= LEAST_SHARE * top.radius_m * 1.001
     energy = 4 / 3 * math.pi * top.radius_m**3 * margin
+    rayleigh = RAYLEIGH * top.radius_m * math.sqrt(RHO / margin)
     return Figures(
         drop_pa=drop,
         around_pa=around,
@@ -250,7 +253,8 @@ def figures(snap: Snap, moments: list[Moment]) -> Figures:
         largest_m=top.radius_m if grown else None,
         lasts_s=end.t_s - begun if begun is not None and bang else None,
         fall_s=end.t_s - top.t_s if bang else None,
-        rayleigh_s=RAYLEIGH * top.radius_m * math.sqrt(RHO / margin) if bang else None,
+        rayleigh_s=rayleigh if bang else None,
+        half_s=rayleigh * time_share(0.5) if bang else None,
         wall_m_s=-end.wall_m_s if bang else None,
         energy_j=energy if bang else None,
         ship_s=energy / loudness().ship_w if bang else None,

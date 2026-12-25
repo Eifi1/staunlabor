@@ -102,7 +102,7 @@ export function KetchupComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} \bar U &= \frac{nD}{2}\left(\frac{\tau_w - \tau_0}{K}\right)^{1/n}(1-\varphi)\,S, \qquad \varphi = \frac{\tau_0}{\tau_w} \\ S &= \frac{(1-\varphi)^2}{3n+1} + \frac{2\varphi(1-\varphi)}{2n+1} + \frac{\varphi^2}{n+1} \end{aligned}`}
+        tex={String.raw`\begin{aligned} \bar U &= \frac{nD}{2}\left(\frac{\tau_w - \tau_0}{K}\right)^{1/n}(1-\varphi)\,S \\ \varphi &= \frac{\tau_0}{\tau_w} \\ S &= \frac{(1-\varphi)^2}{3n+1} + \frac{2\varphi(1-\varphi)}{2n+1} \\ &\quad + \frac{\varphi^2}{n+1} \end{aligned}`}
         reads={c("speed")}
         symbols={[
           { tex: String.raw`\bar U`, meaning: s("U"), unit: "m/s" },

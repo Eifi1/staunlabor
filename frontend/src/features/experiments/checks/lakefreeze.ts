@@ -25,11 +25,11 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "t", key: "lakefreeze_t", unit: "d" }, TAU, T, PEAK, AIR, ...HEAT, DEPTH, LOSS],
   },
   plain: {
-    tex: String.raw`t_1 = \tau\,\ln\frac{T_0 - T_\mathrm{a}}{0 - T_\mathrm{a}} = 12.11\ \text{d}\cdot\ln 2`,
+    tex: String.raw`\begin{aligned} t_1 &= \tau\,\ln\frac{T_0 - T_\mathrm{a}}{0 - T_\mathrm{a}} \\ &= 12.11\ \text{d}\cdot\ln 2 \end{aligned}`,
     symbols: [FIRST, TAU, T, AIR],
   },
   first: {
-    tex: String.raw`t_1 = \frac{\rho_\mathrm{w}\,c}{\gamma}\left(D\,\ln\frac{T_0 - T_\mathrm{a}}{T_\mathrm{m} - T_\mathrm{a}} + d\,\ln\frac{T_\mathrm{m} - T_\mathrm{a}}{0 - T_\mathrm{a}}\right)`,
+    tex: String.raw`\begin{aligned} t_1 &= \frac{\rho_\mathrm{w}\,c}{\gamma}\left(D\,\ln\frac{T_0 - T_\mathrm{a}}{T_\mathrm{m} - T_\mathrm{a}}\right. \\ &\qquad \left. +\, d\,\ln\frac{T_\mathrm{m} - T_\mathrm{a}}{0 - T_\mathrm{a}}\right) \end{aligned}`,
     symbols: [FIRST, ...HEAT, LOSS, DEPTH, STIR, T, PEAK, AIR],
   },
   floating: {
@@ -46,7 +46,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   solid: {
-    tex: String.raw`t_3 = t_1 + \frac{\rho_\mathrm{w}\left(c\,(D - d)\,T_\mathrm{m} + L\,D\right)}{\gamma\,(0 - T_\mathrm{a})}`,
+    tex: String.raw`\begin{aligned} t_3 = t_1 &+ \frac{\rho_\mathrm{w}\,c\,(D - d)\,T_\mathrm{m}}{\gamma\,(0 - T_\mathrm{a})} \\ &+ \frac{\rho_\mathrm{w}\,L\,D}{\gamma\,(0 - T_\mathrm{a})} \end{aligned}`,
     symbols: [{ tex: "t_3", key: "lakefreeze_t3", unit: "d" }, FIRST, ...HEAT, DEPTH, STIR, PEAK, FUSION, LOSS, AIR],
   },
 });

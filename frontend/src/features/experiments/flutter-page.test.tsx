@@ -81,6 +81,18 @@ describe("the wind that shook a bridge apart", () => {
     await waitFor(() => expect(sliderText(F.play.wind)).toMatch(/^68/));
   });
 
+  it("draws the swirls that are on their way over the deck, and none without wind", async () => {
+    renderWithProviders(<FlutterPage />);
+    const drawing = await scene();
+    const swirls = () => drawing.querySelectorAll('path[d^="M-11,0"]').length;
+    // In that morning's wind a swirl crosses in half a swing: of the last ones only the upper one is still there.
+    expect(swirls()).toBe(1);
+    setSlider(F.play.wind, "8");
+    await waitFor(() => expect(swirls()).toBe(4));
+    setSlider(F.play.wind, "0");
+    await waitFor(() => expect(swirls()).toBe(0));
+  });
+
   it("moves the limit up with a stiffer deck, which six times as stiff stands that wind", async () => {
     renderWithProviders(<FlutterPage />);
     await scene();

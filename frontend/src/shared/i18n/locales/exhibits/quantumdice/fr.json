@@ -53,7 +53,7 @@
         "seed": "Votre graine secrète",
         "seed_hint": "L’ordinateur commence à calculer avec ce nombre. La même graine donne toujours la même suite.",
         "seed_bits": "Longueur de la graine",
-        "seed_bits_hint": "Avec k bits, il y a 2^k graines : 65 536 pour 16 bits. La machine les essaie toutes. Le repère à 15 : autant de clés qu’en a laissé une erreur dans Debian.",
+        "seed_bits_hint": "Avec k bits, il y a 2ᵏ graines : 65 536 pour 16 bits. La machine les essaie toutes. Le repère à 15 : autant de clés qu’en a laissé une erreur dans Debian.",
         "bits": "Bits jusqu’ici",
         "one": "Un bit de plus",
         "status": {
@@ -77,9 +77,9 @@
       },
       "model": {
         "answer": "Le vrai hasard existe-t-il ? Selon la lecture habituelle de la théorie quantique, oui. Le chemin que prend un photon isolé sur un miroir semi-transparent n’est, d’après elle, fixé nulle part à l’avance. Aucune suite de nombres ne peut le prouver. Le hasard ordinaire d’un ordinateur, lui, est calculé : qui connaît la règle et la graine connaît chaque bit d’avance.",
-        "generator": "La règle de Park et Miller (1988) : chaque nombre est le précédent multiplié par 16 807, dont on garde le reste de la division par m. Le bit vaut 1 si le nombre se trouve dans la moitié supérieure. X₀ est la graine ; le premier bit vient de X₂, car X₁ est toujours petit pour les petites graines.",
+        "generator": "La règle de Park et Miller (1988) : chaque nombre est le précédent multiplié par 16 807, dont on garde le reste de la division par m. Le bit vaut 1 si le nombre se trouve dans la moitié supérieure. X₀ est la graine ; le premier bit vient de X₂, car X₁ est toujours petit pour les petites graines.",
         "left": "Une mauvaise graine survit à chaque bit avec une probabilité d’environ ½. Voilà combien de graines conviennent encore en moyenne après n bits. Avec la graine 1905, il y en a 273 après 8 bits, et après 18 seulement la bonne.",
-        "usual": "Voilà combien de bits il faut en moyenne pour que la bonne reste seule : 17,3 pour une longueur de 16 bits. Après 33 bits au plus tard, chacune des 65 536 graines est trouvée, et la machine gagne tous les paris suivants.",
+        "usual": "Voilà combien de bits il faut en moyenne pour que la bonne reste seule : 17,3 pour une longueur de 16 bits. Après 33 bits au plus tard, chacune des 65 536 graines est trouvée, et la machine gagne tous les paris suivants.",
         "photon": "Sur le miroir semi-transparent, il n’y a pas de graine à trouver. Avec les premiers photons de cette page, il en reste une par hasard après le bit 18, et aucune après le bit 21. Dès le bit 34, la machine gagne 80 paris sur 167, environ la moitié. Le photon isolé ne se prédit pas, le motif de beaucoup d’entre eux, si :",
         "independent": "Ce que dit la théorie quantique d’un miroir qui laisse passer exactement la moitié : toute suite de n bits est aussi probable. Ce qui est tombé avant ne dit rien du bit suivant. C’est pourquoi aucune façon de parier n’aide.",
         "bell": "L’interprétation n’est pas tranchée. Dans celle de de Broglie et Bohm, tout est fixé, et pourtant les mêmes fréquences en sortent ; le photon n’y est pas plus prévisible, car son point de départ exact reste inconnu. Que les particules portent simplement en elles des réponses toutes faites, c’est ce que contredisent des expériences avec des paires intriquées :",
@@ -97,12 +97,12 @@
       "sweet": {
         "trick": "Le hasard calculé ne se trahit pas par son allure. Il n’y a qu’autant de suites que de graines, et chaque bit en raye environ la moitié. Deux fois plus de graines ne coûtent donc à la machine qu’un bit de plus. Ce qui la freine vraiment, c’est le temps de les essayer.",
         "caption": "Toutes les graines essayées une fois, en supposant un milliard par seconde. La barre est la longueur de la graine, le temps est à côté. Cela ne vaut que si le générateur ne permet aucun raccourci.",
-        "debian": "Trop peu de graines, c’est vraiment arrivé : une modification du programme OpenSSL dans Debian Linux n’a laissé que 32 768 clés privées différentes, autant qu’en donnent 15 bits. Elle figurait dans la version de septembre 2006."
+        "debian": "Trop peu de graines, c’est vraiment arrivé : une modification du programme OpenSSL dans Debian Linux n’a laissé que 32 768 clés privées différentes, autant qu’en donnent 15 bits. Elle figurait dans la version de septembre 2006."
       },
       "symbols": {
         "X": "nombre i du générateur ; X₀ est la graine",
         "b": "bit numéro i, 0 ou 1",
-        "m": "nombre par lequel on divise, 2 147 483 647",
+        "m": "nombre par lequel on divise, 2 147 483 647",
         "R": "graines qui conviennent après n bits, en moyenne",
         "k": "longueur de la graine en bits",
         "n": "nombre de bits",
@@ -124,7 +124,7 @@
           "minstd": {
             "title": "Le dix-millième nombre",
             "setting": "Graine 1, dix mille pas de la règle.",
-            "reads": "La norme C++ exige de ce générateur le nombre 1 043 618 065.",
+            "reads": "La norme C++ exige de ce générateur le nombre 1 043 618 065.",
             "why": "Vérifie pas à pas la règle de l’ordinateur."
           },
           "frequency": {

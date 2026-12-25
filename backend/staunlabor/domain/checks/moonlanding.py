@@ -142,7 +142,7 @@ CASES: tuple[Case, ...] = (
         unit="m",
         # (150 m · 1.625 m/s² + (5² − 1²)/2 m²/s²) over 43 600 N / 7420 kg.
         expected=lambda: (_G * 150 + (5**2 - 1**2) / 2) * _M0 / 43_600,
-        measured=lambda: engine.latest_m(_PAGE) or math.inf,
+        measured=lambda: engine.figures(_PAGE).latest_m or math.inf,
         # A two-hundredth: by hand the lander keeps its mass; it loses under one in a hundred of it on the way.
         tolerance=0.005,
         sources=(_WORK,),

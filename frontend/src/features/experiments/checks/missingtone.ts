@@ -3,7 +3,7 @@ import cases from "./missingtone.json";
 
 export const CHECKS = exhibitChecks(cases, {
   telephone: {
-    tex: String.raw`P = f_0, \qquad f_0 = 150\ \text{Hz}, \quad n f_0 \ge 300\ \text{Hz}`,
+    tex: String.raw`\begin{gathered} P = f_0 \\ f_0 = 150\ \text{Hz}, \quad n f_0 \ge 300\ \text{Hz} \end{gathered}`,
     symbols: [
       { tex: "P", key: "missingtone_P", unit: "Hz" },
       { tex: "f_0", key: "missingtone_f0", unit: "Hz" },
@@ -33,7 +33,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   slope: {
-    tex: String.raw`\begin{aligned} P &= f_0 + \frac{\Delta}{k} \\ f_0 &= 200\ \text{Hz}, \quad \Delta = 40\ \text{Hz}, \quad k = 10 \end{aligned}`,
+    tex: String.raw`\begin{aligned} P &= f_0 + \frac{\Delta}{k} \\ f_0 &= 200\ \text{Hz} \\ \Delta &= 40\ \text{Hz}, \quad k = 10 \end{aligned}`,
     symbols: [
       { tex: "P", key: "missingtone_P", unit: "Hz" },
       { tex: "f_0", key: "missingtone_f0", unit: "Hz" },
@@ -42,7 +42,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   line: {
-    tex: String.raw`w = 1 - \frac{\tau}{T}, \qquad \tau = 10\ \text{ms}, \quad T = 33\ \text{ms}`,
+    tex: String.raw`\begin{gathered} w = 1 - \frac{\tau}{T} \\ \tau = 10\ \text{ms}, \quad T = 33\ \text{ms} \end{gathered}`,
     symbols: [
       { tex: "w", key: "missingtone_w" },
       { tex: String.raw`\tau`, key: "missingtone_tau", unit: "ms" },

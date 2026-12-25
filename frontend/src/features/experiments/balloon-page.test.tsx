@@ -80,7 +80,7 @@ describe("the hot-air balloon", () => {
     renderWithProviders(<BalloonPage />);
     await scene();
     vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
-    press(DEFAULT_PLAY_CONTROLS_LABELS.run);
+    press(DEFAULT_PLAY_CONTROLS_LABELS.start);
     // One frame an `act`, so that each sees the last one's temperature.
     for (let i = 0; i < 1200; i += 1) act(() => void vi.advanceTimersByTime(16));
     expect(status()).toContain(fill(S.floats, { inside: "120.0", height: "4,326" }));

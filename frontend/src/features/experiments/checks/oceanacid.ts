@@ -8,11 +8,11 @@ export const CHECKS = exhibitChecks(cases, {
   surface: { tex: String.raw`\mathrm{pH} = 8.07 \pm 0.02`, symbols: pH },
   before: { tex: String.raw`\mathrm{pH} = 8.17`, symbols: pH },
   gas: {
-    tex: String.raw`[\mathrm{CO_2^*}] = e^{-3.5617} \cdot 10^{-3} = 28.4 \cdot 10^{-6}`,
+    tex: String.raw`\begin{aligned} [\mathrm{CO_2^*}] &= e^{-3.5617} \cdot 10^{-3} \\ &= 28.4 \cdot 10^{-6} \end{aligned}`,
     symbols: [{ tex: String.raw`[\mathrm{CO_2^*}]`, key: "oceanacid_CO2", unit: "mol/kg" }],
   },
   needed: {
-    tex: String.raw`\begin{aligned} [\mathrm{CO_3^{2-}}] &= \frac{K_\mathrm{sp}}{[\mathrm{Ca^{2+}}]} \\ &= \frac{6.48 \cdot 10^{-7}}{0.01028} = 63.1 \cdot 10^{-6} \end{aligned}`,
+    tex: String.raw`\begin{aligned} [\mathrm{CO_3^{2-}}] &= \frac{K_\mathrm{sp}}{[\mathrm{Ca^{2+}}]} \\ &= \frac{6.48 \cdot 10^{-7}}{0.01028} \\ &= 63.1 \cdot 10^{-6} \end{aligned}`,
     symbols: [
       { tex: String.raw`[\mathrm{CO_3^{2-}}]`, key: "oceanacid_CO3", unit: "mol/kg" },
       { tex: String.raw`K_\mathrm{sp}`, key: "oceanacid_Ksp", unit: "(mol/kg)²" },

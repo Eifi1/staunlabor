@@ -9,7 +9,7 @@ const DISTANCE = { tex: "D", key: "nightsound_D", unit: "m" };
 
 export const CHECKS = exhibitChecks(cases, {
   shadow: {
-    tex: String.raw`\begin{aligned} x_{\text{S}} &= \frac{2T_0}{\beta}\left[\arcsin\sqrt{u} + \sqrt{u(1 - u)}\right], \\ u &= \frac{\beta h}{T_0}, \quad \beta = 0.1\ \tfrac{\text{K}}{\text{m}} \end{aligned}`,
+    tex: String.raw`\begin{aligned} x_{\text{S}} &= \frac{2T_0}{\beta}\left[\arcsin\sqrt{u}\right. \\ &\quad \left. + \sqrt{u(1 - u)}\right] \\ u &= \frac{\beta h}{T_0}, \quad \beta = 0.1\ \tfrac{\text{K}}{\text{m}} \end{aligned}`,
     symbols: [
       { tex: String.raw`x_{\text{S}}`, key: "nightsound_xS", unit: "m" },
       { tex: "T_0", key: "nightsound_T0", unit: "K" },
@@ -27,11 +27,11 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "n", key: "nightsound_n" }],
   },
   limit: {
-    tex: String.raw`\cos\alpha_{\text{m}} = \frac{c(h)}{c(H)}, \qquad h = 1.6\ \text{m}, \quad H = 10\ \text{m}`,
+    tex: String.raw`\begin{gathered} \cos\alpha_{\text{m}} = \frac{c(h)}{c(H)} \\ h = 1.6\ \text{m}, \quad H = 10\ \text{m} \end{gathered}`,
     symbols: [LIMIT, { tex: "c", key: "nightsound_c", unit: "m/s" }, H1, LAYER],
   },
   climb: {
-    tex: String.raw`\begin{aligned} z &= H + (D - x_1 - x_2)\,\frac{x_2}{R - H}, \\ x_1 &= \sqrt{2Rh - h^2}, \quad x_2 = \sqrt{2RH - H^2} \end{aligned}`,
+    tex: String.raw`\begin{aligned} z &= H + (D - x_1 - x_2) \\ &\quad \cdot \frac{x_2}{R - H} \\ x_1 &= \sqrt{2Rh - h^2} \\ x_2 &= \sqrt{2RH - H^2} \end{aligned}`,
     symbols: [
       { tex: "z", key: "nightsound_z", unit: "m" },
       DISTANCE,

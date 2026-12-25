@@ -3,7 +3,7 @@ import cases from "./flicker.json";
 
 export const CHECKS = exhibitChecks(cases, {
   slope: {
-    tex: String.raw`b = 15\ \text{Hz}, \qquad f_g \approx a + b\,\log_{10} I`,
+    tex: String.raw`\begin{gathered} b = 15\ \text{Hz}, \\ f_g \approx a + b\,\log_{10} I \end{gathered}`,
     symbols: [
       { tex: "b", key: "flicker_b", unit: "Hz" },
       { tex: "f_g", key: "flicker_fg", unit: "Hz" },
@@ -12,14 +12,14 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   retina: {
-    tex: String.raw`\log_{10} I = 4.5, \qquad L = 5000\ \text{cd/m}^2`,
+    tex: String.raw`\begin{gathered} \log_{10} I = 4.5, \\ L = 5000\ \text{cd/m}^2 \end{gathered}`,
     symbols: [
       { tex: "I", key: "flicker_I", unit: "Td" },
       { tex: "L", key: "flicker_L", unit: "cd/m²" },
     ],
   },
   projector: {
-    tex: String.raw`f_g \approx 65\ \text{Hz}, \qquad L = 236\ \text{cd/m}^2`,
+    tex: String.raw`\begin{gathered} f_g \approx 65\ \text{Hz}, \\ L = 236\ \text{cd/m}^2 \end{gathered}`,
     symbols: [
       { tex: "f_g", key: "flicker_fg", unit: "Hz" },
       { tex: "L", key: "flicker_L", unit: "cd/m²" },

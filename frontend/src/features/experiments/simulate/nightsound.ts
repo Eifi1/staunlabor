@@ -46,6 +46,7 @@ export interface NightsoundFigures {
   limit_deg: number | null;
   gain_db: number | null;
   lead_m: number;
+  flat_m: number;
 }
 
 /** The engine's `Setup.__post_init__`: the same bounds, the same refusals. */
@@ -171,6 +172,7 @@ export function figures(s: Setup, found: number[] = ways(s)): NightsoundFigures 
     limit_deg: g > 0 ? (limit(g) * 180) / Math.PI : null,
     gain_db: gainDb(g, s.distance_m),
     lead_m: (s.distance_m * g * LAYER_M) / c0,
+    flat_m: flatRay(s, s.distance_m),
   };
 }
 

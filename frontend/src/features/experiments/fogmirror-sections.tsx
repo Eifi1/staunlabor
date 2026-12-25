@@ -99,7 +99,7 @@ export function FogmirrorComputed() {
     <>
       <p>{c("system")}</p>
       <Formula
-        tex={String.raw`h = \frac{k}{H}\left(0.68 + \frac{0.67\,\mathrm{Ra}^{1/4}}{\left(1 + (0.492/\mathrm{Pr})^{9/16}\right)^{4/9}}\right)`}
+        tex={String.raw`\begin{aligned} h ={} & \frac{k}{H}\,\Bigg(0.68 \\ & + \frac{0.67\,\mathrm{Ra}^{1/4}}{\left(1 + (0.492/\mathrm{Pr})^{9/16}\right)^{4/9}}\Bigg) \end{aligned}`}
         reads="computed.plate"
         symbols={["h", "k", "H", "Ra", "Pr"]}
       />

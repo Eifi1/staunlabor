@@ -21,9 +21,9 @@ const status = () =>
     .map((element) => element.textContent)
     .join(" ");
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
-/** Types `value` into a slider's number. */
-const typeIn = (name: string, value: string) => {
-  const box = screen.getByRole("textbox", { name });
+/** Types `value` into a slider's number; the field's name carries the unit. */
+const typeIn = (name: string, unit: string, value: string) => {
+  const box = screen.getByRole("textbox", { name: `${name} (${unit})` });
   act(() => fireEvent.change(box, { target: { value } }));
   act(() => fireEvent.blur(box));
 };
@@ -61,31 +61,31 @@ describe("lime swapped for salt", () => {
   it("softens until the beads are full, and lets the hardness through then", async () => {
     renderWithProviders(<SoftenerPage />);
     await scene();
-    typeIn(X.play.passed_water, "125");
+    typeIn(X.play.passed_water, "L", "125");
     expect(status()).toContain(fill(S.soft, { amount: "125", out: "0.0", hard: "30", held: "75" }));
-    typeIn(X.play.passed_water, "250");
+    typeIn(X.play.passed_water, "L", "250");
     expect(status()).toContain(fill(S.spent, { amount: "250", held: "100" }));
   });
 
   it("frees full beads with salt, and turns back to water with what is left on them", async () => {
     renderWithProviders(<SoftenerPage />);
     await scene();
-    typeIn(X.play.passed_water, "250");
+    typeIn(X.play.passed_water, "L", "250");
     press(X.play.to_brine);
     expect(status()).toContain(`${fill(S.brine, { amount: "100", held: "9" })} ${S.brine_done}`);
     press(X.play.to_water);
-    typeIn(X.play.passed_water, "0");
+    typeIn(X.play.passed_water, "L", "0");
     expect(status()).toContain(fill(S.start, { hard: "30", held: "9" }));
   });
 
   it("says that the first water comes out hard after too little salt", async () => {
     renderWithProviders(<SoftenerPage />);
     await scene();
-    typeIn(X.play.salt, "20");
-    typeIn(X.play.passed_water, "250");
+    typeIn(X.play.salt, "g", "20");
+    typeIn(X.play.passed_water, "L", "250");
     press(X.play.to_brine);
     press(X.play.to_water);
-    typeIn(X.play.passed_water, "0");
+    typeIn(X.play.passed_water, "L", "0");
     expect(status()).toContain(fill(S.start_spent, { held: "66" }));
   });
 

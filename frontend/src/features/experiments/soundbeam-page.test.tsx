@@ -73,7 +73,7 @@ describe("the sound that takes aim", () => {
     press(button(M.play.take_aim));
     playTone("2000");
     await says(fill(S.many, { n: "2" }), S.seat_full);
-    playTone("200");
+    playTone("150");
     await says(fill(S.right, { deg: "30" }), S.wide, S.seat_full);
     playTone("500");
     setSlider(M.play.delay, "600");

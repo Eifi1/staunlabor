@@ -110,7 +110,7 @@ export function MachbandsComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} M &= L_0 + \Delta L\,\frac{J(x + \tfrac{W}{2}) - J(x - \tfrac{W}{2})}{W} \\ J(x) &= x\,\Phi\!\left(\tfrac{x}{s}\right) + s\,\varphi\!\left(\tfrac{x}{s}\right) \end{aligned}`}
+        tex={String.raw`\begin{aligned} M &= L_0 + \frac{\Delta L}{W}\,\big(J(x + \tfrac{W}{2}) \\ &\qquad - J(x - \tfrac{W}{2})\big) \\ J(x) &= x\,\Phi\!\left(\tfrac{x}{s}\right) + s\,\varphi\!\left(\tfrac{x}{s}\right) \end{aligned}`}
         reads={c("mean")}
         symbols={[
           { tex: "M", meaning: s("M") },

@@ -41,7 +41,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [T, RHO, { tex: "h", key: "spaceelevator_h", unit: "m" }, R, GM, OMEGA],
   },
   cabin: {
-    tex: String.raw`\frac{a(R+h)}{a(R)}, \qquad a(r) = \frac{GM}{r^2} - \omega^2 r`,
+    tex: String.raw`\begin{gathered} \frac{a(R+h)}{a(R)} \\ a(r) = \frac{GM}{r^2} - \omega^2 r \end{gathered}`,
     symbols: [
       { tex: "a", key: "spaceelevator_a", unit: "m/s²" },
       { tex: "h", key: "spaceelevator_h", unit: "m" },

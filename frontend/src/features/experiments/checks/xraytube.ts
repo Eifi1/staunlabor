@@ -10,7 +10,7 @@ const SHARE = [
 
 export const CHECKS = exhibitChecks(cases, {
   end: {
-    tex: String.raw`\lambda_{\min} = \frac{1239.8\ \text{kV}\cdot\text{pm}}{U}, \qquad U = 60\ \text{kV}`,
+    tex: String.raw`\begin{aligned} \lambda_{\min} &= \frac{1239.8\ \text{kV}\cdot\text{pm}}{U} \\ U &= 60\ \text{kV} \end{aligned}`,
     symbols: [{ tex: String.raw`\lambda_{\min}`, key: "xraytube_lambda", unit: "pm" }, VOLTAGE],
   },
   share: {
@@ -18,15 +18,15 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [...SHARE, VOLTAGE, NUMBER],
   },
   nicholas: {
-    tex: String.raw`W = 1000\ \text{J}\cdot\eta, \qquad \eta = 0.0039`,
+    tex: String.raw`\begin{aligned} W &= 1000\ \text{J}\cdot\eta \\ \eta &= 0.0039 \end{aligned}`,
     symbols: SHARE,
   },
   moseley: {
-    tex: String.raw`E \approx \tfrac{3}{4}\,(Z - 1)^2 \cdot 13.6\ \text{eV}, \qquad Z = 29`,
+    tex: String.raw`\begin{aligned} E &\approx \tfrac{3}{4}\,(Z - 1)^2 \cdot 13.6\ \text{eV} \\ Z &= 29 \end{aligned}`,
     symbols: [{ tex: "E", key: "xraytube_E", unit: "keV" }, NUMBER],
   },
   lines: {
-    tex: String.raw`\begin{aligned} N &= 10^6\,\frac{4\pi\,C_K}{n_e}\left(\frac{U}{U_K} - 1\right)^{1.67} \\ U &= 100\ \text{kV}, \quad U_K = 69.525\ \text{kV} \end{aligned}`,
+    tex: String.raw`\begin{aligned} N &= 10^6\,\frac{4\pi\,C_K}{n_e} \\ &\quad \cdot \left(\frac{U}{U_K} - 1\right)^{1.67} \\ U &= 100\ \text{kV} \\ U_K &= 69.525\ \text{kV} \end{aligned}`,
     symbols: [
       { tex: "N", key: "xraytube_N" },
       { tex: "C_K", key: "xraytube_C", unit: "1/(s·mA·sr)" },

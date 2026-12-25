@@ -280,3 +280,25 @@ def planned(lander: Lander, ignition_m: float) -> Landing:
 def hover_kg_s(lander: Lander) -> float:
     """What a second of standing still costs with the full tank, kg."""
     return (DRY_KG + lander.fuel_kg) * MOON_G / EXHAUST_M_S
+
+
+@dataclass(frozen=True)
+class Figures:
+    #: The last moment, and where the engine is lit one second after it, m; ``None`` where no brake is enough.
+    latest_m: float | None
+    second_late_m: float | None
+    #: Where the engine must be lit for the softest landing there is, m.
+    gentlest_m: float
+    #: What a second of standing still costs, kg.
+    second_kg: float
+
+
+def figures(lander: Lander) -> Figures:
+    """What the page's buttons, tiles and status say of a lander before it flies."""
+    latest = latest_m(lander)
+    return Figures(
+        latest_m=latest,
+        second_late_m=None if latest is None else later_m(lander, latest, 1.0),
+        gentlest_m=gentlest_m(lander),
+        second_kg=hover_kg_s(lander),
+    )

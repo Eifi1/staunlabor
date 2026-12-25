@@ -102,7 +102,9 @@ def _found_again() -> float:
 
 def _full_t() -> float:
     own = engine.own_fields(_PAGE)
-    regions, _ = engine.drive(_PAGE, own, (-1,) * len(own), -engine.FAR, engine.FAR)
+    # As on the page: from the nail that was heated and cooled without a field.
+    cooled = engine.heated(_PAGE, own, 0.0, 1)
+    regions, _ = engine.drive(_PAGE, own, cooled, 0.0, engine.FAR)
     return engine.magnetisation(regions) * engine.FULL_T
 
 

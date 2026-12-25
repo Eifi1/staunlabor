@@ -351,7 +351,7 @@ function ChimneyfallPlay({ start, preview = false, paused = false }: { start: Ch
       hint={p("play.hint")}
       actions={
         <>
-          <RunPauseButton running={running && !over} onRunningChange={run} />
+          <RunPauseButton running={running && !over} onRunningChange={run} started={now > 0 && !over} />
           <RestartButton onClick={() => setClock(0)} onRunningChange={setRunning} />
         </>
       }

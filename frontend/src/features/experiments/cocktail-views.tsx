@@ -182,10 +182,12 @@ export function PartyView({ party, figures, both }: { party: Party; figures: Coc
       aria-label={t("experiments.cocktail.view_party")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <text x={10} y={20} fontSize={15} fontWeight={600} fill={hue(VOICE_HUE)}>
+      <circle cx={16} cy={15} r={6} fill={hue(VOICE_HUE)} />
+      <text x={28} y={20} fontSize={15} fontWeight={600} className="fill-current">
         {s("voice")}
       </text>
-      <text x={286} y={20} fontSize={15} fontWeight={600} textAnchor="end" fill={hue(NOISE_HUE)}>
+      <circle cx={280} cy={15} r={6} fill={hue(NOISE_HUE)} />
+      <text x={268} y={20} fontSize={15} fontWeight={600} textAnchor="end" className="fill-current">
         {s("noise")}
       </text>
       {room && (
@@ -203,7 +205,7 @@ export function PartyView({ party, figures, both }: { party: Party; figures: Coc
         word={s(both ? "both" : "plugged")}
         lines={both ? trace(party.level_db, figures.gain_db, TRACE.both) : null}
       />
-      <text x={(TRACE.left + TRACE.right) / 2} y={290} fontSize={13} textAnchor="middle" fill={hue(VOICE_HUE)}>
+      <text x={(TRACE.left + TRACE.right) / 2} y={290} fontSize={13} textAnchor="middle" className="fill-current">
         {s("tone")}
       </text>
     </svg>
@@ -285,7 +287,7 @@ export function AroundChart({ party, figures }: { party: Party; figures: Cocktai
             strokeWidth={2}
             strokeDasharray="6 4"
           />
-          <text x={10} y={36} fontSize={12} fill={hue(VOICE_HUE)}>
+          <text x={10} y={36} fontSize={12} className="fill-current">
             {t("experiments.cocktail.chart.needs")}
           </text>
         </>

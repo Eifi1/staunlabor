@@ -2,7 +2,7 @@ import { exhibitChecks } from "../check-types";
 import cases from "./silo.json";
 
 const share = {
-  tex: String.raw`\frac{P}{m} = \frac{M}{m}\left(1 - e^{-m/M}\right), \qquad M = \frac{\rho\,s^3}{4K}`,
+  tex: String.raw`\begin{aligned} \frac{P}{m} &= \frac{M}{m}\left(1 - e^{-m/M}\right) \\ M &= \frac{\rho\,s^3}{4K} \end{aligned}`,
   symbols: [
     { tex: "P", key: "silo_P", unit: "kg" },
     { tex: "m", key: "silo_m", unit: "kg" },

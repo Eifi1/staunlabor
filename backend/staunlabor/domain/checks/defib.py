@@ -73,16 +73,32 @@ _BRANCH = Source(
 _A, _B, _EPSILON = 0.84, 0.07, 0.08
 _CLASSROOM = engine.Jolt(energy_j=400.0, capacitance_uf=8.0, resistance_ohm=1000.0)
 _PAGE = engine.Jolt()
-#: A disturbance so small that its square does not count.
-_SMALL = 1e-6
+#: How long the jolted sheet is left alone before it is read, in steps: 20 time units, by when it has long been silent.
+_LEFT_ALONE = 800
 
 
 def _dying_rate() -> float:
-    """How fast a small even disturbance of a sheet at rest falls in one step of the engine, per time unit."""
+    """How fast what is left of the page's whirl falls in one step, per time unit, once the page's jolt has silenced it
+    and no pacemaker beats. Summed over the sheet: what one cell hands its neighbour stays in the sum (``q = 0``)."""
+    sheet = engine.fibrillating()
+    engine.shock(sheet, _PAGE.strength)
+    engine.advance(sheet, _LEFT_ALONE, False)
+    before = sum(sheet.u)
+    engine.advance(sheet, 1, False)
+    return (1 - sum(sheet.u) / before) / engine.STEP
+
+
+def _reach_of_the_jolt() -> float:
+    """The highest ``v`` at which a cell lifted from ``u = 0`` by the page's jolt still rises in the next step."""
     cells = engine.WIDTH * engine.HEIGHT
-    sheet = engine.Sheet(u=[_SMALL] * cells, v=[0.0] * cells, steps=0, next_beat=engine.PACE_STEPS)
-    engine.advance(sheet, 1, True)
-    return (1 - sheet.u[cells // 2] / _SMALL) / engine.STEP
+    low, high = 0.0, 1.0
+    for _ in range(40):
+        middle = (low + high) / 2
+        sheet = engine.Sheet(u=[0.0] * cells, v=[middle] * cells, steps=0, next_beat=engine.PACE_STEPS)
+        engine.shock(sheet, _PAGE.strength)
+        engine.advance(sheet, 1, False)
+        low, high = (middle, high) if sheet.u[0] > _PAGE.strength else (low, middle)
+    return low
 
 
 def _setting(jolt: engine.Jolt) -> dict[str, float | str]:
@@ -143,7 +159,7 @@ CASES: tuple[Case, ...] = (
         # b/(aε) = 0.07/(0.84 · 0.08) = 1.0417 a time unit, for a disturbance the same everywhere (q = 0).
         expected=lambda: _B / (_A * _EPSILON),
         measured=_dying_rate,
-        # One step of Euler's rule on a millionth: the square of the disturbance is left, some 10⁻⁵ of the rate.
+        # What the cells still lack of their recovery (v, some 10⁻⁸) is left.
         tolerance=1e-4,
         sources=(_REST, _MODEL),
         setting=_setting(_PAGE),
@@ -153,7 +169,7 @@ CASES: tuple[Case, ...] = (
         unit="",
         # (v + b)/a = 0.8 solved for v: 0.84 · 0.8 − 0.07 = 0.602.
         expected=lambda: _A * 0.8 - _B,
-        measured=lambda: engine.figures(_PAGE).reach,
+        measured=_reach_of_the_jolt,
         tolerance=1e-9,
         sources=(_BRANCH, _MODEL),
         derived=True,

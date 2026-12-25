@@ -155,6 +155,16 @@ def _cube_by_steps() -> float:
     return k * step
 
 
+def _bar_full() -> float:
+    """The minute at which the bar under the locked pot at the sea, the share softened, reaches 0.9, by halving."""
+    water = engine.figures(engine.Cooker()).locked.water_c
+    low, high = 0.0, 20.0
+    for _ in range(40):
+        middle = (low + high) / 2
+        low, high = (middle, high) if engine.softened(2.0, water, middle) < 0.9 else (low, middle)
+    return high
+
+
 def _setting(**values: float) -> dict[str, float | str]:
     """What "Set it up" sets: the page's start, and what the case changes."""
     return {"valve_bar": 1.0, "edge_cm": 2.0, "height_m": 0.0, **values}
@@ -220,7 +230,7 @@ CASES: tuple[Case, ...] = (
         key="steps",
         unit="min",
         expected=_cube_by_steps,
-        measured=lambda: engine.figures(engine.Cooker()).locked.done_min,
+        measured=_bar_full,
         # The hand's sum stops at a whole thousandth of a minute.
         tolerance=5e-4,
         sources=(_SPREAD, _LAW, _PLACE),

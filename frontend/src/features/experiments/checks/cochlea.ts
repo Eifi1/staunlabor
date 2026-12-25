@@ -36,7 +36,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   peak: {
-    tex: String.raw`\begin{aligned} x &= L \left(1 - \frac{1}{2.1} \log_{10}\!\left(\frac{f}{165.4} + 0.88\right)\right) \\ f &= 2000 \end{aligned}`,
+    tex: String.raw`\begin{gathered} 2.1 \left(1 - \frac{x}{L}\right) \\ {} = \log_{10}\!\left(\frac{f}{165.4} + 0.88\right) \\ f = 2000 \end{gathered}`,
     symbols: [
       { tex: "x", key: "cochlea_x", unit: "mm" },
       { tex: "L", key: "cochlea_L", unit: "mm" },

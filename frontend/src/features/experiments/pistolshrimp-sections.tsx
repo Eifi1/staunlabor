@@ -128,7 +128,7 @@ export function PistolshrimpComputed() {
     <>
       <p>{p("computed.balance")}</p>
       <Equation
-        tex={String.raw`\begin{gathered} R \ddot R + \tfrac{3}{2} \dot R^2 = \frac{1}{\rho} \left( p_g + P_v - P(t) - \frac{2S}{R} \right) - \frac{4 \nu \dot R}{R} \\ p_g = p_{g0} \left( \frac{R_0}{R} \right)^{4.2} \end{gathered}`}
+        tex={String.raw`\begin{aligned} R \ddot R + \tfrac{3}{2} \dot R^2 &= \frac{1}{\rho} \left( p_g + P_v - P(t) \right) \\ &\quad - \frac{2S}{\rho R} - \frac{4 \nu \dot R}{R} \\ p_g &= p_{g0} \left( \frac{R_0}{R} \right)^{4.2} \end{aligned}`}
         reads={p("computed.system")}
         symbols={[
           symbol("R", "R", "m"),

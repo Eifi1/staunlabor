@@ -227,6 +227,9 @@ class ColourblindFigures:
     number: Triple
     ground: Triple
     apart: Triple
+    #: The stored colours of number and ground in the middle of the spread, as this eye sees them.
+    number_ink: Triple
+    ground_ink: Triple
     #: Whether the eye has the one cone that tells them apart, and there is anything to tell.
     told: bool
     #: How much brighter the number's colour is than the ground's, a share of the brown's brightness (L and M together).
@@ -256,6 +259,8 @@ def figures(setup: Setup) -> ColourblindFigures:
         number=(100 * number[0] / white[0], 100 * number[1] / white[1], 100 * number[2] / white[2]),
         ground=(100 * ground[0] / white[0], 100 * ground[1] / white[1], 100 * ground[2] / white[2]),
         apart=(apart[0], apart[1], apart[2]),
+        number_ink=paint(setup, True, 0.0),
+        ground_ink=paint(setup, False, 0.0),
         told=setup.strength > 0 and LACKS[setup.eye] != k,
         brighter=(apart[0] * brown[0] + apart[1] * brown[1]) / (brown[0] + brown[1]),
         men=p + q,

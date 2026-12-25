@@ -117,7 +117,7 @@ export function SpaceelevatorComputed() {
   return (
     <>
       <Equation
-        tex={String.raw`A_0 = \frac{m\,a(R)}{T}, \qquad M = \varrho \int_R^{r_e} A(r)\,\mathrm{d}r`}
+        tex={String.raw`\begin{gathered} A_0 = \frac{m\,a(R)}{T} \\ M = \varrho \int_R^{r_e} A(r)\,\mathrm{d}r \end{gathered}`}
         reads={c("mass")}
         symbols={[
           { tex: "A_0", meaning: s("A0"), unit: "m²" },

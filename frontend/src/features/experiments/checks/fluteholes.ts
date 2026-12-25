@@ -14,7 +14,7 @@ const JOLY = String.raw`\frac{L}{h} &= \frac{-\mu\,\sin\mu}{\sin(\mu\alpha)\,\si
 
 export const CHECKS = exhibitChecks(cases, {
   whole: {
-    tex: String.raw`\begin{aligned} f &= \frac{v}{2\,(l + 0.6133\,a + m)} \\ l &= 383\ \text{mm}, \quad a = 10.465\ \text{mm} \\ m &= 57.0\ \text{mm}, \quad v = 350\ \text{m/s} \end{aligned}`,
+    tex: String.raw`\begin{aligned} f &= \frac{v}{2\,(l + 0.6133\,a + m)} \\ l &= 383\ \text{mm} \\ a &= 10.465\ \text{mm} \\ m &= 57.0\ \text{mm} \\ v &= 350\ \text{m/s} \end{aligned}`,
     symbols: [
       F,
       { tex: "v", key: "fluteholes_v", unit: "m/s" },
@@ -23,16 +23,16 @@ export const CHECKS = exhibitChecks(cases, {
       { tex: "m", key: "fluteholes_m", unit: "mm" },
     ],
   },
-  lowest: {
-    tex: String.raw`f = \text{A}_4 = 440\ \text{Hz}`,
-    symbols: [F],
+  drilled: {
+    tex: String.raw`\begin{gathered} x = 305\ \text{mm} \\ f = \text{A}_4 = 440\ \text{Hz} \end{gathered}`,
+    symbols: [{ tex: "x", key: "fluteholes_x", unit: "mm" }, F],
   },
   all_open: {
     tex: String.raw`f = \text{F}\sharp_5 = 440 \cdot 2^{9/12}\ \text{Hz}`,
     symbols: [F],
   },
   coltman: {
-    tex: String.raw`\begin{aligned} C &= \frac{s}{2}\left(\sqrt{1 + 4\,\frac{t_e}{s}\left(\frac{d_t}{d_h}\right)^{2}} - 1\right) \\ f &= \frac{v}{2\,(x + m + C)}, \quad x = 305\ \text{mm} \\ s &= 84.4\ \text{mm}, \quad t_e = 9.42\ \text{mm} \\ d_t &= 20.93\ \text{mm}, \quad d_h = 8.73\ \text{mm} \end{aligned}`,
+    tex: String.raw`\begin{aligned} C &= \tfrac{s}{2}\,\Big(\sqrt{1 + 4\,\tfrac{t_e}{s}\big(\tfrac{d_t}{d_h}\big)^{2}} - 1\Big) \\ f &= \frac{v}{2\,(x + m + C)} \\ x &= 305\ \text{mm}, \quad s = 84.4\ \text{mm} \\ t_e &= 9.42\ \text{mm} \\ d_t &= 20.93\ \text{mm} \\ d_h &= 8.73\ \text{mm} \end{aligned}`,
     symbols: [
       { tex: "C", key: "fluteholes_C", unit: "mm" },
       { tex: "s", key: "fluteholes_s", unit: "mm" },

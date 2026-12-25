@@ -72,7 +72,7 @@ describe("the hose that takes three people", () => {
     expect(status()).toContain(fill(S.within, { each: "113" }));
     expect(screen.queryByText(X.play.lean_far)).not.toBeInTheDocument();
     press(X.play.nozzle_b);
-    typeIn(X.play.pressure, "10");
+    typeIn(`${X.play.pressure} (bar)`, "10");
     expect(status()).toContain(fill(S.over, { each: "766" }));
     expect(screen.getByText(X.play.lean_far)).toBeInTheDocument();
   });

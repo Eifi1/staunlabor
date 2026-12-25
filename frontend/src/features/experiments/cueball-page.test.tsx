@@ -68,7 +68,7 @@ describe("the shot that brings the ball back", () => {
     await scene();
     press(X.play.shoot);
     expect(status()).toContain(cm(S.back, "139"));
-    typeIn(X.play.speed, "1.5");
+    typeIn(`${X.play.speed} (m/s)`, "1.5");
     expect(status()).toContain(cm(S.ready, "60"));
     press(X.play.shoot);
     expect(status()).toContain(cm(S.ahead, "19"));
@@ -83,8 +83,8 @@ describe("the shot that brings the ball back", () => {
     press(X.play.shoot);
     expect(status()).toContain(cm(S.ahead_cushion, "66"));
     pick(X.play.low);
-    typeIn(X.play.speed, "0.5");
-    typeIn(X.play.way, "150");
+    typeIn(`${X.play.speed} (m/s)`, "0.5");
+    typeIn(`${X.play.way} (cm)`, "150");
     press(X.play.shoot);
     expect(status()).toMatch(new RegExp(cm(S.short, "\\d+")));
   });

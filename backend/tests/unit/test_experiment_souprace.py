@@ -222,3 +222,10 @@ def test_the_six_checks_hold_with_the_figures_their_words_state() -> None:
     assert f"{found['tomato'].expected ** 2:.2f}" == "1.29" == f"{(25 + 77 + 606) / (18.75 + 77 + 454.5):.2f}"
     assert f"{2 + 2 * 51 / 296:.3f}" == "2.345" and f"{3 + 4 * 51 / 296:.3f}" == "3.689"
     assert f"{100 * found['settled'].expected:.1f}" == "63.6"
+
+
+def test_the_figures_tie_the_can_with_the_others_and_turn_the_soup_near_the_middle() -> None:
+    f = souprace_figures(replace(PAGE, viscosity_mm2_s=100.0))
+    assert f.ties == tuple(engine.tie_mm2_s(PAGE, who) for who in ("ball", "cylinder", "ring"))
+    assert 0 < f.inner_turned < 1
+    assert souprace_figures(replace(PAGE, contents="solid")).inner_turned == 1.0

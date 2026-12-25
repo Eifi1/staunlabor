@@ -323,7 +323,7 @@ export function CurveView({ tin, seconds, shown }: { tin: number; seconds: numbe
     >
       <path d={`M${left},${top} V${foot} H${right}`} fill="none" stroke="currentColor" />
       {[100, 150, 200, 250, 300, 350].map((celsius) => (
-        <text key={celsius} x={left - 6} y={y(celsius) + 3.5} fontSize={10} textAnchor="end" className="fill-current">
+        <text key={celsius} x={left - 8} y={y(celsius) + 3.5} fontSize={10} textAnchor="end" className="fill-current">
           {celsius}
         </text>
       ))}
@@ -401,7 +401,7 @@ export function IdealView() {
     >
       <path d={`M${left},${top} V${foot} H${right}`} fill="none" stroke="currentColor" />
       {[50, 100, 150, 200, 250, 300, 350].map((celsius) => (
-        <text key={celsius} x={left - 6} y={y(celsius) + 3.5} fontSize={10} textAnchor="end" className="fill-current">
+        <text key={celsius} x={left - 8} y={y(celsius) + 3.5} fontSize={10} textAnchor="end" className="fill-current">
           {celsius}
         </text>
       ))}

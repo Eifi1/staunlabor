@@ -324,6 +324,7 @@ function DomainsPlay({ start }: { start: DomainsRequest }) {
         <>
           <RunPauseButton
             running={goal !== null}
+            started={iron.last !== "new"}
             onRunningChange={(on) =>
               setGoal(on ? { to: iron.way < 0 && field > -MOST_FIELD ? -MOST_FIELD : MOST_FIELD, cycle: true } : null)
             }

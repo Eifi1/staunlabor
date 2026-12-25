@@ -259,7 +259,7 @@ export function IceChart({ lake, days }: { lake: Lake; days: number }) {
           {c("up")}
         </text>
         <text x={CHART.left - 5} y={CHART.top + 8} textAnchor="end">
-          {formatNumber(most, 1, locale)}
+          {formatNumber(most, most < 1 ? 2 : 1, locale)}
         </text>
         {[0, 30, 60, 90, 120].map((d) => (
           <text key={d} x={x(d)} y={CHART.base + 13} textAnchor={d === DAYS[1] ? "end" : "middle"}>

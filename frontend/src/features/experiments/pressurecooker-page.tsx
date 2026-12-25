@@ -212,7 +212,7 @@ function PressurecookerPlay({ start }: { start: PressurecookerRequest }) {
       hint={p("hint")}
       actions={
         <>
-          <RunPauseButton running={moving} onRunningChange={run} />
+          <RunPauseButton running={moving} onRunningChange={run} started={clock !== null && !over} />
           <RestartButton onClick={() => setClock(0)} onRunningChange={setRunning} />
         </>
       }

@@ -99,7 +99,7 @@ export function PressurecookerComputed() {
     <>
       <p>{c("system")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} T &= T_\text{w} + (T_\text{s} - T_\text{w})\,u(X)\,u(Y)\,u(Z) \\ u(X) &= \sum_{n=0}^{\infty} \frac{2\,(-1)^n}{\mu_n} \cos\!\left(\mu_n \tfrac{X}{A}\right) e^{-\mu_n^2 a t/A^2} \\ \mu_n &= \left(n + \tfrac{1}{2}\right)\pi \end{aligned}`}
+        tex={String.raw`\begin{aligned} T &= T_\text{w} + (T_\text{s} - T_\text{w}) \\ &\quad \cdot u(X)\,u(Y)\,u(Z) \\ u(X) &= \sum_{n=0}^{\infty} \frac{2\,(-1)^n}{\mu_n} \cos\!\left(\mu_n \tfrac{X}{A}\right) \\ &\quad \cdot e^{-\mu_n^2 a t/A^2} \\ \mu_n &= \left(n + \tfrac{1}{2}\right)\pi \end{aligned}`}
         reads={c("series")}
         symbols={[
           { tex: "T", meaning: s("Tp"), unit: "°C" },

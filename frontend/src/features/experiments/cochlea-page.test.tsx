@@ -54,9 +54,9 @@ describe("the piano in the ear", () => {
   it("tells two tones in one filter from one alone", async () => {
     renderWithProviders(<CochleaPage />);
     await view();
-    setSlider(C.play.second, "2");
+    setSlider(`${C.play.second} (${C.play.semitones})`, "2");
     await says(S.near, { apart: "0.64" });
-    setSlider(C.play.second, "0");
+    setSlider(`${C.play.second} (${C.play.semitones})`, "0");
     await says(S.one, { hz: "440", place: "25.8" });
     expect(screen.queryByText(C.play.apart)).not.toBeInTheDocument();
   });

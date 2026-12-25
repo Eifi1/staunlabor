@@ -41,7 +41,7 @@ function CauseEquations() {
       />
       <p>{m("tilt_intro")}</p>
       <Equation
-        tex={String.raw`\tan\alpha = \cos\varepsilon\,\tan\lambda, \qquad \sin\delta = \sin\varepsilon\,\sin\lambda`}
+        tex={String.raw`\begin{gathered} \tan\alpha = \cos\varepsilon\,\tan\lambda, \\ \sin\delta = \sin\varepsilon\,\sin\lambda \end{gathered}`}
         reads={m("tilt")}
         symbols={[
           s(String.raw`\lambda`, "lambda", "°"),
@@ -83,7 +83,7 @@ function TogetherEquations() {
       />
       <p>{m("day_numbers")}</p>
       <Equation
-        tex={String.raw`\sin x = \cos\delta\,\sin h, \quad \tan y = \frac{\tan\delta}{\cos h}, \quad h = \Lambda - \alpha`}
+        tex={String.raw`\begin{gathered} \sin x = \cos\delta\,\sin h, \\ \tan y = \frac{\tan\delta}{\cos h}, \\ h = \Lambda - \alpha \end{gathered}`}
         reads={m("photo")}
         symbols={[
           s("x", "x", "°"),

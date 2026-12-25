@@ -266,28 +266,16 @@ export function WavesView({ watch }: { watch: Watch }) {
   return (
     <SmallFrame name={t("experiments.radiodish.view_waves")} title={v("waves")}>
       {[5000, 10000].map((km) => (
-        <g key={km}>
-          <circle
-            cx={middle.x}
-            cy={middle.y}
-            r={km * scale}
-            fill="none"
-            stroke="currentColor"
-            strokeOpacity={0.4}
-            strokeDasharray="3 4"
-          />
-          <text
-            x={middle.x + 3}
-            y={middle.y - km * scale - 3}
-            fontSize={10}
-            className="fill-current"
-            stroke="var(--bg-surface-2)"
-            strokeWidth={3}
-            paintOrder="stroke"
-          >
-            {`${formatNumber(km, 0, locale)} km`}
-          </text>
-        </g>
+        <circle
+          key={km}
+          cx={middle.x}
+          cy={middle.y}
+          r={km * scale}
+          fill="none"
+          stroke="currentColor"
+          strokeOpacity={0.4}
+          strokeDasharray="3 4"
+        />
       ))}
       <path
         d={`M${SMALL.left},${middle.y} h${SMALL.size} M${middle.x},${SMALL.top} v${SMALL.size}`}
@@ -295,6 +283,22 @@ export function WavesView({ watch }: { watch: Watch }) {
         strokeOpacity={0.4}
       />
       <path d={path.join("")} fill="none" stroke={hue(PAIR_HUE)} strokeWidth={4} strokeLinecap="round" />
+      {/* The two distances last, on their halo: with many dishes the arcs would run through the numbers. */}
+      {[5000, 10000].map((km) => (
+        <text
+          key={km}
+          x={middle.x - 3}
+          y={middle.y - km * scale - 3}
+          fontSize={10}
+          textAnchor="end"
+          className="fill-current"
+          stroke="var(--bg-surface-2)"
+          strokeWidth={3}
+          paintOrder="stroke"
+        >
+          {`${formatNumber(km, 0, locale)} km`}
+        </text>
+      ))}
       <text x={SMALL.left + SMALL.size + 4} y={middle.y + 4} fontSize={11} className="fill-current">
         {v("east")}
       </text>

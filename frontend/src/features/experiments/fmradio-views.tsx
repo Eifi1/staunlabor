@@ -67,7 +67,7 @@ function Row({ title, read, inBeat, from }: { title: string; read: Read; inBeat:
   const { wave, out, clean } = curves(read, inBeat, from);
   return (
     <g transform={`translate(0 ${inBeat ? WAVES.row : 0})`}>
-      <text x={WAVES.left} y={19} fontSize={15} fontWeight={600} fill={ink}>
+      <text x={WAVES.left} y={19} fontSize={15} fontWeight={600} className="fill-current">
         {title}
       </text>
       <polyline points={wave} fill="none" stroke={ink} strokeWidth={1.2} strokeLinejoin="round" />
@@ -131,7 +131,7 @@ function Clock({ read, from, inBeat }: { read: Read; from: number; inBeat: boole
   const { x, y } = clock;
   return (
     <g>
-      <text x={middle} y={20} fontSize={14} fontWeight={600} textAnchor="middle" fill={ink}>
+      <text x={middle} y={20} fontSize={14} fontWeight={600} textAnchor="middle" className="fill-current">
         {t(`experiments.fmradio.scene.${inBeat ? "hand_beat" : "hand_height"}`)}
       </text>
       {inBeat ? (
@@ -192,7 +192,7 @@ function Share({ y, word, share, ink }: { y: number; word: string; share: number
   const { left, right } = TURN;
   return (
     <g>
-      <text x={left} y={y - 9} fontSize={14} fontWeight={600} fill={ink}>
+      <text x={left} y={y - 9} fontSize={14} fontWeight={600} className="fill-current">
         {word}
       </text>
       <rect x={left} y={y} width={right - left} height={22} fill="none" stroke={ink} strokeWidth={1.5} />
@@ -241,7 +241,7 @@ export function TurnView({ broadcast, figures }: { broadcast: Broadcast; figures
       />
       <line x1={x} y1={y} x2={f1(tx)} y2={f1(ty)} stroke={hue(BEAT_HUE)} strokeWidth={3} />
       <path d={`M${x},${y - 50} A50,50 0 0 1 ${f1(ax)},${f1(ay)}`} fill="none" stroke={hue(BEAT_HUE)} strokeWidth={2} />
-      <text x={x + 40} y={y - 34} fontSize={14} fontWeight={600} fill={hue(BEAT_HUE)}>
+      <text x={x + 40} y={y - 34} fontSize={14} fontWeight={600} className="fill-current">
         {s("thirty")}
       </text>
       <text x={x} y={240} fontSize={13} textAnchor="middle" className="fill-current">

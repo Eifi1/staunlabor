@@ -3,7 +3,7 @@ import cases from "./pianostretch.json";
 
 export const CHECKS = exhibitChecks(cases, {
   textbook: {
-    tex: String.raw`\begin{aligned} s &= 600 \log_2 \frac{1 + 4B}{1 + B} \approx 2600\,B \\ B &= 5 \cdot 10^{-4} \end{aligned}`,
+    tex: String.raw`\begin{aligned} s &= 600 \log_2 \frac{1 + 4B}{1 + B} \\ &\approx 2600\,B \\ B &= 5 \cdot 10^{-4} \end{aligned}`,
     symbols: [
       { tex: "s", key: "pianostretch_s", unit: "ct" },
       { tex: "B", key: "pianostretch_B" },
@@ -26,7 +26,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   four_two: {
-    tex: String.raw`\begin{aligned} s &= 600 \log_2 \frac{(1 + 16B)(1 + B')}{(1 + 4B')(1 + B)} \\ B &= 7.1 \cdot 10^{-4} \\ B' &= 2.16 \cdot 10^{-3} \end{aligned}`,
+    tex: String.raw`\begin{aligned} s &= 600 \\ &\ \cdot \log_2 \frac{(1 + 16B)(1 + B')}{(1 + 4B')(1 + B)} \\ B &= 7.1 \cdot 10^{-4} \\ B' &= 2.16 \cdot 10^{-3} \end{aligned}`,
     symbols: [
       { tex: "s", key: "pianostretch_s", unit: "ct" },
       { tex: "B", key: "pianostretch_B" },

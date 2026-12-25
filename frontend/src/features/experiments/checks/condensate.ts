@@ -3,14 +3,14 @@ import cases from "./condensate.json";
 
 export const CHECKS = exhibitChecks(cases, {
   onset: {
-    tex: String.raw`T_0 = 0.94\cdot 9\ \text{nK}\cdot N^{1/3}, \qquad N = 40\,000`,
+    tex: String.raw`\begin{aligned} T_0 &= 0.94\cdot 9\ \text{nK}\cdot N^{1/3} \\ N &= 40\,000 \end{aligned}`,
     symbols: [
       { tex: "T_0", key: "condensate_T0", unit: "nK" },
       { tex: "N", key: "condensate_N" },
     ],
   },
   many: {
-    tex: String.raw`\frac{N_0}{N} = 1 - \left(\frac{T}{T_0}\right)^{3}, \qquad \frac{T}{T_0} = 0.5`,
+    tex: String.raw`\begin{aligned} \frac{N_0}{N} &= 1 - \left(\frac{T}{T_0}\right)^{3} \\ \frac{T}{T_0} &= 0.5 \end{aligned}`,
     symbols: [
       { tex: "N_0", key: "condensate_N0" },
       { tex: "N", key: "condensate_N" },

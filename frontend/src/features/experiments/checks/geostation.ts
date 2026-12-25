@@ -21,11 +21,11 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   elevation: {
-    tex: String.raw`\tan\varepsilon = \frac{\cos\varphi - R/r}{\sin\varphi}, \qquad \varphi = 45^\circ`,
+    tex: String.raw`\begin{aligned} \tan\varepsilon &= \frac{\cos\varphi - R/r}{\sin\varphi} \\ \varphi &= 45^\circ \end{aligned}`,
     symbols: [{ tex: String.raw`\varepsilon`, key: "geostation_epsilon", unit: "°" }, PLACE[0], ...RADII],
   },
   azimuth: {
-    tex: String.raw`\begin{aligned} \tan(180^\circ - A) &= \frac{\tan\Delta\lambda}{\sin\varphi} \\ \varphi &= 45^\circ, \quad \Delta\lambda = 30^\circ \end{aligned}`,
+    tex: String.raw`\begin{aligned} \tan(180^\circ - A) &= \frac{\tan\Delta\lambda}{\sin\varphi} \\ \varphi &= 45^\circ \\ \Delta\lambda &= 30^\circ \end{aligned}`,
     symbols: [{ tex: "A", key: "geostation_A", unit: "°" }, ...PLACE],
   },
   delay: {

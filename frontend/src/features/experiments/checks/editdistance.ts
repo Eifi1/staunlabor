@@ -14,7 +14,7 @@ export const CHECKS = exhibitChecks(cases, {
   execution: { tex: "D = n_c + n_d + n_a = 3 + 1 + 1", symbols: DISTANCE },
   gene: { tex: "D = n_c + n_d + n_a = 0 + 3 + 0", symbols: DISTANCE },
   ways: {
-    tex: String.raw`\begin{aligned} W(6,7) &= W(5,6) + W(5,7) + W(6,6) \\ &= 3653 + 7183 + 8989 \end{aligned}`,
+    tex: String.raw`\begin{gathered} W(6,7) = \\ W(5,6) + W(5,7) + W(6,6) \\ = 3653 + 7183 + 8989 \end{gathered}`,
     symbols: [{ tex: "W", key: "editdistance_W" }],
   },
   neighbour: {

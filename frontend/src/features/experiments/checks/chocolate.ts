@@ -9,7 +9,7 @@ const t = { tex: "t", key: "chocolate_t", unit: "min" };
 
 export const CHECKS = exhibitChecks(cases, {
   gap: {
-    tex: String.raw`N = \#\{\,i : T_i > T\,\}, \qquad T = 31\ \text{°C}`,
+    tex: String.raw`\begin{gathered} N = \#\{\,i : T_i > T\,\} \\ T = 31\ \text{°C} \end{gathered}`,
     symbols: [
       { tex: "N", key: "chocolate_N" },
       { tex: "i", key: "chocolate_i" },
@@ -35,7 +35,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   melted: {
-    tex: String.raw`V = V_0\,\exp\left(-m\int (T - T_\mathrm{V})\,\mathrm{d}t\right)`,
+    tex: String.raw`\begin{aligned} V &= V_0\,\exp\Big({-m} \\ &\quad \cdot \int (T - T_\mathrm{V})\,\mathrm{d}t\Big) \end{aligned}`,
     symbols: [V, V_0, { tex: "m", key: "chocolate_m", unit: "1/(min·K)" }, T, T_V, t],
   },
   four_days: {

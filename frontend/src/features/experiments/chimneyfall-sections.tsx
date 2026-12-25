@@ -62,7 +62,7 @@ function StressEquations() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{aligned} \frac{N(x)}{mg} = (1 - x)\,\big[&\tfrac{3}{2}(1 + x)(\cos\theta_0 - \cos\theta) \\ &- \cos\theta\big] \end{aligned}`}
+        tex={String.raw`\begin{aligned} &\frac{N(x)}{mg} = (1 - x) \\ &\quad \cdot \big[\tfrac{3}{2}(1 + x)(\cos\theta_0 - \cos\theta) \\ &\qquad - \cos\theta\big] \end{aligned}`}
         reads={m("along")}
         symbols={[{ tex: "N(x)", meaning: s("N"), unit: "N" }]}
       />

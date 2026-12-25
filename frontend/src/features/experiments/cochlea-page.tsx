@@ -124,7 +124,7 @@ function useTiles(shown: CochleaFigures, amplifier: boolean): Tile[] {
   return [
     ...one,
     { key: "apart", label: p("apart"), value: shown.apart_mm, digits: 2, unit: "mm" },
-    { key: "cells", label: p("cells"), value: shown.cells, digits: 1 },
+    { key: "cells", label: p("cells"), value: shown.cells, digits: shown.cells < 100 ? 1 : 0 },
   ];
 }
 
@@ -157,8 +157,9 @@ function PitchControls({
         onChange={(v) => onSetting({ ...setting, tone_hz: roundHz(clamp(v, TONE_HZ)) })}
       />
       <SliderField
-        label={p("second")}
-        unit={p("semitones")}
+        // The unit in the label: beside the number it leaves the field no room for its digits.
+        label={`${p("second")} (${p("semitones")})`}
+        unit=""
         value={setting.semitones}
         min={SEMITONES[0]}
         max={SEMITONES[1]}

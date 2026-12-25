@@ -17,6 +17,12 @@ const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
 const status = () => screen.getAllByRole("status").map((element) => element.textContent);
 const says = (line: string) => waitFor(() => expect(status()).toContain(line));
+/** Types `value` into a slider's number: a logarithmic track counts in its own steps. */
+const typeIn = (name: string, value: string) => {
+  const box = screen.getByRole("textbox", { name });
+  act(() => fireEvent.change(box, { target: { value } }));
+  act(() => fireEvent.blur(box));
+};
 const scene = () => screen.findByRole("img", { name: G.view_orbit });
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 
@@ -78,7 +84,7 @@ describe("the satellite that stands still", () => {
     press(G.play.presets.swarm);
     await says(fill(S.leaves, { time: "2.7 s" }));
     press(G.play.presets.tv);
-    setSlider(G.play.height, "35886");
+    typeIn(`${G.play.height} (km)`, "35886");
     await says(S.stays);
     expect(screen.getByText(G.play.westward)).toBeInTheDocument();
   });

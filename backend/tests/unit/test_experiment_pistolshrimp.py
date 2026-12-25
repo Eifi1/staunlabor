@@ -192,3 +192,10 @@ def test_it_refuses_what_is_out_of_bounds(change: dict[str, float], words: str):
 def test_a_share_of_naught_is_refused():
     with pytest.raises(ValueError, match="above naught"):
         engine.time_share(0.0)
+
+
+def test_the_page_s_bubble_is_half_as_wide_after_nine_tenths_of_rayleigh_s_time():
+    snap = engine.Snap()
+    figures = engine.figures(snap, engine.run(snap))
+    assert figures.half_s is not None and figures.rayleigh_s is not None
+    assert f"{figures.half_s / figures.rayleigh_s:.2f}" == "0.90"

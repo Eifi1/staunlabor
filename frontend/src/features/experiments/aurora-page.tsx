@@ -160,7 +160,8 @@ function AuroraStatus({ sky, shown }: { sky: Sky; shown: AuroraFigures }) {
       })}
       {sky.off_s > 0 &&
         ` ${s("off", {
-          s: formatSig(sky.off_s, locale),
+          // As the slider has it: with the clock running, more digits only flicker.
+          s: formatSig(Math.round(10 * sky.off_s) / 10, locale),
           green: percent(shown.green_left, locale),
           red: percent(shown.red_left, locale),
         })}`}

@@ -314,7 +314,14 @@ export function LoudChart({ setup, shown }: { setup: Setup; shown: NightsoundFig
         </text>
       ))}
       {[100, 500, 1000, 1500].map((m) => (
-        <text key={m} x={x(m)} y={CHART.base + 13} fontSize={9} textAnchor="middle" className="fill-current">
+        <text
+          key={m}
+          x={x(m)}
+          y={CHART.base + 13}
+          fontSize={9}
+          textAnchor={m === DISTANCE_M[1] ? "end" : "middle"}
+          className="fill-current"
+        >
           {formatNumber(m, 0, locale)}
         </text>
       ))}

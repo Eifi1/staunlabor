@@ -53,7 +53,7 @@
         "seed": "Su semilla secreta",
         "seed_hint": "El ordenador empieza a calcular con este número. La misma semilla da siempre la misma fila.",
         "seed_bits": "Longitud de la semilla",
-        "seed_bits_hint": "Con k bits hay 2^k semillas: 65 536 con 16 bits. La máquina las prueba todas. La marca en 15: tantas claves como dejó un error en Debian.",
+        "seed_bits_hint": "Con k bits hay 2ᵏ semillas: 65 536 con 16 bits. La máquina las prueba todas. La marca en 15: tantas claves como dejó un error en Debian.",
         "bits": "Bits hasta ahora",
         "one": "Un bit más",
         "status": {
@@ -77,9 +77,9 @@
       },
       "model": {
         "answer": "¿Existe el azar verdadero? Según la lectura habitual de la teoría cuántica, sí. Qué camino toma un fotón suelto en un espejo semitransparente no está decidido antes, según ella, en ninguna parte. Ninguna fila de números puede demostrarlo. El azar corriente de un ordenador, en cambio, está calculado: quien conoce la regla y la semilla conoce cada bit de antemano.",
-        "generator": "La regla de Park y Miller (1988): cada número es el anterior por 16 807, y de ahí el resto al dividir entre m. El bit es 1 si el número cae en la mitad superior. X₀ es la semilla; el primer bit sale de X₂, porque X₁ es siempre pequeño con semillas pequeñas.",
+        "generator": "La regla de Park y Miller (1988): cada número es el anterior por 16 807, y de ahí el resto al dividir entre m. El bit es 1 si el número cae en la mitad superior. X₀ es la semilla; el primer bit sale de X₂, porque X₁ es siempre pequeño con semillas pequeñas.",
         "left": "Una semilla equivocada sobrevive a cada bit con una probabilidad de ½, más o menos. Tantas semillas encajan de media tras n bits. Con la semilla 1905 son 273 tras 8 bits, y tras 18 solo la correcta.",
-        "usual": "Tantos bits hacen falta de media hasta que la correcta queda sola: 17,3 con una longitud de 16 bits. Tras 33 bits como mucho, cada una de las 65 536 semillas está encontrada, y la máquina gana todas las apuestas siguientes.",
+        "usual": "Tantos bits hacen falta de media hasta que la correcta queda sola: 17,3 con una longitud de 16 bits. Tras 33 bits como mucho, cada una de las 65 536 semillas está encontrada, y la máquina gana todas las apuestas siguientes.",
         "photon": "En el espejo semitransparente no hay semilla que encontrar. Con los primeros fotones de esta página aún encaja una por casualidad tras el bit 18, y ninguna tras el bit 21. Desde el bit 34 la máquina gana 80 de 167 apuestas, más o menos la mitad. El fotón suelto no se puede predecir; el dibujo de muchos, sí:",
         "independent": "Lo que dice la teoría cuántica de un espejo que deja pasar justo la mitad: toda fila de n bits es igual de probable. Lo que salió antes no dice nada del siguiente bit. Por eso no ayuda ninguna forma de apostar.",
         "bell": "La interpretación no está decidida. En la de de Broglie y Bohm todo está fijado, y aun así salen las mismas frecuencias; tampoco allí se puede predecir el fotón, porque su lugar de partida exacto sigue siendo desconocido. Que las partículas lleven sin más sus respuestas ya hechas es algo contra lo que hablan los experimentos con parejas entrelazadas:",
@@ -97,12 +97,12 @@
       "sweet": {
         "trick": "El azar calculado no se delata por su aspecto. Solo hay tantas filas como semillas, y cada bit tacha más o menos la mitad. Por eso el doble de semillas le cuesta a la máquina un solo bit más. Lo que de verdad la frena es el tiempo de probarlas.",
         "caption": "Todas las semillas probadas una vez, suponiendo mil millones por segundo. La barra es la longitud de la semilla; al lado está el tiempo. Solo vale si el generador no permite ningún atajo.",
-        "debian": "Demasiado pocas semillas las hubo de verdad: un cambio en el programa OpenSSL de Debian Linux dejó solo 32 768 claves privadas distintas, tantas como dan 15 bits. Estaba en la versión de septiembre de 2006."
+        "debian": "Demasiado pocas semillas las hubo de verdad: un cambio en el programa OpenSSL de Debian Linux dejó solo 32 768 claves privadas distintas, tantas como dan 15 bits. Estaba en la versión de septiembre de 2006."
       },
       "symbols": {
         "X": "número i del generador; X₀ es la semilla",
         "b": "bit número i, 0 o 1",
-        "m": "número entre el que se divide, 2 147 483 647",
+        "m": "número entre el que se divide, 2 147 483 647",
         "R": "semillas que encajan tras n bits, de media",
         "k": "longitud de la semilla en bits",
         "n": "número de bits",
@@ -124,7 +124,7 @@
           "minstd": {
             "title": "El número diez mil",
             "setting": "Semilla 1, diez mil pasos de la regla.",
-            "reads": "El estándar de C++ exige a este generador el número 1 043 618 065.",
+            "reads": "El estándar de C++ exige a este generador el número 1 043 618 065.",
             "why": "Comprueba paso a paso la regla del ordenador."
           },
           "frequency": {

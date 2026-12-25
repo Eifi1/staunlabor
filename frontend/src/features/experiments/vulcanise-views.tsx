@@ -166,7 +166,7 @@ export function RubberView({ rubber, shown }: { rubber: Rubber; shown: RubberFig
 
 // ── one piece, and loops ─────────────────────────────────────────────────────
 
-const CHART = { width: 340, height: 194, left: 34, right: 328, top: 34, base: 160, least: 0.1 };
+const CHART = { width: 340, height: 194, left: 40, right: 328, top: 34, base: 160, least: 0.1 };
 
 /** Over the bridges for each chain, on a logarithmic axis: the share of the chains in one piece, and the share of the
  *  bridges that close a loop; a dot on each at the rubber set. */

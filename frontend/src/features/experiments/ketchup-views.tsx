@@ -101,7 +101,7 @@ function PullBar({ shown }: { shown: KetchupFigures }) {
         stroke={hue(PULL_HUE)}
         strokeDasharray="4 3"
       />
-      <path d={`M${left - 8},${base}H${right + 8}`} stroke="currentColor" />
+      <path d={`M${left - 8},${base}H${right + 2}`} stroke="currentColor" />
       <path d={`M${left - 8},${start}H${words + 118}`} stroke={hue(NEED_HUE)} strokeWidth={2} />
       <path d={`M${left - 8},${flow}H${words + 118}`} stroke={hue(NEED_HUE)} strokeWidth={2} strokeDasharray="4 3" />
       <text x={words} y={start - 5}>

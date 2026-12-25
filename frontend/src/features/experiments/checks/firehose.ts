@@ -18,7 +18,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "T", key: "firehose_T", unit: "N" }, PRESSURE, HOSE, WATER, FLOW],
   },
   alone: {
-    tex: String.raw`R = \frac{\rho\,Q^2}{A_2}, \qquad Q = 0.0125\ \text{m}^3/\text{s}`,
+    tex: String.raw`\begin{aligned} R &= \frac{\rho\,Q^2}{A_2} \\ Q &= 0.0125\ \text{m}^3/\text{s} \end{aligned}`,
     symbols: [PUSH, WATER, FLOW, JET],
   },
   flow: {

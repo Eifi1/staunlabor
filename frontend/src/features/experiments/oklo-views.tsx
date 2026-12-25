@@ -330,7 +330,12 @@ export function ShareChart({ seam }: { seam: Seam }) {
           </text>
         ))}
         {[3000, 2000, 1000, 0].map((age) => (
-          <text key={age} x={x(age)} y={CHART.base + 13} textAnchor={age === 0 ? "end" : "middle"}>
+          <text
+            key={age}
+            x={x(age)}
+            y={CHART.base + 13}
+            textAnchor={age === 0 ? "end" : age === AGES_MYR[1] ? "start" : "middle"}
+          >
             {formatNumber(age, 0, locale)}
           </text>
         ))}

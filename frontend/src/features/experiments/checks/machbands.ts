@@ -6,7 +6,7 @@ const TAKEN = { tex: "w", key: "machbands_w" };
 
 export const CHECKS = exhibitChecks(cases, {
   grey: {
-    tex: String.raw`n = 255\,\left(1.055 \cdot 0.7^{1/2.4} - 0.055\right)`,
+    tex: String.raw`\begin{aligned} n = 255\,\big(&1.055 \cdot 0.7^{1/2.4} \\ &- 0.055\big) \end{aligned}`,
     symbols: [{ tex: "n", key: "machbands_n" }],
   },
   two_spreads: {

@@ -24,8 +24,9 @@ describe("not how far, but how much rope", () => {
   it("draws the falls, the charts and the metres, every equation explained, the pull the same at first", async () => {
     renderWithProviders(<ClimbingropePage />);
     await scene();
-    for (const name of [S.view_chart, S.view_metres, S.view_ropes])
-      expect(screen.getByRole("img", { name })).toBeInTheDocument();
+    for (const name of [S.view_chart, S.view_metres]) expect(screen.getByRole("img", { name })).toBeInTheDocument();
+    // The ropes' chart lies in the folded background, which no role is found in.
+    expect(screen.getByLabelText(S.view_ropes)).toBeInTheDocument();
     // Three in the model, one in how it is computed, six check cases.
     expect(legends()).toHaveLength(10);
     expect(await screen.findByText(START)).toBeInTheDocument();

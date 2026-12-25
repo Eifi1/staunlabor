@@ -66,7 +66,7 @@ describe("the sea that turns more acidic", () => {
   it("lets the carbon dioxide rise when started, until the reader sets something", async () => {
     renderWithProviders(<OceanacidPage />);
     await scene();
-    press(PLAY.run);
+    press(PLAY.start);
     expect(await screen.findByText(P.status.rising)).toBeInTheDocument();
     press(P.low);
     expect(

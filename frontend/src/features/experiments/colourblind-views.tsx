@@ -98,8 +98,8 @@ export function ConesView({ setup, shown }: { setup: Setup; shown: ColourblindFi
   const locale = useLocale();
   const { width, height, base, scale, bar } = BARS;
   const pairs = [
-    { key: "number", answers: shown.number, ink: css(paint(setup, true, 0)) },
-    { key: "ground", answers: shown.ground, ink: css(paint(setup, false, 0)) },
+    { key: "number", answers: shown.number, ink: css(shown.number_ink) },
+    { key: "ground", answers: shown.ground, ink: css(shown.ground_ink) },
   ];
   return (
     <svg

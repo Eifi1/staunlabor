@@ -21,7 +21,7 @@ const press = (name: string) => act(() => fireEvent.click(screen.getByRole("butt
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 const tissue = () => screen.findByRole("img", { name: D.view_tissue });
 /** A tile's text: its label and its number. */
-const tile = (label: string) => screen.getByText(label).parentElement?.textContent ?? "";
+const tile = (label: string) => screen.getByText(label).closest(".\\@container")?.textContent ?? "";
 
 /** Plays `seconds` of the page, 50 ms a frame: a quarter of a time unit each. */
 let frames: FrameRequestCallback[] = [];

@@ -103,7 +103,7 @@ export function GravitypendulumComputed() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{aligned} \gamma_h = \gamma \Bigl[ 1 &- \frac{2h}{a}\,(1 + f + m - 2f \sin^2\varphi) \\ &+ \frac{3h^2}{a^2} \Bigr] \end{aligned}`}
+        tex={String.raw`\begin{aligned} \gamma_h = \gamma \Bigl[ 1 &- \frac{2h}{a}\,(1 + f + m \\ &- 2f \sin^2\varphi) + \frac{3h^2}{a^2} \Bigr] \end{aligned}`}
         reads={c("fall")}
         symbols={[
           { tex: String.raw`\gamma_h`, meaning: s("gh"), unit: "m/s²" },

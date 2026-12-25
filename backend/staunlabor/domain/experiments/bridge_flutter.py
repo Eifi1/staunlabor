@@ -29,8 +29,8 @@ needed. The twist stops at 0.7 rad, about as far as the bridge was seen to twist
 74, 706, 2006); the equation itself knows no end. It does not sink below half a degree either, so that a wind turned up
 later has something to work on: both limits are the page's.
 
-**The swirls** (:func:`swirls`), for the drawing only. A. Larsen's picture, as Green and Unruh tell it: each time the deck
-passes the level a swirl forms at the windward edge, above while that edge rises, below while it sinks, and drifts over the
+**The swirls** stand in the page's drawing only (``flutter-views.tsx``). A. Larsen's picture, as Green and Unruh tell it:
+each time the deck passes the level a swirl forms at the windward edge, above while that edge rises, below while it sinks, and drifts over the
 deck at a quarter of the wind. A swirl sucks. Where it crosses in less than one swing it gives more to the twist than it takes:
 from a reduced wind of about 3.6 to 4, 31 to 34 km/h here. The twist itself sets their time, and no figure is worked out from them.
 
@@ -86,11 +86,6 @@ WINDS_M_S = (0.0, 28.0)
 DAMPINGS = (0.002, 0.02)
 STIFFNESSES = (0.5, 10.0)
 
-#: How fast a swirl drifts over the deck, as a share of the wind (Larsen, in Green and Unruh), and how many of the newest
-#: the drawing keeps on either face.
-DRIFT = 0.25
-SWIRLS = 2
-
 #: ``ρB⁴/(2I)``: what turns the measured curve into a share of the critical damping.
 _AIR_SHARE = AIR_KG_M3 * WIDTH_M**4 / (2 * INERTIA_KGM)
 
@@ -118,14 +113,6 @@ class Twist:
 
     size: float
     phase: float
-
-
-@dataclass(frozen=True)
-class Swirl:
-    """A swirl on the deck: on its upper face or its lower one, and how far from the windward edge, 0 to 1."""
-
-    above: bool
-    along: float
 
 
 @dataclass(frozen=True)
@@ -198,18 +185,3 @@ def advance(deck: Deck, twist: Twist, seconds: float) -> Twist:
     size = twist.size * math.exp(min(50.0, -shown.net * omega * seconds))
     phase = (twist.phase + omega * math.sqrt(1 - shown.net**2) * seconds) % (2 * math.pi)
     return Twist(size=min(MOST_RAD, max(LEAST_RAD, size)), phase=phase)
-
-
-def swirls(deck: Deck, twist: Twist) -> tuple[Swirl, ...]:
-    """The swirls on the deck at this moment; none without wind. The twist is ``size·cos(phase)``, the windward edge up, so
-    that edge rises through the level at three quarters of a turn and sinks through it at one."""
-    speed = DRIFT * figures(deck).reduced
-    if speed == 0:
-        return ()
-    found = []
-    for above, born in ((True, 1.5 * math.pi), (False, 0.5 * math.pi)):
-        for older in range(SWIRLS):
-            along = speed * (((twist.phase - born) % (2 * math.pi)) / (2 * math.pi) + older)
-            if along <= 1:
-                found.append(Swirl(above=above, along=along))
-    return tuple(found)

@@ -23,7 +23,7 @@ const status = () =>
     .join(" ");
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
-/** Types `value` into a slider's number. */
+/** Types `value` into a slider's number, whose name carries its unit. */
 const typeIn = (name: string, value: string) => {
   const box = screen.getByRole("textbox", { name });
   act(() => fireEvent.change(box, { target: { value } }));
@@ -66,7 +66,7 @@ describe("the telescope that turns by turning a wheel", () => {
     press(X.play.to_end);
     expect(status()).toContain(fill(S.done, { angle: "90.0", minutes: "14.1", turns: "25,854" }));
     expect(screen.getByRole("button", { name: X.play.to_end })).toBeDisabled();
-    typeIn(X.play.torque, "0.2");
+    typeIn(`${X.play.torque} (N·m)`, "0.2");
     press(X.play.to_end);
     expect(status()).toContain(fill(S.done, { angle: "90.0", minutes: "27.5", turns: "25,854" }));
   });
@@ -74,14 +74,14 @@ describe("the telescope that turns by turning a wheel", () => {
   it("with the wheel at its limit turns one way only", async () => {
     renderWithProviders(<ReactionwheelPage />);
     await scene();
-    typeIn(X.play.start, "3000");
-    typeIn(X.play.angle, "-90");
+    typeIn(`${X.play.start} (${X.play.rpm_unit})`, "3000");
+    typeIn(`${X.play.angle} (°)`, "-90");
     expect(status()).toContain(fill(S.blocked, { most: "3,000" }));
     expect(screen.getByRole("button", { name: X.play.to_end })).toBeDisabled();
-    typeIn(X.play.angle, "90");
+    typeIn(`${X.play.angle} (°)`, "90");
     press(X.play.to_end);
     expect(status()).toContain(fill(S.done_spinning, { angle: "90.0", minutes: "13.8", turns: "25,854" }));
-    typeIn(X.play.angle, "0");
+    typeIn(`${X.play.angle} (°)`, "0");
     expect(status()).toContain(S.still);
   });
 

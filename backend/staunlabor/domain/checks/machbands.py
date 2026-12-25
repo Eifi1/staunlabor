@@ -112,7 +112,8 @@ CASES: tuple[Case, ...] = (
         unit="%",
         # Half the surround is dark: w/(2(1 − w)) = 0.5/(2 · 0.5).
         expected=lambda: 100 * 0.5 / (2 * (1 - 0.5)),
-        measured=lambda: 100 * engine.figures(engine.Picture(ramp=0.0, share=0.5, reach=0.02), 0.5).band_subtraction,
+        # The chart's first dot, the ramp of no width.
+        measured=lambda: 100 * engine.by_ramp(engine.Picture(ramp=0.0, share=0.5, reach=0.02))[0][1],
         # The even area is read five spreads away, 3 · 10⁻⁷ of the surround.
         tolerance=1e-6,
         sources=(_STEP, _NORMAL),

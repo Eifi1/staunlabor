@@ -114,7 +114,7 @@ class ShellFigures:
     number of satellites from which there is no ceiling, and how many new fragments each one makes before it comes
     down; the fragments' change now, a year; their ceiling, None where they have none; the mean number of collisions a year now,
     and the chance of at least one within :data:`CHANCE_YEARS`; the years until the fragments have doubled, None where
-    they never do."""
+    they never do; and how many there are after :data:`YEARS`, the satellites kept at their number."""
 
     air_mg_km3: float
     lifetime_years: float
@@ -125,6 +125,7 @@ class ShellFigures:
     collisions_per_year: float
     chance: float
     double_years: float | None
+    in_1000_years: float
 
 
 def air_kg_m3(altitude_km: float) -> float:
@@ -206,4 +207,5 @@ def figures(shell: Shell) -> ShellFigures:
         collisions_per_year=collisions,
         chance=-math.expm1(-collisions * CHANCE_YEARS),
         double_years=_double_years(shell, change),
+        in_1000_years=fragments_after(shell, YEARS),
     )

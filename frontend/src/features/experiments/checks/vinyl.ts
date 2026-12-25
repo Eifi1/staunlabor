@@ -7,8 +7,9 @@ const SPEED: CheckSymbol = { tex: "v", key: "vinyl_v", unit: "m/s" };
 /** The recording curve against 1000 Hz, at one pitch. */
 const curve = (hz: string) => ({
   tex: String.raw`\begin{aligned}
-    G &= 20\,\lg\frac{H(f)}{H(1000\ \text{Hz})}, \quad f = ${hz}\ \text{Hz} \\
-    H &= \sqrt{\frac{(1 + \omega^2 T_1^2)(1 + \omega^2 T_3^2)}{1 + \omega^2 T_2^2}}
+    G &= 20\,\lg\frac{H(f)}{H(1000\ \text{Hz})} \\
+    H &= \sqrt{\frac{(1 + \omega^2 T_1^2)(1 + \omega^2 T_3^2)}{1 + \omega^2 T_2^2}} \\
+    f &= ${hz}\ \text{Hz}
   \end{aligned}`,
   symbols: [
     { tex: "G", key: "vinyl_G", unit: "dB" },

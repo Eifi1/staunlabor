@@ -93,7 +93,7 @@ export function ThermalbridgeComputed() {
     <>
       <p>{p("computed.grid")}</p>
       <Equation
-        tex={String.raw`\sum_n G_n\,(T_n - T) = 0, \qquad G_n = \frac{b}{\dfrac{h}{2\lambda} + \dfrac{h_n}{2\lambda_n}}`}
+        tex={String.raw`\begin{gathered} \sum_n G_n\,(T_n - T) = 0 \\ G_n = \frac{b}{\dfrac{h}{2\lambda} + \dfrac{h_n}{2\lambda_n}} \end{gathered}`}
         reads={p("computed.balance")}
         symbols={[
           symbol("T, T_n", "Tn", "°C"),

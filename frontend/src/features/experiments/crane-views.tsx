@@ -149,7 +149,14 @@ function Base({ crane, shown }: { crane: Crane; shown: CraneFigures }) {
       <text x={x + width - 8} y={y + height - 10} fontSize={13} textAnchor="end" className="fill-current">
         {p("front")}
       </text>
-      <text x={middle} y={y + height - 10} fontSize={13} fontWeight={600} textAnchor="middle" fill={tone}>
+      <text
+        x={middle}
+        y={y + height - 10}
+        fontSize={13}
+        fontWeight={600}
+        textAnchor="middle"
+        fill="var(--text-primary)"
+      >
         {p("off_middle", off)}
       </text>
     </g>

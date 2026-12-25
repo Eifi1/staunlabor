@@ -3,7 +3,7 @@ import cases from "./crown.json";
 
 export const CHECKS = exhibitChecks(cases, {
   balance: {
-    tex: String.raw`\begin{aligned} \Delta &= \varrho_W\,(V - V_G) \\ V &= 64.8\ \text{cm}^3, \quad V_G = 51.8\ \text{cm}^3 \end{aligned}`,
+    tex: String.raw`\begin{aligned} \Delta &= \varrho_W\,(V - V_G) \\ V &= 64.8\ \text{cm}^3 \\ V_G &= 51.8\ \text{cm}^3 \end{aligned}`,
     symbols: [
       { tex: String.raw`\Delta`, key: "crown_delta", unit: "g" },
       { tex: String.raw`\varrho_W`, key: "crown_rhoW", unit: "g/cm³" },
@@ -30,7 +30,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   tungsten: {
-    tex: String.raw`\begin{aligned} \Delta &= \varrho_W\,m\left(\frac{1}{\varrho_M} - \frac{1}{\varrho_G}\right) \\ \varrho_M &= 19.25, \quad \varrho_G = 19.3\ \text{g/cm}^3 \end{aligned}`,
+    tex: String.raw`\begin{aligned} \Delta &= \varrho_W\,m\left(\frac{1}{\varrho_M} - \frac{1}{\varrho_G}\right) \\ \varrho_M &= 19.25\ \text{g/cm}^3 \\ \varrho_G &= 19.3\ \text{g/cm}^3 \end{aligned}`,
     symbols: [
       { tex: String.raw`\Delta`, key: "crown_delta", unit: "g" },
       { tex: String.raw`\varrho_W`, key: "crown_rhoW", unit: "g/cm³" },
@@ -40,7 +40,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   air: {
-    tex: String.raw`s_S = \frac{V_L}{m\,(1/\varrho_S - 1/\varrho_G)}, \qquad V_L = 5\ \text{cm}^3`,
+    tex: String.raw`\begin{gathered} s_S = \frac{V_L}{m\,(1/\varrho_S - 1/\varrho_G)} \\[4pt] V_L = 5\ \text{cm}^3 \end{gathered}`,
     symbols: [
       { tex: "s_S", key: "crown_sS", unit: "%" },
       { tex: "V_L", key: "crown_VL", unit: "cm³" },
@@ -50,7 +50,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   tilt: {
-    tex: String.raw`\begin{aligned} \Delta\,L\cos\varphi &= M\,h\sin\varphi \\ L &= 25\ \text{cm}, \quad h = 2.5\ \text{cm} \\ M &= 500\ \text{g} \end{aligned}`,
+    tex: String.raw`\begin{aligned} \Delta\,L\cos\varphi &= M\,h\sin\varphi \\ L &= 25\ \text{cm} \\ h &= 2.5\ \text{cm} \\ M &= 500\ \text{g} \end{aligned}`,
     symbols: [
       { tex: String.raw`\Delta`, key: "crown_delta", unit: "g" },
       { tex: "L", key: "crown_L", unit: "cm" },

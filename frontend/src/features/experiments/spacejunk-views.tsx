@@ -24,18 +24,24 @@ const JUNK_DOTS = 600;
 const ROUND_YEARS = 400;
 const TURN = 2 * Math.PI;
 
-/** The part after the decimal point: the places of the dots, spread evenly by two irrational steps. */
-const part = (v: number) => v - Math.floor(v);
+/** A number from 0 to 1 for dot `k`, always the same one, with no pattern from dot to dot: evenly stepped places
+ *  would line up in stripes. */
+function scattered(k: number, salt: number): number {
+  let h = Math.imul(k + 1, 0x9e3779b1) ^ Math.imul(salt, 0x85ebca6b);
+  h = Math.imul(h ^ (h >>> 15), 0x2c1b3c6d);
+  h = Math.imul(h ^ (h >>> 12), 0x297a2d39);
+  return ((h ^ (h >>> 15)) >>> 0) / 2 ** 32;
+}
 
 /** The dots' places as one path of points: each on a circle of its own in the band, some one way round, some the
  *  other, some faster. `seed` keeps the satellites' places apart from the junk's. */
 function dotsPath(count: number, year: number, seed: number): string {
   let path = "";
   for (let k = 1; k <= count; k += 1) {
-    const r = SCENE.inner + 3 + part(k * 0.7548776662 + seed) * (SCENE.outer - SCENE.inner - 6);
+    const r = SCENE.inner + 3 + scattered(k, seed) * (SCENE.outer - SCENE.inner - 6);
     const way = k % 2 === 0 ? 1 : -1;
-    const pace = 0.8 + 0.4 * part(k * 0.3819660113 + seed);
-    const angle = TURN * (part(k * 0.569840291 + seed) + (way * pace * year) / ROUND_YEARS);
+    const pace = 0.8 + 0.4 * scattered(k, seed + 1);
+    const angle = TURN * (scattered(k, seed + 2) + (way * pace * year) / ROUND_YEARS);
     path += `M${(SCENE.cx + r * Math.cos(angle)).toFixed(1)},${(SCENE.cy + r * Math.sin(angle)).toFixed(1)}h0`;
   }
   return path;
@@ -90,8 +96,8 @@ export function SceneView({ shell, year, crashed }: { shell: Shell; year: number
       <text x={cx} y={cy + 5} fontSize={14} textAnchor="middle" style={{ fill: "var(--text-primary)" }}>
         {s("earth")}
       </text>
-      <path d={dotsPath(junk, year, 0.31)} stroke={hue(JUNK_HUE)} strokeWidth={3} strokeLinecap="round" />
-      <path d={dotsPath(satellites, year, 0)} stroke={hue(SATELLITE_HUE)} strokeWidth={6} strokeLinecap="round" />
+      <path d={dotsPath(junk, year, 11)} stroke={hue(JUNK_HUE)} strokeWidth={3} strokeLinecap="round" />
+      <path d={dotsPath(satellites, year, 1)} stroke={hue(SATELLITE_HUE)} strokeWidth={6} strokeLinecap="round" />
       {crashed && <Crash />}
       <text x={words} y={48} fontSize={22} fontWeight={600} style={{ fill: "var(--text-primary)" }}>
         {s("year", { year: String(Math.round(year)) })}

@@ -95,7 +95,7 @@ def test_a_piece_makes_just_one_more_at_the_tipping_number_whatever_the_height()
 def test_with_200_satellites_the_junk_settles_at_1018_but_after_a_thousand_years_there_are_598():
     f = spacejunk_figures(PAGE)
     assert f.ceiling is not None and f"{f.ceiling:.0f}" == "1018"
-    assert f"{engine.fragments_after(PAGE, 1000.0):.0f}" == "598"
+    assert f"{engine.figures(PAGE).in_1000_years:.0f}" == "598"
     # Thousands of years: after three thousand it still lacks more than a tenth of the way.
     now = PAGE
     for _ in range(3):

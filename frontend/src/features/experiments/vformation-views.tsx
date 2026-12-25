@@ -170,7 +170,7 @@ export function SceneView({
 }
 
 /** The chart over the gap, in its own units; its ends in cm and per cent, and the median gap of the filmed Canada geese. */
-const SIDE_CHART = { width: 360, height: 210, left: 44, right: 348, top: 28, base: 164 } as const;
+const SIDE_CHART = { width: 360, height: 210, left: 52, right: 348, top: 28, base: 164 } as const;
 const GAPS_CM = { from: -60, to: 150 } as const;
 const SHARES = { from: -100, to: 80 } as const;
 const MEDIAN_GAP_CM = 19.8;

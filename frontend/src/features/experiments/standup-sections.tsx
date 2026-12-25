@@ -18,7 +18,7 @@ function CentreEquations() {
   return (
     <>
       <Equation
-        tex={String.raw`x = \frac{m_1 x_1 + m_2 x_2 + \dots}{m_1 + m_2 + \dots}, \qquad 0 \le x \le L_{\text{F}}`}
+        tex={String.raw`\begin{gathered} x = \frac{m_1 x_1 + m_2 x_2 + \dots}{m_1 + m_2 + \dots} \\ 0 \le x \le L_{\text{F}} \end{gathered}`}
         reads={m("centre")}
         symbols={[
           { tex: "x", meaning: s("x"), unit: "m" },
@@ -29,7 +29,7 @@ function CentreEquations() {
       />
       <p>{m("numbers")}</p>
       <Equation
-        tex={String.raw`x = x_0 + b\,\sin\theta \quad\Rightarrow\quad \sin\theta_{\min} = \frac{-x_0}{b}`}
+        tex={String.raw`\begin{aligned} x &= x_0 + b\,\sin\theta \\ \Rightarrow\ \sin\theta_{\min} &= \frac{-x_0}{b} \end{aligned}`}
         reads={m("lean")}
         symbols={[
           { tex: "x_0", meaning: s("x0"), unit: "m" },

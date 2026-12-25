@@ -1,6 +1,7 @@
 """The hole that shortens the flute, checked: the whole tube against UNSW's ``f = v/2L`` with both ends'
-corrections; the flute a physics course has its students drill, one hole open and all open, against the
-notes its manual intends (440 Hz and 740 Hz: the manual's aim, not a measurement); the one-hole tone
+corrections; the flute a physics course has its students drill: where its lowest hole belongs, and its tone
+with all open, against the place and the note its manual gives (305 mm and 740 Hz: its aim, not a
+measurement); the one-hole tone
 against the correction the same manual prints after Coltman; and a tube with one open hole in the middle
 of closed ones, its first and its second tone, against the equation of a tube with one hole (Joly),
 derived, with the hole's strength from Wolfe and Smith.
@@ -155,12 +156,12 @@ CASES: tuple[Case, ...] = (
         setting=_setting("111111"),
     ),
     Case(
-        key="lowest",
-        unit="Hz",
-        # The manual intends A4, 440 Hz; the model says 441.6, 6 cents more.
-        expected=lambda: 440.0,
-        measured=lambda: engine.figures(_flute((True,) * 5 + (False,))).tone_hz,
-        # A sixth of a semitone, a player's lip: 1 %.
+        key="drilled",
+        unit="mm",
+        # The manual's hole for A4 lies 305 mm from the blow hole; drilled in tune here it lies at 306.8.
+        expected=lambda: _LOWEST_HOLE,
+        measured=lambda: engine.tuned_mm((_WIDTH,) * engine.HOLES)[-1],
+        # The manual's place is an aim, in whole millimetres; 1 % of the way is a sixth of a semitone, a player's lip.
         tolerance=0.01,
         sources=(_TABLE,),
         setting=_setting("111110"),

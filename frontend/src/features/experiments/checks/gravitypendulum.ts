@@ -25,7 +25,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [POLE, EQUATOR],
   },
   warm: {
-    tex: String.raw`\begin{aligned} v &= 86400\ \text{s} \left(1 - \frac{1}{\sqrt{1 + \alpha\, \vartheta}}\right), \\ \alpha &= 1.152 \cdot 10^{-5}\ /\text{°C} \end{aligned}`,
+    tex: String.raw`\begin{aligned} v &= 86400\ \text{s} \\ &\quad \cdot \left(1 - \frac{1}{\sqrt{1 + \alpha\, \vartheta}}\right) \\ \alpha &= 1.152 \cdot 10^{-5}\ /\text{°C} \end{aligned}`,
     symbols: [
       LOSS,
       { tex: String.raw`\alpha`, key: "gravitypendulum_alpha", unit: "1/°C" },

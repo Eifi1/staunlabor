@@ -203,7 +203,7 @@ export function LevelView({ shown }: { shown: CrownFigures }) {
   );
 }
 
-const CHART = { width: 320, height: 182, left: 40, right: 306, top: 18, base: 148 } as const;
+const CHART = { width: 320, height: 182, left: 40, right: 302, top: 18, base: 148 } as const;
 
 /** Both ways over the share of silver, in millimetres on one scale: the end of the beam, and the water's edge. */
 export function TrickView({ crown }: { crown: Crown }) {
