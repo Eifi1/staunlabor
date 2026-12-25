@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "hattile": {
+      "at": {
+        "tile": "Imagine un suelo cuyas losetas tienen todas la misma forma: trece esquinas, un poco como un sombrero. Algunas están reflejadas; no hay otra diferencia. La página calcula este suelo y lo coloca.",
+        "foil": "Sobre el suelo hay una lámina transparente con el mismo dibujo. Con los azulejos de un baño basta deslizarla un azulejo y todo vuelve a encajar.",
+        "try": "Haga crecer el suelo, deslice la lámina y busque un sitio donde vuelva a encajar entera."
+      },
+      "view_floor": "El suelo de sombreros visto desde arriba, con la lámina encima",
+      "play": {
+        "title": "Colocar y deslizar",
+        "hint": "Arrastre el tirador redondo y la lámina saltará de un sitio a otro. Rellenos de color están los sombreros de la lámina que caen exactamente sobre un sombrero.",
+        "grow": "Colocar más",
+        "shrink": "Retirar",
+        "steps": "Pasos",
+        "steps_hint": "Cada paso coloca sombreros nuevos alrededor de los anteriores, que no se mueven. El suelo más grande tiene 7921 sombreros.",
+        "columns": "Lámina a la derecha",
+        "columns_hint": "La lámina solo salta a sitios donde un sombrero puede caer sobre otro. Un paso a la derecha son 3 lados cortos del sombrero; uno hacia arriba, 3,46. Con cada paso lateral, la lámina se corre además media fila, alternando hacia arriba y de vuelta.",
+        "rows": "Lámina hacia arriba",
+        "good": "Siguiente sitio bueno",
+        "back": "Lámina a su sitio",
+        "grip": "Tirador de la lámina",
+        "colours": "Los colores muestran",
+        "zoom": "Aumento",
+        "zoom_hint": "Amplía el centro del suelo. El tirador puede salirse de la imagen; los reguladores siguen moviendo la lámina.",
+        "caption_hands": "Los sombreros reflejados están dispersos, cada uno rodeado de normales.",
+        "caption_turns": "Cada color es una de las seis direcciones de los sombreros normales. Los iguales forman largas cadenas.",
+        "caption_foil": "Solo se cuentan los sombreros de la lámina que están enteros sobre el suelo.",
+        "plain": "Sombreros normales",
+        "mirrored": "Sombreros reflejados",
+        "foil": "Lámina",
+        "fits": "Encaja exactamente",
+        "hats": "Sombreros",
+        "ratio": "Normales por cada reflejado",
+        "length": "Desplazamiento (lados cortos)",
+        "inside": "Enteros sobre el suelo",
+        "matched": "De ellos, justo sobre un sombrero",
+        "share": "Parte que encaja",
+        "colours_of": {
+          "hands": "Reflejados",
+          "turns": "Direcciones"
+        },
+        "status": {
+          "grown": "{{hats}} sombreros (reflejados: {{mirrored}}): {{ratio}} normales por cada reflejado.",
+          "moved": "Desplazada {{length}} lados cortos del sombrero: de los {{inside}} sombreros de la lámina que están enteros sobre el suelo encajan {{matched}}, es decir, el {{share}} %.",
+          "away": "Ya ningún sombrero de la lámina está entero sobre el suelo.",
+          "rim": "Sombreros de la lámina enteros sobre el suelo: {{inside}}, y encaja. Tan poco en el borde no dice nada del suelo entero."
+        }
+      },
+      "trick": {
+        "axis_share": "Sombreros que encajan (%)",
+        "axis_length": "Desplazamiento (lados cortos del sombrero)",
+        "whole": "todos",
+        "caption": "Los sitios buenos en el suelo de 7921 sombreros: cada uno encaja mejor que cualquier desplazamiento más corto; ninguno encaja del todo."
+      },
+      "model": {
+        "tile": "El sombrero se compone de ocho cometas iguales. Seis de ellas resultan de cortar un hexágono regular desde el centro hasta los puntos medios de sus lados. Los lados del sombrero miden 1, 2 y √3; el de longitud 2 cuenta como dos de longitud 1.",
+        "area": "El área de una loseta de este tipo con los lados a y b. En el sombrero son ocho cometas, cada una de área √3.",
+        "grow": "Cuatro grupos pequeños de sombreros se unen en cuatro mayores del mismo tipo, y estos en otros aún mayores. La página empieza con un grupo de cuatro sombreros, uno de ellos reflejado; los cuatro pasos los llevan a 25, 169, 1156 y 7921.",
+        "rules": "Hay una manera más fácil de contar: se une cada sombrero reflejado con un vecino determinado en una pareja. En cada paso, una pareja se convierte en una pareja y cinco sombreros sueltos, y un sombrero suelto en una pareja y seis sueltos.",
+        "pairs": "Las parejas y los sombreros sueltos tras el paso siguiente.",
+        "limit": "A la larga todo crece en cada paso por el mismo factor x, la solución mayor de la ecuación. Ese es también el número de sombreros normales por cada reflejado.",
+        "fraction": "φ⁴ no es una fracción de números enteros. Un suelo que se repite se compone de celdas iguales, y la proporción de sus sombreros sería la de una celda, una fracción. Por eso un suelo que crece sin fin con estas reglas no puede repetirse.",
+        "proof": "¿Podrían colocarse los sombreros con otras reglas? No: todo suelo de sombreros sin huecos obedece a estas, como demostraron los descubridores con ayuda del ordenador. La página adopta esa demostración, no la realiza."
+      },
+      "computed": {
+        "grid": "Todas las esquinas de los sombreros están en una red de triángulos equiláteros de lado 1. Por eso cada esquina se da con dos números enteros, y al girar, reflejar o desplazar no se redondea nada.",
+        "turn": "Una esquina como número complejo; un giro de 60° y una reflexión convierten números enteros en números enteros.",
+        "parts": "Dónde están las partes de un grupo figura en una tabla para cada uno de los cuatro pasos, porque los grupos mayores no son ampliaciones exactas de los menores. La tabla se calculó con la construcción de los descubridores en fracciones exactas. Una prueba comprueba que ninguna cometa queda cubierta dos veces y que no queda ningún hueco.",
+        "foil": "Un sombrero de la lámina encaja si en el mismo lugar hay un sombrero con el mismo giro, reflejado o no como él. Los que sobresalen del borde no se cuentan.",
+        "share": "La parte de los sombreros que encajan.",
+        "left_out": "Se omite: la demostración; la colocación a mano, con sus callejones sin salida; una lámina que además se gire; y todo lo que quedaría fuera del trozo colocado. Lo que cuenta la página vale para ese trozo."
+      },
+      "sweet": {
+        "answer": "Sí. El sombrero cubre el suelo sin huecos hasta donde se quiera, y ningún desplazamiento hace coincidir el dibujo entero consigo mismo. David Smith encontró la forma en 2022; en 2023 lo demostró con Joseph Samuel Myers, Craig Kaplan y Chaim Goodman-Strauss. La lámina solo puede mostrarlo, no demostrarlo.",
+        "nearly": "Una y otra vez se queda cerca. En el suelo más grande encaja el 8 % de los sombreros tras 3,5 lados cortos, el 38 % tras 12,5, ya el 77 % tras 55,7 y hasta el 92 % tras 145,6. Desde el cuarto sitio bueno, en este suelo cada siguiente está unas 1,6 veces más lejos que el anterior, más o menos el número áureo. Esto se ha leído aquí, no está demostrado.",
+        "pieces": "En cambio, hay trozos del dibujo que vuelven a menudo: los primeros 25 sombreros aparecen 32 veces en la misma dirección en el suelo más grande, y los primeros 169, siete veces. Solo el conjunto no vuelve nunca.",
+        "spectre": "El sombrero tiene un inconveniente: más o menos uno de cada ocho está reflejado, y una loseta esmaltada no se puede dar la vuelta. Todavía en 2023, los mismos cuatro encontraron una forma emparentada que no necesita su imagen reflejada, el «spectre» (espectro): solo se gira y se desplaza, y su dibujo tampoco se repite nunca.",
+        "penrose": "Con dos formas en lugar de una ya se había logrado mucho antes:"
+      },
+      "symbols": {
+        "A": "área de la loseta (lado corto al cuadrado)",
+        "a": "lado menor del sombrero, aquí 1",
+        "b": "lado mayor del sombrero, aquí √3",
+        "p": "parejas de un sombrero reflejado y su vecino tras n pasos",
+        "s": "sombreros sueltos tras n pasos",
+        "n": "número de pasos",
+        "x": "crecimiento por paso a la larga",
+        "phi": "número áureo, 1,618…",
+        "z": "una esquina como número complejo",
+        "xy": "números enteros",
+        "zeta": "un paso de longitud 1, girado 60°",
+        "zbar": "la esquina reflejada en la horizontal",
+        "q": "parte que encaja",
+        "T": "sombreros de la lámina justo sobre un sombrero",
+        "N": "sombreros de la lámina enteros sobre el suelo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hattile": {
+          "area": {
+            "title": "El área: 8√3",
+            "setting": "El suelo tal como empieza.",
+            "reads": "Smith y los demás: una loseta con los lados a y b tiene el área √3(2a² + √3ab + b²), y el sombrero es la de a = 1 y b = √3.",
+            "why": "Comprueba las trece esquinas de la página: de ellas resulta el área 13,856, exactamente ocho cometas. Una esquina equivocada la cambiaría."
+          },
+          "laid": {
+            "title": "Nada queda doble",
+            "setting": "Cuatro pasos, 7921 sombreros.",
+            "reads": "Smith y los demás: los sombreros que llevan sus grupos encajan sin huecos y sin solapamientos.",
+            "why": "Comprueba la tabla de la página: 7921 sombreros cubren 63 368 cometas distintas, ocho por sombrero. Si una sola quedara doble, serían menos."
+          },
+          "growth": {
+            "title": "Un paso: φ⁴ veces más",
+            "setting": "Cuatro pasos, 7921 sombreros.",
+            "reads": "Smith y los demás: a la larga, cada paso aumenta el área por el factor φ⁴.",
+            "why": "Comprueba el crecimiento: del tercer paso al cuarto 7921/1156 = 6,8521; se espera 6,8541. El factor de la fuente es un límite; se admite una milésima."
+          },
+          "mirrored": {
+            "title": "Normales por cada reflejado: φ⁴",
+            "setting": "Cuatro pasos, 7921 sombreros.",
+            "reads": "Smith y los demás: una pareja de dos sombreros se sustituye por una pareja y cinco sombreros; un sombrero suelto, por una pareja y seis sombreros.",
+            "why": "Comprueba cuántos sombreros están reflejados: 6912 normales por 1009 reflejados, 6,8503; se espera 6,8541. Las reglas valen para el suelo sin fin y este tiene borde; se admite una milésima.",
+            "step": "La fuente no da la proporción. El paso: en cada pareja hay exactamente un sombrero reflejado. Se aplican las dos reglas hasta que la proporción deja de cambiar; p parejas y s sombreros sueltos contienen p reflejados y p + s normales."
+          },
+          "shell": {
+            "title": "Tres vecinos alrededor de cada reflejado",
+            "setting": "Cuatro pasos, 7921 sombreros.",
+            "reads": "Smith y los demás: cada sombrero reflejado está en una envoltura de tres normales; estas envolturas son todas iguales y no se solapan.",
+            "why": "Comprueba la posición de los sombreros: alrededor de los 1009 reflejados están los tres vecinos como deben, 3027 sombreros distintos. Si faltara uno, la parte sería menor que 1."
+          },
+          "ways": {
+            "title": "Seis direcciones",
+            "setting": "Dos pasos, 169 sombreros.",
+            "reads": "Smith y los demás: los sombreros siguen la red de cometas, por lo que los normales están en seis direcciones.",
+            "why": "Comprueba los giros: ya entre 169 sombreros aparecen los seis, y ningún otro."
+          }
+        }
+      },
+      "symbols": {
+        "hattile_A": "área de la loseta (lado corto al cuadrado)",
+        "hattile_a": "lado menor, aquí 1",
+        "hattile_b": "lado mayor, aquí √3",
+        "hattile_K": "cometas distintas cubiertas",
+        "hattile_N": "sombreros",
+        "hattile_Nn": "sombreros tras n pasos",
+        "hattile_phi": "número áureo, 1,618…",
+        "hattile_ps": "parejas y sombreros sueltos",
+        "hattile_next": "parejas y sombreros sueltos tras el paso siguiente",
+        "hattile_H": "sombreros normales distintos en las envolturas",
+        "hattile_M": "sombreros reflejados",
+        "hattile_W": "direcciones de los sombreros normales"
+      }
+    }
+  }
+}

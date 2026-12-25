@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "ionwind": {
+      "at": {
+        "wires": "Néhány vékony huzal, mögöttük földelt rács, közöttük csak levegő. Ha a huzalok 20 000 volton vannak, a rács mögötti gyertya lángja oldalra dől. Közben semmi sem forog.",
+        "page": "Itt a feszültséget és a távolságot állíthatja be, és látja, mennyi szél lesz belőle, és mibe kerül. Az oldal a kísérletet magyarázza, nem építési útmutató."
+      },
+      "view_scene": "A huzalok, a rács, közöttük az ionok és mögöttük a gyertya",
+      "view_chart": "A szél minden feszültségnél",
+      "view_trick": "Egy ion útja levegőben és vákuumban",
+      "play": {
+        "title": "Kapcsolja be a feszültséget",
+        "hint": "Emelje a feszültséget, és vigye közelebb a huzalokat a rácshoz. Ha túl közel vannak, szél helyett szikrák lesznek.",
+        "edge": "Épp a szikra előtt",
+        "voltage": "Feszültség",
+        "voltage_hint": "A huzalok és a földelt rács között. A szél azzal nő, ami a küszöbfeszültség fölött van.",
+        "gap": "Távolság",
+        "gap_hint": "A huzaloktól a rácsig. Közelebb több a szél, de wattonként kisebb a tolóerő.",
+        "onset": "Küszöbfeszültség",
+        "onset_hint": "Ettől kezdve kelt ionokat a huzal. A huzaltól, a távolságtól és a levegőtől függ; az oldal 7 kV-ot tételez fel.",
+        "area": "Felület",
+        "area_hint": "Ezen a felületen jön ki a szél. A tolóerőt és a teljesítményt változtatja, a sebességet nem.",
+        "wind_short": "Szél",
+        "caption": "Balra a vékony huzalok a végük felől nézve, pontként, középen a rács. Közöttük sodródnak az ionok (nagyobb tolóerőhöz több pont tartozik), a vonások a magukkal vitt levegő. Mindkettő a valóságosnál jóval lassabb a rajzon.",
+        "status": {
+          "wind": "{{wind}} m/s sebességgel fúj. A {{force}} mN tolóerő {{grams}} g-ot tartana meg, és {{power}} W kell hozzá.",
+          "off": "{{onset}} kV-ig a huzal itt nem kelt ionokat: nincs áram, nincs szél, a láng egyenesen áll.",
+          "spark": "{{kv}} kV {{gap}} mm-en: szikrák ugranak át, és az oldal már nem számol szelet. Ez a távolság itt legfeljebb {{limit}} kV-ot bír ki."
+        },
+        "tiles": {
+          "wind": "Szél",
+          "ions": "Ionok átlagosan",
+          "force": "Tolóerő",
+          "current": "Áram",
+          "power": "Teljesítmény",
+          "economy": "Tolóerő kilowattonként",
+          "share": "A szélbe jutó rész"
+        }
+      },
+      "chart": {
+        "wind": "Szél, m/s",
+        "voltage": "Feszültség, kV",
+        "spark": "szürke: szikrák",
+        "caption": "A szél minden feszültségnél, az Ön által választott távolsággal és küszöbfeszültséggel. A pont az Ön beállítása."
+      },
+      "trick": {
+        "air": "levegőben",
+        "vacuum": "vákuumban",
+        "caption": "Egy ion úton a huzaltól a rácsig. Fent molekulát molekula után lök meg, lent szabadon esik, egyre gyorsabban. Jobbra az, hogy mennyi lendületet ad tovább; a vákuumbeli számít egynek."
+      },
+      "model": {
+        "intro": "Egy vékony huzal közvetlen közelében az elektromos tér olyan erős, hogy feltölti a levegő molekuláit. Az ilyen töltött részecskék az ionok. A tér a rács felé húzza őket, de útközben folyton más molekuláknak ütköznek. Ezért nem lesznek egyre gyorsabbak: csak olyan gyorsan sodródnak, amilyen erős ott éppen a tér. Amennyit a tér húz rajtuk, azt lökésről lökésre továbbadják a levegőnek.",
+        "current": "Az A felületen átfolyó áram. Ebben a modellben ennél több nem jut át: a résben lévő ionok a saját töltésükkel visszatartják a következőket. A huzal csak a V₀ küszöbfeszültség fölött kelt ionokat. Az oldal felteszi, hogy ez a legnagyobb áram a teljes felületen folyik.",
+        "push": "A levegőre ható tolóerő. Minél hosszabb az út, annál tovább húzza a tér az egyes ionokat; és minél kevésbé mozgékony az ion, annál később ér oda, és annál többet ad tovább.",
+        "wind": "A legerősebb szél, amelyet a tolóerő a rács mögött hajthat: az F/A nyomása teljesen mozgássá alakul.",
+        "numbers": "Az oldal 3 cm-en 20 kV-tal és 100 cm² felülettel indul. Ekkor 94 µA folyik. Ez 19 mN-nal tol, ennyi 1,9 g súlya, és a szél eléri az 1,8 m/s-ot. Maguk az ionok átlagosan 65 m/s-mal sodródnak. Ebben a modellben mindig 37-szer olyan gyorsak, mint a szél.",
+        "cost": "Amibe a szél kerül: áram szorozva feszültséggel. Egy watt annál többet tol, minél nagyobb a távolság és minél kisebb a feszültség. η a teljesítménynek a szélben lévő része. A 2 azért van benne, mert a nyitott rácsnál a levegő még csak feleolyan gyors, mint a végén.",
+        "cost_numbers": "A kezdeti értékekkel ez 1,9 W: kilowattonként 10 N tolóerő, és a teljesítmény 0,9 %-a van a szélben. A többi hővé válik. Ez a modell soha nem jut 1,4 % fölé. Egy kutató 2018-ban a Physics Worldben „csak néhány százalékról” beszélt az ionszélnél.",
+        "measured": "Meg is mérték. 2013-ban Moreau és munkatársai egy méter huzalnál mintegy 57,5 mN tolóerőt mértek, 20 kV-nál és 3 cm távolságnál (egy grafikonról leolvasva). Ha a huzalnak a távolsággal egyező széles sávot adunk, a modell 56 mN-t ad. Nem mindig ilyen közeli. 10 kV-nál Moreau mintegy 8,5 mN-t mért, a modell csak 3 mN-t ad. 2 cm-en 24 kV-nál pedig, az oldal szikrahatárán túl, 144 mN jönne ki, a mért érték pedig körülbelül 119 mN volt."
+      },
+      "computed": {
+        "closed": "Itt semmit sem szimulálunk lépésről lépésre: az áram, a tolóerő, a szél és a költség közvetlenül a képletekből adódik. Ha az áramot beírjuk a tolóerőbe, az ionok mozgékonysága kiesik.",
+        "pressure": "Ebben a modellben az egy négyzetméterre jutó tolóerő csak a V₀ fölötti feszültségtől és a távolságtól függ. Kétszeres távolságnál a tolóerő negyede és a szél fele marad, de minden watt kétszer annyit tol.",
+        "assumed": "Három érték feltevés. 7 kV, amíg ionok keletkeznek: egy 0,1 mm vékony huzallal végzett kísérletben ennyi kellett, hogy tolóerőt lehessen mérni. Szikrák milliméterenként 1 kV fölött, mert az ilyen eszközökben többnyire 1 mm távolság jut egy kilovoltra. És a lángban 1,5 m/s-mal felszálló forró gáz; ettől csak az függ, mennyire dől meg a rajzolt láng.",
+        "left_out": "Kimarad a huzalok és a rács légellenállása, az, hogyan függ V₀ a huzaltól, a távolságtól és az időjárástól, hogy a szél a rács mögött gyengül, valamint a huzaloknál a sercegés, a derengés és az ózon. A lángban is vannak ionok, amelyeket a tér húz; ezért áll itt a gyertya a földelt rács mögött. Azt, hogy a szél elfújja-e, az oldal nem számolja ki."
+      },
+      "sweet": {
+        "trick": "Igen, az áram csinálhat szelet, éppen azért, mert az ionok nem haladhatnak úgy, ahogy szeretnének. Vákuumban egy ion egyre gyorsabban esne a rácsra, és csak ott adná le a lendületét. Levegőben folyton molekuláknak ütközik. Így sokkal tovább tart az útja, a tér végig húzza, és mindez a levegőbe megy át.",
+        "ion": "Balra az a lendület, amelyet egy ion útközben a levegőnek ad, jobbra az, amellyel vákuumban érkezne, ha olyan nehéz volna, mint egy nitrogénmolekula. 20 kV-nál és 3 cm-nél a bal oldali 1860-szor nagyobb, ugyanannyi energiával.",
+        "price": "A szél ettől még nem lesz erős. Milliméterenként 1 kV-nál ebben a modellben egy négyzetméter legfeljebb 1 kg-ot tartana meg, ehhez 1,5 kW kellene, és 4,1 m/s-mal fújna. Nagyobb feszültség szikrákat adna.",
+        "plane": "Egy repülőgéphez elég volt: 2018-ban az MIT-n egy 5 m fesztávú gép 40 000 volttal 60 m-en át a levegőben maradt, mozgó alkatrész nélküli hajtással. Öt évvel korábban ott kilowattonként 110 N-t mértek, szemben egy sugárhajtómű 2 N-jával. Ennek az oldalnak a modelljében ehhez 20 kV-nál 33 cm távolság kellene, és négyzetméterenként a 3 cm-es tolóerő 121-ed része maradna. Takarékos és erős egyszerre itt nem lehet.",
+        "links": "Ionok, amelyek az üres térben tolnak:"
+      },
+      "symbols": {
+        "I": "áram",
+        "mu": "az ionok mozgékonysága levegőben: sebességük egységnyi térerősségnél",
+        "eps": "elektromos állandó",
+        "V": "a huzalok és a rács közötti feszültség",
+        "V0": "küszöbfeszültség, amely fölött ionok keletkeznek",
+        "d": "a huzalok távolsága a rácstól",
+        "A": "a felület, amelyen a szél kijön",
+        "F": "a levegőre ható tolóerő",
+        "v": "a szél sebessége",
+        "rho": "a levegő sűrűsége",
+        "P": "elektromos teljesítmény",
+        "eta": "a teljesítmény szélbe jutó része",
+        "e": "egy ion töltése, egy elemi töltés",
+        "m": "az ion tömege, itt egy nitrogénmolekuláé",
+        "pair": "az ion által levegőben leadott lendület",
+        "pvac": "lendület, amellyel vákuumban érkezne"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ionwind_I": "áram",
+        "ionwind_mu": "az ionok mozgékonysága levegőben: sebességük egységnyi térerősségnél",
+        "ionwind_eps": "elektromos állandó",
+        "ionwind_V": "a huzalok és a rács közötti feszültség",
+        "ionwind_V0": "küszöbfeszültség, amely fölött ionok keletkeznek",
+        "ionwind_d": "a huzalok távolsága a rácstól",
+        "ionwind_A": "a felület, amelyen a szél kijön",
+        "ionwind_F": "a levegőre ható tolóerő",
+        "ionwind_v": "a szél sebessége",
+        "ionwind_rho": "a levegő sűrűsége",
+        "ionwind_P": "elektromos teljesítmény",
+        "ionwind_eta": "a teljesítmény szélbe jutó része",
+        "ionwind_e": "egy ion töltése, egy elemi töltés",
+        "ionwind_m": "az ion tömege, itt egy nitrogénmolekuláé",
+        "ionwind_pair": "az ion által levegőben leadott lendület",
+        "ionwind_pvac": "lendület, amellyel vákuumban érkezne"
+      },
+      "cases": {
+        "ionwind": {
+          "current": {
+            "title": "Az áram a résen át: 93,5 µA",
+            "setting": "Az oldal, ahogy indul: 20 kV 30 mm-en, küszöbfeszültség 7 kV, 100 cm².",
+            "reads": "A felületegységre jutó ionáram 9·µ·ε·(φ − φ₀)²/(8·x³): Mott és Gurney törvénye, a tértöltés szabta határ, a küszöbfeszültségtől számítva. A tolóerő 7 kV-tól volt mérhető.",
+            "why": "Azt az áramot ellenőrzi, amelyből minden más következik. Kézzel: 0,03 m-en 13 000 V négyzetméterenként 9,35 mA-t ad, tehát 0,01 m²-en 93,5 µA-t."
+          },
+          "wind": {
+            "title": "A szél: 1,76 m/s",
+            "setting": "Az oldal, ahogy indul: 20 kV 30 mm-en, küszöbfeszültség 7 kV, 100 cm².",
+            "reads": "Az elektromos szél átlagsebessége v = √(2·I·d/(µ·ρ·A)). A száraz levegő sűrűsége 20 °C-on 1,2041 kg/m³.",
+            "why": "A rajz és a grafikon sebességét ellenőrzi. Kézzel: I·d/µ = 18,7 mN 0,01 m²-en 1,87 Pa, és √(2 · 1,87/1,204) = 1,76 m/s."
+          },
+          "wire": {
+            "title": "Egy méter huzal, mérve: 57,5 mN",
+            "setting": "20 kV 30 mm-en. A felület 300 cm²: 1 m hosszú és 3 cm széles sáv, olyan széles, mint a távolság.",
+            "reads": "Moreau 30 mm-es mérései a forrás 4. ábráján annak modellje mellett szerepelnek. A szerzők ezekhez 17 mm-es szélességet illesztettek, és a légellenállást is beszámították. Ez az oldal azt a sávot veszi, amely a saját méréseikhez illett: olyan széles, mint a távolság, légellenállás nélkül.",
+            "why": "A tolóerőt egy méréssel veti össze, nem képlettel. Az oldal 56,1 mN-t ad. A 10 %-os tűrés az oldal saját választása: a mért érték az ábráról leolvasott, a sáv szélessége pedig más mérésekből átvett."
+          },
+          "share": {
+            "title": "Ami a szélbe jut: 0,88 %",
+            "setting": "Az oldal, ahogy indul: 20 kV 30 mm-en, küszöbfeszültség 7 kV, 100 cm².",
+            "reads": "Egy álló nyitott rotornak a T tolóerőhöz legalább √(T³/(2·ρ·A)) teljesítmény kell. Egy kutató „csak néhány százalék” hatásfokot mond az ionszélre.",
+            "why": "Azt ellenőrzi, milyen kevés van a szélben. Kézzel: 18,7 mN-hoz a szélben 16,5 mW kell, a befektetett teljesítmény 1,87 W.",
+            "step": "A levegőnek a rés olyan, mint egy azonos felületű nyitott rotor: mindkettő csak a nyomást emeli. A teljesítménye osztva az áram és a feszültség szorzatával adja a részt."
+          },
+          "economy": {
+            "title": "Tolóerő kilowattonként a szikrahatáron: 6,67 N",
+            "setting": "20 kV 20 mm-en: kilovoltonként 1 mm távolság.",
+            "reads": "Az erő F = I·d/k, ahol levegőben a mozgékonyság k = 1,5·10⁻⁴ m²/(V·s), a távolság többnyire 1 mm kV-onként. Az MIT-n kilowattonként 110 N-t mértek, egy sugárhajtóműnél ez 2 N. 2018-ban ott így repült egy repülőgép.",
+            "why": "Azt ellenőrzi, mennyit tol egy kilowatt, amikor a szél a legerősebb. Kézzel: 10⁻⁶ m/V osztva 1,5·10⁻⁴-nel wattonként 6,67 mN. A mért 110 N-hoz jóval nagyobb távolság kell.",
+            "step": "A teljesítmény áram szorozva feszültséggel. Ha az I·d/µ tolóerőt elosztjuk I·V-vel, az áram kiesik, és d/(µ·V) marad."
+          },
+          "ion": {
+            "title": "Egy ion levegőben és vákuumban: 1856 az 1-hez",
+            "setting": "Az oldal, ahogy indul: 20 kV 30 mm-en, küszöbfeszültség 7 kV, 100 cm².",
+            "reads": "Egy töltött részecske a gázban csak addig gyorsul, amíg eléri az állandó v = µ·E sodródási sebességet. A semleges molekulákkal való ütközések ezeknek adják a lendületet.",
+            "why": "A trükk rajza melletti számot ellenőrzi. Kézzel: levegőben 3,20·10⁻¹⁷ N·s, vákuumban 1,73·10⁻²⁰ N·s.",
+            "step": "Levegőben a tér e·E erővel húz, és az ion másodpercenként µ·E-t halad: a d úton ez e·d/µ. Vákuumban az e·V energia teljesen mozgássá válik, m·v²/2 = e·V, tehát m·v = √(2·e·m·V)."
+          }
+        }
+      }
+    }
+  }
+}

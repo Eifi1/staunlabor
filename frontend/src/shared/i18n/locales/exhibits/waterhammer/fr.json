@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "waterhammer": {
+      "at": {
+        "wall": "Le lave-linge a assez d’eau, sa vanne claque, et ça cogne dans le mur. L’eau du tube filait encore, et la voilà censée s’arrêter net. Elle ne le peut pas : seule l’eau près de la vanne s’arrête d’abord, et le reste pousse derrière.",
+        "you": "Voici un tube de cuivre de 10 m entre la conduite principale et le robinet. Vous choisissez la vitesse de fermeture du robinet et voyez l’onde de pression aller et venir dans le tube."
+      },
+      "view_scene": "En haut, le tube de la conduite principale au robinet avec sa pression et son courant ; en bas, la pression au robinet au fil du temps",
+      "view_trick": "La hausse de pression au robinet selon le temps de fermeture, pour le cuivre et le plastique souple : d’abord constante, puis décroissante, enfin la même pour les deux",
+      "scene": {
+        "main": "Conduite principale : {{bar}} bar",
+        "tap": "au robinet : {{bar}} bar",
+        "pressure": "Pression au robinet, bar",
+        "time": "Temps, ms"
+      },
+      "chart": {
+        "surge": "Hausse de pression, bar",
+        "close": "Temps de fermeture, ms",
+        "blink": "clin d’œil",
+        "copper": "cuivre",
+        "pe": "plastique souple (PE)"
+      },
+      "play": {
+        "title": "Fermez le robinet",
+        "hint": "Laissez courir l’onde. Fermez ensuite le robinet plus lentement, jusqu’à ce qu’il ne reste presque rien du coup.",
+        "material": "Le tube",
+        "materials": {
+          "copper": "Cuivre",
+          "steel": "Acier",
+          "pvc": "PVC rigide",
+          "pe": "PE souple"
+        },
+        "caption": "En réalité, toute la courbe dure {{ms}} ms, ici {{s}} s. En gris, le robinet se ferme. Une couleur dans le tube signale plus de pression que dans la conduite principale, l’autre moins ; les flèches montrent où va l’eau. Le vide au robinet est dessiné plus grand.",
+        "close_ms": "Temps de fermeture du robinet",
+        "close_ms_hint": "Pendant ce temps, l’eau au robinet ralentit régulièrement jusqu’à l’arrêt. Repères : 5 ms, une électrovanne, et 100 ms, un bref clin d’œil.",
+        "speed_m_s": "Vitesse de l’eau",
+        "speed_m_s_hint": "La vitesse de l’eau dans le tube avant la fermeture. Deux fois plus vite, c’est deux fois plus de hausse de pression.",
+        "length_m": "Longueur du tube",
+        "length_m_hint": "De la conduite principale au robinet. Dans un long tube, l’onde met plus de temps, et même un robinet plus lent cogne encore.",
+        "bore_mm": "Diamètre intérieur",
+        "bore_mm_hint": "À paroi égale, un tube large cède davantage. Et la même pression pousse sur une plus grande surface.",
+        "wall_mm": "Épaisseur de la paroi",
+        "wall_mm_hint": "Une paroi mince cède et freine l’onde.",
+        "main_bar": "Pression dans la conduite principale",
+        "main_bar_hint": "Au-dessus de la pression de l’air. Elle ne change pas le premier coup. Mais plus elle est haute, plus vite elle referme le vide au robinet.",
+        "surge": "Hausse de pression",
+        "force": "Poussée sur le bout du tube",
+        "force_note": "hausse de pression fois section",
+        "wave": "Vitesse de l’onde",
+        "round": "Aller et retour de l’onde",
+        "highest": "Pression maximale au robinet",
+        "highest_note": "dans le modèle, sans frottement",
+        "gap": "Plus grand vide au robinet",
+        "gap_note": "là où l’eau décroche",
+        "status": {
+          "full": "Le robinet est fermé après {{close}} ms, avant que l’onde ne revienne à {{round}} ms. La pression monte des {{surge}} bar entiers.",
+          "part": "L’onde revient après {{round}} ms, avant que le robinet ne soit tout à fait fermé, et le soulage. La pression ne monte que de {{surge}} bar.",
+          "torn": "Ensuite l’eau décroche du robinet, et un vide s’ouvre."
+        }
+      },
+      "sweet": {
+        "trick": "L’eau tout au fond n’apprend la fermeture du robinet que lorsque l’onde de pression l’atteint. Elle court ici à 1334 m/s et met 15 ms pour faire les 10 m aller et retour. Si le robinet est fermé avant, la pression monte des 20 bars entiers, quelle que soit la longueur du tube. S’il se ferme plus lentement, l’onde revient à temps et soulage.",
+        "blink": "Un clin d’œil dure 100 ms ou davantage. Si le robinet se ferme en 100 ms, il reste ici 3 bars. À la main, on n’approche guère les 15 ms ; c’est une des raisons pour lesquelles le fabricant de pompes KSB juge insignifiants les coups de pression dans les conduites domestiques. Mais les électrovannes des lave-linge et des lave-vaisselle se ferment en quelques millisecondes, et alors ça cogne.",
+        "caption": "Le tube de cette page, en cuivre et en plastique souple. Tant que le robinet se ferme avant l’aller et retour de l’onde, la hausse reste la même. Ensuite elle diminue. Dans le plastique, le coup rapide est bien plus faible. Quand on ferme lentement, la paroi souple n’aide plus.",
+        "slow": "La hausse quand le robinet se ferme plus lentement que l’aller et retour de l’onde (formule de Michaud). Elle suppose que l’eau ralentit régulièrement. Beaucoup de vannes ne coupent l’essentiel qu’en fin de course ; le coup est alors plus fort."
+      },
+      "model": {
+        "intro": "Quand le robinet se ferme, l’eau juste à côté s’arrête d’abord. Celle qui pousse derrière la comprime et élargit un peu le tube. Puis la couche suivante s’arrête à son tour. Une frontière parcourt ainsi le tube : derrière elle, l’eau est immobile sous forte pression, devant, elle coule encore comme si de rien n’était.",
+        "surge": "La hausse de pression quand l’eau s’arrête d’un coup (formule de Joukowsky). La longueur du tube n’y figure pas.",
+        "numbers": "L’eau avance ici à 1,5 m/s, pas plus vite qu’un piéton. Cela donne pourtant 20 bars, car l’onde arrêterait en une seconde 1334 m d’eau. Sur le bout du tube de 13 mm, cette pression pousse avec 265 N, le poids de 27 kg.",
+        "wave": "La vitesse de l’onde de pression (formule de Korteweg). En haut, la raideur de l’eau ; en bas, ce que cède la paroi.",
+        "walls": "En eau libre, ce serait 1485 m/s. La paroi de cuivre ne cède guère. Dans un tube de même taille en polyéthylène souple, l’onde ne court qu’à 237 m/s, et les 20 bars tombent à 3,6. Mais les tubes en plastique ont des parois plus épaisses, et la formule est faite pour les minces. Un peu d’air dans l’eau freine déjà beaucoup l’onde ; cela manque ici.",
+        "round": "Le temps après lequel l’onde est de retour au robinet. Dans la conduite principale, la pression ne change pas ; l’onde y fait demi-tour et ramène la basse pression. C’est 15 ms pour le tube de cuivre, 84 ms pour le tube souple.",
+        "gap": "Quand l’onde revient, l’eau recule et tire sur le robinet fermé. La pression devrait y descendre autant qu’elle est montée. Mais sous environ −1 bar par rapport à l’air, l’eau se vaporise. Elle décroche, un vide s’ouvre, et quand l’eau revient, elle frappe encore. Le second coup peut dépasser le premier : dans le modèle, aux réglages de départ, 31 bars au lieu de 23. Ces pointes tiennent à peu de chose, et en réalité le frottement les réduit.",
+        "noise": "Le bruit lui-même n’est pas dans le modèle. On l’entend quand l’onde rencontre vannes, coudes et supports et que le tube tressaute. Si le tube est bien fixé, il ne cogne presque plus, mais la pression reste la même.",
+        "to_ram": "Le même coup, utilisé comme pompe :",
+        "to_cableecho": "Une tension aussi court comme une onde et fait demi-tour au bout :"
+      },
+      "computed": {
+        "system": "Pression et courant sont liés en chaque point du tube, et tous deux ne changent qu’au passage d’une onde. Le tube est divisé en 32 morceaux. Un pas de temps dure exactement ce que met l’onde à franchir un morceau.",
+        "step": "La nouvelle pression en un point, d’après les valeurs de ses deux voisins un pas plus tôt (méthode des caractéristiques). Le nouveau courant s’obtient de même.",
+        "solved": "À la conduite principale, la pression est fixe ; au robinet, le courant est imposé. Si la pression tombe quelque part sous −0,99 bar, elle y est maintenue. Un vide s’ouvre alors, et l’eau court à des vitesses différentes de part et d’autre jusqu’à ce qu’il se referme. Le calcul continue jusqu’à ce que l’onde ait fait encore douze allers et retours après la fermeture.",
+        "left_out": "Absents du modèle : le frottement, si bien qu’ici les coups ne cessent jamais, alors qu’en réalité ils s’éteignent. Manquent aussi l’air dans l’eau, les coudes et les branchements, les secousses du tube et la façon dont une vraie vanne se ferme.",
+        "values": "Le calcul prend ces raideurs : eau K = 2,2 GPa, cuivre E = 120 GPa, acier 200 GPa, PVC 3 GPa. Les 0,75 GPa du polyéthylène souple ne viennent d’aucun tableau : ils sont déduits des 231 m/s que Bergant et d’autres indiquent pour le tube en plastique de leur installation d’essai."
+      },
+      "symbols": {
+        "dp": "hausse de pression au robinet",
+        "rho": "masse volumique de l’eau",
+        "c": "vitesse de l’onde de pression dans le tube",
+        "v": "vitesse de l’eau avant la fermeture",
+        "K": "module de compressibilité de l’eau : sa résistance à la compression",
+        "D": "diamètre intérieur du tube",
+        "E": "module d’élasticité de la paroi : la raideur de son matériau",
+        "e": "épaisseur de la paroi",
+        "L": "longueur du tube",
+        "tc": "temps de fermeture du robinet",
+        "T": "durée de l’aller et retour de l’onde",
+        "p": "nouvelle pression au point",
+        "pAB": "pression chez les voisins, A vers la conduite principale, B vers le robinet",
+        "uAB": "courant chez les voisins, compté vers le robinet"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "waterhammer_dp": "hausse de pression au robinet",
+        "waterhammer_rho": "masse volumique de l’eau",
+        "waterhammer_c": "vitesse de l’onde de pression dans le tube",
+        "waterhammer_v": "vitesse de l’eau avant la fermeture",
+        "waterhammer_K": "module de compressibilité de l’eau : sa résistance à la compression",
+        "waterhammer_D": "diamètre intérieur du tube",
+        "waterhammer_E": "module d’élasticité de la paroi : la raideur de son matériau",
+        "waterhammer_e": "épaisseur de la paroi",
+        "waterhammer_L": "longueur du tube",
+        "waterhammer_tc": "temps de fermeture du robinet",
+        "waterhammer_H": "hauteur de pression : celle d’une colonne d’eau de cette pression",
+        "waterhammer_g": "accélération de la pesanteur",
+        "waterhammer_p": "pression maximale au robinet"
+      },
+      "cases": {
+        "waterhammer": {
+          "speed": {
+            "title": "Tube d’acier : 1315 m/s",
+            "setting": "Un tube d’acier de 100 mm de diamètre intérieur, paroi de 4 mm, eau à 2 m/s, fermé en 5 ms. Celui de l’exemple mesure 500 m, ici 50 ; pour une fermeture rapide, la longueur ne compte pas.",
+            "reads": "La vitesse de l’onde de pression.",
+            "why": "Vérifie que la paroi qui cède freine l’onde autant que dans l’exemple calculé d’un éditeur de logiciels."
+          },
+          "surge": {
+            "title": "Tube d’acier : 26,2 bar",
+            "setting": "Un tube d’acier de 100 mm de diamètre intérieur, paroi de 4 mm, eau à 2 m/s, fermé en 5 ms. Celui de l’exemple mesure 500 m, ici 50 ; pour une fermeture rapide, la longueur ne compte pas.",
+            "reads": "La hausse de pression au robinet.",
+            "why": "Vérifie la formule de Joukowsky, sujet de cette page. La source arrondit à 26,2 bar."
+          },
+          "plastic": {
+            "title": "Tube de PVC : 7,5 bar",
+            "setting": "La même conduite en PVC, paroi de 5 mm, toujours 2 m/s et 5 ms.",
+            "reads": "La hausse de pression au robinet.",
+            "why": "Vérifie qu’une paroi souple adoucit le coup rapide autant que dans la source."
+          },
+          "slow": {
+            "title": "Fermé en 100 ms : 2,99 bar",
+            "setting": "Le tube de cuivre de cette page, long de 10 m, eau à 1,5 m/s.",
+            "reads": "La pression maximale au robinet, moins celle de la conduite principale.",
+            "why": "Vérifie que l’onde calculée pas à pas conduit à la formule de Michaud pour une fermeture lente."
+          },
+          "bench": {
+            "title": "Banc d’essai d’Adélaïde : 5,77 bar",
+            "setting": "Un tube de cuivre de 37,2 m, 22 mm à l’intérieur, paroi de 1,6 mm ; eau à 0,2 m/s, 32 m de hauteur de pression, fermé en 9 ms.",
+            "reads": "La pression maximale au robinet, au-dessus de celle de l’air.",
+            "why": "Compare avec le calcul d’un groupe de recherche pour son tube d’essai : 58,9 m de hauteur de pression. Il prend 1319 m/s pour l’onde, la formule donne 1327 ; 0,4 % est admis."
+          },
+          "torn": {
+            "title": "Colonne d’eau rompue : 10,1 bar",
+            "setting": "Le même tube de cuivre à 0,3 m/s et avec 22 m de hauteur de pression seulement : l’eau décroche de la vanne.",
+            "reads": "La pression maximale au robinet, au-dessus de celle de l’air.",
+            "why": "Vérifie le vide au robinet : la pointe après le décrochage doit dépasser le premier coup autant que dans le calcul du groupe, 102,7 m. Ici 110 m, faute de frottement ; 8 % sont admis."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "jelly": {
+      "at": {
+        "piece": "Auf einem Teller steht ein Stück Gelee: 2 Gramm Gelatine, der Rest ist Wasser. Daneben ein Blick hinein, stark vergrössert und nur als Skizze: lange Ketten, die an einigen Stellen zu dritt umeinandergewunden sind. Diese Stellen sind die Knoten eines Netzes.",
+        "play": "Wärmen Sie das Stück und achten Sie darauf, wann es zusammensackt und wann es zerfliesst. Danach: Wie wenig Gelatine genügt?"
+      },
+      "view_scene": "Vierzig Ketten mit ihren Knoten, daneben ein Stück Gelee auf einem Teller",
+      "view_melt": "Gramm Helices in 100 g Gelee über der Temperatur",
+      "view_net": "Steifigkeit über den Gramm Helices in 100 g",
+      "scene": {
+        "piece": "Grösstes Stück: {{count}} von {{all}} Ketten",
+        "knots": "Knoten: {{count}}",
+        "stands": "steht",
+        "soft": "sackt zusammen",
+        "liquid": "flüssig"
+      },
+      "play": {
+        "title": "Wärmen Sie das Gelee",
+        "hint": "Lassen Sie das Gelee zuerst von selbst warm werden. Stellen Sie danach die Menge Gelatine und die Temperaturen ein.",
+        "fridge": "Aus dem Kühlschrank",
+        "thin": "Zu wenig Gelatine",
+        "room": "Im Zimmer fest geworden",
+        "caption": "Das Netz ist eine Skizze: Die Zahl der Knoten folgt der Rechnung, ihre Orte sind Zufall, und mehr als 120 zeigt sie nicht. Das Stück ist ohne eigenes Gewicht 5 cm hoch (gestrichelt); flacher als knapp die Hälfte wird es nicht gezeichnet.",
+        "gelatine": "Gelatine in 100 g Gelee",
+        "gelatine_hint": "2 g sind ein weiches Gelee. Für 10 g rechnet die Seite nur noch grob: So steif wurde diese Kurve nie gemessen.",
+        "set": "Fest geworden bei",
+        "set_hint": "Bei dieser Temperatur lag das Gelee hundert Stunden, also gut vier Tage. Je kälter, desto mehr Ketten winden sich umeinander, aber desto lockerer.",
+        "now": "Temperatur jetzt",
+        "now_hint": "Langsam erwärmt. Kälter als beim Festwerden kann das Gelee hier nicht sein: Stellen Sie es kälter, wird es bei der tieferen Temperatur fest.",
+        "helices_tile": "Helices in 100 g",
+        "stiffness_tile": "Steifigkeit",
+        "runs_tile": "Netz zerfällt bei",
+        "least_tile": "Gelatine, die gerade genügt",
+        "mesh_tile": "Maschenweite, etwa",
+        "free_tile": "Wasser, das frei bleibt",
+        "none": "kein Netz",
+        "status": {
+          "never": "{{grams}} g Gelatine sind zu wenig. Bei {{set}} °C hängt das Netz in diesem Modell erst ab {{least}} g zusammen.",
+          "liquid": "Flüssig: Nur noch {{helices}} g Helices sind übrig, zu wenige für ein Netz. Es zerfiel bei {{runs}} °C.",
+          "soft": "{{helices}} g Helices halten noch ein Netz zusammen, aber ein schwaches: Ein 5 cm hohes Stück sackt unter dem eigenen Gewicht zusammen.",
+          "stands": "Es steht: {{helices}} g Helices halten 100 g zusammen. Das eigene Gewicht macht ein 5 cm hohes Stück um {{sag}} % niedriger."
+        }
+      },
+      "melt": {
+        "up": "Helices in 100 g (g)",
+        "along": "Temperatur (°C)",
+        "holds": "unter {{grams}} g zerfällt das Netz",
+        "caption": "Was von den Helices Ihres Gelees beim langsamen Erwärmen übrig bleibt. Punkt: die Temperatur jetzt. Die Skala links richtet sich nach der Menge Gelatine."
+      },
+      "net": {
+        "up": "Steifigkeit (kPa)",
+        "along": "Helices in 100 g (g)",
+        "beyond": "gestrichelt: fortgesetzt, nicht gemessen",
+        "liquid": "flüssig",
+        "caption": "Unter einem Drittelgramm Helices gibt es kein Netz, darüber steigt die Steifigkeit steil. Punkt: Ihr Gelee, solange es auf das Bild passt."
+      },
+      "sweet": {
+        "answer": "Gelee kann fast nur Wasser sein, weil ein Netz kaum Stoff braucht. Es muss nur überall hinreichen. Das Wasser dazwischen bleibt gewöhnliches, flüssiges Wasser; in Form hält es das Netz.",
+        "trick": "Der Trick ist die Schwelle. Einzelne Knoten nützen nichts, solange die Ketten nur in kleinen Gruppen zusammenhängen. Ab 0.33 g Helices in 100 g reicht eine Gruppe von Wand zu Wand, und das Ganze hält. In den 2 g Gelatine aus dem Kühlschrank stecken nach diesem Modell 1.23 g Helices, fast viermal so viel. Mit halb so viel Gelatine bliebe nur ein Achtel der Steifigkeit, und das Stück stünde nicht mehr.",
+        "water": "Fest an die Gelatine gebunden ist wenig Wasser: gemessen wurden 0.45 g je Gramm, bei 2 g also 0.9 g. Die übrigen 97.1 g sind frei. Sie laufen nicht aus, weil die Maschen nur etwa ein Hunderttausendstel Millimeter weit sind. Forscher in Paris schätzten, dass Wasser für einen Zentimeter durch ein solches Netz rund zehn Millionen Sekunden braucht, fast vier Monate."
+      },
+      "model": {
+        "intro": "Gelatine ist auseinandergenommenes Kollagen, der Stoff von Haut, Sehnen und Knochen. Im Kollagen sind je drei Ketten zu einem Seil gewunden, einer Dreifachhelix. Heisses Wasser trennt sie. In der Kälte finden kurze Stücke wieder zu dritt zusammen. Das sind die Knoten.",
+        "helices": "So viele Gramm Helices stecken in 100 g Gelee: die Gelatine mal dem Anteil, der gewunden ist.",
+        "wound": "Den Anteil haben Madeleine Djabourov, Jacques Leblond und Pierre Papon 1988 gemessen, daran, wie das Gelee polarisiertes Licht dreht. Nach hundert Stunden waren bei 10 °C 58 % gewunden, bei 20 °C 44.5 %, bei 26.5 °C 27.5 %. Die Seite verbindet diese Werte und zwei aus einem Diagramm abgelesene mit geraden Linien.",
+        "stiffness": "Bis h₀ gibt es kein Netz. Darüber wächst die Steifigkeit wie beim Übergang, den Physiker Perkolation nennen. Den Exponenten 1.82 und die Schwelle haben dieselben Forscher gemessen, bei 4.7 g Gelatine: Dort hing das Netz zusammen, sobald 7 % gewunden waren. Dass es auch bei anderen Mengen auf die Gramm Helices ankommt, zeigten spätere Messungen.",
+        "strong": "Die Formel ist weit über das Gemessene hinaus fortgesetzt. Bei 10 g Gelatine, kalt fest geworden und auf 19 °C gebracht, gibt sie 19 kPa; gemessen wurden an einem anderen Gelee 11 kPa. Auch die Schwelle ist nicht scharf: Bei 20 °C verlangt das Modell 0.74 g Gelatine, gesehen wurde ein Netz nach zwei Wochen im Zimmer schon mit 0.5 g.",
+        "melting": "Beim Erwärmen gehen die Helices nicht alle auf einmal auf, sondern über einige Grad verteilt. Diese Stufe mit weichen Rändern ist die Wahl der Seite; Mitte und Breite sind gemessen.",
+        "middle": "Je kälter das Gelee fest wurde, desto früher schmilzt es und desto breiter ist die Stufe. In der Kälte entstehen viele, aber schlecht gebaute Helices. Das Gelee aus dem Kühlschrank ist darum steifer als das im Zimmer fest gewordene, etwa 940 statt 400 Pa, zerfliesst aber schon bei 26.4 statt 30.5 °C. Was über etwa 20 °C fest wurde, hielt in den Messungen zum Teil länger als hier: Ein Rest schmolz erst um 36 °C.",
+        "mouth": "Kollagen selbst schmilzt bei 36 °C, und das ist auch für Gelee die Grenze. Auf dieser Seite hält keines über 35 °C. Darum zergeht es im Mund, und darum wird es danach im Kühlschrank wieder fest.",
+        "pineapple": "Mit frischer Ananas wird Gelee nicht fest. Sie enthält Bromelain, ein Enzym, das Eiweissketten zerschneidet. Die Stücke sind zu kurz für ein Netz. Kiwi, Feige und Papaya haben ähnliche Enzyme. Ananas aus der Dose stört nicht: Die Hitze hat das Enzym zerstört. Diese Seite rechnet das nicht.",
+        "rubber": "Ein Netz aus Ketten, dessen Knoten die Wärme nicht löst:",
+        "powder": "Ein Netz, das Wasser aus eigener Kraft einsaugt:"
+      },
+      "computed": {
+        "system": "Alles folgt in geschlossenen Formeln: aus der Temperatur beim Festwerden der gewundene Anteil, aus der jetzigen Temperatur der Rest davon, daraus die Steifigkeit.",
+        "falls": "Bei dieser Temperatur sind gerade noch h₀ Gramm Helices übrig, und das Netz zerfällt. Ist χₛ mal c nicht grösser als h₀, gab es nie eines.",
+        "sag": "So viel seiner Höhe verliert das Stück unter dem eigenen Gewicht. Unten drückt das ganze Gewicht, oben keines, im Mittel die Hälfte. Die Formel gilt nur für kleine Werte; über 30 % zählt das Stück hier als zusammengesackt.",
+        "mesh": "Eine übliche Schätzung der Maschenweite: Je weiter die Maschen, desto weicher das Netz. Dahinter steht die Wärmebewegung der Ketten.",
+        "picture": "Das Netz im Bild ist dasselbe wie auf der Seite über den Gummi: vierzig zufällige Linien. An der Schwelle bekommt es 20 Knoten, halb so viele wie Ketten, und sonst im selben Verhältnis mehr oder weniger.",
+        "left_out": "Weggelassen sind: die Zeit, denn Gelee wird über Wochen fester und verliert bei langem Wärmen mehr Helices als hier; die Sorte der Gelatine, Zucker, Säure und Salz; das Haften am Teller und das Reissen. Weggelassen ist auch, dass ein kleiner Teil der Helices mehr Wärme aushält als hier: Ein festeres Gelee, das im Zimmer fest wurde, kann darum etwas wärmer werden als angegeben, bevor es zerfliesst."
+      },
+      "symbols": {
+        "h": "Helices in 100 g Gelee",
+        "h0": "Helices, ab denen das Netz zusammenhängt, 0.329",
+        "c": "Gelatine in 100 g Gelee",
+        "chi": "gewundener Anteil der Gelatine bei der Temperatur jetzt",
+        "chiS": "gewundener Anteil nach hundert Stunden beim Festwerden",
+        "T": "Temperatur jetzt",
+        "Ts": "Temperatur beim Festwerden",
+        "Tm": "Mitte der Schmelzstufe",
+        "w": "Mass für die Breite der Schmelzstufe",
+        "G": "Steifigkeit gegen Verformen (Schubmodul)",
+        "G2": "Steifigkeit beim Doppelten der Schwelle, 150",
+        "runs": "Temperatur, bei der das Netz zerfällt",
+        "q": "Vielfaches der Schwelle, mit dem Anfang der Stufe verrechnet",
+        "sag": "verlorener Anteil der Höhe",
+        "rho": "Dichte, wie Wasser, 1000",
+        "g": "Fallbeschleunigung, 9.81",
+        "H": "Höhe des Stücks, 0.05",
+        "xi": "Maschenweite",
+        "k": "Boltzmann-Konstante, 1.381 · 10⁻²³",
+        "TK": "Temperatur jetzt, vom absoluten Nullpunkt aus"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jelly": {
+          "least": {
+            "title": "Wie wenig genügt: ein halbes Gramm",
+            "setting": "0.5 g Gelatine in 100 g, fest geworden bei 5 °C.",
+            "reads": "Djabourov, Leblond und Papon 1988: Lösungen von Gelatine in Wasser werden von einem halben Prozent an fest.",
+            "why": "Prüft die Schwelle an einer Angabe, die nicht in das Modell eingegangen ist. Es verlangt 0.53 g, 7 % mehr."
+          },
+          "peak": {
+            "title": "Bei 26.5 °C fest geworden: schmilzt um 32 °C",
+            "setting": "4.7 g Gelatine in 100 g, fest geworden bei 26.5 °C.",
+            "reads": "Djabourov, Leblond und Papon 1988, Bild 6b: Gipfel des Schmelzens bei 32 °C für ein Gelee von 4.7 %, das bei 26.5 °C lag.",
+            "why": "Prüft die Gerade der Schmelztemperaturen, die nur auf dem Wert bei 10 °C und auf Kollagen steht. Sie gibt 32.2 °C. Sie trifft nur den ersten Gipfel: Die Quelle fand bei so warm fest gewordenen Gelees einen zweiten um 36 °C und mehr Halt, als die Gerade erwarten lässt."
+          },
+          "warmed": {
+            "title": "Von 20 auf 28 °C erwärmt: 30 % bleiben gewunden",
+            "setting": "4.7 g Gelatine in 100 g, fest geworden bei 20 °C, jetzt 28 °C.",
+            "reads": "Djabourov, Leblond und Papon 1988: Nach dem Sprung von 20 auf 28 °C fiel der gewundene Anteil in weniger als zehn Minuten auf 30 %, in zehn Stunden weiter auf 18 %.",
+            "why": "Prüft die Form der Schmelzstufe. Das Modell gibt 31 %. Es gilt für langsames Vorbeiwärmen, nicht für Stunden bei derselben Wärme."
+          },
+          "firm": {
+            "title": "10 g Gelatine: gemessen 11 kPa",
+            "setting": "10 g Gelatine in 100 g, fest geworden bei 5 °C, jetzt 19 °C.",
+            "reads": "Baumberger, Caroli und Martina 2006: Schubmodul 11 kPa für ein Gelee von 10 %, 15 Stunden bei 2 °C und eine Stunde bei 19 °C.",
+            "why": "Prüft, wie weit die Formel trägt. Sie gibt 19 kPa, das 1.7-Fache. Sie ist hier weit über ihre Messungen hinaus fortgesetzt und rechnet mit vier Tagen statt 15 Stunden; nur die Grössenordnung stimmt."
+          },
+          "bloom": {
+            "title": "Der Test des Handels: 90 bis 300 Gramm",
+            "setting": "6.67 g Gelatine in 100 g, fest geworden bei 10 °C.",
+            "reads": "Wikipedia: Der Bloom-Wert ist die Kraft in Gramm, die einen Stempel von 12.5 mm Durchmesser 4 mm tief in ein Gelee von 6.67 % bei 10 °C drückt. Gelatine im Handel hat etwa 90 bis 300.",
+            "why": "Fragt, ob das Gelee des Modells als Handelsware durchginge. Es käme auf 231 g. Verglichen ist mit der Mitte des Bereichs; erlaubt ist der ganze Bereich.",
+            "step": "Ein flacher Stempel vom Radius a, der d tief in einen weichen Stoff drückt, welcher sein Volumen behält, braucht die Kraft 8 · G · a · d. Mit G = 11.3 kPa, a = 6.25 mm und d = 4 mm sind das 2.26 N, das Gewicht von 231 g. Die Mitte von 90 und 300 ist 195."
+          },
+          "falls": {
+            "title": "2 g aus dem Kühlschrank: zerfällt bei 26.4 °C",
+            "setting": "2 g Gelatine in 100 g, fest geworden bei 5 °C.",
+            "reads": "Djabourov, Leblond und Papon 1988: Der Schubmodul steigt ab etwa 7 % Helices stark; die Schmelztemperatur wächst geradlinig mit der Temperatur beim Festwerden.",
+            "why": "Prüft die Formel für den Zerfall mit einer Suche, die sie nicht benützt.",
+            "step": "Von 2 g sind bei 5 °C 61.5 % gewunden, also 1.23 g. Gesucht ist die Temperatur, bei der davon noch 0.329 g übrig sind. Den Bereich von 5 bis 45 °C achtzigmal halbiert, bleibt 26.44 °C."
+          }
+        }
+      },
+      "symbols": {
+        "jelly_h": "Helices in 100 g Gelee",
+        "jelly_h0": "Helices, ab denen das Netz zusammenhängt, 0.329",
+        "jelly_c": "Gelatine in 100 g Gelee",
+        "jelly_chi": "gewundener Anteil der Gelatine bei der Temperatur jetzt",
+        "jelly_chiS": "gewundener Anteil nach hundert Stunden beim Festwerden",
+        "jelly_T": "Temperatur jetzt",
+        "jelly_Ts": "Temperatur beim Festwerden",
+        "jelly_Tm": "Mitte der Schmelzstufe",
+        "jelly_w": "Mass für die Breite der Schmelzstufe",
+        "jelly_G": "Steifigkeit gegen Verformen (Schubmodul)",
+        "jelly_G2": "Steifigkeit beim Doppelten der Schwelle, 150",
+        "jelly_g": "Fallbeschleunigung, 9.81",
+        "jelly_least": "kleinste Menge Gelatine in 100 g, die ein Netz gibt",
+        "jelly_m": "Masse, deren Gewicht den Stempel so weit drückt",
+        "jelly_a": "Radius des Stempels, 0.00625",
+        "jelly_d": "Tiefe des Eindrucks, 0.004"
+      }
+    }
+  }
+}

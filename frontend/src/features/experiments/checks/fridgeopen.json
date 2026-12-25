@@ -1,0 +1,170 @@
+[
+ {
+  "key": "moved",
+  "unit": "W",
+  "expected": 300.0,
+  "measured": 300.0,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "setup": "open",
+   "power_w": 100.0,
+   "cop": 2.0,
+   "area_m2": 12.0,
+   "loss_w_k": 20.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Coefficient of performance”, §Equation",
+    "url": "https://en.wikipedia.org/wiki/Coefficient_of_performance",
+    "quote": "The heat rejected to the hot sink is greater than the heat absorbed from the cold source, so the heating COP is greater by one than the cooling COP."
+   },
+   {
+    "cite": "R. Paschotta, RP-Energie-Lexikon, “Kühlschrank”",
+    "url": "https://www.energie-lexikon.info/kuehlschrank.html",
+    "quote": "In der Praxis ist die Leistungszahl leider meist bei Weitem kleiner, nämlich in der Größenordnung von 2."
+   }
+  ]
+ },
+ {
+  "key": "economical",
+  "unit": "kWh",
+  "expected": 0.5,
+  "measured": 0.48,
+  "deviation": 0.04,
+  "tolerance": 0.05,
+  "derived": false,
+  "setting": {
+   "setup": "closed",
+   "power_w": 100.0,
+   "cop": 2.0,
+   "area_m2": 12.0,
+   "loss_w_k": 20.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Refrigerator”, §Energy efficiency",
+    "url": "https://en.wikipedia.org/wiki/Refrigerator",
+    "quote": "The most energy-efficient unit made in the US consumes about half a kilowatt-hour per day (equivalent to 20 W continuously)."
+   }
+  ]
+ },
+ {
+  "key": "sealed",
+  "unit": "K",
+  "expected": 4.36363636364,
+  "measured": 4.36363636364,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "setup": "open",
+   "power_w": 100.0,
+   "cop": 2.0,
+   "area_m2": 12.0,
+   "loss_w_k": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “First law of thermodynamics”",
+    "url": "https://en.wikipedia.org/wiki/First_law_of_thermodynamics",
+    "quote": "Energy cannot be created or destroyed, but it can be transformed from one form to another. In an externally isolated system, with internal changes, the sum of all forms of energy is constant."
+   },
+   {
+    "cite": "University of Illinois, The Physics Van, “Open Refrigerator” (2007)",
+    "url": "https://van.physics.illinois.edu/ask/listing/1790",
+    "quote": "The thermostat will kick in and try to cool it back down. This means the motor is running, which means heat is being added to the room."
+   },
+   {
+    "cite": "Lawrence Berkeley National Laboratory, Modelica Buildings library, Buildings.ThermalZones.ISO13790.Data.Medium",
+    "url": "https://simulationresearch.lbl.gov/modelica/releases/latest/help/Buildings_ThermalZones_ISO13790_Data.html",
+    "quote": "Internal heat capacity per unit area of the floor for medium buildings. […] Real heaC 165000 Heat capacity per unit area of the floor [J/(K.m2)]"
+   }
+  ]
+ },
+ {
+  "key": "day",
+  "unit": "°C",
+  "expected": 22.9109474461,
+  "measured": 22.9109474461,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "setup": "open",
+   "power_w": 100.0,
+   "cop": 2.0,
+   "area_m2": 12.0,
+   "loss_w_k": 20.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Newton's law of cooling”, §First-order transient response of lumped-capacitance objects",
+    "url": "https://en.wikipedia.org/wiki/Newton%27s_law_of_cooling",
+    "quote": "dT(t)/dt = −(hA/C)(T(t) − T_env) = −(1/τ) ΔT(t), where the time constant of the system is τ = C/(hA)."
+   },
+   {
+    "cite": "Lawrence Berkeley National Laboratory, Modelica Buildings library, Buildings.ThermalZones.ISO13790.Data.Medium",
+    "url": "https://simulationresearch.lbl.gov/modelica/releases/latest/help/Buildings_ThermalZones_ISO13790_Data.html",
+    "quote": "Internal heat capacity per unit area of the floor for medium buildings. […] Real heaC 165000 Heat capacity per unit area of the floor [J/(K.m2)]"
+   }
+  ]
+ },
+ {
+  "key": "outdoors",
+  "unit": "°C",
+  "expected": 14.1781051078,
+  "measured": 14.1781051078,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "setup": "outside",
+   "power_w": 100.0,
+   "cop": 2.0,
+   "area_m2": 12.0,
+   "loss_w_k": 20.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Air conditioning”, on split-system central air conditioners",
+    "url": "https://en.wikipedia.org/wiki/Air_conditioning",
+    "quote": "Split-system central air conditioners consist of two heat exchangers, an outside unit (the condenser) from which heat is rejected to the environment and an internal heat exchanger"
+   },
+   {
+    "cite": "Wikipedia, “Newton's law of cooling”, §First-order transient response of lumped-capacitance objects",
+    "url": "https://en.wikipedia.org/wiki/Newton%27s_law_of_cooling",
+    "quote": "dT(t)/dt = −(hA/C)(T(t) − T_env) = −(1/τ) ΔT(t), where the time constant of the system is τ = C/(hA)."
+   }
+  ]
+ },
+ {
+  "key": "rests",
+  "unit": "h",
+  "expected": 5.5,
+  "measured": 5.5,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "setup": "outside",
+   "power_w": 200.0,
+   "cop": 5.0,
+   "area_m2": 8.0,
+   "loss_w_k": 0.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “First law of thermodynamics”",
+    "url": "https://en.wikipedia.org/wiki/First_law_of_thermodynamics",
+    "quote": "Energy cannot be created or destroyed, but it can be transformed from one form to another. In an externally isolated system, with internal changes, the sum of all forms of energy is constant."
+   },
+   {
+    "cite": "Lawrence Berkeley National Laboratory, Modelica Buildings library, Buildings.ThermalZones.ISO13790.Data.Medium",
+    "url": "https://simulationresearch.lbl.gov/modelica/releases/latest/help/Buildings_ThermalZones_ISO13790_Data.html",
+    "quote": "Internal heat capacity per unit area of the floor for medium buildings. […] Real heaC 165000 Heat capacity per unit area of the floor [J/(K.m2)]"
+   }
+  ]
+ }
+]

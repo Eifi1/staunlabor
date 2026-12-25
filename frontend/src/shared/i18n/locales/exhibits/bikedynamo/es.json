@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "bikedynamo": {
+      "at": {
+        "hub": "Muchas bicis llevan la dinamo en el buje de la rueda delantera. Allí, un anillo de imanes gira con la rueda alrededor de una bobina de alambre que está quieta. En la bobina surge una tensión que cambia de sentido con cada polo magnético que pasa: corriente alterna para la lámpara.",
+        "page": "Aquí circula usted tan deprisa como quiera y lee lo que llega a la lámpara. Se calcula con una dinamo concreta que alguien midió: 6 V, 3 W, 28 polos magnéticos."
+      },
+      "view_scene": "A la izquierda, el buje abierto: un anillo de imanes alrededor de la bobina quieta. A la derecha, la lámpara con su haz; entre ambos, la corriente",
+      "view_chart": "La tensión en la lámpara según la velocidad: con la bobina se aplana, sin su reactancia subiría en línea recta",
+      "view_trick": "Tensión y oposición del circuito a 10, 20 y 40 km/h: ambas crecen, la corriente aumenta cada vez menos",
+      "play": {
+        "title": "Póngase en marcha",
+        "hint": "Primero circule al doble de velocidad. Luego ponga la inductancia de la bobina a 0 y mire qué recibiría la lámpara sin ella.",
+        "lamps": "Qué lámparas lucen",
+        "lamps_both": "Delante y detrás",
+        "lamps_front": "Solo delante",
+        "lamps_rear": "Solo detrás",
+        "speed": "Velocidad",
+        "speed_hint": "Marcados: 15 y 30 km/h, una velocidad y su doble.",
+        "coil": "Inductancia de la bobina",
+        "coil_hint": "Con qué fuerza se opone la bobina a un cambio de la corriente. Marcada está la dinamo medida; el 0 no existe en la realidad.",
+        "load": "Resistencia de las lámparas",
+        "load_hint": "Marcados: 12 Ω ambas lámparas, 15 Ω la delantera, 60 Ω la trasera. Con 0 están puenteadas.",
+        "status": {
+          "still": "La rueda está parada: ni corriente ni luz.",
+          "shorted": "La lámpara está puenteada y sigue a oscuras; por el cable circulan {{i}} A.",
+          "limited": "La lámpara recibe {{u}} V. En este modelo no pasarían de {{limit}} V a ninguna velocidad.",
+          "free": "La lámpara recibe {{u}} V. Sin inductancia, el doble de velocidad daría el doble de tensión, sin límite.",
+          "much": "Una bombilla de 6 V dura así mucho menos."
+        },
+        "lamp_v": "Tensión en la lámpara",
+        "lamp_w": "Potencia de la lámpara",
+        "source": "Inducida en la bobina",
+        "reactance": "Reactancia de la bobina",
+        "bare": "En la lámpara sin reactancia",
+        "open": "Dinamo sin lámpara",
+        "hz": "Frecuencia",
+        "taken": "La rueda entrega",
+        "share": "{{pct}} % de ello en la lámpara",
+        "brake": "Fuerza de frenado en el neumático",
+        "torque": "par {{m}} N·m",
+        "caption": "Aquí los imanes giran cuarenta veces más despacio que en la realidad. El haz se dibuja tan claro como potencia tiene la lámpara; a partir de 6 W ya no aclara más. Se omite el parpadeo a baja velocidad."
+      },
+      "chart": {
+        "set": "según ajuste",
+        "bare": "sin reactancia",
+        "rated": "6 V",
+        "caption": "La tensión en la lámpara según la velocidad. El punto es usted. La recta discontinua suele salirse por arriba."
+      },
+      "trick": {
+        "caption": "En cada par, a la izquierda la tensión que impulsa la corriente, a la derecha lo que se le opone y debajo la corriente en la bobina: calculado para las dos lámparas."
+      },
+      "model": {
+        "intro": "Cuando un polo magnético pasa junto a la bobina, el campo magnético en ella cambia, y eso crea una tensión. Al doble de velocidad es el doble de alta, y cambia de sentido el doble de veces. Lo que cuenta es esa segunda duplicación.",
+        "source": "La tensión inducida crece en proporción a la frecuencia angular, y esta a la velocidad. Una vuelta de la rueda trae la mitad de oscilaciones que polos hay.",
+        "reactance": "Cuando circula corriente, la bobina crea su propio campo magnético. Cuando la corriente cambia, surge en ella una tensión contraria. Cuanto más rápido alterna la corriente, más fuerte es. Actúa como una resistencia que crece con la velocidad: la reactancia.",
+        "current": "La corriente es la tensión entre la oposición total; resistencia y reactancia se suman en ángulo recto. A gran velocidad casi solo cuenta ωL. Entonces ω está arriba y abajo y se cancela: la corriente tiende a k/L y la velocidad ya no aparece.",
+        "numbers": "La dinamo medida con las dos lámparas, en este modelo: a 15 km/h induce 15,8 V, la bobina opone 19,7 Ω y la lámpara recibe 6,0 V. A 30 km/h son 31,6 V y 39,5 Ω, pero solo 7,1 V en la lámpara. A 50 km/h recibe 7,5 V, y nunca pasa de 7,7 V. Sin reactancia serían 32,6 V y 89 W a 50 km/h en vez de 4,6 W: esa lámpara se habría fundido.",
+        "filament": "Así que el brillo no se queda del todo igual. En una bombilla, la luz crece mucho más deprisa que la tensión, según una regla práctica con su potencia 3,4: de 15 a 30 km/h, hasta 1,8 veces. Y su vida cae aún más deprisa: a 7,1 V, a entre un octavo y un dieciseisavo. No se funde al instante, pero quien va mucho tiempo rápido la cambia más a menudo. Los diodos luminosos no siguen esta regla."
+      },
+      "computed": {
+        "circuit": "Se calcula un circuito equivalente: una tensión senoidal, tras ella la inductancia de la bobina, luego el hilo de cobre y la lámpara. En paralelo con hilo y lámpara hay otra resistencia para lo que se pierde como calor en el hierro. Todo tiene fórmulas cerradas; nada se calcula por pasos de tiempo. Voltios y amperios son valores eficaces.",
+        "resistance": "La resistencia de todo el circuito: el hierro en paralelo con cobre y lámpara, que están en serie.",
+        "curve": "La tensión en la lámpara se acerca a un límite. A la velocidad en que reactancia y resistencia son iguales ha alcanzado cerca del 71 %.",
+        "power": "Lo que entrega la rueda se vuelve calor y luz en el cobre, el hierro y la lámpara. Dividido por la velocidad, es la fuerza con que frena la dinamo.",
+        "values": "Los cuatro números del circuito los ajustó Mathias Magdowski en la Universidad de Magdeburgo en 2007 a sus mediciones de un buje Novatec EDH-1: k = 0,0861 V·s, L = 107,6 mH, 76,6 Ω para el hierro, 7,36 Ω para el cobre. La rueda tiene un radio de 31,8 cm. Un grupo de la TU Dresden halló valores parecidos en otro buje, por ejemplo 120 mH.",
+        "real": "Frente a la medición: sin lámpara leyó 40,5 V a 47 km/h, el modelo da 38,6 V. En cortocircuito circularon 0,71 A a 40,5 km/h, en el modelo 0,72 A. En el faro midió 10,4 V a 18 km/h, el modelo da 10,1 V; ese faro tenía entonces unos 24 Ω, porque su filamento caliente resiste más que los 15 Ω nominales.",
+        "left_out": "Se omite: que la tensión no es una senoide pura, los rodamientos, las pérdidas en el hierro, que crecen con la velocidad más que aquí, el filamento, que caliente resiste más, y las lámparas con electrónica. Por eso la fuerza de frenado es solo orientativa. En una prueba a 30 km/h y con 24 Ω, los buenos bujes pasaban a la carga del 60 al 70 % de la potencia; el modelo, solo el 54 %: más bien frena demasiado. Con la luz apagada no sirve: su hierro tomaría unos 10 W a 30 km/h; los buenos bujes necesitaron cerca de 1 W en la misma prueba."
+      },
+      "sweet": {
+        "trick": "La dinamo no necesita regulador; se frena sola. Lo que impulsa la corriente y lo que la detiene crecen ambos con la velocidad. De 10 a 40 km/h, la tensión en la bobina se cuadruplica, de 10,5 a 42,1 V. La corriente solo crece de 0,52 a 0,77 A.",
+        "lossless": "En ello no se quema energía sobrante. En promedio, la reactancia no toma nada: en cada oscilación, la bobina guarda algo de energía en su campo magnético y la devuelve.",
+        "rear": "La dinamo limita la corriente, no la tensión. Si falla la lámpara delantera, empuja la corriente por la trasera, con sus 60 Ω. A 15 km/h esta recibe entonces 12,3 V en vez de 6,0 V. Así, tras una se funde fácilmente también la otra.",
+        "brake": "También el freno se invierte. En este modelo, la rueda entrega 6,1 W a 15 km/h y 8,6 W a 30 km/h. La fuerza en el neumático baja mientras de 1,47 a 1,03 N. Donde más frena esta dinamo es a 11,7 km/h."
+      },
+      "symbols": {
+        "Uq": "tensión inducida en la bobina",
+        "k": "tensión por frecuencia angular, fija para la dinamo",
+        "omega": "frecuencia angular de la tensión",
+        "p": "número de polos magnéticos",
+        "v": "velocidad de la bici",
+        "r": "radio de la rueda",
+        "X": "reactancia de la bobina",
+        "L": "inductancia de la bobina",
+        "I": "corriente en la bobina",
+        "R": "resistencia de todo el circuito",
+        "RFe": "resistencia que representa las pérdidas en el hierro",
+        "Ri": "resistencia del hilo de cobre",
+        "RL": "resistencia de las lámparas",
+        "UL": "tensión en la lámpara",
+        "Uinf": "límite de la tensión de la lámpara a gran velocidad",
+        "vhalf": "velocidad a la que X = R",
+        "P": "potencia que entrega la rueda",
+        "F": "fuerza de frenado en el neumático"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "bikedynamo_k": "tensión por frecuencia angular, fija para la dinamo",
+        "bikedynamo_omega": "frecuencia angular de la tensión",
+        "bikedynamo_L": "inductancia de la bobina",
+        "bikedynamo_RFe": "resistencia que representa las pérdidas en el hierro",
+        "bikedynamo_Ri": "resistencia del hilo de cobre",
+        "bikedynamo_RL": "resistencia de las lámparas",
+        "bikedynamo_R": "resistencia de todo el circuito",
+        "bikedynamo_UL": "tensión en la lámpara",
+        "bikedynamo_v": "velocidad de la bici",
+        "bikedynamo_Uinf": "límite de la tensión de la lámpara a gran velocidad",
+        "bikedynamo_P": "potencia que entrega la rueda",
+        "bikedynamo_IL": "corriente en la lámpara",
+        "bikedynamo_U0": "tensión en la dinamo sin lámpara"
+      },
+      "cases": {
+        "bikedynamo": {
+          "open": {
+            "title": "Medido sin lámpara: 40,5 V",
+            "setting": "91,7 Hz, que con esta rueda son 47,1 km/h. Se compara la casilla «Dinamo sin lámpara»; la resistencia de lámpara ajustada no influye.",
+            "reads": "A 91,7 Hz el autor leyó 40,50 V sin lámpara.",
+            "why": "Contrasta el modelo con una medición. Es una de las usadas para ajustar sus números y está al final de la serie, donde el ajuste es peor: 4,8 % de menos, se permite un 5 %."
+          },
+          "short": {
+            "title": "Medido en cortocircuito: 0,71 A",
+            "setting": "40,5 km/h, las lámparas puenteadas: 0 Ω.",
+            "reads": "A 40,5 km/h circularon 0,71 A en cortocircuito.",
+            "why": "Comprueba el límite de la corriente, el tema de la página: de 15 a 40,5 km/h solo subió en la medición de 0,68 a 0,71 A. El modelo da 0,724 A, un 2,0 % más; también se ajustó a esta medición."
+          },
+          "headlamp": {
+            "title": "El faro de la fuente: 10,07 V",
+            "setting": "35,0 Hz, es decir 18,0 km/h, y un filamento caliente de 24,67 Ω.",
+            "reads": "Con el mismo circuito, el autor obtiene 0,408 A y 10,07 V.",
+            "why": "Comprueba que esta página calcula el circuito de la fuente, con sus cuatro números a la vez. El autor midió aquí 10,43 V, y nada se había ajustado a esta medición."
+          },
+          "rear": {
+            "title": "La lámpara trasera sola: 12 V",
+            "setting": "15 km/h, la lámpara delantera se ha fundido, la trasera tiene 60 Ω.",
+            "reads": "La lámpara trasera recibe entonces 12 V en vez de 6 V.",
+            "why": "Comprueba la dinamo como fuente de corriente limitada: más resistencia, más tensión. La fuente da dos cifras; esta página, 12,32 V, un 2,7 % más."
+          },
+          "half": {
+            "title": "La √2-ésima parte del límite: 5,419 V",
+            "setting": "11,75 km/h con las dos lámparas: aquí reactancia y resistencia son iguales, 15,46 Ω cada una.",
+            "reads": "A la velocidad v½ la lámpara alcanza la mitad de la potencia límite, es decir, la √2-ésima parte de la tensión límite.",
+            "why": "Comprueba la forma de la curva: dónde empieza a doblarse y hacia dónde tiende.",
+            "step": "La fuente calcula sin pérdidas en el hierro. Con ellas, de la corriente límite k/L = 0,8002 A solo la parte 76,581/(76,581 + 7,3633 + 12) = 0,7982 pasa por la lámpara, es decir 0,6387 A. Por 12 Ω son 7,664 V, entre √2 son 5,419 V."
+          },
+          "heat": {
+            "title": "Nada se pierde: 8,581 W",
+            "setting": "30 km/h con las dos lámparas. Se compara la suma de cobre, hierro y lámpara: 2,604 + 1,732 + 4,245 W.",
+            "reads": "La corriente no se limita quemando energía, sino sin pérdidas por la inductancia.",
+            "why": "Comprueba que el balance cuadra: lo que la tensión entrega a la bobina llega al cobre, al hierro y a la lámpara.",
+            "step": "Solo da potencia la parte de la corriente en fase con la tensión. Es U_q·R/(R² + X²); por U_q, la potencia. Con U_q = 31,59 V, R = 15,46 Ω y X = 39,48 Ω: 31,59² · 15,46/(15,46² + 39,48²) = 8,58 W."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "jelly": {
+      "at": {
+        "piece": "Su un piatto sta un pezzo di budino: 2 grammi di gelatina, il resto è acqua. Accanto, uno sguardo all’interno, molto ingrandito e solo abbozzato: lunghe catene, in alcuni punti avvolte a tre a tre. Questi punti sono i nodi di una rete.",
+        "play": "Riscaldi il pezzo e osservi quando si affloscia e quando si scioglie. Poi: quanta poca gelatina basta?"
+      },
+      "view_scene": "Quaranta catene con i loro nodi, accanto un pezzo di budino su un piatto",
+      "view_melt": "Grammi di eliche in 100 g di budino secondo la temperatura",
+      "view_net": "Rigidità secondo i grammi di eliche in 100 g",
+      "scene": {
+        "piece": "Gruppo più grande: {{count}} catene su {{all}}",
+        "knots": "Nodi: {{count}}",
+        "stands": "sta in piedi",
+        "soft": "si affloscia",
+        "liquid": "liquido"
+      },
+      "play": {
+        "title": "Riscaldi il budino",
+        "hint": "Lasci prima che si riscaldi da solo. Regoli poi la quantità di gelatina e le temperature.",
+        "fridge": "Dal frigorifero",
+        "thin": "Troppo poca gelatina",
+        "room": "Rappreso nella stanza",
+        "caption": "La rete è uno schizzo: il numero dei nodi segue il calcolo, i loro posti sono casuali, e non ne mostra più di 120. Senza il proprio peso il pezzo è alto 5 cm (tratteggio); non viene disegnato più basso di un po’ meno della metà.",
+        "gelatine": "Gelatina in 100 g di budino",
+        "gelatine_hint": "2 g danno un budino morbido. Per 10 g la pagina calcola solo in modo approssimativo: questa curva non è mai stata misurata a una tale rigidità.",
+        "set": "Rappreso a",
+        "set_hint": "Il budino è rimasto cento ore a questa temperatura, poco più di quattro giorni. Più fa freddo, più catene si avvolgono, ma in modo più lasco.",
+        "now": "Temperatura adesso",
+        "now_hint": "Riscaldato piano. Qui il budino non può essere più freddo di quando si è rappreso: se lo raffredda, si rapprende alla temperatura più bassa.",
+        "helices_tile": "Eliche in 100 g",
+        "stiffness_tile": "Rigidità",
+        "runs_tile": "La rete si disfa a",
+        "least_tile": "Gelatina che basta appena",
+        "mesh_tile": "Larghezza delle maglie, circa",
+        "free_tile": "Acqua che resta libera",
+        "none": "nessuna rete",
+        "status": {
+          "never": "{{grams}} g di gelatina sono troppo pochi. A {{set}} °C, in questo modello, la rete tiene solo da {{least}} g in su.",
+          "liquid": "Liquido: restano solo {{helices}} g di eliche, troppo pochi per una rete. Si è disfatta a {{runs}} °C.",
+          "soft": "{{helices}} g di eliche tengono ancora insieme una rete, ma debole: un pezzo alto 5 cm si affloscia sotto il proprio peso.",
+          "stands": "Sta in piedi: {{helices}} g di eliche tengono insieme 100 g. Il proprio peso rende un pezzo alto 5 cm più basso del {{sag}} %."
+        }
+      },
+      "melt": {
+        "up": "Eliche in 100 g (g)",
+        "along": "Temperatura (°C)",
+        "holds": "sotto {{grams}} g la rete si disfa",
+        "caption": "Ciò che resta delle eliche del Suo budino riscaldandolo piano. Punto: la temperatura adesso. La scala a sinistra segue la quantità di gelatina."
+      },
+      "net": {
+        "up": "Rigidità (kPa)",
+        "along": "Eliche in 100 g (g)",
+        "beyond": "tratteggio: prolungata, non misurata",
+        "liquid": "liquido",
+        "caption": "Sotto un terzo di grammo di eliche non c’è rete; sopra, la rigidità sale ripida. Punto: il Suo budino, finché sta nell’immagine."
+      },
+      "sweet": {
+        "answer": "Il budino può essere quasi tutto acqua perché a una rete serve pochissima materia. Deve solo arrivare dappertutto. L’acqua in mezzo resta acqua normale e liquida; è la rete a tenerla in forma.",
+        "trick": "Il trucco è la soglia. I singoli nodi non servono a nulla finché le catene formano solo piccoli gruppi. Da 0,33 g di eliche in 100 g in su, un gruppo arriva da parete a parete, e il tutto tiene. Secondo questo modello i 2 g di gelatina del frigorifero contengono 1,23 g di eliche, quasi quattro volte tanto. Con metà gelatina resterebbe solo un ottavo della rigidità, e il pezzo non starebbe più in piedi.",
+        "water": "Poca acqua è legata saldamente alla gelatina: ne sono stati misurati 0,45 g per grammo, cioè 0,9 g per 2 g. Gli altri 97,1 g sono liberi. Non scorrono via perché le maglie sono larghe solo circa un centomillesimo di millimetro. Ricercatori di Parigi hanno stimato che l’acqua impiega una decina di milioni di secondi per un centimetro attraverso una rete simile, quasi quattro mesi."
+      },
+      "model": {
+        "intro": "La gelatina è collagene smontato, la materia di pelle, tendini e ossa. Nel collagene le catene sono avvolte a tre a tre in una corda, una tripla elica. L’acqua calda le separa. Al freddo brevi tratti si ritrovano a tre a tre. Questi sono i nodi.",
+        "helices": "Tanti grammi di eliche ci sono in 100 g di budino: la gelatina per la parte avvolta.",
+        "wound": "Questa parte è stata misurata nel 1988 da Madeleine Djabourov, Jacques Leblond e Pierre Papon, da come il budino ruota la luce polarizzata. Dopo cento ore era avvolto il 58 % a 10 °C, il 44,5 % a 20 °C, il 27,5 % a 26,5 °C. La pagina unisce questi valori, e due letti da un diagramma, con linee rette.",
+        "stiffness": "Fino a h₀ non c’è rete. Oltre, la rigidità cresce come nella transizione che i fisici chiamano percolazione. Gli stessi ricercatori hanno misurato l’esponente 1,82 e la soglia, con 4,7 g di gelatina: lì la rete teneva non appena era avvolto il 7 %. Misure successive hanno mostrato che anche con altre quantità contano i grammi di eliche.",
+        "strong": "La formula è prolungata ben oltre le misure. Per 10 g di gelatina, rappresa al freddo e portata a 19 °C, dà 19 kPa; su un altro campione sono stati misurati 11 kPa. Nemmeno la soglia è netta: a 20 °C il modello chiede 0,74 g di gelatina, mentre dopo due settimane nella stanza una rete è stata vista già con 0,5 g.",
+        "melting": "Riscaldando, le eliche non si aprono tutte in una volta, ma nell’arco di alcuni gradi. Questo gradino dai bordi morbidi è una scelta della pagina; il centro e la larghezza sono misurati.",
+        "middle": "Più al freddo il budino si è rappreso, prima fonde e più largo è il gradino. Il freddo forma molte eliche, ma costruite male. Il budino del frigorifero è perciò più rigido di quello rappreso nella stanza, circa 940 invece di 400 Pa, ma si scioglie già a 26,4 invece di 30,5 °C. Ciò che si è rappreso sopra i 20 °C circa ha resistito in parte più a lungo nelle misure che qui: un resto si è sciolto solo intorno a 36 °C.",
+        "mouth": "Il collagene stesso fonde a 36 °C, e questo è il limite anche per il budino. In questa pagina nessuno tiene sopra i 35 °C. Perciò si scioglie in bocca, e perciò dopo si rapprende di nuovo in frigorifero.",
+        "pineapple": "Con l’ananas fresco il budino non si rapprende. Contiene bromelina, un enzima che taglia le catene delle proteine. I pezzi sono troppo corti per una rete. Kiwi, fico e papaya hanno enzimi simili. L’ananas in scatola non disturba: il calore ha distrutto l’enzima. Questa pagina non lo calcola.",
+        "rubber": "Una rete di catene i cui nodi il calore non scioglie:",
+        "powder": "Una rete che risucchia l’acqua con la propria forza:"
+      },
+      "computed": {
+        "system": "Tutto segue da formule chiuse: dalla temperatura a cui si è rappreso, la parte avvolta; dalla temperatura attuale, quanto ne resta; e da qui, la rigidità.",
+        "falls": "A questa temperatura restano giusto h₀ grammi di eliche, e la rete si disfa. Se χₛ per c non è maggiore di h₀, non c’è mai stata.",
+        "sag": "Tanta parte della sua altezza perde il pezzo sotto il proprio peso. In basso preme tutto il peso, in alto nessuno, in media la metà. La formula vale solo per valori piccoli; sopra il 30 % qui il pezzo conta come afflosciato.",
+        "mesh": "Una stima consueta della larghezza delle maglie: più sono larghe, più la rete è morbida. Dietro c’è il moto termico delle catene.",
+        "picture": "La rete nell’immagine è la stessa della pagina sulla gomma: quaranta linee a caso. Alla soglia riceve 20 nodi, la metà delle catene, e altrimenti di più o di meno nella stessa proporzione.",
+        "left_out": "Sono tralasciati: il tempo, perché il budino si rassoda per settimane e, tenuto a lungo al caldo, perde più eliche che qui; il tipo di gelatina, zucchero, acido e sale; l’aderenza al piatto e la rottura. Non si conta nemmeno che una piccola parte delle eliche sopporta più calore che qui: un budino più sodo, rappreso nella stanza, può perciò scaldarsi un po’ più di quanto indicato prima di sciogliersi."
+      },
+      "symbols": {
+        "h": "eliche in 100 g di budino",
+        "h0": "eliche da cui la rete tiene, 0,329",
+        "c": "gelatina in 100 g di budino",
+        "chi": "parte della gelatina avvolta alla temperatura attuale",
+        "chiS": "parte avvolta dopo cento ore a rapprendersi",
+        "T": "temperatura adesso",
+        "Ts": "temperatura a cui si è rappreso",
+        "Tm": "centro del gradino di fusione",
+        "w": "misura della larghezza del gradino di fusione",
+        "G": "rigidità alla deformazione (modulo di taglio)",
+        "G2": "rigidità al doppio della soglia, 150",
+        "runs": "temperatura a cui la rete si disfa",
+        "q": "multiplo della soglia, tenuto conto dell’inizio del gradino",
+        "sag": "parte persa dell’altezza",
+        "rho": "densità, come l’acqua, 1000",
+        "g": "accelerazione di caduta, 9,81",
+        "H": "altezza del pezzo, 0,05",
+        "xi": "larghezza delle maglie",
+        "k": "costante di Boltzmann, 1,381 · 10⁻²³",
+        "TK": "temperatura adesso, dallo zero assoluto"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jelly": {
+          "least": {
+            "title": "Quanto poco basta: mezzo grammo",
+            "setting": "0,5 g di gelatina in 100 g, rappresa a 5 °C.",
+            "reads": "Djabourov, Leblond e Papon 1988: le soluzioni di gelatina in acqua si rapprendono da mezzo per cento in su.",
+            "why": "Verifica la soglia con un dato che non è entrato nel modello. Questo chiede 0,53 g, il 7 % in più."
+          },
+          "peak": {
+            "title": "Rappresa a 26,5 °C: fonde intorno a 32 °C",
+            "setting": "4,7 g di gelatina in 100 g, rappresa a 26,5 °C.",
+            "reads": "Djabourov, Leblond e Papon 1988, figura 6b: picco di fusione a 32 °C per una gelatina al 4,7 % tenuta a 26,5 °C.",
+            "why": "Verifica la retta delle temperature di fusione, che poggia solo sul valore a 10 °C e sul collagene. Dà 32,2 °C. Coglie solo il primo picco: per gelatine rapprese così al caldo la fonte ne trovò un secondo intorno a 36 °C e più stabilità di quanta ne dia la retta."
+          },
+          "warmed": {
+            "title": "Riscaldata da 20 a 28 °C: il 30 % resta avvolto",
+            "setting": "4,7 g di gelatina in 100 g, rappresa a 20 °C, adesso a 28 °C.",
+            "reads": "Djabourov, Leblond e Papon 1988: dopo il salto da 20 a 28 °C la parte avvolta è scesa al 30 % in meno di dieci minuti, e poi al 18 % in dieci ore.",
+            "why": "Verifica la forma del gradino di fusione. Il modello dà il 31 %. Vale per un riscaldamento lento e continuo, non per ore allo stesso calore."
+          },
+          "firm": {
+            "title": "10 g di gelatina: misurati 11 kPa",
+            "setting": "10 g di gelatina in 100 g, rappresa a 5 °C, adesso a 19 °C.",
+            "reads": "Baumberger, Caroli e Martina 2006: modulo di taglio di 11 kPa per una gelatina al 10 %, 15 ore a 2 °C e un’ora a 19 °C.",
+            "why": "Verifica fin dove regge la formula. Dà 19 kPa, 1,7 volte tanto. Qui è prolungata ben oltre le sue misure e conta quattro giorni invece di 15 ore; è giusto solo l’ordine di grandezza."
+          },
+          "bloom": {
+            "title": "La prova del commercio: da 90 a 300 grammi",
+            "setting": "6,67 g di gelatina in 100 g, rappresa a 10 °C.",
+            "reads": "Wikipedia: il valore Bloom è la forza in grammi che affonda di 4 mm uno stantuffo di 12,5 mm di diametro in una gelatina al 6,67 % a 10 °C. La gelatina in commercio ha circa da 90 a 300.",
+            "why": "Chiede se la gelatina del modello passerebbe per una del commercio. Arriverebbe a 231 g. Il confronto è con il centro dell’intervallo; è ammesso tutto l’intervallo.",
+            "step": "Uno stantuffo piatto di raggio a, affondato di d in un materiale morbido che conserva il volume, richiede la forza 8 · G · a · d. Con G = 11,3 kPa, a = 6,25 mm e d = 4 mm sono 2,26 N, il peso di 231 g. Il centro tra 90 e 300 è 195."
+          },
+          "falls": {
+            "title": "2 g dal frigorifero: si disfa a 26,4 °C",
+            "setting": "2 g di gelatina in 100 g, rappresa a 5 °C.",
+            "reads": "Djabourov, Leblond e Papon 1988: il modulo di taglio sale molto da circa il 7 % di eliche in su; la temperatura di fusione cresce in linea retta con quella a cui la gelatina si è rappresa.",
+            "why": "Verifica la formula del disfarsi della rete con una ricerca che non la usa.",
+            "step": "Di 2 g, a 5 °C è avvolto il 61,5 %, cioè 1,23 g. Si cerca la temperatura a cui ne restano 0,329 g. Dimezzando ottanta volte l’intervallo da 5 a 45 °C, resta 26,44 °C."
+          }
+        }
+      },
+      "symbols": {
+        "jelly_h": "eliche in 100 g di budino",
+        "jelly_h0": "eliche da cui la rete tiene, 0,329",
+        "jelly_c": "gelatina in 100 g di budino",
+        "jelly_chi": "parte della gelatina avvolta alla temperatura attuale",
+        "jelly_chiS": "parte avvolta dopo cento ore a rapprendersi",
+        "jelly_T": "temperatura adesso",
+        "jelly_Ts": "temperatura a cui si è rappreso",
+        "jelly_Tm": "centro del gradino di fusione",
+        "jelly_w": "misura della larghezza del gradino di fusione",
+        "jelly_G": "rigidità alla deformazione (modulo di taglio)",
+        "jelly_G2": "rigidità al doppio della soglia, 150",
+        "jelly_g": "accelerazione di caduta, 9,81",
+        "jelly_least": "minima quantità di gelatina in 100 g che dà una rete",
+        "jelly_m": "massa il cui peso affonda tanto lo stantuffo",
+        "jelly_a": "raggio dello stantuffo, 0,00625",
+        "jelly_d": "profondità dell’impronta, 0,004"
+      }
+    }
+  }
+}

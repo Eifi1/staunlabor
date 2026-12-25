@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "bikedynamo": {
+      "at": {
+        "hub": "Beaucoup de vélos ont leur dynamo dans le moyeu de la roue avant. Un anneau d’aimants y tourne avec la roue autour d’une bobine de fil immobile. Dans la bobine naît une tension qui change de sens à chaque pôle magnétique qui passe : du courant alternatif pour la lampe.",
+        "page": "Ici, vous roulez aussi vite que vous voulez et lisez ce qui arrive à la lampe. Le calcul porte sur une dynamo précise, qui a été mesurée : 6 V, 3 W, 28 pôles magnétiques."
+      },
+      "view_scene": "À gauche, le moyeu ouvert : un anneau d’aimants autour de la bobine immobile. À droite, la lampe et son faisceau, entre les deux le courant",
+      "view_chart": "La tension à la lampe selon la vitesse : avec la bobine elle s’aplatit, sans sa réactance elle monterait en ligne droite",
+      "view_trick": "Tension et opposition du circuit à 10, 20 et 40 km/h : les deux croissent, le courant augmente de moins en moins",
+      "play": {
+        "title": "En route",
+        "hint": "Roulez d’abord deux fois plus vite. Puis mettez l’inductance de la bobine à 0 et regardez ce que la lampe recevrait sans elle.",
+        "lamps": "Quelles lampes brillent",
+        "lamps_both": "Avant et arrière",
+        "lamps_front": "Avant seul",
+        "lamps_rear": "Arrière seul",
+        "speed": "Vitesse",
+        "speed_hint": "Repères : 15 et 30 km/h, une vitesse et son double.",
+        "coil": "Inductance de la bobine",
+        "coil_hint": "Combien la bobine s’oppose à un changement du courant. Le repère est la dynamo mesurée ; 0 n’existe pas en réalité.",
+        "load": "Résistance des lampes",
+        "load_hint": "Repères : 12 Ω les deux lampes, 15 Ω celle de l’avant, 60 Ω celle de l’arrière. À 0, elles sont court-circuitées.",
+        "status": {
+          "still": "La roue est à l’arrêt : pas de courant, pas de lumière.",
+          "shorted": "La lampe est court-circuitée et reste éteinte ; {{i}} A passent dans le câble.",
+          "limited": "La lampe reçoit {{u}} V. Dans ce modèle, elle n’aurait plus de {{limit}} V à aucune vitesse.",
+          "free": "La lampe reçoit {{u}} V. Sans inductance, une vitesse double donnerait une tension double, sans limite.",
+          "much": "Une ampoule de 6 V vit alors bien moins longtemps."
+        },
+        "lamp_v": "Tension à la lampe",
+        "lamp_w": "Puissance de la lampe",
+        "source": "Induite dans la bobine",
+        "reactance": "Réactance de la bobine",
+        "bare": "À la lampe sans réactance",
+        "open": "Dynamo sans lampe",
+        "hz": "Fréquence",
+        "taken": "La roue fournit",
+        "share": "dont {{pct}} % dans la lampe",
+        "brake": "Force de freinage au pneu",
+        "torque": "couple {{m}} N·m",
+        "caption": "Les aimants tournent ici quarante fois plus lentement qu’en réalité. Le faisceau est dessiné d’autant plus clair que la lampe a de puissance ; à partir de 6 W, il ne s’éclaircit plus. Le scintillement à basse vitesse est omis."
+      },
+      "chart": {
+        "set": "tel que réglé",
+        "bare": "sans réactance",
+        "rated": "6 V",
+        "caption": "La tension à la lampe selon la vitesse. Le point, c’est vous. La droite en tirets sort le plus souvent par le haut."
+      },
+      "trick": {
+        "caption": "Dans chaque paire, à gauche la tension qui pousse le courant, à droite ce qui s’y oppose, dessous le courant dans la bobine : calculé pour les deux lampes."
+      },
+      "model": {
+        "intro": "Quand un pôle magnétique passe devant la bobine, le champ magnétique y change, et cela crée une tension. À vitesse double, elle est deux fois plus haute, et elle change de sens deux fois plus souvent. C’est ce second doublement qui compte.",
+        "source": "La tension induite croît en proportion de la pulsation, et celle-ci en proportion de la vitesse. Un tour de roue donne deux fois moins d’oscillations qu’il y a de pôles.",
+        "reactance": "Quand un courant passe, la bobine crée son propre champ magnétique. Quand le courant change, une tension contraire y naît. Plus le courant alterne vite, plus elle est forte. Cela agit comme une résistance qui croît avec la vitesse : la réactance.",
+        "current": "Le courant est la tension divisée par l’opposition totale ; résistance et réactance s’ajoutent à angle droit. À grande vitesse, seul ωL compte presque. Alors ω est en haut et en bas et s’élimine : le courant tend vers k/L, et la vitesse n’apparaît plus.",
+        "numbers": "La dynamo mesurée avec les deux lampes, dans ce modèle : à 15 km/h elle induit 15,8 V, la bobine oppose 19,7 Ω et la lampe reçoit 6,0 V. À 30 km/h, ce sont 31,6 V et 39,5 Ω, mais seulement 7,1 V à la lampe. À 50 km/h elle reçoit 7,5 V, et elle ne dépasse jamais 7,7 V. Sans réactance, ce serait 32,6 V et 89 W à 50 km/h au lieu de 4,6 W : cette lampe aurait grillé.",
+        "filament": "L’éclat ne reste donc pas tout à fait le même. Dans une ampoule à filament, la lumière croît bien plus vite que la tension, selon une règle empirique avec sa puissance 3,4 : de 15 à 30 km/h, 1,8 fois plus. Et sa durée de vie chute encore plus vite : à 7,1 V, à un huitième ou même un seizième. Elle ne grille pas aussitôt, mais qui roule longtemps vite la change plus souvent. Les diodes électroluminescentes ne suivent pas cette règle."
+      },
+      "computed": {
+        "circuit": "On calcule un circuit équivalent : une tension sinusoïdale, derrière elle l’inductance de la bobine, puis le fil de cuivre et la lampe. En parallèle au fil et à la lampe se trouve une autre résistance pour ce qui se perd en chaleur dans le fer. Tout a des formules fermées, rien n’est calculé pas à pas dans le temps. Volts et ampères sont des valeurs efficaces.",
+        "resistance": "La résistance de tout le circuit : le fer en parallèle au cuivre et à la lampe, qui sont en série.",
+        "curve": "La tension à la lampe s’approche d’une limite. À la vitesse où réactance et résistance sont égales, elle en atteint environ 71 %.",
+        "power": "Ce que la roue fournit devient chaleur et lumière dans le cuivre, le fer et la lampe. Divisé par la vitesse, c’est la force avec laquelle la dynamo freine.",
+        "values": "Les quatre nombres du circuit ont été ajustés par Mathias Magdowski à l’université de Magdebourg en 2007 à ses mesures d’un moyeu Novatec EDH-1 : k = 0,0861 V·s, L = 107,6 mH, 76,6 Ω pour le fer, 7,36 Ω pour le cuivre. La roue a un rayon de 31,8 cm. Un groupe de la TU Dresden a trouvé des valeurs proches pour un autre moyeu, par exemple 120 mH.",
+        "real": "Face à la mesure : sans lampe, il a lu 40,5 V à 47 km/h, le modèle donne 38,6 V. En court-circuit, 0,71 A passaient à 40,5 km/h, 0,72 A dans le modèle. Au phare, il a mesuré 10,4 V à 18 km/h, le modèle donne 10,1 V ; ce phare avait alors environ 24 Ω, car son filament chaud résiste plus que les 15 Ω nominaux.",
+        "left_out": "Laissé de côté : que la tension n’est pas une sinusoïde pure, les roulements, les pertes dans le fer, qui croissent avec la vitesse plus qu’ici, le filament, qui résiste plus à chaud, et les lampes à électronique. La force de freinage n’est donc qu’indicative. Lors d’un test à 30 km/h et sous 24 Ω, de bons moyeux transmettaient à la charge 60 à 70 % de la puissance, le modèle seulement 54 % : il freine plutôt trop. Lumière éteinte, il ne vaut rien : son fer prendrait environ 10 W à 30 km/h ; de bons moyeux demandaient environ 1 W lors du même test."
+      },
+      "sweet": {
+        "trick": "La dynamo n’a pas besoin de régulateur, elle se retient elle-même. Ce qui pousse le courant et ce qui le retient croissent tous deux avec la vitesse. De 10 à 40 km/h, la tension dans la bobine quadruple, de 10,5 à 42,1 V. Le courant ne passe que de 0,52 à 0,77 A.",
+        "lossless": "Aucune énergie superflue n’est brûlée pour autant. En moyenne, la réactance ne prend rien : à chaque oscillation, la bobine stocke un peu d’énergie dans son champ magnétique et la rend.",
+        "rear": "La dynamo limite le courant, pas la tension. Si la lampe avant lâche, elle pousse le courant dans celle de l’arrière et ses 60 Ω. À 15 km/h, celle-ci reçoit alors 12,3 V au lieu de 6,0 V. Après l’une, l’autre grille donc facilement aussi.",
+        "brake": "Le freinage aussi s’inverse. Dans ce modèle, la roue fournit 6,1 W à 15 km/h et 8,6 W à 30 km/h. La force au pneu baisse alors de 1,47 à 1,03 N. C’est à 11,7 km/h que cette dynamo freine le plus."
+      },
+      "symbols": {
+        "Uq": "tension induite dans la bobine",
+        "k": "tension par pulsation, fixe pour la dynamo",
+        "omega": "pulsation de la tension",
+        "p": "nombre de pôles magnétiques",
+        "v": "vitesse du vélo",
+        "r": "rayon de la roue",
+        "X": "réactance de la bobine",
+        "L": "inductance de la bobine",
+        "I": "courant dans la bobine",
+        "R": "résistance de tout le circuit",
+        "RFe": "résistance qui représente les pertes dans le fer",
+        "Ri": "résistance du fil de cuivre",
+        "RL": "résistance des lampes",
+        "UL": "tension à la lampe",
+        "Uinf": "limite de la tension de la lampe à grande vitesse",
+        "vhalf": "vitesse à laquelle X = R",
+        "P": "puissance que fournit la roue",
+        "F": "force de freinage au pneu"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "bikedynamo_k": "tension par pulsation, fixe pour la dynamo",
+        "bikedynamo_omega": "pulsation de la tension",
+        "bikedynamo_L": "inductance de la bobine",
+        "bikedynamo_RFe": "résistance qui représente les pertes dans le fer",
+        "bikedynamo_Ri": "résistance du fil de cuivre",
+        "bikedynamo_RL": "résistance des lampes",
+        "bikedynamo_R": "résistance de tout le circuit",
+        "bikedynamo_UL": "tension à la lampe",
+        "bikedynamo_v": "vitesse du vélo",
+        "bikedynamo_Uinf": "limite de la tension de la lampe à grande vitesse",
+        "bikedynamo_P": "puissance que fournit la roue",
+        "bikedynamo_IL": "courant dans la lampe",
+        "bikedynamo_U0": "tension à la dynamo sans lampe"
+      },
+      "cases": {
+        "bikedynamo": {
+          "open": {
+            "title": "Mesuré sans lampe : 40,5 V",
+            "setting": "91,7 Hz, soit 47,1 km/h avec cette roue. On compare la case « Dynamo sans lampe » ; la résistance de lampe réglée n’y joue aucun rôle.",
+            "reads": "À 91,7 Hz, l’auteur a lu 40,50 V sans lampe.",
+            "why": "Confronte le modèle à une mesure. Elle est de celles auxquelles ses nombres sont ajustés et se trouve au bout de la série, où l’ajustement est le moins bon : 4,8 % de moins, 5 % sont admis."
+          },
+          "short": {
+            "title": "Mesuré en court-circuit : 0,71 A",
+            "setting": "40,5 km/h, les lampes court-circuitées : 0 Ω.",
+            "reads": "À 40,5 km/h, 0,71 A passaient en court-circuit.",
+            "why": "Vérifie la limite du courant, le sujet de la page : de 15 à 40,5 km/h, il n’est monté dans la mesure que de 0,68 à 0,71 A. Le modèle donne 0,724 A, 2,0 % de plus ; il est aussi ajusté à cette mesure."
+          },
+          "headlamp": {
+            "title": "Le phare de la source : 10,07 V",
+            "setting": "35,0 Hz, soit 18,0 km/h, et un filament chaud de 24,67 Ω.",
+            "reads": "Avec le même circuit, l’auteur trouve 0,408 A et 10,07 V.",
+            "why": "Vérifie que cette page calcule bien le circuit de la source, avec ses quatre nombres à la fois. L’auteur a mesuré ici 10,43 V, et rien n’avait été ajusté à cette mesure."
+          },
+          "rear": {
+            "title": "La lampe arrière seule : 12 V",
+            "setting": "15 km/h, la lampe avant a grillé, celle de l’arrière a 60 Ω.",
+            "reads": "La lampe arrière reçoit alors 12 V au lieu de 6 V.",
+            "why": "Vérifie la dynamo comme source d’un courant limité : plus de résistance, plus de tension. La source donne deux chiffres, cette page 12,32 V, 2,7 % de plus."
+          },
+          "half": {
+            "title": "La √2-ième partie de la limite : 5,419 V",
+            "setting": "11,75 km/h avec les deux lampes : ici, réactance et résistance sont égales, 15,46 Ω chacune.",
+            "reads": "À la vitesse v½, la lampe atteint la moitié de la puissance limite, donc la √2-ième partie de la tension limite.",
+            "why": "Vérifie la forme de la courbe : où elle commence à fléchir et vers quoi elle tend.",
+            "step": "La source calcule sans pertes dans le fer. Avec elles, du courant limite k/L = 0,8002 A, seule la part 76,581/(76,581 + 7,3633 + 12) = 0,7982 passe dans la lampe, soit 0,6387 A. Fois 12 Ω, cela fait 7,664 V, divisé par √2, 5,419 V."
+          },
+          "heat": {
+            "title": "Rien ne se perd : 8,581 W",
+            "setting": "30 km/h avec les deux lampes. On compare la somme du cuivre, du fer et de la lampe : 2,604 + 1,732 + 4,245 W.",
+            "reads": "Le courant n’est pas limité en brûlant de l’énergie, mais sans pertes par l’inductance.",
+            "why": "Vérifie que le bilan est juste : ce que la tension fournit à la bobine arrive dans le cuivre, le fer et la lampe.",
+            "step": "Seule la part du courant en phase avec la tension donne de la puissance. C’est U_q·R/(R² + X²) ; fois U_q, la puissance. Avec U_q = 31,59 V, R = 15,46 Ω et X = 39,48 Ω : 31,59² · 15,46/(15,46² + 39,48²) = 8,58 W."
+          }
+        }
+      }
+    }
+  }
+}

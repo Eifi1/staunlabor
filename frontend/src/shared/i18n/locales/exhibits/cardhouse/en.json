@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "cardhouse": {
+      "at": {
+        "house": "Two playing cards lean on each other. No glue, no fold: on a tablecloth they stay up, on a sheet of glass their feet easily slide apart. More cards lie on top, and on those stands the next pair.",
+        "you": "Here you build the house storey by storey. You set how far the cards lean and how well the table and the cards grip."
+      },
+      "view_scene": "A house of cards from the side. Pairs whose feet need more friction than there is are coloured; below, two bars with the friction needed and the friction there is",
+      "view_chart": "The friction coefficient the lowest storey needs with one to eight storeys, with its limit and what the table gives",
+      "view_trick": "A map of lean and friction coefficient with three regions: no pair stands, only a low house stands, any height stands",
+      "scene": {
+        "table": "table: needs {{need}}, there is {{there}}",
+        "card": "cards: need {{need}}, there is {{there}}",
+        "cards": "{{n}} cards",
+        "height": "{{cm}} cm high"
+      },
+      "chart": {
+        "need": "needed by the lowest storey, at {{deg}}°",
+        "ceiling": "limit: it never quite gets there",
+        "table": "what the table gives",
+        "storeys": "storeys",
+        "caption": "How much friction the feet on the table need, by the number of storeys. The large dot is your house."
+      },
+      "trick": {
+        "friction": "friction coefficient",
+        "any": "any height stands",
+        "low": "low only",
+        "none": "not even one pair",
+        "lean": "lean from the vertical",
+        "caption": "Upper line: tan θ. Lower line: half of it. Between them a pair stands on its own, but a tall house slides. Table and cards grip equally here."
+      },
+      "play": {
+        "title": "Build higher",
+        "hint": "Start: the house grows storey by storey. Then try another table, or set the cards steeper.",
+        "caption": "The standing house is to scale, and the scale changes with its height. Bar: friction needed, frame: friction there is. The arrows show where the most heavily loaded feet push. When the house slides is computed; how it falls is only drawn.",
+        "slippery": "Slippery, {{mu}}",
+        "middle": "Medium, {{mu}}",
+        "grippy": "Grippy, {{mu}}",
+        "enough": "Steep enough",
+        "storeys": "Storeys",
+        "storeys_hint": "A house of n storeys has n pairs at the bottom.",
+        "lean": "Lean of the cards",
+        "lean_hint": "From the vertical. Beyond 30° no card reaches from ridge to ridge.",
+        "table": "Friction coefficient of the table",
+        "table_hint": "The greatest friction divided by the weight on the foot. All values are assumed, not measured.",
+        "card": "Friction coefficient on the cards",
+        "card_hint": "For all feet that stand on a card lying flat.",
+        "need": "Needed on the table",
+        "need_note": "friction coefficient, lowest storey",
+        "upstairs": "Needed on the cards",
+        "upstairs_note": "friction coefficient, second storey",
+        "push": "Outward push",
+        "push_note": "card weights, with {{press}} downwards",
+        "ceiling": "Limit",
+        "ceiling_note": "friction coefficient needed as the house grows ever higher",
+        "any": "Any height stands up to",
+        "any_note": "lean, for table and cards together",
+        "status": {
+          "none": "On this table not even a single pair stands: it needs {{bare}}, there is {{table}}.",
+          "table": "Collapsed: the lowest storey needs {{need}}, the table gives only {{table}}. Greatest number of storeys that stands here: {{tallest}}.",
+          "card": "Collapsed although the table holds: the second storey needs {{upstairs}}, the cards give only {{card}}. Greatest number of storeys that stands here: {{tallest}}.",
+          "wide": "The pair stands: needed {{need}}, available {{table}}. It goes no higher, because no card reaches that far across.",
+          "any": "It stands, and in this model it would at any height: it always needs less than {{ceiling}}.",
+          "eight": "It stands: needed {{need}}, available {{table}}. Eight storeys stand too; this page does not go higher.",
+          "last": "It only just stands: needed {{need}}, available {{table}}. One more storey and it slides.",
+          "holds": "It stands: needed {{need}}, available {{table}}. Greatest number of storeys that stands here: {{tallest}}."
+        }
+      },
+      "sweet": {
+        "trick": "Friction holds a house of cards up, and more weight does not help it. Weight does press the feet harder onto the table, but it also drives them apart, and that grows faster. In a house of three storeys the feet of the middle pair at the bottom press 3.25 times as hard as without a load, and push outwards 5.5 times as hard. That is because a card’s own weight sits halfway up, while the load sits right at the ridge.",
+        "steep": "Still, the push has a limit. A pair on its own needs half of tan θ, and under any load whatever never quite tan θ. If the cards stand so steeply that friction is enough for tan θ, then in the model any height stands. You can try it: lay a card on a board and tilt the board until the card slides. Repeat it with a card on a card that is taped down, because from the second storey on the feet stand on cards. The smaller of the two angles counts: the cards may lean about that far from the vertical, provided their edge grips as well as their face.",
+        "berg": "According to Wikipedia the card builder Bryan Berg says a tower gets stronger with every card, because the weight increases the friction at the base; properly stacked, cards also act as shear walls. For pairs that lean on each other this does not follow from the model here."
+      },
+      "model": {
+        "intro": "Two equal cards lean on each other, both at θ from the vertical. Because left and right are alike, each pushes the other only sideways. To each card the other is like a smooth wall.",
+        "press": "A foot carries its own card and half of what lies on the ridge.",
+        "turning": "About the foot two turning effects cancel: the weights turn the card down, the push of the other card holds it up. The foot is driven outwards just as hard, and friction must hold it. The push R counts the card’s own weight only by half, the load as weight at the ridge.",
+        "need": "The friction coefficient needed: outward push divided by downward press. The card’s length and weight cancel; only the ratio of load to card weight remains.",
+        "between": "Without a load the fraction is ½, and as the load grows it approaches 1. At 25° that means 0.233 for one pair, 0.333 for two storeys, 0.395 for three, 0.441 for eight, and never quite 0.466.",
+        "upstairs": "In the upper storeys both feet of a pair stand on the same flat card. Their push only pulls at that card; only weight is passed down. So the second storey needs of the cards exactly what the lowest storey of a house one storey lower needs of the table. On a grippy table with 0.60 the house at 25° therefore stands four storeys high. At the fifth the second storey slides: it needs 0.411, the cards give 0.40.",
+        "reach": "The flat card must reach from ridge to ridge. At 30° two cards and the gap below them form an equilateral triangle. So no such house needs more than tan 30° = 0.577.",
+        "to_ladder": "A ladder at a smooth wall stands just like one of these cards:",
+        "to_overhang": "Also without glue, but there friction does not decide:"
+      },
+      "computed": {
+        "down": "The calculation runs from top to bottom: from the bare ridge of the highest pair to the feet on the table. There are no steps in time.",
+        "ridge": "On an inner ridge two flat cards end. Each brings the press of one foot and half its own weight. At the edge there is only one, so the middle carries the most.",
+        "count": "This is how many cards a house of n storeys takes: 2, 7, 15, 26 and so on, 100 at eight.",
+        "assumed": "The friction coefficients 0.20, 0.35 and 0.60 for the table and 0.40 for the cards are assumed. We found no measured value for playing cards in any source we could read.",
+        "left_out": "Not in the model: thick or bending cards, crooked building, draughts, a nudge from the side, two ridge edges slipping past each other, and feet of neighbouring pairs that touch and prop each other. So the model does not tell you that a very steep house falls over easily."
+      },
+      "symbols": {
+        "N": "press of one foot on what it stands on",
+        "G": "weight of one card",
+        "A": "load on the ridge, from above",
+        "R": "outward push of the foot, as large as the friction needed",
+        "L": "length of the card",
+        "theta": "lean of the card from the vertical",
+        "need": "friction coefficient needed at the foot",
+        "tan": "distance of the foot from the middle divided by the height of the ridge",
+        "Ai": "load on ridge number i",
+        "Ni": "press of one foot each of the two pairs that stand to the left and right above this ridge",
+        "Z": "number of cards",
+        "n": "number of storeys"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cardhouse": {
+          "ladder": {
+            "title": "Textbook ladder: coefficient 0.377",
+            "setting": "A pair without a load, leaning 37° from the vertical. That is 53° to the table.",
+            "reads": "The friction coefficient a foot needs.",
+            "why": "Checks the balance of one card on a worked textbook ladder. Its wall is what the other card is here."
+          },
+          "ceiling": {
+            "title": "The limit at 25°: 0.466",
+            "setting": "Two storeys, the cards leaning 25°.",
+            "reads": "The friction coefficient an ever higher house approaches.",
+            "why": "Checks the limit on a weightless ladder with someone at its very top.",
+            "step": "The source asks for tan α > 1/μ, with α from the floor. At α = 65° the limit is μ = 1/tan 65° = 0.466."
+          },
+          "count": {
+            "title": "Four storeys: 26 cards",
+            "setting": "A house of four storeys on a grippy table.",
+            "reads": "The number of cards.",
+            "why": "Checks the building plan on the number sequence recorded for houses of cards."
+          },
+          "second": {
+            "title": "The second storey: 0.333",
+            "setting": "Two storeys, the cards leaning 25°.",
+            "reads": "The friction coefficient the lowest storey needs.",
+            "why": "Checks what the first pair on top adds: 43% more than a pair on its own.",
+            "step": "On each of the two ridges lie half a flat card and the foot of an upper one, 1½ card weights together. The fraction is then 2½ over 3½, that is 5/7 of tan 25°."
+          },
+          "reach": {
+            "title": "At 30° the card just reaches",
+            "setting": "Two storeys at the greatest lean that works.",
+            "reads": "The distance from ridge to ridge in card lengths.",
+            "why": "Checks how far the cards of a house with flat cards in between can lean at all.",
+            "step": "Two cards, each leaning 30°, form an equilateral triangle with the table. So the distance is exactly one card length."
+          },
+          "tilt": {
+            "title": "Any height stands up to 19.3°",
+            "setting": "Eight storeys at 19°, table 0.35, cards 0.40.",
+            "reads": "The greatest lean at which any height stands.",
+            "why": "Compares it with the friction angle at which an object on a slope begins to slide.",
+            "step": "The friction angle satisfies tan θ = μ. The smaller coefficient decides, 0.35 on the table: 19.3°."
+          }
+        }
+      },
+      "symbols": {
+        "cardhouse_theta": "lean from the vertical",
+        "cardhouse_need": "friction coefficient needed at the foot",
+        "cardhouse_mu": "friction coefficient available",
+        "cardhouse_count": "number of cards",
+        "cardhouse_storeys": "number of storeys",
+        "cardhouse_load": "load on the ridge",
+        "cardhouse_weight": "weight of one card",
+        "cardhouse_gap": "distance from ridge to ridge",
+        "cardhouse_long": "length of one card"
+      }
+    }
+  }
+}

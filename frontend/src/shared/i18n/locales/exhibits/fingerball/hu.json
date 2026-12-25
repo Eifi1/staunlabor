@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "fingerball": {
+      "at": {
+        "ball": "Egy kosárlabda pörög egy ujjhegyen. Amíg gyorsan forog, úgy áll odafent, mintha rögzítették volna. Lassul, tántorogni kezd, és leesik. Forgás nélkül egy másodpercig sem marad fenn.",
+        "finger": "Milyen gyorsan kell forognia, és mi tartja fenn? Itt az ujj mozdulatlan. Aki a mutatványt bemutatja, az ujjával utánaigazít, és oldalról újra meglöki a labdát; ezt az oldal nem számolja."
+      },
+      "view_scene": "A labda az ujjhegyen oldalról, a varrásaival; szaggatottan az ujjhegytől a közepén át húzott vonal.",
+      "view_chart": "A labda forgása és dőlése az idő függvényében; szaggatottan a szükséges forgás.",
+      "view_trick": "A szükséges forgás a labda szélessége szerint, üreges és tömör labdára.",
+      "play": {
+        "title": "Megpörgetni és elengedni",
+        "hint": "A labda egy kicsit ferdén áll, és a beállított forgással engedjük el. Minden változtatás újra elengedi. Valós időben a varrások elhalványulnak, mert különben csak villódznának.",
+        "caption": "Balra fent a forgás, jobbra fent a dőlés. A rajz azt mutatja, ahogy a labda a szaggatott vonal körül forog; hogy közben egy kicsit gördül is az ujjhegyen, azt az oldal kiszámolja, de nem rajzolja. Amikor lecsúszik, a kép megáll.",
+        "spin": "Forgás az elején",
+        "turns_unit": "ford./s",
+        "spin_hint": "Fordulat másodpercenként. A jel: ennyi kell ennek a labdának ezen az ujjon a modellben.",
+        "diameter": "A labda szélessége",
+        "diameter_hint": "Az átmérője. A jelek: egy teniszlabda és egy kosárlabda.",
+        "patch": "Súrlódó folt (sugár)",
+        "patch_hint": "A közepe körül eddig ér a labda a bőrhöz. Az induló 3 mm feltevés; egy laposan, 1,7 N erővel akrilüvegre nyomott ujjbegy 133 mm²-en ér hozzá, ez 6,5 mm sugár (a második jel). 0-nál semmi sem súrlódik.",
+        "tip": "Az ujjhegy görbülete (sugár)",
+        "tip_hint": "Egy ujjhegyekről szóló tanulmány 8 mm-t tételez fel. A 0 egy tű hegye.",
+        "lean": "Dőlés az elengedéskor",
+        "lean_hint": "Senki sem engedi el a labdát pontosan függőlegesen.",
+        "build": "A labda",
+        "shell": "üreges",
+        "solid": "tömör",
+        "least_tile": "Szükséges forgás",
+        "solid_tile": "Tömörnek kellene",
+        "shell_tile": "Üregesnek kellene",
+        "loss_tile": "Veszteség másodpercenként",
+        "above_tile": "A szükséges forgás felett eddig",
+        "fell_tile": "Lecsúszik ennyi idő után",
+        "never": "nem lassul",
+        "not_in_a_minute": "egy percen belül nem",
+        "status": {
+          "now": "{{t}} s után: {{spin}} ford./s, {{least}} ford./s kell. A labda dőlése {{lean}}°.",
+          "stays": "{{t}} s után még az ujjon van: {{spin}} ford./s, {{least}} ford./s kell, dőlése {{lean}}°.",
+          "fell": "{{t}} s után lecsúszik, {{spin}} ford./s forgásnál és {{lean}}° dőlésnél. Kis dőléshez szükséges: {{least}} ford./s."
+        },
+        "slips_before": "már előbb lecsúszik"
+      },
+      "chart": {
+        "caption": "Fent a forgás: a súrlódás minden másodpercben ugyanannyit vesz el. Lent a dőlés: ha az elengedéskor kicsi volt, kicsi is marad, amíg a forgás elég; azután nő.",
+        "axis_spin": "Forgás, ford./s",
+        "least_line": "szaggatott: kell {{least}}",
+        "axis_lean": "Dőlés, °",
+        "axis_t": "Idő, s"
+      },
+      "trick": {
+        "caption": "A szükséges forgás az oldal ujjhegyén (8 mm sugár). Minél szélesebb a labda, annál lassabban foroghat.",
+        "tennis": "Teniszlabda",
+        "basket": "Kosárlabda",
+        "solid": "tömör",
+        "shell": "üreges",
+        "axis_spin": "szükséges forgás, ford./s",
+        "axis_width": "a labda szélessége, cm"
+      },
+      "sweet": {
+        "trick": "A trükk: a forgás a feldőlésből kitérést csinál. Ha a labda megdől, a súlya még jobban kifelé húzza. De amint elmozdul, a forgása oldalra téríti, annál erősebben, minél gyorsabban forog. Ha elég gyorsan forog, az útja visszahajlik, mielőtt messzire jutna: szorosan kering a függőleges körül, ahelyett hogy leesne.",
+        "size": "A nagy, üreges labdákkal könnyű. A 24 cm-es üreges labdának a modellben 5,8 ford./s kell, egy ugyanakkora tömörnek 8,8. Kétszer olyan szélesen elég 4,0 ford./s, és ugyanaz a súrlódó folt csak negyedannyi forgást vesz el tőle. Egy teniszlabda nagyságú labdának 11,7 ford./s kell, és tizenháromszor olyan gyorsan lassul."
+      },
+      "model": {
+        "intro": "Az oldal egy gömböt számol, amely csúszás nélkül gördül egy mozdulatlan ujj kerek hegyén. Az n nyíl az ujjhegy közepétől a labda közepéhez mutat: ha függőleges, a labda pontosan felül áll.",
+        "rolling": "A labda gördül: hogy merre megy a közepe, az a forgásából következik. A pont az n fölött időbeli változást jelent.",
+        "turning": "Newton és Euler a labdára, az ujj nyomását kiküszöbölve. Az első tag a σ forgás okozta kitérés, a második a súly, amely fel akarja borítani, a harmadik a súrlódás. A tömeg kiesik: ugyanakkora súrlódó folttal egy nehéz labdának sem kell több forgás.",
+        "small_intro": "Kis dőlésekre ez kézzel is megoldható. Felülről nézve a labda közepe az u helyen áll az ujjhegy mellett.",
+        "small": "A súly kifelé hajtja u-t, a forgás minden mozgást oldalra térít; az i ezt a negyedfordulatot jelenti.",
+        "least": "E forgás fölött egy kis dőlés kicsi marad, alatta nő. Tömör gömbre c = 35, ahogy Routhnál 1892-ben; vékony héjra ebből 15 lesz (levezetve).",
+        "least_numbers": "Az oldal üreges, 24 cm széles labdájának egy 8 mm sugarú ujjhegyen 5,8 ford./s kell; egy tű hegyén 5,6 kellene, egy 20 mm sugarú kupolán 6,0. Ez csak kis dőlésekre igaz: 10°-kal ferdén, forgásveszteség nélkül elengedve a labda akkor is lecsúszik, ha 2%-kal gyorsabban forog a szükségesnél; 10%-kal gyorsabban fenn marad.",
+        "rub_intro": "A labda nem egy pontban ér az ujjhoz, hanem egy kis folton. Ott forgás közben súrlódik a bőrön.",
+        "rub": "Ha a nyomás egyenletes egy a sugarú körön, ez a nyomaték fékez, minden forgásnál ugyanolyan erősen. Ezért csökken a forgás egyenes mentén.",
+        "rub_numbers": "μ = 0,9-cel, az ujjhegyek gumitömlőkön mért átlagával (Seo és Armstrong 2009), és feltételezett 3 mm-rel a labda másodpercenként 0,29 ford./s-ot veszít. 8 ford./s-mal elengedve 7,7 s után ér a szükséges forgáshoz. Sok múlik a 3 mm-en: 6,5 mm-rel 3,5 s lenne. Labda alatti mérést nem találtunk. Egy nehéz labda szélesebbre nyomja a bőrt; ez itt nem jön magától, a foltot Ön állítja be.",
+        "slip": "A futás ott ér véget, ahol az ujjnak erősebben kellene oldalra nyomnia a labdát, mint amennyit a súrlódás enged: ott lecsúszik.",
+        "end_numbers": "Az oldal labdája 9,0 s után csúszik le, még 5,4 ford./s-mal és 27°-kal megdőlve. A szükséges forgásig a dőlése 6° alatt marad. Forgás nélkül, 2°-os dőlésből, 0,57 s után csúszik le.",
+        "to_gyroscope": "Egy fonálon függő nehéz kerék is kitér oldalra, ahelyett hogy leesne:",
+        "to_tippe": "Egy pörgettyű, amelyet a súrlódás nem felborít, hanem a fejére állít:"
+      },
+      "computed": {
+        "system": "Az állapot hat szám: az n irány és az ω szögsebesség. Mindkettő nagy dőlésnél is a fenti egyenleteknek engedelmeskedik; a futásnak nincs szüksége a szükséges forgás egyszerű képletére, az belőle adódik ki.",
+        "step": "A klasszikus Runge–Kutta-módszer egy lépése. 2 ms hosszú; egy futás legfeljebb egy percig tart. A böngésző ugyanazokat a sorokat számolja, mint a kiszolgáló.",
+        "left_out": "Kimaradt: a kéz, amely utánaigazít és újra meglöki a labdát; a levegő; hogy a bőr enged, és hogy a már forogva súrlódó folt oldalra kevésbé tart; a labda falának vastagsága és a szelep. 0,5 rad/s alatt a modellben a súrlódás fokozatosan elhal, hogy egy álló labda ne remegjen."
+      },
+      "symbols": {
+        "r": "a labda sugara",
+        "b": "az ujjhegy sugara",
+        "n": "irány az ujjhegy közepétől a labda közepéhez, hossza 1",
+        "omega": "a labda szögsebessége",
+        "sigma": "forgás az n irány körül (2π-szer a másodpercenkénti fordulat)",
+        "g": "nehézségi gyorsulás, 9,80665 m/s²",
+        "z": "függőlegesen felfelé mutató irány, hossza 1",
+        "k": "tehetetlenségi nyomaték osztva m·r²-tel: 2/3 üreges, 2/5 tömör",
+        "alpha": "a forgás, amelyet a súrlódás másodpercenként elvesz",
+        "u": "a labda közepének helye a függőleges mellett, felülről nézve, komplex számként (r + b részeként)",
+        "i": "képzetes egység: egy negyedfordulat",
+        "beta": "r/(r + b)",
+        "least": "szükséges forgás",
+        "c": "a felépítés száma: 15 üreges, 35 tömör",
+        "M": "a súrlódás nyomatéka",
+        "mu": "a bőr súrlódási együtthatója gumin, 0,9",
+        "m": "a labda tömege",
+        "a": "a súrlódó folt sugara",
+        "across": "az ujj ereje n-re keresztben",
+        "along": "az ujj ereje n mentén",
+        "y": "állapot: n és ω",
+        "h": "időlépés",
+        "stages": "egy lépés négy meredeksége"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fingerball": {
+          "solid": {
+            "title": "Tömör: 8,79 ford./s",
+            "setting": "Egy 24 cm-es tömör labda egy 8 mm sugarú ujjhegyen.",
+            "reads": "Routh, 1892: egy rögzített gömb legmagasabb pontján forgó gömb stabil, ha n² > 35·g·(a + b)/a²; b a rögzített, a a forgó gömb sugara.",
+            "why": "Azt ellenőrzi, mekkora forgás kell egy tömör labdának: 55,24 rad/s, osztva 2π-vel."
+          },
+          "point": {
+            "title": "Egy tű hegyén: 5,57 ford./s",
+            "setting": "Az oldal üreges labdája egy görbület nélküli hegyen.",
+            "reads": "Fowler, Landau nyomán: egy álló pörgettyű stabil, ha Ω₃² > 4·I₁′·M·g·ℓ/I₃².",
+            "why": "Azt ellenőrzi, hogy egy tű hegyén a labda közönséges pörgettyű.",
+            "step": "Behelyettesítve az üreges gömb tehetetlenségi nyomatékai, 2/3·m·r² a tengelye körül és m·r²-tel több a hegy körül, valamint ℓ = r. Marad 15·g/r."
+          },
+          "page": {
+            "title": "Az oldal labdája: 5,76 ford./s",
+            "setting": "A 24 cm-es üreges labda egy 8 mm sugarú ujjhegyen.",
+            "reads": "Routh, 1892: stabil, ha n² > 35·g·(a + b)/a², tömör gömbre. Üreges gömb: I = 2/3·m·r².",
+            "why": "Az oldalon látható szükséges forgást ellenőrzi.",
+            "step": "Routh 35-je 4·(1 + k)/k², k = 2/5-del. Az üreges gömb k = 2/3 értékével ebből 15 lesz."
+          },
+          "back": {
+            "title": "Túl lassú, mégis visszajön: 22,96°",
+            "setting": "Az üreges labda egy tű hegyén, forgásveszteség nélkül, a szükségesnél 2%-kal lassabban (5,46 ford./s), 0,1°-kal ferdén elengedve.",
+            "reads": "Fowler: egy függőlegesen elengedett, de túl lassan forgó pörgettyű megdől, majd visszatér. Legnagyobb θ dőlése: cos(θ/2) = Ω₃/Ω₃krit.",
+            "why": "A futást ellenőrzi lépésről lépésre, messze a kis dőléseken túl. A forrás pontosan függőlegesen enged el, az oldal 0,1°-kal mellette; egy ezrelék az engedett eltérés."
+          },
+          "time": {
+            "title": "A szükséges forgás felett 7,67 s-ig",
+            "setting": "Az oldal labdája: 8 ford./s, 24 cm, üreges, 3 mm sugarú súrlódó folt.",
+            "reads": "Mechanics Map: egyenletes nyomású kör alakú felületen a súrlódás nyomatéka M = 2/3·μ·F·R. Seo és Armstrong: μ = 0,9 ujjhegyekre gumitömlőkön.",
+            "why": "Azt ellenőrzi, mikor esik a futásban a forgás a szükséges alá. A 3 mm feltevés.",
+            "step": "A súrlódás nyomatéka osztva a 2/3·m·r² tehetetlenségi nyomatékkal adja a másodpercenkénti 0,29 ford./s veszteséget; a szükséges fölötti forgás ezzel osztva adja az időt."
+          }
+        }
+      },
+      "symbols": {
+        "fingerball_least": "szükséges forgás",
+        "fingerball_g": "nehézségi gyorsulás, 9,80665 m/s²",
+        "fingerball_r": "a labda sugara",
+        "fingerball_b": "az ujjhegy sugara",
+        "fingerball_I3": "tehetetlenségi nyomaték a tengely körül",
+        "fingerball_I1": "tehetetlenségi nyomaték arra keresztben, a hegy körül",
+        "fingerball_m": "a labda tömege",
+        "fingerball_c": "a felépítés száma",
+        "fingerball_k": "tehetetlenségi nyomaték osztva m·r²-tel",
+        "fingerball_theta": "legnagyobb dőlés",
+        "fingerball_spin": "forgás az elengedéskor",
+        "fingerball_t": "idő a szükséges forgásig",
+        "fingerball_start": "forgás az elején, 8 ford./s",
+        "fingerball_alpha": "másodpercenként elvesztett forgás",
+        "fingerball_mu": "súrlódási együttható, 0,9",
+        "fingerball_a": "a súrlódó folt sugara, 3 mm"
+      }
+    }
+  }
+}

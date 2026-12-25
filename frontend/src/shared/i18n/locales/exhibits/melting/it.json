@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "melting": {
+      "at": {
+        "sheet": "Davanti a lei c’è uno strato di 224 atomi di argon, spesso un solo atomo. Al freddo mantengono un ordine: ognuno ha sei vicini, come le celle di un favo.",
+        "heat": "Lei riscalda lo strato. Gli atomi tremano sempre di più e il termometro sale. Poi il reticolo cede: le file si sciolgono, gli atomi vagano alla rinfusa. Può anche togliere di nuovo il calore.",
+        "model": "Tutto è calcolato, non filmato: un modello con pochi atomi, in cui pochi secondi mostrano ciò che accade in circa un miliardesimo di secondo."
+      },
+      "view_scene": "Disegno: lo strato di atomi e, accanto, un termometro",
+      "view_chart": "Diagramma: la temperatura secondo il calore fornito",
+      "view_share": "Diagramma: dove va il calore, nel movimento o tra gli atomi",
+      "chart": {
+        "heat": "calore fornito (kJ/mol)",
+        "kelvin": "temperatura (K)",
+        "yours": "la sua prova",
+        "recorded": "prova registrata",
+        "caption": "La sua prova e una precedente. Dove la linea smette di salire, lo strato fonde."
+      },
+      "share": {
+        "energy": "energia (kJ/mol)",
+        "motion": "in movimento",
+        "stored": "tra gli atomi",
+        "caption": "Dove è andato il calore nella prova registrata. Il termometro mostra solo il movimento."
+      },
+      "play": {
+        "title": "Riscaldare lo strato",
+        "hint": "Lasci acceso il riscaldamento e osservi il termometro quando le file si sciolgono. Poi tolga di nuovo il calore.",
+        "caption": "I dischi pieni hanno sei vicini, gli anelli di più o di meno. Ciò che esce a sinistra rientra a destra.",
+        "sheet": "Strato",
+        "whole": "Intero",
+        "hole": "Con un buco",
+        "heater": "Riscaldamento",
+        "warm": "Scaldare",
+        "off": "Spento",
+        "cool": "Raffreddare",
+        "skip": "+{{ns}} ns",
+        "heat": "Calore nel tempo",
+        "heat_hint": "Quanto calore riceve una mole di atomi in un nanosecondo. Sotto lo zero viene tolto.",
+        "kelvin_tile": "Temperatura",
+        "order_tile": "Atomi con sei vicini",
+        "heat_tile": "Calore fornito",
+        "stored_tile": "Di cui tra gli atomi",
+        "tremble_tile": "Variazione delle distanze",
+        "area_tile": "Area per atomo, a riposo = 100 %",
+        "status": {
+          "holds": "{{kelvin}} K. Il reticolo regge: il {{order}} % degli atomi ha sei vicini.",
+          "partly": "{{kelvin}} K. L’ordine ha delle lacune: il {{order}} % degli atomi ha sei vicini.",
+          "gone": "{{kelvin}} K. L’ordine è sparito: solo il {{order}} % degli atomi ha sei vicini.",
+          "idle": "Non entra calore e non ne esce.",
+          "heating": "Il riscaldamento è acceso.",
+          "cooling": "Il raffreddamento è acceso.",
+          "hot": "Il riscaldamento si è spento da solo: molto più caldo, il liquido evaporerebbe.",
+          "cold": "Il raffreddamento si è spento da solo: qui non diventa più freddo."
+        }
+      },
+      "model": {
+        "intro": "Il modello conosce solo atomi e la forza tra loro. Nessuno gli ha detto che esistono solidi e liquidi.",
+        "pair": "Il potenziale di Lennard-Jones: due atomi si attraggono finché quasi si toccano, poi si respingono con forza. Per l’argon ε/k = 120 K e σ = 0,34 nm. Due atomi da soli riposano a 0,382 nm, nello strato a 0,378 nm.",
+        "newton": "La legge di Newton, per ogni atomo: le forze di tutti i vicini insieme lo accelerano.",
+        "temperature": "La temperatura non è altro che l’energia media del movimento. Nello strato piatto ogni atomo può muoversi in due direzioni, perciò a sinistra c’è N·k·T.",
+        "balance": "Dove va il calore: una parte nel movimento, il resto si immagazzina tra gli atomi, perché i vicini si allontanano contro la loro attrazione.",
+        "numbers": "Una volta sparito l’ordine, le nostre due prove registrate stanno in media a 48,6 K e 48,2 K; i singoli valori vanno da 47,7 a 49,2 K e, con il buco, da 45,8 a 51,0 K. Nel 2011 Asenjo e altri calcolarono per lo più con 36 864 di questi atomi, in alcune prove con 90 000. Trovarono la transizione a 0,408·ε/k; con i nostri 120 K sono 49,0 K. Per un solo strato di argon su grafite, Patrykiejew indica 49,7 K come valore misurato.",
+        "real": "Un vero pezzo di argon non è piatto e fonde solo a 83,8 K. La stessa forza calcolata in tre dimensioni dà 82,8 K. Il ghiaccio ha altre forze e un altro reticolo; che il calore non lo scaldi mentre fonde vale anche lì.",
+        "debated": "Se un cristallo piatto fonda in un passo o in due è discusso. Con 224 atomi non si può decidere.",
+        "to_packing": "Le sfere trovano lo stesso ordine anche senza attrazione:"
+      },
+      "symbols": {
+        "V": "energia di due atomi alla distanza r",
+        "r": "distanza tra i due atomi",
+        "eps": "profondità della buca: l’energia che separa due atomi",
+        "sigma": "distanza alla quale l’energia è zero",
+        "m": "massa di un atomo",
+        "ai": "accelerazione dell’atomo i",
+        "rij": "distanza tra gli atomi i e j",
+        "nabla": "quanto ripidamente sale l’energia nel posto dell’atomo i",
+        "T": "temperatura",
+        "N": "numero degli atomi, 224 o 205",
+        "k": "costante di Boltzmann",
+        "vi": "velocità dell’atomo i",
+        "Q": "calore fornito",
+        "dT": "variazione della temperatura",
+        "dU": "variazione dell’energia immagazzinata tra gli atomi",
+        "L": "larghezza della scatola",
+        "eta": "quanto rapidamente cresce la scatola",
+        "K": "energia di movimento di tutti gli atomi",
+        "W": "spinta delle forze: somma di forza per distanza su tutte le coppie",
+        "M": "inerzia della scatola"
+      },
+      "computed": {
+        "steps": "Per ogni atomo due posizioni e due velocità: tutte le equazioni insieme si risolvono passo per passo, ciascuno di 21,5 milionesimi di miliardesimo di secondo. Ogni passo si può fare anche all’indietro; perciò l’energia si conserva anche per decine di migliaia di passi.",
+        "box": "La scatola respira: se gli atomi spingono verso l’esterno cresce, se si contraggono si restringe. Così sullo strato non grava alcuna pressione, ed esso può dilatarsi fondendo.",
+        "heater": "Dopo ogni passo il riscaldamento accelera tutti gli atomi della stessa quota, così si aggiunge esattamente il calore scelto. Nessun fornello scalda così in fretta; calcolare più lentamente richiederebbe molto più tempo.",
+        "reading": "I valori sono medie su 400 passi. Sono vicini gli atomi distanti meno di 0,51 nm. La variazione delle distanze segue l’indice di Lindemann, che la prende nel tempo.",
+        "left_out": "Tralasciate: la terza dimensione e la fisica quantistica, senza la quale l’argon freddo assorbirebbe più calore di quanto faccia davvero. L’attrazione finisce a 0,85 nm. Con così pochi atomi, a ogni riavvio il reticolo cede in un momento un po’ diverso."
+      },
+      "sweet": {
+        "cold": "Nel reticolo freddo ogni atomo trema attorno al suo posto. Del calore che lei fornisce, circa la metà va in questo tremito, e solo questa metà la mostra il termometro. L’altra metà sta nelle forze tese tra i vicini.",
+        "gives": "Poi il reticolo cede. Nella prova registrata lo strato arriva a 53 K; allora perde il suo ordine e scende a 48 K, mentre il riscaldamento continua. 0,3 kJ/mol avevano scaldato il reticolo freddo di 17 K; gli ultimi 0,3 kJ/mol di questa prova non scaldano più lo strato. Quel calore allontana i vicini. Sparito l’ordine, lo strato liquido torna a scaldarsi se si continua a riscaldare, prima o dopo a seconda del riavvio; nella prova con il buco sale ancora da 45,8 a 51,0 K. Alla fine della prova senza buco il 76 % di tutto il calore sta tra gli atomi.",
+        "edge": "Se prima diventa troppo caldo, è perché manca un bordo. Provi con il buco: i suoi bordi cedono prima, e nella prova registrata lo strato resta sotto i 49 K finché l’ordine è sparito. I cristalli veri hanno sempre una superficie; su di essa può trovarsi un velo quasi liquido anche sotto il punto di fusione. Se toglie di nuovo il calore, gli atomi ritrovano le file, a volte con difetti.",
+        "to_saltice": "Il ghiaccio può fondere anche senza che nessuno lo scaldi:",
+        "to_contact": "E quanto in fretta il calore raggiunga il ghiaccio dipende da che cosa c’è sotto:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "melting": {
+          "spacing": {
+            "title": "Quanto distano i vicini",
+            "setting": "Lo strato intero dall’inizio, 2 kJ/mol al nanosecondo.",
+            "reads": "Due atomi da soli hanno la minima energia alla distanza 2^(1/6)·σ.",
+            "why": "Verifica la forza e il reticolo a riposo. Nello strato tirano anche gli atomi più lontani e avvicinano i vicini dello 0,8 %; è ammesso l’1 %."
+          },
+          "melts": {
+            "title": "Contro decine di migliaia di atomi",
+            "setting": "Lo strato intero dall’inizio, 2 kJ/mol al nanosecondo.",
+            "reads": "Asenjo e altri trovarono il salto dal solido al liquido a 0,40815·ε/k, con ε/k = 120 K per l’argon.",
+            "why": "Verifica la temperatura a cui lo strato fonde: la media della prova registrata quando meno della metà degli atomi ha sei vicini. È ammesso il 5 %, perché qui ci sono solo 224 atomi e una sola prova."
+          },
+          "layer": {
+            "title": "Contro uno strato misurato",
+            "setting": "Lo strato con il buco dall’inizio, 2 kJ/mol al nanosecondo.",
+            "reads": "Per uno strato non del tutto pieno di argon su grafite, Patrykiejew indica 49,7 K come valore misurato.",
+            "why": "Verifica il modello con la realtà. Lì lo strato poggia sulla grafite ed è molto più grande, e i valori di questa prova vanno da 45,8 a 51,0 K; è ammesso l’8 %."
+          },
+          "half": {
+            "title": "La metà va nelle molle",
+            "setting": "Lo strato intero all’inizio: il reticolo a riposo ha ricevuto un movimento di 20 K.",
+            "reads": "Nelle molle il movimento e la tensione contengono in media la stessa energia.",
+            "why": "Verifica se il calore si distribuisce bene nel reticolo. È ammesso l’8 %, perché 224 atomi oscillano ancora.",
+            "step": "Per piccoli spostamenti le forze tra vicini sono come molle. All’inizio tutto è movimento, 20 K; poi movimento e molle si dividono l’energia, e restano 10 K."
+          },
+          "tremble": {
+            "title": "Quanto variano le distanze",
+            "setting": "Lo strato intero all’inizio, a circa 10 K.",
+            "reads": "Come l’indice di Lindemann: la dispersione delle distanze divisa per la loro media.",
+            "why": "Verifica il tremito degli atomi con la rigidità delle loro forze. È ammesso il 10 %, perché si conta un solo istante.",
+            "step": "Le molle contengono in media l’energia N·k·T. Si divide tra 3N coppie di vicini, c·δ²/2 ciascuna. Ne segue δ² = 2kT/(3c); c è la curvatura del potenziale alla distanza a."
+          },
+          "stored": {
+            "title": "Che cosa resta tra gli atomi",
+            "setting": "Lo strato intero dall’inizio, 2 kJ/mol al nanosecondo.",
+            "reads": "Un liquido ha più energia interna del solido; va fornita durante la fusione.",
+            "why": "Verifica il bilancio alla fine della prova registrata: nessun calore va perso. È ammesso mezzo per cento per gli errori dei passi.",
+            "step": "Una mole di atomi con due direzioni ha l’energia di movimento R·T. Sono stati forniti 1,36 kJ/mol e lo strato è passato da 9,6 a 48,9 K. Ciò che non sta nel movimento è immagazzinato tra gli atomi."
+          }
+        }
+      },
+      "symbols": {
+        "melting_T": "temperatura",
+        "melting_T0": "temperatura che corrisponde al primo movimento",
+        "melting_T1": "temperatura all’inizio, 9,6 K",
+        "melting_k": "costante di Boltzmann",
+        "melting_eps": "profondità della buca di potenziale",
+        "melting_rmin": "distanza di minima energia",
+        "melting_sigma": "distanza alla quale l’energia è zero",
+        "melting_delta": "dispersione della distanza tra due vicini",
+        "melting_a": "distanza dei vicini nel reticolo a riposo",
+        "melting_c": "rigidità della forza tra due vicini",
+        "melting_V": "energia di due atomi, il potenziale di Lennard-Jones",
+        "melting_U": "energia immagazzinata tra gli atomi",
+        "melting_Q": "calore fornito",
+        "melting_R": "costante dei gas"
+      }
+    }
+  }
+}

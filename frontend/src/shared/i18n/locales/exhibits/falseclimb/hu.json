@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "falseclimb": {
+      "at": {
+        "dark": "Éjszaka, felhők, sehol a horizont: egy repülőgép vízszintesen repül és gyorsul. Aki benne ül és semmit sem lát, úgy érzi, az orr emelkedik.",
+        "ear": "A belső fülben apró kövecskék ülnek finom szőröcskéken: az otolitok. Ha hátrahajtja a fejét, hátracsúsznak. Ha gyorsul, akkor is hátramaradnak.",
+        "you": "A bal oldali gép azt mutatja, ami van, a jobb oldali azt, amit érezni. Hasonlítsa össze a négy repülést, és tegye láthatóvá a horizontot."
+      },
+      "play": {
+        "title": "Lökés a sötétben",
+        "hint": "Indítsa el a repülést, vagy válasszon másikat: minden változtatás után a kép a lökés végén áll.",
+        "caption": "Balra a valóság, jobbra az érzet. A súly és a tehetetlenség együtt egyetlen húzást ad, és az agy ennek irányát lassanként lentnek veszi.",
+        "chart_caption": "Az orr az idő során: az érzet késve követi a húzást, és a lökés után elhalványul.",
+        "flight": "Repülés",
+        "flights": {
+          "level": "Vízszintes, gyorsul",
+          "climb": "Egyenletesen emelkedik",
+          "dive": "Süllyed, gyorsul",
+          "brake": "Vízszintes, lassul"
+        },
+        "view": "Kilátás",
+        "views": {
+          "none": "Semmi sem látszik",
+          "horizon": "Látszik a horizont"
+        },
+        "accel": "Gyorsulás",
+        "accel_hint": "Az orr irányában. Nulla alatt a gép lassul.",
+        "pitch": "Orr a horizont fölött",
+        "pitch_hint": "A valódi helyzet. Repülés közben nem változik.",
+        "push": "A lökés hossza",
+        "tau": "Az érzet késése",
+        "tau_hint": "Ennyi idő után a dőlés 63%-a érezhető. Körülbelül 2 s-ot mértek, régebbi kísérletekben többet.",
+        "status": {
+          "faster": "{{s}} s lökés után az orr {{felt}}°-osnak érződik, valójában {{real}}°-on áll.",
+          "slower": "{{s}} s lassulás után az orr {{felt}}°-osnak érződik, valójában {{real}}°-on áll.",
+          "steady": "A sebesség nem változik: az orr {{real}}°-on áll, és annak is érződik.",
+          "seen": "A horizont látszik: a szem dönt, és az orrot ott érezni, ahol van: {{real}}°-on.",
+          "none": "Egy repülés közbeni kísérletben az érzékcsalódás csak 0,2 m/s² fölött jelentkezett.",
+          "some": "Ilyen gyenge változásnál egy repülés közbeni kísérletben nem mindenki jelzett dőlést.",
+          "all": "Ilyen erős változásnál egy repülés közbeni kísérletben mindenki dőlést jelzett."
+        },
+        "vector_tile": "Dőlés a húzás szerint",
+        "felt_tile": "Érzet a lökés végén",
+        "fades_tile": "Idő, amíg az érzet 1°-ra pontos",
+        "strength_tile": "A húzás erőssége",
+        "surplus_tile": "Tolóerő-többlet kilogrammonként",
+        "climb_tile": "Egyenletes emelkedés vele",
+        "gained_tile": "Nyert sebesség"
+      },
+      "view_scene": "Két repülőgép oldalról: balra a valódi helyzet, jobbra az érzett; nyilakkal a súly, a tehetetlenség és a kettő együtt",
+      "view_chart": "Diagram: az orr dőlése az idő során: valódi, a húzás szerinti és érzett",
+      "view_push": "Diagram: azonos tolóerő-többlet az orr minden helyzetében, valódi és érzett",
+      "scene": {
+        "real": "Valóság",
+        "felt": "Érzet",
+        "nose": "Orr {{deg}}°",
+        "weight": "Súly",
+        "inertia": "Tehetetlenség",
+        "sum": "Együtt: a húzás a fülben"
+      },
+      "chart": {
+        "real": "valóság",
+        "pull": "a húzás szerint",
+        "felt": "érzet",
+        "settled": "érzet egy idő után",
+        "axis_time": "Idő, s",
+        "axis_nose": "Orr a horizont fölött, °",
+        "dive": "süllyedés",
+        "level": "vízszintes",
+        "climb": "emelkedés"
+      },
+      "sweet": {
+        "ear": "A belső fül a súlyt és a tehetetlenséget csak együtt méri, és egyetlen irányból nem olvasható ki, hogy valaki megdőlt-e vagy gyorsul. Ezért kilátás nélkül a fent és a lent érzete nem megbízható.",
+        "surplus": "Amennyivel a tolóerő nagyobb a légellenállásnál, az vagy gyorsítja, vagy emeli a gépet. Az orr irányában a fül éppen ezt a többletet érzi, nem azt, mire fordítódik.",
+        "same": "2 m/s² többlettel a vízszintes, gyorsuló repülés 11,5°-osnak érződik. Egyenletes emelkedésben az orr valóban 11,8°-on áll. Aki pedig 10°-kal lefelé repül, és közben 3,7 m/s²-tel gyorsul, 11,7°-ot érez felfelé.",
+        "caption": "Ugyanaz a 2 m/s² többlet az orr minden helyzetében: az érzet alig változik. Ahol a vonalak metszik egymást, a sebesség állandó, és az érzet helyes.",
+        "trap": "Ez a csapda: aki lenyomja az orrot, mert túl magasnak tűnik, gyorsul, és ebben a modellben az utána is ugyanolyan magasnak tűnik. A pilótafülke műhorizontja a valódi helyzetet mutatja. Egy valódi ember a gép elfordulását is érzi; ez itt hiányzik."
+      },
+      "model": {
+        "intro": "A gépben két dolog hat a kövecskékre: lefelé a súly, és amíg a gép gyorsul, hátrafelé a tehetetlenség. Együtt ferdén, hátra és lefelé húznak. Az agy ezt az irányt veszi „lentnek”, ezért a padló hátradőltnek, az orr emelkedettnek tűnik.",
+        "pull": "Ilyen magasan áll az orr, ha a húzás „lefelé” mutat: a tört számlálójában az, ami hosszában húz, a nevezőben az, ami a padló felé.",
+        "pull_numbers": "Vízszintesen, 2 m/s²-nél ez 11,5°; 2,8 m/s²-es lassulásnál 15,9° lefelé. 40 m/s²-nél, ahogyan kísérletekben a katapultos indítást utánozták, a húzás 76°-kal dől meg.",
+        "strength": "Vízszintes repülésben a húzás erősebb is a puszta súlynál. Leszegett orral gyorsítva gyengébb is lehet: 2 m/s²-nél és 10°-kal lefelé 0,985 g.",
+        "strength_numbers": "Csak az erősség árulná el a különbséget a valódi dőléshez képest: 2 m/s²-nél 1 g helyett 1,02 g.",
+        "people": "A modellben az ember a teljes dőlést érzi. Egy centrifugás kísérletben ez átlagosan igaz volt: a húzás 22,5°-kal dőlt, és nagyjából ugyanennyit éreztek, körülbelül 8° szórással. Egy másikban 30°-nál csak 12,4° és 14,5° volt (Eriksson és mások, 2008).",
+        "accident": "2019. február 23-án az Atlas Air egyik teherszállító gépe a texasi Trinity-öbölbe zuhant; hárman meghaltak. Az NTSB vizsgálói arra jutottak, hogy a másodpilóta valószínűleg ezt az érzékcsalódást élte át, amikor a gép váratlanul felgyorsult. Egy későbbi, a repülési adatokból végzett számítás szintén kimutatta az érzékcsalódást, de az első lefelé nyomást nem tudta vele megmagyarázni (Groen és mások, 2022)."
+      },
+      "computed": {
+        "system": "Az orr helyzete rögzített; csak a ráadásul érzett hamis dőlést számítjuk. Célértéke a húzás és a valódi helyzet különbsége; a lökés után nulla.",
+        "lag": "Az érzett dőlés a célértéke után fut, annál gyorsabban, minél messzebb van tőle.",
+        "solved": "Amíg a lökés tart, a megoldás lépések nélkül felírható; utána a dőlés ugyanígy halványul el.",
+        "numbers": "Az oldal kezdeti beállításával, 2 m/s²-nél és 2 s késéssel, 2 s után 7,3°, 10 s után 11,4° érezhető. A lökés után 4,9 s-mal már kevesebb mint 1°. A 2 s centrifugából és oldalirányú dőlésből származik; régebbi kísérletek hosszabb időket találtak.",
+        "left_out": "Kimaradtak a forgást érző félkörös ívjáratok, az ülés nyomása, a pilóta tudása és az ívelt pályák. Aki gyorsan lenyomja az orrot, közben könnyebbé válik, és a húzás még jobban hátradől. Az, hogy a horizont teljesen megszünteti az érzékcsalódást, egyszerűsítés.",
+        "sinking": "Ugyanez a fül fel-le irányban is téved:"
+      },
+      "symbols": {
+        "psi": "az orr dőlése, ha a húzás lefelé mutatna",
+        "a": "gyorsulás az orr irányában",
+        "g": "nehézségi gyorsulás",
+        "theta": "az orr valódi dőlése a horizont fölött",
+        "f": "a húzás erőssége kilogrammonként",
+        "s": "tolóerő-többlet kilogrammonként",
+        "tau": "az érzet késése",
+        "lambda": "az érzett hamis dőlés",
+        "whole": "a célértéke, amíg a lökés tart",
+        "t": "a lökés kezdete óta eltelt idő"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "falseclimb_psi": "az orr dőlése, ha a húzás lefelé mutatna",
+        "falseclimb_a": "gyorsulás az orr irányában",
+        "falseclimb_g": "nehézségi gyorsulás",
+        "falseclimb_theta": "az orr valódi dőlése a horizont fölött",
+        "falseclimb_f": "a húzás erőssége kilogrammonként",
+        "falseclimb_s": "tolóerő-többlet kilogrammonként",
+        "falseclimb_tau": "az érzet késése",
+        "falseclimb_lambda": "az érzett hamis dőlés"
+      },
+      "cases": {
+        "falseclimb": {
+          "centrifuge": {
+            "title": "22,5° a centrifugában",
+            "setting": "Vízszintes, 4,1 m/s².",
+            "reads": "A húzás dőlése, amelyet Groen és társai ehhez a gyorsuláshoz megadnak.",
+            "why": "A húzás dőlését ellenőrzi egy kísérleten. A forrás mindkét számot kerekíti."
+          },
+          "half_g": {
+            "title": "27° fél g-nél",
+            "setting": "Vízszintes, 4,9 m/s².",
+            "reads": "Egy négy űrhajóssal végzett kísérlet dőlése, egy fokra kerekítve.",
+            "why": "Ugyanezt a dőlést ellenőrzi egy második forráson. A négyen ott kevesebbet éreztek, 20°-ot."
+          },
+          "climb": {
+            "title": "Emelkedés és gyorsulás: 21,0°",
+            "setting": "Az orr 10°-kal fent, 2 m/s².",
+            "reads": "A Hong Kong Polytechnic University oktatóanyagának képlete.",
+            "why": "A húzást ellenőrzi, amikor a gép egyszerre emelkedik és gyorsul."
+          },
+          "strength": {
+            "title": "A húzás 1,055 g",
+            "setting": "Az orr 10°-kal fent, 2 m/s².",
+            "reads": "Ugyanennek az oktatóanyagnak az erősségre adott képlete.",
+            "why": "Azt ellenőrzi, milyen erősen húz együtt a súly és a tehetetlenség."
+          },
+          "delay": {
+            "title": "2 s után 7,29° érezhető",
+            "setting": "Vízszintes, 2 m/s², a lökés 2 s-ig tart.",
+            "reads": "Az oktatóanyag késésegyenlete a Correia Grácio és társai által mért idővel.",
+            "why": "Azt ellenőrzi, hogyan követi az érzet a húzást.",
+            "step": "Rögzített célérték mellett t idő után még e a mínusz t per τ-adikon rész hiányzik. Egy τ után tehát a dőlés 1 − 1/e része, 63,2%-a megvan."
+          },
+          "dive": {
+            "title": "Süllyedésben 11,7° felfelé",
+            "setting": "Az orr 10°-kal a horizont alatt, 3,7 m/s².",
+            "reads": "A súly és a tehetetlenség, a kabinban összeadva.",
+            "why": "Azt ellenőrzi, hogy ugyanaz a többlet süllyedésben szinte ugyanolyannak érződik, mint vízszintesen.",
+            "step": "A 3,7 m/s²-ből 1,7-et a súly ad, ezt nem érezni. Hosszában a 2 m/s² többlet marad, a padló felé g · cos 10°."
+          }
+        }
+      }
+    }
+  }
+}

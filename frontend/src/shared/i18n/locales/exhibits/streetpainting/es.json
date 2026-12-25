@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "streetpainting": {
+      "at": {
+        "street": "En la acera hay pintado un foso rectangular de 1,8 m de ancho y 2 m de largo. El suelo es plano en todas partes. Desde el sitio para el que se pintó, la pintura parece un agujero de verdad.",
+        "you": "Usted se aparta a un lado, retrocede o mira desde la altura de un niño. Puede hacer el foso más hondo, pintar un bloque en su lugar y comparar la pintura con un foso real."
+      },
+      "view_eye": "La acera tal como la ve su ojo",
+      "view_plan": "La pintura desde arriba",
+      "view_cut": "Un corte a través del foso o del bloque",
+      "drawing": {
+        "pit_painted": "foso pintado",
+        "pit_real": "foso real",
+        "block_painted": "bloque pintado",
+        "block_real": "bloque real",
+        "painter": "sitio del pintor",
+        "you": "su sitio"
+      },
+      "play": {
+        "title": "Alrededor de la pintura",
+        "hint": "▶ pasea despacio de un lado a otro delante de la pintura. La cruz le devuelve al sitio del pintor.",
+        "kind": "Está pintado",
+        "pit": "un foso",
+        "block": "un bloque",
+        "shown": "En la acera",
+        "painted": "la pintura",
+        "real": "el objeto real",
+        "spot": "Al sitio del pintor",
+        "caption": "Así ve la acera un solo ojo desde su sitio. Las líneas del suelo distan 1 m entre sí. Alterne entre la pintura y el objeto real: solo en el sitio del pintor la imagen no cambia.",
+        "plan_caption": "Desde arriba: todas las aristas verticales están pintadas sobre líneas que se juntan en el sitio del pintor. El contorno continuo es el borde verdadero.",
+        "cut_caption": "Corte transversal: a trazos, el objeto que se quería pintar; en color, el objeto con el que encaja la pintura desde su sitio.",
+        "aside_m": "Paso al lado",
+        "aside_m_hint": "Cuánto está usted a la derecha del sitio del pintor; a la izquierda el número es negativo.",
+        "back_m": "Paso atrás",
+        "back_m_hint": "Cuánto está usted por detrás del sitio del pintor; más cerca de la pintura el número es negativo.",
+        "viewer_m": "Altura de su ojo",
+        "viewer_m_hint": "Sobre el suelo. Un niño mira desde más abajo.",
+        "depth": "Profundidad del foso",
+        "depth_hint": "Lo hondo que debe parecer el foso.",
+        "height": "Altura del bloque",
+        "height_hint": "Lo alto que debe parecer el bloque. Queda por debajo de cualquier ojo; si no, su cara superior no cabría en el suelo.",
+        "near_m": "Distancia a la pintura",
+        "near_m_hint": "Del sitio del pintor al borde delantero.",
+        "eye_m": "El ojo del pintor",
+        "eye_m_hint": "La altura sobre el suelo para la que se pintó. Si usted está justo ahí, su ojo la sigue.",
+        "lean": "Inclinación",
+        "read_pit": "Profundidad que encaja",
+        "read_block": "Altura que encaja",
+        "length": "Largo de la pintura",
+        "far_pit": "Arista trasera del fondo, pintada",
+        "far_block": "Arista trasera de arriba, pintada",
+        "front": "Cara delantera, pintada",
+        "limit": "Fondo visible hasta",
+        "status": {
+          "pit_same": "Desde aquí la pintura es la imagen de un foso vertical de {{built}} m de profundidad.",
+          "pit_upright": "Desde aquí la pintura encaja con un foso vertical de {{size}} m de profundidad. Se pintó para {{built}} m.",
+          "pit_leans": "Desde aquí la pintura encaja con un foso inclinado {{lean}}° y de {{size}} m de profundidad.",
+          "block_same": "Desde aquí la pintura es la imagen de un bloque vertical de {{built}} m de altura.",
+          "block_upright": "Desde aquí la pintura encaja con un bloque vertical de {{size}} m de altura. Se pintó para {{built}} m.",
+          "block_leans": "Desde aquí la pintura encaja con un bloque inclinado {{lean}}° y de {{size}} m de altura.",
+          "floor_hidden": "Su fondo queda oculto: solo las franjas de color de las paredes muestran aún la profundidad."
+        }
+      },
+      "sweet": {
+        "answer": "Se decide dónde está el ojo y se marca el punto del suelo justo debajo. Primero se pinta el borde del foso tal como es. Después se pinta cada arista vertical del foso como una línea que va del borde hacia ese punto. Hasta dónde llega lo dice la mirada: cada punto del foso se pinta donde la línea que va del ojo a él atraviesa el suelo.",
+        "inside": "Por eso un agujero cabe siempre en su propio borde: por la abertura se ve todo lo que se puede ver del foso, y solo ahí hace falta pintura. Lo que debe sobresalir del suelo necesita más sitio. Para el bloque de 1 m de altura hay que pintar 8,67 m de suelo; para el foso del mismo tamaño, solo 2 m.",
+        "eye": "Si usted se aparta a un lado, la imagen no se deshace sin más. Encaja entonces exactamente con un foso inclinado. Con un solo ojo o a través de una cámara la pintura convence más, porque el segundo ojo ya está fuera del sitio."
+      },
+      "model": {
+        "intro": "Un ojo solo ve en qué dirección está un punto, no a qué distancia. Por eso se puede mover cada punto del foso por su línea de visión hasta que quede en el suelo. Para ese único ojo no cambia nada.",
+        "pit": "Dónde se pinta un punto del foso: en la línea hacia el punto S situado bajo el ojo, más cerca de S que en la realidad. Cuanto más hondo está, más cerca.",
+        "block": "Para un punto por encima del suelo vale lo mismo, solo que se aleja de S. Al llegar a la altura del ojo, su imagen se va al infinito.",
+        "numbers": "Al principio el ojo está a 1,6 m de altura y el borde delantero a 2 m. Con 1 m de profundidad, la arista trasera del fondo se pinta de solo 1,11 m de ancho en vez de 1,8 m, y queda a 2,46 m del sitio del pintor en vez de a 4 m. En el bloque de 1 m de altura, la arista trasera de arriba se pinta de 4,8 m de ancho.",
+        "elsewhere": "¿Qué ve un ojo desde otro sitio? Si da por bueno el borde y supone que el fondo es horizontal y del mismo tamaño, hay exactamente un foso que encaja con la pintura, mientras se vea su fondo. Está inclinado. H. A. Sedgwick lo dedujo para cuadros en una pared; aquí la pared es el suelo.",
+        "lean": "Las aristas del foso que encaja se inclinan este ángulo. La profundidad no interviene: con el ojo a 1,6 m, un paso de 0,8 m inclina cualquier foso 26,6°. El fondo del foso se desliza hacia el lado contrario al suyo; la cara superior de un bloque, hacia el suyo.",
+        "depth": "Esta es la profundidad del foso que encaja. Un niño con el ojo a 1,2 m ve, en el sitio del pintor, la imagen de un foso de 0,75 m en vez de 1 m. Lo mismo vale para la altura de un bloque.",
+        "people": "Esto es geometría. Lo que ven las personas es más: las juntas, las sombras, cada paso y el segundo ojo delatan el suelo plano. Los ojos distan de media unos 63 mm; si uno está en el sitio justo, para el otro, a 1,6 m de altura, la pintura encaja ya con un foso inclinado 2,3°. Hasta qué punto enderezamos por nosotros mismos una imagen vista de lado es objeto de debate en la investigación.",
+        "street": "Julian Beever, conocido por estos dibujos con tiza, coloca una cámara en el sitio previsto y desde entonces juzga la obra solo a través de ella. En algunas ciudades se pintaron pasos de peatones que parecían flotar. Según un texto didáctico del proyecto Math4U, la mayoría se retiró pronto, porque los coches frenaban ante ellos con demasiada brusquedad.",
+        "chair": "Varias cosas que dan la misma imagen por una mirilla:",
+        "room": "Una habitación entera construida para un solo ojo:",
+        "cylinder": "Un alambre con dos sitios justos:"
+      },
+      "computed": {
+        "faces": "Para cada esquina de las caras visibles, la página calcula dónde corta el suelo su línea de visión. En el foso recorta lo que quedaría fuera del borde. El objeto real se calcula igual, pero con su ojo en lugar del ojo del pintor.",
+        "floor": "Si el foso es más hondo que T₀, el borde delantero tapa el fondo y solo se pintan paredes. Al principio son 1,6 m.",
+        "read": "Para el objeto inclinado que encaja, el cálculo va al revés: cada esquina pintada se mueve por la línea hacia su ojo hasta que las cuatro esquinas vuelven a distar 1,8 m y 2 m.",
+        "left_out": "No está en el modelo: la luz y la sombra, las juntas bajo la pintura, el segundo ojo, el movimiento de la cabeza y lo que el cerebro hace con todo ello. El ojo es un punto."
+      },
+      "symbols": {
+        "Pp": "el punto pintado en el suelo",
+        "P": "el punto del borde justo encima o debajo del punto que se quiere pintar",
+        "S": "el punto del suelo bajo el ojo del pintor",
+        "h": "altura del ojo para el que se pintó",
+        "T": "profundidad del punto bajo el suelo",
+        "H": "altura del punto sobre el suelo",
+        "beta": "inclinación del foso que encaja, desde la vertical",
+        "Delta": "distancia al sitio del pintor",
+        "hs": "altura del ojo que mira ahora",
+        "Ts": "profundidad del foso que encaja",
+        "T0": "profundidad a partir de la cual el fondo queda tapado",
+        "L": "largo del foso, 2 m",
+        "D": "distancia del sitio del pintor al borde delantero"
+      }
+    },
+    "checks": {
+      "cases": {
+        "streetpainting": {
+          "cone": {
+            "title": "Una punta a 1 m de altura: 6 m más atrás",
+            "setting": "Un bloque de 1 m de altura a 3 m; el ojo a 1,5 m.",
+            "reads": "Dos triángulos semejantes: x es a 1 m como x + 3 m es a 1,5 m.",
+            "why": "Comprueba dónde se pinta un punto por encima del suelo. El texto didáctico lo calcula para la punta de un cono; aquí ocupa su lugar la arista delantera de arriba del bloque."
+          },
+          "cylinder": {
+            "title": "Tres veces más alto que el objeto: 1,5 veces más grande",
+            "setting": "Un bloque de 0,5 m de altura, el ojo a 1,5 m.",
+            "reads": "Tanto más grande es la cara superior pintada que la real.",
+            "why": "Comprueba la ampliación con un segundo ejemplo. El texto didáctico pregunta al revés y halla, para el factor 1,5, la razón de 3 a 1."
+          },
+          "lean": {
+            "title": "Un paso de 0,8 m: 26,57° de inclinación",
+            "setting": "El foso del principio, su ojo 0,8 m a la derecha.",
+            "reads": "El paso entre la altura del ojo, y de ahí el ángulo.",
+            "why": "Comprueba la inclinación. La página la halla a partir de las esquinas del foso que encaja; la fuente, a partir del ángulo de visión."
+          },
+          "child": {
+            "title": "El ojo a 1,2 en vez de 1,6 m: 0,75 m de profundidad",
+            "setting": "El foso del principio, en el sitio del pintor pero visto desde más abajo.",
+            "reads": "La profundidad se reduce en la misma proporción que la altura del ojo.",
+            "why": "Comprueba lo que ve un niño. Para un cuadro en la pared significa: para quien se acerca, la profundidad del cuadro disminuye."
+          },
+          "edge": {
+            "title": "La arista trasera del fondo: pintada de 1,108 m de ancho",
+            "setting": "El foso del principio, de 1 m de profundidad.",
+            "reads": "El ancho verdadero, reducido a la distancia entre el suelo y el ojo.",
+            "why": "Comprueba cuánto encoge el fondo del foso al pintarlo.",
+            "step": "La arista mide 1,8 m y está 2,6 m por debajo del ojo; la acera, 1,6 m. Los triángulos semejantes dan 1,8 · 1,6/2,6."
+          },
+          "floor": {
+            "title": "El fondo desaparece a 1,6 m de profundidad",
+            "setting": "Un foso de exactamente 1,6 m de profundidad, con el borde delantero a 2 m.",
+            "reads": "La mirada por encima del borde delantero da justo en la arista trasera del fondo.",
+            "why": "Comprueba a partir de cuándo solo se pintan paredes.",
+            "step": "La mirada por encima del borde delantero baja 1,6 m en 2 m. Sobre el foso, de 2 m de largo, vuelve a bajar lo mismo, es decir, 1,6 m."
+          }
+        }
+      },
+      "symbols": {
+        "streetpainting_x": "distancia de la arista pintada al pie del objeto",
+        "streetpainting_H": "altura del objeto, 1 m",
+        "streetpainting_D3": "distancia al sitio del pintor, 3 m",
+        "streetpainting_h15": "altura del ojo, 1,5 m",
+        "streetpainting_k": "cuántas veces más grande se pinta",
+        "streetpainting_H05": "altura del objeto, 0,5 m",
+        "streetpainting_beta": "inclinación del foso que encaja",
+        "streetpainting_Delta": "paso al lado, 0,8 m",
+        "streetpainting_hs16": "altura del ojo que mira, 1,6 m",
+        "streetpainting_Ts": "profundidad del foso que encaja",
+        "streetpainting_T": "profundidad del foso, 1 m",
+        "streetpainting_hs12": "altura del ojo que mira, 1,2 m",
+        "streetpainting_h16": "ojo del pintor, 1,6 m",
+        "streetpainting_bp": "ancho pintado de la arista",
+        "streetpainting_b": "ancho verdadero de la arista, 1,8 m",
+        "streetpainting_T0": "profundidad a partir de la cual el fondo queda tapado",
+        "streetpainting_L": "largo del foso, 2 m",
+        "streetpainting_D2": "distancia al borde delantero, 2 m"
+      }
+    }
+  }
+}

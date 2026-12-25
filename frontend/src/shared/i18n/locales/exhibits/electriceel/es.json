@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "electriceel": {
+      "at": {
+        "fish": "Una anguila eléctrica en agua dulce. Las líneas de color en su cuerpo son células que producen electricidad. Cada una da solo 0,15 voltios, pero están en filas de miles.",
+        "you": "Apile las células de otra manera: más en una fila o más filas en paralelo. Después ponga el pez en el mar y mire qué queda allí de sus voltios.",
+        "real": "Nuestra anguila está calculada, con valores medidos en anguilas reales y algunos supuestos. Lo peligrosa que es una descarga para una persona, esta página no lo dice."
+      },
+      "view_scene": {
+        "water": "Una anguila eléctrica en el agua, con el cuerpo lleno de células. Unos puntos corren como corriente desde la cabeza por el agua hasta la cola",
+        "leap": "Una anguila eléctrica que salta del agua, con la cabeza por delante, contra una placa. La corriente vuelve al agua por su piel mojada",
+        "arm": "Una anguila eléctrica que salta del agua contra un brazo. Una parte de la corriente vuelve por su piel, la otra por el brazo"
+      },
+      "view_chart": "La potencia fuera del pez según cuántas de sus células están en una fila: una colina que en agua de mar queda muy a la izquierda",
+      "view_cell": "Una célula en reposo y la misma al dispararse, con los signos a ambos lados de sus dos caras",
+      "scene": {
+        "open": "sin corriente: {{v}}",
+        "left": "con corriente: {{v}}",
+        "current": "corriente: {{a}}",
+        "arm": "por el brazo: {{a}}"
+      },
+      "chart": {
+        "axis_cells": "células en una fila",
+        "axis_power": "potencia fuera, 100 % = las células nunca dan más",
+        "now": "camino actual",
+        "sea": "en agua de mar",
+        "caption": "Siempre el mismo número de células, solo apiladas de otra manera. El punto es su pez. El agua dulce pide filas largas; el agua de mar, filas cortas y muchas."
+      },
+      "cell": {
+        "rest": "en reposo",
+        "fires": "al dispararse",
+        "tail": "← cola",
+        "head": "cabeza →",
+        "caption": "En reposo, las dos caras de la célula se anulan. Al dispararse, la de color, vuelta hacia la cola, invierte su voltaje."
+      },
+      "play": {
+        "title": "Apile las células",
+        "hint": "Empiece con el agua de mar: los voltios se hunden. Después apile las células de otra manera.",
+        "caption": "Una línea representa 200 células de una fila; una banda, 35 filas. Se dibujan al menos una línea y como máximo doce bandas. Cuanto mayores los puntos, más corriente, aunque dejan de crecer cuando es muy fuerte. Corren muy ralentizados: una descarga real dura unas dos milésimas de segundo. Los caminos son un esbozo.",
+        "fish": "Pez",
+        "fishes": {
+          "large": "grande",
+          "small": "pequeño, 40 cm"
+        },
+        "contact": "¿Adónde va la corriente?",
+        "contacts": {
+          "water": "al agua",
+          "leap": "salto contra una placa",
+          "arm": "salto contra un brazo"
+        },
+        "kind": "Agua",
+        "kinds": {
+          "fresh": "agua dulce",
+          "sea": "agua de mar"
+        },
+        "restack": "Mejor apilado",
+        "cells": "Células en una fila",
+        "cells_hint": "Cada célula más añade 0,15 V, pero también su propia resistencia.",
+        "columns": "Filas en paralelo",
+        "columns_hint": "Más filas no dan más voltios, pero se reparten la corriente.",
+        "water": "Conductividad del agua",
+        "water_hint": "El agua de las mediciones tenía 100 µS/cm; la de mar tiene unos 50 000.",
+        "cell_ohm": "Resistencia de una célula",
+        "cell_ohm_hint": "Cuánto frena una célula la corriente que la atraviesa. El valor se deduce de mediciones en el pez entero.",
+        "tiles": {
+          "open": "Voltaje sin corriente",
+          "left": "Voltaje con corriente",
+          "current": "Corriente por el pez",
+          "inner": "Resistencia en el pez",
+          "outer": "Resistencia fuera",
+          "outside": "Potencia fuera",
+          "inside": "Potencia en el pez",
+          "pulse": "Energía de una descarga"
+        },
+        "status": {
+          "row": "Células en una fila: {{cells}}, juntas {{open}}.",
+          "water": "En el agua fluyen {{current}}, y entre cabeza y cola quedan {{left}}.",
+          "leap": "En el salto fluyen {{current}}, con {{contact}} entre la cabeza y el agua.",
+          "arm": "De {{current}}, {{target}} pasan por el brazo.",
+          "share": "Fuera llegan {{power}}, el {{share}} % de lo máximo que darían las mismas células para este camino."
+        }
+      },
+      "model": {
+        "intro": "En el modelo, el pez es una batería: n células una tras otra y m filas así en paralelo.",
+        "stack": "Una tras otra, las tensiones se suman, y las resistencias también. En paralelo, las filas se reparten la corriente y la resistencia baja.",
+        "stack_numbers": "Con 4000 células de 0,15 V son 600 V. Con 70 filas, toda la pila tiene 540 Ω.",
+        "counted": "Wikipedia da incluso unas 6000 células en una fila. Eso daría 900 V. La descarga más alta registrada tuvo 860 V, en la especie Electrophorus voltai, descrita en 2019. Por lo general se citan 600 V.",
+        "circuit": "La corriente debe pasar por el pez y por todo lo que hay fuera. Lo que gastan sus propias células falta fuera.",
+        "circuit_numbers": "En nuestra agua dulce, 400 Ω, fluyen 0,64 A. De los 600 V quedan 255 V entre cabeza y cola; el resto se pierde en el propio pez.",
+        "power": "Esta potencia es lo que cuenta fuera, no solo los voltios.",
+        "power_numbers": "En agua dulce son 163 W. En agua de mar, la resistencia fuera es 500 veces menor: fluye más corriente, 1,1 A, pero fuera solo llega 1 W. Las mismas células, apiladas de 154 en fila y en 1818 filas, darían en el modelo solo 23 V, pero 14 A, y otra vez 167 W.",
+        "ray": "La dirección concuerda con la naturaleza. Las rayas eléctricas viven en el mar y sus pilas son más cortas: de 500 a más de 1000 placas, de 8 a 220 V según la especie. Pero el 154 es un número de nuestro modelo y no el de una raya, que además está hecha de otra manera.",
+        "voltaic": "También se pueden poner en fila células de fruta:"
+      },
+      "computed": {
+        "water_intro": "En 2017, Kenneth Catania midió una anguila eléctrica de 40 cm como se mide una batería: 198 V sin corriente, 960 Ω en el pez. Para el agua toma unos 400 Ω de un trabajo anterior.",
+        "water": "Cuanto mejor conduce el agua, menor es su resistencia. Suponemos que baja exactamente en esa proporción y que es igual para todos los peces.",
+        "leap": "Cuando el pez salta del agua, la corriente debe volver por su piel mojada. Si toca un brazo, piel y brazo quedan en paralelo. En el salto contra la placa, el brazo desaparece y queda R_w + R_o.",
+        "leap_numbers": "Para la anguila pequeña resultan 42,6 mA por el brazo. Catania midió 43 mA en el brazo de un hombre. Pero dedujo la resistencia del brazo de esa misma medición: la coincidencia comprueba el cálculo, no el modelo.",
+        "best": "Con N células en total, fuera llega lo máximo cuando el pez tiene dentro tanta resistencia como su camino fuera. Cuánto es depende solo de las células, no del agua.",
+        "best_numbers": "Para nuestra anguila grande serían 3443 células en una fila. Con 4000 alcanza el 98 % de lo posible. En parte es suerte con los valores supuestos: la anguila pequeña, la medida, llegaría al 83 % en la misma agua.",
+        "assumed": "Nadie contó las células de estos peces: dividimos el voltaje medido por 0,15 V. Las 70 filas siguen a Wikipedia, 35 a cada lado. Otra fuente da más o menos el doble. La anguila grande está compuesta: 4000 células según un trabajo de 2024, y la resistencia de cada una, de la estimación de Catania para un animal mayor con 500 V y 450 Ω.",
+        "left_out": "Falta el curso de la descarga: se muestra su pico, y todas las células se disparan exactamente a la vez. Faltan también la forma del campo en el agua, las corrientes que dentro del pez pasan de largo junto a las células y sus dos órganos más pequeños."
+      },
+      "sweet": {
+        "cell": "Una célula en reposo tiene en cada una de sus dos caras algo menos de 0,1 V, pero en sentidos opuestos: desde fuera no se mide nada. Cuando llega la orden del nervio, entra sodio por una de las caras y su voltaje se invierte. Ahora ambas tiran hacia el mismo lado, y son unos 0,15 V.",
+        "row": "Es poco. Pero las células están como las pilas en una linterna, y se disparan casi en el mismo instante. Por eso una tensión alta no necesita células especiales, solo muchas. El agua dulce conduce mal, y hacen falta cientos de voltios para que fluya suficiente corriente.",
+        "itself": "¿Por qué no se aturde a sí misma? No está aclarado. El investigador Angel Caputi escribe que no conoce ningún estudio al respecto, y supone: la corriente se reparte en el cuerpo grande y dura solo unas dos milésimas de segundo. Una presa pequeña recibe mucho más para su tamaño.",
+        "nerve": "Cómo la piel de una célula invierte su voltaje, lo muestra"
+      },
+      "symbols": {
+        "U0": "voltaje sin corriente",
+        "n": "células en una fila",
+        "e": "voltaje de una célula, 0,15 V",
+        "Ri": "resistencia de toda la pila",
+        "r": "resistencia de una célula",
+        "m": "filas en paralelo",
+        "I": "corriente",
+        "Ra": "resistencia fuera del pez",
+        "U": "voltaje entre cabeza y cola mientras fluye corriente",
+        "P": "potencia fuera del pez",
+        "Rw": "resistencia del agua",
+        "kappa": "conductividad del agua",
+        "Ro": "resistencia del camino de vuelta por la piel",
+        "Rz": "resistencia del brazo",
+        "nbest": "mejor número de células en una fila",
+        "N": "todas las células juntas, n por m",
+        "Pmax": "mayor potencia fuera"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electriceel": {
+          "stack": {
+            "title": "4000 células dan 600 V",
+            "setting": "La anguila grande del comienzo.",
+            "reads": "Un trabajo de 2024 da unos 150 mV por célula y 600 V para más de 4000 en una fila.",
+            "why": "Comprueba que las tensiones de una fila se suman."
+          },
+          "series": {
+            "title": "Dos células una tras otra",
+            "setting": "Dos células artificiales de laboratorio en una fila, cada una de 906 Ω.",
+            "reads": "Se midieron 1790 Ω para las dos juntas.",
+            "why": "Comprueba que las resistencias de una fila se suman. La medición se aparta algo más de un uno por ciento del doble exacto."
+          },
+          "parallel": {
+            "title": "Dos células en paralelo",
+            "setting": "Las mismas células artificiales, ahora dos filas de una célula.",
+            "reads": "Se midieron 467 Ω para las dos juntas.",
+            "why": "Comprueba que las filas en paralelo dividen la resistencia. La medición está un tres por ciento por encima de la mitad exacta."
+          },
+          "arm": {
+            "title": "43 mA por un brazo",
+            "setting": "La anguila pequeña, 198 V y 960 Ω, en el salto contra un brazo.",
+            "reads": "Catania midió en 2017 un pico de 43 mA.",
+            "why": "Comprueba el circuito ramificado. Catania dedujo la resistencia del brazo de la misma medición, así que el caso no dice nada del brazo."
+          },
+          "large": {
+            "title": "Una anguila mayor: 0,25 A",
+            "setting": "500 V y 450 Ω, el camino de vuelta 5000 Ω, el blanco 1000 Ω.",
+            "reads": "Catania calcula 0,25 A para un animal mayor.",
+            "why": "Comprueba el mismo circuito con otros valores. También esto es un cálculo, no una medición."
+          },
+          "matched": {
+            "title": "No dan más de 56 W",
+            "setting": "2000 células en una fila, 50 filas, 10 Ω por célula: 400 Ω dentro y 400 Ω fuera.",
+            "reads": "El teorema de la máxima potencia: la resistencia de fuera es igual a la de la fuente.",
+            "why": "Comprueba el mejor apilado.",
+            "step": "Si ambas resistencias son iguales, fuera queda la mitad del voltaje, 150 V. Al cuadrado y dividido por 400 Ω son 56,25 W."
+          }
+        }
+      },
+      "symbols": {
+        "electriceel_U0": "voltaje sin corriente",
+        "electriceel_n": "células en una fila",
+        "electriceel_e": "voltaje de una célula",
+        "electriceel_Ri": "resistencia en el pez",
+        "electriceel_r": "resistencia de una célula",
+        "electriceel_Rw": "resistencia del agua",
+        "electriceel_Ro": "resistencia del camino de vuelta por la piel",
+        "electriceel_Rz": "resistencia del brazo o del blanco",
+        "electriceel_Iz": "corriente por el brazo o el blanco",
+        "electriceel_Rp": "camino de vuelta y blanco en paralelo",
+        "electriceel_P": "mayor potencia fuera"
+      }
+    }
+  }
+}

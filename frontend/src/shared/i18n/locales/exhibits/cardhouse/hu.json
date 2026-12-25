@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "cardhouse": {
+      "at": {
+        "house": "Két játékkártya egymásnak dől. Nincs ragasztó, nincs hajtás: abroszon állva maradnak, üveglapon a lábuk könnyen szétcsúszik. Rájuk további kártyák kerülnek, azokra a következő pár.",
+        "you": "Itt Ön emeletről emeletre építi a várat. Beállíthatja, mennyire dőljenek a kártyák, és mennyire tapadjon az asztal és a kártya."
+      },
+      "view_scene": "Kártyavár oldalról. Színesek azok a párok, amelyek lábának több súrlódás kell, mint amennyi van; alatta két sáv mutatja a szükséges és a meglévő súrlódást",
+      "view_chart": "A legalsó emelethez szükséges súrlódási együttható egy–nyolc emeletnél, a határával és azzal, amennyit az asztal ad",
+      "view_trick": "A dőlés és a súrlódási együttható térképe három területtel: egy pár sem áll meg, csak alacsony vár áll meg, bármilyen magas megáll",
+      "scene": {
+        "table": "asztal: kell {{need}}, van {{there}}",
+        "card": "kártyák: kell {{need}}, van {{there}}",
+        "cards": "{{n}} kártya",
+        "height": "{{cm}} cm magas"
+      },
+      "chart": {
+        "need": "a legalsó emeletnek kell, {{deg}}°-nál",
+        "ceiling": "határ: sosem éri el egészen",
+        "table": "ennyit ad az asztal",
+        "storeys": "emeletek",
+        "caption": "Mennyi súrlódás kell az asztalon álló lábaknak az emeletek számától függően. A nagy pont az Ön vára."
+      },
+      "trick": {
+        "friction": "súrlódási együttható",
+        "any": "bármilyen magas",
+        "low": "csak alacsony",
+        "none": "egyetlen pár sem",
+        "lean": "dőlés a függőlegestől",
+        "caption": "Felső vonal: tan θ. Alsó vonal: ennek a fele. Köztük egy pár magában megáll, de egy magas vár megcsúszik. Az asztal és a kártya itt egyformán tapad."
+      },
+      "play": {
+        "title": "Építsen magasabbra",
+        "hint": "Indítsa el: a vár emeletről emeletre nő. Aztán válasszon másik asztalt, vagy állítsa meredekebbre a kártyákat.",
+        "caption": "Az álló vár méretarányos, a méretarány a magassággal változik. Sáv: szükséges súrlódás, keret: a meglévő. A nyilak azt mutatják, merre nyomnak a legterheltebb lábak. Azt, hogy mikor csúszik meg a vár, kiszámítjuk; azt, ahogyan összedől, csak rajzoljuk.",
+        "slippery": "Sima, {{mu}}",
+        "middle": "Közepes, {{mu}}",
+        "grippy": "Tapadós, {{mu}}",
+        "enough": "Elég meredek",
+        "storeys": "Emeletek",
+        "storeys_hint": "Az n emeletes vár alján n pár áll.",
+        "lean": "A kártyák dőlése",
+        "lean_hint": "A függőlegestől. 30° fölött egy kártya sem ér át egyik gerinctől a másikig.",
+        "table": "Az asztal súrlódási együtthatója",
+        "table_hint": "A legnagyobb súrlódás osztva a lábra jutó súllyal. Minden érték feltételezett, nem mért.",
+        "card": "Súrlódási együttható a kártyákon",
+        "card_hint": "Minden lábra, amely fekvő kártyán áll.",
+        "need": "Az asztalon kell",
+        "need_note": "súrlódási együttható, legalsó emelet",
+        "upstairs": "A kártyákon kell",
+        "upstairs_note": "súrlódási együttható, második emelet",
+        "push": "Kifelé ható nyomás",
+        "push_note": "kártyasúly, miközben lefelé {{press}}",
+        "ceiling": "Határ",
+        "ceiling_note": "szükséges együttható, ha a vár egyre magasabb",
+        "any": "Bármilyen magas megáll eddig",
+        "any_note": "dőlés, az asztalra és a kártyákra együtt",
+        "status": {
+          "none": "Ezen az asztalon egyetlen pár sem áll meg: {{bare}} kellene neki, és csak {{table}} van.",
+          "table": "Összedőlt: a legalsó emeletnek {{need}} kell, az asztal csak {{table}} súrlódást ad. Itt legfeljebb ennyi emelet áll meg: {{tallest}}.",
+          "card": "Összedőlt, pedig az asztal tart: a második emeletnek {{upstairs}} kell, a kártyák csak {{card}} súrlódást adnak. Itt legfeljebb ennyi emelet áll meg: {{tallest}}.",
+          "wide": "A pár megáll: kell {{need}}, van {{table}}. Feljebb nem lehet építeni, mert egy kártya sem ér ilyen messzire.",
+          "any": "Áll, és ebben a modellben bármilyen magasan állna: mindig kevesebb kell neki, mint {{ceiling}}.",
+          "eight": "Áll: kell {{need}}, van {{table}}. Nyolc emelet is megáll; ennél magasabbat ez az oldal nem számol.",
+          "last": "Még éppen áll: kell {{need}}, van {{table}}. Még egy emelet, és megcsúszik.",
+          "holds": "Áll: kell {{need}}, van {{table}}. Itt legfeljebb ennyi emelet áll meg: {{tallest}}."
+        }
+      },
+      "sweet": {
+        "trick": "A kártyavárat a súrlódás tartja állva, és a nagyobb súly nem segít neki. A súly ugyan erősebben nyomja a lábakat az asztalhoz, de szét is tolja őket, és ez gyorsabban nő. Egy háromemeletes várban alul a középső pár lábai 3,25-ször akkora erővel nyomnak lefelé, mint teher nélkül, kifelé viszont 5,5-ször akkorával. A kártya saját súlya ugyanis félmagasságban van, a teher egészen fent, a gerincen.",
+        "steep": "A kifelé ható nyomásnak mégis van határa. Egy párnak magában tan θ fele kell, és bármekkora teher alatt sem egészen tan θ. Ha a kártyák olyan meredekek, hogy a súrlódás tan θ-ra is elég, a modellben bármilyen magas vár megáll. Ki is próbálhatja: tegyen egy kártyát egy lapra, és döntse meg a lapot, amíg a kártya meg nem csúszik. Ismételje meg egy leragasztott kártyára tett kártyával is, mert a második emelettől a lábak kártyán állnak. A két szög közül a kisebbik számít: nagyjából ennyire dőlhetnek a kártyák a függőlegestől, feltéve, hogy az élük ugyanúgy tapad, mint a lapjuk.",
+        "berg": "A Wikipédia szerint Bryan Berg kártyavárépítő azt mondja, hogy a torony minden kártyával erősebb lesz, mert a súly növeli az alján a súrlódást; jól egymásra rakva a kártyák merevítőfalként is működnek. Az egymásnak dőlő párokra ez a modellből nem következik."
+      },
+      "model": {
+        "intro": "Két egyforma kártya egymásnak dől, mindkettő θ szöggel a függőlegeshez képest. Mivel a bal és a jobb oldal egyforma, csak vízszintesen nyomják egymást. Mindkét kártyának a másik olyan, mint egy sima fal.",
+        "press": "Egy láb a saját kártyáját hordja és a felét annak, ami a gerincen van.",
+        "turning": "A láb körül két forgató hatás egyenlíti ki egymást: a súlyok lefelé forgatják a kártyát, a másik kártya nyomása fenn tartja. A láb ugyanekkora erővel törekszik kifelé, és ezt a súrlódásnak kell megtartania. Az R nyomásban a saját kártya csak félig számít, a teher a gerincen ható súlyként.",
+        "need": "A szükséges súrlódási együttható: a kifelé ható nyomás osztva a lefelé hatóval. A kártya hossza és súlya kiesik, csak a teher és a kártyasúly aránya marad.",
+        "between": "Teher nélkül a tört értéke ½, növekvő teherrel 1-hez közelít. 25°-nál ez 0,233 egy párnak, 0,333 két emeletnek, 0,395 háromnak, 0,441 nyolcnak, és sosem egészen 0,466.",
+        "upstairs": "A felső emeleteken egy pár mindkét lába ugyanazon a fekvő kártyán áll. A nyomásuk csak ezt a kártyát húzza, lefelé csupán a súly jut tovább. Ezért a második emeletnek a kártyákon pontosan annyi kell, amennyi egy eggyel alacsonyabb vár legalsó emeletének az asztalon. Egy tapadós, 0,60-as asztalon a vár 25°-nál így négy emelet magas lehet. Az ötödiknél a második emelet csúszik meg: 0,411 kell neki, a kártyák 0,40-et adnak.",
+        "reach": "A fekvő kártyának gerinctől gerincig kell érnie. 30°-nál két kártya és az alattuk lévő köz egyenlő oldalú háromszöget alkot. Ezért egyetlen ilyen várnak sem kell több, mint tan 30° = 0,577.",
+        "to_ladder": "Egy sima falnak támasztott létra pontosan úgy áll, mint egy ilyen kártya:",
+        "to_overhang": "Az sincs ragasztva, de ott nem a súrlódás dönt:"
+      },
+      "computed": {
+        "down": "A számítás felülről lefelé halad: a legfelső pár szabad gerincétől az asztalon álló lábakig. Időlépések nincsenek.",
+        "ridge": "Egy belső gerincen két fekvő kártya végződik. Mindegyik egy láb nyomását és a saját súlya felét hozza. A szélen csak egy van, ezért a közép viszi a legtöbbet.",
+        "count": "Ennyi kártya kell egy n emeletes várhoz: 2, 7, 15, 26 és így tovább, nyolcnál 100.",
+        "assumed": "Az asztal 0,20-as, 0,35-ös és 0,60-as, valamint a kártyák 0,40-es súrlódási együtthatója feltételezett. Játékkártyára mért értéket egyetlen olyan forrásban sem találtunk, amelyet el tudtunk olvasni.",
+        "left_out": "Nincs a modellben: a kártya vastagsága és hajlása, a ferde építés, a huzat, az oldalról jövő lökés, a gerincnél egymáson elcsúszó két él, valamint a szomszédos párok egymást érintő és támasztó lábai. Ezért a modell nem mondja meg, hogy egy nagyon meredek vár könnyen felborul."
+      },
+      "symbols": {
+        "N": "egy láb nyomása az alátámasztásra",
+        "G": "egy kártya súlya",
+        "A": "a gerincre felülről jutó teher",
+        "R": "a láb kifelé ható nyomása, ugyanakkora, mint a szükséges súrlódás",
+        "L": "a kártya hossza",
+        "theta": "a kártya dőlése a függőlegestől",
+        "need": "a lábnál szükséges súrlódási együttható",
+        "tan": "a láb távolsága a középtől osztva a gerinc magasságával",
+        "Ai": "az i-edik gerincre jutó teher",
+        "Ni": "az e gerinc fölött balra és jobbra álló két pár egy-egy lábának nyomása",
+        "Z": "a kártyák száma",
+        "n": "az emeletek száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cardhouse": {
+          "ladder": {
+            "title": "Tankönyvi létra: 0,377-es együttható",
+            "setting": "Egy pár teher nélkül, a függőlegestől 37°-kal megdöntve. Ez az asztalhoz képest 53°.",
+            "reads": "Az egy lábhoz szükséges súrlódási együttható.",
+            "why": "Egy kártya egyensúlyát ellenőrzi egy tankönyvben kiszámított létrán. Annak a fal az, ami itt a másik kártya."
+          },
+          "ceiling": {
+            "title": "A határ 25°-nál: 0,466",
+            "setting": "Két emelet, a kártyák dőlése 25°.",
+            "reads": "Az a súrlódási együttható, amelyhez az egyre magasabb vár közelít.",
+            "why": "A határt egy súlytalan létrán ellenőrzi, amelynek a legtetején áll valaki.",
+            "step": "A forrás szerint tan α > 1/μ kell, ahol α a padlótól mért szög. α = 65°-nál a határ μ = 1/tan 65° = 0,466."
+          },
+          "count": {
+            "title": "Négy emelet: 26 kártya",
+            "setting": "Négyemeletes vár tapadós asztalon.",
+            "reads": "A kártyák száma.",
+            "why": "Az építési tervet a kártyavárakhoz feljegyzett számsorozaton ellenőrzi."
+          },
+          "second": {
+            "title": "A második emelet: 0,333",
+            "setting": "Két emelet, a kártyák dőlése 25°.",
+            "reads": "A legalsó emelethez szükséges súrlódási együttható.",
+            "why": "Azt ellenőrzi, mennyit tesz hozzá az első felső pár: 43%-kal többet, mint egy pár magában.",
+            "step": "A két gerinc mindegyikén egy fél fekvő kártya és egy felső kártya lába van, együtt 1½ kártyasúly. A tört ekkor 2½ osztva 3½-del, azaz tan 25° 5/7-e."
+          },
+          "reach": {
+            "title": "30°-nál a kártya éppen átér",
+            "setting": "Két emelet a lehető legnagyobb dőléssel.",
+            "reads": "A gerincek távolsága kártyahosszban.",
+            "why": "Azt ellenőrzi, mennyire dőlhetnek egyáltalán a kártyák egy várban, amelyben fekvő kártyák vannak az emeletek között.",
+            "step": "Két, egyenként 30°-kal megdöntött kártya az asztallal egyenlő oldalú háromszöget alkot. A távolság ezért pontosan egy kártyahossz."
+          },
+          "tilt": {
+            "title": "Bármilyen magas megáll 19,3°-ig",
+            "setting": "Nyolc emelet 19°-nál, asztal 0,35, kártyák 0,40.",
+            "reads": "A legnagyobb dőlés, amelynél bármilyen magas vár megáll.",
+            "why": "A súrlódási szöggel veti össze, amelynél egy tárgy a lejtőn csúszni kezd.",
+            "step": "A súrlódási szögre tan θ = μ. A kisebb együttható dönt, az asztalé, 0,35: 19,3°."
+          }
+        }
+      },
+      "symbols": {
+        "cardhouse_theta": "dőlés a függőlegestől",
+        "cardhouse_need": "a lábnál szükséges súrlódási együttható",
+        "cardhouse_mu": "a meglévő súrlódási együttható",
+        "cardhouse_count": "a kártyák száma",
+        "cardhouse_storeys": "az emeletek száma",
+        "cardhouse_load": "a gerincre jutó teher",
+        "cardhouse_weight": "egy kártya súlya",
+        "cardhouse_gap": "a gerincek távolsága",
+        "cardhouse_long": "egy kártya hossza"
+      }
+    }
+  }
+}

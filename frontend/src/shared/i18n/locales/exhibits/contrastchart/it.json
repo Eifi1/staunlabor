@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "contrastchart": {
+      "at": {
+        "picture": "Un’immagine grigia con righe verticali. Verso destra diventano sempre più fini, verso l’alto sempre più pallide, finché resta solo grigio. Il bordo dove spariscono sembra una collina.",
+        "try": "Cerchi il punto in cui riesce a seguire le righe più in alto e lo tocchi. Poi si allontani di tre metri e cerchi di nuovo. Qui misura il suo occhio; la pagina non salva e non invia nulla.",
+        "history": "L’immagine risale a Fergus Campbell e John Robson (1964). Supponevano che il suo bordo mostrasse quanto un occhio è sensibile alle righe larghe e fini. Nel 2021 Tardif e altri lo hanno messo alla prova. È vero solo a grandi linee."
+      },
+      "view": "Righe verticali, più fini verso destra e più pallide verso l’alto; sotto, quante coppie di righe riempiono un grado del campo visivo",
+      "chart": {
+        "drawn": "tracciata sull’immagine",
+        "measured": "misurata separatamente",
+        "sensitivity": "sensibilità",
+        "rate": "coppie di righe per grado",
+        "caption": "Entrambe le colline sono medie degli stessi 96 adulti. A sinistra le righe larghe, a destra quelle fini."
+      },
+      "play": {
+        "title": "Dove finiscono le righe?",
+        "hint": "Guardi prima senza linea e metta il suo segno. Solo dopo mostri una delle due colline.",
+        "far": "Lontano (3 m)",
+        "near": "Vicino (60 cm)",
+        "line": "Collina di 96 adulti",
+        "line_none": "nessuna",
+        "line_drawn": "tracciata",
+        "line_measured": "misurata",
+        "caption": "In basso pieno contrasto, in alto un millesimo. I numeri sotto l’immagine dicono quante coppie di righe riempiono un grado dalla distanza impostata.",
+        "distance": "Distanza degli occhi",
+        "distance_hint": "Dall’occhio allo schermo. Imposti dove si trova davvero: le righe non cambiano, cambiano solo i numeri e la linea.",
+        "width": "Larghezza dell’immagine",
+        "width_hint": "Misuri l’immagine sul suo schermo con un righello. Solo allora i numeri valgono per lei.",
+        "across": "Segno, da sinistra",
+        "across_hint": "In percento della larghezza dell’immagine. Può anche toccare direttamente l’immagine.",
+        "up": "Segno, dal basso",
+        "up_hint": "In percento dell’altezza dell’immagine. Più in alto arrivano per lei le righe, più il suo occhio vi è sensibile.",
+        "rate_tile": "Coppie di righe per grado al suo segno",
+        "contrast": "contrasto in quel punto: {{c}} %",
+        "sensitivity_tile": "Sensibilità al suo segno",
+        "average": "media misurata dei 96 per queste righe: {{s}}",
+        "unseen": "troppo fini per i 96 in media, anche a pieno contrasto",
+        "peak_tile": "Coppia di righe che si vede meglio",
+        "finest": "media misurata, da qui; la più fine ancora visibile misura {{mm}} mm",
+        "status": {
+          "look": "Segua il bordo con gli occhi. Dove arrivano più in alto le righe per lei?",
+          "drawn": "Così i 96 hanno tracciato in media il bordo sulla loro immagine. Da qui la cima è a coppie di righe di {{mm}} mm.",
+          "measured": "Questa è la media dei 96, misurata separatamente. Da qui la cima è a coppie di righe di {{mm}} mm.",
+          "left": "Da qui la cima è fuori dall’immagine, a sinistra: si vedrebbero meglio coppie di righe di {{mm}} mm, più larghe di tutte quelle dell’immagine.",
+          "right": "Da qui la cima è fuori dall’immagine, a destra: si vedrebbero meglio coppie di righe di {{mm}} mm, più fini di tutte quelle dell’immagine."
+        }
+      },
+      "model": {
+        "intro": "Nell’immagine cambiano due cose, ognuna per conto suo: verso l’alto il contrasto, verso destra la finezza. Entrambe si moltiplicano a passi uguali. Una coppia di righe è una riga chiara e una scura insieme.",
+        "contrast": "Il contrasto confronta la luce più chiara con la più scura: 1 è bianco contro nero, 0 è un grigio uniforme. La sensibilità è uno diviso per il più piccolo contrasto che si vede ancora. Chi distingue ancora l’1 % ha 100.",
+        "angle": "Per l’occhio non conta la larghezza in millimetri, ma l’angolo. Da 60 cm un grado è circa un centimetro sullo schermo. Al doppio della distanza, un grado è riempito dal doppio delle coppie di righe.",
+        "people": "In media l’occhio vede meglio le righe di cui stanno in un grado da tre a quattro coppie: da 60 cm, coppie larghe circa 3 mm. Quelle più larghe e più fini richiedono più contrasto. Tardif e altri lo hanno determinato su 96 adulti in due modi: separatamente, con piccoli motivi a righe di cui si doveva indicare la direzione, e sull’immagine intera, dove ogni persona ha posato da sé la linea sul bordo.",
+        "hill": "La curva di questo modello è una parabola se entrambi gli assi sono logaritmici. A sinistra della cima scende solo fino a un gradino fisso e poi resta piatta. A β/2 raddoppi dalla cima è scesa a un decimo; a sinistra, solo se il gradino è più in basso.",
+        "numbers": "Misurata separatamente, la cima è in media a 3,62 coppie per grado e a una sensibilità di 294, cioè lo 0,34 % di contrasto. β è 5,13, e il gradino a sinistra è a un ottavo della cima. Varia da persona a persona: la deviazione standard è di 0,82 coppie per grado e di 135 nella sensibilità. Tracciata sull’immagine, al terzo tentativo, dà 2,96, 723 e 3,19, con il gradino a un decimo. Qui l’altezza varia ancora di più, di 505.",
+        "place": "Così lontano dal bordo sinistro si trova la cima. L’immagine comprende sei raddoppi. Perciò ogni raddoppio della distanza sposta la collina di un sesto della larghezza verso sinistra.",
+        "why": "Perché una collina? Le righe fini sono già sfocate dall’ottica dell’occhio. Con quelle larghe, punti vicini della retina si attenuano a vicenda, e così i passaggi lenti si notano meno. Otto Schade spiegò la curva con entrambe le cose già nel 1956.",
+        "light": "La collina non dipende solo dall’occhio, ma anche dalla luce: con diecimila volte meno luce Campbell e Robson la trovarono più bassa e a righe più larghe. Conta anche la grandezza del motivo. Se si vedono meno di quattro coppie di righe, serve più contrasto.",
+        "machbands_link": "Come punti vicini della retina si attenuano a vicenda:",
+        "weber_link": "Una soglia per la mano invece che per l’occhio:",
+        "hybrid_link": "Due immagini in una, separate da questa curva. Quella pagina ne usa una più vecchia, con la cima a righe più fini:"
+      },
+      "symbols": {
+        "C": "contrasto, da 0 a 1",
+        "L": "luce più chiara e più scura delle righe",
+        "S": "sensibilità dell’occhio",
+        "f": "coppie di righe che riempiono un grado",
+        "per_degree": "per grado",
+        "n": "coppie di questa larghezza che starebbero in tutta l’immagine, da 2 a 128",
+        "D": "distanza dell’occhio",
+        "W": "larghezza dell’immagine",
+        "Sm": "sensibilità alla cima",
+        "fm": "coppie di righe per grado alla cima",
+        "beta": "larghezza della curva a un decimo dell’altezza",
+        "doublings": "raddoppi",
+        "xm": "posto della cima, parte della larghezza da sinistra",
+        "f0": "coppie di righe per grado al bordo sinistro",
+        "light": "luce, come parte del bianco",
+        "phi": "fase dell’onda",
+        "x": "posto, parte della larghezza da sinistra"
+      },
+      "computed": {
+        "system": "Qui non si muove nulla, quindi non c’è un’equazione nel tempo. L’immagine resta sempre la stessa; si calcolano la linea, i numeri sotto e il suo segno.",
+        "picture": "La luce oscilla come un’onda sinusoidale attorno a un grigio medio, ovunque ugualmente chiara in media. L’onda corre sempre più in fretta verso destra. La sua fase è scelta in modo che ogni punto abbia esattamente la finezza che deve avere.",
+        "dots": "Uno schermo comune conosce 256 grigi. A metà della scala un solo passo è già un contrasto dello 0,6 %: righe più pallide non si potrebbero disegnare così. Perciò la pagina tira a sorte per ogni punto uno dei due grigi più vicini, e l’occhio fa la media. L’immagine diventa un po’ granulosa, e il suo bordo può stare più in basso che in un esperimento.",
+        "width": "L’articolo chiama β la larghezza a metà altezza. Secondo la sua stessa formula, così com’è stampata, è la larghezza a un decimo. La pagina segue la formula: allora la collina misurata finisce a 59 coppie di righe per grado, vicino alle circa 60 considerate il limite dell’occhio. A metà altezza sarebbero circa 590.",
+        "left_out": "Tralasciati: la luminosità dello schermo e della stanza, l’età, gli occhiali e il fatto che ai bordi dell’immagine si guarda un po’ di sbieco. La linea usa numeri medi, che non è esattamente la media di tutte le curve. La pagina non è un esame della vista."
+      },
+      "sweet": {
+        "trick": "Il trucco: a ogni altezza il contrasto è esattamente lo stesso da sinistra a destra. Uno strumento troverebbe come bordo una linea orizzontale. La collina la fa l’occhio. Se si allontana, si sposta a sinistra, anche se nessuno ha toccato l’immagine. Non dipende quindi da un punto dell’immagine, ma dall’angolo che le righe riempiono nell’occhio.",
+        "twist": "Eppure il bordo che si vede non è semplicemente la sensibilità dell’occhio. Sull’immagine i 96 hanno tracciato la cima in media a 1,9 volte l’altezza misurata separatamente al primo tentativo, e a 2,5 volte al terzo. Oltre le 6,5 coppie per grado, invece, la loro linea era troppo bassa. I ricercatori indicano possibili ragioni: si giudica da sé invece di essere esaminati, gli occhi si spostano, e ogni finezza occupa solo una striscia stretta dell’immagine. Per misurare l’immagine non va bene, per stupirsi sì."
+      }
+    },
+    "checks": {
+      "cases": {
+        "contrastchart": {
+          "angle": {
+            "title": "10 cm da 285 cm: 2 gradi",
+            "setting": "Distanza 285 cm, immagine larga 10 cm, segno tutto a sinistra, dove due coppie di righe riempirebbero l’immagine.",
+            "reads": "Campbell e Robson indicano per il loro schermo che 10 cm riempiono 2 gradi da 285 cm. Due coppie su 2 gradi sono una per grado.",
+            "why": "Verifica l’angolo da cui dipendono tutti gli altri numeri. I due arrotondano 2,01 gradi a 2."
+          },
+          "peak": {
+            "title": "Cima: circa 4 coppie per grado",
+            "setting": "Valori iniziali, segno sulla cima della collina misurata.",
+            "reads": "Nel 1968 Campbell trovò su sé stesso la massima sensibilità a 4 coppie di righe per grado.",
+            "why": "Verifica la media dei 96 con una misura indipendente. È ammesso quanto i 96 variano tra loro: 0,82 su 3,62."
+          },
+          "finest": {
+            "title": "Le righe più fini: 0,175 mm",
+            "setting": "Valori iniziali: da 60 cm.",
+            "reads": "Come limite dell’occhio si indicano circa 60 coppie di righe per grado.",
+            "why": "Verifica dove finisce la collina misurata a pieno contrasto. Nessun numero della curva è stato regolato per questo. Che β sia la larghezza a un decimo, la pagina lo legge dalla formula stampata, e questo confronto parla a favore. Perciò non è una prova del tutto indipendente."
+          },
+          "foot": {
+            "title": "Righe larghe: sensibilità 37",
+            "setting": "Valori iniziali, segno tutto a sinistra.",
+            "reads": "A sinistra della cima la curva è piatta, 0,90 potenze di dieci sotto 294,33.",
+            "why": "Verifica il gradino a sinistra della collina."
+          },
+          "tenth": {
+            "title": "Accanto alla cima: un decimo",
+            "setting": "Distanza 240 cm, segno a 21,4 coppie per grado.",
+            "reads": "L’equazione 1 e la tabella dell’articolo.",
+            "why": "Verifica che cosa significa β: la larghezza a un decimo dell’altezza.",
+            "step": "A β/2 = 2,565 raddoppi sopra la cima la parentesi dell’equazione vale esattamente 1. La sensibilità è quindi più piccola di una potenza di dieci, 29,4 invece di 294."
+          },
+          "step_back": {
+            "title": "Quattro volte più lontano: un terzo a sinistra",
+            "setting": "Distanza 240 cm invece di 60 cm.",
+            "reads": "Nell’immagine la finezza cresce in modo logaritmico da sinistra a destra.",
+            "why": "Verifica di quanto si sposta la collina quando ci si allontana.",
+            "step": "Quattro volte più lontano sono due raddoppi delle coppie di righe per grado. L’immagine ne comprende sei, da 2 a 128. La collina si sposta quindi di 2/6 della larghezza."
+          }
+        }
+      },
+      "symbols": {
+        "contrastchart_f": "coppie di righe per grado",
+        "contrastchart_fm": "coppie di righe per grado alla cima",
+        "contrastchart_S": "sensibilità, uno diviso per il più piccolo contrasto visibile",
+        "contrastchart_Sm": "sensibilità alla cima, 294,33",
+        "contrastchart_D": "distanza dell’occhio",
+        "contrastchart_n": "coppie di righe su 10 cm",
+        "contrastchart_theta": "angolo che riempiono 10 cm, in gradi",
+        "contrastchart_b": "larghezza della più fine coppia di righe visibile",
+        "contrastchart_delta": "profondità del gradino sotto la cima, potenze di dieci",
+        "contrastchart_beta": "larghezza della collina a un decimo, raddoppi",
+        "contrastchart_dx": "spostamento della collina, parte della larghezza",
+        "contrastchart_D12": "distanza prima e dopo"
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "franckhertz": {
+      "at": {
+        "tube": "A glass tube, empty but for a little mercury vapour. On the left a glowing wire gives off electrons. A voltage draws them to a mesh on the right. Those that fly through still have to make headway against a small opposing voltage to reach the plate. What arrives there can be measured as a current.",
+        "history": "In Berlin in 1914 James Franck and Gustav Hertz turned up the voltage and read off the current. It rose, dropped, rose again and dropped again, at intervals of 4.8 to 5.0 volts. Here you count the electrons yourself."
+      },
+      "view_tube": "The tube from the side: electrons fly from the wire through the gas to the mesh, below it the energy of one of them",
+      "view_curve": "How many electrons arrive at which voltage",
+      "view_trick": "A sawtooth: the energy an electron has left at the mesh, against the voltage",
+      "scene": {
+        "wire": "Hot wire",
+        "mesh": "Mesh",
+        "plate": "Plate",
+        "energy": "Energy of one electron, eV",
+        "way": "From the wire to the mesh: 7 mm",
+        "counted": "{{n}} of 200 arrived"
+      },
+      "play": {
+        "title": "Turn up the voltage",
+        "hint": "The voltage rises by itself up to 40 volts, and at every step 200 electrons are counted. Or set it with the slider. Starting anew begins at zero again, with other electrons.",
+        "gas": "What is in the tube",
+        "mercury": "Mercury",
+        "neon": "Neon",
+        "empty": "nothing",
+        "volts": "Voltage",
+        "volts_hint": "Between the wire and the mesh. Every volt gives an electron one electronvolt (eV) of energy over the whole way. The marks: whole portions of the gas.",
+        "hold": "Opposing voltage",
+        "hold_hint": "Between the mesh and the plate. It stops those with too little energy left. Without it the drops would not show.",
+        "way": "Way to a hit",
+        "way_hint": "How much farther an electron flies on average once its energy is enough for a portion. Hotter vapour is denser, and the way in it shorter.",
+        "caption": "Glowing bands: there the electrons give up their portion. Mercury’s light is ultraviolet and invisible; here it is coloured in. All electrons are drawn equally fast; the more energy they have, the longer their tail.",
+        "status": {
+          "zero": "No voltage pulls at the electrons yet.",
+          "weak": "{{volts}} is too little: no electron gets past the opposing {{hold}}.",
+          "empty": "Nothing stands in the way: with {{volts}} all electrons arrive. More voltage changes nothing, and no drop follows.",
+          "bounce": "{{volts}} is not enough for a whole portion of {{step}}. The electrons bounce off and keep their energy. {{share}} % arrive.",
+          "stuck": "Whole portions of {{step}} that {{volts}} will pay for: {{n}}. An electron that has given them all up keeps {{left}}, too little for the plate. {{share}} % arrive.",
+          "again": "Whole portions of {{step}} that {{volts}} will pay for: {{n}}. An electron that has given them all up keeps {{left}}, enough if it flies well forwards. {{share}} % arrive."
+        },
+        "share": "Arrive, worked out",
+        "counted": "Counted out of 200",
+        "left": "Left at the mesh",
+        "first": "First portion after",
+        "spacing": "From peak to peak",
+        "wave": "The atoms’ light",
+        "speed": "Speed at one portion"
+      },
+      "chart": {
+        "caption": "Dots: 200 electrons each, counted. Line: worked out. Dashed: the voltages at which the share drops.",
+        "axis_share": "Arrived, %",
+        "axis_volts": "Voltage, V"
+      },
+      "trick": {
+        "caption": "The energy at the mesh after every portion due, for mercury. More voltage does not always mean more energy at the end.",
+        "too_little": "too little for the plate",
+        "axis_left": "Energy at the mesh, eV"
+      },
+      "sweet": {
+        "answer": "One sees it in the current, which drops at certain voltages. If a mercury atom took any amount of energy, however small, the electrons would be slowed bit by bit, a little at every voltage. But it takes nothing until an electron brings 4.9 electronvolts, and then all of that at once.",
+        "numbers": "In this model 69 % of the electrons still arrive at 4.9 volts, and 4 % at 5.0 volts. Just before the mesh they have given up all their energy and can no longer master the opposing voltage. With more voltage still, this happens further forward, and on the rest of the way they gather new energy. At 9.8 volts it is enough for the second portion.",
+        "light": "And the portion comes out again: the atom gives it off as light. Franck and Hertz saw that 4.9 volts fits an ultraviolet line already known of mercury, 253.6 nm. Send electrons through an empty tube and there are no drops; try it above."
+      },
+      "model": {
+        "gain": "The voltage pulls equally hard everywhere. An electron that gives nothing up on the way gains the same energy on every millimetre. At the mesh it has as many electronvolts as there are volts applied.",
+        "bounce": "Below 4.9 eV it bounces off the atoms like a table-tennis ball off a car. A mercury atom is some 366 000 times as heavy, so a bounce costs on average only about one part in 180 000 of the energy. The model takes it as nothing.",
+        "hit": "From 4.9 eV on a collision can lift the atom to its step. That does not happen at once but at the next fitting hit: with every stretch of the way, the share of electrons that still have their portion shrinks. In the model a hit costs the electron exactly 4.9 eV.",
+        "through": "After so many collisions the electrons fly every which way at the mesh. Against the opposing voltage only the motion forwards counts. That is why only part of even the fast electrons arrives: in the model 69 % at 4.9 eV against 1.5 volts.",
+        "wave": "The atom steps down again and sends the portion off as light. To 4.9 eV belongs a wave of 253 nm, measured are 253.6; the difference comes from 4.9 being rounded.",
+        "neon": "With neon the light becomes visible. Its portion is larger, 18.7 eV. The atom first steps down only to 16.6 eV and glows orange as it does. At 37.4 volts two glowing layers hang in the tube, one midway and one at the mesh.",
+        "meaning": "Franck and Hertz at first took the 4.9 volts for the voltage that tears an electron out of the atom. In 1915 Niels Bohr read them as a jump to a higher step within the atom, and that is how they are understood today.",
+        "to_balmer": "The steps of an atom, read from its light:",
+        "to_photoeffect": "Light, too, gives up its energy only in portions:",
+        "to_millikan": "And charge, too, comes only in portions:"
+      },
+      "computed": {
+        "queue": "Every electron is worked out by itself. Every 4.9 volts along the way a portion falls due. It is paid only at the next hit, a random stretch further on, and never before the one ahead of it. That is a queue, as at a till. The chance comes from a random generator.",
+        "sum": "The line in the chart needs no chance. For every number of portions still owed, its probability is carried on from one due point to the next. Then what reaches the plate of each group is added up.",
+        "real": "A real tube is more than the model. Mercury has three steps close together, at 4.67, 4.89 and 5.46 eV. In a measurement of 2006 the distance from drop to drop grew from 4.78 to 5.03 volts. The researchers explain this by electrons that hit late and then give up more than the lowest step. In the model all lose the same, and as long as the way to a hit is short, the distance stays the same.",
+        "left_out": "The mean way to a hit starts at 0.05 mm; that measurement found 0.097 mm at 145 °C and 0.022 mm at 190 °C. For neon it found 0.17 to 0.18 mm, in a tube of 6 mm. The page starts with 0.05 mm there too and reckons with the same 7 mm. Left out are the energy the electrons have as they leave the wire, the voltage between different metals, which shifts the whole curve, and the tearing apart of atoms. Shown is the share, not the current: its peaks grow higher and higher in the real tube."
+      },
+      "symbols": {
+        "E": "the electron’s energy",
+        "e": "size of the electron’s charge",
+        "U": "voltage between wire and mesh",
+        "x": "place, from the wire",
+        "L": "distance from the wire to the mesh",
+        "dE": "energy a bounce costs on average",
+        "m": "the electron’s mass",
+        "M": "the atom’s mass",
+        "q": "share of electrons that still have their portion after the way s",
+        "s": "way since the energy sufficed for the portion",
+        "ell": "mean way to a hit",
+        "P": "share that reaches the plate",
+        "V": "opposing voltage",
+        "lambda": "wavelength of the light",
+        "h": "Planck’s constant",
+        "c": "speed of light",
+        "E1": "one portion: 4.9 eV for mercury, 18.7 eV for neon",
+        "xk": "place where the k-th portion is given up",
+        "sk": "random way to the hit, ℓ on average",
+        "k": "number of the portion",
+        "n": "number of portions still owed",
+        "pn": "probability that n portions are still owed at the mesh",
+        "r": "what is left at the mesh once every portion is given up"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "franckhertz_e": "size of the electron’s charge",
+        "franckhertz_E1": "one portion: 4.9 eV for mercury, 18.7 eV for neon",
+        "franckhertz_lambda": "wavelength of the light",
+        "franckhertz_h": "Planck’s constant",
+        "franckhertz_c": "speed of light",
+        "franckhertz_m": "the electron’s mass",
+        "franckhertz_L": "distance from the wire to the mesh",
+        "franckhertz_U": "voltage between wire and mesh",
+        "franckhertz_P": "share that reaches the plate",
+        "franckhertz_V": "opposing voltage",
+        "franckhertz_ell": "mean way to a hit",
+        "franckhertz_r": "what is left at the mesh once every portion is given up",
+        "franckhertz_U1": "voltage at which the share first drops",
+        "franckhertz_dU": "mean distance from drop to drop",
+        "franckhertz_U412": "voltages at the 4th and the 12th drop",
+        "franckhertz_v": "the electron’s speed",
+        "franckhertz_x1": "place of the first glowing layer, from the wire",
+        "franckhertz_q0": "share that still has its portion at the mesh"
+      },
+      "cases": {
+        "franckhertz": {
+          "first": {
+            "title": "The first drop: 4.9 V",
+            "setting": "In the tube mercury, voltage 4.9 V, opposing voltage 1.5 V, way to a hit 0.05 mm.",
+            "reads": "The share drops as soon as the voltage is enough for a whole portion.",
+            "why": "Checks where the curve worked out here drops for the first time. It is looked through in steps of a tenth of a volt."
+          },
+          "spacing": {
+            "title": "From drop to drop: 4.89 V measured",
+            "setting": "In the tube mercury, voltage 40 V, opposing voltage 1.5 V, way to a hit 0.05 mm.",
+            "reads": "The voltage from the 4th to the 12th drop of a real tube, divided by eight.",
+            "why": "Checks the distance against a measurement of 2006. The page has 4.9 throughout; 0.5 % is allowed, since the real distances grow from 4.78 to 5.03 V and only their mean is compared."
+          },
+          "light": {
+            "title": "Mercury’s light: 253.6 nm",
+            "setting": "In the tube mercury, voltage 4.9 V, opposing voltage 1.5 V, way to a hit 0.05 mm.",
+            "reads": "The larger the portion, the shorter the wave of the light that carries it off.",
+            "why": "Checks whether 4.9 eV fits the line Franck and Hertz name. The page gives 253.0 nm; 0.3 % is allowed because 4.9 is rounded."
+          },
+          "speed": {
+            "title": "How fast an electron of 4.9 eV is: 1.3 million m/s",
+            "setting": "In the tube mercury, voltage 4.9 V, opposing voltage 1.5 V, way to a hit 0.05 mm.",
+            "reads": "The speed follows from the energy of motion.",
+            "why": "Checks the conversion of energy into speed. The page gives 1.313 million m/s; 1.5 % is allowed because the source rounds to two digits."
+          },
+          "neon": {
+            "title": "Neon at 37.4 V: the first layer at 3.5 mm",
+            "setting": "In the tube neon, voltage 37.4 V, opposing voltage 1.5 V, way to a hit 0.05 mm.",
+            "reads": "Where the energy gained is first enough for a portion, the gas glows.",
+            "why": "Checks the place of the glowing layer. The source has it midway between wire and mesh at 37.4 volts; with the 7 mm this page reckons with, that is 3.5 mm."
+          },
+          "share": {
+            "title": "Thin vapour at 6.9 V: 25.9 % arrive",
+            "setting": "In the tube mercury, voltage 6.9 V, opposing voltage 1.5 V, way to a hit 0.5 mm.",
+            "reads": "Two groups: those that still have their portion fly on with all their energy, the others with what is left.",
+            "why": "Checks the share where at most one portion is due and it can be worked out by hand. For this the way to a hit is ten times as long as at the start.",
+            "step": "No source gives this number. At 6.9 V a portion is due over the last 2.0 V of the way, which is 2.03 mm. After 2.03 mm 1.7 % have not yet given it up. Of both groups the opposing voltage takes away the part whose forward motion is not enough."
+          }
+        }
+      }
+    }
+  }
+}

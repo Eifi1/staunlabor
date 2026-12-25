@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "flashcharge": {
+      "at": {
+        "camera": "A camera with a built-in flash holds only a small battery. After every flash you wait a few seconds until the next one is ready. The flash itself is over before you have properly seen it.",
+        "page": "Here you see what happens during the wait. The numbers are those of a disposable camera in a university lab course: a capacitor of 160 µF charged to 320 V, about 1 Ω in the glowing tube, around 7 s to charge. A real one stays closed: its capacitor, the University of Colorado warns, can deliver a painful shock even without the battery."
+      },
+      "view_scene": "On the left the battery, in the middle the capacitor with its level, on the right the flash tube in front of its reflector. Between them stands the power that fills and empties it",
+      "view_chart": "On the left the energy in the capacitor, growing evenly over seconds. On the right the power in the tube, dying away in fractions of a millisecond",
+      "view_trick": "Four rectangles of equal area: 1 W for 8 s, 2 W for 4 s, 4 W for 2 s, 8 W for 1 s",
+      "play": {
+        "title": "Charge and flash",
+        "hint": "First let it flash with the capacitor full. Then flash again straight away, before it is full once more.",
+        "flash": "Flash",
+        "fill": "Fill up",
+        "waited": "Charging for",
+        "waited_hint": "How long the capacitor has been charging, counted from empty. Half the charging time is marked.",
+        "volts": "Voltage when full",
+        "volts_hint": "Charging stops at this voltage. Twice the voltage is four times the energy. Marked: 160 and 320 V.",
+        "capacitance": "Capacitance",
+        "capacitance_hint": "How much charge the capacitor holds per volt. Marked: the disposable camera with 160 µF and a large flashgun with 930 µF.",
+        "power": "Charging power",
+        "power_hint": "What arrives in the capacitor. The battery gives more, for the charging circuit itself gets warm. The disposable camera is marked.",
+        "tube": "Resistance of the tube",
+        "tube_hint": "Of the glowing gas. Three kinds are marked: 0.5 Ω for rapid series, 1 Ω the usual one, 1.5 Ω for longer flashes.",
+        "status": {
+          "full": "The capacitor is full: {{e}} J.",
+          "part": "Not full yet: from empty to {{e}} J takes {{s}} s.",
+          "empty": "The capacitor is empty, so there is no flash. Filling it takes {{s}} s.",
+          "last": "The last flash: {{e}} J in about {{ms}} ms, which is {{kw}} kW.",
+          "early": "It came too early and had only {{pct}} % of the full energy."
+        },
+        "stored": "Energy in the capacitor",
+        "stops": "{{n}} stops below full",
+        "volts_now": "Voltage",
+        "left": "Still to wait",
+        "tau": "Length of the flash, R·C",
+        "tenth": "Above a tenth of the peak",
+        "mean": "Power of the flash, E/RC",
+        "peak": "Power in the first instant",
+        "amps": "at {{a}} A",
+        "squeeze": "Power compared with charging",
+        "cells": "AA cells for the same power",
+        "lamp": "A lamp of 800 lumens shines this long for as much light",
+        "caption": "The level shows the energy, and charging runs in real time. The flash is drawn much longer and gentler than it is. The number on the right is for a flash let off now."
+      },
+      "chart": {
+        "fill": "Charging",
+        "flash": "Flash",
+        "caption": "Seconds on the left, milliseconds on the right. The area under the right-hand curve is the energy saved up on the left. Let off too early, the curve stays lower."
+      },
+      "trick": {
+        "caption": "Every rectangle has the same area, and the area is the energy: 8 J. Half as long means twice as high."
+      },
+      "model": {
+        "intro": "A capacitor stores electric charge on two metal surfaces very close to each other. A circuit lifts the battery’s small voltage to some hundred volts and so fills it little by little. When the tube is ignited, the gas in it starts to conduct, and the whole charge rushes through at once.",
+        "energy": "The stored energy grows with the capacitance and with the square of the voltage.",
+        "wait": "The wait: energy divided by charging power. That this power stays the same throughout is an assumption of this page.",
+        "flash": "The power of the flash, reckoned as if all the energy came evenly within the time R·C. In truth more flows at the start and less at the end.",
+        "numbers": "The disposable camera in this model: at 1.2 W, 8.2 J come together in 6.8 s. The flash gives them back in about 0.16 ms, at 51 kW, and at 102 kW in the very first instant. The energy is the same both times. Only the time is about 43,000 times shorter, and so the power is as many times greater.",
+        "early": "Let it off after half the charging time, and only half the energy is there. Photographers call that one stop short. The voltage already stands at 71 %, because it rises fast at first and then more and more slowly."
+      },
+      "computed": {
+        "circuit": "Two simple circuits are computed: first a source of constant power on the capacitor, then the capacitor on a fixed resistance. Both have closed formulas; nothing is stepped through time.",
+        "filling": "While charging, the energy grows evenly with time, so the voltage grows with its square root, until the circuit stops at the full voltage.",
+        "emptying": "During the flash the voltage falls to 1/e, or 37 %, in every time R·C. The power goes with the square of the voltage and so falls twice as fast; after R·C, 86 % of the energy has been given off.",
+        "battery": "The most a battery can give: when what it feeds has the same resistance as the battery has inside.",
+        "values": "Capacitance, voltage, tube and charging time come from a lab course at Rensselaer Polytechnic Institute. The 1.2 W are worked out from them, not measured. The AA cell is taken as 1.5 V and 0.2 Ω; Energizer gives 0.15 to 0.3 Ω for fresh cells, depending on size.",
+        "real": "By Wikipedia, built-in flashes last about 1 ms at full power, some six times as long as here. With the same 8.2 J the power would then be only about 8 kW. The shape differs too, for the tube is no fixed resistance and the wires do not let the current rise in an instant. A worked example of Wikipedia’s stays above half its peak for 0.8 ms and above a tenth for 2.2 ms, 2.7 times as long. In this model the ratio is always 3.3.",
+        "left_out": "Left out are the ignition, the capacitor’s own resistance, the voltage left over when the tube goes out, a battery running down, and the electronics that cut a flash short."
+      },
+      "sweet": {
+        "trick": "The capacitor makes no energy, it saves it up. Halve the time in which it is given off, and the power doubles. From the charging time of the disposable camera to its flash it takes a little more than 15 such halvings.",
+        "battery": "Why not flash straight from the battery? An AA cell can give about 2.8 W at most, held back by its own resistance. The 51 kW the flash has in this model would take about 18,000 such cells, each at its limit. That is why the flash has to charge first.",
+        "light": "The flash is glaring, but it is not much light. By a conservative rule of thumb for flash tubes, 35 lumens per watt, a lamp of 800 lumens gives as much light in 0.36 s. Only, in that time everything that moves is blurred.",
+        "charged": "The defibrillator, which has a page of its own here, uses the same trick: it too saves up first and then gives everything off within milliseconds."
+      },
+      "symbols": {
+        "E": "energy in the capacitor",
+        "C": "capacitance of the capacitor",
+        "U": "voltage across the capacitor",
+        "t": "time since charging began",
+        "Pin": "power that fills it",
+        "Pmean": "power of the flash",
+        "R": "resistance of the glowing tube",
+        "P": "power in the tube",
+        "U0": "voltage when the flash is let off",
+        "tflash": "time since the flash was let off",
+        "Pmax": "the battery’s greatest power",
+        "UB": "voltage of the battery",
+        "r": "resistance inside the battery"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flashcharge": {
+          "camera": {
+            "title": "A common camera: almost 15 J",
+            "setting": "330 µF charged to 300 V.",
+            "reads": "330 µF at 300 V, common in cameras, store almost 15 J.",
+            "why": "Checks the energy against a published figure. Worked out exactly it is 14.85 J, 1.0 % below the round 15."
+          },
+          "gun": {
+            "title": "A large flashgun: 60 J",
+            "setting": "930 µF at 360 V, with a tube of 1.5 Ω and 6 W of charging power, which do not matter for the energy.",
+            "reads": "The maker of the tube reckons 60 watt-seconds per flash; a watt-second is a joule.",
+            "why": "Checks the energy with a much larger capacitor. The source rounds: exactly it is 60.26 J, 0.4 % more."
+          },
+          "beacon": {
+            "title": "A beacon: a flash every second",
+            "setting": "100 µF, 500 V and 12.5 W of charging power.",
+            "reads": "12.5 watt-seconds per flash and one flash per second are 12.5 W on average.",
+            "why": "Checks the charging time: what is flashed away in a second has to be made up in a second."
+          },
+          "tenth": {
+            "title": "Above a tenth of the peak: 0.1842 ms",
+            "setting": "The disposable camera: 160 µF and 1 Ω.",
+            "reads": "The voltage falls as e to the −t/RC, and t₀.₁ is the time for which the light is above a tenth of its peak.",
+            "why": "Checks how fast the flash dies away.",
+            "step": "The power goes with the square of the voltage, so as e to the −2t/RC. A tenth is reached when 2t/RC = ln 10, at t = 1.1513 · RC. With RC = 0.16 ms that is 0.1842 ms. The light is taken to follow the power."
+          },
+          "early": {
+            "title": "One stop too early: 226.3 V",
+            "setting": "The disposable camera after 3.41 s, half the charging time.",
+            "reads": "One stop less is half the energy, and the energy goes with the square of the voltage.",
+            "why": "Checks the course of charging: half the time, half the energy, but not half the voltage.",
+            "step": "At constant charging power half the energy is there after half the time. The voltage is then 320 V divided by √2, or 226.3 V."
+          },
+          "sum": {
+            "title": "Nothing is lost: 8.192 J",
+            "setting": "The disposable camera, fully charged.",
+            "reads": "Stored is ½ · C · U²; on discharge the voltage falls as e to the −t/RC.",
+            "why": "Checks that the flash gives off exactly what was saved up.",
+            "step": "The power U²/R · e to the −2t/RC, added up over all time, is U²/R · RC/2 = ½ · C · U². The page adds it up in 2000 steps; it is held against ½ · 160 µF · (320 V)² = 8.192 J."
+          }
+        }
+      },
+      "symbols": {
+        "flashcharge_E": "energy in the capacitor",
+        "flashcharge_C": "capacitance of the capacitor",
+        "flashcharge_U": "full voltage across the capacitor",
+        "flashcharge_R": "resistance of the glowing tube",
+        "flashcharge_t": "charging time from empty to full",
+        "flashcharge_Pin": "power that fills it",
+        "flashcharge_t01": "time for which the power is above a tenth of its peak",
+        "flashcharge_Uhalf": "voltage after half the charging time",
+        "flashcharge_tflash": "time since the flash was let off"
+      }
+    }
+  }
+}

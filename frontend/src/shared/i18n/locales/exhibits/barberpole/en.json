@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "barberpole": {
+      "view_window": "Slanting stripes moving behind a window",
+      "view_plane": "All motions that fit these stripes as a line, with the true one and the ends’ mean on it",
+      "view_three": "The same stripes in a lying, a round and a standing window",
+      "at": {
+        "pole": "Outside some barber shops a pole with slanting stripes turns. It turns on the spot, sideways. Yet the stripes seem to travel up it, without ever arriving at the top.",
+        "look": "Here the pole is flat: a striped sheet sliding past behind a window. First just look: which way do the stripes go? Then tip the window over and look again."
+      },
+      "play": {
+        "title": "A window in front of the stripes",
+        "hint": "Let the sheet move in three ways. The stripes look the same every time. Dots on it give the difference away.",
+        "turn": "Tip the window over",
+        "window": "Window",
+        "windows": {
+          "slit": "Rectangular",
+          "round": "Round"
+        },
+        "way": "How the sheet moves",
+        "ways": {
+          "side": "To the right",
+          "up": "Upwards",
+          "across": "Across the stripes"
+        },
+        "pattern": "On the sheet",
+        "patterns": {
+          "stripes": "Stripes only",
+          "dots": "With dots",
+          "crossed": "Crossed stripes"
+        },
+        "marked": "Mark the stripes’ ends",
+        "marked_hint": "A dot where the middle of a stripe meets the window’s edge.",
+        "width": "Window’s width",
+        "height": "Window’s height",
+        "diameter": "Window’s diameter",
+        "slope": "Slope of the stripes",
+        "slope_hint": "Angle between the stripes and the level.",
+        "period": "Distance between stripes",
+        "speed": "Speed across the stripes",
+        "speed_hint": "Only this can be seen on the stripes themselves. The sheet always moves just fast enough to give this value.",
+        "caption": "The screen has the sheet’s own colour and no frame. A frame that seems to lie in front weakens the effect.",
+        "sheet_tile": "Sheet’s speed",
+        "ends_deg_tile": "Direction of the ends, on average",
+        "ends_speed_tile": "Speed of the ends, on average",
+        "climb_tile": "Climb along the sides",
+        "upright_tile": "Ends on the sides, on average",
+        "level_tile": "Ends at top and bottom, on average",
+        "number_tile": "Ends on the rim, on average",
+        "status": {
+          "side": "The sheet moves to the right at {{speed}} cm/s.",
+          "up": "The sheet moves upwards at {{speed}} cm/s.",
+          "across": "The sheet moves at {{speed}} cm/s straight across the falling stripes, up at a slant.",
+          "stripes": "The stripes themselves do not show this direction.",
+          "dots": "The dots show this direction.",
+          "crossed": "The crossings of the stripes travel this way.",
+          "ends": "The ends of the falling stripes travel towards {{deg}}° on average (0° is right, 90° is up)."
+        }
+      },
+      "plane": {
+        "possible": "every motion that fits these stripes",
+        "sheet": "the sheet’s true motion",
+        "ends": "the ends, on average",
+        "across": "what the stripes themselves show",
+        "up": "up",
+        "right": "right",
+        "caption": "An arrow shows which way and how fast. If it ends on the dashed line, the stripes look the same."
+      },
+      "three": {
+        "lying": "lying",
+        "round": "round",
+        "standing": "standing",
+        "caption": "The same stripes with the same motion three times. The arrow leads from where they enter the window to where they leave it. That is the ends’ mean way."
+      },
+      "sweet": {
+        "answer": "A barber pole’s stripes seem to climb because the pole is tall and narrow. The stripes themselves only show how fast they move across themselves. The rest of the direction the eye takes mostly from their ends.",
+        "ends": "An end can only run along the edge: up the sides, and to the right at top and bottom. In a tall window most ends are on the sides. So upwards wins, even though the sheet really moves to the right.",
+        "nothing": "Nothing gets to the top this way. Every spot of the pole stays at its height. At the top one stripe after another disappears, and at the bottom new ones follow."
+      },
+      "model": {
+        "intro": "The page works only with the sheet, the stripes and the window. What a person sees is more than that; the last paragraphs are about it.",
+        "across": "Slide the sheet exactly along its stripes, and nothing changes in the window except at their ends. So only the part of the motion across the stripes shows.",
+        "part": "Only this part of the speed shows. With the starting values it is 2.0 of 2.8 cm/s. Many motions share the same part: in the lower drawing they all lie on one line.",
+        "ends": "Only the ends tell more. Where a stripe meets the edge, its end can only travel along it.",
+        "edges": "This is how fast the ends travel: up along the sides, to the right at top and bottom. With the starting values, that is at 45°, both are equally fast, 2.8 cm/s.",
+        "count": "How many ends an edge has depends on its length and on how steeply the stripes cut it.",
+        "numbers": "This is how many ends there are on average. With the starting values, 8.5 on the two sides and 2.8 at top and bottom together.",
+        "diagonal": "Number times speed, and in this model the stripes’ slope drops out. On average the ends travel along the window’s diagonal. For 6 by 18 cm that is 72° above the level.",
+        "round": "A round window has no longer side. There the ends travel straight across the stripes on average.",
+        "cells": "Does the brain follow this mean? In 2004 researchers measured 66 nerve cells that respond to motion in awake monkeys. Behind a window three times as long as wide, their preferred direction was on average 23.3° off the direction across the stripes. The ends’ mean predicts 26.6°. In other windows it was, for 51 cells, 15.0 instead of 11.3° (1.5 to 1) and 37.5 instead of 33.7° (5 to 1).",
+        "people": "This is no law of seeing. Some people see a direction in between, for others it jumps to and fro. For people the stripes’ slope matters too, unlike in this mean. With notches in the edge at least a quarter of the stripes’ spacing in size, the effect disappeared in one experiment. In another, with a scalloped edge, it became much weaker, but not for very fast, faint stripes.",
+        "shepard_link": "The same for the ear, a tone that always rises and never arrives:"
+      },
+      "computed": {
+        "system": "There is no differential equation here: the sheet moves steadily. For every frame the page works out how far it has moved, and from that where the stripes are.",
+        "places": "This is how far the k-th stripe lies from the window’s middle. “mod” means that once the sheet has moved on by a whole distance, the picture looks the same again.",
+        "crossed": "With crossed stripes, each of the two sets shows a different part of the same motion. That makes two equations for two unknowns.",
+        "shared": "Only one motion fits both sets, and that is the true one. So the crossings give away which way the sheet moves.",
+        "left_out": "Left out is everything that happens in the eye and the brain. The pole’s roundness is missing too: on a real pole the stripes crowd together towards its sides."
+      },
+      "symbols": {
+        "s": "speed of the stripes across themselves",
+        "theta": "slope of the stripes against the level",
+        "lambda": "distance from stripe to stripe",
+        "w": "width of the window",
+        "h": "height of the window",
+        "u": "speed of the ends on the sides, upwards",
+        "q": "speed of the ends at top and bottom, to the right",
+        "Nu": "mean number of ends on the two sides",
+        "Nq": "mean number of ends at top and bottom",
+        "V": "true speed of the sheet",
+        "beta": "angle between the true motion and the direction across the stripes",
+        "phi": "mean direction of the ends, above the level",
+        "dk": "distance of the k-th stripe from the window’s middle",
+        "k": "number of the stripe",
+        "xy": "how far the sheet has moved to the right and up",
+        "Vxy": "true velocity of the sheet to the right and up",
+        "r": "speed of the second stripes across themselves"
+      }
+    },
+    "checks": {
+      "cases": {
+        "barberpole": {
+          "high": {
+            "title": "Five times as high as wide: 33.7° off",
+            "setting": "A window of 4 by 20 cm, stripes at a slope of 45°.",
+            "reads": "The mean of all ends. It lies further off the direction across the stripes the longer the window is for its width.",
+            "why": "Checks the ends’ mean direction, less 45°. By hand: arctan(4/6) = 33.7°, as the source says."
+          },
+          "cells": {
+            "title": "What nerve cells report: 23.3°",
+            "setting": "The page’s start: a window three times as high as wide, stripes at a slope of 45°.",
+            "reads": "The mean over the deviations of the cells measured.",
+            "why": "Checks the model against a measurement, not a formula. At 26.6° it lies 14% higher; that holds for this window only. The single cells scatter far more, by some 17°."
+          },
+          "round": {
+            "title": "Round window: straight across, 30°",
+            "setting": "A round window of 10 cm, stripes at a slope of 60°.",
+            "reads": "Straight across stripes that fall to the right is up at a slant.",
+            "why": "Checks the ends’ mean direction when no side is longer. By hand: 90° − 60° = 30°."
+          },
+          "crossed": {
+            "title": "Crossed stripes give the direction away: 60°",
+            "setting": "Crossed stripes at a slope of 30°, the sheet moves at 2 cm/s across the first set.",
+            "reads": "From the two speeds that show follows the direction of the one motion that fits both sets.",
+            "why": "Checks the direction both sets allow together. By hand: V₁ = 2, V₂ = 2 · cos 120° = −1 and β = 60°, so tan α = 3/tan 60° = 1.73 and α = 60°."
+          },
+          "pole": {
+            "title": "A pole, one turn in 10 s: 1.81 cm/s",
+            "setting": "A pole 10 cm across turns once in 10 s, its stripes slope by 30°.",
+            "reads": "With every turn a stripe rises along the side by the lead, like a screw’s thread.",
+            "why": "Checks how fast the ends climb along the sides. By hand: 31.4 cm round, times tan 30° is 18.1 cm in 10 s.",
+            "step": "The source only says what the lead is. Unrolled, a stripe on the pole is a straight line: over the circumference π · D it rises by π · D · tan θ. Divided by the time of a turn, that is the speed. Across the stripes it is 1.57 cm/s, which the page is set to."
+          },
+          "counted": {
+            "title": "Ends counted: along the diagonal, 26.6°",
+            "setting": "A lying window of 12 by 6 cm, stripes at a slope of 30°.",
+            "reads": "On average the ends travel along the window’s diagonal, whatever the stripes’ slope.",
+            "why": "Checks the ends as the page draws them: counted at 20,000 moments while one stripe passes. By hand: arctan(6/12) = 26.6°.",
+            "step": "The source only treats 45°. For any slope: along the height h there are on average h · cos θ/λ ends at the speed s/cos θ, along the width w there are w · sin θ/λ at s/sin θ. Number times speed gives h · s/λ and w · s/λ, and their ratio is h/w."
+          }
+        }
+      },
+      "symbols": {
+        "barberpole_eps": "deviation of the ends from the direction across the stripes",
+        "barberpole_A": "the window’s length divided by its width",
+        "barberpole_epsm": "mean deviation of the cells",
+        "barberpole_N": "number of cells measured",
+        "barberpole_epsi": "deviation of one cell",
+        "barberpole_phi": "mean direction of the ends, above the level",
+        "barberpole_theta": "slope of the stripes against the level",
+        "barberpole_u": "speed of the ends on the sides, upwards",
+        "barberpole_h": "height of the window",
+        "barberpole_w": "width of the window",
+        "barberpole_alpha": "direction of the shared motion, above the level",
+        "barberpole_beta": "angle between the level and the direction across either set",
+        "barberpole_V12": "speed of the first and the second set across themselves",
+        "barberpole_D": "diameter of the pole",
+        "barberpole_T": "time of one turn"
+      }
+    }
+  }
+}

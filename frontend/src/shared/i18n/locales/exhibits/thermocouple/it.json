@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "thermocouple": {
+      "at": {
+        "wires": "Due fili di metalli diversi sono uniti a un capo. Questa punta sta nel forno; gli altri capi sono fissati fuori, a un morsetto. Dietro il morsetto uno strumento mostra pochi millesimi di volt. L’insieme si chiama termocoppia.",
+        "page": "Qui si scalda il forno, si cambiano i fili e si riscalda il morsetto. Si calcola con le tabelle dell’istituto americano di normazione NIST per due coppie di fili normalizzate."
+      },
+      "metals": {
+        "nicr": "Nichel-cromo",
+        "ni": "Nichel",
+        "ptrh": "Platino-rodio",
+        "pt": "Platino"
+      },
+      "terminal": "Morsetto",
+      "view_scene": "A sinistra il forno aperto con la punta dei due fili, al centro il morsetto, a destra lo strumento con millivolt e gradi",
+      "view_chart": "Le tabelle delle due coppie: la tensione cresce con la temperatura, molto di più per la coppia di nichel che per quella di platino",
+      "view_trick": "Tre barre per un morsetto a 0, 20 e 50 °C: la tensione misurata è diversa, ma insieme alla parte del morsetto è sempre la stessa",
+      "chart_caption": "La tensione in funzione della temperatura, contata da 0 °C. I punti sono i due capi dei fili, il tratto verticale è la tensione allo strumento.",
+      "play": {
+        "title": "Scaldi il forno",
+        "hint": "Confronti prima i gradi dello strumento con quelli del forno. Poi cambi la temperatura del morsetto e la faccia contare.",
+        "pair": "I due fili",
+        "pairs": {
+          "k": "Nichel-cromo e nichel",
+          "s": "Platino-rodio e platino",
+          "same": "Due volte lo stesso filo"
+        },
+        "counting": "Lo strumento calcola",
+        "countings": {
+          "without": "Senza il morsetto",
+          "with": "Con il morsetto"
+        },
+        "caption": "La riga superiore dello strumento è la tensione, quella inferiore la temperatura che ne ricava. Il colore dell’incandescenza è calcolato, la sua luminosità no.",
+        "hot": "Temperatura nel forno",
+        "hot_hint": "Il capo caldo dei fili. È segnato 1000 °C.",
+        "cold": "Temperatura del morsetto",
+        "cold_hint": "Il capo freddo dei fili. È segnato 20 °C, una stanza.",
+        "volts": "Tensione allo strumento",
+        "cold_mv": "Valore di tabella del morsetto",
+        "hot_mv": "Valore di tabella del forno",
+        "slope": "Tensione per grado nel forno",
+        "uncorrected": "Letto senza il morsetto",
+        "added": "Con i gradi del morsetto sommati",
+        "status": {
+          "same": "Due volte lo stesso filo: andata e ritorno si annullano e lo strumento non mostra nulla, per quanto caldo sia il forno.",
+          "counted": "{{u}} mV misurati, più {{cold}} mV per il morsetto: secondo la tabella la somma corrisponde a {{hot}} °C, la temperatura del forno.",
+          "level": "Entrambi i capi sono a {{hot}} °C. Senza differenza non c’è tensione, e lo strumento legge 0 °C.",
+          "ice": "{{u}} mV. Il morsetto è a 0 °C, dove comincia anche la tabella: lo strumento legge correttamente {{hot}} °C.",
+          "alone": "{{u}} mV. Lo strumento legge {{read}} °C, {{off}} °C in meno: manca la temperatura del morsetto."
+        }
+      },
+      "model": {
+        "intro": "Dove un filo va dal caldo al freddo, lungo il salto di temperatura nasce una piccola tensione elettrica: l’effetto Seebeck. Quanto vale per grado dipende dal metallo.",
+        "along": "Lo strumento vede la differenza tra i due fili, sommata su tutti i gradi tra il morsetto e il forno. Dove la temperatura resta uguale non si aggiunge nulla, nemmeno nella punta stessa.",
+        "difference": "Per una coppia di fili basta quindi una sola tabella E, che parte da zero a 0 °C. La tensione è la differenza di due valori della tabella.",
+        "reading": "Rovesciata, questa è la misura: alla tensione si somma il valore di tabella del morsetto, la cui temperatura si misura con un comune termometro. Accanto alla somma la tabella dà la temperatura del forno.",
+        "numbers": "Con 1000 °C nel forno e 20 °C al morsetto, la coppia di nichel-cromo e nichel dà 40,48 mV, quella di platino 9,47 mV. Un grado in più nel forno porta 39 e 11,5 microvolt, milionesimi di volt. In questa pagina «nichel» sta in breve per alumel, una lega con circa il 95 % di nichel e un po’ di alluminio, manganese e silicio.",
+        "flame": "Anche alcuni apparecchi a gas hanno una termocoppia: la punta sta nella fiamma pilota e la sua corrente tiene aperta una valvola magnetica. Se la fiamma si spegne, la punta si raffredda e la valvola si chiude. Per queste valvole Wikipedia indica come tipici 25 mV senza bobina collegata. La coppia di nichel di questa pagina richiederebbe circa 620 °C alla punta, con 20 °C al morsetto."
+      },
+      "computed": {
+        "table": "La tabella della coppia di nichel (tipo K) è una formula che il NIST ha adattato a misure: nove potenze della temperatura, una costante e una piccola curva a campana intorno a 127 °C. Per la coppia di platino (tipo S) sono due polinomi che si congiungono a 1064,18 °C.",
+        "slope": "Quanto porta un grado in più è la pendenza della tabella, la differenza tra i coefficienti di Seebeck dei due fili.",
+        "backwards": "Dalla tensione alla temperatura qui non c’è una formula. L’intervallo da 0 a 1300 °C viene dimezzato 60 volte, e ogni volta resta la metà in cui si trova la tensione cercata.",
+        "real": "I fili veri si scostano dalla tabella: per il tipo K la classe di tolleranza più stretta ammette lo 0,4 % della temperatura, quella più larga lo 0,75 %, cioè 4 e 7,5 °C a 1000 °C (cifre di Wikipedia). In un forno caldo, inoltre, i fili invecchiano e la loro tensione si sposta.",
+        "left_out": "Non si calcolano: quanto impiega la punta a diventare calda come il forno, la piccola corrente nello strumento e l’errore del termometro al morsetto."
+      },
+      "symbols": {
+        "V": "tensione allo strumento",
+        "Splus": "coefficiente di Seebeck del filo al polo positivo",
+        "Sminus": "coefficiente di Seebeck del filo al polo negativo",
+        "Th": "temperatura nel forno",
+        "Tk": "temperatura del morsetto",
+        "E": "tabella della coppia di fili, zero a 0 °C",
+        "T": "temperatura",
+        "ci": "numeri adattati del polinomio",
+        "a0": "altezza della curva a campana",
+        "a1": "strettezza della curva a campana, negativa",
+        "a2": "centro della curva a campana",
+        "S": "tensione della coppia per grado"
+      },
+      "sweet": {
+        "trick": "Ecco come si misurano 1000 gradi: si misura solo una differenza e si aggiunge il capo freddo. I due fili dicono di quanto il forno è più caldo del morsetto. Se il morsetto sta in acqua e ghiaccio, basta così. Se è più caldo manca un pezzo, e quel pezzo sta nella stessa tabella.",
+        "caption": "Sempre 1000 °C nel forno, il morsetto a 0, 20 e 50 °C. Barra lunga: tensione misurata. Pezzetto in fondo: valore di tabella del morsetto.",
+        "degrees": "Si possono però sommare solo i millivolt, non i gradi. Con la coppia di platino e 50 °C al morsetto lo strumento mostra 9,288 mV; da soli vorrebbero dire 974 °C. 974 e 50 fanno 1024, cioè 24 gradi di troppo. A 50 °C, infatti, un grado porta solo 6,5 microvolt, a 1000 °C sono 11,5.",
+        "myth": "Spesso si dice che la tensione nasca nella punta unita. In realtà nasce lungo i fili, dove la temperatura cambia. Per questo servono due metalli diversi: lo stesso filo all’andata e al ritorno si annulla."
+      }
+    },
+    "checks": {
+      "symbols": {
+        "thermocouple_V": "tensione allo strumento",
+        "thermocouple_E": "tabella della coppia di fili, zero a 0 °C",
+        "thermocouple_Th": "temperatura nel forno",
+        "thermocouple_Tk": "temperatura del morsetto",
+        "thermocouple_S": "tensione della coppia per grado",
+        "thermocouple_T0": "temperatura letta senza il morsetto",
+        "thermocouple_dn": "numeri del NIST per il cammino inverso, da d₀ a d₉"
+      },
+      "cases": {
+        "thermocouple": {
+          "table_k": {
+            "title": "Coppia di nichel a 1000 °C: 41,276 mV",
+            "setting": "Nichel-cromo e nichel, 1000 °C nel forno, 0 °C al morsetto.",
+            "reads": "La tabella del tipo K riporta 41,276 mV a 1000 °C.",
+            "why": "Verifica la formula della coppia di nichel con la tabella stampata. Qui sono 41,2756 mV; è ammesso l’arrotondamento della tabella."
+          },
+          "table_s": {
+            "title": "Coppia di platino a 1000 °C: 9,587 mV",
+            "setting": "Platino-rodio e platino, 1000 °C nel forno, 0 °C al morsetto.",
+            "reads": "La tabella del tipo S riporta 9,587 mV a 1000 °C.",
+            "why": "Verifica la formula della coppia di platino con la tabella stampata. Qui sono 9,5871 mV; è ammesso l’arrotondamento della tabella."
+          },
+          "cold_end": {
+            "title": "Il morsetto conta: 40,478 mV",
+            "setting": "Nichel-cromo e nichel, 1000 °C nel forno, 20 °C al morsetto.",
+            "reads": "La tensione è E(1000 °C) − E(20 °C), cioè 41,276 − 0,798 mV.",
+            "why": "Verifica che lo strumento veda una differenza. Qui sono 40,4775 mV; è ammesso l’arrotondamento dei due valori di tabella."
+          },
+          "forgotten": {
+            "title": "Il morsetto dimenticato: 974,0 °C",
+            "setting": "Platino-rodio e platino, 1000 °C nel forno, 50 °C al morsetto. Si confronta il riquadro «Letto senza il morsetto».",
+            "reads": "Il NIST dà numeri appositi per passare dalla tensione alla temperatura. Con essi 9,587 − 0,299 = 9,288 mV portano a 974,0 °C.",
+            "why": "Verifica la lettura all’indietro della tabella, fatta qui senza la formula inversa del NIST. È ammesso quanto pesano le tensioni arrotondate, circa un decimo di grado."
+          },
+          "sensitivity": {
+            "title": "Circa 41 microvolt per grado",
+            "setting": "Nichel-cromo e nichel, 100 °C nel forno, 0 °C al morsetto.",
+            "reads": "Wikipedia indica per il tipo K una sensibilità di circa 41 µV/°C. Su 100 °C sono 4,1 mV.",
+            "why": "Confronta la tabella con la consueta regola pratica. Qui sono 4,096 mV; è ammesso l’arrotondamento di 41."
+          },
+          "slope": {
+            "title": "Un grado in più a 1000 °C: 39,0 µV",
+            "setting": "Nichel-cromo e nichel, 1000 °C nel forno. Si confronta il riquadro «Tensione per grado nel forno».",
+            "reads": "La tabella E è l’integrale dei coefficienti di Seebeck, quindi la sua pendenza è la differenza dei due.",
+            "why": "Verifica la pendenza della formula con i valori vicini della tabella. Qui sono 38,98 µV/K; l’arrotondamento della tabella ammette 0,05.",
+            "step": "La tabella riporta 40,885 mV a 990 °C e 41,665 mV a 1010 °C. La differenza è 0,780 mV su 20 °C, quindi 0,0390 mV o 39,0 µV per grado."
+          }
+        }
+      }
+    }
+  }
+}

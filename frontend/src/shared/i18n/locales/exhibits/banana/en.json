@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "banana": {
+      "at": {
+        "plate": "A banana lies on a plate, a person stands beside it. Both contain potassium, and a small part of all potassium is radioactive. Every spark on the plate is an atom that is just decaying.",
+        "eat": "Let the banana tick for a minute, then press “Eat”. How much more radioactive does the person become? Everything is computed, nothing measured."
+      },
+      "view_scene": "Bananas on a plate and a person beside them; dots show where potassium atoms are just decaying",
+      "view_ladder": "Nine radiation doses one below the other, on a scale where equal distances are equal multiples",
+      "view_chart": "Chart: the extra potassium after one banana over three days, with two different half-times in the body",
+      "play": {
+        "title": "Banana and person",
+        "hint": "First the clock counts decays for a minute. After the meal time runs faster, until the extra potassium is nearly all gone.",
+        "caption": "On the plate every dot is one decay, in the person every dot stands for a hundred. Bq means becquerel: decays per second.",
+        "plate": "Plate",
+        "person": "Person",
+        "counted": "counted: {{count}}",
+        "since": "{{time}} after the meal",
+        "surplus": "plus {{bq}} from the meal",
+        "eat": "Eat",
+        "count": "Bananas",
+        "mass": "One banana without its skin",
+        "mass_hint": "118 g is a medium banana. 100 g hold 358 mg of potassium on average; the samples examined had 308 to 426 mg.",
+        "person_kg": "The person’s weight",
+        "person_hint": "Computed for adults: 0.18% of their weight is potassium.",
+        "half": "Half of the extra gone after",
+        "half_hint": "After a dose of potassium, half of it appears in the urine in the first 4 to 6 hours. 720 hours, or 30 days, are behind the usual “banana dose”.",
+        "plate_tile": "Decays per second, plate",
+        "body_tile": "Decays per second, person",
+        "potassium_tile": "Potassium on the plate",
+        "own_tile": "Potassium in the person",
+        "k40_tile": "of it potassium-40",
+        "extra_tile": "Extra dose from the meal",
+        "status": {
+          "running": "The clock is counting …",
+          "leaving": "The extra potassium is leaving the body …",
+          "start": "On the plate {{plate}} atoms decay per second on average, in the person {{person}}.",
+          "counted": "In {{seconds}} s, {{count}} atoms have decayed on the plate. The mean would be {{mean}}.",
+          "eaten": "{{time}} after the meal {{left}}% of the extra potassium is still there. Until all of it has gone it gives as much dose as the body’s own potassium in {{like}}."
+        }
+      },
+      "ladder": {
+        "meal": "This meal, in the model",
+        "usual": "One banana, as usually quoted",
+        "own_day": "Own potassium, one day",
+        "dental": "Dental X-ray",
+        "flight": "Flight across the Atlantic",
+        "own_year": "Own potassium, one year",
+        "head_ct": "CT scan of the head",
+        "swiss_year": "Everything, Switzerland, one year",
+        "blood": "Changes in the blood readily observed",
+        "caption": "Every step to the right is a multiple, not an addition. Flight, X-ray, CT and blood: UK Health Security Agency. Switzerland: Federal Office of Public Health. Usual banana: US Environmental Protection Agency."
+      },
+      "chart": {
+        "axis_bq": "Extra potassium, Bq",
+        "axis_time": "Time after the meal",
+        "days": "half gone after 30 days",
+        "hours": "after 5 hours",
+        "caption": "The area under a curve is the number of extra decays, and so the dose. The body’s own potassium with nearly 4000 Bq would lie some 300 times as high as the chart."
+      },
+      "model": {
+        "intro": "Potassium is a metal that every cell needs. About one potassium atom in 8600 is potassium-40, and that is radioactive: at some moment it decays by itself into calcium or argon and sends out radiation. Half of it has decayed after 1.25 billion years. That one decays all the time nevertheless is due to the huge number of atoms.",
+        "activity": "The decays per second: the number of potassium-40 atoms, divided by the mean time an atom lasts.",
+        "numbers": "A gram of potassium thus has 31.5 decays per second. A medium banana holds 0.42 g, which makes 13 per second. A person of 70 kg carries 126 g of potassium, 15 mg of it potassium-40, and has 3972 per second, some 300 times as many.",
+        "surplus_intro": "The body regulates its potassium: what is too much is excreted, mainly by the kidneys. The model assumes that the potassium eaten is taken up whole and then leaves with a fixed half-time. The 5 hours at the start are our choice, the middle of the 4 to 6 hours in which half of a dose of potassium appears in the urine.",
+        "surplus": "So much of the extra potassium is still there after the time t. After every half-time it is half as much.",
+        "dose": "The extra dose: all the extra decays, spread over the whole body. The factor h comes from the United Nations’ radiation committee, UNSCEAR, and is rounded. The sievert (Sv) measures how strongly radiation acts on the body.",
+        "official": "For the body’s own potassium this gives 170 µSv a year. The Swiss Federal Office of Public Health writes (our translation): “A person is thus – regardless of their eating habits – always exposed to potassium-40 to the same degree (around 0.2 mSv a year).”",
+        "real": "In reality it does not go so smoothly: a part of the potassium first moves into the cells, mainly of the muscles, and comes back over hours. How fast it goes differs from person to person. That changes the dose of the meal, but not that it stays small beside the body’s own potassium.",
+        "geiger": "Why the decays come in bursts:",
+        "radon": "Where the largest natural part of the dose in Switzerland comes from:"
+      },
+      "computed": {
+        "closed": "Activity, remainder and dose are finished formulas; nothing is followed step by step. Chance decides only when an atom decays.",
+        "wait": "The pause until the next decay. None of the atoms knows of the others, so short pauses are frequent and long ones rare. Every restart shows another minute.",
+        "left_out": "Left out are the radioactive carbon in person and banana, traces of other radioactive substances, the way through stomach and gut, and the part of the radiation that leaves the body. Children have other values."
+      },
+      "sweet": {
+        "level": "Whoever eats bananas does not pile up potassium. The body already has its store and keeps it at about the same size, with or without the banana. Only the surplus acts in addition, and only until it is excreted.",
+        "like": "In this time as many atoms decay in the body’s own potassium as in the surplus of a meal until it is gone.",
+        "why": "For a medium banana and 5 hours this is 87 seconds: it brings as much dose as the body gives itself in a minute and a half, 0.47 nSv. Mostly one reads of 0.1 µSv, some 200 times as much. Behind it is the assumption that the atoms stay for 30 days. That is roughly true of the single potassium-40 atoms. But since others leave in their place, the person is not more radioactive for 30 days. Even then a banana would equal only 3.5 hours of the body’s own potassium."
+      },
+      "symbols": {
+        "A": "activity: decays per second",
+        "T": "half-life of potassium-40",
+        "a": "share of potassium-40 among all potassium atoms",
+        "m": "mass of the potassium on the plate",
+        "M": "mass of one mole of potassium",
+        "NA": "Avogadro’s number: atoms in one mole",
+        "E": "extra activity in the body",
+        "E0": "extra activity right after the meal",
+        "t": "time since the meal",
+        "tau": "time after which half of the surplus is gone",
+        "D": "extra dose from the meal",
+        "h": "dose per year for every becquerel per kilogram of body",
+        "K": "the person’s weight",
+        "wait": "pause until the next decay",
+        "u": "random number between 0 and 1",
+        "tstar": "time in which the body’s own potassium gives as much dose",
+        "AK": "activity of the body’s own potassium"
+      }
+    },
+    "checks": {
+      "cases": {
+        "banana": {
+          "potassium40": {
+            "title": "Pure potassium-40",
+            "setting": "One banana of 118 g, a person of 70 kg.",
+            "reads": "UNSCEAR uses 2.6 · 10⁸ Bq per kilogram.",
+            "why": "Checks half-life and number of atoms together. The source rounds to two digits."
+          },
+          "half_gram": {
+            "title": "Half a gram of potassium",
+            "setting": "One banana of 140 g; it holds half a gram of potassium.",
+            "reads": "Wikipedia, “Banana equivalent dose”: 31 decays per second and gram, so about 15.",
+            "why": "Checks a banana’s activity. Both of the source’s numbers are rounded."
+          },
+          "person": {
+            "title": "A person of 70 kg",
+            "setting": "A person of 70 kg with 126 g of potassium.",
+            "reads": "Wikipedia, “Potassium-40”: 3850 Bq, the lower of two values.",
+            "why": "Checks the activity of the body’s own potassium. The page uses newer values for half-life and share, so 4% is allowed."
+          },
+          "own_year": {
+            "title": "The dose of one’s own potassium",
+            "setting": "A person of 70 kg, for one year.",
+            "reads": "UNSCEAR: 0.165 mSv a year for adults.",
+            "why": "Checks the way from becquerel to dose. UNSCEAR rounds to 55 Bq per kilogram on the way, the page has 56.7."
+          },
+          "thirty_days": {
+            "title": "If the potassium stayed for 30 days",
+            "setting": "Half of the extra is gone only after 720 hours.",
+            "reads": "The US Environmental Protection Agency uses 5.02 nSv per becquerel eaten, as Wikipedia gives it.",
+            "why": "Holds the model against an independent calculation with the same half-time of 30 days. The International Commission on Radiological Protection gives 6.2 nSv; the model is 18% away from that."
+          },
+          "hours": {
+            "title": "A minute and a half of one’s own potassium",
+            "setting": "One banana of 118 g, a person of 70 kg, 5 hours.",
+            "reads": "87.06 seconds, worked by hand.",
+            "why": "Checks the time in which the body’s own potassium gives as much dose. The dose’s factor cancels.",
+            "step": "Potassium eaten divided by the body’s own, times the mean stay. With a half-time of 5 hours that is 5 h/ln 2, or 7.2 hours. The 5 hours are the middle of the source’s 4 to 6 hours."
+          }
+        }
+      },
+      "symbols": {
+        "banana_E0": "extra activity right after the meal",
+        "banana_tau": "time after which half of the surplus is gone",
+        "banana_As": "activity of one kilogram of pure potassium-40",
+        "banana_T": "half-life of potassium-40",
+        "banana_NA": "Avogadro’s number: atoms in one mole",
+        "banana_M40": "mass of one mole of potassium-40",
+        "banana_A": "activity: decays per second",
+        "banana_m": "mass of the potassium on the plate",
+        "banana_AK": "activity of the body’s own potassium",
+        "banana_H": "dose of the body’s own potassium in one year",
+        "banana_h": "dose per year for every becquerel per kilogram of body",
+        "banana_K": "the person’s weight",
+        "banana_D": "extra dose from the meal",
+        "banana_tstar": "time in which the body’s own potassium gives as much dose",
+        "banana_mK": "mass of the potassium in the person"
+      }
+    }
+  }
+}

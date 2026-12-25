@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "matchstick": {
+      "at": {
+        "match": "Una cerilla de seguridad, un roce por la caja, y arde. El papel de lija roza igual de bien, pero allí la misma cabeza normalmente no se enciende. La banda de la caja no es solo áspera: contiene fósforo rojo.",
+        "page": "Aquí la frota usted, lo bastante despacio para mirar. Elige cerilla y superficie, ajusta velocidad y fuerza, y ve cuánto se calienta bajo la cabeza y cuánto tendría que calentarse."
+      },
+      "view_scene": "Una cerilla se desliza sobre una superficie áspera; arriba a la izquierda, la cabeza vista desde abajo con los puntos que tocan; a la derecha, un termómetro con el lugar más caliente y una raya en la temperatura de ignición",
+      "view_chart": "La temperatura del lugar más caliente según la velocidad del roce, con las tres temperaturas de ignición como líneas horizontales",
+      "view_trick": "La velocidad necesaria para las tres parejas en barras: la más corta en la banda, la más larga para la misma cabeza sobre papel de lija",
+      "play": {
+        "title": "Frote la cerilla",
+        "hint": "Frótela primero en la banda y luego, con el mismo roce, sobre papel de lija. ¿Qué velocidad hace falta allí para que se encienda?",
+        "pair": "Qué cerilla sobre qué superficie",
+        "pair_strip": "De seguridad en la banda",
+        "pair_sandpaper": "De seguridad sobre lija",
+        "pair_anywhere": "Universal sobre lija",
+        "surface_strip": "Banda con fósforo rojo",
+        "surface_sandpaper": "Papel de lija, sin fósforo",
+        "speed_m_s": "Velocidad del roce",
+        "speed_m_s_hint": "Cuatro veces más rápido calienta aquí más o menos el doble. La marca está en 1 m/s.",
+        "force_n": "Fuerza sobre la cabeza",
+        "force_n_hint": "Cuatro veces más fuerza calienta solo 1,4 veces más. La marca está en 1 N, más o menos el peso de una tableta de chocolate.",
+        "spots": "Puntos que tocan",
+        "spots_hint": "Cuantos menos son, más grande y más caliente es cada uno. La marca está en 10; el número es supuesto.",
+        "strip_c": "Temperatura de ignición en la banda",
+        "strip_c_hint": "Supuesta, ninguna fuente la da. A la izquierda, los 34 °C del fósforo blanco; a la derecha, los 180 °C de la cabeza sola. La marca está en 100 °C.",
+        "status": {
+          "lights": "Arde: el lugar más caliente llega a {{hot}} °C, y en este modelo bastan {{need}} °C. Para eso alcanza con {{speed}} m/s.",
+          "none": "No arde: el lugar más caliente llega a {{hot}} °C, y harían falta {{need}} °C. El roce tendría que ir a {{speed}} m/s.",
+          "assumed": "Los {{need}} °C en la banda son un supuesto."
+        },
+        "hottest": "Lugar más caliente",
+        "needed": "Se enciende desde",
+        "needed_speed": "Velocidad necesaria",
+        "radius": "Radio de un punto de contacto",
+        "contact": "Tiempo de roce en un punto",
+        "heat": "Calor del roce por superficie",
+        "work": "Trabajo de todo el roce",
+        "warm": "La cabeza entera se calentaría",
+        "more": "Calor de la cabeza entre trabajo del roce",
+        "caption": "Aquí cada roce dura 2,4 s, sea cual sea su velocidad, y si se enciende, lo hace tras algo menos de un tercio del camino. Arriba a la izquierda, los puntos que tocan, dibujados al doble de su tamaño en una cabeza de 2,5 mm. A la derecha, el termómetro; acaba en 300 °C, el número sigue."
+      },
+      "chart": {
+        "curve": "lugar más caliente",
+        "strip": "banda (supuesta)",
+        "sandpaper": "cabeza sola, 180 °C",
+        "anywhere": "universal, 120 °C",
+        "caption": "Donde la curva corta una línea, empieza a arder en este modelo. La curva no depende de la superficie, solo cambia la línea. La imagen acaba en 300 °C."
+      },
+      "model": {
+        "intro": "La cabeza y la superficie son ásperas. Solo se tocan en unos pocos puntos diminutos, y allí nace todo el calor del roce.",
+        "spots": "Cada punto cede hasta que soporta su parte de la fuerza. Más fuerza lo agranda, más puntos hacen más pequeño cada uno.",
+        "heat": "Tanto calor nace cada segundo en cada metro cuadrado de un punto de contacto. Crece con la velocidad.",
+        "flash": "Tanto más caliente que su entorno se pone el lugar más caliente de un punto de contacto. La velocidad aparece también en el denominador: cuanto más rápido avanza el contacto, menos tiempo calienta el mismo lugar.",
+        "numbers": "Con 1 N, 1 m/s y 10 puntos: cada uno tiene un radio de 36 milésimas de milímetro y recibe 12,5 W por milímetro cuadrado. Un lugar se frota solo durante 71 millonésimas de segundo y aun así llega a 144 °C. En este modelo vale para cualquier superficie.",
+        "chemistry": "La cabeza contiene clorato de potasio, que cede oxígeno, y combustibles como azufre y cola. En un horno se enciende sola a entre 180 y 200 °C. Al rozar la banda se le mezcla un poco de fósforo rojo, que reacciona con el clorato ya a menor temperatura. Esa primera chispa enciende la cabeza. Las cerillas universales llevan un compuesto de fósforo en la propia cabeza; en un horno se encienden a unos 120 °C.",
+        "history": "La idea de llevar el fósforo a una superficie propia la tuvo en 1844 el sueco Gustaf Erik Pasch. Antes las cabezas llevaban fósforo blanco, que se inflama con facilidad y enfermaba a la gente de las fábricas. En 1906, un acuerdo firmado en Berna lo prohibió en las cerillas.",
+        "flame": "Qué detiene una llama que ya arde lo muestra:"
+      },
+      "computed": {
+        "closed": "Todo tiene fórmulas cerradas, nada se calcula por pasos de tiempo. La fórmula del lugar más caliente es de Greenwood y une dos límites conocidos, muy lento y muy rápido.",
+        "speed": "La misma fórmula despejada para la velocidad: así de rápido tiene que ser el roce para que el lugar más caliente alcance la temperatura de ignición.",
+        "balance": "El trabajo de todo el roce repartido por toda la cabeza: así de poco se calentaría en promedio.",
+        "values": "Con fuente: las temperaturas de ignición en un horno, la masa de una cabeza, de 10 a 20 mg, y los 58 J que da al arder. Una segunda fuente da unos 200 °C para el horno y unos 170 °C para las cerillas universales; la página toma los valores más bajos. Supuestos: rozamiento 0,5, dureza 25 MPa, conductividad térmica 0,5 W/(m·K), densidad 1800 kg/m³, capacidad calorífica 1000 J/(kg·K), una cabeza de 15 mg, un roce de 3 cm y todo lo que está en los controles. Por eso las temperaturas de aquí son órdenes de magnitud, no medidas.",
+        "open": "Cómo se enciende exactamente una cerilla no está del todo aclarado. Las fuentes dicen que con el fósforo hace falta menos temperatura, pero no cuánta menos. Probablemente ayudan también la mezcla y la presión, no solo el calor.",
+        "left_out": "Omitido: que las superficies reales son ásperas a muchas escalas, para lo que la fórmula clásica puede errar mucho; que parte del calor va a la superficie; que un horno dispone de mucho tiempo y un punto de roce solo de microsegundos, para lo que probablemente haría falta más temperatura; y cómo se propaga la primera chispa por la cabeza."
+      },
+      "sweet": {
+        "trick": "La banda no calienta más el roce. Baja el listón. Con los 100 °C supuestos, el lugar más caliente tiene que calentarse 80 K; sin fósforo, 160 K, el doble. Como en un roce rápido el calentamiento crece solo más o menos con la raíz cuadrada de la velocidad, el roce tiene que ser para ello casi cuatro veces más rápido: 1,64 en vez de 0,42 m/s.",
+        "caption": "Así de rápido tiene que ser el roce, calculado para 1 N y 10 puntos. Tras cada nombre está la temperatura que hay que alcanzar; la de la banda es supuesta.",
+        "speck": "Solo se calienta una mota. Todo el roce hace un trabajo de 15 mJ; repartido por toda la cabeza sería 1 K. La cabeza ardiendo da 58 J, casi cuatro mil veces más. Eso basta para encender la parafina de la madera. La mano solo da el empujón.",
+        "without": "Así que la cabeza no está del todo atada a su caja. Frotada con bastante velocidad y fuerza, en el modelo se enciende también sobre papel de lija, y hay quien de verdad la enciende sin la banda, en un cristal. Por accidente no pasa casi nunca, y por eso se llama cerilla de seguridad."
+      },
+      "symbols": {
+        "r": "radio de un punto que toca",
+        "F": "fuerza sobre la cabeza",
+        "n": "número de puntos que tocan",
+        "H": "dureza de la cabeza: la presión a la que cede",
+        "q": "calor del roce por segundo y superficie",
+        "mu": "coeficiente de rozamiento",
+        "v": "velocidad del roce",
+        "dT": "calentamiento del lugar más caliente",
+        "kappa": "conductividad térmica de la cabeza",
+        "D": "difusividad térmica: con qué rapidez se extiende el calor en la cabeza",
+        "vz": "velocidad necesaria",
+        "a": "calentamiento por cada m/s en un roce muy lento",
+        "h": "magnitud auxiliar: cuánto frena la velocidad",
+        "dTh": "calentamiento de toda la cabeza",
+        "s": "longitud del roce",
+        "m": "masa de la cabeza",
+        "c": "capacidad calorífica de la cabeza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "matchstick": {
+          "oven": {
+            "title": "La cabeza sola en un horno: unos 200 °C",
+            "setting": "Una cerilla de seguridad sobre papel de lija. Se compara la casilla «Se enciende desde».",
+            "reads": "Solo por calor, las cerillas de seguridad se encienden a unos 200 °C y las universales a unos 170 °C. Otra fuente da de 180 a 200 °C y unos 120 °C.",
+            "why": "Contrasta dos fuentes. La página toma el extremo inferior, 180 °C, y queda así un 10 % por debajo de la patente."
+          },
+          "heat": {
+            "title": "Lo que da una cabeza al arder: 14 cal",
+            "setting": "Vale para toda cabeza y no depende de ningún control.",
+            "reads": "Una cabeza que arde da unos 58 J, 14 calorías.",
+            "why": "Comprueba solo la conversión: 14 calorías son 58,6 J. Ambos números están en la misma frase de la misma fuente; que una cabeza dé realmente tanto, esto no lo muestra."
+          },
+          "flash": {
+            "title": "El lugar más caliente: 124,4 K más",
+            "setting": "1 N, 1 m/s y 10 puntos en la banda.",
+            "reads": "La fórmula une las temperaturas máximas conocidas para el deslizamiento lento y el rápido.",
+            "why": "Comprueba el núcleo de la página, del roce a la temperatura.",
+            "step": "Un punto tiene un radio de 35,7 µm. En un roce muy lento serían 892 K por cada m/s. Bajo la raíz está 51,44, la raíz es 7,17, y 892 entre 7,17 da 124,4 K."
+          },
+          "heating": {
+            "title": "Un roce muy rápido: 746,8 K",
+            "setting": "5 N, 5 m/s y un solo punto.",
+            "reads": "Una fórmula de la protección contra incendios dice cuánto tarda un material en encenderse bajo un flujo de calor.",
+            "why": "Comprueba el extremo rápido por otro camino: un lugar se calienta mientras el contacto pasa sobre él. La página llega a 746,6 K.",
+            "step": "El contacto tiene un radio de 252 µm y ha pasado en 101 µs. Calienta con 62,5 W por mm². La fórmula despejada para el calentamiento da 746,8 K."
+          },
+          "quick": {
+            "title": "Así de rápido tiene que ser el roce: 0,425 m/s",
+            "setting": "1 N y 10 puntos en la banda, temperatura de ignición 100 °C.",
+            "reads": "Con el fósforo basta una temperatura menor que para la cabeza sola. Cuánto menor no lo dice la fuente; los 100 °C son un supuesto.",
+            "why": "Comprueba la velocidad necesaria, que la página da para cada pareja.",
+            "step": "Se busca la velocidad a la que la fórmula da 80 K. Dividiendo una y otra vez por la mitad entre 0 y 5 m/s se llega a 0,425 m/s."
+          },
+          "warm": {
+            "title": "Toda la cabeza: 1 K",
+            "setting": "1 N a lo largo de 3 cm, una cabeza de 15 mg.",
+            "reads": "Una cabeza pesa entre 0,01 y 0,02 g.",
+            "why": "Comprueba que el roce calienta solo una mota y no la cabeza.",
+            "step": "0,5 por 1 N por 0,03 m son 15 mJ. Calentar la cabeza 1 K requiere 15 mg por 1000 J/(kg·K), también 15 mJ."
+          }
+        }
+      },
+      "symbols": {
+        "matchstick_needed": "temperatura de ignición",
+        "matchstick_Wh": "energía que da la cabeza al arder",
+        "matchstick_t": "tiempo que tarda un contacto en pasar sobre un lugar",
+        "matchstick_rho": "densidad de la cabeza",
+        "matchstick_room": "temperatura del entorno",
+        "matchstick_dT": "calentamiento del lugar más caliente",
+        "matchstick_q": "calor del roce por segundo y superficie",
+        "matchstick_r": "radio de un punto que toca",
+        "matchstick_kappa": "conductividad térmica de la cabeza",
+        "matchstick_v": "velocidad del roce",
+        "matchstick_D": "difusividad térmica: con qué rapidez se extiende el calor en la cabeza",
+        "matchstick_dTh": "calentamiento de toda la cabeza",
+        "matchstick_mu": "coeficiente de rozamiento",
+        "matchstick_F": "fuerza sobre la cabeza",
+        "matchstick_s": "longitud del roce",
+        "matchstick_m": "masa de la cabeza",
+        "matchstick_c": "capacidad calorífica de la cabeza"
+      }
+    }
+  }
+}

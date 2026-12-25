@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "dimmer": {
+      "at": {
+        "knob": "Au mur se trouve un bouton rotatif, et la lampe baisse sans à-coups. On croirait que le bouton freine le courant comme un robinet l’eau. En réalité, il y a derrière un interrupteur qui travaille très vite.",
+        "page": "Le courant de la prise change sans cesse de sens, sa tension monte et descend par ondes. Une demi-onde dure 10 ms, un centième de seconde. Vous voyez ici quel morceau le variateur en laisse à la lampe."
+      },
+      "view_scene": "À gauche, deux demi-ondes de la tension du réseau, le morceau bloqué en tirets, celui qui passe rempli, et dessous la lumière de la lampe ; à droite, l’interrupteur et la lampe",
+      "view_chart": "Puissance et lumière de la lampe selon le temps bloqué : peu de changement au début et à la fin, beaucoup au milieu",
+      "view_slices": "La puissance d’une demi-onde en quatre tranches de même durée : celles du bord portent peu, celles du milieu beaucoup",
+      "scene": {
+        "voltage": "Tension à la lampe",
+        "light": "Lumière de la lampe"
+      },
+      "play": {
+        "title": "Tournez le variateur",
+        "hint": "Bloquez d’abord un quart du temps, 2,5 ms, puis la moitié. Choisissez ensuite la lampe sans rémanence.",
+        "edge": "Ce que le variateur bloque",
+        "edge_leading": "Le début",
+        "edge_trailing": "La fin",
+        "lamps": "Quelle lampe",
+        "lamps_filament": "À filament",
+        "lamps_quick": "Sans rémanence",
+        "blocked": "Temps bloqué par demi-onde",
+        "blocked_hint": "De 0 (pleine lumière) à 10 ms (obscurité). Marqués : un, deux et trois quarts.",
+        "lag": "Inertie de la lumière",
+        "lag_hint": "Avec quelle lenteur la lumière suit la puissance. Marqué : un filament ; à 0, elle suit aussitôt.",
+        "status": {
+          "full": "Le variateur laisse tout passer.",
+          "none": "Le variateur bloque toute l’onde : la lampe reste éteinte.",
+          "leading": "Le variateur bloque les premières {{ms}} ms de chaque demi-onde. {{pct}} % de la puissance passent.",
+          "trailing": "Le variateur bloque les dernières {{ms}} ms de chaque demi-onde. {{pct}} % de la puissance passent.",
+          "out": "Tant qu’il bloque, cette lampe est éteinte.",
+          "swings": "La lumière oscille de {{pct}} % autour de son milieu."
+        },
+        "share": "Puissance qui passe",
+        "lamp": "Puissance de la lampe",
+        "rms": "Tension à la lampe",
+        "rms_note": "valeur efficace",
+        "jump": "Saut de la tension",
+        "light": "Lumière d’une lampe à filament",
+        "light_note": "selon une règle empirique",
+        "ripple": "Oscillation de la lumière",
+        "ripple_note": "autour de son milieu, 100 fois par seconde",
+        "resistor": "Une résistance à la place du variateur brûlerait",
+        "caption": "En haut, la tension du réseau, {{peak}} V à la crête : en tirets, ce qui est bloqué. En bas, la lumière. L’éclat de la lampe dessinée suit sa racine carrée et oscille donc le plus souvent moins. Tout va ici deux cents fois plus lentement qu’en réalité."
+      },
+      "chart": {
+        "power": "puissance",
+        "light": "lumière d’une lampe à filament (règle empirique)",
+        "time": "temps qui passe",
+        "axis": "bloqué, ms par demi-onde",
+        "caption": "Ce qui reste de la puissance et de la lumière. Les points sont votre réglage."
+      },
+      "slices": {
+        "caption": "Une demi-onde en quatre tranches de 2,5 ms. Au-dessus, la part de la puissance que chacune porte."
+      },
+      "model": {
+        "intro": "Dans chaque demi-onde, le variateur attend un moment, puis ferme le circuit. Quand la tension passe par zéro, il l’ouvre de nouveau. Cela arrive cent fois par seconde. Le morceau d’onde qui passe reste tel quel ; il est seulement plus court.",
+        "moment": "La puissance dans une résistance croît comme le carré de la tension. Près du passage par zéro elle est infime, à la crête le double de la moyenne. Tant que le variateur bloque, elle est nulle. Ici il bloque le début ; s’il bloque la fin, la même chose vaut en miroir.",
+        "share": "Additionnée sur le temps qui passe, il reste cette part de la pleine puissance. Avec la moitié du temps bloquée (α = π/2), c’est exactement la moitié, si la résistance ne change pas : 30 W sur 60.",
+        "lag": "La lumière suit la puissance avec retard. Si la puissance dépasse la lumière, celle-ci augmente, sinon elle baisse. Un filament est chaud et met du temps à refroidir : ici τ = 10,5 ms, environ une demi-onde.",
+        "ripple": "C’est pourquoi la lampe à filament ne s’éteint pas. Dans ce modèle, sa lumière oscille de 15 % autour de son milieu sans variateur, et de 29 % avec la moitié du temps bloquée. Une lampe sans inertie, elle, est alors tout à fait éteinte pendant 5 ms dans chaque demi-onde.",
+        "eye": "Cent changements par seconde ne se voient en général pas comme un vacillement. Mais ce qui bouge dans une telle lumière peut sembler avancer par saccades. À partir de quand une lumière paraît calme :",
+        "led": "Les diodes lumineuses n’ont presque pas de rémanence. Ce qu’on voit dépend de l’électronique de la lampe : les unes lissent bien la lumière, d’autres non. Certaines de ces lampes oscillent plus avec un variateur que sans, et certains couples de lampe et de variateur s’entendent mal.",
+        "buzz": "Le bourdonnement vient lui aussi de la commutation. Avec la moitié du temps bloquée, la tension saute d’un coup de 0 à 325 V. Le courant soudain secoue la bobine d’arrêt du variateur, et parfois le filament lui-même."
+      },
+      "computed": {
+        "how": "On calcule avec 230 V et 50 Hz, un interrupteur idéal et une lampe qui prend 60 W sans variateur et dont la résistance ne change pas. Tout a des formules closes ; seuls l’instant le plus clair et le plus sombre sont cherchés.",
+        "effective": "La tension efficace est la tension continue qui donnerait autant de chaleur. À la moitié de la puissance, elle vaut 163 V, et non 115.",
+        "light": "Une règle empirique pour les lampes à filament : la lumière croît comme la tension à la puissance 3,4. À 163 V, soit la moitié de la puissance dans ce modèle, il ne reste ainsi que 31 % de la lumière : avec le fil moins chaud, une plus grande part de la puissance part en chaleur invisible et une plus petite en lumière. Une vraie lampe à filament prend à 163 V plus de la moitié de la puissance, car son fil moins chaud a moins de résistance.",
+        "measured": "Loin de la tension nominale, la règle est grossière. À la moitié de la tension, elle donne 9 % de la lumière ; sur de vraies lampes avec variateur, une étude américaine a mesuré environ 15 %.",
+        "resistor": "Autrefois, on baissait la lumière avec une résistance devant la lampe. Pour que la lampe reçoive autant de puissance, la résistance brûle celle-ci.",
+        "lag": "L’inertie τ = 10,5 ms est choisie pour que la lumière sans variateur oscille de 15 %, comme l’indique une revue pour les lampes à filament à 50 Hz. À 60 Hz, le modèle donnerait 13 % ; la même revue y indique 6 à 10 %. Les 29 % avec la moitié du temps bloquée sont donc une estimation.",
+        "left_out": "On laisse de côté que la résistance du filament change avec sa température. L’inertie de la lampe change aussi avec elle, et sa lumière croît plus vite que sa chaleur. Manquent encore les petites pertes du variateur, sa bobine et l’électronique des lampes à diodes."
+      },
+      "sweet": {
+        "trick": "Un quart du temps n’est pas un quart de la puissance. Le premier et le dernier quart de la demi-onde ne portent que 9 % chacun, car la tension y est faible. Les deux du milieu portent 41 % chacun.",
+        "dial": "C’est pourquoi il ne se passe presque rien aux extrémités du bouton, et tout au milieu. Si le variateur bloque un quart du temps, il reste 91 % de la puissance.",
+        "resistor": "Et le variateur reste presque froid. Ouvert, aucun courant ne passe ; fermé, presque aucune tension n’y tombe : l’un et l’autre ne coûtent presque rien. Une résistance qui laisse à une lampe de 60 W la moitié de sa puissance brûlerait 12 W, au pire 15 W, autant que la lampe reçoit alors elle-même.",
+        "mains": "D’où viennent les cinquante ondes entières par seconde :"
+      },
+      "symbols": {
+        "p": "puissance à l’instant, en multiple de la moyenne sans variateur",
+        "phi": "position dans la demi-onde, de 0 à π",
+        "alpha": "morceau bloqué de la demi-onde, π étant toute l’onde",
+        "s": "part de la puissance qui passe",
+        "L": "lumière à l’instant, en multiple de la moyenne sans variateur",
+        "tau": "inertie de la lumière",
+        "t": "temps",
+        "U": "tension efficace du réseau, 230 V",
+        "Ueff": "tension efficace à la lampe",
+        "Phi": "flux lumineux de la lampe à filament baissée",
+        "Phi0": "flux lumineux sans variateur",
+        "PR": "puissance brûlée dans la résistance en série",
+        "P": "puissance de la lampe sans variateur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dimmer": {
+          "nearly_all": {
+            "title": "À peine bloqué : 97 %",
+            "setting": "Le début est bloqué, 1,67 ms (30° sur 180°). On compare la puissance qui passe.",
+            "reads": "Si 150° de la demi-onde passent, 97 % de la puissance passent.",
+            "why": "Vérifie l’extrémité claire du bouton. La page donne 97,12 %, la source indique deux chiffres."
+          },
+          "nearly_none": {
+            "title": "Presque tout bloqué : 3 %",
+            "setting": "Le début est bloqué, 8,33 ms (150° sur 180°). On compare la puissance qui passe.",
+            "reads": "Si 30° seulement de la demi-onde passent, 3 % de la puissance passent.",
+            "why": "Vérifie l’extrémité sombre du bouton. La page donne 2,88 % ; la source arrondit à un chiffre."
+          },
+          "jump": {
+            "title": "Le saut au milieu : 325 V",
+            "setting": "5 ms sont bloquées, la moitié de la demi-onde.",
+            "reads": "À la moitié de la puissance, le variateur commute sa tension la plus haute, plus de 325 V en Europe.",
+            "why": "Vérifie la crête de la tension du réseau, là où le variateur commute le plus rudement. La page donne 325,3 V."
+          },
+          "ripple": {
+            "title": "L’oscillation d’une lampe à filament : 15 %",
+            "setting": "Rien n’est bloqué, l’inertie est celle du filament, 10,5 ms.",
+            "reads": "À 50 Hz, la lumière des lampes à filament oscille cent fois par seconde, d’environ 15 %.",
+            "why": "Montre d’après quoi l’inertie est choisie ; ce n’est pas une prédiction. La page donne 14,99 %."
+          },
+          "half": {
+            "title": "Tension efficace à la moitié du temps : 162,6 V",
+            "setting": "5 ms sont bloquées, la moitié de la demi-onde.",
+            "reads": "La valeur efficace est la tension continue qui fournit le même travail dans la même résistance.",
+            "why": "Vérifie la tension efficace en un point où on la comprend de tête.",
+            "step": "Les deux moitiés de la demi-onde sont symétriques et portent la même puissance. S’il en manque une, il reste la moitié. La puissance va comme le carré de la tension, donc la tension efficace est 230 V/√2 = 162,6 V."
+          },
+          "resistor": {
+            "title": "La résistance d’autrefois : 12,43 W",
+            "setting": "5 ms sont bloquées : la lampe reçoit 30 W.",
+            "reads": "Une résistance variable partage la tension et change sa part en chaleur.",
+            "why": "Vérifie ce que le variateur épargne par rapport à la résistance.",
+            "step": "Sur le plein réseau passent 60 W/230 V = 0,261 A, à la moitié de la puissance 0,261/√2 = 0,184 A. La résistance porte le reste, 230 − 162,6 = 67,4 V. Courant fois tension, calculé sans arrondir, donne 12,43 W."
+          }
+        }
+      },
+      "symbols": {
+        "dimmer_s": "part de la puissance qui passe",
+        "dimmer_alpha": "morceau bloqué de la demi-onde, π étant toute l’onde",
+        "dimmer_U": "tension efficace du réseau, 230 V",
+        "dimmer_Ueff": "tension efficace à la lampe",
+        "dimmer_m": "oscillation de la lumière autour de son milieu, en fraction",
+        "dimmer_f": "fréquence du réseau",
+        "dimmer_tau": "inertie de la lumière",
+        "dimmer_PR": "puissance brûlée dans la résistance en série",
+        "dimmer_I": "courant efficace dans la lampe et la résistance",
+        "dimmer_P": "puissance de la lampe sans variateur",
+        "dimmer_dU": "saut de la tension à la commutation"
+      }
+    }
+  }
+}

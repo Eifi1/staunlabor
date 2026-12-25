@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "recuperation": {
+      "at": {
+        "car": "Ein Elektroauto kann bremsen, ohne die Bremsen zu benutzen. Der Motor wird dann von den Rädern gedreht und arbeitet als Generator: Er macht aus der Bewegung wieder Strom, und der fliesst in den Akku. Das heisst Rekuperation, Rückgewinnung.",
+        "page": "Hier fährt ein solches Auto über einen Pass, hinauf und auf der anderen Seite gleich weit hinunter. Unter dem Berg sehen Sie, wie sich der Akku leert und wieder füllt."
+      },
+      "view_scene": "Ein Auto fährt über einen Pass; darunter die Ladung des Akkus, die bergauf sinkt und bergab wieder steigt, aber nicht bis zum Anfang",
+      "view_balance": "Balken: wohin der Strom des ganzen Passes gegangen ist",
+      "view_trick": "Der Anteil, der auf ebener Strasse zurückkommt, über dem Weg von Halt zu Halt, für 50 und 120 km/h",
+      "play": {
+        "title": "Fahren Sie über den Pass",
+        "hint": "Machen Sie den Pass zuerst doppelt so hoch, dann halb so steil. Eines davon ändert den Anteil, der zurückkommt, das andere nicht.",
+        "battery": "Der Akku auf dem Pass",
+        "battery_room": "Hat Platz",
+        "battery_full": "Ist voll",
+        "height": "Höhe des Passes",
+        "height_hint": "Über dem Tal, auf beiden Seiten gleich.",
+        "grade": "Steigung",
+        "grade_hint": "Wie viele Meter es auf 100 m waagrechten Weg hinaufgeht.",
+        "speed": "Geschwindigkeit",
+        "speed_hint": "Hinauf und hinunter dieselbe.",
+        "mass": "Masse des Autos",
+        "mass_hint": "Mit allem, was darin ist.",
+        "limit": "Der Akku nimmt höchstens auf",
+        "limit_hint": "Ein voller Akku nimmt nichts auf, ein kalter wenig. Was darüber hinausgeht, übernehmen die Reibungsbremsen.",
+        "status": {
+          "normal": "Hinauf {{up}} kWh, hinunter {{down}} kWh zurück: {{pct}} %.",
+          "limited": "Mehr als {{limit}} kW nimmt der Akku nicht auf; den Rest verheizen die Bremsen.",
+          "full": "Hinauf {{up}} kWh, hinunter nichts zurück: Der Akku nimmt nichts auf, die Bremsen werden heiss.",
+          "flat": "Hinauf {{up}} kWh. Der Pass ist zu flach für dieses Tempo: Auch hinunter muss der Motor ziehen, zurück kommt nichts."
+        },
+        "up": "Hinauf verbraucht",
+        "down": "Hinunter gewonnen",
+        "net": "Der ganze Pass kostet",
+        "share": "Zurück vom Aufstieg",
+        "share_note": "reicht noch einmal für {{m}} m Höhe",
+        "wheels": "Leistung der Räder bergab",
+        "wheels_note": "davon in den Akku {{kw}} kW",
+        "way": "Weg je Seite",
+        "way_note": "{{min}} min Fahrt",
+        "charge": "Ladung des Akkus",
+        "caption": "Der Pass ist steiler gezeichnet, als er ist, und die Fahrt dauert hier immer 12 s. Die Kurve darunter zeigt die Ladung des Akkus, gemessen am Start; ihr Massstab passt sich an. Der Abstand zur gestrichelten Linie am Schluss ist, was der Pass gekostet hat."
+      },
+      "balance": {
+        "back": "zurück im Akku",
+        "tyres": "Reifen",
+        "air": "Luft",
+        "drive": "Motor und Akku",
+        "friction": "Reibungsbremsen",
+        "caption": "Wohin der Strom gegangen ist, den der Akku abgegeben hat, hinauf und hinunter zusammen. Der volle Balken wäre alles."
+      },
+      "trick": {
+        "town": "50 km/h",
+        "motorway": "120 km/h",
+        "axis": "Weg von Halt zu Halt, km",
+        "caption": "Auf ebener Strasse mit dem Auto von 1800 kg: der Anteil des Stroms, der bei jedem Halt zurückkommt. Punkte: alle 500 m ein Halt bei 50 km/h, alle 20 km einer bei 120 km/h. Gestrichelt die Obergrenze."
+      },
+      "model": {
+        "intro": "Ein Auto auf dem Pass hat Energie in seiner Höhe gespeichert. Sie ist nicht verloren: Rollt es hinunter, kommt sie wieder heraus. Verloren geht, was unterwegs die Reifen und die Luft bekommen, und ein Teil bei jedem Durchgang durch Motor und Akku.",
+        "height": "Die Energie der Höhe. 1800 kg auf 1000 m sind 4.9 kWh.",
+        "passes": "Hinauf muss der Akku die Höhe und die Widerstände bezahlen, und zwar mehr, als an den Rädern ankommt. Hinunter ziehen Reifen und Luft ihren Teil zuerst ab, und von dem, was die Räder abgeben, erreicht wieder nur ein Teil den Akku. Diese Formel gilt, solange der Akku alles aufnimmt und die Strasse steil genug ist.",
+        "share": "Der Anteil, der zurückkommt. Die Höhe steht nicht mehr darin: Ein doppelt so hoher Pass kostet doppelt so viel und gibt doppelt so viel zurück. Es zählt, wie der Hangabtrieb zu den Widerständen steht.",
+        "answer": "Die Antwort für dieses Auto, in diesem Modell: Bei 8 % Steigung und 60 km/h kostet der Aufstieg 7.0 kWh, 3.3 kWh kommen zurück, das sind 47 %. Bei 4 % Steigung sind es 30 %, bei 12 % sind es 54 %. Mit 100 km/h statt 60 sinkt der Anteil auf 35 %, denn die Luft bekommt mehr. Über 71 % kommt es nie, auch nicht ohne Reifen und Luft."
+      },
+      "computed": {
+        "forces": "Was das Auto festhält: die Reifen mit einem festen Teil des Gewichts, die Luft mit dem Quadrat der Geschwindigkeit.",
+        "limit": "Die Leistung, die bergab in den Akku fliesst. Sie ist begrenzt. Was der Generator darüber hinaus gäbe, wird in den Reibungsbremsen zu Wärme. Ist die Klammer negativ, muss der Motor auch bergab ziehen.",
+        "stops": "In der Ebene tritt die Bewegungsenergie an die Stelle der Höhe. Bei jedem Halt kommt sie zum Teil zurück; was Reifen und Luft auf dem Weg bis dahin bekommen haben, nicht. Vereinfacht: Der Widerstand wirkt auf dem ganzen Weg wie bei voller Geschwindigkeit, und der Akku nimmt alles auf.",
+        "values": "Das Auto ist erfunden, aber gewöhnlich: 1800 kg, Rollwiderstand 1 % des Gewichts, eine Luftwiderstandsfläche von 0.65 m². Vom Akku zu den Rädern und zurück ist je ein Wirkungsgrad von 0.84 angenommen. Zusammen gibt das 71 %, nach einer Auswertung am Nissan Leaf, die für hin und zurück 70 % nennt.",
+        "real": "Gegen die Messung: Der ADAC liess drei Autos auf dem Prüfstand die Strasse am Kesselberg in Bayern hinauf- und hinunterfahren, je 5.5 km (Bericht von 2024). Aus seinen Zahlen für Berg und Tal folgt, dass ein Dacia Spring 27 % zurückbekam, ein Tesla Model Y 36 % und ein BMW i7 44 %. Das Modell gibt 29, 36 und 38 %, wenn man 253 m Höhe und 60 km/h annimmt; beides steht nicht im Bericht. Der ADAC selbst nennt 35, 40 und 50 %: Er zählt offenbar, was in den Akku floss, ohne abzuziehen, was der Motor auf der Talfahrt zwischendurch brauchte.",
+        "left_out": "Weggelassen: Heizung und Licht, ein Wirkungsgrad, der sich mit Tempo und Last ändert, Kurven und Halte, der Wind, die letzten Meter vor dem Stillstand, und dass nur die angetriebenen Räder rekuperieren können. Auch ob der Motor für den Aufstieg stark genug ist, prüft das Modell nicht."
+      },
+      "sweet": {
+        "trick": "In der Stadt holt ein Elektroauto viel zurück, auf der Autobahn wenig. Das liegt nicht am Tempo, sondern daran, wie selten man dort bremst. Bei einem Halt alle 500 m kommen mit 50 km/h in diesem Modell 41 % zurück, bei einem Halt alle 20 km mit 120 km/h nur 5 %.",
+        "same": "Bei gleich vielen Halten kehrt es sich um. Mit einem Halt je Kilometer sind es bei 120 km/h 44 % und bei 50 km/h 29 %: Das schnelle Auto hat so viel mehr Bewegungsenergie, dass der grössere Luftwiderstand dahinter zurückbleibt. Voraussetzung ist, dass der Akku alles aufnimmt. Aus 120 km/h sind es schon bei sanftem Bremsen mit 1 m/s² 60 kW an den Rädern.",
+        "measured": "Gemessen wurden im Mittel von 19 Autos 33 % in der Stadt und 12 % auf der Autobahn, in einem festgelegten Fahrzyklus auf dem Prüfstand (Messungen von Green NCAP, ausgewertet vom ADAC). Wer zurückgewinnt, fährt trotzdem nicht umsonst: Am wenigsten Strom braucht, wer gar nicht erst bremsen muss.",
+        "links": "Was gleichmässiges Fahren kostet und wie lang ein Bremsweg ist:"
+      },
+      "symbols": {
+        "Eh": "Energie der Höhe",
+        "m": "Masse des Autos",
+        "g": "Fallbeschleunigung",
+        "h": "Höhe des Passes",
+        "Eup": "Strom, den der Aufstieg kostet",
+        "Edown": "Strom, der bergab zurückkommt",
+        "eta": "Wirkungsgrad zwischen Akku und Rädern, in jeder Richtung",
+        "F": "Kraft von Reifen und Luft zusammen",
+        "s": "Weg je Seite",
+        "alpha": "Steigungswinkel der Strasse",
+        "cR": "Rollwiderstandszahl",
+        "rho": "Dichte der Luft",
+        "cwA": "Luftwiderstandsfläche",
+        "v": "Geschwindigkeit",
+        "P": "Leistung in den Akku",
+        "Pmax": "höchste Leistung, die der Akku aufnimmt",
+        "q": "Anteil, der zurückkommt",
+        "K": "Bewegungsenergie des Autos",
+        "d": "Weg von Halt zu Halt"
+      }
+    },
+    "checks": {
+      "cases": {
+        "recuperation": {
+          "spring": {
+            "title": "Dacia Spring am Kesselberg: 26.8 %",
+            "setting": "1180 kg, 253 m Höhe auf 5.5 km, 60 km/h. Höhe und Tempo stehen nicht im Bericht; sie sind die der Strasse über Kochel am See und ihrer Tempolimite.",
+            "reads": "Bergauf 26.35 kWh/100 km, bergab −7.05: Zurück kommen 26.8 %.",
+            "why": "Prüft das Modell an einem leichten Auto. Es gibt 28.7 %, 7.4 % mehr; erlaubt sind 10 %, weil es für jedes Auto dieselbe Form und denselben Wirkungsgrad nimmt."
+          },
+          "model_y": {
+            "title": "Tesla Model Y am Kesselberg: 36.1 %",
+            "setting": "2186 kg, sonst wie beim Dacia.",
+            "reads": "Bergauf 48.74 kWh/100 km, bergab −17.6: Zurück kommen 36.1 %.",
+            "why": "Das Modell gibt 35.8 %. So nah ist es nur im Verhältnis: Bergauf und bergab liegt es je mehr als 10 % zu tief, und das hebt sich auf."
+          },
+          "i7": {
+            "title": "BMW i7 bergauf: 59.34 kWh/100 km",
+            "setting": "2830 kg, sonst wie beim Dacia. Verglichen wird der Aufstieg, umgerechnet auf 100 km.",
+            "reads": "Bergauf verbrauchte der i7 59.34 kWh/100 km.",
+            "why": "Prüft den Aufstieg allein. Das Modell gibt 55.0, 7.3 % weniger. Beim Rückgewinnen ist das wirkliche Auto besser als das Modell: 44 statt 38 %."
+          },
+          "leaf": {
+            "title": "Hin und zurück durch Motor und Akku: 70 %",
+            "setting": "Der Pass der Seite. Aus dem Anteil, der zurückkommt, sind Reifen und Luft herausgerechnet.",
+            "reads": "Hin und zurück erreicht der Wirkungsgrad beim Bremsen 70 %.",
+            "why": "Prüft, dass jeder Weg durch Motor und Akku genau einmal zählt: 0.84 · 0.84 = 70.6 %. Der Wert 0.84 ist nach dieser Quelle gewählt."
+          },
+          "limit": {
+            "title": "Mit 15.9 kW geladen: 2.224 kWh",
+            "setting": "Der Pass mit 12 % Steigung; der Akku nimmt höchstens 15.9 kW auf.",
+            "reads": "So viel Leistung floss beim Dacia Spring auf der Talfahrt höchstens in den Akku.",
+            "why": "Prüft die Grenze: Ohne sie kämen 3.564 kWh zurück.",
+            "step": "Die Räder gäben mehr her, also lädt der Akku die ganze Talfahrt mit 15.9 kW. Bei 12 % sind 1000 m Höhe 8.393 km Weg, bei 60 km/h 8.393 min. 15.9 kW · 8.393/60 h = 2.224 kWh."
+          },
+          "gentle": {
+            "title": "Zu flach: −2.074 kWh",
+            "setting": "2 % Steigung und 100 km/h.",
+            "reads": "Der Rollwiderstand ist rund ein Hundertstel des Gewichts, der Luftwiderstand ½·c_w·A·ρ·v².",
+            "why": "Prüft den Fall, in dem bergab nichts zurückkommt: Der Wirkungsgrad muss dann teilen und nicht malnehmen.",
+            "step": "Gewicht 17 658 N. Die Höhe gibt 17.658 MJ, die Reifen nehmen auf 50 km waagrechtem Weg 8.829 MJ, die Luft mit 301.95 N auf 50.01 km 15.101 MJ. Es fehlen 6.272 MJ = 1.742 kWh, geteilt durch 0.84 sind es 2.074 kWh."
+          }
+        }
+      },
+      "symbols": {
+        "recuperation_q": "Anteil, der zurückkommt",
+        "recuperation_eta": "Wirkungsgrad zwischen Akku und Rädern, in jeder Richtung",
+        "recuperation_m": "Masse des Autos",
+        "recuperation_g": "Fallbeschleunigung",
+        "recuperation_alpha": "Steigungswinkel der Strasse",
+        "recuperation_F": "Kraft von Reifen und Luft zusammen",
+        "recuperation_Eup": "Strom, den der Aufstieg kostet",
+        "recuperation_s": "Weg je Seite",
+        "recuperation_Pmax": "höchste Leistung, die der Akku aufnimmt",
+        "recuperation_v": "Geschwindigkeit",
+        "recuperation_h": "Höhe des Passes",
+        "recuperation_Edown": "Strom, der bergab zurückkommt"
+      }
+    }
+  }
+}

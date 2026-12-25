@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "dimmer": {
+      "at": {
+        "knob": "A falon egy tekerőgomb van, és a lámpa fokozatok nélkül halványul. Azt hihetnénk, a gomb úgy fojtja az áramot, mint a csap a vizet. Valójában egy kapcsoló van mögötte, amely nagyon gyorsan dolgozik.",
+        "page": "A konnektor árama folyton irányt vált, a feszültsége hullámokban nő és csökken. Egy félhullám 10 ms-ig tart, ez a másodperc századrésze. Itt azt látja, melyik darabját hagyja meg belőle a szabályzó a lámpának."
+      },
+      "view_scene": "Balra a hálózati feszültség két félhulláma, a lezárt darab szaggatva, az átengedett kitöltve, alatta a lámpa fénye; jobbra a kapcsoló és a lámpa",
+      "view_chart": "A lámpa teljesítménye és fénye a lezárt idő függvényében: az elején és a végén alig változik, középen sokat",
+      "view_slices": "Egy félhullám teljesítménye négy egyforma hosszú szeletben: a szélsők keveset visznek, a középsők sokat",
+      "scene": {
+        "voltage": "Feszültség a lámpán",
+        "light": "A lámpa fénye"
+      },
+      "play": {
+        "title": "Tekerje a szabályzót",
+        "hint": "Előbb zárja le az idő negyedét, 2,5 ms-ot, aztán a felét. Utána válassza az utánfénylés nélküli lámpát.",
+        "edge": "Mit zár le a szabályzó",
+        "edge_leading": "Az elejét",
+        "edge_trailing": "A végét",
+        "lamps": "Melyik lámpa",
+        "lamps_filament": "Izzólámpa",
+        "lamps_quick": "Utánfénylés nélkül",
+        "blocked": "Lezárt idő félhullámonként",
+        "blocked_hint": "0-tól (teljes fény) 10 ms-ig (sötét). Megjelölve egy, két és három negyed.",
+        "lag": "A fény tehetetlensége",
+        "lag_hint": "Milyen lassan követi a fény a teljesítményt. Megjelölve egy izzószál; 0-nál azonnal követi.",
+        "status": {
+          "full": "A szabályzó mindent átenged.",
+          "none": "A szabályzó az egész hullámot lezárja: a lámpa sötét marad.",
+          "leading": "A szabályzó minden félhullám első {{ms}} ms-át zárja le. A teljesítmény {{pct}} %-a jut át.",
+          "trailing": "A szabályzó minden félhullám utolsó {{ms}} ms-át zárja le. A teljesítmény {{pct}} %-a jut át.",
+          "out": "Amíg lezár, ez a lámpa sötét.",
+          "swings": "A fény {{pct}} %-kal ingadozik a középértéke körül."
+        },
+        "share": "Átengedett teljesítmény",
+        "lamp": "A lámpa teljesítménye",
+        "rms": "Feszültség a lámpán",
+        "rms_note": "effektív érték",
+        "jump": "A feszültség ugrása",
+        "light": "Egy izzólámpa fénye",
+        "light_note": "ökölszabály szerint",
+        "ripple": "A fény ingadozása",
+        "ripple_note": "a középértéke körül, másodpercenként 100-szor",
+        "resistor": "A szabályzó helyett egy ellenállás elfűtene",
+        "caption": "Fent a hálózati feszültség, a csúcsán {{peak}} V: szaggatva a lezárt rész. Lent a fény. A rajzolt lámpa fényessége ennek négyzetgyökével megy, ezért többnyire kevésbé ingadozik. Itt minden kétszázszor lassabban megy, mint a valóságban."
+      },
+      "chart": {
+        "power": "teljesítmény",
+        "light": "egy izzólámpa fénye (ökölszabály)",
+        "time": "átengedett idő",
+        "axis": "lezárva, ms félhullámonként",
+        "caption": "Ami a teljesítményből és a fényből marad. A pontok az Ön beállítását mutatják."
+      },
+      "slices": {
+        "caption": "Egy félhullám négy, 2,5 ms-os szeletben. Fölöttük az, hogy a teljesítmény mekkora részét viszik."
+      },
+      "model": {
+        "intro": "A szabályzó minden félhullámban vár egy ideig, aztán bekapcsol. Amikor a feszültség átmegy a nullán, újra kikapcsol. Ez másodpercenként százszor történik. A hullám átengedett darabja olyan marad, amilyen; csak rövidebb.",
+        "moment": "Egy ellenálláson a teljesítmény a feszültség négyzetével nő. A nullátmenet közelében parányi, a csúcson az átlag kétszerese. Amíg a szabályzó lezár, nulla. Itt az elejét zárja le; ha a végét, ugyanez tükrözve igaz.",
+        "share": "Az átengedett időre összeadva a teljes teljesítménynek ez a része marad. Ha az idő fele le van zárva (α = π/2), változatlan ellenállásnál pontosan a fele: 60 W-ból 30.",
+        "lag": "A fény késve követi a teljesítményt. Ha a teljesítmény nagyobb a fénynél, a fény erősödik, különben gyengül. Az izzószál forró, és idő kell neki a hűléshez: itt τ = 10,5 ms, nagyjából egy félhullám.",
+        "ripple": "Ezért nem alszik ki az izzólámpa. Ebben a modellben a fénye szabályzó nélkül 15 %-kal ingadozik a középértéke körül, az idő felét lezárva 29 %-kal. Egy tehetetlenség nélküli lámpa viszont ekkor minden félhullámban 5 ms-ig teljesen sötét.",
+        "eye": "A másodpercenkénti száz váltást többnyire nem látjuk villogásnak. Ami azonban ilyen fényben mozog, az folyamatos helyett szaggatottnak tűnhet. Hogy mikortól látszik nyugodtnak egy fény:",
+        "led": "A világító diódák alig fénylenek utána. Hogy mit látunk, az a lámpa elektronikáján múlik: van, amelyik jól kisimítja a fényt, van, amelyik nem. Néhány ilyen lámpa szabályzóval jobban ingadozik, mint nélküle, és néhány lámpa meg szabályzó rosszul fér össze.",
+        "buzz": "A zümmögés is a kapcsolásból ered. Ha az idő fele le van zárva, a feszültség egy csapásra 0-ról 325 V-ra ugrik. A hirtelen áram megrázza a fojtótekercset a szabályzóban, és olykor magát az izzószálat is."
+      },
+      "computed": {
+        "how": "A számítás 230 V-tal és 50 Hz-cel, ideális kapcsolóval és olyan lámpával készül, amely szabályzó nélkül 60 W-ot vesz fel, és amelynek ellenállása nem változik. Mindenre zárt képlet van; csak a legfényesebb és a legsötétebb pillanatot keressük meg.",
+        "effective": "Az effektív feszültség az az egyenfeszültség, amely ugyanannyi hőt adna. Fele teljesítménynél ez 163 V, nem 115.",
+        "light": "Ökölszabály izzólámpákra: a fény a feszültség 3,4. hatványával nő. 163 V-nál, ami ebben a modellben a fele teljesítmény, így csak a fény 31 %-a marad: a hűvösebb szálnál a teljesítmény nagyobb része megy láthatatlan hőbe, és kisebb része fénybe. Egy valódi izzólámpa 163 V-nál a teljesítmény felénél többet vesz fel, mert a hűvösebb szálának kisebb az ellenállása.",
+        "measured": "A névleges feszültségtől távol a szabály durva. Fele feszültségnél a fény 9 %-át adja; valódi, szabályzóra kötött lámpákon egy amerikai vizsgálat körülbelül 15 %-ot mért.",
+        "resistor": "Régen a lámpa elé kötött ellenállással halványítottak. Ha a lámpa ugyanannyi teljesítményt kap, az ellenállás ennyit fűt el.",
+        "lag": "A τ = 10,5 ms tehetetlenség úgy van megválasztva, hogy a fény szabályzó nélkül 15 %-kal ingadozzon, ahogy egy áttekintő tanulmány 50 Hz-en az izzólámpákra megadja. 60 Hz-en a modell 13 %-ot adna; ugyanaz a tanulmány ott 6–10 %-ot ír. Az idő felét lezárva kapott 29 % tehát becslés.",
+        "left_out": "Kimarad, hogy az izzószál ellenállása a hőmérsékletével változik. A lámpa tehetetlensége is változik vele, és a fénye meredekebben nő, mint a hője. Hiányoznak a szabályzó kis veszteségei, a fojtótekercse és a világító diódás lámpák elektronikája is."
+      },
+      "sweet": {
+        "trick": "Az idő negyede nem a teljesítmény negyede. A félhullám első és utolsó negyede csak 9-9 %-ot visz, mert ott kicsi a feszültség. A két középső 41-41 %-ot visz.",
+        "dial": "Ezért a gomb két végén szinte semmi sem történik, középen pedig minden. Ha a szabályzó az idő negyedét zárja le, a teljesítmény 91 %-a megmarad.",
+        "resistor": "A szabályzó pedig szinte hideg marad. Nyitva nem folyik áram, zárva alig esik rajta feszültség: egyik sem kerül szinte semmibe. Egy ellenállás, amely egy 60 W-os lámpának a fele teljesítményt hagyja, 12 W-ot fűtene el, a legrosszabb esetben 15 W-ot, annyit, amennyit ekkor maga a lámpa kap.",
+        "mains": "Honnan jön a másodpercenkénti ötven egész hullám:"
+      },
+      "symbols": {
+        "p": "pillanatnyi teljesítmény, a szabályzó nélküli átlag többszöröseként",
+        "phi": "hely a félhullámban, 0-tól π-ig",
+        "alpha": "a félhullám lezárt darabja, π az egész",
+        "s": "a teljesítmény átjutó része",
+        "L": "pillanatnyi fény, a szabályzó nélküli átlag többszöröseként",
+        "tau": "a fény tehetetlensége",
+        "t": "idő",
+        "U": "a hálózat effektív feszültsége, 230 V",
+        "Ueff": "effektív feszültség a lámpán",
+        "Phi": "a lehalványított izzólámpa fényárama",
+        "Phi0": "fényáram szabályzó nélkül",
+        "PR": "az előtét-ellenállásban elfűtött teljesítmény",
+        "P": "a lámpa teljesítménye szabályzó nélkül"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dimmer": {
+          "nearly_all": {
+            "title": "Alig lezárva: 97 %",
+            "setting": "Az eleje van lezárva, 1,67 ms (30° a 180°-ból). Az átengedett teljesítményt vetjük össze.",
+            "reads": "Ha a félhullámból 150° jut át, a teljesítmény 97 %-a jut át.",
+            "why": "A gomb világos végét ellenőrzi. Az oldal 97,12 %-ot ad, a forrás két jegyet közöl."
+          },
+          "nearly_none": {
+            "title": "Szinte minden lezárva: 3 %",
+            "setting": "Az eleje van lezárva, 8,33 ms (150° a 180°-ból). Az átengedett teljesítményt vetjük össze.",
+            "reads": "Ha a félhullámból csak 30° jut át, a teljesítmény 3 %-a jut át.",
+            "why": "A gomb sötét végét ellenőrzi. Az oldal 2,88 %-ot ad; a forrás egy jegyre kerekít."
+          },
+          "jump": {
+            "title": "Az ugrás középen: 325 V",
+            "setting": "5 ms van lezárva, a félhullám fele.",
+            "reads": "Fele teljesítménynél a szabályzó a legnagyobb feszültségét kapcsolja, Európában 325 V fölött.",
+            "why": "A hálózati feszültség csúcsát ellenőrzi, ahol a szabályzó a legkeményebben kapcsol. Az oldal 325,3 V-ot ad."
+          },
+          "ripple": {
+            "title": "Egy izzólámpa ingadozása: 15 %",
+            "setting": "Semmi sincs lezárva, a tehetetlenség az izzószálé, 10,5 ms.",
+            "reads": "50 Hz-en az izzólámpák fénye másodpercenként százszor ingadozik, körülbelül 15 %-kal.",
+            "why": "Azt mutatja, mi szerint választottuk a tehetetlenséget; nem jóslat. Az oldal 14,99 %-ot ad."
+          },
+          "half": {
+            "title": "Effektív feszültség fele időnél: 162,6 V",
+            "setting": "5 ms van lezárva, a félhullám fele.",
+            "reads": "Az effektív érték az az egyenfeszültség, amely ugyanazon az ellenálláson ugyanannyi munkát végez.",
+            "why": "Az effektív feszültséget olyan helyen ellenőrzi, ahol fejben is érthető.",
+            "step": "A félhullám két fele egymás tükörképe, és ugyanannyi teljesítményt visz. Ha az egyik hiányzik, a fele marad. A teljesítmény a feszültség négyzetével megy, ezért az effektív feszültség 230 V/√2 = 162,6 V."
+          },
+          "resistor": {
+            "title": "A régi ellenállás: 12,43 W",
+            "setting": "5 ms van lezárva: a lámpa 30 W-ot kap.",
+            "reads": "Egy változtatható ellenállás megosztja a feszültséget, és a maga részét hővé alakítja.",
+            "why": "Azt ellenőrzi, mennyit takarít meg a szabályzó az ellenálláshoz képest.",
+            "step": "Teljes hálózaton 60 W/230 V = 0,261 A folyik, fele teljesítménynél 0,261/√2 = 0,184 A. Az ellenállásra a többi jut, 230 − 162,6 = 67,4 V. Az áram szorozva a feszültséggel, kerekítés nélkül számolva, 12,43 W."
+          }
+        }
+      },
+      "symbols": {
+        "dimmer_s": "a teljesítmény átjutó része",
+        "dimmer_alpha": "a félhullám lezárt darabja, π az egész",
+        "dimmer_U": "a hálózat effektív feszültsége, 230 V",
+        "dimmer_Ueff": "effektív feszültség a lámpán",
+        "dimmer_m": "a fény ingadozása a középértéke körül, arányként",
+        "dimmer_f": "hálózati frekvencia",
+        "dimmer_tau": "a fény tehetetlensége",
+        "dimmer_PR": "az előtét-ellenállásban elfűtött teljesítmény",
+        "dimmer_I": "effektív áram a lámpában és az ellenállásban",
+        "dimmer_P": "a lámpa teljesítménye szabályzó nélkül",
+        "dimmer_dU": "a feszültség ugrása kapcsoláskor"
+      }
+    }
+  }
+}

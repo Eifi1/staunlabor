@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "seawater": {
+      "view_scene": "Un litro de agua salada bajo un émbolo; debajo, una membrana y un recipiente con el agua dulce",
+      "view_chart": "La contrapresión del resto según la parte que ha pasado",
+      "view_price": "Energía para un metro cúbico de agua potable de distintas fuentes",
+      "scene": {
+        "push": "su presión",
+        "counter": "contrapresión",
+        "membrane": "membrana",
+        "sea": "agua salada",
+        "fresh": "agua dulce"
+      },
+      "chart": {
+        "up": "presión (bar)",
+        "along": "parte que ha pasado",
+        "push": "su presión",
+        "caption": "La curva muestra con qué fuerza empuja de vuelta el resto. El área de debajo es el trabajo mínimo necesario. El área entre la curva y la línea discontinua es lo que cuesta de más apretar a plena presión desde el principio."
+      },
+      "price": {
+        "surface": "tratar agua de río o de lago",
+        "ground": "tratar agua subterránea",
+        "least": "mar: el trabajo mínimo posible",
+        "single": "mar: una sola presión, sin pérdidas",
+        "exchanger": "mar: con bomba e intercambiador de presión",
+        "without": "mar: sin intercambiador de presión",
+        "whole": "una planta desaladora completa, unos",
+        "caption": "Energía para un metro cúbico de agua potable, en kWh. Las dos barras de arriba y la de abajo son datos de fuentes; las cuatro del medio las calcula el modelo para 35 g/L de sal y 60 bar. La parte clara de abajo del todo muestra cuánto difieren las plantas."
+      },
+      "at": {
+        "sea": "El agua de mar contiene unos 35 gramos de sal por litro. Muchas plantas la aprietan con 40 a 82 bar contra una membrana, una piel fina que deja pasar el agua y retiene la sal. Esto se llama ósmosis inversa.",
+        "page": "Aquí hay un litro de agua salada bajo un émbolo. ¿Con cuánta fuerza hay que apretar para que salga agua dulce? ¿Y por qué se detiene el émbolo antes de que pase toda?"
+      },
+      "play": {
+        "title": "¿Cuánta presión cuesta el agua dulce?",
+        "hint": "Ajuste la presión y la sal. El émbolo baja hasta que el resto empuja de vuelta con la misma fuerza.",
+        "caption": "Los puntos son la sal. Toda se queda arriba, así que el resto es cada vez más salado. La rapidez con que baja el émbolo es supuesta.",
+        "pressure": "Presión",
+        "pressure_hint": "Las desaladoras de agua de mar trabajan con 40 a 82 bar.",
+        "salt": "Sal en el agua",
+        "salt_hint": "El mar tiene de media unos 35 g/L.",
+        "exchanger": "Reutilizar la presión del agua restante",
+        "exchanger_hint": "Un intercambiador de presión la pasa a agua salada nueva. Eso cambia solo la energía de la planta, no el émbolo.",
+        "won_tile": "Agua dulce sacada del agua salada",
+        "brine_tile": "Sal en el resto",
+        "osmotic_tile": "Necesaria para la primera gota",
+        "plant_tile": "Energía de la planta",
+        "least_tile": "Energía mínima posible",
+        "none": "sin agua dulce",
+        "status": {
+          "nothing": "Esta presión no basta. El agua salada empuja de vuelta con {{osmotic}} bar y no sale agua dulce.",
+          "hardly": "La presión está apenas por encima de los {{osmotic}} bar con que el agua salada empuja de vuelta. Casi no pasa nada.",
+          "reused": "De 100 litros de agua salada pasan {{litres}} como agua dulce. En este modelo cada metro cúbico cuesta {{energy}} kWh. El mínimo con este rendimiento son {{least}} kWh.",
+          "wasted": "De 100 litros de agua salada pasan {{litres}} como agua dulce. La presión del resto se pierde. Por eso cada metro cúbico cuesta en este modelo {{energy}} kWh en vez de un mínimo de {{least}}."
+        }
+      },
+      "sweet": {
+        "answer": "La sal empuja de vuelta. Por sí sola, el agua dulce va hacia el agua salada. Para invertirlo hay que apretar más que ese tirón: con agua de mar, 28 bar en el modelo. Y con cada litro que pasa, el resto se vuelve más salado y empuja más fuerte. Por eso, si pasa algo más de la mitad del agua, hasta una máquina perfecta necesita 1,1 kWh por metro cúbico. Con eso se podría subirlo 410 metros.",
+        "steps": "Lo demás es técnica. Una sola presión de principio a fin, 60 bar, cuesta 1,7 kWh, porque al principio es mayor de lo necesario. La bomba y el intercambiador de presión pierden algo: 2,2. Sin intercambiador se pierde la presión del agua restante: 3,9. Las plantas completas necesitan entre unos 3 y 5,5 kWh, en parte porque tratan el agua antes y después de la membrana.",
+        "choice": "Menos presión ahorra energía, pero da menos agua. Con intercambiador de presión, lo más ahorrativo en este modelo son 34,5 bar, 1,5 kWh. Entonces solo pasan 18 de cada 100 litros: para un metro cúbico de agua dulce, una planta tendría que captar y limpiar 5,5 metros cúbicos de agua de mar en vez de 1,9 a 60 bar. Sin intercambiador, lo más ahorrativo es el doble de la presión osmótica, 56 bar.",
+        "brine": "Queda una salmuera. A 60 bar contiene 74 g/L, algo más del doble de sal que el mar. En el modelo solo la presión decide lo salada que acaba, sin importar lo salada que era el agua. En EE. UU. la mayoría de las plantas deben diluirla antes de verterla al mar."
+      },
+      "model": {
+        "intro": "Si una membrana separa agua dulce y agua salada, el agua va hacia la sal. Eso es la ósmosis. La presión que apenas la detiene se llama presión osmótica. Si se aprieta más, funciona al revés.",
+        "osmotic": "La presión osmótica crece con el número de partículas disueltas y con la temperatura.",
+        "numbers": "El modelo toma toda la sal como sal común, cuenta 1,9 partículas por unidad y calcula a 25 °C. Para 35 g/L eso da 28 bar. Para el agua de mar, que contiene también otras sales, se dan unos 27.",
+        "share": "La sal se queda en el resto. Cuando ha pasado una parte Y, el resto empuja más fuerte, y el émbolo se detiene cuando eso iguala su propia presión.",
+        "share_numbers": "Con 60 bar pasan 53 de cada 100 litros de agua de mar. Para la mitad hace falta el doble de la presión osmótica, 56 bar. Ninguna presión consigue hacerla pasar toda.",
+        "least": "El trabajo mínimo lo hace quien en cada instante aprieta solo tanto como empuja el resto. Es el área bajo la curva dividida por la parte que pasa.",
+        "least_numbers": "36 bar equivalen a 1 kWh por cada metro cúbico. Si pasa la mitad, el modelo da 1,09 kWh. El Departamento de Energía de EE. UU. indica 1,06, y para cualquier procedimiento, también sin membrana.",
+        "plant": "En una planta, una bomba pone el agua a presión y el intercambiador pasa la presión del agua restante a agua de mar nueva. La fórmula divide lo que la bomba misma debe aportar por el agua dulce obtenida.",
+        "plant_numbers": "La bomba convierte en presión el 80 % de su energía y el intercambiador transmite el 95 %; ambos valores proceden de un estudio. A 60 bar resultan 2,2 kWh. Sin intercambiador, su rendimiento es cero y son 3,9.",
+        "links": "Cómo va el agua por sí sola hacia donde hay más disuelto:"
+      },
+      "computed": {
+        "piston": "Presión, parte y energía son fórmulas cerradas. También hay una para el émbolo: da el tiempo para cada parte. La página busca al revés la parte para cada tiempo, dividiendo el intervalo en dos una y otra vez.",
+        "course": "El agua fluye tanto más deprisa cuanto más supera su presión a la contrapresión. Por eso el émbolo va cada vez más lento hacia el final.",
+        "assumed": "La permeabilidad k de la membrana es supuesta. Solo decide lo rápido que baja el émbolo, no la parte ni la energía. La página se salta el último 0,2 % del recorrido; si no, el émbolo no llegaría nunca.",
+        "left_out": "Las membranas reales dejan pasar algo de sal, la sal se acumula en ellas y el agua roza en canales estrechos. Por eso las plantas aprietan más de lo que haría falta aquí. La salmuera muy salada sigue la fórmula sencilla solo de forma aproximada. Y solo se cuenta la energía: la planta, las membranas y el mantenimiento también cuestan dinero."
+      },
+      "symbols": {
+        "pi0": "presión osmótica del agua salada al principio",
+        "P": "presión del émbolo o de la bomba",
+        "Y": "parte del agua que ha pasado la membrana",
+        "i": "partículas por unidad de sal, aquí 1,9",
+        "c": "sal en el agua como cantidad de sustancia",
+        "R": "constante de los gases",
+        "T": "temperatura, aquí 298 K",
+        "W": "energía de la planta por metro cúbico de agua dulce",
+        "exchanger": "parte de la presión que transmite el intercambiador",
+        "pump": "rendimiento de la bomba",
+        "Wmin": "trabajo mínimo por metro cúbico de agua dulce",
+        "t": "tiempo",
+        "k": "permeabilidad de la membrana para un litro de agua"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "seawater_pi0": "presión osmótica del agua salada al principio",
+        "seawater_P": "presión del émbolo o de la bomba",
+        "seawater_Y": "parte del agua que ha pasado la membrana",
+        "seawater_i": "partículas por unidad de sal, aquí 1,9",
+        "seawater_c": "sal en el agua como cantidad de sustancia",
+        "seawater_R": "constante de los gases",
+        "seawater_T": "temperatura, aquí 298 K",
+        "seawater_exchanger": "parte de la presión que transmite el intercambiador",
+        "seawater_pump": "rendimiento de la bomba",
+        "seawater_W": "energía por metro cúbico de agua dulce",
+        "seawater_S": "sal en el agua restante",
+        "seawater_S0": "sal en el agua al principio"
+      },
+      "cases": {
+        "seawater": {
+          "osmotic": {
+            "title": "Presión osmótica del agua de mar: unos 27 bar",
+            "setting": "Agua con 35 g/L de sal, la presión apenas insuficiente.",
+            "reads": "La presión osmótica que hay que vencer se da en unos 27 bar.",
+            "why": "Comprueba el comienzo de todo el cálculo. La página obtiene 28,2 bar, porque toma toda la sal como sal común. Se admite un 5 %."
+          },
+          "brine": {
+            "title": "Sal en el resto: 70 g/L",
+            "setting": "Agua con 35 g/L de sal, a la presión que hace pasar la mitad: 56,4 bar.",
+            "reads": "Si la mitad pasa como agua dulce, la sal del resto sube de 35 000 a 70 000 partes por millón.",
+            "why": "Comprueba que no se pierde sal. La página lee 35 000 partes por millón como 35 g/L."
+          },
+          "least": {
+            "title": "Trabajo mínimo posible: 1,06 kWh/m³",
+            "setting": "Agua con 35 g/L de sal, a la presión que hace pasar la mitad: 56,4 bar.",
+            "reads": "Para este rendimiento a 25 °C, el Departamento de Energía de EE. UU. indica 1,06 kWh por metro cúbico como límite inferior.",
+            "why": "Comprueba el área bajo la curva con un cálculo que usa las propiedades del agua de mar real. La página obtiene 1,09. Se admite un 3 %."
+          },
+          "single": {
+            "title": "Una sola presión: 1,6 kWh/m³",
+            "setting": "Agua con 35 g/L de sal, a la presión que hace pasar la mitad: 56,4 bar.",
+            "reads": "Un estudio da unos 1,6 kWh por metro cúbico como límite práctico de la ósmosis inversa con este rendimiento.",
+            "why": "Comprueba el paso del trabajo mínimo a la presión constante. La página obtiene 1,57. Se admite un 3 %, pues la fuente redondea."
+          },
+          "without": {
+            "title": "Planta sin intercambiador de presión: 3,81 kWh/m³",
+            "setting": "Agua con 34,4 g/L de sal a 56,6 bar, sin aprovechar la presión del resto.",
+            "reads": "Un estudio halla el mínimo con un rendimiento del 51 %: 4,0 kWh. Sin la limpieza del agua de mar quedan 3,81.",
+            "why": "Comprueba lo que cuesta perder la presión del resto. La página obtiene 3,85, en parte porque su membrana no deja pasar nada de sal. Se admite un 2 %.",
+            "step": "El estudio suma 0,095 kWh de limpieza por cada metro cúbico de agua de mar. Con un rendimiento del 51 % son 0,095 / 0,51 = 0,19 kWh por metro cúbico de agua dulce. Se restan de 4,0."
+          },
+          "exchanger": {
+            "title": "Planta con intercambiador de presión: 2,09 kWh/m³",
+            "setting": "Agua con 34,4 g/L de sal a 55,5 bar, reutilizando la presión del resto.",
+            "reads": "El mismo estudio da 2,28 kWh con un rendimiento del 50 %. Sin la limpieza del agua de mar quedan 2,09.",
+            "why": "Comprueba la ganancia del intercambiador de presión, con los rendimientos del estudio. La página obtiene 2,02. También la fórmula del propio estudio da menos de lo que este indica; no dice por qué. Se admite un 5 %.",
+            "step": "El estudio suma 0,095 kWh de limpieza por cada metro cúbico de agua de mar. Con un rendimiento del 50 % son 0,19 kWh por metro cúbico de agua dulce. Se restan de 2,28."
+          }
+        }
+      }
+    }
+  }
+}

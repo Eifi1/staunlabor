@@ -1,0 +1,139 @@
+{
+  "experiments": {
+    "picturenails": {
+      "at": {
+        "wall": "Un tableau est suspendu à un cordon. Ses deux bouts sont fixés au cadre et, entre eux, il passe autour de deux clous. Si l’on retire un clou, l’autre tient d’ordinaire encore.",
+        "play": "Enroulez le cordon de sorte que le tableau tienne aux deux clous et tombe quel que soit celui que vous retirez."
+      },
+      "view_scene": "Un tableau à un cordon enroulé autour de clous numérotés, chaque tour de la couleur de son clou",
+      "play": {
+        "title": "Enrouler et retirer",
+        "hint": "Enroulez le cordon autour des clous, lu de gauche à droite. Puis retirez un clou.",
+        "nails": "Nombre de clous",
+        "nail": "Clou {{nail}}",
+        "wind": "Dans le sens horaire autour du clou {{nail}}",
+        "wind_back": "Dans le sens antihoraire autour du clou {{nail}}",
+        "pull": "Retirer le clou {{nail}}",
+        "unwind": "Dérouler le cordon",
+        "back": "Remettre les clous",
+        "caption": "Les tours suivants autour d’un même clou passent plus à l’extérieur. Le calcul ignore le frottement : un vrai cordon peut se coincer.",
+        "turns_tile": "Tours",
+        "left_tile": "Dont il reste",
+        "net_tile": "Clou {{nail}} : aller moins retour",
+        "enough": "Il tombe sans le clou : {{sets}}",
+        "presets": {
+          "usual": "Comme d’habitude",
+          "any_one": "Un seul, n’importe lequel, le fait tomber",
+          "any_two": "Il en faut deux pour qu’il tombe",
+          "any_three": "Il en faut trois pour qu’il tombe"
+        },
+        "status": {
+          "none": "Le cordon ne passe autour d’aucun clou : le tableau est par terre.",
+          "moving": "Le clou {{nail}} est retiré. Ce qui s’annule se retire.",
+          "hangs": "Le tableau tient. Tours : {{turns}}. Retirez un clou.",
+          "falls": "Le tableau tombe : sans le clou {{nails}}, il ne reste aucun tour.",
+          "still": "Le tableau tient encore. Tours restants sans le clou {{nails}} : {{turns}}."
+        }
+      },
+      "word": {
+        "label": "Le chemin du cordon, tour après tour",
+        "clockwise": "Clou {{nail}}, sens horaire",
+        "counter": "Clou {{nail}}, sens antihoraire",
+        "gone": "{{turn}}, défait"
+      },
+      "symbols": {
+        "x1": "un tour dans le sens horaire autour du clou 1",
+        "x2": "un tour dans le sens horaire autour du clou 2",
+        "back1": "le même tour dans le sens antihoraire",
+        "back2": "le même tour dans le sens antihoraire",
+        "one": "le cordon ne passe autour d’aucun clou",
+        "PQ": "deux enroulements sans clou commun",
+        "backPQ": "les mêmes enroulements à rebours",
+        "L1": "tours si l’on ajoute un clou après l’autre",
+        "L2": "tours si l’on assemble des moitiés",
+        "n": "nombre de clous"
+      },
+      "model": {
+        "word": "Notez le chemin du cordon, de son bout gauche au cadre jusqu’au droit. Chaque tour autour d’un clou est un signe : x₁ veut dire une fois dans le sens horaire autour du clou 1, x₁⁻¹ une fois dans le sens antihoraire. L’enroulement devient ainsi un mot.",
+        "cancel": "Deux règles suffisent. Quand un tour et son contraire autour du même clou se trouvent côte à côte, ils s’annulent : le cordon glisse du clou. Et retirer un clou raye tous ses signes. S’il ne reste aucun signe, le tableau tombe. Sinon, il tient.",
+        "trick": "L’astuce : autour du clou 1, autour du clou 2, retour autour du clou 1, retour autour du clou 2. Nulle part un tour ne se trouve à côté de son contraire, donc le cordon tient. En mathématiques, un tel mot s’appelle un commutateur.",
+        "without": "Sans le clou 1, les deux tours autour du clou 2 se trouvent côte à côte et s’annulent. Sans le clou 2, il arrive la même chose à ceux du clou 1.",
+        "order": "Qui se contente de compter obtient zéro dès le départ : autour de chaque clou, un aller et un retour. Ce qui tient le tableau, c’est l’ordre seul. Dans une somme on peut le changer, avec le cordon non : d’abord le clou 1 puis le clou 2, c’est un autre chemin que l’inverse.",
+        "rings": "Imaginez les deux clous courbés en grands anneaux et le cordon fermé : l’astuce devient le motif des anneaux borroméens. Trois anneaux tiennent ensemble bien qu’il n’y en ait pas deux d’enlacés. Selon Erik Demaine et ses coauteurs, l’énigme des deux clous a été posée par A. Spivak en 1997.",
+        "real": "Le modèle ignore le frottement. Un vrai cordon peut se coincer, et il faut alors l’aider : quand Demaine présente le tour, on démêle la corde et on tire sur ses bouts. Il manque aussi les têtes de clou auxquelles le cordon s’accrocherait.",
+        "knots": "Pour un nœud, c’est l’inverse, c’est justement le frottement qui le tient :"
+      },
+      "computed": {
+        "search": "La page lit le mot de gauche à droite et raye les voisins qui s’annulent jusqu’à ce que rien n’aille plus. Un test de cette page essaie tous les mots courts. Pour deux clous, c’est impossible avec moins de quatre tours ; avec quatre, il y a 108 mots sans de tels voisins, et 8 d’entre eux conviennent. Pour trois clous, dix tours sont le minimum.",
+        "more": "Pour plus de clous, on place à leur tour des enroulements dans l’astuce. Si P se défait ou si Q se défait, le tout s’annule.",
+        "long": "Si l’on ajoute un clou après l’autre, il faut L₁ tours, plus du double à chaque clou. Si l’on assemble chaque fois deux moitiés égales, il n’en faut que L₂. Cette seconde formule vaut pour 2, 4, 8, 16 clous, et ainsi de suite.",
+        "picture": "On ne calcule qu’avec le mot. La largeur des boucles et la durée de chaque étape sont choisies. Peu importe quel morceau de cordon passe devant, car les deux bouts sont au tableau.",
+        "left_out": "Sont laissés de côté le frottement, l’épaisseur et la raideur du cordon et le poids du tableau. La page n’accepte pas plus de 24 tours."
+      },
+      "table": {
+        "nails": "clous",
+        "one_by_one": "clou par clou",
+        "by_halves": "par moitiés",
+        "caption": "Combien de tours demandent les deux constructions pour que le tableau tombe dès qu’un clou quelconque manque."
+      },
+      "sweet": {
+        "answer": "Oui. Enroulez le cordon dans le sens horaire autour du clou 1, puis de même autour du clou 2, puis dans le sens antihoraire autour du clou 1 et enfin dans le sens antihoraire autour du clou 2.",
+        "how": "Chaque clou sépare chez l’autre l’aller du retour. S’il en manque un, l’aller et le retour se rejoignent sur l’autre et se défont.",
+        "try": "Cela marche aussi à la main, avec les doigts d’une autre personne en guise de clous. Pour trois clous, un peu moins d’un mètre de cordon a suffi aux auteurs.",
+        "two": "Le contraire est possible aussi : avec trois clous, le tableau peut pardonner l’absence de n’importe lequel et ne tomber que s’il en manque deux. Demaine et ses coauteurs ont démontré que toute règle de ce genre peut s’enrouler, pourvu qu’un tableau tombé n’ait pas à tenir de nouveau quand on retire d’autres clous."
+      }
+    },
+    "checks": {
+      "cases": {
+        "picturenails": {
+          "trick": {
+            "title": "L’astuce : chacun des deux clous fait tomber le tableau",
+            "setting": "Deux clous, quatre tours : 1 aller, 2 aller, 1 retour, 2 retour.",
+            "reads": "Demaine et autres : si l’on retire l’un des deux clous, tout s’annule et le tableau tombe.",
+            "why": "Compte les clous seuls sans lesquels le tableau tombe. Il doit y en avoir 2, et avec les deux il doit tenir."
+          },
+          "three": {
+            "title": "Trois clous : dix tours",
+            "setting": "Trois clous, dix tours.",
+            "reads": "Demaine et autres : construit clou par clou, l’enroulement a 2ⁿ + 2ⁿ⁻¹ − 2 signes et tombe quel que soit le clou retiré.",
+            "why": "Vérifie la construction et aussi que le tableau tombe sans n’importe lequel des clous. Sinon, il y aurait zéro ici."
+          },
+          "four_long": {
+            "title": "Quatre clous, clou par clou : 22 tours",
+            "setting": "Quatre clous, 22 tours.",
+            "reads": "Demaine et autres : 2ⁿ + 2ⁿ⁻¹ − 2 signes ; pour quatre clous, ils indiquent 22.",
+            "why": "Vérifie la construction longue, où un ordre mal inversé se verrait."
+          },
+          "four_short": {
+            "title": "Quatre clous par moitiés : 16 tours",
+            "setting": "Quatre clous, 16 tours.",
+            "reads": "Demaine et autres : cette suite a 16 signes au lieu des 22.",
+            "why": "Vérifie la construction courte : 6 tours de moins, et le tableau tombe toujours sans n’importe lequel des clous."
+          },
+          "two_of_three": {
+            "title": "Il en faut deux sur trois pour qu’il tombe",
+            "setting": "Trois clous, six tours : 1, 2, 3 aller, puis 1, 2, 3 retour.",
+            "reads": "Demaine et autres, énigme 2 : sans deux clous quelconques, le tableau tombe ; sans un seul, il tient.",
+            "why": "Vérifie aussi quand le tableau doit rester accroché. S’il tombait trop facilement, il y en aurait plus de 4.",
+            "step": "De trois clous, on peut retirer sept groupes différents : trois clous seuls, trois paires et les trois ensemble. Il doit tomber pour les trois paires et pour les trois ensemble, donc pour 4."
+          },
+          "mixed": {
+            "title": "Le clou 1, ou le 2 et le 3 ensemble",
+            "setting": "Trois clous, six tours : 1, 2, 3 aller, puis 1, 3, 2 retour.",
+            "reads": "Demaine et autres, énigme 3 : sans le premier clou, le tableau tombe, de même sans le deuxième et le troisième ensemble, mais pas sans un seul de ceux-ci.",
+            "why": "Ne diffère du cas précédent que par l’ordre des deux derniers tours. Qui néglige l’ordre obtient deux fois la même chose.",
+            "step": "Quatre des sept groupes contiennent le clou 1. S’y ajoute la paire du 2 et du 3 : 5 en tout."
+          }
+        }
+      },
+      "symbols": {
+        "picturenails_x1": "un tour dans le sens horaire autour du clou 1",
+        "picturenails_x2": "un tour dans le sens horaire autour du clou 2",
+        "picturenails_x3": "un tour dans le sens horaire autour du clou 3",
+        "picturenails_back": "le même tour dans le sens antihoraire, pour chaque clou",
+        "picturenails_turns": "nombre de tours",
+        "picturenails_n": "nombre de clous"
+      }
+    }
+  }
+}

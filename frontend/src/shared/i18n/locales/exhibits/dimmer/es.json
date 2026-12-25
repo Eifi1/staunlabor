@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "dimmer": {
+      "at": {
+        "knob": "En la pared hay un botón giratorio, y la lámpara se atenúa sin escalones. Se diría que el botón frena la corriente como un grifo el agua. En realidad detrás hay un interruptor que trabaja muy deprisa.",
+        "page": "La corriente del enchufe cambia de sentido sin parar, y su tensión sube y baja en ondas. Media onda dura 10 ms, una centésima de segundo. Aquí ve usted qué trozo de ella deja el regulador a la lámpara."
+      },
+      "view_scene": "A la izquierda, dos medias ondas de la tensión de red, el trozo bloqueado a trazos, el que pasa relleno, y debajo la luz de la lámpara; a la derecha, el interruptor y la lámpara",
+      "view_chart": "Potencia y luz de la lámpara según el tiempo bloqueado: al principio y al final cambian poco, en el medio mucho",
+      "view_slices": "La potencia de media onda en cuatro rodajas de igual duración: las exteriores llevan poco, las centrales mucho",
+      "scene": {
+        "voltage": "Tensión en la lámpara",
+        "light": "Luz de la lámpara"
+      },
+      "play": {
+        "title": "Gire el regulador",
+        "hint": "Bloquee primero un cuarto del tiempo, 2,5 ms, y luego la mitad. Después elija la lámpara sin brillo residual.",
+        "edge": "Qué bloquea el regulador",
+        "edge_leading": "El principio",
+        "edge_trailing": "El final",
+        "lamps": "Qué lámpara",
+        "lamps_filament": "De filamento",
+        "lamps_quick": "Sin brillo residual",
+        "blocked": "Tiempo bloqueado por media onda",
+        "blocked_hint": "De 0 (toda la luz) a 10 ms (a oscuras). Marcados, uno, dos y tres cuartos.",
+        "lag": "Inercia de la luz",
+        "lag_hint": "Con qué lentitud sigue la luz a la potencia. Marcado, un filamento; con 0 la sigue al instante.",
+        "status": {
+          "full": "El regulador lo deja pasar todo.",
+          "none": "El regulador bloquea la onda entera: la lámpara queda a oscuras.",
+          "leading": "El regulador bloquea los primeros {{ms}} ms de cada media onda. Pasa el {{pct}} % de la potencia.",
+          "trailing": "El regulador bloquea los últimos {{ms}} ms de cada media onda. Pasa el {{pct}} % de la potencia.",
+          "out": "Mientras bloquea, esta lámpara está a oscuras.",
+          "swings": "La luz oscila un {{pct}} % en torno a su valor medio."
+        },
+        "share": "Potencia que pasa",
+        "lamp": "Potencia de la lámpara",
+        "rms": "Tensión en la lámpara",
+        "rms_note": "valor eficaz",
+        "jump": "Salto de la tensión",
+        "light": "Luz de una bombilla de filamento",
+        "light_note": "según una regla práctica",
+        "ripple": "Oscilación de la luz",
+        "ripple_note": "en torno a su valor medio, 100 veces por segundo",
+        "resistor": "Una resistencia en lugar del regulador quemaría",
+        "caption": "Arriba, la tensión de red, {{peak}} V en la cresta: a trazos, lo bloqueado. Abajo, la luz. El brillo de la lámpara dibujada va con su raíz cuadrada y por eso suele oscilar menos. Todo va aquí doscientas veces más despacio que en la realidad."
+      },
+      "chart": {
+        "power": "potencia",
+        "light": "luz de una bombilla de filamento (regla práctica)",
+        "time": "tiempo que pasa",
+        "axis": "bloqueado, ms por media onda",
+        "caption": "Lo que queda de la potencia y de la luz. Los puntos son su ajuste."
+      },
+      "slices": {
+        "caption": "Media onda en cuatro rodajas de 2,5 ms. Encima, cuánta potencia lleva cada una."
+      },
+      "model": {
+        "intro": "En cada media onda el regulador espera un rato y luego conecta. Cuando la tensión pasa por cero, vuelve a cortar. Eso ocurre cien veces por segundo. El trozo de onda que pasa queda como es; solo es más corto.",
+        "moment": "La potencia en una resistencia crece con el cuadrado de la tensión. Cerca del paso por cero es minúscula, en la cresta el doble de la media. Mientras el regulador bloquea, es cero. Aquí bloquea el principio; si bloquea el final, vale lo mismo reflejado.",
+        "share": "Sumada durante el tiempo que pasa, queda esta parte de la potencia plena. Con la mitad del tiempo bloqueada (α = π/2) es justo la mitad, si la resistencia no cambia: 30 de 60 W.",
+        "lag": "La luz sigue a la potencia con retraso. Si la potencia es mayor que la luz, esta aumenta; si no, disminuye. Un filamento está caliente y necesita tiempo para enfriarse: aquí τ = 10,5 ms, más o menos media onda.",
+        "ripple": "Por eso la bombilla de filamento no se apaga. En este modelo su luz oscila sin regulador un 15 % en torno a su valor medio, y un 29 % con la mitad del tiempo bloqueada. En cambio, una lámpara sin inercia queda entonces del todo a oscuras 5 ms en cada media onda.",
+        "eye": "Cien cambios por segundo casi nunca se ven como parpadeo. Pero algo que se mueve con esa luz puede verse a saltos en vez de fluido. Desde cuándo parece quieta una luz:",
+        "led": "Los diodos luminosos apenas siguen brillando. Lo que se ve depende de la electrónica de la lámpara: en unas alisa bien la luz, en otras no. Algunas de estas lámparas oscilan más con regulador que sin él, y algunas parejas de lámpara y regulador se llevan mal.",
+        "buzz": "También el zumbido viene de la conmutación. Con la mitad del tiempo bloqueada, la tensión salta de golpe de 0 a 325 V. La corriente repentina sacude la bobina de choque del regulador y a veces el propio filamento."
+      },
+      "computed": {
+        "how": "Se calcula con 230 V y 50 Hz, un interruptor ideal y una lámpara que sin regulador toma 60 W y cuya resistencia no cambia. Todo tiene fórmulas cerradas; solo se buscan el momento más claro y el más oscuro.",
+        "effective": "La tensión eficaz es la tensión continua que daría el mismo calor. Con la mitad de la potencia son 163 V, no 115.",
+        "light": "Una regla práctica para bombillas de filamento: la luz crece como la tensión elevada a 3,4. Con 163 V, que en este modelo son la mitad de la potencia, queda así solo el 31 % de la luz: con el hilo más frío, una parte mayor de la potencia se va en calor invisible y una menor en luz. Una bombilla real toma con 163 V más de la mitad de la potencia, pues su hilo más frío tiene menos resistencia.",
+        "measured": "Lejos de la tensión nominal la regla es tosca. Con la mitad de la tensión da el 9 % de la luz; en lámparas reales con regulador, un estudio estadounidense midió alrededor del 15 %.",
+        "resistor": "Antes se atenuaba con una resistencia delante de la lámpara. Si esta ha de recibir la misma potencia, la resistencia quema esta otra.",
+        "lag": "La inercia τ = 10,5 ms está elegida para que la luz sin regulador oscile un 15 %, como indica una revisión para bombillas de filamento a 50 Hz. A 60 Hz el modelo daría un 13 %; la misma revisión da allí del 6 al 10 %. El 29 % con la mitad del tiempo bloqueada es, pues, una estimación.",
+        "left_out": "Se omite que la resistencia del filamento cambia con su temperatura. También la inercia de la bombilla cambia con ella, y su luz crece más deprisa que su calor. Faltan las pequeñas pérdidas del regulador, su bobina y la electrónica de las lámparas de diodos."
+      },
+      "sweet": {
+        "trick": "Un cuarto del tiempo no es un cuarto de la potencia. El primer cuarto de la media onda y el último llevan solo un 9 % cada uno, porque allí la tensión es pequeña. Los dos centrales llevan un 41 % cada uno.",
+        "dial": "Por eso en los extremos del botón no pasa casi nada y en el medio pasa todo. Si el regulador bloquea un cuarto del tiempo, queda el 91 % de la potencia.",
+        "resistor": "Y el regulador queda casi frío. Abierto, no pasa corriente; cerrado, apenas cae tensión: ambas cosas cuestan casi nada. Una resistencia que deje a una lámpara de 60 W la mitad de la potencia quemaría 12 W, en el peor caso 15 W, tanto como recibe entonces la propia lámpara.",
+        "mains": "De dónde vienen las cincuenta ondas enteras por segundo:"
+      },
+      "symbols": {
+        "p": "potencia en cada momento, en múltiplos de la media sin regulador",
+        "phi": "lugar en la media onda, de 0 a π",
+        "alpha": "trozo bloqueado de la media onda, π es toda",
+        "s": "parte de la potencia que pasa",
+        "L": "luz en cada momento, en múltiplos de la media sin regulador",
+        "tau": "inercia de la luz",
+        "t": "tiempo",
+        "U": "tensión eficaz de la red, 230 V",
+        "Ueff": "tensión eficaz en la lámpara",
+        "Phi": "flujo luminoso de la bombilla atenuada",
+        "Phi0": "flujo luminoso sin regulador",
+        "PR": "potencia quemada en la resistencia en serie",
+        "P": "potencia de la lámpara sin regulador"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dimmer": {
+          "nearly_all": {
+            "title": "Apenas bloqueado: 97 %",
+            "setting": "Está bloqueado el principio, 1,67 ms (30° de 180°). Se compara la potencia que pasa.",
+            "reads": "Si pasan 150° de la media onda, pasa el 97 % de la potencia.",
+            "why": "Comprueba el extremo claro del botón. La página da 97,12 %; la fuente indica dos cifras."
+          },
+          "nearly_none": {
+            "title": "Casi todo bloqueado: 3 %",
+            "setting": "Está bloqueado el principio, 8,33 ms (150° de 180°). Se compara la potencia que pasa.",
+            "reads": "Si solo pasan 30° de la media onda, pasa el 3 % de la potencia.",
+            "why": "Comprueba el extremo oscuro del botón. La página da 2,88 %; la fuente redondea a una cifra."
+          },
+          "jump": {
+            "title": "El salto en el medio: 325 V",
+            "setting": "Hay 5 ms bloqueados, la mitad de la media onda.",
+            "reads": "Con la mitad de la potencia el regulador conmuta su tensión más alta, más de 325 V en Europa.",
+            "why": "Comprueba la cresta de la tensión de red, donde el regulador conmuta con más fuerza. La página da 325,3 V."
+          },
+          "ripple": {
+            "title": "La oscilación de una bombilla: 15 %",
+            "setting": "No hay nada bloqueado; la inercia es la del filamento, 10,5 ms.",
+            "reads": "A 50 Hz la luz de las bombillas de filamento oscila cien veces por segundo, alrededor de un 15 %.",
+            "why": "Muestra según qué se eligió la inercia; no es una predicción. La página da 14,99 %."
+          },
+          "half": {
+            "title": "Tensión eficaz con medio tiempo: 162,6 V",
+            "setting": "Hay 5 ms bloqueados, la mitad de la media onda.",
+            "reads": "El valor eficaz es la tensión continua que realiza el mismo trabajo en la misma resistencia.",
+            "why": "Comprueba la tensión eficaz en un punto donde se entiende sin cuentas.",
+            "step": "Las dos mitades de la media onda son simétricas y llevan la misma potencia. Si falta una, queda la mitad. La potencia va con el cuadrado de la tensión, así que la tensión eficaz es 230 V/√2 = 162,6 V."
+          },
+          "resistor": {
+            "title": "La resistencia de antes: 12,43 W",
+            "setting": "Hay 5 ms bloqueados: la lámpara recibe 30 W.",
+            "reads": "Una resistencia variable reparte la tensión y convierte su parte en calor.",
+            "why": "Comprueba lo que ahorra el regulador frente a la resistencia.",
+            "step": "Con la red plena circulan 60 W/230 V = 0,261 A; con la mitad de la potencia, 0,261/√2 = 0,184 A. En la resistencia queda el resto, 230 − 162,6 = 67,4 V. Corriente por tensión, sin redondear, da 12,43 W."
+          }
+        }
+      },
+      "symbols": {
+        "dimmer_s": "parte de la potencia que pasa",
+        "dimmer_alpha": "trozo bloqueado de la media onda, π es toda",
+        "dimmer_U": "tensión eficaz de la red, 230 V",
+        "dimmer_Ueff": "tensión eficaz en la lámpara",
+        "dimmer_m": "oscilación de la luz en torno a su valor medio, como fracción",
+        "dimmer_f": "frecuencia de la red",
+        "dimmer_tau": "inercia de la luz",
+        "dimmer_PR": "potencia quemada en la resistencia en serie",
+        "dimmer_I": "corriente eficaz en lámpara y resistencia",
+        "dimmer_P": "potencia de la lámpara sin regulador",
+        "dimmer_dU": "salto de la tensión al conmutar"
+      }
+    }
+  }
+}

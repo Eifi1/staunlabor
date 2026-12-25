@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "planeholes": {
+      "at": {
+        "plane": "Une flotte s’envole et on lui tire dessus, avec la même densité partout sur l’avion. On ne voit que ce qui se voit au sol : les trous des avions revenus, tous reportés sur une seule image.",
+        "armour": "Le blindage ne suffit que pour une partie. Choisissez laquelle le reçoit : les mêmes tirs frappent encore une fois, et vous voyez combien d’avions reviennent alors. L’avion et ses nombres sont un exemple de calcul, pas un type précis."
+      },
+      "view_scene": "Un avion vu de dessus avec les trous de tous les avions revenus",
+      "view_reckon": "Quatre barres : pour chaque partie, le danger calculé qu’un impact y fasse tomber l’avion",
+      "view_trick": "Quatre barres : pour chaque partie, les trous par mètre carré sur les avions revenus, à côté de tous les impacts",
+      "play": {
+        "title": "La flotte et ses trous",
+        "hint": "Au démarrage, une nouvelle flotte s’envole. Blindez une partie et comparez combien d’avions reviennent.",
+        "caption": "Chaque point est un trou dans l’un des avions revenus. Les nombres à droite les comptent pour chaque partie, son nom est à gauche. La partie blindée a un bord épais.",
+        "back_of": "{{back}} sur {{sent}} revenus",
+        "seen_dot": "trou, revenu",
+        "lost_dot": "impact, perdu",
+        "source": "Les avions de qui",
+        "source_fleet": "Votre flotte",
+        "source_wald": "Exemple de Wald",
+        "armour": "Blindage",
+        "no_armour": "aucun",
+        "show": "Montrer",
+        "show_back": "seulement les revenus",
+        "show_all": "aussi les perdus",
+        "planes": "Avions",
+        "planes_hint": "Plus la flotte est petite, plus le hasard trompe : avec 50 avions, le calcul désigne souvent la mauvaise partie.",
+        "hits": "Impacts par avion, en moyenne",
+        "hits_hint": "Certains avions n’en reçoivent aucun, d’autres plusieurs.",
+        "down_engines": "Chute après un impact au moteur",
+        "down_fuselage": "Chute après un impact au fuselage",
+        "down_fuel": "Chute après un impact au réservoir",
+        "down_rest": "Chute après un impact ailleurs",
+        "down_hint": "À 100 %, les avions revenus n’ont pas un seul trou dans les moteurs, sauf si les moteurs sont blindés.",
+        "back_tile": "Revenus",
+        "lost_tile": "Perdus",
+        "holes_tile": "Trous dans les avions revenus",
+        "mean_tile": "Revenus, moyenne de nombreuses flottes pareilles",
+        "down_tile": "Chute après un impact n’importe où",
+        "saved_tile": "Revenus en plus, en moyenne, grâce au blindage",
+        "wald_note": "En 1943, le statisticien Abraham Wald a montré avec ces nombres inventés comment faire : 400 avions s’envolent, 359 reviennent, avec 202 trous. Où les 41 autres ont été touchés, personne ne le sait. Wald ne donne que le nombre de trous sur chaque partie ; leur place exacte est ici tirée au sort.",
+        "status": {
+          "start": "Aucun avion ne s’est encore envolé.",
+          "running": "Les avions reviennent …",
+          "back": "Revenus : {{back}} avions sur {{sent}}. Trous par mètre carré : {{engines}} dans les moteurs, {{fuselage}} dans le fuselage.",
+          "armoured": "Sans blindage, avec les mêmes tirs, ils auraient été {{bare}}.",
+          "wald": "Calculé à partir des trous : un impact au moteur mène à la chute à {{engines}} %, un impact au fuselage à {{fuselage}} %."
+        }
+      },
+      "parts": {
+        "engines": "Moteurs",
+        "fuselage": "Fuselage",
+        "fuel": "Carburant",
+        "rest": "Reste"
+      },
+      "reckon": {
+        "holes": "{{count}} trous, {{density}} par m²",
+        "caption": "Barre : danger qu’un impact à cet endroit mène à la chute, calculé avec les seuls trous des avions revenus. Trait : le danger réglé, blindage compris. Si le hasard donne une valeur sous zéro, on lit 0.",
+        "caption_wald": "Barre : danger qu’un impact à cet endroit mène à la chute, calculé avec les nombres de Wald. Lui-même a trouvé 39, 5, 15 et 2 %."
+      },
+      "chart": {
+        "holes": "{{count}} trous",
+        "per_m2": "{{all}} par m²",
+        "caption": "Moyenne de nombreuses flottes de 400 avions, trous par mètre carré. Cadre : tous les impacts. Rempli : ce qu’on en voit sur les avions revenus."
+      },
+      "model": {
+        "intro": "Le modèle a deux hasards. Le premier répartit les impacts : chacun tombe n’importe où, plus souvent sur une grande partie que sur une petite. Le second décide s’il fait tomber l’avion, et cela ne dépend que de la partie touchée. Un avion revient s’il survit à chacun de ses impacts.",
+        "back": "Voilà combien d’avions reviennent en moyenne. Plus il y a d’impacts et plus ils sont dangereux, moins il y en a ; e est le nombre d’Euler, 2,718.",
+        "holes": "Voilà combien de trous une partie a en moyenne, sur tous les avions revenus ensemble : seulement les impacts auxquels l’avion a survécu, et seulement sur des avions qui sont là.",
+        "numbers": "Avec 400 avions et un impact en moyenne, 344 reviennent et 56 non. Les moteurs des avions revenus ont en tout 57 trous. Si les 400 étaient revenus, il y en aurait 108. Ce sont des moyennes ; une seule flotte s’en écarte.",
+        "armour": "Ici, le blindage réduit de moitié le danger d’un impact sur sa partie. Cette moitié est notre hypothèse. Sur les moteurs, il fait revenir en moyenne 19 avions de plus, sur les réservoirs 4, sur le fuselage 3, sur le reste un. Le modèle ne compte pas son poids.",
+        "wald": "Pendant la Seconde Guerre mondiale, Abraham Wald travaillait pour le Statistical Research Group à l’université Columbia de New York. En huit mémorandums, il a montré comment déduire les avions perdus à partir des seuls avions revenus. Le blindage n’y est mentionné qu’en passant : de tels résultats pourraient montrer où le mettre. Les surfaces et les dangers de cette page viennent de son exemple, qu’il dit lui-même hypothétique.",
+        "assumed": "Il faut savoir une chose par ailleurs : avec quelle densité les tirs frappent chaque partie. Une partie sans aucun trou peut être la plus dangereuse, ou une partie qu’aucun tir n’atteint jamais. Avec les seuls avions revenus, écrivait Wald, on ne peut pas les distinguer. Ici, les tirs frappent partout avec la même densité.",
+        "regression": "Une autre sélection qui trompe :",
+        "bayestest": "Une autre question où il faut penser à ceux qu’on ne voit pas :"
+      },
+      "computed": {
+        "drawn": "Chaque flotte est tirée au sort : pour chaque avion le nombre d’impacts, pour chaque impact le lieu et l’issue. Ce qu’un avion recevrait encore après l’impact mortel compte aussi. C’est pourquoi, avec et sans blindage, exactement les mêmes tirs frappent.",
+        "root": "L’équation de Wald pour la chance q de survivre à un impact. À gauche, le nombre d’avions touchés, extrapolé à partir des avions revenus ; à droite, le même nombre, compté directement. L’ordinateur resserre q jusqu’à ce que les deux côtés soient égaux.",
+        "rounded": "Pour son exemple, Wald donne q = 0,850. Résolue exactement, son équation donne 0,847. C’est pourquoi cette page montre 6 au lieu de 5 % pour le fuselage et 16 au lieu de 15 % pour les réservoirs.",
+        "scatter": "Une seule flotte ne le dit qu’à peu près. Avec 400 avions, la valeur calculée pour les moteurs varie d’environ 7 points de pourcentage, avec 50 d’environ 20. Avec 50 avions, le calcul désigne une mauvaise partie dans environ quatre flottes sur dix, avec 400 rarement.",
+        "left_out": "Laissés de côté : les tirs visés, les parties cachées, les différents projectiles, les avions déjà affaiblis par des impacts précédents, les pertes pour d’autres raisons et le poids du blindage."
+      },
+      "sweet": {
+        "missing": "Les avions revenus ont le moins de trous par mètre carré là où un impact est le plus dangereux, à condition que les tirs frappent partout avec la même densité. C’est là que chaque mètre carré de blindage aide le plus ; ici, il faut blinder les moteurs. Chaque mètre carré reçoit 33 impacts. Sur le fuselage des avions revenus on en voit 27, sur les moteurs seulement 17 ; les autres trous sont dans des avions qui ne sont plus là. Si l’on blinde une partie entière, sa taille compte aussi : une grande, presque aussi dangereuse, peut ramener plus d’avions.",
+        "part": "Le renversement de Wald : si une partie a une plus petite part des trous que de la surface, on y survit moins bien aux impacts qu’ailleurs.",
+        "area": "Le simple nombre de trous trompe. Les réservoirs n’en ont en moyenne que 45, les moteurs 57, mais les réservoirs sont aussi bien plus petits. Il en va de même dans l’exemple de Wald : 31 contre 39.",
+        "elsewhere": "L’erreur s’appelle biais du survivant : on ne regarde que ce qui a passé une sélection. Elle se cache aussi dans une comparaison d’entreprises où manquent celles qui ont disparu."
+      },
+      "symbols": {
+        "R": "avions revenus",
+        "N": "avions partis",
+        "lambda": "impacts par avion, en moyenne",
+        "q": "chance de survivre à un impact n’importe où",
+        "gamma": "part de la partie i dans la surface de l’avion",
+        "qi": "chance de survivre à un impact sur la partie i",
+        "H": "trous sur la partie i, sur tous les avions revenus ensemble",
+        "Aj": "avions revenus avec exactement j trous",
+        "A0": "avions revenus sans trou",
+        "j": "nombre de trous d’un avion",
+        "delta": "part de la partie i dans tous les trous vus"
+      }
+    },
+    "checks": {
+      "cases": {
+        "planeholes": {
+          "wald_plane": {
+            "title": "L’avion de Wald en entier",
+            "setting": "Exemple de Wald : 400 partis, 359 revenus, dont 240 sans trou.",
+            "reads": "Wald : 0,850.",
+            "why": "Teste le calcul inverse à son origine. La solution exacte de son équation est 0,847."
+          },
+          "wald_engines": {
+            "title": "Les moteurs de Wald",
+            "setting": "Exemple de Wald : 39 des 202 trous dans les moteurs.",
+            "reads": "Wald : 0,39.",
+            "why": "Teste le passage des trous à une partie. La page trouve 0,393."
+          },
+          "wald_fuselage": {
+            "title": "Le fuselage de Wald",
+            "setting": "Exemple de Wald : 78 des 202 trous dans le fuselage.",
+            "reads": "Wald : 0,95.",
+            "why": "Teste la partie qui a le plus de trous. La page trouve 0,944, car elle résout son équation exactement."
+          },
+          "back": {
+            "title": "Combien reviennent",
+            "setting": "400 avions, un impact en moyenne.",
+            "reads": "344,3 avions, additionnés à la main.",
+            "why": "Teste la formule finale contre la somme sur tous les nombres d’impacts.",
+            "step": "La probabilité de n impacts selon Poisson, fois la chance de survivre aux n. Pour un impact, elle vaut 0,85 d’après les surfaces et les valeurs de Wald."
+          },
+          "engine_holes": {
+            "title": "Trous dans les moteurs",
+            "setting": "400 avions, un impact en moyenne.",
+            "reads": "56,5 trous, additionnés à la main.",
+            "why": "Teste ce qu’on voit au sol.",
+            "step": "Sur n impacts, n’importe lequel peut être celui du moteur, et il faut survivre à tous. On additionne sur tous les n selon Poisson."
+          },
+          "armour": {
+            "title": "Blindage sur les moteurs",
+            "setting": "La même flotte, les moteurs blindés.",
+            "reads": "18,6 avions de plus, additionnés à la main.",
+            "why": "Teste ce qu’apporte le blindage. Qu’il réduise le danger de moitié est notre hypothèse.",
+            "step": "La somme des avions revenus deux fois : avec 0,61 et avec 0,805 comme chance de survivre à un impact au moteur. La différence est le résultat."
+          }
+        }
+      },
+      "symbols": {
+        "planeholes_q": "chance de survivre à un impact n’importe où",
+        "planeholes_N": "avions partis",
+        "planeholes_lambda": "impacts par avion, en moyenne",
+        "planeholes_qi": "chance de survivre à un impact sur cette partie",
+        "planeholes_delta": "part de la partie dans tous les trous vus",
+        "planeholes_gamma": "part de la partie dans la surface",
+        "planeholes_R": "avions revenus",
+        "planeholes_n": "impacts sur un avion",
+        "planeholes_H": "trous dans les moteurs des avions revenus",
+        "planeholes_g": "chance qu’un impact tombe sur un moteur et qu’on y survive",
+        "planeholes_dR": "avions revenus en plus grâce au blindage",
+        "planeholes_qarm": "chance de survivre à un impact, avec blindage"
+      }
+    }
+  }
+}

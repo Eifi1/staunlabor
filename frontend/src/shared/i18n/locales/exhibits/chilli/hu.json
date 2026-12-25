@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "chilli": {
+      "at": {
+        "bite": "Beleharap egy csilipaprikába, és ég a szája. A paprika nem melegebb, mint egy uborka. Az idegvégződésekben olyan csatornák ülnek, amelyek hőre kinyílnak, és így figyelmeztetnek az égésre. A chili kapszaicinje ugyanezeket a csatornákat nyitja ki.",
+        "you": "Itt azt állítja be, milyen meleg a száj, és mennyi kapszaicin jut a csatornákhoz. Hogy hány áll nyitva, azt egy modell mondja meg, amelynek számai tenyésztett sejteken végzett mérésekből származnak; az idegsejt feszültsége feltételezett. Hogy mennyire éget, azt nem."
+      },
+      "view_scene": "Balra hőmérő a száj hőmérsékletével és azzal, amelyet a chili utánoz; jobbra húsz csatorna, nyitva vagy zárva",
+      "view_chart": "Hány csatorna áll nyitva a hőmérséklet szerint, chilivel és nélküle",
+      "view_trick": "Milyen hőmérsékletet utánoz a kapszaicin 37 °C-on, a mennyisége szerint",
+      "scene": {
+        "mouth": "A szájban",
+        "channels": "20 csatorna az idegvégen",
+        "degrees": "{{t}} °C",
+        "like": "mint {{t}} °C",
+        "open": "{{all}}-ból {{n}} nyitva"
+      },
+      "chart": {
+        "open": "nyitott csatornák, %",
+        "temperature": "hőmérséklet a szájban, °C",
+        "with": "chilivel",
+        "without": "nélküle",
+        "like": "úgy hat, mint, °C",
+        "capsaicin": "kapszaicin a csatornánál, nmol/L",
+        "caption": "A teli pont az Ön szája. Menjen tőle vízszintesen jobbra: az üres pontnál chili nélkül ugyanennyi csatorna áll nyitva. 45 °C fölött már nem fér a képbe."
+      },
+      "play": {
+        "title": "Chili vagy hő?",
+        "hint": "Nyisson ki ugyanannyi csatornát, egyszer meleggel, egyszer chilivel.",
+        "caption": "Az idegsejt hártyája fölött egy pont 5 nmol/L kapszaicint jelent. A húsz csatornából kerekítve annyi áll nyitva, amennyit a modell mond. A valóságban mindegyik folyton nyílik és záródik.",
+        "choice": {
+          "plain": "Semmi",
+          "chilli": "Chili",
+          "soup": "Forró leves",
+          "both": "Forró leves chilivel",
+          "cold": "Chili és hideg víz"
+        },
+        "temperature_c": "Hőmérséklet a szájban",
+        "temperature_c_hint": "Evés és ivás nélkül itt 37 °C.",
+        "capsaicin_nm": "Kapszaicin a csatornánál",
+        "capsaicin_nm_hint": "10 nmol/L körülbelül 3 milliomod gramm egy literben.",
+        "voltage_mv": "Az idegsejt feszültsége",
+        "voltage_mv_hint": "Belül a külsőhöz képest. Itt −60 mV a feltevés.",
+        "open": "Nyitott csatornák",
+        "open_without": "Chili nélkül ennyi volna",
+        "like": "Úgy hat, mint",
+        "like_note": "ilyen meleg chili nélkül",
+        "half": "A fele nyitva ettől",
+        "cool": "A hűtés ennyinél semlegesíti",
+        "cool_note": "akkor mint 37 °C-on chili nélkül",
+        "shift": "A chili okozta eltolás",
+        "beyond": "45 °C fölött a modellt nem vetették össze mérésekkel. Ez a hőmérséklet csak számított.",
+        "status": {
+          "plain": "{{t}} °C, chili nélkül: ebben a modellben a csatornák {{open}} %-a áll nyitva.",
+          "chilli": "{{t}} °C chilivel: ebben a modellben a csatornák {{open}} %-a áll nyitva, annyi, mint chili nélkül {{like}} °C-on.",
+          "cooled": "{{t}} °C chilivel: ebben a modellben a csatornák {{open}} %-a áll nyitva, nem több, mint 37 °C-on chili nélkül ({{usual}} %). A kapszaicin még ott van."
+        }
+      },
+      "sweet": {
+        "trick": "A csatornának csak egy válasza van: nyitva. Az ideg nem látja, hogy meleg vagy kapszaicin nyitotta-e ki. Ezért minden kapszaicinmennyiséghez hozzárendelhető egy hőmérséklet. Ebben a modellben 37 °C-on 10 nmol/L úgy hat, mint 43 °C, 28,5 nmol/L pedig, mint körülbelül 49 °C. A száj ettől nem lesz forró.",
+        "caption": "Ilyen melegnek hat ebben a modellben egy 37 °C-os száj a kapszaicin mennyisége szerint. A pont 10 nmol/L-nél áll. 45 °C fölött a görbe csak számított.",
+        "cold": "Visszafelé is működik. Ha a száj 37-ről körülbelül 31 °C-ra hűl, ebben a modellben a 10 nmol/L ellenére sem áll nyitva több csatorna, mint máskor. A kapszaicin azonban ott marad, ahol van. Ha a száj újra felmelegszik, a csatornák újra kinyílnak.",
+        "milk": "És a tej? 2019-ben Nolden és mások hét italt itattak csípős paradicsomlé után. Mind enyhítette az égést, leginkább a teljes tej, a sovány tej és a Kool-Aid, egy gyümölcsízű ital. Hogy a sovány tej is lépést tartott, a cikk szerint inkább a fehérje, mint a zsír mellett szól. Lehetséges okként a cukrot is említi. Nincs eldöntve, és ez a modell nem mond róla semmit."
+      },
+      "model": {
+        "intro": "A csatorna neve TRPV1. Thomas Voets és mások 2004-ben tenyésztett sejtekbe ültették az emberi csatornát, és megmérték, mennyi áramot enged át különböző melegben és feszültségen. Elég volt nekik egy kétállapotú modell: zárva és nyitva. A kettő folyton váltakozik, és a melegebb azt jelenti, hogy gyakrabban van nyitva.",
+        "gate": "A nyitott csatornák P aránya. A nyitás energiába kerül: 184 800 J/mollal többe, mint a zárás. Minél melegebb van, annál könnyebben összejön. A feszültség segít, mert a csatornában elektromos töltés ül. A 71,9 a nyitás és a zárás mért sebességéből származik.",
+        "shift": "A kapszaicin úgy hat, mint egy további ΔV feszültség, legfeljebb mintegy 200 mV. A felét 28,5 nmol/L-nél éri el. Mindkét szám a cikkben áll. A köztük lévő görbe alakja itt kiegészítés.",
+        "measured": "Mennyire pontos? A modell a cikk hét mért pontjától, különböző meleg sejteknél, legfeljebb mintegy 25 mV-tal tér el. Ez körülbelül 3 °C-nak felel meg. Ennyire pontosan olvasandók az oldal hőmérsékletei is.",
+        "threshold": "Gyakran olvasni, hogy a csatorna 43 °C-tól nyílik. Ebben a modellben nincs ilyen küszöb: chili nélkül 37 °C-on már 20 % áll nyitva, 43 °C-on nagyjából a fele. Ezek az arányok a feltételezett feszültségtől függenek. −100 mV-nál 8 és 26 % volna. Hogy hány nyitott csatorna kell egy idegnek, hogy hőt jelentsen, azt a modell nem mondja meg.",
+        "birds": "A madarak gond nélkül megeszik a csilipaprikát. Jordt és Julius 2002-ben a tyúkon mutatta meg, miért: az ő csatornája hőre kinyílik, kapszaicinre nem. A madarak terjesztik a magokat.",
+        "scoville": "A Scoville-skála nem a csatornát, hanem a nyelvet méri: egy kivonatot cukros vízzel hígítanak, míg öt kóstolóból legalább három már semmit sem érez. A tiszta kapszaicinre 16 milliót adnak meg. Eszerint egy grammot csak mintegy 16 tonna cukros vízben nem érezne már a többség.",
+        "to_contact": "Chili nélkül sem egyszerűen a hőmérsékletet jelenti a bőr:",
+        "to_nerve": "Hogyan fut végig aztán a jelzés az idegen:"
+      },
+      "computed": {
+        "closed": "Itt semmi sem mozog, és semmit sem lépésenként számolunk. Minden szám közvetlenül egy képletből adódik. Az az állapot látszik, amely állandó melegben áll be, amikor ugyanannyi csatorna nyílik, mint amennyi záródik.",
+        "like": "Az a T* hőmérséklet, amelyen kapszaicin nélkül ugyanannyi csatorna áll nyitva. A kapszaicin csökkenti a szükséges E energiát, és ez annyit számít, mint egy ugyanilyen arányban magasabb abszolút hőmérséklet. 10 nmol/L-rel ez 1,9 %-kal több: 310 K-ből 316 K lesz.",
+        "assumed": "Az idegsejt feszültsége, −60 mV, feltevés. Az arányokat erősen változtatja, a T* hőmérsékletet alig. Az is feltevés, hogy a kapszaicin minden melegben ugyanannyit tol el; ezt 24 és 26 °C között mérték.",
+        "left_out": "Nincs a modellben, hogy a csatorna sok kapszaicintől kifárad, a cikk szerint jelentősen 100 nmol/L fölött, ezért ér ott véget a csúszka. Hiányzik a sav is, amely szintén nyitja a csatornát, hogy egy falat kapszaicinjéből mennyi jut el az ideghez, és maga az érzés."
+      },
+      "symbols": {
+        "P": "a nyitott csatornák aránya, 0 és 1 között",
+        "dE": "a nyitás energiája mínusz a zárásé: 184 800 J/mol",
+        "z": "a nyitáskor elmozduló töltés, elemi töltésben: 0,71",
+        "F": "Faraday-állandó: 96 500 C/mol",
+        "V": "az idegsejt feszültsége, belül a külsőhöz képest",
+        "dV": "a kapszaicin okozta eltolás",
+        "R": "gázállandó: 8,31 J/(mol K)",
+        "T": "abszolút hőmérséklet a szájban: °C plusz 273,15",
+        "c": "kapszaicin a csatornánál",
+        "like": "abszolút hőmérséklet, amely kapszaicin nélkül ugyanannyi csatornát nyit",
+        "E": "a nyitáshoz V feszültségnél hiányzó energia"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "chilli_middle": "feszültség, amelynél a csatornák fele nyitva áll",
+        "chilli_half": "hőmérséklet, amelynél a csatornák fele nyitva áll",
+        "chilli_ratio": "nyitott csatornák osztva a zártakkal",
+        "chilli_cool": "a lehűtött száj abszolút hőmérséklete",
+        "chilli_shift": "a kapszaicin okozta eltolás",
+        "chilli_like": "abszolút hőmérséklet, amely kapszaicin nélkül ugyanannyi csatornát nyit",
+        "chilli_energy": "a nyitáshoz V feszültségnél hiányzó energia",
+        "chilli_charge": "a nyitáskor elmozduló töltés, elemi töltésben: 0,71",
+        "chilli_faraday": "Faraday-állandó: 96 500 C/mol"
+      },
+      "cases": {
+        "chilli": {
+          "middle": {
+            "title": "22 °C-on mintegy 118 mV kell",
+            "setting": "22 °C, kapszaicin nélkül.",
+            "reads": "Az a feszültség, amelynél a csatornák fele nyitva áll, a cikk ábrájáról leolvasva.",
+            "why": "A modellt egy mért ponttal veti össze. A megengedett eltérés a pont hibasávja, 14 mV. Más pontokat rosszabbul talál el; 25 °C-on 19 mV az eltérés."
+          },
+          "shift": {
+            "title": "100 nmol/L mintegy 152 mV-tal tol el",
+            "setting": "25 °C, 100 nmol/L kapszaicin.",
+            "reads": "Mennyivel tolja a kapszaicin a görbét alacsonyabb feszültségek felé, a cikk ábrájáról leolvasva.",
+            "why": "A görbe itt kiegészített alakját ellenőrzi; 156 mV-ot ad. A megengedett eltérés a hibasáv, 19 mV. 1 nmol/L-nél túl keveset ad: 7 mV-ot a mintegy 17 helyett."
+          },
+          "threshold": {
+            "title": "A fele nyitva mintegy 43 °C-on",
+            "setting": "43 °C, kapszaicin nélkül, −60 mV.",
+            "reads": "Az a hőmérséklet, amelyen kapszaicin nélkül a csatornák fele nyitva áll.",
+            "why": "A modellt a szokásos adattal veti össze: „43 °C fölött”. A modellnek nincs küszöbe, és az egyezés a feltételezett feszültségen múlik: −100 mV-nál 48 °C volna."
+          },
+          "steep": {
+            "title": "Tíz fokkal több: mintegy tizenegyszer könnyebben nyílik",
+            "setting": "25-ről 35 °C-ra, kapszaicin nélkül, 0 mV.",
+            "reads": "Nyitott csatornák osztva a zártakkal 35 °C-on, a 25 °C-oshoz képest.",
+            "why": "Azt ellenőrzi, milyen meredeken nyitja a meleg a csatornát. 5 % a megengedett eltérés, mert a tényező kissé függ attól, melyik tíz fokról van szó, és a cikk ezt nem nevezi meg.",
+            "step": "A cikk szerint tíz fokkal melegebben a csatorna 14,8-szer gyorsabban nyílik és 1,35-ször gyorsabban zárul. Egyensúlyban az arány számít: 14,8/1,35 = 10,96. Ezek a tényezők csak az energiákból adódnak, ezért az összevetés 0 mV-nál érvényes."
+          },
+          "like": {
+            "title": "10 nmol/L 37 °C-on úgy hat, mint 42,96 °C",
+            "setting": "37 °C, 10 nmol/L kapszaicin, −60 mV.",
+            "reads": "Az a hőmérséklet, amely kapszaicin nélkül ugyanannyi csatornát nyit.",
+            "why": "Az oldal lényegét ellenőrzi. Az oldal közvetlenül számítja T*-ot. Itt azt a hőmérsékletet keressük, amelyen a cikk két sebességének ugyanaz az aránya.",
+            "step": "A sebességek és az eltolás a cikkben állnak; a −60 mV és az eltolás alakja feltevés. A hőmérsékletet felezéssel találjuk meg."
+          },
+          "cool": {
+            "title": "31,16 °C-on a chili hatása megszűnik",
+            "setting": "10 nmol/L kapszaicin, −60 mV; a gomb 31 °C-ot állít be.",
+            "reads": "Az a hőmérséklet, amelyen a kapszaicin ellenére csak annyi csatorna áll nyitva, mint máskor 37 °C-on.",
+            "why": "A fordított utat ellenőrzi: mennyi hűtés ellensúlyozza a kapszaicint, amíg tart.",
+            "step": "Ugyanazokból a számokból, mint az előbb. Azt a hőmérsékletet keressük, amelyen kapszaicinnel a sebességek aránya akkora, mint nélküle 37 °C-on."
+          }
+        }
+      }
+    }
+  }
+}

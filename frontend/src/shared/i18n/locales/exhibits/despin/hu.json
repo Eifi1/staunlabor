@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "despin": {
+      "at": {
+        "spin": "A rakéták utolsó fokozata repülés közben gyakran pörög, mint egy búgócsiga, hogy tartsa az irányát. Utána a csúcsán ülő műhold is forog, és gyakran gyorsabban, mint kellene.",
+        "weights": "Egy egyszerű fékhez nem kell sem fúvóka, sem üzemanyag: a műhold köré két zsinór van tekerve, mindegyiken egy súllyal. Ha elengedik őket, a súlyok kifelé repülnek, a zsinórok letekerednek, és a végén lekapcsolódnak. Az űrmérnökök ezt jojónak hívják.",
+        "you": "Itt Ön választja meg a zsinórok hosszát. Kezdetben 3 m hosszúak, és a műhold utána lassan tovább forog. Milyen hosszú zsinór állítja meg? És másik kell-e, ha kétszer olyan gyorsan forog?"
+      },
+      "view_scene": "A műhold szemből, két súllyal a zsinórokon; mellette a műhold nagyítva, a fordulatszáma és a szabad zsinór hossza",
+      "view_spin": "A műhold fordulatszáma az elengedéstől röviddel a lekapcsolódás utánig",
+      "view_cords": "A végén megmaradó fordulatszám a zsinórok hossza szerint, három kezdeti fordulatszámra",
+      "play": {
+        "title": "Állítsa meg a műholdat",
+        "hint": "A súlyok kezdetben a műholdhoz vannak rögzítve, és az induláskor szabadulnak el. Minden változtatás újra feltekeri a zsinórokat. A mínuszjel a fordulatszám előtt azt jelenti: visszafelé.",
+        "rpm_unit": "ford./perc",
+        "scene_spin": "A műhold fordulatszáma",
+        "scene_free": "Az egyes zsinórok szabad hossza",
+        "scene_slower": "{{times}}-szer lassabban mutatva",
+        "scene_real": "Valós időben mutatva",
+        "to_end": "A lekapcsolódásig",
+        "set_stop": "Zsinórok beállítása",
+        "caption": "Balra a műhold és a zsinórok méretarányosak, csak a súlyok vannak a valódinál nagyobbra rajzolva. Jobbra a műhold nagyítva, a feltekert zsinórok maradékával.",
+        "cord": "Az egyes zsinórok hossza",
+        "cord_hint": "Ha túl rövid, a műhold tovább forog. Ha túl hosszú, a végén visszafelé forog.",
+        "spin": "Kezdeti fordulatszám",
+        "spin_hint": "A gyorsabb forgás azt jelenti, hogy minden gyorsabban zajlik le. A megfelelő zsinórhossz nem változik.",
+        "weight": "A két súly egyenként",
+        "weight_hint": "Nehezebb súlyokhoz rövidebb zsinór kell.",
+        "inertia": "A műhold tehetetlenségi nyomatéka",
+        "inertia_hint": "Milyen nehéz a műholdat megforgatni és megállítani. A tömegével nő, és azzal, hogy az milyen messze van a tengelytől.",
+        "radius": "A műhold sugara",
+        "radius_hint": "Ilyen messze a tengelytől vannak feltekerve a zsinórok.",
+        "stop_tile": "Megállító zsinórhossz",
+        "left_tile": "Fordulatszám a végén",
+        "unwound_tile": "Fordulatszám a zsinór végének letekeredésekor",
+        "release_tile": "Idő a lekapcsolódásig",
+        "speed_tile": "A súlyok sebessége a végén",
+        "momentum_tile": "Perdület a súlyokban",
+        "energy_tile": "Energia a súlyokban",
+        "windings_tile": "Az egyes zsinórok menetei",
+        "status": {
+          "wound": "A zsinórok fel vannak tekerve, a műhold {{now}} ford./perccel forog.",
+          "unwinding": "Mindkét zsinórból {{free}} m szabad. A műhold fordulatszáma: {{now}} ford./perc.",
+          "swinging": "A zsinórok letekeredtek, és kifelé lendülnek. A műhold fordulatszáma: {{now}} ford./perc.",
+          "still": "A zsinórok lekapcsolódtak, és a műhold mozdulatlan.",
+          "onward": "A zsinórok lekapcsolódtak, és a műhold {{left}} ford./perccel tovább forog. A megállításhoz túl rövidek voltak.",
+          "backwards": "A zsinórok lekapcsolódtak, és a műhold {{left}} ford./perccel visszafelé forog. A megállításhoz túl hosszúak voltak."
+        }
+      },
+      "chart": {
+        "spin": "A műhold fordulatszáma, ford./perc",
+        "time": "Idő eddig:",
+        "spin_caption": "Az első szaggatott vonalig a zsinórok letekerednek, a másodikig kifelé lendülnek, aztán lekapcsolódnak. A folytonos függőleges vonal a fent látható pillanatot jelöli.",
+        "cord": "Zsinórhossz eddig:",
+        "cords_caption": "Három kezdeti fordulatszám, három görbe a végső fordulatszámra. Mindegyik 4,00 m-nél megy át a nullán."
+      },
+      "sweet": {
+        "same": "A végén mindegyik súly 4 m zsinórnyira és 0,5 m sugárnyira van a tengelytől, összesen 4,5 m-re. Egy kilogramm ilyen messze 1 kg-szor (4,5 m)², vagyis 20,25 kg·m² tehetetlenségi nyomatékot jelent. Pontosan ennyi volt kezdetben az egésznek: 20 a műholdé és 0,25 a hozzá simuló súlyoké. Ha a súlyok odakint olyan gyorsan keringenek, ahogyan előtte a műhold forgott, náluk van az összes lendület és az összes energia. A műholdnak nem marad semmi.",
+        "film": "Konkrét fordulatszám ebben nem szerepelt. Ha a műhold kétszer olyan gyorsan forog, a modellben ugyanaz a film kétszer olyan gyorsan pereg, és a végén a műhold megint mozdulatlan. 30, 60 vagy 120 ford./perc: 4 m zsinór megállítja.",
+        "miss": "Ha a zsinór 10 cm-rel hosszabb, 60 ford./perc után a végén 1,3 ford./perccel visszafelé forog. Az űrben a tehetetlenségi nyomaték a kényesebb rész: ha a rakétafokozatban üzemanyag marad, nem ismerik pontosan, és marad egy kevés forgás."
+      },
+      "model": {
+        "kept": "A műholdat kívülről semmi sem forgatja, és a modellben semmi sem súrlódik. Ezért két mennyiség változatlan, ha a műholdat és a súlyokat együtt számoljuk: a perdület, vagyis a forgás lendülete, és a mozgási energia.",
+        "both": "Fent a perdület, lent a mozgási energia kétszerese: balra abban a pillanatban, amikor a kifeszült zsinórok lekapcsolódnak, jobbra az elengedés előtt.",
+        "still": "Olyan műholdat keresünk, amely a végén mozdulatlan, tehát ω = 0. Ha ekkor a felső sor négyzetét elosztjuk az alsóval, ω₀ és v kiesik.",
+        "cord": "A megállító zsinór hossza a tehetetlenségi nyomatéktól, a súlyoktól és a sugártól függ. A kezdeti fordulatszám nem szerepel benne.",
+        "numbers": "Az oldal kezdeti műholdjára: 20 kg·m² osztva 1 kg-mal, plusz (0,5 m)², az 20,25 m². Tehát λ = 4,5 m, a zsinór pedig 4 m hosszú. 60 ford./percről a súlyok ekkor 28,3 m/s-mal repülnek el.",
+        "unwinding": "Így lassul a műhold, amíg a zsinórok letekerednek. A szabad zsinór egyenletesen hosszabbodik.",
+        "last": "4 m zsinórral 1,27 másodperc után minden letekeredett, és a műhold még 7,0 ford./perccel forog. A maradékot a súlyok csak akkor veszik el, amikor a zsinórok kifelé lendülnek: 1,51 másodperc után mozdulatlan.",
+        "dawn": "A Dawn űrszondán 2007-ben két, egyenként 12,15 m hosszú kábel volt, mindkettő végén 1,44 kg-mal. A 46 ford./percből 3 ford./perc lett az ellenkező irányban. 4 másodperc után letekeredtek, írja a NASA Jet Propulsion Laboratory.",
+        "to_platform": "Aki a forgókorongon kihajol, szintén lassabban forog, de a lendületet megtartja magának:",
+        "to_reactionwheel": "Egy belső kerék úgy is felveheti a lendületet, hogy semmi sem repül el:",
+        "to_explorer": "Mi történhet egy műholddal, amely tovább forog:"
+      },
+      "computed": {
+        "system": "Amíg a zsinórok letekerednek, zárt képletek vannak, a műhold szögére is. Utána minden zsinór a rögzítési pontja körül lendül. Az u szög mondja meg, mennyire: 0-nál érintőként simul a műholdhoz, 90°-nál egyenesen kifelé mutat.",
+        "swing": "A perdület és az energia együtt minden u szöghöz megadja mindkét forgási sebességet. Csak az időt számoljuk 60 lépésben, Runge és Kutta módszerével.",
+        "sources": "A modell J. V. Fedoré (NASA, 1961). Példájában az S-30 műholdnak 450-ről 100 ford./percre kellett lassulnia. Az ő számaival ez az oldal 100,8-et ad, mert ő egyszerűsített képlettel és kerekített súllyal számolt. Ha a végén 0,05 ford./percnél kevesebb marad, az oldal ezt mozdulatlannak nevezi.",
+        "left_out": "Kimaradt a zsinórok tömege (Fedor a harmadát a súlyokhoz számítja), a levegő, a súrlódás, a billegő műhold, a lötyögő üzemanyag és a kapcsok működése. Feltesszük, hogy a két zsinór pontosan akkor kapcsolódik le, amikor egyenesen kifelé mutat."
+      },
+      "symbols": {
+        "I": "a műhold tehetetlenségi nyomatéka a súlyok nélkül",
+        "m": "a két súly együttes tömege",
+        "a": "a műhold sugara",
+        "ell": "az egyes zsinórok hossza",
+        "omega0": "a műhold kezdeti forgási sebessége",
+        "omega": "a műhold forgási sebessége",
+        "v": "a súlyok sebessége a lekapcsolódáskor",
+        "lambda": "az a távolság a tengelytől, ahol az összes lendület a súlyoké",
+        "l": "a zsinór szabad hossza",
+        "t": "az elengedés óta eltelt idő",
+        "u": "a zsinór és az érintő közötti szög",
+        "s": "a zsinór forgási sebessége a műholdhoz képest",
+        "k": "rövidítés"
+      }
+    },
+    "checks": {
+      "cases": {
+        "despin": {
+          "stop_cord": {
+            "title": "4 m zsinór megállítja",
+            "setting": "60 ford./perc, 4 m-es zsinórok, egyenként 0,5 kg-os súlyok, tehetetlenségi nyomaték 20 kg·m², sugár 0,5 m.",
+            "reads": "Fedor egyenlete a zsinórhosszra, a végén nulla fordulatszámmal.",
+            "why": "Azt a hosszt ellenőrzi, amelyről az oldal szól. A képletben nincs kezdeti fordulatszám."
+          },
+          "unwound": {
+            "title": "Minden letekeredett: még 7,03 ford./perc",
+            "setting": "60 ford./perc, 4 m-es zsinórok, egyenként 0,5 kg-os súlyok, tehetetlenségi nyomaték 20 kg·m², sugár 0,5 m.",
+            "reads": "Fedor képlete a letekeredésre, a teljes zsinórra.",
+            "why": "Az első szakaszt külön ellenőrzi: mielőtt a zsinórok kifelé lendülnek, a műhold még nem áll."
+          },
+          "s30": {
+            "title": "Az S-30 műhold: 450-ről 100 ford./percre",
+            "setting": "450 ford./perc, 206 hüvelykes (5,23 m) zsinórok, a két súly együtt 0,151 font (68,5 g), tehetetlenségi nyomaték 2,5 slug·ft² (3,39 kg·m²), sugár 1,25 láb (0,381 m).",
+            "reads": "A végén kívánt forgási sebesség, 10π/3 rad/s, percenkénti fordulatban.",
+            "why": "A NASA kiszámolt példájával veti össze. Az oldal 100,8-et ad. 2 % megengedett, mert Fedor egy értéket görbéről olvasott le, egyszerűsítette a képletet és kerekítette a súlyt."
+          },
+          "too_fast": {
+            "title": "26 %-kal gyorsabb az elején, 26 %-kal gyorsabb a végén",
+            "setting": "Mint az S-30, de 450 helyett 567 ford./perccel.",
+            "reads": "A végén kívánt fordulatszám, szorozva a tényleges és a kívánt kezdeti fordulatszám hányadosával.",
+            "why": "Azt ellenőrzi, hogy a kezdeti hiba ugyanolyan arányban jelenik meg a végén. Az Explorer XII ennyivel volt gyorsabb: 150 helyett 189 ford./perc. A nulla ezért nulla marad. 2 % megengedett, mint az S-30-nál.",
+            "step": "Fedor az Explorer XII-nél csak a kezdeti fordulatszámokat adja meg, és azt írja, hogy a hiba ugyanolyan arányban jelenik meg a végén. Itt ezt a hibát az S-30-ra visszük át: 100 ford./perc · 189/150 = 126 ford./perc."
+          },
+          "dawn": {
+            "title": "Dawn: 4 másodperc alatt letekeredett",
+            "setting": "46 ford./perc, 12,15 m-es kábelek, egyenként 1,44 kg-os súlyok, sugár 0,61 m, tehetetlenségi nyomaték 411 kg·m².",
+            "reads": "A kábelek hossza, osztva a sugár és a forgási sebesség szorzatával.",
+            "why": "Egy valódi űrszondával veti össze: a modell 4,13 s-ot ad, 3,4 %-kal többet. A sugár feltevés, a Star 48 rakétamotoré. A tehetetlenségi nyomaték egyik forrásban sem szerepelt; 411 az az érték, amellyel a modellben kijön a 3 ford./perc visszafelé, és az időt nem befolyásolja. 10 % megengedett, mert a „4 másodperc” kerekített."
+          },
+          "speed": {
+            "title": "A súlyok 28,3 m/s-mal repülnek",
+            "setting": "60 ford./perc, 4 m-es zsinórok, egyenként 0,5 kg-os súlyok, tehetetlenségi nyomaték 20 kg·m², sugár 0,5 m.",
+            "reads": "A kezdeti forgási sebesség, szorozva a teljes tehetetlenségi nyomaték és a súlyok tömege hányadosának gyökével.",
+            "why": "Azt ellenőrzi, hogy álló műholdnál minden energia a súlyokban van. Ez 4,5 m-szer a 60 ford./perces forgási sebesség.",
+            "step": "Fedor felírja az energia megmaradását. Ha a műhold a végén áll, a rá eső rész eltűnik, és ½·m·v² egyenlő a teljes kezdeti energiával, ½·(I + m·a²)·ω₀²."
+          }
+        }
+      },
+      "symbols": {
+        "despin_I": "a műhold tehetetlenségi nyomatéka a súlyok nélkül",
+        "despin_m": "a két súly együttes tömege",
+        "despin_a": "a műhold sugara",
+        "despin_ell": "az egyes zsinórok hossza",
+        "despin_omega0": "a műhold kezdeti forgási sebessége",
+        "despin_v": "a súlyok sebessége a lekapcsolódáskor",
+        "despin_lambda": "az a távolság a tengelytől, ahol az összes lendület a súlyoké",
+        "despin_omega_end": "a műhold forgási sebessége, amikor a zsinór teljesen letekeredett",
+        "despin_omega_f": "a műhold forgási sebessége a zsinórok lekapcsolódása után",
+        "despin_n0": "kívánt kezdeti fordulatszám",
+        "despin_n": "tényleges kezdeti fordulatszám",
+        "despin_nf": "kívánt végső fordulatszám",
+        "despin_nr": "tényleges végső fordulatszám",
+        "despin_T": "idő, amíg a zsinórok letekerednek"
+      }
+    }
+  }
+}

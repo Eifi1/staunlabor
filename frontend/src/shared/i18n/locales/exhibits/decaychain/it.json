@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "decaychain": {
+      "at": {
+        "stone": "Un atomo di uranio-238 decade e da allora è un altro atomo. Anche quello decade, e così il successivo. Dopo quattordici decadimenti è piombo, e piombo rimane.",
+        "page": "Qui Lei parte da un campione puro, per esempio solo uranio-238, e lo lascia invecchiare, da dieci secondi a dieci miliardi di anni. Vede quanto spesso decade ogni stazione della catena e quanti atomi vi si trovano."
+      },
+      "view_chain": "Le quattordici stazioni della catena e il piombo, una sotto l’altra: tempo di dimezzamento, una barra per i decadimenti, una barra per gli atomi",
+      "view_course": "Andamento nel tempo: quanto spesso decade ogni stazione, con una linea all’età del campione",
+      "view_gram": "Quattordici barre: quanti atomi di ogni stazione accompagnano un grammo di uranio antico, a passi di dieci",
+      "units": {
+        "days": "giorni",
+        "years": "anni",
+        "myr": "milioni di anni",
+        "gyr": "miliardi di anni",
+        "gyr_short": "10⁹ anni"
+      },
+      "axis": {
+        "minute": "1 min",
+        "hour": "1 h",
+        "day": "1 giorno",
+        "year": "1 anno",
+        "kyr": "1000 a",
+        "myr": "10⁶ anni",
+        "gyr": "10⁹ anni"
+      },
+      "chart": {
+        "half_life": "Dimezzamento",
+        "ticks": "Decadimenti",
+        "atoms": "Atomi",
+        "lasts": "resta"
+      },
+      "play": {
+        "title": "Lasci invecchiare un campione",
+        "hint": "Faccia scorrere il tempo e guardi come una stazione dopo l’altra raggiunge la prima. Poi cominci con il radon-222: che cosa succede nelle prime ore?",
+        "beginning": "Il campione puro è di",
+        "age": "Età del campione",
+        "age_hint": "Il cursore procede a passi di dieci. Durante l’animazione il campione diventa dieci volte più vecchio ogni secondo.",
+        "caption": "Una barra piena a sinistra significa: questa stazione decade tanto spesso quanto il campione puro all’inizio. A destra gli atomi a passi di dieci, da uno su 10²² degli atomi iniziali fino a tutti. α e β sono due tipi di decadimento. Sbiadite: le stazioni prima del campione puro.",
+        "course_caption": "Quanto spesso decade ogni stazione, rispetto all’inizio. Spessa: il campione puro. Un nome sta dove una stazione raggiunge metà altezza. Alcune linee si sovrappongono e allora manca un nome; altre restano troppo basse per essere viste.",
+        "left": "{{name}} rimasto",
+        "lead": "Già piombo-206",
+        "total": "Tutti i decadimenti, rispetto all’inizio",
+        "status": {
+          "age": "Età del campione: {{time}}.",
+          "gone": "{{name}} è quasi del tutto scomparso.",
+          "lead": "Praticamente tutto è piombo-206.",
+          "most": "La maggior parte ora è {{most}}.",
+          "untouched": "{{name}} c’è ancora praticamente tutto.",
+          "left": "Di {{name}} resta il {{p}} %.",
+          "all": "Al passo, cioè con la stessa frequenza di {{name}} entro il 2 %: tutte le {{n}} stazioni seguenti.",
+          "some": "Al passo, cioè con la stessa frequenza di {{name}} entro il 2 %: {{k}} delle {{n}} stazioni seguenti."
+        }
+      },
+      "model": {
+        "kinds": "Ci sono due tipi di decadimento. Con α il nucleo espelle un pacchetto di due protoni e due neutroni. Con β un neutrone diventa un protone e un elettrone vola via. Il numero dopo il nome conta insieme protoni e neutroni; β non lo cambia.",
+        "sum": "Ecco perché sono quattordici: da 238 particelle a 206 servono otto α. Portano via 16 protoni. Perché i 92 dell’uranio diventino gli 82 del piombo, bisogna aggiungere sei β.",
+        "chance": "Nessuno può prevedere quando decade un singolo atomo. Questa pagina calcola con moltissimi atomi, dove conta solo la media. Come dal caso nasce una curva liscia lo mostra:",
+        "activity": "Quanto spesso decade una stazione dipende da due cose: quanti atomi vi si trovano e quanto è breve il loro tempo di dimezzamento. In un grammo di uranio-238 puro ci sono circa 12 400 decadimenti al secondo.",
+        "change": "Ogni stazione riceve ciò che perde la precedente e perde ciò che vi decade.",
+        "uranium": "L’uranio-238 puro ha presto compagnia: dopo poco più di quattro mesi le prime due stazioni seguenti sono al passo e il campione irradia tre volte più spesso che all’inizio. Poi per molto tempo non succede nulla. L’uranio-234 e il torio-230 richiedono centinaia di migliaia di anni. Solo dopo 1,5 milioni di anni tutte e tredici sono al passo.",
+        "radium": "Il radio-226 puro ha cinque stazioni seguenti al passo dopo 22 giorni. Le ultime tre aspettano il piombo-210, con il suo tempo di dimezzamento di 22 anni; tutte e otto lo sono dopo 110 anni.",
+        "gas": "Dopo cinque ore il radon-222 puro e le sue stazioni seguenti decadono insieme quasi cinque volte più spesso che all’inizio, anche se nulla è stato aggiunto. Il radon è l’unica stazione che sia un gas. Che cosa fa in una casa lo mostra:"
+      },
+      "computed": {
+        "system": "Il modello è un sistema di quindici equazioni, una per stazione e una per il piombo. Harry Bateman ne trovò una formula nel 1910.",
+        "doubling": "La tabella P dice quale parte degli atomi passa da una stazione a un’altra in un dato tempo. Due volte di seguito lo stesso tempo è il doppio del tempo. Così una settantina di raddoppi porta da un decimo di millisecondo a dieci miliardi di anni.",
+        "digits": "La formula di Bateman in sé serve male a calcolare qui: proprio all’inizio i suoi termini quasi si annullano e non resta nessuna cifra giusta. Raddoppiando si somma e si moltiplica soltanto, senza mai sottrarre.",
+        "data": "I tempi di dimezzamento vengono dalla raccolta NUBASE2020. Il limite del 2 % per «al passo» è una nostra scelta.",
+        "natural": "In natura nessuna roccia comincia con uranio-238 puro. Anche l’uranio-234 è uranio e lo accompagna sempre. Allora il torio-230 è la stazione più lenta, e un rapporto per l’agenzia ambientale statunitense (EPA) indica circa 500 000 anni fino all’equilibrio, se nulla interferisce.",
+        "left_out": "Tralasciati: rari rami laterali, al massimo lo 0,16 % in una stazione; l’acqua e il radon che sfugge, che portano via stazioni, cosa frequente nei minerali; e le catene dell’uranio-235 e del torio-232, che finiscono in altri tipi di piombo."
+      },
+      "sweet": {
+        "answer": "L’uranio diventa piombo, ma non in un colpo solo. Dopo 4,46 miliardi di anni solo la metà ci è arrivata. Lungo la strada ci sono tredici stazioni e, dopo molto tempo, decadono tutte con la stessa frequenza, che il loro tempo di dimezzamento sia di 245 500 anni o di 0,16 millisecondi.",
+        "fills": "Si regola da sé. Una stazione si riempie finché riceve più di quanto vi decade. Più atomi significano più decadimenti, finché ne va via quanto ne arriva. E ciò che arriva lo decide il lento uranio all’inizio.",
+        "balance": "Se tutte decadono con la stessa frequenza, le quantità stanno nel rapporto dei tempi di dimezzamento: ciò che dura a lungo si accumula, ciò che decade in fretta non c’è quasi mai.",
+        "caption": "Atomi di ogni stazione che accompagnano un grammo di uranio-238 quando tutte sono al passo. Le barre vanno a passi di dieci; ognuna di queste stazioni decade circa 12 400 volte al secondo.",
+        "few": "Del polonio-214 ci sono in media solo tre atomi nel grammo di uranio. Eppure ne decadono ogni secondo tanti quanti dell’uranio stesso, perché se ne formano di continuo.",
+        "radium": "Il radio-226 arriva a 0,34 grammi per tonnellata di uranio. Così poco può estrarre chi vuole ricavare radio dal minerale.",
+        "clock": "Tutto questo vale per una roccia da cui non sfugge nulla. Allora il piombo accumulato rivela anche l’età della roccia, purché si sappia quanto piombo c’era già all’inizio:"
+      },
+      "symbols": {
+        "nucleons": "protoni e neutroni nel nucleo di uranio e in quello di piombo",
+        "protons": "protoni nel nucleo di uranio e in quello di piombo",
+        "A": "decadimenti della stazione i al secondo",
+        "N": "atomi nella stazione i",
+        "lambda": "parte che decade al secondo",
+        "T": "tempo di dimezzamento della stazione i",
+        "before": "atomi nella stazione precedente",
+        "t": "tempo",
+        "P": "tabella delle parti che passano da stazione a stazione nel tempo t",
+        "pair_N": "atomi nella stazione i e atomi di uranio-238",
+        "pair_lambda": "parte che decade al secondo, lì e per l’uranio-238",
+        "pair_T": "tempi di dimezzamento lì e dell’uranio-238"
+      }
+    },
+    "checks": {
+      "cases": {
+        "decaychain": {
+          "fourteen": {
+            "title": "L’uranio antico decade quattordici volte di più",
+            "setting": "Uranio-238 puro, vecchio di dieci milioni di anni.",
+            "reads": "Dall’uranio al piombo-206 ci sono 8 decadimenti α e 6 β, e all’equilibrio ogni stazione decade con la stessa frequenza.",
+            "why": "Verifica che alla fine tutte e quattordici le stazioni decadano con la stessa frequenza. La pagina è più bassa dello 0,15 %, perché un po’ di uranio è già scomparso."
+          },
+          "three": {
+            "title": "Dopo un anno il triplo dei decadimenti",
+            "setting": "Uranio-238 puro, vecchio di un anno.",
+            "reads": "Quando le prime due stazioni seguenti sono in equilibrio, l’uranio-238 puro irradia il triplo dell’uranio da solo.",
+            "why": "Verifica l’inizio della catena: il torio-234 e il protoattinio-234m ci sono, tutto il resto non ancora."
+          },
+          "radium": {
+            "title": "Radio nell’uranio antico: 0,339 mg per kg",
+            "setting": "Uranio-238 puro, vecchio di dieci milioni di anni.",
+            "reads": "Il servizio geologico statunitense (USGS) indica 3,39 · 10⁻⁷ per cento di radio-226 per un per cento di uranio.",
+            "why": "Verifica la quantità nella sesta stazione. La fonte, del 1959, conta tutto l’uranio e usa i tempi di dimezzamento di allora."
+          },
+          "natural": {
+            "title": "Uranio-234 nell’uranio naturale: 0,0054 %",
+            "setting": "Uranio-238 puro, vecchio di dieci milioni di anni; di esso il 99,2742 %, la parte dell’uranio-238 nell’uranio naturale.",
+            "reads": "Nell’uranio naturale si misura lo 0,0054 ± 0,0005 % di uranio-234.",
+            "why": "Verifica che la catena spieghi la parte misurata. La pagina arriva allo 0,00546 %."
+          },
+          "progeny": {
+            "title": "I figli del radon dopo 4½ ore: 97 %",
+            "setting": "Radon-222 puro, vecchio di 4½ ore.",
+            "reads": "L’agenzia ambientale statunitense (EPA) conta il radon 4½ ore dopo averlo separato; a quel punto i prodotti a vita breve hanno raggiunto oltre il 97 % dell’equilibrio.",
+            "why": "Verifica il bismuto-214 rispetto al radon fresco. La fonte non dice a che cosa si riferisca il 97 %."
+          },
+          "month": {
+            "title": "Il radio ritrova il suo radon in un mese",
+            "setting": "Radio-226 puro, vecchio di 30 giorni.",
+            "reads": "Si lascia che il radon arrivi all’equilibrio per circa 30 giorni; tempi di dimezzamento 3,8215 giorni e 1600 anni.",
+            "why": "Verifica il raddoppio con la formula di Bateman per due stazioni.",
+            "step": "Dopo 30 giorni manca ancora 2 elevato a −30/3,8215, cioè lo 0,43 %. Il radon decade quindi con il 99,57 % della frequenza del radio."
+          }
+        }
+      },
+      "symbols": {
+        "decaychain_T": "tempi di dimezzamento",
+        "decaychain_A": "decadimenti della stazione i al secondo",
+        "decaychain_A0": "decadimenti dell’uranio puro all’inizio",
+        "decaychain_m": "masse del radio-226 e dell’uranio",
+        "decaychain_N": "atomi di uranio-234 e di uranio-238",
+        "decaychain_ABi": "decadimenti del bismuto-214 dopo 4½ ore",
+        "decaychain_ARn": "decadimenti del radon all’inizio",
+        "decaychain_Apair": "decadimenti del radon-222 e del radio-226",
+        "decaychain_lambda": "parte che decade al secondo",
+        "decaychain_t": "età del campione",
+        "decaychain_q": "fattore, qui quasi esattamente 1"
+      }
+    }
+  }
+}

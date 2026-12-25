@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "dtmf": {
+      "at": {
+        "keys": "Wer am Telefon Tasten drückt, hört bei jeder einen eigenen Klang. Es sind immer zwei Töne zugleich: Die Zeile der Taste bestimmt den tiefen, die Spalte den hohen. Die Zentrale am anderen Ende der Leitung bekommt nur diesen Klang. Daraus muss sie die Taste erkennen.",
+        "try": "Drücken Sie eine Taste. Auf der Leitung rauscht es am Anfang so stark, wie die Töne klingen, und der Kurve sieht man die Töne kaum an. Machen Sie das Rauschen noch stärker, und lassen Sie die Zentrale kürzer oder länger hinhören."
+      },
+      "view_scene": "Links oben das Tastenfeld mit der gedrückten Taste und ihren zwei Tonhöhen, rechts oben das Signal auf der Leitung, unten sieben Balken für die sieben Filter und die Taste, die sie nennen.",
+      "view_trick": "Drei Kurven über 30 Millisekunden, während ein Ton von 697 Hz klingt: Die Summe des passenden Filters steigt gerade an, die des Nachbarn steigt und fällt auf null zurück, die des fernen Filters bleibt klein.",
+      "view": {
+        "phone": "Das Telefon",
+        "line": "Auf der Leitung: {{ms}} ms",
+        "filters": "Was die sieben Filter melden",
+        "rows": "Zeilen, Hz",
+        "columns": "Spalten, Hz",
+        "heard": "Zentrale"
+      },
+      "trick": {
+        "axis": "Summe des Filters",
+        "same": "Filter für 697 Hz: Er passt zum Ton",
+        "near": "Filter für 770 Hz: der nächste Nachbar",
+        "far": "Filter für 1209 Hz: weit weg",
+        "caption": "Ein Ton von 697 Hz ohne Rauschen: wie die Summen dreier Filter mit der Zeit wachsen. Die gestrichelte Senkrechte steht dort, wo der Nachbar zum ersten Mal wieder bei null ist."
+      },
+      "play": {
+        "title": "Drücken Sie eine Taste",
+        "hint": "Die Zentrale kennt nur, was auf der Leitung ankommt. Ihr Hinhören dauert Tausendstelsekunden, die Zeichnung dehnt es auf zwei Sekunden.",
+        "keys": "Tasten des Telefons",
+        "key": "Taste {{key}}",
+        "again": "Nochmals drücken",
+        "dice": "Anderes Rauschen",
+        "noise": "Rauschen gegen die Töne",
+        "noise_hint": "0 dB: so stark wie beide Töne zusammen. 10 dB: zehnmal so viel Leistung.",
+        "listen": "Zeit zum Hinhören",
+        "listen_hint": "Die Marke steht bei 25.6 ms, 205 Werten, wie in einem Beispiel von MathWorks.",
+        "off": "Telefon verstimmt um",
+        "off_hint": "Beide Töne zusammen. Die europäische Norm erlaubt 1.5 % nach oben und unten (Marken).",
+        "twist": "Hoher Ton stärker um",
+        "twist_hint": "Die Sollwerte der europäischen Norm liegen 2 dB auseinander (Marke).",
+        "sound_hint": "Stellen Sie zuerst leise. Jeder Tastendruck klingt dann kurz, mit dem Rauschen der Leitung. Keine Taste wird gespeichert oder gesendet.",
+        "caption": "Rechts oben die Werte, die ankommen. Unten, was jeder Filter meldet, in Farbe der stärkste jeder Gruppe. Kein anderer der Gruppe darf über ihre gestrichelte Linie ragen. Sehr hohe Balken sind oben abgeschnitten.",
+        "right_tile": "Verstanden",
+        "unsure_tile": "Unentschieden",
+        "wrong_tile": "Verwechselt",
+        "of": "von {{n}} Mal Drücken",
+        "neighbour_tile": "Filter 73 Hz daneben hört",
+        "kept_tile": "Vom hohen Ton bleibt",
+        "noise_tile": "Rauschen im Filter",
+        "status": {
+          "listening": "Die Zentrale hört hin.",
+          "right": "Die Zentrale hat die Taste {{key}} erkannt.",
+          "wrong": "Verwechselt: Gedrückt war die Taste {{key}}, die Zentrale hält sie für die Taste {{named}}.",
+          "faint": "Keine Entscheidung: Bei mindestens einem der beiden Töne melden alle Filter der Gruppe zu wenig.",
+          "rival": "Keine Entscheidung: Der zweitstärkste Filter einer Gruppe meldet {{share}} % des stärksten, erlaubt ist die Hälfte."
+        }
+      },
+      "sweet": {
+        "answer": "An den zwei Tönen. Die Zentrale stellt sieben einfache Fragen: Wie viel 697 Hz steckt darin, wie viel 770 Hz und so weiter? Die stärkste Antwort der Zeilen und die stärkste der Spalten nennen die Taste. Der Trick steckt in den Filtern: Jeder zählt die Werte der Leitung im Takt seiner eigenen Tonhöhe zusammen.",
+        "sum": "Passt der Ton, gehen alle Beiträge in dieselbe Richtung, und die Summe wächst immer weiter. Liegt er 73 Hz daneben, läuft sie im Kreis und ist nach 13.7 ms wieder bei null. Rauschen hat keinen Takt: Es trägt bald in die eine, bald in die andere Richtung bei und kommt nur langsam voran.",
+        "long": "Darum hilft langes Hinhören gegen das Rauschen. Ist es zehnmal so stark wie die Töne, erkennt die Zentrale im Modell nach 25.6 ms 20 von 100 Malen die 5, nach 100 ms 88 Mal. Zu lang ist aber auch nicht gut: Klingt das Telefon 1.5 % zu hoch, kommt der hohe Ton der 5 aus dem Takt, und nach 50 ms meldet sein Filter fast nichts mehr. Die Zeit muss lang genug sein, um Nachbarn zu trennen, und kurz genug, um kleine Fehler zu verzeihen."
+      },
+      "model": {
+        "intro": "Das Tastenfeld ist eine Tabelle aus vier Zeilen und drei Spalten. So reichen {{pitches}} Tonhöhen für {{keys}} Tasten. Drückt man eine, kommen ihre zwei Töne und das Rauschen der Leitung bei der Zentrale an.",
+        "line": "Was ankommt, sind 8000 Zahlen in der Sekunde: zwei Sinustöne, deren Anfang der Zufall bestimmt, und Rauschen.",
+        "line_note": "Beide Töne haben zusammen die Leistung 1. Der hohe ist am Anfang 2 dB stärker, wie in der europäischen Norm. Schon L. Schenker, der den Code 1960 beschrieb, wollte ihn stärker haben, weil Leitungen hohe Töne mehr dämpfen.",
+        "goertzel": "Goertzels Filter von 1958: Jeder neue Wert wird mit den letzten zwei Zwischenwerten verrechnet, mit einer einzigen Multiplikation.",
+        "strength": "Nach N Werten steckt in den letzten zwei Zwischenwerten, wie stark die Tonhöhe f vorkam. S ist ungefähr so gross wie der Ton hoch ist.",
+        "decision": "Die Zentrale der Seite nimmt in jeder Gruppe den stärksten Filter. Sie entscheidet nur, wenn er mindestens 0.25 meldet und kein anderer der Gruppe mehr als halb so viel. Die Hälfte des stärksten ist auch die Schwelle in einem Beispiel des Chipherstellers STMicroelectronics, dort über alle Filter zusammen. Die 0.25 hat die Seite gewählt. Echte Empfänger prüfen mehr, schon Schenkers: etwa, ob noch andere Töne mitklingen.",
+        "leak": "So viel meldet ein Filter von einem Ton, der um Δ daneben liegt, verglichen mit einem, der passt. Null ist es zum ersten Mal nach der Zeit 1/Δ.",
+        "leak_numbers": "Die engsten Nachbarn, 697 und 770 Hz, liegen 73 Hz auseinander; 1/Δ sind also 13.7 ms. Nach 6 ms meldet der falsche Filter noch 71 % des richtigen, nach 25.6 ms 7 %.",
+        "noise": "So viel meldet ein Filter im quadratischen Mittel vom Rauschen allein. Viermal so langes Hinhören halbiert es.",
+        "noise_numbers": "Rauscht es so stark, wie die Töne klingen (σ = 1), sind das nach 25.6 ms 0.14. Die Töne selbst sind 0.88 und 1.11 hoch. Bei zehnfacher Leistung des Rauschens sind es 0.44 und nach 100 ms noch 0.22.",
+        "pairs": "Auch die Tonhöhen sind mit Bedacht gewählt. In jeder Gruppe steigen sie von einer zur nächsten im Verhältnis 21 zu 19, um 10.5 %. So bilden die zwei Töne keiner Taste ein ganz einfaches Verhältnis wie 1 : 2 oder 3 : 4. Der knappste Fall ist die Taste *, 2.8 % neben 4 : 5. Der Grund ist die Stimme: Die Teiltöne eines Vokals stehen in solchen Verhältnissen, und die Zentrale soll sie nicht für eine Taste halten. Alle Verwechslungen schliesst das nicht aus, schrieb Schenker.",
+        "history": "Vor den Tastentönen unterbrach die Wählscheibe den Strom in der Leitung, was nur über durchgehende Drähte ging. Töne kommen auch durch Verstärker und über Funk. Schenkers Aufsatz erschien 1960, 1963 kam das erste Tastentelefon in den USA zum Publikum. Seine tiefste Spalte, 1094 Hz, ist im heutigen Standard nicht mehr dabei. Dafür gibt es eine vierte mit 1633 Hz für die Zeichen A bis D, die gewöhnlichen Telefonen fehlt.",
+        "to_sampling": "Warum 8000 Zahlen in der Sekunde für solche Töne genügen:",
+        "to_cochlea": "Auch das Ohr sortiert Klänge nach der Tonhöhe:"
+      },
+      "computed": {
+        "steps": "Es gibt keine Differentialgleichung zu lösen. Die Seite würfelt das Rauschen, addiert die zwei Töne und führt jeden der N Werte durch sieben Filter. Goertzels Rechnung ergibt dasselbe wie die direkte Summe:",
+        "sum": "Jeder Wert mal Kosinus und Sinus der gesuchten Tonhöhe, alles addiert. Bei passender Tonhöhe ist das ein Glied der Fourier-Transformation. Goertzel braucht dafür einen einzigen Kosinus.",
+        "hundred": "Für die Zählung drückt die Seite dieselbe Taste hundertmal, jedes Mal mit anderem Rauschen und anderem Anfang der Töne. Der gezeichnete Druck ist der erste davon. Mit anderem Rauschen kann die Zahl etwas anders ausfallen.",
+        "left_out": "Weggelassen sind die Verzerrungen der Leitung, der Wählton, die Stimme und was echte Empfänger sonst noch prüfen. Das Rauschen der Seite enthält alle Tonhöhen bis 4000 Hz gleich stark."
+      },
+      "symbols": {
+        "x": "Wert Nummer n auf der Leitung",
+        "n": "Nummer des Werts, ab 0",
+        "a": "Höhe des tiefen und des hohen Tons",
+        "f12": "Tonhöhe der Zeile und der Spalte",
+        "fs": "Werte je Sekunde, 8000",
+        "phi": "Anfang der zwei Töne, zufällig",
+        "sigma": "Stärke des Rauschens, quadratisches Mittel",
+        "z": "Zufallszahl, normalverteilt mit Streuung 1",
+        "s": "Zwischenwert des Filters nach dem Wert n",
+        "omega": "Winkel, um den die Schwingung f je Wert weiterdreht",
+        "f": "Tonhöhe, nach der der Filter fragt",
+        "P": "Leistung der Tonhöhe f in den N Werten",
+        "N": "Anzahl Werte, die die Zentrale abwartet",
+        "S": "was der Filter meldet, die Höhe des Tons",
+        "D": "Anteil, den ein Filter vom Ton daneben meldet",
+        "Delta": "Abstand des Tons von der Tonhöhe des Filters",
+        "Ssigma": "was ein Filter vom Rauschen allein meldet",
+        "i": "imaginäre Einheit, i² = −1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dtmf_S": "was der Filter meldet, die Höhe des Tons",
+        "dtmf_x": "Wert Nummer n auf der Leitung",
+        "dtmf_N": "Anzahl Werte, die die Zentrale abwartet",
+        "dtmf_fs": "Werte je Sekunde, 8000",
+        "dtmf_f": "Tonhöhe, nach der der Filter fragt",
+        "dtmf_omega": "Winkel, um den die Schwingung f je Wert weiterdreht",
+        "dtmf_a": "Höhe des tiefen und des hohen Tons",
+        "dtmf_Delta": "Abstand des Tons von der Tonhöhe des Filters",
+        "dtmf_D": "Anteil, den ein Filter vom Ton daneben meldet",
+        "dtmf_Ssigma": "was ein Filter vom Rauschen allein meldet",
+        "dtmf_sigma": "Stärke des Rauschens, quadratisches Mittel",
+        "dtmf_f1": "Tonhöhe der ersten Zeile",
+        "dtmf_f2": "Tonhöhe der zweiten Zeile",
+        "dtmf_L": "Sollpegel des tiefen und des hohen Tons",
+        "dtmf_t": "Zeit, bis der Nachbarfilter nichts mehr meldet"
+      },
+      "cases": {
+        "dtmf": {
+          "step": {
+            "title": "Die zweite Zeile: 770 Hz",
+            "setting": "Taste 4.",
+            "reads": "Schenker, 1960: In jeder Gruppe steht jede Tonhöhe zur nächsten im festen Verhältnis 21 : 19, ab 697 Hz.",
+            "why": "Prüft, ob die Töne der Seite dem Bauplan folgen. Er ergibt 770.37 Hz, festgelegt sind 770 Hz."
+          },
+          "sum": {
+            "title": "Der Filter für 770 Hz: 0.8842",
+            "setting": "Taste 5 wie am Anfang der Seite, 205 Werte.",
+            "reads": "STMicroelectronics, AN5647: Goertzels Rechnung ist gleichwertig mit der Summe der Werte mal Kosinus und mal Sinus.",
+            "why": "Prüft den Filter der Seite: Er rechnet Schritt für Schritt, die Probe zählt alles direkt zusammen."
+          },
+          "twist": {
+            "title": "Der hohe Ton: 1.259 mal so hoch",
+            "setting": "Taste 5 wie am Anfang der Seite, der hohe Ton 2 dB stärker.",
+            "reads": "ETSI ES 201 235-2: Sollpegel −9 dBV für die hohen Töne, −11 dBV für die tiefen.",
+            "why": "Prüft, wie die Seite die Stärke auf die zwei Töne verteilt."
+          },
+          "apart": {
+            "title": "Nachbarn trennen: 13.70 ms",
+            "setting": "Taste 5 wie am Anfang der Seite. Die Zeit hängt nur von den Tonhöhen ab.",
+            "reads": "STMicroelectronics, AN5647: Die Auflösung ist f_s/N, und N muss gross genug sein.",
+            "why": "Prüft, wie lange die Zentrale hinhören muss, bis 697 und 770 Hz auseinanderliegen."
+          },
+          "off": {
+            "title": "1.5 % verstimmt: 0.548 bleibt",
+            "setting": "Taste 3, beide Töne 1.5 % zu hoch, fast ohne Rauschen, 205 Werte.",
+            "reads": "ETSI ES 201 235-2: Die Tonhöhen dürfen 1.5 % vom Sollwert abweichen.",
+            "why": "Prüft, wie viel der Filter für 1477 Hz bei der grössten erlaubten Verstimmung noch meldet.",
+            "step": "1.5 % von 1477 Hz sind 22.2 Hz. Jeder der 205 Beiträge ist gegen den vorigen um 1.00° gedreht. Als Pfeile aneinandergelegt sind sie zusammen 0.548 mal so lang wie gerade gestreckt."
+          },
+          "noise": {
+            "title": "Rauschen im Filter: 0.1397",
+            "setting": "Taste 5 wie am Anfang der Seite: Rauschen mit σ = 1, 205 Werte.",
+            "reads": "Der Filter ist die Summe der Werte mal Kosinus und mal Sinus (STMicroelectronics, AN5647).",
+            "why": "Prüft, warum die Zentrale im Rauschen etwas hört: Es wächst in der Summe langsamer als der Ton.",
+            "step": "Unabhängige Zufallszahlen addieren sich im Quadrat, und Kosinus² + Sinus² ist 1. Aus 205 Werten wird so im Mittel √205 = 14.3 statt 205. Mal 2/205 sind das 0.1397."
+          }
+        }
+      }
+    }
+  }
+}

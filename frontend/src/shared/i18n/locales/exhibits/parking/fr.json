@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "parking": {
+      "at": {
+        "gap": "Une rue vue d’en haut, deux voitures garées et une place entre elles. Vous êtes dans la troisième voiture et voulez y entrer d’une seule manœuvre : en marche arrière, d’abord le volant braqué à fond vers le trottoir, puis à fond vers la route.",
+        "page": "Trois choses dépendent de vous : la place, l’endroit où vous commencez et le moment où vous contre-braquez. Le premier essai échoue. Tout ici est géométrie, avec des voitures en rectangles exacts et des roues qui ne glissent jamais."
+      },
+      "view_scene": "La rue vue d’en haut : deux voitures garées le long du trottoir et la voiture qui recule entre elles",
+      "view_trick": "Dessin : le cercle sur lequel le coin avant passe tout juste la voiture de devant",
+      "drawing": {
+        "kerb": "Bordure",
+        "to_kerb": "1er arc : volant à fond vers le trottoir",
+        "to_road": "2e arc : volant à fond vers la route",
+        "centre": "centre du cercle"
+      },
+      "play": {
+        "title": "Se garer d’une seule manœuvre",
+        "hint": "Réglez la place et le trajet, puis lancez la manœuvre. Au premier contact, la voiture s’arrête. Si vous changez ensuite un réglage, l’image montre aussitôt comment finit le nouveau trajet.",
+        "caption": "La voiture en couleur recule, donc vers la gauche. La ligne en tirets est le trajet de son coin avant, du côté du trottoir.",
+        "car": "Votre voiture",
+        "compact": "Compacte",
+        "small": "Mini-citadine",
+        "fit": "Braquer juste",
+        "least": "Plus petite place",
+        "gap": "Place",
+        "gap_hint": "Du pare-chocs arrière de la voiture de devant au pare-chocs avant de celle de derrière.",
+        "ahead": "Départ en avant de l’arrière de la voiture de devant",
+        "ahead_hint": "À 0, votre arrière est à la hauteur de celui de la voiture de devant. Moins signifie plus en arrière. Un demi-mètre sépare les deux voitures sur le côté.",
+        "angle": "Contre-braquer à",
+        "angle_hint": "De combien la voiture est en biais quand le volant passe de l’autre côté.",
+        "way": "Trajet",
+        "way_hint": "Ici, vous pouvez avancer et reculer la manœuvre à la main. On contre-braque à mi-trajet.",
+        "circle": "Diamètre de braquage",
+        "circle_hint": "Le cercle de la roue avant extérieure, volant à fond, entre trottoirs. Plus la voiture est longue et large, moins cette page le laisse serré.",
+        "wheelbase": "Empattement",
+        "wheelbase_hint": "De l’essieu arrière à l’essieu avant. Il allonge aussi la voiture.",
+        "front": "Porte-à-faux avant",
+        "front_hint": "De l’essieu avant au pare-chocs avant. Lui aussi allonge la voiture.",
+        "parked": "Largeur des voitures garées",
+        "parked_hint": "Plus la voiture de devant est large, plus son coin avance dans votre trajet.",
+        "least_tile": "Plus petite place",
+        "extra_tile": "… dont en plus de la voiture",
+        "long_tile": "Longueur de la voiture",
+        "fit_tile": "Angle qui convient",
+        "swing_tile": "L’avant déborde sur la route",
+        "nose_tile": "En marche avant : roue au-delà de la ligne",
+        "status": {
+          "waiting": "La voiture est prête à côté de la rangée, le volant à fond vers le trottoir.",
+          "first": "L’arrière va vers le trottoir et l’avant déborde sur la route.",
+          "second": "Contre-braqué : la voiture se redresse et son avant revient de la route.",
+          "short": "Contact avec la voiture de devant. Cette place est trop courte d’au moins {{cm}} cm pour une seule manœuvre.",
+          "front": "Contact avec la voiture de devant. La place serait assez longue, seul ce trajet ne convient pas.",
+          "behind": "Contact avec la voiture de derrière.",
+          "kerb": "Une roue est contre la bordure avant que la voiture soit droite.",
+          "far": "Aucun contact, mais la voiture est à {{kerb}} m de la bordure.",
+          "parked": "Garée : à {{kerb}} cm de la bordure, {{ahead}} m de libre devant et {{behind}} m derrière."
+        },
+        "least_note": "arrondi au centimètre supérieur"
+      },
+      "model": {
+        "intro": "Volant à fond, toute la voiture tourne autour d’un point situé à côté d’elle. Il se trouve dans le prolongement de l’essieu arrière, car les roues arrière ne braquent pas et ne peuvent rouler que perpendiculairement à lui. Chaque partie de la voiture décrit son propre cercle autour de ce point.",
+        "wheel": "C’est le cercle de la roue arrière côté trottoir au second arc, volant braqué à fond vers la route. Il est plus petit que celui de la roue avant devant elle, que les constructeurs donnent comme diamètre de braquage entre trottoirs : les roues arrière coupent le virage.",
+        "corner": "C’est alors le coin avant du même côté qui décrit le plus grand cercle, car il est à l’extérieur et le plus loin de l’essieu arrière.",
+        "circles": "Pour la compacte, aux mesures d’une VW Golf, cela fait 4,89 m pour la roue arrière et 6,00 m pour le coin.",
+        "gap": "Si la voiture finit tout contre celle de derrière, son coin avant vient d’éviter de justesse le coin de la voiture de devant. La plus petite place découle de ce cercle. La formule est du mathématicien Simon Blackburn, qui l’a écrite en 2009 pour le constructeur Vauxhall.",
+        "numbers": "Pour la compacte, on obtient 5,95 m, arrondis au centimètre supérieur : 4,28 m de voiture et un peu plus de 1,66 m. La mini-citadine, aux mesures d’une Smart Fortwo, a besoin de 3,95 m entre les mêmes voisines. La largeur de sa propre voiture n’apparaît pas dans la formule, et le porte-à-faux arrière ne compte que comme longueur.",
+        "arcs": "Deux arcs de même longueur mènent à la place. Le premier met la voiture en biais, le second la redresse, et les deux ensemble la décalent sur le côté.",
+        "turn": "Voilà de combien la voiture doit être en biais pour finir alignée avec les autres. Pour la compacte, c’est 44,5°.",
+        "start": "Dans la plus petite place, elle part avec son arrière 35 cm derrière celui de la voiture de devant, donc presque à la même hauteur. Au premier arc, son avant déborde jusqu’à 1,11 m de plus sur la route. Au second, son coin arrière dépasse d’environ 7 cm la ligne des voitures garées ; la bordure se trouve ici 20 cm plus loin.",
+        "real": "C’est la limite au millimètre près, et non un conseil. Elle ne vaut en outre que pour une seule manœuvre : dans ce modèle, en avançant et reculant assez souvent, on entre dans toute place à peine plus longue que la voiture.",
+        "differential": "Pourquoi les roues intérieures et extérieures doivent tourner à des vitesses différentes :"
+      },
+      "symbols": {
+        "rho": "distance de la roue arrière côté trottoir au centre du cercle, au second arc",
+        "R": "distance du coin avant au centre du cercle, au second arc",
+        "r": "moitié du diamètre de braquage entre trottoirs",
+        "l": "empattement",
+        "k": "porte-à-faux avant",
+        "G": "plus petite place",
+        "L": "longueur de la voiture",
+        "b": "largeur des voitures garées",
+        "phi": "angle auquel on contre-braque",
+        "c": "distance latérale à la voiture de devant au départ, ici 0,5 m",
+        "m": "rayon des arcs que décrit le milieu de l’essieu arrière",
+        "w": "largeur de sa propre voiture",
+        "x": "position de l’essieu arrière le long de la rue",
+        "y": "position de l’essieu arrière en travers de la rue",
+        "start": "position de l’essieu arrière au départ",
+        "psi": "rotation de la voiture depuis le départ"
+      },
+      "computed": {
+        "closed": "Des cercles ne demandent pas de calcul par petits pas : en tout point du trajet, la position de la voiture découle directement de l’angle dont elle a tourné.",
+        "arc": "C’est le premier arc, pour le milieu de l’essieu arrière. Le second est le même, tourné d’un demi-tour.",
+        "steps": "La page vérifie en 800 points du trajet si la voiture touche quelque chose. Il y a contact quand deux rectangles se recouvrent de plus d’un millimètre, ou quand une roue dépasse d’autant le bord de la bordure.",
+        "left_out": "On a laissé de côté la largeur des pneus et leur glissement, les coins arrondis, les rétroviseurs et la circulation. Les roues affleurent ici le flanc de la voiture, et l’on tourne le volant à l’arrêt. La part de la Golf en avant de l’essieu avant est supposée : 85 cm. Dix centimètres de plus ou de moins déplacent les 1,66 m de 3 cm."
+      },
+      "sweet": {
+        "corner": "En se garant, on regarde en arrière, mais la longueur qu’il faut à la place se décide à l’avant : le coin côté trottoir décrit le plus grand cercle et doit passer le coin de la voiture de devant. Sur le bon trajet, l’arrière vient de lui-même à sa place au second arc. Avec un mauvais départ ou un mauvais angle, il peut aussi toucher derrière ou à la bordure.",
+        "caption": "La voiture à la fin du trajet, sans marge derrière. Les deux points se trouvent sur le cercle du coin avant. La longueur entre eux est la place supplémentaire nécessaire.",
+        "backwards": "Voilà pourquoi on entre en marche arrière. En marche avant, la voiture devrait se redresser sur le même cercle, la roue avant en tête : elle dépasserait de 0,66 m la ligne où se tiennent les voitures, donc sur le trottoir. En marche arrière, les roues arrière vont en tête, et elles restent en deçà de la ligne.",
+        "tighter": "Braquer court aide : avec un diamètre de braquage de 10,1 au lieu de 11,1 m, il faut à la compacte 20 cm de moins. Une voisine large gêne : si la voiture de devant a 2,00 m de large au lieu de 1,79 m, il en faut 12 de plus."
+      }
+    },
+    "checks": {
+      "cases": {
+        "parking": {
+          "typical": {
+            "title": "L’exemple de la source",
+            "setting": "Diamètre de braquage 10,8 m, empattement 2,6 m, porte-à-faux avant 1,3 m, voiture de devant large de 1,7 m.",
+            "reads": "La place doit être plus longue que la voiture de 1,43 m.",
+            "why": "Vérifie la formule de la page avec le nombre calculé par son auteur lui-même. Dans la place de 6,50 m, la voiture touche quand même sur ce trajet."
+          },
+          "compact": {
+            "title": "La compacte",
+            "setting": "Diamètre de braquage 11,1 m, empattement 2,62 m, porte-à-faux avant 0,85 m, longueur 4,282 m, voitures larges de 1,789 m.",
+            "reads": "La plus petite place mesure 5,945 m.",
+            "why": "Vérifie le nombre dont il s’agit sur cette page, avec les mesures d’une vraie voiture.",
+            "step": "Les mesures entrent dans la formule de la source ; le porte-à-faux avant est supposé. La roue arrière tourne à 4,893 m du centre, le coin à 5,998 m. Cela donne 5,133 m jusqu’au coin de la voiture de devant, moins 3,47 m, soit 1,663 m de plus que la longueur."
+          },
+          "wall": {
+            "title": "Le cercle du coin de la mini-citadine",
+            "setting": "Diamètre de braquage 6,95 m, empattement 1,873 m, porte-à-faux avant 0,424 m.",
+            "reads": "Entre des murs, la voiture a besoin d’un cercle de 7,30 m de diamètre.",
+            "why": "Vérifie le cercle du coin avant, dont tout découle. La page trouve 7,44 m, car sa voiture a des coins vifs et la vraie des coins arrondis."
+          },
+          "turn": {
+            "title": "L’angle du contre-braquage",
+            "setting": "Compacte, à 0,5 m à côté de la voiture de devant.",
+            "reads": "On contre-braque quand la voiture est en biais de 44,46°.",
+            "why": "Vérifie que les deux arcs décalent la voiture exactement dans la rangée des voitures garées.",
+            "step": "Selon la source, le milieu de l’essieu arrière décrit deux arcs opposés, ici d’un rayon de 3,998 m. Chacun le décale de m(1 − cos φ), les deux ensemble de 1,789 m + 0,5 m. L’angle en découle."
+          },
+          "rolled": {
+            "title": "Roulé pas à pas",
+            "setting": "Compacte, place de 6,50 m, départ à la même hauteur, contre-braquage à 38°.",
+            "reads": "Le trajet entier finit 0,641 m derrière la voiture de devant.",
+            "why": "Vérifie la position de la voiture par une autre voie, sans les cercles tout faits. Elle est arrêtée avant, car elle touche.",
+            "step": "La voiture recule en 40 000 petits pas, toujours dans la direction où elle pointe, et tourne à chacun de la distance divisée par le rayon des arcs de la source."
+          }
+        }
+      },
+      "symbols": {
+        "parking_r": "moitié du diamètre de braquage",
+        "parking_l": "empattement",
+        "parking_k": "porte-à-faux avant",
+        "parking_b": "largeur de la voiture garée",
+        "parking_rho": "distance de la roue arrière extérieure au centre du cercle",
+        "parking_R": "distance du coin avant au centre du cercle",
+        "parking_e": "longueur nécessaire en plus de la voiture",
+        "parking_m": "rayon des arcs de l’essieu arrière",
+        "parking_w": "largeur de sa propre voiture",
+        "parking_G": "plus petite place",
+        "parking_L": "longueur de la voiture",
+        "parking_D": "diamètre de braquage entre murs",
+        "parking_phi": "angle auquel on contre-braque",
+        "parking_c": "distance latérale au départ",
+        "parking_x": "position de l’essieu arrière le long de la rue",
+        "parking_psi": "rotation de la voiture depuis le départ",
+        "parking_ds": "trajet d’un pas"
+      }
+    }
+  }
+}

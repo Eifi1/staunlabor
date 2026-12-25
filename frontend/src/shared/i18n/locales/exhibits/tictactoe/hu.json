@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "tictactoe": {
+      "at": {
+        "board": "Kilenc mező, két jel: a kereszt kezd, aztán felváltva lépnek. Az nyer, akinek három jele áll egy vonalban, vízszintesen, függőlegesen vagy átlósan. Ha a tábla betelt, és ez senkinek sem sikerült, a játszma döntetlen.",
+        "play": "Itt Ön az oldal ellen játszik. Nem ismer trükköket, és nem is tanul. Minden lépés előtt előre végigjátssza az összes még lehetséges játszmát. Így nem lehet megverni. Hagyja, hogy a lépései egy részét kisorsolja, és akkor már igen."
+      },
+      "view_board": "A kilencmezős tábla",
+      "view_chart": "Mire jut, aki csak találgat: győzelem, döntetlen és vereség aszerint, milyen gyakran sorsolja az oldal a lépését",
+      "view_tree": "Három üres mező, a kereszt lép: minden lépés és válasz faként, két ág levágva",
+      "scene": {
+        "empty": "{{n}}. mező, üres",
+        "worth": "{{n}}. mező, üres, értéke {{value}}",
+        "cross": "{{n}}. mező, kereszt",
+        "nought": "{{n}}. mező, kör"
+      },
+      "chart": {
+        "share": "Az oldal sorsolt lépései, %",
+        "chance": "Esély, %",
+        "wins": "Ön nyer",
+        "draws": "döntetlen",
+        "losses": "az oldal nyer"
+      },
+      "play": {
+        "title": "Játsszon az oldal ellen",
+        "hint": "Koppintson egy üres mezőre. Billentyűzettel: tabulátor és Enter. A játszmából semmit nem tárolunk és nem küldünk el.",
+        "open": "Az értékek az én lépésemnél is látszanak",
+        "open_hint": "A saját lépésénél az oldal mindig megmutatja, mit számolt ki.",
+        "caption": "A mezők 1-től 9-ig vannak számozva.",
+        "caption_open": "Nagy szám: mennyit ér a mező annak, aki lép. A plusz győzelem, a 0 döntetlen, a mínusz vereség, ha utána mindketten hibátlanul játszanak. Kis szám: hány játszma lehetséges még utána.",
+        "chart_caption": "Így végződik, ha Ön minden lépését sorsolja. A függőleges vonal a mostani beállításnál áll.",
+        "mistakes": "Az oldal sorsolt lépései",
+        "mistakes_hint": "0 %-nál az oldal mindig a legjobb lépések egyikét választja. 100 %-nál bármelyik üres mezőt.",
+        "first": "Kezd",
+        "firsts": {
+          "x": "Én",
+          "o": "Az oldal"
+        },
+        "ahead": "Mi jöhet még innen",
+        "games": "Lehetséges játszmák",
+        "positions": "Állások az összes játszmában",
+        "pruned": "Állások, ha ágakat vágunk le",
+        "different": "Különböző állások",
+        "ends": "Így végződnek ezek a játszmák: × nyer {{cross}}, ○ nyer {{nought}}, döntetlen {{drawn}}.",
+        "guess": "Ha Ön ettől a kezdettől csak találgat",
+        "wins": "Ön nyer",
+        "draws": "Döntetlen",
+        "losses": "Az oldal nyer",
+        "status": {
+          "your_turn": "Ön következik. Az Ön jele: {{mark}}.",
+          "page_sees": "Az oldal látja az összes még lehetséges játszmát: {{games}}. Ide lép: {{square}}. mező.",
+          "page_draws": "Az oldal ezt a lépést sorsolja: {{square}}. mező.",
+          "page_took": "Az oldal ide lépett: {{square}}. mező. Ön következik.",
+          "page_drew": "Az oldal sorsolással ide lépett: {{square}}. mező. Ön következik.",
+          "end": {
+            "you": "Ön nyert.",
+            "page": "Az oldal nyert.",
+            "drawn": "Döntetlen."
+          }
+        }
+      },
+      "model": {
+        "intro": "Két ellenfél játéka faként is lerajzolható: minden állásból annyi ág nő ki, ahány lépés megengedett, egészen a játszma végéig. Ott már eldőlt, ki nyert. A számítógép ezért hátulról előre számol.",
+        "end": "Minden befejezés kap egy számot a kereszt szemszögéből. A győzelem annál többet ér, minél több mező üres még, és a vereség ugyanígy annál súlyosabb. Az oldal ezért a gyors győzelmet választja, a vereséget pedig halogatja. Ezt a fokozatosságot mi választottuk; ahhoz, hogy ki nyer, elég a +1, a 0 és a −1.",
+        "minimax": "Minden más állás az egy lépéssel későbbi állásoktól kapja a számát. A kereszt a legnagyobb értéket veszi, a kör a legkisebbet. Innen a minimax név.",
+        "least_bad": "Az oldal tehát azt feltételezi, hogy Ön mindig a legjobbat válaszolja, és azt a lépést választja, ami akkor a legkevésbé árt. Csapdát nem állít: ha több lépés egyformán jó, kisorsol közülük egyet.",
+        "cut": "Sok mindent meg sem kell nézni. Ha a keresztnek már van egy lépése, ami α értéket biztosít, és a kör egy másik lépésre olyan választ talál, amely csak β értéket ad, nem többet α-nál, akkor az a másik lépés elintézve. A többi válasz már nem változtat semmin. Fordítva ugyanígy igaz. Ez az alfa-béta nyesés, és ugyanolyan jól választ, mint a teljes keresés.",
+        "draw": "Ha mindketten hibátlanul játszanak, a tic-tac-toe döntetlenre végződik, bárhol kezd is a kereszt. Ha sarokban kezd, a kört már csak a közép menti meg.",
+        "bigger": "A sakknál ez nem megy, a fa túl nagy. Az így kereső program csak bizonyos számú lépésre néz előre, aztán megbecsüli, mennyire jó az állás. A 64 mezős angol dámajátékról 2007-ben megmutatták, hogy ott is mindketten kikényszeríthetik a döntetlent.",
+        "history": "Már 1952-ben hibátlanul játszotta ezt a játékot egy számítógép a Cambridge-i Egyetemen. A. S. Douglas írta rá a programot az ember és a számítógép kapcsolatáról szóló disszertációjához.",
+        "others": "Rokonok: egy játék, amelyhez egyetlen szabály elég, egy gép, amely a hibáiból tanul, és a legegyszerűbb, amely mindent ki tud számolni:"
+      },
+      "computed": {
+        "system": "Itt nem fut differenciálegyenlet. Az oldal a mostani állásból kipróbál minden lépést, minden választ és így tovább, és közben számol.",
+        "count": "A játszmák száma az összes következő lépés összege; egy befejezés egynek számít. Az üres tábláról 255 168 van. Kilenc mezőt 362 880 sorrendben lehetne kitölteni, de sok játszma előbb véget ér. A kereszt 131 184 játszmát nyer, a kör 77 904-et, és 46 080 döntetlen.",
+        "cost": "Aki végigmegy ezeken a játszmákon, 549 946 állással találkozik. Ágak levágásával 20 866 marad, vagyis 3,8 %. Hogy mennyi, az attól függ, milyen sorrendben nézzük a mezőket; az oldal 1-től 9-ig halad. Valóban különböző csak 5478 van. Ezért az oldal megjegyzi, amit már kiszámolt.",
+        "guess": "Aki csak találgat, annak az esélye a saját lépésénél az összes üres mező átlaga. Az oldal lépésénél két átlag keveredik: az összes mezőé, amikor sorsol, és a legjobbaké, amikor számol.",
+        "results": "A hibátlan oldal ellen így senki sem nyer. Ha Ön kezd, a játszmák 22 %-ában jut döntetlenre, különben 3 %-ukban. Ha az oldal a lépései felét sorsolja, és Ön kezd, 28 %-ot nyer. Ha mindketten találgatnak, a kezdő 58 %-ot nyer, a másik 29 %-ot.",
+        "left_out": "Kimaradt: hogy sok állás forgatással és tükrözéssel egymásból adódik, ami még több munkát megspórol, a nagyobb táblák, és hogy az emberek valójában hogyan játszanak. A sorsolt lépések ezt csak egyszerűen helyettesítik."
+      },
+      "symbols": {
+        "V": "az állás értéke a keresztnek, ha utána senki sem hibázik",
+        "f": "a végén még üres mezők",
+        "ends": "befejezés: a kereszt nyer, senki sem nyer, a kör nyer",
+        "Vi": "az állások értéke az egyes lehetséges i lépések után",
+        "movers": "a kereszt lép, a kör lép",
+        "alpha": "érték, amely a keresztnek már biztos",
+        "beta": "érték, amelyre a kör már leszoríthatja",
+        "N": "egy állásból lehetséges játszmák száma",
+        "Ni": "játszmák száma az i lépés után",
+        "Z": "lehetséges lépések száma",
+        "W": "esély, amikor az oldal lép",
+        "m": "az oldal sorsolt lépéseinek aránya",
+        "Wall": "átlagos esély az összes üres mezőre",
+        "Wbest": "átlagos esély az oldal legjobb lépéseire"
+      },
+      "sweet": {
+        "trick": "Három mező üres még, és a kereszt lép. A körnek kettő van a felső sorban. Olvassa a fát alulról: a kör mindig a legkisebb számot veszi, utána a kereszt a legnagyobbat.",
+        "caption": "Fent a kereszt, lent a kör válaszai. −2: a kör nyer, egy mező üres marad. 0: döntetlen, az utolsó lépés után is. Szaggatva, kérdőjellel: ezeket az ágakat már senkinek sem kell megnéznie.",
+        "answer": "Így játssza a számítógép ezt a játékot: mindent végigpróbál, a legjobb válasszal számol, és azt lépi, ami akkor a legkevésbé árt. Itt a kereszt már nem nyerhet. De egy lépés tartja a döntetlent, a másik kettő veszít. Amint a körnek nyerő válasza van az egyikre, az a lépés ki van húzva. Nagy játékoknál, mint a sakk, ez nem megy: ott az így kereső program csak bizonyos számú lépésre néz előre, aztán becsül."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tictactoe": {
+          "games": {
+            "title": "255 168 játszma",
+            "setting": "Üres tábla; a szám itt áll: „Lehetséges játszmák”.",
+            "reads": "Wikipedia, Game complexity: a pontos számlálás 255 168 lehetséges játszmát ad.",
+            "why": "Azt ellenőrzi, hogy az oldal minden játszmát megszámol, és egyiket sem a végén túl. Pontosan egyenlő."
+          },
+          "first": {
+            "title": "A kereszt 131 184 játszmát nyer",
+            "setting": "Üres tábla; a szám a csempék alatt áll: „Így végződnek ezek a játszmák”.",
+            "reads": "OEIS, A061527: a háromszor három mezős táblán a kereszt 131 184 játszmát nyer.",
+            "why": "Azt ellenőrzi, hogy minden befejezést a megfelelő jelhez írunk. Pontosan egyenlő."
+          },
+          "positions": {
+            "title": "5478 állás",
+            "setting": "Üres tábla; a szám itt áll: „Különböző állások”.",
+            "reads": "Wikipedia, Game complexity: a szabálytalanok nélkül 5478 állás marad.",
+            "why": "Azt ellenőrzi, hogy a különböző játszmákból származó azonos állás csak egyszer számít, és győzelem után senki sem játszik tovább. Pontosan egyenlő."
+          },
+          "edge": {
+            "title": "Négy válasz a szélre",
+            "setting": "Kereszt a 2. mezőn, Ön a kör; számolja meg a 0-s mezőket.",
+            "reads": "Wikipedia, Tic-tac-toe: szélső kezdésre csak a közép, a szomszédos sarok vagy a szemközti szél jó válasz.",
+            "why": "A minimaxot egy tanáccsal veti össze, amely számolás nélkül bármely könyvben állhatna. Pontosan egyenlő."
+          },
+          "cut": {
+            "title": "Tíz állás tizennégy helyett",
+            "setting": "„A trükk” táblája; a szám itt áll: „Állások, ha ágakat vágunk le”.",
+            "reads": "Wikipedia, Alpha–beta pruning: egy lépést nem vizsgálunk tovább, amint bizonyítottan rosszabb egy korábban vizsgáltnál.",
+            "why": "A nyesést egy papírlapon elférő fán ellenőrzi. Pontosan egyenlő.",
+            "step": "A teljes fában ott a tábla, 3 lépés, 6 válasz és 4 utolsó lépés, összesen 14. Két lépésnél a kereszt már az első válaszra veszít. A második válasz és az utána jövő utolsó lépés elmarad, mindkétszer 2 állás."
+          },
+          "guess": {
+            "title": "Félig sorsolva, félig elveszítve",
+            "setting": "Ugyanaz a tábla, az oldal a lépései 50 %-át sorsolja; a szám itt áll: „Az oldal nyer”.",
+            "reads": "Wikipedia, Tic-tac-toe: ha az ellenfélnek kettő van egy sorban, a harmadik mezőt magunknak kell elfoglalni.",
+            "why": "A találgatás esélyeit olyan kezdeten ellenőrzi, amelynek minden játszmája leírható. Kerekítéstől eltekintve egyenlő.",
+            "step": "Három kitalált mezőből kettő nem akadályozza meg a sort. Ekkor az oldal nyer, hacsak nem sorsol (az esetek fele), és nem a két mező közül a rosszat találja el (megint a fele): 2/3 · 3/4 = 1/2."
+          }
+        }
+      },
+      "symbols": {
+        "tictactoe_N": "a lehetséges játszmák száma",
+        "tictactoe_orders": "ahány sorrendben kilenc mező kitölthető: 362 880",
+        "tictactoe_Nx": "játszmák, amelyeket a kereszt nyer",
+        "tictactoe_S": "a különböző állások száma",
+        "tictactoe_R": "válaszok, amelyek tartják a döntetlent",
+        "tictactoe_K": "ágak levágásával megvizsgált állások",
+        "tictactoe_P": "esély, hogy az oldal nyer",
+        "tictactoe_m": "a sorsolt lépések aránya"
+      }
+    }
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "fingerball": {
+      "at": {
+        "ball": "Un ballon de basket tourne sur le bout d’un doigt. Tant qu’il tourne vite, il tient là-haut comme s’il était fixé. Il ralentit, se met à vaciller et tombe. Sans rotation, il ne tient pas une seconde.",
+        "finger": "À quelle vitesse doit-il tourner, et qu’est-ce qui le tient ? Ici, le doigt ne bouge pas. Qui fait le tour corrige du doigt et relance le ballon par le côté ; la page ne calcule pas cela."
+      },
+      "view_scene": "Le ballon sur le bout du doigt vu de côté, avec ses coutures ; en tirets, la ligne qui va du bout du doigt à travers son centre.",
+      "view_chart": "La rotation et l’inclinaison du ballon au cours du temps ; en tirets, la rotation nécessaire.",
+      "view_trick": "La rotation nécessaire selon la largeur du ballon, pour un ballon creux et un ballon plein.",
+      "play": {
+        "title": "Lancer et lâcher",
+        "hint": "Le ballon est un peu de travers et on le lâche avec la rotation réglée. Chaque changement le relâche à neuf. En temps réel, les coutures s’estompent, car elles ne feraient que scintiller.",
+        "caption": "En haut à gauche la rotation, à droite l’inclinaison. Le dessin montre le ballon qui tourne autour de la ligne en tirets ; qu’il roule aussi un peu sur le bout du doigt est calculé, mais pas dessiné. Quand il glisse, l’image s’arrête.",
+        "spin": "Rotation au départ",
+        "turns_unit": "tours/s",
+        "spin_hint": "Tours par seconde. Le repère : ce qu’il faut à ce ballon sur ce doigt dans le modèle.",
+        "diameter": "Largeur du ballon",
+        "diameter_hint": "Son diamètre. Les repères : une balle de tennis et un ballon de basket.",
+        "patch": "Surface de frottement (rayon)",
+        "patch_hint": "Jusqu’où, autour du milieu, le ballon touche la peau. Les 3 mm du départ sont supposés ; une pulpe de doigt pressée à plat sur du verre acrylique avec 1,7 N touche 133 mm², soit un rayon de 6,5 mm (second repère). À 0, rien ne frotte.",
+        "tip": "Arrondi du bout du doigt (rayon)",
+        "tip_hint": "Une étude sur les bouts des doigts suppose 8 mm. 0 est la pointe d’une aiguille.",
+        "lean": "Inclinaison au lâcher",
+        "lean_hint": "Personne ne lâche le ballon exactement d’aplomb.",
+        "build": "Le ballon est",
+        "shell": "creux",
+        "solid": "plein",
+        "least_tile": "Rotation nécessaire",
+        "solid_tile": "Plein, il lui faudrait",
+        "shell_tile": "Creux, il lui faudrait",
+        "loss_tile": "Perte chaque seconde",
+        "above_tile": "Au-dessus de la rotation nécessaire jusqu’à",
+        "fell_tile": "Glisse après",
+        "never": "ne ralentit pas",
+        "not_in_a_minute": "pas en une minute",
+        "status": {
+          "now": "Après {{t}} s : {{spin}} tours/s, il en faut {{least}}. Le ballon penche de {{lean}}°.",
+          "stays": "Après {{t}} s, il est encore sur le doigt : {{spin}} tours/s, il en faut {{least}} ; il penche de {{lean}}°.",
+          "fell": "Après {{t}} s, il glisse, à {{spin}} tours/s et penché de {{lean}}°. Nécessaires pour de petites inclinaisons : {{least}} tours/s."
+        },
+        "slips_before": "glisse avant"
+      },
+      "chart": {
+        "caption": "En haut, la rotation : le frottement en prend autant chaque seconde. En bas, l’inclinaison : si elle était petite au lâcher, elle le reste tant que la rotation suffit ; puis elle grandit.",
+        "axis_spin": "Rotation en tours/s",
+        "least_line": "en tirets : il faut {{least}}",
+        "axis_lean": "Inclinaison en °",
+        "axis_t": "Temps en s"
+      },
+      "trick": {
+        "caption": "La rotation nécessaire sur le bout de doigt de la page (rayon de 8 mm). Plus le ballon est large, plus il peut tourner lentement.",
+        "tennis": "Balle de tennis",
+        "basket": "Basket",
+        "solid": "plein",
+        "shell": "creux",
+        "axis_spin": "rotation nécessaire en tours/s",
+        "axis_width": "largeur du ballon en cm"
+      },
+      "sweet": {
+        "trick": "L’astuce : la rotation change la chute en écart. Quand le ballon penche, son poids le tire plus loin vers l’extérieur. Mais dès qu’il bouge, sa rotation le dévie sur le côté, d’autant plus fort qu’il tourne vite. S’il tourne assez vite, son chemin se recourbe avant qu’il ne soit allé loin : il tourne de près autour de la verticale au lieu de tomber.",
+        "size": "Les grands ballons creux rendent la chose facile. Au ballon creux de 24 cm, il faut 5,8 tours/s dans le modèle, à un ballon plein de même taille 8,8. Deux fois plus large, 4,0 tours/s suffisent, et la même surface de frottement ne lui prend qu’un quart de cette rotation. À une balle de la taille d’une balle de tennis, il faut 11,7 tours/s, et elle ralentit treize fois plus vite."
+      },
+      "model": {
+        "intro": "La page calcule une boule qui roule sans glisser sur le bout rond d’un doigt immobile. La flèche n va du centre du bout du doigt au centre du ballon : si elle est verticale, le ballon est exactement au sommet.",
+        "rolling": "Le ballon roule : où va son centre découle de sa rotation. Le point sur n signifie : variation dans le temps.",
+        "turning": "Newton et Euler pour le ballon, la poussée du doigt éliminée. Le premier terme est l’écart dû à la rotation σ, le deuxième le poids qui veut le renverser, le troisième le frottement. La masse disparaît : à surface de frottement égale, un ballon lourd n’a pas besoin de plus de rotation.",
+        "small_intro": "Pour de petites inclinaisons, cela se résout à la main. Vu d’en haut, le centre du ballon se trouve à l’endroit u, à côté du bout du doigt.",
+        "small": "Le poids pousse u vers l’extérieur, la rotation dévie chaque mouvement de côté ; le i représente ce quart de tour.",
+        "least": "Au-dessus de cette rotation, une petite inclinaison reste petite, au-dessous elle grandit. Pour une boule pleine, c = 35, comme chez Routh en 1892 ; pour une coque mince, cela devient 15 (déduit).",
+        "least_numbers": "Au ballon de la page, large de 24 cm et creux, il faut 5,8 tours/s sur un bout de doigt de 8 mm de rayon ; sur la pointe d’une aiguille, ce serait 5,6, sur un dôme de 20 mm de rayon 6,0. Cela ne vaut que pour de petites inclinaisons : lâché 10° de travers et sans perte de rotation, le ballon glisse encore s’il tourne 2 % plus vite que nécessaire ; avec 10 % de plus, il tient.",
+        "rub_intro": "Le ballon ne touche pas le doigt en un point, mais sur une petite surface. En tournant, il y frotte sur la peau.",
+        "rub": "Avec une pression égale sur un cercle de rayon a, ce couple freine le ballon, aussi fort à toute rotation. C’est pourquoi la rotation descend en ligne droite.",
+        "rub_numbers": "Avec μ = 0,9, la moyenne pour des bouts de doigts sur des tuyaux en caoutchouc (Seo et Armstrong 2009), et 3 mm supposés, le ballon perd 0,29 tour/s chaque seconde. Lâché à 8 tours/s, il est à la rotation nécessaire après 7,7 s. Beaucoup dépend des 3 mm : avec 6,5 mm, ce serait 3,5 s. Nous n’avons trouvé aucune mesure sous un ballon. Un ballon lourd écrase la peau plus largement ; ici, cela ne vient pas tout seul, c’est vous qui réglez la surface.",
+        "slip": "Le calcul s’arrête là où le doigt devrait pousser le ballon de côté plus fort que le frottement ne le permet : là, il glisse.",
+        "end_numbers": "Le ballon de la page glisse après 9,0 s, encore à 5,4 tours/s et penché de 27°. Jusqu’à la rotation nécessaire, son inclinaison reste sous 6°. Sans rotation, penché de 2°, il glisse après 0,57 s.",
+        "to_gyroscope": "Une lourde roue pendue à un fil s’écarte aussi au lieu de tomber :",
+        "to_tippe": "Une toupie que le frottement ne renverse pas, mais met sur la tête :"
+      },
+      "computed": {
+        "system": "L’état tient en six nombres : la direction n et la vitesse angulaire ω. Tous deux obéissent aux équations ci-dessus, aussi pour de grandes inclinaisons ; le calcul n’a pas besoin de la formule simple de la rotation nécessaire, elle en ressort.",
+        "step": "Un pas de la méthode classique de Runge-Kutta. Il dure 2 ms ; un essai dure une minute au plus. Le navigateur calcule les mêmes lignes que le serveur.",
+        "left_out": "Laissé de côté : la main qui corrige et relance le ballon ; l’air ; que la peau cède et qu’une surface qui frotte déjà en tournant retient moins de côté ; l’épaisseur de la paroi du ballon et la valve. Sous 0,5 rad/s, le modèle laisse le frottement s’effacer peu à peu, pour qu’un ballon immobile ne tremble pas."
+      },
+      "symbols": {
+        "r": "rayon du ballon",
+        "b": "rayon du bout du doigt",
+        "n": "direction du centre du bout du doigt au centre du ballon, longueur 1",
+        "omega": "vitesse angulaire du ballon",
+        "sigma": "rotation autour de la direction n (2π fois les tours par seconde)",
+        "g": "accélération de la pesanteur, 9,80665 m/s²",
+        "z": "direction verticale vers le haut, longueur 1",
+        "k": "moment d’inertie divisé par m·r² : 2/3 creux, 2/5 plein",
+        "alpha": "rotation que le frottement prend par seconde",
+        "u": "position du centre du ballon à côté de la verticale, vue d’en haut, en nombre complexe (part de r + b)",
+        "i": "unité imaginaire : un quart de tour",
+        "beta": "r/(r + b)",
+        "least": "rotation nécessaire",
+        "c": "nombre selon la construction : 15 creux, 35 plein",
+        "M": "couple de frottement",
+        "mu": "coefficient de frottement de la peau sur le caoutchouc, 0,9",
+        "m": "masse du ballon",
+        "a": "rayon de la surface de frottement",
+        "across": "force du doigt en travers de n",
+        "along": "force du doigt le long de n",
+        "y": "état : n et ω",
+        "h": "pas de temps",
+        "stages": "les quatre pentes d’un pas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fingerball": {
+          "solid": {
+            "title": "Plein : 8,79 tours/s",
+            "setting": "Un ballon plein de 24 cm sur un bout de doigt de 8 mm de rayon.",
+            "reads": "Routh, 1892 : une sphère qui tourne au point le plus haut d’une sphère fixe est stable si n² > 35·g·(a + b)/a² ; b est le rayon de la sphère fixe, a celui de la sphère qui tourne.",
+            "why": "Vérifie la rotation qu’il faut à un ballon plein : 55,24 rad/s, divisés par 2π."
+          },
+          "point": {
+            "title": "Sur la pointe d’une aiguille : 5,57 tours/s",
+            "setting": "Le ballon creux de la page sur une pointe sans arrondi.",
+            "reads": "Fowler, d’après Landau : une toupie droite est stable si Ω₃² > 4·I₁′·M·g·ℓ/I₃².",
+            "why": "Vérifie que sur la pointe d’une aiguille, le ballon est une toupie ordinaire.",
+            "step": "On met les moments d’inertie de la sphère creuse, 2/3·m·r² autour de son axe et m·r² de plus autour de la pointe, et ℓ = r. Il reste 15·g/r."
+          },
+          "page": {
+            "title": "Le ballon de la page : 5,76 tours/s",
+            "setting": "Le ballon creux de 24 cm sur un bout de doigt de 8 mm de rayon.",
+            "reads": "Routh, 1892 : stable pour n² > 35·g·(a + b)/a², pour une sphère pleine. Sphère creuse : I = 2/3·m·r².",
+            "why": "Vérifie la rotation nécessaire que montre la page.",
+            "step": "Le 35 de Routh est 4·(1 + k)/k² avec k = 2/5. Avec k = 2/3 pour la sphère creuse, cela devient 15."
+          },
+          "back": {
+            "title": "Trop lent, et pourtant de retour : 22,96°",
+            "setting": "Le ballon creux sur la pointe d’une aiguille, sans perte de rotation, 2 % plus lent que nécessaire (5,46 tours/s), lâché 0,1° de travers.",
+            "reads": "Fowler : une toupie lâchée droite mais trop lente s’incline, puis revient. Sa plus grande inclinaison θ découle de cos(θ/2) = Ω₃/Ω₃crit.",
+            "why": "Vérifie le calcul pas à pas, bien au-delà des petites inclinaisons. La source lâche exactement d’aplomb, la page à 0,1° près ; un millième est permis."
+          },
+          "time": {
+            "title": "Au-dessus de la rotation nécessaire jusqu’à 7,67 s",
+            "setting": "Le ballon de la page : 8 tours/s, 24 cm, creux, une surface de frottement de 3 mm de rayon.",
+            "reads": "Mechanics Map : sur une surface circulaire à pression égale, le couple de frottement est M = 2/3·μ·F·R. Seo et Armstrong : μ = 0,9 pour des bouts de doigts sur des tuyaux en caoutchouc.",
+            "why": "Vérifie quand la rotation du calcul passe sous la rotation nécessaire. Les 3 mm sont supposés.",
+            "step": "Le couple de frottement divisé par le moment d’inertie 2/3·m·r² donne la perte de 0,29 tour/s chaque seconde ; la rotation au-dessus de la nécessaire, divisée par elle, donne le temps."
+          }
+        }
+      },
+      "symbols": {
+        "fingerball_least": "rotation nécessaire",
+        "fingerball_g": "accélération de la pesanteur, 9,80665 m/s²",
+        "fingerball_r": "rayon du ballon",
+        "fingerball_b": "rayon du bout du doigt",
+        "fingerball_I3": "moment d’inertie autour de l’axe",
+        "fingerball_I1": "moment d’inertie en travers, autour de la pointe",
+        "fingerball_m": "masse du ballon",
+        "fingerball_c": "nombre selon la construction",
+        "fingerball_k": "moment d’inertie divisé par m·r²",
+        "fingerball_theta": "plus grande inclinaison",
+        "fingerball_spin": "rotation au lâcher",
+        "fingerball_t": "temps jusqu’à la rotation nécessaire",
+        "fingerball_start": "rotation au départ, 8 tours/s",
+        "fingerball_alpha": "rotation perdue par seconde",
+        "fingerball_mu": "coefficient de frottement, 0,9",
+        "fingerball_a": "rayon de la surface de frottement, 3 mm"
+      }
+    }
+  }
+}

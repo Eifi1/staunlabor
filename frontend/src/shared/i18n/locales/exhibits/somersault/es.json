@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "somersault": {
+      "at": {
+        "dive": "Una saltadora se lanza desde la plataforma de 10 m a un mortal hacia delante. Justo después del despegue recoge las piernas y se hace pequeña. Antes del agua vuelve a extenderse. A su lado salta la misma saltadora otra vez, con exactamente el mismo impulso, pero se queda extendida.",
+        "you": "Usted decide cuándo se extiende. El objetivo es que entre de cabeza. También puede cambiar su posición, su impulso y la altura de la plataforma."
+      },
+      "view_dive": "Dos saltadoras en caída libre vistas de lado, una en la posición elegida y otra extendida, con la torre al lado",
+      "view_chart": "Vueltas durante el vuelo, en la posición elegida y extendida",
+      "view_postures": "La saltadora extendida, carpada y agrupada, con su momento de inercia y su velocidad de giro",
+      "drawing": {
+        "tuck": "agrupada",
+        "pike": "carpada",
+        "straight": "extendida",
+        "head_first": "de cabeza",
+        "turns": "{{count}} vueltas",
+        "rate": "{{count}} vueltas/s"
+      },
+      "play": {
+        "title": "El salto",
+        "hint": "Haga saltar a la saltadora. Cambie después su posición o el momento en que se extiende.",
+        "caption": "La cámara cae con ellas. A la izquierda la posición elegida, a la derecha extendida, ambas con el mismo impulso. En el extremo derecho, la torre y la altura a la que están.",
+        "chart_caption": "Cuanto más empinada la línea, más rápido el giro. En gris, los momentos en que la saltadora se encoge y vuelve a extenderse.",
+        "posture": "Posición",
+        "aim": "Entrar de cabeza",
+        "open": "Extenderse a los",
+        "open_hint": "El tiempo tras el despegue en que empieza a extenderse. «Entrar de cabeza» ajusta el momento que da más mortales.",
+        "open_straight": "Si se queda extendida, este momento no cambia nada.",
+        "momentum": "Momento angular del despegue",
+        "momentum_hint": "El impulso del giro. Para dos saltos filmados desde el trampolín de 3 m se calcularon 75 y 123.",
+        "height": "Altura de la plataforma",
+        "height_hint": "Desde 10 m el vuelo dura aquí 1,53 s, desde 3 m solo 0,89 s.",
+        "rate_folded": "Velocidad de giro en la posición elegida",
+        "rate_straight": "Velocidad de giro extendida",
+        "inertia": "Momento de inercia en la posición elegida",
+        "straight_turns": "Vueltas si se queda extendida",
+        "work": "Trabajo de los músculos al encogerse",
+        "flight": "Tiempo de vuelo",
+        "status": {
+          "head": "Tras {{turns}} vueltas entra extendida y de cabeza.",
+          "feet": "Tras {{turns}} vueltas llega extendida y con los pies por delante.",
+          "short": "Tras {{turns}} vueltas está en el agua. Le faltan {{degrees}}° para entrar de cabeza.",
+          "over": "Tras {{turns}} vueltas está en el agua, {{degrees}}° más allá de la entrada de cabeza.",
+          "folded": "El agua llega antes de que esté extendida, tras {{turns}} vueltas."
+        }
+      },
+      "sweet": {
+        "answer": "Porque un cuerpo pequeño gira más deprisa con el mismo impulso. En el aire nada externo impulsa ni frena el giro. Por eso el momento angular, el impulso del despegue, sigue igual hasta el agua. Agrupada, piernas y brazos quedan cerca del eje. El momento de inercia dice cuánto cuesta hacer girar un cuerpo. En el modelo baja de 18,5 a 4,2 kg·m², y la saltadora gira 4,4 veces más deprisa: 2,9 vueltas por segundo en vez de 0,65.",
+        "open": "Extenderse no detiene el giro. Solo lo vuelve lento otra vez, y eso ayuda en la entrada. Importa el momento: si en el salto de esta página se extiende una centésima de segundo tarde, llega girada 8° de más.",
+        "caption": "La misma saltadora en tres posiciones, dibujada a la misma escala, con un momento angular de 75 kg·m²/s. El punto es su centro de gravedad, alrededor del cual gira. Cuanto más cerca está el cuerpo, más deprisa gira."
+      },
+      "model": {
+        "intro": "La saltadora trae su momento angular del despegue. La gravedad tira del centro de gravedad y no la hace girar, y el modelo deja fuera el aire.",
+        "rate": "La velocidad de giro es el momento angular dividido por el momento de inercia. L sigue igual, así que cuanto menor es I, más deprisa gira el cuerpo.",
+        "inertia": "Cada parte del cuerpo cuenta con su masa y el cuadrado de su distancia al eje: el doble de lejos es cuatro veces más. Se suma una parte propia, porque también gira sobre sí misma.",
+        "pieces": "El cuerpo del modelo tiene cinco partes: tronco con cabeza, muslos, piernas con pies, brazos y antebrazos con manos. Los valores son medias de 30 deportistas. Juntas dan 18,5 kg·m² extendida, 5,7 carpada y 4,2 agrupada. Los valores publicados para el mismo cuerpo son 18,9, 5,8 y 4,1.",
+        "energy": "Con el mismo momento angular, un giro rápido contiene más energía. En el salto de esta página son 152 J extendida y 673 J agrupada.",
+        "muscles": "Los 521 J de diferencia son trabajo de los músculos. Tiran de piernas y brazos hacia dentro aunque el giro los empuja hacia fuera. Al extenderse, esa energía vuelve al cuerpo y el giro se hace lento de nuevo.",
+        "filmed": "Una comparación con un salto real: filmado, un saltador en posición carpada giraba a 673° por segundo, es decir, 1,87 vueltas. Con el mismo momento angular el modelo da 2,1. Está plegado más prieto que él, 5,7 en vez de 6,8 kg·m².",
+        "platform": "La misma ley de pie, sobre un disco giratorio:",
+        "twist": "Cómo un mortal se convierte en tirabuzón:",
+        "cat": "Cómo se da la vuelta un cuerpo sin ningún momento angular:"
+      },
+      "computed": {
+        "flight": "El tiempo de vuelo: subida a 1 m/s y luego bajada de la altura de la plataforma. Desde 10 m son 1,53 s.",
+        "turned": "Cuánto ha girado el cuerpo al llegar al agua. Extendida o agrupada, I no cambia y el cálculo es rápido. Cada vez que se encoge o se extiende, la página suma 20 pasos pequeños con la regla de Simpson.",
+        "fold": "La saltadora empieza a encogerse 0,1 s después del despegue. Tarda 0,25 s, y lo mismo en extenderse. Un saltador filmado necesitó al menos un cuarto de segundo. La velocidad hacia arriba y el comienzo son supuestos.",
+        "trunk": "Cuando suben las piernas, el tronco va a su encuentro, 29° hasta quedar agrupada. La página lo tiene en cuenta. Al extenderse vuelve otro tanto, y las vueltas finales no cambian.",
+        "left_out": "Se dejan fuera el despegue y el impulso de los brazos, el aire, lo que cede el cuerpo y todo lo que pasa bajo el agua. Quien se extiende por otro camino que el de encogerse gira en total un poco más o un poco menos. Y las saltadoras reales no están hechas como la media de 30 deportistas, todos hombres."
+      },
+      "symbols": {
+        "omega": "velocidad de giro",
+        "L": "momento angular del despegue",
+        "I": "momento de inercia del cuerpo",
+        "k": "número de la parte del cuerpo, de 1 a 5",
+        "mk": "masa de la parte del cuerpo",
+        "ik": "su radio de giro: a qué distancia está su masa de su propio centro",
+        "rk": "distancia de su centro de gravedad al del cuerpo entero",
+        "E": "energía del giro",
+        "T": "tiempo de vuelo",
+        "v": "velocidad hacia arriba en el despegue, 1 m/s",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "H": "altura de la plataforma",
+        "phi": "ángulo que ha girado el cuerpo",
+        "It": "momento de inercia en el instante t"
+      }
+    },
+    "checks": {
+      "cases": {
+        "somersault": {
+          "tucked": {
+            "title": "Agrupada: 4,1 kg·m²",
+            "setting": "El salto de la página, agrupada.",
+            "reads": "Todas las partes del cuerpo sumadas, con las rodillas recogidas.",
+            "why": "Compara la saltadora agrupada con el valor publicado para el mismo cuerpo medio. La página lo compone de nuevo con cinco partes y encuentra 4,18. Se admite un 3 %, porque la fuente calcula de otra manera y redondea."
+          },
+          "piked": {
+            "title": "Carpada: 5,8 kg·m²",
+            "setting": "El salto de la página, carpada.",
+            "reads": "Todas las partes del cuerpo sumadas, con las piernas rectas junto al tronco.",
+            "why": "Comprueba la segunda posición. La página encuentra 5,73."
+          },
+          "stretched": {
+            "title": "Extendida: 18,9 kg·m²",
+            "setting": "El salto de la página, extendida, con los brazos sobre la cabeza.",
+            "reads": "Todas las partes del cuerpo sumadas, con el cuerpo recto.",
+            "why": "Comprueba el cuerpo extendido, donde más cuentan las distancias. La página encuentra 18,48."
+          },
+          "flight": {
+            "title": "Vuelo desde 10 m: de 1,5 a 1,6 s",
+            "setting": "El salto de la página desde la plataforma de 10 m.",
+            "reads": "Subida a 1 m/s y luego 10 m de bajada.",
+            "why": "Comprueba el tiempo de vuelo. Se compara con el centro, 1,55 s, y se admite todo el intervalo de la fuente."
+          },
+          "filmed": {
+            "title": "Un salto filmado: 1,87 vueltas por segundo",
+            "setting": "Carpada, con el momento angular del saltador filmado, 75 kg·m²/s.",
+            "reads": "Momento angular dividido por momento de inercia, contado en vueltas. Medido: 673° por segundo.",
+            "why": "Compara el modelo con un saltador real. Encuentra 2,08. No es una prueba estricta: él estaba plegado menos prieto, por eso se admite un 15 %."
+          },
+          "work": {
+            "title": "Encogerse cuesta 537 J",
+            "setting": "El salto de la página, agrupada.",
+            "reads": "La energía del giro después, menos la de antes.",
+            "why": "Comprueba el trabajo de los músculos con los momentos de inercia publicados. La página usa los suyos y encuentra 521 J. Como difieren un 2 %, se admite un 5 %.",
+            "step": "La energía del giro es I·ω²/2. El momento angular L = I·ω sigue igual, así que vale L²/(2·I). La diferencia entre agrupada (I₁) y extendida (I₀) es el trabajo que tiene que venir de dentro."
+          }
+        }
+      },
+      "symbols": {
+        "somersault_I": "momento de inercia del cuerpo",
+        "somersault_mk": "masa de una parte del cuerpo",
+        "somersault_ik": "su radio de giro",
+        "somersault_rk": "distancia de su centro de gravedad al del cuerpo entero",
+        "somersault_T": "tiempo de vuelo",
+        "somersault_v": "velocidad hacia arriba en el despegue, 1 m/s",
+        "somersault_g": "aceleración de la gravedad, 9,81 m/s²",
+        "somersault_H": "altura de la plataforma, 10 m",
+        "somersault_n": "vueltas por segundo",
+        "somersault_L": "momento angular, 75",
+        "somersault_W": "trabajo de los músculos",
+        "somersault_I1": "momento de inercia agrupada, 4,1",
+        "somersault_I0": "momento de inercia extendida, 18,9"
+      }
+    }
+  }
+}

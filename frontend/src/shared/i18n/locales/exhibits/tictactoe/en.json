@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "tictactoe": {
+      "at": {
+        "board": "Nine squares, two marks: the cross begins, then both take turns. Whoever has three in a row, across, down or diagonally, wins. If the board is full and nobody has managed it, the game is a draw.",
+        "play": "Here you play against the page. It knows no tricks and learns nothing. Before each move it plays every game that is still possible to its end. You cannot beat it that way. Let it draw some of its moves by lot, and you can."
+      },
+      "view_board": "The board with its nine squares",
+      "view_chart": "The chances of someone who only guesses: win, draw and loss, by how often the page draws its move by lot",
+      "view_tree": "Three empty squares, the cross to move: all moves and answers as a tree, two branches cut",
+      "scene": {
+        "empty": "Square {{n}}, empty",
+        "worth": "Square {{n}}, empty, value {{value}}",
+        "cross": "Square {{n}}, cross",
+        "nought": "Square {{n}}, nought"
+      },
+      "chart": {
+        "share": "Share of the page’s moves drawn by lot, in %",
+        "chance": "Chance in %",
+        "wins": "you win",
+        "draws": "a draw",
+        "losses": "the page wins"
+      },
+      "play": {
+        "title": "Play against the page",
+        "hint": "Tap an empty square. With the keyboard: Tab and Enter. Nothing of your game is stored or sent.",
+        "open": "Show the values on my turn too",
+        "open_hint": "On its own turn the page always shows what it has worked out.",
+        "caption": "The squares are numbered from 1 to 9.",
+        "caption_open": "Large number: what the square is worth to the one to move. Plus is a win, 0 a draw, minus a loss, if both play without a mistake from there on. Small number: how many games are still possible after it.",
+        "chart_caption": "How it ends if you draw every move by lot. The upright line stands at the present setting.",
+        "mistakes": "The page’s moves by lot",
+        "mistakes_hint": "At 0 % the page always plays one of the best moves. At 100 % it takes any empty square.",
+        "first": "Who begins",
+        "firsts": {
+          "x": "Me",
+          "o": "The page"
+        },
+        "ahead": "What can still come from here",
+        "games": "Possible games",
+        "positions": "Positions in all games",
+        "pruned": "Positions if branches are cut",
+        "different": "Different positions",
+        "ends": "How these games end: × wins {{cross}}, ○ wins {{nought}}, drawn {{drawn}}.",
+        "guess": "If you only guess from this start",
+        "wins": "You win",
+        "draws": "A draw",
+        "losses": "The page wins",
+        "status": {
+          "your_turn": "Your turn. Your mark is {{mark}}.",
+          "page_sees": "The page sees every game that is still possible: {{games}}. It takes square {{square}}.",
+          "page_draws": "The page draws this move by lot: square {{square}}.",
+          "page_took": "The page took square {{square}}. Your turn.",
+          "page_drew": "The page took square {{square}}, drawn by lot. Your turn.",
+          "end": {
+            "you": "You have won.",
+            "page": "The page has won.",
+            "drawn": "A draw."
+          }
+        }
+      },
+      "model": {
+        "intro": "A game between two opponents can be drawn as a tree: from each position a branch grows for every move allowed, until the game is over. There it is settled who has won. So the computer works from the back to the front.",
+        "end": "Every end gets a number, seen from the cross’s side. A win counts more the more squares are still empty, and a loss weighs heavier in the same way. So the page takes the quick win and puts off a loss. This grading is our choice; to tell who wins, +1, 0 and −1 would do.",
+        "minimax": "Every other position gets its number from the positions one move on. The cross takes the largest value, the nought the smallest. Hence the name minimax.",
+        "least_bad": "So the page assumes that you always give the best answer, and picks the move that then hurts least. It sets no traps: if several moves are equally good, it draws one of them by lot.",
+        "cut": "Much of it need not be looked at. If the cross already has a move that makes sure of α, and the nought finds an answer to another move that yields only β, no more than α, that other move is done with. Its remaining answers change nothing. The same holds the other way round. This is called alpha–beta pruning, and it chooses as well as the whole search.",
+        "draw": "If both play without a mistake, tic-tac-toe ends in a draw, wherever the cross begins. If it begins in a corner, only the middle still saves the nought.",
+        "bigger": "For chess this does not work, the tree is far too big. A program that searches this way looks only a number of moves ahead and then estimates how good the position is. For English draughts, on 64 squares, it was shown in 2007 that there, too, both can force a draw.",
+        "history": "As early as 1952 a computer at the University of Cambridge played this game without a mistake. A. S. Douglas had programmed it for his thesis on how people and computers deal with each other.",
+        "others": "Related: a game for which one rule is enough, a machine that learns from its mistakes, and the simplest one that can compute everything:"
+      },
+      "computed": {
+        "system": "No differential equation runs here. From the present position the page tries every move, every answer and so on, and keeps count.",
+        "count": "The number of games is the sum over all next moves; an end counts as one. From the empty board there are 255,168. Nine squares could be filled in 362,880 orders, but many games are over before that. The cross wins 131,184 of them, the nought 77,904, and 46,080 are drawn.",
+        "cost": "Whoever walks through all these games meets 549,946 positions. With branches cut it is 20,866, or 3.8 %. How many it is depends on the order in which the squares are checked; the page goes from 1 to 9. Only 5478 are really different. So the page remembers what it has already worked out.",
+        "guess": "For someone who only guesses, the chance on their own turn is the mean over all empty squares. On the page’s turn two means are mixed: the one over all squares, when it draws lots, and the one over the best, when it works them out.",
+        "results": "Against the page without mistakes nobody wins that way. If you begin, it is enough for a draw in 22 % of the games, otherwise in 3 %. If the page draws half its moves by lot and you begin, you win 28 %. If both guess, whoever begins wins 58 % and the other 29 %.",
+        "left_out": "Left out: that many positions follow from one another by turning and mirroring, which saves still more work, larger boards, and how people really play. Moves drawn by lot are only a simple stand-in for that."
+      },
+      "symbols": {
+        "V": "value of the position to the cross, if nobody makes a mistake from there on",
+        "f": "squares still empty at the end",
+        "ends": "the end: the cross wins, nobody wins, the nought wins",
+        "Vi": "values of the positions after each possible move i",
+        "movers": "the cross to move, the nought to move",
+        "alpha": "value the cross is already sure of",
+        "beta": "value the nought can already hold it down to",
+        "N": "number of games possible from a position",
+        "Ni": "number of games after move i",
+        "Z": "number of possible moves",
+        "W": "chance when it is the page’s turn",
+        "m": "share of the page’s moves drawn by lot",
+        "Wall": "mean chance over all empty squares",
+        "Wbest": "mean chance over the page’s best moves"
+      },
+      "sweet": {
+        "trick": "Three squares are still empty, and it is the cross’s turn. The nought has two in the top row. Read the tree from the bottom: the nought always takes the smallest number, then the cross the largest.",
+        "caption": "Above, the cross; below, the nought’s answers. −2: the nought wins, one square stays empty. 0: a draw, after the last move too. Dashed and with a question mark: nobody needs to look at these branches any more.",
+        "answer": "That is how the computer plays this game: it tries everything to the end, reckons with the best answer and takes the move that then hurts least. The cross cannot win here any more. But one move holds the draw, the two others lose. As soon as the nought has a winning answer to one of them, that move is crossed off. With big games such as chess this does not work: there, a program that searches this way looks only a number of moves ahead and then estimates."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tictactoe": {
+          "games": {
+            "title": "255,168 games",
+            "setting": "Empty board; the number stands at “Possible games”.",
+            "reads": "Wikipedia, Game complexity: an exact count gives 255,168 possible games.",
+            "why": "Checks that the page counts every game, and none beyond its end. Exactly equal."
+          },
+          "first": {
+            "title": "The cross wins 131,184",
+            "setting": "Empty board; the number stands under the tiles at “How these games end”.",
+            "reads": "OEIS, A061527: on the board of three by three squares the cross wins 131,184 games.",
+            "why": "Checks that every end is credited to the right mark. Exactly equal."
+          },
+          "positions": {
+            "title": "5478 positions",
+            "setting": "Empty board; the number stands at “Different positions”.",
+            "reads": "Wikipedia, Game complexity: without the illegal ones, 5478 positions remain.",
+            "why": "Checks that the same position from different games counts only once and that nobody plays on after a win. Exactly equal."
+          },
+          "edge": {
+            "title": "Four answers to the edge",
+            "setting": "Cross on square 2, you are the nought; count the squares with a 0.",
+            "reads": "Wikipedia, Tic-tac-toe: an opening on the edge can be answered only by the middle, a corner beside it or the edge opposite.",
+            "why": "Checks minimax against advice that could stand in any book without computing. Exactly equal."
+          },
+          "cut": {
+            "title": "Ten positions instead of fourteen",
+            "setting": "The board from “The trick”; the number stands at “Positions if branches are cut”.",
+            "reads": "Wikipedia, Alpha–beta pruning: a move is not checked further once it is proved worse than one checked before.",
+            "why": "Checks the cutting on a tree that fits on a sheet of paper. Exactly equal.",
+            "step": "The whole tree has the board, 3 moves, 6 answers and 4 last moves, 14 together. With two of the moves the cross loses to the very first answer. The second answer and the last move after it drop out, 2 positions each time."
+          },
+          "guess": {
+            "title": "Half by lot, half lost",
+            "setting": "The same board, the page draws 50 % of its moves by lot; the number stands at “The page wins”.",
+            "reads": "Wikipedia, Tic-tac-toe: if the opponent has two in a row, one must take the third square oneself.",
+            "why": "Checks the chances when guessing on a start whose games can all be written down. Equal but for rounding.",
+            "step": "Two of three guessed squares do not stop the row. Then the page wins, unless it draws lots (half the time) and hits the wrong one of the two squares (half again): 2/3 · 3/4 = 1/2."
+          }
+        }
+      },
+      "symbols": {
+        "tictactoe_N": "number of possible games",
+        "tictactoe_orders": "orders in which nine squares can be filled: 362,880",
+        "tictactoe_Nx": "games the cross wins",
+        "tictactoe_S": "number of different positions",
+        "tictactoe_R": "answers that hold the draw",
+        "tictactoe_K": "positions checked with branches cut",
+        "tictactoe_P": "chance that the page wins",
+        "tictactoe_m": "share of moves drawn by lot"
+      }
+    }
+  }
+}

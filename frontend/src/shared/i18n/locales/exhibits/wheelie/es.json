@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "wheelie": {
+      "at": {
+        "bike": "Una moto con su piloto, vista de lado. Bajo las ruedas, dos barras muestran cuánto soporta cada una. El punto del centro es el centro de masas: allí se puede imaginar reunida toda la masa.",
+        "you": "Dé cada vez más gas y mire lo que queda delante. Después frene: ahora es la rueda trasera la que se aligera. Mueva el centro de masas y el límite se moverá con él.",
+        "real": "Nuestra moto está calculada: un cuerpo rígido sobre dos ruedas, sin suspensión y sin viento. Los números no dicen nada de ninguna moto real en concreto."
+      },
+      "view_scene": "Una moto con su piloto, de lado. Una flecha inclinada va del centro de masas a la carretera, y bajo cada rueda hay una barra que indica su carga",
+      "view_load": "La carga de la rueda trasera y de la delantera para cada acelerón y cada frenada: una sube mientras la otra baja",
+      "view_hold": "El empuje que mantiene en el aire la rueda levantada, según su ángulo: baja hasta cero en el punto de equilibrio",
+      "view_trick": "Un triángulo formado por el centro de masas y los dos lugares donde los neumáticos tocan la carretera",
+      "scene": {
+        "rear": "detrás {{n}} N",
+        "front": "delante {{n}} N",
+        "time": "tiempo: {{s}} s",
+        "angle": "inclinada: {{deg}}°"
+      },
+      "chart": {
+        "rear": "rueda trasera",
+        "front": "rueda delantera",
+        "needed": "sostiene la rueda",
+        "held": "su gas o su freno",
+        "axis_push": "freno (−) y gas (+), m/s²",
+        "axis_load": "carga, 100 % = todo el peso",
+        "axis_angle": "ángulo de la rueda levantada, grados",
+        "axis_hold": "gas, m/s²",
+        "axis_brake": "freno, m/s²",
+        "load_caption": "¿Quién soporta cuánto? Las líneas terminan donde el neumático ya no transmite más empuje. Se muestra la carga en el instante en que empieza el empuje.",
+        "hold_caption": "Mientras la línea discontinua está por encima de la curva, la rueda sigue subiendo. La distancia crece con cada grado."
+      },
+      "trick": {
+        "centre": "centro de masas",
+        "throttle": "gas: {{g}} g",
+        "brake": "freno: {{g}} g",
+        "front_lifts": "sube la delantera",
+        "rear_lifts": "sube la trasera",
+        "caption": "La moto del principio. En línea discontinua, el tirón hacia abajo en reposo; en color, el tirón inclinado en los dos límites."
+      },
+      "play": {
+        "title": "Dé gas",
+        "hint": "Mueva el control despacio hacia la derecha hasta que suba la rueda delantera. Después hacia la izquierda: ¿qué se levanta al frenar?",
+        "caption": "Las ruedas, la distancia entre ejes y el centro de masas están a la misma escala; la máquina y el piloto son un esbozo. La flecha es el tirón del peso y la inercia juntos. En el punto de equilibrio la imagen se detiene. El modelo gira alrededor de un lugar fijo, por eso el neumático se hunde un poco en la carretera.",
+        "machine": "Vehículo",
+        "machines": {
+          "sport": "moto",
+          "bicycle": "bicicleta",
+          "long": "larga y baja"
+        },
+        "just_up": "Gas hasta que suba",
+        "just_over": "Freno hasta que suba",
+        "push": "Gas (+) y freno (−)",
+        "push_hint": "Con qué rapidez el vehículo debe ganar o perder velocidad. 9,8 m/s² son 1 g, tanto como la caída libre.",
+        "height": "Altura del centro de masas",
+        "height_hint": "Sobre la carretera, con el piloto.",
+        "centre": "Centro de masas por delante de la rueda trasera",
+        "centre_hint": "Medido en horizontal, desde el lugar donde el neumático trasero toca la carretera.",
+        "wheelbase": "Distancia entre ejes",
+        "wheelbase_hint": "De rueda a rueda. Cambia la carga, pero no el límite al dar gas.",
+        "mass": "Masa con piloto",
+        "mass_hint": "Cambia la carga, pero ninguno de los dos límites.",
+        "grip": "Agarre de los neumáticos",
+        "grip_hint": "Un neumático empuja como mucho este número de veces su carga. 1,2 es un valor supuesto, para un neumático muy adherente en carretera seca.",
+        "in_g": "= {{g}} g",
+        "liftoff_tile": "La rueda delantera se levanta a",
+        "tip_tile": "La trasera se levanta al frenar a",
+        "drive_tile": "El neumático trasero no transmite más de",
+        "brake_tile": "El delantero solo no frena más de",
+        "foot_tile": "La flecha toca la carretera a esta distancia por delante de la rueda trasera",
+        "balance_tile": "Punto de equilibrio de la rueda delantera",
+        "hold_tile": "Gas que sostiene la rueda a medio camino",
+        "power_tile": "Potencia para levantarla a 50 km/h",
+        "status": {
+          "rest": "Sin gas ni freno, la rueda delantera soporta el {{front}} % del peso y la trasera el {{rear}} %.",
+          "drive": "La rueda delantera soporta todavía el {{share}} % del peso. A {{a}} m/s² no queda nada.",
+          "drive_never": "La rueda delantera soporta todavía el {{share}} % del peso. Aquí no puede levantarse: por encima de {{a}} m/s² patina antes la trasera.",
+          "drive_slip": "La rueda trasera patina: el neumático no transmite más de {{a}} m/s². La delantera se queda en el suelo.",
+          "drive_up": "La rueda delantera se levanta. Si el gas sigue así, llega al punto de equilibrio a los {{s}} s.",
+          "drive_slow": "La rueda delantera se levanta, pero despacio: a los {{s}} s aún no ha llegado al punto de equilibrio.",
+          "brake": "La rueda trasera soporta todavía el {{share}} % del peso. Con una frenada de {{a}} m/s² no queda nada.",
+          "brake_never": "La rueda trasera soporta todavía el {{share}} % del peso. Aquí no puede levantarse: por encima de {{a}} m/s² resbala antes la delantera.",
+          "brake_slip": "La rueda delantera resbala: ella sola no frena más de {{a}} m/s². La trasera se queda en el suelo.",
+          "brake_up": "La rueda trasera se levanta. Si el freno sigue así, llega al punto de equilibrio a los {{s}} s.",
+          "brake_slow": "La rueda trasera se levanta, pero despacio: a los {{s}} s aún no ha llegado al punto de equilibrio.",
+          "slip_too": "El neumático resbala mientras tanto y solo transmite {{a}} m/s²."
+        }
+      },
+      "sweet": {
+        "trick": "La carretera empuja abajo del todo, en el neumático trasero. La masa que debe acelerar está más arriba. El empuje de abajo y la masa perezosa de arriba hacen girar la moto hacia atrás, y solo su peso se opone.",
+        "pull": "Se puede leer en una sola flecha. Junte el peso, que tira hacia abajo, y la inercia, que al dar gas tira hacia atrás: resulta un tirón inclinado. Mientras toque la carretera entre las ruedas, las dos se quedan en el suelo. Si cae justo bajo la rueda trasera, la delantera ya no soporta nada.",
+        "foot": "A esta distancia por delante de la rueda trasera toca la carretera el tirón inclinado. Sin gas es la distancia b, con cada poco de gas es menos, y en cero se levanta la rueda delantera.",
+        "after": "Después la cosa se pone delicada. Una vez arriba la rueda, el centro de masas está más alto y más atrás, y ya con menos gas se sostendría allí. Quien deja el gas igual vuelca cada vez más deprisa. En el punto de equilibrio, el centro de masas está justo encima de la rueda trasera, y ya no haría falta nada de gas."
+      },
+      "model": {
+        "intro": "Dos ruedas soportan el peso y la carretera empuja en la trasera. Si se calcula el giro alrededor del lugar donde se apoya un neumático, solo queda la carga de la otra rueda.",
+        "loads": "La carga delante y detrás. Las dos juntas son todo el peso. Lo que desaparece delante se suma detrás: para un empuje a, la cantidad m·a·h/L. Al frenar, a es negativa y todo ocurre al revés.",
+        "load_numbers": "Con los valores del principio, cada rueda soporta 1177 N en reposo. A 5 m/s² quedan 577 N delante y hay 1777 N detrás.",
+        "limits": "Con la primera aceleración la rueda delantera ya no soporta nada; con la segunda deceleración, la trasera. La masa no aparece en ninguna de las dos.",
+        "limit_numbers": "Nuestro centro de masas está 70 cm por delante de la rueda trasera y a 70 cm de altura, lo que da 1,00 g. Si retrocede 10 cm, bastan 0,86 g. En una bicicleta de posición erguida está, según Wikipedia, unos 60 cm por detrás de la rueda delantera y a 120 cm de altura: al frenar, la rueda trasera se levanta ya a 0,5 g.",
+        "measured": "Una empresa de ingeniería lo midió en tres motos deportivas, frenadas delante hasta volcar: de media, de 0,80 a 0,86 g. Nuestra moto llegaría a 1,00 g. El resumen no dice dónde estaba el centro de masas de las tres, y el nuestro es supuesto.",
+        "grip_intro": "Para que la rueda suba, la carretera también tiene que aguantar el empuje. Un neumático empuja como mucho μ veces su carga.",
+        "grip": "Así de fuerte puede acelerar el neumático trasero mientras las dos ruedas están en el suelo. Cuanta más carga pasa atrás, más agarra. Si μ es al menos tan grande como b/h, la rueda delantera se levanta antes de que patine la trasera.",
+        "grip_numbers": "Nuestra moto necesita para ello un agarre de al menos 1,0. Para la goma sobre asfalto seco, Wikipedia da a menudo de 0,5 a 0,8. Con 0,8 solo serían posibles 6,5 m/s², y la rueda delantera se quedaría abajo. Por eso las máquinas largas y bajas tienden a resbalar antes que a levantar una rueda.",
+        "power": "La potencia mínima que hace falta para levantarla. Crece con la velocidad: por eso es más fácil despacio que deprisa. El viento no está incluido.",
+        "power_numbers": "Nuestra moto necesita 32,7 kW a 50 km/h, y el doble a 100 km/h.",
+        "countersteer": "Cómo entra una moto en una curva lo muestra"
+      },
+      "computed": {
+        "system": "Una vez levantada la rueda, la moto gira como un cuerpo rígido alrededor del lugar donde se apoya la otra.",
+        "turn": "El empuje hace girar la moto hacia arriba, el peso la hace volver. Con cada grado, la palanca del empuje se alarga y la del peso se acorta.",
+        "turn_numbers": "A 11 m/s², nuestra moto está en el punto de equilibrio a los 0,99 s, a 45°, y gira allí a 161 grados por segundo.",
+        "hold": "Este gas mantendría la rueda en el aire con el ángulo θ. En el suelo es el límite para levantarse; en el punto de equilibrio, cero.",
+        "cartpole": "Un carro que mantiene derecha una varilla resuelve la misma tarea:",
+        "solved": "Las cargas y los límites son fórmulas. El giro lo calcula la página en pasos de 1 ms con el método de Runge-Kutta, hasta el punto de equilibrio, durante 3 s como mucho. Se frena desde 90 km/h y solo con el freno delantero.",
+        "assumed": "La masa de 240 kg y la inercia al volcar vienen de un modelo publicado para motos de carreras. La distancia entre ejes de 1,4 m es la de una moto deportiva. Son supuestos la posición del centro de masas y el agarre, en la bicicleta también su masa y su distancia entre ejes, y todo en la máquina larga y baja.",
+        "left_out": "Se han dejado fuera la suspensión, el tirón de la cadena, el viento y los movimientos del piloto. Tampoco está que las propias ruedas deben girar más deprisa: eso levanta la delantera un poco antes. Y la carga que el giro hacia arriba cambia en el neumático no cuenta en el agarre."
+      },
+      "symbols": {
+        "Nf": "carga de la rueda delantera",
+        "Nr": "carga de la rueda trasera",
+        "m": "masa con piloto",
+        "a": "aceleración, negativa al frenar",
+        "g": "aceleración de la gravedad, 9,80665 m/s²",
+        "L": "distancia entre ejes",
+        "b": "distancia del centro de masas por delante de la rueda trasera",
+        "h": "altura del centro de masas",
+        "amax": "aceleración a la que se levanta la rueda delantera",
+        "dmax": "deceleración a la que se levanta la rueda trasera",
+        "amu": "mayor aceleración que transmite el neumático trasero",
+        "mu": "agarre del neumático, sin unidad",
+        "P": "potencia necesaria",
+        "v": "velocidad",
+        "theta": "ángulo que se ha inclinado la moto",
+        "phi": "ángulo del centro de masas sobre la carretera, visto desde la rueda trasera, en el suelo",
+        "r": "distancia del centro de masas al lugar donde se apoya el neumático",
+        "k": "radio de giro, 0,5 m: cuánto se reparte la masa alrededor de su centro",
+        "ahold": "gas que mantiene la rueda en el aire",
+        "x": "lugar donde el tirón inclinado toca la carretera, medido por delante de la rueda trasera"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wheelie": {
+          "liftoff": {
+            "title": "Se levanta a 14,7 m/s²",
+            "setting": "Distancia entre ejes 1,5 m, centro de masas 75 cm por delante de la rueda trasera y a 50 cm de altura: las medidas de un modelo publicado.",
+            "reads": "La fórmula de Wikipedia, «Wheelie».",
+            "why": "Comprueba el límite en que la rueda delantera ya no soporta nada."
+          },
+          "transfer": {
+            "title": "A 5 m/s² pasan 600 N atrás",
+            "setting": "La moto del principio, gas 5 m/s².",
+            "reads": "La ecuación de la transferencia de carga de Wikipedia.",
+            "why": "Comprueba cuánta carga pierde la rueda delantera al dar gas."
+          },
+          "bicycle": {
+            "title": "La bicicleta erguida vuelca a medio g",
+            "setting": "Centro de masas 60 cm por detrás de la rueda delantera y a 120 cm de altura.",
+            "reads": "Para estas medidas, Wikipedia da 0,5 g como máximo.",
+            "why": "Comprueba el límite al frenar en que se levanta la rueda trasera."
+          },
+          "sliding": {
+            "title": "Las dos ruedas resbalan: detrás quedan 235 N",
+            "setting": "La moto del principio, frenada a 0,8 g; el control muestra −7,8.",
+            "reads": "La fórmula de Wikipedia para dos ruedas bloqueadas con un agarre de 0,8.",
+            "why": "Comprueba la carga de la rueda trasera poco antes del límite."
+          },
+          "power": {
+            "title": "32,7 kW para levantarla a 50 km/h",
+            "setting": "La moto del principio.",
+            "reads": "La potencia mínima de Wikipedia, «Wheelie».",
+            "why": "Comprueba la potencia mínima que hace falta."
+          },
+          "turning": {
+            "title": "En el punto de equilibrio a 2,81 rad/s",
+            "setting": "La moto del principio, gas 11 m/s².",
+            "reads": "La energía: el trabajo del empuje y del peso hasta allí.",
+            "why": "Comprueba el giro que la página calcula paso a paso.",
+            "step": "Por kilogramo, el empuje hace el trabajo a·b, pues el centro de masas retrocede b. El peso quita g·(r − h), pues sube r − h. Lo que queda es la energía del giro."
+          }
+        }
+      },
+      "symbols": {
+        "wheelie_a": "aceleración",
+        "wheelie_g": "aceleración de la gravedad",
+        "wheelie_b": "distancia del centro de masas por delante de la rueda trasera",
+        "wheelie_h": "altura del centro de masas",
+        "wheelie_L": "distancia entre ejes",
+        "wheelie_m": "masa con piloto",
+        "wheelie_amin": "menor aceleración que levanta la rueda",
+        "wheelie_dN": "carga que pasa de la rueda delantera a la trasera",
+        "wheelie_dmax": "mayor deceleración antes de volcar",
+        "wheelie_c": "distancia del centro de masas por detrás de la rueda delantera",
+        "wheelie_Nr": "carga de la rueda trasera",
+        "wheelie_mu": "agarre de los neumáticos",
+        "wheelie_P": "potencia mínima necesaria",
+        "wheelie_v": "velocidad",
+        "wheelie_omega": "velocidad de giro en el punto de equilibrio",
+        "wheelie_k": "radio de giro",
+        "wheelie_r": "distancia del centro de masas al apoyo de la rueda trasera"
+      }
+    }
+  }
+}

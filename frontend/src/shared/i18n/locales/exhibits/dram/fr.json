@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "dram": {
+      "at": {
+        "memory": "Tout ce sur quoi un ordinateur travaille se trouve dans sa mémoire vive : dans des milliards de cellules minuscules. Ici, une cellule chargée signifie 1, une cellule vide 0. Mais les cellules fuient. La mémoire se relit donc sans cesse et remplit ce qui est encore plein.",
+        "you": "Ici, 40 cellules pleines retiennent un cœur. Coupez le courant et regardez-le disparaître. Ou laissez le courant et rafraîchissez trop rarement."
+      },
+      "view_scene": "À gauche, 80 cellules de mémoire avec un cœur de cellules pleines, chacune remplie selon sa charge ; à droite, la cellule la plus faible agrandie",
+      "view_chart": "Charge de la cellule la plus faible et de la cellule médiane au fil du temps, la moitié en pointillé",
+      "view_trick": "Trois barres : toutes les cellules d’une mémoire de 32 Go et les rares qui ne tiendraient pas 256 ou 128 millisecondes",
+      "scene": {
+        "on": "Sous tension",
+        "off": "Hors tension",
+        "weakest": "cellule la plus faible"
+      },
+      "chart": {
+        "charge": "charge",
+        "time": "temps depuis l’écriture",
+        "weakest": "la plus faible",
+        "middle": "la médiane",
+        "caption_on": "Sur quatre intervalles. Si une cellule est encore au-dessus de la moitié lors du rafraîchissement, elle est remplie. Si elle est en dessous, elle est vidée.",
+        "caption_off": "Sans courant, rien n’est rempli. Sous la moitié, la cellule serait lue comme vide."
+      },
+      "weak": {
+        "all": "toutes les cellules d’une mémoire de 32 Go",
+        "lost": "trop faibles pour un intervalle de {{interval}}"
+      },
+      "play": {
+        "title": "Le cœur dans la mémoire",
+        "hint": "Coupez le courant. Cherchez ensuite le plus long intervalle qui, sous tension, ne perd aucun bit, même à chaud.",
+        "caption": "Une seconde à l’écran vaut {{each}} dans la mémoire. Cadre épais : moins qu’à moitié pleine, serait lue comme vide. Le triangle montre la dernière ligne rafraîchie. Si les lignes se suivent trop vite, il est absent et l’image montre toujours le même moment entre deux rafraîchissements.",
+        "power": "Courant",
+        "power_on": "allumé",
+        "power_off": "coupé",
+        "case_standard": "Toutes les 64 ms",
+        "case_late": "Trop rarement",
+        "case_cold": "Refroidie, sans courant",
+        "time": "Temps",
+        "time_hint": "Arrête et règle le moment à la main.",
+        "interval": "Intervalle de rafraîchissement",
+        "interval_hint": "Après ce temps, chaque ligne repasse. 0,064 s est la valeur usuelle. En le déplaçant, l’image va à la fin. Sans courant, il ne change rien.",
+        "temperature": "Température",
+        "temperature_hint": "La chaleur accélère la fuite des cellules. Cela a été mesuré de 50 à 70 °C et est prolongé au-delà.",
+        "wrong": "Bits perdus",
+        "wrong_note": "sur {{full}} cellules pleines",
+        "weakest": "La plus faible tient",
+        "weakest_note": "la médiane, {{middle}}",
+        "nudge": "Signal à la lecture",
+        "nudge_note": "la plus faible, pleine à {{charge}} %",
+        "row": "Dans une puce : une ligne toutes les",
+        "row_note": "8192 lignes, en ancienne SDRAM {{busy}} % du temps",
+        "row_off": "aucune sans courant",
+        "tested": "Plus courte durée testée",
+        "tested_note": "converti prudemment depuis 45 °C",
+        "status": {
+          "start_on": "Le cœur vient d’être écrit : {{full}} cellules sont pleines. Le courant est là, avec un rafraîchissement par {{interval}}.",
+          "start_off": "Le cœur vient d’être écrit : {{full}} cellules sont pleines. À cet instant, le courant est coupé.",
+          "on_keeps": "Après {{time}}, les {{full}} cellules pleines sont encore lisibles. Même la plus faible tient {{weakest}}, et l’intervalle est de {{interval}} : toujours à temps.",
+          "on_fine": "Après {{time}}, rien n’est encore perdu. Mais la cellule la plus faible ne tient que {{weakest}}, et l’intervalle est de {{interval}}.",
+          "on_lost": "Après {{time}}, {{wrong}} bits sur {{full}} sont perdus bien que le courant soit là. Pour eux, le rafraîchissement vient trop tard.",
+          "off_fine": "{{time}} sans courant, et tout est encore lisible. La cellule la plus faible tient {{weakest}}.",
+          "off_lost": "{{time}} sans courant : {{wrong}} bits sur {{full}} sont perdus. Si le courant revenait maintenant, ils seraient lus comme vides.",
+          "off_gone": "{{time}} sans courant : le cœur a disparu. Les {{full}} cellules seraient lues comme vides."
+        }
+      },
+      "sweet": {
+        "trick": "Ici, lire, c’est aussi réécrire. L’amplificateur au bout de la ligne ne pose qu’une question : plus qu’à moitié pleine, ou moins ? Ce qui a plus, il le remplit entièrement ; ce qui a moins, il le vide entièrement. Ainsi 70 % redevient 100 % et la perte disparaît sans trace. Mais 49 % devient 0 %. Un rafraîchissement trop tardif ne sauve pas le bit : il rend l’erreur définitive.",
+        "pace": "Pourquoi alors toutes les 64 millisecondes, si la plupart des cellules tiennent bien plus longtemps ? Parce que toutes sont rafraîchies au même rythme, et que la plus faible le fixe. Dans une mémoire de 32 Go, soit 275 milliards de cellules, une trentaine seulement en moyenne ne supporteraient pas le double : une sur 9 milliards.",
+        "caption": "Chaque barre est un nombre de cellules ; ici, des pas égaux signifient chaque fois dix fois plus. Chiffres d’après Liu et d’autres (2012), arrondis.",
+        "margin": "Dans ce modèle, la plus faible des 40 cellules pleines fixe le rythme : à 45 °C, elle tient 2,2 secondes. Si l’on ne rafraîchit que toutes les 10 secondes, la moitié du cœur a disparu à la fin, bien que le courant n’ait jamais manqué. Avec 64 millisecondes, elle perd au plus 2 % et reste loin au-dessus de la moitié."
+      },
+      "model": {
+        "answer": "Sans courant, un ordinateur oublie parce que sa mémoire vive ne fixe pas les bits : elle ne fait que les renouveler sans cesse. Chaque cellule est un minuscule condensateur derrière un interrupteur, un transistor. Même bloqué, celui-ci n’est pas tout à fait étanche et la charge s’échappe. Quand le courant est coupé, plus rien ne la remplace.",
+        "leak": "Voici comment une cellule pleine se vide dans ce modèle : après chaque durée de rétention T, il n’en reste que la moitié. Que la perte soit toujours proportionnelle à la charge est une hypothèse.",
+        "read": "Pour être lue, la cellule est reliée à une longue ligne qui attend à la moitié de la tension. La ligne contient bien plus de charge que la cellule et ne bouge donc que peu.",
+        "nudge": "Voici de combien une cellule déplace sa ligne : vers le haut s’il reste plus de la moitié de la tension, sinon vers le bas. L’amplificateur, ici parfait, lit le signe.",
+        "electrons": "Avec les valeurs d’une simulation publiée (24 femtofarads dans la cellule, 144 dans la ligne, 1,2 volt), environ 180 000 électrons séparent le plein du vide. Une cellule pleine déplace la ligne de 86 millivolts. Les amplificateurs réels ont du bruit et perdent le bit un peu au-dessus de la moitié.",
+        "warmth": "Comment la durée de rétention baisse avec la température : dix degrés de plus lui ôtent ici 39 %. C’est ainsi que se comportaient la plupart des cellules mesurées ; les pires perdaient 46 %.",
+        "measured": "Liu et d’autres l’ont mesuré en 2013 sur des puces de mémoire de 50 à 70 °C. À 45 °C, aucune de leurs cellules n’a failli en moins de 1,5 seconde. Converti prudemment, cela fait 126 millisecondes à 85 °C, encore presque le double des 64 exigées. Au-dessus de 85 °C, la norme DDR3 demande de rafraîchir deux fois plus souvent.",
+        "cold": "Oublier prend donc du temps. En 2008, Halderman et d’autres ont éteint des ordinateurs entre 25 et 44 °C : tout n’était perdu qu’après 2,5 à 35 secondes, selon l’appareil. Dans une mémoire refroidie à environ −50 °C, aucun bit n’était faux après une minute ; dans la mémoire chaude, déjà 41 %. À 50 %, tout est perdu, car la moitié est juste par hasard. Ici, à −50 °C, la cellule la plus faible tient 4 minutes et la médiane 19. C’est un calcul bien au-delà des mesures.",
+        "to_hamming": "Si un bit bascule malgré tout, un calcul aide à le trouver :",
+        "to_transistor": "L’interrupteur devant chaque cellule :"
+      },
+      "computed": {
+        "solved": "Chaque charge est une formule ; aucun pas ne s’appuie sur le précédent. Les huit lignes passent tour à tour, réparties également sur l’intervalle. S’il s’écoule entre deux rafraîchissements plus que la durée de rétention d’une cellule, elle est ensuite vide et le reste.",
+        "busy": "La part du temps qu’une puce consacre au rafraîchissement. Pour une ancienne puce SDRAM avec 8192 lignes, 30 nanosecondes par ligne et 64 millisecondes, c’est 0,38 %, une ligne toutes les 7,8 microsecondes. Dans la DRAM de 2012, selon Liu et d’autres, une commande de rafraîchissement durait environ 300 nanosecondes, elle aussi toutes les 7,8 microsecondes : près de 4 % du temps.",
+        "chosen": "Les durées de rétention des 80 cellules sont choisies : à 45 °C, environ 10 secondes au milieu et de 2 à 46 pour les pleines, afin que l’on puisse regarder. Leur ordre est fixe, non tiré à chaque passage.",
+        "left_out": "Absents du modèle : les cellules dont l’état vide signifie 1, les voisines qui se perturbent, les cellules dont la durée de rétention saute, les bits basculés par le rayonnement et la correction d’erreurs de certaines mémoires."
+      },
+      "symbols": {
+        "V": "tension de la cellule",
+        "V0": "tension de la cellule pleine",
+        "t": "temps depuis le dernier rafraîchissement",
+        "T": "durée de rétention : jusqu’à la moitié de la charge",
+        "dV": "déplacement de la ligne à la lecture",
+        "C": "capacité de la cellule",
+        "CL": "capacité de la ligne",
+        "T45": "durée de rétention à 45 °C",
+        "theta": "température de la mémoire",
+        "b": "part du temps passée à rafraîchir",
+        "N": "nombre de lignes",
+        "tz": "temps pour une ligne",
+        "I": "intervalle de rafraîchissement"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dram_V": "tension de la cellule",
+        "dram_V0": "tension de la cellule pleine",
+        "dram_T": "durée de rétention : jusqu’à la moitié de la charge",
+        "dram_dV": "déplacement de la ligne à la lecture",
+        "dram_C": "capacité de la cellule",
+        "dram_CL": "capacité de la ligne",
+        "dram_T45": "durée de rétention à 45 °C",
+        "dram_theta": "température de la mémoire",
+        "dram_N": "nombre de lignes",
+        "dram_tz": "temps pour une ligne",
+        "dram_I": "intervalle de rafraîchissement",
+        "dram_T85": "durée de rétention à 85 °C",
+        "dram_gap": "temps d’une ligne à la suivante",
+        "dram_S": "temps pour toutes les lignes ensemble"
+      },
+      "cases": {
+        "dram": {
+          "gap": {
+            "title": "Une ligne toutes les 7,8 µs",
+            "setting": "Sous tension, 45 °C, rafraîchissement toutes les 64 ms ; une puce de 8192 lignes.",
+            "reads": "Le temps d’une ligne à la suivante.",
+            "why": "Vérifie comment la mémoire répartit son travail. Les sources arrondissent 7,8125 à 7,8."
+          },
+          "busy": {
+            "title": "0,246 ms pour toutes les lignes",
+            "setting": "Comme avant, 4 cycles à 133 MHz par ligne.",
+            "reads": "Le temps que prend le rafraîchissement sur 64 ms.",
+            "why": "Vérifie combien peu de temps le remplissage coûte à une ancienne puce SDRAM ; les plus récentes en demandent plus. La source arrondit à trois chiffres."
+          },
+          "ten_warmer": {
+            "title": "Dix degrés de plus : 39,2 % de moins",
+            "setting": "La cellule médiane à 50 et à 60 °C.",
+            "reads": "De combien sa durée de rétention raccourcit.",
+            "why": "Vérifie l’effet de la chaleur dans le domaine mesuré."
+          },
+          "hot": {
+            "title": "Plus courte rétention à 85 °C : 126 ms",
+            "setting": "Sous tension, 85 °C. À 45 °C, au moins 24 tours de 64 ms avaient été testés.",
+            "reads": "La plus courte durée de rétention testée, convertie à 85 °C.",
+            "why": "Vérifie la conversion prudente avec la loi la plus raide."
+          },
+          "nudge": {
+            "title": "Une cellule pleine déplace de 85,7 mV",
+            "setting": "Tout juste écrite : 1,2 V dans la cellule, 0,6 V sur la ligne.",
+            "reads": "Le déplacement de la ligne à la lecture.",
+            "why": "Vérifie combien le signal que l’amplificateur doit lire est petit."
+          }
+        }
+      }
+    }
+  }
+}

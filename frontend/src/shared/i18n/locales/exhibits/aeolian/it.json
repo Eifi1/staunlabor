@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "aeolian": {
+      "at": {
+        "wire": "Quando il vento soffia di traverso su un filo teso, lo si può sentire cantare: il filo di una recinzione fischia, le corde di un’arpa eolica suonano senza che nessuno le pizzichi.",
+        "page": "Qui sceglie il filo e il vento e vede quale suono ne nasce. Se vuole, può anche ascoltarlo."
+      },
+      "view_scene": "In alto, un filo in sezione dietro cui si staccano vortici alternati sopra e sotto; in basso, lo stesso filo di fronte tra due pali",
+      "view_chart": "L’altezza del suono secondo il vento: fino a tre rette per il filo impostato, uno spesso la metà e uno spesso il doppio",
+      "view_trick": "Tre fili nello stesso vento e i loro suoni propri attorno al suono del vento: pochi per la corda d’arpa, fitti per la linea elettrica",
+      "play": {
+        "title": "Faccia cantare il filo",
+        "hint": "Raddoppi il vento, poi dimezzi lo spessore. E poi cambi la lunghezza: che cosa fa il suono?",
+        "wires": "Quale filo",
+        "wire_harp": "Corda d’arpa",
+        "wire_fence": "Filo da recinto",
+        "wire_line": "Linea elettrica",
+        "sound_hint": "Il suono come sinusoide pura. Se incontra un suono proprio, qui è più forte; di quanto, è una nostra scelta. Sotto 20 e sopra 20 000 Hz resta muto.",
+        "wind": "Vento",
+        "wind_hint": "Di traverso al filo. Sono segnati 5 e 10 m/s, uno il doppio dell’altro.",
+        "diameter": "Spessore del filo",
+        "diameter_hint": "Segnati: corda d’arpa 0,5 mm, filo da recinto 2 mm, linea elettrica 29 mm.",
+        "length": "Lunghezza",
+        "length_hint": "Da palo a palo. Cambia solo i suoni propri.",
+        "wave": "Velocità di un’onda nel filo",
+        "wave_hint": "La misura della tensione: più il filo è teso, più in fretta lo percorre una scossa. Cambia solo i suoni propri.",
+        "to_note": "Vento sul suono proprio",
+        "silent": "nessun suono",
+        "caption": "In alto il filo in sezione, disegnato sempre della stessa grandezza; in basso lo stesso filo di fronte. Un ciclo dura qui due secondi, qualunque sia il suono. Se il vento incontra un suono proprio, il filo oscilla con lui, disegnato molto esagerato e con dodici ventri al massimo.",
+        "tone": "Suono del vento",
+        "note": "Suono proprio più vicino",
+        "own": "Suono proprio più grave",
+        "off": "Distanza dal suono proprio",
+        "path": "Percorso del vento per ciclo",
+        "plain": "Regola semplice di Strouhal",
+        "onset": "Vortici da",
+        "reynolds": "Numero di Reynolds",
+        "strouhal": "Numero di Strouhal",
+        "status": {
+          "calm": "Niente vento, niente suono.",
+          "weak": "Il vento è troppo debole: da questo filo si staccano vortici solo a partire da {{v}} m/s.",
+          "low": "Il vento scuote a {{hz}} Hz: troppo grave per l’orecchio.",
+          "high": "Il vento scuote a {{hz}} Hz: troppo acuto per l’orecchio.",
+          "sings": "Il filo canta a {{hz}} Hz.",
+          "meets": "Questo incontra il suo suono proprio n. {{n}}: il filo oscilla con lui.",
+          "misses": "Il suono proprio più vicino, il n. {{n}}, è a {{own}} Hz: il filo oscilla appena."
+        }
+      },
+      "chart": {
+        "set": "come impostato",
+        "half": "metà spessore",
+        "double": "doppio spessore",
+        "caption": "Il suono secondo il vento. Il punto è il suo filo. Le linee cominciano dove si staccano i primi vortici; quella del filo più sottile esce per lo più in alto. Per i fili sotto 0,1 o sopra 40 mm la linea manca."
+      },
+      "trick": {
+        "tone": "suono del vento",
+        "caption": "Tre fili a 5 m/s. Ogni tratto è un suono proprio; nella fascia colorata dista al massimo un quarto di tono dal suono del vento."
+      },
+      "model": {
+        "intro": "Dietro il filo l’aria non si richiude dolcemente. A turno sopra e sotto si stacca un vortice, e ciascuno dà al filo e all’aria una piccola spinta. Centinaia di queste spinte al secondo le sentiamo come un suono. I vortici stessi, lentamente e nell’acqua, li mostra:",
+        "tone": "L’altezza del suono è il numero di coppie di vortici che partono al secondo. Un vento più forte le porta via più in fretta, e dietro un filo più sottile sono più vicine: entrambe le cose alzano il suono. Il numero di Strouhal è di solito poco meno di 0,2 per i fili nel vento.",
+        "numbers": "In questo modello un filo spesso 2 mm canta a 473 Hz con 5 m/s. Con un vento doppio sono 960 Hz, circa un’ottava più su. Un filo spesso la metà arriva a 916 Hz con 5 m/s, uno spesso il doppio a 240 Hz.",
+        "not_in_it": "Lunghezza e tensione non compaiono nella formula. Lo trovò il fisico Strouhal nel 1878 con fili che faceva girare in cerchio nell’aria. Il filo non deve nemmeno oscillare: a cantare è l’aria dietro di lui.",
+        "own": "Pizzicato, ogni filo teso ha suoni propri: il più grave, il doppio, il triplo e così via. Questi sì dipendono da lunghezza e tensione. L’onda corre tanto più veloce quanto più il filo è teso e leggero.",
+        "meet": "Quando il suono del vento incontra uno di questi suoni propri, il filo oscilla a tempo con i vortici, su e giù, di traverso al vento, e il suono diventa molto più forte. Così funziona l’arpa eolica."
+      },
+      "computed": {
+        "law_intro": "Si calcola con la legge che Lord Rayleigh ricavò nel 1915 dalle misure di Strouhal e da prove proprie in acqua. Sono tutte formule chiuse, nulla è calcolato a passi di tempo; i vortici nel disegno seguono il ritmo della formula.",
+        "law": "Il numero di Strouhal dipende solo dal numero di Reynolds: vento per spessore, diviso per la viscosità dell’aria. Con fili sottili e vento debole la viscosità frena e il suono è più grave. Sotto un numero di Reynolds di circa 47 non si stacca più alcun vortice.",
+        "line": "Le due insieme danno una retta: a ogni m/s di vento in più il suono sale della stessa quantità, di 97,5 Hz con 2 mm.",
+        "path": "In un ciclo il vento avanza sempre di circa altrettanti spessori: con il filo da recinto 10,6 mm, cioè 5,3 spessori.",
+        "chosen": "Qui conta come incontro ciò che dista al massimo un quarto di tono da un suono proprio, il 2,9 %. È una nostra scelta. Quanto sia larga davvero la fascia dipende da quanto oscilla il filo; per un filo che canta non abbiamo trovato alcuna cifra.",
+        "others": "Altre misure si scostano un po’: la regola semplice dello stesso Strouhal, 0,185 · v/d, dà fino al 5 % in meno con vento teso, le misure di Roshko del 1954 fino al 12 % in più. Due semitoni sono il 12 %: il suono qui non va preso come esatto al semitono.",
+        "left_out": "Tralasciati: quanto è forte il suono; il fatto che un filo che oscilla trattiene i vortici al proprio ritmo, così che il suono resta fermo se il vento cambia di poco; le raffiche e il vento obliquo; la rigidità, la freccia e lo smorzamento del filo; la superficie ruvida di un cavo a trefoli. L’aria è a 20 °C."
+      },
+      "sweet": {
+        "two": "Qui giocano insieme due cose diverse. L’altezza del suono la fissano vento e spessore. Se diventa forte lo decidono lunghezza e tensione: c’è proprio lì un suono proprio?",
+        "line": "Una corta corda d’arpa ha dei vuoti: i suoi suoni propri distano 120 Hz, il 7 % del suono con 5 m/s. Canta forte solo se il vento è quello giusto. Una linea elettrica lunga 350 m ha un suono proprio ogni 0,24 Hz. Tra 1 e 7 m/s, in questo modello, ogni vento ne trova uno.",
+        "damper": "Se ne sente poco: con 29 mm di spessore sono da 6,7 a 47 Hz. La linea oscilla solo di millimetri o centimetri, ma alla lunga il metallo si affatica, soprattutto ai tralicci, dove è serrata. Perciò lì pendono spesso dal cavo dei piccoli manubri. Questi smorzatori Stockbridge oscillano insieme alla linea e le tolgono energia.",
+        "bridge": "Anche dietro i ponti si staccano vortici. Ma non furono loro ad abbattere il più famoso ponte distrutto dal vento:"
+      },
+      "symbols": {
+        "f": "suono del vento",
+        "v": "vento di traverso al filo",
+        "d": "spessore del filo",
+        "St": "numero di Strouhal",
+        "Re": "numero di Reynolds",
+        "nu": "viscosità cinematica dell’aria, 0,00001516 m²/s a 20 °C",
+        "fn": "suono proprio n. n del filo",
+        "n": "numero del suono proprio: 1, 2, 3…",
+        "c": "velocità di un’onda nel filo",
+        "L": "lunghezza del filo",
+        "T": "forza di trazione nel filo",
+        "mu": "massa del filo al metro",
+        "s": "percorso del vento in un ciclo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "aeolian_f": "suono del vento",
+        "aeolian_v": "vento di traverso al filo",
+        "aeolian_d": "spessore del filo",
+        "aeolian_Re": "numero di Reynolds",
+        "aeolian_nu": "viscosità cinematica dell’aria, 0,00001516 m²/s a 20 °C",
+        "aeolian_fn": "suono proprio n. n del filo",
+        "aeolian_n": "numero del suono proprio: 1, 2, 3…",
+        "aeolian_c": "velocità di un’onda nel filo",
+        "aeolian_L": "lunghezza del filo",
+        "aeolian_T": "forza di trazione nel filo",
+        "aeolian_mu": "massa del filo al metro",
+        "aeolian_f1": "suono proprio più grave della linea",
+        "aeolian_df": "di quanto sale il suono",
+        "aeolian_dv": "di quanto rinforza il vento"
+      },
+      "cases": {
+        "aeolian": {
+          "line": {
+            "title": "Una linea elettrica con 7 m/s: 46,7 Hz",
+            "setting": "Un conduttore spesso 28,98 mm e lungo 350 m con un vento di 7 m/s.",
+            "reads": "Uno studio su linee di questo tipo dà 46,7 Hz per questo cavo.",
+            "why": "Verifica la legge su un cavo spesso, lontano dai fili sottili di Strouhal. Lo studio calcola con un numero di Strouhal di circa 0,19 e non lo misura; questa pagina dà 47,0 Hz, lo 0,7 % in più."
+          },
+          "own": {
+            "title": "Il suono proprio più grave della linea: 0,2424 Hz",
+            "setting": "Lo stesso cavo, teso con 29,39 kN, 1,021 kg al metro: un’onda lo percorre a 169,7 m/s.",
+            "reads": "Lo studio dà per i suoni propri 0,2424 volte N, in hertz.",
+            "why": "Verifica i suoni propri e quindi quanto sono fitti in una linea elettrica."
+          },
+          "plain": {
+            "title": "La regola semplice di Strouhal del 1878: 462,5 Hz",
+            "setting": "Il filo da recinto: 2 mm di spessore, 5 m/s.",
+            "reads": "Il suono non dipende da lunghezza e tensione, solo da spessore e velocità: 0,185 per v diviso d, «entro certi limiti».",
+            "why": "Verifica rispetto alla regola dello stesso Strouhal. Essa tralascia la viscosità; questa pagina dà 472,6 Hz, il 2,2 % in più."
+          },
+          "roshko": {
+            "title": "Un filo sottile secondo Roshko: 1013 Hz",
+            "setting": "0,5 mm di spessore con 3,03 m/s: qui il numero di Reynolds è esattamente 100.",
+            "reads": "Tra 50 e 150 Roshko misurò nel 1954 un numero di Strouhal di 0,212 · (1 − 21,2/Re).",
+            "why": "Mostra quanto è esatta la legge quando la viscosità dice la sua. Questa pagina dà 944,8 Hz, il 6,7 % in meno: poco più di un semitono."
+          },
+          "slope": {
+            "title": "5 m/s di vento in più: 487,5 Hz in più",
+            "setting": "Il filo da recinto con 10 m/s. Si confronta di quanto il suo suono supera quello a 5 m/s: 960,1 contro 472,6 Hz.",
+            "reads": "Rayleigh: il suono sale con il vento lungo una retta, e spessore per pendenza è quasi esattamente un numero fisso.",
+            "why": "Verifica che la viscosità sposta soltanto la retta e non ne cambia la pendenza.",
+            "step": "Inserendo la legge, f = 0,195/d · (v − 20,1 · ν/d). Nella differenza la parte con ν scompare: 0,195 · 5/0,002 = 487,5 Hz."
+          },
+          "note": {
+            "title": "Proprio sul suono proprio n. 48: 480 Hz",
+            "setting": "Il filo da recinto lungo 10 m, un’onda corre a 200 m/s; il vento soffia a 5,075 m/s.",
+            "reads": "Quando il suono del vento coincide con un suono proprio del filo, il suono si rafforza molto.",
+            "why": "Verifica insieme le due formule e il pulsante che regola il vento sul suono proprio.",
+            "step": "Suono proprio n. 48: 48 · 200/(2 · 10) = 480 Hz. La legge risolta per il vento: 480 · 0,002/0,195 = 4,923 m/s, più 20,1 · 0,00001516/0,002 = 0,152 m/s, in tutto 5,075 m/s."
+          }
+        }
+      }
+    }
+  }
+}

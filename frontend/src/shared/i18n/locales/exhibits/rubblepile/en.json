@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "rubblepile": {
+      "view_scene": "An asteroid of rubble seen from above its pole, with eight loose stones at its equator",
+      "view_pull": "Two bars: gravity at the equator, and what a stone needs to go round with the ground",
+      "view_chart": "Time for one turn and diameter of seven asteroids, with the limit for loose rubble",
+      "scene": {
+        "turn": "{{hours}} h per turn",
+        "since": "{{hours}} h gone by"
+      },
+      "pull": {
+        "gravity": "Gravity at the equator",
+        "needed": "Needed to go round with the ground",
+        "caption": "When the second bar is longer than the first, gravity can no longer keep a loose stone on the ground’s circle."
+      },
+      "chart": {
+        "up": "Time for one turn (fast at the top)",
+        "along": "Diameter",
+        "loose": "no cohesion",
+        "glued": "with 100 Pa",
+        "caption": "Dots: real asteroids. Ring: yours. Above the solid line, loose rubble of the chosen density flies off. With 100 Pa of cohesion, as much as weak lunar soil has, the limit is the dashed line. Both axes are logarithmic."
+      },
+      "at": {
+        "heap": "Many asteroids are not one solid rock but heaps of rubble: debris of a collision, drawn together again by its own gravity. Here you see such a heap from above its pole. Eight loose stones lie at its equator.",
+        "turn": "Make the heap turn faster. From which spin on do the stones no longer stay down? And does it change anything if the asteroid is larger?"
+      },
+      "play": {
+        "title": "Spin the heap",
+        "hint": "Make one turn shorter. After every change the stones lie on the ground again and are let go anew.",
+        "known": "Real asteroids:",
+        "caption": "One second here is 20 minutes there. The dashed line is the path of the coloured stone. The stones are drawn far too large, and the heap keeps its shape here.",
+        "period": "Time for one turn",
+        "period_hint": "To the left the asteroid turns faster.",
+        "density": "Density",
+        "density_hint": "With the gaps between the stones counted in. Bennu has 1190 kg/m³, water 1000.",
+        "diameter": "Diameter",
+        "diameter_hint": "Watch which values change with the size and which do not.",
+        "barrier_tile": "Fastest turn without cohesion",
+        "escape_tile": "Below this no stone comes back",
+        "glued_tile": "Fastest turn with 100 Pa of cohesion",
+        "ground_tile": "Speed of the ground at the equator",
+        "glue_tile": "Least cohesion needed",
+        "status": {
+          "stay": "The loose stones stay down. Gravity is {{times}} times as strong as it takes.",
+          "rise": "Too fast for loose rubble: the stones lift off. They get as far as {{highest}} radii from the middle and are back after {{back}} h.",
+          "gone": "Far too fast for loose rubble: the stones lift off and never come back."
+        }
+      },
+      "sweet": {
+        "answer": "Many large asteroids are heaps of rubble held together only by their own weak gravity. If they turn faster than about once in two hours, it is no longer enough at the equator. The loose stones lift off, and the heap comes apart.",
+        "small": "The size does not matter for this. A heap twice as large pulls twice as hard, but its edge also goes round a circle twice as large. Only the density counts. Once the grains stick to each other, the small ones have an advantage: a little cohesion is enough for them to turn very fast.",
+        "exceptions": "It is a rule with exceptions. 2025 MN45 is some 710 m across and turns once every 1.88 minutes. It cannot be a loose heap. According to its discoverers it must be about as strong as solid rock."
+      },
+      "model": {
+        "intro": "A stone at the equator goes round the middle with the ground. To stay on the circle, it has to be pulled inwards. If it just lies there, only gravity can do that.",
+        "barrier": "On the left is the pull of a ball at its surface, on the right what the circle asks for. The radius stands on both sides and cancels. What is left is the shortest time for one turn, and it depends on the density alone.",
+        "barrier_numbers": "At 1000 kg/m³ it is 3.30 hours, at 2250 it is 2.20, at 4000 it is 1.65. What is measured: of the asteroids larger than some 150 m, hardly any turns faster than once in 2.2 hours. That fits heaps held together by nothing but their gravity.",
+        "lift": "All of this is gentle. On the 1 km heap the page starts with, gravity is some 31,000 times weaker than on Earth, and at the limit its ground moves at only 0.40 m/s. A satellite just above it would be as fast. If the heap turns faster, a loose stone flies on along an orbit of its own.",
+        "highest": "This is how far from the middle the stone gets when the asteroid turns u times as fast as at the limit. From 1.41 times on, the square root of two, nothing holds it any more. At 2250 kg/m³ that is one turn in 1.56 hours.",
+        "glue": "And if the grains stick to each other? Think of the asteroid cut in half along its axis. The spin pulls the halves apart, gravity pulls them together. Whatever is missing, the cohesion across the cut has to supply.",
+        "cut": "This is the mean pull the cut has to bear. The radius is squared: ten times as large means a hundred times as much cohesion needed.",
+        "glue_numbers": "The asteroid 1950 DA, 1.3 km across, turns in 2.12 hours. At its estimated density of 1700 kg/m³ the limit would be 2.53. In this model it needs at least 36 Pa. A closer calculation with its real shape finds 75 to 85 Pa for the core. With the same 36 Pa a heap of 10 m could turn once every 1.8 minutes. 2025 MN45, taken at 2250 kg/m³, would need at least 0.22 MPa, some 6000 times as much. Published values for it are higher, up to about 9 MPa: the mean over the cut is only the least.",
+        "yorp": "What makes an asteroid turn faster? For small ones it can be sunlight. The uneven surface gives off its heat unevenly, and over long times that adds up to a tiny push. It is called the YORP effect. It makes Bennu’s turn about one second shorter in a hundred years. If the push stayed the same, Bennu would be at its limit of 3.03 hours in some 650,000 years. In 2013 the asteroid P/2013 R3 was seen breaking apart, probably for this reason.",
+        "roche_link": "A heap in space can also be torn apart by a planet’s gravity:"
+      },
+      "computed": {
+        "stones": "Up to the limit a stone lies still and turns with the ground. Beyond it, it flies on at the speed the ground had and feels only the ball’s gravity.",
+        "flight": "This is the motion of one celestial body round another. Its solution is an ellipse, a parabola or a hyperbola. The page finds the place at any time by a few steps of approximation, without steps in time.",
+        "chart": "Diameters and turns in the chart are published measurements. Some of the sizes are only estimated from the brightness. The page works out the two lines with the density you set.",
+        "left_out": "Left out are: the true shape (asteroids are not balls, and long ones stand less), the friction between the stones, and that rubble can slide towards the equator before the limit. Nor do the stones collide here, and the heap does not slow down as it loses them. The cohesion is a mean over the cut, so it is the least."
+      },
+      "symbols": {
+        "G": "gravitational constant",
+        "rho": "density of the asteroid",
+        "R": "radius of the asteroid",
+        "omega_c": "angular velocity at the limit",
+        "P_c": "shortest time for one turn without cohesion",
+        "u": "how many times as fast as at the limit",
+        "P": "time for one turn",
+        "r_max": "greatest distance of the stone from the middle",
+        "sigma": "mean pull on the cut",
+        "omega": "angular velocity",
+        "r": "place of the stone, from the middle",
+        "t": "time"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rubblepile_G": "gravitational constant",
+        "rubblepile_rho": "density of the asteroid",
+        "rubblepile_R": "radius of the asteroid",
+        "rubblepile_P_c": "shortest time for one turn without cohesion",
+        "rubblepile_P": "time for one turn",
+        "rubblepile_sigma": "mean pull on the cut",
+        "rubblepile_omega": "angular velocity",
+        "rubblepile_t": "time",
+        "rubblepile_v": "speed on the circular orbit at the ground",
+        "rubblepile_M": "mass of the asteroid",
+        "rubblepile_c": "cohesion needed under the boulder",
+        "rubblepile_r": "radius of the boulder",
+        "rubblepile_rho_s": "density of the boulder",
+        "rubblepile_vv": "velocity of the stone, with its direction",
+        "rubblepile_vr": "place of the stone, from the middle",
+        "rubblepile_h": "greatest distance in radii of the asteroid",
+        "rubblepile_m_k": "mass of a slice",
+        "rubblepile_a_k": "acceleration the slice lacks",
+        "rubblepile_x_k": "distance of the slice from the cut"
+      },
+      "cases": {
+        "rubblepile": {
+          "barrier": {
+            "title": "The limit for loose rubble: 2.09 h",
+            "setting": "The page’s start, but at 2500 kg/m³.",
+            "reads": "The specialists’ rule of thumb for a ball: 3.3 hours over the root of the density in g/cm³.",
+            "why": "Checks the shortest turn. By hand: 3.3/√2.5 = 2.09 h. The source’s 3.3 is rounded, hence up to 0.1 % of deviation."
+          },
+          "satellite": {
+            "title": "As fast as a satellite: 0.397 m/s",
+            "setting": "The page’s start, but at the limit: one turn in 2.2006 h.",
+            "reads": "On a circular orbit gravity supplies exactly the force towards the middle.",
+            "why": "Checks the speed of the ground. By hand: the ball weighs 1.178 · 10¹² kg, and √(G·M/R) gives 0.397 m/s."
+          },
+          "escape": {
+            "title": "From here on no stone comes back: 1.556 h",
+            "setting": "The page’s start, but with one turn in 1.5 h.",
+            "reads": "The escape velocity is √2 times the speed on the circular orbit at the same height.",
+            "why": "Checks the tile for stones that do not come back. By hand: 2π · 500 m over 0.561 m/s is 5602 s.",
+            "step": "The source gives a speed. The ground at the equator has it when it covers the circumference in just this time: circumference over speed gives the time for one turn."
+          },
+          "boulder": {
+            "title": "A boulder on 1950 DA: 0.015 Pa per metre",
+            "setting": "1950 DA as the source takes it for this calculation: 2400 kg/m³, 1298 m, 2.1216 h.",
+            "reads": "What the spin asks for, less what gravity gives, the cohesion under the boulder has to supply.",
+            "why": "Checks the difference between the two bars. By hand: 1.757 − 1.742 = 0.015. The source takes 6000 kg/m³ for the boulder."
+          },
+          "orbit": {
+            "title": "How far the stones of 1950 DA fly: 2.472 radii",
+            "setting": "1950 DA with loose stones: 1700 kg/m³, 1.3 km, 2.1216 h.",
+            "reads": "The law of gravitation: a ball pulls as if all its mass were at its middle.",
+            "why": "Checks where the page draws the stone half-way through its flight, against quite another way of computing.",
+            "step": "The source gives only the force. Here the stone is followed from the equator in steps of 5 s until it no longer rises. That distance over the radius is the expected value."
+          },
+          "halves": {
+            "title": "What has to hold 1950 DA together: 36.18 Pa",
+            "setting": "1950 DA: 1700 kg/m³, 1.3 km, 2.1216 h.",
+            "reads": "Inside an even ball gravity grows evenly with the distance from the middle, just as the need for the circle does.",
+            "why": "Checks the cohesion needed. The source on 1950 DA calculates with its true shape and finds 75 to 85 Pa for the core. The mean here is the least.",
+            "step": "One half is cut into a thousand thin slices beside the cut. Each pulls outwards with its mass times what gravity leaves short. The sum over the area of the cut is the mean pull."
+          }
+        }
+      }
+    }
+  }
+}

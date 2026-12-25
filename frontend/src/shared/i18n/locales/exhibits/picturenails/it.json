@@ -1,0 +1,139 @@
+{
+  "experiments": {
+    "picturenails": {
+      "at": {
+        "wall": "Un quadro è appeso a un cordino. I due capi sono fissati alla cornice e in mezzo il cordino passa attorno a due chiodi. Se si toglie un chiodo, di solito l’altro regge ancora.",
+        "play": "Avvolga il cordino in modo che il quadro stia appeso ai due chiodi e cada qualunque dei due tolga."
+      },
+      "view_scene": "Un quadro a un cordino avvolto attorno a chiodi numerati, ogni giro nel colore del suo chiodo",
+      "play": {
+        "title": "Avvolgere e togliere",
+        "hint": "Avvolga il cordino attorno ai chiodi, letto da sinistra a destra. Poi tolga un chiodo.",
+        "nails": "Numero di chiodi",
+        "nail": "Chiodo {{nail}}",
+        "wind": "In senso orario attorno al chiodo {{nail}}",
+        "wind_back": "In senso antiorario attorno al chiodo {{nail}}",
+        "pull": "Togliere il chiodo {{nail}}",
+        "unwind": "Svolgere il cordino",
+        "back": "Rimettere i chiodi",
+        "caption": "I giri successivi attorno allo stesso chiodo stanno più all’esterno. Il calcolo è senza attrito: un cordino vero può incastrarsi.",
+        "turns_tile": "Giri",
+        "left_tile": "Di cui restano",
+        "net_tile": "Chiodo {{nail}}: andata meno ritorno",
+        "enough": "Cade senza il chiodo: {{sets}}",
+        "presets": {
+          "usual": "Come al solito",
+          "any_one": "Uno qualsiasi lo fa cadere",
+          "any_two": "Ne servono due per farlo cadere",
+          "any_three": "Ne servono tre per farlo cadere"
+        },
+        "status": {
+          "none": "Il cordino non passa attorno a nessun chiodo: il quadro è a terra.",
+          "moving": "Il chiodo {{nail}} è tolto. Ciò che si annulla si ritira.",
+          "hangs": "Il quadro sta appeso. Giri: {{turns}}. Tolga un chiodo.",
+          "falls": "Il quadro cade: senza il chiodo {{nails}} non resta alcun giro.",
+          "still": "Il quadro sta ancora appeso. Giri rimasti senza il chiodo {{nails}}: {{turns}}."
+        }
+      },
+      "word": {
+        "label": "Il percorso del cordino, giro per giro",
+        "clockwise": "Chiodo {{nail}}, senso orario",
+        "counter": "Chiodo {{nail}}, senso antiorario",
+        "gone": "{{turn}}, disfatto"
+      },
+      "symbols": {
+        "x1": "un giro in senso orario attorno al chiodo 1",
+        "x2": "un giro in senso orario attorno al chiodo 2",
+        "back1": "lo stesso giro in senso antiorario",
+        "back2": "lo stesso giro in senso antiorario",
+        "one": "il cordino non passa attorno a nessun chiodo",
+        "PQ": "due avvolgimenti senza chiodi in comune",
+        "backPQ": "gli stessi avvolgimenti all’indietro",
+        "L1": "giri se si aggiunge un chiodo dopo l’altro",
+        "L2": "giri se si uniscono metà",
+        "n": "numero di chiodi"
+      },
+      "model": {
+        "word": "Annoti il percorso del cordino, dal capo sinistro alla cornice fino al destro. Ogni giro attorno a un chiodo è un segno: x₁ vuol dire una volta in senso orario attorno al chiodo 1, x₁⁻¹ una volta in senso antiorario. Così l’avvolgimento diventa una parola.",
+        "cancel": "Bastano due regole. Se un giro e il suo contrario attorno allo stesso chiodo stanno fianco a fianco, si annullano: il cordino scivola dal chiodo. E chi toglie un chiodo cancella tutti i suoi segni. Se non resta alcun segno, il quadro cade. Altrimenti sta appeso.",
+        "trick": "Il trucco: attorno al chiodo 1, attorno al chiodo 2, indietro attorno al chiodo 1, indietro attorno al chiodo 2. Da nessuna parte un giro sta accanto al suo contrario, quindi il cordino regge. In matematica una parola così si chiama commutatore.",
+        "without": "Senza il chiodo 1 i due giri attorno al chiodo 2 stanno fianco a fianco e si annullano. Senza il chiodo 2 succede lo stesso a quelli attorno al chiodo 1.",
+        "order": "Chi si limita a contare ottiene zero fin dall’inizio: attorno a ogni chiodo una volta all’andata e una al ritorno. Ciò che regge il quadro è soltanto l’ordine. In una somma lo si può cambiare, con il cordino no: prima il chiodo 1 e poi il 2 è un percorso diverso dal contrario.",
+        "rings": "Immaginando i due chiodi piegati in grandi anelli e il cordino chiuso, il trucco diventa il motivo degli anelli di Borromeo: tre anelli stanno insieme anche se non ce ne sono due concatenati tra loro. Secondo Erik Demaine e i suoi coautori, il rompicapo dei due chiodi fu proposto da A. Spivak nel 1997.",
+        "real": "Il modello non conosce l’attrito. Un cordino vero può incastrarsi e allora bisogna aiutarlo: quando Demaine presenta il trucco, la corda viene districata e tirata ai capi. Mancano qui anche le teste dei chiodi a cui il cordino si impiglierebbe.",
+        "knots": "Con un nodo è il contrario, a reggerlo è proprio l’attrito:"
+      },
+      "computed": {
+        "search": "La pagina legge la parola da sinistra a destra e cancella i vicini che si annullano finché non c’è più nulla da cancellare. Un test di questa pagina prova tutte le parole corte. Con due chiodi non si riesce con meno di quattro giri; con quattro ci sono 108 parole senza vicini di questo tipo, e 8 di esse ci riescono. Con tre chiodi il minimo è dieci giri.",
+        "more": "Per più chiodi si mettono nel trucco, a loro volta, degli avvolgimenti. Se si disfa P o si disfa Q, si annulla tutto.",
+        "long": "Se si aggiunge un chiodo dopo l’altro servono L₁ giri, più del doppio a ogni chiodo. Se si uniscono ogni volta due metà uguali ne bastano L₂. Questa seconda formula vale per 2, 4, 8, 16 chiodi e così via.",
+        "picture": "Si calcola solo con la parola. La larghezza dei cappi e la durata di ogni passo sono scelte. Quale tratto di cordino stia davanti non conta, perché i due capi sono al quadro.",
+        "left_out": "Sono tralasciati l’attrito, lo spessore e la rigidità del cordino e il peso del quadro. La pagina non accetta più di 24 giri."
+      },
+      "table": {
+        "nails": "chiodi",
+        "one_by_one": "chiodo per chiodo",
+        "by_halves": "a metà",
+        "caption": "Quanti giri richiedono le due costruzioni perché il quadro cada appena manca un chiodo qualsiasi."
+      },
+      "sweet": {
+        "answer": "Sì. Avvolga il cordino in senso orario attorno al chiodo 1, poi allo stesso modo attorno al chiodo 2, poi in senso antiorario attorno al chiodo 1 e infine in senso antiorario attorno al chiodo 2.",
+        "how": "Ogni chiodo separa sull’altro l’andata dal ritorno. Se ne manca uno, sull’altro andata e ritorno si incontrano e si disfano.",
+        "try": "Funziona anche a mano, con le dita di un’altra persona come chiodi. Per tre chiodi agli autori è bastato poco meno di un metro di cordino.",
+        "two": "È possibile anche il contrario: con tre chiodi il quadro può perdonare la mancanza di uno qualsiasi e cadere solo senza due. Demaine e i suoi coautori hanno dimostrato che ogni regola di questo tipo si può avvolgere, purché un quadro caduto non debba tornare appeso togliendo altri chiodi."
+      }
+    },
+    "checks": {
+      "cases": {
+        "picturenails": {
+          "trick": {
+            "title": "Il trucco: ciascuno dei due chiodi fa cadere il quadro",
+            "setting": "Due chiodi, quattro giri: 1 andata, 2 andata, 1 ritorno, 2 ritorno.",
+            "reads": "Demaine e altri: se si toglie uno dei due chiodi, tutto si annulla e il quadro cade.",
+            "why": "Conta i singoli chiodi senza i quali il quadro cade. Devono essere 2, e con entrambi deve stare appeso."
+          },
+          "three": {
+            "title": "Tre chiodi: dieci giri",
+            "setting": "Tre chiodi, dieci giri.",
+            "reads": "Demaine e altri: costruito chiodo per chiodo, l’avvolgimento ha 2ⁿ + 2ⁿ⁻¹ − 2 segni e cade qualunque chiodo si tolga.",
+            "why": "Verifica la costruzione e insieme che il quadro cada senza uno qualsiasi dei chiodi. Altrimenti qui ci sarebbe zero."
+          },
+          "four_long": {
+            "title": "Quattro chiodi, chiodo per chiodo: 22 giri",
+            "setting": "Quattro chiodi, 22 giri.",
+            "reads": "Demaine e altri: 2ⁿ + 2ⁿ⁻¹ − 2 segni; per quattro chiodi indicano 22.",
+            "why": "Verifica la costruzione lunga, in cui si noterebbe un ordine invertito male."
+          },
+          "four_short": {
+            "title": "Quattro chiodi a metà: 16 giri",
+            "setting": "Quattro chiodi, 16 giri.",
+            "reads": "Demaine e altri: questa sequenza ha 16 segni invece dei 22.",
+            "why": "Verifica la costruzione corta: 6 giri in meno, e il quadro cade comunque senza uno qualsiasi dei chiodi."
+          },
+          "two_of_three": {
+            "title": "Ne servono due su tre per farlo cadere",
+            "setting": "Tre chiodi, sei giri: 1, 2, 3 all’andata, poi 1, 2, 3 al ritorno.",
+            "reads": "Demaine e altri, rompicapo 2: senza due chiodi qualsiasi il quadro cade, senza uno solo sta appeso.",
+            "why": "Verifica anche quando il quadro deve restare appeso. Se cadesse troppo facilmente, sarebbero più di 4.",
+            "step": "Da tre chiodi si possono togliere sette gruppi diversi: tre singoli, tre coppie e tutti e tre. Deve cadere con le tre coppie e con tutti e tre, quindi con 4."
+          },
+          "mixed": {
+            "title": "Il chiodo 1, oppure il 2 e il 3 insieme",
+            "setting": "Tre chiodi, sei giri: 1, 2, 3 all’andata, poi 1, 3, 2 al ritorno.",
+            "reads": "Demaine e altri, rompicapo 3: senza il primo chiodo il quadro cade, così anche senza il secondo e il terzo insieme, ma non senza uno solo di questi.",
+            "why": "Si distingue dal caso precedente solo per l’ordine degli ultimi due giri. Chi trascura l’ordine ottiene due volte lo stesso.",
+            "step": "Quattro dei sette gruppi contengono il chiodo 1. Si aggiunge la coppia del 2 e del 3: in tutto 5."
+          }
+        }
+      },
+      "symbols": {
+        "picturenails_x1": "un giro in senso orario attorno al chiodo 1",
+        "picturenails_x2": "un giro in senso orario attorno al chiodo 2",
+        "picturenails_x3": "un giro in senso orario attorno al chiodo 3",
+        "picturenails_back": "lo stesso giro in senso antiorario, per ogni chiodo",
+        "picturenails_turns": "numero di giri",
+        "picturenails_n": "numero di chiodi"
+      }
+    }
+  }
+}

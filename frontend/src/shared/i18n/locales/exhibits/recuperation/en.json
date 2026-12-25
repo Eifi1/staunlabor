@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "recuperation": {
+      "at": {
+        "car": "An electric car can slow down without using its brakes. The wheels then turn the motor, which works as a generator: it makes electricity out of the motion, and that flows into the battery. This is called regenerative braking, or recuperation.",
+        "page": "Here such a car crosses a pass, up one side and equally far down the other. Below the mountain you see how the battery empties and fills again."
+      },
+      "view_scene": "A car crosses a pass; below it the battery’s charge, which falls on the way up and rises on the way down, but not back to where it began",
+      "view_balance": "Bars: where the electricity for the whole pass has gone",
+      "view_trick": "The share that comes back on a level road, over the way from stop to stop, for 50 and 120 km/h",
+      "play": {
+        "title": "Drive over the pass",
+        "hint": "First make the pass twice as high, then half as steep. One of the two changes the share that comes back, the other does not.",
+        "battery": "The battery on the pass",
+        "battery_room": "Has room",
+        "battery_full": "Is full",
+        "height": "Height of the pass",
+        "height_hint": "Above the valley, the same on both sides.",
+        "grade": "Gradient",
+        "grade_hint": "How many metres it climbs for every 100 m of level distance.",
+        "speed": "Speed",
+        "speed_hint": "The same up and down.",
+        "mass": "Mass of the car",
+        "mass_hint": "With everything in it.",
+        "limit": "The battery takes at most",
+        "limit_hint": "A full battery takes nothing, a cold one little. The friction brakes take over whatever is beyond that.",
+        "status": {
+          "normal": "Up {{up}} kWh, down {{down}} kWh back: {{pct}} %.",
+          "limited": "The battery takes no more than {{limit}} kW; the brakes turn the rest into heat.",
+          "full": "Up {{up}} kWh, down nothing back: the battery takes nothing, and the brakes get hot.",
+          "flat": "Up {{up}} kWh. The pass is too gentle for this speed: even downhill the motor has to pull, and nothing comes back."
+        },
+        "up": "Used going up",
+        "down": "Gained going down",
+        "net": "The whole pass costs",
+        "share": "Back from the climb",
+        "share_note": "enough for another {{m}} m of height",
+        "wheels": "Power of the wheels downhill",
+        "wheels_note": "of it into the battery {{kw}} kW",
+        "way": "Road on each side",
+        "way_note": "{{min}} min of driving",
+        "charge": "Charge of the battery",
+        "caption": "The pass is drawn steeper than it is, and the drive always takes 12 s here. The curve below shows the battery’s charge, measured from the start; its scale adapts. The gap to the dashed line at the end is what the pass has cost."
+      },
+      "balance": {
+        "back": "back in battery",
+        "tyres": "tyres",
+        "air": "air",
+        "drive": "motor and battery",
+        "friction": "friction brakes",
+        "caption": "Where the electricity the battery gave has gone, up and down together. A full bar would be all of it."
+      },
+      "trick": {
+        "town": "50 km/h",
+        "motorway": "120 km/h",
+        "axis": "way from stop to stop, km",
+        "caption": "On a level road with the car of 1800 kg: the share of the electricity that comes back at every stop. Dots: a stop every 500 m at 50 km/h, one every 20 km at 120 km/h. Dashed: the upper limit."
+      },
+      "model": {
+        "intro": "A car on top of the pass has energy stored in its height. That is not lost: as the car rolls down it comes out again. What is lost is what tyres and air take on the way, and a part at every passage through motor and battery.",
+        "height": "The energy of the height. 1800 kg at 1000 m are 4.9 kWh.",
+        "passes": "Going up, the battery pays for the height and for the resistances, and it pays more than arrives at the wheels. Going down, tyres and air take their part first, and again only a part of what the wheels give reaches the battery. This formula holds as long as the battery takes everything and the road is steep enough.",
+        "share": "The share that comes back. The height is no longer in it: a pass twice as high costs twice as much and gives twice as much back. What counts is how the pull of the slope compares with the resistances.",
+        "answer": "The answer for this car, in this model: at a gradient of 8 % and 60 km/h the climb costs 7.0 kWh and 3.3 kWh come back, which is 47 %. At 4 % it is 30 %, at 12 % it is 54 %. At 100 km/h instead of 60 the share falls to 35 %, because the air takes more. It never gets above 71 %, not even without tyres and air."
+      },
+      "computed": {
+        "forces": "What holds the car back: the tyres with a fixed part of the weight, the air with the square of the speed.",
+        "limit": "The power that flows into the battery downhill. It is limited. Whatever the generator would give beyond that turns into heat in the friction brakes. If the bracket is negative, the motor has to pull downhill too.",
+        "stops": "On the level the energy of motion takes the place of the height. Part of it comes back at every stop; what tyres and air have taken on the way there does not. Simplified: the resistance acts along the whole way as at full speed, and the battery takes everything.",
+        "values": "The car is made up but ordinary: 1800 kg, a rolling resistance of 1 % of the weight, a drag area of 0.65 m². From the battery to the wheels and back an efficiency of 0.84 is assumed each way. Together that makes 71 %, after an analysis of a Nissan Leaf that gives 70 % for there and back.",
+        "real": "Against measurement: the German automobile club ADAC had three cars drive the Kesselberg road in Bavaria up and down on a test bench, 5.5 km each way (report of 2024). From its figures for up and down it follows that a Dacia Spring got back 27 %, a Tesla Model Y 36 % and a BMW i7 44 %. The model gives 29, 36 and 38 % if one assumes 253 m of height and 60 km/h; neither is in the report. The ADAC itself states 35, 40 and 50 %: it apparently counts what flowed into the battery without subtracting what the motor needed now and then on the way down.",
+        "left_out": "Left out: heating and light, an efficiency that changes with speed and load, bends and stops, wind, the last metres before standing still, and that only the driven wheels can recuperate. Nor does the model check whether the motor is strong enough for the climb."
+      },
+      "sweet": {
+        "trick": "In town an electric car gets a lot back, on the motorway little. The reason is not the speed but how rarely one brakes there. With a stop every 500 m at 50 km/h, 41 % come back in this model; with a stop every 20 km at 120 km/h only 5 %.",
+        "same": "With equally many stops it is the other way round. With one stop per kilometre it is 44 % at 120 km/h and 29 % at 50 km/h: the fast car has so much more energy of motion that the greater air resistance does not keep up. This requires that the battery takes everything. From 120 km/h even gentle braking at 1 m/s² means 60 kW at the wheels.",
+        "measured": "Measured, on the average of 19 cars, were 33 % in town and 12 % on the motorway, in a fixed driving cycle on a test bench (measurements by Green NCAP, evaluated by the ADAC). Getting energy back still does not make driving free: the least electricity is used by whoever does not have to brake in the first place.",
+        "links": "What steady driving costs, and how long a braking distance is:"
+      },
+      "symbols": {
+        "Eh": "energy of the height",
+        "m": "mass of the car",
+        "g": "acceleration of free fall",
+        "h": "height of the pass",
+        "Eup": "electricity the climb costs",
+        "Edown": "electricity that comes back downhill",
+        "eta": "efficiency between battery and wheels, each way",
+        "F": "force of tyres and air together",
+        "s": "road on each side",
+        "alpha": "angle of the slope",
+        "cR": "rolling resistance coefficient",
+        "rho": "density of the air",
+        "cwA": "drag area",
+        "v": "speed",
+        "P": "power into the battery",
+        "Pmax": "most power the battery takes",
+        "q": "share that comes back",
+        "K": "energy of motion of the car",
+        "d": "way from stop to stop"
+      }
+    },
+    "checks": {
+      "cases": {
+        "recuperation": {
+          "spring": {
+            "title": "Dacia Spring on the Kesselberg: 26.8 %",
+            "setting": "1180 kg, 253 m of height over 5.5 km, 60 km/h. Height and speed are not in the report; they are those of the road above Kochel am See and of its speed limit.",
+            "reads": "Uphill 26.35 kWh/100 km, downhill −7.05: 26.8 % come back.",
+            "why": "Tests the model on a light car. It gives 28.7 %, 7.4 % more; 10 % are allowed, because it takes the same shape and the same efficiency for every car."
+          },
+          "model_y": {
+            "title": "Tesla Model Y on the Kesselberg: 36.1 %",
+            "setting": "2186 kg, otherwise as for the Dacia.",
+            "reads": "Uphill 48.74 kWh/100 km, downhill −17.6: 36.1 % come back.",
+            "why": "The model gives 35.8 %. It is that close only in the ratio: uphill and downhill it is each more than 10 % too low, and that cancels."
+          },
+          "i7": {
+            "title": "BMW i7 uphill: 59.34 kWh/100 km",
+            "setting": "2830 kg, otherwise as for the Dacia. The climb is compared, converted to 100 km.",
+            "reads": "Uphill the i7 used 59.34 kWh/100 km.",
+            "why": "Tests the climb alone. The model gives 55.0, 7.3 % less. At getting energy back the real car is better than the model: 44 instead of 38 %."
+          },
+          "leaf": {
+            "title": "There and back through motor and battery: 70 %",
+            "setting": "The page’s pass. Tyres and air are taken out of the share that comes back.",
+            "reads": "There and back, the efficiency of braking reaches 70 %.",
+            "why": "Tests that each way through motor and battery counts exactly once: 0.84 · 0.84 = 70.6 %. The value 0.84 is chosen after this source."
+          },
+          "limit": {
+            "title": "Charged with 15.9 kW: 2.224 kWh",
+            "setting": "The pass at a gradient of 12 %; the battery takes at most 15.9 kW.",
+            "reads": "This was the most power that flowed into the Dacia Spring’s battery on the way down.",
+            "why": "Tests the limit: without it 3.564 kWh would come back.",
+            "step": "The wheels would give more, so the battery charges with 15.9 kW all the way down. At 12 %, 1000 m of height are 8.393 km of road, at 60 km/h 8.393 min. 15.9 kW · 8.393/60 h = 2.224 kWh."
+          },
+          "gentle": {
+            "title": "Too gentle: −2.074 kWh",
+            "setting": "A gradient of 2 % and 100 km/h.",
+            "reads": "The rolling resistance is about a hundredth of the weight, the air resistance ½·c_d·A·ρ·v².",
+            "why": "Tests the case in which nothing comes back downhill: the efficiency then has to divide, not multiply.",
+            "step": "Weight 17 658 N. The height gives 17.658 MJ, the tyres take 8.829 MJ over 50 km of level distance, the air with 301.95 N over 50.01 km 15.101 MJ. 6.272 MJ = 1.742 kWh are missing; divided by 0.84 that is 2.074 kWh."
+          }
+        }
+      },
+      "symbols": {
+        "recuperation_q": "share that comes back",
+        "recuperation_eta": "efficiency between battery and wheels, each way",
+        "recuperation_m": "mass of the car",
+        "recuperation_g": "acceleration of free fall",
+        "recuperation_alpha": "angle of the slope",
+        "recuperation_F": "force of tyres and air together",
+        "recuperation_Eup": "electricity the climb costs",
+        "recuperation_s": "road on each side",
+        "recuperation_Pmax": "most power the battery takes",
+        "recuperation_v": "speed",
+        "recuperation_h": "height of the pass",
+        "recuperation_Edown": "electricity that comes back downhill"
+      }
+    }
+  }
+}

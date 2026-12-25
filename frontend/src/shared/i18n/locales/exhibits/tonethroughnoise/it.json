@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "tonethroughnoise": {
+      "at": {
+        "gap": "Un suono si interrompe di continuo per un attimo. Se il vuoto resta in silenzio, lo si sente subito. Se lo riempie un rumore forte, il suono sembra continuare dietro, benché manchi.",
+        "try": "Attivi l’audio e riempia i vuoti di silenzio o di rumore. Poi sposti il rumore un’ottava più in alto: è altrettanto forte, ma il vuoto è tornato. Non tutti lo sentono allo stesso modo."
+      },
+      "view_rounds": "Tre vuoti in un suono, il tempo verso destra, l’altezza verso l’alto: sopra ciò che suona, sotto ciò che si sente secondo il modello.",
+      "view_limit": "Quanto forte può essere un suono a ogni altezza perché il rumore lo nasconda, e il suono della pagina come punto.",
+      "view_trick": "Due volte il livello nell’orecchio a 1000 Hz nel tempo, con il suono mancante e con il suono che continua: a sinistra con rumore a 1000 Hz, a destra a 2000 Hz.",
+      "view": {
+        "sounds": "Ciò che suona",
+        "heard": "Ciò che si sente, secondo il modello",
+        "gap": "vuoto {{ms}} ms"
+      },
+      "limit": {
+        "hides": "il riempimento può nascondere suoni così forti",
+        "below": "{{db}} dB in meno: il suono sembra continuare",
+        "tone": "il suono della pagina",
+        "caption": "La fascia chiara mostra quali altezze contiene il rumore. Se il punto è sotto la linea tratteggiata, nel modello si sente il suono continuare; sopra la linea superiore si sente il vuoto."
+      },
+      "trick": {
+        "panel": "rumore a {{hz}} Hz",
+        "cut": "il suono manca nel vuoto",
+        "through": "il suono continua",
+        "caption": "Il livello nel filtro dell’orecchio che ascolta il suono, prima, durante e dopo il vuoto (modello, suono 45 dB, rumore 70 dB)."
+      },
+      "play": {
+        "title": "Riempia il vuoto",
+        "hint": "Il suono è a 1000 Hz e ha tre vuoti in ogni giro. I giri si ripetono senza fine finché non li ferma.",
+        "fill": "Nel vuoto c’è",
+        "fills": {
+          "silence": "silenzio",
+          "noise": "rumore"
+        },
+        "in_gap": "Il suono nel vuoto",
+        "in_gaps": {
+          "cut": "manca",
+          "through": "continua"
+        },
+        "high": "Rumore più acuto",
+        "back": "Rumore sul suono",
+        "tone_db": "Intensità del suono",
+        "tone_db_hint": "In decibel. 10 dB in più sono dieci volte la potenza.",
+        "noise_db": "Intensità del rumore",
+        "noise_db_hint": "Tutto il rumore insieme, su tutte le sue altezze.",
+        "noise_hz": "Altezza del rumore",
+        "noise_hz_hint": "Il centro della sua banda. Il segno è al suono, 1000 Hz.",
+        "wide_oct": "Larghezza del rumore",
+        "wide_oct_hint": "Quante ottave comprende. Più largo vuol dire: la stessa potenza distribuita su più altezze.",
+        "octaves": "ottave",
+        "gap_ms": "Durata del vuoto",
+        "gap_ms_hint": "Tra due vuoti il suono dura 250 ms. Fino al segno, anch’esso a 250 ms, negli esperimenti l’impressione era netta.",
+        "sound_hint": "Abbassi prima il volume. Il Suo browser calcola suono e rumore. Quanto forti arrivino la pagina non lo sa, solo il loro rapporto è giusto. Non viene salvato nulla.",
+        "caption": "La linea sottile è il suono, i blocchi sono il rumore. Punteggiato vuol dire: incerto. La linea verticale avanza con il suono.",
+        "limit_tile": "Nasconde suoni fino a",
+        "spare_tile": "Il suono sta sotto di",
+        "louder_tile": "Con il suono, più forte di",
+        "status": {
+          "silence": "Nel modello si sente il vuoto: il silenzio non nasconde nessun suono di questa forza.",
+          "gap": "Nel modello si sente il vuoto: il suono è di {{db}} dB troppo forte perché questo rumore lo nasconda.",
+          "edge": "Il rumore potrebbe nascondere il suono, ma con un margine di soli {{db}} dB. Se lo si senta continuare è incerto.",
+          "on": "Nel modello si sente il suono continuare benché manchi: è {{db}} dB sotto ciò che il rumore potrebbe nascondere.",
+          "real_heard": "Il suono continua davvero, e nel modello lo si sente: nella sua zona all’orecchio arrivano {{db}} dB in più che senza.",
+          "real_hidden": "Il suono continua davvero, ma il rumore lo nasconde: nella sua zona all’orecchio arrivano solo {{db}} dB in più che senza.",
+          "long": "Con vuoti oltre i 250 ms l’impressione si indebolisce."
+        }
+      },
+      "sweet": {
+        "answer": "Sì, a volte. Il trucco: il rumore non dice all’orecchio se dietro il suono continua o manca. Le due cose arrivano quasi uguali. Prima e dopo il vuoto il suono c’è, quindi il cervello suppone la cosa più naturale: c’è sempre stato, solo nascosto.",
+        "numbers": "Nel modello sono, a sinistra, 62,7 dB senza il suono e 62,8 dB con il suono: una differenza di 0,07 dB. A destra il rumore, altrettanto forte, sta un’ottava più in alto. Al filtro del suono non ne arriva quasi nulla: 12,6 dB senza il suono e 45,0 dB con il suono. Ora è impossibile non accorgersi che manca.",
+        "picture": "Per questo non conta che il rumore sia forte, ma che lo sia dove sta il suono. E il silenzio in mezzo disturba: in un esperimento del 1972 un rumore cambiava fra tre intensità, e il più debole sembrava continuare sempre. Con 50 ms di silenzio tra i suoni l’impressione non nasceva."
+      },
+      "model": {
+        "intro": "La pagina pone una domanda che si può calcolare: se il suono fosse continuato, il rumore l’avrebbe nascosto? L’orecchio scompone i suoni come con molti filtri. Si calcola con quello centrato sul suono.",
+        "filter": "Questa parte di un suono di frequenza f passa dal filtro: tutto presso il suono stesso, rapidamente meno accanto.",
+        "filter_numbers": "A 1000 Hz il filtro è largo circa 133 Hz (formula di Glasberg e Moore, 1990), e p vale circa 30.",
+        "passed": "Del rumore tra f₁ e f₂ passa tanto come se il filtro lasciasse passare B hertz per intero e il resto per nulla.",
+        "limit": "Un suono può essere al massimo così forte perché il rumore lo nasconda: la sua potenza è allora K volte quella del rumore nel filtro. Si aggiunge ciò che non si sente nemmeno nel silenzio. Che le due cose si sommino è un’ipotesi di questa pagina.",
+        "limit_numbers": "K = 0,4 sono 4 dB sotto il rumore nel filtro. Il rumore iniziale, 70 dB su un’ottava attorno a 1000 Hz, nasconde così suoni fino a 58,8 dB. Il suono di 45 dB sta 13,8 dB più in basso. Distribuito su tre ottave, lo stesso rumore nasconde 5,4 dB in meno.",
+        "louder": "Di tanto aumenta il livello nel filtro se il suono continua durante il rumore. Se è appena nascosto, sono 1,5 dB; al di sotto, meno.",
+        "warren": "Che si senta ciò che potrebbe essere nascosto lo misurarono Warren, Obusek e Ackroff nel 1972. Il suono però non poteva essere altrettanto forte: a 1000 Hz e con un rumore stretto il limite era circa 10 dB sotto ciò che il rumore nascondeva (letto dalla loro figura, media di sei persone). La pagina riprende solo questa distanza; in altri esperimenti era maggiore o minore. I livelli della figura, invece, si contano da una soglia uditiva misurata in alternanza con il suono più forte e non si possono confrontare con i dB della pagina.",
+        "notch": "Quando il loro rumore aveva un buco proprio al suono, da 700 a 1400 Hz, lì l’impressione crollava. Conta dunque se il rumore eccita gli stessi punti dell’orecchio del suono.",
+        "time": "La formula non conosce il tempo. Nel 1978 Verschuure trovò l’impressione netta quando suono e rumore durano da 50 a 250 ms ciascuno; con durate maggiori diventa meno chiara. In questa pagina il suono tra due vuoti dura 250 ms. Warren lavorò con 300 ms. Quando si trattava di completare un rumore stretto dietro uno largo, 8 persone su 15 lo sentivano continuare perfino per 20 secondi.",
+        "to_masking": "Che cosa nasconde un suono accanto a sé, e come lo sfruttano i file musicali:",
+        "to_cochlea": "Da dove vengono i filtri dell’orecchio:"
+      },
+      "computed": {
+        "closed": "Una formula chiusa, senza passi nel tempo: l’integrale sul filtro si risolve a mano.",
+        "rest": "R è ciò che il filtro lascia ancora passare oltre la frequenza f, su ciascun lato del suono per conto suo. Vale così quando il suono sta dentro il rumore; quando sta accanto, resta la differenza dei due bordi (derivato).",
+        "rule": "Poi la pagina decide: se il suono è più forte del limite, si sente il vuoto. Se sta almeno 10 dB sotto, lo si sente continuare. In mezzo dice: incerto.",
+        "sound": "Il rumore nell’altoparlante è fatto di 160 suoni ad altezze casuali dentro la sua banda. Così al di fuori resta silenzioso. Suono e rumore si danno il cambio in 5 ms.",
+        "left_out": "Tralasciato: che nell’orecchio reale suoni gravi e forti ne nascondono anche di molto più acuti; che il filtro si allarga con l’intensità; quanto diversamente sentono le persone; e che cosa fa il cervello. Il modello dice solo quando potrebbe lasciarsi ingannare."
+      },
+      "symbols": {
+        "W": "parte che passa",
+        "f": "frequenza",
+        "f0": "frequenza del suono, 1000 Hz",
+        "g": "distanza dal suono come parte della sua frequenza",
+        "p": "ripidità del filtro",
+        "b": "larghezza del filtro al suono",
+        "B": "larghezza del rumore che passa",
+        "edges": "frequenza più bassa e più alta del rumore",
+        "Lmax": "suono più forte che il riempimento nasconde",
+        "T": "soglia dell’udito nel silenzio",
+        "K": "potenza del suono divisa per quella del rumore nel filtro quando è appena nascosto: 0,4",
+        "N": "livello di tutto il rumore",
+        "Delta": "aumento del livello nel filtro dovuto al suono",
+        "L": "livello del suono",
+        "R": "ciò che il filtro lascia passare oltre f"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tonethroughnoise": {
+          "silence": {
+            "title": "Nel silenzio: 3,37 dB",
+            "setting": "Il vuoto è silenzioso.",
+            "reads": "Painter e Spanias danno la formula per la soglia dell’udito nel silenzio; a 1 kHz.",
+            "why": "Verifica che senza rumore restino nascosti solo i suoni che comunque non si sentono."
+          },
+          "hirsh": {
+            "title": "Contro tre persone: 61,16 dB",
+            "setting": "Rumore di 80 dB su tre ottave attorno a 1000 Hz.",
+            "reads": "Hirsh, 1948: in un rumore bianco di 59,1 dB per hertz un suono di 1000 Hz si sentiva da 74,2 dB in su, cioè 15,1 dB sopra.",
+            "why": "Verifica il limite con una misura. Tre persone contro una regola per tutti: la pagina sta circa 2 dB più in alto."
+          },
+          "wide": {
+            "title": "Rumore largo: 63,31 dB",
+            "setting": "Rumore di 80 dB su tre ottave attorno a 1000 Hz.",
+            "reads": "Il limite è un rapporto fisso con il rumore nel filtro, 0,4 secondo Scharf; il filtro è largo 24,7 · (4,37 · f + 1) Hz, f in kHz.",
+            "why": "Verifica il limite quando il rumore riempie tutto il filtro.",
+            "step": "80 dB distribuiti su 2475 Hz sono 46,06 dB per hertz. Il filtro di 132,6 Hz aggiunge 21,23 dB, il rapporto 0,4 toglie 3,98 dB."
+          },
+          "page": {
+            "title": "La pagina all’inizio: 58,75 dB",
+            "setting": "Rumore di 70 dB su un’ottava attorno a 1000 Hz.",
+            "reads": "La curva del filtro (1 + p·g)·e^(−p·g) con p = 4f/ERB; la soglia è l’integrale del rumore per il filtro.",
+            "why": "Verifica la formula chiusa della pagina.",
+            "step": "La curva del filtro viene sommata da 707 a 1414 Hz in 20 000 strisce invece di integrarla. Per il rumore per hertz, per 0,4, più la soglia nel silenzio."
+          },
+          "above": {
+            "title": "Un’ottava troppo in alto: 8,62 dB",
+            "setting": "Lo stesso rumore attorno a 2000 Hz.",
+            "reads": "La stessa curva del filtro, lo stesso rapporto 0,4 e la soglia nel silenzio.",
+            "why": "Verifica che un rumore accanto al suono non nasconda quasi nulla.",
+            "step": "Il suono sta sotto il rumore, quindi conta un solo lato del filtro, da 1414 a 2828 Hz. Passano 0,0018 Hz. Ne risultano 7,1 dB, con la soglia nel silenzio 8,62 dB."
+          },
+          "louder": {
+            "title": "Appena nascosto: 1,46 dB",
+            "setting": "Il suono forte esattamente quanto il rumore della pagina può ancora nascondere.",
+            "reads": "Scharf, 1970, secondo una lezione della New York University: rapporto di circa 0,4.",
+            "why": "Verifica quanto poco l’orecchio potrebbe notare del suono nascosto.",
+            "step": "Al rumore nel filtro, potenza 1, si aggiunge il suono con potenza 0,4. Il rapporto 1,4 sono 1,46 dB."
+          }
+        }
+      },
+      "symbols": {
+        "tonethroughnoise_Lmax": "suono più forte che il riempimento nasconde",
+        "tonethroughnoise_T": "soglia dell’udito nel silenzio",
+        "tonethroughnoise_N": "livello di tutto il rumore",
+        "tonethroughnoise_edges": "frequenza più bassa e più alta del rumore",
+        "tonethroughnoise_B": "larghezza del rumore che passa",
+        "tonethroughnoise_b": "larghezza del filtro al suono",
+        "tonethroughnoise_R": "ciò che il filtro lascia passare oltre f",
+        "tonethroughnoise_p": "ripidità del filtro",
+        "tonethroughnoise_g": "distanza dal suono come parte della sua frequenza",
+        "tonethroughnoise_Delta": "aumento del livello nel filtro dovuto al suono"
+      }
+    }
+  }
+}

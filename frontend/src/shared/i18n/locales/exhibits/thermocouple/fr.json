@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "thermocouple": {
+      "at": {
+        "wires": "Deux fils de métaux différents sont joints à un bout. Cette pointe est dans le four ; les autres bouts sont fixés dehors, à une borne. Derrière la borne, un appareil de mesure indique quelques millièmes de volt. L’ensemble s’appelle un thermocouple.",
+        "page": "Ici, vous chauffez le four, vous changez les fils et vous réchauffez la borne. Le calcul suit les tables de l’institut américain de normalisation NIST pour deux paires de fils normalisées."
+      },
+      "metals": {
+        "nicr": "Nickel-chrome",
+        "ni": "Nickel",
+        "ptrh": "Platine-rhodium",
+        "pt": "Platine"
+      },
+      "terminal": "Borne",
+      "view_scene": "À gauche, le four ouvert avec la pointe des deux fils ; au milieu, la borne ; à droite, l’appareil avec les millivolts et les degrés",
+      "view_chart": "Les tables des deux paires : la tension croît avec la température, bien plus pour la paire au nickel que pour celle au platine",
+      "view_trick": "Trois barres pour une borne à 0, 20 et 50 °C : la tension mesurée diffère, mais avec la part de la borne elle est toujours la même",
+      "chart_caption": "La tension selon la température, comptée depuis 0 °C. Les points sont les deux bouts des fils, le trait vertical est la tension à l’appareil.",
+      "play": {
+        "title": "Chauffez le four",
+        "hint": "Comparez d’abord les degrés de l’appareil avec ceux du four. Changez ensuite la température de la borne et faites-la compter.",
+        "pair": "Les deux fils",
+        "pairs": {
+          "k": "Nickel-chrome et nickel",
+          "s": "Platine-rhodium et platine",
+          "same": "Deux fois le même fil"
+        },
+        "counting": "L’appareil calcule",
+        "countings": {
+          "without": "Sans la borne",
+          "with": "Avec la borne"
+        },
+        "caption": "La ligne du haut de l’appareil est la tension, celle du bas la température qu’il en tire. La couleur de l’incandescence est calculée, sa luminosité ne l’est pas.",
+        "hot": "Température dans le four",
+        "hot_hint": "Le bout chaud des fils. Le repère est à 1000 °C.",
+        "cold": "Température de la borne",
+        "cold_hint": "Le bout froid des fils. Le repère est à 20 °C, une pièce.",
+        "volts": "Tension à l’appareil",
+        "cold_mv": "Valeur de table de la borne",
+        "hot_mv": "Valeur de table du four",
+        "slope": "Tension par degré dans le four",
+        "uncorrected": "Lu sans la borne",
+        "added": "Degrés de la borne ajoutés",
+        "status": {
+          "same": "Deux fois le même fil : l’aller et le retour s’annulent, et l’appareil n’indique rien, si chaud que soit le four.",
+          "counted": "{{u}} mV mesurés, plus {{cold}} mV pour la borne : d’après la table, la somme correspond à {{hot}} °C, la température du four.",
+          "level": "Les deux bouts sont à {{hot}} °C. Sans différence, pas de tension, et l’appareil lit 0 °C.",
+          "ice": "{{u}} mV. La borne est à 0 °C, là où commence aussi la table : l’appareil lit correctement {{hot}} °C.",
+          "alone": "{{u}} mV. L’appareil lit {{read}} °C, soit {{off}} °C de moins : il manque la température de la borne."
+        }
+      },
+      "model": {
+        "intro": "Là où un fil va du chaud au froid, une petite tension électrique naît le long de la chute de température : l’effet Seebeck. Sa grandeur par degré dépend du métal.",
+        "along": "L’appareil voit la différence entre les deux fils, additionnée sur tous les degrés entre la borne et le four. Là où la température reste la même, rien ne s’ajoute, pas même à la pointe.",
+        "difference": "Une seule table E suffit donc pour une paire de fils ; elle commence à zéro à 0 °C. La tension est la différence de deux valeurs de la table.",
+        "reading": "Retournée, c’est la mesure : à la tension, on ajoute la valeur de table de la borne, dont un thermomètre ordinaire mesure la température. En face de la somme, la table donne la température du four.",
+        "numbers": "Avec 1000 °C dans le four et 20 °C à la borne, la paire nickel-chrome et nickel donne 40,48 mV, la paire au platine 9,47 mV. Un degré de plus dans le four apporte 39 et 11,5 microvolts, des millionièmes de volt. Sur cette page, « nickel » désigne en bref l’alumel, un alliage d’environ 95 % de nickel avec un peu d’aluminium, de manganèse et de silicium.",
+        "flame": "Certains appareils à gaz ont aussi un thermocouple : sa pointe est dans la veilleuse, et son courant tient ouverte une vanne magnétique. Si la flamme s’éteint, la pointe refroidit et la vanne se ferme. Pour de telles vannes, Wikipédia donne 25 mV comme valeur typique, sans bobine raccordée. La paire au nickel de cette page demanderait pour cela environ 620 °C à la pointe, avec 20 °C à la borne."
+      },
+      "computed": {
+        "table": "La table de la paire au nickel (type K) est une formule que le NIST a ajustée à des mesures : neuf puissances de la température, une constante et une petite courbe en cloche autour de 127 °C. Pour la paire au platine (type S), ce sont deux polynômes qui se rejoignent à 1064,18 °C.",
+        "slope": "Ce qu’apporte un degré de plus est la pente de la table, la différence entre les coefficients Seebeck des deux fils.",
+        "backwards": "De la tension à la température, il n’y a pas de formule ici. L’intervalle de 0 à 1300 °C est coupé en deux 60 fois, et chaque fois on garde la moitié où se trouve la tension cherchée.",
+        "real": "Les vrais fils s’écartent de la table : pour le type K, la classe de tolérance la plus étroite admet 0,4 % de la température, la plus large 0,75 %, soit 4 et 7,5 °C à 1000 °C (chiffres de Wikipédia). Dans un four chaud, les fils vieillissent en outre, et leur tension dérive.",
+        "left_out": "Ne sont pas calculés : le temps que met la pointe à devenir aussi chaude que le four, le petit courant dans l’appareil et l’erreur du thermomètre de la borne."
+      },
+      "symbols": {
+        "V": "tension à l’appareil",
+        "Splus": "coefficient Seebeck du fil au pôle positif",
+        "Sminus": "coefficient Seebeck du fil au pôle négatif",
+        "Th": "température dans le four",
+        "Tk": "température de la borne",
+        "E": "table de la paire de fils, zéro à 0 °C",
+        "T": "température",
+        "ci": "nombres ajustés du polynôme",
+        "a0": "hauteur de la courbe en cloche",
+        "a1": "étroitesse de la courbe en cloche, négative",
+        "a2": "milieu de la courbe en cloche",
+        "S": "tension de la paire par degré"
+      },
+      "sweet": {
+        "trick": "Voici comment on mesure 1000 degrés : on ne mesure qu’une différence et on ajoute le bout froid. Les deux fils disent de combien le four est plus chaud que la borne. Si la borne est dans l’eau glacée, cela suffit. Si elle est plus chaude, il manque un morceau, et ce morceau se trouve dans la même table.",
+        "caption": "Toujours 1000 °C dans le four, la borne à 0, 20 et 50 °C. Longue barre : tension mesurée. Petit morceau au bout : valeur de table de la borne.",
+        "degrees": "Mais on n’a le droit d’additionner que des millivolts, pas des degrés. Avec la paire au platine et 50 °C à la borne, l’appareil indique 9,288 mV ; à eux seuls, ils voudraient dire 974 °C. 974 et 50 font 1024, soit 24 degrés de trop. Car à 50 °C, un degré n’apporte que 6,5 microvolts, contre 11,5 à 1000 °C.",
+        "myth": "On dit souvent que la tension naît à la pointe jointe. En fait, elle naît le long des fils, là où la température change. C’est pourquoi il faut deux métaux différents : le même fil à l’aller et au retour s’annule."
+      }
+    },
+    "checks": {
+      "symbols": {
+        "thermocouple_V": "tension à l’appareil",
+        "thermocouple_E": "table de la paire de fils, zéro à 0 °C",
+        "thermocouple_Th": "température dans le four",
+        "thermocouple_Tk": "température de la borne",
+        "thermocouple_S": "tension de la paire par degré",
+        "thermocouple_T0": "température lue sans la borne",
+        "thermocouple_dn": "nombres du NIST pour le chemin inverse, de d₀ à d₉"
+      },
+      "cases": {
+        "thermocouple": {
+          "table_k": {
+            "title": "Paire au nickel à 1000 °C : 41,276 mV",
+            "setting": "Nickel-chrome et nickel, 1000 °C dans le four, 0 °C à la borne.",
+            "reads": "La table du type K donne 41,276 mV à 1000 °C.",
+            "why": "Vérifie la formule de la paire au nickel avec la table imprimée. Ici, ce sont 41,2756 mV ; l’arrondi de la table est admis."
+          },
+          "table_s": {
+            "title": "Paire au platine à 1000 °C : 9,587 mV",
+            "setting": "Platine-rhodium et platine, 1000 °C dans le four, 0 °C à la borne.",
+            "reads": "La table du type S donne 9,587 mV à 1000 °C.",
+            "why": "Vérifie la formule de la paire au platine avec la table imprimée. Ici, ce sont 9,5871 mV ; l’arrondi de la table est admis."
+          },
+          "cold_end": {
+            "title": "La borne compte : 40,478 mV",
+            "setting": "Nickel-chrome et nickel, 1000 °C dans le four, 20 °C à la borne.",
+            "reads": "La tension est E(1000 °C) − E(20 °C), soit 41,276 − 0,798 mV.",
+            "why": "Vérifie que l’appareil voit une différence. Ici, ce sont 40,4775 mV ; l’arrondi des deux valeurs de table est admis."
+          },
+          "forgotten": {
+            "title": "La borne oubliée : 974,0 °C",
+            "setting": "Platine-rhodium et platine, 1000 °C dans le four, 50 °C à la borne. On compare la case « Lu sans la borne ».",
+            "reads": "Le NIST donne des nombres à part pour passer de la tension à la température. Avec eux, 9,587 − 0,299 = 9,288 mV mènent à 974,0 °C.",
+            "why": "Vérifie la lecture à l’envers de la table, faite ici sans la formule inverse du NIST. On admet ce que pèsent les tensions arrondies, environ un dixième de degré."
+          },
+          "sensitivity": {
+            "title": "Environ 41 microvolts par degré",
+            "setting": "Nickel-chrome et nickel, 100 °C dans le four, 0 °C à la borne.",
+            "reads": "Wikipédia donne au type K une sensibilité d’environ 41 µV/°C. Sur 100 °C, cela fait 4,1 mV.",
+            "why": "Compare la table à la règle courante. Ici, ce sont 4,096 mV ; l’arrondi de 41 est admis."
+          },
+          "slope": {
+            "title": "Un degré de plus à 1000 °C : 39,0 µV",
+            "setting": "Nickel-chrome et nickel, 1000 °C dans le four. On compare la case « Tension par degré dans le four ».",
+            "reads": "La table E est l’intégrale des coefficients Seebeck ; sa pente est donc la différence des deux.",
+            "why": "Vérifie la pente de la formule avec les valeurs voisines de la table. Ici, ce sont 38,98 µV/K ; l’arrondi de la table admet 0,05.",
+            "step": "La table donne 40,885 mV à 990 °C et 41,665 mV à 1010 °C. La différence est de 0,780 mV sur 20 °C, soit 0,0390 mV ou 39,0 µV par degré."
+          }
+        }
+      }
+    }
+  }
+}

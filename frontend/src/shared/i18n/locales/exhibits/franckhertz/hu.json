@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "franckhertz": {
+      "at": {
+        "tube": "Üvegcső, levegő nélkül, kevés higanygőzzel. Bal oldalt egy izzó szál elektronokat bocsát ki. Egy feszültség jobbra, egy rácshoz húzza őket. Amelyik átrepül rajta, annak még egy kis ellenfeszültséget is le kell győznie, hogy elérje a lemezt. Ami odaér, az áramként mérhető.",
+        "history": "James Franck és Gustav Hertz 1914-ben Berlinben növelte a feszültséget, és leolvasta az áramot. Nőtt, visszaesett, megint nőtt és megint visszaesett, 4,8–5,0 voltonként. Itt Ön számolja meg az elektronokat."
+      },
+      "view_tube": "A cső oldalról: az elektronok a száltól a gázon át a rácshoz repülnek, alatta egyikük energiája",
+      "view_curve": "Hány elektron érkezik meg az egyes feszültségeknél",
+      "view_trick": "Fűrészfog: a rácsnál az elektronnak megmaradó energia a feszültség függvényében",
+      "scene": {
+        "wire": "Izzószál",
+        "mesh": "Rács",
+        "plate": "Lemez",
+        "energy": "Egy elektron energiája, eV",
+        "way": "A száltól a rácsig: 7 mm",
+        "counted": "200-ból {{n}} ért célba"
+      },
+      "play": {
+        "title": "Növelje a feszültséget",
+        "hint": "A feszültség magától nő 40 voltig, és minden lépésnél 200 elektront számolunk meg. Vagy állítsa be a csúszkával. Az újrakezdés nulláról indul, más elektronokkal.",
+        "gas": "Mi van a csőben",
+        "mercury": "Higany",
+        "neon": "Neon",
+        "empty": "semmi",
+        "volts": "Feszültség",
+        "volts_hint": "A szál és a rács között. Minden volt egy elektronvolt (eV) energiát ad az elektronnak a teljes úton. A jelek: a gáz egész adagjai.",
+        "hold": "Ellenfeszültség",
+        "hold_hint": "A rács és a lemez között. Megállítja azokat, amelyeknek kevés energiájuk maradt. Nélküle nem látszanának a visszaesések.",
+        "way": "Út a találatig",
+        "way_hint": "Átlagosan ennyit repül még az elektron, miután energiája elég egy adaghoz. A forróbb gőz sűrűbb, benne az út rövidebb.",
+        "caption": "Fénylő sávok: ott adják le az elektronok az adagjukat. A higany fénye ultraibolya, láthatatlan; itt kiszíneztük. Minden elektront egyforma gyorsnak rajzoltunk; minél több az energiája, annál hosszabb a csóvája.",
+        "status": {
+          "zero": "Még semmilyen feszültség nem húzza az elektronokat.",
+          "weak": "{{volts}} kevés: egyetlen elektron sem győzi le a {{hold}} ellenfeszültséget.",
+          "empty": "Semmi sincs útban: {{volts}} mellett minden elektron célba ér. Nagyobb feszültség ezen nem változtat, és nincs visszaesés.",
+          "bounce": "{{volts}} nem elég egy egész, {{step}} nagyságú adaghoz. Az elektronok visszapattannak, és megtartják energiájukat. {{share}} % ér célba.",
+          "stuck": "Ennyi egész, {{step}} nagyságú adagra elég {{volts}}: {{n}}. Amelyik mindet leadta, annak {{left}} marad, kevés a lemezhez. {{share}} % ér célba.",
+          "again": "Ennyi egész, {{step}} nagyságú adagra elég {{volts}}: {{n}}. Amelyik mindet leadta, annak {{left}} marad; ez elég, ha jól előre repül. {{share}} % ér célba."
+        },
+        "share": "Célba ér, számítva",
+        "counted": "200-ból megszámolva",
+        "left": "Marad a rácsnál",
+        "first": "Az első adag ennyi után",
+        "spacing": "Csúcstól csúcsig",
+        "wave": "Az atomok fénye",
+        "speed": "Sebesség egy adagnál"
+      },
+      "chart": {
+        "caption": "Pontok: egyenként 200 megszámolt elektron. Vonal: számítva. Szaggatott: azok a feszültségek, ahol az arány visszaesik.",
+        "axis_share": "Célba ért, %",
+        "axis_volts": "Feszültség, V"
+      },
+      "trick": {
+        "caption": "A rácsnál maradó energia az összes esedékes adag után, higanynál. A nagyobb feszültség nem mindig jelent több energiát a célnál.",
+        "too_little": "kevés a lemezhez",
+        "axis_left": "Energia a rácsnál, eV"
+      },
+      "sweet": {
+        "answer": "Abból, hogy az áram bizonyos feszültségeknél visszaesik. Ha egy higanyatom bármilyen kis energiát elfogadna, az elektronok apránként fékeződnének, minden feszültségnél egy kicsit. De semmit sem vesz el, amíg egy elektron 4,9 elektronvoltot nem hoz, akkor viszont egyszerre az egészet.",
+        "numbers": "Ebben a modellben 4,9 voltnál még az elektronok 69 %-a ér célba, 5,0 voltnál 4 %. Közvetlenül a rács előtt minden energiájukat leadták, és már nem győzik le az ellenfeszültséget. Még nagyobb feszültségnél ez korábban történik, és az út hátralévő részén új energiát gyűjtenek. 9,8 voltnál ez elég a második adaghoz.",
+        "light": "Az adag pedig újra kijön: az atom fényként adja le. Franck és Hertz észrevette, hogy a 4,9 volt a higany egy már ismert ultraibolya vonalához illik, amely 253,6 nm. Üres csőben nincsenek visszaesések; próbálja ki fent."
+      },
+      "model": {
+        "gain": "A feszültség mindenütt egyformán húz. Az az elektron, amely útközben semmit sem ad le, minden milliméteren ugyanannyi energiát nyer. A rácsnál annyi elektronvoltja van, ahány volt a feszültség.",
+        "bounce": "4,9 eV alatt úgy pattan le az atomokról, mint pingponglabda egy autóról. Egy higanyatom mintegy 366 000-szer nehezebb, ezért egy visszapattanás átlagosan csak az energia nagyjából 180 000-ed részébe kerül. A modell nullának veszi.",
+        "hit": "4,9 eV-tól egy ütközés a lépcsőfokára emelheti az atomot. Ez nem azonnal, hanem a következő megfelelő találatnál történik: minden útszakaszon csökken azoknak az elektronoknak az aránya, amelyeknél még megvan az adag. A modellben egy találat pontosan 4,9 eV-ba kerül.",
+        "through": "Ennyi ütközés után a rácsnál az elektronok össze-vissza repülnek. Az ellenfeszültséggel szemben csak az előre irányuló mozgás számít. Ezért a gyorsaknak is csak egy része ér célba: a modellben 4,9 eV-nál, 1,5 volt ellenében 69 %.",
+        "wave": "Az atom visszalép, és fényként küldi el az adagot. 4,9 eV-hoz 253 nm hullámhossz tartozik, a mért érték 253,6; a különbség abból adódik, hogy a 4,9 kerekített.",
+        "neon": "Neonnal a fény láthatóvá válik. Az adagja nagyobb, 18,7 eV. Az atom először csak 16,6 eV-ig lép le, és közben narancssárgán világít. 37,4 voltnál két fénylő réteg lebeg a csőben, az egyik középen, a másik a rácsnál.",
+        "meaning": "Franck és Hertz a 4,9 voltot először annak a feszültségnek vélte, amely elektront szakít ki az atomból. Niels Bohr 1915-ben az atomon belüli, magasabb lépcsőfokra való ugrásként értelmezte, és ma is így értik.",
+        "to_balmer": "Egy atom lépcsői, a fényéből leolvasva:",
+        "to_photoeffect": "A fény is csak adagokban adja le az energiáját:",
+        "to_millikan": "És a töltés is csak adagokban létezik:"
+      },
+      "computed": {
+        "queue": "Minden elektront külön számolunk. Az úton 4,9 voltonként esedékessé válik egy adag. Kifizetni csak a következő találatnál kell, egy véletlen úttal odébb, és sosem az előző előtt. Ez egy sor, mint a pénztárnál. A véletlent véletlenszám-generátor adja.",
+        "sum": "Az ábra vonalához nem kell véletlen. Minden még tartozott adagszámhoz a valószínűségét visszük tovább egyik esedékességtől a másikig. Aztán összeadjuk, hogy az egyes csoportokból mennyi éri el a lemezt.",
+        "real": "Egy igazi cső több, mint a modell. A higanynak három egymáshoz közeli lépcsőfoka van, 4,67, 4,89 és 5,46 eV-nál. Egy 2006-os mérésben a visszaesések távolsága 4,78-ról 5,03 voltra nőtt. A kutatók olyan elektronokkal magyarázzák, amelyek későn találnak, és akkor többet adnak le a legalsó foknál. A modellben mindegyik ugyanannyit veszít, és ha a találatig vezető út rövid, a távolság állandó.",
+        "left_out": "A találatig vezető átlagos út kezdőértéke 0,05 mm; az említett mérés 145 °C-on 0,097 mm-t, 190 °C-on 0,022 mm-t talált. Neonra 0,17–0,18 mm-t talált, egy 6 mm-es csőben. Az oldal ott is 0,05 mm-rel indul, és ugyanazzal a 7 mm-rel számol. Kimaradt az elektronok energiája a szál elhagyásakor, a különböző fémek közötti feszültség, amely az egész görbét eltolja, és az atomok szétszakítása. Az arányt mutatjuk, nem az áramot: annak csúcsai az igazi csőben egyre magasabbak."
+      },
+      "symbols": {
+        "E": "az elektron energiája",
+        "e": "az elektron töltésének nagysága",
+        "U": "a szál és a rács közötti feszültség",
+        "x": "hely, a száltól mérve",
+        "L": "a szál és a rács távolsága",
+        "dE": "egy visszapattanás átlagos energiaköltsége",
+        "m": "az elektron tömege",
+        "M": "az atom tömege",
+        "q": "azoknak az elektronoknak az aránya, amelyeknél s út után még megvan az adag",
+        "s": "az út azóta, hogy az energia elég az adaghoz",
+        "ell": "a találatig vezető átlagos út",
+        "P": "a lemezt elérő arány",
+        "V": "ellenfeszültség",
+        "lambda": "a fény hullámhossza",
+        "h": "Planck-állandó",
+        "c": "fénysebesség",
+        "E1": "egy adag: higanynál 4,9 eV, neonnál 18,7 eV",
+        "xk": "hely, ahol az elektron a k-adik adagot leadja",
+        "sk": "véletlen út a találatig, átlagosan ℓ",
+        "k": "az adag sorszáma",
+        "n": "a még tartozott adagok száma",
+        "pn": "annak valószínűsége, hogy a rácsnál még n adag a tartozás",
+        "r": "ami a rácsnál marad, ha minden adagot leadott"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "franckhertz_e": "az elektron töltésének nagysága",
+        "franckhertz_E1": "egy adag: higanynál 4,9 eV, neonnál 18,7 eV",
+        "franckhertz_lambda": "a fény hullámhossza",
+        "franckhertz_h": "Planck-állandó",
+        "franckhertz_c": "fénysebesség",
+        "franckhertz_m": "az elektron tömege",
+        "franckhertz_L": "a szál és a rács távolsága",
+        "franckhertz_U": "a szál és a rács közötti feszültség",
+        "franckhertz_P": "a lemezt elérő arány",
+        "franckhertz_V": "ellenfeszültség",
+        "franckhertz_ell": "a találatig vezető átlagos út",
+        "franckhertz_r": "ami a rácsnál marad, ha minden adagot leadott",
+        "franckhertz_U1": "feszültség, amelynél az arány először visszaesik",
+        "franckhertz_dU": "a visszaesések átlagos távolsága",
+        "franckhertz_U412": "a 4. és a 12. visszaesés feszültsége",
+        "franckhertz_v": "az elektron sebessége",
+        "franckhertz_x1": "az első fénylő réteg helye, a száltól mérve",
+        "franckhertz_q0": "annak aránya, amelyiknél a rácsnál még megvan az adag"
+      },
+      "cases": {
+        "franckhertz": {
+          "first": {
+            "title": "Az első visszaesés: 4,9 V",
+            "setting": "A csőben higany, feszültség 4,9 V, ellenfeszültség 1,5 V, út a találatig 0,05 mm.",
+            "reads": "Az arány visszaesik, amint a feszültség elég egy egész adaghoz.",
+            "why": "Azt ellenőrzi, hol esik vissza először a számított görbe. Tizedvoltos lépésekben nézzük végig."
+          },
+          "spacing": {
+            "title": "Visszaeséstől visszaesésig: 4,89 V, mérve",
+            "setting": "A csőben higany, feszültség 40 V, ellenfeszültség 1,5 V, út a találatig 0,05 mm.",
+            "reads": "Egy igazi cső 4. és 12. visszaesése közti feszültség, nyolccal osztva.",
+            "why": "A távolságot egy 2006-os mérésen ellenőrzi. Az oldalon mindenütt 4,9; 0,5 % megengedett, mert a valódi távolságok 4,78-ról 5,03 V-ra nőnek, és csak az átlagukat hasonlítjuk össze."
+          },
+          "light": {
+            "title": "A higany fénye: 253,6 nm",
+            "setting": "A csőben higany, feszültség 4,9 V, ellenfeszültség 1,5 V, út a találatig 0,05 mm.",
+            "reads": "Minél nagyobb az adag, annál rövidebb a fény hulláma, amely elviszi.",
+            "why": "Azt ellenőrzi, illik-e a 4,9 eV a Franck és Hertz által megnevezett vonalhoz. Az oldal 253,0 nm-t ad; 0,3 % megengedett, mert a 4,9 kerekített."
+          },
+          "speed": {
+            "title": "Egy 4,9 eV-os elektron sebessége: 1,3 millió m/s",
+            "setting": "A csőben higany, feszültség 4,9 V, ellenfeszültség 1,5 V, út a találatig 0,05 mm.",
+            "reads": "A sebesség a mozgási energiából következik.",
+            "why": "Az energia sebességre való átszámítását ellenőrzi. Az oldal 1,313 millió m/s-ot ad; 1,5 % megengedett, mert a forrás két jegyre kerekít."
+          },
+          "neon": {
+            "title": "Neon 37,4 V-nál: az első réteg 3,5 mm-nél",
+            "setting": "A csőben neon, feszültség 37,4 V, ellenfeszültség 1,5 V, út a találatig 0,05 mm.",
+            "reads": "Ahol a nyert energia először elég egy adaghoz, ott a gáz világít.",
+            "why": "A fénylő réteg helyét ellenőrzi. A forrás szerint 37,4 voltnál félúton van a szál és a rács között; az oldal által használt 7 mm-nél ez 3,5 mm."
+          },
+          "share": {
+            "title": "Ritka gőz 6,9 V-nál: 25,9 % ér célba",
+            "setting": "A csőben higany, feszültség 6,9 V, ellenfeszültség 1,5 V, út a találatig 0,5 mm.",
+            "reads": "Két csoport: amelyiknél még megvan az adag, teljes energiával repül tovább, a többi a maradékkal.",
+            "why": "Az arányt ott ellenőrzi, ahol legfeljebb egy adag esedékes, és kézzel is kiszámítható. Ehhez a találatig vezető út tízszer olyan hosszú, mint kezdetben.",
+            "step": "Ezt a számot egyik forrás sem adja meg. 6,9 V-nál az út utolsó 2,0 voltján, azaz 2,03 mm-en esedékes egy adag. 2,03 mm után 1,7 % még nem adta le. Mindkét csoportból kiesik az ellenfeszültségen az a rész, amelynek előre irányuló mozgása nem elég."
+          }
+        }
+      }
+    }
+  }
+}

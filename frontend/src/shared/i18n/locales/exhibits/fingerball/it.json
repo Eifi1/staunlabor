@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "fingerball": {
+      "at": {
+        "ball": "Un pallone da basket gira sulla punta di un dito. Finché gira veloce, sta lassù come se fosse fissato. Rallenta, comincia a barcollare e cade. Senza rotazione non resiste neppure un secondo.",
+        "finger": "Quanto veloce deve girare, e che cosa lo tiene su? Qui il dito sta fermo. Chi fa il numero corregge con il dito e rilancia la palla di lato; questo la pagina non lo calcola."
+      },
+      "view_scene": "La palla sulla punta del dito vista di lato, con le sue cuciture; tratteggiata, la linea dalla punta del dito attraverso il suo centro.",
+      "view_chart": "La rotazione e l’inclinazione della palla nel tempo; tratteggiata, la rotazione necessaria.",
+      "view_trick": "La rotazione necessaria secondo la larghezza della palla, per una cava e una piena.",
+      "play": {
+        "title": "Farla girare e lasciarla",
+        "hint": "La palla sta un po’ storta e viene lasciata con la rotazione impostata. Ogni modifica la lascia di nuovo. In tempo reale le cuciture sbiadiscono, perché altrimenti sfarfallerebbero soltanto.",
+        "caption": "In alto a sinistra la rotazione, a destra l’inclinazione. È disegnata la palla che gira attorno alla linea tratteggiata; che intanto rotoli un poco sulla punta del dito è calcolato, ma non disegnato. Quando scivola via, l’immagine si ferma.",
+        "spin": "Rotazione all’inizio",
+        "turns_unit": "giri/s",
+        "spin_hint": "Giri al secondo. Il segno: quanto serve a questa palla su questo dito nel modello.",
+        "diameter": "Larghezza della palla",
+        "diameter_hint": "Il diametro. I segni: una palla da tennis e un pallone da basket.",
+        "patch": "Zona di attrito (raggio)",
+        "patch_hint": "Fin dove, attorno al centro, la palla tocca la pelle. I 3 mm iniziali sono supposti; un polpastrello premuto di piatto su vetro acrilico con 1,7 N tocca 133 mm², un raggio di 6,5 mm (il secondo segno). A 0 nulla sfrega.",
+        "tip": "Curvatura della punta del dito (raggio)",
+        "tip_hint": "Uno studio sulle punte delle dita suppone 8 mm. 0 è la punta di un ago.",
+        "lean": "Inclinazione al rilascio",
+        "lean_hint": "Nessuno lascia la palla esattamente dritta.",
+        "build": "La palla è",
+        "shell": "cava",
+        "solid": "piena",
+        "least_tile": "Rotazione necessaria",
+        "solid_tile": "Piena ne servirebbero",
+        "shell_tile": "Cava ne servirebbero",
+        "loss_tile": "Perdita ogni secondo",
+        "above_tile": "Sopra la rotazione necessaria fino a",
+        "fell_tile": "Scivola via dopo",
+        "never": "non rallenta",
+        "not_in_a_minute": "non in un minuto",
+        "status": {
+          "now": "Dopo {{t}} s: {{spin}} giri/s, ne servono {{least}}. La palla è inclinata di {{lean}}°.",
+          "stays": "Dopo {{t}} s è ancora sul dito: {{spin}} giri/s, ne servono {{least}}, inclinata di {{lean}}°.",
+          "fell": "Dopo {{t}} s scivola via, a {{spin}} giri/s e inclinata di {{lean}}°. Necessari per piccole inclinazioni: {{least}} giri/s."
+        },
+        "slips_before": "scivola via prima"
+      },
+      "chart": {
+        "caption": "In alto la rotazione: l’attrito ne toglie altrettanta ogni secondo. In basso l’inclinazione: se era piccola al rilascio, resta piccola finché la rotazione basta; poi cresce.",
+        "axis_spin": "Rotazione in giri/s",
+        "least_line": "tratteggiata: necessaria {{least}}",
+        "axis_lean": "Inclinazione in °",
+        "axis_t": "Tempo in s"
+      },
+      "trick": {
+        "caption": "La rotazione necessaria sulla punta del dito della pagina (raggio di 8 mm). Più la palla è larga, più lentamente può girare.",
+        "tennis": "Palla da tennis",
+        "basket": "Basket",
+        "solid": "piena",
+        "shell": "cava",
+        "axis_spin": "rotazione necessaria in giri/s",
+        "axis_width": "larghezza della palla in cm"
+      },
+      "sweet": {
+        "trick": "Il trucco: la rotazione trasforma la caduta in uno scarto di lato. Quando la palla si inclina, il suo peso la tira ancora più in fuori. Ma appena si muove, la sua rotazione la devia di lato, tanto più forte quanto più gira veloce. Se gira abbastanza veloce, il suo cammino si ripiega prima che sia andata lontano: gira stretta attorno alla verticale invece di cadere.",
+        "size": "Le palle grandi e cave rendono la cosa facile. Alla palla cava di 24 cm servono nel modello 5,8 giri/s, a una piena di uguale grandezza 8,8. Larga il doppio, ne bastano 4,0, e la stessa zona di attrito le toglie solo un quarto di quella rotazione. A una palla grande come una da tennis servono 11,7 giri/s, e rallenta tredici volte più in fretta."
+      },
+      "model": {
+        "intro": "La pagina calcola una sfera che rotola senza strisciare sulla punta rotonda di un dito fermo. La freccia n va dal centro della punta del dito al centro della palla: se è verticale, la palla sta esattamente in cima.",
+        "rolling": "La palla rotola: dove va il suo centro segue dalla sua rotazione. Il punto sopra n significa: variazione nel tempo.",
+        "turning": "Newton ed Eulero per la palla, eliminata la spinta del dito. Il primo termine è lo scarto di lato dovuto alla rotazione σ, il secondo il peso che vuole rovesciarla, il terzo l’attrito. La massa scompare: a parità di zona di attrito, una palla pesante non ha bisogno di più rotazione.",
+        "small_intro": "Per piccole inclinazioni lo si risolve a mano. Visto dall’alto, il centro della palla sta nel punto u accanto alla punta del dito.",
+        "small": "Il peso spinge u in fuori, la rotazione devia di lato ogni movimento; la i sta per questo quarto di giro.",
+        "least": "Sopra questa rotazione una piccola inclinazione resta piccola, sotto cresce. Per una sfera piena c = 35, come in Routh, 1892; per un guscio sottile diventa 15 (ricavato).",
+        "least_numbers": "Alla palla della pagina, cava e larga 24 cm, servono 5,8 giri/s su una punta di dito di 8 mm di raggio; sulla punta di un ago sarebbero 5,6, su una cupola di 20 mm di raggio 6,0. Vale solo per piccole inclinazioni: lasciata storta di 10° e senza perdere rotazione, la palla scivola via anche se gira il 2 % più veloce del necessario; con il 10 % in più resta su.",
+        "rub_intro": "La palla non tocca il dito in un punto, ma su una piccola zona. Lì, girando, sfrega sulla pelle.",
+        "rub": "Con una pressione uniforme su un cerchio di raggio a, questo momento frena la palla, ugualmente forte a ogni rotazione. Per questo la rotazione scende lungo una retta.",
+        "rub_numbers": "Con μ = 0,9, la media per punte di dita su tubi di gomma (Seo e Armstrong 2009), e 3 mm supposti, la palla perde 0,29 giri/s ogni secondo. Lasciata a 8 giri/s, arriva alla rotazione necessaria dopo 7,7 s. Molto dipende dai 3 mm: con 6,5 mm sarebbero 3,5 s. Non abbiamo trovato nessuna misura sotto una palla. Una palla pesante schiaccia di più la pelle; qui non succede da sé: la zona la imposta Lei.",
+        "slip": "Il calcolo finisce dove il dito dovrebbe spingere la palla di lato più forte di quanto l’attrito permetta: lì scivola via.",
+        "end_numbers": "La palla della pagina scivola via dopo 9,0 s, ancora a 5,4 giri/s e inclinata di 27°. Fino alla rotazione necessaria la sua inclinazione resta sotto 6°. Senza rotazione, da 2° di inclinazione, scivola dopo 0,57 s.",
+        "to_gyroscope": "Anche una ruota pesante appesa a un filo scarta di lato invece di cadere:",
+        "to_tippe": "Una trottola che l’attrito non rovescia, ma mette a testa in giù:"
+      },
+      "computed": {
+        "system": "Lo stato sono sei numeri: la direzione n e la velocità angolare ω. Entrambe obbediscono alle equazioni qui sopra anche con grandi inclinazioni; il calcolo non ha bisogno della formula semplice della rotazione necessaria: ne esce da sola.",
+        "step": "Un passo del metodo classico di Runge-Kutta. Dura 2 ms; una prova dura al massimo un minuto. Il browser calcola le stesse righe del server.",
+        "left_out": "Tralasciati: la mano che corregge e rilancia la palla; l’aria; che la pelle cede e che una zona che già sfrega girando trattiene meno di lato; lo spessore della parete della palla e la valvola. Sotto 0,5 rad/s il modello lascia svanire a poco a poco l’attrito, perché una palla ferma non tremi."
+      },
+      "symbols": {
+        "r": "raggio della palla",
+        "b": "raggio della punta del dito",
+        "n": "direzione dal centro della punta del dito al centro della palla, lunghezza 1",
+        "omega": "velocità angolare della palla",
+        "sigma": "rotazione attorno alla direzione n (2π per i giri al secondo)",
+        "g": "accelerazione di gravità, 9,80665 m/s²",
+        "z": "direzione verticale verso l’alto, lunghezza 1",
+        "k": "momento d’inerzia diviso per m·r²: 2/3 cava, 2/5 piena",
+        "alpha": "rotazione che l’attrito toglie al secondo",
+        "u": "posizione del centro della palla accanto alla verticale, vista dall’alto, come numero complesso (parte di r + b)",
+        "i": "unità immaginaria: un quarto di giro",
+        "beta": "r/(r + b)",
+        "least": "rotazione necessaria",
+        "c": "numero secondo la costruzione: 15 cava, 35 piena",
+        "M": "momento di attrito",
+        "mu": "coefficiente di attrito della pelle sulla gomma, 0,9",
+        "m": "massa della palla",
+        "a": "raggio della zona di attrito",
+        "across": "forza del dito di traverso a n",
+        "along": "forza del dito lungo n",
+        "y": "stato: n e ω",
+        "h": "passo di tempo",
+        "stages": "le quattro pendenze di un passo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fingerball": {
+          "solid": {
+            "title": "Piena: 8,79 giri/s",
+            "setting": "Una palla piena di 24 cm su una punta di dito di 8 mm di raggio.",
+            "reads": "Routh, 1892: una sfera che gira sul punto più alto di una sfera fissa è stabile se n² > 35·g·(a + b)/a²; b è il raggio della sfera fissa, a quello della sfera che gira.",
+            "why": "Verifica la rotazione che serve a una palla piena: 55,24 rad/s, divisi per 2π."
+          },
+          "point": {
+            "title": "Sulla punta di un ago: 5,57 giri/s",
+            "setting": "La palla cava della pagina su una punta senza curvatura.",
+            "reads": "Fowler, da Landau: una trottola diritta è stabile se Ω₃² > 4·I₁′·M·g·ℓ/I₃².",
+            "why": "Verifica che sulla punta di un ago la palla è una comune trottola.",
+            "step": "Si mettono i momenti d’inerzia della sfera cava, 2/3·m·r² attorno al suo asse e m·r² in più attorno alla punta, e ℓ = r. Resta 15·g/r."
+          },
+          "page": {
+            "title": "La palla della pagina: 5,76 giri/s",
+            "setting": "La palla cava di 24 cm su una punta di dito di 8 mm di raggio.",
+            "reads": "Routh, 1892: stabile per n² > 35·g·(a + b)/a², per una sfera piena. Sfera cava: I = 2/3·m·r².",
+            "why": "Verifica la rotazione necessaria che la pagina mostra.",
+            "step": "Il 35 di Routh è 4·(1 + k)/k² con k = 2/5. Con k = 2/3 della sfera cava diventa 15."
+          },
+          "back": {
+            "title": "Troppo lenta, eppure torna: 22,96°",
+            "setting": "La palla cava sulla punta di un ago, senza perdere rotazione, il 2 % più lenta del necessario (5,46 giri/s), lasciata storta di 0,1°.",
+            "reads": "Fowler: una trottola lasciata diritta ma troppo lenta si inclina e torna indietro. La sua inclinazione massima θ segue da cos(θ/2) = Ω₃/Ω₃crit.",
+            "why": "Verifica il calcolo passo per passo, ben oltre le piccole inclinazioni. La fonte lascia esattamente in verticale, la pagina a 0,1°; è ammesso un millesimo."
+          },
+          "time": {
+            "title": "Sopra la rotazione necessaria fino a 7,67 s",
+            "setting": "La palla della pagina: 8 giri/s, 24 cm, cava, zona di attrito di 3 mm di raggio.",
+            "reads": "Mechanics Map: su una superficie circolare a pressione uniforme il momento di attrito è M = 2/3·μ·F·R. Seo e Armstrong: μ = 0,9 per punte di dita su tubi di gomma.",
+            "why": "Verifica quando la rotazione del calcolo scende sotto quella necessaria. I 3 mm sono supposti.",
+            "step": "Il momento di attrito diviso per il momento d’inerzia 2/3·m·r² dà la perdita di 0,29 giri/s ogni secondo; la rotazione sopra quella necessaria, divisa per essa, dà il tempo."
+          }
+        }
+      },
+      "symbols": {
+        "fingerball_least": "rotazione necessaria",
+        "fingerball_g": "accelerazione di gravità, 9,80665 m/s²",
+        "fingerball_r": "raggio della palla",
+        "fingerball_b": "raggio della punta del dito",
+        "fingerball_I3": "momento d’inerzia attorno all’asse",
+        "fingerball_I1": "momento d’inerzia di traverso, attorno alla punta",
+        "fingerball_m": "massa della palla",
+        "fingerball_c": "numero secondo la costruzione",
+        "fingerball_k": "momento d’inerzia diviso per m·r²",
+        "fingerball_theta": "inclinazione massima",
+        "fingerball_spin": "rotazione al rilascio",
+        "fingerball_t": "tempo fino alla rotazione necessaria",
+        "fingerball_start": "rotazione all’inizio, 8 giri/s",
+        "fingerball_alpha": "rotazione persa al secondo",
+        "fingerball_mu": "coefficiente di attrito, 0,9",
+        "fingerball_a": "raggio della zona di attrito, 3 mm"
+      }
+    }
+  }
+}

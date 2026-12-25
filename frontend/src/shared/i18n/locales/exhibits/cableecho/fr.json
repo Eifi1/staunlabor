@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "cableecho": {
+      "at": {
+        "cable": "Sous la rue passe un câble, et quelque part il est coupé. On ne voit rien, et personne ne veut ouvrir 3 km de rue. Un appareil placé à un bout y envoie donc une brève impulsion de tension et attend ce qui revient.",
+        "you": "Vous voyez ici le câble dans le sol et, dessous, la tension que mesure l’appareil. Vous choisissez le défaut et sa place, et vous réglez la vitesse avec laquelle l’appareil calcule."
+      },
+      "view_scene": "En haut, le câble dans le sol avec le défaut et l’impulsion ; en bas, la tension à l’appareil au fil du temps",
+      "view_trick": "La place de la coupure mesurée d’un bout et de l’autre, selon la vitesse réglée ; les lignes se croisent à la vraie vitesse",
+      "scene": {
+        "device": "Appareil",
+        "open": "Coupure à {{m}} m",
+        "short": "Court-circuit à {{m}} m",
+        "joint": "Mauvaise jonction à {{m}} m",
+        "leak": "Fuite à {{m}} m",
+        "sound": "Bout ouvert à {{m}} m",
+        "shows": "L’appareil indique {{m}} m",
+        "voltage": "Tension à l’appareil",
+        "time": "Temps depuis l’impulsion, µs"
+      },
+      "chart": {
+        "near": "depuis A",
+        "far": "depuis B",
+        "both": "avec les deux",
+        "place": "Place, m depuis A",
+        "speed": "vitesse réglée, part de celle de la lumière"
+      },
+      "play": {
+        "title": "Envoyez une impulsion dans le câble",
+        "hint": "Choisissez un défaut et laissez courir l’impulsion. Changez ensuite la vitesse réglée sur l’appareil : il vous ferait creuser au mauvais endroit.",
+        "kind": "Le défaut",
+        "kinds": {
+          "open": "Coupure",
+          "short": "Court-circuit",
+          "joint": "Mauvaise jonction",
+          "leak": "Fuite",
+          "sound": "Aucun défaut"
+        },
+        "caption": "La courbe entière dure en réalité {{us}} µs, ici {{s}} s. Son axe du temps est placé de sorte que le premier écho commence juste sous son défaut. Le triangle montre où l’on creuserait selon l’appareil ; si c’est au-delà du câble, il est au bord droit.",
+        "place_m": "Place du défaut",
+        "place_m_hint": "Distance du défaut à l’appareil, le long du câble.",
+        "ohm": "Résistance du défaut",
+        "ohm_hint": "Seulement pour la jonction et la fuite. Dans la jonction, une grande résistance gêne davantage ; dans la fuite, une petite.",
+        "set_factor": "Vitesse réglée sur l’appareil",
+        "set_factor_hint": "L’appareil s’en sert pour passer du temps à la place ; c’est une part de la vitesse de la lumière. Elle doit correspondre au câble.",
+        "factor": "Vitesse dans le câble",
+        "factor_hint": "La vitesse réelle de l’impulsion, comme part de celle de la lumière. Un câble électrique a 0,57, un câble téléphonique au polyéthylène 0,66.",
+        "length_m": "Longueur du câble",
+        "length_m_hint": "De l’appareil à l’autre bout, qui est ouvert.",
+        "width_us": "Durée de l’impulsion",
+        "width_us_hint": "Une longue impulsion cache les défauts proches : elle sort encore quand leur écho arrive déjà.",
+        "loss_db_km": "Perte",
+        "loss_db_km_hint": "De combien l’impulsion s’affaiblit à chaque kilomètre, aller et retour. En réalité, une impulsion courte perd plus qu’une longue.",
+        "echo": "Écho après",
+        "near": "Appareil au bout A",
+        "far": "Appareil au bout B",
+        "far_note": "{{sum}} m en tout ; le câble en a {{length}}",
+        "both": "Avec les deux mesures",
+        "both_none": "aucun défaut",
+        "blind": "Zone aveugle",
+        "blind_note": "devant l’appareil",
+        "unread": "écho trop faible",
+        "status": {
+          "open": "Après {{us}} µs, {{percent}} % de l’impulsion revient, à l’endroit : une coupure. L’appareil indique {{m}} m.",
+          "short": "Après {{us}} µs, {{percent}} % de l’impulsion revient, à l’envers : un court-circuit. L’appareil indique {{m}} m.",
+          "joint": "Après {{us}} µs, {{percent}} % de l’impulsion revient, à l’endroit comme d’une coupure. Le reste continue. L’appareil indique {{m}} m.",
+          "leak": "Après {{us}} µs, {{percent}} % de l’impulsion revient, à l’envers comme d’un court-circuit. Le reste passe par la fuite ou continue. L’appareil indique {{m}} m.",
+          "sound": "Après {{us}} µs seulement, {{percent}} % de l’impulsion revient, du bout ouvert. L’appareil indique {{m}} m.",
+          "lost": "Moins d’un millième de l’impulsion revient du défaut. L’appareil ne le trouve pas ainsi.",
+          "blind": "L’écho commence dès {{us}} µs, alors que l’impulsion sort encore. Les deux se superposent, et la place est difficile à lire.",
+          "too_far": "C’est {{off}} m trop loin : la vitesse réglée sur l’appareil est trop élevée.",
+          "too_near": "Il manque {{off}} m : la vitesse réglée sur l’appareil est trop basse."
+        }
+      },
+      "sweet": {
+        "trick": "L’appareil ne mesure qu’un temps. L’impulsion court jusqu’à la coupure, ne peut aller plus loin et fait demi-tour. Dans ce câble, elle parcourt 171 m par microseconde ; comme il lui faut aller et revenir, chaque microseconde vaut 85 m. Ainsi, 12 µs veulent dire que la coupure est à 1025 m.",
+        "wrong": "Encore faut-il connaître la vitesse, et elle change d’un câble à l’autre. Si l’appareil calcule ici avec 0,60 de la vitesse de la lumière au lieu de 0,57, il indique 1079 m, et l’on creuse 54 m à côté. Mesuré de l’autre bout, on lit 2079 m au lieu de 1975. Cela ferait en tout un câble de 3158 m, or il en a 3000. L’erreur se trahit et, la longueur étant connue, elle s’élimine.",
+        "caption": "Le câble de cette page, long de 3000 m, la coupure à 1025 m. Chaque ligne montre où elle se trouve d’après la mesure d’un bout, selon la vitesse réglée. A et B ne s’accordent qu’à la vraie vitesse (point). En tirets : la place tirée des deux mesures ensemble, la même à toute vitesse.",
+        "both": "La vraie place : les deux mesures sont fausses du même facteur, qui disparaît dans le rapport. Il n’est pas besoin de connaître la vitesse, seulement la longueur."
+      },
+      "model": {
+        "intro": "Le modèle prend un câble uniforme où chaque impulsion garde sa forme. C’est une onde de tension et de courant, partout aussi rapide. L’appareil chronomètre le temps jusqu’à l’écho.",
+        "place": "La place qu’indique l’appareil : vitesse réglée fois temps, divisé par deux parce que l’impulsion fait l’aller et le retour.",
+        "speed": "La vitesse d’une impulsion dépend surtout de l’isolant. 0,57 de la vitesse de la lumière est la valeur d’un tableau pour un câble moyenne tension. Dans un câble téléphonique à 0,66, les mêmes 12 µs vaudraient 1187 m. Le fabricant Megger estime que la vitesse n’est peut-être connue qu’à 1 % près : cela fait 10 m par kilomètre.",
+        "resistance": "Pourquoi quelque chose revient-il ? Dans une onde, tension et courant sont dans un rapport fixe, l’impédance caractéristique Z₀, ici 33 Ω. Là où l’onde rencontre une autre résistance Z, le rapport ne convient plus. Une partie de l’onde doit faire demi-tour.",
+        "share": "La part de l’impulsion qui revient. Si Z est égal à Z₀, rien ne revient.",
+        "signs": "Le signe trahit le défaut. À la coupure, Z est infiniment grand, toute l’impulsion revient à l’endroit, et la tension y double un instant. Au court-circuit, Z est nul : la tension doit y rester nulle, et l’impulsion revient à l’envers.",
+        "faults": "La résistance que l’onde rencontre à une mauvaise jonction et à une fuite. À la jonction, R est devant le reste du câble ; à la fuite, à côté. Avec R = 33 Ω, un tiers revient dans les deux cas, à l’endroit depuis la jonction, à l’envers depuis la fuite.",
+        "loss": "En chemin, l’impulsion s’affaiblit. Avec 3 dB par kilomètre, valeur calculée dans un rapport pour une impulsion de 0,1 µs dans un câble électrique, il arrive encore 49 % depuis la coupure à 1025 m, et 13 % depuis le bout ouvert d’un câble sain. En réalité, l’impulsion s’élargit et s’arrondit aussi. Cela manque ici.",
+        "blind": "Les défauts tout proches se cachent. Tant que l’impulsion sort encore, leur écho s’y perd. À 0,5 µs, cette zone aveugle s’étend sur 43 m, à 2 µs sur 171 m. Une impulsion courte voit donc plus près, mais en réalité elle s’affaiblit plus vite en route.",
+        "to_ultrasound": "La même chose avec du son, dans le corps :",
+        "to_powerline": "Ce qu’une ligne perd en service, et pourquoi il lui faut une haute tension :"
+      },
+      "computed": {
+        "system": "La tension et le courant sur le câble obéissent à l’équation des ondes. Ses solutions sont des impulsions qui courent à droite et à gauche sans se gêner. On calcule donc sans pas de temps : à chaque endroit, on additionne les impulsions qui s’y trouvent.",
+        "waves": "Entre l’appareil et le défaut, d’abord sans pertes : l’impulsion à l’aller et son écho au retour.",
+        "solved": "Chaque impulsion est une demi-sinusoïde, affaiblie selon le chemin parcouru. Ce qu’une jonction ou une fuite laisse passer court jusqu’au bout ouvert, fait demi-tour et va et vient entre les deux. À chaque retour, une part atteint l’appareil. Ces échos sont comptés jusqu’à ce qu’il reste moins d’un cent-millième.",
+        "left_out": "Absents du modèle : l’affaiblissement et l’étalement plus forts des impulsions rapides, le bruit, les dérivations et d’autres jonctions. L’appareil est ici exactement adapté au câble ; en réalité, ses cordons résonnent et rendent illisibles les premiers mètres. Et un câble n’est pas toujours droit : on mesure sa longueur, pas celle de la rue."
+      },
+      "symbols": {
+        "rho": "part de l’impulsion qui revient",
+        "Z": "résistance que rencontre l’onde",
+        "Z0": "impédance caractéristique du câble",
+        "ZM": "cette résistance à la jonction",
+        "ZL": "cette résistance à la fuite",
+        "R": "résistance du défaut lui-même",
+        "s": "place qu’indique l’appareil",
+        "kset": "vitesse réglée sur l’appareil, comme part de c",
+        "c": "vitesse de la lumière dans le vide",
+        "t": "temps entre l’impulsion et l’écho",
+        "u": "tension sur le câble",
+        "f": "forme de l’impulsion telle que l’appareil l’envoie",
+        "x": "distance de l’appareil le long du câble",
+        "tnow": "temps depuis l’impulsion",
+        "d": "vraie place du défaut, depuis le bout A",
+        "v": "vitesse de l’impulsion dans le câble",
+        "L": "longueur du câble",
+        "sA": "mesure depuis le bout A",
+        "sB": "mesure depuis le bout B"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cableecho": {
+          "reading": {
+            "title": "Mauvaise vitesse : 624,8 au lieu de 609,6 m",
+            "setting": "Un câble de 5000 pieds coupé à 2000 pieds. Le câble a 0,6, l’appareil est réglé sur 0,615 ; le rapport vient de l’exemple, le 0,6 est choisi.",
+            "reads": "La place qu’indique l’appareil au bout A.",
+            "why": "Vérifie qu’une vitesse trop élevée déplace la place autant que dans l’exemple d’un fabricant."
+          },
+          "corrected": {
+            "title": "Des deux bouts : 609,6 m",
+            "setting": "Le même câble avec la même mauvaise vitesse.",
+            "reads": "La place tirée des deux mesures et de la longueur du câble.",
+            "why": "Vérifie l’astuce de cette page : avec les deux mesures, la mauvaise vitesse disparaît."
+          },
+          "time": {
+            "title": "Aller et retour : 12,00 µs",
+            "setting": "Le câble de cette page, la coupure à 1025 m, vitesse 0,57.",
+            "reads": "Le temps jusqu’au début de l’écho.",
+            "why": "Vérifie le chiffre par lequel commence cette page.",
+            "step": "La source calcule la vitesse à partir de la longueur et du temps et explique le facteur deux par l’aller et le retour. Résolu pour le temps : deux fois le chemin divisé par la vitesse. Sa formule imprimée porte « / 2 » là où, selon cette explication, il faut « fois 2 »."
+          },
+          "joint": {
+            "title": "Jonction de 66 Ω : la moitié revient",
+            "setting": "Une mauvaise jonction de 66 Ω dans le câble de 33 Ω, sans perte.",
+            "reads": "La hauteur du premier écho, comme part de l’impulsion.",
+            "why": "Vérifie la formule de l’écho pour un défaut qui ne renvoie qu’une partie.",
+            "step": "L’onde rencontre la jonction puis le reste du câble, qui agit sur elle comme 33 Ω. Les deux sont en série : 66 + 33 = 99 Ω. Dans la formule de la source : (99 − 33)/(99 + 33) = 0,5."
+          },
+          "half": {
+            "title": "Après 6700 pieds, il reste la moitié",
+            "setting": "Une impulsion de 0,1 µs, 0,9 dB de perte sur 1000 pieds, la coupure à mi-chemin : 2042 m aller et retour.",
+            "reads": "La hauteur de l’écho, comme part de l’impulsion.",
+            "why": "Vérifie que la perte compte à l’aller et au retour. La source arrondit à 6700 pieds ; 0,5 % est admis."
+          },
+          "blind": {
+            "title": "Zone aveugle d’un câble coaxial : 135 m",
+            "setting": "Une impulsion de 1 µs dans un câble coaxial de vitesse 0,85.",
+            "reads": "La longueur de la zone aveugle devant l’appareil.",
+            "why": "Compare la zone aveugle du modèle, 127 m, à la valeur typique d’un fabricant. Il n’indique pas la vitesse de son câble ; 0,85 est son exemple pour un câble coaxial. 6 % sont admis."
+          }
+        }
+      },
+      "symbols": {
+        "cableecho_sA": "mesure depuis le bout A",
+        "cableecho_sB": "mesure depuis le bout B",
+        "cableecho_d": "vraie place du défaut, depuis le bout A",
+        "cableecho_L": "longueur du câble",
+        "cableecho_c": "vitesse de la lumière dans le vide",
+        "cableecho_t": "temps entre l’impulsion et l’écho",
+        "cableecho_rho": "part de l’impulsion qui revient",
+        "cableecho_Z": "résistance que rencontre l’onde",
+        "cableecho_Z0": "impédance caractéristique du câble",
+        "cableecho_R": "résistance du défaut lui-même",
+        "cableecho_k": "vitesse dans le câble, comme part de c",
+        "cableecho_u": "part de l’impulsion restante après le trajet 2d",
+        "cableecho_b": "longueur de la zone aveugle",
+        "cableecho_w": "durée de l’impulsion"
+      }
+    }
+  }
+}

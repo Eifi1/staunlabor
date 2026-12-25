@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "dram": {
+      "at": {
+        "memory": "Everything a computer is working on stands in its main memory: in billions of tiny cells. Here a charged cell means 1, an empty one 0. But the cells leak. So the memory keeps reading itself and tops up whatever is still full.",
+        "you": "Here 40 full cells hold a heart. Switch the power off and watch it vanish. Or leave the power on and refresh too rarely."
+      },
+      "view_scene": "Left: 80 memory cells with a heart of full cells, each filled as high as its charge; right: the weakest cell enlarged",
+      "view_chart": "Charge of the weakest and of the middle cell over time, with the half as a dashed line",
+      "view_trick": "Three bars: all the cells of a 32 GB memory and the few that could not stand 256 or 128 milliseconds",
+      "scene": {
+        "on": "Power on",
+        "off": "Power gone",
+        "weakest": "weakest cell"
+      },
+      "chart": {
+        "charge": "charge",
+        "time": "time since writing",
+        "weakest": "weakest",
+        "middle": "middle one",
+        "caption_on": "Four intervals long. A cell still above the half at its refresh is filled up again. One below it is emptied.",
+        "caption_off": "Without power nothing is refilled. Below the half the cell would be read as empty."
+      },
+      "weak": {
+        "all": "all the cells of a 32 GB memory",
+        "lost": "too weak for an interval of {{interval}}"
+      },
+      "play": {
+        "title": "The heart in the memory",
+        "hint": "Switch the power off. Then look for the longest interval at which no bit is lost with the power on, even when it is warm.",
+        "caption": "One second on the screen is {{each}} in the memory. Thick frame: less than half full, would be read as empty. The triangle marks the row refreshed last. If the rows follow each other too fast it is not there, and the picture always shows the same moment between two refreshes.",
+        "power": "Power",
+        "power_on": "on",
+        "power_off": "off",
+        "case_standard": "Every 64 ms",
+        "case_late": "Too rarely",
+        "case_cold": "Cooled, no power",
+        "time": "Time",
+        "time_hint": "Stops, and sets the moment by hand.",
+        "interval": "Refresh interval",
+        "interval_hint": "After this time every row has its turn again. 0.064 s is usual. Moving it takes the picture to the end of the run. Without power it changes nothing.",
+        "temperature": "Temperature",
+        "temperature_hint": "Warmth makes the cells leak faster. This was measured from 50 to 70 °C and is carried on beyond that.",
+        "wrong": "Bits lost",
+        "wrong_note": "of {{full}} full cells",
+        "weakest": "Weakest cell holds",
+        "weakest_note": "the middle one {{middle}}",
+        "nudge": "Shift on reading",
+        "nudge_note": "weakest cell, {{charge}} % full",
+        "row": "In a chip: one row every",
+        "row_note": "8192 rows, in older SDRAM {{busy}} % of the time",
+        "row_off": "none without power",
+        "tested": "Shortest holding time tested",
+        "tested_note": "converted cautiously from 45 °C",
+        "status": {
+          "start_on": "The heart has just been written: {{full}} cells are full. The power is on, with a refresh every {{interval}}.",
+          "start_off": "The heart has just been written: {{full}} cells are full. At this moment the power goes.",
+          "on_keeps": "After {{time}} all {{full}} full cells can still be read. Even the weakest holds {{weakest}} and has its turn every {{interval}}: always in time.",
+          "on_fine": "After {{time}} nothing is lost yet. But the weakest cell holds only {{weakest}}, and the refresh comes only every {{interval}}.",
+          "on_lost": "After {{time}}, {{wrong}} of {{full}} bits are lost although the power is on. For them the refresh comes too late.",
+          "off_fine": "{{time}} without power, and everything can still be read. The weakest cell holds {{weakest}}.",
+          "off_lost": "{{time}} without power: {{wrong}} of {{full}} bits are lost. If the power came back now, they would be read as empty.",
+          "off_gone": "{{time}} without power: the heart is gone. All {{full}} cells would be read as empty."
+        }
+      },
+      "sweet": {
+        "trick": "Here reading means writing anew at the same time. The amplifier at the end of the wire asks only one thing: more than half full, or less? What has more it fills up entirely, what has less it empties entirely. So 70 % becomes 100 % again and the loss is gone without a trace. But 49 % becomes 0 %. A refresh that comes too late does not save the bit: it makes the error permanent.",
+        "pace": "Then why every 64 milliseconds, if most cells hold far longer? Because all are refreshed at the same pace, and the weakest sets it. In a memory of 32 GB, that is 275 billion cells, on average only about 30 could not stand twice the interval: one in 9 billion.",
+        "caption": "Each bar stands for a number of cells; here equal steps each mean ten times more. Figures after Liu and others (2012), rounded.",
+        "margin": "In this model the weakest of the 40 full cells sets the pace: at 45 °C it holds 2.2 seconds. Refreshed only every 10 seconds, half of the heart is gone in the end although the power never failed. At 64 milliseconds that cell loses 2 % at most and stays far above the half."
+      },
+      "model": {
+        "answer": "A computer forgets without power because its main memory does not hold the bits fast, it only keeps renewing them. Every cell is a tiny capacitor behind a switch, a transistor. Even switched off, the transistor lets a little through, and the charge leaks away. When the power goes, nothing refills it.",
+        "leak": "This is how a full cell leaks in this model: after every holding time T only half is left. That the loss is always in proportion to the charge is an assumption.",
+        "read": "To be read, the cell is joined to a long wire waiting at half the voltage. The wire takes far more charge than the cell and so it moves only a little.",
+        "nudge": "This is how far a cell shifts its wire: up if more than half the voltage is there, otherwise down. The amplifier, faultless here, reads the sign.",
+        "electrons": "With the values of a published simulation (24 femtofarads in the cell, 144 in the wire, 1.2 volts) about 180 000 electrons separate full from empty. A full cell shifts the wire by 86 millivolts. Real amplifiers are noisy and lose the bit a little above the half.",
+        "warmth": "How the holding time falls with the temperature: ten degrees more take 39 % of it here. That is how most of the cells measured behaved; the worst lost 46 %.",
+        "measured": "Liu and others measured this in 2013 on memory chips from 50 to 70 °C. At 45 °C none of their cells failed in less than 1.5 seconds. Converted cautiously that is 126 milliseconds at 85 °C, still nearly twice the 64 required. Above 85 °C the DDR3 standard demands refreshing twice as often.",
+        "cold": "So forgetting takes time. In 2008 Halderman and others switched off computers at 25 to 44 °C: all was lost only after 2.5 to 35 seconds, depending on the machine. In a memory cooled to about −50 °C not one bit was wrong after a minute, in the warm one 41 % were; at 50 % all is lost, since half are right by chance. Here at −50 °C the weakest cell holds 4 minutes and the middle one 19. That is reckoned far beyond what was measured.",
+        "to_hamming": "If a bit does flip one day, some arithmetic helps to find it:",
+        "to_transistor": "The switch in front of every cell:"
+      },
+      "computed": {
+        "solved": "Every charge is a formula; no step builds on the one before. The eight rows have their turn one after another, spread evenly over the interval. If more than a cell's holding time lies between two refreshes, it is empty afterwards and stays so.",
+        "busy": "The share of the time a chip spends on refreshing. For an older SDRAM chip with 8192 rows, 30 nanoseconds a row and 64 milliseconds it is 0.38 %, one row every 7.8 microseconds. In the DRAM of 2012 a refresh command took about 300 nanoseconds, say Liu and others, again one every 7.8 microseconds: nearly 4 % of the time.",
+        "chosen": "The holding times of the 80 cells are chosen: at 45 °C about 10 seconds in the middle, from 2 to 46 for the full ones, so that one can watch. Their order is fixed, not drawn anew for each run.",
+        "left_out": "Not in the model: cells whose empty state means 1, neighbours that disturb each other, cells whose holding time jumps, bits flipped by radiation, and the error correction some memories have."
+      },
+      "symbols": {
+        "V": "voltage of the cell",
+        "V0": "voltage of the full cell",
+        "t": "time since the last refresh",
+        "T": "holding time: until half the charge is left",
+        "dV": "shift of the wire on reading",
+        "C": "capacitance of the cell",
+        "CL": "capacitance of the wire",
+        "T45": "holding time at 45 °C",
+        "theta": "temperature of the memory",
+        "b": "share of the time spent refreshing",
+        "N": "number of rows",
+        "tz": "time for one row",
+        "I": "refresh interval"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dram_V": "voltage of the cell",
+        "dram_V0": "voltage of the full cell",
+        "dram_T": "holding time: until half the charge is left",
+        "dram_dV": "shift of the wire on reading",
+        "dram_C": "capacitance of the cell",
+        "dram_CL": "capacitance of the wire",
+        "dram_T45": "holding time at 45 °C",
+        "dram_theta": "temperature of the memory",
+        "dram_N": "number of rows",
+        "dram_tz": "time for one row",
+        "dram_I": "refresh interval",
+        "dram_T85": "holding time at 85 °C",
+        "dram_gap": "time from one row to the next",
+        "dram_S": "time for all the rows together"
+      },
+      "cases": {
+        "dram": {
+          "gap": {
+            "title": "One row every 7.8 µs",
+            "setting": "Power on, 45 °C, a refresh every 64 ms; a chip of 8192 rows.",
+            "reads": "The time from one row to the next.",
+            "why": "Checks how the memory spreads its work. The sources round 7.8125 to 7.8."
+          },
+          "busy": {
+            "title": "0.246 ms for all the rows",
+            "setting": "As before, 4 beats of 133 MHz a row.",
+            "reads": "The time the refreshing takes out of 64 ms.",
+            "why": "Checks how little time the refilling costs an older SDRAM chip; newer ones need more. The source rounds to three digits."
+          },
+          "ten_warmer": {
+            "title": "Ten degrees warmer: 39.2 % shorter",
+            "setting": "The middle cell at 50 and at 60 °C.",
+            "reads": "By how much its holding time becomes shorter.",
+            "why": "Checks the effect of warmth within the range measured."
+          },
+          "hot": {
+            "title": "Shortest holding time at 85 °C: 126 ms",
+            "setting": "Power on, 85 °C. At 45 °C at least 24 rounds of 64 ms had been tested.",
+            "reads": "The shortest holding time tested, converted to 85 °C.",
+            "why": "Checks the cautious conversion with the steeper law."
+          },
+          "nudge": {
+            "title": "A full cell shifts by 85.7 mV",
+            "setting": "Just written: 1.2 V in the cell, 0.6 V on the wire.",
+            "reads": "The shift of the wire on reading.",
+            "why": "Checks how small the signal is that the amplifier has to read."
+          }
+        }
+      }
+    }
+  }
+}

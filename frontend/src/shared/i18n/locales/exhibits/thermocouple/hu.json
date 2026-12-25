@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "thermocouple": {
+      "at": {
+        "wires": "Két különböző fémből való drót az egyik végén össze van kötve. Ez a hegy a kemencében van, a többi vég kint egy kapocshoz csatlakozik. A kapocs mögött egy mérőműszer néhány ezredvoltot mutat. Az egésznek hőelem a neve.",
+        "page": "Itt Ön fűti a kemencét, cseréli a drótokat és melegíti a kapcsot. A számítás az amerikai szabványügyi intézet, a NIST táblázatait követi, két szabványos drótpárra."
+      },
+      "metals": {
+        "nicr": "Nikkel-króm",
+        "ni": "Nikkel",
+        "ptrh": "Platina-ródium",
+        "pt": "Platina"
+      },
+      "terminal": "Kapocs",
+      "view_scene": "Balra a felvágott kemence a két drót hegyével, középen a kapocs, jobbra a mérőműszer millivolttal és fokkal",
+      "view_chart": "A két drótpár táblázata: a feszültség a hőmérséklettel nő, a nikkelpárnál sokkal erősebben, mint a platinapárnál",
+      "view_trick": "Három sáv 0, 20 és 50 °C-os kapocsra: a mért feszültség más és más, a kapocs részével együtt mindig ugyanannyi",
+      "chart_caption": "A feszültség a hőmérséklet függvényében, 0 °C-tól számítva. A pontok a drótok két vége, a függőleges vonal a műszeren lévő feszültség.",
+      "play": {
+        "title": "Fűtse fel a kemencét",
+        "hint": "Először hasonlítsa össze a műszer fokait a kemencéével. Aztán változtassa meg a kapocs hőmérsékletét, és számíttassa bele.",
+        "pair": "A két drót",
+        "pairs": {
+          "k": "Nikkel-króm és nikkel",
+          "s": "Platina-ródium és platina",
+          "same": "Kétszer ugyanaz a drót"
+        },
+        "counting": "A műszer így számol",
+        "countings": {
+          "without": "A kapocs nélkül",
+          "with": "A kapoccsal együtt"
+        },
+        "caption": "A műszer felső sora a feszültség, az alsó az ebből leolvasott hőmérséklet. Az izzás színe számított, a fényessége nem.",
+        "hot": "Hőmérséklet a kemencében",
+        "hot_hint": "A drótok forró vége. A jelölés 1000 °C-nál áll.",
+        "cold": "A kapocs hőmérséklete",
+        "cold_hint": "A drótok hideg vége. A jelölés 20 °C-nál áll, ez egy szoba.",
+        "volts": "Feszültség a műszeren",
+        "cold_mv": "A kapocs táblázati értéke",
+        "hot_mv": "A kemence táblázati értéke",
+        "slope": "Feszültség fokonként a kemencében",
+        "uncorrected": "A kapocs nélkül leolvasva",
+        "added": "A kapocs fokait hozzáadva",
+        "status": {
+          "same": "Kétszer ugyanaz a drót: az oda- és a visszaút kioltja egymást, és a műszer semmit sem mutat, bármilyen forró a kemence.",
+          "counted": "{{u}} mV a mért érték, ehhez jön {{cold}} mV a kapocsért: az összeghez a táblázat szerint {{hot}} °C tartozik, a kemence hőmérséklete.",
+          "level": "Mindkét vég {{hot}} °C-os. Különbség nélkül nincs feszültség, és a műszer 0 °C-ot olvas le.",
+          "ice": "{{u}} mV. A kapocs 0 °C-os, ahol a táblázat is kezdődik: a műszer helyesen {{hot}} °C-ot olvas le.",
+          "alone": "{{u}} mV. A műszer {{read}} °C-ot olvas le, {{off}} °C-kal kevesebbet: hiányzik a kapocs hőmérséklete."
+        }
+      },
+      "model": {
+        "intro": "Ahol egy drót a forrótól a hidegig ér, a hőmérséklet esése mentén kis elektromos feszültség keletkezik: ez a Seebeck-hatás. Hogy fokonként mekkora, a fémtől függ.",
+        "along": "A műszer a két drót különbségét látja, a kapocs és a kemence közötti összes fokra összeadva. Ahol a hőmérséklet nem változik, ott semmi sem adódik hozzá, magánál a hegynél sem.",
+        "difference": "Ezért egy drótpárhoz egyetlen E táblázat elég, amely 0 °C-nál nulláról indul. A feszültség két táblázati érték különbsége.",
+        "reading": "Átrendezve ez maga a mérés: a feszültséghez hozzáadjuk a kapocs táblázati értékét, a kapocs hőmérsékletét pedig közönséges hőmérő méri. Az összeg mellett a táblázatban a kemence hőmérséklete áll.",
+        "numbers": "Ha a kemencében 1000 °C, a kapocsnál 20 °C van, a nikkel-króm és nikkel pár 40,48 mV-ot ad, a platinapár 9,47 mV-ot. Eggyel több fok a kemencében 39, illetve 11,5 mikrovoltot hoz, a volt milliomodrészeit. A „nikkel” ezen az oldalon röviden az alumelt jelenti: ez körülbelül 95 % nikkelt, valamint kevés alumíniumot, mangánt és szilíciumot tartalmazó ötvözet.",
+        "flame": "Egyes gázkészülékekben is van hőelem: a hegye az őrlángban van, az árama pedig nyitva tart egy mágnesszelepet. Ha a láng kialszik, a hegy lehűl, és a szelep bezár. Az ilyen szelepekhez a Wikipédia jellemzően 25 mV-ot ad meg, csatlakoztatott tekercs nélkül. Ennek az oldalnak a nikkelpárja ehhez körülbelül 620 °C-os hegyet igényelne, 20 °C-os kapocs mellett."
+      },
+      "computed": {
+        "table": "A nikkelpár (K típus) táblázata egy képlet, amelyet a NIST mérésekhez illesztett: a hőmérséklet kilenc hatványa, egy állandó és egy kis haranggörbe 127 °C körül. A platinapárnál (S típus) két polinom van, amelyek 1064,18 °C-nál csatlakoznak.",
+        "slope": "Hogy eggyel több fok mennyit hoz, az a táblázat meredeksége: a két drót Seebeck-együtthatójának különbsége.",
+        "backwards": "A feszültségtől a hőmérsékletig itt nincs képlet. A 0 és 1300 °C közötti tartományt 60-szor megfelezzük, és mindig az a fele marad, amelyben a keresett feszültség van.",
+        "real": "A valódi drótok eltérnek a táblázattól: a K típusnál a szűkebb tűrésosztály a hőmérséklet 0,4 %-át engedi meg, a tágabb 0,75 %-át, ez 1000 °C-nál 4 és 7,5 °C (a Wikipédia adatai). A forró kemencében a drótok öregszenek is, és a feszültségük elcsúszik.",
+        "left_out": "Nem számoljuk: mennyi idő alatt lesz a hegy olyan forró, mint a kemence, a műszeren átfolyó kis áramot és a kapocsnál lévő hőmérő hibáját."
+      },
+      "symbols": {
+        "V": "feszültség a műszeren",
+        "Splus": "a pozitív póluson lévő drót Seebeck-együtthatója",
+        "Sminus": "a negatív póluson lévő drót Seebeck-együtthatója",
+        "Th": "hőmérséklet a kemencében",
+        "Tk": "a kapocs hőmérséklete",
+        "E": "a drótpár táblázata, 0 °C-nál nulla",
+        "T": "hőmérséklet",
+        "ci": "a polinom illesztett számai",
+        "a0": "a haranggörbe magassága",
+        "a1": "a haranggörbe keskenysége, negatív",
+        "a2": "a haranggörbe közepe",
+        "S": "a pár feszültsége fokonként"
+      },
+      "sweet": {
+        "trick": "Így mérünk 1000 fokot: csak egy különbséget mérünk, és hozzáadjuk a hideg véget. A két drót azt mondja meg, mennyivel forróbb a kemence a kapocsnál. Ha a kapocs jeges vízben áll, ennyi elég. Ha melegebb, hiányzik egy darab, és ez a darab ugyanabban a táblázatban áll.",
+        "caption": "Mindig 1000 °C a kemencében, a kapocs 0, 20 és 50 °C-os. Hosszú sáv: mért feszültség. Rövid darab a végén: a kapocs táblázati értéke.",
+        "degrees": "Összeadni azonban csak millivoltot szabad, fokot nem. A platinapárnál, 50 °C-os kapoccsal a műszer 9,288 mV-ot mutat; ez önmagában 974 °C-ot jelentene. 974 meg 50 az 1024, vagyis 24 fokkal több a kelleténél. Mert 50 °C-nál egy fok csak 6,5 mikrovoltot hoz, 1000 °C-nál viszont 11,5-öt.",
+        "myth": "Gyakran mondják, hogy a feszültség az összekötött hegynél keletkezik. Valójában a drótok mentén keletkezik, ott, ahol a hőmérséklet változik. Ezért kell két különböző fém: ugyanaz a drót oda és vissza kioltja önmagát."
+      }
+    },
+    "checks": {
+      "symbols": {
+        "thermocouple_V": "feszültség a műszeren",
+        "thermocouple_E": "a drótpár táblázata, 0 °C-nál nulla",
+        "thermocouple_Th": "hőmérséklet a kemencében",
+        "thermocouple_Tk": "a kapocs hőmérséklete",
+        "thermocouple_S": "a pár feszültsége fokonként",
+        "thermocouple_T0": "a kapocs nélkül leolvasott hőmérséklet",
+        "thermocouple_dn": "a NIST számai a visszaúthoz, d₀-tól d₉-ig"
+      },
+      "cases": {
+        "thermocouple": {
+          "table_k": {
+            "title": "Nikkelpár 1000 °C-nál: 41,276 mV",
+            "setting": "Nikkel-króm és nikkel, 1000 °C a kemencében, 0 °C a kapocsnál.",
+            "reads": "A K típus táblázatában 1000 °C-nál 41,276 mV áll.",
+            "why": "A nikkelpár képletét ellenőrzi a nyomtatott táblázattal. Itt 41,2756 mV; a táblázat kerekítése megengedett."
+          },
+          "table_s": {
+            "title": "Platinapár 1000 °C-nál: 9,587 mV",
+            "setting": "Platina-ródium és platina, 1000 °C a kemencében, 0 °C a kapocsnál.",
+            "reads": "Az S típus táblázatában 1000 °C-nál 9,587 mV áll.",
+            "why": "A platinapár képletét ellenőrzi a nyomtatott táblázattal. Itt 9,5871 mV; a táblázat kerekítése megengedett."
+          },
+          "cold_end": {
+            "title": "A kapocs is számít: 40,478 mV",
+            "setting": "Nikkel-króm és nikkel, 1000 °C a kemencében, 20 °C a kapocsnál.",
+            "reads": "A feszültség E(1000 °C) − E(20 °C), vagyis 41,276 − 0,798 mV.",
+            "why": "Azt ellenőrzi, hogy a műszer különbséget lát. Itt 40,4775 mV; a két táblázati érték kerekítése megengedett."
+          },
+          "forgotten": {
+            "title": "Az elfelejtett kapocs: 974,0 °C",
+            "setting": "Platina-ródium és platina, 1000 °C a kemencében, 50 °C a kapocsnál. Az összehasonlított mező: „A kapocs nélkül leolvasva”.",
+            "reads": "A NIST külön számokat ad a feszültségtől a hőmérsékletig vezető úthoz. Ezekkel 9,587 − 0,299 = 9,288 mV-ból 974,0 °C lesz.",
+            "why": "A táblázat visszafelé olvasását ellenőrzi, amely itt a NIST fordított képlete nélkül történik. Annyi megengedett, amennyit a kerekített feszültségek kitesznek, körülbelül egy tizedfok."
+          },
+          "sensitivity": {
+            "title": "Körülbelül 41 mikrovolt fokonként",
+            "setting": "Nikkel-króm és nikkel, 100 °C a kemencében, 0 °C a kapocsnál.",
+            "reads": "A Wikipédia a K típusnak körülbelül 41 µV/°C érzékenységet ad. Ez 100 °C-ra 4,1 mV.",
+            "why": "A táblázatot a szokásos ökölszabályhoz méri. Itt 4,096 mV; a 41 kerekítése megengedett."
+          },
+          "slope": {
+            "title": "Eggyel több fok 1000 °C-nál: 39,0 µV",
+            "setting": "Nikkel-króm és nikkel, 1000 °C a kemencében. Az összehasonlított mező: „Feszültség fokonként a kemencében”.",
+            "reads": "Az E táblázat a Seebeck-együtthatók integrálja, a meredeksége tehát a kettő különbsége.",
+            "why": "A képlet meredekségét ellenőrzi a táblázat szomszédos értékeivel. Itt 38,98 µV/K; a táblázat kerekítése 0,05-öt enged meg.",
+            "step": "A táblázatban 990 °C-nál 40,885 mV, 1010 °C-nál 41,665 mV áll. A különbség 0,780 mV 20 °C-on, fokonként tehát 0,0390 mV, azaz 39,0 µV."
+          }
+        }
+      }
+    }
+  }
+}

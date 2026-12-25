@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "franckhertz": {
+      "at": {
+        "tube": "Un tubo di vetro senz’aria, con un po’ di vapore di mercurio. A sinistra un filo incandescente emette elettroni. Una tensione li attira verso una griglia, a destra. Chi la attraversa deve ancora vincere una piccola tensione contraria per raggiungere la piastra. Quello che vi arriva si misura come corrente.",
+        "history": "A Berlino, nel 1914, James Franck e Gustav Hertz alzarono la tensione leggendo la corrente. Saliva, crollava, risaliva e crollava di nuovo, a intervalli da 4,8 a 5,0 volt. Qui gli elettroni li conta lei."
+      },
+      "view_tube": "Il tubo di lato: gli elettroni volano dal filo alla griglia attraverso il gas; sotto, l’energia di uno di loro",
+      "view_curve": "Quanti elettroni arrivano a ogni tensione",
+      "view_trick": "Un dente di sega: l’energia che resta a un elettrone alla griglia, secondo la tensione",
+      "scene": {
+        "wire": "Filo caldo",
+        "mesh": "Griglia",
+        "plate": "Piastra",
+        "energy": "Energia di un elettrone, eV",
+        "way": "Dal filo alla griglia: 7 mm",
+        "counted": "{{n}} su 200 arrivati"
+      },
+      "play": {
+        "title": "Alzi la tensione",
+        "hint": "La tensione sale da sola fino a 40 volt, e a ogni passo si contano 200 elettroni. Oppure la regoli con il cursore. Ricominciando si riparte da zero, con altri elettroni.",
+        "gas": "Che cosa c’è nel tubo",
+        "mercury": "Mercurio",
+        "neon": "Neon",
+        "empty": "niente",
+        "volts": "Tensione",
+        "volts_hint": "Tra il filo e la griglia. Ogni volt dà a un elettrone un elettronvolt (eV) di energia su tutto il tragitto. I segni: porzioni intere del gas.",
+        "hold": "Tensione contraria",
+        "hold_hint": "Tra la griglia e la piastra. Ferma chi ha troppa poca energia rimasta. Senza di essa i crolli non si vedrebbero.",
+        "way": "Tragitto fino all’urto",
+        "way_hint": "Quanto un elettrone percorre ancora in media quando la sua energia basta per una porzione. Un vapore più caldo è più denso, e il tragitto più corto.",
+        "caption": "Fasce luminose: lì gli elettroni cedono la loro porzione. La luce del mercurio è ultravioletta e invisibile; qui è colorata. Tutti gli elettroni sono disegnati alla stessa velocità; la scia è tanto più lunga quanta più energia hanno.",
+        "status": {
+          "zero": "Nessuna tensione attira ancora gli elettroni.",
+          "weak": "{{volts}} sono troppo pochi: nessun elettrone vince la tensione contraria di {{hold}}.",
+          "empty": "Niente è d’ostacolo: con {{volts}} arrivano tutti gli elettroni. Più tensione non cambia nulla, e nessun crollo segue.",
+          "bounce": "{{volts}} non bastano per una porzione intera di {{step}}. Gli elettroni rimbalzano e conservano la loro energia. Arriva il {{share}} %.",
+          "stuck": "Porzioni intere da {{step}} per cui bastano {{volts}}: {{n}}. Chi le ha cedute tutte conserva {{left}}, troppo poco per la piastra. Arriva il {{share}} %.",
+          "again": "Porzioni intere da {{step}} per cui bastano {{volts}}: {{n}}. Chi le ha cedute tutte conserva {{left}}; basta se vola bene in avanti. Arriva il {{share}} %."
+        },
+        "share": "Arrivano, da calcolo",
+        "counted": "Contati su 200",
+        "left": "Resta alla griglia",
+        "first": "Prima porzione dopo",
+        "spacing": "Da picco a picco",
+        "wave": "Luce degli atomi",
+        "speed": "Velocità con una porzione"
+      },
+      "chart": {
+        "caption": "Punti: 200 elettroni ciascuno, contati. Linea: calcolata. Tratteggio: le tensioni a cui la quota crolla.",
+        "axis_share": "Arrivati, %",
+        "axis_volts": "Tensione, V"
+      },
+      "trick": {
+        "caption": "L’energia alla griglia dopo tutte le porzioni dovute, per il mercurio. Più tensione non significa sempre più energia all’arrivo.",
+        "too_little": "troppo poco per la piastra",
+        "axis_left": "Energia alla griglia, eV"
+      },
+      "sweet": {
+        "answer": "Lo si vede dalla corrente, che crolla a certe tensioni. Se un atomo di mercurio accettasse qualunque quantità di energia, anche minima, gli elettroni sarebbero frenati a poco a poco, un po’ a ogni tensione. Invece non prende nulla finché un elettrone non porta 4,9 elettronvolt, e allora li prende tutti insieme.",
+        "numbers": "In questo modello a 4,9 volt arriva ancora il 69 % degli elettroni, a 5,0 volt il 4 %. Appena prima della griglia hanno ceduto tutta la loro energia e non vincono più la tensione contraria. Con più tensione ciò accade più indietro, e sul resto del tragitto raccolgono nuova energia. A 9,8 volt basta per la seconda porzione.",
+        "light": "E la porzione torna fuori: l’atomo la restituisce come luce. Franck e Hertz videro che 4,9 volt corrispondono a una riga ultravioletta già nota del mercurio, 253,6 nm. Con il tubo vuoto i crolli non ci sono; provi qui sopra."
+      },
+      "model": {
+        "gain": "La tensione tira ovunque con la stessa forza. Un elettrone che non cede nulla per strada guadagna la stessa energia a ogni millimetro. Alla griglia ha tanti elettronvolt quanti sono i volt applicati.",
+        "bounce": "Sotto i 4,9 eV rimbalza sugli atomi come una pallina da ping-pong su un’automobile. Un atomo di mercurio pesa circa 366 000 volte tanto, perciò un rimbalzo costa in media solo circa una parte su 180 000 dell’energia. Il modello la considera nulla.",
+        "hit": "Da 4,9 eV in poi un urto può portare l’atomo sul suo gradino. Non accade subito, ma al primo urto adatto: a ogni tratto cala la quota di elettroni che hanno ancora la loro porzione. Nel modello un tale urto costa all’elettrone esattamente 4,9 eV.",
+        "through": "Dopo tanti urti, alla griglia gli elettroni volano in ogni direzione. Contro la tensione contraria conta solo il moto in avanti. Perciò anche di quelli veloci ne arriva solo una parte: nel modello il 69 % a 4,9 eV contro 1,5 volt.",
+        "wave": "L’atomo ridiscende ed emette la porzione come luce. A 4,9 eV corrisponde un’onda di 253 nm; se ne misurano 253,6. La differenza viene dal fatto che 4,9 è arrotondato.",
+        "neon": "Con il neon la luce diventa visibile. La sua porzione è più grande, 18,7 eV. L’atomo scende dapprima solo fino a 16,6 eV e brilla di arancione. A 37,4 volt nel tubo stanno sospesi due strati luminosi, uno a metà e uno alla griglia.",
+        "meaning": "Franck e Hertz presero dapprima i 4,9 volt per la tensione che strappa un elettrone all’atomo. Nel 1915 Niels Bohr li interpretò come un salto a un gradino più alto nell’atomo, e così li si intende oggi.",
+        "to_balmer": "I gradini di un atomo, letti nella sua luce:",
+        "to_photoeffect": "Anche la luce cede la sua energia solo a porzioni:",
+        "to_millikan": "E anche la carica esiste solo a porzioni:"
+      },
+      "computed": {
+        "queue": "Ogni elettrone è calcolato a sé. Ogni 4,9 volt lungo il tragitto scade una porzione. Viene pagata solo all’urto successivo, un tratto casuale più in là, e mai prima della precedente. È una coda, come a una cassa. Il caso viene da un generatore di numeri casuali.",
+        "sum": "La linea del grafico non ha bisogno del caso. Per ogni numero di porzioni ancora dovute, la probabilità è portata da una scadenza alla successiva. Poi si somma la parte di ogni gruppo che raggiunge la piastra.",
+        "real": "Un tubo vero è più del modello. Il mercurio ha tre gradini vicini, a 4,67, 4,89 e 5,46 eV. In una misura del 2006 la distanza da crollo a crollo cresceva da 4,78 a 5,03 volt. I ricercatori la spiegano con elettroni che urtano tardi e cedono allora più del gradino più basso. Nel modello tutti perdono lo stesso e, se il tragitto fino all’urto è breve, la distanza resta uguale.",
+        "left_out": "Il tragitto medio fino all’urto parte da 0,05 mm; quella misura trovava 0,097 mm a 145 °C e 0,022 mm a 190 °C. Per il neon trovava da 0,17 a 0,18 mm, in un tubo di 6 mm. La pagina parte anche lì da 0,05 mm e calcola con gli stessi 7 mm. Sono tralasciati l’energia degli elettroni all’uscita dal filo, la tensione tra metalli diversi, che sposta l’intera curva, e la rottura di atomi. Si mostra la quota, non la corrente: nel tubo vero i suoi picchi diventano sempre più alti."
+      },
+      "symbols": {
+        "E": "energia dell’elettrone",
+        "e": "carica dell’elettrone, in valore assoluto",
+        "U": "tensione tra filo e griglia",
+        "x": "posizione, dal filo",
+        "L": "distanza dal filo alla griglia",
+        "dE": "energia che costa in media un rimbalzo",
+        "m": "massa dell’elettrone",
+        "M": "massa dell’atomo",
+        "q": "quota di elettroni che dopo il tratto s hanno ancora la loro porzione",
+        "s": "tratto da quando l’energia basta per la porzione",
+        "ell": "tragitto medio fino all’urto",
+        "P": "quota che raggiunge la piastra",
+        "V": "tensione contraria",
+        "lambda": "lunghezza d’onda della luce",
+        "h": "costante di Planck",
+        "c": "velocità della luce",
+        "E1": "una porzione: 4,9 eV per il mercurio, 18,7 eV per il neon",
+        "xk": "punto in cui è ceduta la k-esima porzione",
+        "sk": "tratto casuale fino all’urto, in media ℓ",
+        "k": "numero della porzione",
+        "n": "numero di porzioni ancora dovute",
+        "pn": "probabilità che alla griglia siano ancora dovute n porzioni",
+        "r": "quello che resta alla griglia quando tutte le porzioni sono cedute"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "franckhertz_e": "carica dell’elettrone, in valore assoluto",
+        "franckhertz_E1": "una porzione: 4,9 eV per il mercurio, 18,7 eV per il neon",
+        "franckhertz_lambda": "lunghezza d’onda della luce",
+        "franckhertz_h": "costante di Planck",
+        "franckhertz_c": "velocità della luce",
+        "franckhertz_m": "massa dell’elettrone",
+        "franckhertz_L": "distanza dal filo alla griglia",
+        "franckhertz_U": "tensione tra filo e griglia",
+        "franckhertz_P": "quota che raggiunge la piastra",
+        "franckhertz_V": "tensione contraria",
+        "franckhertz_ell": "tragitto medio fino all’urto",
+        "franckhertz_r": "quello che resta alla griglia quando tutte le porzioni sono cedute",
+        "franckhertz_U1": "tensione a cui la quota crolla per la prima volta",
+        "franckhertz_dU": "distanza media da crollo a crollo",
+        "franckhertz_U412": "tensioni al 4° e al 12° crollo",
+        "franckhertz_v": "velocità dell’elettrone",
+        "franckhertz_x1": "posizione del primo strato luminoso, dal filo",
+        "franckhertz_q0": "quota che alla griglia ha ancora la sua porzione"
+      },
+      "cases": {
+        "franckhertz": {
+          "first": {
+            "title": "Il primo crollo: 4,9 V",
+            "setting": "Nel tubo mercurio, tensione 4,9 V, tensione contraria 1,5 V, tragitto fino all’urto 0,05 mm.",
+            "reads": "La quota crolla appena la tensione basta per una porzione intera.",
+            "why": "Verifica dove la curva calcolata crolla per la prima volta. La si percorre a passi di un decimo di volt."
+          },
+          "spacing": {
+            "title": "Da crollo a crollo: 4,89 V misurati",
+            "setting": "Nel tubo mercurio, tensione 40 V, tensione contraria 1,5 V, tragitto fino all’urto 0,05 mm.",
+            "reads": "La tensione dal 4° al 12° crollo di un tubo vero, divisa per otto.",
+            "why": "Verifica la distanza su una misura del 2006. La pagina ha sempre 4,9; è ammesso lo 0,5 %, perché le distanze vere crescono da 4,78 a 5,03 V e si confronta solo la media."
+          },
+          "light": {
+            "title": "La luce del mercurio: 253,6 nm",
+            "setting": "Nel tubo mercurio, tensione 4,9 V, tensione contraria 1,5 V, tragitto fino all’urto 0,05 mm.",
+            "reads": "Più grande è la porzione, più corta è l’onda della luce che la porta via.",
+            "why": "Verifica se 4,9 eV corrispondono alla riga nominata da Franck e Hertz. La pagina dà 253,0 nm; è ammesso lo 0,3 %, perché 4,9 è arrotondato."
+          },
+          "speed": {
+            "title": "Velocità di un elettrone di 4,9 eV: 1,3 milioni di m/s",
+            "setting": "Nel tubo mercurio, tensione 4,9 V, tensione contraria 1,5 V, tragitto fino all’urto 0,05 mm.",
+            "reads": "La velocità segue dall’energia di moto.",
+            "why": "Verifica la conversione dell’energia in velocità. La pagina dà 1,313 milioni di m/s; è ammesso l’1,5 %, perché la fonte arrotonda a due cifre."
+          },
+          "neon": {
+            "title": "Neon a 37,4 V: il primo strato a 3,5 mm",
+            "setting": "Nel tubo neon, tensione 37,4 V, tensione contraria 1,5 V, tragitto fino all’urto 0,05 mm.",
+            "reads": "Dove l’energia guadagnata basta per la prima volta per una porzione, il gas brilla.",
+            "why": "Verifica la posizione dello strato luminoso. La fonte lo colloca, a 37,4 volt, a metà tra filo e griglia; con i 7 mm con cui calcola questa pagina sono 3,5 mm."
+          },
+          "share": {
+            "title": "Vapore rado a 6,9 V: arriva il 25,9 %",
+            "setting": "Nel tubo mercurio, tensione 6,9 V, tensione contraria 1,5 V, tragitto fino all’urto 0,5 mm.",
+            "reads": "Due gruppi: chi ha ancora la sua porzione prosegue con tutta l’energia, gli altri con il resto.",
+            "why": "Verifica la quota dove è dovuta al massimo una porzione e la si può calcolare a mano. Per questo il tragitto fino all’urto è dieci volte quello iniziale.",
+            "step": "Nessuna fonte dà questo numero. A 6,9 V una porzione è dovuta sugli ultimi 2,0 V del tragitto, cioè 2,03 mm. Dopo 2,03 mm l’1,7 % non l’ha ancora ceduta. Da entrambi i gruppi la tensione contraria toglie la parte il cui moto in avanti non basta."
+          }
+        }
+      }
+    }
+  }
+}

@@ -124,7 +124,7 @@ function aloneAtm(name: Liquid, celsius: number): number {
 }
 
 /** The activity coefficients `γ₁` and `γ₂` after van Laar. */
-function eagerness(pair: Pair, pct: number): readonly [number, number] {
+export function eagerness(pair: Pair, pct: number): readonly [number, number] {
   const [, , first, second] = PAIRS[pair];
   if (first === 0) return [1.0, 1.0];
   const x = ofMolecules(pair, pct);

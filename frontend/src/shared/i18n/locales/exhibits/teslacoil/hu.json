@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "teslacoil": {
+      "at": {
+        "coil": "Alul néhány vastag huzalmenet fekszik, benne magas tekercs áll nagyon sok vékony menettel, a tetején csupasz gömb vagy fémgyűrű ül. Az áramforrástól nem vezet huzal a magas tekercshez. A gömbről mégis villámok csapnak a levegőbe. Nikola Tesla 1891-ben találta fel.",
+        "page": "Itt egyetlen kisülést lát, mintegy 170 000-szeresen lelassítva: hogyan tűnik el az energia alul, és hogyan bukkan fel felül. A két kört el is hangolhatja."
+      },
+      "view_scene": "Balra az alsó kör kondenzátorral, szikraközzel és néhány menettel, középen a magas tekercs a gömbbel, jobbra három oszlop: hol van éppen az energia",
+      "view_chart": "Két görbe az időben: az alsó feszültség elhal, miközben a felső növekszik, és fordítva",
+      "view_tuning": "Az ideális feszültség hányada az elhangolás függvényében három csatolásnál: középen csúcs, annál keskenyebb, minél lazább a csatolás",
+      "scene": {
+        "gap": "szikraköz",
+        "energy": "energia",
+        "below": "lent",
+        "above": "fent",
+        "heat": "hő"
+      },
+      "chart": {
+        "first": "alsó feszültség, kV",
+        "second": "felső feszültség, kV",
+        "time": "idő a szikra óta, µs",
+        "caption": "Mindkét feszültség az időben, mindegyik a maga léptékében. Szaggatva: innen üt át a levegő a gömbnél. Ha nincsenek vonalak, ez a határ a kép fölött van."
+      },
+      "trick": {
+        "axis": "alsó kör gyorsabb, %",
+        "caption": "Az ideális feszültség legfeljebb mekkora része jön létre, ha az alsó kör túl lassan (balra) vagy túl gyorsan (jobbra) rezeg. Veszteség nélkül számolva, három k csatolásra."
+      },
+      "play": {
+        "title": "Gyújtsa be a tekercset",
+        "hint": "Először nézze meg, hogyan vándorol fel, majd vissza az energia. Aztán hangolja el az alsó kört 10%-kal, és hasonlítsa össze a legnagyobb feszültséget.",
+        "caption": "Mintegy 170 000-szer lassabb a valóságnál; 120 µs után elölről kezdődik. A gömbnél a villámok csak azt jelzik, hogy a feszültség elég nagy hozzájuk. A számításban nem szerepelnek.",
+        "time": "Időpont",
+        "time_hint": "A szikraközben ugró szikra óta eltelt idő. Ha húzza, a rajz megáll.",
+        "tuning": "Az alsó kör elhangolása",
+        "tuning_hint": "Mennyivel gyorsabban (+) vagy lassabban (−) rezeg az alsó kör önmagában, mint a felső. 0-nál összhangban vannak. A valódi tekercsnél ehhez az alsó tekercs egyik leágazását tolják el.",
+        "coupling": "Csatolás (k)",
+        "coupling_hint": "Mennyit oszt meg a két tekercs a mágneses térből: 0 semmit, 1 mindent. A jelölések: 0,05 és 0,2, a szokásos Tesla-tekercsek e kettő közé esnek, valamint 0,6.",
+        "capacitor": "Alsó kondenzátor (C₁)",
+        "capacitor_hint": "Nagyobb kapacitás azonos feszültségen több energiát tárol. Az alsó tekercs vele együtt változik, hogy az ütem ugyanaz maradjon.",
+        "volts": "Töltőfeszültség (V₁)",
+        "volts_hint": "Ennél a feszültségnél ugrik át a szikra a szikraközön, és zárja az alsó kört.",
+        "loss": "Veszteség alul rezgésenként",
+        "loss_hint": "Ennyivel csökkenne minden alkalommal az alsó kör rezgése önmagában, főleg a szikra hője miatt. Felül ez itt mindig 1%.",
+        "peak_tile": "Legnagyobb felső feszültség",
+        "ideal_tile": "Ideális, veszteség nélkül",
+        "gain_tile": "Ideális erősítés √(C₁/C₂)",
+        "joules_tile": "Energia a kondenzátorban",
+        "handover_tile": "Egy átadás ideje, veszteség nélkül",
+        "handover_note": "{{n}} rezgés a felső körben",
+        "low_tile": "Alacsonyabb frekvencia",
+        "high_tile": "Magasabb frekvencia",
+        "first_tile": "Alsó tekercs, L₁",
+        "second_tile": "Felső tekercs, L₂",
+        "status": {
+          "peak": "Felül legfeljebb {{u}} kV jön létre, {{us}} µs-mal a szikra után; ekkor az energia {{pct}}%-a van ott.",
+          "tuned": "A két kör összhangban van.",
+          "detuned": "A körök el vannak hangolva: még veszteség nélkül is az ideális feszültségnek legfeljebb {{pct}}%-a volna lehetséges.",
+          "sparks": "Ez elég a villámokhoz: ennél a gömbnél a levegő {{breaks}} kV-tól üt át.",
+          "dark": "Villámokhoz ez kevés: ennél a gömbnél {{breaks}} kV kell."
+        }
+      },
+      "model": {
+        "intro": "Egy kondenzátor és egy tekercs együtt rezgőkört alkot: a töltés ide-oda áramlik a tekercsen át, mint egy inga. A Tesla-tekercsben kettő van belőle. Az alsónak nagy kondenzátora és kevés menete van, a felsőnek nagyon sok menete és alig van kapacitása, csak maguké a meneteké és a gömbé. Egy transzformátor addig tölti az alsó kondenzátort, míg a szikraközben szikra nem ugrik át. A szikra zárja a kört, és megkezdődik a rezgés.",
+        "frequency": "Azt, hogy egy kör önmagában milyen gyorsan rezeg, a tekercs és a kondenzátor együtt szabja meg. A két kört úgy építik, hogy f₁ = f₂ legyen.",
+        "handover": "Az alsó tekercs megosztja mágneses terének egy kis részét a felsővel. Alul minden rezgés egy kis lökést ad a felsőnek. Azonos ütemben a lökések összeadódnak: felül a rezgés nő, alul elhal, míg szinte minden energia fent van. Aztán az egész visszafelé játszódik le, és így megy ide-oda, mint két csatolt ingánál.",
+        "energy": "Veszteség nélkül a végén ugyanannyi energia van a felső körben, mint kezdetben az alsó kondenzátorban. A kondenzátor energiája a kapacitás fele szorozva a feszültség négyzetével.",
+        "volts": "V₂-re rendezve: ugyanaz az energia sokkal kisebb kapacitásban sokkal nagyobb feszültséget jelent. Ez a válasz az oldal kérdésére. Nem a menetszámok aránya számít, mint a közönséges transzformátornál.",
+        "numbers": "Számokban: alul 47 nF 20 kV-on, ez 9,4 J. Felül 25 pF, 1880-szor kevesebb. Ennek négyzetgyöke 43,4, így 867 kV volna lehetséges. Az itt feltett veszteségekkel ebben a modellben az energia 86%-a ér fel, és 805 kV jön ki, 21,6 milliomod másodperc múlva. Addig a felső kör 4,7-szer rezgett.",
+        "air": "Egy valódi, villámokat szóró tekercs nem jut ilyen magasra. A levegő centiméterenként mintegy 30 kV-ot bír ki. Egy szabadon álló, 15 cm sugarú gömbnél ez 450 kV-nál következik be, élnél vagy csúcsnál sokkal hamarabb. Ekkor töltés szivárog a levegőbe, és a feszültség alig nő tovább. A modell ezzel az elszivárgással nem számol."
+      },
+      "computed": {
+        "circuits": "A két kört együtt számoljuk, a szikrától kezdve. Kezdetben minden energia az alsó kondenzátorban van, és sehol sem folyik áram.",
+        "equations": "Mindkét körben ki kell egyenlítődniük a feszültségeknek: a saját tekercsen, a másik tere miatt, az ellenálláson és a kondenzátoron. Egy vessző a másodpercenkénti változást, két vessző e változás változását jelenti.",
+        "split": "Összekapcsolva két azonosan hangolt körnek már nem egy, hanem két frekvenciája van: itt 218,7 helyett 209 és 230,5 kHz. A kettő együtt lebegést ad. A T idő, fél lebegés múlva az energia odaát van: itt 22,7 µs után. Veszteségekkel a legmagasabb pontot kicsit hamarabb éri el.",
+        "detuned": "Ha a körök különböző gyorsan rezegnek, az energiának csak egy része megy át. Ekkor az ideális feszültségnek legfeljebb ez a hányada jön létre. Veszteségmentes körökre levezetve.",
+        "steps": "Veszteségekkel a kisülést 1200, egyenként 0,1 µs-os lépésben követjük. Mivel az egyenletek lineárisak, minden lépés a kerekítéstől eltekintve pontos; a legnagyobb feszültséget a lépések között is keressük. A két tekercs közös mágneses tere az energiában fele-fele arányban számít alulra és felülre.",
+        "values": "Honnan valók a számok: a 47 nF, a 20 kV és a 25 pF Richie Burnett egyik számpéldájában szerepel, a 218,7 kHz az oldalain egy másik tekercshez tartozik. A két tekercs, 11,3 µH és 21,2 mH, ezekből következik. A veszteségek feltevések: alul rezgésenként 2%, felül 1%. Ezekkel az energia 86%-a ér fel; a Wikipédia szerint a modern tekercseknél több mint 85%.",
+        "left_out": "Kihagyva: a felső villámok, amelyek energiát vesznek el és korlátozzák a feszültséget; hogy az alsó szikra nem minden rezgésben ugyanakkora hányadot veszít, és egyszer kialszik; hogy a magas tekercs hosszú, és nem mindenütt ugyanaz az áram folyik benne; valamint az újratöltés a következő szikráig."
+      },
+      "sweet": {
+        "trick": "Az ütem számít. Aki jó ritmusban löki a hintát, annak kevés erő is elég. Ha az alsó kör 10%-kal túl lassan rezeg, a felső öt rezgése után fél rezgéssel van lemaradva: ekkor minden lökés fékez, ahelyett hogy hajtana, és az energia visszafolyik, mielőtt mind felérne. 805 helyett 566 kV jön ki, 20%-kal lassabbnál 337 kV. Pedig a kondenzátorban ugyanannyi energia van, mint előbb.",
+        "coupling": "Minél szorosabb a csatolás, annál gyorsabb az átadás: k = 0,05-nél 46 µs, 0,1-nél 23 µs, 0,2-nél 11 µs. A gyors átadás több elhangolást bocsát meg, és útközben kevesebbet veszít. Az ideális feszültség közben nem változik. Paul Drude 1904-ben kiszámolta, hogy nem túl nagy veszteségeknél k = 0,6 a legkedvezőbb: ekkor a magasabb frekvencia pontosan kétszerese az alacsonyabbnak.",
+        "quench": "Tulajdonképpen az alsó szikrának ki kellene aludnia, amint minden energia fent van: akkor az alsó kör nyitott volna, és az energia nem térhetne vissza. Burnett szerint ez elsőre alig sikerül, mert a szikraköz levegője még túl forró. Itt a szikra tovább ég, ezért látja az energiát újra lejönni."
+      },
+      "symbols": {
+        "f": "az alsó és a felső kör frekvenciája, külön-külön",
+        "L": "az alsó és a felső tekercs induktivitása",
+        "C": "az alsó és a felső kör kapacitása",
+        "V1": "az alsó kondenzátor feszültsége gyújtáskor",
+        "V2": "ideális felső feszültség: összhangban, veszteség nélkül",
+        "V": "a legnagyobb felső feszültség",
+        "q": "az alsó és a felső kondenzátor töltése",
+        "R": "az alsó és a felső veszteségeket képviselő ellenállás",
+        "M": "a két tekercs kölcsönös induktivitása",
+        "k": "csatolás, 0 és 1 között",
+        "fpm": "az összekapcsolt körök magasabb és alacsonyabb frekvenciája",
+        "falone": "a két kör közös frekvenciája önmagában",
+        "T": "egy átadás ideje",
+        "delta": "az elhangolás mértéke, összhangban 0"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "teslacoil_V1": "az alsó kondenzátor feszültsége gyújtáskor",
+        "teslacoil_V2": "ideális felső feszültség: összhangban, veszteség nélkül",
+        "teslacoil_V": "a legnagyobb felső feszültség",
+        "teslacoil_k": "csatolás, 0 és 1 között",
+        "teslacoil_f": "a két kör közös frekvenciája önmagában",
+        "teslacoil_delta": "az elhangolás mértéke, összhangban 0",
+        "teslacoil_f12": "az alsó és a felső kör frekvenciája, külön-külön",
+        "teslacoil_C1": "az alsó kondenzátor kapacitása",
+        "teslacoil_C2": "a felső kapacitás",
+        "teslacoil_low": "az összekapcsolt körök alacsonyabb frekvenciája",
+        "teslacoil_high": "az összekapcsolt körök magasabb frekvenciája",
+        "teslacoil_W": "a feltöltött kondenzátor energiája"
+      },
+      "cases": {
+        "teslacoil": {
+          "joules": {
+            "title": "A kondenzátor energiája: 9,4 J",
+            "setting": "47 nF, 20 kV-ra töltve: ennek az oldalnak a kezdete.",
+            "reads": "A szerző ugyanerre a kondenzátorra 9,4 J-t számol ki.",
+            "why": "Azt az energiát ellenőrzi, amelyből minden más kiindul."
+          },
+          "volts": {
+            "title": "Minden felül: 867 kV",
+            "setting": "Alul 47 nF 20 kV-on, felül 25 pF. Az „Ideális, veszteség nélkül” mezőt hasonlítjuk össze.",
+            "reads": "A szerzőnél ugyanaz a 9,4 J 25 pF-ban 867 kV-ot ad.",
+            "why": "Az oldal lényegét ellenőrzi: a feszültség a kapacitások arányából következik. Ez az oldal 867,2 kV-ot ad, a forrás három jegyre kerekít."
+          },
+          "split": {
+            "title": "Egy frekvenciából kettő lesz: 209 kHz",
+            "setting": "Mindkét kör önmagában 218,7 kHz-en, a csatolás 0,1. A két frekvencia közül az alacsonyabbat hasonlítjuk össze.",
+            "reads": "A színképnek két csúcsa van, 209 és 230 kHz-nél.",
+            "why": "Azt ellenőrzi, mennyire választja szét a csatolás a frekvenciákat; ebből következik, meddig tart egy átadás. Ez az oldal 208,5 kHz-et ad."
+          },
+          "twice": {
+            "title": "0,6-os csatolás: pontosan a kétszerese",
+            "setting": "A két kör összhangban, a csatolás 0,6. A magasabb frekvencia és az alacsonyabb hányadosát hasonlítjuk össze.",
+            "reads": "A 2ω₁ = ω₂ feltételhez 0,6-os csatolás kell. Így tervezték a svájci villigeni Paul Scherrer Intézet 500 kV-os impulzusgenerátorát.",
+            "why": "A két frekvenciát a laza csatolástól távol ellenőrzi, ahol a kis k-ra érvényes közelítés csődöt mondana."
+          },
+          "drude": {
+            "title": "Drude 1904-es számítása: 87%",
+            "setting": "0,6-os csatolás és alul 25,2% veszteség: a felső 1%-kal ez átlagosan Drude 0,15-ös csillapításának felel meg. A legnagyobb feszültség és az ideális hányadosát hasonlítjuk össze.",
+            "reads": "Drude 1,74-et kap a csillapítás nélkül adódó 2 helyett: 13%-kal kevesebbet.",
+            "why": "A veszteséges, lépésenkénti számítást egy független, kézzel végzetthez méri. Ez az oldal 0,868-at ad; Drude elhanyagolta, hogy a veszteségek kissé eltolják a frekvenciákat."
+          },
+          "detuned": {
+            "title": "10%-os elhangolás: a feszültség 69%-a",
+            "setting": "Az alsó kör 10%-kal lassabb a felsőnél, a csatolás 0,1. Az állapotsorban szereplő, veszteség nélküli hányadot hasonlítjuk össze.",
+            "reads": "Ha a körök nincsenek pontosan egyformára hangolva, az energia csak részben megy át.",
+            "why": "Az elhangolt körök képletét ellenőrzi. A számértéket egyik forrás sem adja meg.",
+            "step": "Az ellenállás nélküli két egyenletből két frekvencia következik; a felső feszültség két, ezekkel rezgő, egyforma nagyságú rezgés különbsége. δ = 0,9 − 1/0,9 = −0,2111 és 2k = 0,2 mellett δ/2k = −1,0556, a hányad pedig 1/√(1 + 1,0556²) = 0,6877."
+          }
+        }
+      }
+    }
+  }
+}

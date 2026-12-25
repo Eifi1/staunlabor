@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "bloodflow": {
+      "at": {
+        "probe": "Une sonde envoie de l’ultrason dans une artère, un son que personne n’entend. Le sang en renvoie une petite partie. Comme il bouge, cet écho est un peu plus aigu que le son de la sonde, ou plus grave si le sang s’éloigne.",
+        "you": "Ici, vous tenez la sonde. Vous réglez son angle, la vitesse du sang et le son de la sonde. Activez le son, et vous entendez la différence au rythme du cœur."
+      },
+      "view_scene": "En haut, l’artère avec le sang qui coule et la sonde à son angle ; en bas, la différence entre l’écho et la sonde pendant un battement",
+      "view_trick": "L’erreur sur la vitesse selon l’angle, si on prend celui-ci 5° trop grand : modérée jusqu’à 60°, puis en forte hausse",
+      "scene": {
+        "angle": "Angle {{deg}}°",
+        "probe": "Sonde",
+        "flow": "Le sang coule vers la droite, à présent à {{v}} cm/s",
+        "difference": "Écho moins son de la sonde, tel que lu, kHz",
+        "time": "temps dans le battement, s"
+      },
+      "chart": {
+        "off": "vitesse lue en trop, en %",
+        "angle": "angle réel"
+      },
+      "play": {
+        "title": "Tenez la sonde contre l’artère",
+        "hint": "Réglez l’angle sur 90°, puis sur 45°. Une fois, la différence disparaît ; l’autre fois, la pointe de la courbe saute de l’autre côté.",
+        "caption": "En couleur : ce que lit l’appareil. En fin : la différence réelle, tant qu’elle tient dans l’image. En tirets : plus et moins la moitié de la cadence des impulsions ; l’appareil ne peut lire qu’entre les deux. Les globules sont dessinés bien trop gros et bien trop lents.",
+        "angle_deg": "Angle avec le flux",
+        "angle_deg_hint": "À 0°, le sang coule droit vers la sonde, à 90° en travers, à 180° droit dans l’autre sens.",
+        "peak_cm_s": "Vitesse du sang, pointe",
+        "peak_cm_s_hint": "72 cm/s était la moyenne dans la carotide gauche de 50 hommes en bonne santé. Au plus lent, le sang a toujours ici 29 % de la pointe.",
+        "mhz": "Son de la sonde",
+        "mhz_hint": "En millions d’oscillations par seconde. Un son plus aigu agrandit la différence et réduit la vitesse lisible.",
+        "pulses_khz": "Cadence des impulsions",
+        "pulses_khz_hint": "Milliers d’impulsions par seconde. Avec plus d’impulsions, l’appareil lit un sang plus rapide, mais sans ambiguïté seulement moins profond.",
+        "volume": "Volume",
+        "sound_hint": "La différence sous forme de son, aussi aigu que l’appareil le lit. Dans une artère, tout le sang ne va pas à la même vitesse. Là, cela souffle au lieu de siffler.",
+        "shift": "Différence à la pointe",
+        "read": "L’appareil lit",
+        "speed": "D’où la vitesse",
+        "limit": "Vitesse lisible la plus haute",
+        "depth": "Sans ambiguïté jusqu’à",
+        "off": "Erreur, angle 5° trop grand",
+        "off_none": "si près de 90°, impossible à dire",
+        "across": "en travers, rien à lire",
+        "status": {
+          "silent": "L’écho est pratiquement à la même hauteur que le son de la sonde. Aucun son audible, bien que le sang coule.",
+          "toward": "À la pointe, l’écho est plus aigu de {{hz}} Hz que le son de la sonde. Avec l’angle, cela donne une vitesse de {{speed}} cm/s.",
+          "away": "À la pointe, l’écho est plus grave de {{hz}} Hz que le son de la sonde : le sang s’en éloigne, à {{speed}} cm/s.",
+          "backwards": "À la pointe, la différence est de {{hz}} Hz, plus que la moitié de la cadence des impulsions, {{limit}} Hz. L’appareil lit {{read}} cm/s au lieu de {{speed}} : le sang semble couler à l’envers.",
+          "slower": "À la pointe, la différence est de {{hz}} Hz, plus que la moitié de la cadence des impulsions, {{limit}} Hz. L’appareil lit {{read}} cm/s au lieu de {{speed}}, bien trop peu."
+        }
+      },
+      "sweet": {
+        "trick": "L’écho est à peine plus aigu que le son de la sonde : avec les valeurs de départ de cette page, 5 000 000 Hz deviennent 5 002 338 Hz à la pointe du battement. Il est difficile de mesurer un son aussi précisément. On mélange donc l’écho au son émis. Ensemble, ils enflent et faiblissent 2338 fois par seconde, et cela, c’est un son qu’on entend.",
+        "speed": "La vitesse du sang, d’après la différence mesurée. L’appareil connaît le son de la sonde ; l’angle, il faut le lui indiquer.",
+        "angle": "Beaucoup dépend de l’angle. À 90°, la différence disparaît, si vite que coule le sang. Et plus on s’approche de cet angle, plus une erreur coûte cher. Si l’on prend l’angle 5° trop grand, on lit 6 % de trop à 30°, 18 % à 60° et presque le double à 80°. Une revue spécialisée demande donc un angle inférieur à 60°.",
+        "caption": "De combien la vitesse sort trop haute si l’on prend l’angle 5° trop grand."
+      },
+      "model": {
+        "intro": "Le son est décalé deux fois. Si le sang coule vers la sonde, il rencontre chaque seconde plus d’ondes que la sonde n’en émet. Et pendant qu’il les renvoie, il continue d’avancer et les resserre encore. Les deux fois, c’est presque autant, d’où le deux de la formule.",
+        "shift": "De combien l’écho est plus aigu que le son de la sonde ; un moins veut dire plus grave. Seule compte la part de la vitesse dirigée vers la sonde.",
+        "angle": "Si on peut l’entendre, c’est grâce aux ordres de grandeur. Le sang coule à 0,72 m/s, le son court à 1540 m/s, et la sonde oscille cinq millions de fois par seconde. À 60°, cela fait 2338 Hz à la pointe du battement et 682 Hz au moment le plus lent, tous deux en plein domaine audible.",
+        "pulses": "Pour savoir de quelle profondeur vient un écho, l’appareil envoie des impulsions et attend. Il n’apprend ainsi quelque chose de la différence qu’une fois par impulsion. Jusqu’à la suivante, l’oscillation de la différence peut avancer d’un demi-tour au plus. Sinon, impossible de dire si elle allait en avant ou en arrière.",
+        "read": "Ce que lit l’appareil : la différence réelle, décalée d’autant de cadences entières qu’il faut pour tomber entre les deux limites.",
+        "wheel": "Au début de cette page, la limite est de 3000 Hz. Si l’on incline la sonde de 60° à 45°, la différence à la pointe monte à 3306 Hz. On lit −2694 Hz, et 72 cm/s en avant deviennent 59 cm/s en arrière. Seule la pointe saute ; là où le sang coule plus lentement, la courbe est juste.",
+        "depth": "Plus d’impulsions aident, mais pas sans fin : l’écho devrait être revenu avant que parte l’impulsion suivante. Avec 6000 impulsions par seconde, cela va jusqu’à 12,8 cm de profondeur, avec 8000 seulement 9,6 cm.",
+        "fastest": "Le sang le plus rapide encore lu correctement. Un son de sonde plus grave aide aussi : droit de face, à 0°, 72 cm/s sont mal lus à 5 MHz même avec 8000 impulsions, et correctement à 4 MHz.",
+        "cells": "L’écho vient des globules rouges. Shigeo Satomura, qui construisit au Japon avec Ziro Kaneko le premier appareil de ce genre, prenait encore le bruit pour des tourbillons dans le sang. C’est Kanemasa Kato, à Osaka, qui établit qu’il vient des globules, qui se déplacent à des vitesses différentes.",
+        "to_doppler": "Le même effet avec un klaxon, et ce qui se passe au-delà de la vitesse du son :",
+        "to_ultrasound": "Comment de tels échos deviennent une image :",
+        "to_strobe": "Une roue aussi semble tourner à l’envers si on la voit trop rarement :"
+      },
+      "computed": {
+        "beat": "Le cœur bat ici une fois par seconde. La courbe de la vitesse est choisie pour cette page, ce n’est pas une mesure. Seuls ses deux bouts sont mesurés, 72 et 21 cm/s : des moyennes dans la carotide commune gauche de 50 hommes en bonne santé au Bangladesh.",
+        "curve": "La vitesse du sang pendant un battement : en 0,12 s de la valeur la plus lente à la pointe, puis peu à peu le retour.",
+        "closed": "Tout le reste, ce sont des formules, sans pas de temps. La formule de la différence est une approximation. Elle s’écarte ici de la formule exacte de 0,13 % au plus. Pour le son, 1540 m/s partout.",
+        "left_out": "Absent du modèle : le sang coule plus lentement au bord qu’au milieu. Un appareil entend donc beaucoup de sons à la fois. Manquent aussi le mouvement de la paroi de l’artère, l’atténuation, le bruit et la largeur du faisceau. Que le sang vienne ou s’en aille, seule la courbe le montre ici ; le son est le même dans les deux cas. La page explique une méthode de mesure et ne juge aucune artère."
+      },
+      "symbols": {
+        "shift": "différence entre l’écho et le son de la sonde",
+        "read": "différence telle que l’appareil la lit",
+        "rate": "cadence : impulsions par seconde",
+        "c": "vitesse du son dans les tissus",
+        "f0": "son de la sonde",
+        "theta": "angle entre le flux et le chemin vers la sonde",
+        "v": "vitesse du sang",
+        "d": "profondeur d’où vient l’écho",
+        "N": "nombre entier dont la différence est décalée",
+        "vmax": "sang le plus rapide lu correctement",
+        "vt": "vitesse du sang à l’instant t",
+        "vs": "vitesse la plus lente du battement",
+        "vp": "vitesse à la pointe",
+        "t": "temps depuis le début du battement",
+        "tau": "temps jusqu’à la pointe"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "bloodflow_shift": "différence entre l’écho et le son de la sonde",
+        "bloodflow_read": "différence telle que l’appareil la lit",
+        "bloodflow_rate": "cadence : impulsions par seconde",
+        "bloodflow_c": "vitesse du son dans les tissus",
+        "bloodflow_f0": "son de la sonde",
+        "bloodflow_theta": "angle entre le flux et le chemin vers la sonde",
+        "bloodflow_v": "vitesse du sang",
+        "bloodflow_d": "profondeur d’où vient l’écho",
+        "bloodflow_q": "part dont la vitesse est lue en trop"
+      },
+      "cases": {
+        "bloodflow": {
+          "echo": {
+            "title": "L’exemple d’un manuel : 649 Hz",
+            "setting": "Du sang à 20 cm/s droit vers la sonde, une sonde de 2,5 MHz.",
+            "reads": "Voilà la différence quand le sang coule droit vers la sonde. OpenStax calcule avec 1540 m/s dans les tissus et trouve entre l’écho et le son de la sonde un battement de 649 Hz.",
+            "why": "Le manuel calcule les deux décalages l’un après l’autre. Vérifie le facteur deux de la formule ; 0,1 % est admis, car la source arrondit."
+          },
+          "across": {
+            "title": "En travers : rien",
+            "setting": "La sonde exactement en travers du flux, à 90°.",
+            "reads": "La différence croît avec le cosinus de l’angle, et à 90° celui-ci est nul. Selon la source, on dirait alors que rien ne coule dans le vaisseau.",
+            "why": "Vérifie que le sang qui coule disparaît à cet angle, comme le dit la source."
+          },
+          "twice": {
+            "title": "Au moins deux impulsions par oscillation",
+            "setting": "2000 impulsions par seconde, 5 MHz, 60°. La vitesse est choisie pour que la pointe soit juste à la limite.",
+            "reads": "Chaque oscillation de la différence doit être échantillonnée au moins deux fois. Pour 1000 Hz, la source indique au moins 2000 impulsions par seconde.",
+            "why": "Vérifie la limite de l’appareil sur l’exemple de la source : 1000 Hz demandent au moins 2000 impulsions par seconde."
+          },
+          "backwards": {
+            "title": "Trop rapide : −2400 au lieu de 3600 Hz",
+            "setting": "Du sang à 110,88 cm/s à 60° et 5 MHz, 6000 impulsions par seconde.",
+            "reads": "Ce qui dépasse la limite, l’appareil le lit décalé d’une cadence entière. Selon les sources, cela apparaît ainsi toujours dans les limites.",
+            "why": "Vérifie qu’un sang trop rapide apparaît avec la valeur prévue et le mauvais signe.",
+            "step": "La formule de la vitesse donne 3600 Hz. Selon les sources, une différence apparaît décalée de cadences entières dans les limites ±3000 Hz. Une cadence de moins : 3600 − 6000 = −2400 Hz."
+          },
+          "depth": {
+            "title": "8000 impulsions vont à 9,6 cm",
+            "setting": "8000 impulsions par seconde, soit une toutes les 125 µs.",
+            "reads": "Le son fait l’aller et le retour, et il lui faut pour cela le temps 2d/c. De la plus grande profondeur d, l’écho arrive juste avant l’impulsion suivante.",
+            "why": "Vérifie ce que coûtent plus d’impulsions.",
+            "step": "La source donne le temps jusqu’à l’écho, t = 2d/c. Il peut être au plus égal à l’intervalle entre deux impulsions. Résolu pour la profondeur : 1540 m/s · 125 µs / 2 = 9,625 cm."
+          },
+          "angle": {
+            "title": "5° d’écart à 60° : 18 % de trop",
+            "setting": "La sonde à 60° ; on a indiqué 65° à l’appareil.",
+            "reads": "L’appareil divise la différence par le cosinus de l’angle qu’on lui indique. Si cet angle est trop grand de 5°, il lit la vitesse trop haute de la part q.",
+            "why": "Vérifie le chiffre par lequel cette page met en garde contre les grands angles.",
+            "step": "La différence mesurée reste la même ; l’appareil divise seulement par le mauvais cosinus. De la formule de la source découle le rapport des deux vitesses : cos 60° / cos 65° = 1,183."
+          }
+        }
+      }
+    }
+  }
+}

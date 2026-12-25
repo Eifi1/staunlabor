@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "carballoon": {
+      "at": {
+        "seat": "La voiture démarre et vous êtes plaqué contre le siège. Une boule suspendue au plafond par un fil part vers l’arrière.",
+        "balloon": "Un ballon d’hélium attaché au plancher fait le contraire : il penche vers l’avant, dans le sens de la marche. Au freinage, il bascule vers l’arrière.",
+        "you": "Choisissez un trajet et comparez les deux fils. Lancez ensuite la voiture : tous deux oscillent autour de la même ligne oblique."
+      },
+      "play": {
+        "title": "Ballon et boule dans la voiture",
+        "hint": "Après chaque changement, l’image montre où tous deux s’arrêteraient si la poussée durait assez longtemps. Lancez le trajet pour les voir osciller.",
+        "caption": "En tirets, la ligne autour de laquelle oscille chaque fil. Les lignes fines relient les points de même pression de l’air, avec 2 Pa de l’une à l’autre.",
+        "chart_caption": "Inclinaison des deux fils au fil du temps. Au-dessus de zéro, le ballon est vers l’avant et la boule vers l’arrière.",
+        "drive": "Trajet",
+        "drives": {
+          "gentle": "Départ doux",
+          "brisk": "Départ vif",
+          "brake": "Freinage fort",
+          "steady": "Vitesse constante"
+        },
+        "accel": "Accélération",
+        "accel_hint": "En dessous de zéro, la voiture freine.",
+        "push": "Durée de la poussée",
+        "string": "Longueur des fils",
+        "string_hint": "Du nœud au centre du ballon et de la boule.",
+        "diameter": "Diamètre du ballon",
+        "diameter_hint": "Change la portance et l’oscillation, pas la ligne oblique.",
+        "status": {
+          "steady": "Vitesse constante, quelle qu’elle soit : les deux fils restent verticaux.",
+          "faster": "La voiture accélère : le ballon penche vers l’avant, la boule pend vers l’arrière. Les deux fils oscillent autour d’une ligne inclinée de {{lean}}°.",
+          "slower": "La voiture freine : le ballon penche vers l’arrière, la boule pend vers l’avant. Les deux fils oscillent autour d’une ligne inclinée de {{lean}}°.",
+          "over": "La poussée est finie, la voiture continue à vitesse constante : les deux fils oscillent autour de la verticale."
+        },
+        "lean_tile": "Ligne oblique",
+        "balloon_tile": "Le ballon va jusqu’à",
+        "ball_tile": "La boule va jusqu’à",
+        "pressure_tile": "Pression en plus à l’arrière",
+        "slope_tile": "Même image garé sur une pente de",
+        "bend_tile": "Même inclinaison en virage à 50 km/h, rayon",
+        "period_tile": "Ballon, un aller-retour",
+        "lift_tile": "Le ballon pourrait porter"
+      },
+      "scene": {
+        "rear": "arrière",
+        "front": "avant",
+        "settled": "au repos"
+      },
+      "chart": {
+        "axis_time": "temps (s)",
+        "balloon": "ballon",
+        "ball": "boule",
+        "line": "ligne de repos"
+      },
+      "view_car": "Une voiture de côté ; dedans, un ballon attaché au plancher et une boule suspendue au plafond",
+      "view_chart": "Inclinaison du ballon et de la boule au fil du temps",
+      "view_slope": "La même voiture garée sur une pente, les deux fils verticaux",
+      "model": {
+        "air": "L’air de la voiture fermée doit lui aussi être accéléré. Quelque chose doit le pousser, et c’est la paroi arrière : la pression monte à l’arrière et baisse à l’avant.",
+        "pressure": "La différence de pression entre l’arrière et l’avant est la densité de l’air fois l’accélération fois la longueur de l’habitacle.",
+        "pressure_numbers": "Avec 3 m/s² et un habitacle de 2,5 m, elle vaut 9,0 Pa. C’est peu, mais du même ordre que la différence qui fait monter les ballons : un mètre plus haut, la pression de l’air est plus faible de 11,8 Pa.",
+        "slant": "La baisse de pression vers le haut et celle vers l’avant forment ensemble une baisse oblique, vers le haut et l’avant. La tangente de son angle est l’accélération divisée par celle de la pesanteur.",
+        "slant_numbers": "Avec 3 m/s², soit environ de 0 à 100 km/h en 9 s, la ligne est inclinée de 17,0° ; avec 6 m/s², de 31,5°. Ni la taille du ballon ni le poids de la boule ne figurent dans la formule.",
+        "sign": "Tout ce qui est plus léger que l’air déplacé est poussé le long de cette ligne, vers le haut et l’avant : le ballon d’hélium. Ce qui est plus lourd reste en arrière et tire vers le bas et l’arrière : la boule, un ballon rempli d’air et vous.",
+        "bend": "Un virage est aussi une accélération, vers le centre du virage : le carré de la vitesse divisé par le rayon.",
+        "bend_numbers": "À 50 km/h dans un virage de 64 m de rayon, on retrouve 3 m/s² et 17,0°. Vous êtes poussé vers l’extérieur, le ballon penche vers l’intérieur."
+      },
+      "computed": {
+        "system": "La ligne dit où tous deux s’arrêtent. Comme, dans ce modèle, la poussée commence d’un coup et que tous deux partent de la verticale, ils la dépassent d’abord. Ballon et boule obéissent à la même équation.",
+        "swing": "Le fil est ramené vers la ligne oblique, d’autant plus vite que k est grand et que le fil est court. Le dernier terme est la résistance de l’air, qui croît avec le carré de la vitesse.",
+        "moved": "k compare ce qui tire à ce qu’il faut mouvoir : au corps lui-même s’ajoute la moitié de la masse de l’air déplacé, qu’une sphère entraîne en oscillant.",
+        "numbers": "Un ballon de 28 cm pèse 4,9 g avec sa peau et l’hélium, déplace 13,8 g d’air et en entraîne 6,9 g : k vaut 0,75, et presque 1 pour la boule. Avec les valeurs de départ de la page, le ballon va jusqu’à 29,6° ; après un peu plus de quatre secondes, son oscillation autour de la ligne oblique n’est plus que moitié moins ample. La boule va jusqu’à 34,0° et continue presque sans être freinée.",
+        "left_out": "On suppose 3 g de peau, une boule en bois de 80 g et 6 cm et un coefficient de traînée fixe de 0,47. On néglige le poids du fil, les courants d’air et la ventilation, le tangage de la voiture et les chocs contre les parois ou entre eux. Nous n’avons trouvé aucune source avec des angles mesurés dans une voiture."
+      },
+      "sweet": {
+        "slope": "L’astuce : garez la voiture sur une pente. Plus rien d’étrange : le ballon pointe droit vers le haut, la boule pend droit vers le bas, et seule la voiture est inclinée.",
+        "caption": "Moteur éteint, sur une pente de 31 % : dans la voiture, tout a la même allure qu’au démarrage à 3 m/s².",
+        "same": "Dans une voiture fermée, l’angle ne permet pas de distinguer l’accélération de l’inclinaison. Seule la traction totale est un peu plus forte au démarrage, ici 1,05 fois le poids.",
+        "fall": "Et si la pesanteur ne se sent plus du tout, comme dans un ascenseur en chute libre ? La pression de l’air est alors partout la même, et le ballon ne connaît ni haut ni bas : il ne monte pas.",
+        "ear": "L’oreille interne ne sait pas non plus distinguer les deux cas, et en avion cela devient dangereux :"
+      },
+      "symbols": {
+        "dp": "différence de pression entre l’arrière et l’avant",
+        "rho": "densité de l’air",
+        "a": "accélération de la voiture vers l’avant",
+        "cabin": "longueur de l’habitacle",
+        "phi": "inclinaison de la ligne par rapport à la verticale",
+        "g": "accélération de la pesanteur",
+        "a_side": "accélération vers le centre du virage",
+        "v": "vitesse",
+        "r": "rayon du virage",
+        "l": "longueur du fil jusqu’au centre du corps",
+        "k": "traction rapportée à la masse mise en mouvement",
+        "m": "masse du corps, pour le ballon avec l’hélium",
+        "volume": "volume du corps",
+        "phi_now": "inclinaison du fil ; les points sont des dérivées par rapport au temps",
+        "c": "intensité de la résistance de l’air",
+        "drag": "coefficient de traînée d’une sphère",
+        "area": "section du corps"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "carballoon_a": "accélération de la voiture vers l’avant",
+        "carballoon_g": "accélération de la pesanteur",
+        "carballoon_rho": "densité de l’air",
+        "carballoon_m": "masse du corps, pour le ballon avec l’hélium",
+        "carballoon_v_volume": "volume du corps",
+        "carballoon_phi": "inclinaison de la ligne par rapport à la verticale",
+        "carballoon_dp": "différence de pression entre l’arrière et l’avant",
+        "carballoon_l_cabin": "longueur de l’habitacle",
+        "carballoon_r": "rayon du virage",
+        "carballoon_v": "vitesse",
+        "carballoon_a_side": "accélération vers le centre du virage",
+        "carballoon_l": "longueur du fil jusqu’au centre du corps",
+        "carballoon_k": "traction rapportée à la masse mise en mouvement",
+        "carballoon_d": "diamètre du ballon",
+        "carballoon_t": "durée d’une oscillation aller-retour"
+      },
+      "cases": {
+        "carballoon": {
+          "slant": {
+            "title": "La ligne est inclinée de 17,0°",
+            "setting": "3 m/s², ballon de 28 cm, fils de 0,6 m.",
+            "reads": "Le champ de pression dans un récipient accéléré, selon Pickett.",
+            "why": "Vérifie l’angle dont parle toute la page.",
+            "step": "La pression baisse vers le haut avec g et vers l’avant avec a. Elle baisse le plus vite dans la direction dont la tangente est a/g."
+          },
+          "pressure": {
+            "title": "Au freinage, 18,1 Pa de plus à l’avant",
+            "setting": "Freinage de 6 m/s², habitacle de 2,5 m.",
+            "reads": "Le même champ de pression, le long de l’habitacle. Le signe moins veut dire moins à l’arrière qu’à l’avant.",
+            "why": "Vérifie ce qui pousse le ballon, et que le freinage l’inverse.",
+            "step": "Densité de 1,2041 kg/m³ fois −6 m/s² fois 2,5 m."
+          },
+          "lift": {
+            "title": "Le ballon porte 8,9 g",
+            "setting": "3 m/s², ballon de 28 cm, fils de 0,6 m.",
+            "reads": "Ce que porte un mètre cube d’hélium à 0 °C, d’après Wikipédia.",
+            "why": "Vérifie ce qui tend le fil du ballon. La source arrondit, d’où une marge de 0,1 %.",
+            "step": "À 20 °C, les deux gaz sont moins denses d’un facteur 273,15/293,15. Cela fois 11,5 litres, moins 3 g de peau."
+          },
+          "bend": {
+            "title": "La même inclinaison dans un virage de 161 m",
+            "setting": "Départ doux à 1,2 m/s² ; virage à 50 km/h.",
+            "reads": "La formule de l’accélération sur un cercle, résolue pour le rayon.",
+            "why": "Vérifie qu’un virage compte comme un démarrage, mais de côté."
+          },
+          "period": {
+            "title": "Le ballon fait un aller-retour en 1,75 s",
+            "setting": "3 m/s², ballon de 28 cm, fils de 0,6 m.",
+            "reads": "La formule du pendule simple et l’air qu’entraîne une sphère.",
+            "why": "Vérifie l’équation de l’oscillation, pour de petites amplitudes et sans traînée.",
+            "step": "La poussée de l’air remplace le poids, renforcée par l’accélération. Ce qui bouge est le ballon et la moitié de l’air déplacé."
+          }
+        }
+      }
+    }
+  }
+}

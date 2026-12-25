@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "teleportation": {
+      "at": {
+        "labs": "Dos laboratorios están muy lejos uno del otro. En uno está el átomo 1, cuyo estado debe pasar al otro lado. De un par entrelazado, dos átomos con un estado común, el átomo 2 está aquí y el átomo 3 allí.",
+        "arrow": "El estado se dibuja aquí como una flecha. Los átomos 1 y 2 se miden juntos aquí, y la flecha del átomo 1 desaparece. El resultado, dos bits, se comunica por teléfono al otro laboratorio. Allí se gira el átomo 3 según ellos, y su flecha apunta adonde apuntaba la del átomo 1.",
+        "page": "Ajuste la flecha, envíe átomo tras átomo y luego suprima la llamada. El experimento está calculado, no medido; los ensayos reales están más abajo."
+      },
+      "view_scene": "Dos laboratorios: aquí los átomos 1 y 2, allí el átomo 3, cada uno una esfera con la flecha de su estado",
+      "view_results": "Cuántas veces salió cada uno de los cuatro resultados",
+      "view_tilt": "Con qué frecuencia acierta la respuesta, según la inclinación de la flecha",
+      "view_labs": "Lo que midieron tres laboratorios, junto al límite de medir y llamar",
+      "scene": {
+        "here": "Aquí",
+        "there": "Allí",
+        "atom": "Átomo {{n}}",
+        "measured": "Medido: {{bits}}",
+        "gone": "La flecha ya no está",
+        "call": "dos bits",
+        "no_call": "sin llamada",
+        "same": "como el átomo 1",
+        "other": "al revés",
+        "count": "{{same}} de {{n}} como el átomo 1"
+      },
+      "turns": {
+        "none": "no girar",
+        "z": "media vuelta en z",
+        "x": "media vuelta en x",
+        "y": "media vuelta en y"
+      },
+      "results": {
+        "caption": "Los cuatro resultados, lo que piden allí y cuántas veces salieron. La raya es la probabilidad, el 25 % para cada uno, se envíe lo que se envíe: los dos bits no revelan nada de la flecha."
+      },
+      "tilt": {
+        "sent": "par entrelazado y llamada",
+        "measured": "solo medir y llamar",
+        "average": "su media en todas las direcciones",
+        "guessed": "al azar",
+        "axis": "inclinación de la flecha",
+        "caption": "Con qué frecuencia acierta la respuesta allí. Con un par perfecto, siempre. Quien solo mide, por ejemplo a lo largo de la vertical, acierta siempre con flechas verticales y solo la mitad de las veces con horizontales; de media, el 66,7 %."
+      },
+      "labs": {
+        "calcium": "calcio, 2004",
+        "beryllium": "berilio, 2004",
+        "satellite": "satélite, 2017",
+        "classical": "medir y llamar, como mucho",
+        "caption": "Lo bien que llegó el estado: dos ensayos con átomos cargados en trampas y uno con partículas de luz enviadas desde el suelo a un satélite. La línea discontinua es lo mejor que se logra de media sin entrelazamiento."
+      },
+      "play": {
+        "title": "Enviar un estado al otro lado",
+        "hint": "Envíe un estado al otro lado y vea si el átomo 3 responde como lo habría hecho el átomo 1. Elija después «sin llamada».",
+        "one": "1 átomo",
+        "hundred": "100 átomos",
+        "again": "Desde el principio",
+        "phone": "Los dos bits",
+        "with_call": "con llamada",
+        "without_call": "sin llamada",
+        "tilt": "Inclinación de la flecha",
+        "tilt_hint": "0° es vertical hacia arriba, 180° hacia abajo. Los dos ángulos fijan todo el estado.",
+        "turn": "Giro en torno a la vertical",
+        "purity": "Parte entrelazada",
+        "purity_hint": "El resto de los pares es ruido: dos átomos que no saben nada el uno del otro. La marca, 33 %: solo por encima el par vale más que medir y llamar.",
+        "distance": "Distancia entre los laboratorios",
+        "distance_hint": "Con partículas de luz se logró a 143 km por el aire y hasta 1400 km hacia un satélite. Los átomos a tales distancias son un supuesto de este modelo.",
+        "share": "Como el átomo 1 hasta ahora",
+        "called": "Probabilidad con llamada",
+        "silent_share": "Probabilidad sin llamada",
+        "unheard": "Flecha media allí antes de la llamada (longitud)",
+        "light": "La llamada tarda al menos",
+        "no_call": "sin llamada",
+        "caption": "Cada átomo es una esfera y su estado una flecha; un punto significa que no tiene dirección propia. La línea de puntos une lo entrelazado. Cuatro flechas pálidas: es una de ellas, y allí no se sabe cuál. z apunta hacia arriba, x hacia delante, y hacia la derecha. La llamada va muy ralentizada.",
+        "status": {
+          "perfect": "Con la llamada, el átomo 3 responde siempre como lo habría hecho el átomo 1: el estado está al otro lado.",
+          "better": "Con este par y la llamada, el átomo 3 responde como el átomo 1 en el {{share}} % de los casos, más que el {{limit}} % que da como mucho, de media, medir y llamar.",
+          "no_better": "Con este par y la llamada, el átomo 3 responde como el átomo 1 en el {{share}} % de los casos, no más que el {{limit}} % que puede alcanzar de media medir y llamar.",
+          "silent": "Sin la llamada, el átomo 3 responde como el átomo 1 en el {{share}} % de los casos: como una moneda al aire, se envíe el estado que se envíe.",
+          "count": "Enviados: {{n}}, como el átomo 1: {{same}}."
+        }
+      },
+      "model": {
+        "arrow_intro": "Se trata de un átomo del que solo cuentan dos estados, 0 y 1: un cúbit. La mecánica cuántica admite también cualquier combinación de ambos, y a cada una le corresponde una dirección en una esfera. De ahí la flecha.",
+        "arrow": "El estado del átomo 1: lo fijan dos ángulos, inclinación y giro.",
+        "pair": "Los átomos 2 y 3 están entrelazados: solo juntos tienen un estado, ninguno por su cuenta. Lo que se mide ahora no es el átomo 1 solo, sino únicamente cómo están los átomos 1 y 2 uno respecto del otro. Hay cuatro resultados posibles, los estados de Bell.",
+        "expand": "El mismo estado de los tres átomos, ordenado según los cuatro resultados. Todos llevan el factor 1/2, así que cada uno sale con probabilidad 1/4. Y cada uno deja el átomo 3 en un estado con los mismos α y β, solo intercambiados o con otro signo.",
+        "turns": "En la esfera, cada uno de estos cambios es media vuelta en torno a z, x o y, o ninguna. Cuál es lo dicen los dos bits. Quien los conoce gira el átomo 3 en torno al mismo eje, y la flecha queda como la enviada.",
+        "silence": "Sin los bits solo queda que es una de cuatro flechas, todas igual de probables. Por eso nada va aquí más rápido que la luz: la medición no sirve allí de nada hasta que llega la llamada. A 143 km tarda al menos 0,48 milisegundos; a 1400 km, 4,67.",
+        "cancel": "Las cuatro flechas posibles se anulan exactamente de media, se envíe el estado que se envíe. Quien no oye nada ve allí una moneda corriente.",
+        "clone_intro": "¿Por qué no queda aquí ningún original? Porque de un estado desconocido no puede haber una copia exacta. Tras la medición, el átomo 1 está entrelazado con el átomo 2 y ya no tiene flecha propia.",
+        "clone": "Si una copiadora pudiera duplicar cualquier estado, el parecido entre dos estados tendría que ser igual a su propio cuadrado. Eso solo ocurre con 0 y 1: para estados del todo distintos o iguales, no para todos.",
+        "noise": "Ningún par es perfecto. Si solo la parte V está entrelazada y el resto es ruido, el estado llega solo en parte: con esta frecuencia responde el átomo 3 como el átomo 1. Con V = 50 % es el 75 %.",
+        "measure": "¿Y sin ningún par? Se mide el átomo 1 a lo largo de la vertical, se dice por teléfono «arriba» o «abajo», y allí alguien pone así el átomo 3. Según la inclinación, eso acierta siempre o solo la mitad de las veces; de media en todas las direcciones, en 2/3 de los casos. Sin entrelazamiento no se logra más de media.",
+        "labs": "Se ha hecho de verdad. Con átomos lo lograron dos grupos en 2004: con berilio cargado, el estado llegó bien al 78 % de media; con calcio cargado, al 75 %; ambos en trampas, no a kilómetros. En 2017 un grupo envió el estado de partículas de luz desde el suelo a un satélite a hasta 1400 km: 80 %.",
+        "meaning": "Ni materia ni energía cambian de lado. Al otro lado ya tiene que haber un átomo que tome el estado. Y lo que se envía es el estado de un cúbit, no el de un átomo entero, y mucho menos el de una persona."
+      },
+      "symbols": {
+        "psi": "estado que se envía",
+        "kets": "los dos estados 0 y 1 (flecha arriba, abajo)",
+        "amplitudes": "partes de los dos estados (amplitudes)",
+        "tilt": "inclinación de la flecha respecto a la vertical",
+        "turn": "giro en torno a la vertical",
+        "i": "unidad imaginaria, i² = −1",
+        "pair": "estado entrelazado de los átomos 2 y 3",
+        "bell": "los cuatro resultados posibles en los átomos 1 y 2 (estados de Bell)",
+        "third": "estado en que queda entonces el átomo 3",
+        "arrows": "las cuatro flechas posibles del átomo 3, según los bits",
+        "overlap": "parecido entre dos estados: 1 si son iguales, 0 si son del todo distintos",
+        "F": "probabilidad de que el átomo 3 responda como el 1 (fidelidad)",
+        "V": "parte entrelazada",
+        "Fm": "la misma probabilidad si solo se mide y se llama",
+        "b": "las dos amplitudes del átomo 3 tras el resultado",
+        "B": "amplitudes del estado de Bell hallado",
+        "psi_i": "amplitudes del átomo 1, α y β",
+        "P": "amplitudes del par de átomos 2 y 3",
+        "p": "probabilidad de este resultado",
+        "s": "flecha enviada",
+        "r": "flecha del átomo 3, más corta que 1 con ruido"
+      },
+      "computed": {
+        "system": "Aquí no hay que resolver ninguna ecuación diferencial. Los tres átomos tienen juntos ocho amplitudes; para cada uno de los cuatro resultados, la página calcula qué queda de ellas para el átomo 3.",
+        "project": "El estado común se compara con el estado de Bell hallado; quedan las dos amplitudes del átomo 3. Que cada resultado tenga probabilidad 1/4 sale del cálculo, no se introduce.",
+        "mixture": "La página calcula un par con ruido como mezcla de los cuatro estados de Bell: el correcto con el peso (1 + 3V)/4 y los otros tres con (1 − V)/4 cada uno.",
+        "match": "Con esta frecuencia responde el átomo 3, preguntado a lo largo de la flecha enviada, como el átomo 1: siempre si las flechas son iguales, la mitad de las veces si el átomo 3 no tiene ninguna.",
+        "draw": "Cada átomo enviado gasta dos números al azar: uno para el resultado de aquí y otro para la respuesta de allí. Salen de una semilla; tras «Desde el principio» es otra.",
+        "left_out": "Se deja fuera: cómo se crea, guarda y reparte un par, las partículas de luz que se pierden, los errores al medir y girar (aquí van todos en la parte entrelazada), y que con partículas de luz los espejos y divisores de haz no bastan para distinguir los cuatro resultados."
+      },
+      "sweet": {
+        "answer": "¿Se puede teletransportar un átomo? No. El átomo se queda aquí y nada de él vuela al otro lado. Lo que se transmite es su estado, a otro átomo que ya espera allí, y para eso hay que comunicar dos bits por teléfono.",
+        "question": "El truco es la pregunta. Quien pregunta al átomo 1 por su flecha recibe una sola respuesta, sí o no, y al hacerlo destruye el resto. Por eso nunca se pregunta al átomo 1. Solo se pregunta cómo están los átomos 1 y 2 uno respecto del otro. La respuesta es puro azar, no dice nada de la flecha y por eso la deja intacta.",
+        "bits": "La flecha puede apuntar en cualquier dirección; describirla con exactitud exigiría un número ilimitado de cifras. Aun así, solo se comunican dos bits. No describen la flecha, solo dicen qué media vuelta falta. Por eso, quien escuche la llamada no se entera de nada sobre ella.",
+        "more": "Experimentos relacionados:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "teleportation": {
+          "quarter": {
+            "title": "Cada resultado igual de probable: 1/4",
+            "setting": "Un par perfecto, la flecha inclinada 20°.",
+            "reads": "El resultado de la medición son dos bits, 00, 01, 10 u 11, cada uno con la misma probabilidad, 1/4.",
+            "why": "Comprueba que los bits no revelan nada del estado. A mano: cada una de las cuatro partes lleva 1/2, y su cuadrado es 1/4."
+          },
+          "arrives": {
+            "title": "Con la llamada llega: 1",
+            "setting": "Un par perfecto, la flecha inclinada 110° y girada 250°.",
+            "reads": "El átomo del otro lugar se modifica de una de tres maneras o de ninguna; después su estado es el mismo que el enviado. Los tres cambios son medias vueltas en torno a x, y y z.",
+            "why": "Comprueba los cuatro giros a la vez: si uno fuera falso, la probabilidad quedaría por debajo de 1. A mano: flechas iguales, así que toda respuesta coincide."
+          },
+          "silent": {
+            "title": "Sin la llamada: 1/2",
+            "setting": "Un par perfecto, pero nadie llama.",
+            "reads": "Los cuatro resultados son igual de probables, y los estados que dejan difieren en medias vueltas.",
+            "why": "Comprueba que sin la llamada no se transmite nada, y por tanto nada más rápido que la luz.",
+            "step": "Media vuelta en torno a z conserva la z de la flecha e invierte x e y, y lo mismo con x e y. Al sumar las cuatro flechas, cada dirección aparece dos veces con más y dos con menos: la suma es 0. Queda 1/2."
+          },
+          "half": {
+            "title": "Mitad par, mitad ruido: 3/4",
+            "setting": "Parte entrelazada 50 %, con llamada.",
+            "reads": "Con un estado de Werner cuya parte entrelazada es 1/2, el estado llega con la fidelidad 3/4. Es más que el límite clásico de 2/3.",
+            "why": "Comprueba el ruido, que la página calcula como mezcla de cuatro pares. A mano: (1 + 1/2)/2 = 3/4."
+          },
+          "limit": {
+            "title": "El par que ya no sirve: 2/3",
+            "setting": "Parte entrelazada 1/3, con llamada.",
+            "reads": "Quien solo puede medir y llamar de forma clásica alcanza para un cúbit, de media, como mucho la fidelidad 2/3.",
+            "why": "Comprueba la marca del regulador: justo aquí el par vale tanto como ninguno.",
+            "step": "Con la parte V la fidelidad es (1 + V)/2; la fuente da su valor 3/4 para V = 1/2. Igualándola a 2/3 resulta V = 1/3."
+          },
+          "light": {
+            "title": "La llamada al satélite: 4,67 ms",
+            "setting": "1400 km entre aquí y allí.",
+            "reads": "Los dos bits van por medios corrientes, como mucho a la velocidad de la luz: 299 792 458 m/s. Del suelo a un satélite se logró hasta a 1400 km.",
+            "why": "Comprueba la espera mínima: antes, el estado no sirve de nada allí.",
+            "step": "Distancia entre velocidad de la luz: 1 400 000 m / 299 792 458 m/s = 0,00467 s."
+          }
+        }
+      },
+      "symbols": {
+        "teleportation_p": "probabilidad de este resultado",
+        "teleportation_F": "probabilidad de que el átomo 3 responda como el 1 (fidelidad)",
+        "teleportation_V": "parte entrelazada",
+        "teleportation_s": "flecha enviada",
+        "teleportation_r": "las cuatro flechas posibles del átomo 3",
+        "teleportation_t": "duración mínima de la llamada",
+        "teleportation_d": "distancia entre los laboratorios",
+        "teleportation_c": "velocidad de la luz"
+      }
+    }
+  }
+}

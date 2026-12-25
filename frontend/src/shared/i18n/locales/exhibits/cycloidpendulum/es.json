@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "cycloidpendulum": {
+      "names": {
+        "wide": "amplio",
+        "narrow": "estrecho"
+      },
+      "view_scene": "Dos péndulos en el mismo punto, uno oscila mucho y otro poco; a cada lado, según el ajuste, una lámina curva",
+      "view_rate": "Error de un reloj de péndulo al día, según lo mucho que oscila el péndulo",
+      "view_pull": "Fuerza hacia el centro, según lo lejos que está el péndulo",
+      "rate": {
+        "up": "Error al día, min",
+        "along": "Amplitud a cada lado",
+        "free": "hilo libre",
+        "yours": "Su ajuste",
+        "caption": "Lo que un reloj adelanta (arriba) o atrasa (abajo) al día si está ajustado para oscilaciones muy pequeñas. Los puntos son sus dos péndulos."
+      },
+      "pull": {
+        "up": "Fuerza de vuelta",
+        "along": "Camino al centro",
+        "free": "hilo libre",
+        "cheeks": "entre láminas",
+        "caption": "Hasta 70° de amplitud. Entre las láminas la línea es recta: doble camino, doble fuerza. Con el hilo libre se curva hacia abajo."
+      },
+      "at": {
+        "two": "Dos bolas del mismo peso cuelgan una detrás de otra de hilos igual de largos. Una se aparta mucho y la otra solo un poco. Después se sueltan las dos a la vez.",
+        "cheeks": "Luego se añade una lámina curva a cada lado del punto de suspensión. Cuando un péndulo se aleja, su hilo se apoya en la lámina.",
+        "huygens": "Christiaan Huygens describió el experimento de los dos hilos en 1673, en su libro sobre el reloj de péndulo. Las láminas fueron su solución."
+      },
+      "play": {
+        "title": "Soltar dos péndulos",
+        "hint": "Inicie y observe si los dos mantienen el compás. Después ponga las láminas.",
+        "minute": "Un minuto más",
+        "minute_short": "+1 min",
+        "add": "Con láminas",
+        "remove": "Sin láminas",
+        "cheeks": "Tamaño de las láminas",
+        "cheeks_hint": "100 % es el tamaño según Huygens. Con 0 % no hay lámina.",
+        "wide": "Amplitud del péndulo amplio",
+        "wide_hint": "Medida desde el centro. Los relojes antiguos oscilaban hasta 50° a cada lado.",
+        "narrow": "Amplitud del péndulo estrecho",
+        "narrow_hint": "Los relojes posteriores oscilaban solo de 2 a 3° a cada lado.",
+        "length": "Longitud de los hilos",
+        "caption": "Trazos finos: el arco de círculo con el hilo libre. Trazos gruesos: la trayectoria del péndulo amplio.",
+        "wide_period": "Una oscilación, amplio",
+        "narrow_period": "Una oscilación, estrecho",
+        "wide_rate": "Reloj con el péndulo amplio",
+        "narrow_rate": "Reloj con el péndulo estrecho",
+        "rate_note": "al día; con signo menos atrasa",
+        "wide_sag": "Amplio, una décima menos",
+        "narrow_sag": "Estrecho, una décima menos",
+        "sag_note": "así cambia la marcha al día",
+        "free": "Hilo libre, en el extremo",
+        "touch": "Lámina junto a la vertical",
+        "touch_note": "donde se despega el hilo del péndulo estrecho",
+        "opposed": "Opuestos por primera vez tras",
+        "never": "nunca",
+        "status": {
+          "wait": "Un péndulo está desviado {{wide}}° y el otro {{narrow}}°. ¿Mantendrán el compás?",
+          "go": "Los dos oscilan.",
+          "step": "Tras {{seconds}} s los dos van al compás. Cada oscilación dura {{period}} s.",
+          "behind": "Tras {{seconds}} s el péndulo amplio va {{lag}} oscilaciones por detrás.",
+          "ahead": "Tras {{seconds}} s el péndulo amplio va {{lag}} oscilaciones por delante.",
+          "barely": "Tras {{seconds}} s los péndulos se separan menos de {{lag}} oscilaciones."
+        }
+      },
+      "sweet": {
+        "answer": "Hay dos caminos. Se guía el hilo con láminas curvas y entonces cada oscilación dura lo mismo. O se deja que el péndulo oscile muy poco, y el error es pequeño por sí solo.",
+        "pull": "Un péndulo mantiene el compás si la fuerza de vuelta crece justo como el camino. El doble de lejos, el doble de fuerza: así el camino más largo no cuesta tiempo. Con el hilo libre la fuerza crece demasiado poco y la oscilación amplia llega tarde. Las láminas acortan el hilo hacia fuera, y así la trayectoria se hace más empinada.",
+        "small": "Tomemos un reloj de hilo libre, ajustado para oscilaciones muy pequeñas. Con 50° atrasa entonces 68 minutos al día. Un péndulo más corto lo compensaría. Pero cuando el impulso afloja, el péndulo oscila menos. Una décima menos, y el reloj va 13 minutos al día más rápido. Con 3° son solo 2,8 segundos.",
+        "clocks": "Por eso se impuso el segundo camino. Con el escape de áncora el péndulo oscilaba solo de 2 a 3° a cada lado. Con 3° y 1 m de hilo solo se usarían los 1,4 mm superiores de la lámina, y allí se apartaría 0,05 mm de la vertical. Es difícil darle forma con tanta precisión."
+      },
+      "model": {
+        "intro": "El modelo solo conoce el hilo, la bola como un punto y la gravedad. Primero, el péndulo con el hilo libre.",
+        "longer": "Cuanto más oscila el péndulo, más tarda. En oscilaciones pequeñas el añadido casi desaparece.",
+        "longer_numbers": "Con 1 m de hilo y 50°, una oscilación dura 2,106 s; con 10° dura 2,010 s. Tras 22 segundos los dos oscilan en sentido opuesto. Para el camino desde la horizontal hasta el centro, Huygens dio una relación de 34 a 29 con la oscilación más pequeña, es decir, 1,172. Calculado con exactitud es 1,180.",
+        "cheek": "Esta es la forma de la lámina, vista desde el punto de suspensión. Es una cicloide: la curva que dibuja un punto del borde de una rueda que gira sobre el suelo.",
+        "cheek_intro": "Ahora las láminas. El hilo se apoya arriba y se despega donde sigue recto.",
+        "free": "Cuanto más se aleja el péndulo, más hilo se apoya en la lámina y más corta es la parte libre.",
+        "free_numbers": "Con 50° y las láminas de Huygens, de 1 m de hilo quedan libres 64 cm.",
+        "way_intro": "Ahora cuenta lo largo que es el camino de la bola hasta el centro y con qué fuerza tira de ella la gravedad a lo largo de la trayectoria.",
+        "way": "Cuanto más inclinado está el hilo, más se frena o se acelera la bola en su trayectoria.",
+        "even": "Con k = 1 del camino solo queda el seno, y el seno está también en la fuerza. La fuerza crece justo como el camino, y la amplitud ya no aparece en la duración. También la bola recorre ahora una cicloide.",
+        "size": "El tamaño tiene que ser el correcto. Si las láminas son una décima parte más pequeñas, en este modelo queda más o menos una décima del error: con 50° todavía 7 minutos al día. Con láminas demasiado grandes el péndulo amplio se adelanta.",
+        "real": "En un péndulo real hay más cosas en juego. El hilo es rígido y no se apoya bien en todas partes, la bola gira con él, el aire frena y el mecanismo empuja el péndulo.",
+        "race_link": "En la misma curva, las bolas ruedan hasta el centro en el mismo tiempo desde cualquier punto:",
+        "escapement_link": "Cómo impulsa el mecanismo al péndulo:"
+      },
+      "computed": {
+        "intro": "La duración de una oscilación se deduce de la energía: lo que la bola pierde en altura lo gana en rapidez.",
+        "integral": "Se suma a lo largo de un cuarto de oscilación, en 64 puntos. Con la magnitud auxiliar u la expresión es suave incluso en el punto de retorno.",
+        "step_intro": "Dónde está un péndulo en un momento dado se calcula en pequeños pasos de tiempo.",
+        "step": "Es la ecuación de movimiento del ángulo. La segunda parte aparece porque el hilo libre se acorta y se alarga. Un cuarto de oscilación se divide en 200 pasos como máximo (Runge-Kutta); el resto sale por simetría.",
+        "left_out": "Se omiten el aire, el rozamiento y el impulso, el peso, el grosor, la rigidez y el estiramiento del hilo, el tamaño de la bola y las láminas en las que el hilo no se apoya bien."
+      },
+      "symbols": {
+        "T": "duración de una oscilación, ida y vuelta",
+        "L": "longitud del hilo",
+        "g": "aceleración de la gravedad, 9,80665 m/s²",
+        "theta0": "desviación al soltarlo",
+        "theta": "ángulo del hilo libre con la vertical",
+        "xy": "punto de la lámina, hacia el lado y hacia abajo",
+        "r": "radio de la rueda que gira",
+        "k": "tamaño de las láminas, 1 según Huygens",
+        "rho": "longitud del hilo libre",
+        "s": "camino de la bola desde el centro",
+        "t": "tiempo",
+        "u": "magnitud auxiliar, 0 en el centro, π/2 en el punto de retorno",
+        "q": "abreviatura, véase la segunda línea"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cycloidpendulum": {
+          "free": {
+            "title": "Hilo libre con 10°: 2,0102 s",
+            "setting": "1 m de hilo, sin láminas, 10° de amplitud.",
+            "reads": "La duración exacta de una oscilación, escrita como serie. Con 10° es algo mayor que la de la oscilación más pequeña, 2,0064 s.",
+            "why": "Comprueba la duración sin láminas con un ejemplo resuelto. La fuente da cinco cifras."
+          },
+          "four_to_three": {
+            "title": "De 4° a 3°: unos 12 segundos al día",
+            "setting": "1 m de hilo, sin láminas, un péndulo con 4° y otro con 3°.",
+            "reads": "Si el péndulo oscila solo 3° en vez de 4°, el reloj va más rápido.",
+            "why": "Comprueba el error del reloj. La fuente dice «unos 12 segundos» y la página calcula 11,5. Por eso se admite un 5 %."
+          },
+          "same_time": {
+            "title": "70° entre láminas: 2,0064 s",
+            "setting": "1 m de hilo, láminas de Huygens, 70° de amplitud.",
+            "reads": "Desde cualquier punto de la cicloide el camino al centro dura lo mismo. Una oscilación es cuatro veces ese camino.",
+            "why": "Comprueba la promesa de la página con la mayor amplitud. A mano: 4 · π · √(0,25/9,80665) = 2,0064 s."
+          },
+          "path": {
+            "title": "La bola recorre una cicloide: 0,740 m",
+            "setting": "1 m de hilo, láminas de Huygens, 60° de amplitud.",
+            "reads": "Si el hilo cuelga entre las láminas, la propia bola sigue una cicloide.",
+            "why": "Comprueba dónde dibuja la página la bola. A mano: 0,25 · (2,0944 + 0,8660) = 0,740 m."
+          },
+          "moment": {
+            "title": "Tras un cuarto de segundo: 37,87°",
+            "setting": "1 m de hilo, láminas de Huygens, 60° de amplitud, 0,25 s después de soltarlo.",
+            "reads": "Entre las láminas de Huygens el seno del ángulo oscila exactamente como un coseno.",
+            "why": "Comprueba los pasos de tiempo de la página con la fórmula exacta. A mano: sen 60° · cos(3,1316 · 0,25) = 0,6139."
+          },
+          "too_small": {
+            "title": "Láminas una décima más pequeñas: 2,0162 s",
+            "setting": "1 m de hilo, láminas al 90 % del tamaño, 50° de amplitud.",
+            "reads": "La ley de Newton a lo largo de la trayectoria. El camino s depende del tamaño de las láminas.",
+            "why": "Comprueba la duración donde ninguna fuente tiene fórmula, con un cálculo muy distinto.",
+            "step": "Las fuentes solo conocen láminas del tamaño correcto. Aquí la bola avanza por su trayectoria en pasos de una diezmilésima de segundo hasta llegar al centro. Cuatro veces ese tiempo es una oscilación."
+          }
+        }
+      },
+      "symbols": {
+        "cycloidpendulum_T": "duración de una oscilación",
+        "cycloidpendulum_L": "longitud del hilo",
+        "cycloidpendulum_g": "aceleración de la gravedad",
+        "cycloidpendulum_theta0": "desviación al soltarlo",
+        "cycloidpendulum_dR": "diferencia de marcha entre dos relojes al día",
+        "cycloidpendulum_T34": "duración de una oscilación con 3° y con 4°",
+        "cycloidpendulum_r": "radio de la rueda que dibuja la lámina",
+        "cycloidpendulum_x": "distancia de la bola a la vertical",
+        "cycloidpendulum_theta": "ángulo del hilo libre con la vertical",
+        "cycloidpendulum_t": "tiempo desde que se suelta",
+        "cycloidpendulum_s": "camino de la bola desde el centro",
+        "cycloidpendulum_k": "tamaño de las láminas, 1 según Huygens",
+        "cycloidpendulum_T0": "duración de la oscilación más pequeña"
+      }
+    }
+  }
+}

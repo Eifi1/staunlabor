@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "gong": {
+      "view_sheet": "Una lámina de acero golpeada, vista en oblicuo desde arriba, con la maza",
+      "view_shares": "Reparto de la energía entre los dieciséis modos",
+      "view_brightness": "Frecuencia media desde el golpe",
+      "view_strokes": "Frecuencia media tras tres golpes de distinta fuerza",
+      "shares": {
+        "up": "Parte de la energía",
+        "along": "Modos, por altura del tono",
+        "caption": "Relleno: la última lectura. Contorno: la primera tras el golpe. Modos altos son los que están desde diez veces el tono más grave."
+      },
+      "brightness": {
+        "up": "Frecuencia media, Hz",
+        "along": "Tiempo desde el golpe",
+        "caption": "Cada lectura es el promedio de una vigésima de segundo."
+      },
+      "at": {
+        "stand": "Un gran disco plano de metal cuelga de un marco: un tam-tam, el gran gong de la orquesta. Se golpea en el centro con una maza pesada y blanda.",
+        "hear": "Tras un golpe fuerte llega primero un sonido sordo y grave. En cerca de un segundo florece en un sonido claro y centelleante, aunque ya nadie golpea. Tras un golpe suave apenas se oye más que los tonos graves.",
+        "twin": "Aquí usted golpea una lámina plana de acero en lugar del gong. Solo está calculada y permanece muda. A cambio se ve adónde va la energía del golpe."
+      },
+      "play": {
+        "title": "Golpear la lámina",
+        "hint": "Golpee una vez suave y otra fuerte. Fíjese en lo finas que se vuelven las ondas de la lámina.",
+        "caption": "Diez veces más lento. El borde está sujeto y la deformación se dibuja quince veces mayor.",
+        "force": "Fuerza del golpe",
+        "force_hint": "La mayor fuerza con que empuja la maza.",
+        "contact": "Duración del contacto",
+        "contact_hint": "Una maza blanda y pesada permanece más tiempo sobre la lámina.",
+        "thickness": "Grosor de la lámina",
+        "thickness_hint": "Con la misma fuerza, una lámina más fina oscila más lejos.",
+        "first": "Frecuencia media al principio",
+        "now": "Frecuencia media ahora",
+        "high": "Energía en modos altos",
+        "energy": "Energía en la lámina",
+        "swing": "Mayor oscilación, en grosores de lámina",
+        "lowest": "Tono más grave de la lámina",
+        "soft": "Suave",
+        "hard": "Fuerte",
+        "status": {
+          "wait": "La lámina está en reposo. Golpéela.",
+          "running": "La lámina oscila.",
+          "early": "Aún no hay lectura: el golpe es demasiado reciente.",
+          "bloom": "Ha florecido: la frecuencia media subió de {{first}} a {{now}} Hz.",
+          "little": "Algo más claro: la frecuencia media subió de {{first}} a {{now}} Hz.",
+          "plain": "No florece: la frecuencia media era de {{first}} Hz al principio y ahora es de {{now}} Hz."
+        }
+      },
+      "sweet": {
+        "answer": "El sonido se aclara porque la energía pasa de las vibraciones graves a las agudas. La maza pone en marcha sobre todo las graves. Las agudas reciben su parte poco a poco, de la propia lámina.",
+        "caption": "Tres golpes en la misma lámina, de 24 ms cada uno. Con 10 N la frecuencia media se queda abajo; con 80 N sube en el primer segundo a unas cuatro veces su valor.",
+        "why": "Con un golpe suave la lámina se dobla poco y cada vibración va por su cuenta. Con uno fuerte el metal también tiene que estirarse. El estiramiento depende de todas las vibraciones a la vez, y así una pone en marcha a la otra.",
+        "limit": "En esta lámina el cambio está entre 35 y 60 N. Que aquí tarde cerca de un segundo en florecer se debe a la lámina y al golpe elegidos. Una gran oscilación no basta en este modelo: 120 N durante 40 ms doblan la lámina seis grosores, y apenas se aclara."
+      },
+      "model": {
+        "intro": "Una lámina puede vibrar de muchas maneras. Cada una se llama modo y tiene su propio tono. Un golpe justo en el centro solo mueve los modos que se ven iguales hacia los cuatro lados. Esta página calcula dieciséis de ellos.",
+        "notes": "Cuantas más medias ondas caben en la lámina, más agudo es el tono. Con 1 mm de grosor, los dieciséis tonos van de 22 a 1061 Hz.",
+        "stretch": "Mientras la lámina se dobla poco, cada modo vibra por su cuenta. Si se dobla varios grosores, el metal se alarga. Entonces tira hacia atrás como una tela tensa.",
+        "coupled": "A la izquierda está cada modo por sí solo; a la derecha, la maza y el tirón del metal estirado. Este contiene productos de tres desviaciones. Así los modos graves impulsan a los agudos.",
+        "ratio": "Solo para el modo más grave: con una oscilación de 2,9 grosores, el estiramiento tira tanto como la flexión. Con la mitad de oscilación es la cuarta parte.",
+        "swings": "El golpe suave de 10 N mueve el centro 1,4 grosores como máximo; el fuerte de 80 N, 5,3.",
+        "mean": "Como medida del brillo sirve la frecuencia media. Cada tono cuenta tanto como energía tiene su modo. Se cuentan los tonos de una oscilación pequeña, sin la energía del estiramiento. Tras un golpe fuerte, la lámina oscila al principio más rápido de lo que dicen esos tonos.",
+        "numbers": "Tras el golpe fuerte la frecuencia media empieza en 42 Hz y un segundo después supera los 160 Hz. Mientras tanto la energía de la lámina no deja de bajar: de 254 mJ tras una décima de segundo a 60 mJ tras un segundo. Más claro no significa, pues, más energía, sino otro reparto.",
+        "loss": "En el modelo todos los modos pierden su vibración igual de rápido, hasta una milésima en 9,2 s. Aquí el sonido no se aclara, por tanto, porque los tonos graves se apaguen antes.",
+        "real": "En un tam-tam real, Legge y Fletcher midieron en 1989 que los tonos agudos crecen de verdad después del golpe. Nombran dos causas. Una es el paso de energía que muestra esta página. La otra: las vibraciones fuertes pasan a fracciones de su frecuencia, e incluso al caos. Un gong tiene además una cúpula, un borde, abolladuras martilladas y muchos más modos.",
+        "chladni_link": "Cómo son los modos de una placa uno por uno lo muestra aquí la arena:"
+      },
+      "computed": {
+        "system": "Se calcula una lámina de acero de 60 por 40 cm, tomada de un estudio sobre el sonido del gong, con las ecuaciones de von Kármán para placas delgadas.",
+        "karman": "La primera línea es el movimiento de la lámina: inercia, flexión y pérdida, y después estiramiento y maza. La segunda dice qué tensión crea en el metal una deformación.",
+        "step": "Un paso de tiempo: medio impulso del estiramiento y la maza, luego cada modo sigue vibrando por su cuenta y después el segundo medio impulso. La parte central es exacta.",
+        "reading": "El navegador calcula 12 000 de estos pasos por cada segundo de la lámina. Tras un golpe fuerte, una fuerza algo distinta cambia los valores exactos del final, pero no el florecer.",
+        "left_out": "Se omiten la forma del gong, los modos no simétricos, el aire y el sonido emitido. La energía que llega a los más agudos de los dieciséis modos no puede seguir aquí. Con oscilaciones de varios grosores, las ecuaciones están al límite de su alcance."
+      },
+      "symbols": {
+        "fmn": "tono del modo con m y n medias ondas",
+        "mn": "medias ondas a lo largo de los dos lados",
+        "ab": "lados de la lámina",
+        "h": "grosor de la lámina",
+        "D": "rigidez a la flexión",
+        "rho": "densidad del acero",
+        "qk": "desviación del modo k",
+        "omega": "frecuencia angular del modo k",
+        "gamma": "ritmo al que se apaga la vibración",
+        "pk": "aceleración por la maza",
+        "Gamma": "cuánto impulsan los modos i, j y l al modo k",
+        "Fs": "tirón por estiramiento",
+        "Fb": "tirón por flexión",
+        "w": "oscilación del centro",
+        "fbar": "frecuencia media",
+        "fk": "tono del modo k",
+        "Ek": "energía del modo k",
+        "wxy": "desviación en cada punto",
+        "F": "función de tensión del metal estirado",
+        "L": "producto de las curvaturas de dos superficies",
+        "P": "presión de la maza",
+        "E": "módulo de Young del acero",
+        "vk": "velocidad del modo k",
+        "dt": "paso de tiempo",
+        "ck": "aceleración por el estiramiento, la suma de arriba",
+        "Rk": "vibración amortiguada del modo k durante un paso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gong": {
+          "note": {
+            "title": "El tono más grave: 21,65 Hz",
+            "setting": "La lámina de 1 mm, golpeada suavemente con 1 N.",
+            "reads": "La rigidez, la densidad y el tamaño de la lámina fijan su tono más grave.",
+            "why": "Comprueba los tonos de la lámina. A mano: media onda a lo largo de cada lado, con los valores del estudio."
+          },
+          "coupling": {
+            "title": "El acoplamiento del modo más grave: 20,034",
+            "setting": "La lámina y el golpe iniciales de la página.",
+            "reads": "El número dice con qué fuerza actúa el estiramiento sobre el modo más grave. Multiplicado por el cubo del área no tiene unidad.",
+            "why": "Comprueba el corazón del modelo con una tabla publicada. La página toma 25 términos para la tensión y el estudio 625; la diferencia es del 0,2 %."
+          },
+          "soft_swing": {
+            "title": "Un golpe muy suave: 0,154 grosores",
+            "setting": "1 N durante 24 ms sobre la lámina de 1 mm.",
+            "reads": "Cada modo por su cuenta: se suman los empujes de la maza, y cada uno sigue como vibración amortiguada.",
+            "why": "Comprueba la oscilación del centro, calculada sin ningún estiramiento.",
+            "step": "La fuente da el curso de la fuerza, los tonos y la pérdida. Para un solo modo amortiguado se sigue la integral. Los dieciséis modos se suman en el centro. El pequeño resto es el estiramiento."
+          },
+          "plain": {
+            "title": "El golpe suave sigue apagado: 21,8 Hz",
+            "setting": "1 N durante 24 ms, medio segundo después del golpe.",
+            "reads": "La media de los tonos, cada uno ponderado con la energía de su modo.",
+            "why": "Comprueba que sin estiramiento apreciable nada se aclara.",
+            "step": "Si cada modo vibra por su cuenta y todos se apagan igual de rápido, la energía queda repartida como la dejó la maza. Se sigue de la integral del ejemplo anterior."
+          },
+          "balance": {
+            "title": "La energía cuadra: 198 mJ",
+            "setting": "80 N durante 24 ms, un cuarto de segundo después del golpe.",
+            "reads": "El trabajo de la maza menos lo que quita la amortiguación de todos los modos.",
+            "why": "Comprueba que el estiramiento solo traslada energía y no la crea.",
+            "step": "La fuerza por la velocidad del centro es la potencia de la maza. La amortiguación quita a cada modo 2γM por su velocidad al cuadrado. Ambas se suman en cada paso y se comparan con la energía de movimiento, flexión y estiramiento."
+          }
+        }
+      },
+      "symbols": {
+        "gong_f": "tono más grave",
+        "gong_D": "rigidez a la flexión",
+        "gong_rho": "densidad",
+        "gong_h": "grosor de la lámina",
+        "gong_ab": "lados de la lámina",
+        "gong_E": "módulo de Young",
+        "gong_nu": "coeficiente de Poisson",
+        "gong_Gammabar": "acoplamiento sin unidad",
+        "gong_Gamma": "acoplamiento del modo más grave consigo mismo, como lo define el estudio",
+        "gong_qk": "desviación del modo k",
+        "gong_P": "fuerza de la maza y su valor máximo",
+        "gong_T": "duración del contacto",
+        "gong_M": "masa que vibra en un modo",
+        "gong_dk": "frecuencia angular del modo k amortiguado",
+        "gong_gk": "vibración amortiguada tras un breve empuje",
+        "gong_gamma": "ritmo al que se apaga la vibración",
+        "gong_t": "tiempos",
+        "gong_fbar": "frecuencia media",
+        "gong_fk": "tono del modo k",
+        "gong_Ek": "energía del modo k",
+        "gong_omega": "frecuencia angular del modo k",
+        "gong_W": "energía de la lámina",
+        "gong_v": "velocidad del centro"
+      }
+    }
+  }
+}

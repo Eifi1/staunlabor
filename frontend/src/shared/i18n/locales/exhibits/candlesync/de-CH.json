@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "candlesync": {
+      "at": {
+        "bundle": "Eine Kerze allein brennt ruhig. Stellt man drei so eng zusammen, dass ihre Flammen zu einer werden, flackert diese rund zehnmal in der Sekunde, von selbst und immer weiter.",
+        "pair": "Stehen zwei solche Bündel nebeneinander, finden sie einen gemeinsamen Takt. Nah beieinander flackern sie gleichzeitig. Etwas weiter auseinander wechseln sie sich ab: Ist die eine Flamme hoch, ist die andere klein.",
+        "slow": "Hier brennen Sie die Bündel in Zeitlupe ab, denn zehnmal in der Sekunde sieht das Auge nur ein Zittern. Alles ist gerechnet, nicht gefilmt."
+      },
+      "view_scene": "Zeichnung: ein oder zwei Kerzenbündel mit ihren Flammen",
+      "view_trace": "Diagramm: die Temperatur der Flammen in den letzten Zehntelsekunden",
+      "view_leap": "Diagramm: wie oft zwei Bündel flackern, über ihrem Abstand",
+      "view_count": "Diagramm: wie oft ein Bündel flackert, über der Zahl seiner Kerzen",
+      "chart": {
+        "seconds": "Sekunden bis jetzt",
+        "heat": "Temperatur (× Raumtemperatur)",
+        "first": "linkes Bündel",
+        "second": "rechtes Bündel",
+        "caption": "Die letzten 0.8 Sekunden: wie oft so heiss wie der Raum die Flamme ist, in Kelvin gerechnet."
+      },
+      "leap": {
+        "together": "gemeinsam",
+        "in_turn": "abwechselnd",
+        "alone": "ein Bündel allein",
+        "distance": "Abstand (cm)",
+        "rate": "Pulse je Sekunde",
+        "caption": "Zwei Bündel zu sechs Kerzen im Modell, mit einem Zehntelpuls Vorsprung gestartet. Grau ist der Bereich, in dem ein Versuch den Sprung fand."
+      },
+      "count": {
+        "candles": "Kerzen im Bündel",
+        "rate": "Pulse je Sekunde",
+        "still": "ruhig",
+        "caption": "Ein Bündel allein im Modell: Ab drei Kerzen flackert die Flamme, mit mehr als vier immer langsamer."
+      },
+      "play": {
+        "title": "Zwei Bündel anzünden",
+        "hint": "Lassen Sie die beiden Bündel brennen, bis sie sich gefunden haben. Rücken Sie sie dann auseinander und wieder zusammen.",
+        "caption": "Zeitlupe. Je heisser die Flamme im Modell, desto höher ist sie gezeichnet. Der Abstand gilt von Rand zu Rand; das Farbband gehört zur Linie im Diagramm.",
+        "bundles": "Bündel",
+        "one": "Eines",
+        "two": "Zwei",
+        "near": "Nah",
+        "far": "Weiter weg",
+        "skip": "+{{seconds}} s",
+        "candles": "Kerzen im Bündel",
+        "candles_hint": "Eng zusammengebunden, sodass sie eine einzige Flamme haben.",
+        "distance": "Abstand",
+        "distance_hint": "Zwischen zwei Bündeln zu je sechs Kerzen. Beim Verschieben bekommt die rechte Flamme einen Hauch Luft.",
+        "lag": "Vorsprung am Anfang",
+        "lag_hint": "So viel eines Pulses ist die linke Flamme zu Beginn voraus. 50 % heisst: genau abwechselnd.",
+        "coupled": "Die Flammen spüren einander",
+        "coupled_hint": "Ausgeschaltet brennt jedes Bündel, als wäre es allein.",
+        "hz_tile": "Pulse je Sekunde",
+        "lag_tile": "Zeitlicher Abstand",
+        "alone_tile": "Ein Bündel allein",
+        "heat_tile": "Flamme links, mal Raumtemperatur",
+        "still_note": "brennt ruhig",
+        "status": {
+          "one_still": "Eine Kerze allein brennt ruhig.",
+          "two_still": "Auch zwei Kerzen brennen im Modell noch ruhig.",
+          "flickers": "{{candles}} Kerzen flackern von selbst, {{hz}}-mal in der Sekunde.",
+          "start": "Die beiden Flammen haben gerade erst angefangen.",
+          "uncoupled": "Jede flackert für sich. Der Abstand bleibt, wie er war: {{lag}} % eines Pulses.",
+          "together": "Sie flackern gemeinsam, {{hz}}-mal in der Sekunde.",
+          "in_turn": "Sie flackern abwechselnd, jede {{hz}}-mal in der Sekunde.",
+          "between": "Noch nicht einig: Sie liegen {{lag}} % eines Pulses auseinander."
+        }
+      },
+      "model": {
+        "intro": "Das Modell kennt von jeder Flamme nur zwei Dinge: wie heiss sie ist und wie viel Sauerstoff sie noch hat. Es stammt von Gergely und anderen (2022), die ein älteres von Kitahata und anderen (2009) verbessert haben.",
+        "heat": "Die Flamme gibt Wärme ab und gewinnt neue aus dem Sauerstoff. Je heisser sie ist, desto rascher verbrennt sie. Der kleine Faktor links macht, dass die Temperatur fast augenblicklich folgt.",
+        "oxygen": "Luft strömt nach, und die Flamme verbraucht den Sauerstoff. Das geht viel langsamer. Darum flackert die Flamme: Sie lodert auf, hat zu wenig Luft, sinkt zusammen und lodert wieder auf, sobald genug Luft da ist.",
+        "candles": "Mehr Kerzen verbrauchen mehr Sauerstoff. Im Modell brennen eine und zwei Kerzen ruhig, drei flackern 9.8-mal in der Sekunde, zwölf 8.5-mal. Gemessen wurden für drei Kerzen 10.19 Hz mit einer Streuung von 0.29 Hz. Für vier Kerzen massen andere 11.6 Hz, das Modell gibt nur 10.0. Ab 13 Kerzen stünde die Modellflamme wieder still; im Versuch flackerte ein Ring aus 14 noch.",
+        "neighbour": "Das ist der Einfluss des Nachbarn: Jede Änderung seiner Flamme bewegt die Luft und bringt der anderen Sauerstoff. Doppelt so weit weg wirkt das nur noch ein Viertel so stark. Für die zweite Flamme gilt das Gleiche umgekehrt.",
+        "cause": "Warum sich Flammen überhaupt spüren, ist nicht abschliessend geklärt. Kitahata und andere vermuteten die Wärmestrahlung. Gergely und andere stellten zur Probe eine Lampe neben ein Bündel, die wie eine Flamme pulsierte; die Kerzen folgten ihr nicht. Andere Forschende erklären den Takt mit Luftwirbeln, die neben den Flammen aufsteigen.",
+        "real": "Wirkliche Flammen können mehr als dieses Modell. Zwischen den beiden Takten kamen Bündel aus vier Kerzen in einem Versuch ganz zur Ruhe, und schon ab 2 cm wechselten sie sich ab. Weiter als etwa 5 cm auseinander hielten sie keinen gemeinsamen Takt mehr. Und gemeinsam flackerten sie etwas langsamer als allein, im Modell etwas schneller: 10.1- statt 9.6-mal in der Sekunde. Auch schwankt die Temperatur im Modell zu stark, vom 1.1- bis zum 6.4-Fachen der Raumtemperatur; eine wirkliche Flamme wird zwischendurch nicht fast kalt.",
+        "to_candle": "Was in der Flamme verbrennt und was übrig bleibt:"
+      },
+      "symbols": {
+        "u": "Temperatur der Flamme über der des Raums, ohne Einheit",
+        "udot": "wie schnell sie sich ändert",
+        "v": "Sauerstoff in der Flamme, als Anteil der Luft draussen",
+        "e": "wie rasch die Flamme bei dieser Temperatur verbrennt",
+        "eps": "kleine Zahl, 0.001: Die Temperatur folgt viel schneller als der Sauerstoff",
+        "au": "Wärme aus der Verbrennung, 10",
+        "c": "Mass für die Zündschwelle, 5.1",
+        "vdot": "wie schnell sich der Sauerstoff ändert",
+        "av": "Verbrauch an Sauerstoff, ein Drittel je Kerze",
+        "v1": "Sauerstoff in der ersten Flamme",
+        "u1": "Temperatur der ersten Flamme über der des Raums",
+        "u2dot": "wie schnell sich die Temperatur der zweiten Flamme ändert",
+        "gamma": "Stärke des Einflusses, 0.00252",
+        "x": "Abstand der Bündel",
+        "f": "Pulse je Sekunde",
+        "t": "Zeitpunkte des ersten, achten und neunten der letzten neun Pulse der linken Flamme",
+        "tp": "der nächstgelegene Puls der rechten Flamme",
+        "phi": "zeitlicher Abstand, als Anteil eines Pulses"
+      },
+      "computed": {
+        "steps": "Vier Gleichungen, zwei je Flamme, werden Schritt für Schritt gelöst, mit dem klassischen Runge-Kutta-Verfahren und 0.38 Millisekunden je Schritt. Jede Flamme beginnt so, wie sie allein brennt.",
+        "pulses": "Ein Puls zählt in dem Augenblick, in dem die Flamme beim Auflodern eine feste Temperatur überschreitet. Aus den letzten neun folgen Takt und Abstand.",
+        "seconds": "Die Zahlen des Modells haben seine Autoren so gewählt, dass sie zu zwei Bündeln aus sechs Kerzen passen; der Sprung ist also keine Vorhersage. Eine Zeiteinheit des Modells lesen wir als 1.9 Sekunden, denn nur so ergeben sich die gemessenen zehn bis vierzehn Pulse je Sekunde ihrer Abbildung.",
+        "left_out": "Weggelassen: die Strömung selbst, Zugluft und Zufall. Dass der Verbrauch mit jeder Kerze um gleich viel wächst, folgt den Autoren; die sechs Kerzen als Ausgangspunkt haben wir gesetzt. Für zwei Bündel anderer Grösse geben sie keine Zahlen, darum haben die beiden hier immer sechs."
+      },
+      "sweet": {
+        "why": "Ja, und niemand gibt ihn vor. Eine grosse Flamme verbraucht den Sauerstoff schneller, als Luft nachströmt. Sie sinkt zusammen, die Luft kommt zurück, und sie lodert wieder auf. Eine einzelne Kerze braucht so wenig, dass die Luft immer reicht.",
+        "neighbour": "Brennt nebenan ein zweites Bündel, bringt jedes Auflodern dort frische Luft herüber. Ganz nah ist dieser Anstoss stark, und beide lodern zugleich auf. Weiter weg wechseln sie sich ab. Der Übergang ist ein Sprung: Im Modell liegt er bei 3.0 cm, und der Takt springt von 10.3 auf 14.2 Pulse in der Sekunde. In einem Versuch lag der Sprung zwischen 3 und 4 cm, in einem anderen näher.",
+        "both": "Dazwischen entscheidet im Modell die Vorgeschichte. Bei 2.5 cm bleiben Bündel gemeinsam, die fast gleichzeitig begonnen haben. Kommen sie abwechselnd flackernd von weiter weg, wechseln sie sich dort weiter ab, 18.3-mal in der Sekunde, und finden erst bei 2.3 cm zusammen. Eine Messung dazu haben wir nicht gefunden.",
+        "to_metronomes": "Auch Pendel finden einen Takt, wenn sie auf dem gleichen Brett stehen:",
+        "to_firefly": "Und Lebewesen, die einander nur sehen:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "candlesync": {
+          "least": {
+            "title": "Ab drei Kerzen",
+            "setting": "Ein Bündel mit zwei Kerzen; nehmen Sie danach eine dritte dazu.",
+            "reads": "Chen und andere fanden im Versuch: Mit weniger als drei Kerzen bleibt die Flamme ruhig, ab drei flackert sie.",
+            "why": "Prüft, wo das Flackern beginnt. Diese Zahl steckt nicht in der Wahl der Modellzahlen."
+          },
+          "three": {
+            "title": "Wie oft drei Kerzen flackern",
+            "setting": "Ein Bündel mit drei Kerzen.",
+            "reads": "Gergely und andere massen in einem Rohr im Mittel 10.19 Hz.",
+            "why": "Prüft den Takt an einer Messung. Erlaubt ist das Doppelte ihrer Streuung von 0.29 Hz."
+          },
+          "still": {
+            "title": "Die ruhige Flamme",
+            "setting": "Ein Bündel mit einer einzigen Kerze.",
+            "reads": "Steht alles still, ist die Flamme im Modell 6.66-mal so heiss wie der Raum, in Kelvin.",
+            "why": "Prüft die Schritt-für-Schritt-Rechnung an einem Punkt, den man ohne sie findet.",
+            "step": "Bleibt der Sauerstoff gleich, ist v = 1/(1 + a_v·e(u)). In die Gleichung der Temperatur eingesetzt bleibt eine Gleichung für u allein. Mit a_u = 10, a_v = 1/3 und c = 5.1 liefert fortgesetztes Halbieren u = 28.86, und T/T₀ = 1 + u/c."
+          },
+          "together": {
+            "title": "Nah: gemeinsam",
+            "setting": "Zwei Bündel, 2.2 cm auseinander, mit 25 % Vorsprung gestartet, nach 8 Sekunden.",
+            "reads": "Gergely und andere fanden Bündel aus 3 und aus 6 Kerzen bei kleinem Abstand im Gleichtakt; erst zwischen 3 und 4 cm schlug er um.",
+            "why": "Prüft, ob die Bündel ihren Vorsprung verlieren. Erlaubt ist ein halbes Prozent eines Pulses. Bei Manoj und anderen galt das mit Bündeln aus vier Kerzen nur bis 1 cm; ab 2 cm wechselten sie sich schon ab."
+          },
+          "in_turn": {
+            "title": "Weiter weg: abwechselnd",
+            "setting": "Zwei Bündel, 4 cm auseinander, mit 25 % Vorsprung gestartet, nach 8 Sekunden.",
+            "reads": "Manoj und andere massen zwischen 2 und 5 cm nahezu 180 Grad, einen halben Puls.",
+            "why": "Prüft den zweiten Takt vom gleichen Anfang aus."
+          },
+          "leap": {
+            "title": "Wo der Takt umspringt",
+            "setting": "Zwei Bündel, 3.1 cm auseinander, mit 10 % Vorsprung gestartet; bei 2.9 cm finden sie noch zusammen.",
+            "reads": "Gergely und andere fanden den Übergang zwischen 3 und 4 cm.",
+            "why": "Prüft den Abstand des Sprungs gegen die Mitte des gemessenen Bereichs, mit einem halben Zentimeter Spielraum."
+          }
+        }
+      },
+      "symbols": {
+        "candlesync_Nmin": "kleinste Zahl der Kerzen, deren Flamme flackert",
+        "candlesync_f": "Pulse je Sekunde",
+        "candlesync_N": "Kerzen im Bündel",
+        "candlesync_u": "Temperatur der Flamme über der des Raums, ohne Einheit",
+        "candlesync_au": "Wärme aus der Verbrennung, 10",
+        "candlesync_av": "Verbrauch an Sauerstoff, ein Drittel je Kerze",
+        "candlesync_c": "Mass für die Zündschwelle, 5.1",
+        "candlesync_T": "Temperatur der Flamme",
+        "candlesync_T0": "Temperatur des Raums",
+        "candlesync_phi": "zeitlicher Abstand, als Anteil eines Pulses",
+        "candlesync_x": "Abstand der Bündel",
+        "candlesync_xstar": "Abstand, bei dem der Takt umspringt"
+      }
+    }
+  }
+}

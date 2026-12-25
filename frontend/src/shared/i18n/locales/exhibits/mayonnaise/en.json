@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "mayonnaise": {
+      "view_scene": "On the left the oil drops under the microscope, on the right the same in a tilted glass",
+      "view_chart": "Chart: the stiffness over the share of oil",
+      "view_trick": "Chart: how much oil one yolk carries, over the water beside it",
+      "at": {
+        "bowl": "In a bowl an egg yolk, two spoonfuls of vinegar and a lot of oil. Whoever stirs in the oil slowly gets no liquid but a cream that stands on the spoon. Yet 80 % of it is oil, and oil, vinegar and yolk are all liquid.",
+        "you": "Here you whisk on the screen: you choose the oil, the yolk, the water and how fine the whisk beats the drops. On the left you see the drops, on the right, in a tilted glass, whether it all springs back or runs."
+      },
+      "play": {
+        "title": "Whisk",
+        "hint": "Choose a bowl or set your own. Starting whisks it once more: first the drops become fine, then the unprotected ones run together again.",
+        "caption": "On the left a detail, about {{um}} µm wide: oil, round every drop the yolk as far as it goes, water in between. Drawn flat and with drops of about one size; the glass only shows whether it springs back or runs. Whether it would really stay put when tilted, the page does not work out.",
+        "choice": {
+          "mayonnaise": "Mayonnaise",
+          "pinch": "Only 1 g of yolk",
+          "bare": "No yolk",
+          "much": "Too much oil",
+          "thin": "Much water"
+        },
+        "status": {
+          "stands": "{{oil}} % oil: the yolk covers all the drops, they stay {{um}} µm wide and press on each other. The mass springs back, with a stiffness of {{pa}} Pa.",
+          "stands_merged": "{{oil}} % oil: the yolk is not enough for drops of {{whisk}} µm. They run together until it covers them, at {{um}} µm. The mass springs back, with a stiffness of {{pa}} Pa.",
+          "runs": "{{oil}} % oil: the yolk covers all the drops, they stay {{um}} µm wide. But they have room and slip past each other: it runs.",
+          "runs_merged": "{{oil}} % oil: the yolk is not enough for drops of {{whisk}} µm. They run together until it covers them, at {{um}} µm. And they have room: it runs.",
+          "breaks": "{{oil}} % oil, more than the 84 % the model allows: there is too little water between the drops, and the mayonnaise breaks. With more water it would hold.",
+          "splits": "Without yolk nothing protects the drops: they run together until the oil lies on the water again."
+        },
+        "oil_ml": "Oil",
+        "yolk_g": "Egg yolk",
+        "water_ml": "Vinegar or water",
+        "whisk_um": "Drops from the whisk",
+        "share": "Share of oil",
+        "final": "Drops in the end",
+        "surface": "Surface of the drops",
+        "covered": "Yolk covers",
+        "stiffness": "Stiffness",
+        "most": "Oil the water allows",
+        "oil_ml_hint": "A cup is about 240 mL.",
+        "yolk_g_hint": "The yolk of a large egg weighs 17 g. It coats the drops and brings some water with it.",
+        "water_ml_hint": "Everything watery beside the yolk: vinegar, lemon juice, water.",
+        "whisk_um_hint": "How large the drops become in whisking, across. Finer means more surface."
+      },
+      "scene": {
+        "drops": "Oil drops: {{um}} µm",
+        "no_drops": "No oil drops left",
+        "stands": "It springs back",
+        "runs": "It runs",
+        "breaks": "Broken",
+        "splits": "Separated"
+      },
+      "chart": {
+        "axis": "Stiffness in Pa, with drops of {{um}} µm",
+        "share": "Share of oil",
+        "caption": "Up to 64 % the drops have room, then they press on each other and the mass begins to spring back. Grey: above 84 % it breaks in the model. The dot is your bowl, as long as it holds."
+      },
+      "model": {
+        "intro": "Oil and water do not mix. Whisking only splits the oil into drops, and where two bare drops meet they become one again. Two things hold mayonnaise together: a coat round every drop, and the crush between them.",
+        "coat": "The coat: proteins and fats of the yolk settle on the oil. They take about 2 mg a square metre; 1 to 3 are measured. The finer the drops, the more surface there is to cover. If the yolk is not enough, drops run together until it is.",
+        "coat_reads": "The smallest drops the yolk can cover all round: three things make them coarser, more oil, a thicker coat and less yolk.",
+        "press": "The crush: spheres of one size, poured at random, fill at most about 64 % of the space. If there is more oil, the drops must flatten against their neighbours. Each would be round again, since its oil has a surface tension against water. So a mass springs back in which nothing is solid.",
+        "press_reads": "The stiffness: naught up to 64 % oil, then rising. Drops half as large make it twice as stiff.",
+        "measured": "This was measured on five factory mayonnaises with 76 % fat, taken here as the share of the volume. With larger drops they turned softer, nearly as the formula says. For drops of 4.5 µm and slow shearing the line through the measured values gives 377 Pa, the formula 749, about twice as much. Sheared faster, one of the samples was stiffer, so the distance was smaller. The formula holds for drops of one size, and mixed ones have more room. And then the water: in production 84 % oil counts as the most.",
+        "ceiling_reads": "This much oil the watery part of the bowl allows, yolk included. It rises in step with the water.",
+        "broken": "Beyond the limit the films of water between the drops are too thin and tear. Oil in water becomes water in oil: the mayonnaise has broken. Where the limit lies also depends on the whisking and on how fast the oil is added.",
+        "to_soap": "Soap, too, stands between grease and water:",
+        "to_packing": "How closely spheres can lie:",
+        "to_ketchup": "Another thing that stands and suddenly flows:"
+      },
+      "computed": {
+        "merging": "How fast the drops run together is a simple assumption of this page: the more of a drop is bare, the more often it merges. That gives a differential equation for the size of the drops.",
+        "merging_reads": "Small drops grow, the coats close as they do, and at D it stops. Without yolk there is no D, and the growing never ends.",
+        "solved": "The equation has a closed solution, the logistic curve; the browser works it out directly. Time is counted in lifetimes of a bare drop, since the model does not say how many seconds that is.",
+        "assumed": "Assumed is: all the yolk’s protein, 16 % of its weight, goes to the drops, at 2 mg a square metre. The oil’s tension against water is 11.6 mN/m, measured with one of the yolk’s proteins. And the yolk counts wholly as water, a gram as a millilitre.",
+        "left_out": "Left out: how much stress the mass bears before it flows, for just above 64 % it does spring back but would probably run off in a tilted glass; drops of different sizes, which lie closer, so that both limits move up; threads of protein from drop to drop; the slow rising of the oil in thin mixtures; salt, acid and warmth."
+      },
+      "symbols": {
+        "D": "width of the smallest drops wholly covered",
+        "V": "volume of the oil",
+        "Gamma": "coat: protein per area",
+        "m": "protein in the yolk",
+        "G": "stiffness, the shear modulus",
+        "phi": "the oil’s share of the volume",
+        "gamma": "surface tension of the oil against water",
+        "R": "radius of the drops",
+        "Vmax": "the most oil",
+        "Vw": "yolk and water together",
+        "d": "width of the drops",
+        "t": "time, in lifetimes of a bare drop"
+      },
+      "sweet": {
+        "answer": "Mayonnaise holds together because the yolk coats every drop of oil, so that no two merge. And it stands because there is so little water that the drops press on each other.",
+        "trick": "The surprise is what runs out first. In the model one yolk covers about 1350 m²; the drops of the mayonnaise above have 180. With drops of 5 µm it would do for the coats of 1.1 L of oil. But with 20 mL of vinegar the end comes at 194 mL, without it at 89: it is water that is missing, not yolk.",
+        "caption": "How much oil one yolk carries, with drops of 5 µm. In the tinted area there is water enough; only with some 200 mL of it does the yolk run short.",
+        "rule": "The kitchen rule “a cup of oil, 240 mL, to a yolk” means the same, says the Wikibooks cookbook: it reckons without added water. With water enough, one yolk will do for at least 24 L of mayonnaise. In the model that works only with coarse drops, 85 µm at 80 % oil. The same page allows up to 95 % oil in the kitchen, more than the factory’s 84 %; the limit is not a sharp one.",
+        "axis_oil": "Oil to one yolk, mL",
+        "axis_water": "Vinegar or water, mL",
+        "by_coat": "Above: too little yolk",
+        "by_water": "Left of the slope: too little water",
+        "here": "The mayonnaise above"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mayonnaise": {
+          "surface": {
+            "title": "100 mL of oil in drops of 6 µm: 100 m²",
+            "setting": "100 mL of oil, drops of 6 µm.",
+            "reads": "The surface of all the drops together.",
+            "why": "Checks in the head how much there is to cover: for spheres the surface is 6 times the volume over the width."
+          },
+          "coat": {
+            "title": "With 1 g of yolk the drops become 11.3 µm wide",
+            "setting": "150 mL of oil, 1 g of yolk, 36 mL of water, whisked to 5 µm.",
+            "reads": "The size at which nothing runs together any more.",
+            "why": "Checks the heart of the first part: the yolk sets the size of the drops, not the whisk.",
+            "step": "The source has the formula for solid grains on the drops. Here protein per area takes the place of a grain’s area: 15.86 % of 1 g, at 2 mg per m², cover 79.3 m²."
+          },
+          "merge": {
+            "title": "After three lifetimes the drops are 7.7 µm wide",
+            "setting": "150 mL of oil, 1 g of yolk, 36 mL of water, whisked to 5 µm; three lifetimes of a bare drop.",
+            "reads": "The size of the drops on the way.",
+            "why": "Checks the closed solution against the equation, worked out in 6000 small steps.",
+            "step": "The source says that the merging ends once enough is covered. That the number of drops falls in step with the bare surface is assumed here; the number goes as 1/d³, hence the third."
+          },
+          "stiff": {
+            "title": "The mayonnaise above has a stiffness of about 1000 Pa",
+            "setting": "150 mL of oil, 17 g of yolk, 20 mL of vinegar, drops of 5 µm.",
+            "reads": "The stiffness by the second formula of the same paper.",
+            "why": "Compares two formulas for the same thing. By the source they lie about 10 % apart; so much is allowed. Against measured mayonnaise the formula is further off: about twice as stiff at slow shearing."
+          },
+          "finer": {
+            "title": "Finer drops, stiffer mayonnaise: 1.58 times",
+            "setting": "Drops of 4.53 µm compared with 6.85 µm; the button sets the finer ones.",
+            "reads": "Stiffness of the finest over that of the coarsest of five mayonnaises.",
+            "why": "Compares with measured mayonnaise how the size of the drops acts: the model gives 1.51. 5 % is allowed. The line of the measurement is fitted to the five samples."
+          },
+          "ceiling": {
+            "title": "One yolk and 20 mL of vinegar allow 194 mL of oil",
+            "setting": "17 g of yolk, 20 mL of vinegar; the button sets 194 mL of oil.",
+            "reads": "The most oil before water is missing.",
+            "why": "Checks the page’s limit. A drop of oil more, and the mayonnaise on the screen breaks.",
+            "step": "84 % oil means 84 parts of oil to 16 of the watery. 17 g of yolk count as 17 mL: together 37 mL."
+          }
+        }
+      },
+      "symbols": {
+        "mayonnaise_oil": "volume of the oil",
+        "mayonnaise_drop": "width of the drops",
+        "mayonnaise_end": "width of the smallest drops wholly covered",
+        "mayonnaise_load": "coat: protein per area",
+        "mayonnaise_protein": "protein in the yolk",
+        "mayonnaise_time": "time, in lifetimes of a bare drop",
+        "mayonnaise_stiffness": "stiffness, the shear modulus",
+        "mayonnaise_share": "the oil’s share of the volume",
+        "mayonnaise_tension": "surface tension of the oil against water",
+        "mayonnaise_radius": "radius of the drops",
+        "mayonnaise_most": "the most oil",
+        "mayonnaise_surface": "surface of all the drops",
+        "mayonnaise_over": "share of oil beyond 64 %"
+      }
+    }
+  }
+}

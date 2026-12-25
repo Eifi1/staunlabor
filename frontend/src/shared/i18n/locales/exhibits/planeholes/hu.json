@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "planeholes": {
+      "at": {
+        "plane": "Egy flotta felszáll, és lőnek rá, a gépen mindenütt egyforma sűrűn. Csak az látszik, amit a földön látni lehet: a visszatért gépek lyukai, mind egyetlen képre átrajzolva.",
+        "armour": "A páncél csak egyetlen részre elég. Válassza ki, melyik kapja: ugyanazok a lövések még egyszer becsapódnak, és látja, hány gép tér most vissza. A gép és a számai egy számpélda, nem egy bizonyos típus."
+      },
+      "view_scene": "Egy repülőgép felülről az összes visszatért gép lyukaival",
+      "view_reckon": "Négy sáv: minden részre a kiszámított veszély, hogy egy ottani találat lezuhanáshoz vezet",
+      "view_trick": "Négy sáv: minden részre a négyzetméterenkénti lyukak a visszatért gépeken, az összes találat mellett",
+      "play": {
+        "title": "A flotta és a lyukai",
+        "hint": "Indításkor új flotta száll fel. Páncélozzon egy részt, és hasonlítsa össze, hány gép tér vissza.",
+        "caption": "Minden pont egy lyuk valamelyik visszatért gépen. A jobb oldali számok részenként megszámolják őket, bal oldalt áll a rész neve. A páncélozott rész széle vastag.",
+        "back_of": "{{sent}} gépből {{back}} tért vissza",
+        "seen_dot": "lyuk, visszatért",
+        "lost_dot": "találat, elveszett",
+        "source": "Kinek a gépei",
+        "source_fleet": "Saját flotta",
+        "source_wald": "Wald példája",
+        "armour": "Páncél",
+        "no_armour": "nincs",
+        "show": "Látszik",
+        "show_back": "csak a visszatértek",
+        "show_all": "az elveszettek is",
+        "planes": "Repülőgépek",
+        "planes_hint": "Minél kisebb a flotta, annál inkább becsap a véletlen: 50 géppel a számítás gyakran a rossz részre mutat.",
+        "hits": "Találat gépenként, átlagosan",
+        "hits_hint": "Van gép, amelyik egyet sem kap, más többet is.",
+        "down_engines": "Lezuhan, ha a hajtóművet éri találat",
+        "down_fuselage": "Lezuhan, ha a törzset éri találat",
+        "down_fuel": "Lezuhan, ha a tartályt éri találat",
+        "down_rest": "Lezuhan, ha a többit éri találat",
+        "down_hint": "100 %-nál a visszatért gépek hajtóműveiben egyetlen lyuk sincs, hacsak a hajtóművek nem páncélozottak.",
+        "back_tile": "Visszatért",
+        "lost_tile": "Elveszett",
+        "holes_tile": "Lyukak a visszatért gépeken",
+        "mean_tile": "Visszatér sok ilyen flotta átlagában",
+        "down_tile": "Lezuhan bárhol ért találat után",
+        "saved_tile": "Átlagosan ennyivel több tér vissza a páncéllal",
+        "wald_note": "Wald Ábrahám statisztikus 1943-ban ezekkel a kitalált számokkal mutatta meg, hogyan megy: 400 gép száll fel, 359 tér vissza, 202 lyukkal. Hogy a másik 41-et hol érte találat, senki sem tudja. Wald csak a lyukak számát adja meg részenként; hogy itt pontosan hol vannak, azt sorsolás dönti el.",
+        "status": {
+          "start": "Még egyetlen gép sem szállt fel.",
+          "running": "A gépek térnek vissza …",
+          "back": "{{sent}} gépből {{back}} tért vissza. Lyukak négyzetméterenként: a hajtóműveken {{engines}}, a törzsön {{fuselage}}.",
+          "armoured": "Páncél nélkül ugyanezekkel a lövésekkel {{bare}} lett volna.",
+          "wald": "A lyukakból visszaszámolva: a hajtóművet ért találat {{engines}} % eséllyel vezet lezuhanáshoz, a törzset ért {{fuselage}} % eséllyel."
+        }
+      },
+      "parts": {
+        "engines": "Hajtómű",
+        "fuselage": "Törzs",
+        "fuel": "Tartály",
+        "rest": "Többi"
+      },
+      "reckon": {
+        "holes": "{{count}} lyuk, {{density}} / m²",
+        "caption": "Sáv: a veszély, hogy egy ottani találat lezuhanáshoz vezet, csak a visszatért gépek lyukaiból számolva. Vonal: a beállított veszély, a páncéllal együtt. Ha a véletlen nulla alatti értéket ad, 0 áll ott.",
+        "caption_wald": "Sáv: a veszély, hogy egy ottani találat lezuhanáshoz vezet, Wald számaiból számolva. Ő maga 39, 5, 15 és 2 %-ot kapott."
+      },
+      "chart": {
+        "holes": "{{count}} lyuk",
+        "per_m2": "{{all}} / m²",
+        "caption": "Sok 400 gépes flotta átlaga, lyukak négyzetméterenként. Keret: az összes találat. Kitöltve: ami ebből a visszatért gépeken látszik."
+      },
+      "model": {
+        "intro": "A modellben két véletlen van. Az első elosztja a találatokat: mindegyik bárhol becsapódhat, nagy részen gyakrabban, mint kicsin. A második eldönti, hogy a gép lezuhan-e, és ez csak az eltalált résztől függ. Az a gép tér vissza, amelyik minden találatát túléli.",
+        "back": "Átlagosan ennyi gép tér vissza. Minél több a találat és minél veszélyesebbek, annál kevesebb; e az Euler-féle szám, 2,718.",
+        "holes": "Átlagosan ennyi lyuk van egy részen, az összes visszatért gépen együtt: csak a túlélt találatok, és csak azokon a gépeken, amelyek megvannak.",
+        "numbers": "400 géppel és átlagosan egy találattal 344 tér vissza, 56 nem. A visszatértek hajtóművein összesen 57 lyuk van. Ha mind a 400 visszatért volna, 108 lenne. Ezek átlagok; egyetlen flotta eltér tőlük.",
+        "armour": "A páncél itt felére csökkenti a részét érő találat veszélyét. Ez a fele a mi feltevésünk. A hajtóműveken átlagosan 19 géppel több tér vissza, a tartályokon 4-gyel, a törzsön 3-mal, a többin eggyel. A súlyát a modell nem számolja.",
+        "wald": "Wald Ábrahám a második világháborúban a New York-i Columbia Egyetemen dolgozott a Statistical Research Group számára. Nyolc memorandumban mutatta meg, hogyan lehet csupán a visszatért gépekből az elveszettekre következtetni. A páncélról ott csak mellékesen esik szó: az ilyen eredmények megmutathatják, hová kerüljön. Az oldal területei és veszélyei az ő példájából valók, amelyet ő maga nevez feltételezettnek.",
+        "assumed": "Egyvalamit máshonnan kell tudni: milyen sűrűn érik a lövések az egyes részeket. Egy lyuk nélküli rész lehet a legveszélyesebb, vagy olyan, amelyet soha nem ér lövés. Pusztán a visszatért gépekből, írta Wald, a kettőt nem lehet megkülönböztetni. Itt a lövések mindenütt egyforma sűrűn csapódnak be.",
+        "regression": "Még egy válogatás, amely becsap:",
+        "bayestest": "Még egy kérdés, amelynél azokra is gondolni kell, akiket nem látunk:"
+      },
+      "computed": {
+        "drawn": "Minden flottát sorsolunk: minden gépre a találatok számát, minden találatra a helyét és a kimenetelét. Az is számít, amit egy gép a halálos találat után még kapna. Ezért páncéllal és nélküle pontosan ugyanazok a lövések csapódnak be.",
+        "root": "Wald egyenlete arra a q esélyre, hogy a gép túlél egy találatot. Bal oldalt az áll, hány gépet ért találat, a visszatértekből kiszámolva; jobb oldalt ugyanez a szám, közvetlenül megszámolva. A számítógép addig szűkíti q-t, amíg a két oldal egyenlő nem lesz.",
+        "rounded": "A példájára Wald q = 0,850-et ad meg. Pontosan megoldva az egyenlete 0,847-et ad. Ezért mutat ez az oldal a törzsre 6-ot 5 % helyett, a tartályokra 16-ot 15 % helyett.",
+        "scatter": "Egyetlen flotta csak nagyjából mutatja meg. 400 géppel a hajtóművekre számolt érték mintegy 7 százalékponttal ingadozik, 50 géppel mintegy 20-szal. 50 géppel a számítás tíz flottából körülbelül négynél rossz részre mutat, 400 géppel ritkán.",
+        "left_out": "Kimaradt: a célzott lövések, a takart részek, a különböző lövedékek, a korábbi találatoktól már meggyengült gépek, a más okból elveszettek és a páncél súlya."
+      },
+      "sweet": {
+        "missing": "A visszatért gépeken ott van négyzetméterenként a legkevesebb lyuk, ahol egy találat a legveszélyesebb, feltéve, hogy a lövések mindenütt egyforma sűrűn érnek célba. Ott segít a legtöbbet minden négyzetméter páncél; itt a hajtóművekre való. Minden négyzetméterre 33 találat jut. A visszatértek törzsén ebből 27 látszik, a hajtóműveken csak 17; a többi lyuk olyan gépeken van, amelyek már nincsenek meg. Ha egy egész részt páncéloznak, a mérete is számít: egy nagy, majdnem ugyanolyan veszélyes rész több gépet hozhat haza.",
+        "part": "Wald fordítása: ha egy részre a lyukakból kisebb hányad jut, mint a területből, akkor az ottani találatokat rosszabb eséllyel lehet túlélni, mint a máshol érteket.",
+        "area": "A lyukak puszta száma félrevezet. A tartályokon átlagosan csak 45 van, a hajtóműveken 57, de a tartályok sokkal kisebbek is. Wald példájában ugyanígy van: 31 a 39-cel szemben.",
+        "elsewhere": "A hibát túlélési torzításnak hívják: csak azt nézzük, ami átment egy válogatáson. Ott rejlik egy olyan cég-összehasonlításban is, amelyből hiányoznak a megszűntek."
+      },
+      "symbols": {
+        "R": "visszatért gépek",
+        "N": "felszállt gépek",
+        "lambda": "találat gépenként, átlagosan",
+        "q": "esély egy bárhol ért találat túlélésére",
+        "gamma": "az i rész hányada a gép területéből",
+        "qi": "esély az i részt ért találat túlélésére",
+        "H": "lyukak az i részen, az összes visszatért gépen együtt",
+        "Aj": "pontosan j lyukkal visszatért gépek",
+        "A0": "lyuk nélkül visszatért gépek",
+        "j": "egy gép lyukainak száma",
+        "delta": "az i rész hányada az összes látott lyukból"
+      }
+    },
+    "checks": {
+      "cases": {
+        "planeholes": {
+          "wald_plane": {
+            "title": "Wald gépe egészben",
+            "setting": "Wald példája: 400 indul, 359 tér vissza, közülük 240 lyuk nélkül.",
+            "reads": "Wald: 0,850.",
+            "why": "Az eredeténél próbálja ki a visszaszámolást. Az egyenlet pontos megoldása 0,847."
+          },
+          "wald_engines": {
+            "title": "Wald hajtóművei",
+            "setting": "Wald példája: a 202 lyukból 39 a hajtóműveken.",
+            "reads": "Wald: 0,39.",
+            "why": "A lyukaktól egy részig vezető lépést próbálja ki. Az oldal 0,393-at kap."
+          },
+          "wald_fuselage": {
+            "title": "Wald törzse",
+            "setting": "Wald példája: a 202 lyukból 78 a törzsön.",
+            "reads": "Wald: 0,95.",
+            "why": "A legtöbb lyukkal bíró részt próbálja ki. Az oldal 0,944-et kap, mert pontosan oldja meg az egyenletet."
+          },
+          "back": {
+            "title": "Ennyi tér vissza",
+            "setting": "400 gép, átlagosan egy találat.",
+            "reads": "344,3 gép, kézzel összeadva.",
+            "why": "A kész képletet veti össze a minden találatszámra vett összeggel.",
+            "step": "Az n találat Poisson szerinti valószínűsége, szorozva az összes n túlélésének esélyével. Egy találatra ez Wald területei és értékei szerint 0,85."
+          },
+          "engine_holes": {
+            "title": "Lyukak a hajtóműveken",
+            "setting": "400 gép, átlagosan egy találat.",
+            "reads": "56,5 lyuk, kézzel összeadva.",
+            "why": "Azt próbálja ki, ami a földön látszik.",
+            "step": "Az n találat közül bármelyik lehet a hajtóművet érő, és mindet túl kell élni. Ezt minden n-re összeadjuk Poisson szerint."
+          },
+          "armour": {
+            "title": "Páncél a hajtóműveken",
+            "setting": "Ugyanaz a flotta, páncélozott hajtóművekkel.",
+            "reads": "18,6 géppel több, kézzel összeadva.",
+            "why": "Azt próbálja ki, mit hoz a páncél. Hogy felezi a veszélyt, az a mi feltevésünk.",
+            "step": "A visszatértek összege kétszer: 0,61-dal és 0,805-del mint a hajtóművet ért találat túlélésének esélyével. A különbség az eredmény."
+          }
+        }
+      },
+      "symbols": {
+        "planeholes_q": "esély egy bárhol ért találat túlélésére",
+        "planeholes_N": "felszállt gépek",
+        "planeholes_lambda": "találat gépenként, átlagosan",
+        "planeholes_qi": "esély az ezt a részt ért találat túlélésére",
+        "planeholes_delta": "a rész hányada az összes látott lyukból",
+        "planeholes_gamma": "a rész hányada a területből",
+        "planeholes_R": "visszatért gépek",
+        "planeholes_n": "találatok egy gépen",
+        "planeholes_H": "lyukak a visszatértek hajtóművein",
+        "planeholes_g": "esély, hogy egy találat hajtóművet ér, és a gép túléli",
+        "planeholes_dR": "ennyivel több gép tér vissza a páncéllal",
+        "planeholes_qarm": "esély egy találat túlélésére, páncéllal"
+      }
+    }
+  }
+}

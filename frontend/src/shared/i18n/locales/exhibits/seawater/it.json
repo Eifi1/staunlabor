@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "seawater": {
+      "view_scene": "Un litro di acqua salata sotto un pistone; sotto, una membrana e un recipiente con l’acqua dolce",
+      "view_chart": "La contropressione del resto in funzione della parte passata",
+      "view_price": "Energia per un metro cubo di acqua potabile da fonti diverse",
+      "scene": {
+        "push": "la Sua pressione",
+        "counter": "contropressione",
+        "membrane": "membrana",
+        "sea": "acqua salata",
+        "fresh": "acqua dolce"
+      },
+      "chart": {
+        "up": "pressione (bar)",
+        "along": "parte passata",
+        "push": "la Sua pressione",
+        "caption": "La curva mostra con quanta forza il resto respinge. L’area sottostante è il minimo lavoro necessario. L’area tra la curva e la linea tratteggiata è il costo in più di chi preme al massimo fin dall’inizio."
+      },
+      "price": {
+        "surface": "trattare acqua di fiume o di lago",
+        "ground": "trattare acqua sotterranea",
+        "least": "mare: il minimo lavoro possibile",
+        "single": "mare: un’unica pressione, senza perdite",
+        "exchanger": "mare: con pompa e scambiatore di pressione",
+        "without": "mare: senza scambiatore di pressione",
+        "whole": "un intero impianto di dissalazione, circa",
+        "caption": "Energia per un metro cubo di acqua potabile, in kWh. Le due barre in alto e quella in basso sono dati di fonti; le quattro in mezzo le calcola il modello per 35 g/L di sale e 60 bar. La parte chiara in fondo mostra quanto differiscono gli impianti."
+      },
+      "at": {
+        "sea": "L’acqua di mare contiene circa 35 grammi di sale per litro. Molti impianti la premono con 40–82 bar contro una membrana, una pelle sottile che lascia passare l’acqua e trattiene il sale. Si chiama osmosi inversa.",
+        "page": "Qui un litro di acqua salata sta sotto un pistone. Con quanta forza bisogna premere perché esca acqua dolce? E perché il pistone si ferma prima che sia passata tutta?"
+      },
+      "play": {
+        "title": "Quanta pressione serve per l’acqua dolce?",
+        "hint": "Regoli la pressione e il sale. Il pistone scende finché il resto respinge con la stessa forza.",
+        "caption": "I punti sono il sale. Resta tutto sopra, perciò il resto diventa sempre più salato. La velocità del pistone è un’ipotesi.",
+        "pressure": "Pressione",
+        "pressure_hint": "Gli impianti per acqua di mare lavorano a 40–82 bar.",
+        "salt": "Sale nell’acqua",
+        "salt_hint": "Il mare ne ha in media circa 35 g/L.",
+        "exchanger": "Riusare la pressione dell’acqua restante",
+        "exchanger_hint": "Uno scambiatore di pressione la passa ad altra acqua salata. Cambia solo l’energia dell’impianto, non il pistone.",
+        "won_tile": "Acqua dolce ricavata dall’acqua salata",
+        "brine_tile": "Sale nel resto",
+        "osmotic_tile": "Necessaria per la prima goccia",
+        "plant_tile": "Energia dell’impianto",
+        "least_tile": "Minima energia possibile",
+        "none": "niente acqua dolce",
+        "status": {
+          "nothing": "Questa pressione non basta. L’acqua salata respinge con {{osmotic}} bar e non esce acqua dolce.",
+          "hardly": "La pressione è appena sopra i {{osmotic}} bar con cui l’acqua salata respinge. Non passa quasi nulla.",
+          "reused": "Di 100 litri di acqua salata ne passano {{litres}} come acqua dolce. In questo modello ogni metro cubo costa {{energy}} kWh. Il minimo con questa resa è {{least}} kWh.",
+          "wasted": "Di 100 litri di acqua salata ne passano {{litres}} come acqua dolce. La pressione del resto va persa. Perciò in questo modello ogni metro cubo costa {{energy}} kWh invece di un minimo di {{least}}."
+        }
+      },
+      "sweet": {
+        "answer": "Il sale respinge. Da sola, l’acqua dolce va verso l’acqua salata. Per invertire il moto bisogna premere più forte di questo richiamo: con l’acqua di mare, 28 bar nel modello. E a ogni litro che passa il resto diventa più salato e respinge di più. Se passa poco più di metà dell’acqua, anche una macchina perfetta ha quindi bisogno di 1,1 kWh per metro cubo. Basterebbero a sollevarlo di 410 metri.",
+        "steps": "Il resto è tecnica. Un’unica pressione dall’inizio alla fine, 60 bar, costa 1,7 kWh, perché all’inizio è più forte del necessario. Pompa e scambiatore di pressione perdono qualcosa: 2,2. Senza scambiatore la pressione dell’acqua restante va persa: 3,9. Gli impianti interi richiedono circa da 3 a 5,5 kWh, anche perché trattano l’acqua prima e dopo la membrana.",
+        "choice": "Meno pressione fa risparmiare energia, ma dà meno acqua. Con lo scambiatore di pressione, in questo modello il più parco è 34,5 bar, 1,5 kWh. Allora passano solo 18 litri su 100: per un metro cubo di acqua dolce un impianto dovrebbe prelevare e pulire 5,5 metri cubi di acqua di mare invece di 1,9 a 60 bar. Senza scambiatore il più parco è il doppio della pressione osmotica, 56 bar.",
+        "brine": "Resta una salamoia. A 60 bar contiene 74 g/L, poco più del doppio del sale del mare. Nel modello è solo la pressione a decidere quanto è salata alla fine, qualunque fosse la salinità dell’acqua prima. Negli Stati Uniti la maggior parte degli impianti deve diluirla prima che finisca in mare."
+      },
+      "model": {
+        "intro": "Se una membrana separa acqua dolce e acqua salata, l’acqua va verso il sale. È l’osmosi. La pressione che la ferma appena si chiama pressione osmotica. Premendo di più, va all’indietro.",
+        "osmotic": "La pressione osmotica cresce con il numero delle particelle disciolte e con la temperatura.",
+        "numbers": "Il modello considera tutto il sale come sale da cucina, conta 1,9 particelle per unità e calcola a 25 °C. Per 35 g/L risultano 28 bar. Per l’acqua di mare, che contiene anche altri sali, si indicano circa 27.",
+        "share": "Il sale rimane nel resto. Passata una parte Y, il resto respinge di più, e il pistone si ferma quando ciò eguaglia la sua pressione.",
+        "share_numbers": "A 60 bar passano 53 litri di acqua di mare su 100. Per la metà serve il doppio della pressione osmotica, 56 bar. Nessuna pressione riesce a farla passare tutta.",
+        "least": "Il minimo lavoro lo fa chi in ogni istante preme solo quanto il resto respinge. È l’area sotto la curva divisa per la parte passata.",
+        "least_numbers": "36 bar corrispondono a 1 kWh per ogni metro cubo. Se passa la metà, il modello dà 1,09 kWh. Il Dipartimento dell’Energia degli Stati Uniti indica 1,06, e per qualunque procedimento, anche senza membrana.",
+        "plant": "In un impianto una pompa mette l’acqua in pressione e lo scambiatore passa la pressione dell’acqua restante ad altra acqua di mare. La formula divide ciò che la pompa stessa deve fornire per l’acqua dolce ottenuta.",
+        "plant_numbers": "La pompa trasforma in pressione l’80 % della sua energia, lo scambiatore ne passa il 95 %; entrambi i valori vengono da uno studio. A 60 bar risultano 2,2 kWh. Senza scambiatore il suo rendimento è zero e sono 3,9.",
+        "links": "Come l’acqua va da sola dove c’è più disciolto:"
+      },
+      "computed": {
+        "piston": "Pressione, parte ed energia sono formule pronte. Ce n’è una anche per il pistone: dà il tempo per ogni parte. La pagina cerca al contrario la parte per un dato tempo, dimezzando più volte l’intervallo.",
+        "course": "L’acqua scorre tanto più veloce quanto più la Sua pressione supera la contropressione. Perciò verso la fine il pistone rallenta sempre più.",
+        "assumed": "La permeabilità k della membrana è un’ipotesi. Decide solo quanto in fretta scende il pistone, non la parte né l’energia. La pagina salta l’ultimo 0,2 % del percorso, altrimenti il pistone non arriverebbe mai.",
+        "left_out": "Le membrane vere lasciano passare un po’ di sale, il sale vi si accumula e l’acqua sfrega in canali stretti. Perciò gli impianti premono più di quanto servirebbe qui. Una salamoia molto salata segue la formula semplice solo all’incirca. E si conta solo l’energia: anche impianto, membrane e manutenzione costano."
+      },
+      "symbols": {
+        "pi0": "pressione osmotica dell’acqua salata all’inizio",
+        "P": "pressione del pistone o della pompa",
+        "Y": "parte dell’acqua passata attraverso la membrana",
+        "i": "particelle per unità di sale, qui 1,9",
+        "c": "sale nell’acqua come quantità di sostanza",
+        "R": "costante dei gas",
+        "T": "temperatura, qui 298 K",
+        "W": "energia dell’impianto per ogni metro cubo di acqua dolce",
+        "exchanger": "parte della pressione che lo scambiatore passa",
+        "pump": "rendimento della pompa",
+        "Wmin": "minimo lavoro per ogni metro cubo di acqua dolce",
+        "t": "tempo",
+        "k": "permeabilità della membrana per un litro di acqua"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "seawater_pi0": "pressione osmotica dell’acqua salata all’inizio",
+        "seawater_P": "pressione del pistone o della pompa",
+        "seawater_Y": "parte dell’acqua passata attraverso la membrana",
+        "seawater_i": "particelle per unità di sale, qui 1,9",
+        "seawater_c": "sale nell’acqua come quantità di sostanza",
+        "seawater_R": "costante dei gas",
+        "seawater_T": "temperatura, qui 298 K",
+        "seawater_exchanger": "parte della pressione che lo scambiatore passa",
+        "seawater_pump": "rendimento della pompa",
+        "seawater_W": "energia per ogni metro cubo di acqua dolce",
+        "seawater_S": "sale nell’acqua restante",
+        "seawater_S0": "sale nell’acqua all’inizio"
+      },
+      "cases": {
+        "seawater": {
+          "osmotic": {
+            "title": "Pressione osmotica dell’acqua di mare: circa 27 bar",
+            "setting": "Acqua con 35 g/L di sale, la pressione appena insufficiente.",
+            "reads": "La pressione osmotica da vincere è indicata in circa 27 bar.",
+            "why": "Verifica l’inizio di tutto il calcolo. La pagina ottiene 28,2 bar, perché considera tutto il sale come sale da cucina. È ammesso il 5 %."
+          },
+          "brine": {
+            "title": "Sale nel resto: 70 g/L",
+            "setting": "Acqua con 35 g/L di sale, alla pressione che ne fa passare la metà: 56,4 bar.",
+            "reads": "Se la metà passa come acqua dolce, il sale del resto sale da 35 000 a 70 000 parti per milione.",
+            "why": "Verifica che non si perda sale. La pagina legge 35 000 parti per milione come 35 g/L."
+          },
+          "least": {
+            "title": "Minimo lavoro possibile: 1,06 kWh/m³",
+            "setting": "Acqua con 35 g/L di sale, alla pressione che ne fa passare la metà: 56,4 bar.",
+            "reads": "Per questa resa a 25 °C il Dipartimento dell’Energia degli Stati Uniti indica 1,06 kWh per metro cubo come limite inferiore.",
+            "why": "Verifica l’area sotto la curva con un calcolo che usa le proprietà della vera acqua di mare. La pagina ottiene 1,09. È ammesso il 3 %."
+          },
+          "single": {
+            "title": "Un’unica pressione: 1,6 kWh/m³",
+            "setting": "Acqua con 35 g/L di sale, alla pressione che ne fa passare la metà: 56,4 bar.",
+            "reads": "Uno studio indica circa 1,6 kWh per metro cubo come limite pratico dell’osmosi inversa con questa resa.",
+            "why": "Verifica il passo dal minimo lavoro alla pressione costante. La pagina ottiene 1,57. È ammesso il 3 %, perché la fonte arrotonda."
+          },
+          "without": {
+            "title": "Impianto senza scambiatore di pressione: 3,81 kWh/m³",
+            "setting": "Acqua con 34,4 g/L di sale a 56,6 bar, la pressione del resto non usata.",
+            "reads": "Uno studio trova il minimo con una resa del 51 %: 4,0 kWh. Senza la pulizia dell’acqua di mare restano 3,81.",
+            "why": "Verifica quanto costa perdere la pressione del resto. La pagina ottiene 3,85, anche perché la sua membrana non lascia passare alcun sale. È ammesso il 2 %.",
+            "step": "Lo studio aggiunge 0,095 kWh di pulizia per ogni metro cubo di acqua di mare. Con una resa del 51 % sono 0,095 / 0,51 = 0,19 kWh per metro cubo di acqua dolce. Si tolgono da 4,0."
+          },
+          "exchanger": {
+            "title": "Impianto con scambiatore di pressione: 2,09 kWh/m³",
+            "setting": "Acqua con 34,4 g/L di sale a 55,5 bar, la pressione del resto riusata.",
+            "reads": "Lo stesso studio indica 2,28 kWh con una resa del 50 %. Senza la pulizia dell’acqua di mare restano 2,09.",
+            "why": "Verifica il guadagno dovuto allo scambiatore di pressione, con i rendimenti dello studio. La pagina ottiene 2,02. Anche la formula dello studio stesso dà meno di quanto esso indica; il perché non lo dice. È ammesso il 5 %.",
+            "step": "Lo studio aggiunge 0,095 kWh di pulizia per ogni metro cubo di acqua di mare. Con una resa del 50 % sono 0,19 kWh per metro cubo di acqua dolce. Si tolgono da 2,28."
+          }
+        }
+      }
+    }
+  }
+}

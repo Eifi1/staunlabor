@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "jetlag": {
+      "view_scene": "Two heads, each with an inner clock, one flown east, one flown west",
+      "view_chart": "By how many hours the two inner clocks are off, day by day",
+      "view_catching": "How fast the inner clock is put forward or back, by how far off it is",
+      "view_zones": "Days until adjusted for flights over naught to twelve time zones, east and west",
+      "scene": {
+        "east": "{{zones}} h east",
+        "west": "{{zones}} h west",
+        "day": "Day {{day}}",
+        "inner": "inner clock {{time}}"
+      },
+      "chart": {
+        "off": "Hours behind the usual time",
+        "days": "Days after landing",
+        "east": "east",
+        "west": "west",
+        "caption": "0 means the clock runs as it is used to at home. Below 0 it is ahead. 24 and −24 are the same hour as 0, but then the clock has gone the long way round the dial."
+      },
+      "catching": {
+        "up": "Hours a day",
+        "along": "Hours behind the usual time",
+        "forward": "is put forward",
+        "back": "is put back",
+        "turn": "turning point",
+        "caption": "The full dot is the usual time, where the clock is heading. Right of it the clock is late, as after a flight east, and is put forward by at most 0.7 hours a day. Left of it the clock is early and is put back by up to 1.7 hours. Right of the open dot it goes the long way. The clock is the page’s first one."
+      },
+      "zones": {
+        "up": "Days until adjusted",
+        "along": "Time zones",
+        "caption": "Nine time zones east take longest in this model. At twelve it does not matter which way one flies. The clock is the page’s first one."
+      },
+      "at": {
+        "flight": "Two travellers board a plane. One flies six time zones east, the other six west. Both land with an inner clock that still runs on home time. It tells the body when it is day and when it is night, and it can only be reset slowly.",
+        "try": "Let the days run and see which clock is back at noon first. Then try it with nine time zones. And with an inner clock whose day has exactly 24 hours."
+      },
+      "play": {
+        "title": "Two flights, two inner clocks",
+        "hint": "Both fly equally far. A day lasts less than a second here. On this page, adjusted means less than an hour off.",
+        "nine": "9 time zones",
+        "exact": "Day of exactly 24 h",
+        "measured": "Measured: 24.18 h",
+        "start": "As at the start",
+        "caption": "Each clock has 24 hours, noon is at the top, night is grey. At the destination it is always 12 noon (dashed). The coloured hand shows what time it is then for the body, counted from its habit at home.",
+        "zones": "Time zones",
+        "zones_hint": "Both cross equally many.",
+        "day": "Time since landing",
+        "period": "The inner clock’s day",
+        "period_hint": "How long its day lasts when nothing resets it.",
+        "pull": "Pull of daylight",
+        "pull_hint": "The furthest light can shift the clock in a day.",
+        "east_tile": "Adjusted, east",
+        "west_tile": "Adjusted, west",
+        "forward_tile": "Put forward, at most",
+        "back_tile": "Put back, at most",
+        "drift_tile": "Falls behind by itself",
+        "turn_tile": "The long way from",
+        "turn_way": {
+          "east": "east",
+          "west": "west",
+          "both": "either way"
+        },
+        "status": {
+          "none": "With no time zone crossed the inner clock stays in step.",
+          "one": "One hour off already counts as adjusted here.",
+          "stuck": "Twelve hours off, and the clock drifts neither way by itself: in this model it stays exactly there. In reality the slightest nudge would decide.",
+          "same": "East and west take equally long: {{days}} days in this model.",
+          "east": "East takes longer: {{east}} days in this model, west {{west}}.",
+          "west": "West takes longer: {{west}} days in this model, east {{east}}.",
+          "east_long": "The eastbound traveller’s clock goes the long way: backwards round the dial.",
+          "west_long": "The westbound traveller’s clock goes the long way: forwards round the dial."
+        }
+      },
+      "sweet": {
+        "answer": "The inner clock’s day is a little longer than 24 hours. So it falls behind by itself and is easier to put back than forward. After a flight west it has to go back, and falling behind helps. After a flight east it has to go forward, and falling behind works against the light. For six time zones that makes 5.9 days west and 8.7 east in this model.",
+        "nine": "Farther east it tips over. From 8.8 hours on, going backwards round the dial is the easier way for the clock. Just past that, at nine time zones, it almost stands still and needs 19.9 days. At ten it is only 13.2. That clocks can go the wrong way after eight to ten time zones east has been found in people too.",
+        "even": "The test: with an inner clock whose day has exactly 24 hours, both directions take 6.3 days. In this model the whole difference comes from falling behind."
+      },
+      "model": {
+        "intro": "Above the crossing of the optic nerves in the brain sits a cluster of thousands of nerve cells that work in a rhythm of about a day. This page makes a single hand on a 24-hour dial of them.",
+        "drift": "This is how far an inner clock falls behind when nothing resets it. With a day of 24.5 hours it is 29 minutes a day.",
+        "light": "That it keeps step all the same it owes mainly to light, which pulls the clock towards local time every day. The model assumes: hardest when it is six hours off, and not at all when it is right or exactly twelve hours wrong.",
+        "rate": "This is how the clock’s lag changes: by itself it grows by δ every day, and depending on where it stands, light makes up some of it or pushes the clock further back.",
+        "speeds": "Forwards it goes by at most P − δ, backwards by P + δ. With the page’s numbers that is 44 minutes a day forwards and 103 back.",
+        "turn": "Even at home the clock does not stand exactly at local time but x* behind it, here 1.6 hours. There drift and light cancel out. They do so a second time at U, counted from the usual time. Beyond that the clock goes the long way round.",
+        "measured": "How long the inner clock’s day really is, measurements disagree. Under dim, strictly controlled light it averaged 24.18 hours. With that the model gives 6.9 days east and 6.0 west: the difference stays but is much smaller. Another study arrived at 24.5 hours, and the model’s authors use that. With 24.2 they found no numbers that fitted what travellers experience. If that value is right, they write, their model may be too simple for exact predictions.",
+        "asymmetry": "There is another reason the model does not know: light itself puts the clock back more easily than forward. In one experiment an hour of bright light shifted it, depending on the time of day, back by at most 1.75 hours but forward by only 0.45 (from the fitted curve, which includes the clock’s own drift during the experiment).",
+        "sleep_link": "What the inner clock has to do with being tired:",
+        "firefly_link": "Here, too, clocks set themselves by light:"
+      },
+      "computed": {
+        "source": "The model and its numbers come from Zhixin Lu and five co-authors (2016). They reckon with very many cells, each with a beat of its own. This page takes the simplest case of it: all cells in step. The pull P, 1.22 hours a day, is their value.",
+        "closed": "The equation has a closed solution. The lag is turned into a number w that only shrinks at a steady rate, here to 37% in 3.4 days. Its sign says which way the clock goes.",
+        "near": "The clock never quite arrives, the rest only keeps getting smaller. So a limit is needed, and the days depend on it. This page takes one hour.",
+        "crowd": "With many cells, worked out from the authors’ equation with their own limit, six time zones east take 8.8 days instead of 8.7, and nine take 14.0 instead of 19.9. A single clock hangs at the turning point longer than many do. Measurements on travellers gave averages of 92 minutes a day westward and 57 eastward. The model is slower, averaging 51 and 34 minutes, with a similar ratio.",
+        "left_out": "Much is left out: when and how bright the light is, sleep, the hours on board, and that people differ a great deal. If the pull is weaker than the drift, the clock never falls into step. The slider does not go that far. The page shows a principle and gives no travel advice."
+      },
+      "symbols": {
+        "delta": "how far the inner clock falls behind in a day",
+        "tau": "the inner clock’s day when nothing resets it",
+        "x": "how far it is behind local time",
+        "P": "strongest pull of light",
+        "xstar": "usual lag at home",
+        "U": "turning point, counted from the usual time",
+        "t": "time since landing",
+        "w": "a number that only shrinks",
+        "theta": "lag as an angle, 2πx/24",
+        "thetastar": "usual lag as an angle",
+        "T": "time in which w falls to 37%"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "jetlag_delta": "how far the inner clock falls behind in a day",
+        "jetlag_tau": "the inner clock’s day when nothing resets it",
+        "jetlag_x": "how far it is behind local time",
+        "jetlag_P": "strongest pull of light",
+        "jetlag_xstar": "usual lag at home",
+        "jetlag_U": "turning point, counted from the usual time",
+        "jetlag_TE": "days until adjusted, east",
+        "jetlag_TW": "days until adjusted, west",
+        "jetlag_z": "mean over all cells, a complex number",
+        "jetlag_h": "pull of cells and light together (h̄: conjugate)",
+        "jetlag_Delta": "spread of the cells, 0.0038",
+        "jetlag_Omega": "how far the cells fall behind, 1.4 Δ",
+        "jetlag_K": "pull of the cells on each other, 4.5 Δ",
+        "jetlag_F": "pull of light, 3.5 Δ",
+        "jetlag_T": "days until adjusted",
+        "jetlag_a": "how far ahead of the usual time"
+      },
+      "cases": {
+        "jetlag": {
+          "drift": {
+            "title": "The drift: 0.49 hours a day",
+            "setting": "The page’s start: six time zones, an inner day of 24.5 hours.",
+            "reads": "A clock with a day of 24.5 hours falls just under half an hour behind every day.",
+            "why": "Checks the drift against the source’s number, 1.4 Δ. It gives Δ to two digits, so 1% is allowed."
+          },
+          "turn": {
+            "title": "The turning point: nine time zones east",
+            "setting": "Nine time zones, an inner day of 24.5 hours.",
+            "reads": "By the source the border between putting forward and putting back typically lies at a flight of nine hours east.",
+            "why": "Checks where the clock takes the long way. The page gets 8.84 hours. Since the source also chose its numbers to fit this, it is no independent confirmation. 5% is allowed."
+          },
+          "ratio": {
+            "title": "East against west: 1.5 times as long",
+            "setting": "The page’s start: six time zones, an inner day of 24.5 hours.",
+            "reads": "Travellers adjust by about 1.5 hours a day going west and about one going east.",
+            "why": "Checks the ratio of the two times: 8.70 by 5.88 gives 1.48. It depends on the length of the flight, and the days themselves are more in the model than for the travellers. 10% is allowed."
+          },
+          "crowd": {
+            "title": "Many cells instead of one clock: 8.83 days",
+            "setting": "The page’s start: six time zones, an inner day of 24.5 hours.",
+            "reads": "The source’s equation for very many cells, worked out hour by hour until the distance from the usual state drops below 0.2.",
+            "why": "Checks what the simplification costs. The page, with one clock and a limit of one hour, gives 8.70 days. At nine time zones the difference would be large. 5% is allowed."
+          },
+          "even": {
+            "title": "A day of exactly 24 hours: 6.35 days",
+            "setting": "Six time zones, an inner day of exactly 24 hours.",
+            "reads": "Without drift, east takes as long as west.",
+            "why": "Checks the simplest case by hand: the logarithm is 2.03, divided by 0.319 a day it gives 6.35.",
+            "step": "If all cells in the source’s equation go in step and their day is 24 hours, only the pull of light is left. Then the tangent of half the angle shrinks at a steady rate, from 45° at six hours to 7.5° at one."
+          },
+          "west": {
+            "title": "Six time zones west: 5.88 days",
+            "setting": "The page’s start: six time zones, an inner day of 24.5 hours.",
+            "reads": "For every bit of the way the time is worked out from the speed there, then all is added up.",
+            "why": "Checks the page’s closed solution in quite a different way, with 2000 narrow strips.",
+            "step": "With all cells in step the source’s equation becomes the page’s. Time is distance by speed, here from six hours ahead to one."
+          }
+        }
+      }
+    }
+  }
+}

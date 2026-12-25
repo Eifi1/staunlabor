@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "barberpole": {
+      "view_window": "Schräge Streifen, die sich hinter einem Fenster bewegen",
+      "view_plane": "Alle Bewegungen, die zu diesen Streifen passen, als Linie, darauf die wahre und die mittlere der Enden",
+      "view_three": "Dieselben Streifen in einem liegenden, einem runden und einem stehenden Fenster",
+      "at": {
+        "pole": "Vor manchen Coiffeurgeschäften dreht sich ein Stab mit schrägen Streifen. Er dreht sich auf der Stelle, zur Seite. Doch die Streifen scheinen an ihm hinaufzuwandern, ohne je oben anzukommen.",
+        "look": "Hier ist der Stab flach: ein gestreiftes Blatt, das hinter einem Fenster vorbeizieht. Schauen Sie zuerst nur hin: Wohin gehen die Streifen? Kippen Sie dann das Fenster und schauen Sie noch einmal."
+      },
+      "play": {
+        "title": "Ein Fenster vor den Streifen",
+        "hint": "Lassen Sie das Blatt auf drei Arten laufen. Die Streifen sehen jedes Mal gleich aus. Punkte darauf verraten den Unterschied.",
+        "turn": "Fenster kippen",
+        "window": "Fenster",
+        "windows": {
+          "slit": "Rechteckig",
+          "round": "Rund"
+        },
+        "way": "So bewegt sich das Blatt",
+        "ways": {
+          "side": "Nach rechts",
+          "up": "Nach oben",
+          "across": "Quer zu den Streifen"
+        },
+        "pattern": "Auf dem Blatt",
+        "patterns": {
+          "stripes": "Nur Streifen",
+          "dots": "Mit Punkten",
+          "crossed": "Gekreuzte Streifen"
+        },
+        "marked": "Enden der Streifen markieren",
+        "marked_hint": "Ein Punkt, wo die Mitte eines Streifens auf den Rand des Fensters trifft.",
+        "width": "Breite des Fensters",
+        "height": "Höhe des Fensters",
+        "diameter": "Durchmesser des Fensters",
+        "slope": "Neigung der Streifen",
+        "slope_hint": "Winkel zwischen Streifen und Waagrechter.",
+        "period": "Abstand der Streifen",
+        "speed": "Tempo quer zu den Streifen",
+        "speed_hint": "Nur das ist an den Streifen selbst zu sehen. Das Blatt läuft immer so schnell, dass dieser Wert stimmt.",
+        "caption": "Der Schirm hat dieselbe Farbe wie das Blatt und keinen Rahmen. Ein Rahmen, der davor zu liegen scheint, schwächt den Effekt.",
+        "sheet_tile": "Tempo des Blatts",
+        "ends_deg_tile": "Richtung der Enden, im Mittel",
+        "ends_speed_tile": "Tempo der Enden, im Mittel",
+        "climb_tile": "Aufstieg an den Seiten",
+        "upright_tile": "Enden an den Seiten, im Mittel",
+        "level_tile": "Enden oben und unten, im Mittel",
+        "number_tile": "Enden am Rand, im Mittel",
+        "status": {
+          "side": "Das Blatt läuft mit {{speed}} cm/s nach rechts.",
+          "up": "Das Blatt läuft mit {{speed}} cm/s nach oben.",
+          "across": "Das Blatt läuft mit {{speed}} cm/s quer zu den fallenden Streifen, schräg nach oben.",
+          "stripes": "Den Streifen selbst sieht man diese Richtung nicht an.",
+          "dots": "Die Punkte zeigen diese Richtung.",
+          "crossed": "Die Kreuzungen der Streifen ziehen in diese Richtung.",
+          "ends": "Die Enden der fallenden Streifen ziehen im Mittel in Richtung {{deg}}° (0° ist rechts, 90° oben)."
+        }
+      },
+      "plane": {
+        "possible": "jede Bewegung, die zu diesen Streifen passt",
+        "sheet": "die wahre Bewegung des Blatts",
+        "ends": "die Enden, im Mittel",
+        "across": "was an den Streifen selbst zu sehen ist",
+        "up": "nach oben",
+        "right": "nach rechts",
+        "caption": "Ein Pfeil zeigt, wohin und wie schnell. Endet er auf der gestrichelten Linie, sehen die Streifen dabei gleich aus."
+      },
+      "three": {
+        "lying": "liegend",
+        "round": "rund",
+        "standing": "stehend",
+        "caption": "Dreimal dieselben Streifen mit derselben Bewegung. Der Pfeil führt von dort, wo sie ins Fenster kommen, dorthin, wo sie es verlassen. So ziehen die Enden im Mittel."
+      },
+      "sweet": {
+        "answer": "Die Streifen am Barbierstab scheinen zu steigen, weil der Stab hoch und schmal ist. Den Streifen selbst sieht man nur an, wie schnell sie quer zu sich selbst laufen. Den Rest der Richtung entnimmt das Auge vor allem ihren Enden.",
+        "ends": "Ein Ende kann nur dem Rand entlang: an den Seiten hinauf, oben und unten nach rechts. In einem hohen Fenster liegen die meisten Enden an den Seiten. Darum gewinnt das Hinauf, auch wenn sich das Blatt in Wahrheit nach rechts bewegt.",
+        "nothing": "Nach oben kommt dabei nichts. Jeder Fleck des Stabs bleibt auf seiner Höhe. Oben verschwindet ein Streifen nach dem anderen, und unten kommen neue nach."
+      },
+      "model": {
+        "intro": "Die Seite rechnet nur mit dem Blatt, den Streifen und dem Fenster. Was ein Mensch dabei sieht, ist mehr als das: Davon handeln die letzten Absätze.",
+        "across": "Schiebt man das Blatt genau den Streifen entlang, ändert sich im Fenster nichts, abgesehen von ihren Enden. Zu sehen ist darum nur der Teil der Bewegung quer zu den Streifen.",
+        "part": "Nur dieser Teil des Tempos ist zu sehen. Mit den Startwerten sind es 2.0 von 2.8 cm/s. Viele Bewegungen haben denselben Teil: In der unteren Zeichnung liegen sie alle auf einer Linie.",
+        "ends": "Mehr verraten nur die Enden. Wo ein Streifen auf den Rand trifft, kann sein Ende nur diesem entlangwandern.",
+        "edges": "So schnell ziehen die Enden: an den Seiten nach oben, oben und unten nach rechts. Mit den Startwerten, also bei 45°, sind beide gleich schnell, 2.8 cm/s.",
+        "count": "Wie viele Enden es am Rand gibt, hängt von seiner Länge ab und davon, wie schräg ihn die Streifen schneiden.",
+        "numbers": "So viele Enden sind es im Mittel. Mit den Startwerten 8.5 an den beiden Seiten und 2.8 oben und unten zusammen.",
+        "diagonal": "Anzahl mal Tempo, und die Neigung der Streifen fällt in diesem Modell heraus. Die Enden ziehen im Mittel entlang der Diagonale des Fensters. Bei 6 auf 18 cm sind das 72° über der Waagrechten.",
+        "round": "Ein rundes Fenster hat keine längere Seite. Dort ziehen die Enden im Mittel genau quer zu den Streifen.",
+        "cells": "Folgt das Gehirn diesem Mittel? Forscher haben 2004 bei wachen Affen 66 Nervenzellen gemessen, die auf Bewegung ansprechen. Hinter einem Fenster, dreimal so lang wie breit, wich ihre bevorzugte Richtung im Mittel um 23.3° von der Richtung quer zu den Streifen ab. Das Mittel der Enden sagt 26.6° voraus. In anderen Fenstern waren es an 51 Zellen 15.0 statt 11.3° (1.5 zu 1) und 37.5 statt 33.7° (5 zu 1).",
+        "people": "Ein Gesetz des Sehens ist das nicht. Manche Menschen sehen eine mittlere Richtung, bei anderen springt sie hin und her. Auch die Neigung der Streifen spielt beim Menschen mit, anders als in diesem Mittel. Mit Kerben im Rand, mindestens ein Viertel des Streifenabstands gross, verschwand der Effekt in einem Versuch. In einem anderen wurde er mit gewelltem Rand viel schwächer, bei sehr schnellen, blassen Streifen aber nicht.",
+        "shepard_link": "Dasselbe fürs Ohr, ein Ton, der immer steigt und nie ankommt:"
+      },
+      "computed": {
+        "system": "Hier gibt es keine Differentialgleichung: Das Blatt läuft gleichmässig. Für jedes Bild rechnet die Seite aus, wie weit es verschoben ist, und daraus, wo die Streifen stehen.",
+        "places": "So weit liegt der k-te Streifen von der Mitte des Fensters. «mod» heisst: Ist das Blatt um einen ganzen Abstand weitergerückt, sieht das Bild wieder gleich aus.",
+        "crossed": "Bei gekreuzten Streifen zeigt jede der beiden Scharen einen anderen Teil derselben Bewegung. Das sind zwei Gleichungen für zwei Unbekannte.",
+        "shared": "Nur eine einzige Bewegung passt zu beiden Scharen, und das ist die wahre. Darum verraten die Kreuzungen, wohin das Blatt läuft.",
+        "left_out": "Weggelassen ist alles, was im Auge und im Gehirn geschieht. Auch die Rundung des Stabs fehlt: An einem echten Stab rücken die Streifen zu den Seiten hin zusammen."
+      },
+      "symbols": {
+        "s": "Tempo der Streifen quer zu sich selbst",
+        "theta": "Neigung der Streifen gegen die Waagrechte",
+        "lambda": "Abstand von Streifen zu Streifen",
+        "w": "Breite des Fensters",
+        "h": "Höhe des Fensters",
+        "u": "Tempo der Enden an den Seiten, nach oben",
+        "q": "Tempo der Enden oben und unten, nach rechts",
+        "Nu": "mittlere Anzahl Enden an den beiden Seiten",
+        "Nq": "mittlere Anzahl Enden oben und unten",
+        "V": "wahres Tempo des Blatts",
+        "beta": "Winkel zwischen der wahren Bewegung und der Richtung quer zu den Streifen",
+        "phi": "mittlere Richtung der Enden, über der Waagrechten",
+        "dk": "Abstand des k-ten Streifens von der Mitte des Fensters",
+        "k": "Nummer des Streifens",
+        "xy": "Verschiebung des Blatts nach rechts und nach oben",
+        "Vxy": "wahre Geschwindigkeit des Blatts nach rechts und nach oben",
+        "r": "Tempo der zweiten Streifen quer zu sich selbst"
+      }
+    },
+    "checks": {
+      "cases": {
+        "barberpole": {
+          "high": {
+            "title": "Fünfmal so hoch wie breit: 33.7° daneben",
+            "setting": "Ein Fenster von 4 auf 20 cm, Streifen mit 45° Neigung.",
+            "reads": "Das Mittel aller Enden. Es weicht umso mehr von der Richtung quer zu den Streifen ab, je länger das Fenster im Verhältnis zur Breite ist.",
+            "why": "Prüft die mittlere Richtung der Enden, minus 45°. Von Hand: arctan(4/6) = 33.7°, wie es die Quelle angibt."
+          },
+          "cells": {
+            "title": "Was Nervenzellen melden: 23.3°",
+            "setting": "Der Start der Seite: ein Fenster, dreimal so hoch wie breit, Streifen mit 45° Neigung.",
+            "reads": "Das Mittel über die Abweichungen der gemessenen Zellen.",
+            "why": "Prüft das Modell an einer Messung, nicht an einer Formel. Es liegt mit 26.6° um 14 % höher; das gilt nur für dieses Fenster. Die einzelnen Zellen streuen viel stärker, um rund 17°."
+          },
+          "round": {
+            "title": "Rundes Fenster: genau quer, 30°",
+            "setting": "Ein rundes Fenster von 10 cm, Streifen mit 60° Neigung.",
+            "reads": "Quer zu Streifen, die nach rechts abfallen, geht es schräg nach oben.",
+            "why": "Prüft die mittlere Richtung der Enden, wenn keine Seite länger ist. Von Hand: 90° − 60° = 30°."
+          },
+          "crossed": {
+            "title": "Gekreuzte Streifen verraten die Richtung: 60°",
+            "setting": "Gekreuzte Streifen mit 30° Neigung, das Blatt läuft mit 2 cm/s quer zu den ersten.",
+            "reads": "Aus den beiden Tempi, die man sieht, folgt die Richtung der einen Bewegung, die zu beiden Scharen passt.",
+            "why": "Prüft die Richtung, die beide Scharen gemeinsam zulassen. Von Hand: V₁ = 2, V₂ = 2 · cos 120° = −1 und β = 60°, also tan α = 3/tan 60° = 1.73 und α = 60°."
+          },
+          "pole": {
+            "title": "Ein Stab, eine Drehung in 10 s: 1.81 cm/s",
+            "setting": "Ein Stab von 10 cm Durchmesser dreht sich in 10 s einmal, seine Streifen sind um 30° geneigt.",
+            "reads": "Bei jeder Umdrehung steigt ein Streifen am Rand um die Steighöhe, wie das Gewinde einer Schraube.",
+            "why": "Prüft, wie schnell die Enden an den Seiten steigen. Von Hand: 31.4 cm rundherum, mal tan 30° sind 18.1 cm in 10 s.",
+            "step": "Die Quelle sagt nur, was die Steighöhe ist. Rollt man den Stab ab, ist ein Streifen eine Gerade: Auf dem Umfang π · D steigt sie um π · D · tan θ. Geteilt durch die Dauer einer Drehung ist das das Tempo. Quer zu den Streifen sind es 1.57 cm/s, die Einstellung der Seite."
+          },
+          "counted": {
+            "title": "Enden gezählt: entlang der Diagonale, 26.6°",
+            "setting": "Ein liegendes Fenster von 12 auf 6 cm, Streifen mit 30° Neigung.",
+            "reads": "Im Mittel ziehen die Enden entlang der Diagonale des Fensters, egal wie die Streifen geneigt sind.",
+            "why": "Prüft die Enden so, wie die Seite sie zeichnet: gezählt in 20 000 Augenblicken, während ein Streifen vorbeizieht. Von Hand: arctan(6/12) = 26.6°.",
+            "step": "Die Quelle rechnet nur mit 45°. Für jede Neigung gilt: An der Höhe h liegen im Mittel h · cos θ/λ Enden mit dem Tempo s/cos θ, an der Breite w sind es w · sin θ/λ mit s/sin θ. Anzahl mal Tempo ergibt h · s/λ und w · s/λ, ihr Verhältnis ist h/w."
+          }
+        }
+      },
+      "symbols": {
+        "barberpole_eps": "Abweichung der Enden von der Richtung quer zu den Streifen",
+        "barberpole_A": "Länge des Fensters geteilt durch seine Breite",
+        "barberpole_epsm": "mittlere Abweichung der Zellen",
+        "barberpole_N": "Anzahl gemessener Zellen",
+        "barberpole_epsi": "Abweichung einer Zelle",
+        "barberpole_phi": "mittlere Richtung der Enden, über der Waagrechten",
+        "barberpole_theta": "Neigung der Streifen gegen die Waagrechte",
+        "barberpole_u": "Tempo der Enden an den Seiten, nach oben",
+        "barberpole_h": "Höhe des Fensters",
+        "barberpole_w": "Breite des Fensters",
+        "barberpole_alpha": "Richtung der gemeinsamen Bewegung, über der Waagrechten",
+        "barberpole_beta": "Winkel zwischen der Waagrechten und der Richtung quer zu jeder Schar",
+        "barberpole_V12": "Tempo der ersten und der zweiten Schar quer zu sich selbst",
+        "barberpole_D": "Durchmesser des Stabs",
+        "barberpole_T": "Dauer einer Drehung"
+      }
+    }
+  }
+}

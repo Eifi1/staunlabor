@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "chilli": {
+      "at": {
+        "bite": "You bite into a chilli, and your mouth burns. The chilli is no hotter than a cucumber. In the nerve endings sit channels that open when it gets hot and so warn of a burn. The capsaicin in the chilli opens the same channels.",
+        "you": "Here you set how warm the mouth is and how much capsaicin reaches the channels. How many stand open is told by a model whose numbers come from measurements on cultured cells; the nerve cell’s voltage is assumed. It does not tell how much it burns."
+      },
+      "view_scene": "On the left a thermometer with the mouth’s temperature and the one the chilli stands for; on the right twenty channels, open or shut",
+      "view_chart": "How many channels stand open, against temperature, with and without chilli",
+      "view_trick": "Which temperature the capsaicin stands for at 37 °C, against its amount",
+      "scene": {
+        "mouth": "In the mouth",
+        "channels": "20 channels in the nerve ending",
+        "degrees": "{{t}} °C",
+        "like": "like {{t}} °C",
+        "open": "{{n}} of {{all}} open"
+      },
+      "chart": {
+        "open": "open channels, %",
+        "temperature": "temperature in the mouth, °C",
+        "with": "with chilli",
+        "without": "without",
+        "like": "acts like, °C",
+        "capsaicin": "capsaicin at the channel, nmol/L",
+        "caption": "The full dot is your mouth. Go right from it on the level: at the hollow dot as many channels stand open without chilli. Above 45 °C it lies outside the picture."
+      },
+      "play": {
+        "title": "Chilli or heat?",
+        "hint": "Open equally many channels, once with warmth and once with chilli.",
+        "caption": "A dot above the nerve cell’s skin stands for 5 nmol/L of capsaicin. Of the twenty channels as many are open as the model says, rounded. In reality each one keeps opening and shutting.",
+        "choice": {
+          "plain": "Nothing",
+          "chilli": "Chilli",
+          "soup": "Hot soup",
+          "both": "Hot soup with chilli",
+          "cold": "Chilli and cold water"
+        },
+        "temperature_c": "Temperature in the mouth",
+        "temperature_c_hint": "Without food or drink it is 37 °C here.",
+        "capsaicin_nm": "Capsaicin at the channel",
+        "capsaicin_nm_hint": "10 nmol/L is about 3 millionths of a gram in a litre.",
+        "voltage_mv": "Voltage of the nerve cell",
+        "voltage_mv_hint": "Inside against outside. −60 mV is assumed here.",
+        "open": "Open channels",
+        "open_without": "Without chilli it would be",
+        "like": "Acts like",
+        "like_note": "that warm without chilli",
+        "half": "Half open from",
+        "cool": "Cooling undoes it at",
+        "cool_note": "then as open as at 37 °C without chilli",
+        "shift": "Shift by the chilli",
+        "beyond": "Above 45 °C the model has not been compared with measurements. This temperature is only calculated.",
+        "status": {
+          "plain": "{{t}} °C, no chilli: in this model {{open}} % of the channels stand open.",
+          "chilli": "{{t}} °C with chilli: in this model {{open}} % of the channels stand open, as many as at {{like}} °C without chilli.",
+          "cooled": "{{t}} °C with chilli: in this model {{open}} % of the channels stand open, no more than at 37 °C without chilli ({{usual}} %). The capsaicin is still there."
+        }
+      },
+      "sweet": {
+        "trick": "The channel has only one answer: open. The nerve cannot see whether warmth opened it or capsaicin. So every amount of capsaicin can be given a temperature. In this model, at 37 °C, 10 nmol/L acts like 43 °C and 28.5 nmol/L like about 49 °C. The mouth does not get hot from it.",
+        "caption": "How warm a mouth of 37 °C seems in this model, by the amount of capsaicin. The dot stands at 10 nmol/L. Above 45 °C the curve is only calculated.",
+        "cold": "It works backwards too. If the mouth cools from 37 to about 31 °C, no more channels than usual stand open in this model, in spite of the 10 nmol/L. But the capsaicin stays where it is. When the mouth warms up again, they open again.",
+        "milk": "And milk? In 2019 Nolden and others had people drink seven beverages after spicy tomato juice. All eased the burn, most of all whole milk, skim milk and Kool-Aid, a fruit-flavoured drink. That skim milk kept up speaks, says the paper, rather for the protein than for the fat. It names sugar as a possible reason too. It is not settled, and this model says nothing about it."
+      },
+      "model": {
+        "intro": "The channel is called TRPV1. In 2004 Thomas Voets and others put the human channel into cultured cells and measured how much current it lets through at different warmth and voltage. A model with two states was enough for them: shut and open. The two keep changing places, and warmer means open more often.",
+        "gate": "The share P of the channels that are open. Opening costs energy: 184 800 J/mol more than shutting. The warmer it is, the more easily it is found. The voltage helps, as there is electric charge in the channel. The number 71.9 comes from the measured rates of opening and shutting.",
+        "shift": "Capsaicin acts like extra voltage ΔV, at most some 200 mV. Half of it is reached at 28.5 nmol/L. Both numbers are in the paper. The shape of the curve between them is added here.",
+        "measured": "How good is it? The model misses the paper’s seven measured points for cells of different warmth by at most some 25 mV. That amounts to about 3 °C. Read the temperatures on this page with that in mind.",
+        "threshold": "One often reads that the channel opens from 43 °C on. In this model there is no such threshold: without chilli 20 % already stand open at 37 °C, and about half at 43 °C. These shares hang on the voltage assumed. At −100 mV they would be 8 and 26 %. How many open channels a nerve needs to report heat, the model does not say.",
+        "birds": "Birds eat chillies without minding. In 2002 Jordt and Julius showed in the chicken why: its channel opens to heat, but not to capsaicin. The birds spread the seeds.",
+        "scoville": "Scoville units measure not the channel but the tongue: an extract is thinned with sugar water until at least three of five tasters notice nothing any more. Pure capsaicin is put at 16 million. By that, it takes some 16 tonnes of sugar water before most people no longer notice one gram.",
+        "to_contact": "Even without chilli the skin does not simply report the temperature:",
+        "to_nerve": "How the report then runs along the nerve:"
+      },
+      "computed": {
+        "closed": "Nothing moves here, and nothing is worked out step by step. Every number follows straight from a formula. What is shown is the state that settles in at a fixed warmth, when as many channels open as shut.",
+        "like": "The temperature T* at which as many channels stand open without capsaicin. Capsaicin lowers the energy E that is needed, and that counts as much as an absolute temperature higher in the same proportion. With 10 nmol/L it is 1.9 % more: 310 K become 316 K.",
+        "assumed": "The voltage of the nerve cell, −60 mV, is assumed. It changes the shares a lot, the temperature T* hardly at all. It is also assumed that capsaicin shifts equally at any warmth; that was measured at 24 to 26 °C.",
+        "left_out": "Not in the model: that the channel tires with much capsaicin, according to the paper markedly above 100 nmol/L, which is why the slider ends there. Also missing are acid, which opens the channel too, how much capsaicin of a bite reaches the nerve, and the feeling itself."
+      },
+      "symbols": {
+        "P": "share of open channels, from 0 to 1",
+        "dE": "energy to open less energy to shut: 184 800 J/mol",
+        "z": "charge that moves on opening, in elementary charges: 0.71",
+        "F": "Faraday constant: 96 500 C/mol",
+        "V": "voltage of the nerve cell, inside against outside",
+        "dV": "shift by the capsaicin",
+        "R": "gas constant: 8.31 J/(mol K)",
+        "T": "absolute temperature in the mouth: °C plus 273.15",
+        "c": "capsaicin at the channel",
+        "like": "absolute temperature that opens as many channels without capsaicin",
+        "E": "energy still needed to open at the voltage V"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "chilli_middle": "voltage at which half of the channels stand open",
+        "chilli_half": "temperature at which half of the channels stand open",
+        "chilli_ratio": "open channels divided by shut ones",
+        "chilli_cool": "absolute temperature of the cooled mouth",
+        "chilli_shift": "shift by the capsaicin",
+        "chilli_like": "absolute temperature that opens as many channels without capsaicin",
+        "chilli_energy": "energy still needed to open at the voltage V",
+        "chilli_charge": "charge that moves on opening, in elementary charges: 0.71",
+        "chilli_faraday": "Faraday constant: 96 500 C/mol"
+      },
+      "cases": {
+        "chilli": {
+          "middle": {
+            "title": "At 22 °C it takes about 118 mV",
+            "setting": "22 °C, no capsaicin.",
+            "reads": "The voltage at which half of the channels stand open, read off the paper’s chart.",
+            "why": "Compares the model with a measured point. Its error bar, 14 mV, is allowed. Other points the model meets less well; at 25 °C it is 19 mV off."
+          },
+          "shift": {
+            "title": "100 nmol/L shift by about 152 mV",
+            "setting": "25 °C, 100 nmol/L of capsaicin.",
+            "reads": "By how much capsaicin moves the curve to lower voltages, read off the paper’s chart.",
+            "why": "Checks the shape of the curve added here; it gives 156 mV. The error bar, 19 mV, is allowed. At 1 nmol/L it gives too little: 7 instead of about 17 mV."
+          },
+          "threshold": {
+            "title": "Half open at about 43 °C",
+            "setting": "43 °C, no capsaicin, −60 mV.",
+            "reads": "The temperature at which half of the channels stand open without capsaicin.",
+            "why": "Compares the model with the usual statement, “above 43 °C”. The model has no threshold, and the agreement hangs on the voltage assumed: at −100 mV it would be 48 °C."
+          },
+          "steep": {
+            "title": "Ten degrees more: about eleven times as easily open",
+            "setting": "From 25 to 35 °C, no capsaicin, 0 mV.",
+            "reads": "Open channels divided by shut ones at 35 °C, compared with 25 °C.",
+            "why": "Checks how steeply warmth opens the channel. 5 % is allowed, as the factor depends a little on which ten degrees are meant, and the paper does not name them.",
+            "step": "According to the paper, with ten degrees more the channel opens 14.8 times as fast and shuts 1.35 times as fast. In balance the ratio counts: 14.8/1.35 = 10.96. These factors follow from the energies alone, so the comparison holds at 0 mV."
+          },
+          "like": {
+            "title": "10 nmol/L at 37 °C act like 42.96 °C",
+            "setting": "37 °C, 10 nmol/L of capsaicin, −60 mV.",
+            "reads": "The temperature that opens as many channels without capsaicin.",
+            "why": "Checks the heart of the page. The page works T* out directly. Here the temperature is sought at which the paper’s two rates have the same ratio.",
+            "step": "The rates and the shift are in the paper; −60 mV and the shape of the shift are assumed. The temperature is found by halving."
+          },
+          "cool": {
+            "title": "At 31.16 °C the chilli is undone",
+            "setting": "10 nmol/L of capsaicin, −60 mV; the button sets 31 °C.",
+            "reads": "The temperature at which, in spite of capsaicin, only as many channels stand open as usually at 37 °C.",
+            "why": "Checks the way back: how much cooling outweighs the capsaicin as long as it lasts.",
+            "step": "From the same numbers as before. Sought is the temperature at which, with capsaicin, the ratio of the rates is as large as without it at 37 °C."
+          }
+        }
+      }
+    }
+  }
+}

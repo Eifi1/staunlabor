@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "candlesync": {
+      "at": {
+        "bundle": "Una vela sola arde tranquila. Si se juntan tres hasta que sus llamas se funden en una, esta parpadea unas diez veces por segundo, por sí sola y sin parar.",
+        "pair": "Dos de estos haces, uno al lado del otro, encuentran un compás común. Muy cerca parpadean a la vez. Algo más separados se turnan: cuando una llama está alta, la otra está baja.",
+        "slow": "Aquí los haces arden a cámara lenta, porque a diez veces por segundo el ojo solo ve un temblor. Todo está calculado, no filmado."
+      },
+      "view_scene": "Dibujo: uno o dos haces de velas con sus llamas",
+      "view_trace": "Gráfico: la temperatura de las llamas en las últimas décimas de segundo",
+      "view_leap": "Gráfico: con qué frecuencia parpadean dos haces según su distancia",
+      "view_count": "Gráfico: con qué frecuencia parpadea un haz según el número de velas",
+      "chart": {
+        "seconds": "segundos hasta ahora",
+        "heat": "temperatura (× la del cuarto)",
+        "first": "haz izquierdo",
+        "second": "haz derecho",
+        "caption": "Los últimos 0,8 segundos: cuántas veces más caliente que el cuarto está la llama, en kelvin."
+      },
+      "leap": {
+        "together": "a la vez",
+        "in_turn": "por turnos",
+        "alone": "un haz solo",
+        "distance": "distancia (cm)",
+        "rate": "pulsos por segundo",
+        "caption": "Dos haces de seis velas en el modelo, que empiezan con una décima de pulso de diferencia. En gris, la zona en la que un experimento halló el salto."
+      },
+      "count": {
+        "candles": "velas en el haz",
+        "rate": "pulsos por segundo",
+        "still": "quieta",
+        "caption": "Un haz solo en el modelo: a partir de tres velas la llama parpadea, y con más de cuatro cada vez más despacio."
+      },
+      "play": {
+        "title": "Encender dos haces",
+        "hint": "Deje arder los dos haces hasta que se pongan de acuerdo. Después sepárelos y vuelva a juntarlos.",
+        "caption": "Cámara lenta. Cuanto más caliente está la llama en el modelo, más alta se dibuja. La distancia va de borde a borde; la cinta de color corresponde a la línea del gráfico.",
+        "bundles": "Haces",
+        "one": "Uno",
+        "two": "Dos",
+        "near": "Cerca",
+        "far": "Más lejos",
+        "skip": "+{{seconds}} s",
+        "candles": "Velas en el haz",
+        "candles_hint": "Atadas tan juntas que tienen una sola llama.",
+        "distance": "Distancia",
+        "distance_hint": "Entre dos haces de seis velas cada uno. Al moverlos, la llama derecha recibe un soplo de aire.",
+        "lag": "Ventaja inicial",
+        "lag_hint": "Qué parte de un pulso lleva de ventaja la llama izquierda al principio. 50 % significa turnarse exactamente.",
+        "coupled": "Las llamas se notan",
+        "coupled_hint": "Desactivado, cada haz arde como si estuviera solo.",
+        "hz_tile": "Pulsos por segundo",
+        "lag_tile": "Separación en el tiempo",
+        "alone_tile": "Un haz solo",
+        "heat_tile": "Llama izquierda, por la temperatura del cuarto",
+        "still_note": "arde quieta",
+        "status": {
+          "one_still": "Una vela sola arde tranquila.",
+          "two_still": "En el modelo, dos velas todavía arden tranquilas.",
+          "flickers": "{{candles}} velas parpadean por sí solas, {{hz}} veces por segundo.",
+          "start": "Las dos llamas acaban de empezar.",
+          "uncoupled": "Cada una parpadea por su cuenta. La separación sigue como estaba: {{lag}} % de un pulso.",
+          "together": "Parpadean a la vez, {{hz}} veces por segundo.",
+          "in_turn": "Se turnan; cada una parpadea {{hz}} veces por segundo.",
+          "between": "Aún no se han puesto de acuerdo: las separa un {{lag}} % de un pulso."
+        }
+      },
+      "model": {
+        "intro": "El modelo solo conoce dos cosas de cada llama: lo caliente que está y cuánto oxígeno le queda. Es de Gergely y otros (2022), que mejoraron uno anterior de Kitahata y otros (2009).",
+        "heat": "La llama pierde calor y gana calor nuevo del oxígeno. Cuanto más caliente está, más deprisa arde. El pequeño factor de la izquierda hace que la temperatura siga casi al instante.",
+        "oxygen": "El aire llega y la llama gasta el oxígeno. Esto es mucho más lento, y por eso la llama parpadea: se aviva, se queda sin aire, baja y vuelve a avivarse en cuanto hay aire suficiente.",
+        "candles": "Más velas gastan más oxígeno. En el modelo, una y dos velas arden quietas, tres parpadean 9,8 veces por segundo y doce, 8,5. Para tres velas se midieron 10,19 Hz, con una dispersión de 0,29 Hz. Para cuatro velas otros midieron 11,6 Hz; el modelo da solo 10,0. A partir de 13 velas la llama del modelo volvería a estar quieta; en el experimento, un anillo de 14 aún parpadeaba.",
+        "neighbour": "Esta es la influencia de la vecina: cada cambio de su llama mueve el aire y lleva oxígeno a la otra. Al doble de distancia actúa con solo un cuarto de la fuerza. Para la segunda llama vale lo mismo al revés.",
+        "cause": "Por qué se notan las llamas no está aclarado del todo. Kitahata y otros pensaron en el calor irradiado. Para comprobarlo, Gergely y otros pusieron junto a un haz una lámpara que pulsaba como una llama; las velas no la siguieron. Otros investigadores explican el compás por remolinos de aire que suben junto a las llamas.",
+        "real": "Las llamas reales pueden más que este modelo. Entre los dos compases, haces de cuatro velas llegaron a quedarse quietos en un experimento, y ya desde 2 cm se turnaban. A más de unos 5 cm ya no mantenían un compás común. Y a la vez parpadeaban algo más despacio que solos, en el modelo algo más deprisa: 10,1 en lugar de 9,6 veces por segundo. Además, la temperatura del modelo oscila demasiado, de 1,1 a 6,4 veces la del cuarto; una llama real no se queda casi fría entre medias.",
+        "to_candle": "Qué arde en la llama y qué queda de ello:"
+      },
+      "symbols": {
+        "u": "temperatura de la llama por encima de la del cuarto, sin unidad",
+        "udot": "lo rápido que cambia",
+        "v": "oxígeno en la llama, como parte del que hay en el aire de fuera",
+        "e": "lo deprisa que arde la llama a esa temperatura",
+        "eps": "número pequeño, 0,001: la temperatura sigue mucho más rápido que el oxígeno",
+        "au": "calor de la combustión, 10",
+        "c": "medida del umbral de encendido, 5,1",
+        "vdot": "lo rápido que cambia el oxígeno",
+        "av": "gasto de oxígeno, un tercio por vela",
+        "v1": "oxígeno en la primera llama",
+        "u1": "temperatura de la primera llama por encima de la del cuarto",
+        "u2dot": "lo rápido que cambia la temperatura de la segunda llama",
+        "gamma": "fuerza de la influencia, 0,00252",
+        "x": "distancia entre los haces",
+        "f": "pulsos por segundo",
+        "t": "momentos del primero, el octavo y el noveno de los últimos nueve pulsos de la llama izquierda",
+        "tp": "el pulso más cercano de la llama derecha",
+        "phi": "separación en el tiempo, como parte de un pulso"
+      },
+      "computed": {
+        "steps": "Cuatro ecuaciones, dos por llama, se resuelven paso a paso con el método clásico de Runge-Kutta, a 0,38 milisegundos por paso. Cada llama empieza tal como arde sola.",
+        "pulses": "Un pulso cuenta en el momento en que la llama, al avivarse, supera una temperatura fija. De los nueve últimos salen el compás y la separación.",
+        "seconds": "Los autores del modelo eligieron sus números para que encajaran con dos haces de seis velas, así que el salto no es una predicción. Leemos una unidad de tiempo del modelo como 1,9 segundos, pues solo así salen los diez a catorce pulsos por segundo de su figura.",
+        "left_out": "No se incluyen la propia corriente, las corrientes de aire ni el azar. Que el gasto crezca lo mismo con cada vela sigue a los autores; tomar seis velas como punto de partida es nuestro. Para dos haces de otro tamaño no dan números, por eso aquí los dos tienen siempre seis."
+      },
+      "sweet": {
+        "why": "Sí, y nadie se lo marca. Una llama grande gasta el oxígeno más deprisa de lo que llega el aire. Baja, el aire vuelve y se aviva de nuevo. Una vela sola necesita tan poco que el aire siempre basta.",
+        "neighbour": "Si al lado arde un segundo haz, cada vez que se aviva trae aire fresco. Muy cerca, este empujón es fuerte y las dos se avivan a la vez. Más lejos se turnan. El cambio es un salto: en el modelo está en 3,0 cm, y el compás salta de 10,3 a 14,2 pulsos por segundo. En un experimento el salto estaba entre 3 y 4 cm; en otro, más cerca.",
+        "both": "Entre medias, en el modelo decide lo ocurrido antes. A 2,5 cm siguen a la vez los haces que empezaron casi al mismo tiempo. Si vienen de más lejos turnándose, allí siguen turnándose, 18,3 veces por segundo, y solo a 2,3 cm se unen. No hemos encontrado ninguna medición de esto.",
+        "to_metronomes": "También los péndulos encuentran un compás si están sobre la misma tabla:",
+        "to_firefly": "Y también seres vivos que solo se ven unos a otros:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "candlesync": {
+          "least": {
+            "title": "A partir de tres velas",
+            "setting": "Un haz de dos velas; después añada una tercera.",
+            "reads": "Chen y otros hallaron en su experimento: con menos de tres velas la llama está quieta, a partir de tres parpadea.",
+            "why": "Comprueba dónde empieza el parpadeo. Este número no intervino en la elección de los números del modelo."
+          },
+          "three": {
+            "title": "Con qué frecuencia parpadean tres velas",
+            "setting": "Un haz de tres velas.",
+            "reads": "Gergely y otros midieron en un tubo 10,19 Hz de media.",
+            "why": "Comprueba el compás con una medición. Se admite el doble de su dispersión de 0,29 Hz."
+          },
+          "still": {
+            "title": "La llama quieta",
+            "setting": "Un haz de una sola vela.",
+            "reads": "Cuando todo está quieto, la llama del modelo está 6,66 veces tan caliente como el cuarto, en kelvin.",
+            "why": "Comprueba el cálculo paso a paso en un punto que se halla sin él.",
+            "step": "Si el oxígeno no cambia, v = 1/(1 + a_v·e(u)). Puesto en la ecuación de la temperatura, queda una ecuación solo para u. Con a_u = 10, a_v = 1/3 y c = 5,1, dividir una y otra vez por la mitad da u = 28,86, y T/T₀ = 1 + u/c."
+          },
+          "together": {
+            "title": "Cerca: a la vez",
+            "setting": "Dos haces a 2,2 cm, con una ventaja inicial del 25 %, tras 8 segundos.",
+            "reads": "Gergely y otros hallaron que haces de 3 y de 6 velas van a la vez a distancias pequeñas; solo entre 3 y 4 cm cambia.",
+            "why": "Comprueba que los haces pierden su ventaja. Se admite medio por ciento de un pulso. Con los haces de cuatro velas de Manoj y otros esto solo valía hasta 1 cm; desde 2 cm ya se turnaban."
+          },
+          "in_turn": {
+            "title": "Más lejos: por turnos",
+            "setting": "Dos haces a 4 cm, con una ventaja inicial del 25 %, tras 8 segundos.",
+            "reads": "Entre 2 y 5 cm, Manoj y otros midieron casi 180 grados, medio pulso.",
+            "why": "Comprueba el segundo compás desde el mismo comienzo."
+          },
+          "leap": {
+            "title": "Dónde salta el compás",
+            "setting": "Dos haces a 3,1 cm, con una ventaja inicial del 10 %; a 2,9 cm todavía se unen.",
+            "reads": "Gergely y otros hallaron el cambio entre 3 y 4 cm.",
+            "why": "Comprueba la distancia del salto con el centro de la zona medida, con medio centímetro de margen."
+          }
+        }
+      },
+      "symbols": {
+        "candlesync_Nmin": "menor número de velas cuya llama parpadea",
+        "candlesync_f": "pulsos por segundo",
+        "candlesync_N": "velas en el haz",
+        "candlesync_u": "temperatura de la llama por encima de la del cuarto, sin unidad",
+        "candlesync_au": "calor de la combustión, 10",
+        "candlesync_av": "gasto de oxígeno, un tercio por vela",
+        "candlesync_c": "medida del umbral de encendido, 5,1",
+        "candlesync_T": "temperatura de la llama",
+        "candlesync_T0": "temperatura del cuarto",
+        "candlesync_phi": "separación en el tiempo, como parte de un pulso",
+        "candlesync_x": "distancia entre los haces",
+        "candlesync_xstar": "distancia a la que salta el compás"
+      }
+    }
+  }
+}

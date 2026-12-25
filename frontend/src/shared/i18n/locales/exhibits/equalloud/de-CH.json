@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "equalloud": {
+      "at": {
+        "tones": "Zwei Töne klingen gleich laut: einer mit 1000 Hz und ein tiefer mit 50 Hz. Der tiefe braucht dafür schon hier rund 150-mal so viel Leistung. Drehen Sie nun beide um gleich viele Dezibel leiser, wie es ein Lautstärkeregler tut.",
+        "try": "Achten Sie auf das Quadrat: Es rutscht unter die Linie gleicher Lautstärke. So geht es in diesem Modell den Bässen leiser Musik. Die Linien gelten für einzelne, reine Töne; Musik ist mehr als das, doch der Grund ist derselbe."
+      },
+      "view": "Linien gleicher Lautstärke über der Tonhöhe, darauf ein Ton von 1000 Hz und ein zweiter, vor und nach dem Leiserdrehen",
+      "view_knob": "Kurven: wie laut Töne von 50, 100 und 1000 Hz noch sind, wenn man sie um gleich viele Dezibel leiser dreht",
+      "chart": {
+        "pitch": "Tonhöhe in Hz",
+        "unheard": "nicht mehr zu hören",
+        "down": "leiser gedreht um, dB",
+        "caption": "Alle drei Töne beginnen mit 80 phon. Die Linien enden bei 20 phon, wo die Norm aufhört."
+      },
+      "play": {
+        "title": "Beide Töne leiser drehen",
+        "hint": "Drehen Sie mit den Knöpfen oder dem ersten Regler leiser, und wählen Sie dann eine andere Tonhöhe.",
+        "quieter": "10 Dezibel leiser",
+        "louder": "10 Dezibel lauter",
+        "again": "Zurück zum Anfang",
+        "caption": "Punkt: der Ton von 1000 Hz. Quadrat: der andere Ton. Hohl stehen sie, wo sie waren, gefüllt, wo sie jetzt sind. Auf der dicken Linie klänge jeder Ton so laut wie der Punkt. Der breite Balken ist der Abstand des Quadrats zu ihr, gestrichelt die Hörschwelle.",
+        "down": "Beide leiser um",
+        "down_hint": "Um so viele Dezibel werden beide Töne schwächer. 10 dB weniger sind ein Zehntel der Leistung.",
+        "pitch": "Höhe des anderen Tons",
+        "pitch_hint": "In Schwingungen je Sekunde. Zur Wahl stehen die 29 Tonhöhen der Norm.",
+        "loud": "Beide am Anfang",
+        "loud_hint": "So laut klingen beide Töne, bevor leiser gedreht wird. 60 phon heisst: so laut wie ein Ton von 1000 Hz mit 60 dB.",
+        "sound_hint": "Beide Töne aus Ihrem Gerät, abwechselnd und hier gleich stark, unabhängig von den Reglern. Welcher klingt lauter? Kleine Lautsprecher geben Bässe kaum wieder. Stellen Sie das Gerät leise, und drehen Sie es nicht auf, wenn Sie den tiefen Ton nicht hören: Der andere wäre dann zu laut.",
+        "ear": "Zu hören",
+        "weighting": "A-Bewertung zeigen",
+        "weighting_hint": "Die Kurve, mit der ein Schallpegelmesser Bässe abschwächt. Sie ist bei jeder Lautstärke dieselbe.",
+        "weighting_caption": "Lang gestrichelt: die A-Bewertung, umgedreht und durch den Punkt gelegt.",
+        "phon_tile": "So laut klingt der andere Ton noch",
+        "phon_note": "1000 Hz: {{quiet}} phon",
+        "faint_note": "leiser als 20 phon; so weit reicht die Norm nicht",
+        "silent_note": "unter der Hörschwelle",
+        "now_tile": "So stark ist er",
+        "now_note": "am Anfang {{mixed}} dB",
+        "needed_tile": "So stark müsste er sein",
+        "needed_note": "um so laut zu klingen wie 1000 Hz: {{power}}-mal dessen Leistung",
+        "weight_tile": "A-Bewertung bei dieser Höhe",
+        "weight_note": "fürs Ohr wären es jetzt {{ear}} dB",
+        "status": {
+          "compared": "Das ist der Vergleichston selbst. Bei 1000 Hz sind {{quiet}} phon nach Festlegung {{quiet}} dB.",
+          "equal": "Beide klingen gleich laut, {{quiet}} phon. Der Ton von {{hz}} Hz braucht dafür {{power}}-mal die Leistung.",
+          "less": "Beide sind {{down}} dB schwächer. 1000 Hz hat noch {{quiet}} phon, {{hz}} Hz nur noch {{phon}}. Ihm fehlen {{missing}} dB.",
+          "more": "Beide sind {{down}} dB schwächer. 1000 Hz hat noch {{quiet}} phon, {{hz}} Hz aber {{phon}}. Er ist jetzt der lautere, um {{missing}} dB zu stark.",
+          "close": "Beide sind {{down}} dB schwächer und klingen noch fast gleich laut: {{quiet}} phon bei 1000 Hz, {{phon}} bei {{hz}} Hz.",
+          "faint": "Beide sind {{down}} dB schwächer. 1000 Hz hat noch {{quiet}} phon. {{hz}} Hz ist leiser als 20 phon.",
+          "silent": "Beide sind {{down}} dB schwächer. 1000 Hz hat noch {{quiet}} phon. {{hz}} Hz liegt unter der Hörschwelle: Ein durchschnittliches Ohr hört ihn nicht mehr.",
+          "close_faint": "Beide sind {{down}} dB schwächer und klingen noch fast gleich laut: 1000 Hz hat noch {{quiet}} phon, {{hz}} Hz liegt knapp unter 20 phon."
+        }
+      },
+      "model": {
+        "intro": "Wie stark ein Ton ist, misst ein Mikrofon: der Schalldruckpegel in Dezibel (dB). 10 dB mehr sind die zehnfache Leistung. Wie laut er klingt, entscheidet erst das Ohr, und das ist nicht für alle Tonhöhen gleich empfindlich.",
+        "phon": "Darum gibt es eine zweite Einheit, das Phon. Ein Ton hat 40 phon, wenn er so laut klingt wie ein Ton von 1000 Hz mit 40 dB. Welche Töne gleich laut klingen, haben viele Menschen im Labor beurteilt. Daraus wurden die Linien der Norm ISO 226.",
+        "contour": "So stark muss ein Ton sein, damit er mit der gewünschten Lautstärke klingt. Drei Zahlen gehören zu jeder Tonhöhe: die Hörschwelle, was das Ohr nach innen weitergibt, und der Exponent, mit dem die Lautstärke wächst. A und B sind Zwischenschritte.",
+        "numbers": "Für 40 phon braucht ein Ton von 50 Hz 77.8 dB, einer von 20 Hz sogar 99.9 dB. Bei 3150 Hz genügen 35.6 dB: Unter den 29 Tonhöhen der Norm ist das Ohr dort am empfindlichsten.",
+        "power": "Aus den Dezibel wird das Verhältnis der Leistungen, die auf dieselbe Fläche treffen. Für 40 phon braucht ein Ton von 50 Hz rund 6000-mal so viel wie einer von 1000 Hz, ein Ton von 20 Hz fast eine Million Mal so viel.",
+        "why": "Im Bass liegen leise und laut enger beieinander. Von der Hörschwelle bis zu 80 phon sind es bei 1000 Hz 78 dB, bei 50 Hz nur 58 dB. Die ganze Spanne vom kaum Hörbaren bis zum Lauten steckt dort in weniger Dezibel. Darum kostet jedes Dezibel weniger dort mehr Lautstärke.",
+        "knob": "So viel fehlt dem anderen Ton nach dem Leiserdrehen: was er bräuchte, um mit 1000 Hz mitzuhalten, weniger, was er noch hat.",
+        "knob_numbers": "Von 80 phon um 30 dB leiser gedreht, fehlen einem Ton von 50 Hz 12.2 dB und einem von 100 Hz 9.1 dB. Ab 58 dB weniger liegt der Ton von 50 Hz unter der Hörschwelle, während 1000 Hz noch 22 phon hat.",
+        "weight": "Ein Schallpegelmesser soll eine einzige Zahl zeigen. Mit der A-Bewertung zieht er dafür von jeder Tonhöhe einen festen Betrag ab, gleich viel bei leisen und bei lauten Tönen. Das Ergebnis heisst dB(A).",
+        "weight_numbers": "Bei 50 Hz zieht sie 30.3 dB ab. Für das Ohr passt das um 60 phon, da wären es 30.0 dB. Bei 40 phon wären es 37.8 dB, bei 80 phon nur 21.7 dB. Eine feste Kurve kann nicht bei jeder Lautstärke stimmen.",
+        "history": "Harvey Fletcher und Wilden Munson veröffentlichten 1933 die ersten weithin bekannten Linien. Auf ihrer Linie für 40 phon beruht die A-Bewertung. Robinson und Dadson massen neu; ihre Linien von 1956 wurden zur Norm, lagen im Bass aber bis fast 15 dB daneben. Seit 2003 stützt sich die Norm auf zwölf neuere Studien.",
+        "decibel_link": "Wie sich Dezibel addieren und wann etwas doppelt so laut klingt:",
+        "masking_link": "Die Hörschwelle bleibt nicht liegen, wenn daneben ein anderer Ton klingt:",
+        "contrastchart_link": "Auch das Auge ist nicht für alles gleich empfindlich:"
+      },
+      "symbols": {
+        "Lf": "Stärke des Tons (Schalldruckpegel)",
+        "LN": "Lautstärke (Lautstärkepegel), so viele Dezibel wie bei 1000 Hz",
+        "Tf": "Hörschwelle bei dieser Tonhöhe",
+        "LU": "was das Ohr nach innen weitergibt, verglichen mit 1000 Hz",
+        "alpha": "Exponent, mit dem die Lautstärke wächst",
+        "AB": "Zwischenschritte; B ist der Anteil der Hörschwelle",
+        "P": "Leistung je Fläche des anderen Tons und des Tons von 1000 Hz",
+        "Delta": "was dem anderen Ton fehlt",
+        "LfLN": "Stärke, die der andere Ton für diese Lautstärke braucht",
+        "d": "um so viel wird leiser gedreht",
+        "W": "A-Bewertung: was zum gemessenen Pegel dazukommt, im Bass negativ",
+        "f": "Tonhöhe (Frequenz)",
+        "R": "Durchlass des Filters",
+        "N": "Zwischenschritt"
+      },
+      "computed": {
+        "system": "Hier bewegt sich nichts von selbst, es gibt keine Gleichung über die Zeit. Aus der Norm wird die Stärke am Anfang gelesen, dann die gewählte Zahl von Dezibel abgezogen und rückwärts gerechnet, wie laut der Ton noch ist.",
+        "back": "Die Gleichung der Norm, nach der Lautstärke aufgelöst. B ist derselbe Zwischenschritt wie oben.",
+        "table": "Gleichung und Zahlen sind die der Norm von 2003. Die Norm selbst wird verkauft und wurde für diese Seite nicht gelesen. Die Gleichung stammt aus einem Aufsatz von Autoren der Norm, die Zahlen aus zwei offenen Programmen, die in allen übereinstimmen. Die Ausgabe von 2023 weicht höchstens 0.6 dB ab. Zwischen den 29 Tonhöhen ist die Linie nur gezeichnet.",
+        "bounds": "Unter 20 phon fehlten den Forschern Messungen. Die Seite sagt dort nur noch «leiser als 20 phon» und unter der Hörschwelle «nicht mehr zu hören».",
+        "left_out": "Weggelassen: Geräusche, Sprache und Musik, deren viele Tonhöhen zusammen anders laut sind. Auch hört nicht jeder gleich: Die Linien sind Durchschnitte junger Menschen mit gesundem Gehör für Töne von vorn, und die Messwerte streuen um 5 bis 6 dB. Wie stark ein Ton bei Ihnen ankommt, weiss die Seite nicht. Sie ist kein Hörtest."
+      },
+      "sweet": {
+        "trick": "Der Trick: Der Lautstärkeregler behandelt alle Töne gleich, das Ohr nicht. Er nimmt jedem Ton gleich viele Dezibel. Bei 1000 Hz werden so aus 80 phon 50. Der Ton von 100 Hz fällt derweil auf 37.5 phon, der von 50 Hz auf 30.7. Darum klingt leise Musik dünn: Vom Bass ist für das Ohr am wenigsten übrig.",
+        "button": "Manche Verstärker haben dafür eine Taste, oft «Loudness» genannt. Sie hebt bei leiser Musik die Bässe an, dazu die Höhen. Nach 30 dB weniger wären es bei 50 Hz gut 12 dB. Richtig trifft sie es nur, wenn das Gerät weiss, wie laut es im Zimmer wirklich ist."
+      }
+    },
+    "checks": {
+      "cases": {
+        "equalloud": {
+          "contour": {
+            "title": "50 Hz bei 40 phon: 77.8 dB",
+            "setting": "50 Hz, beide mit 40 phon, nichts leiser gedreht.",
+            "reads": "Die Gleichung der Norm mit den drei Zahlen für 50 Hz: 0.432, −15.9 dB und 44.0 dB.",
+            "why": "Prüft die Linien, auf denen alles andere steht."
+          },
+          "threshold": {
+            "title": "An der Hörschwelle: 2.4 phon",
+            "setting": "20 Hz, am Anfang 60 phon, um 31 dB leiser gedreht: Der Ton steht dann auf 78.5 dB, genau an seiner Hörschwelle.",
+            "reads": "Bei 1000 Hz liegt die Hörschwelle bei 2.4 dB, also bei 2.4 phon. Nach der Gleichung klingt ein eben noch hörbarer Ton bei jeder Tonhöhe gleich laut.",
+            "why": "Prüft die Rückwärtsrechnung am unteren Ende. Ob es in Wirklichkeit so ist, gilt als umstritten; darum nennt die Seite dort keine Zahl."
+          },
+          "weight": {
+            "title": "A-Bewertung bei 50 Hz: −30.3 dB",
+            "setting": "Startwerte: 50 Hz.",
+            "reads": "Die Formel des Filters mit dem gerundeten Zuschlag von 2.00 dB, wie Wikipedia sie angibt.",
+            "why": "Prüft, was ein Schallpegelmesser dem Bass abzieht."
+          },
+          "sixty": {
+            "title": "Die A-Bewertung passt zu 60 phon",
+            "setting": "50 Hz, beide mit 60 phon, nichts leiser gedreht.",
+            "reads": "Die A-Bewertung liegt näher an der heutigen Linie für 60 phon als an der alten für 40 phon.",
+            "why": "Vergleicht zwei unabhängige Rechnungen: was das Ohr bei 60 phon mehr braucht und was das Messgerät abzieht. Erlaubt sind 2 %, denn gleich sind sie nicht."
+          },
+          "million": {
+            "title": "20 Hz bei 40 phon: 967 000-mal die Leistung",
+            "setting": "20 Hz, beide mit 40 phon, nichts leiser gedreht.",
+            "reads": "Die Gleichung der Norm mit den drei Zahlen für 20 Hz: 0.532, −31.6 dB und 78.5 dB.",
+            "why": "Prüft das grösste Verhältnis, das der Text nennt.",
+            "step": "Die Gleichung gibt 99.85 dB, also 59.85 dB mehr als die 40 dB bei 1000 Hz. Je 10 dB sind ein Faktor zehn, zusammen 10 hoch 5.985."
+          },
+          "turned": {
+            "title": "30 dB leiser: aus 80 phon werden 30.7",
+            "setting": "Startwerte: 50 Hz, am Anfang 80 phon, um 30 dB leiser gedreht.",
+            "reads": "Die Gleichung der Norm für 50 Hz, einmal für 80 phon und einmal für die gesuchte Lautstärke.",
+            "why": "Prüft die Antwort auf die Frage der Seite.",
+            "step": "80 phon sind bei 50 Hz 101.7 dB, nach dem Drehen bleiben 71.7 dB. Durch Halbieren des Bereichs findet man, für welche Lautstärke die Gleichung genau 71.7 dB ergibt: 30.7 phon."
+          }
+        }
+      },
+      "symbols": {
+        "equalloud_Lf": "Stärke des Tons (Schalldruckpegel)",
+        "equalloud_LN": "Lautstärke (Lautstärkepegel), so viele Dezibel wie bei 1000 Hz",
+        "equalloud_Tf": "Hörschwelle bei dieser Tonhöhe",
+        "equalloud_W": "A-Bewertung: was zum gemessenen Pegel dazukommt, im Bass negativ",
+        "equalloud_f": "Tonhöhe (Frequenz)",
+        "equalloud_R": "Durchlass des Filters",
+        "equalloud_N": "Zwischenschritt",
+        "equalloud_P": "Leistung je Fläche des anderen Tons und des Tons von 1000 Hz",
+        "equalloud_A": "Zwischenschritt der Gleichung"
+      }
+    }
+  }
+}

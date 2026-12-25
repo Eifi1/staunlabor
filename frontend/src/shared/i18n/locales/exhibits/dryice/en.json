@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "dryice": {
+      "view_scene": "A vessel with a piston holding ice, liquid and gas, beside it a diagram of pressure and temperature",
+      "view_ladder": "From which pressure on water and carbon dioxide can be liquid",
+      "scene": {
+        "solid": "Ice",
+        "liquid": "Liquid",
+        "gas": "Gas"
+      },
+      "ladder": {
+        "water": "Water",
+        "co2": "Carbon dioxide",
+        "air": "Air pressure at sea level",
+        "caption": "Bars: the pressures at which there can be a liquid. The air’s pressure lies within water’s bar, but short of carbon dioxide’s."
+      },
+      "at": {
+        "vessel": "In a vessel lies dry ice: frozen carbon dioxide, the gas that also bubbles in sparkling water. It slowly gets warmer, and you watch what becomes of it.",
+        "press": "A piston holds the pressure. Under the pressure of the air the vessel stays dry: the ice turns straight to gas. Press harder, and suddenly there is a puddle after all.",
+        "model": "Everything here is computed, from measured curves. The vessel holds carbon dioxide alone, no air."
+      },
+      "play": {
+        "title": "Warm the dry ice",
+        "hint": "Let the ice warm up under the air’s pressure, then under 10 bar. The dot in the diagram shows where it is.",
+        "caption": "On the left the vessel, its layers not to scale: under the air’s pressure the gas would need hundreds of times more room. On the right what carbon dioxide is at which pressure and temperature. The small circle is the triple point.",
+        "midway": "Mid-change",
+        "in_air": "Air: {{bar}} bar",
+        "pressed": "Pressed: {{bar}} bar",
+        "pressure": "Pressure",
+        "pressure_hint": "The whole pressure, not what a tyre gauge shows above the air’s. The air at sea level presses with 1.013 bar.",
+        "celsius": "Temperature",
+        "celsius_hint": "While the warming runs it rises by itself, and stands still at every change.",
+        "ice": "Dry ice in the room",
+        "ice_hint": "How much ice turns wholly to gas in the room. It has no effect on the vessel above.",
+        "room": "Size of the room",
+        "room_hint": "A small bathroom has 10 m³, a room of 12 m² and 2.5 m high has 30 m³. Reckoned without any airing.",
+        "melts_tile": "Melts at",
+        "boils_tile": "Boils at",
+        "sublimes_tile": "Turns to gas at",
+        "own_tile": "Vapour pressure at this temperature",
+        "gas_tile": "Gas from the ice at 20 °C",
+        "gas_note": "{{times}} times the ice’s space",
+        "share_tile": "Share of the room’s air, not aired",
+        "status": {
+          "solid_low": "All of it is ice. At this pressure it turns straight to gas at {{at}} °C.",
+          "solid_high": "All of it is ice. At this pressure it melts at {{at}} °C.",
+          "subliming": "The ice is turning to gas, without a puddle. While there is ice left, it stays at {{at}} °C.",
+          "melting": "The ice is melting. While there is ice left, it stays at {{at}} °C.",
+          "liquid": "All of it is liquid. At this pressure it boils at {{at}} °C.",
+          "boiling": "The liquid is boiling. While there is any left, it stays at {{at}} °C.",
+          "gas_low": "All of it is gas. At this pressure there is no liquid at any temperature.",
+          "gas_high": "All of it is gas. On the way here, at this pressure, it was liquid from {{at}} °C on."
+        }
+      },
+      "model": {
+        "intro": "Molecules keep leaving the ice’s surface, and others fly back. In a closed vessel with nothing but carbon dioxide the two balance at a certain pressure: the vapour pressure. The warmer the ice, the higher it is. Once it is as large as the pressure from outside, nothing holds the gas back any more.",
+        "over_ice": "The vapour pressure over the ice, a formula by Span and Wagner fitted to measurements. It holds up to the triple point.",
+        "over_liquid": "The vapour pressure over the liquid, from the triple point to the critical point. Where it reaches the pressure from outside, the liquid boils.",
+        "melting": "The pressure at which the ice melts at a given temperature. Its curve is almost upright in the diagram: pressure hardly moves the melting point.",
+        "numbers": "All three curves meet at the triple point, at −56.6 °C and 5.18 bar. Only there can ice, liquid and gas exist side by side. Below that pressure there is no liquid. Under 10 bar the ice melts at −56.5 °C and boils at −40.1 °C.",
+        "room_intro": "A kilogram of ice, which fills less than two thirds of a litre, becomes some 547 litres of gas in the room: about 850 times the space.",
+        "volume": "The gas’s space, reckoned as an ideal gas at 20 °C and the air’s pressure.",
+        "share": "The gas’s share of the room’s air if it spreads evenly, nobody airs the room, and as much leaves through the gaps as is added. 1 kg makes 5.3 % in 10 m³ and 1.8 % in 30 m³.",
+        "health": "Germany’s Federal Institute for Risk Assessment (BfR) writes: from about 5 % carbon dioxide acts as a narcotic, above some 8 to 10 % it can lead to death within a few minutes. It therefore calls for enough ventilation at all times in closed rooms and vehicles, and for containers that are not airtight. The gas is heavier than air; near the floor its share is higher than reckoned here.",
+        "to_carbondioxide": "The same gas also holds back heat:"
+      },
+      "computed": {
+        "halving": "For every pressure the program looks for the temperature at which the vapour pressure reaches it. To do so it halves the range where it must lie 60 times.",
+        "solve": "The melting point comes straight from the third formula, solved for the temperature.",
+        "halt": "At every change the temperature stands still, because the heat goes into parting the molecules. How long this halt lasts here is chosen for the eye, not computed.",
+        "left_out": "Left out: how long a lump of dry ice lasts, and the air. In air, dry ice slowly disappears even below −78.5 °C, because hardly any carbon dioxide flies back there; in a draught it is therefore somewhat colder. The white fog is not carbon dioxide but water."
+      },
+      "sweet": {
+        "own": "Dry ice turns to gas before it is warm enough to melt. Molecules push out of the ice with a pressure of their own, the vapour pressure. At −110 °C it is 22 times smaller than the air’s pressure, at −78.5 °C just as large. Then the air no longer holds the gas back. The ice could only melt 22 degrees warmer.",
+        "press": "Press harder, and the gas is held back for longer. From 5.18 bar on, a good five times the air’s pressure, the ice reaches its melting point before it turns to gas. Then there is a puddle. In a closed cylinder with liquid carbon dioxide the pressure at 20 °C is 57 bar.",
+        "water": "Water ice is no special case, it only has another threshold: 6.1 thousandths of a bar, 166 times less than the air’s pressure. Under less pressure than that, water ice too turns to gas without getting wet. That dry ice stays dry and water ice does not is therefore due to the pressure of the air around us.",
+        "to_pressurecooker": "That pressure also holds back boiling is put to use in the kitchen:",
+        "to_melting": "What the particles do as something melts is shown by:"
+      },
+      "symbols": {
+        "ps": "vapour pressure over the ice",
+        "T": "temperature above absolute zero",
+        "pt": "pressure at the triple point, 5.18 bar",
+        "Tt": "temperature at the triple point, 216.592 K",
+        "theta": "distance from the triple point, as a share",
+        "ai": "fitted numbers, three pairs",
+        "pv": "vapour pressure over the liquid",
+        "pc": "pressure at the critical point, 73.8 bar; above it there is no boiling any more",
+        "Tc": "temperature at the critical point, 304.1282 K",
+        "vartheta": "distance from the critical point, as a share",
+        "bi": "fitted numbers, four pairs",
+        "pm": "pressure at which the ice melts",
+        "x": "distance above the triple point, as a share",
+        "ci": "fitted numbers, 1955.539 and 2055.4593",
+        "V": "the gas’s space",
+        "m": "mass of the ice",
+        "R": "gas constant",
+        "Tr": "temperature in the room, 293.15 K",
+        "M": "mass of a mole of carbon dioxide, 0.0440098 kg",
+        "p0": "the air’s pressure",
+        "c": "share of the room’s air",
+        "Vr": "size of the room",
+        "Tm": "melting point",
+        "p": "pressure on the ice"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dryice_ps": "vapour pressure over the ice",
+        "dryice_T": "temperature above absolute zero",
+        "dryice_pt": "pressure at the triple point, 5.18 bar",
+        "dryice_pv": "vapour pressure over the liquid",
+        "dryice_V": "the gas’s space",
+        "dryice_m": "mass of the ice",
+        "dryice_c": "share of the room’s air",
+        "dryice_Vr": "size of the room",
+        "dryice_v": "space of a kilogram of gas",
+        "dryice_ABC": "fitted numbers by NIST"
+      },
+      "cases": {
+        "dryice": {
+          "normal": {
+            "title": "Where it turns to gas in air",
+            "setting": "The ice under the air’s pressure, 1.01325 bar.",
+            "reads": "Bedford and others give 194.6857 K, to within 0.003 K: −78.46 °C.",
+            "why": "Checks the curve over the ice where people know dry ice. The measurement’s own uncertainty is allowed."
+          },
+          "triple": {
+            "title": "The least pressure with a puddle",
+            "setting": "The ice under 5.185 bar.",
+            "reads": "NIST gives 5.185 bar for the triple point, after Angus and others.",
+            "why": "Checks the threshold against an older determination of 1976. 0.2 % is allowed."
+          },
+          "own": {
+            "title": "The cold ice’s vapour pressure",
+            "setting": "The ice at 180 K, that is −93.15 °C.",
+            "reads": "A simpler formula, fitted by NIST to Giauque and Egan’s measurements of 1937, gives 0.274 bar.",
+            "why": "Checks the curve far below the air’s pressure, against other measurements. 1 % is allowed."
+          },
+          "bottle": {
+            "title": "Where it boils under 60 atmospheres",
+            "setting": "60.795 bar and 22 °C: just still liquid.",
+            "reads": "A table in the CRC Handbook gives 22.4 °C for 60 atmospheres.",
+            "why": "Checks the curve over the liquid at its upper end. A thousandth is allowed, 0.3 K."
+          },
+          "volume": {
+            "title": "The gas from a kilogram",
+            "setting": "1 kg of ice turns wholly to gas at 20 °C and the air’s pressure.",
+            "reads": "In NIST’s tables a kilogram takes 0.54367 m³, that is 543.67 L.",
+            "why": "Checks the reckoning with an ideal gas. The real gas is 0.5 % denser; 1 % is allowed."
+          },
+          "room": {
+            "title": "The small bathroom",
+            "setting": "1 kg of ice turns to gas in a room of 10 m³ without airing.",
+            "reads": "The smaller and less ventilated the room, the more the share rises, writes the BfR. The formula gives 5.3 %.",
+            "why": "Checks that the share never rises above the whole and, with little gas, follows the plain ratio of the volumes.",
+            "step": "When a little gas dV is added, as much mixed air leaves. The share grows by dc = (1 − c)·dV/V_r. Summed from naught this gives c = 1 − e^(−V/V_r)."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "equalloud": {
+      "at": {
+        "tones": "Két hang egyformán hangos: egy 1000 Hz-es és egy mély, 50 Hz-es. A mélynek ehhez már itt is mintegy 150-szeres teljesítmény kell. Halkítsa most mindkettőt ugyanannyi decibellel, ahogyan egy hangerőszabályzó teszi.",
+        "try": "Figyelje a négyzetet: az egyenlő hangosság vonala alá csúszik. Ebben a modellben ez történik a halk zene mélyeivel. A vonalak egyes, tiszta hangokra érvényesek; a zene több ennél, de az ok ugyanaz."
+      },
+      "view": "Egyenlő hangosságú vonalak a hangmagasság szerint, rajtuk egy 1000 Hz-es és egy másik hang, halkítás előtt és után",
+      "view_knob": "Görbék: milyen hangosak maradnak az 50, 100 és 1000 Hz-es hangok, ha ugyanannyi decibellel halkítjuk őket",
+      "chart": {
+        "pitch": "hangmagasság, Hz",
+        "unheard": "már nem hallható",
+        "down": "halkítás, dB",
+        "caption": "Mindhárom hang 80 phonról indul. A vonalak 20 phonnál érnek véget, ahol a szabvány is."
+      },
+      "play": {
+        "title": "Mindkét hang halkítása",
+        "hint": "Halkítson a gombokkal vagy az első csúszkával, majd válasszon más hangmagasságot.",
+        "quieter": "10 decibellel halkabban",
+        "louder": "10 decibellel hangosabban",
+        "again": "Vissza az elejére",
+        "caption": "Pont: az 1000 Hz-es hang. Négyzet: a másik hang. Üresen ott állnak, ahol voltak, kitöltve ott, ahol most vannak. A vastag vonalon minden hang olyan hangos lenne, mint a pont. A széles sáv a négyzet távolsága tőle; szaggatottan a hallásküszöb.",
+        "down": "Mindkettő halkabb ennyivel",
+        "down_hint": "Ennyi decibellel gyengül mindkét hang. 10 dB-lel kevesebb a teljesítmény tizede.",
+        "pitch": "A másik hang magassága",
+        "pitch_hint": "Rezgés másodpercenként. A szabvány 29 hangmagassága közül választhat.",
+        "loud": "Mindkettő az elején",
+        "loud_hint": "Ilyen hangos mindkét hang a halkítás előtt. 60 phon jelentése: olyan hangos, mint egy 60 dB-es, 1000 Hz-es hang.",
+        "sound_hint": "Mindkét hang az Ön készülékéből, felváltva és itt egyforma erősen, a csúszkáktól függetlenül. Melyik hangosabb? A kis hangszórók alig adják vissza a mélyeket. Állítsa halkra a készüléket, és ne hangosítsa fel, ha a mély hangot nem hallja: a másik akkor túl hangos lenne.",
+        "ear": "Amit hallgat",
+        "weighting": "Az A-súlyozás mutatása",
+        "weighting_hint": "Az a görbe, amellyel a zajszintmérő gyengíti a mélyeket. Minden hangerőnél ugyanaz.",
+        "weighting_caption": "Hosszú szaggatás: az A-súlyozás, megfordítva és a ponton átvezetve.",
+        "phon_tile": "Ilyen hangos még a másik hang",
+        "phon_note": "1000 Hz: {{quiet}} phon",
+        "faint_note": "20 phonnál halkabb; a szabvány nem ér odáig",
+        "silent_note": "a hallásküszöb alatt",
+        "now_tile": "Ilyen erős",
+        "now_note": "az elején {{mixed}} dB",
+        "needed_tile": "Ilyen erősnek kellene lennie",
+        "needed_note": "hogy olyan hangos legyen, mint az 1000 Hz: {{power}} × akkora teljesítmény",
+        "weight_tile": "A-súlyozás ennél a magasságnál",
+        "weight_note": "a fülnek most {{ear}} dB felelne meg",
+        "status": {
+          "compared": "Ez maga az összehasonlító hang. 1000 Hz-nél {{quiet}} phon a meghatározás szerint {{quiet}} dB.",
+          "equal": "Mindkettő egyformán hangos, {{quiet}} phon. A {{hz}} Hz-es hangnak ehhez {{power}} × akkora teljesítmény kell.",
+          "less": "Mindkettő {{down}} dB-lel gyengébb. Az 1000 Hz-es még {{quiet}} phon, a {{hz}} Hz-es már csak {{phon}}. {{missing}} dB hiányzik neki.",
+          "more": "Mindkettő {{down}} dB-lel gyengébb. Az 1000 Hz-es még {{quiet}} phon, a {{hz}} Hz-es viszont {{phon}}. Most ez a hangosabb, {{missing}} dB-lel túl erős.",
+          "close": "Mindkettő {{down}} dB-lel gyengébb, és még mindig szinte egyformán hangos: {{quiet}} phon 1000 Hz-nél, {{phon}} {{hz}} Hz-nél.",
+          "faint": "Mindkettő {{down}} dB-lel gyengébb. Az 1000 Hz-es még {{quiet}} phon. A {{hz}} Hz-es 20 phon alatt van.",
+          "silent": "Mindkettő {{down}} dB-lel gyengébb. Az 1000 Hz-es még {{quiet}} phon. A {{hz}} Hz-es a hallásküszöb alatt van: egy átlagos fül már nem hallja.",
+          "close_faint": "Mindkettő {{down}} dB-lel gyengébb, és még mindig szinte egyformán hangos: az 1000 Hz-es még {{quiet}} phon, a {{hz}} Hz-es épp 20 phon alatt van."
+        }
+      },
+      "model": {
+        "intro": "Hogy egy hang milyen erős, azt mikrofon méri: ez a hangnyomásszint, decibelben (dB). 10 dB-lel több tízszeres teljesítmény. Hogy milyen hangosnak halljuk, azt a fül dönti el, és az nem minden magasságra egyformán érzékeny.",
+        "phon": "Ezért van egy második egység, a phon. Egy hang 40 phonos, ha olyan hangos, mint egy 40 dB-es, 1000 Hz-es hang. Laboratóriumban sok ember ítélte meg, mely hangok egyformán hangosak. Ebből születtek az ISO 226 szabvány vonalai.",
+        "contour": "Ilyen erősnek kell lennie egy hangnak, hogy a kívánt hangosságú legyen. Minden magassághoz három szám tartozik: a hallásküszöb, az, amit a fül befelé továbbad, és a kitevő, amellyel a hangosság nő. A és B részeredmények.",
+        "numbers": "40 phonhoz egy 50 Hz-es hangnak 77,8 dB kell, egy 20 Hz-esnek pedig 99,9 dB. 3150 Hz-nél 35,6 dB is elég: a szabvány 29 hangmagassága közül ott a legérzékenyebb a fül.",
+        "power": "A decibelekből az azonos felületre jutó teljesítmények aránya lesz. 40 phonhoz egy 50 Hz-es hangnak nagyjából 6000-szer annyi kell, mint egy 1000 Hz-esnek, egy 20 Hz-esnek majdnem egymilliószor annyi.",
+        "why": "A mélyeknél a halk és a hangos közelebb van egymáshoz. A hallásküszöbtől 80 phonig 1000 Hz-nél 78 dB az út, 50 Hz-nél csak 58 dB. Az alig hallhatótól a hangosig terjedő egész tartomány ott kevesebb decibelbe fér. Ezért minden decibellel több hangosság vész el.",
+        "knob": "Ennyi hiányzik a másik hangnak a halkítás után: amennyi kellene, hogy lépést tartson az 1000 Hz-essel, mínusz amennyije még van.",
+        "knob_numbers": "80 phonról 30 dB-lel halkítva egy 50 Hz-es hangnak 12,2 dB, egy 100 Hz-esnek 9,1 dB hiányzik. 58 dB halkítástól az 50 Hz-es hang a hallásküszöb alatt van, miközben az 1000 Hz-es még 22 phonos.",
+        "weight": "A zajszintmérőnek egyetlen számot kell mutatnia. Az A-súlyozással ehhez minden magasságnál rögzített értéket von le, halk és hangos hangoknál ugyanannyit. Az eredmény neve dB(A).",
+        "weight_numbers": "50 Hz-nél 30,3 dB-t von le. A fülnek ez 60 phon körül felel meg, ott 30,0 dB lenne. 40 phonnál 37,8 dB, 80 phonnál csak 21,7 dB. Egy rögzített görbe nem lehet helyes minden hangosságnál.",
+        "history": "Harvey Fletcher és Wilden Munson 1933-ban tette közzé az első széles körben ismert vonalakat. 40 phonos vonalukon alapul az A-súlyozás. Robinson és Dadson újra mért; 1956-os vonalaikból szabvány lett, de a mélyeknél majdnem 15 dB-lel is tévedtek. 2003 óta a szabvány tizenkét újabb vizsgálatra támaszkodik.",
+        "decibel_link": "Hogyan adódnak össze a decibelek, és mikor hallunk valamit kétszer olyan hangosnak:",
+        "masking_link": "A hallásküszöb nem marad a helyén, ha mellette egy másik hang szól:",
+        "contrastchart_link": "A szem sem egyformán érzékeny mindenre:"
+      },
+      "symbols": {
+        "Lf": "a hang erőssége (hangnyomásszint)",
+        "LN": "hangosság (hangosságszint), annyi decibel, mint 1000 Hz-nél",
+        "Tf": "hallásküszöb ennél a magasságnál",
+        "LU": "amit a fül befelé továbbad, az 1000 Hz-hez képest",
+        "alpha": "kitevő, amellyel a hangosság nő",
+        "AB": "részeredmények; B a küszöb része",
+        "P": "a másik és az 1000 Hz-es hang felületre jutó teljesítménye",
+        "Delta": "ami a másik hangnak hiányzik",
+        "LfLN": "a másik hangnak ehhez a hangossághoz szükséges erőssége",
+        "d": "a halkítás mértéke",
+        "W": "A-súlyozás: amit a mért szinthez adnak, a mélyeknél negatív",
+        "f": "hangmagasság (frekvencia)",
+        "R": "amit a szűrő átenged",
+        "N": "részeredmény"
+      },
+      "computed": {
+        "system": "Itt semmi sem mozog magától, nincs időbeli egyenlet. A szabványból kiolvassuk a kezdeti erősséget, levonjuk a választott decibelszámot, majd visszafelé számolva kapjuk meg, milyen hangos még a hang.",
+        "back": "A szabvány egyenlete a hangosságra megoldva. B ugyanaz a részeredmény, mint fent.",
+        "table": "Az egyenlet és a számok a 2003-as szabványéi. Maga a szabvány fizetős, ehhez az oldalhoz nem olvastuk el. Az egyenlet a szabvány szerzőinek cikkéből való, a számok két nyílt programból, amelyek mindenben megegyeznek. A 2023-as kiadás legfeljebb 0,6 dB-lel tér el. A 29 hangmagasság között a vonal csak rajz.",
+        "bounds": "20 phon alatt a kutatóknak hiányoztak a mérések. Ott az oldal csak annyit mond: „20 phonnál halkabb”, a hallásküszöb alatt pedig: „már nem hallható”.",
+        "left_out": "Kimaradt: a zaj, a beszéd és a zene, amelynek sok hangmagassága együtt másként hangos. Nem is hallunk mind egyformán: a vonalak ép hallású fiatalok átlagai elölről érkező hangokra, és a mért értékek 5–6 dB-lel szóródnak. Hogy Önhöz milyen erős hang ér el, azt az oldal nem tudja. Ez nem hallásvizsgálat."
+      },
+      "sweet": {
+        "trick": "A trükk: a hangerőszabályzó minden hanggal egyformán bánik, a fül nem. Mindegyikből ugyanannyi decibelt vesz el. 1000 Hz-nél így 80 phonból 50 lesz. Közben a 100 Hz-es hang 37,5 phonra, az 50 Hz-es 30,7-re esik. Ezért szól vékonyan a halk zene: a mélyekből marad a fülnek a legkevesebb.",
+        "button": "Néhány erősítőn van erre egy gomb, gyakran „Loudness” a neve. Halk zenénél kiemeli a mélyeket, és a magasakat is. 30 dB halkítás után 50 Hz-nél jó 12 dB kellene. Csak akkor talál, ha a készülék tudja, milyen hangos valójában a szobában."
+      }
+    },
+    "checks": {
+      "cases": {
+        "equalloud": {
+          "contour": {
+            "title": "50 Hz, 40 phon: 77,8 dB",
+            "setting": "50 Hz, mindkettő 40 phon, halkítás nélkül.",
+            "reads": "A szabvány egyenlete az 50 Hz három számával: 0,432, −15,9 dB és 44,0 dB.",
+            "why": "Ellenőrzi a vonalakat, amelyeken minden más áll."
+          },
+          "threshold": {
+            "title": "A hallásküszöbnél: 2,4 phon",
+            "setting": "20 Hz, az elején 60 phon, 31 dB-lel halkítva: a hang ekkor 78,5 dB-es, éppen a küszöbén áll.",
+            "reads": "1000 Hz-nél a hallásküszöb 2,4 dB, vagyis 2,4 phon. Az egyenlet szerint az éppen hallható hang minden magasságnál egyformán hangos.",
+            "why": "A visszafelé számolást ellenőrzi az alsó végen. Vitatott, hogy valóban így van-e; ezért ott az oldal nem ad számot."
+          },
+          "weight": {
+            "title": "A-súlyozás 50 Hz-nél: −30,3 dB",
+            "setting": "Kezdőértékek: 50 Hz.",
+            "reads": "A szűrő képlete a kerekített 2,00 dB-es taggal, ahogyan a Wikipédia megadja.",
+            "why": "Azt ellenőrzi, mennyit von le a mérő a mélyekből."
+          },
+          "sixty": {
+            "title": "Az A-súlyozás 60 phonhoz illik",
+            "setting": "50 Hz, mindkettő 60 phon, halkítás nélkül.",
+            "reads": "Az A-súlyozás közelebb van a mai 60 phonos vonalhoz, mint a régi 40 phonoshoz.",
+            "why": "Két független számítást vet össze: mennyivel több kell a fülnek 60 phonnál, és mennyit von le a műszer. 2 % megengedett, mert nem azonosak."
+          },
+          "million": {
+            "title": "20 Hz, 40 phon: 967 000-szeres teljesítmény",
+            "setting": "20 Hz, mindkettő 40 phon, halkítás nélkül.",
+            "reads": "A szabvány egyenlete a 20 Hz három számával: 0,532, −31,6 dB és 78,5 dB.",
+            "why": "A szövegben említett legnagyobb arányt ellenőrzi.",
+            "step": "Az egyenlet 99,85 dB-t ad, ez 59,85 dB-lel több, mint a 40 dB 1000 Hz-nél. Minden 10 dB tízszeres szorzó, összesen 10 az 5,985-ediken."
+          },
+          "turned": {
+            "title": "30 dB-lel halkabban: 80 phonból 30,7 lesz",
+            "setting": "Kezdőértékek: 50 Hz, az elején 80 phon, 30 dB-lel halkítva.",
+            "reads": "A szabvány egyenlete 50 Hz-re, egyszer 80 phonra, egyszer a keresett hangosságra.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi.",
+            "step": "80 phon 50 Hz-nél 101,7 dB, a halkítás után 71,7 dB marad. A tartomány ismételt felezésével megtaláljuk azt a hangosságot, amelyre az egyenlet éppen 71,7 dB-t ad: 30,7 phon."
+          }
+        }
+      },
+      "symbols": {
+        "equalloud_Lf": "a hang erőssége (hangnyomásszint)",
+        "equalloud_LN": "hangosság (hangosságszint), annyi decibel, mint 1000 Hz-nél",
+        "equalloud_Tf": "hallásküszöb ennél a magasságnál",
+        "equalloud_W": "A-súlyozás: amit a mért szinthez adnak, a mélyeknél negatív",
+        "equalloud_f": "hangmagasság (frekvencia)",
+        "equalloud_R": "amit a szűrő átenged",
+        "equalloud_N": "részeredmény",
+        "equalloud_P": "a másik és az 1000 Hz-es hang felületre jutó teljesítménye",
+        "equalloud_A": "az egyenlet részeredménye"
+      }
+    }
+  }
+}

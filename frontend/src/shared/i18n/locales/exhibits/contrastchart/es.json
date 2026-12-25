@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "contrastchart": {
+      "at": {
+        "picture": "Una imagen gris con rayas verticales. Hacia la derecha son cada vez más finas y hacia arriba cada vez más pálidas, hasta que solo queda gris. El borde donde desaparecen parece una colina.",
+        "try": "Busque el lugar donde puede seguir las rayas más arriba y tóquelo. Después retroceda tres metros y vuelva a buscar. Aquí mide su propio ojo; la página no guarda ni envía nada.",
+        "history": "La imagen se remonta a Fergus Campbell y John Robson (1964). Suponían que su borde muestra lo sensible que es un ojo a las rayas anchas y finas. En 2021 Tardif y otros lo pusieron a prueba. Solo es cierto a grandes rasgos."
+      },
+      "view": "Rayas verticales, más finas hacia la derecha y más pálidas hacia arriba; debajo, cuántos pares de rayas llenan un grado del campo visual",
+      "chart": {
+        "drawn": "trazada sobre la imagen",
+        "measured": "medida por separado",
+        "sensitivity": "sensibilidad",
+        "rate": "pares de rayas por grado",
+        "caption": "Las dos colinas son promedios de los mismos 96 adultos. A la izquierda están las rayas anchas, a la derecha las finas."
+      },
+      "play": {
+        "title": "¿Dónde terminan las rayas?",
+        "hint": "Mire primero sin línea y ponga su marca. Solo después muestre una de las dos colinas.",
+        "far": "Lejos (3 m)",
+        "near": "Cerca (60 cm)",
+        "line": "Colina de 96 adultos",
+        "line_none": "ninguna",
+        "line_drawn": "trazada",
+        "line_measured": "medida",
+        "caption": "Abajo, todo el contraste; arriba, una milésima parte. Los números bajo la imagen dicen cuántos pares de rayas llenan un grado desde la distancia elegida.",
+        "distance": "Distancia de los ojos",
+        "distance_hint": "Del ojo a la pantalla. Ponga donde está usted de verdad: las rayas no cambian con ello, solo los números y la línea.",
+        "width": "Ancho de la imagen",
+        "width_hint": "Mida la imagen en su pantalla con una regla. Solo entonces los números valen para usted.",
+        "across": "Marca, desde la izquierda",
+        "across_hint": "En porcentaje del ancho de la imagen. También puede tocar la propia imagen.",
+        "up": "Marca, desde abajo",
+        "up_hint": "En porcentaje de la altura de la imagen. Cuanto más arriba lleguen las rayas para usted, más sensible es su ojo a ellas.",
+        "rate_tile": "Pares de rayas por grado en su marca",
+        "contrast": "contraste allí: {{c}} %",
+        "sensitivity_tile": "Sensibilidad en su marca",
+        "average": "promedio medido de los 96 para esas rayas: {{s}}",
+        "unseen": "demasiado finas para los 96 en promedio, incluso con todo el contraste",
+        "peak_tile": "Par de rayas que mejor se ve",
+        "finest": "promedio medido, desde aquí; el más fino aún visible mide {{mm}} mm",
+        "status": {
+          "look": "Siga el borde con los ojos. ¿Dónde llegan más arriba las rayas para usted?",
+          "drawn": "Así trazaron los 96 el borde en su imagen, en promedio. Desde aquí su cima está en pares de rayas de {{mm}} mm.",
+          "measured": "Este es el promedio de los 96, medido por separado. Desde aquí la cima está en pares de rayas de {{mm}} mm.",
+          "left": "Desde aquí la cima queda fuera, a la izquierda: lo que mejor se vería son pares de rayas de {{mm}} mm, más anchos que todos los de la imagen.",
+          "right": "Desde aquí la cima queda fuera, a la derecha: lo que mejor se vería son pares de rayas de {{mm}} mm, más finos que todos los de la imagen."
+        }
+      },
+      "model": {
+        "intro": "En la imagen cambian dos cosas, cada una por su lado: hacia arriba el contraste, hacia la derecha la finura. Ambas se multiplican en pasos iguales. Un par de rayas es una raya clara y una oscura juntas.",
+        "contrast": "El contraste compara la luz más clara con la más oscura: 1 es blanco contra negro, 0 es un gris uniforme. La sensibilidad es uno dividido por el menor contraste que aún se ve. Quien todavía distingue un 1 % tiene 100.",
+        "angle": "Para el ojo no cuenta el ancho en milímetros, sino el ángulo. A 60 cm de distancia, un grado es más o menos un centímetro en la pantalla. Al doble de distancia, el doble de pares de rayas llena un grado.",
+        "people": "En promedio, el ojo ve mejor las rayas de las que caben de tres a cuatro pares en un grado: desde 60 cm, pares de unos 3 mm de ancho. Las más anchas y las más finas necesitan más contraste. Tardif y otros lo determinaron con 96 adultos de dos maneras: una por una, con pequeñas muestras de rayas cuya dirección había que indicar, y sobre la imagen entera, donde cada persona colocó la línea en el borde.",
+        "hill": "La curva de este modelo es una parábola si se dibujan ambos ejes en escala logarítmica. A la izquierda de la cima solo baja hasta un escalón fijo y luego sigue plana. A β/2 duplicaciones de la cima ha bajado a una décima parte; a la izquierda, solo si el escalón está más abajo.",
+        "numbers": "Medida una por una, la cima está en promedio en 3,62 pares por grado y una sensibilidad de 294, es decir, un contraste del 0,34 %. β es 5,13, y el escalón de la izquierda está a un octavo de la cima. Varía de una persona a otra: la desviación estándar es de 0,82 pares por grado y de 135 en la sensibilidad. Trazada sobre la imagen, en el tercer intento, da 2,96, 723 y 3,19, con el escalón a una décima parte. Aquí la altura varía aún más, en 505.",
+        "place": "A esta distancia del borde izquierdo está la cima. La imagen abarca seis duplicaciones. Por eso cada duplicación de la distancia desplaza la colina un sexto del ancho hacia la izquierda.",
+        "why": "¿Por qué una colina? Las rayas finas las emborrona ya la óptica del ojo. Con las anchas, lugares vecinos de la retina se atenúan entre sí, y por eso los cambios lentos llaman menos la atención. Otto Schade ya explicó la curva por ambas cosas en 1956.",
+        "light": "La colina no depende solo del ojo, sino también de la luz: con diez mil veces menos luz, Campbell y Robson la encontraron más baja y en rayas más anchas. También cuenta el tamaño del dibujo. Si se ven menos de cuatro pares de rayas, hace falta más contraste.",
+        "machbands_link": "Cómo se atenúan entre sí lugares vecinos de la retina:",
+        "weber_link": "Un umbral para la mano en vez del ojo:",
+        "hybrid_link": "Dos imágenes en una, separadas por esta curva. Esa página usa una más antigua, cuya cima está en rayas más finas:"
+      },
+      "symbols": {
+        "C": "contraste, de 0 a 1",
+        "L": "luz más clara y más oscura de las rayas",
+        "S": "sensibilidad del ojo",
+        "f": "pares de rayas que llenan un grado",
+        "per_degree": "por grado",
+        "n": "pares de este ancho que cabrían en toda la imagen, de 2 a 128",
+        "D": "distancia del ojo",
+        "W": "ancho de la imagen",
+        "Sm": "sensibilidad en la cima",
+        "fm": "pares de rayas por grado en la cima",
+        "beta": "ancho de la curva a una décima parte de su altura",
+        "doublings": "duplicaciones",
+        "xm": "lugar de la cima, parte del ancho desde la izquierda",
+        "f0": "pares de rayas por grado en el borde izquierdo",
+        "light": "luz, como parte del blanco",
+        "phi": "fase de la onda",
+        "x": "lugar, parte del ancho desde la izquierda"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve, así que no hay ninguna ecuación en el tiempo. La imagen es siempre la misma; se calculan la línea, los números de debajo y su marca.",
+        "picture": "La luz oscila como una onda sinusoidal alrededor de un gris medio, con el mismo brillo medio en todas partes. La onda corre cada vez más deprisa hacia la derecha. Su fase se elige para que cada lugar tenga exactamente la finura que le corresponde.",
+        "dots": "Una pantalla corriente conoce 256 grises. En medio de ellos un solo paso ya es un contraste del 0,6 %, así que no se podrían dibujar rayas más pálidas. Por eso la página sortea para cada punto uno de los dos grises más próximos, y el ojo promedia. Eso hace la imagen algo granulosa, y su borde puede quedar más bajo que en un experimento.",
+        "width": "El artículo llama a β el ancho a media altura. Según su propia fórmula, tal como está impresa, es el ancho a una décima parte. La página sigue la fórmula: entonces la colina medida termina en 59 pares de rayas por grado, cerca de los 60 que se consideran el límite del ojo. Con media altura serían unos 590.",
+        "left_out": "Se omiten el brillo de la pantalla y de la sala, la edad, las gafas y que en los bordes de la imagen se mira algo de lado. La línea usa números promediados, lo que no es exactamente el promedio de todas las curvas. La página no es una prueba de la vista."
+      },
+      "sweet": {
+        "trick": "El truco: a cada altura el contraste es exactamente el mismo de izquierda a derecha. Un medidor encontraría como borde una línea horizontal. La colina la hace el ojo. Si usted retrocede, se desplaza a la izquierda, aunque nadie ha tocado la imagen. No depende, pues, de un lugar de la imagen, sino del ángulo que las rayas llenan en el ojo.",
+        "twist": "Y sin embargo, el borde que se ve no es sin más la sensibilidad del ojo. Sobre la imagen, los 96 trazaron la cima, en promedio, a 1,9 veces la altura medida una por una en el primer intento, y a 2,5 veces en el tercero. A partir de 6,5 pares por grado, en cambio, su línea quedó demasiado baja. Los investigadores nombran posibles razones: uno juzga por sí mismo en vez de ser examinado, los ojos se mueven y cada finura ocupa solo una franja estrecha. La imagen no sirve para medir, pero sí para asombrarse."
+      }
+    },
+    "checks": {
+      "cases": {
+        "contrastchart": {
+          "angle": {
+            "title": "10 cm desde 285 cm: 2 grados",
+            "setting": "Distancia 285 cm, imagen de 10 cm de ancho, marca en el extremo izquierdo, donde dos pares de rayas llenarían la imagen.",
+            "reads": "Campbell y Robson indican para su pantalla que 10 cm llenan 2 grados desde 285 cm. Dos pares en 2 grados son uno por grado.",
+            "why": "Comprueba el ángulo del que dependen todos los demás números. Los autores redondean 2,01 grados a 2."
+          },
+          "peak": {
+            "title": "Cima: unos 4 pares por grado",
+            "setting": "Valores iniciales, marca en la cima de la colina medida.",
+            "reads": "En 1968 Campbell halló en sí mismo la mayor sensibilidad a 4 pares de rayas por grado.",
+            "why": "Comprueba el promedio de los 96 con una medición independiente. Se admite lo que los 96 varían entre sí: 0,82 de 3,62."
+          },
+          "finest": {
+            "title": "Las rayas más finas: 0,175 mm",
+            "setting": "Valores iniciales: a 60 cm.",
+            "reads": "Como límite del ojo se dan unos 60 pares de rayas por grado.",
+            "why": "Comprueba dónde termina la colina medida con todo el contraste. Ningún número de la curva se ajustó para ello. Que β es el ancho a una décima parte, la página lo lee de la fórmula impresa, y esta comparación habla a favor. Por eso no es una prueba del todo independiente."
+          },
+          "foot": {
+            "title": "Rayas anchas: sensibilidad 37",
+            "setting": "Valores iniciales, marca en el extremo izquierdo.",
+            "reads": "A la izquierda de la cima la curva es plana, 0,90 potencias de diez por debajo de 294,33.",
+            "why": "Comprueba el escalón a la izquierda de la colina."
+          },
+          "tenth": {
+            "title": "Junto a la cima: una décima parte",
+            "setting": "Distancia 240 cm, marca en 21,4 pares por grado.",
+            "reads": "La ecuación 1 y la tabla del artículo.",
+            "why": "Comprueba qué significa β: el ancho a una décima parte de la altura.",
+            "step": "A β/2 = 2,565 duplicaciones por encima de la cima, el paréntesis de la ecuación vale exactamente 1. La sensibilidad es, pues, una potencia de diez menor: 29,4 en vez de 294."
+          },
+          "step_back": {
+            "title": "Cuatro veces más lejos: un tercio a la izquierda",
+            "setting": "Distancia 240 cm en vez de 60 cm.",
+            "reads": "En la imagen la finura crece logarítmicamente de izquierda a derecha.",
+            "why": "Comprueba cuánto se desplaza la colina al retroceder.",
+            "step": "Cuatro veces más lejos son dos duplicaciones de los pares de rayas por grado. La imagen abarca seis, de 2 a 128. La colina se desplaza, pues, 2/6 del ancho."
+          }
+        }
+      },
+      "symbols": {
+        "contrastchart_f": "pares de rayas por grado",
+        "contrastchart_fm": "pares de rayas por grado en la cima",
+        "contrastchart_S": "sensibilidad, uno dividido por el menor contraste visible",
+        "contrastchart_Sm": "sensibilidad en la cima, 294,33",
+        "contrastchart_D": "distancia del ojo",
+        "contrastchart_n": "pares de rayas en 10 cm",
+        "contrastchart_theta": "ángulo que llenan 10 cm, en grados",
+        "contrastchart_b": "ancho del par de rayas visible más fino",
+        "contrastchart_delta": "profundidad del escalón bajo la cima, potencias de diez",
+        "contrastchart_beta": "ancho de la colina a una décima parte, duplicaciones",
+        "contrastchart_dx": "desplazamiento de la colina, parte del ancho",
+        "contrastchart_D12": "distancia antes y después"
+      }
+    }
+  }
+}

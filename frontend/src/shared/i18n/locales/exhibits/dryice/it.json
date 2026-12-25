@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "dryice": {
+      "view_scene": "Un recipiente con pistone che contiene ghiaccio, liquido e gas, accanto un diagramma di pressione e temperatura",
+      "view_ladder": "Da quale pressione l’acqua e l’anidride carbonica possono essere liquide",
+      "scene": {
+        "solid": "Ghiaccio",
+        "liquid": "Liquido",
+        "gas": "Gas"
+      },
+      "ladder": {
+        "water": "Acqua",
+        "co2": "Anidride carbonica",
+        "air": "Pressione dell’aria al mare",
+        "caption": "Barre: le pressioni a cui può esserci un liquido. La pressione dell’aria cade nella barra dell’acqua, ma prima di quella dell’anidride carbonica."
+      },
+      "at": {
+        "vessel": "In un recipiente c’è ghiaccio secco: anidride carbonica congelata, il gas che frizza anche nell’acqua gassata. Si scalda piano, e Lei guarda che cosa diventa.",
+        "press": "Un pistone mantiene la pressione. Alla pressione dell’aria il recipiente resta asciutto: il ghiaccio diventa direttamente gas. Prema di più, e d’un tratto una pozzanghera c’è.",
+        "model": "Qui tutto è calcolato, da curve misurate. Il recipiente contiene solo anidride carbonica, niente aria."
+      },
+      "play": {
+        "title": "Scaldare il ghiaccio secco",
+        "hint": "Lasci scaldare il ghiaccio alla pressione dell’aria, poi a 10 bar. Il punto nel diagramma mostra dove si trova.",
+        "caption": "A sinistra il recipiente, con strati non in scala: alla pressione dell’aria il gas occuperebbe centinaia di volte più spazio. A destra, che cos’è l’anidride carbonica a ogni pressione e temperatura. Il cerchietto è il punto triplo.",
+        "midway": "A metà passaggio",
+        "in_air": "Aria: {{bar}} bar",
+        "pressed": "Compresso: {{bar}} bar",
+        "pressure": "Pressione",
+        "pressure_hint": "La pressione totale, non quella in più che segna un manometro per gomme. Al livello del mare l’aria preme con 1,013 bar.",
+        "celsius": "Temperatura",
+        "celsius_hint": "Durante il riscaldamento sale da sola e si ferma a ogni passaggio.",
+        "ice": "Ghiaccio secco nella stanza",
+        "ice_hint": "Quanto ghiaccio diventa del tutto gas nella stanza. Non influisce sul recipiente qui sopra.",
+        "room": "Volume della stanza",
+        "room_hint": "Un bagno piccolo ha 10 m³, una stanza di 12 m² alta 2,5 m ne ha 30. Il calcolo è senza ricambio d’aria.",
+        "melts_tile": "Fonde a",
+        "boils_tile": "Bolle a",
+        "sublimes_tile": "Diventa gas a",
+        "own_tile": "Pressione di vapore a questa temperatura",
+        "gas_tile": "Gas dal ghiaccio a 20 °C",
+        "gas_note": "{{times}} volte lo spazio del ghiaccio",
+        "share_tile": "Quota nell’aria della stanza, senza arieggiare",
+        "status": {
+          "solid_low": "È tutto ghiaccio. A questa pressione diventa direttamente gas a {{at}} °C.",
+          "solid_high": "È tutto ghiaccio. A questa pressione fonde a {{at}} °C.",
+          "subliming": "Il ghiaccio diventa gas, senza pozzanghera. Finché ce n’è, resta a {{at}} °C.",
+          "melting": "Il ghiaccio fonde. Finché ce n’è, resta a {{at}} °C.",
+          "liquid": "È tutto liquido. A questa pressione bolle a {{at}} °C.",
+          "boiling": "Il liquido bolle. Finché ce n’è, resta a {{at}} °C.",
+          "gas_low": "È tutto gas. A questa pressione non c’è liquido a nessuna temperatura.",
+          "gas_high": "È tutto gas. Lungo la via, a questa pressione, era liquido da {{at}} °C in su."
+        }
+      },
+      "model": {
+        "intro": "Dalla superficie del ghiaccio si staccano di continuo molecole, e altre tornano. In un recipiente chiuso con sola anidride carbonica le due cose si bilanciano a una certa pressione: la pressione di vapore. Più il ghiaccio è caldo, più è alta. Quando uguaglia la pressione esterna, nulla trattiene più il gas.",
+        "over_ice": "La pressione di vapore sopra il ghiaccio, una formula di Span e Wagner adattata alle misure. Vale fino al punto triplo.",
+        "over_liquid": "La pressione di vapore sopra il liquido, dal punto triplo al punto critico. Dove raggiunge la pressione esterna, il liquido bolle.",
+        "melting": "La pressione a cui il ghiaccio fonde a una data temperatura. La sua curva è quasi verticale nel diagramma: la pressione sposta appena il punto di fusione.",
+        "numbers": "Le tre curve si incontrano nel punto triplo, a −56,6 °C e 5,18 bar. Solo lì ghiaccio, liquido e gas possono coesistere. Sotto quella pressione non c’è liquido. A 10 bar il ghiaccio fonde a −56,5 °C e bolle a −40,1 °C.",
+        "room_intro": "Un chilogrammo di ghiaccio, che non riempie nemmeno due terzi di litro, diventa nella stanza circa 547 litri di gas: circa 850 volte lo spazio.",
+        "volume": "Lo spazio del gas, calcolato come gas ideale a 20 °C e alla pressione dell’aria.",
+        "share": "La quota del gas nell’aria della stanza se si distribuisce in modo uniforme, non si arieggia e dalle fessure esce quanto si aggiunge. 1 kg dà il 5,3 % in 10 m³ e l’1,8 % in 30 m³.",
+        "health": "L’Istituto federale tedesco per la valutazione dei rischi (BfR) scrive: da circa il 5 % l’anidride carbonica ha effetto narcotico, oltre l’8–10 % circa può portare alla morte in pochi minuti. Chiede perciò sempre una ventilazione sufficiente in locali chiusi e veicoli, e contenitori non ermetici. Il gas è più pesante dell’aria; vicino al pavimento la sua quota è più alta di quella calcolata qui.",
+        "to_carbondioxide": "Lo stesso gas trattiene anche il calore:"
+      },
+      "computed": {
+        "halving": "Per ogni pressione il programma cerca la temperatura a cui la pressione di vapore la raggiunge. Per farlo dimezza 60 volte l’intervallo in cui deve trovarsi.",
+        "solve": "Il punto di fusione viene direttamente dalla terza formula, risolta per la temperatura.",
+        "halt": "A ogni passaggio la temperatura si ferma, perché il calore serve a staccare le molecole. Quanto dura qui la sosta è scelto per l’occhio, non calcolato.",
+        "left_out": "Tralasciati: quanto dura un pezzo di ghiaccio secco, e l’aria. All’aria il ghiaccio secco sparisce piano anche sotto −78,5 °C, perché lì quasi nessuna anidride carbonica torna indietro; in una corrente d’aria è perciò un po’ più freddo. La nebbia bianca non è anidride carbonica, ma acqua."
+      },
+      "sweet": {
+        "own": "Il ghiaccio secco diventa gas prima di essere abbastanza caldo per fondere. Dal ghiaccio premono fuori molecole con una pressione propria, la pressione di vapore. A −110 °C è 22 volte più piccola di quella dell’aria, a −78,5 °C uguale. Allora l’aria non trattiene più il gas. Il ghiaccio potrebbe fondere solo 22 gradi più in alto.",
+        "press": "Chi preme di più trattiene il gas più a lungo. Da 5,18 bar in su, poco più di cinque volte la pressione dell’aria, il ghiaccio raggiunge il punto di fusione prima di evaporare. Allora c’è una pozzanghera. In una bombola chiusa con anidride carbonica liquida a 20 °C ci sono 57 bar.",
+        "water": "Il ghiaccio d’acqua non è un caso a parte, ha solo un’altra soglia: 6,1 millesimi di bar, 166 volte meno della pressione dell’aria. A pressione più bassa anche il ghiaccio d’acqua diventa gas senza bagnarsi. Che il ghiaccio secco resti asciutto e quello d’acqua no dipende quindi dalla pressione dell’aria intorno a noi.",
+        "to_pressurecooker": "Che la pressione freni anche l’ebollizione si sfrutta in cucina:",
+        "to_melting": "Che cosa fanno le particelle quando qualcosa fonde lo mostra:"
+      },
+      "symbols": {
+        "ps": "pressione di vapore sopra il ghiaccio",
+        "T": "temperatura sopra lo zero assoluto",
+        "pt": "pressione al punto triplo, 5,18 bar",
+        "Tt": "temperatura al punto triplo, 216,592 K",
+        "theta": "distanza dal punto triplo, come frazione",
+        "ai": "numeri adattati, tre coppie",
+        "pv": "pressione di vapore sopra il liquido",
+        "pc": "pressione al punto critico, 73,8 bar; oltre non c’è più ebollizione",
+        "Tc": "temperatura al punto critico, 304,1282 K",
+        "vartheta": "distanza dal punto critico, come frazione",
+        "bi": "numeri adattati, quattro coppie",
+        "pm": "pressione a cui il ghiaccio fonde",
+        "x": "distanza sopra il punto triplo, come frazione",
+        "ci": "numeri adattati, 1955,539 e 2055,4593",
+        "V": "spazio del gas",
+        "m": "massa del ghiaccio",
+        "R": "costante dei gas",
+        "Tr": "temperatura della stanza, 293,15 K",
+        "M": "massa di una mole di anidride carbonica, 0,0440098 kg",
+        "p0": "pressione dell’aria",
+        "c": "quota dell’aria della stanza",
+        "Vr": "volume della stanza",
+        "Tm": "punto di fusione",
+        "p": "pressione sul ghiaccio"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dryice_ps": "pressione di vapore sopra il ghiaccio",
+        "dryice_T": "temperatura sopra lo zero assoluto",
+        "dryice_pt": "pressione al punto triplo, 5,18 bar",
+        "dryice_pv": "pressione di vapore sopra il liquido",
+        "dryice_V": "spazio del gas",
+        "dryice_m": "massa del ghiaccio",
+        "dryice_c": "quota dell’aria della stanza",
+        "dryice_Vr": "volume della stanza",
+        "dryice_v": "spazio di un chilogrammo di gas",
+        "dryice_ABC": "numeri adattati dal NIST"
+      },
+      "cases": {
+        "dryice": {
+          "normal": {
+            "title": "Dove diventa gas all’aria",
+            "setting": "Il ghiaccio alla pressione dell’aria, 1,01325 bar.",
+            "reads": "Bedford e altri danno 194,6857 K, con 0,003 K di precisione: −78,46 °C.",
+            "why": "Verifica la curva sopra il ghiaccio dove lo si conosce. È ammessa l’incertezza della misura."
+          },
+          "triple": {
+            "title": "La minima pressione con una pozzanghera",
+            "setting": "Il ghiaccio a 5,185 bar.",
+            "reads": "Il NIST dà 5,185 bar per il punto triplo, secondo Angus e altri.",
+            "why": "Verifica la soglia con una determinazione più vecchia, del 1976. È ammesso lo 0,2 %."
+          },
+          "own": {
+            "title": "La pressione di vapore del ghiaccio freddo",
+            "setting": "Il ghiaccio a 180 K, cioè −93,15 °C.",
+            "reads": "Una formula più semplice, adattata dal NIST alle misure di Giauque ed Egan del 1937, dà 0,274 bar.",
+            "why": "Verifica la curva molto sotto la pressione dell’aria, con altre misure. È ammesso l’1 %."
+          },
+          "bottle": {
+            "title": "Dove bolle a 60 atmosfere",
+            "setting": "60,795 bar e 22 °C: ancora liquido, per poco.",
+            "reads": "Una tabella del CRC Handbook dà 22,4 °C per 60 atmosfere.",
+            "why": "Verifica la curva sopra il liquido alla sua estremità superiore. È ammesso un millesimo, 0,3 K."
+          },
+          "volume": {
+            "title": "Il gas da un chilogrammo",
+            "setting": "1 kg di ghiaccio diventa del tutto gas a 20 °C e alla pressione dell’aria.",
+            "reads": "Nelle tabelle del NIST un chilogrammo occupa 0,54367 m³, cioè 543,67 L.",
+            "why": "Verifica il calcolo con il gas ideale. Il gas reale è lo 0,5 % più denso; è ammesso l’1 %."
+          },
+          "room": {
+            "title": "Il bagno piccolo",
+            "setting": "1 kg di ghiaccio diventa gas in una stanza di 10 m³ non arieggiata.",
+            "reads": "Più la stanza è piccola e poco ventilata, più la quota sale, scrive il BfR. La formula dà il 5,3 %.",
+            "why": "Verifica che la quota non superi mai l’intero e che con poco gas segua il semplice rapporto dei volumi.",
+            "step": "Quando si aggiunge un po’ di gas dV, esce altrettanta aria mescolata. La quota cresce di dc = (1 − c)·dV/V_r. Sommando da zero si ottiene c = 1 − e^(−V/V_r)."
+          }
+        }
+      }
+    }
+  }
+}

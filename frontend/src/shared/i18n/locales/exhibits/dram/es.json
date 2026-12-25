@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "dram": {
+      "at": {
+        "memory": "Todo aquello con lo que trabaja un ordenador está en su memoria principal: en miles de millones de celdas diminutas. Aquí una celda cargada significa 1 y una vacía, 0. Pero las celdas pierden carga. Por eso la memoria se lee a sí misma sin parar y rellena lo que aún está lleno.",
+        "you": "Aquí 40 celdas llenas guardan un corazón. Corte la corriente y mire cómo desaparece. O déjela conectada y rellene demasiado poco a menudo."
+      },
+      "view_scene": "A la izquierda, 80 celdas de memoria con un corazón de celdas llenas, cada una llena según su carga; a la derecha, la celda más débil ampliada",
+      "view_chart": "Carga de la celda más débil y de la mediana a lo largo del tiempo, con la mitad como línea discontinua",
+      "view_trick": "Tres barras: todas las celdas de una memoria de 32 GB y las pocas que no aguantarían 256 o 128 milisegundos",
+      "scene": {
+        "on": "Con corriente",
+        "off": "Sin corriente",
+        "weakest": "celda más débil"
+      },
+      "chart": {
+        "charge": "carga",
+        "time": "tiempo desde la escritura",
+        "weakest": "la más débil",
+        "middle": "la mediana",
+        "caption_on": "Cuatro intervalos. Si al rellenar la celda aún está por encima de la mitad, vuelve a llenarse. Si está por debajo, se vacía.",
+        "caption_off": "Sin corriente nada se rellena. Por debajo de la mitad, la celda se leería como vacía."
+      },
+      "weak": {
+        "all": "todas las celdas de una memoria de 32 GB",
+        "lost": "demasiado débiles para un intervalo de {{interval}}"
+      },
+      "play": {
+        "title": "El corazón en la memoria",
+        "hint": "Corte la corriente. Busque luego el intervalo más largo con el que, con corriente, no se pierde ningún bit, ni siquiera con calor.",
+        "caption": "Un segundo en la pantalla son {{each}} en la memoria. Borde grueso: menos de la mitad, se leería como vacía. El triángulo señala la última fila refrescada. Si las filas se suceden demasiado rápido, no aparece, y la imagen muestra siempre el mismo momento entre dos refrescos.",
+        "power": "Corriente",
+        "power_on": "conectada",
+        "power_off": "cortada",
+        "case_standard": "Cada 64 ms",
+        "case_late": "Demasiado tarde",
+        "case_cold": "Enfriada, sin corriente",
+        "time": "Tiempo",
+        "time_hint": "Se detiene y ajusta el momento a mano.",
+        "interval": "Intervalo de refresco",
+        "interval_hint": "Tras este tiempo le vuelve a tocar a cada fila. Lo habitual son 0,064 s. Al moverlo, la imagen salta al final. Sin corriente no cambia nada.",
+        "temperature": "Temperatura",
+        "temperature_hint": "El calor hace que las celdas pierdan carga más deprisa. Se midió de 50 a 70 °C; fuera de ahí está prolongado.",
+        "wrong": "Bits perdidos",
+        "wrong_note": "de {{full}} celdas llenas",
+        "weakest": "La celda más débil aguanta",
+        "weakest_note": "la mediana, {{middle}}",
+        "nudge": "Señal al leer",
+        "nudge_note": "celda más débil, al {{charge}} %",
+        "row": "En un chip: una fila cada",
+        "row_note": "8192 filas, en SDRAM antigua {{busy}} % del tiempo",
+        "row_off": "ninguna sin corriente",
+        "tested": "Menor tiempo probado",
+        "tested_note": "convertido con cautela desde 45 °C",
+        "status": {
+          "start_on": "El corazón acaba de escribirse: {{full}} celdas están llenas. Hay corriente, con un refresco cada {{interval}}.",
+          "start_off": "El corazón acaba de escribirse: {{full}} celdas están llenas. En este momento se corta la corriente.",
+          "on_keeps": "Tras {{time}}, las {{full}} celdas llenas aún se leen. Hasta la más débil aguanta {{weakest}} y le toca cada {{interval}}: siempre a tiempo.",
+          "on_fine": "Tras {{time}} aún no se ha perdido nada. Pero la celda más débil solo aguanta {{weakest}}, y el refresco llega solo cada {{interval}}.",
+          "on_lost": "Tras {{time}} se han perdido {{wrong}} de {{full}} bits aunque hay corriente. Para ellos el refresco llega demasiado tarde.",
+          "off_fine": "{{time}} sin corriente y todavía se lee todo. La celda más débil aguanta {{weakest}}.",
+          "off_lost": "{{time}} sin corriente: se han perdido {{wrong}} de {{full}} bits. Si volviera ahora la corriente, se leerían como vacíos.",
+          "off_gone": "{{time}} sin corriente: el corazón ha desaparecido. Las {{full}} celdas se leerían como vacías."
+        }
+      },
+      "sweet": {
+        "trick": "Aquí leer es a la vez volver a escribir. El amplificador al final de la línea solo pregunta una cosa: ¿más de la mitad o menos? Lo que tiene más lo llena del todo; lo que tiene menos lo vacía del todo. Así, el 70 % vuelve a ser el 100 % y la pérdida desaparece sin rastro. Pero el 49 % pasa a ser el 0 %. Un refresco que llega tarde no salva el bit: deja el error escrito.",
+        "pace": "Entonces, ¿por qué cada 64 milisegundos, si la mayoría de las celdas aguanta mucho más? Porque todas se refrescan al mismo ritmo y lo marca la más débil. En una memoria de 32 GB, es decir, 275 000 millones de celdas, de media solo unas 30 no aguantarían el doble de intervalo: una de cada 9000 millones.",
+        "caption": "Cada barra es un número de celdas; aquí, pasos iguales significan cada vez diez veces más. Cifras según Liu y otros (2012), redondeadas.",
+        "margin": "En este modelo, la más débil de las 40 celdas llenas marca el ritmo: a 45 °C aguanta 2,2 segundos. Si solo se refresca cada 10 segundos, al final falta medio corazón, aunque la corriente nunca se cortó. Con 64 milisegundos pierde como mucho un 2 % y queda muy por encima de la mitad."
+      },
+      "model": {
+        "answer": "Un ordenador olvida sin corriente porque su memoria principal no fija los bits, solo los renueva una y otra vez. Cada celda es un condensador diminuto tras un interruptor, un transistor. Ni siquiera apagado aísla del todo, y la carga se escapa. Si se corta la corriente, ya nada la repone.",
+        "leak": "Así pierde carga una celda llena en este modelo: tras cada tiempo de retención T solo queda la mitad. Que la pérdida sea siempre proporcional a la carga es una suposición.",
+        "read": "Para leerla, la celda se conecta a una línea larga que espera a la mitad de la tensión. La línea admite mucha más carga que la celda y por eso apenas se mueve.",
+        "nudge": "Esto es lo que una celda desplaza su línea: hacia arriba si queda más de la mitad de la tensión; si no, hacia abajo. El amplificador, aquí perfecto, lee el signo.",
+        "electrons": "Con los valores de una simulación publicada (24 femtofaradios en la celda, 144 en la línea, 1,2 voltios), unos 180 000 electrones separan lo lleno de lo vacío. Una celda llena desplaza la línea 86 milivoltios. Los amplificadores reales tienen ruido y pierden el bit algo por encima de la mitad.",
+        "warmth": "Cómo baja el tiempo de retención con la temperatura: diez grados más le quitan aquí un 39 %. Así se comportó la mayoría de las celdas medidas; las peores perdieron un 46 %.",
+        "measured": "Liu y otros lo midieron en 2013 en chips de memoria de 50 a 70 °C. A 45 °C ninguna de sus celdas falló en menos de 1,5 segundos. Convertido con cautela, son 126 milisegundos a 85 °C, todavía casi el doble de los 64 exigidos. Por encima de 85 °C, el estándar DDR3 exige refrescar el doble de veces.",
+        "cold": "Así que olvidar lleva tiempo. En 2008, Halderman y otros apagaron ordenadores a entre 25 y 44 °C: todo se perdió solo al cabo de 2,5 a 35 segundos, según el equipo. En una memoria enfriada a unos −50 °C no había ningún bit erróneo tras un minuto; en la caliente, ya un 41 %. Con un 50 % todo está perdido, pues la mitad acierta por azar. Aquí, a −50 °C, la celda más débil aguanta 4 minutos y la mediana, 19. Es un cálculo muy por fuera de lo medido.",
+        "to_hamming": "Si alguna vez un bit cambia, un cálculo ayuda a encontrarlo:",
+        "to_transistor": "El interruptor delante de cada celda:"
+      },
+      "computed": {
+        "solved": "Cada carga es una fórmula; ningún paso se apoya en el anterior. Las ocho filas se turnan, repartidas por igual en el intervalo. Si entre dos refrescos pasa más que el tiempo de retención de una celda, queda vacía y así sigue.",
+        "busy": "La parte del tiempo que un chip dedica a refrescar. En un chip SDRAM antiguo con 8192 filas, 30 nanosegundos por fila y 64 milisegundos es un 0,38 %, una fila cada 7,8 microsegundos. En la DRAM de 2012, según Liu y otros, una orden de refresco duraba unos 300 nanosegundos, también cada 7,8 microsegundos: casi un 4 % del tiempo.",
+        "chosen": "Los tiempos de retención de las 80 celdas están elegidos: a 45 °C, unos 10 segundos en el medio y de 2 a 46 en las llenas, para que se pueda mirar. Su orden es fijo, no se sortea en cada pasada.",
+        "left_out": "No están en el modelo: celdas cuyo estado vacío significa 1, vecinas que se perturban, celdas cuyo tiempo de retención salta, bits cambiados por la radiación y la corrección de errores de algunas memorias."
+      },
+      "symbols": {
+        "V": "tensión de la celda",
+        "V0": "tensión de la celda llena",
+        "t": "tiempo desde el último refresco",
+        "T": "tiempo de retención: hasta la mitad de la carga",
+        "dV": "desplazamiento de la línea al leer",
+        "C": "capacidad de la celda",
+        "CL": "capacidad de la línea",
+        "T45": "tiempo de retención a 45 °C",
+        "theta": "temperatura de la memoria",
+        "b": "parte del tiempo dedicada al refresco",
+        "N": "número de filas",
+        "tz": "tiempo para una fila",
+        "I": "intervalo de refresco"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dram_V": "tensión de la celda",
+        "dram_V0": "tensión de la celda llena",
+        "dram_T": "tiempo de retención: hasta la mitad de la carga",
+        "dram_dV": "desplazamiento de la línea al leer",
+        "dram_C": "capacidad de la celda",
+        "dram_CL": "capacidad de la línea",
+        "dram_T45": "tiempo de retención a 45 °C",
+        "dram_theta": "temperatura de la memoria",
+        "dram_N": "número de filas",
+        "dram_tz": "tiempo para una fila",
+        "dram_I": "intervalo de refresco",
+        "dram_T85": "tiempo de retención a 85 °C",
+        "dram_gap": "tiempo de una fila a la siguiente",
+        "dram_S": "tiempo para todas las filas juntas"
+      },
+      "cases": {
+        "dram": {
+          "gap": {
+            "title": "Una fila cada 7,8 µs",
+            "setting": "Con corriente, 45 °C, refresco cada 64 ms; un chip de 8192 filas.",
+            "reads": "El tiempo de una fila a la siguiente.",
+            "why": "Comprueba cómo reparte la memoria su trabajo. Las fuentes redondean 7,8125 a 7,8."
+          },
+          "busy": {
+            "title": "0,246 ms para todas las filas",
+            "setting": "Como antes, 4 ciclos de 133 MHz por fila.",
+            "reads": "El tiempo que ocupa el refresco en 64 ms.",
+            "why": "Comprueba qué poco tiempo cuesta el relleno a un chip SDRAM antiguo; los más nuevos necesitan más. La fuente redondea a tres cifras."
+          },
+          "ten_warmer": {
+            "title": "Diez grados más: un 39,2 % menos",
+            "setting": "La celda mediana a 50 y a 60 °C.",
+            "reads": "En cuánto se acorta su tiempo de retención.",
+            "why": "Comprueba el efecto del calor dentro del margen medido."
+          },
+          "hot": {
+            "title": "Menor retención a 85 °C: 126 ms",
+            "setting": "Con corriente, 85 °C. A 45 °C se habían probado al menos 24 rondas de 64 ms.",
+            "reads": "El menor tiempo de retención probado, convertido a 85 °C.",
+            "why": "Comprueba la conversión cautelosa con la ley más pronunciada."
+          },
+          "nudge": {
+            "title": "Una celda llena desplaza 85,7 mV",
+            "setting": "Recién escrita: 1,2 V en la celda, 0,6 V en la línea.",
+            "reads": "El desplazamiento de la línea al leer.",
+            "why": "Comprueba qué pequeña es la señal que debe leer el amplificador."
+          }
+        }
+      }
+    }
+  }
+}

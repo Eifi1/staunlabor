@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "fanboat": {
+      "at": {
+        "cart": "Auf einem leichten Wagen steht ein Ventilator, davor ein Segel. Der Ventilator bläst nach vorn, mitten ins Segel. Er stösst sich dabei selbst nach hinten, der Wind stösst das Segel nach vorn. Beides hängt am selben Wagen.",
+        "page": "Hier wählen Sie das Segel und sehen den Wagen von oben: die Luft, die beiden Schübe und was von ihnen übrig bleibt."
+      },
+      "view_scene": "Ein Wagen auf einem Gleis von oben, darauf ein Ventilator und ein Segel; Punkte zeigen die Luft, Pfeile darunter die Schübe auf Ventilator und Segel und ihre Summe",
+      "view_chart": "Was vom Schub des Ventilators übrig bleibt, über dem Winkel, um den das Segel die Luft umlenkt",
+      "view_trick": "Vier Balken: der Schub desselben Ventilators, umgedreht ohne Segel und vor drei Segeln",
+      "push": {
+        "fan": "auf den Ventilator",
+        "sail": "auf das Segel",
+        "net": "zusammen"
+      },
+      "chart": {
+        "most": "gestrichelt: mehr geht nicht",
+        "axis": "Umlenkung der Luft",
+        "caption": "Was vom Schub des Ventilators übrig bleibt: über null nach vorn, unter null nach hinten. Die Reibung der Räder ist nicht abgezogen. Der Punkt ist Ihr Segel. Gestrichelt: Das Segel fängt alle Luft, und sie verliert keine Geschwindigkeit."
+      },
+      "ways": {
+        "round": "Ventilator umgedreht, kein Segel",
+        "ideal": "Segel lenkt um 120° um, ohne Verlust",
+        "cup": "Segel lenkt um 120° um, mit Verlust",
+        "flat": "flaches Segel",
+        "caption": "Der Schub nach vorn mit demselben Ventilator, als Anteil dessen, was er allein gibt. Verlust: Die Luft behält 78 % ihrer Geschwindigkeit."
+      },
+      "play": {
+        "title": "Blasen Sie Ihr eigenes Segel an",
+        "hint": "Was tut der Wagen mit dem flachen Segel? Wählen Sie danach die anderen drei, und achten Sie darauf, wohin die Luft den Wagen verlässt.",
+        "sail": "Das Segel",
+        "sail_down": "Umgelegt",
+        "sail_small": "Zu klein",
+        "sail_flat": "Flach",
+        "sail_cup": "Gewölbt",
+        "caught": "Aufgefangene Luft",
+        "caught_hint": "Der Rest weht am Segel vorbei weiter nach vorn.",
+        "turn": "Umlenkung",
+        "turn_hint": "90°: Die Luft geht zur Seite weg. Darüber wirft das Segel sie zurück; bei 180° ginge sie genau zurück.",
+        "kept": "Geschwindigkeit nach dem Segel",
+        "kept_hint": "So viel behält die Luft beim Umlenken. Beim flachen Segel ist es gleichgültig.",
+        "jet": "Wind des Ventilators",
+        "jet_hint": "Doppelt so schnell gibt vierfachen Schub.",
+        "friction": "Reibung der Räder",
+        "friction_hint": "Ist der Schub kleiner, so bleibt der Wagen stehen.",
+        "fan": "Auf den Ventilator, nach hinten",
+        "fan_note": "{{air}} g Luft in der Sekunde",
+        "sail_push": "Auf das Segel, nach vorn",
+        "net": "Bleibt übrig",
+        "net_note": "{{pct}} % des Ventilators, vor der Reibung",
+        "enough": "So viel muss das Segel fangen",
+        "enough_note": "mehr davon schiebt nach vorn",
+        "metre": "Der erste Meter dauert",
+        "stands": "der Wagen steht",
+        "end": "Endgeschwindigkeit",
+        "end_note": "auf einem endlosen Gleis",
+        "caption": "Von oben gesehen; vorn ist rechts. Der Wagen ist grösser gezeichnet als sein Gleis, die Luft langsamer als in Wirklichkeit. Nach einem Meter ist das Gleis zu Ende. Die Pfeile sind auf den Schub des Ventilators bezogen, Reibung ist nicht eingezeichnet.",
+        "status": {
+          "forward": "Der Wagen rollt nach vorn. Übrig bleiben {{pct}} % vom Schub des Ventilators, weil das Segel Luft nach hinten wirft.",
+          "back": "Der Wagen rollt nach hinten, mit {{pct}} % vom Schub des Ventilators: Zu viel Luft weht am Segel vorbei.",
+          "alone": "Der Wagen rollt nach hinten, mit dem ganzen Schub des Ventilators: Kein Segel fängt die Luft auf.",
+          "balance": "Der Wagen steht: Was der Ventilator nach hinten schiebt, schiebt das Segel nach vorn.",
+          "held": "Der Wagen steht: {{pct}} % vom Schub des Ventilators bleiben zwar übrig, aber die Reibung der Räder hält dagegen."
+        },
+        "enough_all_note": "auch dann bleibt der Wagen nur stehen"
+      },
+      "model": {
+        "intro": "Wer Luft wegwirft, wird in die Gegenrichtung gestossen. Das gilt für den Ventilator und für das Segel. Für den Wagen als Ganzes zählt darum nur, was ihn verlässt: Vor dem Einschalten ruht die Luft, danach trägt sie Impuls fort, also Masse mal Geschwindigkeit, und den Gegenstoss bekommt der Wagen.",
+        "fan": "Der Schub auf den Ventilator, nach hinten: die Luftmasse je Sekunde mal ihre Geschwindigkeit. Mit 3 m/s in einem Strahl von 20 cm Durchmesser sind es 113 g in der Sekunde und 0.340 N.",
+        "sail": "Der Schub auf das Segel, nach vorn. Hält das Segel die Luft nur auf (90°), so ist der Kosinus null, und der Schub ist so gross wie der auf den Ventilator. Wirft es sie zurück, so ist der Kosinus negativ, und der Schub wird grösser.",
+        "sum": "Beide zusammen. In der Klammer steht genau das, was den Wagen nach vorn verlässt: die Luft, die vorbeiweht, und die umgelenkte. Ist die Klammer negativ, so geht mehr nach hinten weg, und der Wagen wird nach vorn geschoben.",
+        "answer": "Die Antwort in diesem Modell: Ja, man kann das eigene Segel anblasen, aber nur, wenn es die Luft zurückwirft. Ein flaches Segel hebt den Schub des Ventilators genau auf, der Wagen steht. Ein gewölbtes, das alle Luft um 120° umlenkt, lässt 39 % davon übrig, und der Wagen rollt nach vorn. Es muss dafür mehr als 72 % der Luft auffangen. Ein flaches Segel, das nur die halbe Luft auffängt, lässt den Wagen mit halbem Schub nach hinten rollen, gar kein Segel mit ganzem."
+      },
+      "computed": {
+        "motion": "Was den Wagen beschleunigt: der übrige Schub, weniger die Reibung und weniger das, was er braucht, um die ruhende Luft beim Fahren mitzunehmen. Diese letzte Bremse wächst mit der Geschwindigkeit. Ist die Reibung grösser als der übrige Schub, so bleibt er stehen.",
+        "run": "Der Weg nach der Zeit t, in Richtung des übrigen Schubs. Die Geschwindigkeit nähert sich ihrem Endwert an, hier mit einer Zeitkonstante von 7.1 s. Mit dem gewölbten Segel dauert der erste Meter 4.1 s, ohne Segel 2.4 s.",
+        "values": "Woher die Zahlen kommen: Die Masse, 580 g für den Wagen und 225 g für das Segel, ist die eines Schulgeräts (PASCO ME-9485). Dass die Luft 78 % ihrer Geschwindigkeit behält, folgt aus einer Messung der NACA von 1954: Eine Halbkugel hinter einer Düse lenkte den Strahl um 120° um; ohne Verlust gäbe das 50 % Umkehrschub, gemessen wurden 39 %. Dort war der Strahl viel schneller; die Übertragung auf einen Ventilator ist eine Annahme. Angenommen sind auch Wind, Strahldurchmesser und Reibung.",
+        "real": "Und in Wirklichkeit? Mit flachem Segel sind sich die Vorführungen nicht einig. An der Universität von Maryland bleibt der Wagen stehen. Der Hersteller PASCO kündigt eine kleine Beschleunigung nach vorn an, weil die Luft vom Segel etwas zurückprallt, und rät zu einem gewölbten Pappteller für mehr davon. An der Universität von Kalifornien in Santa Barbara rollt er langsam nach vorn, aber nur auf der hohen Stufe. Das passt zum Modell: Mit der Reibung, die hier eingestellt ist, muss das Segel die Luft um mehr als etwa 94° umlenken, bevor sich etwas rührt. Eine gemessene Kraft haben wir für so einen Wagen nicht gefunden.",
+        "left_out": "Weggelassen: dass sich der Strahl verbreitert und Luft mitreisst, dass der Druck am Segel auf den Ventilator zurückwirkt, dass die Luft das Segel in vielen Richtungen verlässt, dass der Ventilator in Fahrt mehr oder weniger Luft fördert, und der Fahrtwind am Wagen."
+      },
+      "sweet": {
+        "trick": "Der Trick ist, nicht auf Ventilator und Segel zu schauen, sondern auf die Luft, die den Wagen verlässt. Geht sie zur Seite weg, geschieht nichts. Geht sie nach hinten, fährt der Wagen nach vorn. Dafür braucht es eigentlich kein Segel: Wer den Ventilator umdreht, bekommt den ganzen Schub. Das beste Segel käme dem nur gleich, wenn es alle Luft ohne Verlust genau zurückwürfe.",
+        "plane": "Bei manchen Düsenflugzeugen ist gerade das nützlich. Nach dem Aufsetzen klappen Schalen hinter das Triebwerk und werfen den Strahl nach vorn: Das ist der Umkehrschub, und das Triebwerk bremst. In Versuchen der NACA von 1955 erreichte eine grössere Halbkugel bis zu 82 % des Schubs, rückwärts.",
+        "boat": "Auch ein Boot ist so schon gefahren. Die Fernsehsendung «MythBusters» setzte 2011 ein Segel vor den Propeller eines Sumpfboots. Es kam auf etwa 5 km/h vorwärts; mit umgedrehtem Propeller und ohne Segel waren es 32 km/h. Wächst der Widerstand des Wassers mit dem Quadrat der Geschwindigkeit, was nur grob gilt, so blieben mit dem Segel etwa 2 % des Schubs.",
+        "links": "Mehr zum Stoss, den geworfenes Wasser und geworfene Luft geben, und zum Segel im Wind:"
+      },
+      "symbols": {
+        "F": "Schub auf den Ventilator, nach hinten",
+        "S": "Schub auf das Segel, nach vorn",
+        "mdot": "Luftmasse je Sekunde",
+        "v": "Geschwindigkeit der Luft aus dem Ventilator",
+        "rho": "Dichte der Luft",
+        "d": "Durchmesser des Strahls",
+        "c": "Anteil der Luft, den das Segel auffängt",
+        "e": "Anteil der Geschwindigkeit, den die Luft behält",
+        "theta": "Winkel, um den das Segel die Luft umlenkt",
+        "M": "Masse von Wagen und Segel",
+        "u": "Geschwindigkeit des Wagens",
+        "R": "Reibung der Räder",
+        "uend": "Endgeschwindigkeit",
+        "tau": "Zeitkonstante",
+        "x": "Weg des Wagens",
+        "t": "Zeit"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fanboat_F": "Schub auf den Ventilator, nach hinten",
+        "fanboat_S": "Schub auf das Segel, nach vorn",
+        "fanboat_mdot": "Luftmasse je Sekunde",
+        "fanboat_v": "Geschwindigkeit der Luft aus dem Ventilator",
+        "fanboat_rho": "Dichte der Luft",
+        "fanboat_d": "Durchmesser des Strahls",
+        "fanboat_c": "Anteil der Luft, den das Segel auffängt",
+        "fanboat_e": "Anteil der Geschwindigkeit, den die Luft behält",
+        "fanboat_theta": "Winkel, um den das Segel die Luft umlenkt",
+        "fanboat_M": "Masse von Wagen und Segel",
+        "fanboat_R": "Reibung der Räder",
+        "fanboat_uend": "Endgeschwindigkeit",
+        "fanboat_tau": "Zeitkonstante",
+        "fanboat_x": "Weg des Wagens",
+        "fanboat_t": "Zeit"
+      },
+      "cases": {
+        "fanboat": {
+          "flat": {
+            "title": "Flaches Segel: beide Schübe gleich gross",
+            "setting": "Das Segel fängt alle Luft und lenkt sie um 90° um, also zur Seite.",
+            "reads": "Die Kraft auf das Segel ist so gross wie die auf den Ventilator: Verhältnis 1.",
+            "why": "Prüft den Fall, in dem sich alles aufhebt. In der Vorführung der Universität von Maryland bleibt der Wagen stehen."
+          },
+          "half": {
+            "title": "Um 120° umgelenkt, ohne Verlust: 50 %",
+            "setting": "Das Segel fängt alle Luft, lenkt sie um 120° um, und sie behält ihre ganze Geschwindigkeit.",
+            "reads": "Ohne Druckverlust gäbe eine Umlenkung um 120° einen Umkehrschub von 50 %.",
+            "why": "Prüft den Kosinus: Was hier vorwärts schiebt, bremst dort ein Düsenflugzeug."
+          },
+          "cup": {
+            "title": "Um 120° umgelenkt, gemessen: 39 %",
+            "setting": "Das gewölbte Segel der Seite. Die Luft behält 78 % ihrer Geschwindigkeit.",
+            "reads": "Eine Halbkugel hinter einer Düse gab 39 % Umkehrschub bei einer Umlenkung um 120°.",
+            "why": "Keine unabhängige Prüfung: Die 78 % sind nach dieser Messung gewählt, 39 von 50. Der Fall zeigt, dass sie richtig eingesetzt sind."
+          },
+          "fan": {
+            "title": "Der Ventilator allein: 0.3405 N",
+            "setting": "Das Segel ist umgelegt, der Wind 3 m/s, der Strahl 20 cm im Durchmesser.",
+            "reads": "Der Schub ist der Massenstrom mal die Änderung der Geschwindigkeit.",
+            "why": "Prüft die Grösse der Kraft, nicht nur Verhältnisse.",
+            "step": "Fläche: π · (0.1 m)² = 0.031416 m². Luft je Sekunde: 1.2041 kg/m³ · 0.031416 m² · 3 m/s = 0.11348 kg/s. Mal 3 m/s: 0.3405 N."
+          },
+          "enough": {
+            "title": "So viel muss das gewölbte Segel fangen: 71.94 %",
+            "setting": "Umlenkung um 120°, 78 % der Geschwindigkeit bleiben. Gesucht ist der Anteil der Luft, bei dem der Wagen gerade steht.",
+            "reads": "Ein zu kleines Segel hebt den Schub des Ventilators nicht ganz auf, und der Wagen rollt zurück.",
+            "why": "Prüft, dass vorbeiwehende und umgelenkte Luft richtig verrechnet sind.",
+            "step": "Aufgefangene Luft gibt dem Segel 1 + 0.39 = 1.39 mal den Schub, den sie dem Ventilator gab. Für das Gleichgewicht muss 1.39 · c = 1 sein, also c = 1/1.39 = 71.94 %."
+          },
+          "metre": {
+            "title": "Der erste Meter: 4.146 s",
+            "setting": "Das gewölbte Segel, 3 m/s Wind, 0.02 N Reibung, 805 g.",
+            "reads": "Der Wagen wiegt ungefähr 580 g, das Segel ungefähr 225 g; der Umkehrschub ist 39 %.",
+            "why": "Prüft die Fahrt gegen eine Rechnung in Schritten von einer Millisekunde.",
+            "step": "Übriger Schub: 0.39 · 0.34045 N = 0.13278 N. Endgeschwindigkeit: (0.13278 − 0.02) N / 0.11348 kg/s = 0.9938 m/s. Zeitkonstante: 0.805 kg / 0.11348 kg/s = 7.0935 s. Für x = 1 m muss die Klammer 1.006 s ergeben; das tut sie bei t = 4.146 s."
+          }
+        }
+      }
+    }
+  }
+}

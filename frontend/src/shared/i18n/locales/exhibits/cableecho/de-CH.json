@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "cableecho": {
+      "at": {
+        "cable": "Unter der Strasse liegt ein Kabel, und irgendwo ist es unterbrochen. Zu sehen ist nichts, und 3 km Strasse will niemand aufgraben. Ein Gerät am einen Ende schickt darum einen kurzen Spannungspuls hinein und wartet, was zurückkommt.",
+        "you": "Hier sehen Sie das Kabel im Boden und darunter die Spannung, die das Gerät misst. Sie wählen den Fehler und seine Stelle. Und Sie stellen ein, mit welchem Tempo das Gerät rechnet."
+      },
+      "view_scene": "Oben das Kabel im Boden mit dem Fehler und dem Puls, unten die Spannung am Gerät über der Zeit",
+      "view_trick": "Die Stelle des Bruchs nach der Messung vom einen und vom anderen Ende, über dem eingestellten Tempo; die Linien kreuzen sich beim wahren Tempo",
+      "scene": {
+        "device": "Gerät",
+        "open": "Unterbruch bei {{m}} m",
+        "short": "Kurzschluss bei {{m}} m",
+        "joint": "Schlechte Muffe bei {{m}} m",
+        "leak": "Leck bei {{m}} m",
+        "sound": "Offenes Ende bei {{m}} m",
+        "shows": "Gerät zeigt {{m}} m",
+        "voltage": "Spannung am Gerät",
+        "time": "Zeit seit dem Puls, µs"
+      },
+      "chart": {
+        "near": "von A",
+        "far": "von B",
+        "both": "aus beiden",
+        "place": "Stelle, m ab A",
+        "speed": "eingestelltes Tempo, Anteil der Lichtgeschw."
+      },
+      "play": {
+        "title": "Schicken Sie einen Puls ins Kabel",
+        "hint": "Wählen Sie einen Fehler, und lassen Sie den Puls laufen. Verstellen Sie dann das Tempo am Gerät: Es liesse Sie am falschen Ort graben.",
+        "kind": "Der Fehler",
+        "kinds": {
+          "open": "Unterbruch",
+          "short": "Kurzschluss",
+          "joint": "Schlechte Muffe",
+          "leak": "Leck",
+          "sound": "Kein Fehler"
+        },
+        "caption": "Die ganze Kurve dauert in Wirklichkeit {{us}} µs, hier {{s}} s. Ihre Zeitachse ist so gelegt, dass jedes erste Echo genau unter seinem Fehler beginnt. Das Dreieck zeigt, wo man nach dem Gerät graben würde; liegt die Stelle hinter dem Kabel, steht es am rechten Rand.",
+        "place_m": "Stelle des Fehlers",
+        "place_m_hint": "So weit liegt der Fehler vom Gerät weg, längs des Kabels.",
+        "ohm": "Widerstand des Fehlers",
+        "ohm_hint": "Nur für die Muffe und das Leck. An der Muffe stört ein grosser Widerstand mehr, am Leck ein kleiner.",
+        "set_factor": "Tempo, am Gerät eingestellt",
+        "set_factor_hint": "Damit rechnet das Gerät aus der Zeit die Stelle, als Anteil der Lichtgeschwindigkeit. Es muss zum Kabel passen.",
+        "factor": "Tempo im Kabel",
+        "factor_hint": "Wie rasch der Puls wirklich läuft, als Anteil der Lichtgeschwindigkeit. 0.57 hat ein Stromkabel, 0.66 ein Telefonkabel mit Polyethylen.",
+        "length_m": "Länge des Kabels",
+        "length_m_hint": "Vom Gerät bis zum anderen Ende, das offen ist.",
+        "width_us": "Dauer des Pulses",
+        "width_us_hint": "Ein langer Puls verdeckt nahe Fehler, weil er noch hinausläuft, wenn ihr Echo schon kommt.",
+        "loss_db_km": "Verlust",
+        "loss_db_km_hint": "So viel schwächer wird der Puls auf jedem Kilometer, hin und zurück. In Wirklichkeit verliert ein kurzer Puls mehr als ein langer.",
+        "echo": "Echo nach",
+        "near": "Gerät am Ende A",
+        "far": "Gerät am Ende B",
+        "far_note": "zusammen {{sum}} m, das Kabel hat {{length}} m",
+        "both": "Aus beiden Messungen",
+        "both_none": "kein Fehler",
+        "blind": "Toter Bereich",
+        "blind_note": "vor dem Gerät",
+        "unread": "Echo zu schwach",
+        "status": {
+          "open": "Nach {{us}} µs kommen {{percent}} % des Pulses zurück, aufrecht: ein Unterbruch. Das Gerät zeigt {{m}} m.",
+          "short": "Nach {{us}} µs kommen {{percent}} % des Pulses zurück, auf den Kopf gestellt: ein Kurzschluss. Das Gerät zeigt {{m}} m.",
+          "joint": "Nach {{us}} µs kommen {{percent}} % des Pulses zurück, aufrecht wie von einem Unterbruch. Der Rest läuft weiter. Das Gerät zeigt {{m}} m.",
+          "leak": "Nach {{us}} µs kommen {{percent}} % des Pulses zurück, auf den Kopf gestellt wie von einem Kurzschluss. Der Rest geht durch das Leck oder läuft weiter. Das Gerät zeigt {{m}} m.",
+          "sound": "Erst nach {{us}} µs kommen {{percent}} % des Pulses zurück, vom offenen Ende. Das Gerät zeigt {{m}} m.",
+          "lost": "Vom Fehler kommt weniger als ein Tausendstel des Pulses zurück. So findet ihn das Gerät nicht.",
+          "blind": "Das Echo beginnt schon nach {{us}} µs, während der Puls noch hinausläuft. Die beiden überlagern sich, und die Stelle ist schwer abzulesen.",
+          "too_far": "Das ist {{off}} m zu weit: Am Gerät ist ein zu hohes Tempo eingestellt.",
+          "too_near": "Das ist {{off}} m zu wenig weit: Am Gerät ist ein zu tiefes Tempo eingestellt."
+        }
+      },
+      "sweet": {
+        "trick": "Das Gerät misst nur eine Zeit. Der Puls läuft bis zum Bruch, kann dort nicht weiter und kehrt um. In diesem Kabel legt er in jeder Mikrosekunde 171 m zurück; weil er hin und zurück muss, steht jede Mikrosekunde für 85 m. 12 µs heissen also: Der Bruch liegt 1025 m weit weg.",
+        "wrong": "Nur muss man das Tempo kennen, und es ist in jedem Kabel ein anderes. Rechnet das Gerät hier mit 0.60 statt 0.57 der Lichtgeschwindigkeit, zeigt es 1079 m, und man gräbt 54 m daneben. Vom anderen Ende her gemessen sind es 2079 m statt 1975. Zusammen gäbe das ein Kabel von 3158 m. Es hat aber 3000. Der Fehler verrät sich, und mit der bekannten Länge hebt er sich weg.",
+        "caption": "Das Kabel dieser Seite, 3000 m lang, der Bruch bei 1025 m. Jede Linie zeigt, wo er nach der Messung vom einen Ende liegt, je nach dem eingestellten Tempo. Nur beim wahren Tempo sind sich A und B einig (Punkt). Gestrichelt: die Stelle aus beiden Messungen zusammen, bei jedem Tempo dieselbe.",
+        "both": "Die wahre Stelle: Beide Messungen sind um denselben Faktor falsch, und im Verhältnis kürzt er sich weg. Das Tempo braucht man gar nicht zu kennen, nur die Länge."
+      },
+      "model": {
+        "intro": "Das Modell nimmt ein gleichmässiges Kabel, in dem jeder Puls seine Form behält. Er ist eine Welle aus Spannung und Strom und läuft überall gleich schnell. Das Gerät stoppt die Zeit bis zum Echo.",
+        "place": "Die Stelle, die das Gerät zeigt: eingestelltes Tempo mal Zeit, geteilt durch zwei, weil der Puls hin und zurück läuft.",
+        "speed": "Wie schnell ein Puls läuft, bestimmt vor allem die Isolation. 0.57 der Lichtgeschwindigkeit steht in einer Tabelle für ein Mittelspannungskabel. In einem Telefonkabel mit 0.66 stünden dieselben 12 µs für 1187 m. Der Hersteller Megger rechnet damit, dass man das Tempo vielleicht nur auf 1 % genau kennt: Das sind 10 m auf einen Kilometer.",
+        "resistance": "Warum kommt überhaupt etwas zurück? In einer Welle stehen Spannung und Strom in einem festen Verhältnis, dem Wellenwiderstand Z₀, hier 33 Ω. Trifft sie auf eine Stelle mit einem anderen Widerstand Z, passt das Verhältnis nicht mehr. Ein Teil der Welle muss umkehren.",
+        "share": "Der Anteil des Pulses, der zurückkommt. Ist Z gleich Z₀, kommt nichts.",
+        "signs": "Das Vorzeichen verrät den Fehler. Am Unterbruch ist Z unendlich gross, der ganze Puls kommt aufrecht zurück, und die Spannung verdoppelt sich dort für einen Augenblick. Am Kurzschluss ist Z null: Die Spannung muss dort null bleiben, und der Puls kehrt auf den Kopf gestellt um.",
+        "faults": "Der Widerstand, auf den die Welle an einer schlechten Muffe und an einem Leck trifft. An der Muffe liegt R vor dem Rest des Kabels, am Leck neben ihm. Mit R = 33 Ω kommt beide Male ein Drittel zurück, von der Muffe aufrecht, vom Leck auf den Kopf gestellt.",
+        "loss": "Unterwegs wird der Puls schwächer. Mit 3 dB je Kilometer, wie sie ein Bericht für einen Puls von 0.1 µs in einem Stromkabel berechnet, kommen vom Bruch bei 1025 m noch 49 % an, vom offenen Ende eines heilen Kabels 13 %. In Wirklichkeit wird der Puls dabei auch breiter und runder. Das fehlt hier.",
+        "blind": "Ganz nahe Fehler verstecken sich. Solange der Puls noch hinausläuft, geht ihr Echo in ihm unter. Bei 0.5 µs reicht dieser tote Bereich 43 m weit, bei 2 µs 171 m. Ein kurzer Puls sieht also näher, wird aber in Wirklichkeit unterwegs rascher schwach.",
+        "to_ultrasound": "Dasselbe mit Schall, im Körper:",
+        "to_powerline": "Was ein Kabel im Betrieb verliert und warum es hohe Spannung braucht:"
+      },
+      "computed": {
+        "system": "Spannung und Strom auf dem Kabel gehorchen der Wellengleichung. Ihre Lösungen sind Pulse, die nach rechts und nach links laufen, ohne sich zu stören. Gerechnet wird darum ohne Zeitschritte: An jeder Stelle werden die Pulse zusammengezählt, die gerade dort sind.",
+        "waves": "Zwischen Gerät und Fehler, zunächst ohne Verluste: der Puls auf dem Hinweg und sein Echo auf dem Rückweg.",
+        "solved": "Jeder Puls ist eine halbe Sinuswelle, geschwächt nach dem Weg, den er hinter sich hat. Was eine Muffe oder ein Leck durchlässt, läuft zum offenen Ende, kehrt um und pendelt zwischen den beiden hin und her. Bei jeder Rückkehr gelangt etwas davon zum Gerät. Diese Echos werden mitgezählt, bis weniger als ein Hunderttausendstel übrig ist.",
+        "left_out": "Nicht im Modell: dass schnelle Pulse stärker gedämpft und verschmiert werden, das Rauschen, Abzweigungen und weitere Muffen. Das Gerät ist hier genau an das Kabel angepasst; in Wirklichkeit klingen seine Zuleitungen nach und machen die ersten Meter unleserlich. Und ein Kabel liegt nicht immer gerade: Gemessen wird seine Länge, nicht die der Strasse."
+      },
+      "symbols": {
+        "rho": "Anteil des Pulses, der zurückkommt",
+        "Z": "Widerstand, auf den die Welle trifft",
+        "Z0": "Wellenwiderstand des Kabels",
+        "ZM": "dieser Widerstand an der Muffe",
+        "ZL": "dieser Widerstand am Leck",
+        "R": "Widerstand des Fehlers selbst",
+        "s": "Stelle, die das Gerät zeigt",
+        "kset": "am Gerät eingestelltes Tempo, als Anteil von c",
+        "c": "Lichtgeschwindigkeit im Vakuum",
+        "t": "Zeit vom Puls bis zum Echo",
+        "u": "Spannung auf dem Kabel",
+        "f": "Form des Pulses, wie ihn das Gerät abgibt",
+        "x": "Entfernung vom Gerät längs des Kabels",
+        "tnow": "Zeit seit dem Puls",
+        "d": "wahre Stelle des Fehlers, ab dem Ende A",
+        "v": "Tempo des Pulses im Kabel",
+        "L": "Länge des Kabels",
+        "sA": "Messung vom Ende A",
+        "sB": "Messung vom Ende B"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cableecho": {
+          "reading": {
+            "title": "Falsches Tempo: 624.8 statt 609.6 m",
+            "setting": "Ein Kabel von 5000 Fuss mit einem Bruch bei 2000 Fuss. Im Kabel gilt 0.6, am Gerät steht 0.615; das Verhältnis folgt aus dem Beispiel, die 0.6 ist gewählt.",
+            "reads": "Die Stelle, die das Gerät am Ende A zeigt.",
+            "why": "Prüft, ob ein zu hohes Tempo die Stelle so weit verschiebt wie im Beispiel eines Herstellers."
+          },
+          "corrected": {
+            "title": "Aus beiden Enden: 609.6 m",
+            "setting": "Dasselbe Kabel mit demselben falschen Tempo.",
+            "reads": "Die Stelle aus beiden Messungen und der Länge des Kabels.",
+            "why": "Prüft den Trick dieser Seite: Mit beiden Messungen fällt das falsche Tempo heraus."
+          },
+          "time": {
+            "title": "Hin und zurück: 12.00 µs",
+            "setting": "Das Kabel dieser Seite, der Bruch bei 1025 m, Tempo 0.57.",
+            "reads": "Die Zeit, bis das Echo beginnt.",
+            "why": "Prüft die Zahl, mit der diese Seite beginnt.",
+            "step": "Die Quelle berechnet aus Länge und Zeit das Tempo und erklärt den Faktor zwei mit dem Hin- und Rückweg. Nach der Zeit aufgelöst: doppelter Weg durch Tempo. In ihrer gedruckten Formel steht «/ 2», wo es nach dieser Erklärung «mal 2» heissen muss."
+          },
+          "joint": {
+            "title": "Muffe mit 66 Ω: die Hälfte zurück",
+            "setting": "Eine schlechte Muffe von 66 Ω im Kabel von 33 Ω, ohne Verlust.",
+            "reads": "Die Höhe des ersten Echos, als Anteil des Pulses.",
+            "why": "Prüft die Formel für das Echo an einem Fehler, der nur einen Teil zurückwirft.",
+            "step": "Die Welle trifft auf die Muffe und dahinter auf den Rest des Kabels, der für sie wie 33 Ω wirkt. Beides liegt hintereinander: 66 + 33 = 99 Ω. In die Formel der Quelle eingesetzt: (99 − 33)/(99 + 33) = 0.5."
+          },
+          "half": {
+            "title": "Nach 6700 Fuss noch die Hälfte",
+            "setting": "Ein Puls von 0.1 µs, 0.9 dB Verlust auf 1000 Fuss, der Bruch auf halbem Weg: 2042 m hin und zurück.",
+            "reads": "Die Höhe des Echos, als Anteil des Pulses.",
+            "why": "Prüft, ob der Verlust auf dem Hin- und auf dem Rückweg zählt. Die Quelle rundet auf 6700 Fuss; erlaubt sind 0.5 %."
+          },
+          "blind": {
+            "title": "Toter Bereich eines Koaxkabels: 135 m",
+            "setting": "Ein Puls von 1 µs in einem Koaxkabel mit Tempo 0.85.",
+            "reads": "Die Länge des toten Bereichs vor dem Gerät.",
+            "why": "Vergleicht den toten Bereich des Modells, 127 m, mit dem typischen Wert eines Herstellers. Er nennt das Tempo seines Kabels nicht; 0.85 ist sein Beispiel für ein Koaxkabel. Erlaubt sind 6 %."
+          }
+        }
+      },
+      "symbols": {
+        "cableecho_sA": "Messung vom Ende A",
+        "cableecho_sB": "Messung vom Ende B",
+        "cableecho_d": "wahre Stelle des Fehlers, ab dem Ende A",
+        "cableecho_L": "Länge des Kabels",
+        "cableecho_c": "Lichtgeschwindigkeit im Vakuum",
+        "cableecho_t": "Zeit vom Puls bis zum Echo",
+        "cableecho_rho": "Anteil des Pulses, der zurückkommt",
+        "cableecho_Z": "Widerstand, auf den die Welle trifft",
+        "cableecho_Z0": "Wellenwiderstand des Kabels",
+        "cableecho_R": "Widerstand des Fehlers selbst",
+        "cableecho_k": "Tempo im Kabel, als Anteil von c",
+        "cableecho_u": "Anteil des Pulses, der nach dem Weg 2d übrig ist",
+        "cableecho_b": "Länge des toten Bereichs",
+        "cableecho_w": "Dauer des Pulses"
+      }
+    }
+  }
+}

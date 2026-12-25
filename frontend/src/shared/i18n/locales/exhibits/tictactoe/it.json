@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "tictactoe": {
+      "at": {
+        "board": "Nove caselle, due segni: comincia la croce, poi si gioca a turno. Vince chi ne ha tre in fila, in orizzontale, in verticale o in diagonale. Se la griglia è piena e nessuno ci è riuscito, è patta.",
+        "play": "Qui gioca Lei contro la pagina. Non conosce trucchi e non impara nulla. Prima di ogni mossa gioca in anticipo fino in fondo tutte le partite ancora possibili. Così non la si può battere. Le lasci sorteggiare una parte delle mosse, e allora sì."
+      },
+      "view_board": "La griglia di nove caselle",
+      "view_chart": "Che cosa ottiene chi tira solo a indovinare: vittoria, patta e sconfitta, secondo quanto spesso la pagina sorteggia la mossa",
+      "view_tree": "Tre caselle vuote, tocca alla croce: tutte le mosse e le risposte come albero, due rami tagliati",
+      "scene": {
+        "empty": "Casella {{n}}, vuota",
+        "worth": "Casella {{n}}, vuota, valore {{value}}",
+        "cross": "Casella {{n}}, croce",
+        "nought": "Casella {{n}}, cerchio"
+      },
+      "chart": {
+        "share": "Mosse che la pagina sorteggia, in %",
+        "chance": "Probabilità in %",
+        "wins": "vince Lei",
+        "draws": "patta",
+        "losses": "vince la pagina"
+      },
+      "play": {
+        "title": "Giochi contro la pagina",
+        "hint": "Tocchi una casella vuota. Con la tastiera: tabulatore e Invio. Della Sua partita non si salva e non si invia nulla.",
+        "open": "Mostra i valori anche al mio turno",
+        "open_hint": "Al proprio turno la pagina mostra sempre che cosa ha calcolato.",
+        "caption": "Le caselle sono numerate da 1 a 9.",
+        "caption_open": "Numero grande: quanto vale la casella per chi è di turno. Più è una vittoria, 0 una patta, meno una sconfitta, se poi entrambi giocano senza errori. Numero piccolo: quante partite restano possibili dopo.",
+        "chart_caption": "Così finisce se Lei sorteggia ogni mossa. La linea verticale indica l’impostazione attuale.",
+        "mistakes": "Mosse sorteggiate dalla pagina",
+        "mistakes_hint": "Allo 0 % la pagina gioca sempre una delle mosse migliori. Al 100 % prende una casella vuota qualsiasi.",
+        "first": "Comincia",
+        "firsts": {
+          "x": "Io",
+          "o": "La pagina"
+        },
+        "ahead": "Che cosa può ancora venire da qui",
+        "games": "Partite possibili",
+        "positions": "Posizioni in tutte le partite",
+        "pruned": "Posizioni se si tagliano rami",
+        "different": "Posizioni diverse",
+        "ends": "Così finiscono queste partite: vince × {{cross}}, vince ○ {{nought}}, patta {{drawn}}.",
+        "guess": "Se da questo inizio Lei tira solo a indovinare",
+        "wins": "Vince Lei",
+        "draws": "Patta",
+        "losses": "Vince la pagina",
+        "status": {
+          "your_turn": "Tocca a Lei. Il Suo segno è {{mark}}.",
+          "page_sees": "La pagina vede tutte le partite ancora possibili: {{games}}. Gioca nella casella {{square}}.",
+          "page_draws": "La pagina sorteggia questa mossa: casella {{square}}.",
+          "page_took": "La pagina ha giocato nella casella {{square}}. Tocca a Lei.",
+          "page_drew": "La pagina ha giocato nella casella {{square}}, sorteggiata. Tocca a Lei.",
+          "end": {
+            "you": "Ha vinto Lei.",
+            "page": "Ha vinto la pagina.",
+            "drawn": "Patta."
+          }
+        }
+      },
+      "model": {
+        "intro": "Un gioco tra due avversari si può disegnare come un albero: da ogni posizione parte un ramo per ogni mossa permessa, finché la partita finisce. Lì si sa chi ha vinto. Perciò il computer calcola dalla fine verso l’inizio.",
+        "end": "Ogni finale riceve un numero, visto dalla parte della croce. Una vittoria vale di più quante più caselle sono ancora vuote, e una sconfitta pesa di più allo stesso modo. Così la pagina prende la vittoria rapida e rimanda la sconfitta. Questa gradazione è una nostra scelta; per sapere chi vince bastano +1, 0 e −1.",
+        "minimax": "Ogni altra posizione riceve il suo numero dalle posizioni una mossa più avanti. La croce prende il valore più grande, il cerchio il più piccolo. Da qui il nome minimax.",
+        "least_bad": "La pagina suppone dunque che Lei risponda sempre nel modo migliore e sceglie la mossa che allora nuoce meno. Non tende trappole: se più mosse sono ugualmente buone, ne sorteggia una.",
+        "cut": "Molto non serve nemmeno guardarlo. Se la croce ha già una mossa che le assicura α e il cerchio trova a un’altra mossa una risposta che dà solo β, non più di α, quell’altra mossa è liquidata. Le altre risposte non cambiano più nulla. Vale anche al contrario. Si chiama potatura alfa-beta e sceglie bene quanto la ricerca intera.",
+        "draw": "Se entrambi giocano senza errori, il tris finisce in patta, ovunque cominci la croce. Se comincia in un angolo, solo il centro salva ancora il cerchio.",
+        "bigger": "Negli scacchi non funziona, l’albero è troppo grande. Un programma che cerca così guarda solo un certo numero di mosse avanti e poi stima quanto è buona la posizione. Per la dama inglese, su 64 caselle, nel 2007 si è dimostrato che anche lì entrambi possono forzare la patta.",
+        "history": "Già nel 1952 un computer dell’Università di Cambridge giocava a questo gioco senza errori. A. S. Douglas lo aveva programmato per la sua tesi sul rapporto tra persone e computer.",
+        "others": "Parenti: un gioco a cui basta una regola, una macchina che impara dagli errori e la più semplice che sa calcolare tutto:"
+      },
+      "computed": {
+        "system": "Qui non gira nessuna equazione differenziale. Dalla posizione attuale la pagina prova ogni mossa, ogni risposta e così via, e tiene il conto.",
+        "count": "Il numero delle partite è la somma su tutte le mosse successive; un finale conta come una. Dalla griglia vuota sono 255 168. Nove caselle si potrebbero riempire in 362 880 ordini, ma molte partite finiscono prima. La croce ne vince 131 184, il cerchio 77 904, e 46 080 finiscono in patta.",
+        "cost": "Chi percorre tutte queste partite incontra 549 946 posizioni. Tagliando rami sono 20 866, cioè il 3,8 %. Quante siano dipende dall’ordine in cui si esaminano le caselle; la pagina va da 1 a 9. Davvero diverse sono solo 5478. Perciò la pagina ricorda ciò che ha già calcolato.",
+        "guess": "Per chi tira solo a indovinare, la probabilità al proprio turno è la media su tutte le caselle vuote. Al turno della pagina si mescolano due medie: quella su tutte le caselle, quando sorteggia, e quella sulle migliori, quando calcola.",
+        "results": "Contro la pagina senza errori così non vince nessuno. Se comincia Lei, basta per la patta nel 22 % delle partite, altrimenti nel 3 %. Se la pagina sorteggia metà delle mosse e comincia Lei, vince il 28 %. Se entrambi tirano a indovinare, chi comincia vince il 58 % e l’altro il 29 %.",
+        "left_out": "Tralasciati: il fatto che molte posizioni derivano l’una dall’altra per rotazione e riflessione, il che risparmia altro lavoro, le griglie più grandi e come si gioca davvero. Le mosse sorteggiate ne sono solo un semplice sostituto."
+      },
+      "symbols": {
+        "V": "valore della posizione per la croce, se poi nessuno sbaglia",
+        "f": "caselle ancora vuote alla fine",
+        "ends": "finale: vince la croce, non vince nessuno, vince il cerchio",
+        "Vi": "valori delle posizioni dopo ogni mossa possibile i",
+        "movers": "tocca alla croce, tocca al cerchio",
+        "alpha": "valore che la croce ha già assicurato",
+        "beta": "valore a cui il cerchio può già limitarla",
+        "N": "numero di partite possibili da una posizione",
+        "Ni": "numero di partite dopo la mossa i",
+        "Z": "numero di mosse possibili",
+        "W": "probabilità quando tocca alla pagina",
+        "m": "quota di mosse che la pagina sorteggia",
+        "Wall": "probabilità media su tutte le caselle vuote",
+        "Wbest": "probabilità media sulle mosse migliori della pagina"
+      },
+      "sweet": {
+        "trick": "Tre caselle sono ancora vuote e tocca alla croce. Il cerchio ne ha due nella riga in alto. Legga l’albero dal basso: il cerchio prende sempre il numero più piccolo, poi la croce il più grande.",
+        "caption": "In alto la croce, in basso le risposte del cerchio. −2: vince il cerchio, una casella resta vuota. 0: patta, anche dopo l’ultima mossa. Tratteggiati e con il punto interrogativo: questi rami nessuno deve più guardarli.",
+        "answer": "Così il computer gioca a questo gioco: prova tutto fino in fondo, mette in conto la risposta migliore e prende la mossa che allora nuoce meno. Qui la croce non può più vincere. Ma una mossa tiene la patta, le altre due perdono. Appena il cerchio ha una risposta vincente a una di queste, la mossa è depennata. Con giochi grandi come gli scacchi non funziona: lì un programma che cerca così guarda solo un certo numero di mosse avanti e poi stima."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tictactoe": {
+          "games": {
+            "title": "255 168 partite",
+            "setting": "Griglia vuota; il numero è a «Partite possibili».",
+            "reads": "Wikipedia, Game complexity: un conteggio esatto dà 255 168 partite possibili.",
+            "why": "Verifica che la pagina conti ogni partita, e nessuna oltre la sua fine. Esattamente uguale."
+          },
+          "first": {
+            "title": "La croce ne vince 131 184",
+            "setting": "Griglia vuota; il numero è sotto i riquadri, a «Così finiscono queste partite».",
+            "reads": "OEIS, A061527: sulla griglia di tre caselle per tre la croce vince 131 184 partite.",
+            "why": "Verifica che ogni finale sia attribuito al segno giusto. Esattamente uguale."
+          },
+          "positions": {
+            "title": "5478 posizioni",
+            "setting": "Griglia vuota; il numero è a «Posizioni diverse».",
+            "reads": "Wikipedia, Game complexity: senza quelle non permesse restano 5478 posizioni.",
+            "why": "Verifica che la stessa posizione da partite diverse conti una volta sola e che dopo una vittoria nessuno continui. Esattamente uguale."
+          },
+          "edge": {
+            "title": "Quattro risposte al bordo",
+            "setting": "Croce nella casella 2, Lei è il cerchio; conti le caselle con uno 0.",
+            "reads": "Wikipedia, Tic-tac-toe: a un inizio sul bordo si risponde solo con il centro, un angolo accanto o il bordo opposto.",
+            "why": "Verifica il minimax con un consiglio che potrebbe stare in qualsiasi libro senza calcoli. Esattamente uguale."
+          },
+          "cut": {
+            "title": "Dieci posizioni invece di quattordici",
+            "setting": "La griglia de «Il trucco»; il numero è a «Posizioni se si tagliano rami».",
+            "reads": "Wikipedia, Alpha–beta pruning: una mossa non si esamina oltre appena è dimostrata peggiore di una già esaminata.",
+            "why": "Verifica la potatura su un albero che sta su un foglio. Esattamente uguale.",
+            "step": "L’albero intero ha la griglia, 3 mosse, 6 risposte e 4 ultime mosse, 14 in tutto. Con due delle mosse la croce perde già alla prima risposta. La seconda e l’ultima mossa che la segue cadono, 2 posizioni ogni volta."
+          },
+          "guess": {
+            "title": "Metà a sorte, metà perse",
+            "setting": "La stessa griglia, la pagina sorteggia il 50 % delle mosse; il numero è a «Vince la pagina».",
+            "reads": "Wikipedia, Tic-tac-toe: se l’avversario ne ha due in fila, bisogna occupare da sé la terza casella.",
+            "why": "Verifica le probabilità quando si indovina, su un inizio di cui si possono scrivere tutte le partite. Uguale salvo arrotondamento.",
+            "step": "Due delle tre caselle indovinate non impediscono la fila. Allora vince la pagina, a meno che sorteggi (metà delle volte) e capiti sulla casella sbagliata delle due (ancora metà): 2/3 · 3/4 = 1/2."
+          }
+        }
+      },
+      "symbols": {
+        "tictactoe_N": "numero di partite possibili",
+        "tictactoe_orders": "ordini in cui si possono riempire nove caselle: 362 880",
+        "tictactoe_Nx": "partite che vince la croce",
+        "tictactoe_S": "numero di posizioni diverse",
+        "tictactoe_R": "risposte che tengono la patta",
+        "tictactoe_K": "posizioni esaminate tagliando rami",
+        "tictactoe_P": "probabilità che vinca la pagina",
+        "tictactoe_m": "quota di mosse sorteggiate"
+      }
+    }
+  }
+}

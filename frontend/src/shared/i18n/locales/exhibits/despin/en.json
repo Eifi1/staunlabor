@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "despin": {
+      "at": {
+        "spin": "The last stages of rockets often spin like a top in flight, so that they keep their direction. Afterwards the satellite at their tip is spinning too, and often faster than it can use.",
+        "weights": "A simple brake needs no thrusters and no propellant: two cords are wound round the satellite, with a weight on each. Let go, the weights fly outwards, the cords unwind, and at the end they unhook. Space engineers call it a yo-yo.",
+        "you": "Here you choose the length of the cords. They begin at 3 m, and the satellite goes on turning slowly afterwards. What length stops it? And does it take another one if it spins twice as fast?"
+      },
+      "view_scene": "The satellite from the front with two weights on cords; beside it the satellite enlarged, its spin and the length of the free cord",
+      "view_spin": "The satellite’s spin from letting go until shortly after the cords unhook",
+      "view_cords": "The spin left at the end against the length of the cords, for three spins at the start",
+      "play": {
+        "title": "Stop the satellite",
+        "hint": "The weights are fastened to the satellite at first and let go at the start. Every change winds the cords up again. A minus before the spin means backwards.",
+        "rpm_unit": "rpm",
+        "scene_spin": "The satellite’s spin",
+        "scene_free": "Free length of each cord",
+        "scene_slower": "Shown {{times}} times slower",
+        "scene_real": "Shown in real time",
+        "to_end": "Until they unhook",
+        "set_stop": "Make the cords fit",
+        "caption": "On the left satellite and cords are to scale, only the weights are drawn larger than they are. On the right the satellite enlarged, with what is left of the wound cords.",
+        "cord": "Length of each cord",
+        "cord_hint": "Too short, and the satellite goes on turning. Too long, and it ends up turning backwards.",
+        "spin": "Spin at the start",
+        "spin_hint": "Faster means that everything happens faster. The cord length that fits does not change.",
+        "weight": "Each of the two weights",
+        "weight_hint": "Heavier weights need shorter cords.",
+        "inertia": "The satellite’s moment of inertia",
+        "inertia_hint": "How hard the satellite is to turn and to stop. It grows with its mass and with how far out that mass sits.",
+        "radius": "The satellite’s radius",
+        "radius_hint": "How far from the axis the cords are wound.",
+        "stop_tile": "Cord that stops it",
+        "left_tile": "Spin at the end",
+        "unwound_tile": "Spin once the cords are fully unwound",
+        "release_tile": "Time until they unhook",
+        "speed_tile": "Speed of the weights at the end",
+        "momentum_tile": "Angular momentum in the weights",
+        "energy_tile": "Energy in the weights",
+        "windings_tile": "Turns of each cord",
+        "status": {
+          "wound": "The cords are wound up, the satellite is turning at {{now}} rpm.",
+          "unwinding": "{{free}} m of each cord are free. The satellite’s spin: {{now}} rpm.",
+          "swinging": "The cords are unwound and swing outwards. The satellite’s spin: {{now}} rpm.",
+          "still": "The cords have unhooked, and the satellite stands still.",
+          "onward": "The cords have unhooked, and the satellite goes on turning at {{left}} rpm. They were too short to stop it.",
+          "backwards": "The cords have unhooked, and the satellite is turning backwards at {{left}} rpm. They were too long to stop it."
+        }
+      },
+      "chart": {
+        "spin": "The satellite’s spin, rpm",
+        "time": "Time to",
+        "spin_caption": "Up to the first dashed line the cords unwind, up to the second they swing outwards, then they unhook. The solid upright line marks the moment shown above.",
+        "cord": "Cord length to",
+        "cords_caption": "Three spins at the start, three curves for the spin at the end. All of them pass through zero at 4.00 m."
+      },
+      "sweet": {
+        "same": "At the end each weight is 4 m of cord and 0.5 m of radius away from the axis, 4.5 m together. One kilogram at that distance has a moment of inertia of 1 kg times (4.5 m)², which is 20.25 kg·m². That is exactly what everything had at the start: 20 for the satellite and 0.25 for the weights lying against it. If the weights circle out there as fast as the satellite turned before, they carry all the momentum and all the energy. Nothing is left for the satellite.",
+        "film": "No particular spin came into this. If the satellite spins twice as fast, in the model the same film runs twice as fast, and at the end the satellite stands still again. Whether 30, 60 or 120 rpm: 4 m of cord stop it.",
+        "miss": "With 10 cm too much cord it ends up turning backwards at 1.3 rpm after 60 rpm. In spaceflight the moment of inertia is the trickier part: if fuel is left over in the rocket stage it is not known exactly, and some spin remains."
+      },
+      "model": {
+        "kept": "Nothing turns the satellite from outside, and in the model nothing rubs. So two quantities stay the same if satellite and weights are counted together: the angular momentum, that is the momentum of turning, and the kinetic energy.",
+        "both": "Above the angular momentum, below twice the kinetic energy: on the left at the moment the stretched cords unhook, on the right before letting go.",
+        "still": "We want a satellite that stands still at the end, so ω = 0. If the square of the upper line is then divided by the lower one, ω₀ and v drop out.",
+        "cord": "The cord that stops it depends on the moment of inertia, the weights and the radius. The spin at the start does not appear.",
+        "numbers": "For the satellite this page starts with: 20 kg·m² divided by 1 kg, plus (0.5 m)², is 20.25 m². So λ = 4.5 m, and the cord is 4 m long. From 60 rpm the weights then fly off at 28.3 m/s.",
+        "unwinding": "This is how the satellite slows down while the cords unwind. The free cord grows longer at a steady rate.",
+        "last": "With 4 m of cord everything is unwound after 1.27 seconds, and the satellite is still turning at 7.0 rpm. The weights take the rest only as the cords swing outwards: after 1.51 seconds it stands still.",
+        "dawn": "On the space probe Dawn in 2007 there were two cables of 12.15 m each with 1.44 kg at the end of each. They turned 46 rpm into 3 rpm the other way round. After 4 seconds they were unwound, writes NASA’s Jet Propulsion Laboratory.",
+        "to_platform": "Leaning out on the spinning platform slows you down too, but you keep the momentum yourself:",
+        "to_reactionwheel": "A wheel inside can take up the momentum without anything flying away:",
+        "to_explorer": "What can happen to a satellite that goes on spinning:"
+      },
+      "computed": {
+        "system": "While the cords unwind there are closed formulas, for the satellite’s angle too. After that each cord swings about the point it is fixed at. The angle u says how far: at 0 it touches the satellite as a tangent, at 90° it points straight outwards.",
+        "swing": "Angular momentum and energy together give both rates of turning at every angle u. Only the time is worked out in 60 steps, by Runge and Kutta’s method.",
+        "sources": "The model is that of J. V. Fedor, NASA, from 1961. His example, the satellite S-30, was to go from 450 to 100 rpm. With his numbers this page comes to 100.8, because he used a simplified formula and a rounded weight. If less than 0.05 rpm is left at the end, the page calls it standing still.",
+        "left_out": "Left out are the mass of the cords (Fedor counts a third of it with the weights), air, friction, a wobbling satellite, sloshing fuel and the workings of the hooks. It is assumed that both cords unhook exactly when they point straight outwards."
+      },
+      "symbols": {
+        "I": "the satellite’s moment of inertia without the weights",
+        "m": "mass of both weights together",
+        "a": "the satellite’s radius",
+        "ell": "length of each cord",
+        "omega0": "the satellite’s rate of turning at the start",
+        "omega": "the satellite’s rate of turning",
+        "v": "speed of the weights as they unhook",
+        "lambda": "distance from the axis at which the weights have all the momentum",
+        "l": "free length of the cord",
+        "t": "time since letting go",
+        "u": "angle between the cord and the tangent",
+        "s": "the cord’s rate of turning against the satellite",
+        "k": "abbreviation"
+      }
+    },
+    "checks": {
+      "cases": {
+        "despin": {
+          "stop_cord": {
+            "title": "4 m of cord stop it",
+            "setting": "60 rpm, cords of 4 m, weights of 0.5 kg each, moment of inertia 20 kg·m², radius 0.5 m.",
+            "reads": "Fedor’s equation for the cord length, with a spin of zero at the end.",
+            "why": "Checks the length this page is about. The formula contains no spin from the start."
+          },
+          "unwound": {
+            "title": "All unwound: still 7.03 rpm",
+            "setting": "60 rpm, cords of 4 m, weights of 0.5 kg each, moment of inertia 20 kg·m², radius 0.5 m.",
+            "reads": "Fedor’s formula for the unwinding, for the whole cord.",
+            "why": "Checks the first stretch by itself: before the cords swing outwards the satellite does not stand still yet."
+          },
+          "s30": {
+            "title": "The satellite S-30: from 450 to 100 rpm",
+            "setting": "450 rpm, cords of 206 inches (5.23 m), both weights together 0.151 pounds (68.5 g), moment of inertia 2.5 slug·ft² (3.39 kg·m²), radius 1.25 feet (0.381 m).",
+            "reads": "The rate of turning wanted at the end, 10π/3 rad/s, in turns per minute.",
+            "why": "Compares with NASA’s worked example. The page comes to 100.8. 2 % are allowed, because Fedor read a value off a curve, simplified the formula and rounded the weight."
+          },
+          "too_fast": {
+            "title": "26 % too fast at the start, 26 % too fast at the end",
+            "setting": "As S-30, but with 567 instead of 450 rpm.",
+            "reads": "The spin wanted at the end, times the actual one over the wanted one at the start.",
+            "why": "Checks that an error at the start shows in the same proportion at the end. Explorer XII was that much too fast: 189 instead of 150 rpm. Zero therefore stays zero. 2 % are allowed, as for S-30.",
+            "step": "For Explorer XII Fedor gives only the spins at the start, and says that the error shows in the same proportion at the end. Here that error is applied to S-30: 100 rpm · 189/150 = 126 rpm."
+          },
+          "dawn": {
+            "title": "Dawn: unwound after 4 seconds",
+            "setting": "46 rpm, cables of 12.15 m, weights of 1.44 kg each, radius 0.61 m, moment of inertia 411 kg·m².",
+            "reads": "The length of the cables, divided by the radius times the rate of turning.",
+            "why": "Compares with a real space probe: the model gives 4.13 s, 3.4 % more. The radius is assumed, it is that of the rocket motor Star 48. The moment of inertia was in no source; 411 is the value that gives the 3 rpm backwards in the model, and it does not matter for the time. 10 % are allowed, because “4 seconds” is rounded."
+          },
+          "speed": {
+            "title": "The weights fly at 28.3 m/s",
+            "setting": "60 rpm, cords of 4 m, weights of 0.5 kg each, moment of inertia 20 kg·m², radius 0.5 m.",
+            "reads": "The rate of turning at the start, times the root of the whole moment of inertia over the mass of the weights.",
+            "why": "Checks that all the energy is in the weights when the satellite stands still. It is 4.5 m times the rate of 60 rpm.",
+            "step": "Fedor writes down the conservation of energy. If the satellite stands still at the end, its part drops out, and ½·m·v² equals all the energy from the start, ½·(I + m·a²)·ω₀²."
+          }
+        }
+      },
+      "symbols": {
+        "despin_I": "the satellite’s moment of inertia without the weights",
+        "despin_m": "mass of both weights together",
+        "despin_a": "the satellite’s radius",
+        "despin_ell": "length of each cord",
+        "despin_omega0": "the satellite’s rate of turning at the start",
+        "despin_v": "speed of the weights as they unhook",
+        "despin_lambda": "distance from the axis at which the weights have all the momentum",
+        "despin_omega_end": "the satellite’s rate of turning once the cord is all unwound",
+        "despin_omega_f": "the satellite’s rate of turning after the cords unhook",
+        "despin_n0": "spin wanted at the start",
+        "despin_n": "actual spin at the start",
+        "despin_nf": "spin wanted at the end",
+        "despin_nr": "actual spin at the end",
+        "despin_T": "time until the cords are unwound"
+      }
+    }
+  }
+}

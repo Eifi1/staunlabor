@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "dtmf": {
+      "at": {
+        "keys": "Quand on presse les touches d’un téléphone, chacune a sa sonorité. Ce sont toujours deux sons à la fois : la ligne de la touche fixe le grave, la colonne l’aigu. À l’autre bout du fil, le central ne reçoit que cette sonorité. Il doit en déduire la touche.",
+        "try": "Pressez une touche. Au début, le bruit sur la ligne est aussi fort que les sons, et on les devine à peine dans la courbe. Renforcez encore le bruit, et laissez le central écouter moins ou plus longtemps."
+      },
+      "view_scene": "En haut à gauche, le clavier avec la touche pressée et ses deux fréquences ; en haut à droite, le signal sur la ligne ; en bas, sept barres pour les sept filtres et la touche qu’ils désignent.",
+      "view_trick": "Trois courbes sur 30 millisecondes pendant qu’un son de 697 Hz retentit : la somme du filtre accordé monte tout droit, celle du voisin monte puis revient à zéro, celle du filtre éloigné reste petite.",
+      "view": {
+        "phone": "Le téléphone",
+        "line": "Sur la ligne : {{ms}} ms",
+        "filters": "Ce que disent les sept filtres",
+        "rows": "lignes, Hz",
+        "columns": "colonnes, Hz",
+        "heard": "central"
+      },
+      "trick": {
+        "axis": "somme du filtre",
+        "same": "filtre de 697 Hz : accordé au son",
+        "near": "filtre de 770 Hz : le plus proche voisin",
+        "far": "filtre de 1209 Hz : très loin",
+        "caption": "Un son de 697 Hz sans bruit : comment les sommes de trois filtres croissent avec le temps. La verticale en tirets marque l’instant où le voisin revient à zéro pour la première fois."
+      },
+      "play": {
+        "title": "Pressez une touche",
+        "hint": "Le central ne connaît que ce qui arrive par la ligne. Il écoute pendant des millièmes de seconde ; le dessin les étire à deux secondes.",
+        "keys": "Touches du téléphone",
+        "key": "Touche {{key}}",
+        "again": "Presser encore",
+        "dice": "Autre bruit",
+        "noise": "Bruit face aux sons",
+        "noise_hint": "0 dB : aussi fort que les deux sons ensemble. 10 dB : dix fois plus de puissance.",
+        "listen": "Temps d’écoute",
+        "listen_hint": "Le repère est à 25,6 ms, 205 valeurs, comme dans un exemple de MathWorks.",
+        "off": "Téléphone désaccordé de",
+        "off_hint": "Les deux sons ensemble. La norme européenne admet 1,5 % en plus ou en moins (repères).",
+        "twist": "Son aigu plus fort de",
+        "twist_hint": "Les niveaux nominaux de la norme européenne sont à 2 dB l’un de l’autre (repère).",
+        "sound_hint": "Baissez d’abord le volume. Chaque pression retentit alors un instant, avec le bruit de la ligne. Aucune touche n’est enregistrée ni envoyée.",
+        "caption": "En haut à droite, les valeurs qui arrivent. En bas, ce que dit chaque filtre, en couleur le plus fort de chaque groupe. Aucun autre du groupe ne doit dépasser la ligne en tirets. Les barres très hautes sont coupées en haut.",
+        "right_tile": "Comprises",
+        "unsure_tile": "Indécises",
+        "wrong_tile": "Confondues",
+        "of": "sur {{n}} pressions",
+        "neighbour_tile": "Un filtre à 73 Hz entend",
+        "kept_tile": "Reste du son aigu",
+        "noise_tile": "Bruit dans un filtre",
+        "status": {
+          "listening": "Le central écoute.",
+          "right": "Le central a reconnu la touche {{key}}.",
+          "wrong": "Confondue : la touche était {{key}}, le central la prend pour {{named}}.",
+          "faint": "Pas de décision : pour au moins un des deux sons, tous les filtres du groupe répondent trop faiblement.",
+          "rival": "Pas de décision : le deuxième filtre d’un groupe donne {{share}} % du plus fort ; la moitié est permise."
+        }
+      },
+      "sweet": {
+        "answer": "Aux deux sons. Le central pose sept questions simples : combien de 697 Hz là-dedans, combien de 770 Hz, et ainsi de suite ? La réponse la plus forte des lignes et la plus forte des colonnes désignent la touche. L’astuce est dans les filtres : chacun additionne les valeurs de la ligne au rythme de sa propre fréquence.",
+        "sum": "Si le son est le bon, toutes les contributions vont dans le même sens et la somme ne cesse de croître. S’il est à 73 Hz de là, elle tourne en rond et revient à zéro après 13,7 ms. Le bruit n’a pas de rythme : il pousse tantôt dans un sens, tantôt dans l’autre, et n’avance que lentement.",
+        "long": "Voilà pourquoi écouter longtemps aide contre le bruit. S’il est dix fois plus fort que les sons, le central du modèle reconnaît le 5 dans 20 pressions sur 100 après 25,6 ms, et dans 88 après 100 ms. Mais trop long n’est pas bon non plus : si le téléphone sonne 1,5 % trop haut, le son aigu du 5 perd le rythme, et après 50 ms son filtre ne répond presque plus. Le temps doit être assez long pour séparer les voisins et assez court pour pardonner les petites erreurs."
+      },
+      "model": {
+        "intro": "Le clavier est un tableau de quatre lignes et trois colonnes. Ainsi {{pitches}} fréquences suffisent pour {{keys}} touches. Quand on en presse une, ses deux sons et le bruit de la ligne arrivent au central.",
+        "line": "Ce qui arrive, ce sont 8000 nombres par seconde : deux sons sinusoïdaux dont le hasard fixe le début, et du bruit.",
+        "line_note": "Ensemble, les deux sons ont la puissance 1. L’aigu est au départ 2 dB plus fort, comme dans la norme européenne. L. Schenker, qui décrivit le code en 1960, le voulait déjà plus fort, car les lignes affaiblissent davantage les sons aigus.",
+        "goertzel": "Le filtre de Goertzel, de 1958 : chaque nouvelle valeur est combinée aux deux dernières valeurs intermédiaires, par une seule multiplication.",
+        "strength": "Après N valeurs, les deux dernières valeurs intermédiaires disent à quel point la fréquence f était présente. S vaut à peu près l’amplitude du son.",
+        "decision": "Le central de la page prend le filtre le plus fort de chaque groupe. Il ne décide que si celui-ci donne au moins 0,25 et aucun autre du groupe plus de la moitié. La moitié du plus fort est aussi le seuil d’un exemple du fabricant de puces STMicroelectronics, là sur tous les filtres ensemble. Les 0,25 sont le choix de la page. Les vrais récepteurs vérifient davantage, celui de Schenker déjà : par exemple si d’autres sons retentissent en même temps.",
+        "leak": "Voilà ce que donne un filtre pour un son situé à Δ de lui, comparé à un son accordé. C’est zéro pour la première fois après le temps 1/Δ.",
+        "leak_numbers": "Les plus proches voisins, 697 et 770 Hz, sont à 73 Hz l’un de l’autre ; 1/Δ vaut donc 13,7 ms. Après 6 ms, le mauvais filtre donne encore 71 % du bon, après 25,6 ms 7 %.",
+        "noise": "Voilà ce que donne un filtre pour le bruit seul, en moyenne quadratique. Écouter quatre fois plus longtemps le réduit de moitié.",
+        "noise_numbers": "Si le bruit est aussi fort que les sons (σ = 1), cela fait 0,14 après 25,6 ms. Les sons eux-mêmes ont des amplitudes de 0,88 et 1,11. Avec dix fois la puissance de bruit, c’est 0,44, et après 100 ms encore 0,22.",
+        "pairs": "Les fréquences aussi sont choisies avec soin. Dans chaque groupe, elles montent de l’une à l’autre dans le rapport de 21 à 19, de 10,5 %. Ainsi les deux sons d’aucune touche ne forment un rapport très simple comme 1 : 2 ou 3 : 4. Le cas le plus juste est la touche *, à 2,8 % de 4 : 5. La raison est la voix : les partiels d’une voyelle sont dans de tels rapports, et le central ne doit pas les prendre pour une touche. Cela n’exclut pas toute confusion, écrivait Schenker.",
+        "history": "Avant les touches, le cadran interrompait le courant de la ligne, ce qui ne marchait que par des fils continus. Les sons passent aussi par les amplificateurs et par radio. L’article de Schenker parut en 1960 ; en 1963, le premier téléphone à touches arriva au public aux États-Unis. Sa colonne la plus grave, 1094 Hz, n’est plus dans la norme actuelle. Il y en a en revanche une quatrième de 1633 Hz pour les signes A à D, absente des téléphones ordinaires.",
+        "to_sampling": "Pourquoi 8000 nombres par seconde suffisent pour de tels sons :",
+        "to_cochlea": "L’oreille aussi trie les sons selon leur hauteur :"
+      },
+      "computed": {
+        "steps": "Il n’y a pas d’équation différentielle à résoudre. La page tire le bruit au sort, ajoute les deux sons et fait passer chacune des N valeurs par sept filtres. Le calcul de Goertzel donne la même chose que la somme directe :",
+        "sum": "Chaque valeur fois le cosinus et le sinus de la fréquence cherchée, le tout additionné. Pour une fréquence appropriée, c’est un terme de la transformée de Fourier. Goertzel n’a besoin que d’un seul cosinus.",
+        "hundred": "Pour le compte, la page presse la même touche cent fois, chaque fois avec un autre bruit et un autre début des sons. La pression dessinée est la première. Avec un autre bruit, le nombre peut différer un peu.",
+        "left_out": "Sont laissés de côté les distorsions de la ligne, la tonalité, la voix et ce que les vrais récepteurs vérifient en plus. Le bruit de la page contient également toutes les fréquences jusqu’à 4000 Hz."
+      },
+      "symbols": {
+        "x": "valeur numéro n sur la ligne",
+        "n": "numéro de la valeur, à partir de 0",
+        "a": "amplitude du son grave et du son aigu",
+        "f12": "fréquence de la ligne et de la colonne",
+        "fs": "valeurs par seconde, 8000",
+        "phi": "début des deux sons, au hasard",
+        "sigma": "force du bruit, moyenne quadratique",
+        "z": "nombre aléatoire, normal d’écart type 1",
+        "s": "valeur intermédiaire du filtre après la valeur n",
+        "omega": "angle dont tourne l’oscillation f à chaque valeur",
+        "f": "fréquence que cherche le filtre",
+        "P": "puissance de la fréquence f dans les N valeurs",
+        "N": "nombre de valeurs que le central attend",
+        "S": "ce que donne le filtre, l’amplitude du son",
+        "D": "part que donne un filtre d’un son voisin",
+        "Delta": "écart entre le son et la fréquence du filtre",
+        "Ssigma": "ce que donne un filtre pour le bruit seul",
+        "i": "unité imaginaire, i² = −1"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dtmf_S": "ce que donne le filtre, l’amplitude du son",
+        "dtmf_x": "valeur numéro n sur la ligne",
+        "dtmf_N": "nombre de valeurs que le central attend",
+        "dtmf_fs": "valeurs par seconde, 8000",
+        "dtmf_f": "fréquence que cherche le filtre",
+        "dtmf_omega": "angle dont tourne l’oscillation f à chaque valeur",
+        "dtmf_a": "amplitude du son grave et du son aigu",
+        "dtmf_Delta": "écart entre le son et la fréquence du filtre",
+        "dtmf_D": "part que donne un filtre d’un son voisin",
+        "dtmf_Ssigma": "ce que donne un filtre pour le bruit seul",
+        "dtmf_sigma": "force du bruit, moyenne quadratique",
+        "dtmf_f1": "fréquence de la première ligne",
+        "dtmf_f2": "fréquence de la deuxième ligne",
+        "dtmf_L": "niveau nominal du son grave et du son aigu",
+        "dtmf_t": "temps jusqu’à ce que le filtre voisin ne donne plus rien"
+      },
+      "cases": {
+        "dtmf": {
+          "step": {
+            "title": "La deuxième ligne : 770 Hz",
+            "setting": "Touche 4.",
+            "reads": "Schenker, 1960 : dans chaque groupe, chaque fréquence est à la suivante dans le rapport fixe de 21 : 19, à partir de 697 Hz.",
+            "why": "Vérifie que les sons de la page suivent le plan. Il donne 770,37 Hz ; on a fixé 770 Hz."
+          },
+          "sum": {
+            "title": "Le filtre de 770 Hz : 0,8842",
+            "setting": "Touche 5 comme au début de la page, 205 valeurs.",
+            "reads": "STMicroelectronics, AN5647 : le calcul de Goertzel équivaut à la somme des valeurs fois le cosinus et fois le sinus.",
+            "why": "Vérifie le filtre de la page : il calcule pas à pas, le contrôle additionne tout directement."
+          },
+          "twist": {
+            "title": "Le son aigu : 1,259 fois l’amplitude",
+            "setting": "Touche 5 comme au début de la page, le son aigu 2 dB plus fort.",
+            "reads": "ETSI ES 201 235-2 : niveaux nominaux de −9 dBV pour les sons aigus, −11 dBV pour les graves.",
+            "why": "Vérifie comment la page répartit la force entre les deux sons."
+          },
+          "apart": {
+            "title": "Séparer les voisins : 13,70 ms",
+            "setting": "Touche 5 comme au début de la page. Le temps ne dépend que des fréquences.",
+            "reads": "STMicroelectronics, AN5647 : la résolution est f_s/N, et N doit être assez grand.",
+            "why": "Vérifie combien de temps le central doit écouter pour séparer 697 et 770 Hz."
+          },
+          "off": {
+            "title": "Désaccordé de 1,5 % : il reste 0,548",
+            "setting": "Touche 3, les deux sons 1,5 % trop hauts, presque sans bruit, 205 valeurs.",
+            "reads": "ETSI ES 201 235-2 : les fréquences peuvent s’écarter de 1,5 % de leur valeur nominale.",
+            "why": "Vérifie ce que donne encore le filtre de 1477 Hz avec le plus grand écart permis.",
+            "step": "1,5 % de 1477 Hz font 22,2 Hz. Chacune des 205 contributions est tournée de 1,00° par rapport à la précédente. Mises bout à bout comme des flèches, elles vont 0,548 fois aussi loin qu’en ligne droite."
+          },
+          "noise": {
+            "title": "Bruit dans le filtre : 0,1397",
+            "setting": "Touche 5 comme au début de la page : bruit avec σ = 1, 205 valeurs.",
+            "reads": "Le filtre est la somme des valeurs fois le cosinus et fois le sinus (STMicroelectronics, AN5647).",
+            "why": "Vérifie pourquoi le central entend quelque chose dans le bruit : dans la somme, celui-ci croît plus lentement que le son.",
+            "step": "Des nombres aléatoires indépendants s’additionnent par leurs carrés, et cosinus² + sinus² vaut 1. Ainsi 205 valeurs donnent en moyenne √205 = 14,3 au lieu de 205. Fois 2/205, cela fait 0,1397."
+          }
+        }
+      }
+    }
+  }
+}

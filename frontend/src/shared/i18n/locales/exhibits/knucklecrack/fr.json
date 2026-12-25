@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "knucklecrack": {
+      "at": {
+        "finger": "Quelqu’un tire sur un doigt, et l’articulation à sa base craque. S’il tire de nouveau aussitôt, rien ne se fait entendre. Elle ne craque de nouveau qu’après un moment ; on rapporte environ 20 minutes.",
+        "you": "Ici, vous tirez sur une articulation calculée et vous regardez à l’intérieur. Ensuite, vous attendez aussi longtemps que vous voulez et vous tirez de nouveau. Que ce soit bon ou mauvais n’est pas le sujet ici."
+      },
+      "view_scene": "L’articulation du doigt en coupe : à gauche l’os de la main, à droite celui du doigt, entre eux le liquide et, après le craquement, le gaz",
+      "view_chart": "La largeur de l’interstice selon la traction : avec un saut la première fois, sans saut ensuite",
+      "view_cameras": "La durée d’une seule image dans quatre enregistrements, comparée à celle du craquement",
+      "scene": {
+        "crack": "Crac !",
+        "pull": "Traction {{n}} N",
+        "hand": "Main",
+        "finger": "Doigt",
+        "gap": "Interstice {{mm}} mm"
+      },
+      "chart": {
+        "gap": "interstice au milieu, mm",
+        "first": "première traction",
+        "again": "avec du gaz",
+        "pull": "traction, N",
+        "caption": "La première fois, l’articulation résiste, puis s’ouvre d’un coup. S’il y reste du gaz, elle s’ouvre sans saut. La droite en pointillé est dessinée, pas calculée."
+      },
+      "cameras": {
+        "mri": "IRM, une image",
+        "crack": "tout le craquement, environ",
+        "xray": "film aux rayons X, une image",
+        "ultrasound": "échographie de 2016, une image",
+        "needed": "il faudrait au plus",
+        "axis": "millisecondes, dix fois plus à chaque trait",
+        "fastest": "échographie de 2014, une image"
+      },
+      "play": {
+        "title": "Tirez sur le doigt",
+        "hint": "Tirez jusqu’à ce que ça craque. Réessayez ensuite aussitôt, et trouvez combien de temps il faut attendre.",
+        "caption": "Plus la couleur du liquide est intense, plus la pression est basse. Le gaz est dessiné aplati et va au plus jusqu’au bord de l’interstice.",
+        "at_once": "Encore, aussitôt",
+        "after": "Après {{min}} minutes",
+        "pull_n": "Traction sur le doigt",
+        "pull_n_hint": "Dans le modèle, le liquide en porte 15 %. 10 N, c’est environ le poids d’un kilogramme.",
+        "minutes": "Temps depuis le dernier craquement",
+        "minutes_hint": "Pendant l’attente, personne ne tire.",
+        "gap_mm": "Interstice au repos",
+        "gap_mm_hint": "Mesuré peu avant le craquement : 0,93 mm en moyenne.",
+        "bubble_mm": "Gaz du craquement, en boule",
+        "bubble_mm_hint": "Le rayon. 2,5 mm remplissent l’espace dont l’articulation s’ouvre.",
+        "dissolved": "Gaz déjà dans le liquide",
+        "dissolved_hint": "Part de ce qu’il peut absorber. Plus il est chargé, plus la bulle se dissout lentement.",
+        "centre": "Pression au milieu",
+        "centre_gas": "non calculée avec du gaz",
+        "needed": "Se déchire à",
+        "needed_note": "sous zéro dès {{n}} N",
+        "gap": "Interstice actuel",
+        "gas": "Gaz actuel, rayon",
+        "life": "Gaz dissous après",
+        "status": {
+          "rest": "Personne ne tire et il n’y a pas de gaz dans l’interstice. L’articulation est prête.",
+          "sticks": "{{pull}} N de traction : l’interstice tient, la pression au milieu tombe à {{kpa}} kPa.",
+          "tension": "{{pull}} N de traction : le liquide est étiré, {{kpa}} kPa au milieu. Il tient encore.",
+          "cracks": "Ça craque. Le liquide s’est déchiré, du gaz remplit l’interstice, ouvert de {{mm}} mm.",
+          "gas": "Il reste du gaz du dernier craquement : une boule de {{gas}} mm de rayon. Il sera dissous dans {{wait}} min au plus tard.",
+          "opens": "Silence. Il y a encore du gaz dans l’interstice, qui s’ouvre sans à-coup jusqu’à {{mm}} mm. Attendez encore jusqu’à {{wait}} min."
+        }
+      },
+      "model": {
+        "intro": "Dans l’articulation, la tête ronde d’un os repose dans la cupule de l’autre, avec un mince film de liquide articulaire entre eux. Si l’on écarte les os, du liquide devrait affluer dans l’interstice. Il y parvient à peine, et la pression baisse, surtout au milieu.",
+        "pressure": "La pression au milieu : celle de l’air, moins un terme qui croît avec la charge sur le liquide. Plus l’interstice est étroit, plus la même charge agit.",
+        "tears": "Dès 14,5 N de traction, la pression dans ce modèle est sous zéro : le liquide est étiré comme une corde. À −460 kPa, nous le laissons se déchirer. Personne n’a mesuré cette valeur ; elle est choisie pour que l’articulation craque vers 80 N, comme on l’a relevé pour une articulation en 1947. L’interstice s’ouvre alors d’un coup de 0,96 mm, la moyenne de dix articulations filmées par résonance magnétique, et du gaz dissous dans le liquide remplit la cavité.",
+        "width": "Un interstice plus large demande plus de traction : 95 N à 1,4 mm, 107 N à 2 mm. Sur de vrais doigts, les articulations écartées de plus d’environ 1,4 mm n’ont pas pu être amenées à craquer. Le modèle n’a pas de limite aussi nette.",
+        "dissolves": "Pourquoi le silence ensuite : tant qu’il y a du gaz dans l’interstice, il se dilate quand on tire, et le liquide n’a plus à se déchirer. L’équation dit à quelle vitesse la bulle rétrécit, son gaz retournant dans le liquide.",
+        "wait": "Pour une boule de dioxyde de carbone aussi grande que l’espace ouvert (2,5 mm de rayon), on obtient 12,8 minutes ; si le liquide contient déjà trois dixièmes de ce qu’il peut prendre, 21 minutes. C’est l’ordre de grandeur des 20 minutes rapportées, sans plus : dans l’articulation, le gaz est plat, peu de liquide l’entoure, et une étude par échographie a trouvé que l’attente peut être bien plus longue.",
+        "to_pistolshrimp": "Une bulle qui claque vraiment en s’effondrant :",
+        "to_soda": "Comment un gaz sort d’un liquide quand la pression baisse :"
+      },
+      "computed": {
+        "numbers": "La tête a 6,44 mm de rayon, la cupule 11,46 mm ; elles se font face sur 45° de chaque côté. Les dimensions et la formule de la pression viennent de l’article de Chandran Suja et Barakat (2018), qui a repris la formule d’Unsworth, Dowson et Wright (1971). Le liquide porte 15 % de la traction, l’estimation grossière du même article.",
+        "whole": "Le nombre A fait que la baisse de pression sur toute la surface donne exactement la charge.",
+        "life": "L’équation de la bulle a une solution explicite ; voici le temps au bout duquel elle a disparu. Rayon double, temps quadruple.",
+        "sound": "Cette page ne calcule pas le bruit. Chandran Suja et Barakat l’ont simulé. Avec les nombres qu’ils publient, leur formule donne −388 kPa sous une charge de 13 N, et la pression du gaz de leur bulle serait elle aussi sous zéro au départ. Nous n’avons donc pas pu refaire leur calcul.",
+        "left_out": "Absents du modèle : ligaments et capsule, la viscosité du liquide et la rapidité de la traction, la forme plate du gaz et ses autres composants. Diffusion et solubilité sont celles du dioxyde de carbone dans l’eau à 25 °C, pas dans le liquide articulaire chaud. Que le gaz reste dans l’interstice même quand l’articulation est relâchée, jusqu’à sa dissolution, est une hypothèse du modèle."
+      },
+      "sweet": {
+        "birth": "Le bruit vient-il de la naissance de la cavité ? C’est ce que Kawchuk et ses collègues ont conclu en 2015 de dix articulations filmées par IRM : la cavité est apparue au moment du craquement et est restée visible tant qu’on tirait. Quand on relâchait, elle disparaissait le plus souvent de l’image ; le film n’a pas montré si elle se dissolvait ou migrait vers le bord. Mais ils ont aussi écrit que leur travail n’explique pas pourquoi c’est si fort.",
+        "collapse": "Ou bien le bruit vient-il de la bulle qui s’effondre aussitôt ? La simulation de Chandran Suja et Barakat, en 2018, va dans ce sens : un effondrement partiel suffisait à donner un bruit semblable à leurs enregistrements, et laissait une petite bulle.",
+        "caption": "La durée d’une image, comparée à tout le craquement.",
+        "open": "Un film pourrait trancher, s’il était assez rapide. Pour distinguer le déroulement, il faut, selon un travail antérieur, au moins 1200 images par seconde. Le film aux rayons X était trop lent pour cela, et une image du film IRM dure plus de trente fois tout le craquement. Un film échographique de la base du pouce, en 2014, était assez rapide avec 15 000 images par seconde, mais ses auteurs n’ont pas indiqué quand la bulle s’est formée. Un autre, plus lent, de 2016, a montré un éclair dans l’interstice seulement après le craquement audible, entre 4,3 et 8,6 ms plus tard. La question reste donc ouverte ici."
+      },
+      "symbols": {
+        "p": "pression au milieu de l’interstice",
+        "p0": "pression de l’air",
+        "w": "charge sur le liquide, 15 % de la traction",
+        "h": "largeur de l’interstice au milieu",
+        "rm": "rayon de la tête de l’os",
+        "rp": "rayon de la cupule",
+        "eps": "proximité des surfaces : 1 au contact",
+        "theta1": "angle du milieu au bord, 45°",
+        "a": "nombre qui fait que le tout donne la charge",
+        "b": "de combien le milieu tire plus que le bord",
+        "r": "rayon de la bulle",
+        "time": "temps depuis le craquement",
+        "d": "coefficient de diffusion du gaz",
+        "lambda": "solubilité du gaz, fois la part encore libre",
+        "t": "temps jusqu’à la dissolution de la bulle",
+        "r0": "rayon de la bulle juste après le craquement",
+        "nf": "abréviations pour le milieu et le bord",
+        "ab": "abréviations"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "knucklecrack_p": "pression au milieu de l’interstice",
+        "knucklecrack_p0": "pression de l’air",
+        "knucklecrack_w": "charge sur le liquide, 15 % de la traction",
+        "knucklecrack_h": "largeur de l’interstice au milieu",
+        "knucklecrack_rm": "rayon de la tête de l’os",
+        "knucklecrack_eps": "proximité des surfaces : 1 au contact",
+        "knucklecrack_theta1": "angle du milieu au bord, 45°",
+        "knucklecrack_a": "nombre qui fait que le tout donne la charge",
+        "knucklecrack_b": "de combien le milieu tire plus que le bord",
+        "knucklecrack_r": "rayon de la bulle",
+        "knucklecrack_time": "temps depuis le craquement",
+        "knucklecrack_d": "coefficient de diffusion du gaz",
+        "knucklecrack_lambda": "solubilité du gaz, fois la part encore libre",
+        "knucklecrack_t": "temps jusqu’à la dissolution de la bulle",
+        "knucklecrack_r0": "rayon de la bulle juste après le craquement",
+        "knucklecrack_dp": "baisse de pression par rapport à l’air",
+        "knucklecrack_theta": "angle à partir du milieu",
+        "knucklecrack_ds": "morceau de surface en anneau",
+        "knucklecrack_dh": "ce dont l’interstice s’ouvre"
+      },
+      "cases": {
+        "knucklecrack": {
+          "centre": {
+            "title": "Charge de 13 N : −388 kPa",
+            "setting": "Un interstice de 1,6 mm et 87 N de traction, dont le liquide porte 13 N : le cas de l’article de 2018.",
+            "reads": "La pression au milieu de l’interstice.",
+            "why": "Vérifie la formule de la pression avec les dimensions publiées. L’article ne donne pas de valeur, seulement qu’elle est bien inférieure à la pression de vapeur."
+          },
+          "load": {
+            "title": "Tout ensemble : 12 N",
+            "setting": "L’articulation de la page, 80 N de traction.",
+            "reads": "La baisse de pression, additionnée sur toute la surface dans le sens de la traction.",
+            "why": "Révèle une erreur dans le long nombre A, invisible au milieu seul.",
+            "step": "Le liquide porte 15 % de la traction. On doit retrouver cette charge en additionnant la baisse de pression sur la surface, anneau par anneau."
+          },
+          "jump": {
+            "title": "S’ouvre à 1,89 mm",
+            "setting": "L’articulation de la page, 100 N de traction.",
+            "reads": "La largeur de l’interstice après le craquement.",
+            "why": "Le saut est mesuré, pas calculé : la moyenne de dix articulations d’une personne, avec une dispersion de 0,59 mm."
+          },
+          "room": {
+            "title": "Place pour un rayon de 2,5 mm",
+            "setting": "L’articulation de la page, une heure après le dernier craquement.",
+            "reads": "Le rayon de la boule de gaz au départ de la page.",
+            "why": "La bulle n’est pas ajustée aux 20 minutes : elle découle du saut mesuré. 2 % sont admis car la page arrondit 2,46 mm à 2,5 mm.",
+            "step": "L’aire sur laquelle les os se font face, fois le saut de 0,96 mm, donne 62,5 mm³. Une boule de ce volume a 2,46 mm de rayon."
+          },
+          "wait": {
+            "title": "Dissoute après 12,8 min",
+            "setting": "Une boule de dioxyde de carbone de 2,5 mm de rayon, 5 minutes après le craquement.",
+            "reads": "Tout le temps jusqu’à la disparition de la bulle.",
+            "why": "La page utilise une formule explicite ; ici, la même équation avance par petits pas de temps.",
+            "step": "Dans l’équation d’Epstein et Plesset, on omet la tension superficielle, et le liquide ne contient pas de gaz au départ. Il ne reste que la solubilité et la diffusion des tables."
+          },
+          "half": {
+            "title": "Moitié moins grande : 3,2 min",
+            "setting": "Une boule de 1,25 mm de rayon, 2 minutes après le craquement.",
+            "reads": "Tout le temps jusqu’à la disparition de la bulle.",
+            "why": "Vérifie que l’attente croît avec le carré du rayon.",
+            "step": "Si l’on mesure les longueurs en rayon initial et les temps en R₀²/D, l’équation est la même pour toute bulle. Un rayon moitié donne donc un quart du temps."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "franckhertz": {
+      "at": {
+        "tube": "Un tube de verre vidé de son air, avec un peu de vapeur de mercure. À gauche, un fil incandescent émet des électrons. Une tension les attire vers une grille, à droite. Ceux qui la traversent doivent encore vaincre une petite tension contraire pour atteindre la plaque. Ce qui y arrive se mesure comme un courant.",
+        "history": "À Berlin, en 1914, James Franck et Gustav Hertz augmentèrent la tension en relevant le courant. Il montait, chutait, remontait et chutait encore, à des intervalles de 4,8 à 5,0 volts. Ici, vous comptez vous-même les électrons."
+      },
+      "view_tube": "Le tube vu de côté : les électrons volent du fil à la grille à travers le gaz ; dessous, l’énergie de l’un d’eux",
+      "view_curve": "Combien d’électrons arrivent à chaque tension",
+      "view_trick": "Une dent de scie : l’énergie qui reste à un électron à la grille, selon la tension",
+      "scene": {
+        "wire": "Fil chaud",
+        "mesh": "Grille",
+        "plate": "Plaque",
+        "energy": "Énergie d’un électron, eV",
+        "way": "Du fil à la grille : 7 mm",
+        "counted": "{{n}} sur 200 arrivés"
+      },
+      "play": {
+        "title": "Augmentez la tension",
+        "hint": "La tension monte d’elle-même jusqu’à 40 volts, et à chaque pas 200 électrons sont comptés. Ou réglez-la avec le curseur. Recommencer repart de zéro, avec d’autres électrons.",
+        "gas": "Ce que contient le tube",
+        "mercury": "Mercure",
+        "neon": "Néon",
+        "empty": "rien",
+        "volts": "Tension",
+        "volts_hint": "Entre le fil et la grille. Chaque volt donne à un électron un électronvolt (eV) d’énergie sur tout le trajet. Les repères : des portions entières du gaz.",
+        "hold": "Tension contraire",
+        "hold_hint": "Entre la grille et la plaque. Elle arrête ceux à qui il reste trop peu d’énergie. Sans elle, on ne verrait pas les chutes.",
+        "way": "Trajet jusqu’au choc",
+        "way_hint": "Ce qu’un électron parcourt encore en moyenne quand son énergie suffit pour une portion. Une vapeur plus chaude est plus dense, et le trajet plus court.",
+        "caption": "Bandes lumineuses : là, les électrons cèdent leur portion. La lumière du mercure est ultraviolette et invisible ; ici, elle est colorée. Tous les électrons sont dessinés à la même vitesse ; leur traîne est d’autant plus longue qu’ils ont d’énergie.",
+        "status": {
+          "zero": "Aucune tension n’attire encore les électrons.",
+          "weak": "{{volts}}, c’est trop peu : aucun électron ne vainc la tension contraire de {{hold}}.",
+          "empty": "Rien ne fait obstacle : avec {{volts}}, tous les électrons arrivent. Plus de tension n’y change rien, et aucune chute ne suit.",
+          "bounce": "{{volts}} ne suffisent pas pour une portion entière de {{step}}. Les électrons rebondissent et gardent leur énergie. {{share}} % arrivent.",
+          "stuck": "Portions entières de {{step}} que permettent {{volts}} : {{n}}. Qui les a toutes cédées garde {{left}}, trop peu pour la plaque. {{share}} % arrivent.",
+          "again": "Portions entières de {{step}} que permettent {{volts}} : {{n}}. Qui les a toutes cédées garde {{left}} ; cela suffit s’il vole bien vers l’avant. {{share}} % arrivent."
+        },
+        "share": "Arrivent, par le calcul",
+        "counted": "Comptés sur 200",
+        "left": "Reste à la grille",
+        "first": "Première portion après",
+        "spacing": "De pic en pic",
+        "wave": "Lumière des atomes",
+        "speed": "Vitesse pour une portion"
+      },
+      "chart": {
+        "caption": "Points : 200 électrons chacun, comptés. Ligne : calculée. En tirets : les tensions où la part chute.",
+        "axis_share": "Arrivés, %",
+        "axis_volts": "Tension, V"
+      },
+      "trick": {
+        "caption": "L’énergie à la grille après toutes les portions dues, pour le mercure. Plus de tension ne veut pas toujours dire plus d’énergie à l’arrivée.",
+        "too_little": "trop peu pour la plaque",
+        "axis_left": "Énergie à la grille, eV"
+      },
+      "sweet": {
+        "answer": "On le voit au courant, qui chute à certaines tensions. Si un atome de mercure acceptait n’importe quelle quantité d’énergie, même infime, les électrons seraient freinés peu à peu, un peu à chaque tension. Or il ne prend rien tant qu’un électron n’apporte pas 4,9 électronvolts, puis il les prend d’un coup.",
+        "numbers": "Dans ce modèle, 69 % des électrons arrivent encore à 4,9 volts, et 4 % à 5,0 volts. Juste avant la grille, ils ont cédé toute leur énergie et ne vainquent plus la tension contraire. Avec plus de tension, cela se produit plus tôt sur le trajet, et ils refont le plein sur le reste. À 9,8 volts, il y en a assez pour la deuxième portion.",
+        "light": "Et la portion ressort : l’atome la rend sous forme de lumière. Franck et Hertz virent que 4,9 volts correspondent à une raie ultraviolette déjà connue du mercure, 253,6 nm. Dans un tube vide, les chutes disparaissent ; essayez plus haut."
+      },
+      "model": {
+        "gain": "La tension tire partout avec la même force. Un électron qui ne cède rien en route gagne autant d’énergie à chaque millimètre. À la grille, il a autant d’électronvolts qu’il y a de volts appliqués.",
+        "bounce": "Au-dessous de 4,9 eV, il rebondit sur les atomes comme une balle de ping-pong sur une voiture. Un atome de mercure est environ 366 000 fois plus lourd ; un rebond ne coûte donc en moyenne qu’environ un 180 000e de l’énergie. Le modèle le compte pour zéro.",
+        "hit": "À partir de 4,9 eV, un choc peut élever l’atome à son palier. Cela n’arrive pas aussitôt, mais au prochain choc qui convient : à chaque bout de chemin, la part des électrons qui ont encore leur portion diminue. Dans le modèle, un tel choc coûte exactement 4,9 eV à l’électron.",
+        "through": "Après tant de chocs, les électrons volent en tous sens à la grille. Contre la tension contraire, seul compte le mouvement vers l’avant. C’est pourquoi, même parmi les rapides, une partie seulement arrive : dans le modèle, 69 % à 4,9 eV contre 1,5 volt.",
+        "wave": "L’atome redescend et renvoie la portion sous forme de lumière. À 4,9 eV correspond une onde de 253 nm ; on mesure 253,6. L’écart vient de ce que 4,9 est arrondi.",
+        "neon": "Avec le néon, la lumière devient visible. Sa portion est plus grande, 18,7 eV. L’atome ne redescend d’abord que jusqu’à 16,6 eV et brille alors en orange. À 37,4 volts, deux couches lumineuses flottent dans le tube, l’une au milieu, l’autre à la grille.",
+        "meaning": "Franck et Hertz prirent d’abord les 4,9 volts pour la tension qui arrache un électron à l’atome. En 1915, Niels Bohr y vit un saut vers un palier plus élevé dans l’atome, et c’est ainsi qu’on les comprend aujourd’hui.",
+        "to_balmer": "Les paliers d’un atome, lus dans sa lumière :",
+        "to_photoeffect": "La lumière aussi ne cède son énergie que par portions :",
+        "to_millikan": "Et la charge, elle aussi, n’existe que par portions :"
+      },
+      "computed": {
+        "queue": "Chaque électron est calculé séparément. Tous les 4,9 volts du trajet, une portion devient due. Elle n’est payée qu’au choc suivant, un bout de chemin aléatoire plus loin, et jamais avant la précédente. C’est une file d’attente, comme à une caisse. Le hasard vient d’un générateur de nombres aléatoires.",
+        "sum": "La ligne du graphique se passe du hasard. Pour chaque nombre de portions encore dues, la probabilité est reportée d’une échéance à la suivante. Puis on additionne la part de chaque groupe qui atteint la plaque.",
+        "real": "Un vrai tube est plus que le modèle. Le mercure a trois paliers très proches, à 4,67, 4,89 et 5,46 eV. Dans une mesure de 2006, l’écart d’une chute à l’autre passait de 4,78 à 5,03 volts. Les chercheurs l’expliquent par des électrons qui font leur choc tard et cèdent alors plus que le palier le plus bas. Dans le modèle, tous perdent autant et, si le trajet jusqu’au choc est court, l’écart reste le même.",
+        "left_out": "Le trajet moyen jusqu’au choc est réglé au départ sur 0,05 mm ; cette mesure trouvait 0,097 mm à 145 °C et 0,022 mm à 190 °C. Pour le néon, elle trouvait 0,17 à 0,18 mm, dans un tube de 6 mm. La page part là aussi de 0,05 mm et calcule avec les mêmes 7 mm. Sont omis l’énergie des électrons à la sortie du fil, la tension entre métaux différents, qui décale toute la courbe, et l’arrachement d’électrons aux atomes. On montre la part, non le courant : dans le vrai tube, ses pics sont de plus en plus hauts."
+      },
+      "symbols": {
+        "E": "énergie de l’électron",
+        "e": "charge de l’électron, en valeur absolue",
+        "U": "tension entre fil et grille",
+        "x": "position, depuis le fil",
+        "L": "distance du fil à la grille",
+        "dE": "énergie que coûte en moyenne un rebond",
+        "m": "masse de l’électron",
+        "M": "masse de l’atome",
+        "q": "part des électrons qui ont encore leur portion après le trajet s",
+        "s": "trajet depuis que l’énergie suffit pour la portion",
+        "ell": "trajet moyen jusqu’au choc",
+        "P": "part qui atteint la plaque",
+        "V": "tension contraire",
+        "lambda": "longueur d’onde de la lumière",
+        "h": "constante de Planck",
+        "c": "vitesse de la lumière",
+        "E1": "une portion : 4,9 eV pour le mercure, 18,7 eV pour le néon",
+        "xk": "endroit où la k-ième portion est cédée",
+        "sk": "trajet aléatoire jusqu’au choc, ℓ en moyenne",
+        "k": "numéro de la portion",
+        "n": "nombre de portions encore dues",
+        "pn": "probabilité que n portions soient encore dues à la grille",
+        "r": "ce qui reste à la grille une fois toutes les portions cédées"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "franckhertz_e": "charge de l’électron, en valeur absolue",
+        "franckhertz_E1": "une portion : 4,9 eV pour le mercure, 18,7 eV pour le néon",
+        "franckhertz_lambda": "longueur d’onde de la lumière",
+        "franckhertz_h": "constante de Planck",
+        "franckhertz_c": "vitesse de la lumière",
+        "franckhertz_m": "masse de l’électron",
+        "franckhertz_L": "distance du fil à la grille",
+        "franckhertz_U": "tension entre fil et grille",
+        "franckhertz_P": "part qui atteint la plaque",
+        "franckhertz_V": "tension contraire",
+        "franckhertz_ell": "trajet moyen jusqu’au choc",
+        "franckhertz_r": "ce qui reste à la grille une fois toutes les portions cédées",
+        "franckhertz_U1": "tension où la part chute pour la première fois",
+        "franckhertz_dU": "écart moyen d’une chute à l’autre",
+        "franckhertz_U412": "tensions à la 4e et à la 12e chute",
+        "franckhertz_v": "vitesse de l’électron",
+        "franckhertz_x1": "position de la première couche lumineuse, depuis le fil",
+        "franckhertz_q0": "part qui a encore sa portion à la grille"
+      },
+      "cases": {
+        "franckhertz": {
+          "first": {
+            "title": "La première chute : 4,9 V",
+            "setting": "Dans le tube, du mercure ; tension 4,9 V, tension contraire 1,5 V, trajet jusqu’au choc 0,05 mm.",
+            "reads": "La part chute dès que la tension suffit pour une portion entière.",
+            "why": "Vérifie où la courbe calculée chute pour la première fois. Elle est parcourue par pas d’un dixième de volt."
+          },
+          "spacing": {
+            "title": "D’une chute à l’autre : 4,89 V mesurés",
+            "setting": "Dans le tube, du mercure ; tension 40 V, tension contraire 1,5 V, trajet jusqu’au choc 0,05 mm.",
+            "reads": "La tension de la 4e à la 12e chute d’un vrai tube, divisée par huit.",
+            "why": "Vérifie l’écart sur une mesure de 2006. La page a partout 4,9 ; 0,5 % est admis, car les écarts réels passent de 4,78 à 5,03 V et seule leur moyenne est comparée."
+          },
+          "light": {
+            "title": "La lumière du mercure : 253,6 nm",
+            "setting": "Dans le tube, du mercure ; tension 4,9 V, tension contraire 1,5 V, trajet jusqu’au choc 0,05 mm.",
+            "reads": "Plus la portion est grande, plus l’onde de la lumière qui l’emporte est courte.",
+            "why": "Vérifie si 4,9 eV correspondent à la raie que nomment Franck et Hertz. La page donne 253,0 nm ; 0,3 % est admis, car 4,9 est arrondi."
+          },
+          "speed": {
+            "title": "Vitesse d’un électron de 4,9 eV : 1,3 million de m/s",
+            "setting": "Dans le tube, du mercure ; tension 4,9 V, tension contraire 1,5 V, trajet jusqu’au choc 0,05 mm.",
+            "reads": "La vitesse découle de l’énergie de mouvement.",
+            "why": "Vérifie la conversion de l’énergie en vitesse. La page donne 1,313 million de m/s ; 1,5 % est admis, car la source arrondit à deux chiffres."
+          },
+          "neon": {
+            "title": "Néon à 37,4 V : la première couche à 3,5 mm",
+            "setting": "Dans le tube, du néon ; tension 37,4 V, tension contraire 1,5 V, trajet jusqu’au choc 0,05 mm.",
+            "reads": "Là où l’énergie gagnée suffit pour la première fois à une portion, le gaz brille.",
+            "why": "Vérifie la position de la couche lumineuse. La source la situe, à 37,4 volts, à mi-chemin entre fil et grille ; avec les 7 mm que prend cette page, cela fait 3,5 mm."
+          },
+          "share": {
+            "title": "Vapeur ténue à 6,9 V : 25,9 % arrivent",
+            "setting": "Dans le tube, du mercure ; tension 6,9 V, tension contraire 1,5 V, trajet jusqu’au choc 0,5 mm.",
+            "reads": "Deux groupes : ceux qui ont encore leur portion continuent avec toute leur énergie, les autres avec le reste.",
+            "why": "Vérifie la part là où une seule portion au plus est due et où on peut la calculer à la main. Pour cela, le trajet jusqu’au choc est dix fois plus long qu’au départ.",
+            "step": "Aucune source ne donne ce nombre. À 6,9 V, une portion est due sur les derniers 2,0 V du trajet, soit 2,03 mm. Après 2,03 mm, 1,7 % ne l’ont pas encore cédée. Des deux groupes, la tension contraire retire la part dont le mouvement vers l’avant ne suffit pas."
+          }
+        }
+      }
+    }
+  }
+}

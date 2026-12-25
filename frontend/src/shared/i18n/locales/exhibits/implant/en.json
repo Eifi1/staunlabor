@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "implant": {
+      "at": {
+        "wires": "A cochlear implant can help people who are deaf or severely hard of hearing. It does not make sound louder but goes round the damaged parts of the ear: a processor splits the sound into channels, and small electrodes in the inner ear use them to stimulate the auditory nerve directly. It does not restore normal hearing.",
+        "try": "Send a tune through 4 channels, then through 20, and after that five sung vowels. Switch the sound on and compare with the original. What gets through, what is lost?"
+      },
+      "view_channels": "One round, time to the right, pitch upwards: the sound as lines, and the channels it falls into as areas.",
+      "view_levels": "One moment: the tones of the sound as sticks and the strength of every channel as bars, low tones left, high ones right.",
+      "view_trick": "How much is left of the vowels and of the tune's steps, for 1 to 32 channels.",
+      "view": {
+        "in": "what goes in: the tones of the sound",
+        "out": "what comes out: how strong each channel is",
+        "vowel": "Vowel “{{vowel}}”",
+        "note": "Note {{note}} of {{notes}}"
+      },
+      "levels_caption": "Of the pattern of sticks a single number is left for each channel: the height of its bar. Where in it the sticks stood, the nerve is not told.",
+      "trick": {
+        "axis": "Number of channels",
+        "vowels": "vowels named rightly",
+        "tune": "steps of the tune that are left",
+        "caption": "In the model, averaged over 12 keys of the tune and 11 pitches of the voice."
+      },
+      "play": {
+        "title": "Send sounds through the channels",
+        "hint": "The round repeats without end until you pause it.",
+        "sound": "What goes in",
+        "sounds": {
+          "tune": "Tune",
+          "vowels": "Vowels"
+        },
+        "heard": "What you hear",
+        "heards": {
+          "original": "Original",
+          "tones": "Channels as tones",
+          "noise": "Channels as noise"
+        },
+        "take": "{{channels}} channels",
+        "channels": "Number of channels",
+        "channels_hint": "All of the same length in the inner ear, together from 100 to 8000 Hz. The marks stand at 4 and 20.",
+        "note_hz": "First note of the tune",
+        "note_hz_hint": "Whistled, so in pure tones. At first it is the C that lies three semitones above the A of 440 Hz on a piano.",
+        "voice_hz": "Pitch of the voice",
+        "voice_hz_hint": "How high the vowels are sung. At first 120 Hz.",
+        "sound_hint": "Turn the volume down first. Your browser computes the sounds. It is a simulation for healthy ears, as research uses it; what it sounds like with an implant this page cannot show. Nothing is stored.",
+        "caption": "The stronger the colour, the stronger the channel. Notes in the same channel come out alike. Anything weaker than 50 dB below the whole sound is not drawn.",
+        "vowels_tile": "Vowels told apart, of {{of}}",
+        "changes_tile": "Steps of the tune left, of {{of}}",
+        "off_tile": "Note off by at most, in semitones",
+        "wide_tile": "One channel in the inner ear",
+        "status": {
+          "tune_none": "All notes of the tune land in the same channel. The melody is gone, the rhythm remains.",
+          "tune_some": "Steps of the tune that are left: {{kept}} of {{changes}}. In the others both notes land in the same channel and come out alike.",
+          "tune_all": "All {{changes}} steps are left: notes next to each other always land in different channels.",
+          "vowels_one": "A single channel: all vowels come out alike.",
+          "vowels_all": "In the model all five vowels can still be told apart: each fills the channels differently.",
+          "vowels_some": "Vowels the model names rightly: {{right}} of 5. It mistakes the others."
+        }
+      },
+      "sweet": {
+        "answer": "It tells the auditory nerve only how strong the sound is at the moment in each range of pitch. Which tones lie in the range it does not say. For a vowel that is enough: it is a coarse pattern of strong and weak ranges. A melody lies in the very part that is lost.",
+        "numbers": "In the model, 96 % of the vowels can be told with 4 channels, but only 12 % of the tune's steps are left. With 20 channels it is all the vowels and 62 % of the steps, with 32 channels 86 %.",
+        "people": "People show the same, with numbers of their own: in one experiment speech was understood well with only three channels (Shannon and others, 1995). To recognise familiar melodies without their rhythm, people with normal hearing needed as many as 32 (Kong and others, 2004)."
+      },
+      "model": {
+        "intro": "The processor works like a vocoder: it splits the sound into channels, measures the strength in each and throws the fine wave away.",
+        "bands": "This is where the channels' edges lie: pieces of the inner ear of equal length, turned into pitches with Greenwood's map.",
+        "bands_numbers": "With 4 channels each piece is 6.3 mm long, with 20 it is 1.3 mm. In a healthy ear some 30 of its own filters would fit side by side into this range. Real processors have tables of their own; the equal pieces are this page's choice.",
+        "strength": "The strength of a channel is the root mean square of what it lets through. For a steady sound that is a sum over the partial tones in the channel.",
+        "lost": "The formula only knows how large the partial tones are, not where in the channel they lie. So two notes in the same channel sound alike afterwards. Real implants pass on a remnant: where the strength wavers in time with the voice, its pitch can be guessed, mostly up to 300 or 500 Hz.",
+        "output": "This is how the page makes the channels audible: for each a fixed tone in its middle, as strong as measured. As noise, many random tones from the channel take its place.",
+        "studies": "If the envelope of one sound is given the fine wave of another, the envelope decides which words are understood and the fine wave which pitch is heard (Smith, Delgutte and Oxenham, 2002). An implant passes on mainly the envelope. And people with implants did recognise melodies mostly by their rhythm (Kong and others, 2004).",
+        "nerve": "More wires do not help without limit. The implants in a review of 2008 have 12 to 22 electrodes. Yet in an experiment of 2001 their users understood speech better and better only up to some seven or eight electrodes; people with normal hearing went on gaining in the simulation up to at least 20 channels (Friesen and others). In the model each channel is on its own; in the ear one electrode's current also reaches its neighbours.",
+        "to_cochlea": "Why every pitch has its place in the inner ear:",
+        "to_vowels": "How a buzz turns into five vowels:"
+      },
+      "computed": {
+        "closed": "Closed formulas, no steps in time. Whether a vowel can still be told is decided by comparing it with the five known patterns:",
+        "compare": "For every known vowel v the page measures, in decibels, how far each channel is from that vowel's pattern. If all are off by the same amount, the sound is only louder or softer. The vowel with the least scatter wins.",
+        "listener": "This listener is a calculator: it knows the patterns exactly, hears no background noise and uses even very faint channels. It shows what the channels still contain, not what a person understands. For a voice of 120 Hz two channels are enough for it.",
+        "sound": "Tune and vowels are computed: the tune from pure tones, the vowels from the partial tones of a voice in the throat shapes that Story measured by magnetic resonance. All notes and vowels are equally strong.",
+        "left_out": "Left out: consonants and everything that changes quickly in a sound; the squeezing of loudness into the nerve's narrow range; that some devices send only the strongest channels at any moment; that an electrode 25 mm deep in the inner ear sits only at the place of some 513 Hz, so that everything arrives higher; and that hearing with an implant has to be learnt."
+      },
+      "symbols": {
+        "f": "edge number i between the channels, from 0 to N",
+        "x": "its place in the inner ear, as a share of its length of 35 mm, from the inner end; x₀ belongs to 100 Hz, x_N to 8000 Hz",
+        "N": "number of channels",
+        "E": "strength in channel i",
+        "s": "sound in channel i",
+        "T": "time over which the mean is taken",
+        "a": "amplitude of partial tone h, for all partial tones in channel i",
+        "y": "sound that comes out",
+        "m": "pitch in the middle of channel i",
+        "t": "time",
+        "D": "scatter of the differences from vowel v",
+        "d": "difference in channel i",
+        "mean": "mean of all differences",
+        "V": "power the known vowel v would bring into channel i"
+      }
+    },
+    "checks": {
+      "cases": {
+        "implant": {
+          "wide": {
+            "title": "One channel of four: 6.337 mm",
+            "setting": "4 channels.",
+            "reads": "Greenwood's map for humans, 35 mm long, sounds from 100 to 8000 Hz.",
+            "why": "Checks that the channels are pieces of the inner ear of equal length.",
+            "step": "The map turned round: 100 Hz lies at 0.0817 of the length, 8000 Hz at 0.8059. The distance times 35 mm, divided by 4."
+          },
+          "ear": {
+            "title": "The healthy ear's filters: 29.92",
+            "setting": "The processor's range, 100 to 8000 Hz.",
+            "reads": "The scale counts the ear's filters below a pitch: 21.4 · log₁₀(1 + 4.37 · f), f in kHz.",
+            "why": "Checks how many filters the healthy ear has in the same range. The source rounds 21.33 to 21.4, so the page is 0.3 % off."
+          },
+          "sixth": {
+            "title": "The tune's highest note: 880 Hz",
+            "setting": "The tune starts on the C above the A of 440 Hz.",
+            "reads": "On the piano the sixth A has 880 Hz; the tune climbs from C to A.",
+            "why": "Checks the pitches of the tune."
+          },
+          "changes": {
+            "title": "20 channels: 5 of 7 steps",
+            "setting": "The tune from 523.3 Hz, 20 channels.",
+            "reads": "The notes of the tune, without repeats: C G A G F E D C.",
+            "why": "Checks which steps of the tune are left.",
+            "step": "For every note one counts the channels' edges below it: 5, 7, 8, 7, 7, 6, 6, 5. Twice the same number stands side by side, at G–F and E–D. 5 changes are left."
+          },
+          "off": {
+            "title": "Off by 6.63 semitones",
+            "setting": "The tune from 523.3 Hz, 4 channels.",
+            "reads": "Greenwood's map; twelve semitones are a doubling.",
+            "why": "Checks how far the channel's tone is from the whistled one.",
+            "step": "The second of four channels has its middle at 767.4 Hz. That is 1.466 times the first note, so 6.63 semitones more. The other notes are nearer."
+          },
+          "power": {
+            "title": "Vowel “a”, second channel: 0.899",
+            "setting": "Vowels at 120 Hz, 4 channels.",
+            "reads": "The processor filters the sound and takes the envelope; by Parseval the mean square is the sum over the partial tones.",
+            "why": "Checks a channel's strength on the sound itself.",
+            "step": "The wave of the “a” is worked out at 400 points of one period, once whole, once with only the partial tones from 444 to 1269 Hz. The ratio of the mean squares is 0.899."
+          }
+        }
+      },
+      "symbols": {
+        "implant_x": "place in the inner ear, as a share of the length from the inner end",
+        "implant_f": "pitch",
+        "implant_Delta": "length of one channel",
+        "implant_n": "number of filters side by side",
+        "implant_k": "number of the channel, counted from 0, for the notes of the tune",
+        "implant_delta": "distance in semitones",
+        "implant_p": "the second channel's share of the power",
+        "implant_s2": "sound in the second channel",
+        "implant_s": "whole sound",
+        "implant_T": "length of one period"
+      }
+    }
+  }
+}

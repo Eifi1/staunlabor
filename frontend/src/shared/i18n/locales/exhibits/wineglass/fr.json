@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "wineglass": {
+      "at": {
+        "glass": "Faites tourner un verre de vin et posez-le. Au-dessus du vin, un mince film reste sur le verre. À son bord supérieur, le liquide s’accumule en un bourrelet, d’où redescendent des gouttes. On les appelle larmes ou jambes.",
+        "you": "Vous voyez ici la paroi du verre très agrandie. Choisissez une boisson, posez le couvercle et modifiez l’air, la paroi et le film."
+      },
+      "view_scene": "À gauche, la paroi du verre de face avec le vin, le film, le bourrelet et les larmes ; à droite, le film en coupe avec sa vitesse",
+      "view_chart": "La vitesse du film selon la teneur en alcool",
+      "scene": {
+        "now": "{{s}} s, film haut de {{mm}} mm",
+        "lid": "Couvercle",
+        "front": "Le verre de face",
+        "skin": "Surface {{v}} mm/s",
+        "cut": "Film en coupe, {{um}} μm"
+      },
+      "chart": {
+        "caption": "La vitesse à laquelle le film monte sans couvercle, selon la teneur en alcool. Le point est votre boisson ; couvercle posé, un anneau montre ce qu’il en serait sans lui.",
+        "best": "maximum à {{pct}} %",
+        "speed": "Vitesse moyenne, mm/s",
+        "strength": "Alcool, pour cent en volume"
+      },
+      "play": {
+        "title": "Faites pleurer le vin",
+        "hint": "Regardez le film monter, puis posez le couvercle. Une autre boisson ou le couvercle font tout recommencer.",
+        "caption": "Le film monte de 10 mm ; de côté, il est énormément élargi. Les flèches montrent dans quel sens il coule à chaque profondeur. La vitesse d’une larme est dessinée, pas calculée.",
+        "beer": "Bière",
+        "wine": "Vin",
+        "port": "Porto",
+        "spirit": "Eau-de-vie",
+        "lid": "Couvercle posé",
+        "lid_hint": "Dessous, l’air est saturé d’alcool ; plus rien ne s’évapore.",
+        "strength_pct": "Teneur en alcool",
+        "strength_pct_hint": "En pour cent du volume, comme sur la bouteille.",
+        "air_mm": "Air calme au-dessus du film",
+        "air_mm_hint": "L’alcool doit traverser cette couche. Un courant d’air l’amincit, et il s’en évapore plus.",
+        "slope_deg": "Pente de la paroi",
+        "slope_deg_hint": "90° est vertical. Sur une paroi raide, le poids tire davantage.",
+        "film_um": "Épaisseur du film",
+        "film_um_hint": "En millièmes de millimètre. Dans un vrai verre, elle s’établit d’elle-même.",
+        "status": {
+          "climbs": "Le film monte à {{v}} mm/s en moyenne.",
+          "gathers": "Le film est en haut et remplit le bourrelet.",
+          "weeps": "Dans le modèle, de nouvelles larmes se détachent toutes les {{every}} s.",
+          "drains": "Rien ne s’évapore, rien ne tire. Le film descend à {{v}} mm/s.",
+          "dry": "Le film s’est écoulé. Retirez le couvercle."
+        },
+        "mean": "Vitesse moyenne",
+        "mean_up": "vers le haut",
+        "mean_down": "vers le bas",
+        "stress": "Traction à la surface",
+        "stress_note": "pour monter, il faut {{need}} Pa",
+        "leaves": "Alcool qui s’évapore",
+        "tension": "Tension superficielle",
+        "back": "Couche qui descend contre le verre",
+        "cold": "Traction due au refroidissement",
+        "every": "Temps entre les larmes"
+      },
+      "sweet": {
+        "trick": "Parce qu’il est d’abord monté. L’alcool s’évapore du mince film, et il reste plus d’eau. L’eau a la tension superficielle la plus forte : la surface du film est tirée vers le haut et entraîne le liquide. En haut, il s’accumule jusqu’à ce que le bourrelet se brise en gouttes, que leur poids fait redescendre.",
+        "lid": "La preuve, c’est un couvercle. Dessous, l’air se sature d’alcool, plus rien ne s’évapore et la traction disparaît. Dans ce modèle, le film descend alors à 1,3 mm/s, au lieu de monter à 0,68 mm/s en moyenne. Qu’un vin à nombreuses larmes soit meilleur est d’ailleurs faux."
+      },
+      "model": {
+        "intro": "Le modèle considère le morceau de film entre le vin et le bourrelet, partout de même épaisseur. Il suit le raisonnement de Venerus et Nieto Simavilla, de 2015.",
+        "film": "La traction à la surface fait monter le film, son poids le fait descendre, la viscosité freine les deux. On obtient sa vitesse moyenne, positive vers le haut.",
+        "numbers": "Le vin de cette page a 13 % d’alcool, son film est épais de 30 μm, la paroi est inclinée à 45°. Pour monter, le film a besoin d’une traction de 0,14 Pa, et il en reçoit 0,21. Il monte donc à 0,68 mm/s en moyenne, sa surface à 2,0 mm/s.",
+        "pull": "La traction se crée d’elle-même. En montant, le film perd de l’alcool, c’est le premier terme du crochet, et il refroidit en s’évaporant, c’est le second. Les deux augmentent sa tension superficielle. Plus il monte lentement, plus les différences sont grandes et plus la traction est forte.",
+        "best": "Dans ce modèle, c’est une boisson à environ 10 % d’alcool qui monte le plus vite, presque un vin. Il s’évapore davantage des plus fortes, mais leur tension superficielle change moins, et jusqu’à 40 % elles deviennent plus visqueuses. Le sommet est plat : une bière à 5 % atteindrait 0,60 mm/s, une eau-de-vie à 40 % 0,50 mm/s. Au quotidien, ce sont les vins forts qui passent pour pleurer ; ce modèle ne l’explique pas.",
+        "cooling": "Ici, 16 % de la traction vient du refroidissement. Venerus et Nieto Simavilla estiment sa part plus grande, comparable à celle de l’alcool. Pourtant, le film du modèle refroidit même trop : de 3,4 °C par centimètre, un peu plus de trois fois ce qu’a vu leur caméra infrarouge. Le modèle laisse de côté que le verre et l’air réchauffent le film.",
+        "tears": "En haut, le film remplit un bourrelet de section A. Au bout du temps T, il est plein. Il se brise alors comme un jet de liquide de rayon R, en gouttes espacées de λ.",
+        "ridge": "Le modèle ne calcule pas la taille du bourrelet. On suppose un arc plat de 1,5 mm de rayon qui touche le verre à 30° ; le rayon est lu sur une photo des deux chercheurs. Des larmes se détachent alors toutes les 10 secondes, à 14 mm les unes des autres, de 3 mm³ chacune.",
+        "link_tension": "Avec quelle force une surface d’eau retient :",
+        "link_still": "Pourquoi l’alcool s’échappe plus facilement que l’eau :"
+      },
+      "computed": {
+        "speed": "En mettant la traction dans la première équation, il reste une équation du second degré pour la vitesse. V est la vitesse à laquelle le film descend sans traction. Établie pour cette page, car les formules de l’article manquaient dans le texte lu.",
+        "leaves": "Voici combien d’alcool s’évapore par mètre carré : la vapeur au-dessus du liquide s’éloigne à travers une couche d’air calme.",
+        "table": "Densité, tension superficielle et viscosité viennent d’un tableau pour l’éthanol dans l’eau. Une courbe propre à cette page passe par ses tensions superficielles, sans s’en écarter de plus de 0,5 mN/m. Par degré de refroidissement, la tension augmente de 0,1 mN/m ; c’est une hypothèse, entre les valeurs de l’eau et de l’éthanol.",
+        "left_out": "Absents du modèle : l’eau qui s’évapore aussi, la chaleur du verre et de l’air, le pied courbe du film, ce qui retient le bourrelet et la vitesse d’une larme. Sans couvercle, le film du modèle monte toujours, parfois très lentement. Sur un vrai verre, sa propreté peut déjà décider si l’on voit des larmes."
+      },
+      "symbols": {
+        "v": "vitesse moyenne du film, positive vers le haut",
+        "tau": "traction à la surface du film, par unité d’aire",
+        "h": "épaisseur du film",
+        "mu": "viscosité",
+        "G": "poids par volume, la part le long de la paroi",
+        "rho": "masse volumique",
+        "g": "accélération de la pesanteur",
+        "alpha": "pente de la paroi par rapport à l’horizontale",
+        "S": "ce que l’évaporation fournit de traction",
+        "F": "alcool qui s’évapore par aire et par temps",
+        "gw": "de combien la tension superficielle baisse avec l’alcool",
+        "w": "part de l’alcool en masse",
+        "gT": "de combien la tension superficielle augmente par degré de refroidissement",
+        "L": "chaleur de vaporisation de l’alcool",
+        "c": "chaleur massique du film",
+        "T": "temps entre deux rangées de larmes",
+        "A": "section du bourrelet plein",
+        "R": "rayon du bourrelet",
+        "V": "vitesse à laquelle le film descend sans traction",
+        "D": "la facilité avec laquelle la vapeur d’alcool diffuse dans l’air",
+        "ell": "épaisseur de la couche d’air calme",
+        "x": "part de l’alcool parmi les molécules",
+        "a": "combien l’alcool quitte plus volontiers le mélange que l’alcool pur",
+        "p": "pression de vapeur de l’alcool pur",
+        "M": "masse molaire de l’alcool",
+        "Rg": "constante des gaz",
+        "T0": "température de la pièce, 298 K",
+        "lambda": "espacement des larmes"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wineglass_v": "vitesse moyenne du film, positive vers le haut",
+        "wineglass_rho": "masse volumique",
+        "wineglass_g": "accélération de la pesanteur",
+        "wineglass_alpha": "pente de la paroi par rapport à l’horizontale",
+        "wineglass_h": "épaisseur du film",
+        "wineglass_mu": "viscosité",
+        "wineglass_tau": "traction à la surface du film, par unité d’aire",
+        "wineglass_tau0": "traction à partir de laquelle la surface coule vers le haut",
+        "wineglass_gamma": "tension superficielle",
+        "wineglass_w": "part de l’alcool en masse",
+        "wineglass_F": "alcool qui s’évapore par aire et par temps",
+        "wineglass_lambda": "espacement des larmes",
+        "wineglass_R": "rayon du bourrelet"
+      },
+      "cases": {
+        "wineglass": {
+          "lid": {
+            "title": "Sous le couvercle",
+            "setting": "Le vin de cette page, couvercle posé.",
+            "reads": "La vitesse moyenne du film ; négative signifie vers le bas.",
+            "why": "Vérifie le poids et la viscosité, sans aucune traction."
+          },
+          "film": {
+            "title": "Traction contre poids",
+            "setting": "Le vin de cette page sans couvercle.",
+            "reads": "La vitesse moyenne du film.",
+            "why": "Vérifie que la vitesse de la page suit la loi du film quand on calcule la traction à la main avec les mêmes hypothèses.",
+            "step": "L’évaporation dit de combien le film s’affaiblit et se refroidit en chemin, d’où la traction : plus le film est lent, plus elle est forte. On cherche la vitesse à laquelle la traction et la loi du film s’accordent. C’est à 0,2051 Pa : 2,012 mm/s vers le haut, 1,335 mm/s vers le bas."
+          },
+          "skin": {
+            "title": "Ce qu’il faut à la surface",
+            "setting": "Le vin de cette page sans couvercle.",
+            "reads": "La traction à partir de laquelle la surface du film monte.",
+            "why": "Compare avec l’estimation grossière de Venerus et Nieto Simavilla."
+          },
+          "tension": {
+            "title": "Le vin tire moins que l’eau",
+            "setting": "13,8 % en volume, soit 11,1 % en masse.",
+            "reads": "La tension superficielle de la boisson.",
+            "why": "Vérifie la courbe de la page sur une valeur absente de son tableau."
+          },
+          "evaporation": {
+            "title": "Sur la balance du laboratoire",
+            "setting": "60 % en volume, soit 52 % en masse, sous 2,2 mm d’air calme.",
+            "reads": "L’alcool qui s’évapore par mètre carré et par seconde.",
+            "why": "Compare avec une pesée de Hosoi et Bush. Les 2,2 mm sont choisis pour que l’alcool pur s’évapore dans le modèle aussi vite que chez eux. Leurs 60 % sont lus ici en volume, comme leur tableau 3 compte la concentration ; la mesure elle-même ne le précise pas."
+          },
+          "spacing": {
+            "title": "Des larmes espacées",
+            "setting": "Le vin de cette page sans couvercle.",
+            "reads": "La distance d’une larme à l’autre.",
+            "why": "Vérifie la loi de Rayleigh sur la rupture d’un jet. Le rayon, 1,5 mm, est supposé."
+          }
+        }
+      }
+    }
+  }
+}

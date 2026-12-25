@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "ionwind": {
+      "at": {
+        "wires": "Qualche filo sottile, dietro una griglia collegata a terra e, in mezzo, solo aria. Con i fili a 20 000 volt, la fiamma della candela dietro la griglia si piega. Non gira nulla.",
+        "page": "Qui si regolano la tensione e la distanza e si vede quanto vento ne esce e quanto costa. La pagina spiega l’esperimento, non è una guida per costruirlo."
+      },
+      "view_scene": "I fili, la griglia, gli ioni in mezzo e la candela dietro",
+      "view_chart": "Il vento a ogni tensione",
+      "view_trick": "Il cammino di uno ione in aria e nel vuoto",
+      "play": {
+        "title": "Accendere la tensione",
+        "hint": "Aumenti la tensione e avvicini i fili alla griglia. Troppo vicino, e ci sono scintille invece del vento.",
+        "edge": "Appena prima della scintilla",
+        "voltage": "Tensione",
+        "voltage_hint": "Tra i fili e la griglia collegata a terra. Il vento cresce con ciò che supera la tensione d’innesco.",
+        "gap": "Distanza",
+        "gap_hint": "Dai fili alla griglia. Più vicino dà più vento, ma meno spinta per watt.",
+        "onset": "Tensione d’innesco",
+        "onset_hint": "Da qui in poi il filo crea ioni. Dipende dal filo, dalla distanza e dall’aria; la pagina suppone 7 kV.",
+        "area": "Superficie",
+        "area_hint": "Il vento esce da questa superficie. Cambia la spinta e la potenza, non la velocità.",
+        "wind_short": "Vento",
+        "caption": "A sinistra i fili sottili visti di punta, come punti; al centro la griglia. In mezzo vanno alla deriva gli ioni (più spinta, più punti); i tratti sono l’aria trascinata. Tutto è disegnato molto più lento di com’è.",
+        "status": {
+          "wind": "Soffia a {{wind}} m/s. La spinta di {{force}} mN reggerebbe {{grams}} g e richiede {{power}} W.",
+          "off": "Fino a {{onset}} kV il filo qui non crea ioni: niente corrente, niente vento, la fiamma sta dritta.",
+          "spark": "{{kv}} kV su {{gap}} mm: scoccano scintille e la pagina non calcola più il vento. Questa distanza qui non regge più di {{limit}} kV."
+        },
+        "tiles": {
+          "wind": "Vento",
+          "ions": "Ioni in media",
+          "force": "Spinta",
+          "current": "Corrente",
+          "power": "Potenza",
+          "economy": "Spinta per kilowatt",
+          "share": "Potenza nel vento"
+        }
+      },
+      "chart": {
+        "wind": "Vento, m/s",
+        "voltage": "Tensione, kV",
+        "spark": "grigio: scintille",
+        "caption": "Il vento a ogni tensione, per la distanza e la tensione d’innesco scelte. Il punto è la Sua regolazione."
+      },
+      "trick": {
+        "air": "in aria",
+        "vacuum": "nel vuoto",
+        "caption": "Uno ione in viaggio dal filo alla griglia. In alto urta una molecola dopo l’altra; in basso cade libero, sempre più veloce. A destra, quanto slancio cede, contando uno quello nel vuoto."
+      },
+      "model": {
+        "intro": "Vicinissimo a un filo sottile il campo elettrico è così forte da caricare molecole d’aria. Queste particelle cariche si chiamano ioni. Il campo le tira verso la griglia, ma lungo la strada urtano di continuo altre molecole. Perciò non vanno sempre più veloci: vanno alla deriva solo tanto in fretta quanto è forte il campo dove si trovano. Quello che il campo tira su di loro, lo passano all’aria urto dopo urto.",
+        "current": "La corrente attraverso la superficie A. In questo modello non ne passa di più: gli ioni nello spazio trattengono i successivi con la propria carica. Il filo crea ioni solo sopra la tensione d’innesco V₀. La pagina suppone che questa corrente massima scorra su tutta la superficie.",
+        "push": "La spinta sull’aria. Più lunga è la strada, più a lungo il campo tira ogni ione; e meno mobile è lo ione, più tardi arriva e più cede.",
+        "wind": "Il vento massimo che la spinta può muovere dietro la griglia: la sua pressione F/A diventa tutta movimento.",
+        "numbers": "La pagina comincia con 20 kV su 3 cm e una superficie di 100 cm². Scorrono allora 94 µA. Spingono con 19 mN, il peso di 1,9 g, e il vento arriva a 1,8 m/s. Gli ioni vanno alla deriva in media a 65 m/s. In questo modello sono sempre 37 volte più veloci del vento.",
+        "cost": "Quanto costa il vento: corrente per tensione. Un watt spinge tanto più quanto maggiore è la distanza e minore la tensione. η è la parte della potenza che sta nel vento. Il 2 c’è perché alla griglia aperta l’aria va ancora a metà della velocità finale.",
+        "cost_numbers": "Con i valori iniziali sono 1,9 W: 10 N di spinta per kilowatt, e lo 0,9 % della potenza sta nel vento. Il resto diventa calore. Questo modello non supera mai l’1,4 %. Nel 2018 un ricercatore parlò su Physics World di «solo qualche per cento» per il vento ionico.",
+        "measured": "È stato anche misurato. Nel 2013 un metro di filo spingeva con circa 57,5 mN da Moreau e colleghi, a 20 kV e 3 cm (letto da un grafico). Se si dà al filo una striscia larga quanto la distanza, il modello arriva a 56 mN. Non è sempre così vicino. A 10 kV Moreau misurò circa 8,5 mN, e il modello dà solo 3 mN. E a 24 kV su 2 cm, oltre il limite di scintilla di questa pagina, darebbe 144 mN, e ne furono misurati circa 119."
+      },
+      "computed": {
+        "closed": "Qui nulla è simulato passo per passo: corrente, spinta, vento e costo seguono direttamente dalle formule. Mettendo la corrente nella spinta, la mobilità degli ioni sparisce.",
+        "pressure": "In questo modello la spinta su ogni metro quadrato dipende solo dalla tensione sopra V₀ e dalla distanza. A distanza doppia restano un quarto della spinta e metà del vento, ma ogni watt spinge il doppio.",
+        "assumed": "Tre valori sono supposti. 7 kV prima che compaiano ioni: tanto servì in un esperimento con un filo di 0,1 mm perché si potesse misurare una spinta. Scintille sopra 1 kV al millimetro, perché questi apparecchi hanno di solito 1 mm di distanza per kilovolt. E gas caldo che sale nella fiamma a 1,5 m/s; ne dipende solo quanto si piega la fiamma disegnata.",
+        "left_out": "Sono tralasciati la resistenza dell’aria di fili e griglia, come V₀ dipende dal filo, dalla distanza e dal tempo atmosferico, il vento che cala dietro la griglia, e il crepitio, il bagliore e l’ozono ai fili. Anche nella fiamma ci sono ioni, tirati da un campo; perciò la candela sta qui dietro la griglia collegata a terra. Se il vento la spenga, la pagina non lo calcola."
+      },
+      "sweet": {
+        "trick": "Sì, la corrente può fare vento, proprio perché gli ioni non avanzano come vorrebbero. Nel vuoto uno ione cadrebbe verso la griglia sempre più veloce e cederebbe il suo slancio solo lì. In aria urta di continuo molecole. Così impiega molto di più, il campo lo tira per tutto quel tempo, e tutto questo passa all’aria.",
+        "ion": "A sinistra lo slancio che uno ione cede all’aria lungo la strada, a destra quello con cui arriverebbe nel vuoto se pesasse come una molecola di azoto. A 20 kV e 3 cm quello a sinistra è 1860 volte più grande, con la stessa energia.",
+        "price": "Il vento però non diventa forte. A 1 kV al millimetro, in questo modello un metro quadrato reggerebbe al massimo 1 kg, richiederebbe 1,5 kW e soffierebbe a 4,1 m/s. Più tensione darebbe scintille.",
+        "plane": "Per un aereo è bastato: nel 2018 al MIT uno con 5 m di apertura alare e 40 000 volt si è tenuto in aria per 60 m, senza parti mobili nella propulsione. Cinque anni prima vi si erano misurati 110 N per kilowatt, contro i 2 N di un motore a reazione. Nel modello di questa pagina ci vorrebbe una distanza di 33 cm a 20 kV, e a ogni metro quadrato resterebbe un 121º della spinta a 3 cm. Parco e forte insieme, qui, non si può.",
+        "links": "Ioni che spingono nello spazio vuoto:"
+      },
+      "symbols": {
+        "I": "corrente",
+        "mu": "mobilità degli ioni in aria: la loro velocità per unità di campo",
+        "eps": "costante elettrica",
+        "V": "tensione tra i fili e la griglia",
+        "V0": "tensione d’innesco, oltre la quale si creano ioni",
+        "d": "distanza dei fili dalla griglia",
+        "A": "superficie da cui esce il vento",
+        "F": "spinta sull’aria",
+        "v": "velocità del vento",
+        "rho": "densità dell’aria",
+        "P": "potenza elettrica",
+        "eta": "parte della potenza che sta nel vento",
+        "e": "carica di uno ione, una carica elementare",
+        "m": "massa dello ione, qui quella di una molecola di azoto",
+        "pair": "slancio che uno ione cede in aria",
+        "pvac": "slancio con cui arriverebbe nel vuoto"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ionwind_I": "corrente",
+        "ionwind_mu": "mobilità degli ioni in aria: la loro velocità per unità di campo",
+        "ionwind_eps": "costante elettrica",
+        "ionwind_V": "tensione tra i fili e la griglia",
+        "ionwind_V0": "tensione d’innesco, oltre la quale si creano ioni",
+        "ionwind_d": "distanza dei fili dalla griglia",
+        "ionwind_A": "superficie da cui esce il vento",
+        "ionwind_F": "spinta sull’aria",
+        "ionwind_v": "velocità del vento",
+        "ionwind_rho": "densità dell’aria",
+        "ionwind_P": "potenza elettrica",
+        "ionwind_eta": "parte della potenza che sta nel vento",
+        "ionwind_e": "carica di uno ione, una carica elementare",
+        "ionwind_m": "massa dello ione, qui quella di una molecola di azoto",
+        "ionwind_pair": "slancio che uno ione cede in aria",
+        "ionwind_pvac": "slancio con cui arriverebbe nel vuoto"
+      },
+      "cases": {
+        "ionwind": {
+          "current": {
+            "title": "La corrente nello spazio: 93,5 µA",
+            "setting": "La pagina come comincia: 20 kV su 30 mm, tensione d’innesco 7 kV, 100 cm².",
+            "reads": "La corrente di ioni per superficie è 9·µ·ε·(φ − φ₀)²/(8·x³): la legge di Mott e Gurney, il limite dovuto alla carica spaziale, contato dalla tensione d’innesco. La spinta era misurabile da 7 kV.",
+            "why": "Verifica la corrente da cui segue tutto il resto. A mano: 13 000 V su 0,03 m danno 9,35 mA al metro quadrato, quindi 93,5 µA su 0,01 m²."
+          },
+          "wind": {
+            "title": "Il vento: 1,76 m/s",
+            "setting": "La pagina come comincia: 20 kV su 30 mm, tensione d’innesco 7 kV, 100 cm².",
+            "reads": "La velocità media del vento elettrico è v = √(2·I·d/(µ·ρ·A)). L’aria secca a 20 °C ha una densità di 1,2041 kg/m³.",
+            "why": "Verifica la velocità del disegno e del grafico. A mano: I·d/µ = 18,7 mN su 0,01 m² sono 1,87 Pa, e √(2 · 1,87/1,204) = 1,76 m/s."
+          },
+          "wire": {
+            "title": "Un metro di filo, misurato: 57,5 mN",
+            "setting": "20 kV su 30 mm. La superficie è di 300 cm²: una striscia lunga 1 m e larga 3 cm, quanto la distanza.",
+            "reads": "Le misure di Moreau a 30 mm sono nella figura 4 della fonte accanto al suo modello. Per esse gli autori adattarono la larghezza a 17 mm e contarono anche la resistenza dell’aria. Questa pagina prende la striscia adatta alle loro proprie misure: larga quanto la distanza, e senza resistenza dell’aria.",
+            "why": "Verifica la spinta con una misura e non con una formula. La pagina dà 56,1 mN. La tolleranza del 10 % è una sua scelta: il valore misurato è letto dalla figura e la larghezza della striscia è ripresa da altre misure."
+          },
+          "share": {
+            "title": "Quanto arriva al vento: 0,88 %",
+            "setting": "La pagina come comincia: 20 kV su 30 mm, tensione d’innesco 7 kV, 100 cm².",
+            "reads": "Un rotore aperto fermo richiede almeno la potenza √(T³/(2·ρ·A)) per la spinta T. Un ricercatore indica «solo qualche per cento» di resa per il vento ionico.",
+            "why": "Verifica quanto poco sta nel vento. A mano: 18,7 mN richiedono 16,5 mW nel vento, e se ne forniscono 1,87 W.",
+            "step": "Per l’aria lo spazio è come un rotore aperto della stessa superficie: entrambi alzano solo la pressione. La sua potenza, divisa per corrente per tensione, è la parte cercata."
+          },
+          "economy": {
+            "title": "Spinta per kilowatt al limite della scintilla: 6,67 N",
+            "setting": "20 kV su 20 mm: 1 mm di distanza per kilovolt.",
+            "reads": "La forza è F = I·d/k, con la mobilità k = 1,5·10⁻⁴ m²/(V·s) per l’aria; la distanza è di solito 1 mm per kV. Al MIT si misurarono 110 N per kilowatt; un motore a reazione ne dà 2. Nel 2018 vi volò così un aereo.",
+            "why": "Verifica quanto spinge un kilowatt quando il vento è più forte. A mano: 10⁻⁶ m/V diviso 1,5·10⁻⁴ sono 6,67 mN per watt. I 110 N misurati richiedono una distanza molto maggiore.",
+            "step": "La potenza è corrente per tensione. Dividendo la spinta I·d/µ per I·V, la corrente sparisce e resta d/(µ·V)."
+          },
+          "ion": {
+            "title": "Uno ione in aria e nel vuoto: 1856 a 1",
+            "setting": "La pagina come comincia: 20 kV su 30 mm, tensione d’innesco 7 kV, 100 cm².",
+            "reads": "Una particella carica in un gas accelera solo finché ha la velocità di deriva costante v = µ·E. Gli urti con le molecole neutre danno a queste lo slancio.",
+            "why": "Verifica il numero accanto al disegno del trucco. A mano: 3,20·10⁻¹⁷ N·s in aria contro 1,73·10⁻²⁰ N·s nel vuoto.",
+            "step": "In aria il campo tira con e·E e lo ione avanza di µ·E al secondo: sulla strada d fa e·d/µ. Nel vuoto l’energia e·V diventa tutta movimento, m·v²/2 = e·V, quindi m·v = √(2·e·m·V)."
+          }
+        }
+      }
+    }
+  }
+}

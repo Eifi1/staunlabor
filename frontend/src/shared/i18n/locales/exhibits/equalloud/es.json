@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "equalloud": {
+      "at": {
+        "tones": "Dos tonos suenan igual de fuertes: uno de 1000 Hz y uno grave de 50 Hz. Ya aquí el grave necesita para ello unas 150 veces más potencia. Baje ahora los dos en los mismos decibelios, como hace un mando de volumen.",
+        "try": "Fíjese en el cuadrado: resbala por debajo de la línea de igual sonoridad. En este modelo es lo que les pasa a los graves de la música baja. Las líneas valen para tonos puros y sueltos; la música es más que eso, pero la razón es la misma."
+      },
+      "view": "Líneas de igual sonoridad según la altura del tono; sobre ellas, un tono de 1000 Hz y otro, antes y después de bajar el volumen",
+      "view_knob": "Curvas: qué sonoridad conservan tonos de 50, 100 y 1000 Hz al bajarlos los mismos decibelios",
+      "chart": {
+        "pitch": "altura del tono en Hz",
+        "unheard": "ya no se oye",
+        "down": "volumen bajado en, dB",
+        "caption": "Los tres tonos empiezan con 80 fonios. Las líneas acaban en 20 fonios, donde termina la norma."
+      },
+      "play": {
+        "title": "Bajar los dos tonos",
+        "hint": "Baje el volumen con los botones o con el primer deslizador y elija después otra altura.",
+        "quieter": "10 decibelios menos",
+        "louder": "10 decibelios más",
+        "again": "Volver al principio",
+        "caption": "Punto: el tono de 1000 Hz. Cuadrado: el otro tono. Huecos, donde estaban; llenos, donde están ahora. Sobre la línea gruesa cualquier tono sonaría tan fuerte como el punto. La barra ancha es la distancia del cuadrado a ella; a trazos, el umbral de audición.",
+        "down": "Los dos más bajos en",
+        "down_hint": "Los dos tonos se debilitan en estos decibelios. 10 dB menos son una décima parte de la potencia.",
+        "pitch": "Altura del otro tono",
+        "pitch_hint": "En oscilaciones por segundo. Se puede elegir entre las 29 alturas de la norma.",
+        "loud": "Los dos al principio",
+        "loud_hint": "Lo fuertes que suenan los dos tonos antes de bajarlos. 60 fonios quiere decir: tan fuerte como un tono de 1000 Hz con 60 dB.",
+        "sound_hint": "Los dos tonos desde su dispositivo, por turnos y aquí con la misma fuerza, digan lo que digan los deslizadores. ¿Cuál suena más fuerte? Los altavoces pequeños apenas dan graves. Ponga el dispositivo bajo y no lo suba si no oye el tono grave: el otro sonaría demasiado fuerte.",
+        "ear": "Para escuchar",
+        "weighting": "Mostrar la ponderación A",
+        "weighting_hint": "La curva con la que un sonómetro atenúa los graves. Es la misma con cualquier volumen.",
+        "weighting_caption": "Trazos largos: la ponderación A, invertida y pasada por el punto.",
+        "phon_tile": "Sonoridad que le queda al otro tono",
+        "phon_note": "1000 Hz: {{quiet}} fonios",
+        "faint_note": "menos de 20 fonios; hasta ahí no llega la norma",
+        "silent_note": "por debajo del umbral de audición",
+        "now_tile": "Lo fuerte que es",
+        "now_note": "{{mixed}} dB al principio",
+        "needed_tile": "Lo fuerte que tendría que ser",
+        "needed_note": "para sonar como el de 1000 Hz: {{power}} veces su potencia",
+        "weight_tile": "Ponderación A a esta altura",
+        "weight_note": "para el oído serían ahora {{ear}} dB",
+        "status": {
+          "compared": "Este es el propio tono de comparación. A 1000 Hz, {{quiet}} fonios son {{quiet}} dB por definición.",
+          "equal": "Los dos suenan igual de fuertes, {{quiet}} fonios. El tono de {{hz}} Hz necesita para ello {{power}} veces la potencia.",
+          "less": "Los dos son {{down}} dB más débiles. A 1000 Hz quedan {{quiet}} fonios; a {{hz}} Hz, solo {{phon}}. Le faltan {{missing}} dB.",
+          "more": "Los dos son {{down}} dB más débiles. A 1000 Hz quedan {{quiet}} fonios, pero a {{hz}} Hz {{phon}}. Ahora es el que suena más fuerte: le sobran {{missing}} dB.",
+          "close": "Los dos son {{down}} dB más débiles y aún suenan casi igual de fuertes: {{quiet}} fonios a 1000 Hz, {{phon}} a {{hz}} Hz.",
+          "faint": "Los dos son {{down}} dB más débiles. A 1000 Hz quedan {{quiet}} fonios. El de {{hz}} Hz tiene menos de 20.",
+          "silent": "Los dos son {{down}} dB más débiles. A 1000 Hz quedan {{quiet}} fonios. El de {{hz}} Hz está por debajo del umbral de audición: un oído medio ya no lo oye.",
+          "close_faint": "Los dos son {{down}} dB más débiles y aún suenan casi igual de fuertes: a 1000 Hz quedan {{quiet}} fonios; el de {{hz}} Hz está justo por debajo de 20."
+        }
+      },
+      "model": {
+        "intro": "Lo fuerte que es un tono lo mide un micrófono: el nivel de presión sonora en decibelios (dB). 10 dB más son diez veces la potencia. Lo fuerte que suena lo decide el oído, y este no es igual de sensible a todas las alturas.",
+        "phon": "Por eso hay una segunda unidad, el fonio. Un tono tiene 40 fonios si suena tan fuerte como uno de 1000 Hz con 40 dB. Muchas personas juzgaron en el laboratorio qué tonos suenan igual de fuertes. De ahí salieron las líneas de la norma ISO 226.",
+        "contour": "Así de fuerte tiene que ser un tono para sonar con la sonoridad deseada. A cada altura le corresponden tres números: el umbral de audición, lo que el oído transmite hacia dentro y el exponente con que crece la sonoridad. A y B son pasos intermedios.",
+        "numbers": "Para 40 fonios un tono de 50 Hz necesita 77,8 dB, y uno de 20 Hz hasta 99,9 dB. A 3150 Hz bastan 35,6 dB: de las 29 alturas de la norma, ahí es donde el oído es más sensible.",
+        "power": "Los decibelios se convierten en la razón de las potencias que llegan a la misma superficie. Para 40 fonios un tono de 50 Hz necesita unas 6000 veces más que uno de 1000 Hz, y uno de 20 Hz casi un millón de veces más.",
+        "why": "En los graves, lo flojo y lo fuerte están más juntos. Del umbral de audición a 80 fonios hay 78 dB a 1000 Hz, pero solo 58 dB a 50 Hz. Todo el recorrido de lo apenas audible a lo fuerte cabe ahí en menos decibelios. Por eso cada decibelio menos cuesta más sonoridad.",
+        "knob": "Esto le falta al otro tono tras bajar el volumen: lo que necesitaría para seguir al de 1000 Hz, menos lo que aún tiene.",
+        "knob_numbers": "Bajados 30 dB desde 80 fonios, a un tono de 50 Hz le faltan 12,2 dB y a uno de 100 Hz, 9,1 dB. A partir de 58 dB menos, el tono de 50 Hz queda bajo el umbral de audición, mientras el de 1000 Hz tiene aún 22 fonios.",
+        "weight": "Un sonómetro debe mostrar un solo número. Con la ponderación A resta para ello a cada altura una cantidad fija, la misma para tonos flojos y fuertes. El resultado se llama dB(A).",
+        "weight_numbers": "A 50 Hz resta 30,3 dB. Para el oído eso encaja hacia los 60 fonios, donde serían 30,0 dB. Con 40 fonios serían 37,8 dB; con 80, solo 21,7 dB. Una curva fija no puede acertar con cualquier sonoridad.",
+        "history": "Harvey Fletcher y Wilden Munson publicaron en 1933 las primeras líneas ampliamente conocidas. En su línea de 40 fonios se basa la ponderación A. Robinson y Dadson midieron de nuevo; sus líneas de 1956 se convirtieron en norma, pero en los graves se desviaban hasta casi 15 dB. Desde 2003 la norma se apoya en doce estudios más recientes.",
+        "decibel_link": "Cómo se suman los decibelios y cuándo algo suena el doble de fuerte:",
+        "masking_link": "El umbral de audición no se queda quieto cuando al lado suena otro tono:",
+        "contrastchart_link": "Tampoco el ojo es igual de sensible a todo:"
+      },
+      "symbols": {
+        "Lf": "fuerza del tono (nivel de presión sonora)",
+        "LN": "sonoridad (nivel de sonoridad), tantos decibelios como a 1000 Hz",
+        "Tf": "umbral de audición a esta altura",
+        "LU": "lo que el oído transmite hacia dentro, comparado con 1000 Hz",
+        "alpha": "exponente con que crece la sonoridad",
+        "AB": "pasos intermedios; B es la parte del umbral",
+        "P": "potencia por superficie del otro tono y del tono de 1000 Hz",
+        "Delta": "lo que le falta al otro tono",
+        "LfLN": "fuerza que necesita el otro tono para esta sonoridad",
+        "d": "cuánto se baja el volumen",
+        "W": "ponderación A: lo que se suma al nivel medido, negativo en los graves",
+        "f": "altura del tono (frecuencia)",
+        "R": "lo que deja pasar el filtro",
+        "N": "paso intermedio"
+      },
+      "computed": {
+        "system": "Aquí nada se mueve por sí solo; no hay ecuación en el tiempo. De la norma se lee la fuerza inicial, después se restan los decibelios elegidos y, calculando hacia atrás, sale lo fuerte que suena aún el tono.",
+        "back": "La ecuación de la norma, despejada para la sonoridad. B es el mismo paso intermedio de antes.",
+        "table": "La ecuación y los números son los de la norma de 2003. La norma misma se vende y no se leyó para esta página. La ecuación procede de un artículo de autores de la norma; los números, de dos programas abiertos que coinciden en todos. La edición de 2023 difiere como mucho en 0,6 dB. Entre las 29 alturas la línea solo está dibujada.",
+        "bounds": "Por debajo de 20 fonios a los investigadores les faltaban mediciones. Ahí la página solo dice «menos de 20 fonios» y, bajo el umbral de audición, «ya no se oye».",
+        "left_out": "Queda fuera: ruidos, habla y música, cuyas muchas alturas juntas tienen otra sonoridad. Tampoco oímos todos igual: las líneas son promedios de jóvenes con oído sano para tonos de frente, y las medidas se dispersan de 5 a 6 dB. La página no sabe con qué fuerza le llega un tono. No es una prueba de audición."
+      },
+      "sweet": {
+        "trick": "El truco: el mando de volumen trata igual a todos los tonos; el oído, no. Quita a cada tono los mismos decibelios. A 1000 Hz, 80 fonios pasan a ser 50. Mientras tanto el tono de 100 Hz cae a 37,5 fonios, y el de 50 Hz, a 30,7. Por eso la música baja suena pobre: de los graves es de lo que menos le queda al oído.",
+        "button": "Algunos amplificadores tienen para esto una tecla, a menudo llamada «Loudness». Con la música baja realza los graves, y también los agudos. Tras 30 dB menos harían falta a 50 Hz algo más de 12 dB. Solo acierta si el aparato sabe qué volumen hay de verdad en la habitación."
+      }
+    },
+    "checks": {
+      "cases": {
+        "equalloud": {
+          "contour": {
+            "title": "50 Hz a 40 fonios: 77,8 dB",
+            "setting": "50 Hz, los dos a 40 fonios, sin bajar nada.",
+            "reads": "La ecuación de la norma con los tres números de 50 Hz: 0,432, −15,9 dB y 44,0 dB.",
+            "why": "Comprueba las líneas en las que se apoya todo lo demás."
+          },
+          "threshold": {
+            "title": "En el umbral de audición: 2,4 fonios",
+            "setting": "20 Hz, 60 fonios al principio, bajados 31 dB: el tono queda en 78,5 dB, justo en su umbral.",
+            "reads": "A 1000 Hz el umbral de audición está en 2,4 dB, es decir, 2,4 fonios. Según la ecuación, un tono apenas audible suena igual de fuerte a cualquier altura.",
+            "why": "Comprueba el cálculo inverso en el extremo inferior. Si en realidad es así se discute; por eso la página no da ahí ningún número."
+          },
+          "weight": {
+            "title": "Ponderación A a 50 Hz: −30,3 dB",
+            "setting": "Valores iniciales: 50 Hz.",
+            "reads": "La fórmula del filtro con el añadido redondeado de 2,00 dB, como la da Wikipedia.",
+            "why": "Comprueba lo que un sonómetro resta a los graves."
+          },
+          "sixty": {
+            "title": "La ponderación A encaja con 60 fonios",
+            "setting": "50 Hz, los dos a 60 fonios, sin bajar nada.",
+            "reads": "La ponderación A está más cerca de la línea actual de 60 fonios que de la antigua de 40.",
+            "why": "Compara dos cálculos independientes: lo que el oído necesita de más a 60 fonios y lo que resta el aparato. Se permite un 2 %, pues no son iguales."
+          },
+          "million": {
+            "title": "20 Hz a 40 fonios: 967 000 veces la potencia",
+            "setting": "20 Hz, los dos a 40 fonios, sin bajar nada.",
+            "reads": "La ecuación de la norma con los tres números de 20 Hz: 0,532, −31,6 dB y 78,5 dB.",
+            "why": "Comprueba la mayor razón que cita el texto.",
+            "step": "La ecuación da 99,85 dB, es decir, 59,85 dB más que los 40 dB a 1000 Hz. Cada 10 dB son un factor diez; en total, 10 elevado a 5,985."
+          },
+          "turned": {
+            "title": "30 dB menos: 80 fonios pasan a 30,7",
+            "setting": "Valores iniciales: 50 Hz, 80 fonios al principio, bajados 30 dB.",
+            "reads": "La ecuación de la norma para 50 Hz, una vez para 80 fonios y otra para la sonoridad buscada.",
+            "why": "Comprueba la respuesta a la pregunta de la página.",
+            "step": "80 fonios son 101,7 dB a 50 Hz; tras bajar quedan 71,7 dB. Partiendo el intervalo por la mitad una y otra vez se halla la sonoridad para la que la ecuación da justo 71,7 dB: 30,7 fonios."
+          }
+        }
+      },
+      "symbols": {
+        "equalloud_Lf": "fuerza del tono (nivel de presión sonora)",
+        "equalloud_LN": "sonoridad (nivel de sonoridad), tantos decibelios como a 1000 Hz",
+        "equalloud_Tf": "umbral de audición a esta altura",
+        "equalloud_W": "ponderación A: lo que se suma al nivel medido, negativo en los graves",
+        "equalloud_f": "altura del tono (frecuencia)",
+        "equalloud_R": "lo que deja pasar el filtro",
+        "equalloud_N": "paso intermedio",
+        "equalloud_P": "potencia por superficie del otro tono y del tono de 1000 Hz",
+        "equalloud_A": "paso intermedio de la ecuación"
+      }
+    }
+  }
+}

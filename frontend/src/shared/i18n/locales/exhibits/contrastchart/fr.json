@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "contrastchart": {
+      "at": {
+        "picture": "Une image grise aux rayures verticales. Vers la droite elles sont de plus en plus fines, vers le haut de plus en plus pâles, jusqu’à ce qu’il ne reste que du gris. Le bord où elles disparaissent ressemble à une colline.",
+        "try": "Cherchez l’endroit où vous pouvez suivre les rayures le plus haut, et touchez-le. Reculez ensuite de trois mètres et cherchez encore. C’est votre propre œil qui mesure ici ; la page n’enregistre et n’envoie rien.",
+        "history": "L’image remonte à Fergus Campbell et John Robson (1964). Ils supposaient que son bord montre à quel point un œil est sensible aux rayures larges et fines. En 2021, Tardif et d’autres l’ont vérifié. Ce n’est vrai qu’en gros."
+      },
+      "view": "Rayures verticales, plus fines vers la droite et plus pâles vers le haut ; dessous, combien de paires de rayures remplissent un degré du champ de vision",
+      "chart": {
+        "drawn": "tracée sur l’image",
+        "measured": "mesurée séparément",
+        "sensitivity": "sensibilité",
+        "rate": "paires de rayures par degré",
+        "caption": "Les deux collines sont des moyennes des mêmes 96 adultes. Les rayures larges sont à gauche, les fines à droite."
+      },
+      "play": {
+        "title": "Où s’arrêtent les rayures ?",
+        "hint": "Regardez d’abord sans ligne et posez votre repère. Affichez seulement ensuite l’une des deux collines.",
+        "far": "Loin (3 m)",
+        "near": "Près (60 cm)",
+        "line": "Colline de 96 adultes",
+        "line_none": "aucune",
+        "line_drawn": "tracée",
+        "line_measured": "mesurée",
+        "caption": "En bas le plein contraste, en haut un millième. Les nombres sous l’image disent combien de paires de rayures remplissent un degré depuis la distance réglée.",
+        "distance": "Distance des yeux",
+        "distance_hint": "De l’œil à l’écran. Réglez l’endroit où vous êtes vraiment : les rayures n’en changent pas, seulement les nombres et la ligne.",
+        "width": "Largeur de l’image",
+        "width_hint": "Mesurez l’image sur votre écran avec une règle. Alors seulement, les nombres sont justes pour vous.",
+        "across": "Repère, depuis la gauche",
+        "across_hint": "En pour cent de la largeur de l’image. Vous pouvez aussi toucher l’image elle-même.",
+        "up": "Repère, depuis le bas",
+        "up_hint": "En pour cent de la hauteur de l’image. Plus les rayures montent haut pour vous, plus votre œil y est sensible.",
+        "rate_tile": "Paires de rayures par degré à votre repère",
+        "contrast": "contraste à cet endroit : {{c}} %",
+        "sensitivity_tile": "Sensibilité à votre repère",
+        "average": "moyenne mesurée des 96 pour ces rayures : {{s}}",
+        "unseen": "trop fines pour les 96 en moyenne, même à plein contraste",
+        "peak_tile": "Paire de rayures la mieux vue",
+        "finest": "moyenne mesurée, d’ici ; la plus fine encore visible fait {{mm}} mm",
+        "status": {
+          "look": "Suivez le bord des yeux. Où les rayures montent-elles le plus haut pour vous ?",
+          "drawn": "Voici comment les 96 ont tracé le bord sur leur image, en moyenne. D’ici, son sommet est à des paires de rayures de {{mm}} mm.",
+          "measured": "Voici la moyenne des 96, mesurée séparément. D’ici, le sommet est à des paires de rayures de {{mm}} mm.",
+          "left": "D’ici, le sommet est hors de l’image, à gauche : on verrait le mieux des paires de rayures de {{mm}} mm, plus larges que toutes celles de l’image.",
+          "right": "D’ici, le sommet est hors de l’image, à droite : on verrait le mieux des paires de rayures de {{mm}} mm, plus fines que toutes celles de l’image."
+        }
+      },
+      "model": {
+        "intro": "Deux choses changent dans l’image, chacune de son côté : vers le haut le contraste, vers la droite la finesse. Toutes deux sont multipliées par pas égaux. Une paire de rayures, c’est une rayure claire et une sombre ensemble.",
+        "contrast": "Le contraste compare la lumière la plus claire à la plus sombre : 1, c’est du blanc contre du noir, 0 un gris uni. La sensibilité est un divisé par le plus petit contraste que l’on voit encore. Qui distingue encore 1 % a 100.",
+        "angle": "Pour l’œil, ce n’est pas la largeur en millimètres qui compte, mais l’angle. À 60 cm, un degré fait environ un centimètre sur l’écran. Deux fois plus loin, deux fois plus de paires de rayures remplissent un degré.",
+        "people": "En moyenne, l’œil voit le mieux les rayures dont trois à quatre paires tiennent dans un degré : à 60 cm, des paires d’environ 3 mm. Les plus larges et les plus fines demandent plus de contraste. Tardif et d’autres l’ont déterminé sur 96 adultes de deux façons : séparément, avec de petits motifs rayés dont il fallait donner la direction, et sur l’image entière, où chaque personne a posé elle-même la ligne sur le bord.",
+        "hill": "La courbe de ce modèle est une parabole quand les deux axes sont logarithmiques. À gauche du sommet, elle ne descend que jusqu’à un palier fixe, puis reste plate. À β/2 doublements du sommet, elle est tombée à un dixième ; à gauche, seulement si le palier est plus bas.",
+        "numbers": "Mesuré séparément, le sommet est en moyenne à 3,62 paires par degré et à une sensibilité de 294, soit un contraste de 0,34 %. β vaut 5,13, et le palier de gauche est à un huitième du sommet. Cela varie d’une personne à l’autre : l’écart type est de 0,82 paire par degré, et de 135 pour la sensibilité. Tracée sur l’image, au troisième essai, la colline donne 2,96, 723 et 3,19, avec le palier à un dixième. La hauteur varie ici encore plus, de 505.",
+        "place": "Voilà à quelle distance du bord gauche se trouve le sommet. L’image couvre six doublements. Chaque doublement de la distance déplace donc la colline d’un sixième de la largeur vers la gauche.",
+        "why": "Pourquoi une colline ? Les rayures fines sont déjà brouillées par l’optique de l’œil. Avec les larges, des endroits voisins de la rétine s’atténuent mutuellement, si bien que les passages lents se remarquent moins. Otto Schade expliquait déjà la courbe par les deux ensemble en 1956.",
+        "light": "La colline ne tient pas seulement à l’œil, mais aussi à la lumière : avec dix mille fois moins de lumière, Campbell et Robson l’ont trouvée plus basse et à des rayures plus larges. La taille du motif compte aussi. Si l’on voit moins de quatre paires de rayures, il faut plus de contraste.",
+        "machbands_link": "Comment des endroits voisins de la rétine s’atténuent :",
+        "weber_link": "Un seuil pour la main au lieu de l’œil :",
+        "hybrid_link": "Deux images en une, séparées par cette courbe. Cette page-là en utilise une plus ancienne, dont le sommet est à des rayures plus fines :"
+      },
+      "symbols": {
+        "C": "contraste, de 0 à 1",
+        "L": "lumière la plus claire et la plus sombre des rayures",
+        "S": "sensibilité de l’œil",
+        "f": "paires de rayures qui remplissent un degré",
+        "per_degree": "par degré",
+        "n": "paires de cette largeur qui tiendraient dans toute l’image, de 2 à 128",
+        "D": "distance de l’œil",
+        "W": "largeur de l’image",
+        "Sm": "sensibilité au sommet",
+        "fm": "paires de rayures par degré au sommet",
+        "beta": "largeur de la courbe à un dixième de sa hauteur",
+        "doublings": "doublements",
+        "xm": "place du sommet, part de la largeur depuis la gauche",
+        "f0": "paires de rayures par degré au bord gauche",
+        "light": "lumière, en part du blanc",
+        "phi": "phase de l’onde",
+        "x": "place, part de la largeur depuis la gauche"
+      },
+      "computed": {
+        "system": "Rien ne bouge ici, il n’y a donc pas d’équation dans le temps. L’image reste toujours la même ; on calcule la ligne, les nombres dessous et votre repère.",
+        "picture": "La lumière oscille en onde sinusoïdale autour d’un gris moyen, partout aussi claire en moyenne. L’onde va de plus en plus vite vers la droite. Sa phase est choisie pour que chaque endroit ait exactement la finesse voulue.",
+        "dots": "Un écran ordinaire connaît 256 gris. Au milieu de l’échelle, un seul pas fait déjà un contraste de 0,6 % : des rayures plus pâles ne pourraient pas être dessinées ainsi. La page tire donc au sort, pour chaque point, l’un des deux gris les plus proches, et l’œil fait la moyenne. L’image en devient un peu granuleuse, et votre bord peut être plus bas que dans une expérience.",
+        "width": "L’article appelle β la largeur à mi-hauteur. D’après sa propre formule, telle qu’elle est imprimée, c’est la largeur à un dixième. La page suit la formule : la colline mesurée s’arrête alors à 59 paires de rayures par degré, près des 60 environ qui passent pour la limite de l’œil. À mi-hauteur, ce serait environ 590.",
+        "left_out": "Laissés de côté : la luminosité de l’écran et de la pièce, l’âge, les lunettes, et le fait que l’on regarde les bords de l’image un peu de biais. La ligne utilise des nombres moyens, ce qui n’est pas tout à fait la moyenne de toutes les courbes. La page n’est pas un test de vue."
+      },
+      "sweet": {
+        "trick": "L’astuce : à chaque hauteur, le contraste est exactement le même de gauche à droite. Un appareil de mesure trouverait comme bord une ligne horizontale. C’est l’œil qui fait la colline. Reculez, et elle se déplace vers la gauche, alors que personne n’a touché l’image. Elle ne tient donc pas à un endroit de l’image, mais à l’angle que les rayures remplissent dans l’œil.",
+        "twist": "Et pourtant, le bord que l’on voit n’est pas simplement la sensibilité de l’œil. Sur l’image, les 96 ont tracé le sommet en moyenne à 1,9 fois la hauteur mesurée séparément au premier essai, et à 2,5 fois au troisième. Au-delà de 6,5 paires par degré, en revanche, leur ligne était trop basse. Les chercheurs citent des raisons possibles : on juge soi-même au lieu d’être testé, les yeux se promènent, et chaque finesse n’occupe qu’une bande étroite de l’image. L’image ne vaut rien pour mesurer, mais beaucoup pour s’étonner."
+      }
+    },
+    "checks": {
+      "cases": {
+        "contrastchart": {
+          "angle": {
+            "title": "10 cm vus de 285 cm : 2 degrés",
+            "setting": "Distance 285 cm, image large de 10 cm, repère tout à gauche, là où deux paires de rayures rempliraient l’image.",
+            "reads": "Campbell et Robson indiquent pour leur écran que 10 cm remplissent 2 degrés à 285 cm. Deux paires sur 2 degrés, c’est une par degré.",
+            "why": "Vérifie l’angle dont dépendent tous les autres nombres. Les deux auteurs arrondissent 2,01 degrés à 2."
+          },
+          "peak": {
+            "title": "Sommet : environ 4 paires par degré",
+            "setting": "Valeurs de départ, repère au sommet de la colline mesurée.",
+            "reads": "En 1968, Campbell a trouvé sur lui-même la plus grande sensibilité à 4 paires de rayures par degré.",
+            "why": "Vérifie la moyenne des 96 par une mesure indépendante. On admet la dispersion des 96 entre eux : 0,82 sur 3,62."
+          },
+          "finest": {
+            "title": "Les rayures les plus fines : 0,175 mm",
+            "setting": "Valeurs de départ : à 60 cm.",
+            "reads": "On donne comme limite de l’œil environ 60 paires de rayures par degré.",
+            "why": "Vérifie où la colline mesurée s’arrête à plein contraste. Aucun nombre de la courbe n’a été réglé pour cela. Que β soit la largeur à un dixième, la page le lit dans la formule imprimée, et cette comparaison plaide pour cette lecture. Ce n’est donc pas un test tout à fait indépendant."
+          },
+          "foot": {
+            "title": "Rayures larges : sensibilité 37",
+            "setting": "Valeurs de départ, repère tout à gauche.",
+            "reads": "À gauche du sommet, la courbe est plate, 0,90 puissance de dix au-dessous de 294,33.",
+            "why": "Vérifie le palier à gauche de la colline."
+          },
+          "tenth": {
+            "title": "À côté du sommet : un dixième",
+            "setting": "Distance 240 cm, repère à 21,4 paires par degré.",
+            "reads": "L’équation 1 et le tableau de l’article.",
+            "why": "Vérifie ce que signifie β : la largeur à un dixième de la hauteur.",
+            "step": "À β/2 = 2,565 doublements au-dessus du sommet, la parenthèse de l’équation vaut exactement 1. La sensibilité est donc plus petite d’une puissance de dix, 29,4 au lieu de 294."
+          },
+          "step_back": {
+            "title": "Quatre fois plus loin : un tiers vers la gauche",
+            "setting": "Distance 240 cm au lieu de 60 cm.",
+            "reads": "Dans l’image, la finesse croît de façon logarithmique de gauche à droite.",
+            "why": "Vérifie de combien la colline se déplace quand on recule.",
+            "step": "Quatre fois plus loin, ce sont deux doublements des paires de rayures par degré. L’image en couvre six, de 2 à 128. La colline se déplace donc de 2/6 de la largeur."
+          }
+        }
+      },
+      "symbols": {
+        "contrastchart_f": "paires de rayures par degré",
+        "contrastchart_fm": "paires de rayures par degré au sommet",
+        "contrastchart_S": "sensibilité, un divisé par le plus petit contraste visible",
+        "contrastchart_Sm": "sensibilité au sommet, 294,33",
+        "contrastchart_D": "distance de l’œil",
+        "contrastchart_n": "paires de rayures sur 10 cm",
+        "contrastchart_theta": "angle que remplissent 10 cm, en degrés",
+        "contrastchart_b": "largeur de la plus fine paire de rayures visible",
+        "contrastchart_delta": "profondeur du palier sous le sommet, puissances de dix",
+        "contrastchart_beta": "largeur de la colline à un dixième, doublements",
+        "contrastchart_dx": "déplacement de la colline, part de la largeur",
+        "contrastchart_D12": "distance avant et après"
+      }
+    }
+  }
+}

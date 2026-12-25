@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "adaptivemirror": {
+      "at": {
+        "air": "La lumière d’une étoile arrive comme une onde plate. Sur le dernier bout de chemin, elle traverse l’air, un peu plus chaud ici, plus froid là. L’onde se déforme, à chaque instant autrement. Dans le télescope, l’étoile éclate en taches qui dansent.",
+        "mirror": "Le remède est un miroir qui se déforme avec elle. Sur l’un des grands télescopes du VLT, au Chili, il mesure 1,12 m de large et seulement 2 mm d’épaisseur. 1170 poussoirs derrière lui changent sa forme jusqu’à 1000 fois par seconde.",
+        "you": "Vous voyez la même étoile deux fois : avec le miroir au repos et avec le miroir au travail. Vous choisissez combien de poussoirs il a, combien de fois il se règle et à quel point l’air est agité."
+      },
+      "view_telescope": "En haut, une coupe de l’onde avant et après le miroir ; en bas, la même étoile avec le miroir au repos et au travail",
+      "view_pushers": "Netteté selon le nombre de poussoirs dans une rangée, dans l’infrarouge et en lumière visible",
+      "view_patches": "Le même télescope deux fois, partagé en zones d’air calme : beaucoup de petites en lumière visible, peu de grandes dans l’infrarouge",
+      "scene": {
+        "arriving": "Onde avant",
+        "mirror": "Miroir",
+        "leaving": "Onde après",
+        "still": "Miroir au repos",
+        "working": "Miroir au travail",
+        "peak": "point le plus vif : {{n}} % de l’idéal"
+      },
+      "chart": {
+        "sharpness": "Netteté, %",
+        "across": "Poussoirs dans une rangée",
+        "infrared": "infrarouge, 2,2 µm",
+        "visible": "visible, 0,5 µm",
+        "caption": "La netteté qui reste d’après la formule, selon le nombre de poussoirs. Les points sont votre miroir. Sous la ligne en tirets, à 10 %, la formule ne vaut plus ; la courbe y manque."
+      },
+      "trick": {
+        "patches": "{{n}} zones de large",
+        "caption": "Un télescope de 8,2 m sous le même air. Chaque case est une zone sur laquelle l’onde reste à peu près plate."
+      },
+      "play": {
+        "title": "Réglez le miroir",
+        "hint": "Appuyez sur « Peu de poussoirs » ou « Trop lent » et comparez l’étoile de droite. Changez ensuite l’air.",
+        "caption": "{{n}} fois plus lent qu’en réalité. En haut, une coupe de l’onde et du miroir, aux hauteurs fortement agrandies ; le chemin de la lumière est déplié. En bas, l’étoile dans l’infrarouge, chaque image éclaircie jusqu’à ce que son point le plus vif soit blanc. Le pourcentage dessous dit combien ce point est vraiment vif, comparé à une onde plate.",
+        "mirrors": "Miroirs à essayer",
+        "large": "Grand et rapide",
+        "few": "Peu de poussoirs",
+        "slow": "Trop lent",
+        "across": "Poussoirs dans une rangée",
+        "across_hint": "Comptés d’un bord à l’autre du miroir. Avec 39, il y en a en tout à peu près autant qu’au VLT.",
+        "rate_hz": "Réglages",
+        "rate_hz_hint": "Combien de fois par seconde l’onde est mesurée et le miroir réglé.",
+        "fried_m": "Zone d’air calme",
+        "fried_m_hint": "La largeur d’une zone sur laquelle la lumière visible reste à peu près plate. Aux bons endroits, c’est 10 à 20 cm.",
+        "wind_m_s": "Vent",
+        "wind_m_s_hint": "Il fait passer l’air agité devant le télescope.",
+        "diameter_m": "Largeur du télescope",
+        "diameter_m_hint": "Plus il est large, plus il pourrait voir fin, et plus il lui faut de poussoirs pour y arriver.",
+        "strehl": "Netteté dans l’infrarouge",
+        "visible": "Netteté en lumière visible",
+        "pushers": "Poussoirs en tout",
+        "gap": "Écart des poussoirs, rapporté au télescope",
+        "calm": "Zone calme dans l’infrarouge",
+        "late": "Retard du miroir",
+        "steady": "Durée où l’air change à peine",
+        "bent": "Déformation de l’onde dans le modèle",
+        "left": "Ce qu’il en reste",
+        "blurred": "Largeur de l’étoile sans miroir",
+        "best": "Largeur au mieux",
+        "under": "moins de {{n}} %",
+        "status": {
+          "sharp": "Dans le modèle, il reste {{n}} % de la netteté.",
+          "blurred": "Dans le modèle, il reste moins de {{n}} % de la netteté.",
+          "fine": "Ce qui manque est surtout trop fin pour les poussoirs.",
+          "lag": "Ce qui manque, c’est surtout le vent qui l’a changé avant que le miroir réponde."
+        }
+      },
+      "sweet": {
+        "answer": "Le télescope n’a pas besoin de connaître l’air. Il mesure seulement comment arrive l’onde d’une étoile brillante, et lui oppose un miroir de la même forme.",
+        "half": "Le miroir ne bouge que de la moitié de la déformation de l’onde. Là où l’onde est en retard, il se bombe vers elle. La lumière économise ce chemin deux fois, à l’aller et au retour.",
+        "infrared": "Il faut à peu près un poussoir pour chaque zone d’air calme, plutôt davantage. C’est là que l’infrarouge aide : ses ondes sont plus longues, la même déformation les gêne moins, et une zone calme est 5,9 fois plus large. La même surface contient 35 fois moins de zones.",
+        "time": "Et la réponse doit être fraîche. Par un vent de 10 m/s, l’air change à peine pendant environ 22 ms dans l’infrarouge. Le miroir du modèle a 2 ms de retard, cela suffit. Réglé seulement 100 fois par seconde, il a 20 ms de retard, et la netteté tombe de 95 à 42 %."
+      },
+      "model": {
+        "intro": "Pour qu’une étoile soit nette, son onde doit arriver bien plate dans le télescope. Un seul nombre dit combien l’air est agité : la largeur d’une zone sur laquelle l’onde reste à peu près plate. La page commence avec 12 cm pour la lumière visible.",
+        "calm": "Les zones s’élargissent avec la longueur d’onde. Les 12 cm de la lumière visible deviennent 71 cm dans l’infrarouge, à 2,2 µm.",
+        "sensor": "L’onde se mesure souvent avec un réseau de petites lentilles. Chacune fait de son morceau d’onde un point de lumière. Si le morceau est incliné, le point se décale. À partir de tous les points, un ordinateur calcule la forme de l’onde et règle les poussoirs. Dans le modèle, il mesure sans erreur.",
+        "fine": "Le miroir ne peut pas imiter des bosses plus étroites que deux écarts entre poussoirs. Voici ce qu’il en reste, en moyenne du carré de la phase. Avec 39 poussoirs dans une rangée, ils sont à 22 cm l’un de l’autre.",
+        "lag": "Pendant que l’on mesure et que l’on calcule, le vent emporte l’air plus loin. Le modèle suppose que le miroir a deux tours de retard, donc 2 ms pour 1000 réglages par seconde.",
+        "strehl": "Combien le point le plus vif de l’étoile est vif, comparé à celui d’une onde parfaitement plate. Les astronomes l’appellent rapport de Strehl ; ici, c’est la netteté. La formule vaut au-dessus de 10 % environ.",
+        "numbers": "Au départ de la page, cela donne 95 % dans l’infrarouge. L’air déforme l’onde, dans le modèle, d’environ 2700 nm ; ensuite, il en reste 83 nm. L’étoile a une largeur de 0,055 au lieu de 0,64 seconde d’arc. En lumière visible, le même miroir ne donnerait que 34 %. Avec 10 au lieu de 39 poussoirs dans une rangée, il reste 64 % dans l’infrarouge.",
+        "laser": "Pour mesurer, il faut une étoile brillante juste à côté de la cible, et il y en a rarement une. Une étoile artificielle aide alors : un laser jaune de 589 nm fait briller des atomes de sodium à haute altitude. Il faut quand même une vraie étoile, même faible, pour remarquer si toute l’image se déplace.",
+        "real": "Un vrai télescope reste au-dessous des chiffres de cette page. Les étoiles faibles donnent des mesures imprécises, la cible est à côté de l’étoile guide et donc derrière un air un peu différent, et le télescope et la caméra ont aussi leurs défauts.",
+        "see_also": "Pour en savoir plus :"
+      },
+      "computed": {
+        "air": "L’air dessiné est une somme de 4704 ondes planes aux débuts tirés au hasard. La force de chacune suit la loi de Kolmogorov pour des tourbillons qui se défont en d’autres toujours plus petits. Le vent les emporte toutes sans les changer.",
+        "waves": "En haut, la force de la déformation à chaque finesse f. Dessous, ce que le miroir laisse d’une onde qu’il peut suivre : la différence avec ce qu’elle était un temps τ plus tôt. Les ondes plus fines restent entières.",
+        "star": "L’image de l’étoile : pour chaque direction α, on fait la moyenne de l’onde sur l’ouverture, et son carré est la luminosité. Pour une onde plate, elle vaut 1 au milieu.",
+        "steps": "Le calcul se fait en 48 sur 48 points de l’ouverture. L’étoile dessinée est à 98 % au début ; la formule dit 95. Il manque à l’image les ondes les plus fines, et la formule met aussi sur le compte du vent des ondes que le miroir ne suit pas du tout.",
+        "left_out": "On a laissé de côté le bruit de la mesure, l’angle entre l’étoile guide et la cible, les défauts du télescope, le trou que le second miroir fait dans l’ouverture et les couches d’air aux vents différents. L’air du dessin n’a rien de plus long que deux largeurs du télescope. C’est pourquoi l’étoile de gauche se déplace moins qu’elle ne devrait. Les formules supposent que les plus grands tourbillons de l’air n’ont pas de limite de taille. Pour le site du VLT, on donne typiquement environ 22 m. L’onde devant le miroir serait alors déformée moins de moitié autant, et l’étoile sans aide serait plus étroite."
+      },
+      "symbols": {
+        "r0": "largeur d’une zone d’air calme, à la longueur d’onde de l’image",
+        "lambda": "longueur d’onde",
+        "sigma_d": "ce qui est trop fin pour les poussoirs",
+        "d": "écart des poussoirs, rapporté au télescope",
+        "D": "largeur du télescope",
+        "N": "poussoirs dans une rangée",
+        "sigma_tau": "ce qui a changé entre-temps",
+        "v": "vent",
+        "tau": "retard du miroir",
+        "fR": "réglages par seconde",
+        "S": "netteté (rapport de Strehl), 1 pour une onde plate",
+        "Phi": "force de la déformation à chaque finesse",
+        "f": "finesse : ondes dans un mètre",
+        "phi": "phase de l’onde",
+        "phi_r": "ce que le miroir en laisse",
+        "B": "luminosité, 1 au mieux",
+        "alpha": "direction dans le ciel",
+        "x": "lieu dans l’ouverture"
+      }
+    },
+    "checks": {
+      "cases": {
+        "adaptivemirror": {
+          "calm": {
+            "title": "Une zone calme dans l’infrarouge : 1,18 m",
+            "setting": "Zone de 20 cm, télescope de 8,2 m.",
+            "reads": "La largeur croît comme la longueur d’onde à la puissance six cinquièmes.",
+            "why": "Vérifie de combien une zone d’air calme est plus large dans l’infrarouge qu’en lumière visible."
+          },
+          "fine": {
+            "title": "Trop fin pour 20 poussoirs : 0,122 rad²",
+            "setting": "20 poussoirs dans une rangée, zone de 12 cm, télescope de 8,2 m.",
+            "reads": "L’écart des poussoirs divisé par la largeur de la zone, à la puissance cinq tiers.",
+            "why": "Vérifie ce que laisse un miroir à peau continue, d’après un cours d’optique adaptative."
+          },
+          "late": {
+            "title": "Trop tard à 200 réglages : 0,262 rad²",
+            "setting": "200 réglages par seconde, vent de 10 m/s, zone de 12 cm.",
+            "reads": "Le retard multiplié par la fréquence de Greenwood, à la puissance cinq tiers.",
+            "why": "Vérifie le retard par un autre chemin que celui de la page : par la fréquence de Greenwood au lieu du trajet du vent."
+          },
+          "sharp": {
+            "title": "Le miroir de départ : 95 % de netteté",
+            "setting": "39 poussoirs dans une rangée, 1000 réglages par seconde.",
+            "reads": "Les deux restes ensemble, dans la formule de Maréchal.",
+            "why": "Vérifie la netteté que la page donne pour le télescope de départ."
+          },
+          "limit": {
+            "title": "Aussi fin que possible : 0,055 seconde d’arc",
+            "setting": "Télescope de 8,2 m.",
+            "reads": "La longueur d’onde divisée par la largeur du télescope.",
+            "why": "Vérifie la largeur de l’étoile au mieux. Elle est entre les 30 et 60 millièmes de seconde d’arc donnés pour des télescopes de 8 à 10 m."
+          },
+          "drawn": {
+            "title": "L’étoile dessinée avec 10 poussoirs : 67 %",
+            "setting": "10 poussoirs dans une rangée, 2000 réglages par seconde.",
+            "reads": "La force de toutes les ondes dessinées que le miroir ne suit pas, dans la formule de la netteté.",
+            "why": "Vérifie l’image elle-même : son point le plus vif, en moyenne sur six instants. On admet 3 %, car la formule aussi n’est qu’approchée.",
+            "step": "Toutes les ondes plus courtes que deux écarts entre poussoirs restent entières. Leurs forces, tirées du spectre et additionnées, donnent la moyenne du carré de la phase. Le retard de 1 ms compte à peine à côté."
+          }
+        }
+      },
+      "symbols": {
+        "adaptivemirror_r0": "largeur d’une zone d’air calme",
+        "adaptivemirror_lambda": "longueur d’onde, 2,2 µm",
+        "adaptivemirror_D": "largeur du télescope",
+        "adaptivemirror_v": "vent",
+        "adaptivemirror_tau": "retard du miroir, deux tours",
+        "adaptivemirror_d": "écart des poussoirs",
+        "adaptivemirror_S": "netteté (rapport de Strehl)",
+        "adaptivemirror_sigma_d": "ce qui est trop fin pour les poussoirs",
+        "adaptivemirror_sigma_tau": "ce qui a changé entre-temps",
+        "adaptivemirror_fG": "fréquence de Greenwood",
+        "adaptivemirror_J": "force de la couche d’air agité",
+        "adaptivemirror_k": "2π divisé par la longueur d’onde de 0,5 µm pour laquelle la zone est donnée",
+        "adaptivemirror_theta": "largeur de l’étoile",
+        "adaptivemirror_sigma": "moyenne du carré de la phase qui reste",
+        "adaptivemirror_f": "finesse : ondes dans un mètre",
+        "adaptivemirror_df": "pas entre les finesses dessinées, 1/(2D)",
+        "adaptivemirror_Phi": "force de la déformation à chaque finesse"
+      }
+    }
+  }
+}

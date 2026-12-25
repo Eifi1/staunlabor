@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "findred": {
+      "at": {
+        "field": "Sur un champ sombre, des lettres sont posées dans tous les sens : beaucoup de L et peut-être un T rouge. Les L sont tous bleus, moitié bleus et moitié rouges, ou tous rouges.",
+        "do": "Pour chaque champ, dites le plus vite possible si le T rouge est là. Commencez par les L bleus, puis refaites la même série avec les rouges. À la fin, vous voyez combien de temps chaque chose de plus vous a coûté.",
+        "private": "Vos temps restent sur cette page : rien n’est enregistré, rien n’est envoyé. Une série est une expérience, pas un test de votre personne."
+      },
+      "view_field": "Un champ de lettres rouges et bleues, avec peut-être un T rouge",
+      "view_times": "Le temps de recherche du modèle selon le nombre de choses, avec et sans T",
+      "view_measured": "Temps de recherche mesurés avec 30 lettres : 0,6, 1,3 et 2,4 secondes",
+      "chart": {
+        "time": "Temps, s",
+        "things": "Choses dans le champ",
+        "letters": "Lettres sur la carte",
+        "there": "avec T, en moyenne",
+        "gone": "sans T"
+      },
+      "trick": {
+        "joined_gone": "On cherche un T vert, il n’y est pas",
+        "joined_there": "T vert parmi des X verts et des T bruns",
+        "colour_there": "Lettre bleue parmi les mêmes",
+        "caption": "Treisman et Gelade, 1980 : leurs droites à travers les temps mesurés avec 1, 5, 15 et 30 lettres ; à droite, le temps avec 30. Pour la plus basse, il fallait trouver une lettre bleue ou un S ; on montre les bleues."
+      },
+      "run": {
+        "title": "Le T rouge est-il là ?",
+        "hint": "Choisissez les couleurs des L et commencez. Une croix apparaît d’abord, puis le champ. Répondez avec les touches 1 et 2 ou avec les boutons.",
+        "start": "Chercher",
+        "stop": "Arrêt",
+        "answers": "Votre réponse",
+        "there": "il est là",
+        "gone": "il n’y est pas",
+        "others": "Les L sont",
+        "mix": {
+          "blue": "bleus",
+          "half": "moitié rouges",
+          "red": "rouges"
+        },
+        "count": "Champs",
+        "tile": {
+          "blue": "Par chose, L bleus",
+          "half": "Par chose, moitié rouges",
+          "red": "Par chose, L rouges"
+        },
+        "not_yet": "pas encore de série",
+        "sure": "± {{error}} ms, erreurs : {{wrong}} sur {{all}}",
+        "wrong": "trop peu de justes, erreurs : {{wrong}} sur {{all}}",
+        "practice": "Pour s’exercer : champ {{n}} sur {{all}}",
+        "progress": "Champ {{n}} sur {{all}}",
+        "caption": "Un exemple : l’anneau marque le T rouge. Dans la série, il n’y a pas d’anneau, et dans la moitié des champs pas de T non plus.",
+        "status": {
+          "idle": "Prêt. Les 2 premiers champs servent à s’exercer.",
+          "running": "Le T rouge est-il là ? Le plus vite possible, mais juste.",
+          "few": "Trop peu de réponses justes pour une droite. Essayez encore une fois.",
+          "slower": "Quand le T était là, chaque chose de plus vous a coûté environ {{ms}} ms. L’incertitude va à peu près de {{low}} à {{high}} ms.",
+          "faster": "Plus il y avait de choses, plus vous étiez rapide : {{ms}} ms par chose, à peu près de {{low}} à {{high}} ms. C’est peut-être le hasard ou l’exercice.",
+          "unsure": "Pas de hausse certaine : {{ms}} ms par chose de plus, à peu près de {{low}} à {{high}} ms. Avec plus de champs, ce serait plus précis."
+        }
+      },
+      "play": {
+        "title": "Un modèle qui ne regarde que le rouge",
+        "hint": "Le modèle voit la couleur partout à la fois. La forme, il la vérifie lettre après lettre, et seulement pour les rouges. L’anneau montre le regard, ralenti dix fois.",
+        "again": "Nouveau champ",
+        "field": "Dans le champ",
+        "with_t": "un T",
+        "without_t": "pas de T",
+        "found": "T trouvé. Regards : {{looks}}, temps dans le modèle : {{ms}} ms.",
+        "none": "Pas de T. Regards : {{looks}}, temps dans le modèle : {{ms}} ms.",
+        "one": "Seul le T est rouge. Dans le modèle, un regard suffit : {{ms}} ms.",
+        "mean": "Avec le T, {{red}} choses sur {{things}} sont rouges. Il faut au modèle {{looks}} regards en moyenne, soit {{ms}} ms.",
+        "things": "Choses dans le champ",
+        "things_hint": "Toutes les lettres ensemble, le T compris.",
+        "red": "Rouges parmi les L",
+        "red_hint": "0 % : seul le T est rouge. 100 % : tout est rouge.",
+        "look": "Durée d’un regard",
+        "look_hint": "Treisman et Gelade sont arrivés à environ 60 ms.",
+        "there_tile": "Avec T, en moyenne",
+        "gone_tile": "Sans T",
+        "each": "{{ms}} ms par chose de plus",
+        "candidates_tile": "Rouges avec le T",
+        "spread_tile": "Dispersion avec T",
+        "spread_note": "de {{soonest}} à {{latest}} ms",
+        "caption_field": "Anneau épais : là où le modèle regarde. Anneaux fins : déjà regardés.",
+        "caption_times": "Lignes : le modèle ; la zone claire va de la découverte la plus rapide à la plus tardive. Carrés : vos temps moyens avec ces couleurs, pleins avec T, vides sans. Ce qui dépasserait l’image est placé au bord supérieur."
+      },
+      "model": {
+        "intro": "Pourquoi trouve-t-on certaines choses tout de suite ? Une explication répandue : la vue saisit les traits simples, comme la couleur, dans toute l’image à la fois. Si une seule chose a une autre couleur, elle attire l’attention, peu importe combien d’autres l’entourent. En revanche, on ne voit si une lettre rouge est un T ou un L qu’en portant son attention sur elle. Notre modèle prend cela au mot : il ne regarde que les lettres rouges, l’une après l’autre.",
+        "candidates": "Entrent en ligne de compte le T et les L rouges. Des n choses, toutes sauf le T sont des L, dont la part p est rouge. Le modèle arrondit à des lettres entières.",
+        "there": "Le T peut être regardé en premier ou en dernier, tout est également probable. En moyenne, on le trouve après un peu plus de la moitié des lettres rouges. S’y ajoute le temps de tout le reste : voir, décider, appuyer.",
+        "numbers": "Avec 30 choses et 60 ms par regard : si toutes sont rouges, il faut au modèle 15,5 regards et 1330 ms en moyenne. Si la moitié des L est rouge, il en faut 8,5 et 910 ms. Si tous les L sont bleus, un regard suffit, et on en reste à 460 ms, même avec 48 choses. Chaque chose rouge de plus coûte, quand il y a un T, un demi-regard en moyenne, 30 ms. Pour un T parmi rien que des L, Wolfe et Horowitz indiquent environ 20 à 50 ms par chose.",
+        "gone": "S’il n’y a pas de T, le modèle doit regarder chaque lettre rouge avant de dire non. C’est pourquoi cette droite monte deux fois plus vite. Si rien n’est rouge, il compte un regard.",
+        "spread": "Avec un T, le hasard décide quand vient son tour, et les temps se dispersent d’autant plus qu’il y a de lettres rouges. Avec 30 choses rouges, ils se dispersent de 519 ms, de la découverte la plus rapide à 460 ms à la plus tardive à 2200. Sans T, le modèle met toujours le même temps.",
+        "more": "Les gens ne s’y tiennent qu’à peu près. Dans une vaste analyse de Jeremy Wolfe, une chose de plus coûtait en moyenne plus du double sans la cible qu’avec elle. Bien des recherches de deux traits réunis allaient plus vite que si l’on regardait chaque chose une à une. Et entre trouvé tout de suite et cherché avec peine, il n’y avait pas de fossé, mais un passage graduel.",
+        "assumed": "Que l’attention aille vraiment de chose en chose ne découle pas des droites : certains modèles qui vérifient beaucoup de choses à la fois en donnent aussi. Treisman et Gelade ont tiré les 60 ms en comptant toutes les lettres de la carte, même celles de la mauvaise couleur. Les 400 ms pour tout le reste sont, elles aussi, une hypothèse."
+      },
+      "symbols": {
+        "n": "nombre de choses dans le champ",
+        "p": "part des rouges parmi les L",
+        "c": "choses rouges avec le T : autant entrent en ligne de compte",
+        "s": "durée d’un regard",
+        "t0": "temps de tout sauf les regards",
+        "t": "temps moyen quand le T est là",
+        "tgone": "temps quand il n’y a que des L",
+        "sigma": "dispersion des temps avec T (écart type)",
+        "b": "temps par chose de plus, la pente de la droite",
+        "ni": "choses dans le champ à la i-ème réponse juste",
+        "ti": "votre temps pour celle-ci",
+        "means": "moyennes des choses et des temps",
+        "that": "temps que donne la droite pour ce champ",
+        "m": "nombre de réponses justes avec T",
+        "sb": "erreur type de la pente"
+      },
+      "computed": {
+        "line": "À travers vos temps dans les champs avec T, la page trace la droite des moindres carrés. Sa pente est le temps par chose de plus. L’écart des temps à la droite dit combien la pente est incertaine.",
+        "sure": "L’incertitude indiquée est le double de l’erreur type. C’est une règle approximative : les temps se dispersent plus avec beaucoup de choses qu’avec peu, et ils ne sont pas nombreux. Les réponses fausses ne comptent pas pour le temps, seulement comme erreurs.",
+        "drawn": "Les champs sont tirés au sort : 6, 18 ou 30 choses sur 48 places, chaque taille aussi souvent avec T que sans, dans un ordre et une orientation au hasard. Le chemin du modèle est aussi tiré au sort ; aucune lettre n’est regardée deux fois.",
+        "left_out": "Pas dans le modèle : que la couleur guide parfois mal le regard, que l’on saisisse plusieurs lettres en groupe, que les yeux bougent, et que l’on se trompe ou abandonne trop tôt. Vos temps contiennent aussi ce que mettent l’écran et la touche ; cela relève tous les temps à peu près également et ne change guère la pente."
+      },
+      "sweet": {
+        "trick": "Ce qui compte n’est pas combien de choses gênent, mais combien ressemblent à celle que l’on cherche par le trait décisif. Parmi des L bleus, le T rouge est le seul de sa couleur : il saute aux yeux. Parmi des L rouges, la couleur n’aide pas, et il faut vérifier la forme. Si les L sont mélangés, on laisse les bleus de côté ; dans le modèle, cela réduit la hausse de moitié.",
+        "numbers": "En 1980, Anne Treisman et Garry Gelade ont montré des cartes couvertes de lettres de couleur. Un T vert parmi des X verts et des T bruns coûtait 28,7 ms par lettre de plus quand il était là, et 67,1 ms quand il manquait. Le rapport, 0,43, était proche de la moitié. Une lettre bleue parmi les mêmes ne coûtait que 3,8 ms par lettre de plus : presque rien, mais pas zéro.",
+        "changeblind": "Là aussi, l’attention doit parcourir l’image morceau par morceau :",
+        "stroop": "Et là, la couleur et les lettres se gênent :"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "findred_b": "temps par chose de plus avec T",
+        "findred_bL": "la même chose sans T",
+        "findred_bhalf": "la même chose avec T, quand la moitié des L est rouge",
+        "findred_s": "durée d’un regard",
+        "findred_t": "temps moyen avec T",
+        "findred_t0": "temps de tout sauf les regards",
+        "findred_c": "choses rouges avec le T",
+        "findred_sigma": "dispersion des temps avec T"
+      },
+      "cases": {
+        "findred": {
+          "half": {
+            "title": "Avec T, deux fois moins raide que sans",
+            "setting": "30 choses, toutes rouges, 60 ms par regard.",
+            "reads": "Avec T, la recherche s’arrête à la découverte, en moyenne à mi-chemin ; sans T, il faut tout regarder.",
+            "why": "Vérifie les deux droites du modèle, par ses temps à 11 et 41 choses, face au signe que Treisman et Gelade donnent d’une telle recherche."
+          },
+          "ratio": {
+            "title": "Mesuré : 0,43",
+            "setting": "Les valeurs de départ de la page ; on calcule avec les mesures de 1980.",
+            "reads": "28,7 ms par lettre avec le T vert, 67,1 ms sans.",
+            "why": "Vérifie que le dessin et le texte utilisent les chiffres de la source. Elle donne deux chiffres, d’où le petit écart."
+          },
+          "guided": {
+            "title": "La moitié rouge, hausse réduite de moitié",
+            "setting": "30 choses, la moitié des L rouge.",
+            "reads": "Si l’on peut laisser les bleus de côté, il ne reste que la moitié à vérifier.",
+            "why": "Vérifie comment la couleur guide la recherche du modèle, d’après la règle de Wolfe et Horowitz."
+          },
+          "all_red": {
+            "title": "30 choses rouges : 1330 ms",
+            "setting": "30 choses, toutes rouges, 60 ms par regard, 400 ms pour le reste.",
+            "reads": "En moyenne 15,5 regards, plus le temps fixe.",
+            "why": "Vérifie la moyenne, que le calcul additionne une à une sur les 30 places du rang.",
+            "step": "La source décrit une recherche qui s’arrête à la découverte. Le T est aussi souvent la 1re, la 2e, … la 30e chose ; la moyenne de ces nombres est (1 + 30)/2. Les 400 ms sont une hypothèse."
+          },
+          "pops": {
+            "title": "48 choses, une rouge : 460 ms",
+            "setting": "48 choses, tous les L bleus.",
+            "reads": "Un seul regard et le temps fixe.",
+            "why": "Vérifie que le nombre de lettres bleues ne change rien dans le modèle.",
+            "step": "Si le guidage est parfait, il ne reste, d’après la source, que les choses de la couleur cherchée. Ici il y en a une, donc un regard : 400 + 60."
+          },
+          "spread": {
+            "title": "30 choses rouges : dispersion de 519 ms",
+            "setting": "30 choses, toutes rouges, 60 ms par regard.",
+            "reads": "La dispersion d’un dé à 30 faces, fois la durée d’un regard.",
+            "why": "Vérifie la dispersion, que le calcul forme une à une sur les 30 places.",
+            "step": "La place du T dans le rang suit une loi uniforme de 1 à 30. Sa variance est (30² − 1)/12 ; sa racine fois 60 ms donne 519 ms."
+          }
+        }
+      }
+    }
+  }
+}

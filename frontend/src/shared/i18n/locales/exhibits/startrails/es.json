@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "startrails": {
+      "at": {
+        "camera": "En una noche clara, ponga una cámara en un trípode y deje el obturador abierto una hora o más. En la foto ninguna estrella es ya un punto. Cada una ha trazado un arco, y todos los arcos rodean el mismo centro, justo al lado de la estrella polar.",
+        "travel": "De viaje con la cámara, los arcos serían distintos en cada lugar. Aquí usted viaja del polo al ecuador y al hemisferio sur y abre allí el obturador. El cielo está calculado, no fotografiado."
+      },
+      "view_sky": "El cielo nocturno ante la cámara como semicírculo sobre el horizonte, con los rastros de las estrellas",
+      "view_dome": "El mismo cielo desde fuera: el suelo como disco y, encima, los círculos de las estrellas en torno al eje del cielo",
+      "view_latitude": "La Tierra de lado: el ángulo entre el horizonte y la estrella polar es tan grande como la latitud",
+      "drawing": {
+        "north": "N",
+        "east": "E",
+        "south": "S",
+        "west": "O",
+        "pole": "polo celeste",
+        "open": "{{hours}} h abierto",
+        "turned": "girado {{deg}}°",
+        "to_pole": "a la estrella polar",
+        "horizon": "horizonte",
+        "equator": "ecuador"
+      },
+      "play": {
+        "title": "Dejar abierto el obturador",
+        "hint": "Deje que el cielo gire. Viaje después al polo y al ecuador y compare cómo quedan los rastros respecto al horizonte.",
+        "caption": "La mitad del cielo ante la cámara: abajo el horizonte, arriba del todo el punto sobre su cabeza. En un segundo pasa una hora. La estrella marcada va en trazo grueso. Las demás están repartidas al azar; solo la estrella polar tiene su distancia real al polo celeste.",
+        "dome_caption": "El mismo cielo desde fuera, visto desde el oeste. En grueso, el círculo de la estrella marcada; a trazos, su parte bajo el horizonte; la raya en el suelo indica hacia dónde se mira. En el polo los círculos son planos, aunque la imagen de arriba los curve.",
+        "place": "Lugar",
+        "places": {
+          "pole": "Polo Norte",
+          "middle": "47° norte",
+          "equator": "Ecuador",
+          "south": "34° sur"
+        },
+        "look": "Mirando al",
+        "looks": {
+          "north": "norte",
+          "east": "este",
+          "south": "sur",
+          "west": "oeste"
+        },
+        "latitude": "Latitud",
+        "latitude_hint": "Al norte del ecuador positiva, al sur negativa. Justo en el polo faltan las letras del horizonte, pues allí no hay ni este ni oeste.",
+        "open": "Obturador abierto",
+        "open_hint": "Tras 23,93 horas el cielo ha dado una vuelta entera. Fuera de la noche polar no hay oscuridad tan larga en ningún lugar; aquí se prescinde del Sol.",
+        "star": "Estrella marcada",
+        "star_hint": "Su ángulo desde el ecuador celeste: 90° es el polo celeste norte, −90° el sur. Vega tiene 38,8°. Al abrirse el obturador está un cuarto de vuelta antes de su punto más alto, según el lugar aún bajo el horizonte.",
+        "pole_tile": "Altura del polo celeste",
+        "turned_tile": "El cielo ha girado",
+        "trail_tile": "Rastro de la estrella",
+        "highest_tile": "Altura máxima",
+        "lowest_tile": "Altura mínima",
+        "up_tile": "Sobre el horizonte",
+        "steep_tile": "Ángulo en el horizonte",
+        "limit_tile": "No se pone desde",
+        "north_of": "latitud norte",
+        "south_of": "latitud sur",
+        "status": {
+          "north": "El polo celeste está a {{pole}}° de altura en el norte, tanto como la latitud.",
+          "south": "El polo celeste está a {{pole}}° de altura en el sur, tanto como la latitud.",
+          "equator": "En el ecuador las estrellas salen en vertical y se ponen en vertical.",
+          "pole": "En el polo todas las estrellas corren en círculos horizontales; ninguna sale ni se pone.",
+          "always": "La estrella marcada nunca se pone aquí.",
+          "never": "La estrella marcada nunca sale aquí.",
+          "crosses": "La estrella marcada está {{hours}} horas sobre el horizonte en cada vuelta.",
+          "edge": "La estrella marcada se queda justo en el horizonte."
+        },
+        "now": {
+          "ahead": "Ahora está a {{deg}}° de altura en la imagen.",
+          "behind": "Ahora está a {{deg}}° de altura, pero detrás de la cámara.",
+          "below": "Ahora está bajo el horizonte."
+        }
+      },
+      "model": {
+        "intro": "Las estrellas están tan lejos que cada una se ve en la misma dirección desde toda la Tierra. Esas direcciones se quedan; la Tierra gira debajo. Quien viaja con ella lo ve al revés: el cielo gira en torno al eje de la Tierra prolongado. Sus dos extremos en el cielo se llaman polos celestes, y a medio camino entre ellos está el ecuador celeste.",
+        "turning": "Tanto gira el cielo mientras el obturador está abierto, y tan largo se hace el rastro de una estrella. Cerca del polo celeste el círculo es pequeño y el rastro, corto.",
+        "numbers": "En una hora son 15,04°, en tres horas 45°. Una vuelta entera dura 23 horas y 56 minutos. Por eso cada estrella llega noche tras noche al mismo lugar 3,9 minutos antes. Una estrella en el ecuador celeste traza en un cuarto de hora un rastro de 3,8°; la estrella polar, en tres horas, uno de solo medio grado.",
+        "height": "A esta altura está una estrella. Para el propio polo celeste, δ = 90°, solo queda sen φ: está tan alto como la latitud.",
+        "ends": "El punto más alto y el más bajo del círculo de una estrella. Por debajo de cero significa bajo el horizonte.",
+        "sets": "Si también el punto más bajo está por encima de cero, la estrella nunca se pone. A 47° de latitud norte eso vale para todas las estrellas a menos de 47° del polo celeste. Vega se queda fuera por poco: baja 4,2° bajo el horizonte y está arriba 19,9 de 23,9 horas. Desde los 51,2° norte no se pone nunca.",
+        "rises": "A tanto está una estrella de su punto más alto cuando sale o se pone. Si la ecuación no tiene solución, su círculo no corta el horizonte.",
+        "steep": "Con este ángulo llega al horizonte el rastro de una estrella.",
+        "places": "En el ecuador φ = 0, y el ángulo es de 90° para toda estrella: todas suben en vertical y están arriba media vuelta. A 47° de latitud el ecuador celeste corta el horizonte a 43°. En el polo ningún círculo corta el horizonte; todos son paralelos a él.",
+        "real": "En realidad el aire dobla la luz y levanta una estrella en el horizonte algo más de medio grado: sale un poco antes y se pone un poco después que aquí. Y casi en todas partes la mañana termina la foto mucho antes de que se cierre un círculo.",
+        "foucault": "Un péndulo muestra el mismo giro sin mirar al cielo:",
+        "seasons": "También el Sol traza cada día un arco así, alto en verano y bajo en invierno:",
+        "parallax": "La dirección hacia una estrella cercana no se queda del todo igual:"
+      },
+      "symbols": {
+        "phi": "latitud, negativa al sur del ecuador",
+        "delta": "ángulo de la estrella desde el ecuador celeste (declinación), negativo al sur",
+        "theta": "ángulo que ha girado el cielo",
+        "T": "tiempo de una vuelta entera, 23,934 h",
+        "t": "tiempo que el obturador está abierto",
+        "ell": "longitud del rastro en el cielo, como ángulo",
+        "a": "altura de la estrella sobre el horizonte",
+        "h": "ángulo que ha girado la estrella desde su punto más alto",
+        "a_max": "altura máxima de la estrella",
+        "a_min": "altura mínima de la estrella, negativa bajo el horizonte",
+        "h0": "ángulo girado desde el punto más alto hasta el horizonte",
+        "psi": "ángulo entre el rastro y el horizonte",
+        "x": "lugar en la imagen hacia la derecha; 1 es el borde",
+        "y": "lugar en la imagen hacia arriba; 1 es el punto sobre la cabeza",
+        "f": "parte de la dirección hacia delante, adonde mira la cámara",
+        "r": "parte de la dirección hacia la derecha",
+        "u": "parte de la dirección hacia arriba"
+      },
+      "computed": {
+        "closed": "Aquí no se sigue nada paso a paso. De la latitud, la hora y el lugar de una estrella sale enseguida su dirección: cuánto al norte, cuánto al este y cuánto hacia arriba. Para un rastro se repite cada 5° de giro.",
+        "picture": "Así entra una dirección en la imagen. Esta proyección se llama estereográfica: todo círculo del cielo sigue siendo un círculo en la imagen o se vuelve una recta, y el horizonte queda recto. El objetivo de una cámara suele deformar de otro modo, sobre todo cerca del borde.",
+        "left_out": "Se deja fuera: la refracción de la luz en el aire, la luz del día, las montañas en el horizonte, el lento vagar del eje de la Tierra y el movimiento propio de las estrellas."
+      },
+      "sweet": {
+        "why": "Las estrellas no trazan ningún círculo; lo traza la cámara. La Tierra la lleva una vez en torno al eje en 23 horas y 56 minutos. Cada estrella conserva su ángulo con el eje, y todo lo que está siempre al mismo ángulo de una línea se halla en un círculo en torno a ella. En el polo el eje apunta hacia arriba, así que los círculos son planos. En el ecuador el eje va a ras del suelo, así que los círculos están de pie.",
+        "latitude": "Por eso el cielo delata en qué lugar de la Tierra se está. La estrella polar está tan lejos que las líneas de mirada desde todas partes son paralelas. Entonces su ángulo con el horizonte es el mismo que el ángulo entre su lugar y el ecuador.",
+        "caption": "El suelo que usted pisa toca la Tierra como una tabla apoyada en una pelota. Los dos ángulos de color son iguales, aquí 47°.",
+        "polaris": "La estrella polar no es del todo exacta: en 2018 estaba a 0,66° del polo celeste. Quien lee la latitud solo por su altura se equivoca por eso hasta en 0,66°, unos 70 km.",
+        "precession": "Y no se queda allí para siempre:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "startrails": {
+          "pole": {
+            "title": "Tan alto como la latitud",
+            "setting": "35° de latitud sur, 6 horas abierto, una estrella a 35° del polo celeste sur.",
+            "reads": "El polo celeste visible está tan alto como la latitud.",
+            "why": "Comprueba que el polo esté en su sitio también en el hemisferio sur. La estrella marcada roza allí justo el horizonte."
+          },
+          "turn": {
+            "title": "Tres horas abierto",
+            "setting": "47° de latitud norte, 3 horas abierto, una estrella en el ecuador celeste.",
+            "reads": "Una vuelta dura 86 164,0905 segundos; tres horas son 45,12° de ella.",
+            "why": "Comprueba el ritmo del cielo con lo que tarda la Tierra en dar una vuelta respecto a las estrellas."
+          },
+          "trail": {
+            "title": "El rastro a 60°",
+            "setting": "47° de latitud norte, 2 horas abierto, una estrella a 60° del ecuador celeste.",
+            "reads": "15° por hora, por cos 60°, por dos horas: 15°.",
+            "why": "Comprueba que los rastros cerca del polo son más cortos. La fuente redondea a 15° por hora, por eso se admite un 0,3 %."
+          },
+          "vega": {
+            "title": "Donde Vega nunca se pone",
+            "setting": "52° de latitud norte, 6 horas abierto, Vega a 38° 47′.",
+            "reads": "Al norte de 51° 13′ Vega nunca se pone.",
+            "why": "Comprueba el límite con una estrella real. Con la refracción del aire quedaría algo más al sur."
+          },
+          "tilt": {
+            "title": "Inclinado desde el horizonte",
+            "setting": "47° de latitud norte, 6 horas abierto, una estrella en el ecuador celeste.",
+            "reads": "El ecuador celeste corta el horizonte a 90° menos la latitud: 43°.",
+            "why": "Comprueba el ángulo con que salen las estrellas."
+          },
+          "up": {
+            "title": "Cuánto tiempo está Vega arriba",
+            "setting": "47° de latitud norte, 12 horas abierto, Vega a 38° 47′.",
+            "reads": "En cada vuelta está 19,88 horas sobre el horizonte.",
+            "why": "Comprueba dónde corta el horizonte el círculo de una estrella.",
+            "step": "De cos h₀ = −tan 47° · tan 38,78° sale h₀ = 149,5°. De la salida a la puesta el cielo gira el doble, 299,0°. A 15,041° por hora son 19,88 horas."
+          }
+        }
+      },
+      "symbols": {
+        "startrails_phi": "latitud, negativa al sur del ecuador",
+        "startrails_delta": "ángulo de la estrella desde el ecuador celeste (declinación), negativo al sur",
+        "startrails_theta": "ángulo que ha girado el cielo",
+        "startrails_T": "tiempo de una vuelta entera, 23,934 h",
+        "startrails_t": "tiempo que el obturador está abierto",
+        "startrails_ell": "longitud del rastro en el cielo, como ángulo",
+        "startrails_h0": "ángulo girado desde el punto más alto hasta el horizonte",
+        "startrails_psi": "ángulo entre el rastro y el horizonte",
+        "startrails_aP": "altura del polo celeste sobre el horizonte",
+        "startrails_phi0": "latitud desde la cual la estrella nunca se pone",
+        "startrails_tup": "tiempo sobre el horizonte en una vuelta"
+      }
+    }
+  }
+}

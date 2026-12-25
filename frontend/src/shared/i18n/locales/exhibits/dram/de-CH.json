@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "dram": {
+      "at": {
+        "memory": "Alles, womit ein Computer gerade arbeitet, steht in seinem Arbeitsspeicher: in Milliarden winziger Zellen. Eine geladene Zelle bedeutet hier 1, eine leere 0. Doch die Zellen sind undicht. Darum liest der Speicher sich selbst ständig aus und füllt nach, was noch voll ist.",
+        "you": "Hier halten 40 volle Zellen ein Herz fest. Schalten Sie den Strom ab und sehen Sie zu, wie es verschwindet. Oder lassen Sie den Strom an und füllen Sie zu selten nach."
+      },
+      "view_scene": "Links 80 Speicherzellen mit einem Herz aus vollen Zellen, jede so hoch gefüllt wie ihre Ladung; rechts die schwächste Zelle vergrössert",
+      "view_chart": "Ladung der schwächsten und der mittleren Zelle über der Zeit, mit der Hälfte als gestrichelter Linie",
+      "view_trick": "Drei Balken: alle Zellen eines Speichers von 32 GB und die wenigen, die 256 oder 128 Millisekunden nicht aushielten",
+      "scene": {
+        "on": "Strom an",
+        "off": "Strom weg",
+        "weakest": "schwächste Zelle"
+      },
+      "chart": {
+        "charge": "Ladung",
+        "time": "Zeit seit dem Schreiben",
+        "weakest": "schwächste",
+        "middle": "mittlere",
+        "caption_on": "Vier Abstände lang. Steht eine Zelle beim Nachfüllen noch über der Hälfte, wird sie wieder voll. Liegt sie darunter, wird sie leer.",
+        "caption_off": "Ohne Strom füllt niemand nach. Unter der Hälfte würde die Zelle als leer gelesen."
+      },
+      "weak": {
+        "all": "alle Zellen eines Speichers von 32 GB",
+        "lost": "zu schwach für einen Abstand von {{interval}}"
+      },
+      "play": {
+        "title": "Das Herz im Speicher",
+        "hint": "Schalten Sie den Strom ab. Suchen Sie dann den längsten Abstand, bei dem mit Strom kein Bit verloren geht, auch wenn es warm ist.",
+        "caption": "Eine Sekunde am Bildschirm sind {{each}} im Speicher. Dick umrandet: weniger als halb voll, würde als leer gelesen. Das Dreieck zeigt die zuletzt aufgefüllte Zeile. Folgen sich die Zeilen zu schnell, steht es nicht da, und das Bild zeigt immer denselben Moment zwischen zwei Auffrischungen.",
+        "power": "Strom",
+        "power_on": "an",
+        "power_off": "weg",
+        "case_standard": "Alle 64 ms",
+        "case_late": "Zu selten",
+        "case_cold": "Gekühlt, ohne Strom",
+        "time": "Zeit",
+        "time_hint": "Hält an und stellt den Moment von Hand ein.",
+        "interval": "Abstand der Auffrischungen",
+        "interval_hint": "Nach dieser Zeit kommt jede Zeile wieder an die Reihe. Üblich sind 0.064 s. Beim Verstellen springt das Bild ans Ende des Laufs. Ohne Strom ändert der Regler nichts.",
+        "temperature": "Temperatur",
+        "temperature_hint": "Wärme lässt die Zellen schneller auslaufen. Gemessen wurde das von 50 bis 70 °C, darüber hinaus ist es fortgesetzt.",
+        "wrong": "Verlorene Bits",
+        "wrong_note": "von {{full}} vollen Zellen",
+        "weakest": "Schwächste Zelle hält",
+        "weakest_note": "die mittlere {{middle}}",
+        "nudge": "Ausschlag beim Lesen",
+        "nudge_note": "schwächste Zelle, zu {{charge}} % voll",
+        "row": "Im Chip: eine Zeile alle",
+        "row_note": "8192 Zeilen, bei älterem SDRAM {{busy}} % der Zeit",
+        "row_off": "ohne Strom keine",
+        "tested": "Kürzeste geprüfte Haltezeit",
+        "tested_note": "vorsichtig umgerechnet von 45 °C",
+        "status": {
+          "start_on": "Das Herz ist frisch geschrieben: {{full}} Zellen sind voll. Der Strom ist an, aufgefrischt wird alle {{interval}}.",
+          "start_off": "Das Herz ist frisch geschrieben: {{full}} Zellen sind voll. In diesem Moment fällt der Strom aus.",
+          "on_keeps": "Nach {{time}} sind alle {{full}} vollen Zellen noch lesbar. Auch die schwächste hält {{weakest}} und kommt alle {{interval}} an die Reihe: immer rechtzeitig.",
+          "on_fine": "Nach {{time}} ist noch nichts verloren. Aber die schwächste Zelle hält nur {{weakest}}, und aufgefrischt wird bloss alle {{interval}}.",
+          "on_lost": "Nach {{time}} sind {{wrong}} von {{full}} Bits verloren, obwohl der Strom an ist. Für sie kommt die Auffrischung zu spät.",
+          "off_fine": "Seit {{time}} ohne Strom, und noch ist alles lesbar. Die schwächste Zelle hält {{weakest}}.",
+          "off_lost": "Seit {{time}} ohne Strom: {{wrong}} von {{full}} Bits sind verloren. Käme der Strom jetzt zurück, würden sie als leer gelesen.",
+          "off_gone": "Seit {{time}} ohne Strom: Das Herz ist weg. Alle {{full}} Zellen würden als leer gelesen."
+        }
+      },
+      "sweet": {
+        "trick": "Lesen heisst hier zugleich neu schreiben. Der Verstärker am Ende der Leitung fragt nur eines: mehr als halb voll oder weniger? Was mehr hat, füllt er ganz auf, was weniger hat, leert er ganz. So wird aus 70 % wieder 100 %, der Verlust ist spurlos weg. Aus 49 % wird aber 0 %. Eine Auffrischung, die zu spät kommt, rettet das Bit nicht: Sie schreibt den Fehler fest.",
+        "pace": "Warum dann alle 64 Millisekunden, wenn die meisten Zellen viel länger halten? Weil alle im gleichen Takt aufgefrischt werden und die schwächste ihn vorgibt. In einem Speicher von 32 GB, also 275 Milliarden Zellen, hielten im Mittel nur etwa 30 den doppelten Abstand nicht aus: eine von 9 Milliarden.",
+        "caption": "Jeder Balken steht für eine Anzahl Zellen; gleiche Schritte bedeuten hier jeweils zehnmal mehr. Zahlen nach Liu und anderen (2012), gerundet.",
+        "margin": "In diesem Modell gibt die schwächste der 40 vollen Zellen den Takt vor: Bei 45 °C hält sie 2.2 Sekunden. Frischt man nur alle 10 Sekunden auf, ist am Ende das halbe Herz weg, obwohl der Strom nie ausfiel. Mit 64 Millisekunden verliert sie höchstens 2 % und bleibt weit über der Hälfte."
+      },
+      "model": {
+        "answer": "Ein Computer vergisst ohne Strom, weil sein Arbeitsspeicher die Bits nicht festhält, sondern nur immer wieder erneuert. Jede Zelle ist ein winziger Kondensator hinter einem Schalter, einem Transistor. Auch ausgeschaltet sperrt der Transistor nicht ganz, und die Ladung läuft aus. Fällt der Strom aus, füllt niemand mehr nach.",
+        "leak": "So läuft eine volle Zelle in diesem Modell aus: Nach jeder Haltezeit T ist nur noch die Hälfte da. Dass der Verlust immer im Verhältnis zur Ladung steht, ist eine Annahme.",
+        "read": "Zum Lesen wird die Zelle mit einer langen Leitung verbunden, die auf halber Spannung wartet. Die Leitung fasst viel mehr Ladung als die Zelle und bewegt sich darum nur wenig.",
+        "nudge": "Um so viel verschiebt eine Zelle ihre Leitung: nach oben, wenn mehr als die halbe Spannung da ist, sonst nach unten. Der Verstärker, hier fehlerlos, liest das Vorzeichen.",
+        "electrons": "Mit den Werten einer veröffentlichten Simulation (24 Femtofarad in der Zelle, 144 in der Leitung, 1.2 Volt) trennen etwa 180 000 Elektronen voll von leer. Eine volle Zelle verschiebt die Leitung um 86 Millivolt. Wirkliche Verstärker rauschen und verlieren das Bit schon etwas über der Hälfte.",
+        "warmth": "Wie die Haltezeit mit der Temperatur sinkt: Zehn Grad mehr nehmen ihr hier 39 %. So fielen die meisten gemessenen Zellen aus, die schlimmsten verloren 46 %.",
+        "measured": "Liu und andere massen das 2013 an Speicherchips von 50 bis 70 °C. Bei 45 °C fiel unter 1.5 Sekunden keine ihrer Zellen aus. Vorsichtig umgerechnet sind das 126 Millisekunden bei 85 °C, noch fast doppelt so viel wie die verlangten 64. Über 85 °C verlangt der Standard DDR3 doppelt so häufiges Auffrischen.",
+        "cold": "Vergessen braucht also Zeit. Halderman und andere schalteten 2008 Computer bei 25 bis 44 °C aus: Alles verloren war erst nach 2.5 bis 35 Sekunden, je nach Gerät. In einem auf etwa −50 °C gekühlten Speicher war nach einer Minute noch kein Bit falsch, im warmen schon 41 %; bei 50 % ist alles verloren, denn die Hälfte stimmt aus Zufall. Hier hält bei −50 °C die schwächste Zelle 4 Minuten und die mittlere 19. Das ist weit über das Gemessene hinaus gerechnet.",
+        "to_hamming": "Kippt doch einmal ein Bit, hilft eine Rechnung, es zu finden:",
+        "to_transistor": "Der Schalter vor jeder Zelle:"
+      },
+      "computed": {
+        "solved": "Jede Ladung ist eine Formel, kein Schritt baut auf dem vorigen auf. Die acht Zeilen kommen der Reihe nach dran, gleichmässig über den Abstand verteilt. Liegt für eine Zelle mehr als ihre Haltezeit zwischen zwei Auffrischungen, ist sie danach leer und bleibt es.",
+        "busy": "Der Anteil der Zeit, den ein Chip mit Auffrischen verbringt. Bei einem älteren SDRAM-Chip mit 8192 Zeilen, 30 Nanosekunden je Zeile und 64 Millisekunden sind es 0.38 %, alle 7.8 Mikrosekunden eine Zeile. Im DRAM von 2012 dauerte ein Auffrischbefehl laut Liu und anderen rund 300 Nanosekunden, auch er alle 7.8 Mikrosekunden: knapp 4 % der Zeit.",
+        "chosen": "Gewählt sind die Haltezeiten der 80 Zellen: bei 45 °C in der Mitte etwa 10 Sekunden, bei den vollen von 2 bis 46, damit man zuschauen kann. Die Reihenfolge ist fest, nicht bei jedem Lauf neu gewürfelt.",
+        "left_out": "Nicht im Modell: Zellen, deren leerer Zustand 1 bedeutet, Nachbarn, die einander stören, Zellen, deren Haltezeit springt, Bits, die durch Strahlung kippen, und die Fehlerkorrektur mancher Speicher."
+      },
+      "symbols": {
+        "V": "Spannung der Zelle",
+        "V0": "Spannung der vollen Zelle",
+        "t": "Zeit seit der letzten Auffrischung",
+        "T": "Haltezeit: bis zur halben Ladung",
+        "dV": "Ausschlag der Leitung beim Lesen",
+        "C": "Kapazität der Zelle",
+        "CL": "Kapazität der Leitung",
+        "T45": "Haltezeit bei 45 °C",
+        "theta": "Temperatur des Speichers",
+        "b": "Anteil der Zeit für das Auffrischen",
+        "N": "Zahl der Zeilen",
+        "tz": "Zeit für eine Zeile",
+        "I": "Abstand der Auffrischungen"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dram_V": "Spannung der Zelle",
+        "dram_V0": "Spannung der vollen Zelle",
+        "dram_T": "Haltezeit: bis zur halben Ladung",
+        "dram_dV": "Ausschlag der Leitung beim Lesen",
+        "dram_C": "Kapazität der Zelle",
+        "dram_CL": "Kapazität der Leitung",
+        "dram_T45": "Haltezeit bei 45 °C",
+        "dram_theta": "Temperatur des Speichers",
+        "dram_N": "Zahl der Zeilen",
+        "dram_tz": "Zeit für eine Zeile",
+        "dram_I": "Abstand der Auffrischungen",
+        "dram_T85": "Haltezeit bei 85 °C",
+        "dram_gap": "Zeit von einer Zeile zur nächsten",
+        "dram_S": "Zeit für alle Zeilen zusammen"
+      },
+      "cases": {
+        "dram": {
+          "gap": {
+            "title": "Alle 7.8 µs eine Zeile",
+            "setting": "Strom an, 45 °C, Auffrischung alle 64 ms; ein Chip mit 8192 Zeilen.",
+            "reads": "Die Zeit von einer Zeile zur nächsten.",
+            "why": "Prüft, wie der Speicher seine Arbeit verteilt. Die Quellen runden 7.8125 auf 7.8."
+          },
+          "busy": {
+            "title": "0.246 ms für alle Zeilen",
+            "setting": "Wie zuvor, je Zeile 4 Takte von 133 MHz.",
+            "reads": "Die Zeit, die das Auffrischen in 64 ms braucht.",
+            "why": "Prüft, wie wenig Zeit das Nachfüllen einen älteren SDRAM-Chip kostet; neuere brauchen mehr. Die Quelle rundet auf drei Stellen."
+          },
+          "ten_warmer": {
+            "title": "Zehn Grad wärmer: 39.2 % kürzer",
+            "setting": "Die mittlere Zelle bei 50 und bei 60 °C.",
+            "reads": "Um wie viel ihre Haltezeit kürzer wird.",
+            "why": "Prüft den Einfluss der Wärme im gemessenen Bereich."
+          },
+          "hot": {
+            "title": "Kürzeste Haltezeit bei 85 °C: 126 ms",
+            "setting": "Strom an, 85 °C. Bei 45 °C waren mindestens 24 Runden zu 64 ms geprüft.",
+            "reads": "Die kürzeste geprüfte Haltezeit, umgerechnet auf 85 °C.",
+            "why": "Prüft die vorsichtige Umrechnung mit dem steileren Gesetz."
+          },
+          "nudge": {
+            "title": "Eine volle Zelle verschiebt um 85.7 mV",
+            "setting": "Eben geschrieben: 1.2 V in der Zelle, 0.6 V auf der Leitung.",
+            "reads": "Den Ausschlag der Leitung beim Lesen.",
+            "why": "Prüft, wie klein das Zeichen ist, das der Verstärker lesen muss."
+          }
+        }
+      }
+    }
+  }
+}

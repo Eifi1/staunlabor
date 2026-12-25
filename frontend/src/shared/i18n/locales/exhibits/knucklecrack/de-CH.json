@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "knucklecrack": {
+      "at": {
+        "finger": "Jemand zieht an einem Finger, und das Gelenk an der Fingerwurzel knackt. Zieht er gleich noch einmal, bleibt es still. Erst nach einer Weile knackt es wieder; berichtet werden etwa 20 Minuten.",
+        "you": "Hier ziehen Sie an einem gerechneten Gelenk und sehen hinein. Danach warten Sie, so lange Sie wollen, und ziehen noch einmal. Ob Fingerknacken guttut oder schadet, ist hier nicht das Thema."
+      },
+      "view_scene": "Das aufgeschnittene Fingergelenk: links der Mittelhandknochen, rechts das Fingerglied, dazwischen die Flüssigkeit und, nach dem Knacken, das Gas",
+      "view_chart": "Die Spaltbreite über dem Zug: beim ersten Mal mit einem Sprung, danach ohne",
+      "view_cameras": "Wie lange ein einzelnes Bild in vier Aufnahmen dauert, verglichen mit der Dauer des Knackens",
+      "scene": {
+        "crack": "Knack!",
+        "pull": "Zug {{n}} N",
+        "hand": "Hand",
+        "finger": "Finger",
+        "gap": "Spalt {{mm}} mm"
+      },
+      "chart": {
+        "gap": "Spalt in der Mitte, mm",
+        "first": "erster Zug",
+        "again": "mit Gas im Spalt",
+        "pull": "Zug, N",
+        "caption": "Beim ersten Mal hält das Gelenk stand und springt dann auf. Ist noch Gas darin, öffnet es sich ohne Sprung. Die gestrichelte Gerade ist gezeichnet, nicht gerechnet."
+      },
+      "cameras": {
+        "mri": "Magnetresonanz, ein Bild",
+        "crack": "das ganze Knacken, etwa",
+        "xray": "Röntgenfilm, ein Bild",
+        "ultrasound": "Ultraschall 2016, ein Bild",
+        "needed": "nötig wäre höchstens",
+        "axis": "Millisekunden, je Strich das Zehnfache",
+        "fastest": "Ultraschall 2014, ein Bild"
+      },
+      "play": {
+        "title": "Ziehen Sie am Finger",
+        "hint": "Ziehen Sie, bis es knackt. Versuchen Sie es dann gleich noch einmal, und finden Sie heraus, wie lange Sie warten müssen.",
+        "caption": "Je kräftiger die Farbe der Flüssigkeit, desto tiefer der Druck. Das Gas ist flach gedrückt gezeichnet und reicht höchstens bis zum Rand des Spalts.",
+        "at_once": "Gleich noch einmal",
+        "after": "Nach {{min}} Minuten",
+        "pull_n": "Zug am Finger",
+        "pull_n_hint": "Davon trägt die Flüssigkeit im Modell 15 %. 10 N sind etwa das Gewicht von einem Kilogramm.",
+        "minutes": "Zeit seit dem letzten Knacken",
+        "minutes_hint": "Beim Warten zieht niemand.",
+        "gap_mm": "Spalt in Ruhe",
+        "gap_mm_hint": "Gemessen wurden kurz vor dem Knacken im Mittel 0.93 mm.",
+        "bubble_mm": "Gas des Knackens, als Kugel",
+        "bubble_mm_hint": "Der Radius. 2.5 mm füllen den Raum, um den sich das Gelenk öffnet.",
+        "dissolved": "Gas schon in der Flüssigkeit",
+        "dissolved_hint": "Anteil dessen, was sie aufnehmen kann. Je voller sie ist, desto langsamer löst sich die Blase.",
+        "centre": "Druck in der Mitte",
+        "centre_gas": "mit Gas nicht berechnet",
+        "needed": "Reisst bei",
+        "needed_note": "unter null ab {{n}} N",
+        "gap": "Spalt jetzt",
+        "gas": "Gas jetzt, Radius",
+        "life": "Gas gelöst nach",
+        "status": {
+          "rest": "Niemand zieht, und kein Gas ist im Spalt. Das Gelenk ist bereit.",
+          "sticks": "{{pull}} N Zug: Der Spalt bleibt zu, der Druck in der Mitte sinkt auf {{kpa}} kPa.",
+          "tension": "{{pull}} N Zug: Die Flüssigkeit wird gedehnt, {{kpa}} kPa in der Mitte. Noch hält sie.",
+          "cracks": "Es knackt. Die Flüssigkeit ist gerissen, Gas füllt den Spalt, und er steht {{mm}} mm offen.",
+          "gas": "Vom letzten Knacken ist noch Gas da: eine Kugel von {{gas}} mm Radius. In spätestens {{wait}} min ist es gelöst.",
+          "opens": "Still. Im Spalt ist noch Gas, er öffnet sich ohne Ruck auf {{mm}} mm. Warten Sie noch bis zu {{wait}} min."
+        }
+      },
+      "model": {
+        "intro": "Im Gelenk liegt der runde Kopf des einen Knochens in der Schale des andern, dazwischen ein dünner Film Gelenkflüssigkeit. Zieht man die Knochen auseinander, müsste Flüssigkeit in den Spalt nachströmen. Das gelingt ihr kaum, und so sinkt der Druck, in der Mitte am tiefsten.",
+        "pressure": "Der Druck in der Mitte: jener der Luft, weniger etwas, das mit der Last auf der Flüssigkeit wächst. Je enger der Spalt, desto stärker wirkt dieselbe Last.",
+        "tears": "Ab 14.5 N Zug liegt der Druck in diesem Modell unter null: Die Flüssigkeit wird gedehnt wie ein Seil. Bei −460 kPa lassen wir sie reissen. Diesen Wert hat niemand gemessen; er ist so gewählt, dass das Gelenk bei etwa 80 N knackt, wie es 1947 für ein Gelenk aufgezeichnet wurde. Dann springt der Spalt um 0.96 mm auf, den Mittelwert aus zehn Gelenken im Magnetresonanzfilm, und Gas, das in der Flüssigkeit gelöst war, füllt den Hohlraum.",
+        "width": "Ein breiterer Spalt braucht mehr Zug: 95 N bei 1.4 mm, 107 N bei 2 mm. An wirklichen Fingern liessen sich Gelenke mit mehr als etwa 1.4 mm Abstand gar nicht zum Knacken bringen. Eine so scharfe Grenze hat das Modell nicht.",
+        "dissolves": "Warum es danach still bleibt: Solange Gas im Spalt ist, dehnt es sich beim Ziehen aus, und die Flüssigkeit muss nicht mehr reissen. Die Gleichung sagt, wie rasch die Blase schrumpft, weil ihr Gas in die Flüssigkeit zurückwandert.",
+        "wait": "Für eine Kugel aus Kohlendioxid, so gross wie der aufgesprungene Raum (2.5 mm Radius), gibt das 12.8 Minuten; enthält die Flüssigkeit schon drei Zehntel davon, 21 Minuten. Das ist die Grössenordnung der berichteten 20 Minuten, mehr nicht: Im Gelenk ist das Gas flach, wenig Flüssigkeit umgibt es, und eine Ultraschallstudie fand auch viel längere Wartezeiten.",
+        "to_pistolshrimp": "Eine Blase, die beim Einfallen wirklich knallt:",
+        "to_soda": "Wie Gas aus einer Flüssigkeit kommt, wenn der Druck fällt:"
+      },
+      "computed": {
+        "numbers": "Der Kopf hat 6.44 mm Radius, die Schale 11.46 mm; beide stehen sich über 45° nach jeder Seite gegenüber. Diese Masse und die Druckformel stammen aus der Arbeit von Chandran Suja und Barakat (2018); die Formel übernahm sie von Unsworth, Dowson und Wright (1971). Vom Zug trägt die Flüssigkeit 15 %, die grobe Schätzung derselben Arbeit.",
+        "whole": "Die Zahl A sorgt dafür, dass der Druckabfall über die ganze Fläche zusammen genau die Last ergibt.",
+        "life": "Die Gleichung der Blase lässt sich geschlossen lösen; dies ist die Zeit, nach der sie verschwunden ist. Doppelter Radius, vierfache Zeit.",
+        "sound": "Den Knall rechnet diese Seite nicht. Chandran Suja und Barakat haben ihn simuliert. Mit den Zahlen, die sie drucken, liegt der Druck nach ihrer Formel unter 13 N Last bei −388 kPa, und auch der Gasdruck ihrer Blase wäre am Anfang unter null. Damit konnten wir ihre Rechnung nicht nachvollziehen.",
+        "left_out": "Nicht im Modell: Bänder und Kapsel, die Zähigkeit der Flüssigkeit und wie rasch jemand zieht, die flache Form des Gases und seine andern Bestandteile. Diffusion und Löslichkeit sind jene von Kohlendioxid in Wasser bei 25 °C, nicht in warmer Gelenkflüssigkeit. Dass das Gas auch im entspannten Gelenk im Spalt bleibt, bis es gelöst ist, nimmt das Modell an."
+      },
+      "sweet": {
+        "birth": "Knallt es, wenn der Hohlraum entsteht? So lasen es Kawchuk und Kollegen 2015 aus zehn Gelenken, die sie im Magnetresonanzgerät filmten: Der Hohlraum erschien, als es knackte, und blieb sichtbar, solange weiter gezogen wurde. Liess man los, verschwand er meist aus dem Bild; ob er sich auflöste oder an den Rand wanderte, zeigte der Film nicht. Sie schrieben aber auch, dass ihre Arbeit nicht erklärt, warum es so laut ist.",
+        "collapse": "Oder knallt es, wenn die Blase gleich wieder einfällt? Dafür spricht die Simulation von Chandran Suja und Barakat aus dem Jahr 2018: Schon ein teilweiser Einsturz ergab einen Knall, der ihren Aufnahmen glich, und liess eine kleine Blase zurück.",
+        "caption": "Wie lange ein Bild dauert, verglichen mit dem ganzen Knacken.",
+        "open": "Ein Film könnte entscheiden, wenn er rasch genug wäre. Um den Ablauf aufzulösen, braucht es laut einer früheren Arbeit mindestens 1200 Bilder in der Sekunde. Der Röntgenfilm war dafür zu langsam, und ein Bild des Magnetresonanzfilms dauert über dreissigmal so lange wie das ganze Knacken. Ein Ultraschallfilm der Daumenwurzel von 2014 war mit 15 000 Bildern in der Sekunde rasch genug, doch seine Autoren berichteten nicht, wann die Blase entstand. Ein langsamerer von 2016 zeigte ein Aufblitzen im Spalt erst nach dem hörbaren Knacken, zwischen 4.3 und 8.6 ms danach. So bleibt die Frage hier offen."
+      },
+      "symbols": {
+        "p": "Druck in der Mitte des Spalts",
+        "p0": "Druck der Luft",
+        "w": "Last auf der Flüssigkeit, 15 % des Zugs",
+        "h": "Breite des Spalts in der Mitte",
+        "rm": "Radius des Knochenkopfs",
+        "rp": "Radius der Schale",
+        "eps": "wie nah sich die Flächen sind: 1 bei Berührung",
+        "theta1": "Winkel von der Mitte bis zum Rand, 45°",
+        "a": "Zahl, mit der alles zusammen die Last ergibt",
+        "b": "wie viel stärker es in der Mitte zieht als am Rand",
+        "r": "Radius der Blase",
+        "time": "Zeit seit dem Knacken",
+        "d": "Diffusionskoeffizient des Gases",
+        "lambda": "Löslichkeit des Gases, mal den noch freien Anteil",
+        "t": "Zeit, bis die Blase gelöst ist",
+        "r0": "Radius der Blase gleich nach dem Knacken",
+        "nf": "Abkürzungen für die Mitte und den Rand",
+        "ab": "Abkürzungen"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "knucklecrack_p": "Druck in der Mitte des Spalts",
+        "knucklecrack_p0": "Druck der Luft",
+        "knucklecrack_w": "Last auf der Flüssigkeit, 15 % des Zugs",
+        "knucklecrack_h": "Breite des Spalts in der Mitte",
+        "knucklecrack_rm": "Radius des Knochenkopfs",
+        "knucklecrack_eps": "wie nah sich die Flächen sind: 1 bei Berührung",
+        "knucklecrack_theta1": "Winkel von der Mitte bis zum Rand, 45°",
+        "knucklecrack_a": "Zahl, mit der alles zusammen die Last ergibt",
+        "knucklecrack_b": "wie viel stärker es in der Mitte zieht als am Rand",
+        "knucklecrack_r": "Radius der Blase",
+        "knucklecrack_time": "Zeit seit dem Knacken",
+        "knucklecrack_d": "Diffusionskoeffizient des Gases",
+        "knucklecrack_lambda": "Löslichkeit des Gases, mal den noch freien Anteil",
+        "knucklecrack_t": "Zeit, bis die Blase gelöst ist",
+        "knucklecrack_r0": "Radius der Blase gleich nach dem Knacken",
+        "knucklecrack_dp": "Druckabfall gegenüber der Luft",
+        "knucklecrack_theta": "Winkel von der Mitte weg",
+        "knucklecrack_ds": "ringförmiges Stück der Fläche",
+        "knucklecrack_dh": "um so viel öffnet sich der Spalt"
+      },
+      "cases": {
+        "knucklecrack": {
+          "centre": {
+            "title": "13 N Last: −388 kPa",
+            "setting": "1.6 mm Spalt und 87 N Zug, wovon die Flüssigkeit 13 N trägt: der Fall aus der Arbeit von 2018.",
+            "reads": "Der Druck in der Mitte des Spalts.",
+            "why": "Prüft die Druckformel mit den gedruckten Massen. Die Arbeit nennt selbst keinen Druckwert, nur dass er weit unter dem Dampfdruck liegt."
+          },
+          "load": {
+            "title": "Alles zusammen: 12 N",
+            "setting": "Das Gelenk der Seite, 80 N Zug.",
+            "reads": "Der Druckabfall, über die ganze Fläche in Zugrichtung zusammengezählt.",
+            "why": "Findet einen Fehler in der langen Zahl A, der in der Mitte allein nicht auffiele.",
+            "step": "Die Flüssigkeit trägt 15 % des Zugs. Diese Last muss herauskommen, wenn man den Druckabfall Ring um Ring über die Fläche summiert."
+          },
+          "jump": {
+            "title": "Springt auf 1.89 mm",
+            "setting": "Das Gelenk der Seite, 100 N Zug.",
+            "reads": "Die Spaltbreite nach dem Knacken.",
+            "why": "Der Sprung ist gemessen, nicht gerechnet: der Mittelwert aus zehn Gelenken einer Person, mit einer Streuung von 0.59 mm."
+          },
+          "room": {
+            "title": "Platz für 2.5 mm Radius",
+            "setting": "Das Gelenk der Seite, eine Stunde nach dem letzten Knacken.",
+            "reads": "Der Radius der Gaskugel, mit dem die Seite beginnt.",
+            "why": "Die Blase ist nicht an die 20 Minuten angepasst, sondern folgt aus dem gemessenen Sprung. Erlaubt sind 2 %, weil die Seite 2.46 mm auf 2.5 mm rundet.",
+            "step": "Die Fläche, über die sich die Knochen gegenüberstehen, mal den Sprung von 0.96 mm gibt 62.5 mm³. Eine Kugel mit diesem Volumen hat 2.46 mm Radius."
+          },
+          "wait": {
+            "title": "Gelöst nach 12.8 min",
+            "setting": "Eine Kugel Kohlendioxid von 2.5 mm Radius, 5 Minuten nach dem Knacken.",
+            "reads": "Die ganze Zeit, bis die Blase verschwunden ist.",
+            "why": "Die Seite rechnet mit einer geschlossenen Formel; hier läuft dieselbe Gleichung in kleinen Zeitschritten.",
+            "step": "In der Gleichung von Epstein und Plesset entfällt die Oberflächenspannung, und die Flüssigkeit enthält anfangs kein Gas. Dann bleiben nur Löslichkeit und Diffusion aus den Tabellen."
+          },
+          "half": {
+            "title": "Halb so gross: 3.2 min",
+            "setting": "Eine Kugel von 1.25 mm Radius, 2 Minuten nach dem Knacken.",
+            "reads": "Die ganze Zeit, bis die Blase verschwunden ist.",
+            "why": "Prüft, dass die Wartezeit mit dem Quadrat des Radius wächst.",
+            "step": "Misst man Längen im Anfangsradius und Zeiten in R₀²/D, sieht die Gleichung für jede Blase gleich aus. Halber Radius heisst also ein Viertel der Zeit."
+          }
+        }
+      }
+    }
+  }
+}

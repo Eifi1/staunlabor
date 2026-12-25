@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "rubblepile": {
+      "view_scene": "Un asteroide de escombros visto desde encima del polo, con ocho piedras sueltas en el ecuador",
+      "view_pull": "Dos barras: la gravedad en el ecuador y lo que necesita una piedra para girar con el suelo",
+      "view_chart": "Duración de un giro y diámetro de siete asteroides, con el límite para escombros sueltos",
+      "scene": {
+        "turn": "{{hours}} h por giro",
+        "since": "{{hours}} h transcurridas"
+      },
+      "pull": {
+        "gravity": "Gravedad en el ecuador",
+        "needed": "Necesaria para girar con el suelo",
+        "caption": "Si la segunda barra es más larga que la primera, la gravedad ya no puede mantener una piedra suelta en el círculo del suelo."
+      },
+      "chart": {
+        "up": "Duración de un giro (arriba, rápido)",
+        "along": "Diámetro",
+        "loose": "sin cohesión",
+        "glued": "con 100 Pa",
+        "caption": "Puntos: asteroides reales. Anillo: el suyo. Por encima de la línea continua, los escombros sueltos de la densidad elegida salen volando. Con 100 Pa de cohesión, como un suelo lunar débil, el límite es la línea discontinua. Ambos ejes son logarítmicos."
+      },
+      "at": {
+        "heap": "Muchos asteroides no son una sola roca, sino montones de escombros: restos de un choque que su propia gravedad volvió a juntar. Aquí ve uno desde encima del polo. En su ecuador hay ocho piedras sueltas.",
+        "turn": "Haga girar el montón más rápido. ¿A partir de qué giro ya no se quedan las piedras en el suelo? ¿Y cambia algo si el asteroide es más grande?"
+      },
+      "play": {
+        "title": "Haga girar el montón",
+        "hint": "Acorte la duración de un giro. Tras cada cambio, las piedras vuelven al suelo y se sueltan de nuevo.",
+        "known": "Asteroides reales:",
+        "caption": "Un segundo aquí son 20 minutos allí. La línea discontinua es la trayectoria de la piedra de color. Las piedras están dibujadas demasiado grandes, y aquí el montón conserva su forma.",
+        "period": "Duración de un giro",
+        "period_hint": "Hacia la izquierda, el asteroide gira más rápido.",
+        "density": "Densidad",
+        "density_hint": "Contando los huecos entre las piedras. Bennu tiene 1190 kg/m³; el agua, 1000.",
+        "diameter": "Diámetro",
+        "diameter_hint": "Fíjese en qué valores cambian con el tamaño y cuáles no.",
+        "barrier_tile": "Giro más rápido sin cohesión",
+        "escape_tile": "Por debajo, ninguna piedra vuelve",
+        "glued_tile": "Giro más rápido con 100 Pa de cohesión",
+        "ground_tile": "Velocidad del suelo en el ecuador",
+        "glue_tile": "Cohesión mínima necesaria",
+        "status": {
+          "stay": "Las piedras sueltas se quedan en el suelo. La gravedad es {{times}} veces la necesaria.",
+          "rise": "Demasiado rápido para escombros sueltos: las piedras despegan. Se alejan hasta {{highest}} radios del centro y vuelven a las {{back}} h.",
+          "gone": "Muchísimo más rápido de lo que aguantan los escombros sueltos: las piedras despegan y no vuelven."
+        }
+      },
+      "sweet": {
+        "answer": "Muchos asteroides grandes son montones de escombros unidos solo por su propia y débil gravedad. Si giran más rápido que una vez cada dos horas, más o menos, esta ya no basta en el ecuador. Las piedras sueltas despegan y el montón se deshace.",
+        "small": "El tamaño no importa en esto. Un montón el doble de grande atrae el doble, pero su borde también recorre un círculo el doble de grande. Solo cuenta la densidad. Cuando los granos se adhieren entre sí, los pequeños tienen ventaja: les basta poca cohesión para girar muy rápido.",
+        "exceptions": "Es una regla con excepciones. 2025 MN45 mide unos 710 m y da una vuelta cada 1,88 minutos. No puede ser un montón suelto. Según sus descubridores, debe de ser casi tan resistente como la roca maciza."
+      },
+      "model": {
+        "intro": "Una piedra del ecuador gira con el suelo alrededor del centro. Para seguir en el círculo, algo tiene que tirar de ella hacia dentro. Si está suelta, solo puede hacerlo la gravedad.",
+        "barrier": "A la izquierda está la atracción de una esfera en su superficie; a la derecha, lo que exige el círculo. El radio aparece en ambos lados y se cancela. Queda la duración mínima de un giro, que solo depende de la densidad.",
+        "barrier_numbers": "Con 1000 kg/m³ son 3,30 horas; con 2250, 2,20; con 4000, 1,65. Lo medido: entre los asteroides de más de unos 150 m, casi ninguno gira más rápido que una vez cada 2,2 horas. Eso encaja con montones unidos solo por su gravedad.",
+        "lift": "Todo esto es suave. En el montón de 1 km con el que empieza la página, la gravedad es unas 31 000 veces menor que en la Tierra, y en el límite su suelo se mueve a solo 0,40 m/s. Un satélite justo encima iría igual de rápido. Si el montón gira más rápido, una piedra suelta sigue su propia órbita.",
+        "highest": "Hasta aquí se aleja la piedra del centro si el asteroide gira u veces más rápido que en el límite. A partir de 1,41 veces, la raíz de dos, ya nada la retiene. Con 2250 kg/m³, eso es un giro en 1,56 horas.",
+        "glue": "¿Y si los granos se adhieren entre sí? Imagine el asteroide cortado por la mitad a lo largo del eje. El giro separa las mitades, la gravedad las junta. Lo que falta debe aportarlo la cohesión en el corte.",
+        "cut": "Esta es la tracción media que soporta el corte. El radio está al cuadrado: diez veces más grande exige cien veces más cohesión.",
+        "glue_numbers": "El asteroide 1950 DA, de 1,3 km, gira en 2,12 horas. Con su densidad estimada de 1700 kg/m³, el límite sería 2,53. En este modelo necesita al menos 36 Pa. Un cálculo más preciso, con su forma real, da de 75 a 85 Pa para el núcleo. Con esos mismos 36 Pa, un montón de 10 m podría dar una vuelta cada 1,8 minutos. 2025 MN45, calculado con 2250 kg/m³, necesitaría al menos 0,22 MPa, unas 6000 veces más. Los valores publicados para él son más altos, hasta unos 9 MPa: la media sobre el corte es solo el mínimo.",
+        "yorp": "¿Qué acelera el giro de un asteroide? En los pequeños puede ser la luz del Sol. La superficie irregular emite su calor de forma desigual, y con el tiempo eso da un empuje minúsculo. Se llama efecto YORP. Con él, el giro de Bennu se acorta cerca de un segundo en cien años. Si el empuje no cambiara, Bennu estaría en su límite de 3,03 horas dentro de unos 650 000 años. En 2013 se vio romperse al asteroide P/2013 R3, probablemente por esta causa.",
+        "roche_link": "A un montón en el espacio también puede desgarrarlo la gravedad de un planeta:"
+      },
+      "computed": {
+        "stones": "Hasta el límite, la piedra está quieta y gira con el suelo. Más allá, sigue volando con la velocidad que tenía el suelo y solo siente la gravedad de la esfera.",
+        "flight": "Es el movimiento de un cuerpo celeste alrededor de otro. Su solución es una elipse, una parábola o una hipérbola. La página halla el lugar en cada momento con pocas aproximaciones, sin pasos de tiempo.",
+        "chart": "Los diámetros y giros del diagrama son medidas publicadas. Algunos tamaños solo se han estimado por el brillo. La página calcula las dos líneas con la densidad elegida.",
+        "left_out": "Se han omitido: la forma real (los asteroides no son esferas, y los alargados aguantan menos), el rozamiento entre las piedras y que los escombros pueden deslizarse hacia el ecuador antes del límite. Aquí las piedras tampoco chocan, y el montón no se frena al perderlas. La cohesión es una media sobre el corte, es decir, lo mínimo."
+      },
+      "symbols": {
+        "G": "constante de gravitación",
+        "rho": "densidad del asteroide",
+        "R": "radio del asteroide",
+        "omega_c": "velocidad angular en el límite",
+        "P_c": "duración mínima de un giro sin cohesión",
+        "u": "cuántas veces más rápido que en el límite",
+        "P": "duración de un giro",
+        "r_max": "mayor distancia de la piedra al centro",
+        "sigma": "tracción media en el corte",
+        "omega": "velocidad angular",
+        "r": "posición de la piedra desde el centro",
+        "t": "tiempo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rubblepile_G": "constante de gravitación",
+        "rubblepile_rho": "densidad del asteroide",
+        "rubblepile_R": "radio del asteroide",
+        "rubblepile_P_c": "duración mínima de un giro sin cohesión",
+        "rubblepile_P": "duración de un giro",
+        "rubblepile_sigma": "tracción media en el corte",
+        "rubblepile_omega": "velocidad angular",
+        "rubblepile_t": "tiempo",
+        "rubblepile_v": "velocidad en la órbita circular a ras del suelo",
+        "rubblepile_M": "masa del asteroide",
+        "rubblepile_c": "cohesión necesaria bajo el bloque",
+        "rubblepile_r": "radio del bloque",
+        "rubblepile_rho_s": "densidad del bloque",
+        "rubblepile_vv": "velocidad de la piedra, con dirección",
+        "rubblepile_vr": "posición de la piedra desde el centro",
+        "rubblepile_h": "mayor distancia en radios del asteroide",
+        "rubblepile_m_k": "masa de una rodaja",
+        "rubblepile_a_k": "aceleración que le falta a la rodaja",
+        "rubblepile_x_k": "distancia de la rodaja al corte"
+      },
+      "cases": {
+        "rubblepile": {
+          "barrier": {
+            "title": "El límite para escombros sueltos: 2,09 h",
+            "setting": "El inicio de la página, pero con 2500 kg/m³.",
+            "reads": "La regla práctica de los especialistas para una esfera: 3,3 horas entre la raíz de la densidad en g/cm³.",
+            "why": "Comprueba el giro más corto. A mano: 3,3/√2,5 = 2,09 h. El 3,3 de la fuente está redondeado; de ahí hasta un 0,1 % de desviación."
+          },
+          "satellite": {
+            "title": "Tan rápido como un satélite: 0,397 m/s",
+            "setting": "El inicio de la página, pero en el límite: un giro en 2,2006 h.",
+            "reads": "En una órbita circular, la gravedad aporta exactamente la fuerza hacia el centro.",
+            "why": "Comprueba la velocidad del suelo. A mano: la esfera pesa 1,178 · 10¹² kg, y √(G·M/R) da 0,397 m/s."
+          },
+          "escape": {
+            "title": "A partir de aquí ninguna piedra vuelve: 1,556 h",
+            "setting": "El inicio de la página, pero con un giro en 1,5 h.",
+            "reads": "La velocidad de escape es √2 veces la de la órbita circular a la misma altura.",
+            "why": "Comprueba la casilla de las piedras que no vuelven. A mano: 2π · 500 m entre 0,561 m/s son 5602 s.",
+            "step": "La fuente da una velocidad. El suelo del ecuador la tiene cuando recorre la circunferencia justo en ese tiempo: circunferencia entre velocidad da la duración de un giro."
+          },
+          "boulder": {
+            "title": "Un bloque en 1950 DA: 0,015 Pa por metro",
+            "setting": "1950 DA tal como lo toma la fuente para este cálculo: 2400 kg/m³, 1298 m, 2,1216 h.",
+            "reads": "Lo que exige el giro menos lo que da la gravedad debe aportarlo la cohesión bajo el bloque.",
+            "why": "Comprueba la diferencia entre las dos barras. A mano: 1,757 − 1,742 = 0,015. La fuente toma 6000 kg/m³ para el bloque."
+          },
+          "orbit": {
+            "title": "Hasta dónde vuelan las piedras de 1950 DA: 2,472 radios",
+            "setting": "1950 DA con piedras sueltas: 1700 kg/m³, 1,3 km, 2,1216 h.",
+            "reads": "La ley de la gravitación: una esfera atrae como si toda su masa estuviera en el centro.",
+            "why": "Comprueba dónde dibuja la página la piedra a mitad de su vuelo, con un cálculo muy distinto.",
+            "step": "La fuente solo da la fuerza. Aquí se sigue la piedra desde el ecuador en pasos de 5 s hasta que deja de subir. Esa distancia entre el radio es el valor esperado."
+          },
+          "halves": {
+            "title": "Lo que debe mantener unido a 1950 DA: 36,18 Pa",
+            "setting": "1950 DA: 1700 kg/m³, 1,3 km, 2,1216 h.",
+            "reads": "Dentro de una esfera homogénea, la gravedad crece de manera uniforme con la distancia al centro, igual que lo que exige el círculo.",
+            "why": "Comprueba la cohesión necesaria. La fuente sobre 1950 DA calcula con su forma real y obtiene de 75 a 85 Pa para el núcleo. La media de aquí es lo mínimo.",
+            "step": "Una mitad se divide en mil rodajas finas junto al corte. Cada una tira hacia fuera con su masa por lo que le falta a la gravedad. La suma entre el área del corte es la tracción media."
+          }
+        }
+      }
+    }
+  }
+}

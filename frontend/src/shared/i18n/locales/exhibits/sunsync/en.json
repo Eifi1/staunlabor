@@ -1,0 +1,167 @@
+{
+  "experiments": {
+    "sunsync": {
+      "at": {
+        "globe": "Put a hoop round a globe so that it passes over both poles, and carry the two in a circle round a lamp without turning the hoop. At first it points to the lamp. A quarter of the way round it stands across, over evening and morning.",
+        "satellite": "A satellite’s orbit would fare the same if the Earth were an exact ball: it would keep its direction to the stars, and the satellite would come by at another time of day every day. Yet many satellites that photograph the Earth always come at the same local time. Here you try out how that is done. Everything is computed, not measured."
+      },
+      "view_scene": "On the left the Earth on its way round the Sun with the satellite’s orbit, on the right the Earth from above with the orbit as a clock’s hand",
+      "view_lap": "Chart: the local time under the satellite during one lap, over the latitude",
+      "view_tilt": "Chart: the tilt at which the time stays, over the height of the orbit",
+      "drawing": {
+        "sun": "Sun",
+        "day": "Day {{day}}",
+        "equator": "At the equator: {{time}}"
+      },
+      "chart": {
+        "latitude": "latitude",
+        "local": "local time (h)",
+        "lap_caption": "One lap: which local time it is under the satellite. Grey is the night as it lies at the equinox. Your latitude is dashed; the dots are the two passes.",
+        "tilt": "tilt against the equator",
+        "height": "height above the ground (km)",
+        "end": "ends at {{km}} km",
+        "tilt_caption": "At this tilt the time stays put in the model. 90° means straight over the poles. The higher the orbit, the weaker the bulge acts and the further it has to lean. The dot is Sentinel-2 with its real tilt."
+      },
+      "play": {
+        "title": "Tilt the orbit",
+        "hint": "Let a year go by. Straight over the poles the satellite comes a little earlier every day. Look for the tilt at which the time stays put.",
+        "caption": "On the left the year, the months gone by in pale. On the right the Earth from the north, the Sun always at the left, the local time round the outside. The thick dot shows where the orbit crosses the equator southwards, the ring on the dial where it did on the first day. 15 days pass in a second; the satellite itself is drawn far too slow.",
+        "tilt": "Tilt",
+        "tilt_hint": "Against the equator. 0° lies in the equator, 90° goes straight over the poles. Beyond that the satellite flies against the Earth’s turning.",
+        "height": "Height",
+        "height_hint": "Above the equator. The higher, the longer a lap takes and the less the orbit feels of the Earth’s bulge.",
+        "hour": "Time on the first day",
+        "hour_hint": "Local time at which the satellite crosses the equator southwards. 10.5 h means 10:30.",
+        "day": "Days since the start",
+        "latitude": "Your latitude",
+        "latitude_hint": "North of the equator positive, south of it negative. The 47th parallel runs through the middle of Switzerland.",
+        "orbit": "Orbit",
+        "orbits": {
+          "polar": "Over the poles",
+          "sentinel": "Sentinel-2",
+          "station": "Space station"
+        },
+        "fit": "Fit the tilt",
+        "lat_n": "{{n}}° north",
+        "lat_s": "{{n}}° south",
+        "lat_0": "{{n}}° (equator)",
+        "place_line": "At {{place}} it passes over southwards at {{south}} local time, northwards at {{north}}.",
+        "place_none": "This orbit never crosses {{place}}.",
+        "node_tile": "Orbit turns a day",
+        "slip_tile": "Time shifts a day",
+        "year_tile": "… and in a year",
+        "sync_tile": "Fitting tilt",
+        "lap_tile": "One lap",
+        "laps_tile": "Laps a day",
+        "status": {
+          "exact": "The time stays: in this model the satellite comes at the same local time all year.",
+          "kept": "The time nearly stays: in this model it shifts by only {{min}} minutes in a year.",
+          "early_round": "Every day the satellite comes {{min}} minutes earlier. After {{days}} days it has been once round the clock.",
+          "late_round": "Every day the satellite comes {{min}} minutes later. After {{days}} days it has been once round the clock.",
+          "early": "Every day the satellite comes {{min}} minutes earlier, which makes {{hours}} hours in a year.",
+          "late": "Every day the satellite comes {{min}} minutes later, which makes {{hours}} hours in a year.",
+          "none": "This high up no tilt keeps the time in the model.",
+          "flat": "This orbit lies in the equator. The satellite never crosses it, so there is no time that could stay."
+        }
+      },
+      "model": {
+        "intro": "Local time is the angle to the Sun: 15° are an hour. As the Earth goes round the Sun, the Sun moves once round the stars in a year, just under a degree a day. So an orbit that keeps its direction to the stars falls behind by that degree every day. If the time is to stay, the orbit has to turn along.",
+        "turns": "This is how fast the Earth’s bulge turns the orbit. The closer in and the nearer to the equator, the faster; straight over the poles, not at all.",
+        "sides": "The sign matters. If the satellite flies with the Earth’s turning, the orbit turns west, the wrong way. Only beyond 90° does it turn east, after the Sun.",
+        "sync": "At this tilt the orbit turns as fast as the Sun moves on.",
+        "numbers": "At a height of 600 km it is 97.8°, at 800 km 98.6°. Higher up the bulge acts more weakly, and the orbit has to lean further. At 5974 km it would lie in the equator, at 180°. Higher still, no circular orbit keeps pace in this model.",
+        "slip": "This is how the time of the pass over the equator shifts. If the orbit does not turn, the satellite comes 3.9 minutes earlier every day, 2 hours in a month, 24 in a year.",
+        "along": "Tilted also means that on its way the satellite crosses other meridians. By this angle a place lies beside the point where the satellite crosses the equator.",
+        "places": "So half past ten holds at the equator only. Above the 47th parallel, at the fitting tilt, it is 11:07, and at night, on the way north, 21:53. But these times too stay all year. Every latitude has its own.",
+        "real": "A real satellite needs more than this one tilt. The air still brakes it a little even up there, Moon and Sun pull at it, and the Earth is uneven not only at the equator. So such satellites have thrusters with which they correct their orbit. Sentinel-2 flies at 98.62°; in this model it would be 98.54°.",
+        "gyroscope": "Why something that goes round gives way sideways instead of tipping over:",
+        "analemma": "What is meant is the time of an even clock. A sundial is sometimes ahead and sometimes behind:",
+        "geostation": "A satellite that does not come at the same time but never leaves at all:"
+      },
+      "symbols": {
+        "node": "rate at which the orbit’s plane turns about the Earth’s axis, eastward positive",
+        "J2": "measure of the Earth’s bulge, 0.00108",
+        "R": "radius of the Earth at the equator",
+        "a": "radius of the orbit, from the Earth’s middle",
+        "n": "angular speed of the satellite",
+        "i": "tilt of the orbit against the equator",
+        "i_sun": "tilt at which the time stays",
+        "t": "local time of crossing the equator southwards",
+        "t0": "the same time on the first day",
+        "sun": "rate of the Sun against the stars, 0.9856° a day",
+        "d": "days since the start",
+        "Delta": "angle between the meridians of place and crossing, eastward positive; 15° are an hour",
+        "phi": "latitude of the place, northward positive",
+        "mu": "pull of the Earth: gravitational constant times mass",
+        "h": "height above the equator"
+      },
+      "computed": {
+        "closed": "No orbit is followed step by step here. The formula above already gives the average over a lap: on one part of the lap the bulge turns the orbit more, on another not at all. Height and tilt give the rate of the orbit, and that gives the time on any day.",
+        "lap": "The satellite’s speed follows from the height. At 786 km a lap takes 100.6 minutes, which makes 14.3 laps a day.",
+        "left_out": "Left out: the braking by the air, the pull of Moon and Sun, the Earth’s finer unevenness, and orbits that are no circles. As a test, the pull of the flattened Earth was worked out step by step for three orbits over 15 laps: the formula differs from that by less than half a per cent."
+      },
+      "sweet": {
+        "why": "The trick is to lay the orbit askew on purpose. The Earth is thicker at the equator, and this bulge pulls the satellite a little towards the equator on either side. A disc at rest would be tipped into the equator by it. The circling satellite behaves like a gyroscope: its orbit keeps its tilt and instead turns slowly about the Earth’s axis.",
+        "tilt": "What is needed is one turn a year, just under a degree a day. At 786 km an orbit tilted 8.5° past the poles will do in the model. The satellite needs no fuel for it: the Earth does the turning. But it has to be exact: one degree off shifts the time by 2.8 hours in a year.",
+        "light": "It is worth it because the light then falls much the same way in all pictures of a place; only the season still changes it. Sentinel-2 flies at 10:30 because the Sun is high enough by then and there are often still few clouds. Other satellites follow the twilight and nearly always have the Sun on their solar cells. A space station at 400 km, tilted by 51.6°, keeps to no clock: it comes 24 minutes earlier every day and is all the way round after 60 days.",
+        "earthbulge": "Where the Earth’s bulge comes from:"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sunsync_i": "tilt of the orbit against the equator",
+        "sunsync_a": "radius of the orbit, from the Earth’s middle",
+        "sunsync_R": "radius of the Earth at the equator",
+        "sunsync_n": "angular speed of the satellite",
+        "sunsync_J2": "measure of the Earth’s bulge, 0.00108",
+        "sunsync_mu": "pull of the Earth: gravitational constant times mass",
+        "sunsync_T": "time of one lap",
+        "sunsync_node": "rate at which the orbit’s plane turns about the Earth’s axis, eastward positive",
+        "sunsync_sun": "rate of the Sun against the stars, 0.9856° a day",
+        "sunsync_Delta": "angle between the meridians of place and crossing, eastward positive; 15° are an hour",
+        "sunsync_t": "local time of crossing the equator southwards"
+      },
+      "cases": {
+        "sunsync": {
+          "sentinel": {
+            "title": "The tilt of Sentinel-2",
+            "setting": "Height 786 km, tilt 98.62°, start at 10:30.",
+            "reads": "Copernicus gives 98.62° for the satellite. The page’s formula finds 98.54° for its height.",
+            "why": "Holds the model against a real satellite. The model knows only the Earth’s bulge, not its finer unevenness; so 0.2 % is allowed."
+          },
+          "wikipedia": {
+            "title": "Wikipedia’s example",
+            "setting": "Height 822 km, that is 7200 km from the Earth’s middle.",
+            "reads": "With an orbit radius of 7200 km a tilt of 98.7° keeps the time.",
+            "why": "Holds the formula for the fitting tilt against someone else’s calculation."
+          },
+          "lap": {
+            "title": "Fourteen laps a day",
+            "setting": "Height 894 km, tilt 99°.",
+            "reads": "A table of the Jet Propulsion Laboratory gives a lap of 6171.43 s for 893.79 km.",
+            "why": "How fast the orbit turns depends on the satellite’s speed. Here that is checked by itself."
+          },
+          "westward": {
+            "title": "The wrong way",
+            "setting": "Height 800 km, tilt 56°.",
+            "reads": "Wikipedia, “Nodal precession”: the orbit turns west by 3.683° a day.",
+            "why": "Checks rate and sign for an orbit that flies with the Earth. The source rounds on the way."
+          },
+          "limit": {
+            "title": "No further up",
+            "setting": "Height 5974 km, tilt 179°.",
+            "reads": "From 12,352 km from the Earth’s middle no circular orbit keeps the time any more.",
+            "why": "Checks the end of the curve, where even the best tilt no longer suffices."
+          },
+          "latitude": {
+            "title": "The time over the 47th parallel",
+            "setting": "Height 786 km, tilt 98.62°, start at 10:30, latitude 47.",
+            "reads": "On the way south it is 11.12 h there, that is 11:07.",
+            "why": "The page follows the satellite on its circle. Here the triangle on the sphere comes to the same result.",
+            "step": "Orbit, equator and the place’s meridian form a right-angled triangle on the sphere. With tan a = tan A · sin b, a = 47° and A = 180° − 98.62° = 81.38°, sin b = 0.1626 and b = 9.36°. At 15° an hour that is 0.62 h after half past ten."
+          }
+        }
+      }
+    }
+  }
+}

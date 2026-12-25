@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "piezolighter": {
+      "at": {
+        "lighter": "Sok gázöngyújtóban és grillgyújtóban nincs sem elem, sem tűzkő. A gomb megnyomása egy rugót feszít meg. Egy kattanással elenged, és egy kis kalapácsot lök egy kerámiapálcikának. Két drót között szikra ugrik át, és a gáz meggyullad.",
+        "page": "Itt Ön üt, elég lassan ahhoz, hogy végignézhesse, vagy csak a hüvelykujjával nyomja a rudat. Beállíthatja, mekkorát üt a kalapács, mekkora a rúd, és milyen messzire kell a szikrának átugrania."
+      },
+      "view_scene": "Balra a kalapács a rugóján vagy a hüvelykujj, középen a kerámiarúd, amelynek végeitől két drót vezet a jobb oldali réshez, ahol a szikra átugrik",
+      "view_chart": "A rés feszültsége az erő függvényében: egyenesen nő, amíg a rés át nem üt, aztán újra nulláról indul",
+      "view_trick": "A hüvelykujj ereje és útja a gombon, a kalapácsé a rúdon, tízszeres lépésű sávokként",
+      "play": {
+        "title": "Üssön rá",
+        "hint": "Nyomja először a hüvelykujjával. Aztán vegye a kalapácsot, és tágítsa, szűkítse a rést: átugrik még a szikra, és elég a gáznak?",
+        "by": "Mi nyomja a rudat",
+        "by_thumb": "Csak a hüvelykujj",
+        "by_hammer": "A kalapács",
+        "force_n": "A rúdra ható erő",
+        "force_n_hint": "Bal szélen a hüvelykujj 10 N erővel. A jelölés 1000 N, ennyit tételezünk fel a kalapácsról.",
+        "gap_mm": "Rés",
+        "gap_mm_hint": "Ekkora távolságot kell a szikrának átugrania. A jelölés 3 mm.",
+        "length_mm": "A rúd hossza",
+        "length_mm_hint": "Kétszer olyan hosszú kétszeres feszültséget ad. A jelölések: 8 és 16 mm.",
+        "diameter_mm": "A rúd átmérője",
+        "diameter_mm_hint": "Feleakkora vastagság négyszeres feszültséget ad. A jelölés 6,5 mm.",
+        "status": {
+          "none": "Nincs szikra: a résen {{volts}} kV van, és {{need}} kV-ig kitart. {{newton}} N kellene hozzá.",
+          "weak": "{{newton}} N erőnél átugrik egy szikra, de csak {{energy}} mJ az energiája. A butánnak legalább {{least}} mJ kell.",
+          "lights": "{{newton}} N erőnél átugrik a szikra, {{energy}} mJ energiával. Ebben a modellben ez elég: a butánnak legalább {{least}} mJ kell.",
+          "beyond": "A rúdban {{stress}} MPa a nyomás. A számítást csak {{straight}} MPa-ig támasztja alá forrás, efölött a számok bizonytalanok."
+        },
+        "open": "Feszültség szikra nélkül",
+        "breakdown": "A rés ennyinél üt át",
+        "spark_n": "Az első szikra ennyinél",
+        "sparks": "Szikrák a teljes erőig",
+        "spark_mj": "Egy szikra energiája",
+        "stress": "Nyomás a rúdban",
+        "charge": "Elmozdult töltés",
+        "capacitance": "A rúd kapacitása",
+        "squeeze": "A rúd összenyomódása",
+        "work_note": "Munka: {{work}} mJ; a rugóban {{spring}} mJ van",
+        "caption": "A felhúzás és az ütés lassított. Az erő itt 3 s alatt nő fel, egy megmért gyújtóban nagyjából 6 µs alatt: félmilliószor gyorsabban. Az ütés után a szikra halványan megmarad. A rúd és a rés azonos méretarányú, az összenyomódás ehhez túl kicsi."
+      },
+      "chart": {
+        "across": "feszültség a résen",
+        "open": "szikra nélkül",
+        "limit": "itt üt át a rés",
+        "caption": "A feszültség az erő függvényében. Ebben a modellben minden szikra nullára viszi, aztán a növekvő erő újra feltölti a rudat."
+      },
+      "trick": {
+        "thumb": "Hüvelykujj a gombon",
+        "hammer": "Kalapács a rúdon",
+        "force": "Erő",
+        "path": "Út",
+        "caption": "Minden tízszereződés egyforma hosszú. A kalapács útja a rúd összenyomódása, 1000 N erőre, 16 mm hosszra és 6,5 mm átmérőre számolva."
+      },
+      "model": {
+        "intro": "Ha egyes kristályokat összenyomunk, bennük a pozitív töltések eltolódnak a negatívakhoz képest, és a két végükön töltés jelenik meg. Ez a piezoelektromosság; Jacques és Pierre Curie fedezte fel 1880-ban.",
+        "charge": "A töltés az erővel arányosan nő. A rúd mérete ebben nem számít.",
+        "capacitor": "A két vég egyben egy kondenzátor két lemeze, köztük a kerámiával. A kapacitás azt mondja meg, mennyi töltést fogad be voltonként. Egy hosszú, vékony rúd nagyon keveset.",
+        "voltage": "Kevés töltés még kisebb kapacitáson nagy feszültséget ad. Nagyobb erő, hosszabb vagy vékonyabb rúd: mindhárom növeli.",
+        "numbers": "Egy 16 mm hosszú, 6,5 mm átmérőjű rúddal: 1000 N 385 nC töltést mozdít el, néhány tízmilliomod coulombot. A rúd kapacitása viszont csak 32 pF, így 12,0 kV keletkezik. A résben lévő 3 mm levegő nagyjából 9 kV-ot bír ki, és ez már 751 N erőnél megvan: a szikra átugrik.",
+        "quartz": "Fordítva is működik: ha feszültséget kap, a kristály alakja változik meg. Így tartják rezgésben a kvarcot:"
+      },
+      "computed": {
+        "ceramic": "A pálcika szigorúan véve nem egyetlen kristály, hanem sok apró kristályból álló kerámia, ólom-cirkonát-titanát. Gyártáskor nagy feszültség rendezi egy irányba őket. Mindenre zárt képlet van, semmit sem számolunk időlépésekben. Minden szikra után a feszültség itt nulláról indul. Ez egyszerűsítés: amikor a kerámia ezután enged, a feszültség egy része visszatér, és a további szikrák hamarabb jönnének, és több lenne belőlük.",
+        "gap": "A levegő méterenként nagyjából 3 millió voltot bír ki, vagyis milliméterenként 3 kV-ot. Efölött vezetni kezd.",
+        "energy": "Egy szikra energiája egy feltöltött kondenzátoré. A szikra azonban olyan rövid, hogy a kerámia közben nem tud elmozdulni; mozdulatlanul csak az 1 − k² részt adja le, itt 49 %-ot.",
+        "squeeze": "Ennyire nyomódik össze a rúd, amíg nem folyik el töltés. Az erő fele szorozva ezzel az úttal az a munka, amely belekerül.",
+        "values": "A kerámia adatai a Philips 1986-os adatkönyvéből valók, a gyújtásra kifejlesztett PXE 21 fajtára: d = 385 · 10⁻¹² C/N, ε a vákuumé 1750-szerese, s = 18,6 · 10⁻¹² pascalonként. A rúd mérete és az 1000 N itt feltevés. 0,25 mJ-tól lehet a butánt levegőben meggyújtani, ha a keverék a legkedvezőbb.",
+        "real": "Egy grillgyújtót megmértek (Jaenicke és mások, 2020): 10 N a gombon, 62 mJ a rugóban, nagyjából 6 µs felfutás. Ott egyszerre két szikra ugrott át, a rúd mindkét végén egy, együtt 0,96 mJ energiával, ez a rugó energiájának 1,5 %-a. Itt egy szikra van, 0,63 mJ energiával. Annak a rúdnak a méretét nem közlik, ezért csak a nagyságrend hasonlítható össze.",
+        "air": "A milliméterenkénti 3 kV kerek szabály, és a szűk rések többet bírnak. Két, egymástól 1 mm-re lévő golyó között Paschen 5,0 kV-ot mért; a grillgyújtón nagyjából 5 kV volt 1,3 mm-en. Hogy mitől függ, azt itt láthatja:",
+        "left_out": "Kimaradt: hogyan fut végig az ütés hullámként a rúdon, mi történik az erő megszűnésekor, a drót veszteségei, a hegyes vagy piszkos drótok és a nedves levegő, és hogy hogyan áramlik a gáz a réshez."
+      },
+      "sweet": {
+        "trick": "Miért nem nyomja a hüvelykujj egyszerűen magát a kristályt? A 10 N ereje 120 V-ot adna. Ez egyetlen olyan réshez sem elég, amilyen egy öngyújtóban van: Paschen görbéje szerint a levegőhöz legalább nagyjából 330 V kell. A gomb utat cserél erőre: a hüvelykujj 12 mm-en át feszíti a rugót. A kalapács valamivel több mint 4 ezredmilliméteren áll meg, és ilyen rövid úton kevés energia is elég 1000 N erőhöz. Ebben a modellben 2,2 mJ a rugó 62 mJ energiájából.",
+        "slow": "Itt nem a gyorsaság számít, csak az erő. Egy 77 kg-os súly, lassan a rúdra téve, ebben a modellben ugyanezt a szikrát adná. Idő volna elég: magán a kerámián át a töltés nagyjából 26 perc alatt csökken valamivel több mint a harmadára. Nedves vagy piszkos felületen gyorsabban is elfolyhat.",
+        "gap": "A szűk rés segít a szikrának, és árt a lángnak. 1 mm-nél a szikra már 250 N erőnél átugrik, de csak 0,07 mJ az energiája, ez kevés a butánnak. Ebben a modellben nagyjából 1,9 mm-től elég. 4 mm-nél viszont az 1000 N már éppen nem elég."
+      },
+      "symbols": {
+        "Q": "töltés a rúd mindkét végén",
+        "d": "töltés newtononként, a kerámiára jellemző",
+        "F": "a rúdra ható erő",
+        "C": "a rúd kapacitása",
+        "epsilon": "a kerámia permittivitása: mennyire segít töltést tárolni",
+        "A": "a rúd egyik végének területe",
+        "h": "a rúd hossza",
+        "U": "feszültség a két vég között",
+        "Ud": "feszültség, amelynél a rés átüt",
+        "Ed": "térerősség, amelyet a levegő kibír",
+        "a": "a rés szélessége",
+        "W": "egy szikra energiája",
+        "k": "csatolási tényező: milyen szorosan függ össze nyomás és feszültség",
+        "s": "a kerámia engedékenysége",
+        "y": "a rúd összenyomódása"
+      }
+    },
+    "checks": {
+      "cases": {
+        "piezolighter": {
+          "cylinder": {
+            "title": "Az adatkönyv hengere: 25 kV",
+            "setting": "20 mm hosszú rúd 50 MPa alatt; 6,5 mm átmérőnél ez 1659 N. A „Feszültség szikra nélkül” mezőt hasonlítjuk össze.",
+            "reads": "Egy 20 mm hosszú henger 50 000 kPa nyomáson 25 kV-ot ad, és addig a feszültség arányos a nyomással.",
+            "why": "Az oldal lényegét, az erőből lett feszültséget veti össze a gyártó görbéjével. Hogy melyik fajtáé, nem írják; az oldal a PXE 21 adataival számol, és 24,86 kV-ot kap, 0,6 %-kal kevesebbet."
+          },
+          "coupling": {
+            "title": "A csatolási tényező: 0,72",
+            "setting": "A kerámiára jellemző, egyik csúszkától sem függ.",
+            "reads": "A táblázat a PXE 21-re 0,72 csatolási tényezőt ad.",
+            "why": "Azt ellenőrzi, hogy a newtononkénti töltést, a permittivitást és az engedékenységet jól olvastuk-e le: belőlük 0,717 adódik. Ettől függ, mennyi energiát kap a szikra."
+          },
+          "leak": {
+            "title": "Meddig marad a töltés: több mint 25 perc",
+            "setting": "Ez az idő is a kerámiára jellemző, egyik csúszkától sem függ.",
+            "reads": "A táblázat a PXE 21-re 25 percnél hosszabb időállandót ad.",
+            "why": "A fajlagos ellenállást és a lassú nyomásról szóló mondatot ellenőrzi. A táblázat alsó határt ad; a számítás 25,8 percet, kicsivel többet."
+          },
+          "spring": {
+            "title": "A grillgyújtó rugója: 62,4 mJ",
+            "setting": "867 N/m, 12 mm-rel megfeszítve.",
+            "reads": "A mért rugóállandóból és a mért útból 62,4 mJ adódik, 4,1 mJ bizonytalansággal.",
+            "why": "Azt a készletet ellenőrzi, amelyből a kalapács és a szikra merít."
+          },
+          "thumb": {
+            "title": "Hüvelykujj a rúdon: 119,9 V",
+            "setting": "10 N a 16 mm hosszú, 6,5 mm átmérőjű rúdon.",
+            "reads": "A gyújtó rugóinak összenyomásához 10 N kell.",
+            "why": "Azt ellenőrzi, miért nem megy kalapács nélkül.",
+            "step": "A töltés 385 · 10⁻¹² C/N szorozva 10 N-nal, vagyis 3,85 nC. A kapacitás 1750 · 8,85 · 10⁻¹² F/m szorozva 33,18 mm²-rel, osztva 16 mm-rel, vagyis 32,12 pF. A hányados 119,9 V."
+          },
+          "spark": {
+            "title": "Egy szikra energiája: 0,632 mJ",
+            "setting": "3 mm-es rés a 16 mm hosszú, 6,5 mm átmérőjű rúddal.",
+            "reads": "A levegő milliméterenként nagyjából 3 kV-nál kezd átütni.",
+            "why": "Azt a számot ellenőrzi, amelyen múlik, hogy meggyullad-e a gáz.",
+            "step": "3 mm 9 kV-ot bír ki. k² = (385 · 10⁻¹²)² / (18,6 · 10⁻¹² · 1750 · 8,85 · 10⁻¹²) = 0,5145. A 32,12 pF-ból tehát 15,59 pF marad. Ennek a fele szorozva 9000²-tel 0,632 mJ."
+          }
+        }
+      },
+      "symbols": {
+        "piezolighter_U": "feszültség a két vég között",
+        "piezolighter_d": "töltés newtononként, a kerámiára jellemző",
+        "piezolighter_epsilon": "a kerámia permittivitása: mennyire segít töltést tárolni",
+        "piezolighter_F": "a rúdra ható erő",
+        "piezolighter_h": "a rúd hossza",
+        "piezolighter_A": "a rúd egyik végének területe",
+        "piezolighter_C": "a rúd kapacitása",
+        "piezolighter_k": "csatolási tényező: milyen szorosan függ össze nyomás és feszültség",
+        "piezolighter_s": "a kerámia engedékenysége",
+        "piezolighter_W": "egy szikra energiája",
+        "piezolighter_sigma": "nyomás a rúdban",
+        "piezolighter_tau": "idő, amíg a töltés valamivel több mint a harmadára csökken",
+        "piezolighter_rho": "a kerámia fajlagos ellenállása",
+        "piezolighter_Wf": "a megfeszített rugó energiája",
+        "piezolighter_c": "rugóállandó",
+        "piezolighter_x": "út, amelyen a rugó megfeszül"
+      }
+    }
+  }
+}

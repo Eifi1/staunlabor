@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "cableecho": {
+      "at": {
+        "cable": "Sotto la strada c’è un cavo, e da qualche parte è rotto. Non si vede nulla, e nessuno vuole scavare 3 km di strada. Perciò uno strumento a un’estremità manda dentro un breve impulso di tensione e aspetta quello che torna.",
+        "you": "Qui vede il cavo nel terreno e, sotto, la tensione misurata dallo strumento. Lei sceglie il guasto e la sua posizione, e imposta la velocità con cui lo strumento calcola."
+      },
+      "view_scene": "In alto il cavo nel terreno con il guasto e l’impulso, in basso la tensione allo strumento nel tempo",
+      "view_trick": "La posizione della rottura misurata da un’estremità e dall’altra, secondo la velocità impostata; le linee si incrociano alla velocità vera",
+      "scene": {
+        "device": "Strumento",
+        "open": "Rottura a {{m}} m",
+        "short": "Cortocircuito a {{m}} m",
+        "joint": "Giunto difettoso a {{m}} m",
+        "leak": "Dispersione a {{m}} m",
+        "sound": "Estremità aperta a {{m}} m",
+        "shows": "Lo strumento indica {{m}} m",
+        "voltage": "Tensione allo strumento",
+        "time": "Tempo dall’impulso, µs"
+      },
+      "chart": {
+        "near": "da A",
+        "far": "da B",
+        "both": "da entrambe",
+        "place": "Posizione, m da A",
+        "speed": "velocità impostata, quota della luce"
+      },
+      "play": {
+        "title": "Mandi un impulso nel cavo",
+        "hint": "Scelga un guasto e lasci correre l’impulso. Poi cambi la velocità sullo strumento: La farebbe scavare nel posto sbagliato.",
+        "kind": "Il guasto",
+        "kinds": {
+          "open": "Rottura",
+          "short": "Cortocircuito",
+          "joint": "Giunto difettoso",
+          "leak": "Dispersione",
+          "sound": "Nessun guasto"
+        },
+        "caption": "L’intera curva dura in realtà {{us}} µs, qui {{s}} s. Il suo asse del tempo è posto in modo che la prima eco cominci proprio sotto il suo guasto. Il triangolo mostra dove si scaverebbe secondo lo strumento; se è oltre il cavo, sta al bordo destro.",
+        "place_m": "Posizione del guasto",
+        "place_m_hint": "Distanza del guasto dallo strumento, lungo il cavo.",
+        "ohm": "Resistenza del guasto",
+        "ohm_hint": "Solo per il giunto e la dispersione. Nel giunto disturba di più una resistenza grande, nella dispersione una piccola.",
+        "set_factor": "Velocità impostata sullo strumento",
+        "set_factor_hint": "Con questa lo strumento ricava la posizione dal tempo; è una quota della velocità della luce. Deve corrispondere al cavo.",
+        "factor": "Velocità nel cavo",
+        "factor_hint": "La velocità reale dell’impulso, come quota di quella della luce. Un cavo elettrico ha 0,57, uno telefonico con polietilene 0,66.",
+        "length_m": "Lunghezza del cavo",
+        "length_m_hint": "Dallo strumento all’altra estremità, che è aperta.",
+        "width_us": "Durata dell’impulso",
+        "width_us_hint": "Un impulso lungo nasconde i guasti vicini: sta ancora uscendo quando la loro eco arriva già.",
+        "loss_db_km": "Perdita",
+        "loss_db_km_hint": "Di quanto si indebolisce l’impulso a ogni chilometro, all’andata e al ritorno. In realtà un impulso breve perde più di uno lungo.",
+        "echo": "Eco dopo",
+        "near": "Strumento all’estremità A",
+        "far": "Strumento all’estremità B",
+        "far_note": "{{sum}} m in tutto; il cavo è di {{length}} m",
+        "both": "Da entrambe le misure",
+        "both_none": "nessun guasto",
+        "blind": "Zona cieca",
+        "blind_note": "davanti allo strumento",
+        "unread": "eco troppo debole",
+        "status": {
+          "open": "Dopo {{us}} µs torna il {{percent}} % dell’impulso, diritto: una rottura. Lo strumento indica {{m}} m.",
+          "short": "Dopo {{us}} µs torna il {{percent}} % dell’impulso, capovolto: un cortocircuito. Lo strumento indica {{m}} m.",
+          "joint": "Dopo {{us}} µs torna il {{percent}} % dell’impulso, diritto come da una rottura. Il resto prosegue. Lo strumento indica {{m}} m.",
+          "leak": "Dopo {{us}} µs torna il {{percent}} % dell’impulso, capovolto come da un cortocircuito. Il resto passa per la dispersione o prosegue. Lo strumento indica {{m}} m.",
+          "sound": "Solo dopo {{us}} µs torna il {{percent}} % dell’impulso, dall’estremità aperta. Lo strumento indica {{m}} m.",
+          "lost": "Dal guasto torna meno di un millesimo dell’impulso. Così lo strumento non lo trova.",
+          "blind": "L’eco comincia già dopo {{us}} µs, mentre l’impulso sta ancora uscendo. I due si sovrappongono, e la posizione è difficile da leggere.",
+          "too_far": "Sono {{off}} m di troppo: la velocità impostata sullo strumento è troppo alta.",
+          "too_near": "Mancano {{off}} m: la velocità impostata sullo strumento è troppo bassa."
+        }
+      },
+      "sweet": {
+        "trick": "Lo strumento misura soltanto un tempo. L’impulso corre fino alla rottura, non può proseguire e torna indietro. In questo cavo percorre 171 m ogni microsecondo; poiché deve andare e tornare, ogni microsecondo vale 85 m. Perciò 12 µs significano che la rottura è a 1025 m.",
+        "wrong": "Bisogna però conoscere la velocità, che cambia da cavo a cavo. Se qui lo strumento calcola con 0,60 della velocità della luce invece di 0,57, indica 1079 m, e si scava 54 m fuori posto. Misurando dall’altra estremità si leggono 2079 m invece di 1975. In tutto sarebbe un cavo di 3158 m, ma ne ha 3000. L’errore si tradisce e, nota la lunghezza, si annulla.",
+        "caption": "Il cavo di questa pagina, lungo 3000 m, con la rottura a 1025 m. Ogni linea mostra dove si trova secondo la misura da un’estremità, a seconda della velocità impostata. Solo alla velocità vera A e B concordano (punto). Tratteggiata: la posizione da entrambe le misure insieme, la stessa a ogni velocità.",
+        "both": "La posizione vera: le due misure sono sbagliate dello stesso fattore, che nel rapporto si semplifica. Non serve conoscere la velocità, solo la lunghezza."
+      },
+      "model": {
+        "intro": "Il modello prende un cavo uniforme in cui ogni impulso conserva la sua forma. È un’onda di tensione e corrente e corre ovunque alla stessa velocità. Lo strumento cronometra il tempo fino all’eco.",
+        "place": "La posizione indicata dallo strumento: velocità impostata per tempo, diviso due perché l’impulso va e torna.",
+        "speed": "La velocità di un impulso dipende soprattutto dall’isolante. 0,57 della velocità della luce è il valore di una tabella per un cavo di media tensione. In un cavo telefonico con 0,66 gli stessi 12 µs varrebbero 1187 m. Il produttore Megger mette in conto che la velocità sia forse nota solo all’1 %: sono 10 m su un chilometro.",
+        "resistance": "Perché torna qualcosa? In un’onda tensione e corrente stanno in un rapporto fisso, l’impedenza caratteristica Z₀, qui 33 Ω. Dove l’onda incontra una resistenza diversa Z, il rapporto non va più bene. Una parte dell’onda deve tornare indietro.",
+        "share": "La quota dell’impulso che torna. Se Z è uguale a Z₀, non torna nulla.",
+        "signs": "Il segno rivela il guasto. Alla rottura Z è infinitamente grande, tutto l’impulso torna diritto e per un istante la tensione lì raddoppia. Al cortocircuito Z è zero: lì la tensione deve restare zero, e l’impulso torna capovolto.",
+        "faults": "La resistenza che l’onda incontra a un giunto difettoso e a una dispersione. Nel giunto R sta davanti al resto del cavo, nella dispersione accanto. Con R = 33 Ω torna in entrambi i casi un terzo, diritto dal giunto, capovolto dalla dispersione.",
+        "loss": "Lungo il percorso l’impulso si indebolisce. Con 3 dB al chilometro, come calcola un rapporto per un impulso di 0,1 µs in un cavo elettrico, dalla rottura a 1025 m arriva ancora il 49 %, dall’estremità aperta di un cavo sano il 13 %. In realtà l’impulso si allarga e si arrotonda anche. Qui questo manca.",
+        "blind": "I guasti molto vicini si nascondono. Finché l’impulso sta ancora uscendo, la loro eco vi si perde. Con 0,5 µs questa zona cieca arriva a 43 m, con 2 µs a 171 m. Un impulso breve vede quindi più vicino, ma in realtà si indebolisce prima lungo il percorso.",
+        "to_ultrasound": "Lo stesso con il suono, nel corpo:",
+        "to_powerline": "Quanto perde una linea in servizio e perché le serve l’alta tensione:"
+      },
+      "computed": {
+        "system": "Tensione e corrente sul cavo obbediscono all’equazione delle onde. Le sue soluzioni sono impulsi che corrono a destra e a sinistra senza disturbarsi. Si calcola perciò senza passi di tempo: in ogni punto si sommano gli impulsi che vi si trovano in quel momento.",
+        "waves": "Tra strumento e guasto, dapprima senza perdite: l’impulso all’andata e la sua eco al ritorno.",
+        "solved": "Ogni impulso è mezza sinusoide, indebolita secondo la strada percorsa. Quello che un giunto o una dispersione lascia passare corre fino all’estremità aperta, torna indietro e fa la spola tra i due. A ogni ritorno una parte arriva allo strumento. Queste eco si contano finché resta meno di un centomillesimo.",
+        "left_out": "Non sono nel modello: il fatto che gli impulsi rapidi si indeboliscono e si allargano di più, il rumore, le derivazioni e altri giunti. Qui lo strumento è adattato esattamente al cavo; in realtà i suoi collegamenti risuonano e rendono illeggibili i primi metri. E un cavo non è sempre diritto: si misura la sua lunghezza, non quella della strada."
+      },
+      "symbols": {
+        "rho": "quota dell’impulso che torna",
+        "Z": "resistenza incontrata dall’onda",
+        "Z0": "impedenza caratteristica del cavo",
+        "ZM": "questa resistenza al giunto",
+        "ZL": "questa resistenza alla dispersione",
+        "R": "resistenza del guasto stesso",
+        "s": "posizione indicata dallo strumento",
+        "kset": "velocità impostata sullo strumento, come quota di c",
+        "c": "velocità della luce nel vuoto",
+        "t": "tempo dall’impulso all’eco",
+        "u": "tensione sul cavo",
+        "f": "forma dell’impulso come lo invia lo strumento",
+        "x": "distanza dallo strumento lungo il cavo",
+        "tnow": "tempo dall’impulso",
+        "d": "posizione vera del guasto, dall’estremità A",
+        "v": "velocità dell’impulso nel cavo",
+        "L": "lunghezza del cavo",
+        "sA": "misura dall’estremità A",
+        "sB": "misura dall’estremità B"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cableecho": {
+          "reading": {
+            "title": "Velocità sbagliata: 624,8 invece di 609,6 m",
+            "setting": "Un cavo di 5000 piedi con una rottura a 2000 piedi. Nel cavo vale 0,6, sullo strumento 0,615; il rapporto segue dall’esempio, lo 0,6 è scelto.",
+            "reads": "La posizione indicata dallo strumento all’estremità A.",
+            "why": "Verifica che una velocità troppo alta sposti la posizione quanto nell’esempio di un produttore."
+          },
+          "corrected": {
+            "title": "Da entrambe le estremità: 609,6 m",
+            "setting": "Lo stesso cavo con la stessa velocità sbagliata.",
+            "reads": "La posizione ricavata dalle due misure e dalla lunghezza del cavo.",
+            "why": "Verifica il trucco di questa pagina: con le due misure la velocità sbagliata scompare."
+          },
+          "time": {
+            "title": "Andata e ritorno: 12,00 µs",
+            "setting": "Il cavo di questa pagina, la rottura a 1025 m, velocità 0,57.",
+            "reads": "Il tempo fino all’inizio dell’eco.",
+            "why": "Verifica la cifra con cui comincia questa pagina.",
+            "step": "La fonte calcola la velocità da lunghezza e tempo e spiega il fattore due con l’andata e il ritorno. Risolvendo per il tempo: il doppio del percorso diviso la velocità. La sua formula stampata ha «/ 2» dove, secondo questa spiegazione, deve stare «per 2»."
+          },
+          "joint": {
+            "title": "Giunto da 66 Ω: torna la metà",
+            "setting": "Un giunto difettoso da 66 Ω nel cavo da 33 Ω, senza perdita.",
+            "reads": "L’altezza della prima eco, come quota dell’impulso.",
+            "why": "Verifica la formula dell’eco per un guasto che rimanda solo una parte.",
+            "step": "L’onda incontra il giunto e dietro di esso il resto del cavo, che per lei agisce come 33 Ω. I due sono in serie: 66 + 33 = 99 Ω. Nella formula della fonte: (99 − 33)/(99 + 33) = 0,5."
+          },
+          "half": {
+            "title": "Dopo 6700 piedi resta la metà",
+            "setting": "Un impulso di 0,1 µs, 0,9 dB di perdita su 1000 piedi, la rottura a metà strada: 2042 m andata e ritorno.",
+            "reads": "L’altezza dell’eco, come quota dell’impulso.",
+            "why": "Verifica che la perdita conti all’andata e al ritorno. La fonte arrotonda a 6700 piedi; è ammesso lo 0,5 %."
+          },
+          "blind": {
+            "title": "Zona cieca di un cavo coassiale: 135 m",
+            "setting": "Un impulso di 1 µs in un cavo coassiale con velocità 0,85.",
+            "reads": "La lunghezza della zona cieca davanti allo strumento.",
+            "why": "Confronta la zona cieca del modello, 127 m, con il valore tipico di un produttore. Non indica la velocità del suo cavo; 0,85 è il suo esempio per un cavo coassiale. È ammesso il 6 %."
+          }
+        }
+      },
+      "symbols": {
+        "cableecho_sA": "misura dall’estremità A",
+        "cableecho_sB": "misura dall’estremità B",
+        "cableecho_d": "posizione vera del guasto, dall’estremità A",
+        "cableecho_L": "lunghezza del cavo",
+        "cableecho_c": "velocità della luce nel vuoto",
+        "cableecho_t": "tempo dall’impulso all’eco",
+        "cableecho_rho": "quota dell’impulso che torna",
+        "cableecho_Z": "resistenza incontrata dall’onda",
+        "cableecho_Z0": "impedenza caratteristica del cavo",
+        "cableecho_R": "resistenza del guasto stesso",
+        "cableecho_k": "velocità nel cavo, come quota di c",
+        "cableecho_u": "quota dell’impulso rimasta dopo il percorso 2d",
+        "cableecho_b": "lunghezza della zona cieca",
+        "cableecho_w": "durata dell’impulso"
+      }
+    }
+  }
+}

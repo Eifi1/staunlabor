@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "fanboat": {
+      "at": {
+        "cart": "Su un carrello leggero c’è un ventilatore e, davanti, una vela. Il ventilatore soffia in avanti, in pieno nella vela. Così spinge sé stesso all’indietro, e il vento spinge la vela in avanti. Entrambi sono fissati allo stesso carrello.",
+        "page": "Qui sceglie la vela e vede il carrello dall’alto: l’aria, le due spinte e ciò che ne resta."
+      },
+      "view_scene": "Un carrello su un binario visto dall’alto, con un ventilatore e una vela; i punti mostrano l’aria, le frecce sotto le spinte su ventilatore e vela e la loro somma",
+      "view_chart": "Ciò che resta della spinta del ventilatore, secondo l’angolo di cui la vela devia l’aria",
+      "view_trick": "Quattro barre: la spinta dello stesso ventilatore, girato e senza vela, e davanti a tre vele",
+      "push": {
+        "fan": "sul ventilatore",
+        "sail": "sulla vela",
+        "net": "in totale"
+      },
+      "chart": {
+        "most": "tratteggio: il massimo possibile",
+        "axis": "deviazione dell’aria",
+        "caption": "Ciò che resta della spinta del ventilatore: sopra lo zero in avanti, sotto all’indietro. L’attrito delle ruote non è sottratto. Il punto è la Sua vela. Tratteggio: la vela raccoglie tutta l’aria, e l’aria non perde velocità."
+      },
+      "ways": {
+        "round": "ventilatore girato, senza vela",
+        "ideal": "la vela devia l’aria di 120°, senza perdite",
+        "cup": "la vela devia l’aria di 120°, con perdite",
+        "flat": "vela piatta",
+        "caption": "La spinta in avanti con lo stesso ventilatore, come parte di quella che dà da solo. Perdite: l’aria conserva il 78 % della sua velocità."
+      },
+      "play": {
+        "title": "Soffi nella Sua stessa vela",
+        "hint": "Che cosa fa il carrello con la vela piatta? Scelga poi le altre tre e osservi in che direzione l’aria lascia il carrello.",
+        "sail": "La vela",
+        "sail_down": "Abbassata",
+        "sail_small": "Piccola",
+        "sail_flat": "Piatta",
+        "sail_cup": "Concava",
+        "caught": "Aria raccolta",
+        "caught_hint": "Il resto prosegue in avanti, ai lati della vela.",
+        "turn": "Deviazione dell’aria",
+        "turn_hint": "90°: l’aria esce di lato. Oltre, la vela la rimanda indietro; a 180° tornerebbe esattamente indietro.",
+        "kept": "Velocità dopo la vela",
+        "kept_hint": "Quanta ne conserva l’aria quando viene deviata. Con una vela piatta è indifferente.",
+        "jet": "Vento del ventilatore",
+        "jet_hint": "Il doppio della velocità dà quattro volte la spinta.",
+        "friction": "Attrito delle ruote",
+        "friction_hint": "Se la spinta è minore, il carrello resta fermo.",
+        "fan": "Sul ventilatore, all’indietro",
+        "fan_note": "{{air}} g d’aria al secondo",
+        "sail_push": "Sulla vela, in avanti",
+        "net": "Resta",
+        "net_note": "{{pct}} % del ventilatore, prima dell’attrito",
+        "enough": "La vela deve raccogliere",
+        "enough_note": "con di più, spinge in avanti",
+        "metre": "Il primo metro dura",
+        "stands": "il carrello è fermo",
+        "end": "Velocità finale",
+        "end_note": "su un binario senza fine",
+        "caption": "Visto dall’alto; l’avanti è a destra. Il carrello è disegnato più grande del suo binario, l’aria più lenta di quanto sia. Il binario finisce dopo un metro. Le frecce sono in scala con la spinta del ventilatore; l’attrito non è disegnato.",
+        "status": {
+          "forward": "Il carrello va in avanti. Resta il {{pct}} % della spinta del ventilatore, perché la vela getta aria all’indietro.",
+          "back": "Il carrello va all’indietro, con il {{pct}} % della spinta del ventilatore: troppa aria passa accanto alla vela.",
+          "alone": "Il carrello va all’indietro, con tutta la spinta del ventilatore: nessuna vela raccoglie l’aria.",
+          "balance": "Il carrello è fermo: quanto il ventilatore spinge all’indietro, tanto la vela spinge in avanti.",
+          "held": "Il carrello è fermo: resta sì il {{pct}} % della spinta del ventilatore, ma l’attrito delle ruote la trattiene."
+        },
+        "enough_all_note": "anche così il carrello resta soltanto fermo"
+      },
+      "model": {
+        "intro": "Chi getta via aria viene spinto nel verso opposto. Vale per il ventilatore e per la vela. Per il carrello nel suo insieme conta quindi solo ciò che lo lascia: prima dell’accensione l’aria è ferma, poi porta via quantità di moto, cioè massa per velocità, e il carrello riceve la spinta contraria.",
+        "fan": "La spinta sul ventilatore, all’indietro: la massa d’aria al secondo per la sua velocità. Con 3 m/s in un getto di 20 cm di diametro sono 113 g al secondo e 0,340 N.",
+        "sail": "La spinta sulla vela, in avanti. Se la vela si limita a fermare l’aria (90°), il coseno è zero e la spinta è pari a quella sul ventilatore. Se la rimanda indietro, il coseno è negativo e la spinta cresce.",
+        "sum": "Le due insieme. Tra parentesi c’è proprio ciò che lascia il carrello in avanti: l’aria che passa accanto e quella deviata. Se la parentesi è negativa, ne esce di più all’indietro, e il carrello è spinto in avanti.",
+        "answer": "La risposta in questo modello: sì, si può soffiare nella propria vela, ma solo se questa rimanda indietro l’aria. Una vela piatta annulla esattamente la spinta del ventilatore, e il carrello resta fermo. Una concava che devia tutta l’aria di 120° ne lascia il 39 %, e il carrello va in avanti. Per questo deve raccogliere più del 72 % dell’aria. Con una vela piatta che raccoglie solo metà dell’aria il carrello va all’indietro con metà della spinta, senza vela con tutta."
+      },
+      "computed": {
+        "motion": "Ciò che accelera il carrello: la spinta che resta, meno l’attrito e meno quanto serve per trascinare con sé l’aria ferma mentre si muove. Quest’ultimo freno cresce con la velocità. Se l’attrito supera la spinta che resta, il carrello non parte.",
+        "run": "Il percorso dopo il tempo t, nel verso della spinta che resta. La velocità si avvicina al suo valore finale, qui con una costante di tempo di 7,1 s. Con la vela concava il primo metro dura 4,1 s, senza vela 2,4 s.",
+        "values": "Da dove vengono i numeri: la massa, 580 g per il carrello e 225 g per la vela, è quella di un apparecchio scolastico (PASCO ME-9485). Che l’aria conservi il 78 % della velocità segue da una misura della NACA del 1954: una semisfera dietro un ugello deviava il getto di 120°; senza perdite darebbe il 50 % di spinta inversa, se ne misurò il 39 %. Quel getto era molto più veloce; applicarlo a un ventilatore è un’ipotesi. Sono ipotesi anche il vento, il diametro del getto e l’attrito.",
+        "real": "E nella realtà? Con una vela piatta le dimostrazioni non concordano. All’Università del Maryland il carrello resta fermo. Il produttore, PASCO, annuncia una piccola accelerazione in avanti, perché l’aria rimbalza un po’ sulla vela, e consiglia un piatto di carta curvo per aumentarla. All’Università della California a Santa Barbara si muove lentamente in avanti, ma solo alla velocità alta. Questo si accorda con il modello: con l’attrito impostato qui, la vela deve deviare l’aria di più di circa 94° prima che qualcosa si muova. Non abbiamo trovato alcuna forza misurata per un carrello simile.",
+        "left_out": "Tralasciati: il getto che si allarga e trascina aria, la pressione sulla vela che agisce a ritroso sul ventilatore, l’aria che lascia la vela in molte direzioni, il ventilatore che in movimento muove più o meno aria, e il vento contrario sul carrello."
+      },
+      "sweet": {
+        "trick": "Il trucco è non guardare il ventilatore e la vela, ma l’aria che lascia il carrello. Se esce di lato, non succede nulla. Se esce all’indietro, il carrello va in avanti. Per questo, in realtà, non serve una vela: chi gira il ventilatore ottiene tutta la spinta. La vela migliore la eguaglierebbe soltanto se rimandasse tutta l’aria esattamente indietro senza perdite.",
+        "plane": "Su alcuni aerei a reazione proprio questo è utile. Dopo l’atterraggio dei gusci si chiudono dietro il motore e gettano il getto in avanti: è l’inversione di spinta, e il motore frena. In prove della NACA del 1955 una semisfera più grande arrivò fino all’82 % della spinta, in senso inverso.",
+        "boat": "Anche una barca si è già mossa così. Nel 2011 la trasmissione televisiva «MythBusters» mise una vela davanti all’elica di un idroscivolante da palude. Raggiunse circa 5 km/h in avanti; con l’elica girata e senza vela erano 32 km/h. Se la resistenza dell’acqua cresce con il quadrato della velocità, il che vale solo all’incirca, con la vela restava circa il 2 % della spinta.",
+        "links": "Di più sulla spinta dell’acqua e dell’aria gettate via, e sulla vela nel vento:"
+      },
+      "symbols": {
+        "F": "spinta sul ventilatore, all’indietro",
+        "S": "spinta sulla vela, in avanti",
+        "mdot": "massa d’aria al secondo",
+        "v": "velocità dell’aria dal ventilatore",
+        "rho": "densità dell’aria",
+        "d": "diametro del getto",
+        "c": "parte dell’aria che la vela raccoglie",
+        "e": "parte della velocità che l’aria conserva",
+        "theta": "angolo di cui la vela devia l’aria",
+        "M": "massa di carrello e vela",
+        "u": "velocità del carrello",
+        "R": "attrito delle ruote",
+        "uend": "velocità finale",
+        "tau": "costante di tempo",
+        "x": "percorso del carrello",
+        "t": "tempo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fanboat_F": "spinta sul ventilatore, all’indietro",
+        "fanboat_S": "spinta sulla vela, in avanti",
+        "fanboat_mdot": "massa d’aria al secondo",
+        "fanboat_v": "velocità dell’aria dal ventilatore",
+        "fanboat_rho": "densità dell’aria",
+        "fanboat_d": "diametro del getto",
+        "fanboat_c": "parte dell’aria che la vela raccoglie",
+        "fanboat_e": "parte della velocità che l’aria conserva",
+        "fanboat_theta": "angolo di cui la vela devia l’aria",
+        "fanboat_M": "massa di carrello e vela",
+        "fanboat_R": "attrito delle ruote",
+        "fanboat_uend": "velocità finale",
+        "fanboat_tau": "costante di tempo",
+        "fanboat_x": "percorso del carrello",
+        "fanboat_t": "tempo"
+      },
+      "cases": {
+        "fanboat": {
+          "flat": {
+            "title": "Vela piatta: le due spinte sono uguali",
+            "setting": "La vela raccoglie tutta l’aria e la devia di 90°, cioè di lato.",
+            "reads": "La forza sulla vela è grande quanto quella sul ventilatore: rapporto 1.",
+            "why": "Verifica il caso in cui tutto si annulla. Nella dimostrazione dell’Università del Maryland il carrello resta fermo."
+          },
+          "half": {
+            "title": "Deviata di 120°, senza perdite: 50 %",
+            "setting": "La vela raccoglie tutta l’aria e la devia di 120°, e l’aria conserva tutta la sua velocità.",
+            "reads": "Senza perdita di pressione, una deviazione di 120° darebbe il 50 % di spinta inversa.",
+            "why": "Verifica il coseno: ciò che qui spinge in avanti, là frena un aereo a reazione."
+          },
+          "cup": {
+            "title": "Deviata di 120°, misurato: 39 %",
+            "setting": "La vela concava della pagina. L’aria conserva il 78 % della sua velocità.",
+            "reads": "Una semisfera dietro un ugello diede il 39 % di spinta inversa deviando il getto di 120°.",
+            "why": "Non è una verifica indipendente: il 78 % è scelto secondo questa misura, 39 su 50. Il caso mostra che è inserito correttamente."
+          },
+          "fan": {
+            "title": "Il ventilatore da solo: 0,3405 N",
+            "setting": "La vela è abbassata, il vento è di 3 m/s, il getto ha 20 cm di diametro.",
+            "reads": "La spinta è la portata di massa per la differenza di velocità.",
+            "why": "Verifica la grandezza della forza, non solo i rapporti.",
+            "step": "Area: π · (0,1 m)² = 0,031416 m². Aria al secondo: 1,2041 kg/m³ · 0,031416 m² · 3 m/s = 0,11348 kg/s. Per 3 m/s: 0,3405 N."
+          },
+          "enough": {
+            "title": "Quanto deve raccogliere la vela concava: 71,94 %",
+            "setting": "Deviazione di 120°, resta il 78 % della velocità. Si cerca la parte dell’aria con cui il carrello sta appena fermo.",
+            "reads": "Una vela troppo piccola non annulla tutta la spinta del ventilatore, e il carrello va all’indietro.",
+            "why": "Verifica che l’aria che passa accanto e quella deviata siano messe a confronto correttamente.",
+            "step": "L’aria raccolta dà alla vela 1 + 0,39 = 1,39 volte la spinta data al ventilatore. Per l’equilibrio 1,39 · c = 1, quindi c = 1/1,39 = 71,94 %."
+          },
+          "metre": {
+            "title": "Il primo metro: 4,146 s",
+            "setting": "La vela concava, 3 m/s di vento, 0,02 N di attrito, 805 g.",
+            "reads": "Il carrello pesa circa 580 g, la vela circa 225 g; la spinta inversa è del 39 %.",
+            "why": "Verifica il percorso con un calcolo a passi di un millisecondo.",
+            "step": "Spinta che resta: 0,39 · 0,34045 N = 0,13278 N. Velocità finale: (0,13278 − 0,02) N / 0,11348 kg/s = 0,9938 m/s. Costante di tempo: 0,805 kg / 0,11348 kg/s = 7,0935 s. Per x = 1 m la parentesi deve dare 1,006 s; lo dà con t = 4,146 s."
+          }
+        }
+      }
+    }
+  }
+}

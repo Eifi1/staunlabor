@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "somersault": {
+      "at": {
+        "dive": "A diver leaps from the 10 m platform into a forward somersault. Just after take-off she pulls in her legs and makes herself small. Before the water she stretches out again. Beside her the same diver leaps once more, with exactly the same spin, but stays stretched out.",
+        "you": "You decide when she stretches out. The aim is to have her enter head first. You can also change her position, her spin and the height of the platform."
+      },
+      "view_dive": "Two divers in free fall seen from the side, one in the chosen position, one stretched out, with the tower beside them",
+      "view_chart": "Turns during the flight, in the chosen position and stretched out",
+      "view_postures": "The diver stretched, piked and tucked, with moment of inertia and rate of turning",
+      "drawing": {
+        "tuck": "tucked",
+        "pike": "piked",
+        "straight": "stretched",
+        "head_first": "head first",
+        "turns": "{{count}} turns",
+        "rate": "{{count}} turns/s"
+      },
+      "play": {
+        "title": "The dive",
+        "hint": "Let the diver leap. Then change her position, or the moment she stretches out.",
+        "caption": "The camera falls along. On the left the chosen position, on the right stretched out, both with the same spin. At the far right the tower, and how high the two are just now.",
+        "chart_caption": "The steeper the line, the faster the turning. Grey marks the times when the diver makes herself small and stretches out again.",
+        "posture": "Position",
+        "aim": "Enter head first",
+        "open": "Stretch out after",
+        "open_hint": "This long after take-off she begins to stretch out. “Enter head first” sets the moment that gives the most somersaults.",
+        "open_straight": "When she stays stretched, this moment changes nothing.",
+        "momentum": "Angular momentum at take-off",
+        "momentum_hint": "The spin she brings along. For two filmed dives from the 3 m board, 75 and 123 were computed.",
+        "height": "Height of the platform",
+        "height_hint": "From 10 m the flight here takes 1.53 s, from 3 m only 0.89 s.",
+        "rate_folded": "Rate of turning in the chosen position",
+        "rate_straight": "Rate of turning stretched",
+        "inertia": "Moment of inertia in the chosen position",
+        "straight_turns": "Turns if she stays stretched",
+        "work": "Work of the muscles in folding up",
+        "flight": "Flight time",
+        "status": {
+          "head": "After {{turns}} turns she enters stretched out and head first.",
+          "feet": "After {{turns}} turns she arrives stretched out and feet first.",
+          "short": "After {{turns}} turns she is at the water, {{degrees}}° short of head first.",
+          "over": "After {{turns}} turns she is at the water, {{degrees}}° past head first.",
+          "folded": "The water comes before she is stretched out, after {{turns}} turns."
+        }
+      },
+      "sweet": {
+        "answer": "Because a small body turns faster with the same spin. In the air nothing outside drives or brakes the turning. So the angular momentum, the spin from take-off, stays the same down to the water. In the tuck, legs and arms lie close to the axis. The moment of inertia says how hard a body is to turn. In the model it falls from 18.5 to 4.2 kg·m², and the diver turns 4.4 times as fast: 2.9 instead of 0.65 turns a second.",
+        "open": "Stretching out does not stop the turning. It only makes it slow again, and that helps with the entry. The moment matters: if she stretches out a hundredth of a second late in this page’s dive, she arrives turned 8° too far.",
+        "caption": "The same diver in three positions, drawn to one scale, with an angular momentum of 75 kg·m²/s. The dot is her centre of gravity, which she turns about. The closer the body lies to it, the faster she turns."
+      },
+      "model": {
+        "intro": "The diver brings her angular momentum along from take-off. Gravity pulls at the centre of gravity and does not turn her, and the model leaves out the air.",
+        "rate": "The rate of turning is angular momentum over moment of inertia. L stays the same, so the smaller I becomes, the faster the body turns.",
+        "inertia": "Every part of the body counts with its mass and the square of its distance from the axis: twice as far away means four times as much. A share of its own is added, because the part itself turns too.",
+        "pieces": "The body in the model has five parts: trunk with head, thighs, lower legs with feet, upper arms, forearms with hands. The values are averages over 30 athletes. Put together, they give 18.5 stretched, 5.7 piked and 4.2 kg·m² tucked. The published values for the same body are 18.9, 5.8 and 4.1.",
+        "energy": "At the same angular momentum, fast turning holds more energy. In this page’s dive it is 152 J stretched and 673 J tucked.",
+        "muscles": "The 521 J in between are the work of the muscles. They pull legs and arms inwards although the turning drives them outwards. In stretching out, this energy goes back to the body, and the turning becomes slow again.",
+        "filmed": "A comparison with a real dive: on film, a diver in the pike turned at 673° a second, which is 1.87 turns. With the same angular momentum the model gives 2.1. It is folded more tightly than he was, 5.7 instead of 6.8 kg·m².",
+        "platform": "The same law standing up, on a disc that turns:",
+        "twist": "How a somersault becomes a twist:",
+        "cat": "How a body turns over with no angular momentum at all:"
+      },
+      "computed": {
+        "flight": "The flight time: up at 1 m/s, then down by the height of the platform. From 10 m that is 1.53 s.",
+        "turned": "How far the body has turned at the water. Stretched or tucked, I stays the same, which is quickly worked out. For each folding and each stretching, the page adds up 20 small steps by Simpson’s rule.",
+        "fold": "The diver begins to fold up 0.1 s after take-off. It takes her 0.25 s, and stretching out takes as long. A diver on film needed at least a quarter of a second. The speed upwards and the moment she begins are assumed.",
+        "trunk": "As the legs come up, the trunk swings towards them, by 29° up to the tuck. The page takes this into account. In stretching out it swings back by just as much, so the turns at the end are not changed.",
+        "left_out": "Left out are the take-off and the swing of the arms in it, the air, the give of the body, and all that happens under water. Whoever stretches out along another path than she folded up turns a little more or less in all. And real divers are built differently from the average of 30 male athletes."
+      },
+      "symbols": {
+        "omega": "rate of turning",
+        "L": "angular momentum from take-off",
+        "I": "moment of inertia of the body",
+        "k": "number of the body part, 1 to 5",
+        "mk": "mass of the body part",
+        "ik": "its radius of gyration: how far its mass lies from its own middle",
+        "rk": "distance from its centre of gravity to that of the whole body",
+        "E": "energy of the turning",
+        "T": "flight time",
+        "v": "speed upwards at take-off, 1 m/s",
+        "g": "acceleration of free fall, 9.81 m/s²",
+        "H": "height of the platform",
+        "phi": "angle the body has turned",
+        "It": "moment of inertia at time t"
+      }
+    },
+    "checks": {
+      "cases": {
+        "somersault": {
+          "tucked": {
+            "title": "Tucked: 4.1 kg·m²",
+            "setting": "This page’s dive, tucked.",
+            "reads": "All the body parts added up, knees pulled in.",
+            "why": "Compares the tucked diver with the published value for the same average body. The page puts it together anew from five parts and finds 4.18. It may differ by 3 %, because the source computes in another way and rounds."
+          },
+          "piked": {
+            "title": "Piked: 5.8 kg·m²",
+            "setting": "This page’s dive, piked.",
+            "reads": "All the body parts added up, the straight legs at the trunk.",
+            "why": "Tests the second position. The page finds 5.73."
+          },
+          "stretched": {
+            "title": "Stretched: 18.9 kg·m²",
+            "setting": "This page’s dive, stretched, arms overhead.",
+            "reads": "All the body parts added up, the body straight.",
+            "why": "Tests the stretched body, where the distances count most. The page finds 18.48."
+          },
+          "flight": {
+            "title": "Flight from the 10 m platform: 1.5 to 1.6 s",
+            "setting": "This page’s dive from the 10 m platform.",
+            "reads": "Up at 1 m/s, then down 10 m.",
+            "why": "Tests the flight time. It is compared with the middle, 1.55 s, and the whole range of the source is allowed."
+          },
+          "filmed": {
+            "title": "A dive on film: 1.87 turns a second",
+            "setting": "Piked, with the angular momentum of the diver on film, 75 kg·m²/s.",
+            "reads": "Angular momentum over moment of inertia, counted in turns. Measured: 673° a second.",
+            "why": "Compares the model with a real diver. It finds 2.08. This is no sharp test: he was folded less tightly, so 15 % are allowed."
+          },
+          "work": {
+            "title": "Folding up costs 537 J",
+            "setting": "This page’s dive, tucked.",
+            "reads": "The energy of the turning afterwards, less that before.",
+            "why": "Tests the work of the muscles with the published moments of inertia. The page uses its own and finds 521 J. As the two differ by 2 %, 5 % are allowed.",
+            "step": "The energy of turning is I·ω²/2. The angular momentum L = I·ω stays the same, so the energy is L²/(2·I). The difference between tucked (I₁) and stretched (I₀) is the work that has to come from inside."
+          }
+        }
+      },
+      "symbols": {
+        "somersault_I": "moment of inertia of the body",
+        "somersault_mk": "mass of a body part",
+        "somersault_ik": "its radius of gyration",
+        "somersault_rk": "distance from its centre of gravity to that of the whole body",
+        "somersault_T": "flight time",
+        "somersault_v": "speed upwards at take-off, 1 m/s",
+        "somersault_g": "acceleration of free fall, 9.81 m/s²",
+        "somersault_H": "height of the platform, 10 m",
+        "somersault_n": "turns a second",
+        "somersault_L": "angular momentum, 75",
+        "somersault_W": "work of the muscles",
+        "somersault_I1": "moment of inertia tucked, 4.1",
+        "somersault_I0": "moment of inertia stretched, 18.9"
+      }
+    }
+  }
+}

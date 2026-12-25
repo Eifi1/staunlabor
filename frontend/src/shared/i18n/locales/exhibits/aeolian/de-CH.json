@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "aeolian": {
+      "at": {
+        "wire": "Bläst der Wind quer über einen gespannten Draht, kann man ihn singen hören: ein Zaundraht pfeift, die Saiten einer Windharfe klingen, ohne dass sie jemand zupft.",
+        "page": "Hier wählen Sie Draht und Wind und sehen, welcher Ton entsteht. Auf Wunsch hören Sie ihn auch."
+      },
+      "view_scene": "Oben ein Draht im Schnitt, hinter dem sich abwechselnd oben und unten Wirbel ablösen; unten derselbe Draht von vorn zwischen zwei Pfosten",
+      "view_chart": "Die Tonhöhe über dem Wind: bis zu drei Geraden für den eingestellten Draht, einen halb so dicken und einen doppelt so dicken",
+      "view_trick": "Drei Drähte im gleichen Wind und ihre Eigentöne rund um den Ton des Windes: bei der Harfensaite wenige, bei der Stromleitung dicht an dicht",
+      "play": {
+        "title": "Lassen Sie den Draht singen",
+        "hint": "Verdoppeln Sie den Wind, dann halbieren Sie die Dicke. Und dann ändern Sie die Länge: Was macht der Ton?",
+        "wires": "Welcher Draht",
+        "wire_harp": "Harfensaite",
+        "wire_fence": "Zaundraht",
+        "wire_line": "Stromleitung",
+        "sound_hint": "Der Ton als reiner Sinus. Trifft er einen Eigenton, klingt er hier lauter; wie viel lauter, ist unsere Wahl. Unter 20 und über 20 000 Hz bleibt es still.",
+        "wind": "Wind",
+        "wind_hint": "Quer zum Draht. Markiert sind 5 und 10 m/s, einmal und doppelt so stark.",
+        "diameter": "Dicke des Drahts",
+        "diameter_hint": "Markiert: Harfensaite 0.5 mm, Zaundraht 2 mm, Stromleitung 29 mm.",
+        "length": "Länge",
+        "length_hint": "Von Pfosten zu Pfosten. Ändert nur die Eigentöne.",
+        "wave": "Tempo einer Welle im Draht",
+        "wave_hint": "Das Mass für die Spannung: Je straffer der Draht, desto schneller läuft ein Stoss an ihm entlang. Ändert nur die Eigentöne.",
+        "to_note": "Wind auf den Eigenton",
+        "silent": "kein Ton",
+        "caption": "Oben der Draht im Schnitt, immer gleich gross gezeichnet, unten derselbe Draht von vorn. Ein Takt dauert hier zwei Sekunden, egal wie hoch der Ton ist. Trifft der Wind einen Eigenton, schwingt der Draht mit, stark übertrieben und mit höchstens zwölf Bäuchen gezeichnet.",
+        "tone": "Ton des Windes",
+        "note": "Nächster Eigenton",
+        "own": "Tiefster Eigenton",
+        "off": "Abstand zum Eigenton",
+        "path": "Weg des Windes je Takt",
+        "plain": "Strouhals Faustregel",
+        "onset": "Wirbel ab",
+        "reynolds": "Reynoldszahl",
+        "strouhal": "Strouhalzahl",
+        "status": {
+          "calm": "Kein Wind, kein Ton.",
+          "weak": "Der Wind ist zu schwach: Erst ab {{v}} m/s lösen sich von diesem Draht Wirbel ab.",
+          "low": "Der Wind rüttelt mit {{hz}} Hz: zu tief für das Ohr.",
+          "high": "Der Wind rüttelt mit {{hz}} Hz: zu hoch für das Ohr.",
+          "sings": "Der Draht singt mit {{hz}} Hz.",
+          "meets": "Das trifft seinen Eigenton Nr. {{n}}: Der Draht schwingt mit.",
+          "misses": "Der nächste Eigenton, Nr. {{n}}, liegt bei {{own}} Hz: Der Draht schwingt kaum mit."
+        }
+      },
+      "chart": {
+        "set": "wie eingestellt",
+        "half": "halb so dick",
+        "double": "doppelt so dick",
+        "caption": "Der Ton über dem Wind. Der Punkt ist Ihr Draht. Die Linien beginnen dort, wo sich die ersten Wirbel ablösen; die des dünneren Drahts läuft meist oben aus dem Bild. Für Drähte unter 0.1 oder über 40 mm fehlt die Linie."
+      },
+      "trick": {
+        "tone": "Ton des Windes",
+        "caption": "Drei Drähte bei 5 m/s. Jeder Strich ist ein Eigenton; im farbigen Streifen liegt er höchstens einen Viertelton neben dem Ton des Windes."
+      },
+      "model": {
+        "intro": "Hinter dem Draht schliesst sich die Luft nicht glatt. Abwechselnd oben und unten löst sich ein Wirbel ab, und jeder gibt dem Draht und der Luft einen kleinen Stoss. Hunderte solcher Stösse in der Sekunde hören wir als Ton. Die Wirbel selbst zeigt langsam und im Wasser:",
+        "tone": "Der Ton ist so hoch, wie Wirbelpaare in der Sekunde abgehen. Stärkerer Wind trägt sie schneller fort, und hinter einem dünneren Draht liegen sie enger beisammen: Beides macht den Ton höher. Die Strouhalzahl ist für Drähte im Wind meist knapp 0.2.",
+        "numbers": "In diesem Modell singt ein Draht von 2 mm Dicke bei 5 m/s mit 473 Hz. Im doppelt so starken Wind sind es 960 Hz, rund eine Oktave höher. Ein halb so dicker Draht kommt bei 5 m/s auf 916 Hz, ein doppelt so dicker auf 240 Hz.",
+        "not_in_it": "Länge und Spannung kommen in der Formel nicht vor. Das fand der Physiker Strouhal 1878 mit Drähten, die er im Kreis durch die Luft führte. Der Draht muss dafür nicht einmal selbst schwingen: Es singt die Luft hinter ihm.",
+        "own": "Gezupft hat jeder gespannte Draht eigene Töne: den tiefsten, das Doppelte, das Dreifache und so fort. Sie hängen gerade an Länge und Spannung. Die Welle läuft umso schneller, je straffer und je leichter der Draht ist.",
+        "meet": "Trifft der Ton des Windes einen dieser Eigentöne, schwingt der Draht im Takt der Wirbel mit, quer zum Wind auf und ab, und der Klang wird viel stärker. So arbeitet die Windharfe."
+      },
+      "computed": {
+        "law_intro": "Gerechnet wird mit dem Gesetz, das Lord Rayleigh 1915 aus Strouhals Messungen und eigenen Versuchen in Wasser zog. Alles sind geschlossene Formeln, nichts wird in Zeitschritten gerechnet; die Wirbel in der Zeichnung folgen dem Takt der Formel.",
+        "law": "Die Strouhalzahl hängt nur von der Reynoldszahl ab: Wind mal Dicke, geteilt durch die Zähigkeit der Luft. Bei dünnen Drähten und schwachem Wind bremst die Zähigkeit, und der Ton liegt tiefer. Unter einer Reynoldszahl von etwa 47 löst sich gar kein Wirbel mehr ab.",
+        "line": "Beides zusammen gibt eine Gerade: Mit jedem m/s mehr Wind steigt der Ton um gleich viel, bei 2 mm um 97.5 Hz.",
+        "path": "In einem Takt kommt der Wind immer ungefähr gleich viele Drahtdicken weit: beim Zaundraht 10.6 mm, das sind 5.3 Dicken.",
+        "chosen": "Als Treffer gilt hier, was höchstens einen Viertelton neben einem Eigenton liegt, 2.9 %. Das ist unsere Wahl. Wie breit das Band wirklich ist, hängt davon ab, wie weit der Draht schwingt; für einen singenden Draht haben wir keine Zahl gefunden.",
+        "others": "Andere Messungen weichen etwas ab: Strouhals eigene Faustregel, 0.185 · v/d, liegt bei kräftigem Wind bis 5 % tiefer, Roshkos Messungen von 1954 bis zu 12 % höher. Zwei Halbtöne sind 12 %: Auf den Halbton genau darf man den Ton hier nicht nehmen.",
+        "left_out": "Weggelassen: wie laut es wird; dass ein schwingender Draht die Wirbel in seinem Takt festhält, sodass der Ton bei leicht verändertem Wind stehen bleibt; Böen und schräger Wind; die Steifigkeit, der Durchhang und die Dämpfung des Drahts; die raue Oberfläche eines verseilten Kabels. Die Luft hat 20 °C."
+      },
+      "sweet": {
+        "two": "Zwei verschiedene Dinge spielen hier zusammen. Wie hoch der Ton ist, bestimmen Wind und Dicke. Ob er kräftig wird, entscheiden Länge und Spannung: Liegt gerade dort ein Eigenton?",
+        "line": "Eine kurze Harfensaite hat Lücken: Ihre Eigentöne liegen 120 Hz auseinander, bei 5 m/s sind das 7 % des Tons. Sie singt nur auf, wenn der Wind passt. Bei einer 350 m langen Stromleitung liegt alle 0.24 Hz ein Eigenton. Zwischen 1 und 7 m/s findet dort in diesem Modell jeder Wind einen.",
+        "damper": "Zu hören ist davon wenig: Bei 29 mm Dicke sind es 6.7 bis 47 Hz. Die Leitung schwingt dabei nur um Millimeter bis Zentimeter, aber auf die Dauer ermüdet das Metall, vor allem an den Masten, wo sie eingeklemmt ist. Darum hängen dort oft kleine Hanteln am Seil. Diese Stockbridge-Dämpfer schwingen mit und nehmen der Leitung die Energie ab.",
+        "bridge": "Auch hinter Brücken lösen sich Wirbel ab. Die berühmteste, die der Wind zerstörte, brachten aber nicht sie zu Fall:"
+      },
+      "symbols": {
+        "f": "Ton des Windes",
+        "v": "Wind quer zum Draht",
+        "d": "Dicke des Drahts",
+        "St": "Strouhalzahl",
+        "Re": "Reynoldszahl",
+        "nu": "kinematische Zähigkeit der Luft, 0.00001516 m²/s bei 20 °C",
+        "fn": "Eigenton Nr. n des Drahts",
+        "n": "Nummer des Eigentons: 1, 2, 3 …",
+        "c": "Tempo einer Welle im Draht",
+        "L": "Länge des Drahts",
+        "T": "Zugkraft im Draht",
+        "mu": "Masse des Drahts je Meter",
+        "s": "Weg des Windes in einem Takt"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "aeolian_f": "Ton des Windes",
+        "aeolian_v": "Wind quer zum Draht",
+        "aeolian_d": "Dicke des Drahts",
+        "aeolian_Re": "Reynoldszahl",
+        "aeolian_nu": "kinematische Zähigkeit der Luft, 0.00001516 m²/s bei 20 °C",
+        "aeolian_fn": "Eigenton Nr. n des Drahts",
+        "aeolian_n": "Nummer des Eigentons: 1, 2, 3 …",
+        "aeolian_c": "Tempo einer Welle im Draht",
+        "aeolian_L": "Länge des Drahts",
+        "aeolian_T": "Zugkraft im Draht",
+        "aeolian_mu": "Masse des Drahts je Meter",
+        "aeolian_f1": "tiefster Eigenton der Leitung",
+        "aeolian_df": "um so viel steigt der Ton",
+        "aeolian_dv": "um so viel frischt der Wind auf"
+      },
+      "cases": {
+        "aeolian": {
+          "line": {
+            "title": "Eine Stromleitung bei 7 m/s: 46.7 Hz",
+            "setting": "Ein Leiterseil von 28.98 mm Dicke und 350 m Länge im Wind von 7 m/s.",
+            "reads": "Eine Studie über solche Leitungen gibt für dieses Seil 46.7 Hz an.",
+            "why": "Prüft das Gesetz bei einem dicken Seil, weit weg von Strouhals dünnen Drähten. Die Studie rechnet mit einer Strouhalzahl von etwa 0.19 und misst sie nicht selbst; diese Seite gibt 47.0 Hz, 0.7 % mehr."
+          },
+          "own": {
+            "title": "Der tiefste Eigenton der Leitung: 0.2424 Hz",
+            "setting": "Dasselbe Seil, mit 29.39 kN gespannt, 1.021 kg je Meter: Eine Welle läuft mit 169.7 m/s daran entlang.",
+            "reads": "Die Studie gibt für die Eigentöne das 0.2424-Fache von N an, in Hertz.",
+            "why": "Prüft die Eigentöne und damit, wie dicht sie bei einer Stromleitung liegen."
+          },
+          "plain": {
+            "title": "Strouhals Faustregel von 1878: 462.5 Hz",
+            "setting": "Der Zaundraht: 2 mm dick, 5 m/s.",
+            "reads": "Der Ton hängt nicht von Länge und Spannung ab, nur von Dicke und Tempo: 0.185 mal v durch d, «in gewissen Grenzen».",
+            "why": "Prüft gegen Strouhals eigene Regel. Sie lässt die Zähigkeit weg; diese Seite gibt 472.6 Hz, 2.2 % mehr."
+          },
+          "roshko": {
+            "title": "Ein feiner Draht nach Roshko: 1013 Hz",
+            "setting": "0.5 mm dick bei 3.03 m/s: Hier ist die Reynoldszahl genau 100.",
+            "reads": "Zwischen 50 und 150 mass Roshko 1954 eine Strouhalzahl von 0.212 · (1 − 21.2/Re).",
+            "why": "Zeigt, wie genau das Gesetz ist, wenn die Zähigkeit mitredet. Diese Seite gibt 944.8 Hz, 6.7 % weniger: etwas mehr als ein Halbton."
+          },
+          "slope": {
+            "title": "5 m/s mehr Wind: 487.5 Hz mehr",
+            "setting": "Der Zaundraht bei 10 m/s. Verglichen wird, um wie viel sein Ton über dem bei 5 m/s liegt: 960.1 gegen 472.6 Hz.",
+            "reads": "Rayleigh: Der Ton steigt mit dem Wind auf einer Geraden, und Dicke mal Steigung ist sehr nahe eine feste Zahl.",
+            "why": "Prüft, dass die Zähigkeit nur die Gerade verschiebt und nicht ihre Steigung ändert.",
+            "step": "Setzt man das Gesetz ein, ist f = 0.195/d · (v − 20.1 · ν/d). Beim Abziehen fällt der Teil mit ν weg: 0.195 · 5/0.002 = 487.5 Hz."
+          },
+          "note": {
+            "title": "Genau auf den Eigenton Nr. 48: 480 Hz",
+            "setting": "Der Zaundraht von 10 m Länge, eine Welle läuft mit 200 m/s; der Wind bläst mit 5.075 m/s.",
+            "reads": "Fällt der Ton des Windes mit einem Eigenton des Drahts zusammen, wird der Klang stark verstärkt.",
+            "why": "Prüft beide Formeln zusammen und den Knopf, der den Wind auf den Eigenton stellt.",
+            "step": "Eigenton Nr. 48: 48 · 200/(2 · 10) = 480 Hz. Das Gesetz nach dem Wind aufgelöst: 480 · 0.002/0.195 = 4.923 m/s, dazu 20.1 · 0.00001516/0.002 = 0.152 m/s, zusammen 5.075 m/s."
+          }
+        }
+      }
+    }
+  }
+}

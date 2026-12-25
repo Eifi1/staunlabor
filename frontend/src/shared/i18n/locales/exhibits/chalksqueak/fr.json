@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "chalksqueak": {
+      "at": {
+        "chalk": "Un morceau de craie écrit le plus souvent en silence sur le tableau noir. Mais parfois il crisse, et parfois il sautille et laisse une rangée de points au lieu d’un trait.",
+        "page": "Ici, c’est vous qui tenez la craie : son inclinaison, la pression, la vitesse et la longueur qui dépasse des doigts. Si vous voulez, vous pouvez aussi l’entendre."
+      },
+      "view_scene": "En haut, une craie dans la main qui parcourt un tableau vu de côté ; en bas, le même tableau de face avec le trait qu’elle laisse",
+      "view_chart": "La vitesse selon la pression : sous une droite inclinée, la craie crisse, au-dessus non ; pour une craie moitié moins longue, la droite monte deux fois moins vite",
+      "view_trick": "Le mouvement de la pointe sur deux tours : elle est entraînée régulièrement, se détache et revient en décrivant un arc",
+      "play": {
+        "title": "Guidez la craie",
+        "hint": "Elle crisse. Faites-la taire de quatre façons : tirer au lieu de pousser, plus vite, plus doucement, plus courte. Puis réglez-la sur 55°.",
+        "holds": "Tenue ainsi",
+        "hold_pushed": "poussée",
+        "hold_dragged": "tirée",
+        "hold_steep": "poussée, redressée",
+        "hold_broken": "cassée en deux",
+        "way": "Qu’est-ce qui va devant ?",
+        "way_pushed": "la pointe (pousser)",
+        "way_dragged": "la main (tirer)",
+        "sound_hint": "Un son aigu et doux avec quelques harmoniques, à la hauteur calculée ; le timbre et le volume sont notre choix. On n’entend que le crissement, pas le tapotement des points.",
+        "angle": "Angle avec le tableau",
+        "angle_hint": "À 0°, la craie serait couchée sur le tableau. 45° et 55° sont marqués.",
+        "press": "Pression de la main",
+        "press_hint": "Dirigée vers le tableau. 1 N correspond à peu près au poids de 100 g.",
+        "speed": "Vitesse de la main",
+        "speed_hint": "0,15 m/s, c’est 15 cm par seconde.",
+        "free": "Longueur libre",
+        "free_hint": "Du doigt à la pointe ; seule cette partie oscille. Une craie neuve mesure environ 80 mm.",
+        "caption": "En haut, le tableau de côté ; en dessous, de face : 150 mm de trait, écrit très au ralenti. Le tremblement de la pointe est fortement agrandi, le saut entre les points est trois fois trop haut, mais ne monte plus au-delà de 4 mm.",
+        "quiet": "silence",
+        "stuck": "bloquée",
+        "pitch": "Hauteur du son",
+        "sway": "Écart de la pointe",
+        "spacing": "D’un point à l’autre",
+        "gap": "Vide entre deux",
+        "rate": "Points par seconde",
+        "board": "Force sur le tableau",
+        "limit": "Crisse en dessous de",
+        "arm": "Pour la détacher",
+        "own": "Son propre de la craie",
+        "wedge": "Se coince dès",
+        "status": {
+          "squeak": "Elle crisse à {{hz}} Hz. Au-dessus de {{v}} m/s, le crissement cesse.",
+          "dots": "Elle sautille et écrit des points : un tous les {{mm}} mm, environ {{n}} par seconde.",
+          "quiet": "Elle écrit en silence. Tenue ainsi, elle ne pourrait crisser qu’en dessous de {{v}} m/s.",
+          "wedged": "Elle est bloquée. Poussée aussi redressée, aucune force ne la détache dans ce modèle.",
+          "weak": "Elle est bloquée. Il faudrait {{force}} N pour la détacher, mais ici la main renonce à {{hand}} N.",
+          "near_squeak": "Elle crisse à {{hz}} Hz. Poussée aussi redressée, elle peut aussi, à une autre vitesse ou pression, sautiller et écrire des points.",
+          "near_quiet": "Elle écrit en silence. Poussée aussi redressée, elle peut aussi, à une autre vitesse ou pression, sautiller et écrire des points."
+        }
+      },
+      "chart": {
+        "set": "comme réglée",
+        "half": "moitié moins longue",
+        "dots": "Ici, elle écrit des points.",
+        "stuck": "Ici, elle est bloquée.",
+        "caption": "La vitesse de la main selon sa pression. Dans la zone colorée, la craie crisse tant qu’elle ne sautille pas ; poussée, elle le peut à partir de 50°. Le point, c’est vous. Moitié moins longue, elle ne crisse que jusqu’à la moitié de la vitesse."
+      },
+      "trick": {
+        "sticks": "accroche",
+        "slips": "glisse",
+        "caption": "La pointe de la craie sur deux tours, à 5 cm/s seulement : 1546 Hz. Elle s’écarte d’un peu moins de 9 millièmes de millimètre de chaque côté."
+      },
+      "model": {
+        "intro": "La craie accroche mieux qu’elle ne glisse. La pointe colle un instant au tableau pendant que la main avance : la craie plie comme un ressort. Puis la pointe se détache, revient et accroche de nouveau. Ici, cela se produit environ 1900 fois par seconde, et c’est le crissement que nous entendons.",
+        "limit": "À chaque décrochage, l’oscillation reçoit une poussée, et l’amortissement lui en retire une partie. La craie ne crisse que tant que la main va moins vite qu’une limite. Une pression plus forte relève la limite, une craie plus raide l’abaisse. Poussée, comme au début, c’est 0,26 m/s, tirée seulement 0,11 : à 0,15 m/s, la craie poussée crisse donc, et la craie tirée non. En dessous aussi, elle ne crisse que si elle a accroché une fois ; dans ce modèle, elle pourrait tout aussi bien glisser régulièrement.",
+        "short": "Cassez la craie en deux : la partie libre est bien plus raide, son son propre est quatre fois plus haut et la limite tombe à la moitié. Menée de la même façon, elle reste silencieuse dans ce modèle. Appuyez avec 4 N au lieu de 3, et le petit morceau crisse aussi, à 7655 Hz.",
+        "angle": "Pourquoi pousser n’est-il pas pareil que tirer ? Quand on pousse, le frottement enfonce la craie inclinée dans le tableau ; quand on tire, il la soulage un peu. À 45°, les 3 N de la main deviennent 5 N en poussant et seulement 2,1 en tirant. Dans la formule, le signe du haut, moins, vaut pour pousser, celui du bas, plus, pour tirer.",
+        "dots": "Poussez la craie plus redressée, et un second ressort bien plus mou entre en jeu : la main et le bras. La pointe reste longtemps bloquée, le bras se tend, puis elle file en avant, tire sur le bras et décolle. Ainsi naît un point après l’autre, à 55° un tous les 9,9 mm. Dès 59°, la craie se coince tout à fait.",
+        "bow": "Accrocher et lâcher peut aussi donner un beau son. Au violon, c’est l’archet qui le fait :"
+      },
+      "computed": {
+        "intro": "Le crissement est calculé par des formules fermées : la pointe est une masse sur un ressort, le frottement tient en deux nombres fixes, 0,6 à l’arrêt et 0,4 en glissant. La limite et les durées sont celles de F.-J. Elmer (Université de Bâle, 1997).",
+        "own": "Le son propre de la partie libre, encastrée dans les doigts comme un plongeoir. Sa longueur compte au carré : 45 mm donnent 1926 Hz, la moitié quatre fois plus. À la pointe agit un quart de la masse de la partie libre.",
+        "pitch": "Un tour, c’est accrocher plus glisser. Plus la main est lente, plus la pointe accroche longtemps et plus le crissement est grave : 1888 Hz à 0,15 m/s, 1546 à 0,05. Ici, elle ne crisse jamais plus haut que son son propre.",
+        "wedge": "Poussée, la craie se coince dès qu’elle est plus redressée que cet angle : toute force le long de la craie augmente alors la pression plus qu’elle ne pousse. Avec un frottement de 0,6 à l’arrêt, c’est 59°.",
+        "dots": "Les points résultent pas à pas des forces, 20 000 pas par seconde : accrocher, glisser, décoller, retomber sans rebond. Nulle part il n’est fixé quand la craie saute. Avec les réglages de départ, cela commence à 52°.",
+        "assumed": "Beaucoup est supposé, car nous n’avons pas trouvé de mesures pour la craie sur un tableau : les deux coefficients de frottement, l’amortissement, la souplesse et la masse du bras, et le fait que la main renonce à 60 N. La raideur, 12 GPa, est celle du plâtre poreux. Les angles de 52° et 59°, les hertz et les millimètres valent pour ces nombres, pas pour toute craie. De plus, le crissement est toujours calculé avec la pression sur le tableau qui règne pendant le glissement. Quand on pousse, elle est plus grande pendant l’accroche ; avec elle, le son du début serait plus grave et la limite plus haute.",
+        "left_out": "Laissé de côté : un frottement qui diminue peu à peu avec la vitesse ; les autres oscillations de la craie ; la pointe qui s’effrite ; le son du tableau ; le crissement à l’intérieur d’un point ; les saccades du bras sans que la craie décolle ; et le basculement de la craie entière, par lequel les spécialistes expliquent aussi les sauts."
+      },
+      "sweet": {
+        "springs": "C’est deux fois le même jeu, avec deux ressorts. La craie elle-même est courte et dure : elle se tend et se relâche près de 1900 fois par seconde, de quelques millièmes de millimètre, et nous entendons un son. Le bras est souple et lourd : à 55°, il se tend et se relâche environ 15 fois par seconde, et nous voyons des points.",
+        "break": "Contre le crissement agit donc tout ce qui durcit le ressort ou lui donne moins de force : tenir la craie plus court, tirer au lieu de pousser, appuyer moins, écrire plus vite. Augmenter le frottement n’aide pas ; ce qui compte, c’est l’écart entre accrocher et glisser.",
+        "lewin": "Le physicien Walter Lewin était connu pour tracer ainsi, très vite, des lignes pointillées pendant ses cours. Que la craie tirée donne un trait régulier et que la craie poussée fort puisse sauter, des essais à l’Université de Bristol le montrent aussi. Ce qui se passe exactement n’est pas entièrement élucidé par la recherche. Dans ces essais, c’est la force plus grande qui a amené les sauts ; dans ce modèle, c’est surtout l’angle."
+      },
+      "symbols": {
+        "v": "vitesse de la main",
+        "vc": "limite sous laquelle elle crisse",
+        "mus": "coefficient de frottement à l’arrêt, ici 0,6",
+        "muk": "coefficient de frottement en glissant, ici 0,4",
+        "N": "force sur le tableau pendant que la craie glisse",
+        "zeta": "amortissement de la craie, ici 0,01",
+        "k": "raideur de la partie libre à la pointe",
+        "m": "un quart de la masse de la partie libre",
+        "N0": "pression de la main",
+        "alpha": "angle entre la craie et le tableau",
+        "f0": "son propre de la partie libre",
+        "L": "longueur libre de la craie",
+        "d": "épaisseur de la craie, 9 mm",
+        "E": "module d’élasticité, 12 milliards de Pa",
+        "rho": "masse volumique, 1250 kg/m³",
+        "f": "hauteur du crissement",
+        "t1": "durée d’accrochage",
+        "t2": "durée de glissement",
+        "dF": "frottement à l’arrêt moins frottement en glissant",
+        "omega": "pulsation du son propre, 2π fois ce son",
+        "alphaw": "angle à partir duquel la craie poussée se coince"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "chalksqueak_f": "hauteur du crissement",
+        "chalksqueak_L": "longueur libre de la craie",
+        "chalksqueak_dF": "frottement à l’arrêt moins frottement en glissant",
+        "chalksqueak_k": "raideur de la partie libre à la pointe",
+        "chalksqueak_m": "un quart de la masse de la partie libre",
+        "chalksqueak_v": "vitesse de la main",
+        "chalksqueak_t1": "durée d’accrochage",
+        "chalksqueak_t2": "durée de glissement",
+        "chalksqueak_f0": "son propre de la partie libre",
+        "chalksqueak_E": "module d’élasticité, 12 milliards de Pa",
+        "chalksqueak_vc": "limite sous laquelle elle crisse",
+        "chalksqueak_zeta": "amortissement de la craie, ici 0,01",
+        "chalksqueak_alphaw": "angle à partir duquel la craie poussée se coince",
+        "chalksqueak_mus": "coefficient de frottement à l’arrêt, ici 0,6",
+        "chalksqueak_I": "moment quadratique de la section ronde, π·d⁴/64",
+        "chalksqueak_lambda": "masse de la craie par mètre",
+        "chalksqueak_gamma": "frottement visqueux dans la formule d’Elmer",
+        "chalksqueak_n": "nombre de morceaux dont se compose le trait"
+      },
+      "cases": {
+        "chalksqueak": {
+          "recorded": {
+            "title": "Un crissement enregistré : 2 kHz",
+            "setting": "Comme au départ : poussée à 45°, 3 N, 0,15 m/s, 45 mm libres.",
+            "reads": "A. Zlokapa a fait crisser une craie neuve sur un tableau noir et a lu 2 kHz sur le spectre, avec des harmoniques au double, au triple et au quadruple.",
+            "why": "Vérifie l’ordre de grandeur, sans plus : la longueur libre n’est pas indiquée ; 45 mm est notre choix. Cette page donne 1888 Hz, 6 % de moins. Les harmoniques conviennent à un mouvement qui se répète exactement ; le son propre suivant de la craie serait à 6,3 fois le premier."
+          },
+          "own": {
+            "title": "Le son propre de 45 mm de craie : 1926 Hz",
+            "setting": "Une tige de 9 mm d’épaisseur, 45 mm libres, en plâtre poreux : 12 GPa, 1250 kg/m³.",
+            "reads": "La théorie des poutres donne l’oscillation la plus basse d’une tige encastrée à un bout, avec le nombre 3,5160.",
+            "why": "Vérifie que la longueur entre au carré et l’épaisseur une fois."
+          },
+          "limit": {
+            "title": "Au-delà de 0,26 m/s, le silence",
+            "setting": "Comme au départ : poussée à 45°, 3 N, 0,15 m/s, 45 mm libres.",
+            "reads": "Elmer : au-dessus d’une vitesse critique, l’alternance d’accrochage et de glissement disparaît. C’est pourquoi une porte qui grince se tait quand on la bouge plus vite.",
+            "why": "Vérifie la limite qui décide entre silence et bruit. La formule d’Elmer vaut pour un faible amortissement, ici 1 %."
+          },
+          "slow": {
+            "title": "Menée lentement : 1546 Hz",
+            "setting": "La même craie à 0,05 m/s seulement.",
+            "reads": "Elmer donne les durées d’accrochage et de glissement pour une masse et un ressort sans amortissement.",
+            "why": "Vérifie la hauteur là où l’accrochage dure presque la moitié du tour. Le son propre seul donnerait 1926 Hz."
+          },
+          "line": {
+            "title": "Tirée, le trait reste entier",
+            "setting": "Tirée à 55° avec 8 N, 0,15 m/s. Poussée ainsi, elle écrirait des points.",
+            "reads": "Champneys et Várkonyi : la craie tirée donne en général un trait uniforme ; poussée avec une grande force, elle peut sauter.",
+            "why": "Vérifie le calcul pas à pas : la craie tirée ne doit décoller nulle part, même sous forte pression."
+          },
+          "wedge": {
+            "title": "Dès 59°, la craie poussée se coince",
+            "setting": "Poussée à 60°, frottement à l’arrêt 0,6.",
+            "reads": "L’angle de frottement est celui dont la tangente est le coefficient à l’arrêt : tan θ = 0,6.",
+            "why": "Vérifie l’angle au-delà duquel aucune force n’y peut plus rien.",
+            "step": "Une force le long de la craie appuie sur le tableau avec sin α et pousse avec cos α. Elle ne détache la craie que si cos α dépasse 0,6 · sin α. L’angle limite est 90° − arctan 0,6 = 90° − 30,96° = 59,04°."
+          }
+        }
+      }
+    }
+  }
+}

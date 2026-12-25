@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "piezolighter": {
+      "at": {
+        "lighter": "Beaucoup de briquets à gaz et d’allumeurs de barbecue n’ont ni pile ni pierre. Appuyer sur le bouton tend un ressort. Avec un clic, il se libère et lance un petit marteau contre un bâtonnet de céramique. Une étincelle jaillit entre deux fils, et le gaz brûle.",
+        "page": "Ici, c’est vous qui frappez, assez lentement pour regarder, ou qui pressez le barreau du pouce seul. Vous réglez la force du marteau, la taille du barreau et la distance que l’étincelle doit franchir."
+      },
+      "view_scene": "À gauche le marteau sur son ressort, ou le pouce ; au milieu le barreau de céramique, dont les extrémités sont reliées par deux fils à l’intervalle de droite, où jaillit l’étincelle",
+      "view_chart": "La tension aux bornes de l’intervalle selon la force : elle monte en ligne droite jusqu’à l’étincelle, puis repart de zéro",
+      "view_trick": "Force et course du pouce sur le bouton et du marteau sur le barreau, en barres par pas de dix",
+      "play": {
+        "title": "Frappez",
+        "hint": "Appuyez d’abord avec le pouce. Prenez ensuite le marteau, élargissez et resserrez l’intervalle : l’étincelle jaillit-elle encore, et suffit-elle au gaz ?",
+        "by": "Ce qui presse le barreau",
+        "by_thumb": "Le pouce seul",
+        "by_hammer": "Le marteau",
+        "force_n": "Force sur le barreau",
+        "force_n_hint": "Tout à gauche, le pouce avec 10 N. Le repère est à 1000 N, valeur supposée pour le marteau.",
+        "gap_mm": "Intervalle",
+        "gap_mm_hint": "La distance que l’étincelle doit franchir. Le repère est à 3 mm.",
+        "length_mm": "Longueur du barreau",
+        "length_mm_hint": "Deux fois plus long donne deux fois la tension. Les repères sont à 8 et 16 mm.",
+        "diameter_mm": "Diamètre du barreau",
+        "diameter_mm_hint": "Deux fois plus mince donne quatre fois la tension. Le repère est à 6,5 mm.",
+        "status": {
+          "none": "Pas d’étincelle : il y a {{volts}} kV aux bornes de l’intervalle, qui tient jusqu’à {{need}} kV. Il faudrait {{newton}} N.",
+          "weak": "À {{newton}} N une étincelle jaillit, mais elle n’a que {{energy}} mJ. Le butane en demande au moins {{least}} mJ.",
+          "lights": "À {{newton}} N l’étincelle jaillit, avec {{energy}} mJ. Dans ce modèle cela suffit : le butane demande au moins {{least}} mJ.",
+          "beyond": "Le barreau est sous {{stress}} MPa. Le calcul n’est étayé que jusqu’à {{straight}} MPa ; au-delà, les chiffres sont incertains."
+        },
+        "open": "Tension sans étincelle",
+        "breakdown": "L’étincelle jaillit à",
+        "spark_n": "Première étincelle à",
+        "sparks": "Étincelles jusqu’à la pleine force",
+        "spark_mj": "Énergie d’une étincelle",
+        "stress": "Pression dans le barreau",
+        "charge": "Charge déplacée",
+        "capacitance": "Capacité du barreau",
+        "squeeze": "Raccourcissement du barreau",
+        "work_note": "Travail {{work}} mJ ; le ressort contient {{spring}} mJ",
+        "caption": "L’élan et la frappe sont ralentis. La force met ici 3 s à monter, et environ 6 µs dans un allumeur mesuré : un demi-million de fois moins. Après la frappe, l’étincelle reste, plus pâle. Barreau et intervalle sont à la même échelle ; le raccourcissement est trop petit pour y être vu."
+      },
+      "chart": {
+        "across": "tension de l’intervalle",
+        "open": "sans étincelle",
+        "limit": "ici jaillit l’étincelle",
+        "caption": "La tension selon la force. Dans ce modèle, chaque étincelle la ramène à zéro, puis la force croissante recharge le barreau."
+      },
+      "trick": {
+        "thumb": "Le pouce sur le bouton",
+        "hammer": "Le marteau sur le barreau",
+        "force": "Force",
+        "path": "Course",
+        "caption": "Chaque facteur dix est dessiné de même longueur. La course du marteau est le raccourcissement du barreau, calculé pour 1000 N, 16 mm de longueur et 6,5 mm de diamètre."
+      },
+      "model": {
+        "intro": "Quand on comprime certains cristaux, les charges positives s’y déplacent par rapport aux négatives, et de la charge apparaît aux deux extrémités. C’est la piézoélectricité ; Jacques et Pierre Curie l’ont découverte en 1880.",
+        "charge": "La charge croît dans la même proportion que la force. La taille du barreau n’y joue aucun rôle.",
+        "capacitor": "Les deux extrémités sont aussi les plaques d’un condensateur, avec la céramique entre elles. Sa capacité dit combien de charge il prend par volt. Un barreau long et mince en prend très peu.",
+        "voltage": "Peu de charge sur une capacité plus petite encore donne une tension élevée. Plus de force, un barreau plus long ou plus mince : les trois l’augmentent.",
+        "numbers": "Avec un barreau de 16 mm de long et de 6,5 mm de diamètre : 1000 N déplacent 385 nC, quelques dix-millionièmes de coulomb. Mais le barreau n’a que 32 pF, d’où 12,0 kV. Les 3 mm d’air de l’intervalle tiennent environ 9 kV, atteints dès 751 N : l’étincelle jaillit.",
+        "quartz": "Cela marche aussi à l’envers : sous une tension, le cristal se déforme. C’est ainsi qu’on entretient les vibrations d’un quartz :"
+      },
+      "computed": {
+        "ceramic": "À vrai dire, le bâtonnet n’est pas un seul cristal, mais une céramique faite de beaucoup de cristaux minuscules, le titano-zirconate de plomb. À la fabrication, une tension élevée les oriente. Tout a des formules fermées ; rien n’est calculé pas à pas dans le temps. Après chaque étincelle, la tension repart ici de zéro. C’est une simplification : quand la céramique cède ensuite, une partie de la tension revient, et les étincelles suivantes viendraient plus tôt et seraient plus nombreuses.",
+        "gap": "L’air tient environ 3 millions de volts par mètre, soit 3 kV par millimètre. Au-delà, il se met à conduire.",
+        "energy": "L’énergie d’une étincelle est celle d’un condensateur chargé. Mais l’étincelle est si brève que la céramique ne peut pas bouger pendant ce temps ; immobile, elle ne cède que la part 1 − k², ici 49 %.",
+        "squeeze": "Voilà de combien le barreau se raccourcit tant qu’aucune charge ne s’écoule. La moitié de la force multipliée par cette course est le travail qui y entre.",
+        "values": "Les valeurs de la céramique viennent d’un recueil de données de Philips de 1986, pour la qualité PXE 21, mise au point pour l’allumage : d = 385 · 10⁻¹² C/N, ε 1750 fois celle du vide, s = 18,6 · 10⁻¹² par Pa. La taille du barreau et les 1000 N sont ici supposés. À partir de 0,25 mJ, on peut allumer le butane dans l’air, si le mélange est le plus favorable.",
+        "real": "Un allumeur de barbecue a été mesuré (Jaenicke et d’autres, 2020) : 10 N sur le bouton, un ressort contenant 62 mJ, une montée d’environ 6 µs. Deux étincelles y jaillissaient à la fois, une à chaque extrémité du barreau, avec 0,96 mJ en tout, soit 1,5 % de l’énergie du ressort. Ici, c’est une étincelle de 0,63 mJ. La taille de ce barreau n’est pas indiquée ; on ne peut donc comparer que l’ordre de grandeur.",
+        "air": "Les 3 kV par millimètre sont une règle ronde, et les intervalles étroits tiennent davantage. Entre deux boules distantes de 1 mm, Paschen a mesuré 5,0 kV ; sur l’allumeur de barbecue, c’était environ 5 kV pour 1,3 mm. De quoi cela dépend, on le voit ici :",
+        "left_out": "Laissé de côté : comment le choc parcourt le barreau comme une onde, ce qui se passe quand on relâche, les pertes dans le fil, les fils pointus ou sales et l’air humide, et comment le gaz arrive à l’intervalle."
+      },
+      "sweet": {
+        "trick": "Pourquoi le pouce ne presse-t-il pas simplement le cristal lui-même ? Ses 10 N donneraient 120 V. Cela ne suffit pour aucun intervalle comme celui d’un briquet : d’après la courbe de Paschen, il faut dans l’air au moins 330 V environ. Le bouton échange de la course contre de la force : le pouce tend le ressort sur 12 mm. Le marteau est arrêté en un peu plus de 4 millièmes de millimètre, et sur une course si courte peu d’énergie suffit pour 1000 N. Dans ce modèle, ce sont 2,2 des 62 mJ du ressort.",
+        "slow": "La vitesse ne compte pas ici, seulement la force. Un poids de 77 kg, posé lentement sur le barreau, donnerait la même étincelle dans ce modèle. On aurait le temps : à travers la céramique elle-même, la charge met environ 26 minutes à tomber à un peu plus d’un tiers. Par une surface humide ou sale, elle peut s’écouler plus vite.",
+        "gap": "Un intervalle étroit aide l’étincelle et nuit à la flamme. À 1 mm, l’étincelle jaillit dès 250 N, mais elle n’a que 0,07 mJ, trop peu pour le butane. Dans ce modèle, cela suffit à partir de 1,9 mm environ. À 4 mm, les 1000 N manquent alors de justesse."
+      },
+      "symbols": {
+        "Q": "charge à chaque extrémité du barreau",
+        "d": "charge par newton, fixe pour la céramique",
+        "F": "force sur le barreau",
+        "C": "capacité du barreau",
+        "epsilon": "permittivité de la céramique : combien elle aide à stocker la charge",
+        "A": "aire d’une extrémité du barreau",
+        "h": "longueur du barreau",
+        "U": "tension entre les extrémités",
+        "Ud": "tension à laquelle l’étincelle jaillit",
+        "Ed": "champ que l’air supporte",
+        "a": "largeur de l’intervalle",
+        "W": "énergie d’une étincelle",
+        "k": "facteur de couplage : à quel point pression et tension sont liées",
+        "s": "souplesse de la céramique : sa facilité à céder",
+        "y": "raccourcissement du barreau"
+      }
+    },
+    "checks": {
+      "cases": {
+        "piezolighter": {
+          "cylinder": {
+            "title": "Le cylindre du recueil : 25 kV",
+            "setting": "Un barreau de 20 mm de long sous 50 MPa ; avec 6,5 mm de diamètre, cela fait 1659 N. On compare la case « Tension sans étincelle ».",
+            "reads": "Un cylindre de 20 mm de long donne 25 kV à 50 000 kPa, et jusque-là la tension est proportionnelle à la pression.",
+            "why": "Vérifie le cœur de la page, de la force à la tension, avec une courbe du fabricant. Sa qualité n’est pas précisée ; la page calcule avec PXE 21 et trouve 24,86 kV, soit 0,6 % de moins."
+          },
+          "coupling": {
+            "title": "Le facteur de couplage : 0,72",
+            "setting": "Il appartient à la céramique et ne dépend d’aucun curseur.",
+            "reads": "Le tableau donne pour PXE 21 un facteur de couplage de 0,72.",
+            "why": "Vérifie que la charge par newton, la permittivité et la souplesse ont été bien lues : elles donnent 0,717. De ce facteur dépend l’énergie que reçoit l’étincelle."
+          },
+          "leak": {
+            "title": "Combien de temps la charge reste : plus de 25 min",
+            "setting": "Cette durée aussi appartient à la céramique et ne dépend d’aucun curseur.",
+            "reads": "Le tableau donne pour PXE 21 une constante de temps de plus de 25 minutes.",
+            "why": "Vérifie la résistivité et la phrase sur la pression lente. Le tableau donne une borne inférieure ; le calcul donne 25,8 minutes, un peu au-dessus."
+          },
+          "spring": {
+            "title": "Le ressort de l’allumeur de barbecue : 62,4 mJ",
+            "setting": "867 N/m, tendu de 12 mm.",
+            "reads": "La raideur et la course mesurées donnent 62,4 mJ, à 4,1 mJ près.",
+            "why": "Vérifie la réserve où puisent le marteau et l’étincelle."
+          },
+          "thumb": {
+            "title": "Le pouce sur le barreau : 119,9 V",
+            "setting": "10 N sur le barreau de 16 mm de long et de 6,5 mm de diamètre.",
+            "reads": "Il faut 10 N pour comprimer les ressorts de l’allumeur.",
+            "why": "Vérifie pourquoi cela ne marche pas sans marteau.",
+            "step": "La charge vaut 385 · 10⁻¹² C/N fois 10 N, soit 3,85 nC. La capacité vaut 1750 · 8,85 · 10⁻¹² F/m fois 33,18 mm² divisé par 16 mm, soit 32,12 pF. Le quotient fait 119,9 V."
+          },
+          "spark": {
+            "title": "L’énergie d’une étincelle : 0,632 mJ",
+            "setting": "Un intervalle de 3 mm avec le barreau de 16 mm de long et de 6,5 mm de diamètre.",
+            "reads": "L’air commence à céder à environ 3 kV par millimètre.",
+            "why": "Vérifie le nombre qui décide si le gaz brûle.",
+            "step": "3 mm tiennent 9 kV. k² = (385 · 10⁻¹²)² / (18,6 · 10⁻¹² · 1750 · 8,85 · 10⁻¹²) = 0,5145. Des 32,12 pF, il reste donc 15,59 pF. La moitié fois 9000² donne 0,632 mJ."
+          }
+        }
+      },
+      "symbols": {
+        "piezolighter_U": "tension entre les extrémités",
+        "piezolighter_d": "charge par newton, fixe pour la céramique",
+        "piezolighter_epsilon": "permittivité de la céramique : combien elle aide à stocker la charge",
+        "piezolighter_F": "force sur le barreau",
+        "piezolighter_h": "longueur du barreau",
+        "piezolighter_A": "aire d’une extrémité du barreau",
+        "piezolighter_C": "capacité du barreau",
+        "piezolighter_k": "facteur de couplage : à quel point pression et tension sont liées",
+        "piezolighter_s": "souplesse de la céramique : sa facilité à céder",
+        "piezolighter_W": "énergie d’une étincelle",
+        "piezolighter_sigma": "pression dans le barreau",
+        "piezolighter_tau": "temps où la charge tombe à un peu plus d’un tiers",
+        "piezolighter_rho": "résistivité de la céramique",
+        "piezolighter_Wf": "énergie du ressort tendu",
+        "piezolighter_c": "raideur du ressort",
+        "piezolighter_x": "course sur laquelle le ressort est tendu"
+      }
+    }
+  }
+}

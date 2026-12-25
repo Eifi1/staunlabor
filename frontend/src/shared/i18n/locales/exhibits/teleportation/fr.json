@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "teleportation": {
+      "at": {
+        "labs": "Deux laboratoires sont très éloignés. Dans l’un se trouve l’atome 1, dont l’état doit passer de l’autre côté. D’une paire intriquée, deux atomes avec un état commun, l’atome 2 est ici et l’atome 3 là-bas.",
+        "arrow": "L’état est dessiné ici comme une flèche. On mesure ici les atomes 1 et 2 ensemble, et la flèche de l’atome 1 disparaît. Le résultat, deux bits, est téléphoné à l’autre laboratoire. On y tourne l’atome 3 en conséquence, et sa flèche pointe là où pointait celle de l’atome 1.",
+        "page": "Réglez la flèche, envoyez atome après atome, puis supprimez l’appel. L’expérience est calculée, pas mesurée ; les essais réels sont plus bas."
+      },
+      "view_scene": "Deux laboratoires : ici les atomes 1 et 2, là-bas l’atome 3, chacun une sphère avec la flèche de son état",
+      "view_results": "Combien de fois chacun des quatre résultats est sorti",
+      "view_tilt": "La fréquence des réponses justes, selon l’inclinaison de la flèche",
+      "view_labs": "Ce que trois laboratoires ont mesuré, à côté de la limite pour mesurer et appeler",
+      "scene": {
+        "here": "Ici",
+        "there": "Là-bas",
+        "atom": "Atome {{n}}",
+        "measured": "Mesuré : {{bits}}",
+        "gone": "La flèche a disparu",
+        "call": "deux bits",
+        "no_call": "pas d’appel",
+        "same": "comme l’atome 1",
+        "other": "l’inverse",
+        "count": "{{same}} sur {{n}} comme l’atome 1"
+      },
+      "turns": {
+        "none": "ne pas tourner",
+        "z": "demi-tour autour de z",
+        "x": "demi-tour autour de x",
+        "y": "demi-tour autour de y"
+      },
+      "results": {
+        "caption": "Les quatre résultats, ce qu’ils demandent là-bas et combien de fois ils sont sortis. Le trait est la probabilité, 25 % pour chacun, quoi qu’on envoie : les deux bits ne révèlent rien de la flèche."
+      },
+      "tilt": {
+        "sent": "paire intriquée et appel",
+        "measured": "seulement mesurer et appeler",
+        "average": "sa moyenne sur toutes les directions",
+        "guessed": "au hasard",
+        "axis": "inclinaison de la flèche",
+        "caption": "La fréquence des réponses justes là-bas. Avec une paire parfaite, toujours. Qui se contente de mesurer, par exemple selon la verticale, a toujours raison pour les flèches verticales et une fois sur deux pour les horizontales ; en moyenne 66,7 %."
+      },
+      "labs": {
+        "calcium": "calcium, 2004",
+        "beryllium": "béryllium, 2004",
+        "satellite": "satellite, 2017",
+        "classical": "mesurer et appeler, au plus",
+        "caption": "Avec quelle fidélité l’état est arrivé : deux essais avec des atomes chargés dans des pièges, un avec des particules de lumière envoyées du sol vers un satellite. La ligne en tirets est le mieux que l’on puisse faire en moyenne sans intrication."
+      },
+      "play": {
+        "title": "Envoyer un état de l’autre côté",
+        "hint": "Envoyez un état de l’autre côté et voyez si l’atome 3 répond comme l’aurait fait l’atome 1. Choisissez ensuite « sans appel ».",
+        "one": "1 atome",
+        "hundred": "100 atomes",
+        "again": "Recommencer",
+        "phone": "Les deux bits",
+        "with_call": "avec appel",
+        "without_call": "sans appel",
+        "tilt": "Inclinaison de la flèche",
+        "tilt_hint": "0° : droit vers le haut, 180° : vers le bas. Les deux angles fixent tout l’état.",
+        "turn": "Rotation autour de la verticale",
+        "purity": "Part intriquée",
+        "purity_hint": "Le reste des paires est du bruit : deux atomes qui ne savent rien l’un de l’autre. Le repère, 33 % : ce n’est qu’au-dessus que la paire vaut mieux que mesurer et appeler.",
+        "distance": "Distance entre les laboratoires",
+        "distance_hint": "Avec des particules de lumière, on y est parvenu sur 143 km dans l’air et jusqu’à 1400 km vers un satellite. Des atomes à de telles distances sont une hypothèse de ce modèle.",
+        "share": "Comme l’atome 1 jusqu’ici",
+        "called": "Probabilité avec appel",
+        "silent_share": "Probabilité sans appel",
+        "unheard": "Flèche moyenne là-bas avant l’appel (longueur)",
+        "light": "L’appel dure au moins",
+        "no_call": "pas d’appel",
+        "caption": "Chaque atome est une sphère, son état une flèche ; un point signifie : pas de direction propre. La ligne pointillée relie ce qui est intriqué. Quatre flèches pâles : c’est l’une d’elles, là-bas on ignore laquelle. z pointe vers le haut, x vers l’avant, y vers la droite. L’appel est fortement ralenti.",
+        "status": {
+          "perfect": "Avec l’appel, l’atome 3 répond toujours comme l’aurait fait l’atome 1 : l’état est de l’autre côté.",
+          "better": "Avec cette paire et l’appel, l’atome 3 répond comme l’atome 1 dans {{share}} % des cas, plus que les {{limit}} % que donne au mieux, en moyenne, mesurer et appeler.",
+          "no_better": "Avec cette paire et l’appel, l’atome 3 répond comme l’atome 1 dans {{share}} % des cas, pas plus que les {{limit}} % que mesurer et appeler peut atteindre en moyenne.",
+          "silent": "Sans l’appel, l’atome 3 répond comme l’atome 1 dans {{share}} % des cas : comme une pièce lancée, quel que soit l’état envoyé.",
+          "count": "Envoyés : {{n}}, comme l’atome 1 : {{same}}."
+        }
+      },
+      "model": {
+        "arrow_intro": "Il s’agit d’un atome dont seuls deux états comptent, 0 et 1 : un qubit. La mécanique quantique admet aussi toutes leurs combinaisons, et chacune correspond à une direction sur une sphère. D’où la flèche.",
+        "arrow": "L’état de l’atome 1 : deux angles, inclinaison et rotation, le fixent.",
+        "pair": "Les atomes 2 et 3 sont intriqués : ils n’ont un état qu’ensemble, aucun pour soi. On ne mesure pas l’atome 1 seul, mais seulement comment les atomes 1 et 2 se situent l’un par rapport à l’autre. Il y a quatre résultats possibles, les états de Bell.",
+        "expand": "Le même état des trois atomes, rangé selon les quatre résultats. Chacun porte le facteur 1/2, donc chacun sort avec la probabilité 1/4. Et chacun laisse l’atome 3 dans un état avec les mêmes α et β, seulement échangés ou de signe changé.",
+        "turns": "Sur la sphère, chacun de ces changements est un demi-tour autour de z, x ou y, ou rien du tout. Lequel, les deux bits le disent. Qui les connaît tourne l’atome 3 autour du même axe, et la flèche se trouve comme celle qu’on a envoyée.",
+        "silence": "Sans les bits, on sait seulement que c’est l’une de quatre flèches, toutes aussi probables. C’est pourquoi rien ici ne va plus vite que la lumière : la mesure ne sert là-bas qu’une fois l’appel arrivé. Sur 143 km, il dure au moins 0,48 milliseconde ; sur 1400 km, 4,67.",
+        "cancel": "Les quatre flèches possibles s’annulent exactement en moyenne, quel que soit l’état envoyé. Qui n’entend rien voit là-bas une pièce ordinaire.",
+        "clone_intro": "Pourquoi ne reste-t-il pas d’original ici ? Parce qu’il ne peut pas exister de copie exacte d’un état inconnu. Après la mesure, l’atome 1 est intriqué avec l’atome 2 et n’a plus de flèche à lui.",
+        "clone": "Si une copieuse pouvait doubler n’importe quel état, la ressemblance de deux états devrait être égale à son propre carré. Cela ne va que pour 0 et 1 : pour des états tout à fait différents ou identiques, pas pour tous.",
+        "noise": "Aucune paire n’est parfaite. Si seule la part V est intriquée et que le reste est du bruit, l’état n’arrive qu’en partie : voilà la fréquence à laquelle l’atome 3 répond comme l’atome 1. Pour V = 50 %, c’est 75 %.",
+        "measure": "Et sans aucune paire ? On mesure l’atome 1 selon la verticale, on téléphone « haut » ou « bas », et là-bas quelqu’un règle l’atome 3 ainsi. Selon l’inclinaison, c’est juste toujours ou une fois sur deux ; en moyenne sur toutes les directions, dans 2/3 des cas. Sans intrication, on ne fait pas mieux en moyenne.",
+        "labs": "On l’a vraiment fait. Avec des atomes, deux groupes y sont parvenus en 2004 : avec du béryllium chargé, l’état est arrivé juste à 78 % en moyenne ; avec du calcium chargé, à 75 % ; les deux dans des pièges, pas sur des kilomètres. En 2017, un groupe a envoyé l’état de particules de lumière du sol à un satellite distant de jusqu’à 1400 km : 80 %.",
+        "meaning": "Ni matière ni énergie ne changent de côté. Il faut déjà là-bas un atome qui prenne l’état. Et ce qu’on transmet est l’état d’un qubit, pas celui d’un atome entier, encore moins celui d’une personne."
+      },
+      "symbols": {
+        "psi": "état à transmettre",
+        "kets": "les deux états 0 et 1 (flèche en haut, en bas)",
+        "amplitudes": "parts des deux états (amplitudes)",
+        "tilt": "inclinaison de la flèche par rapport à la verticale",
+        "turn": "rotation autour de la verticale",
+        "i": "unité imaginaire, i² = −1",
+        "pair": "état intriqué des atomes 2 et 3",
+        "bell": "les quatre résultats possibles sur les atomes 1 et 2 (états de Bell)",
+        "third": "état où se trouve alors l’atome 3",
+        "arrows": "les quatre flèches possibles de l’atome 3, selon les bits",
+        "overlap": "ressemblance de deux états : 1 s’ils sont identiques, 0 s’ils sont tout à fait différents",
+        "F": "probabilité que l’atome 3 réponde comme l’atome 1 (fidélité)",
+        "V": "part intriquée",
+        "Fm": "la même probabilité si l’on ne fait que mesurer et appeler",
+        "b": "les deux amplitudes de l’atome 3 après le résultat",
+        "B": "amplitudes de l’état de Bell trouvé",
+        "psi_i": "amplitudes de l’atome 1, α et β",
+        "P": "amplitudes de la paire des atomes 2 et 3",
+        "p": "probabilité de ce résultat",
+        "s": "flèche envoyée",
+        "r": "flèche de l’atome 3, plus courte que 1 avec du bruit"
+      },
+      "computed": {
+        "system": "Il n’y a pas d’équation différentielle à résoudre ici. Les trois atomes ont ensemble huit amplitudes ; pour chacun des quatre résultats, la page calcule ce qu’il en reste pour l’atome 3.",
+        "project": "L’état commun est comparé à l’état de Bell trouvé ; il reste les deux amplitudes de l’atome 3. Que chaque résultat ait la probabilité 1/4 sort du calcul, on ne l’y met pas.",
+        "mixture": "La page calcule une paire bruitée comme un mélange des quatre états de Bell : le bon avec le poids (1 + 3V)/4, les trois autres avec (1 − V)/4 chacun.",
+        "match": "Interrogé le long de la flèche envoyée, l’atome 3 répond à cette fréquence comme l’atome 1 : toujours si les flèches sont égales, une fois sur deux si l’atome 3 n’en a pas.",
+        "draw": "Chaque atome envoyé prend deux nombres au hasard : un pour le résultat ici, un pour la réponse là-bas. Ils viennent d’une graine ; après « Recommencer », c’en est une nouvelle.",
+        "left_out": "Laissé de côté : comment on crée, conserve et distribue une paire, les particules de lumière perdues, les erreurs de mesure et de rotation (toutes comprises ici dans la part intriquée), et le fait que, pour des particules de lumière, miroirs et séparateurs de faisceau ne suffisent pas à distinguer les quatre résultats."
+      },
+      "sweet": {
+        "answer": "Peut-on téléporter un atome ? Non. L’atome reste ici, et rien de lui ne vole de l’autre côté. Ce qu’on transmet, c’est son état, à un autre atome qui attend déjà là-bas, et il faut pour cela téléphoner deux bits.",
+        "question": "L’astuce, c’est la question. Qui interroge l’atome 1 sur sa flèche reçoit une seule réponse, oui ou non, et détruit le reste ce faisant. Aussi n’interroge-t-on jamais l’atome 1. On demande seulement comment les atomes 1 et 2 se situent l’un par rapport à l’autre. La réponse est pur hasard, ne dit rien de la flèche et la laisse donc intacte.",
+        "bits": "La flèche peut pointer dans n’importe quelle direction ; la décrire exactement demanderait un nombre illimité de chiffres. On ne téléphone pourtant que deux bits. Ils ne décrivent pas la flèche, ils disent seulement quel demi-tour manque encore. Qui écoute l’appel n’apprend donc rien sur elle.",
+        "more": "Expériences voisines :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "teleportation": {
+          "quarter": {
+            "title": "Chaque résultat aussi souvent : 1/4",
+            "setting": "Une paire parfaite, la flèche inclinée de 20°.",
+            "reads": "Le résultat de la mesure est deux bits, 00, 01, 10 ou 11, chacun avec la même probabilité 1/4.",
+            "why": "Vérifie que les bits ne révèlent rien de l’état. À la main : chacune des quatre parties porte 1/2, dont le carré est 1/4."
+          },
+          "arrives": {
+            "title": "Avec l’appel, il arrive : 1",
+            "setting": "Une paire parfaite, la flèche inclinée de 110° et tournée de 250°.",
+            "reads": "L’atome à l’autre endroit est modifié d’une des trois façons ou pas du tout ; son état est alors le même que celui envoyé. Les trois changements sont des demi-tours autour de x, y et z.",
+            "why": "Vérifie les quatre rotations d’un coup : si l’une était fausse, la probabilité resterait sous 1. À la main : flèches égales, donc réponses toujours égales."
+          },
+          "silent": {
+            "title": "Sans l’appel : 1/2",
+            "setting": "Une paire parfaite, mais personne n’appelle.",
+            "reads": "Les quatre résultats sont aussi probables, et les états qui suivent diffèrent de demi-tours.",
+            "why": "Vérifie que sans l’appel rien ne se transmet, donc rien non plus de plus rapide que la lumière.",
+            "step": "Un demi-tour autour de z garde le z de la flèche et inverse x et y, et de même pour x et y. En additionnant les quatre flèches, chaque direction apparaît deux fois avec plus et deux fois avec moins : somme 0. Il reste 1/2."
+          },
+          "half": {
+            "title": "Moitié paire, moitié bruit : 3/4",
+            "setting": "Part intriquée 50 %, avec appel.",
+            "reads": "Avec un état de Werner dont la part intriquée est 1/2, l’état arrive avec la fidélité 3/4. C’est plus que la limite classique de 2/3.",
+            "why": "Vérifie le bruit, que la page calcule comme un mélange de quatre paires. À la main : (1 + 1/2)/2 = 3/4."
+          },
+          "limit": {
+            "title": "La paire qui ne sert plus : 2/3",
+            "setting": "Part intriquée 1/3, avec appel.",
+            "reads": "Qui ne peut que mesurer et appeler de façon classique atteint pour un qubit, en moyenne, au plus la fidélité 2/3.",
+            "why": "Vérifie le repère du curseur : c’est exactement ici que la paire vaut autant qu’aucune.",
+            "step": "Avec la part V, la fidélité est (1 + V)/2 ; la source en donne la valeur 3/4 pour V = 1/2. En l’égalant à 2/3, on obtient V = 1/3."
+          },
+          "light": {
+            "title": "L’appel au satellite : 4,67 ms",
+            "setting": "1400 km entre ici et là-bas.",
+            "reads": "Les deux bits passent par une voie ordinaire, au plus à la vitesse de la lumière : 299 792 458 m/s. Du sol à un satellite, on l’a fait jusqu’à 1400 km.",
+            "why": "Vérifie l’attente minimale : avant, l’état est inutilisable là-bas.",
+            "step": "Distance divisée par la vitesse de la lumière : 1 400 000 m / 299 792 458 m/s = 0,00467 s."
+          }
+        }
+      },
+      "symbols": {
+        "teleportation_p": "probabilité de ce résultat",
+        "teleportation_F": "probabilité que l’atome 3 réponde comme l’atome 1 (fidélité)",
+        "teleportation_V": "part intriquée",
+        "teleportation_s": "flèche envoyée",
+        "teleportation_r": "les quatre flèches possibles de l’atome 3",
+        "teleportation_t": "durée minimale de l’appel",
+        "teleportation_d": "distance entre les laboratoires",
+        "teleportation_c": "vitesse de la lumière"
+      }
+    }
+  }
+}

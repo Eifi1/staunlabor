@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "thermocouple": {
+      "at": {
+        "wires": "Zwei Drähte aus verschiedenen Metallen sind an einem Ende verbunden. Diese Spitze steckt im Ofen, die anderen Enden sind draussen an einer Klemme befestigt. Ein Messgerät hinter der Klemme zeigt einige tausendstel Volt. Das Ganze heisst Thermoelement.",
+        "page": "Hier heizen Sie den Ofen, wechseln die Drähte und erwärmen die Klemme. Gerechnet wird mit den Tabellen des amerikanischen Normeninstituts NIST für zwei genormte Drahtpaare."
+      },
+      "metals": {
+        "nicr": "Nickel-Chrom",
+        "ni": "Nickel",
+        "ptrh": "Platin-Rhodium",
+        "pt": "Platin"
+      },
+      "terminal": "Klemme",
+      "view_scene": "Links der aufgeschnittene Ofen mit der Spitze der beiden Drähte, in der Mitte die Klemme, rechts das Messgerät mit Millivolt und Grad",
+      "view_chart": "Die Tabellen beider Drahtpaare: Die Spannung wächst mit der Temperatur, beim Nickelpaar viel stärker als beim Platinpaar",
+      "view_trick": "Drei Balken für eine Klemme von 0, 20 und 50 °C: Die gemessene Spannung ist verschieden, zusammen mit dem Anteil der Klemme ist sie immer gleich",
+      "chart_caption": "Die Spannung über der Temperatur, von 0 °C an gerechnet. Die Punkte sind die beiden Enden der Drähte, der senkrechte Strich ist die Spannung am Messgerät.",
+      "play": {
+        "title": "Heizen Sie den Ofen",
+        "hint": "Vergleichen Sie zuerst die Grad am Messgerät mit denen im Ofen. Dann ändern Sie die Temperatur der Klemme und rechnen sie mit ein.",
+        "pair": "Die beiden Drähte",
+        "pairs": {
+          "k": "Nickel-Chrom und Nickel",
+          "s": "Platin-Rhodium und Platin",
+          "same": "Zweimal derselbe Draht"
+        },
+        "counting": "Das Messgerät rechnet",
+        "countings": {
+          "without": "Ohne die Klemme",
+          "with": "Mit der Klemme"
+        },
+        "caption": "Die obere Zeile am Messgerät ist die Spannung, die untere die Temperatur, die es daraus abliest. Die Farbe der Glut ist berechnet, ihre Helligkeit nicht.",
+        "hot": "Temperatur im Ofen",
+        "hot_hint": "Das heisse Ende der Drähte. Markiert sind 1000 °C.",
+        "cold": "Temperatur der Klemme",
+        "cold_hint": "Das kalte Ende der Drähte. Markiert sind 20 °C, ein Zimmer.",
+        "volts": "Spannung am Messgerät",
+        "cold_mv": "Tabellenwert der Klemme",
+        "hot_mv": "Tabellenwert des Ofens",
+        "slope": "Spannung je Grad im Ofen",
+        "uncorrected": "Abgelesen ohne Klemme",
+        "added": "Grad der Klemme dazugezählt",
+        "status": {
+          "same": "Zweimal derselbe Draht: Hin- und Rückweg heben sich auf, und das Messgerät zeigt nichts, wie heiss der Ofen auch ist.",
+          "counted": "{{u}} mV gemessen, dazu {{cold}} mV für die Klemme: Zusammen gehört das laut Tabelle zu {{hot}} °C, der Temperatur im Ofen.",
+          "level": "Beide Enden sind {{hot}} °C warm. Ohne Unterschied gibt es keine Spannung, und das Messgerät liest 0 °C ab.",
+          "ice": "{{u}} mV. Die Klemme ist bei 0 °C, wo auch die Tabelle beginnt: Das Messgerät liest {{hot}} °C richtig ab.",
+          "alone": "{{u}} mV. Das Messgerät liest {{read}} °C ab, {{off}} °C zu wenig: Die Temperatur der Klemme fehlt."
+        }
+      },
+      "model": {
+        "intro": "Wo ein Draht von heiss nach kalt reicht, entsteht entlang des Gefälles eine kleine elektrische Spannung: der Seebeck-Effekt. Wie gross sie je Grad ist, hängt vom Metall ab.",
+        "along": "Das Messgerät sieht den Unterschied der beiden Drähte, über alle Grade zwischen Klemme und Ofen zusammengezählt. Wo die Temperatur gleich bleibt, kommt nichts dazu, auch nicht an der Spitze selbst.",
+        "difference": "Für ein Drahtpaar genügt deshalb eine einzige Tabelle E, die bei 0 °C mit null beginnt. Die Spannung ist der Unterschied zweier Tabellenwerte.",
+        "reading": "Umgestellt ist das die Messung: Zur Spannung kommt der Tabellenwert der Klemme, deren Temperatur ein gewöhnliches Thermometer misst. Zur Summe steht in der Tabelle die Temperatur des Ofens.",
+        "numbers": "Bei 1000 °C im Ofen und 20 °C an der Klemme gibt das Paar aus Nickel-Chrom und Nickel 40.48 mV, das Platinpaar 9.47 mV. Ein Grad mehr im Ofen bringt 39 und 11.5 Mikrovolt, also Millionstel eines Volts. «Nickel» steht auf dieser Seite kurz für Alumel, eine Legierung aus rund 95 % Nickel mit etwas Aluminium, Mangan und Silicium.",
+        "flame": "Auch manche Gasgeräte haben ein Thermoelement: Seine Spitze steckt in der Zündflamme, und sein Strom hält ein Magnetventil offen. Geht die Flamme aus, kühlt die Spitze ab, und das Ventil schliesst. Wikipedia nennt für solche Ventile typisch 25 mV ohne angeschlossene Spule. Das Nickelpaar dieser Seite brauchte dafür rund 620 °C an der Spitze, bei 20 °C an der Klemme."
+      },
+      "computed": {
+        "table": "Die Tabelle des Nickelpaars (Typ K) ist eine Formel, die NIST an Messungen angepasst hat: neun Potenzen der Temperatur, eine Konstante und eine kleine Glockenkurve um 127 °C. Für das Platinpaar (Typ S) sind es zwei Polynome, die bei 1064.18 °C aneinanderschliessen.",
+        "slope": "Wie viel ein weiteres Grad bringt, ist die Steigung der Tabelle, der Unterschied der Seebeck-Koeffizienten beider Drähte.",
+        "backwards": "Von der Spannung zur Temperatur gibt es hier keine Formel. Der Bereich von 0 bis 1300 °C wird 60-mal halbiert, und jedes Mal bleibt die Hälfte, in der die gesuchte Spannung liegt.",
+        "real": "Echte Drähte weichen von der Tabelle ab: Bei Typ K erlaubt die engere Toleranzklasse 0.4 % der Temperatur, die weitere 0.75 %, bei 1000 °C also 4 und 7.5 °C (Zahlen nach Wikipedia). Im heissen Ofen altern die Drähte zudem, und ihre Spannung verschiebt sich.",
+        "left_out": "Nicht gerechnet sind: wie lange die Spitze braucht, bis sie so heiss ist wie der Ofen, der kleine Strom durch das Messgerät und der Fehler des Thermometers an der Klemme."
+      },
+      "symbols": {
+        "V": "Spannung am Messgerät",
+        "Splus": "Seebeck-Koeffizient des Drahts am Pluspol",
+        "Sminus": "Seebeck-Koeffizient des Drahts am Minuspol",
+        "Th": "Temperatur im Ofen",
+        "Tk": "Temperatur der Klemme",
+        "E": "Tabelle des Drahtpaars, null bei 0 °C",
+        "T": "Temperatur",
+        "ci": "angepasste Zahlen des Polynoms",
+        "a0": "Höhe der Glockenkurve",
+        "a1": "Schmalheit der Glockenkurve, negativ",
+        "a2": "Mitte der Glockenkurve",
+        "S": "Spannung des Paars je Grad"
+      },
+      "sweet": {
+        "trick": "So misst man 1000 Grad: Man misst nur einen Unterschied und zählt das kalte Ende dazu. Die beiden Drähte melden, wie viel heisser der Ofen ist als die Klemme. Steht die Klemme in Eiswasser, reicht das. Ist sie wärmer, fehlt ein Stück, und dieses Stück steht in derselben Tabelle.",
+        "caption": "Immer 1000 °C im Ofen, die Klemme bei 0, 20 und 50 °C. Langer Balken: gemessene Spannung. Kurzes Stück am Ende: Tabellenwert der Klemme.",
+        "degrees": "Zusammenzählen darf man aber nur Millivolt, nicht Grad. Beim Platinpaar mit 50 °C an der Klemme zeigt das Messgerät 9.288 mV; für sich allein hiesse das 974 °C. 974 und 50 sind 1024, also 24 Grad zu viel. Denn bei 50 °C bringt ein Grad nur 6.5 Mikrovolt, bei 1000 °C sind es 11.5.",
+        "myth": "Oft heisst es, die Spannung entstehe an der verbundenen Spitze. Sie entsteht aber entlang der Drähte, dort, wo die Temperatur sich ändert. Darum braucht es zwei verschiedene Metalle: Derselbe Draht hin und zurück hebt sich auf."
+      }
+    },
+    "checks": {
+      "symbols": {
+        "thermocouple_V": "Spannung am Messgerät",
+        "thermocouple_E": "Tabelle des Drahtpaars, null bei 0 °C",
+        "thermocouple_Th": "Temperatur im Ofen",
+        "thermocouple_Tk": "Temperatur der Klemme",
+        "thermocouple_S": "Spannung des Paars je Grad",
+        "thermocouple_T0": "abgelesene Temperatur ohne Klemme",
+        "thermocouple_dn": "NISTs Zahlen für den Rückweg, d₀ bis d₉"
+      },
+      "cases": {
+        "thermocouple": {
+          "table_k": {
+            "title": "Nickelpaar bei 1000 °C: 41.276 mV",
+            "setting": "Nickel-Chrom und Nickel, 1000 °C im Ofen, 0 °C an der Klemme.",
+            "reads": "In der Tabelle für Typ K steht bei 1000 °C der Wert 41.276 mV.",
+            "why": "Prüft die Formel des Nickelpaars gegen die gedruckte Tabelle. Hier sind es 41.2756 mV; erlaubt ist die Rundung der Tabelle."
+          },
+          "table_s": {
+            "title": "Platinpaar bei 1000 °C: 9.587 mV",
+            "setting": "Platin-Rhodium und Platin, 1000 °C im Ofen, 0 °C an der Klemme.",
+            "reads": "In der Tabelle für Typ S steht bei 1000 °C der Wert 9.587 mV.",
+            "why": "Prüft die Formel des Platinpaars gegen die gedruckte Tabelle. Hier sind es 9.5871 mV; erlaubt ist die Rundung der Tabelle."
+          },
+          "cold_end": {
+            "title": "Die Klemme zählt mit: 40.478 mV",
+            "setting": "Nickel-Chrom und Nickel, 1000 °C im Ofen, 20 °C an der Klemme.",
+            "reads": "Die Spannung ist E(1000 °C) − E(20 °C), also 41.276 − 0.798 mV.",
+            "why": "Prüft, dass das Messgerät einen Unterschied sieht. Hier sind es 40.4775 mV; erlaubt ist die Rundung beider Tabellenwerte."
+          },
+          "forgotten": {
+            "title": "Die Klemme vergessen: 974.0 °C",
+            "setting": "Platin-Rhodium und Platin, 1000 °C im Ofen, 50 °C an der Klemme. Verglichen wird die Kachel «Abgelesen ohne Klemme».",
+            "reads": "NIST gibt für den Weg von der Spannung zur Temperatur eigene Zahlen an. 9.587 − 0.299 = 9.288 mV führen damit auf 974.0 °C.",
+            "why": "Prüft das Rückwärtslesen der Tabelle, das hier ohne NISTs Rückwegformel geschieht. Erlaubt ist, was die gerundeten Spannungen ausmachen, rund ein Zehntelgrad."
+          },
+          "sensitivity": {
+            "title": "Rund 41 Mikrovolt je Grad",
+            "setting": "Nickel-Chrom und Nickel, 100 °C im Ofen, 0 °C an der Klemme.",
+            "reads": "Wikipedia nennt für Typ K eine Empfindlichkeit von ungefähr 41 µV/°C. Über 100 °C sind das 4.1 mV.",
+            "why": "Hält die Tabelle an die übliche Faustzahl. Hier sind es 4.096 mV; erlaubt ist die Rundung von 41."
+          },
+          "slope": {
+            "title": "Ein Grad mehr bei 1000 °C: 39.0 µV",
+            "setting": "Nickel-Chrom und Nickel, 1000 °C im Ofen. Verglichen wird die Kachel «Spannung je Grad im Ofen».",
+            "reads": "Die Tabelle E ist das Integral der Seebeck-Koeffizienten, ihre Steigung also der Unterschied beider.",
+            "why": "Prüft die Steigung der Formel an den Nachbarwerten der Tabelle. Hier sind es 38.98 µV/K; die Rundung der Tabelle erlaubt 0.05.",
+            "step": "In der Tabelle stehen bei 990 °C 40.885 mV und bei 1010 °C 41.665 mV. Der Unterschied ist 0.780 mV auf 20 °C, je Grad also 0.0390 mV oder 39.0 µV."
+          }
+        }
+      }
+    }
+  }
+}

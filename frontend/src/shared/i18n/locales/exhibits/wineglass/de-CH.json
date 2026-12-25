@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "wineglass": {
+      "at": {
+        "glass": "Schwenken Sie ein Glas Wein und stellen Sie es hin. Über dem Wein bleibt ein dünner Film am Glas. An seinem oberen Rand sammelt sich Flüssigkeit zu einem Wulst, und aus dem Wulst laufen Tropfen zurück. Man nennt sie Tränen oder Kirchenfenster.",
+        "you": "Hier sehen Sie die Glaswand stark vergrössert. Wählen Sie ein Getränk, legen Sie den Deckel auf, und verändern Sie die Luft, die Wand und den Film."
+      },
+      "view_scene": "Links die Glaswand von vorn mit Wein, Film, Wulst und Tränen, rechts der Film im Schnitt mit seinem Tempo",
+      "view_chart": "Das Tempo des Films über dem Alkoholgehalt",
+      "scene": {
+        "now": "{{s}} s, Film {{mm}} mm hoch",
+        "lid": "Deckel",
+        "front": "Glaswand von vorn",
+        "skin": "Haut {{v}} mm/s",
+        "cut": "Film im Schnitt, {{um}} μm"
+      },
+      "chart": {
+        "caption": "So schnell steigt der Film ohne Deckel, je nach Alkoholgehalt. Der Punkt ist Ihr Getränk; ist der Deckel drauf, zeigt ein Ring, wie es ohne ihn wäre.",
+        "best": "am schnellsten bei {{pct}} %",
+        "speed": "Mittleres Tempo, mm/s",
+        "strength": "Alkohol, Volumenprozent"
+      },
+      "play": {
+        "title": "Lassen Sie den Wein weinen",
+        "hint": "Sehen Sie zu, wie der Film steigt, und legen Sie dann den Deckel auf. Getränk und Deckel beginnen von vorn.",
+        "caption": "Der Film steigt 10 mm hoch, von der Seite ist er enorm verbreitert. Die Pfeile zeigen, wohin er in jeder Tiefe fliesst. Wie schnell eine Träne läuft, ist gezeichnet, nicht berechnet.",
+        "beer": "Bier",
+        "wine": "Wein",
+        "port": "Portwein",
+        "spirit": "Schnaps",
+        "lid": "Deckel drauf",
+        "lid_hint": "Die Luft darunter ist satt von Alkohol, nichts verdunstet mehr.",
+        "strength_pct": "Alkoholgehalt",
+        "strength_pct_hint": "In Volumenprozent, wie auf der Flasche.",
+        "air_mm": "Stille Luft über dem Film",
+        "air_mm_hint": "Durch diese Schicht muss der Alkohol hinaus. Ein Luftzug macht sie dünn, und es verdunstet mehr.",
+        "slope_deg": "Steilheit der Wand",
+        "slope_deg_hint": "90° ist senkrecht. An einer steilen Wand zieht das Gewicht stärker.",
+        "film_um": "Dicke des Films",
+        "film_um_hint": "In Tausendstelmillimetern. In einem echten Glas stellt sie sich von selbst ein.",
+        "status": {
+          "climbs": "Der Film steigt im Mittel mit {{v}} mm/s.",
+          "gathers": "Der Film ist oben und füllt den Wulst.",
+          "weeps": "Im Modell lösen sich alle {{every}} s neue Tränen.",
+          "drains": "Nichts verdunstet, nichts zieht. Der Film läuft mit {{v}} mm/s hinunter.",
+          "dry": "Der Film ist abgelaufen. Nehmen Sie den Deckel ab."
+        },
+        "mean": "Mittleres Tempo",
+        "mean_up": "aufwärts",
+        "mean_down": "abwärts",
+        "stress": "Zug an der Haut",
+        "stress_note": "zum Steigen nötig: {{need}} Pa",
+        "leaves": "Alkohol, der verdunstet",
+        "tension": "Oberflächenspannung",
+        "back": "Schicht, die am Glas abwärts fliesst",
+        "cold": "Zug aus der Abkühlung",
+        "every": "Zeit zwischen den Tränen"
+      },
+      "sweet": {
+        "trick": "Weil er zuerst hinaufgestiegen ist. Aus dem dünnen Film verdunstet Alkohol, und es bleibt mehr Wasser zurück. Wasser hat die stärkere Oberflächenspannung: Die Haut des Films wird nach oben gezogen und nimmt die Flüssigkeit mit. Oben staut sie sich, bis der Wulst in Tropfen zerfällt, die ihr Gewicht hinunterzieht.",
+        "lid": "Die Probe ist ein Deckel. Unter ihm sättigt sich die Luft mit Alkohol, nichts verdunstet mehr, und der Zug fehlt. In diesem Modell läuft der Film dann mit 1.3 mm/s hinunter, statt im Mittel mit 0.68 mm/s zu steigen. Dass ein Wein mit vielen Tränen besser sei, stimmt übrigens nicht."
+      },
+      "model": {
+        "intro": "Das Modell betrachtet das Stück Film zwischen Wein und Wulst, überall gleich dick. Es folgt dem Gedankengang von Venerus und Nieto Simavilla aus dem Jahr 2015.",
+        "film": "Der Zug an der Haut treibt den Film hinauf, sein Gewicht zieht ihn hinunter, die Zähigkeit bremst beides. Heraus kommt sein mittleres Tempo, positiv nach oben.",
+        "numbers": "Der Wein dieser Seite hat 13 % Alkohol, sein Film ist 30 μm dick, die Wand 45° steil. Zum Steigen braucht der Film 0.14 Pa Zug, und er bekommt 0.21 Pa. So steigt er im Mittel mit 0.68 mm/s, seine Haut mit 2.0 mm/s.",
+        "pull": "Der Zug macht sich selbst. Auf dem Weg nach oben verliert der Film Alkohol, das ist der erste Teil in der Klammer, und er kühlt beim Verdunsten ab, das ist der zweite. Beides erhöht seine Oberflächenspannung. Je langsamer er steigt, desto grösser werden die Unterschiede und desto stärker der Zug.",
+        "best": "Am schnellsten steigt in diesem Modell ein Getränk mit rund 10 % Alkohol, fast ein Wein. Aus stärkeren verdunstet zwar mehr, aber ihre Oberflächenspannung ändert sich weniger, und bis 40 % werden sie zäher. Der Gipfel ist flach: Bier mit 5 % käme auf 0.60 mm/s, ein Schnaps mit 40 % auf 0.50 mm/s. Im Alltag gelten gerade starke Weine als tränenreich; das erklärt dieses Modell nicht.",
+        "cooling": "Vom Zug kommt hier 16 % aus der Abkühlung. Venerus und Nieto Simavilla schätzen ihren Anteil höher ein, von ähnlicher Grösse wie den des Alkohols. Dabei kühlt der Film im Modell sogar zu stark ab: um 3.4 °C je Zentimeter, gut dreimal so viel, wie ihre Wärmebildkamera sah. Das Modell lässt weg, dass Glas und Luft den Film wieder wärmen.",
+        "tears": "Der Film füllt oben einen Wulst mit dem Querschnitt A. Nach der Zeit T ist er voll. Dann zerfällt er wie ein Flüssigkeitsstrahl vom Radius R in Tropfen, die um λ auseinanderliegen.",
+        "ridge": "Wie gross der Wulst wird, rechnet das Modell nicht aus. Angenommen ist ein flacher Bogen mit 1.5 mm Radius, der das Glas unter 30° trifft; der Radius ist an einem Foto der beiden Forscher abgelesen. Damit lösen sich alle 10 Sekunden Tränen, 14 mm auseinander und jede 3 mm³ gross.",
+        "link_tension": "Wie stark eine Wasseroberfläche hält:",
+        "link_still": "Warum Alkohol leichter entweicht als Wasser:"
+      },
+      "computed": {
+        "speed": "Setzt man den Zug in die erste Gleichung ein, bleibt eine quadratische Gleichung für das Tempo. V ist das Tempo, mit dem der Film ohne Zug hinunterläuft. Für diese Seite hergeleitet, weil die Formeln der Arbeit im gelesenen Text fehlten.",
+        "leaves": "So viel Alkohol verdunstet je Quadratmeter: Der Dampf über der Flüssigkeit wandert durch eine Schicht stiller Luft davon.",
+        "table": "Dichte, Oberflächenspannung und Zähigkeit stammen aus einer Tabelle für Ethanol in Wasser. Durch ihre Oberflächenspannungen läuft eine eigene Kurve, nirgends mehr als 0.5 mN/m daneben. Je Grad Abkühlung steigt die Spannung um 0.1 mN/m; das ist angenommen, zwischen den Werten von Wasser und Ethanol.",
+        "left_out": "Nicht im Modell: das Wasser, das mitverdunstet, die Wärme aus Glas und Luft, der gekrümmte Fuss des Films, was den Wulst hält und wie schnell eine Träne läuft. Ohne Deckel steigt der Film im Modell immer, wenn auch manchmal sehr langsam. An echtem Glas kann schon seine Sauberkeit darüber entscheiden, ob man Tränen sieht."
+      },
+      "symbols": {
+        "v": "mittleres Tempo des Films, positiv nach oben",
+        "tau": "Zug an der Haut des Films, je Fläche",
+        "h": "Dicke des Films",
+        "mu": "Zähigkeit",
+        "G": "Gewicht je Volumen, der Teil längs der Wand",
+        "rho": "Dichte",
+        "g": "Fallbeschleunigung",
+        "alpha": "Steilheit der Wand gegen die Waagrechte",
+        "S": "was die Verdunstung an Zug hergibt",
+        "F": "Alkohol, der je Fläche und Zeit verdunstet",
+        "gw": "wie stark die Oberflächenspannung mit dem Alkohol fällt",
+        "w": "Anteil des Alkohols am Gewicht",
+        "gT": "wie stark die Oberflächenspannung je Grad Abkühlung steigt",
+        "L": "Verdampfungswärme von Alkohol",
+        "c": "spezifische Wärme des Films",
+        "T": "Zeit zwischen zwei Reihen Tränen",
+        "A": "Querschnitt des vollen Wulsts",
+        "R": "Radius des Wulsts",
+        "V": "Tempo, mit dem der Film ohne Zug hinunterläuft",
+        "D": "wie rasch sich Alkoholdampf in Luft ausbreitet",
+        "ell": "Dicke der stillen Luftschicht",
+        "x": "Anteil des Alkohols an den Molekülen",
+        "a": "wie viel eifriger Alkohol aus der Mischung entweicht als aus reinem Alkohol",
+        "p": "Dampfdruck von reinem Alkohol",
+        "M": "Molmasse von Alkohol",
+        "Rg": "Gaskonstante",
+        "T0": "Temperatur im Zimmer, 298 K",
+        "lambda": "Abstand der Tränen"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wineglass_v": "mittleres Tempo des Films, positiv nach oben",
+        "wineglass_rho": "Dichte",
+        "wineglass_g": "Fallbeschleunigung",
+        "wineglass_alpha": "Steilheit der Wand gegen die Waagrechte",
+        "wineglass_h": "Dicke des Films",
+        "wineglass_mu": "Zähigkeit",
+        "wineglass_tau": "Zug an der Haut des Films, je Fläche",
+        "wineglass_tau0": "Zug, ab dem die Haut aufwärts fliesst",
+        "wineglass_gamma": "Oberflächenspannung",
+        "wineglass_w": "Anteil des Alkohols am Gewicht",
+        "wineglass_F": "Alkohol, der je Fläche und Zeit verdunstet",
+        "wineglass_lambda": "Abstand der Tränen",
+        "wineglass_R": "Radius des Wulsts"
+      },
+      "cases": {
+        "wineglass": {
+          "lid": {
+            "title": "Unter dem Deckel",
+            "setting": "Der Wein dieser Seite, Deckel drauf.",
+            "reads": "Das mittlere Tempo des Films; negativ heisst abwärts.",
+            "why": "Prüft Gewicht und Zähigkeit, ohne jeden Zug."
+          },
+          "film": {
+            "title": "Zug gegen Gewicht",
+            "setting": "Der Wein dieser Seite ohne Deckel.",
+            "reads": "Das mittlere Tempo des Films.",
+            "why": "Prüft, ob das Tempo der Seite zum Filmgesetz passt, wenn man den Zug mit denselben Annahmen von Hand ausrechnet.",
+            "step": "Aus der Verdunstung folgt, um wie viel der Film auf seinem Weg schwächer und kälter wird, und daraus der Zug: Je langsamer der Film, desto stärker ist er. Gesucht ist das Tempo, bei dem der Zug und das Filmgesetz zusammenpassen. Das sind 0.2051 Pa: 2.012 mm/s hinauf, 1.335 mm/s hinunter."
+          },
+          "skin": {
+            "title": "Was die Haut braucht",
+            "setting": "Der Wein dieser Seite ohne Deckel.",
+            "reads": "Der Zug, ab dem die Haut des Films steigt.",
+            "why": "Vergleicht mit der groben Schätzung von Venerus und Nieto Simavilla."
+          },
+          "tension": {
+            "title": "Wein zieht schwächer als Wasser",
+            "setting": "13.8 % des Volumens, das sind 11.1 % des Gewichts.",
+            "reads": "Die Oberflächenspannung des Getränks.",
+            "why": "Prüft die Kurve der Seite an einem Wert, der nicht in ihrer Tabelle steht."
+          },
+          "evaporation": {
+            "title": "Auf der Laborwaage",
+            "setting": "60 % des Volumens, das sind 52 % des Gewichts, unter 2.2 mm stiller Luft.",
+            "reads": "Der Alkohol, der je Quadratmeter und Sekunde verdunstet.",
+            "why": "Vergleicht mit einer Wägung von Hosoi und Bush. Die 2.2 mm sind so gewählt, dass reiner Alkohol im Modell so schnell verdunstet wie bei ihnen. Ihre 60 % sind hier als Volumen gelesen, so wie ihre Tabelle 3 die Konzentration zählt; bei der Messung selbst steht es nicht."
+          },
+          "spacing": {
+            "title": "Tränen mit Abstand",
+            "setting": "Der Wein dieser Seite ohne Deckel.",
+            "reads": "Der Abstand von Träne zu Träne.",
+            "why": "Prüft Rayleighs Gesetz für den Zerfall eines Strahls. Der Radius, 1.5 mm, ist angenommen."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "illusorytriangle": {
+      "view_scene": "Drei schwarze Scheiben mit je einer Kerbe auf weissem Grund, in den Ecken eines Dreiecks",
+      "view_side": "Eine Seite des Dreiecks: gezeichnete Enden und ergänztes Stück",
+      "view_leeway": "Wie weit sich die Scheiben drehen lassen, je nach Breite der Kerben",
+      "at": {
+        "discs": "Drei schwarze Scheiben auf weissem Papier, aus jeder ist ein Keil herausgeschnitten. Zeigen die Kerben zueinander, sehen die meisten Menschen ein weisses Dreieck, das auf den Scheiben liegt, oft heller als das Papier. Zwischen den Scheiben ist aber nichts gezeichnet, und das Weiss ist überall dasselbe.",
+        "turn": "Dreht man die Scheiben, zerfällt das Dreieck, obwohl jede Scheibe genau gleich viel Schwarz und dieselbe Kerbe behält. Es steckt also nicht in den Scheiben, sondern darin, wie ihre Kanten zueinander stehen."
+      },
+      "play": {
+        "title": "Kerben drehen",
+        "hint": "Schauen Sie zuerst ohne Hilfslinien und drehen Sie langsam. Bei welchem Winkel ist das Dreieck für Sie weg? Die Seite rechnet nur mit der Geometrie; was Sie sehen, weiss sie nicht, und sie speichert nichts.",
+        "aligned": "Passend",
+        "twisted": "Verdreht",
+        "away": "Weggedreht",
+        "opened": "Weit offen",
+        "lines": "Hilfslinien zeigen",
+        "lines_hint": "Verlängert die gezeichneten Kanten und zeichnet die Kurve, die sie verbinden könnte.",
+        "caption": "Gezeichnet sind nur die drei Scheiben. Das Weiss ist überall gleich.",
+        "caption_lines": "Blau: die gezeichneten Kanten, verlängert. Orange: eine Kurve, die sie verbindet und nur in eine Richtung biegt. Fehlt sie, gibt es keine.",
+        "turn_deg": "Drehung der Scheiben",
+        "turn_deg_hint": "Alle drei Scheiben drehen sich gleich weit im selben Sinn. Bei 180° zeigen die Kerben nach aussen.",
+        "notch_deg": "Breite der Kerbe",
+        "notch_deg_hint": "60° passt in die Ecke des Dreiecks. Breitere Kerben wölben die Seiten nach aussen, schmalere nach innen.",
+        "share": "Durchmesser der Scheiben",
+        "share_hint": "In Prozent der Dreiecksseite, gemessen von Scheibenmitte zu Scheibenmitte.",
+        "side_cm": "Seite des Dreiecks",
+        "side_cm_hint": "Messen Sie auf Ihrem Bildschirm von Scheibenmitte zu Scheibenmitte. Die Zeichnung ändert sich dabei nicht, nur die Rechnung.",
+        "distance_cm": "Abstand der Augen",
+        "distance_cm_hint": "Von Ihren Augen zum Bildschirm.",
+        "support": "Gezeichneter Anteil",
+        "gap": "Ergänztes Stück",
+        "miss": "Versatz am Auge",
+        "bend": "Biegung der Kurve",
+        "free": "Drehbar, streng",
+        "limit": "Drehbar, mit Toleranz",
+        "picture": "Dreieck am Auge",
+        "status": {
+          "joins": "Die Kanten liegen auf einer Linie. {{support}} % jeder Seite sind gezeichnet, den Rest kann das Auge in diesem Modell ergänzen.",
+          "bent": "Eine Kurve mit {{bend}}° Biegung verbindet die Kanten. {{support}} % jeder Seite sind gezeichnet, den Rest kann das Auge in diesem Modell ergänzen.",
+          "close": "Die Kanten verfehlen sich um {{miss}} Bogenminuten. Bis etwa {{most}} wird das im Modell noch verbunden, aber schwächer.",
+          "apart": "Die Kanten verfehlen sich um {{miss}} Bogenminuten, mehr als die etwa {{most}}, die noch durchgehen. In diesem Modell verbindet sie nichts.",
+          "sharp": "Die Kurve müsste sich um {{bend}}° biegen, mehr als 90°. In diesem Modell verbindet die Kanten nichts.",
+          "away": "Die Kanten führen nicht mehr aufeinander zu. In diesem Modell verbindet sie nichts."
+        }
+      },
+      "strip": {
+        "none": "Nichts verbindet die Kanten",
+        "drawn": "gezeichnet: {{share}} %",
+        "added": "ergänzt: {{share}} %",
+        "caption": "Eine Seite, gerade gelegt: dick, was gezeichnet ist, dünn, was das Auge ergänzen müsste."
+      },
+      "trick": {
+        "turn": "Drehung der Scheiben",
+        "wedge": "Breite der Kerbe",
+        "fits": "passt genau",
+        "caption": "Dunkel: Eine Kurve, die nur in eine Richtung biegt, verbindet die Kanten. Hell: mit der Toleranz von 15 Bogenminuten. Rechts von 150° müsste sie sich zu stark biegen. Gerechnet für den Start der Seite."
+      },
+      "sweet": {
+        "answer": "Eine Kante, die mitten in einer Scheibe plötzlich abbricht, deutet auf etwas hin, das davorliegt. Setzt sich die Kante der einen Scheibe in der Kante der nächsten fort, behandelt das Sehen beide als eine einzige und ergänzt das fehlende Stück. Drei solche Seiten ergeben ein Dreieck, das niemand gezeichnet hat.",
+        "leeway": "Genau passende Kerben sind dabei der heikelste Fall: Streng genommen dürfte man sie gar nicht drehen, und mit der Toleranz des Auges nur um 1.9° (8 cm Seite aus 60 cm Abstand). Öffnet man sie auf 100°, bleiben bei Scheiben von 60 % der Seite 8.9° Spielraum, auch ohne Toleranz, denn eine gebogene Seite kann sich etwas mehr hierhin oder dorthin biegen. Mit kleineren Scheiben (30 % der Seite) sind es 14.5°, mit grösseren (90 %) nur 3.2°."
+      },
+      "model": {
+        "intro": "Philip Kellman und Thomas Shipley haben 1991 beschrieben, welche Kanten das Sehen verbindet: solche, zwischen die eine glatte Kurve passt, die nur in eine Richtung biegt, und um höchstens 90°. Als Formel, mit den Senkrechten an den Enden der beiden Kanten:",
+        "relatable": "Die Senkrechte des einen Endes, auf die des anderen projiziert, darf nicht über diese hinausreichen. Sonst müsste die Kurve wie ein S hin und zurück biegen.",
+        "nature": "Warum gerade diese Regel? In Bildern der Natur erfüllen zwei Kantenstücke, die zum selben Umriss gehören, sie weit häufiger als nicht. Wer so ergänzt, liegt also meistens richtig.",
+        "miss": "Drehen sich die Scheiben, laufen die Kanten einer Seite parallel aneinander vorbei. Streng genommen ist das nie erlaubt. In einem Versuch von Shipley und Kellman (1992) verschwand die Kante aber nicht sofort: Ihre Klarheit nahm mit dem Versatz rasch ab und war jenseits von etwa 15 Bogenminuten schwach oder weg.",
+        "doubt": "Bei 60 cm Abstand und 8 cm Seite sind das 1.9° Drehung; bei 5° beträgt der Versatz schon 40 Bogenminuten. Aus 120 cm wären nach dieser Rechnung 3.8° erlaubt. Ob wirklich ein fester Winkel am Auge zählt, bezweifeln die Forscher selbst: Eher komme es auf den Versatz im Verhältnis zur Lücke an. Für gebogene Seiten hat diese Seite die Toleranz übernommen; gemessen ist das nicht.",
+        "support": "Wie deutlich die Kante erscheint, hängt vor allem davon ab, wie viel von ihr gezeichnet ist.",
+        "measured": "Über einen weiten Bereich von Bildgrössen wächst die Stärke der ergänzten Kante gleichmässig mit diesem Anteil. Takayuki Takiura fand 2013 dasselbe Wachsen, bei kleinen Anteilen aber auch einen Vorteil für grössere Bilder. Er zeigte Quadrate aus vier Scheiben, nicht Dreiecke. Die Seite nennt darum den Anteil und keine Stärke.",
+        "brain": "Wo im Gehirn das geschieht, ist nicht abschliessend geklärt; vermutet werden frühe Gebiete der Sehrinde, V1 und V2. Das Modell sagt dazu nichts. Es rechnet nur, ob die Kanten zueinander passen.",
+        "see_also": "Auch anders gesehen als gezeichnet:"
+      },
+      "computed": {
+        "system": "Alle drei Seiten sind gleich, also genügt eine. Die Verlängerungen der beiden Kanten müssen sich vor beiden Enden treffen. Daraus folgt, wie weit sich die Scheiben drehen lassen:",
+        "free": "Bei der passenden Kerbe ist β null und damit auch der Spielraum. Je weiter die Kerbe vom passenden Winkel abweicht, desto grösser wird er, und grosse Scheiben zehren ihn auf.",
+        "arc": "Ohne Drehung ist das ergänzte Stück ein Kreisbogen, der beide Kanten berührt. Mit Drehung kommt ein gerades Stück dazu.",
+        "left_out": "Kreisbogen und Gerade sind eine erlaubte Form; welche Kurve jemand wirklich sieht, kann abweichen. Nicht im Modell: wie hell das Dreieck wirkt, wie weit es davor zu liegen scheint, wohin und wie lange Sie schauen. Die Grenzen sind im Versuch fliessend, nur die Formel macht daraus eine scharfe Linie."
+      },
+      "symbols": {
+        "R": "Senkrechte am Ende der einen Kante bis zum Treffpunkt, die längere",
+        "r": "Senkrechte am Ende der anderen Kante, die kürzere",
+        "theta": "Winkel zwischen den Senkrechten, zugleich die Biegung der Kurve",
+        "m": "Versatz der parallelen Kanten",
+        "L": "Seite des Dreiecks, von Scheibenmitte zu Scheibenmitte",
+        "phi": "Drehung der Scheiben",
+        "D": "Abstand der Augen",
+        "S": "gezeichneter Anteil einer Seite",
+        "d": "gezeichnete Länge einer Seite, ein Scheibendurchmesser",
+        "g": "ergänztes Stück",
+        "phi0": "grösste Drehung ohne Toleranz",
+        "beta": "Neigung jeder Kante gegen die Seite",
+        "beta_rad": "Neigung jeder Kante gegen die Seite, im Bogenmass",
+        "kappa": "Breite der Kerbe",
+        "disc": "Durchmesser der Scheiben",
+        "t": "Strecke vom Kantenende bis zum Treffpunkt der Verlängerungen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "illusorytriangle": {
+          "large": {
+            "title": "Grosse Scheiben: 80 % gezeichnet",
+            "setting": "Scheiben von 1.40 cm, Mitte zu Mitte 1.75 cm, aus 57.3 cm betrachtet: Dort ist 1 cm gerade 1°.",
+            "reads": "Der gezeichnete Anteil einer Seite.",
+            "why": "Prüft den Anteil gegen eine Zahl, die Takiura für seine Figuren angibt. Er zeigte Quadrate; für eine Seite gilt dieselbe Rechnung."
+          },
+          "small": {
+            "title": "Kleine Scheiben: 20 % gezeichnet",
+            "setting": "Dieselben Scheiben von 1.40 cm, Mitte zu Mitte 7.00 cm, aus 57.3 cm betrachtet.",
+            "reads": "Der gezeichnete Anteil einer Seite.",
+            "why": "Prüft den Anteil am anderen Ende von Takiuras Versuch, wo die Kante viel schwächer bewertet wurde."
+          },
+          "tolerance": {
+            "title": "Nach 1.9° ist Schluss",
+            "setting": "Die Scheiben der Seite, passende Kerben, 8 cm Seite, 60 cm Abstand.",
+            "reads": "Die Drehung, bis zu der die Toleranz reicht.",
+            "why": "Prüft die Drehgrenze gegen die gemessenen 15 Bogenminuten.",
+            "step": "Die Quelle nennt den Versatz am Auge. Bei Drehung um φ liegen die beiden Kanten L·sin φ auseinander; das darf aus dem Abstand D höchstens 15 Bogenminuten gross erscheinen."
+          },
+          "leeway": {
+            "title": "Weit offen: 8.9° Spielraum",
+            "setting": "Kerben von 100°, Scheiben 60 % der Seite.",
+            "reads": "Die Drehung, bis zu der noch eine Kurve passt, ohne Toleranz.",
+            "why": "Prüft die Formel der Seite gegen die ursprüngliche Ungleichung mit den beiden Senkrechten.",
+            "step": "Die Rechnung von Hand legt die Senkrechten an beide Kantenenden, sucht ihren Schnittpunkt und dreht, bis aus R·cos θ ≤ r eine Gleichung wird."
+          },
+          "widest": {
+            "title": "Die breiteste Kerbe: 150°",
+            "setting": "Kerben von 150°, nicht gedreht.",
+            "reads": "Die Biegung der verbindenden Kurve.",
+            "why": "Prüft, wo die Grenze von 90° auf dieser Seite liegt.",
+            "step": "Eine Kerbe von 60° passt ins Dreieck. Jedes Grad mehr verteilt sich auf ihre beiden Kanten, und an einer Seite treffen sich zwei solche Kanten: Die Kurve biegt um so viel, wie die Kerbe breiter ist als 60°."
+          },
+          "bent": {
+            "title": "Gebogene Seite: 57 % gezeichnet",
+            "setting": "Kerben von 100°, Scheiben 60 % der Seite, nicht gedreht.",
+            "reads": "Der gezeichnete Anteil einer Seite.",
+            "why": "Prüft die Länge des ergänzten Bogens.",
+            "step": "Die Quelle teilt die gezeichnete Länge durch gezeichnete Länge plus Lücke. Die Lücke ist hier ein Kreisbogen, der beide Kanten berührt: Radius t/tan β, Winkel 2β."
+          }
+        }
+      },
+      "symbols": {
+        "illusorytriangle_S": "gezeichneter Anteil einer Seite",
+        "illusorytriangle_d": "Durchmesser der Scheiben",
+        "illusorytriangle_L": "Abstand der Scheibenmitten, die Seite des Dreiecks",
+        "illusorytriangle_phi": "Drehung der Scheiben",
+        "illusorytriangle_D": "Abstand der Augen",
+        "illusorytriangle_R": "Senkrechte am Kantenende, die längere",
+        "illusorytriangle_r": "Senkrechte am Kantenende, die kürzere",
+        "illusorytriangle_theta": "Winkel zwischen den Senkrechten",
+        "illusorytriangle_beta": "Neigung jeder Kante gegen die Seite",
+        "illusorytriangle_g": "ergänztes Stück",
+        "illusorytriangle_t": "Strecke vom Kantenende bis zum Treffpunkt der Verlängerungen"
+      }
+    }
+  }
+}

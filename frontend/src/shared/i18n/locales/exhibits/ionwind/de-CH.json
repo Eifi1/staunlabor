@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "ionwind": {
+      "at": {
+        "wires": "Ein paar dünne Drähte, dahinter ein geerdetes Gitter, dazwischen nur Luft. Stehen die Drähte unter 20 000 Volt, neigt sich die Kerzenflamme hinter dem Gitter zur Seite. Nichts dreht sich dabei.",
+        "page": "Hier stellen Sie Spannung und Abstand ein und sehen, wie viel Wind daraus wird und was er kostet. Die Seite erklärt den Versuch, sie ist keine Bauanleitung."
+      },
+      "view_scene": "Die Drähte, das Gitter, die Ionen dazwischen und die Kerze dahinter",
+      "view_chart": "Der Wind bei jeder Spannung",
+      "view_trick": "Der Weg eines Ions in Luft und im Vakuum",
+      "play": {
+        "title": "Spannung einschalten",
+        "hint": "Schieben Sie die Spannung hoch und die Drähte näher ans Gitter. Zu nah, und es gibt Funken statt Wind.",
+        "edge": "Bis kurz vor den Funken",
+        "voltage": "Spannung",
+        "voltage_hint": "Zwischen den Drähten und dem geerdeten Gitter. Der Wind wächst mit dem, was über der Einsatzspannung liegt.",
+        "gap": "Abstand",
+        "gap_hint": "Von den Drähten zum Gitter. Näher heisst mehr Wind, aber weniger Schub je Watt.",
+        "onset": "Einsatzspannung",
+        "onset_hint": "Ab hier macht der Draht Ionen. Sie hängt von Draht, Abstand und Luft ab; die Seite nimmt 7 kV an.",
+        "area": "Fläche",
+        "area_hint": "Aus dieser Fläche kommt der Wind. Sie ändert Schub und Leistung, nicht das Tempo.",
+        "wind_short": "Wind",
+        "caption": "Links die dünnen Drähte von der Seite gesehen, als Punkte, in der Mitte das Gitter. Dazwischen treiben die Ionen (je mehr Schub, desto mehr Punkte), die Striche sind die mitgezogene Luft. Beide sind stark verlangsamt gezeichnet.",
+        "status": {
+          "wind": "Es bläst mit {{wind}} m/s. Der Schub von {{force}} mN trüge {{grams}} g und braucht {{power}} W.",
+          "off": "Bis {{onset}} kV macht der Draht hier keine Ionen: kein Strom, kein Wind, die Flamme steht gerade.",
+          "spark": "{{kv}} kV auf {{gap}} mm: Es schlagen Funken über, und die Seite rechnet keinen Wind mehr. Mehr als {{limit}} kV hält dieser Abstand hier nicht aus."
+        },
+        "tiles": {
+          "wind": "Wind",
+          "ions": "Ionen im Mittel",
+          "force": "Schub",
+          "current": "Strom",
+          "power": "Leistung",
+          "economy": "Schub je Kilowatt",
+          "share": "Davon im Wind"
+        }
+      },
+      "chart": {
+        "wind": "Wind, m/s",
+        "voltage": "Spannung, kV",
+        "spark": "grau: Funken",
+        "caption": "Der Wind bei jeder Spannung, mit dem Abstand und der Einsatzspannung, die Sie gewählt haben. Der Punkt ist Ihre Einstellung."
+      },
+      "trick": {
+        "air": "in Luft",
+        "vacuum": "im Vakuum",
+        "caption": "Ein Ion auf dem Weg vom Draht zum Gitter. Oben stösst es Molekül um Molekül an, unten fällt es frei und immer schneller. Rechts, wie viel Schwung es weitergibt, der im Vakuum als eins gezählt."
+      },
+      "model": {
+        "intro": "Dicht an einem dünnen Draht ist das elektrische Feld so stark, dass es Luftmoleküle auflädt. Solche geladenen Teilchen heissen Ionen. Das Feld zieht sie zum Gitter, doch unterwegs prallen sie dauernd auf andere Moleküle. Darum werden sie nicht immer schneller; sie treiben nur so schnell, wie das Feld dort gerade stark ist. Was das Feld an ihnen zieht, geben sie Stoss um Stoss an die Luft weiter.",
+        "current": "Der Strom durch die Fläche A. Mehr geht in diesem Modell nicht hindurch: Die Ionen im Spalt stossen mit ihrer eigenen Ladung die nächsten zurück. Erst oberhalb der Einsatzspannung V₀ entstehen am Draht Ionen. Die Seite nimmt an, dass dieser höchste Strom auf der ganzen Fläche fliesst.",
+        "push": "Der Schub auf die Luft. Je weiter der Weg, desto länger zieht das Feld an jedem Ion, und je unbeweglicher das Ion, desto langsamer kommt es an und desto mehr gibt es weiter.",
+        "wind": "Der Wind, den der Schub hinter dem Gitter höchstens antreibt: Sein Druck F/A wird ganz zu Bewegung.",
+        "numbers": "Am Anfang stehen auf dieser Seite 20 kV auf 3 cm und 100 cm² Fläche. Dann fliessen 94 µA. Sie schieben mit 19 mN, so viel wie 1.9 g wiegen, und der Wind erreicht 1.8 m/s. Die Ionen selbst treiben mit im Mittel 65 m/s. In diesem Modell sind sie immer 37-mal so schnell wie der Wind.",
+        "cost": "Was der Wind kostet: Strom mal Spannung. Ein Watt schiebt umso mehr, je weiter der Abstand und je kleiner die Spannung ist. η ist der Anteil der Leistung, der im Wind steckt. Die 2 steht darin, weil die Luft am offenen Gitter erst halb so schnell ist wie am Ende.",
+        "cost_numbers": "Mit den Werten vom Anfang sind das 1.9 W: 10 N Schub je Kilowatt, und 0.9 % der Leistung stecken im Wind. Der Rest wird Wärme. Über 1.4 % kommt dieses Modell nie. Ein Forscher sprach 2018 in «Physics World» beim Ionenwind von «nur ein paar Prozent».",
+        "measured": "Gemessen wurde das auch. 2013 schob ein Meter Draht bei Moreau und Kollegen mit rund 57.5 mN, bei 20 kV und 3 cm Abstand (aus einem Diagramm abgelesen). Gibt man dem Draht einen Streifen, so breit wie der Abstand, kommt das Modell auf 56 mN. So nah liegt es nicht immer. Bei 10 kV mass Moreau rund 8.5 mN, das Modell gibt nur 3 mN. Und bei 24 kV auf 2 cm, jenseits der Funkengrenze dieser Seite, ergäbe es 144 mN, gemessen wurden etwa 119 mN."
+      },
+      "computed": {
+        "closed": "Hier wird nichts Schritt für Schritt simuliert: Strom, Schub, Wind und Kosten folgen direkt aus den Formeln. Setzt man den Strom in den Schub ein, fällt die Beweglichkeit der Ionen heraus.",
+        "pressure": "Der Schub auf jeden Quadratmeter hängt in diesem Modell nur von der Spannung über V₀ und vom Abstand ab. Beim doppelten Abstand bleibt ein Viertel des Schubs und halb so viel Wind, aber jedes Watt schiebt doppelt so viel.",
+        "assumed": "Angenommen sind drei Werte. 7 kV, bis Ionen entstehen: So viel brauchte es in einem Versuch mit 0.1 mm dünnem Draht, bis sich ein Schub messen liess. Funken ab 1 kV je Millimeter, weil solche Geräte meist 1 mm Abstand je Kilovolt haben. Und heisses Gas, das in der Flamme mit 1.5 m/s aufsteigt; davon hängt nur ab, wie weit sich die Flamme in der Zeichnung neigt.",
+        "left_out": "Weggelassen sind der Luftwiderstand von Drähten und Gitter, wie V₀ von Draht, Abstand und Wetter abhängt, dass der Wind hinter dem Gitter nachlässt, und das Knistern, Glimmen und Ozon an den Drähten. Auch in der Flamme gibt es Ionen, an denen ein Feld zieht; darum steht die Kerze hier hinter dem geerdeten Gitter. Ob der Wind sie ausbläst, rechnet die Seite nicht."
+      },
+      "sweet": {
+        "trick": "Ja, Strom kann Wind machen, und zwar gerade weil die Ionen nicht vom Fleck kommen, wie sie möchten. Im Vakuum fiele ein Ion immer schneller zum Gitter und gäbe seinen Schwung erst dort ab. In Luft prallt es dauernd auf Moleküle. So braucht es viel länger, das Feld zieht die ganze Zeit an ihm, und alles davon geht in die Luft.",
+        "ion": "Links der Schwung, den ein Ion unterwegs an die Luft abgibt, rechts der, mit dem es im Vakuum ankäme, wäre es so schwer wie ein Stickstoffmolekül. Bei 20 kV und 3 cm ist der linke 1860-mal so gross, mit derselben Energie.",
+        "price": "Stark wird der Wind trotzdem nicht. Bei 1 kV je Millimeter trüge ein Quadratmeter in diesem Modell höchstens 1 kg, bräuchte dafür 1.5 kW und bliese mit 4.1 m/s. Mehr Spannung gäbe Funken.",
+        "plane": "Für ein Flugzeug reichte es: 2018 hielt sich am MIT eines mit 5 m Spannweite und 40 000 Volt über 60 m in der Luft, ohne bewegte Teile im Antrieb. Fünf Jahre zuvor hatte man dort 110 N je Kilowatt gemessen, gegen 2 N bei einem Strahltriebwerk. Im Modell dieser Seite bräuchte das bei 20 kV einen Abstand von 33 cm, und je Quadratmeter bliebe ein 121stel des Schubs von 3 cm. Sparsam und stark zugleich geht hier nicht.",
+        "links": "Ionen, die im leeren Raum schieben:"
+      },
+      "symbols": {
+        "I": "Strom",
+        "mu": "Beweglichkeit der Ionen in Luft: ihr Tempo je Feldstärke",
+        "eps": "elektrische Feldkonstante",
+        "V": "Spannung zwischen Drähten und Gitter",
+        "V0": "Einsatzspannung: ab ihr entstehen Ionen",
+        "d": "Abstand der Drähte vom Gitter",
+        "A": "Fläche, aus der der Wind kommt",
+        "F": "Schub auf die Luft",
+        "v": "Tempo des Windes",
+        "rho": "Dichte der Luft",
+        "P": "elektrische Leistung",
+        "eta": "Anteil der Leistung, der im Wind steckt",
+        "e": "Ladung eines Ions, eine Elementarladung",
+        "m": "Masse des Ions, hier die eines Stickstoffmoleküls",
+        "pair": "Schwung, den ein Ion in Luft abgibt",
+        "pvac": "Schwung, mit dem es im Vakuum ankäme"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ionwind_I": "Strom",
+        "ionwind_mu": "Beweglichkeit der Ionen in Luft: ihr Tempo je Feldstärke",
+        "ionwind_eps": "elektrische Feldkonstante",
+        "ionwind_V": "Spannung zwischen Drähten und Gitter",
+        "ionwind_V0": "Einsatzspannung: ab ihr entstehen Ionen",
+        "ionwind_d": "Abstand der Drähte vom Gitter",
+        "ionwind_A": "Fläche, aus der der Wind kommt",
+        "ionwind_F": "Schub auf die Luft",
+        "ionwind_v": "Tempo des Windes",
+        "ionwind_rho": "Dichte der Luft",
+        "ionwind_P": "elektrische Leistung",
+        "ionwind_eta": "Anteil der Leistung, der im Wind steckt",
+        "ionwind_e": "Ladung eines Ions, eine Elementarladung",
+        "ionwind_m": "Masse des Ions, hier die eines Stickstoffmoleküls",
+        "ionwind_pair": "Schwung, den ein Ion in Luft abgibt",
+        "ionwind_pvac": "Schwung, mit dem es im Vakuum ankäme"
+      },
+      "cases": {
+        "ionwind": {
+          "current": {
+            "title": "Der Strom durch den Spalt: 93.5 µA",
+            "setting": "Die Seite, wie sie beginnt: 20 kV auf 30 mm, Einsatzspannung 7 kV, 100 cm².",
+            "reads": "Der Ionenstrom je Fläche ist 9·µ·ε·(φ − φ₀)²/(8·x³): das Gesetz von Mott und Gurney, die Sättigung durch die Raumladung, von der Einsatzspannung an gerechnet. Der Schub war ab 7 kV messbar.",
+            "why": "Prüft den Strom, aus dem alles Weitere folgt. Von Hand: 13 000 V über 0.03 m geben 9.35 mA je Quadratmeter, auf 0.01 m² also 93.5 µA."
+          },
+          "wind": {
+            "title": "Der Wind: 1.76 m/s",
+            "setting": "Die Seite, wie sie beginnt: 20 kV auf 30 mm, Einsatzspannung 7 kV, 100 cm².",
+            "reads": "Das mittlere Tempo des elektrischen Windes ist v = √(2·I·d/(µ·ρ·A)). Trockene Luft hat bei 20 °C eine Dichte von 1.2041 kg/m³.",
+            "why": "Prüft das Tempo in der Zeichnung und im Diagramm. Von Hand: I·d/µ = 18.7 mN auf 0.01 m² sind 1.87 Pa, und √(2 · 1.87/1.204) = 1.76 m/s."
+          },
+          "wire": {
+            "title": "Ein Meter Draht, gemessen: 57.5 mN",
+            "setting": "20 kV auf 30 mm. Die Fläche ist 300 cm²: ein Streifen von 1 m Länge und 3 cm Breite, so breit wie der Abstand.",
+            "reads": "Moreaus Messwerte bei 30 mm stehen in Bild 4 der Quelle neben deren Modell. Die Autoren passten die Breite dafür auf 17 mm an und rechneten den Luftwiderstand mit. Diese Seite nimmt den Streifen, der zu ihren eigenen Messungen passte: so breit wie der Abstand, und ohne Luftwiderstand.",
+            "why": "Prüft den Schub an einer Messung statt an einer Formel. Die Seite kommt auf 56.1 mN. Die Toleranz von 10 % ist ihre eigene Wahl: Der Messwert ist aus dem Bild abgelesen und die Breite des Streifens übertragen."
+          },
+          "share": {
+            "title": "Was im Wind ankommt: 0.88 %",
+            "setting": "Die Seite, wie sie beginnt: 20 kV auf 30 mm, Einsatzspannung 7 kV, 100 cm².",
+            "reads": "Ein ruhender offener Rotor braucht für den Schub T mindestens die Leistung √(T³/(2·ρ·A)). Ein Forscher nennt für den Ionenwind «nur ein paar Prozent» Ausbeute.",
+            "why": "Prüft, wie wenig im Wind steckt. Von Hand: 18.7 mN brauchen im Wind 16.5 mW, hineingesteckt werden 1.87 W.",
+            "step": "Der Spalt wirkt auf die Luft wie ein offener Rotor derselben Fläche: Beide erhöhen nur den Druck. Seine Leistung, geteilt durch Strom mal Spannung, ist der Anteil."
+          },
+          "economy": {
+            "title": "Schub je Kilowatt an der Funkengrenze: 6.67 N",
+            "setting": "20 kV auf 20 mm: 1 mm Abstand je Kilovolt.",
+            "reads": "Die Kraft ist F = I·d/k mit der Beweglichkeit k = 1.5·10⁻⁴ m²/(V·s) für Luft, der Abstand meist 1 mm je kV. Gemessen wurden am MIT 110 N je Kilowatt, bei einem Strahltriebwerk sind es 2 N. 2018 flog dort ein Flugzeug damit.",
+            "why": "Prüft, was ein Kilowatt schiebt, wenn der Wind am stärksten ist. Von Hand: 10⁻⁶ m/V geteilt durch 1.5·10⁻⁴ sind 6.67 mN je Watt. Die gemessenen 110 N brauchen einen viel weiteren Abstand.",
+            "step": "Die Leistung ist Strom mal Spannung. Teilt man den Schub I·d/µ durch I·V, fällt der Strom weg, und es bleibt d/(µ·V)."
+          },
+          "ion": {
+            "title": "Ein Ion in Luft und im Vakuum: 1856 zu 1",
+            "setting": "Die Seite, wie sie beginnt: 20 kV auf 30 mm, Einsatzspannung 7 kV, 100 cm².",
+            "reads": "Ein geladenes Teilchen in einem Gas wird nur beschleunigt, bis es das feste Drifttempo v = µ·E hat. Die Stösse mit neutralen Molekülen geben diesen den Schwung.",
+            "why": "Prüft die Zahl neben der Zeichnung beim Trick. Von Hand: 3.20·10⁻¹⁷ N·s in Luft gegen 1.73·10⁻²⁰ N·s im Vakuum.",
+            "step": "In Luft zieht das Feld mit e·E, und das Ion kommt je Sekunde µ·E weiter: Über den Weg d macht das e·d/µ. Im Vakuum wird die Energie e·V ganz zu Bewegung, m·v²/2 = e·V, also m·v = √(2·e·m·V)."
+          }
+        }
+      }
+    }
+  }
+}

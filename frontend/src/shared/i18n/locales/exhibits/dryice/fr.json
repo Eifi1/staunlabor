@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "dryice": {
+      "view_scene": "Un récipient à piston contenant glace, liquide et gaz, à côté un diagramme de pression et de température",
+      "view_ladder": "À partir de quelle pression l’eau et le dioxyde de carbone peuvent être liquides",
+      "scene": {
+        "solid": "Glace",
+        "liquid": "Liquide",
+        "gas": "Gaz"
+      },
+      "ladder": {
+        "water": "Eau",
+        "co2": "Dioxyde de carbone",
+        "air": "Pression de l’air au niveau de la mer",
+        "caption": "Barres : les pressions auxquelles un liquide peut exister. La pression de l’air tombe dans la barre de l’eau, mais avant celle du dioxyde de carbone."
+      },
+      "at": {
+        "vessel": "Dans un récipient se trouve de la glace carbonique : du dioxyde de carbone gelé, le gaz qui pétille aussi dans l’eau gazeuse. Elle se réchauffe lentement, et vous regardez ce qu’elle devient.",
+        "press": "Un piston maintient la pression. À la pression de l’air, le récipient reste sec : la glace devient directement du gaz. Pressez plus fort, et voilà tout de même une flaque.",
+        "model": "Tout ici est calculé, à partir de courbes mesurées. Le récipient ne contient que du dioxyde de carbone, pas d’air."
+      },
+      "play": {
+        "title": "Réchauffer la glace carbonique",
+        "hint": "Laissez la glace se réchauffer à la pression de l’air, puis sous 10 bar. Le point du diagramme montre où elle en est.",
+        "caption": "À gauche, le récipient, aux couches hors échelle : à la pression de l’air, le gaz prendrait des centaines de fois plus de place. À droite, ce qu’est le dioxyde de carbone selon la pression et la température. Le petit cercle est le point triple.",
+        "midway": "En plein passage",
+        "in_air": "Air : {{bar}} bar",
+        "pressed": "Pressé : {{bar}} bar",
+        "pressure": "Pression",
+        "pressure_hint": "La pression totale, non la surpression qu’indique un manomètre de pneus. Au niveau de la mer, l’air presse avec 1,013 bar.",
+        "celsius": "Température",
+        "celsius_hint": "Pendant le réchauffement, elle monte toute seule et s’arrête à chaque passage.",
+        "ice": "Glace carbonique dans la pièce",
+        "ice_hint": "Combien de glace devient entièrement du gaz dans la pièce. Sans effet sur le récipient ci-dessus.",
+        "room": "Volume de la pièce",
+        "room_hint": "Une petite salle de bains fait 10 m³, une pièce de 12 m² haute de 2,5 m en fait 30. Le calcul suppose qu’on n’aère pas.",
+        "melts_tile": "Fond à",
+        "boils_tile": "Bout à",
+        "sublimes_tile": "Devient gaz à",
+        "own_tile": "Pression de vapeur à cette température",
+        "gas_tile": "Gaz issu de la glace à 20 °C",
+        "gas_note": "{{times}} fois la place de la glace",
+        "share_tile": "Part de l’air de la pièce, sans aérer",
+        "status": {
+          "solid_low": "Tout est glace. À cette pression, elle devient directement gaz à {{at}} °C.",
+          "solid_high": "Tout est glace. À cette pression, elle fond à {{at}} °C.",
+          "subliming": "La glace devient gaz, sans flaque. Tant qu’il en reste, on en demeure à {{at}} °C.",
+          "melting": "La glace fond. Tant qu’il en reste, on en demeure à {{at}} °C.",
+          "liquid": "Tout est liquide. À cette pression, il bout à {{at}} °C.",
+          "boiling": "Le liquide bout. Tant qu’il en reste, on en demeure à {{at}} °C.",
+          "gas_low": "Tout est gaz. À cette pression, il n’y a de liquide à aucune température.",
+          "gas_high": "Tout est gaz. En chemin, à cette pression, il était liquide à partir de {{at}} °C."
+        }
+      },
+      "model": {
+        "intro": "Des molécules quittent sans cesse la surface de la glace, d’autres y reviennent. Dans un récipient fermé ne contenant que du dioxyde de carbone, les deux s’équilibrent à une certaine pression : la pression de vapeur. Plus la glace est chaude, plus elle est haute. Dès qu’elle égale la pression extérieure, plus rien ne retient le gaz.",
+        "over_ice": "La pression de vapeur au-dessus de la glace, une formule de Span et Wagner ajustée à des mesures. Elle vaut jusqu’au point triple.",
+        "over_liquid": "La pression de vapeur au-dessus du liquide, du point triple au point critique. Là où elle atteint la pression extérieure, il bout.",
+        "melting": "La pression à laquelle la glace fond à une température donnée. Sa courbe est presque verticale dans le diagramme : la pression déplace à peine le point de fusion.",
+        "numbers": "Les trois courbes se rejoignent au point triple, à −56,6 °C et 5,18 bar. Là seulement, glace, liquide et gaz peuvent coexister. Sous cette pression, il n’y a pas de liquide. À 10 bar, la glace fond à −56,5 °C et bout à −40,1 °C.",
+        "room_intro": "Un kilogramme de glace, qui n’emplit même pas deux tiers de litre, devient dans la pièce quelque 547 litres de gaz : environ 850 fois plus de place.",
+        "volume": "La place du gaz, calculée comme gaz parfait à 20 °C et à la pression de l’air.",
+        "share": "La part du gaz dans l’air de la pièce s’il se répartit également, si l’on n’aère pas et s’il sort par les fentes autant qu’il en arrive. 1 kg donne 5,3 % dans 10 m³ et 1,8 % dans 30 m³.",
+        "health": "L’Institut fédéral allemand d’évaluation des risques (BfR) écrit : dès 5 % environ, le dioxyde de carbone a un effet narcotique ; au-delà de 8 à 10 % environ, il peut entraîner la mort en quelques minutes. Il demande donc toujours une aération suffisante dans les locaux fermés et les véhicules, et des récipients non étanches. Le gaz est plus lourd que l’air ; près du sol, sa part est plus élevée que calculé ici.",
+        "to_carbondioxide": "Le même gaz retient aussi la chaleur :"
+      },
+      "computed": {
+        "halving": "Pour chaque pression, le programme cherche la température à laquelle la pression de vapeur l’atteint. Il coupe pour cela 60 fois en deux l’intervalle où elle doit se trouver.",
+        "solve": "Le point de fusion vient directement de la troisième formule, résolue pour la température.",
+        "halt": "À chaque passage, la température s’arrête, car la chaleur sert à séparer les molécules. La durée de cet arrêt est ici choisie pour l’œil, non calculée.",
+        "left_out": "Laissés de côté : la durée d’un morceau de glace carbonique, et l’air. À l’air, elle disparaît lentement même au-dessous de −78,5 °C, car presque aucun dioxyde de carbone n’y revient ; dans un courant d’air, elle est donc un peu plus froide. Le brouillard blanc n’est pas du dioxyde de carbone, mais de l’eau."
+      },
+      "sweet": {
+        "own": "La glace carbonique devient gaz avant d’être assez chaude pour fondre. Des molécules poussent hors de la glace avec leur propre pression, la pression de vapeur. À −110 °C, elle est 22 fois plus petite que la pression de l’air ; à −78,5 °C, elle l’égale. L’air ne retient alors plus le gaz. La glace ne pourrait fondre que 22 degrés plus haut.",
+        "press": "Qui presse plus fort retient le gaz plus longtemps. Dès 5,18 bar, un peu plus de cinq fois la pression de l’air, la glace atteint son point de fusion avant de se changer en gaz. Il y a alors une flaque. Dans une bouteille fermée contenant du dioxyde de carbone liquide règnent 57 bar à 20 °C.",
+        "water": "La glace d’eau n’est pas un cas à part, elle a seulement un autre seuil : 6,1 millièmes de bar, 166 fois moins que la pression de l’air. Sous une pression plus faible, la glace d’eau aussi devient gaz sans mouiller. Si la glace carbonique reste sèche et l’autre non, cela tient donc à la pression de l’air autour de nous.",
+        "to_pressurecooker": "Que la pression retarde aussi l’ébullition, on s’en sert en cuisine :",
+        "to_melting": "Ce que font les particules quand une chose fond, le voici :"
+      },
+      "symbols": {
+        "ps": "pression de vapeur au-dessus de la glace",
+        "T": "température au-dessus du zéro absolu",
+        "pt": "pression au point triple, 5,18 bar",
+        "Tt": "température au point triple, 216,592 K",
+        "theta": "écart au point triple, en proportion",
+        "ai": "nombres ajustés, trois paires",
+        "pv": "pression de vapeur au-dessus du liquide",
+        "pc": "pression au point critique, 73,8 bar ; au-delà, il n’y a plus d’ébullition",
+        "Tc": "température au point critique, 304,1282 K",
+        "vartheta": "écart au point critique, en proportion",
+        "bi": "nombres ajustés, quatre paires",
+        "pm": "pression à laquelle la glace fond",
+        "x": "écart au-dessus du point triple, en proportion",
+        "ci": "nombres ajustés, 1955,539 et 2055,4593",
+        "V": "place du gaz",
+        "m": "masse de la glace",
+        "R": "constante des gaz",
+        "Tr": "température de la pièce, 293,15 K",
+        "M": "masse d’une mole de dioxyde de carbone, 0,0440098 kg",
+        "p0": "pression de l’air",
+        "c": "part de l’air de la pièce",
+        "Vr": "volume de la pièce",
+        "Tm": "point de fusion",
+        "p": "pression sur la glace"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dryice_ps": "pression de vapeur au-dessus de la glace",
+        "dryice_T": "température au-dessus du zéro absolu",
+        "dryice_pt": "pression au point triple, 5,18 bar",
+        "dryice_pv": "pression de vapeur au-dessus du liquide",
+        "dryice_V": "place du gaz",
+        "dryice_m": "masse de la glace",
+        "dryice_c": "part de l’air de la pièce",
+        "dryice_Vr": "volume de la pièce",
+        "dryice_v": "place d’un kilogramme de gaz",
+        "dryice_ABC": "nombres ajustés du NIST"
+      },
+      "cases": {
+        "dryice": {
+          "normal": {
+            "title": "Où elle devient gaz à l’air",
+            "setting": "La glace à la pression de l’air, 1,01325 bar.",
+            "reads": "Bedford et d’autres donnent 194,6857 K, à 0,003 K près : −78,46 °C.",
+            "why": "Vérifie la courbe au-dessus de la glace, là où on la connaît. On admet l’incertitude de la mesure."
+          },
+          "triple": {
+            "title": "La plus petite pression avec flaque",
+            "setting": "La glace sous 5,185 bar.",
+            "reads": "Le NIST donne 5,185 bar pour le point triple, d’après Angus et d’autres.",
+            "why": "Vérifie le seuil par rapport à une détermination plus ancienne, de 1976. On admet 0,2 %."
+          },
+          "own": {
+            "title": "La pression de vapeur de la glace froide",
+            "setting": "La glace à 180 K, soit −93,15 °C.",
+            "reads": "Une formule plus simple, ajustée par le NIST aux mesures de Giauque et Egan de 1937, donne 0,274 bar.",
+            "why": "Vérifie la courbe bien au-dessous de la pression de l’air, avec d’autres mesures. On admet 1 %."
+          },
+          "bottle": {
+            "title": "Où il bout sous 60 atmosphères",
+            "setting": "60,795 bar et 22 °C : encore tout juste liquide.",
+            "reads": "Un tableau du CRC Handbook donne 22,4 °C pour 60 atmosphères.",
+            "why": "Vérifie la courbe au-dessus du liquide à son extrémité supérieure. On admet un millième, 0,3 K."
+          },
+          "volume": {
+            "title": "Le gaz d’un kilogramme",
+            "setting": "1 kg de glace devient entièrement gaz à 20 °C et à la pression de l’air.",
+            "reads": "Dans les tables du NIST, un kilogramme occupe 0,54367 m³, soit 543,67 L.",
+            "why": "Vérifie le calcul avec le gaz parfait. Le gaz réel est 0,5 % plus dense ; on admet 1 %."
+          },
+          "room": {
+            "title": "La petite salle de bains",
+            "setting": "1 kg de glace devient gaz dans une pièce de 10 m³ non aérée.",
+            "reads": "Plus la pièce est petite et peu aérée, plus la part augmente, écrit le BfR. La formule donne 5,3 %.",
+            "why": "Vérifie que la part ne dépasse jamais le tout et que, pour peu de gaz, elle suit le simple rapport des volumes.",
+            "step": "Quand un peu de gaz dV s’ajoute, autant d’air mélangé sort. La part croît de dc = (1 − c)·dV/V_r. En sommant depuis zéro, on obtient c = 1 − e^(−V/V_r)."
+          }
+        }
+      }
+    }
+  }
+}

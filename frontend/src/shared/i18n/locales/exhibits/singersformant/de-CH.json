@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "singersformant": {
+      "at": {
+        "stage": "Vor einem ganzen Orchester steht ein Mensch und singt, ohne Mikrofon. Das Orchester ist lauter als er, und trotzdem hört man ihn.",
+        "try": "Hier sehen Sie, woraus beide Klänge bestehen: das Orchester als Fläche, die Stimme als Striche, einer für jeden Teilton. Schalten Sie von «wie beim Sprechen» auf «wie beim Singen» und schauen Sie, welche Striche aus der Fläche ragen. Mit Ton hören Sie es auch."
+      },
+      "view_spectrum": "Pegel über der Tonhöhe von 0 bis 5 kHz: das Orchester im Mittel als Fläche, die Teiltöne der Stimme als Striche, darüber ihre fünf Resonanzen.",
+      "view_trick": "Wie weit jeder Teilton über oder unter dem Orchester liegt, einmal mit den Resonanzen wie beim Sprechen, einmal wie beim Singen.",
+      "view": {
+        "orchestra": "das Orchester im Mittel",
+        "heard": "Teilton der Stimme, der es erreicht",
+        "hidden": "Teilton, der darunter bleibt",
+        "tract": "was Rachen und Mund verstärken"
+      },
+      "trick": {
+        "orchestra": "das Orchester",
+        "speaking": "Resonanzen wie beim Sprechen",
+        "singing": "Resonanzen wie beim Singen",
+        "caption": "Abstand jedes Teiltons vom Orchester im Modell: Stimme 87 dB, Orchester 90 dB, Grundton 147 Hz. Über der Linie bei 0 ragt er heraus."
+      },
+      "play": {
+        "title": "Rücken Sie die Resonanzen zusammen",
+        "hint": "F1 bis F5 sind die Resonanzen von Rachen und Mund, die Formanten. F1 und F2 machen den Vokal und bleiben hier stehen. F3, F4 und F5 lassen sich verschieben.",
+        "way": "Die oberen Resonanzen stehen",
+        "ways": {
+          "speaking": "wie beim Sprechen",
+          "singing": "wie beim Singen"
+        },
+        "span_hz": "Abstand von F3 zu F5",
+        "span_hz_hint": "Beim Sprechen rund 2000 Hz, bei einem gemessenen Bass rund 600 Hz (die Marke).",
+        "centre_hz": "Lage von F4",
+        "centre_hz_hint": "F3 und F5 liegen gleich weit darunter und darüber. Die Marke steht beim gesungenen Vokal.",
+        "voice_db": "Pegel der Stimme",
+        "voice_db_hint": "Alle Teiltöne zusammen. Verschieben Sie die Resonanzen, bleibt er gleich.",
+        "orchestra_db": "Pegel des Orchesters",
+        "orchestra_db_hint": "In Sundbergs Rechnung 90 dB, wenn es laut spielt.",
+        "pitch_hz": "Gesungener Ton",
+        "pitch_hz_hint": "Der Grundton. Die Teiltöne liegen bei seinem Zwei-, Drei-, Vierfachen und so weiter.",
+        "sound_hint": "Stellen Sie zuerst leise. Für das Orchester steht ein Rauschen mit seinem mittleren Spektrum. Die Stimme singt zwei Sekunden und schweigt eine. Wie laut es ankommt, weiss die Seite nicht. Nichts wird gespeichert.",
+        "caption": "Nach rechts die Tonhöhe, nach oben der Pegel. Was unter 30 dB liegt, ist nicht gezeichnet.",
+        "low_tile": "Bester Teilton unter 2 kHz, über dem Orchester",
+        "high_tile": "Bester Teilton über 2 kHz, über dem Orchester",
+        "needed_tile": "Nötiger Pegel der Stimme",
+        "excess_tile": "F3 stärker als beim Sprechen um",
+        "excess_enough": "ab {{db}} dB nennt Sundberg es Sängerformant",
+        "excess_little": "für einen Sängerformanten braucht es {{db}} dB",
+        "status": {
+          "none": "Im Modell erreicht kein Teilton der Stimme das Orchester. Dem besten fehlen {{db}} dB.",
+          "low": "Im Modell ragt die Stimme nur unterhalb von 2 kHz aus dem Orchester, um höchstens {{db}} dB.",
+          "high": "Im Modell ragt die Stimme nur oberhalb von 2 kHz aus dem Orchester, um höchstens {{db}} dB.",
+          "both": "Im Modell ragt die Stimme unterhalb und oberhalb von 2 kHz aus dem Orchester, um höchstens {{db}} dB."
+        }
+      },
+      "sweet": {
+        "answer": "Die Stimme muss das Orchester nicht übertönen. Es genügt, wenn sie an einer Stelle herausragt, und dafür wählt sie die Stelle, an der das Orchester schwach ist: rund um 3 kHz. Dort rücken ausgebildete Sänger, vor allem Männer und Altstimmen, drei Resonanzen zusammen. Dieser Buckel heisst Sängerformant.",
+        "numbers": "Beide Stimmen im Bild sind gleich laut. Mit den Resonanzen wie beim Sprechen liegen alle Teiltöne unter dem Orchester. Rücken F3, F4 und F5 zusammen, ragen drei heraus, der beste um 3.7 dB. Dabei liegen nur 5.7 % der Leistung über 2 kHz, vorher waren es 0.3 %. Um das Orchester zu erreichen, genügen jetzt 83.3 statt 90.0 dB, also kaum mehr als ein Fünftel der Leistung.",
+        "notes": "Das hängt am Ton: Fällt kein Teilton auf den Buckel, nützt er im Modell wenig, bei 262 Hz zum Beispiel ragt nichts heraus. Über alle Töne von 80 bis 400 Hz spart er im Mittel 5.4 dB. Wirkliche Stimmen singen mit Vibrato, ihre Teiltöne wandern hin und her und streifen den Buckel immer wieder."
+      },
+      "model": {
+        "intro": "Ein gesungener Ton besteht aus vielen Teiltönen, ein Orchester aus sehr vielen. Die Seite vergleicht beide Tonhöhe für Tonhöhe.",
+        "orchestra": "Das mittlere Spektrum eines Orchesters: Am stärksten ist es um 450 Hz, darüber fällt es mit jeder Oktave um 9 dB. So fasste Johan Sundberg 1972 drei Aufnahmen zusammen, Wagner und Mozart.",
+        "orchestra_note": "Bei 3 kHz sind von 90 dB noch 65.4 übrig. Wie Sundberg setzt die Seite die höchste Stelle gleich dem ganzen Pegel; das ist eher zugunsten des Orchesters gerechnet. Unter 450 Hz bleibt die Linie hier waagrecht, eine Vereinfachung.",
+        "envelope": "So stark verlässt ein Teilton den Mund. Was die Stimmlippen liefern, fällt mit jeder Oktave um 12 dB, die Abstrahlung an den Lippen gibt 6 zurück. Dazu kommt, was Rachen und Mund verstärken.",
+        "tract": "Jede Resonanz verstärkt, was in ihrer Nähe liegt. Die Formel gilt neben den Resonanzen; auf ihnen selbst begrenzt ihre Breite die Verstärkung, und damit rechnet die Seite.",
+        "tract_note": "F1 und F2 stehen bei 500 und 1000 Hz, für einen Vokal zwischen a und o. Beim Sprechen liegen F3, F4 und F5 bei 2500, 3500 und 4500 Hz. Beim Singen nimmt die Seite 2500, 2800 und 3100 Hz: gerundet, was Sundberg 1970 bei einem Bass auf dem Vokal a fand, 2480, 2730 und 3100 Hz.",
+        "nearer": "Halbiert sich der Abstand zweier Resonanzen, gewinnt jede 6 dB. F4 hat zwei Nachbarn und gewinnt darum doppelt.",
+        "numbers": "Beim Sprechen liegt F3 im Modell 31.7 dB unter F1, beim Singen nur 19.1 dB. Das sind 12.6 dB mehr. Ab 6 dB schlug Sundberg 1995 vor, von einem Sängerformanten zu reden.",
+        "larynx": "Wie rückt man Resonanzen zusammen? Nach Sundberg, indem der Rachen weit wird gegen den Ausgang des kurzen Rohrs über den Stimmlippen. Dieses Rohr schwingt dann für sich, bei etwa 2.8 kHz. Viele Sänger senken dazu den Kehlkopf.",
+        "measured": "Sundberg selbst rechnete 1972 mit gemessenen Mittelwerten: Bis 3 kHz fällt Sprache um 15 dB oder mehr, professioneller Gesang nur um etwa 6. Gegen ein Orchester von 90 dB genügten so etwa 70 statt etwa 80 dB. Das Modell spart weniger, denn es kennt nicht, dass eine lautere Stimme oben stärker zulegt als unten.",
+        "who": "Sundberg beschreibt den Buckel bei Männern und Altstimmen: beim Bass um 2.2 kHz, beim Bariton um 2.7, beim Tenor um 3.2. Bei Sopranen fand er ihn nicht; sie stimmen ihre Resonanzen anders ab. Im Chor war er schwächer als im Solo, und wer in ein Mikrofon singt, braucht ihn nicht.",
+        "to_vowels": "Wie Resonanzen aus demselben Summen verschiedene Vokale machen:",
+        "to_masking": "Warum ein lauter Klang einen leisen verdeckt:"
+      },
+      "computed": {
+        "closed": "Geschlossene Formeln, keine Schritte in der Zeit. Gerechnet werden alle Teiltöne bis 5 kHz.",
+        "sum": "Der Pegel der Stimme ist die Summe der Leistungen aller Teiltöne. Verschieben sich die Resonanzen, wird alles so nachgestellt, dass er gleich bleibt.",
+        "needed": "So laut muss die ganze Stimme mindestens sein, damit ihr bester Teilton das Orchester erreicht.",
+        "heard": "Als hörbar gilt ein Teilton, der die Linie des Orchesters erreicht. Das ist Sundbergs grobe Regel von 1972, geprüft mit einer einzigen Versuchsperson.",
+        "sound": "Das Rauschen im Lautsprecher besteht aus Tönen auf zufälligen Höhen, in jeder Drittel-Oktave so stark, wie es die Linie des Orchesters verlangt. Ein Orchester spielt dagegen Töne mit Pausen und Einsätzen.",
+        "left_out": "Weggelassen: Vibrato, Worte, der Saal, das Auf und Ab des Orchesters, und dass mehrere Teiltöne im selben Bereich des Ohrs einander helfen. Auch die Resonanzen über F5 sind nur die eines geraden Rohrs von 17.5 cm."
+      },
+      "symbols": {
+        "O": "Pegel des Orchesters bei der Frequenz f",
+        "LO": "Pegel des Orchesters",
+        "f": "Frequenz",
+        "L": "Pegel eines Teiltons bei der Frequenz f",
+        "L0": "Verschiebung, mit der die ganze Stimme ihren Pegel hat",
+        "T": "Verstärkung durch Rachen und Mund",
+        "Fk": "Resonanzen F1, F2, F3 und so weiter",
+        "DeltaL": "Gewinn von F4, wenn F3 und F5 halb so weit weg sind",
+        "LV": "Pegel der ganzen Stimme",
+        "Ln": "Pegel des n-ten Teiltons",
+        "Lmin": "nötiger Pegel der ganzen Stimme",
+        "On": "Pegel des Orchesters bei diesem Teilton"
+      }
+    },
+    "checks": {
+      "cases": {
+        "singersformant": {
+          "orchestra": {
+            "title": "Das Orchester bei 3 kHz: 65 dB",
+            "setting": "Ein Orchester von 90 dB.",
+            "reads": "Sundberg, 1972: Bei 3 kHz ist das Orchester um rund 25 dB gefallen, auf 65 dB.",
+            "why": "Prüft die Linie des Orchesters. 9 dB je Oktave ab 450 Hz geben 65.4 dB."
+          },
+          "speech": {
+            "title": "F3 unter F1 beim Sprechen: 30 dB",
+            "setting": "Die Resonanzen wie beim Sprechen.",
+            "reads": "Sundberg, 1995: Ohne Sängerformant liegt F3 bei F1 = 500 und F2 = 1000 Hz um 30 dB unter F1.",
+            "why": "Prüft das Modell der Stimme. Die Quelle liest den Wert von einer Kurve ab und rechnet mit anderen Breiten der Resonanzen, darum weicht die Seite um knapp 2 dB ab."
+          },
+          "nearer": {
+            "title": "Halb so weit auseinander: 12.04 dB",
+            "setting": "Die Resonanzen wie beim Singen.",
+            "reads": "Sundberg nach Fant: Halbiert sich der Abstand zweier Resonanzen, gewinnen beide 6 dB.",
+            "why": "Prüft, was das Zusammenrücken bringt. Die Regel gilt genau nur für sehr nahe Nachbarn, die Seite kommt auf 12.14 dB.",
+            "step": "Der Abstand von F3 zu F5 schrumpft von 1200 auf 600 Hz. F4 hat zwei Nachbarn, jeder rückt auf die halbe Entfernung, also zweimal 20 · lg 2."
+          },
+          "spoken": {
+            "title": "Nötiger Pegel beim Sprechen: 90.0 dB",
+            "setting": "Die Resonanzen wie beim Sprechen, Grundton 147 Hz.",
+            "reads": "12 dB je Oktave weniger aus der Quelle, das Orchester nach Sundberg, hörbar ab gleicher Stärke.",
+            "why": "Prüft die ganze Rechnung der Seite auf einem zweiten Weg.",
+            "step": "Die Verstärkung wird anders aufgebaut: ein gerades Rohr als 1/cos, daraus seine fünf tiefsten Resonanzen entfernt und die des Vokals eingesetzt. Der siebte Teilton, 1029 Hz, erreicht das Orchester zuerst."
+          },
+          "sung": {
+            "title": "Nötiger Pegel beim Singen: 83.3 dB",
+            "setting": "Die Resonanzen wie beim Singen, Grundton 147 Hz.",
+            "reads": "Dieselben Annahmen wie beim Sprechen.",
+            "why": "Prüft, wie viel das Zusammenrücken spart.",
+            "step": "Derselbe zweite Weg mit F3, F4 und F5 bei 2500, 2800 und 3100 Hz. Jetzt ist der 17. Teilton der erste, bei 2499 Hz."
+          },
+          "share": {
+            "title": "Leistung über 2 kHz: 5.73 %",
+            "setting": "Die Resonanzen wie beim Singen, Grundton 147 Hz.",
+            "reads": "12 dB je Oktave weniger aus der Quelle.",
+            "why": "Prüft, wie wenig von der Stimme den Unterschied macht.",
+            "step": "Auf dem zweiten Weg die Leistungen aller Teiltöne ab 2 kHz, geteilt durch die Summe aller bis 5 kHz."
+          }
+        }
+      },
+      "symbols": {
+        "singersformant_O": "Pegel des Orchesters bei der Frequenz f",
+        "singersformant_LO": "Pegel des Orchesters",
+        "singersformant_Ln": "Pegel des n-ten Teiltons",
+        "singersformant_LV": "Pegel der ganzen Stimme",
+        "singersformant_Lmin": "nötiger Pegel der ganzen Stimme",
+        "singersformant_On": "Pegel des Orchesters bei diesem Teilton",
+        "singersformant_DeltaL": "Gewinn von F4, wenn F3 und F5 halb so weit weg sind",
+        "singersformant_L13": "Pegel bei der ersten und bei der dritten Resonanz",
+        "singersformant_F13": "erste und dritte Resonanz",
+        "singersformant_p": "Anteil der Leistung über 2 kHz",
+        "singersformant_fn": "Frequenz des n-ten Teiltons"
+      }
+    }
+  }
+}

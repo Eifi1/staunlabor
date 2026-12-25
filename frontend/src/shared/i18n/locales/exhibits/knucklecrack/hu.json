@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "knucklecrack": {
+      "at": {
+        "finger": "Valaki meghúzza az ujját, és az ujj tövében lévő ízület roppan egyet. Ha rögtön újra húzza, csend marad. Csak egy idő után roppan megint; a beszámolók szerint nagyjából 20 perc múlva.",
+        "you": "Itt Ön egy kiszámított ízületet húz, és belenéz. Aztán addig vár, ameddig akar, és újra húz. Hogy az ujjropogtatás jót tesz-e vagy árt, itt nem téma."
+      },
+      "view_scene": "Az ujjízület metszete: balra a kézközépcsont, jobbra az ujjperc, köztük a folyadék és a roppanás után a gáz",
+      "view_chart": "A rés szélessége a húzás szerint: először ugrással, utána anélkül",
+      "view_cameras": "Négy felvétel egyetlen képének időtartama a roppanás időtartamához képest",
+      "scene": {
+        "crack": "Reccs!",
+        "pull": "Húzás {{n}} N",
+        "hand": "Kéz",
+        "finger": "Ujj",
+        "gap": "Rés {{mm}} mm"
+      },
+      "chart": {
+        "gap": "rés középen, mm",
+        "first": "első húzás",
+        "again": "gázzal a résben",
+        "pull": "húzás, N",
+        "caption": "Először az ízület ellenáll, aztán kipattan. Ha még van benne gáz, ugrás nélkül nyílik. A szaggatott egyenes rajzolt, nem számított."
+      },
+      "cameras": {
+        "mri": "mágneses rezonancia, egy kép",
+        "crack": "a teljes roppanás, kb.",
+        "xray": "röntgenfilm, egy kép",
+        "ultrasound": "2016-os ultrahang, egy kép",
+        "needed": "legfeljebb ennyi kellene",
+        "axis": "ezredmásodperc, jelenként tízszeres",
+        "fastest": "2014-es ultrahang, egy kép"
+      },
+      "play": {
+        "title": "Húzza meg az ujjat",
+        "hint": "Húzza, amíg roppan. Aztán próbálja meg rögtön újra, és derítse ki, mennyit kell várnia.",
+        "caption": "Minél erősebb a folyadék színe, annál kisebb a nyomás. A gáz laposra nyomva látszik, és legfeljebb a rés széléig ér.",
+        "at_once": "Rögtön újra",
+        "after": "{{min}} perc múlva",
+        "pull_n": "Húzás az ujjon",
+        "pull_n_hint": "Ebből a modellben a folyadék 15%-ot visel. 10 N nagyjából egy kilogramm súlya.",
+        "minutes": "Az utolsó roppanás óta eltelt idő",
+        "minutes_hint": "Várakozás közben senki sem húz.",
+        "gap_mm": "Rés nyugalomban",
+        "gap_mm_hint": "Röviddel a roppanás előtt mérve átlagosan 0,93 mm.",
+        "bubble_mm": "A roppanás gáza gömbként",
+        "bubble_mm_hint": "A sugár. 2,5 mm kitölti azt a teret, amennyivel az ízület kinyílik.",
+        "dissolved": "Gáz már a folyadékban",
+        "dissolved_hint": "Annak aránya, amennyit fel tud venni. Minél telítettebb, annál lassabban oldódik a buborék.",
+        "centre": "Nyomás középen",
+        "centre_gas": "gázzal nincs számolva",
+        "needed": "Elszakad",
+        "needed_note": "nulla alatt {{n}} N-tól",
+        "gap": "Rés most",
+        "gas": "Gáz most, sugár",
+        "life": "A gáz feloldódik",
+        "status": {
+          "rest": "Senki sem húz, és nincs gáz a résben. Az ízület készen áll.",
+          "sticks": "{{pull}} N húzás: a rés tart, középen a nyomás {{kpa}} kPa-ra csökken.",
+          "tension": "{{pull}} N húzás: a folyadék megfeszül, középen {{kpa}} kPa. Még tart.",
+          "cracks": "Roppan. A folyadék elszakadt, gáz tölti ki a rést, amely {{mm}} mm-re nyílt.",
+          "gas": "Az utolsó roppanásból még maradt gáz: egy {{gas}} mm sugarú gömb. Legkésőbb {{wait}} perc múlva feloldódik.",
+          "opens": "Csend. A résben még van gáz, így zökkenő nélkül nyílik {{mm}} mm-re. Várjon még legfeljebb {{wait}} percet."
+        }
+      },
+      "model": {
+        "intro": "Az ízületben az egyik csont gömbölyű feje a másik vápájában ül, köztük vékony ízületi folyadékréteggel. Ha a csontokat széthúzzák, folyadéknak kellene a résbe áramlania. Ez alig sikerül neki, ezért a nyomás csökken, középen a legjobban.",
+        "pressure": "A nyomás középen: a levegőé, mínusz valami, ami a folyadékra jutó terheléssel nő. Minél szűkebb a rés, annál többet tesz ugyanaz a terhelés.",
+        "tears": "14,5 N húzástól a nyomás ebben a modellben nulla alatt van: a folyadék úgy feszül, mint egy kötél. −460 kPa-nál hagyjuk elszakadni. Ezt az értéket senki sem mérte meg; úgy választottuk, hogy az ízület nagyjából 80 N-nál roppanjon, ahogy 1947-ben egy ízületnél feljegyezték. Ekkor a rés 0,96 mm-rel kipattan, ami tíz, mágneses rezonanciával filmezett ízület átlaga, és a folyadékban oldott gáz kitölti az üreget.",
+        "width": "Szélesebb réshez nagyobb húzás kell: 1,4 mm-nél 95 N, 2 mm-nél 107 N. Valódi ujjakon a nagyjából 1,4 mm-nél szélesebb résű ízületeket egyáltalán nem lehetett roppantani. Ilyen éles határ a modellben nincs.",
+        "dissolves": "Miért marad utána csend: amíg gáz van a résben, húzáskor az tágul, és a folyadéknak már nem kell elszakadnia. Az egyenlet megmondja, milyen gyorsan zsugorodik a buborék, ahogy a gáza visszavándorol a folyadékba.",
+        "wait": "Egy akkora szén-dioxid-gömbre, mint a kinyílt tér (2,5 mm sugár), ez 12,8 percet ad; ha a folyadék már a felvehető mennyiség háromtizedét tartalmazza, 21 percet. Ez a beszámolókban szereplő 20 perc nagyságrendje, nem több: az ízületben a gáz lapos, kevés folyadék veszi körül, és egy ultrahangos vizsgálat szerint a várakozás jóval hosszabb is lehet.",
+        "to_pistolshrimp": "Egy buborék, amely összeomlásakor tényleg csattan:",
+        "to_soda": "Hogyan lép ki a gáz a folyadékból, ha csökken a nyomás:"
+      },
+      "computed": {
+        "numbers": "A fej sugara 6,44 mm, a vápáé 11,46 mm; mindkét irányban 45°-on át néznek egymásra. A méretek és a nyomás képlete Chandran Suja és Barakat cikkéből (2018) valók, amely a képletet Unsworth, Dowson és Wright (1971) munkájából vette át. A húzásból a folyadék 15%-ot visel, ez ugyanannak a cikknek a durva becslése.",
+        "whole": "Az A szám gondoskodik arról, hogy a nyomásesés az egész felületen összeadva pontosan a terhelést adja.",
+        "life": "A buborék egyenlete zárt alakban megoldható; ennyi idő után tűnik el. Kétszeres sugár, négyszeres idő.",
+        "sound": "A hangot ez az oldal nem számolja. Chandran Suja és Barakat szimulálta. A közölt számaikkal a képletük 13 N terhelésnél −388 kPa-t ad, és a buborékuk gáznyomása is nulla alatt indulna. Ezért a számításukat nem tudtuk megismételni.",
+        "left_out": "Nincs a modellben: a szalagok és a tok, a folyadék viszkozitása és a húzás gyorsasága, a gáz lapos alakja és többi összetevője. A diffúzió és az oldhatóság a szén-dioxidé 25 °C-os vízben, nem meleg ízületi folyadékban. Hogy a gáz az elengedett ízület résében is ott marad, amíg fel nem oldódik, az a modell feltevése."
+      },
+      "sweet": {
+        "birth": "Az üreg születésekor csattan? Kawchuk és munkatársai 2015-ben így értelmezték tíz, MR-készülékben filmezett ízület képeit: az üreg a roppanáskor jelent meg, és látható maradt, amíg tovább húzták. Elengedéskor többnyire eltűnt a képről; hogy feloldódott-e vagy a rés szélére vándorolt, azt a film nem mutatta meg. De azt is leírták, hogy a munkájuk nem magyarázza meg, miért olyan hangos.",
+        "collapse": "Vagy akkor csattan, amikor a buborék rögtön újra összeomlik? Emellett szól Chandran Suja és Barakat 2018-as szimulációja: már egy részleges összeomlás is a felvételeikhez hasonló csattanást adott, és kis buborékot hagyott hátra.",
+        "caption": "Mennyi ideig tart egy kép a teljes roppanáshoz képest.",
+        "open": "Egy film eldönthetné, ha elég gyors volna. A folyamat felbontásához egy korábbi munka szerint másodpercenként legalább 1200 kép kell. A röntgenfilm ehhez túl lassú volt, az MR-film egyetlen képe pedig több mint harmincszor annyi ideig tart, mint a teljes roppanás. Egy 2014-es ultrahangfilm a hüvelykujj tövéről másodpercenként 15 000 képpel elég gyors volt, de a szerzői nem közölték, mikor keletkezett a buborék. Egy lassabb, 2016-os film csak a hallható roppanás után mutatott felvillanást a résben, 4,3 és 8,6 ms között. A kérdés így itt nyitva marad."
+      },
+      "symbols": {
+        "p": "nyomás a rés közepén",
+        "p0": "a levegő nyomása",
+        "w": "a folyadék terhelése, a húzás 15%-a",
+        "h": "a rés szélessége középen",
+        "rm": "a csontfej sugara",
+        "rp": "a vápa sugara",
+        "eps": "a felületek közelsége: érintkezéskor 1",
+        "theta1": "szög a középtől a peremig, 45°",
+        "a": "szám, amellyel az egész a terhelést adja",
+        "b": "mennyivel erősebb a húzás középen, mint a peremen",
+        "r": "a buborék sugara",
+        "time": "a roppanás óta eltelt idő",
+        "d": "a gáz diffúziós együtthatója",
+        "lambda": "a gáz oldhatósága, szorozva a még szabad résszel",
+        "t": "idő, amíg a buborék feloldódik",
+        "r0": "a buborék sugara közvetlenül a roppanás után",
+        "nf": "rövidítések a középre és a peremre",
+        "ab": "rövidítések"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "knucklecrack_p": "nyomás a rés közepén",
+        "knucklecrack_p0": "a levegő nyomása",
+        "knucklecrack_w": "a folyadék terhelése, a húzás 15%-a",
+        "knucklecrack_h": "a rés szélessége középen",
+        "knucklecrack_rm": "a csontfej sugara",
+        "knucklecrack_eps": "a felületek közelsége: érintkezéskor 1",
+        "knucklecrack_theta1": "szög a középtől a peremig, 45°",
+        "knucklecrack_a": "szám, amellyel az egész a terhelést adja",
+        "knucklecrack_b": "mennyivel erősebb a húzás középen, mint a peremen",
+        "knucklecrack_r": "a buborék sugara",
+        "knucklecrack_time": "a roppanás óta eltelt idő",
+        "knucklecrack_d": "a gáz diffúziós együtthatója",
+        "knucklecrack_lambda": "a gáz oldhatósága, szorozva a még szabad résszel",
+        "knucklecrack_t": "idő, amíg a buborék feloldódik",
+        "knucklecrack_r0": "a buborék sugara közvetlenül a roppanás után",
+        "knucklecrack_dp": "nyomásesés a levegőéhez képest",
+        "knucklecrack_theta": "szög a középtől",
+        "knucklecrack_ds": "gyűrű alakú felületdarab",
+        "knucklecrack_dh": "ennyivel nyílik a rés"
+      },
+      "cases": {
+        "knucklecrack": {
+          "centre": {
+            "title": "13 N terhelés: −388 kPa",
+            "setting": "1,6 mm-es rés és 87 N húzás, amelyből a folyadék 13 N-t visel: a 2018-as cikk esete.",
+            "reads": "A nyomás a rés közepén.",
+            "why": "A nyomás képletét ellenőrzi a közölt méretekkel. A cikk nem ad nyomásértéket, csak annyit, hogy jóval a gőznyomás alatt van."
+          },
+          "load": {
+            "title": "Összesen: 12 N",
+            "setting": "Az oldal ízülete, 80 N húzás.",
+            "reads": "A nyomásesés a húzás irányában, az egész felületen összeadva.",
+            "why": "Olyan hibát talál a hosszú A számban, amely középen magában nem tűnne fel.",
+            "step": "A folyadék a húzás 15%-át viseli. Ennek a terhelésnek kell kijönnie, ha a nyomásesést gyűrűnként összeadjuk a felületen."
+          },
+          "jump": {
+            "title": "1,89 mm-re pattan",
+            "setting": "Az oldal ízülete, 100 N húzás.",
+            "reads": "A rés szélessége a roppanás után.",
+            "why": "Az ugrás mért, nem számított: egy személy tíz ízületének átlaga, 0,59 mm szórással."
+          },
+          "room": {
+            "title": "2,5 mm sugárnyi hely",
+            "setting": "Az oldal ízülete, egy órával az utolsó roppanás után.",
+            "reads": "A gázgömb sugara, amellyel az oldal indul.",
+            "why": "A buborék nincs a 20 perchez igazítva, a mért ugrásból következik. 2% az eltérés megengedett határa, mert az oldal a 2,46 mm-t 2,5 mm-re kerekíti.",
+            "step": "A felület, amelyen a csontok egymással szemben állnak, szorozva a 0,96 mm-es ugrással 62,5 mm³. Egy ekkora térfogatú gömb sugara 2,46 mm."
+          },
+          "wait": {
+            "title": "12,8 perc alatt feloldódik",
+            "setting": "Egy 2,5 mm sugarú szén-dioxid-gömb, 5 perccel a roppanás után.",
+            "reads": "A teljes idő, amíg a buborék eltűnik.",
+            "why": "Az oldal zárt képlettel számol; itt ugyanaz az egyenlet kis időlépésekben fut.",
+            "step": "Epstein és Plesset egyenletéből kimarad a felületi feszültség, és a folyadékban kezdetben nincs gáz. Így csak a táblázatok oldhatósága és diffúziója marad."
+          },
+          "half": {
+            "title": "Feleakkora: 3,2 perc",
+            "setting": "Egy 1,25 mm sugarú gömb, 2 perccel a roppanás után.",
+            "reads": "A teljes idő, amíg a buborék eltűnik.",
+            "why": "Azt ellenőrzi, hogy a várakozás a sugár négyzetével nő.",
+            "step": "Ha a hosszakat a kezdeti sugárban, az időket R₀²/D-ben mérjük, az egyenlet minden buborékra ugyanaz. Fele sugár tehát negyed annyi idő."
+          }
+        }
+      }
+    }
+  }
+}

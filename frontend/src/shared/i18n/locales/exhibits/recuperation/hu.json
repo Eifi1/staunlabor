@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "recuperation": {
+      "at": {
+        "car": "Egy villanyautó úgy is tud lassítani, hogy nem használja a fékjeit. Ilyenkor a kerekek forgatják a motort, amely generátorként dolgozik: a mozgásból újra áramot csinál, és az az akkumulátorba folyik. Ezt visszatöltő fékezésnek vagy rekuperációnak hívják.",
+        "page": "Itt egy ilyen autó megy át egy hágón: az egyik oldalon fel, a másikon ugyanannyit le. A hegy alatt látszik, hogyan ürül ki és telik meg újra az akkumulátor."
+      },
+      "view_scene": "Egy autó átmegy egy hágón; alatta az akkumulátor töltése, amely felfelé csökken, lefelé újra nő, de nem a kiindulásig",
+      "view_balance": "Sávok: hová lett az egész hágó árama",
+      "view_trick": "A sík úton visszatérő rész a két megállás közti út szerint, 50 és 120 km/h-nál",
+      "play": {
+        "title": "Menjen át a hágón",
+        "hint": "Előbb tegye a hágót kétszer olyan magassá, aztán feleolyan meredekké. Az egyik megváltoztatja a visszatérő részt, a másik nem.",
+        "battery": "Az akkumulátor a hágón",
+        "battery_room": "Van benne hely",
+        "battery_full": "Tele van",
+        "height": "A hágó magassága",
+        "height_hint": "A völgy fölött, mindkét oldalon ugyanannyi.",
+        "grade": "Emelkedő",
+        "grade_hint": "Hány métert emelkedik 100 m vízszintes úton.",
+        "speed": "Sebesség",
+        "speed_hint": "Felfelé és lefelé ugyanaz.",
+        "mass": "Az autó tömege",
+        "mass_hint": "Mindennel, ami benne van.",
+        "limit": "Az akkumulátor legfeljebb ennyit vesz fel",
+        "limit_hint": "A tele akkumulátor semmit sem vesz fel, a hideg keveset. Ami ezen felül van, azt a súrlódó fékek veszik át.",
+        "status": {
+          "normal": "Felfelé {{up}} kWh, lefelé {{down}} kWh jön vissza: {{pct}} %.",
+          "limited": "Az akkumulátor {{limit}} kW-nál többet nem vesz fel; a többiből a fékekben hő lesz.",
+          "full": "Felfelé {{up}} kWh, lefelé semmi sem jön vissza: az akkumulátor nem vesz fel semmit, a fékek melegszenek.",
+          "flat": "Felfelé {{up}} kWh. A hágó túl lankás ehhez a sebességhez: lefelé is húznia kell a motornak, és semmi sem jön vissza."
+        },
+        "up": "Felfelé elfogyott",
+        "down": "Lefelé visszajött",
+        "net": "Az egész hágó ára",
+        "share": "Visszatér az útból felfelé",
+        "share_note": "még {{m}} m magasságra elég",
+        "wheels": "A kerekek teljesítménye lefelé",
+        "wheels_note": "ebből az akkumulátorba {{kw}} kW",
+        "way": "Út oldalanként",
+        "way_note": "{{min}} perc út",
+        "charge": "Az akkumulátor töltése",
+        "caption": "A hágó meredekebbre van rajzolva, mint amilyen, és az út itt mindig 12 s. Az alsó görbe az akkumulátor töltése az induláshoz képest; a léptéke igazodik. A végén a szaggatott vonalig hiányzó rész az, amibe a hágó került."
+      },
+      "balance": {
+        "back": "újra a telepben",
+        "tyres": "gumik",
+        "air": "levegő",
+        "drive": "motor és telep",
+        "friction": "súrlódó fékek",
+        "caption": "Hová lett az áram, amelyet az akkumulátor (a telep) adott, fel- és lefelé együtt. A teli sáv volna az egész."
+      },
+      "trick": {
+        "town": "50 km/h",
+        "motorway": "120 km/h",
+        "axis": "út két megállás között, km",
+        "caption": "Sík úton, az 1800 kg-os autóval: az áramnak az a része, amely minden megállásnál visszajön. Pontok: 50 km/h-nál 500 m-enként, 120 km/h-nál 20 km-enként egy megállás. Szaggatva a felső határ."
+      },
+      "model": {
+        "intro": "A hágó tetején álló autó magasságában energia van. Nem veszett el: ahogy az autó legurul, újra előjön. Az vész el, amit útközben a gumik és a levegő elvesznek, és egy rész minden áthaladáskor a motoron és az akkumulátoron.",
+        "height": "A magasság energiája. 1800 kg 1000 m magasan 4,9 kWh.",
+        "passes": "Felfelé az akkumulátor fizeti a magasságot és az ellenállásokat, mégpedig többet, mint ami a kerekekhez ér. Lefelé előbb a gumik és a levegő veszik ki a részüket, és abból, amit a kerekek adnak, megint csak egy rész éri el az akkumulátort. A képlet addig érvényes, amíg az akkumulátor mindent felvesz, és az út elég meredek.",
+        "share": "A rész, amely visszajön. A magasság már nincs benne: egy kétszer olyan magas hágó kétszer annyiba kerül, és kétszer annyit ad vissza. Az számít, hogyan aránylik a lejtő húzása az ellenállásokhoz.",
+        "answer": "A válasz erre az autóra, ebben a modellben: 8 %-os emelkedőn, 60 km/h-nál a felfelé út 7,0 kWh, és 3,3 kWh jön vissza, ez 47 %. 4 %-os emelkedőn 30 %, 12 %-oson 54 %. Ha 60 helyett 100 km/h a sebesség, a rész 35 %-ra csökken, mert a levegő többet vesz el. 71 % fölé soha nem jut, gumik és levegő nélkül sem."
+      },
+      "computed": {
+        "forces": "Ami az autót visszatartja: a gumik a súly állandó részével, a levegő a sebesség négyzetével.",
+        "limit": "A teljesítmény, amely lefelé az akkumulátorba folyik. Korlátozott. Amit a generátor ezen felül adna, az a súrlódó fékekben hővé válik. Ha a zárójel negatív, a motornak lefelé is húznia kell.",
+        "stops": "Sík úton a mozgási energia lép a magasság helyére. Minden megállásnál részben visszajön; amit addig a gumik és a levegő elvettek, az nem. Egyszerűsítve: az ellenállás az egész úton úgy hat, mint teljes sebességnél, és az akkumulátor mindent felvesz.",
+        "values": "Az autó kitalált, de szokványos: 1800 kg, a gördülési ellenállás a súly 1 %-a, a légellenállási felület 0,65 m². Az akkumulátortól a kerekekig és vissza irányonként 0,84-os hatásfokot tételezünk fel. Együtt ez 71 %, egy Nissan Leafen végzett elemzés nyomán, amely oda-vissza 70 %-ot ad meg.",
+        "real": "A méréshez képest: a német autóklub, az ADAC három autóval próbapadon járatta végig fel és le a bajorországi Kesselberg útját, irányonként 5,5 km-t (2024-es jelentés). A felfelé és lefelé megadott számaiból az következik, hogy egy Dacia Spring 27 %-ot, egy Tesla Model Y 36 %-ot, egy BMW i7 44 %-ot kapott vissza. A modell 29, 36 és 38 %-ot ad, ha 253 m magasságot és 60 km/h-t tételezünk fel; egyik sincs benne a jelentésben. Maga az ADAC 35, 40 és 50 %-ot ír: úgy látszik, azt számolja, ami az akkumulátorba folyt, és nem vonja le, amire a motornak lefelé időnként szüksége volt.",
+        "left_out": "Kimaradt: a fűtés és a világítás, a sebességgel és terheléssel változó hatásfok, a kanyarok és megállások, a szél, a megállás előtti utolsó méterek, és hogy csak a hajtott kerekek tudnak visszatölteni. Azt sem vizsgálja a modell, elég erős-e a motor a felfelé úthoz."
+      },
+      "sweet": {
+        "trick": "Városban egy villanyautó sokat kap vissza, autópályán keveset. Ennek nem a sebesség az oka, hanem az, hogy ott milyen ritkán kell fékezni. Ha 50 km/h-nál 500 m-enként van megállás, ebben a modellben 41 % jön vissza, ha 120 km/h-nál 20 km-enként, csak 5 %.",
+        "same": "Ugyanannyi megállásnál megfordul a dolog. Kilométerenként egy megállással 120 km/h-nál 44 %, 50 km/h-nál 29 %: a gyors autónak annyival több a mozgási energiája, hogy a nagyobb légellenállás elmarad mögötte. Feltétel, hogy az akkumulátor mindent felvegyen. 120 km/h-ról már egy szelíd, 1 m/s²-es fékezés is 60 kW a kerekeknél.",
+        "measured": "Mérve, 19 autó átlagában, városban 33 %, autópályán 12 % volt, próbapadon, előírt menetciklusban (a Green NCAP mérései, az ADAC kiértékelésében). Aki visszanyer, az sem utazik ingyen: a legkevesebb áram annak fogy, akinek fékeznie sem kell.",
+        "links": "Mibe kerül az egyenletes haladás, és milyen hosszú a fékút:"
+      },
+      "symbols": {
+        "Eh": "a magasság energiája",
+        "m": "az autó tömege",
+        "g": "nehézségi gyorsulás",
+        "h": "a hágó magassága",
+        "Eup": "a felfelé út árama",
+        "Edown": "a lefelé visszajövő áram",
+        "eta": "hatásfok az akkumulátor és a kerekek között, irányonként",
+        "F": "a gumik és a levegő ereje együtt",
+        "s": "út oldalanként",
+        "alpha": "a lejtő szöge",
+        "cR": "gördülési ellenállási tényező",
+        "rho": "a levegő sűrűsége",
+        "cwA": "légellenállási felület",
+        "v": "sebesség",
+        "P": "teljesítmény az akkumulátorba",
+        "Pmax": "a legnagyobb teljesítmény, amelyet az akkumulátor felvesz",
+        "q": "a visszatérő rész",
+        "K": "az autó mozgási energiája",
+        "d": "út két megállás között"
+      }
+    },
+    "checks": {
+      "cases": {
+        "recuperation": {
+          "spring": {
+            "title": "Dacia Spring a Kesselbergen: 26,8 %",
+            "setting": "1180 kg, 253 m magasság 5,5 km-en, 60 km/h. A magasság és a sebesség nincs benne a jelentésben; a Kochel am See fölötti út és sebességkorlátja adja.",
+            "reads": "Felfelé 26,35 kWh/100 km, lefelé −7,05: 26,8 % jön vissza.",
+            "why": "Könnyű autón próbálja ki a modellt. 28,7 %-ot ad, 7,4 %-kal többet; 10 % a megengedett, mert minden autóra ugyanazt az alakot és hatásfokot veszi."
+          },
+          "model_y": {
+            "title": "Tesla Model Y a Kesselbergen: 36,1 %",
+            "setting": "2186 kg, a többi, mint a Daciánál.",
+            "reads": "Felfelé 48,74 kWh/100 km, lefelé −17,6: 36,1 % jön vissza.",
+            "why": "A modell 35,8 %-ot ad. Csak az arányban ilyen közeli: felfelé és lefelé is több mint 10 %-kal kevesebb, és ez kiegyenlítődik."
+          },
+          "i7": {
+            "title": "BMW i7 felfelé: 59,34 kWh/100 km",
+            "setting": "2830 kg, a többi, mint a Daciánál. A felfelé utat vetjük össze, 100 km-re átszámítva.",
+            "reads": "Felfelé az i7 59,34 kWh/100 km-t fogyasztott.",
+            "why": "Csak a felfelé utat vizsgálja. A modell 55,0-t ad, 7,3 %-kal kevesebbet. A visszanyerésben az igazi autó jobb a modellnél: 44 % a 38 helyett."
+          },
+          "leaf": {
+            "title": "Oda-vissza a motoron és az akkumulátoron: 70 %",
+            "setting": "Az oldal hágója. A visszatérő részből ki van számolva a gumi és a levegő.",
+            "reads": "Oda-vissza a fékezés hatásfoka eléri a 70 %-ot.",
+            "why": "Azt vizsgálja, hogy minden áthaladás a motoron és az akkumulátoron pontosan egyszer számít: 0,84 · 0,84 = 70,6 %. A 0,84 e forrás alapján van választva."
+          },
+          "limit": {
+            "title": "15,9 kW-tal töltve: 2,224 kWh",
+            "setting": "A hágó 12 %-os emelkedővel; az akkumulátor legfeljebb 15,9 kW-ot vesz fel.",
+            "reads": "Ennyi volt a legnagyobb teljesítmény, amely a Dacia Spring akkumulátorába lefelé befolyt.",
+            "why": "A határt vizsgálja: nélküle 3,564 kWh jönne vissza.",
+            "step": "A kerekek többet adnának, ezért az akkumulátor egész lefelé 15,9 kW-tal töltődik. 12 %-nál 1000 m magasság 8,393 km út, 60 km/h-nál 8,393 perc. 15,9 kW · 8,393/60 h = 2,224 kWh."
+          },
+          "gentle": {
+            "title": "Túl lankás: −2,074 kWh",
+            "setting": "2 %-os emelkedő és 100 km/h.",
+            "reads": "A gördülési ellenállás a súlynak nagyjából századrésze, a légellenállás ½·c_w·A·ρ·v².",
+            "why": "Azt az esetet vizsgálja, amikor lefelé semmi sem jön vissza: a hatásfoknak ilyenkor osztania kell, nem szoroznia.",
+            "step": "Súly 17 658 N. A magasság 17,658 MJ-t ad, a gumik 50 km vízszintes úton 8,829 MJ-t vesznek el, a levegő 301,95 N-nal 50,01 km-en 15,101 MJ-t. Hiányzik 6,272 MJ = 1,742 kWh; 0,84-dal osztva 2,074 kWh."
+          }
+        }
+      },
+      "symbols": {
+        "recuperation_q": "a visszatérő rész",
+        "recuperation_eta": "hatásfok az akkumulátor és a kerekek között, irányonként",
+        "recuperation_m": "az autó tömege",
+        "recuperation_g": "nehézségi gyorsulás",
+        "recuperation_alpha": "a lejtő szöge",
+        "recuperation_F": "a gumik és a levegő ereje együtt",
+        "recuperation_Eup": "a felfelé út árama",
+        "recuperation_s": "út oldalanként",
+        "recuperation_Pmax": "a legnagyobb teljesítmény, amelyet az akkumulátor felvesz",
+        "recuperation_v": "sebesség",
+        "recuperation_h": "a hágó magassága",
+        "recuperation_Edown": "a lefelé visszajövő áram"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "illusorytriangle": {
+      "view_scene": "Tres discos negros con una muesca cada uno sobre fondo blanco, en los vértices de un triángulo",
+      "view_side": "Un lado del triángulo: sus extremos dibujados y el trozo añadido",
+      "view_leeway": "Cuánto se pueden girar los discos según la anchura de las muescas",
+      "at": {
+        "discs": "Tres discos negros sobre papel blanco, y a cada uno le falta una cuña. Si las muescas se miran entre sí, la mayoría de la gente ve un triángulo blanco apoyado en los discos, a menudo más claro que el papel. Pero entre los discos no hay nada dibujado, y el blanco es el mismo en todas partes.",
+        "turn": "Al girar los discos, el triángulo se deshace, aunque cada disco conserva el mismo negro y la misma muesca. No está, pues, en los discos, sino en la posición de sus bordes entre sí."
+      },
+      "play": {
+        "title": "Girar las muescas",
+        "hint": "Mire primero sin líneas auxiliares y gire despacio. ¿Con qué ángulo desaparece el triángulo para usted? La página solo calcula la geometría; no sabe lo que usted ve y no guarda nada.",
+        "aligned": "Encajadas",
+        "twisted": "Torcidas",
+        "away": "De espaldas",
+        "opened": "Muy abiertas",
+        "lines": "Mostrar líneas auxiliares",
+        "lines_hint": "Prolonga los bordes dibujados y traza la curva que podría unirlos.",
+        "caption": "Solo están dibujados los tres discos. El blanco es igual en todas partes.",
+        "caption_lines": "Azul: los bordes dibujados, prolongados. Naranja: una curva que los une y se dobla en un solo sentido. Si falta, no la hay.",
+        "turn_deg": "Giro de los discos",
+        "turn_deg_hint": "Los tres discos giran lo mismo y en el mismo sentido. Con 180° las muescas miran hacia fuera.",
+        "notch_deg": "Anchura de la muesca",
+        "notch_deg_hint": "60° encaja en el vértice del triángulo. Las muescas más anchas curvan los lados hacia fuera, las más estrechas hacia dentro.",
+        "share": "Diámetro de los discos",
+        "share_hint": "En porcentaje del lado del triángulo, medido de centro a centro de los discos.",
+        "side_cm": "Lado del triángulo",
+        "side_cm_hint": "Mida en su pantalla de centro a centro de los discos. El dibujo no cambia, solo el cálculo.",
+        "distance_cm": "Distancia de los ojos",
+        "distance_cm_hint": "De sus ojos a la pantalla.",
+        "support": "Parte dibujada",
+        "gap": "Trozo añadido",
+        "miss": "Desfase en el ojo",
+        "bend": "Doblez de la curva",
+        "free": "Giro posible, estricto",
+        "limit": "Giro posible, con tolerancia",
+        "picture": "Triángulo en el ojo",
+        "status": {
+          "joins": "Los bordes están en una misma línea. Está dibujado el {{support}} % de cada lado; en este modelo el ojo puede añadir el resto.",
+          "bent": "Una curva que se dobla {{bend}}° une los bordes. Está dibujado el {{support}} % de cada lado; en este modelo el ojo puede añadir el resto.",
+          "close": "Los bordes no coinciden por {{miss}} minutos de arco. Hasta unos {{most}} el modelo aún los une, pero con menos fuerza.",
+          "apart": "Los bordes no coinciden por {{miss}} minutos de arco, más de los {{most}} aproximados que aún pasan. En este modelo nada los une.",
+          "sharp": "La curva tendría que doblarse {{bend}}°, más de 90°. En este modelo nada une los bordes.",
+          "away": "Los bordes ya no se dirigen el uno al otro. En este modelo nada los une."
+        }
+      },
+      "strip": {
+        "none": "Nada une los bordes",
+        "drawn": "dibujado: {{share}} %",
+        "added": "añadido: {{share}} %",
+        "caption": "Un lado puesto recto: grueso lo dibujado, fino lo que el ojo tendría que añadir."
+      },
+      "trick": {
+        "turn": "giro de los discos",
+        "wedge": "anchura de la muesca",
+        "fits": "encaja justo",
+        "caption": "Oscuro: una curva que se dobla en un solo sentido une los bordes. Claro: con la tolerancia de 15 minutos de arco. A la derecha de 150° tendría que doblarse demasiado. Calculado para el inicio de la página."
+      },
+      "sweet": {
+        "answer": "Un borde que se corta de repente en medio de un disco es indicio de algo que está delante. Si el borde de un disco continúa en el del siguiente, la vista los trata como uno solo y añade el trozo que falta. Tres lados así forman un triángulo que nadie dibujó.",
+        "leeway": "Las muescas que encajan justo son el caso más delicado: en rigor no se podrían girar nada, y con la tolerancia del ojo solo 1,9° (un lado de 8 cm visto desde 60 cm). Abiertas a 100°, con discos del 60 % del lado, dejan 8,9° de margen aun sin tolerancia, porque un lado curvo puede doblarse un poco más aquí o allá. Con discos más pequeños (30 % del lado) son 14,5°, con más grandes (90 %) solo 3,2°."
+      },
+      "model": {
+        "intro": "Philip Kellman y Thomas Shipley describieron en 1991 qué bordes une la vista: aquellos entre los que cabe una curva suave que se dobla en un solo sentido, y como mucho 90°. En fórmula, con las perpendiculares en los extremos de los dos bordes:",
+        "relatable": "La perpendicular de un extremo, proyectada sobre la del otro, no debe pasar más allá de esta. Si no, la curva tendría que doblarse de ida y vuelta, como una S.",
+        "nature": "¿Por qué esta regla? En imágenes de la naturaleza, dos trozos de borde que pertenecen al mismo contorno la cumplen muchas más veces que no. Quien completa así acierta, pues, casi siempre.",
+        "miss": "Al girar los discos, los bordes de un lado pasan en paralelo sin encontrarse. En rigor eso nunca está permitido. Pero en un experimento de Shipley y Kellman (1992) el borde no desaparecía de golpe: su nitidez disminuía rápidamente con el desfase, y más allá de unos 15 minutos de arco era débil o nula.",
+        "doubt": "A 60 cm de distancia y con un lado de 8 cm eso son 1,9° de giro; con 5° el desfase ya es de 40 minutos de arco. Desde 120 cm, según este cálculo, se admitirían 3,8°. Los propios investigadores dudan de que cuente un ángulo fijo en el ojo: más bien sería el desfase comparado con el hueco. Para lados curvos esta página ha adoptado la misma tolerancia; eso no está medido.",
+        "support": "La claridad con que aparece el borde depende sobre todo de cuánto de él está dibujado.",
+        "measured": "En un amplio intervalo de tamaños, la fuerza del borde añadido crece de manera uniforme con esta parte. Takayuki Takiura encontró en 2013 el mismo crecimiento, pero con partes pequeñas también una ventaja para las imágenes más grandes. Mostraba cuadrados de cuatro discos, no triángulos. Por eso la página da la parte y no una fuerza.",
+        "brain": "Dónde ocurre esto en el cerebro no está aclarado del todo; se piensa en áreas tempranas de la corteza visual, V1 y V2. El modelo no dice nada de eso. Solo calcula si los bordes encajan entre sí.",
+        "see_also": "También se ven de otro modo que dibujados:"
+      },
+      "computed": {
+        "system": "Los tres lados son iguales, así que basta uno. Los dos bordes, prolongados, deben encontrarse por delante de ambos extremos. De ahí sale cuánto se pueden girar los discos:",
+        "free": "Con la muesca que encaja, β es cero, y también el margen. Cuanto más se aparta la muesca del ángulo que encaja, mayor es, y los discos grandes lo consumen.",
+        "arc": "Sin giro, el trozo añadido es un arco de círculo que toca ambos bordes. Con giro se añade un trozo recto.",
+        "left_out": "Un arco y una recta son una forma permitida; la curva que alguien ve de verdad puede ser otra. Fuera del modelo: lo claro que parece el triángulo, lo adelantado que parece estar, adónde y cuánto tiempo mira usted. En los experimentos los límites son graduales; solo la fórmula los convierte en una línea nítida."
+      },
+      "symbols": {
+        "R": "perpendicular en el extremo de un borde hasta el punto de encuentro, la más larga",
+        "r": "perpendicular en el extremo del otro borde, la más corta",
+        "theta": "ángulo entre las perpendiculares, que es también el doblez de la curva",
+        "m": "desfase de los bordes paralelos",
+        "L": "lado del triángulo, de centro a centro de los discos",
+        "phi": "giro de los discos",
+        "D": "distancia de los ojos",
+        "S": "parte dibujada de un lado",
+        "d": "longitud dibujada de un lado, un diámetro de disco",
+        "g": "trozo añadido",
+        "phi0": "giro máximo sin tolerancia",
+        "beta": "inclinación de cada borde respecto al lado",
+        "beta_rad": "inclinación de cada borde respecto al lado, en radianes",
+        "kappa": "anchura de la muesca",
+        "disc": "diámetro de los discos",
+        "t": "tramo del extremo de un borde al punto donde se cruzan las dos rectas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "illusorytriangle": {
+          "large": {
+            "title": "Discos grandes: 80 % dibujado",
+            "setting": "Discos de 1,40 cm, 1,75 cm de centro a centro, vistos desde 57,3 cm, donde 1 cm es justo 1°.",
+            "reads": "La parte dibujada de un lado.",
+            "why": "Comprueba la parte con un número que Takiura da para sus figuras. Él mostraba cuadrados; para un lado el cálculo es el mismo."
+          },
+          "small": {
+            "title": "Discos pequeños: 20 % dibujado",
+            "setting": "Los mismos discos de 1,40 cm, 7,00 cm de centro a centro, vistos desde 57,3 cm.",
+            "reads": "La parte dibujada de un lado.",
+            "why": "Comprueba la parte en el otro extremo del experimento de Takiura, donde el borde se valoró como mucho más débil."
+          },
+          "tolerance": {
+            "title": "Tras 1,9° se acaba",
+            "setting": "Los discos de la página, muescas encajadas, lado de 8 cm, distancia de 60 cm.",
+            "reads": "El giro hasta el que llega la tolerancia.",
+            "why": "Comprueba el límite del giro con los 15 minutos de arco medidos.",
+            "step": "La fuente da el desfase en el ojo. Con un giro φ los dos bordes distan L·sen φ; vista desde la distancia D, esa separación puede parecer de 15 minutos de arco como mucho."
+          },
+          "leeway": {
+            "title": "Muy abiertas: 8,9° de margen",
+            "setting": "Muescas de 100°, discos del 60 % del lado.",
+            "reads": "El giro hasta el que aún cabe una curva, sin tolerancia.",
+            "why": "Comprueba la fórmula de la página con la desigualdad original de las dos perpendiculares.",
+            "step": "El cálculo a mano traza las perpendiculares en ambos extremos, busca su cruce y gira hasta que R·cos θ ≤ r se vuelve una igualdad."
+          },
+          "widest": {
+            "title": "La muesca más ancha: 150°",
+            "setting": "Muescas de 150°, sin girar.",
+            "reads": "El doblez de la curva que une.",
+            "why": "Comprueba dónde queda en esta página el límite de 90°.",
+            "step": "Una muesca de 60° encaja en el triángulo. Cada grado de más se reparte entre sus dos bordes, y en un lado se encuentran dos de esos bordes: la curva se dobla tanto como la muesca pasa de 60°."
+          },
+          "bent": {
+            "title": "Un lado curvo: 57 % dibujado",
+            "setting": "Muescas de 100°, discos del 60 % del lado, sin girar.",
+            "reads": "La parte dibujada de un lado.",
+            "why": "Comprueba la longitud del arco añadido.",
+            "step": "La fuente divide la longitud dibujada por la longitud dibujada más el hueco. El hueco es aquí un arco de círculo que toca ambos bordes: radio t/tan β, ángulo 2β."
+          }
+        }
+      },
+      "symbols": {
+        "illusorytriangle_S": "parte dibujada de un lado",
+        "illusorytriangle_d": "diámetro de los discos",
+        "illusorytriangle_L": "distancia entre los centros de los discos, el lado del triángulo",
+        "illusorytriangle_phi": "giro de los discos",
+        "illusorytriangle_D": "distancia de los ojos",
+        "illusorytriangle_R": "perpendicular en el extremo de un borde, la más larga",
+        "illusorytriangle_r": "perpendicular en el extremo de un borde, la más corta",
+        "illusorytriangle_theta": "ángulo entre las perpendiculares",
+        "illusorytriangle_beta": "inclinación de cada borde respecto al lado",
+        "illusorytriangle_g": "trozo añadido",
+        "illusorytriangle_t": "tramo del extremo de un borde al punto donde se cruzan las dos rectas"
+      }
+    }
+  }
+}

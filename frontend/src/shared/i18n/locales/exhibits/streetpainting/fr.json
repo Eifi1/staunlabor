@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "streetpainting": {
+      "at": {
+        "street": "Sur le trottoir est peinte une fosse rectangulaire de 1,8 m de large et 2 m de long. Le sol est plat partout. De l’endroit pour lequel elle a été peinte, la peinture ressemble à un vrai trou.",
+        "you": "Vous faites un pas de côté, vous reculez ou vous regardez à hauteur d’enfant. Vous pouvez creuser la fosse, peindre un bloc à sa place et comparer la peinture à une vraie fosse."
+      },
+      "view_eye": "Le trottoir tel que votre œil le voit",
+      "view_plan": "La peinture vue d’en haut",
+      "view_cut": "Une coupe à travers la fosse ou le bloc",
+      "drawing": {
+        "pit_painted": "fosse peinte",
+        "pit_real": "vraie fosse",
+        "block_painted": "bloc peint",
+        "block_real": "vrai bloc",
+        "painter": "place du peintre",
+        "you": "votre place"
+      },
+      "play": {
+        "title": "Autour de la peinture",
+        "hint": "▶ va et vient lentement devant la peinture. Le viseur vous ramène à la place du peintre.",
+        "kind": "Est peint",
+        "pit": "une fosse",
+        "block": "un bloc",
+        "shown": "Sur le trottoir",
+        "painted": "la peinture",
+        "real": "l’objet réel",
+        "spot": "À la place du peintre",
+        "caption": "Voici le trottoir vu par un seul œil à votre place. Les lignes au sol sont espacées de 1 m. Passez de la peinture à l’objet réel : ce n’est qu’à la place du peintre que l’image reste la même.",
+        "plan_caption": "Vue d’en haut : toutes les arêtes verticales sont peintes sur des lignes qui se rejoignent à la place du peintre. Le contour continu est le vrai bord.",
+        "cut_caption": "En coupe : en tirets, l’objet qu’on voulait peindre ; en couleur, l’objet auquel la peinture correspond depuis votre place.",
+        "aside_m": "Pas de côté",
+        "aside_m_hint": "De combien vous êtes à droite de la place du peintre ; à gauche, le nombre est négatif.",
+        "back_m": "Pas en arrière",
+        "back_m_hint": "De combien vous êtes derrière la place du peintre ; plus près de la peinture, le nombre est négatif.",
+        "viewer_m": "Hauteur de votre œil",
+        "viewer_m_hint": "Au-dessus du sol. Un enfant regarde de plus bas.",
+        "depth": "Profondeur de la fosse",
+        "depth_hint": "La profondeur que la fosse doit sembler avoir.",
+        "height": "Hauteur du bloc",
+        "height_hint": "La hauteur que le bloc doit sembler avoir. Il reste sous chaque œil, sinon son dessus ne trouverait pas de place au sol.",
+        "near_m": "Distance à la peinture",
+        "near_m_hint": "De la place du peintre au bord avant.",
+        "eye_m": "L’œil du peintre",
+        "eye_m_hint": "La hauteur au-dessus du sol pour laquelle on a peint. Si vous êtes exactement là, votre œil suit.",
+        "lean": "Inclinaison",
+        "read_pit": "Profondeur qui correspond",
+        "read_block": "Hauteur qui correspond",
+        "length": "Longueur de la peinture",
+        "far_pit": "Arête arrière du fond, peinte",
+        "far_block": "Arête arrière du dessus, peinte",
+        "front": "Face avant, peinte",
+        "limit": "Fond visible jusqu’à",
+        "status": {
+          "pit_same": "D’ici, la peinture est l’image d’une fosse verticale, profonde de {{built}} m.",
+          "pit_upright": "D’ici, la peinture correspond à une fosse verticale, profonde de {{size}} m. Elle a été peinte pour {{built}} m.",
+          "pit_leans": "D’ici, la peinture correspond à une fosse inclinée de {{lean}}° et profonde de {{size}} m.",
+          "block_same": "D’ici, la peinture est l’image d’un bloc vertical, haut de {{built}} m.",
+          "block_upright": "D’ici, la peinture correspond à un bloc vertical, haut de {{size}} m. Il a été peint pour {{built}} m.",
+          "block_leans": "D’ici, la peinture correspond à un bloc incliné de {{lean}}° et haut de {{size}} m.",
+          "floor_hidden": "Son fond est caché : seules les bandes de couleur sur les parois montrent encore la profondeur."
+        }
+      },
+      "sweet": {
+        "answer": "On décide où se trouve l’œil et on marque le point du sol juste en dessous. On peint d’abord le bord de la fosse, tel qu’il est. Puis on peint chaque arête verticale de la fosse comme une ligne qui part du bord vers ce point. Jusqu’où elle va, c’est le regard qui le dit : chaque point de la fosse est peint là où la ligne allant de l’œil à lui traverse le sol.",
+        "inside": "C’est pourquoi un trou tient toujours dans son propre bord : par l’ouverture, on voit tout ce qu’on peut voir de la fosse, et il ne faut de la peinture que là. Ce qui doit sortir du sol demande plus de place. Pour le bloc de 1 m de haut, il faut peindre 8,67 m de sol ; pour la fosse de même taille, 2 m seulement.",
+        "eye": "Si vous faites un pas de côté, l’image ne se défait pas simplement. Elle correspond alors exactement à une fosse penchée. Avec un seul œil ou à travers un appareil photo, la peinture convainc mieux, car le second œil est déjà à côté de la bonne place."
+      },
+      "model": {
+        "intro": "Un œil voit seulement dans quelle direction se trouve un point, pas à quelle distance. On peut donc déplacer chaque point de la fosse sur sa ligne de visée jusqu’à ce qu’il soit au sol. Pour cet œil-là, rien ne change.",
+        "pit": "Où l’on peint un point de la fosse : sur la ligne vers le point S situé sous l’œil, plus près de S qu’en réalité. Plus il est profond, plus il s’en approche.",
+        "block": "Pour un point au-dessus du sol, il en va de même, sauf qu’il s’éloigne de S. S’il arrive à la hauteur de l’œil, son image part à l’infini.",
+        "numbers": "Au départ, l’œil est à 1,6 m de haut et le bord avant à 2 m. Pour 1 m de profondeur, l’arête arrière du fond n’est peinte que sur 1,11 m de large au lieu de 1,8 m, et elle se trouve à 2,46 m de la place du peintre au lieu de 4 m. Pour le bloc de 1 m de haut, l’arête arrière du dessus est peinte sur 4,8 m de large.",
+        "elsewhere": "Que voit un œil placé ailleurs ? S’il admet que le bord est juste et que le fond est horizontal et de même taille, une seule fosse correspond à la peinture, tant qu’on en voit le fond. Elle penche. H. A. Sedgwick l’a établi pour des images accrochées au mur ; ici, le mur est le sol.",
+        "lean": "Les arêtes de la fosse qui correspond penchent de cet angle. La profondeur n’intervient pas : avec un œil à 1,6 m, un pas de 0,8 m incline n’importe quelle fosse de 26,6°. Le fond de la fosse glisse du côté opposé au vôtre, le dessus d’un bloc de votre côté.",
+        "depth": "Voici la profondeur de la fosse qui correspond. Un enfant dont l’œil est à 1,2 m voit, à la place du peintre, l’image d’une fosse de 0,75 m au lieu de 1 m. Il en va de même pour la hauteur d’un bloc.",
+        "people": "C’est de la géométrie. Ce que voient les gens est plus riche : les joints, les ombres, chaque pas et le second œil trahissent le sol plat. Les yeux sont écartés en moyenne d’environ 63 mm ; si l’un est à la bonne place, la peinture correspond déjà pour l’autre, à 1,6 m de haut, à une fosse inclinée de 2,3°. Jusqu’où nous redressons de nous-mêmes une image vue de biais est discuté dans la recherche.",
+        "street": "Julian Beever, connu pour ce genre de dessins à la craie, installe un appareil photo à la place prévue et ne juge plus son travail qu’à travers lui. Dans quelques villes, on a peint des passages piétons qui semblaient flotter. Selon un texte pédagogique du projet Math4U, la plupart ont vite été retirés, parce que les voitures freinaient trop brusquement devant eux.",
+        "chair": "Plusieurs objets qui donnent la même image par un judas :",
+        "room": "Une pièce entière construite pour un seul œil :",
+        "cylinder": "Un fil qui a deux bonnes places :"
+      },
+      "computed": {
+        "faces": "Pour chaque coin des faces visibles, la page calcule où sa ligne de visée rencontre le sol. Pour la fosse, elle coupe ce qui sortirait du bord. L’objet réel est calculé de la même façon, mais avec votre œil au lieu de celui du peintre.",
+        "floor": "Si la fosse est plus profonde que T₀, le bord avant cache son fond et on ne peint plus que des parois. Au départ, c’est 1,6 m.",
+        "read": "Pour l’objet penché qui correspond, le calcul se fait à l’envers : chaque coin peint se déplace sur la ligne vers votre œil jusqu’à ce que les quatre coins soient de nouveau écartés de 1,8 m et 2 m.",
+        "left_out": "Absents du modèle : la lumière et l’ombre, les joints sous la peinture, le second œil, le mouvement de la tête et ce que le cerveau fait de tout cela. L’œil est un point."
+      },
+      "symbols": {
+        "Pp": "le point peint sur le sol",
+        "P": "le point du bord juste au-dessus ou au-dessous du point à peindre",
+        "S": "le point du sol sous l’œil du peintre",
+        "h": "hauteur de l’œil pour lequel on a peint",
+        "T": "profondeur du point sous le sol",
+        "H": "hauteur du point au-dessus du sol",
+        "beta": "inclinaison de la fosse qui correspond, depuis la verticale",
+        "Delta": "distance à la place du peintre",
+        "hs": "hauteur de l’œil qui regarde maintenant",
+        "Ts": "profondeur de la fosse qui correspond",
+        "T0": "profondeur à partir de laquelle le fond est caché",
+        "L": "longueur de la fosse, 2 m",
+        "D": "distance de la place du peintre au bord avant"
+      }
+    },
+    "checks": {
+      "cases": {
+        "streetpainting": {
+          "cone": {
+            "title": "Une pointe à 1 m de haut : 6 m plus loin",
+            "setting": "Un bloc de 1 m de haut, à 3 m ; l’œil à 1,5 m.",
+            "reads": "Deux triangles semblables : x est à 1 m ce que x + 3 m est à 1,5 m.",
+            "why": "Vérifie où l’on peint un point au-dessus du sol. Le texte pédagogique le calcule pour la pointe d’un cône ; ici, l’arête avant du dessus du bloc prend sa place."
+          },
+          "cylinder": {
+            "title": "Trois fois plus haut que l’objet : 1,5 fois plus grand",
+            "setting": "Un bloc de 0,5 m de haut, l’œil à 1,5 m.",
+            "reads": "Le dessus peint est d’autant plus grand que le vrai.",
+            "why": "Vérifie l’agrandissement sur un deuxième exemple. Le texte pédagogique pose la question à l’envers et trouve, pour le facteur 1,5, le rapport de 3 à 1."
+          },
+          "lean": {
+            "title": "Un pas de 0,8 m : 26,57° d’inclinaison",
+            "setting": "La fosse du départ, votre œil à 0,8 m sur la droite.",
+            "reads": "Le pas divisé par la hauteur de l’œil, puis l’angle.",
+            "why": "Vérifie l’inclinaison. La page la tire des coins de la fosse qui correspond, la source de l’angle de vue."
+          },
+          "child": {
+            "title": "L’œil à 1,2 au lieu de 1,6 m : 0,75 m de profondeur",
+            "setting": "La fosse du départ, à la place du peintre, mais vue de plus bas.",
+            "reads": "La profondeur diminue dans le même rapport que la hauteur de l’œil.",
+            "why": "Vérifie ce que voit un enfant. Pour une image au mur, cela veut dire : pour qui s’approche, la profondeur de l’image diminue."
+          },
+          "edge": {
+            "title": "L’arête arrière du fond : peinte sur 1,108 m de large",
+            "setting": "La fosse du départ, profonde de 1 m.",
+            "reads": "La vraie largeur, réduite à la distance du sol à l’œil.",
+            "why": "Vérifie combien le fond de la fosse rétrécit quand on le peint.",
+            "step": "L’arête mesure 1,8 m et se trouve à 2,6 m sous l’œil, le trottoir à 1,6 m. Les triangles semblables donnent 1,8 · 1,6/2,6."
+          },
+          "floor": {
+            "title": "Le fond disparaît à 1,6 m de profondeur",
+            "setting": "Une fosse profonde d’exactement 1,6 m, le bord avant à 2 m.",
+            "reads": "Le regard par-dessus le bord avant touche juste l’arête arrière du fond.",
+            "why": "Vérifie à partir de quand on ne peint plus que des parois.",
+            "step": "Le regard par-dessus le bord avant descend de 1,6 m sur 2 m. Au-dessus de la fosse, longue de 2 m, il descend encore d’autant, donc de 1,6 m."
+          }
+        }
+      },
+      "symbols": {
+        "streetpainting_x": "distance de l’arête peinte au pied de l’objet",
+        "streetpainting_H": "hauteur de l’objet, 1 m",
+        "streetpainting_D3": "distance à la place du peintre, 3 m",
+        "streetpainting_h15": "hauteur de l’œil, 1,5 m",
+        "streetpainting_k": "combien de fois plus grand on peint",
+        "streetpainting_H05": "hauteur de l’objet, 0,5 m",
+        "streetpainting_beta": "inclinaison de la fosse qui correspond",
+        "streetpainting_Delta": "pas de côté, 0,8 m",
+        "streetpainting_hs16": "hauteur de l’œil qui regarde, 1,6 m",
+        "streetpainting_Ts": "profondeur de la fosse qui correspond",
+        "streetpainting_T": "profondeur de la fosse, 1 m",
+        "streetpainting_hs12": "hauteur de l’œil qui regarde, 1,2 m",
+        "streetpainting_h16": "œil du peintre, 1,6 m",
+        "streetpainting_bp": "largeur peinte de l’arête",
+        "streetpainting_b": "vraie largeur de l’arête, 1,8 m",
+        "streetpainting_T0": "profondeur à partir de laquelle le fond est caché",
+        "streetpainting_L": "longueur de la fosse, 2 m",
+        "streetpainting_D2": "distance au bord avant, 2 m"
+      }
+    }
+  }
+}

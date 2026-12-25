@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "jelly": {
+      "at": {
+        "piece": "Sur une assiette se dresse un morceau de gelée : 2 grammes de gélatine, le reste est de l’eau. À côté, un regard à l’intérieur, très agrandi et seulement esquissé : de longues chaînes, enroulées trois par trois à certains endroits. Ces endroits sont les nœuds d’un filet.",
+        "play": "Réchauffez le morceau et observez quand il s’affaisse et quand il coule. Ensuite : combien peu de gélatine suffit-il ?"
+      },
+      "view_scene": "Quarante chaînes avec leurs nœuds, à côté un morceau de gelée sur une assiette",
+      "view_melt": "Grammes d’hélices dans 100 g de gelée selon la température",
+      "view_net": "Rigidité selon les grammes d’hélices dans 100 g",
+      "scene": {
+        "piece": "Plus grand groupe : {{count}} chaînes sur {{all}}",
+        "knots": "Nœuds : {{count}}",
+        "stands": "tient debout",
+        "soft": "s’affaisse",
+        "liquid": "liquide"
+      },
+      "play": {
+        "title": "Réchauffez la gelée",
+        "hint": "Laissez d’abord la gelée se réchauffer toute seule. Réglez ensuite la quantité de gélatine et les températures.",
+        "fridge": "Sortie du frigo",
+        "thin": "Trop peu de gélatine",
+        "room": "Prise dans la pièce",
+        "caption": "Le filet est une esquisse : le nombre de nœuds suit le calcul, leurs places sont dues au hasard, et il n’en montre pas plus de 120. Sans son propre poids, le morceau a 5 cm de haut (tirets) ; il n’est pas dessiné plus plat qu’un peu moins de la moitié.",
+        "gelatine": "Gélatine dans 100 g de gelée",
+        "gelatine_hint": "2 g donnent une gelée molle. Pour 10 g, la page ne calcule plus que grossièrement : cette courbe n’a jamais été mesurée à une telle rigidité.",
+        "set": "Prise à",
+        "set_hint": "La gelée est restée cent heures à cette température, un peu plus de quatre jours. Plus il fait froid, plus de chaînes s’enroulent, mais moins solidement.",
+        "now": "Température actuelle",
+        "now_hint": "Réchauffée lentement. Ici, la gelée ne peut pas être plus froide que lors de sa prise : si vous la refroidissez, elle prend à la température plus basse.",
+        "helices_tile": "Hélices dans 100 g",
+        "stiffness_tile": "Rigidité",
+        "runs_tile": "Le filet se défait à",
+        "least_tile": "Gélatine tout juste suffisante",
+        "mesh_tile": "Largeur de maille, environ",
+        "free_tile": "Eau qui reste libre",
+        "none": "pas de filet",
+        "status": {
+          "never": "{{grams}} g de gélatine, c’est trop peu. À {{set}} °C, dans ce modèle, le filet ne tient qu’à partir de {{least}} g.",
+          "liquid": "Liquide : il ne reste que {{helices}} g d’hélices, trop peu pour un filet. Il s’est défait à {{runs}} °C.",
+          "soft": "{{helices}} g d’hélices tiennent encore un filet, mais faible : un morceau de 5 cm de haut s’affaisse sous son propre poids.",
+          "stands": "Elle tient : {{helices}} g d’hélices maintiennent 100 g ensemble. Son propre poids abaisse un morceau de 5 cm de haut de {{sag}} %."
+        }
+      },
+      "melt": {
+        "up": "Hélices dans 100 g (g)",
+        "along": "Température (°C)",
+        "holds": "sous {{grams}} g, le filet se défait",
+        "caption": "Ce qui reste des hélices de votre gelée quand on la réchauffe lentement. Point : la température actuelle. L’échelle de gauche suit la quantité de gélatine."
+      },
+      "net": {
+        "up": "Rigidité (kPa)",
+        "along": "Hélices dans 100 g (g)",
+        "beyond": "tirets : prolongé, non mesuré",
+        "liquid": "liquide",
+        "caption": "Sous un tiers de gramme d’hélices, pas de filet ; au-delà, la rigidité monte en flèche. Point : votre gelée, tant qu’elle entre dans l’image."
+      },
+      "sweet": {
+        "answer": "La gelée peut être presque toute d’eau parce qu’un filet n’a guère besoin de matière. Il doit seulement aller partout. Entre les mailles, l’eau reste de l’eau ordinaire et liquide ; c’est le filet qui lui garde sa forme.",
+        "trick": "L’astuce, c’est le seuil. Des nœuds isolés ne servent à rien tant que les chaînes ne forment que de petits groupes. À partir de 0,33 g d’hélices dans 100 g, un groupe va d’une paroi à l’autre, et l’ensemble tient. Selon ce modèle, les 2 g de gélatine sortis du frigo contiennent 1,23 g d’hélices, presque quatre fois plus. Avec moitié moins de gélatine, il ne resterait qu’un huitième de la rigidité, et le morceau ne tiendrait plus debout.",
+        "water": "Peu d’eau est liée fermement à la gélatine : on a mesuré 0,45 g par gramme, soit 0,9 g pour 2 g. Les 97,1 g restants sont libres. Ils ne s’écoulent pas, car les mailles ne font qu’environ un cent-millième de millimètre de large. Des chercheurs à Paris ont estimé que l’eau met une dizaine de millions de secondes à parcourir un centimètre dans un tel filet, presque quatre mois."
+      },
+      "model": {
+        "intro": "La gélatine est du collagène démonté, la matière de la peau, des tendons et des os. Dans le collagène, les chaînes sont enroulées trois par trois en une corde, une triple hélice. L’eau chaude les sépare. Au froid, de courts tronçons se retrouvent trois par trois. Ce sont les nœuds.",
+        "helices": "Voilà combien de grammes d’hélices contiennent 100 g de gelée : la gélatine fois la part enroulée.",
+        "wound": "Cette part a été mesurée en 1988 par Madeleine Djabourov, Jacques Leblond et Pierre Papon, d’après la façon dont la gelée fait tourner la lumière polarisée. Après cent heures, 58 % étaient enroulés à 10 °C, 44,5 % à 20 °C, 27,5 % à 26,5 °C. La page relie ces valeurs, et deux autres lues sur un diagramme, par des droites.",
+        "stiffness": "Jusqu’à h₀, il n’y a pas de filet. Au-delà, la rigidité croît comme dans la transition que les physiciens appellent percolation. Les mêmes chercheurs ont mesuré l’exposant 1,82 et le seuil, avec 4,7 g de gélatine : le filet y tenait dès que 7 % étaient enroulés. Des mesures ultérieures ont montré que ce sont les grammes d’hélices qui comptent aussi pour d’autres quantités.",
+        "strong": "La formule est prolongée bien au-delà des mesures. Pour 10 g de gélatine, prise au froid puis amenée à 19 °C, elle donne 19 kPa ; on a mesuré 11 kPa sur une autre gelée. Le seuil n’est pas net non plus : à 20 °C, le modèle demande 0,74 g de gélatine, alors qu’un filet a été vu dès 0,5 g après deux semaines dans la pièce.",
+        "melting": "Au réchauffement, les hélices ne s’ouvrent pas toutes d’un coup, mais sur quelques degrés. Cette marche aux bords doux est le choix de la page ; son milieu et sa largeur sont mesurés.",
+        "middle": "Plus la gelée a pris au froid, plus tôt elle fond et plus la marche est large. Le froid forme beaucoup d’hélices, mais mal bâties. La gelée du frigo est donc plus rigide que celle prise dans la pièce, environ 940 au lieu de 400 Pa, mais elle coule dès 26,4 au lieu de 30,5 °C. Ce qui a pris au-dessus d’environ 20 °C a tenu en partie plus longtemps dans les mesures qu’ici : un reste n’a fondu que vers 36 °C.",
+        "mouth": "Le collagène lui-même fond à 36 °C, et c’est aussi la limite pour la gelée. Sur cette page, aucune ne tient au-dessus de 35 °C. Voilà pourquoi elle fond dans la bouche, et pourquoi elle reprend ensuite au frigo.",
+        "pineapple": "Avec de l’ananas frais, la gelée ne prend pas. Il contient de la bromélaïne, une enzyme qui coupe les chaînes de protéines. Les morceaux sont trop courts pour un filet. Le kiwi, la figue et la papaye ont des enzymes semblables. L’ananas en boîte ne gêne pas : la chaleur a détruit l’enzyme. Cette page ne calcule pas cela.",
+        "rubber": "Un filet de chaînes dont la chaleur ne défait pas les nœuds :",
+        "powder": "Un filet qui aspire l’eau par sa propre force :"
+      },
+      "computed": {
+        "system": "Tout découle de formules closes : de la température de prise, la part enroulée ; de la température actuelle, ce qu’il en reste ; et de là, la rigidité.",
+        "falls": "À cette température, il reste tout juste h₀ grammes d’hélices, et le filet se défait. Si χₛ fois c n’est pas plus grand que h₀, il n’y en a jamais eu.",
+        "sag": "Voilà quelle part de sa hauteur le morceau perd sous son propre poids. En bas pèse tout le poids, en haut rien, en moyenne la moitié. La formule ne vaut que pour de petites valeurs ; au-delà de 30 %, le morceau compte ici comme affaissé.",
+        "mesh": "Une estimation courante de la largeur des mailles : plus elles sont larges, plus le filet est mou. Derrière, il y a l’agitation thermique des chaînes.",
+        "picture": "Le filet de l’image est le même que sur la page du caoutchouc : quarante lignes au hasard. Au seuil, il reçoit 20 nœuds, moitié moins que de chaînes, et sinon plus ou moins dans la même proportion.",
+        "left_out": "Sont laissés de côté : le temps, car la gelée durcit pendant des semaines et perd plus d’hélices qu’ici si on la garde longtemps au chaud ; la sorte de gélatine, le sucre, l’acide et le sel ; l’adhérence à l’assiette et la déchirure. N’est pas compté non plus qu’une petite partie des hélices supporte plus de chaleur qu’ici : une gelée plus ferme, prise dans la pièce, peut donc devenir un peu plus chaude qu’indiqué avant de couler."
+      },
+      "symbols": {
+        "h": "hélices dans 100 g de gelée",
+        "h0": "hélices à partir desquelles le filet tient, 0,329",
+        "c": "gélatine dans 100 g de gelée",
+        "chi": "part de la gélatine enroulée à la température actuelle",
+        "chiS": "part enroulée après cent heures de prise",
+        "T": "température actuelle",
+        "Ts": "température de prise",
+        "Tm": "milieu de la marche de fusion",
+        "w": "mesure de la largeur de la marche de fusion",
+        "G": "rigidité face à la déformation (module de cisaillement)",
+        "G2": "rigidité au double du seuil, 150",
+        "runs": "température à laquelle le filet se défait",
+        "q": "multiple du seuil, compte tenu du début de la marche",
+        "sag": "part perdue de la hauteur",
+        "rho": "masse volumique, comme l’eau, 1000",
+        "g": "accélération de la chute, 9,81",
+        "H": "hauteur du morceau, 0,05",
+        "xi": "largeur de maille",
+        "k": "constante de Boltzmann, 1,381 · 10⁻²³",
+        "TK": "température actuelle, depuis le zéro absolu"
+      }
+    },
+    "checks": {
+      "cases": {
+        "jelly": {
+          "least": {
+            "title": "Combien peu suffit : un demi-gramme",
+            "setting": "0,5 g de gélatine dans 100 g, prise à 5 °C.",
+            "reads": "Djabourov, Leblond et Papon 1988 : les solutions de gélatine dans l’eau prennent à partir d’un demi pour cent.",
+            "why": "Vérifie le seuil avec une donnée qui n’est pas entrée dans le modèle. Il demande 0,53 g, soit 7 % de plus."
+          },
+          "peak": {
+            "title": "Prise à 26,5 °C : fond vers 32 °C",
+            "setting": "4,7 g de gélatine dans 100 g, prise à 26,5 °C.",
+            "reads": "Djabourov, Leblond et Papon 1988, figure 6b : pic de fusion à 32 °C pour une gelée à 4,7 % gardée à 26,5 °C.",
+            "why": "Vérifie la droite des températures de fusion, qui ne repose que sur la valeur à 10 °C et sur le collagène. Elle donne 32,2 °C. Elle ne donne que le premier pic : pour des gelées prises aussi chaud, la source en a trouvé un second vers 36 °C et plus de stabilité que ne le veut la droite."
+          },
+          "warmed": {
+            "title": "Réchauffée de 20 à 28 °C : 30 % restent enroulés",
+            "setting": "4,7 g de gélatine dans 100 g, prise à 20 °C, maintenant à 28 °C.",
+            "reads": "Djabourov, Leblond et Papon 1988 : après le saut de 20 à 28 °C, la part enroulée est tombée à 30 % en moins de dix minutes, puis à 18 % en dix heures.",
+            "why": "Vérifie la forme de la marche de fusion. Le modèle donne 31 %. Il vaut pour un réchauffement lent et continu, non pour des heures à la même chaleur."
+          },
+          "firm": {
+            "title": "10 g de gélatine : 11 kPa mesurés",
+            "setting": "10 g de gélatine dans 100 g, prise à 5 °C, maintenant à 19 °C.",
+            "reads": "Baumberger, Caroli et Martina 2006 : module de cisaillement de 11 kPa pour une gelée à 10 %, 15 heures à 2 °C et une heure à 19 °C.",
+            "why": "Vérifie jusqu’où porte la formule. Elle donne 19 kPa, 1,7 fois plus. Elle est ici prolongée bien au-delà de ses mesures et compte avec quatre jours au lieu de 15 heures ; seul l’ordre de grandeur est juste."
+          },
+          "bloom": {
+            "title": "Le test du commerce : 90 à 300 grammes",
+            "setting": "6,67 g de gélatine dans 100 g, prise à 10 °C.",
+            "reads": "Wikipédia : la valeur Bloom est la force en grammes qui enfonce de 4 mm un poinçon de 12,5 mm de diamètre dans une gelée à 6,67 % à 10 °C. La gélatine du commerce a environ 90 à 300.",
+            "why": "Demande si la gelée du modèle passerait pour une gélatine du commerce. Elle atteindrait 231 g. La comparaison se fait avec le milieu de l’intervalle ; tout l’intervalle est admis.",
+            "step": "Un poinçon plat de rayon a, enfoncé de d dans une matière molle qui garde son volume, demande la force 8 · G · a · d. Avec G = 11,3 kPa, a = 6,25 mm et d = 4 mm, cela fait 2,26 N, le poids de 231 g. Le milieu entre 90 et 300 est 195."
+          },
+          "falls": {
+            "title": "2 g sortis du frigo : se défait à 26,4 °C",
+            "setting": "2 g de gélatine dans 100 g, prise à 5 °C.",
+            "reads": "Djabourov, Leblond et Papon 1988 : le module de cisaillement augmente fortement à partir d’environ 7 % d’hélices ; la température de fusion croît en ligne droite avec la température de prise.",
+            "why": "Vérifie la formule de la rupture du filet par une recherche qui ne s’en sert pas.",
+            "step": "Sur 2 g, 61,5 % sont enroulés à 5 °C, soit 1,23 g. On cherche la température à laquelle il en reste 0,329 g. En coupant quatre-vingts fois en deux l’intervalle de 5 à 45 °C, il reste 26,44 °C."
+          }
+        }
+      },
+      "symbols": {
+        "jelly_h": "hélices dans 100 g de gelée",
+        "jelly_h0": "hélices à partir desquelles le filet tient, 0,329",
+        "jelly_c": "gélatine dans 100 g de gelée",
+        "jelly_chi": "part de la gélatine enroulée à la température actuelle",
+        "jelly_chiS": "part enroulée après cent heures de prise",
+        "jelly_T": "température actuelle",
+        "jelly_Ts": "température de prise",
+        "jelly_Tm": "milieu de la marche de fusion",
+        "jelly_w": "mesure de la largeur de la marche de fusion",
+        "jelly_G": "rigidité face à la déformation (module de cisaillement)",
+        "jelly_G2": "rigidité au double du seuil, 150",
+        "jelly_g": "accélération de la chute, 9,81",
+        "jelly_least": "plus petite quantité de gélatine dans 100 g qui donne un filet",
+        "jelly_m": "masse dont le poids enfonce autant le poinçon",
+        "jelly_a": "rayon du poinçon, 0,00625",
+        "jelly_d": "profondeur de l’empreinte, 0,004"
+      }
+    }
+  }
+}

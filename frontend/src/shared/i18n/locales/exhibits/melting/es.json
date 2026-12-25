@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "melting": {
+      "at": {
+        "sheet": "Ante usted hay una capa de 224 átomos de argón, de un solo átomo de espesor. En frío guardan un orden: cada uno tiene seis vecinos, como las celdas de un panal.",
+        "heat": "Usted calienta la capa. Los átomos tiemblan cada vez más y el termómetro sube. Luego la red cede: las filas se deshacen y los átomos vagan mezclados. También puede volver a quitar el calor.",
+        "model": "Todo está calculado, no filmado: un modelo con pocos átomos en el que unos segundos muestran lo que ocurre en más o menos una milmillonésima de segundo."
+      },
+      "view_scene": "Dibujo: la capa de átomos y, al lado, un termómetro",
+      "view_chart": "Diagrama: la temperatura según el calor aportado",
+      "view_share": "Diagrama: adónde va el calor, al movimiento o entre los átomos",
+      "chart": {
+        "heat": "calor aportado (kJ/mol)",
+        "kelvin": "temperatura (K)",
+        "yours": "su ensayo",
+        "recorded": "ensayo registrado",
+        "caption": "Su ensayo y otro anterior. Donde la línea deja de subir, la capa se funde."
+      },
+      "share": {
+        "energy": "energía (kJ/mol)",
+        "motion": "en movimiento",
+        "stored": "entre los átomos",
+        "caption": "Adónde fue el calor en el ensayo registrado. El termómetro solo muestra el movimiento."
+      },
+      "play": {
+        "title": "Calentar la capa",
+        "hint": "Deje la calefacción en marcha y fíjese en el termómetro cuando las filas se deshagan. Después, vuelva a quitar el calor.",
+        "caption": "Los discos llenos tienen seis vecinos; los anillos, más o menos. Lo que sale por la izquierda entra por la derecha.",
+        "sheet": "Capa",
+        "whole": "Entera",
+        "hole": "Con agujero",
+        "heater": "Calefacción",
+        "warm": "Calentar",
+        "off": "Nada",
+        "cool": "Enfriar",
+        "skip": "+{{ns}} ns",
+        "heat": "Calor por tiempo",
+        "heat_hint": "Cuánto calor recibe un mol de átomos en un nanosegundo. Por debajo de cero, se le quita.",
+        "kelvin_tile": "Temperatura",
+        "order_tile": "Átomos con seis vecinos",
+        "heat_tile": "Calor aportado",
+        "stored_tile": "De él, entre los átomos",
+        "tremble_tile": "Variación de las distancias",
+        "area_tile": "Área por átomo, en reposo = 100 %",
+        "status": {
+          "holds": "{{kelvin}} K. La red aguanta: el {{order}} % de los átomos tiene seis vecinos.",
+          "partly": "{{kelvin}} K. El orden tiene huecos: el {{order}} % de los átomos tiene seis vecinos.",
+          "gone": "{{kelvin}} K. El orden ha desaparecido: solo el {{order}} % de los átomos tiene seis vecinos.",
+          "idle": "No entra calor ni sale.",
+          "heating": "La calefacción está encendida.",
+          "cooling": "La refrigeración está encendida.",
+          "hot": "La calefacción se ha apagado sola: mucho más caliente, el líquido se evaporaría.",
+          "cold": "La refrigeración se ha apagado sola: aquí no se enfría más."
+        }
+      },
+      "model": {
+        "intro": "El modelo solo conoce átomos y la fuerza entre ellos. Nadie le ha dicho que existen sólidos y líquidos.",
+        "pair": "El potencial de Lennard-Jones: dos átomos se atraen hasta casi tocarse y entonces se repelen con fuerza. Para el argón, ε/k = 120 K y σ = 0,34 nm. Dos átomos solos reposan a 0,382 nm; en la capa, a 0,378 nm.",
+        "newton": "La ley de Newton, para cada átomo por separado: las fuerzas de todos sus vecinos juntas lo aceleran.",
+        "temperature": "La temperatura no es más que la energía media del movimiento. En la capa plana cada átomo puede moverse en dos direcciones; por eso a la izquierda está N·k·T.",
+        "balance": "Adónde va el calor: una parte al movimiento; el resto se almacena entre los átomos, porque los vecinos se alejan contra su atracción.",
+        "numbers": "Una vez perdido el orden, nuestros dos ensayos registrados están de media en 48,6 K y 48,2 K; los valores sueltos van de 47,7 a 49,2 K y, con agujero, de 45,8 a 51,0 K. Asenjo y otros calcularon en 2011 casi siempre con 36 864 de estos átomos y, en algunos ensayos, con 90 000. Hallaron la transición a 0,408·ε/k; con nuestros 120 K son 49,0 K. Para una sola capa de argón sobre grafito, Patrykiejew da 49,7 K como valor medido.",
+        "real": "Un trozo real de argón no es plano y no se funde hasta los 83,8 K. La misma fuerza calculada en tres dimensiones da 82,8 K. El hielo tiene otras fuerzas y otra red; que el calor no lo calienta mientras se funde también vale allí.",
+        "debated": "Se discute si un cristal plano se funde en un paso o en dos. Con 224 átomos no se puede decidir.",
+        "to_packing": "Las bolas encuentran el mismo orden incluso sin atracción:"
+      },
+      "symbols": {
+        "V": "energía de dos átomos a la distancia r",
+        "r": "distancia entre los dos átomos",
+        "eps": "profundidad del pozo: la energía que separa dos átomos",
+        "sigma": "distancia a la que la energía es cero",
+        "m": "masa de un átomo",
+        "ai": "aceleración del átomo i",
+        "rij": "distancia entre los átomos i y j",
+        "nabla": "con qué pendiente sube la energía en el lugar del átomo i",
+        "T": "temperatura",
+        "N": "número de átomos, 224 o 205",
+        "k": "constante de Boltzmann",
+        "vi": "velocidad del átomo i",
+        "Q": "calor aportado",
+        "dT": "cambio de la temperatura",
+        "dU": "cambio de la energía almacenada entre los átomos",
+        "L": "anchura de la caja",
+        "eta": "con qué rapidez crece la caja",
+        "K": "energía de movimiento de todos los átomos",
+        "W": "empuje de las fuerzas: suma de fuerza por distancia sobre todos los pares",
+        "M": "inercia de la caja"
+      },
+      "computed": {
+        "steps": "Para cada átomo, dos posiciones y dos velocidades: todas las ecuaciones juntas se resuelven paso a paso, de 21,5 milbillonésimas de segundo cada uno. Cada paso puede darse igual hacia atrás; por eso la energía se conserva incluso en decenas de miles de pasos.",
+        "box": "La caja respira: si los átomos empujan hacia fuera, crece; si se contraen, encoge. Así ninguna presión pesa sobre la capa, y esta puede dilatarse al fundirse.",
+        "heater": "Tras cada paso, la calefacción acelera todos los átomos en la misma proporción, de modo que se añade exactamente el calor elegido. Ninguna cocina calienta tan deprisa; calcularlo más despacio llevaría mucho más tiempo.",
+        "reading": "Las lecturas son medias de 400 pasos. Son vecinos los átomos a menos de 0,51 nm entre sí. La variación de las distancias sigue al índice de Lindemann, que la toma a lo largo del tiempo.",
+        "left_out": "Se deja fuera la tercera dimensión y la física cuántica, sin la cual el argón frío absorbería más calor del que absorbe en realidad. La atracción termina a 0,85 nm. Con tan pocos átomos, la red cede en un momento algo distinto en cada reinicio."
+      },
+      "sweet": {
+        "cold": "En la red fría, cada átomo tiembla en torno a su sitio. Del calor que usted aporta, cerca de la mitad va a ese temblor, y solo esa mitad la muestra el termómetro. La otra mitad queda en las fuerzas tensadas entre los vecinos.",
+        "gives": "Entonces la red cede. En el ensayo registrado, la capa llega a 53 K; luego pierde su orden y baja a 48 K mientras la calefacción sigue. 0,3 kJ/mol habían calentado la red fría 17 K; los últimos 0,3 kJ/mol de este ensayo no calientan más la capa. Ese calor separa a los vecinos. Perdido el orden, la capa líquida vuelve a calentarse si se sigue calentando, antes o después según el reinicio; en el ensayo con agujero sube todavía de 45,8 a 51,0 K. Al final del ensayo sin agujero, el 76 % de todo el calor está entre los átomos.",
+        "edge": "Que primero se caliente demasiado se debe a que falta un borde. Pruebe con el agujero: sus bordes ceden antes, y en el ensayo registrado la capa sigue por debajo de 49 K hasta que el orden desaparece. Los cristales reales siempre tienen una superficie; en ella puede haber una película casi líquida incluso por debajo del punto de fusión. Si vuelve a quitar el calor, los átomos regresan a las filas, a veces con defectos.",
+        "to_saltice": "El hielo también puede fundirse sin que nadie lo caliente:",
+        "to_contact": "Y lo rápido que el calor llega al hielo depende de lo que haya debajo:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "melting": {
+          "spacing": {
+            "title": "A qué distancia están los vecinos",
+            "setting": "La capa entera desde el principio, 2 kJ/mol por nanosegundo.",
+            "reads": "Dos átomos solos tienen su energía mínima a la distancia 2^(1/6)·σ.",
+            "why": "Comprueba la fuerza y la red en reposo. En la capa también tiran los átomos más lejanos y acercan a los vecinos un 0,8 %; se admite un 1 %."
+          },
+          "melts": {
+            "title": "Frente a decenas de miles de átomos",
+            "setting": "La capa entera desde el principio, 2 kJ/mol por nanosegundo.",
+            "reads": "Asenjo y otros hallaron el salto de sólido a líquido a 0,40815·ε/k, con ε/k = 120 K para el argón.",
+            "why": "Comprueba la temperatura a la que se funde la capa: la media del ensayo registrado cuando menos de la mitad de los átomos tiene seis vecinos. Se admite un 5 %, pues aquí solo hay 224 átomos y un único ensayo."
+          },
+          "layer": {
+            "title": "Frente a una capa medida",
+            "setting": "La capa con agujero desde el principio, 2 kJ/mol por nanosegundo.",
+            "reads": "Para una capa no del todo llena de argón sobre grafito, Patrykiejew da 49,7 K como valor medido.",
+            "why": "Comprueba el modelo con la realidad. Allí la capa está sobre grafito y es mucho mayor, y los valores de este ensayo van de 45,8 a 51,0 K; se admite un 8 %."
+          },
+          "half": {
+            "title": "La mitad va a los muelles",
+            "setting": "La capa entera al principio: la red en reposo recibió un movimiento de 20 K.",
+            "reads": "En los muelles, el movimiento y la tensión contienen de media la misma energía.",
+            "why": "Comprueba si el calor se reparte bien en la red. Se admite un 8 %, porque 224 átomos aún fluctúan.",
+            "step": "Para desplazamientos pequeños, las fuerzas entre vecinos son como muelles. Al principio todo es movimiento, 20 K; luego el movimiento y los muelles se reparten la energía y quedan 10 K."
+          },
+          "tremble": {
+            "title": "Cuánto varían las distancias",
+            "setting": "La capa entera al principio, a unos 10 K.",
+            "reads": "Como el índice de Lindemann: la dispersión de las distancias dividida por su media.",
+            "why": "Comprueba el temblor de los átomos con la rigidez de sus fuerzas. Se admite un 10 %, pues se cuenta un solo instante.",
+            "step": "Los muelles contienen de media la energía N·k·T. Se reparte entre 3N pares de vecinos, c·δ²/2 cada uno. De ahí δ² = 2kT/(3c); c es la curvatura del potencial a la distancia a."
+          },
+          "stored": {
+            "title": "Lo que queda entre los átomos",
+            "setting": "La capa entera desde el principio, 2 kJ/mol por nanosegundo.",
+            "reads": "Un líquido tiene más energía interna que el sólido; hay que aportarla al fundirlo.",
+            "why": "Comprueba el balance al final del ensayo registrado: no se pierde calor. Se admite medio por ciento por los errores de los pasos.",
+            "step": "Un mol de átomos con dos direcciones tiene la energía de movimiento R·T. Se aportaron 1,36 kJ/mol y la capa pasó de 9,6 a 48,9 K. Lo que no está en el movimiento está almacenado entre los átomos."
+          }
+        }
+      },
+      "symbols": {
+        "melting_T": "temperatura",
+        "melting_T0": "temperatura que corresponde al primer movimiento",
+        "melting_T1": "temperatura al principio, 9,6 K",
+        "melting_k": "constante de Boltzmann",
+        "melting_eps": "profundidad del pozo del potencial",
+        "melting_rmin": "distancia de energía mínima",
+        "melting_sigma": "distancia a la que la energía es cero",
+        "melting_delta": "dispersión de la distancia entre dos vecinos",
+        "melting_a": "distancia entre vecinos en la red en reposo",
+        "melting_c": "rigidez de la fuerza entre dos vecinos",
+        "melting_V": "energía de dos átomos, el potencial de Lennard-Jones",
+        "melting_U": "energía almacenada entre los átomos",
+        "melting_Q": "calor aportado",
+        "melting_R": "constante de los gases"
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "tonethroughnoise": {
+      "at": {
+        "gap": "Egy hang szól, és újra meg újra kimarad egy pillanatra. Ha a rés csendes marad, azonnal halljuk. Ha erős zaj tölti ki, a hang mintha tovább szólna mögötte, pedig hiányzik.",
+        "try": "Kapcsolja be a hangot, és töltse ki a réseket csenddel vagy zajjal. Aztán tolja a zajt egy oktávval feljebb: ugyanolyan erős, de a rés újra ott van. Nem mindenki hallja egyformán."
+      },
+      "view_rounds": "Három rés egy hangban, jobbra az idő, felfelé a hangmagasság: fent, ami szól, lent, amit a modell szerint hallunk.",
+      "view_limit": "Milyen hangos lehet egy hang az egyes magasságokon, hogy a zaj elfedje, és pontként az oldal hangja.",
+      "view_trick": "Kétszer a szint a fülben 1000 Hz-en az idő múlásával, hiányzó és tovább szóló hanggal: balra 1000 Hz körüli zajjal, jobbra 2000 Hz körülivel.",
+      "view": {
+        "sounds": "Ami szól",
+        "heard": "Amit hallunk, a modell szerint",
+        "gap": "rés {{ms}} ms"
+      },
+      "limit": {
+        "hides": "ilyen hangos hangokat tud a kitöltés elfedni",
+        "below": "{{db}} dB-lel kevesebb: a hang mintha tovább szólna",
+        "tone": "az oldal hangja",
+        "caption": "A világos sáv azt mutatja, milyen magasságok vannak a zajban. Ha a pont a szaggatott vonal alatt van, a modellben halljuk tovább szólni a hangot, a felső vonal fölött a rést halljuk."
+      },
+      "trick": {
+        "panel": "zaj {{hz}} Hz-en",
+        "cut": "a hang hiányzik a résben",
+        "through": "a hang tovább szól",
+        "caption": "A szint a fül hangra figyelő szűrőjében a rés előtt, alatt és után (modell, hang 45 dB, zaj 70 dB)."
+      },
+      "play": {
+        "title": "Töltse ki a rést",
+        "hint": "A hang 1000 Hz-es, minden körben három réssel. A körök vég nélkül ismétlődnek, amíg meg nem állítja.",
+        "fill": "A résben van",
+        "fills": {
+          "silence": "csend",
+          "noise": "zaj"
+        },
+        "in_gap": "A hang a résben",
+        "in_gaps": {
+          "cut": "hiányzik",
+          "through": "tovább szól"
+        },
+        "high": "Magasabb zaj",
+        "back": "Zaj a hangnál",
+        "tone_db": "A hang erőssége",
+        "tone_db_hint": "Decibelben. 10 dB-lel több tízszeres teljesítmény.",
+        "noise_db": "A zaj erőssége",
+        "noise_db_hint": "A teljes zaj együtt, minden magasságán.",
+        "noise_hz": "A zaj magassága",
+        "noise_hz_hint": "A sávjának közepe. A jel a hangnál áll, 1000 Hz-nél.",
+        "wide_oct": "A zaj szélessége",
+        "wide_oct_hint": "Hány oktávot fog át. A szélesebb azt jelenti: ugyanannyi teljesítmény több magasságra elosztva.",
+        "octaves": "oktáv",
+        "gap_ms": "A rés hossza",
+        "gap_ms_hint": "A hang két rés között 250 ms-ig szól. A jelig, amely szintén 250 ms, a benyomás a kísérletekben egyértelmű volt.",
+        "sound_hint": "Először vegye halkra. A hangot és a zajt a böngészője számolja. Hogy milyen hangosan érkeznek, azt az oldal nem tudja, csak az arányuk helyes. Semmit sem tárolunk.",
+        "caption": "A vékony vonal a hang, a mezők a zaj. A pontozott azt jelenti: bizonytalan. A függőleges vonal a hanggal együtt halad.",
+        "limit_tile": "Eddig fed el hangokat",
+        "spare_tile": "A hang ennyivel van alatta",
+        "louder_tile": "A hanggal ennyivel hangosabb",
+        "status": {
+          "silence": "A modellben halljuk a rést: a csend nem fed el ilyen erős hangot.",
+          "gap": "A modellben halljuk a rést: a hang {{db}} dB-lel túl hangos ahhoz, hogy ez a zaj elfedje.",
+          "edge": "A zaj elfedhetné a hangot, de csak {{db}} dB tartalékkal. Hogy tovább szólni halljuk-e, bizonytalan.",
+          "on": "A modellben tovább szólni halljuk a hangot, pedig hiányzik: {{db}} dB-lel van az alatt, amit a zaj elfedhetne.",
+          "real_heard": "A hang valóban tovább szól, és a modellben ezt halljuk is: a tartományában {{db}} dB-lel több jut a fülbe, mint nélküle.",
+          "real_hidden": "A hang valóban tovább szól, de a zaj elfedi: a tartományában csak {{db}} dB-lel több jut a fülbe, mint nélküle.",
+          "long": "250 ms-nál hosszabb réseknél a benyomás gyengül."
+        }
+      },
+      "sweet": {
+        "answer": "Igen, néha. A trükk: a zaj nem árulja el a fülnek, hogy a hang tovább szól-e mögötte, vagy hiányzik. A kettő szinte egyformán érkezik. A rés előtt és után a hang ott van, ezért az agy a legkézenfekvőbbet feltételezi: végig ott volt, csak elfedve.",
+        "numbers": "A modellben balra 62,7 dB a hang nélkül és 62,8 dB a hanggal: a különbség 0,07 dB. Jobbra az ugyanolyan erős zaj egy oktávval feljebb van. A hang szűrőjébe szinte semmi sem jut belőle: 12,6 dB a hang nélkül és 45,0 dB a hanggal. Most már lehetetlen nem észrevenni, hogy hiányzik.",
+        "picture": "Ezért nem az számít, hogy a zaj hangos, hanem hogy ott hangos-e, ahol a hang van. A közbeeső csend pedig zavar: egy 1972-es kísérletben egy zaj három hangerő között váltakozott, és a leghalkabb végig szólni látszott. Ha 50 ms csend volt a hangok között, a benyomás elmaradt."
+      },
+      "model": {
+        "intro": "Az oldal olyan kérdést tesz fel, amelyet ki lehet számolni: ha a hang tovább szólt volna, elfedte volna-e a zaj? A fül mintha sok szűrővel bontaná fel a hangokat. A számítás azzal az eggyel történik, amelynek közepe a hangon van.",
+        "filter": "Ennyit enged át a szűrő egy f frekvenciájú hangból: magánál a hangnál mindent, mellette gyorsan egyre kevesebbet.",
+        "filter_numbers": "1000 Hz-en a szűrő mintegy 133 Hz széles (Glasberg és Moore képlete, 1990), p körülbelül 30.",
+        "passed": "Az f₁ és f₂ közötti zajból annyi jut át, mintha a szűrő B hertzet egészben átengedne belőle, a többit pedig egyáltalán nem.",
+        "limit": "Legfeljebb ilyen hangos lehet egy hang, hogy a zaj elfedje: a teljesítménye ekkor K-szorosa a szűrőben lévő zajénak. Ehhez jön, amit csendben sem hallunk. Hogy a kettő összeadódik, az az oldal feltevése.",
+        "limit_numbers": "K = 0,4 azt jelenti: 4 dB-lel a szűrőben lévő zaj alatt. A kezdeti zaj, 70 dB egy oktávon 1000 Hz körül, így 58,8 dB-ig fed el hangokat. A 45 dB-es hang 13,8 dB-lel van ez alatt. Három oktávra elosztva ugyanennyi zaj 5,4 dB-lel kevesebbet fed el.",
+        "louder": "Ennyivel hangosabb a szűrőben, ha a hang a zaj alatt tovább szól. Ha éppen még el van fedve, ez 1,5 dB, az alatt kevesebb.",
+        "warren": "Hogy halljuk azt, ami el lehetne fedve, Warren, Obusek és Ackroff mérte meg 1972-ben. A hang azonban nem lehetett egészen olyan hangos: 1000 Hz-en, keskeny zajjal a határ mintegy 10 dB-lel volt az alatt, amit a zaj elfedett (az ábrájukról leolvasva, hat ember átlaga). Az oldal csak ezt a távolságot veszi át; más kísérletekben nagyobb vagy kisebb volt. Az ábra szintjeit olyan hallásküszöbtől számolják, amelyet az erősebb hanggal váltakozva mértek, ezért nem vethetők össze az oldal dB-értékeivel.",
+        "notch": "Ha a zajukban éppen a hangnál volt lyuk, 700-tól 1400 Hz-ig, ott a benyomás összeomlott. Az számít tehát, hogy a zaj ugyanazokat a helyeket ingerli-e a fülben, mint a hang.",
+        "time": "A képlet nem ismeri az időt. Verschuure 1978-ban akkor találta egyértelműnek a benyomást, ha a hang és a zaj is 50–250 ms hosszú; hosszabbaknál kevésbé világos. Ezen az oldalon a hang két rés között 250 ms-ig szól. Warren 300 ms-mal dolgozott. Amikor széles zaj mögött egy keskenyet kellett kiegészíteni, 15 emberből 8 akár 20 másodpercig is tovább hallotta.",
+        "to_masking": "Mit fed el egy hang maga mellett, és hogyan használják ezt a zenefájlok:",
+        "to_cochlea": "Honnan vannak a fül szűrői:"
+      },
+      "computed": {
+        "closed": "Zárt képlet, időlépések nélkül: a szűrő fölötti integrál kézzel megoldható.",
+        "rest": "R az, amit a szűrő az f frekvencián túl még átenged, a hang mindkét oldalán külön. Így érvényes, ha a hang a zajon belül van; ha mellette, a két szél különbsége marad (levezetve).",
+        "rule": "Ezután dönt az oldal: ha a hang hangosabb a határnál, halljuk a rést. Ha legalább 10 dB-lel alatta van, tovább szólni halljuk. A kettő között azt mondja: bizonytalan.",
+        "sound": "A hangszóró zaja 160 hangból áll, véletlen magasságokon a sávján belül. Így azon kívül csendes marad. A hang és a zaj 5 ms alatt váltja egymást.",
+        "left_out": "Kimaradt: hogy a valódi fülben a hangos mély hangok sokkal magasabbakat is elfednek; hogy a szűrő a hangerővel szélesedik; hogy az emberek mennyire különbözően hallanak; és hogy mit tesz közben az agy. A modell csak azt mondja meg, mikor lehetne megtéveszteni."
+      },
+      "symbols": {
+        "W": "átengedett rész",
+        "f": "frekvencia",
+        "f0": "a hang frekvenciája, 1000 Hz",
+        "g": "távolság a hangtól, a frekvenciájának részeként",
+        "p": "a szűrő meredeksége",
+        "b": "a szűrő szélessége a hangnál",
+        "B": "a zaj átengedett szélessége",
+        "edges": "a zaj legalacsonyabb és legmagasabb frekvenciája",
+        "Lmax": "a leghangosabb hang, amelyet a kitöltés elfed",
+        "T": "hallásküszöb csendben",
+        "K": "a hang teljesítménye osztva a szűrőben lévő zajéval, ha éppen el van fedve: 0,4",
+        "N": "a teljes zaj szintje",
+        "Delta": "a szint növekedése a szűrőben a hang miatt",
+        "L": "a hang szintje",
+        "R": "amit a szűrő f-en túl átenged"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tonethroughnoise": {
+          "silence": {
+            "title": "Csendben: 3,37 dB",
+            "setting": "A rés csendes.",
+            "reads": "Painter és Spanias megadja a csendbeli hallásküszöb képletét; 1 kHz-en.",
+            "why": "Azt ellenőrzi, hogy zaj nélkül csak olyan hangok maradnak rejtve, amelyeket amúgy sem hallunk."
+          },
+          "hirsh": {
+            "title": "Három emberrel szemben: 61,16 dB",
+            "setting": "80 dB-es zaj három oktávon 1000 Hz körül.",
+            "reads": "Hirsh, 1948: hertzenként 59,1 dB-es fehér zajban egy 1000 Hz-es hang 74,2 dB-től volt hallható, vagyis 15,1 dB-lel fölötte.",
+            "why": "Egy méréssel ellenőrzi a határt. Három ember egy mindenkire szóló szabállyal szemben: az oldal mintegy 2 dB-lel van feljebb."
+          },
+          "wide": {
+            "title": "Széles zaj: 63,31 dB",
+            "setting": "80 dB-es zaj három oktávon 1000 Hz körül.",
+            "reads": "A határ rögzített arány a szűrőben lévő zajhoz, Scharf szerint 0,4; a szűrő 24,7 · (4,37 · f + 1) Hz széles, f kHz-ben.",
+            "why": "A határt ellenőrzi, amikor a zaj az egész szűrőt kitölti.",
+            "step": "80 dB 2475 Hz-re elosztva hertzenként 46,06 dB. A 132,6 Hz-es szűrő 21,23 dB-t ad hozzá, a 0,4-es arány 3,98 dB-t elvesz."
+          },
+          "page": {
+            "title": "Az oldal kezdetben: 58,75 dB",
+            "setting": "70 dB-es zaj egy oktávon 1000 Hz körül.",
+            "reads": "A szűrő görbéje (1 + p·g)·e^(−p·g), p = 4f/ERB; a küszöb a zaj és a szűrő szorzatának integrálja.",
+            "why": "Az oldal zárt képletét ellenőrzi.",
+            "step": "A szűrő görbéjét 707-től 1414 Hz-ig 20 000 sávban összeadjuk, ahelyett hogy integrálnánk. Szorozva a hertzenkénti zajjal és 0,4-del, hozzáadva a csendbeli küszöböt."
+          },
+          "above": {
+            "title": "Egy oktávval túl magasan: 8,62 dB",
+            "setting": "Ugyanaz a zaj 2000 Hz körül.",
+            "reads": "Ugyanaz a szűrőgörbe, ugyanaz a 0,4-es arány és a csendbeli küszöb.",
+            "why": "Azt ellenőrzi, hogy a hang melletti zaj szinte semmit sem fed el.",
+            "step": "A hang a zaj alatt van, ezért a szűrőnek csak az egyik oldala számít, 1414-től 2828 Hz-ig. 0,0018 Hz jut át. Ez 7,1 dB, a csendbeli küszöbbel együtt 8,62 dB."
+          },
+          "louder": {
+            "title": "Éppen elfedve: 1,46 dB",
+            "setting": "A hang pontosan olyan hangos, amilyet az oldal zaja még elfed.",
+            "reads": "Scharf, 1970, a New York University egyik előadása szerint: az arány mintegy 0,4.",
+            "why": "Azt ellenőrzi, milyen keveset vehetne észre a fül az elfedett hangból.",
+            "step": "A szűrőben lévő zajhoz, melynek teljesítménye 1, hozzájön a 0,4 teljesítményű hang. Az 1,4-es arány 1,46 dB."
+          }
+        }
+      },
+      "symbols": {
+        "tonethroughnoise_Lmax": "a leghangosabb hang, amelyet a kitöltés elfed",
+        "tonethroughnoise_T": "hallásküszöb csendben",
+        "tonethroughnoise_N": "a teljes zaj szintje",
+        "tonethroughnoise_edges": "a zaj legalacsonyabb és legmagasabb frekvenciája",
+        "tonethroughnoise_B": "a zaj átengedett szélessége",
+        "tonethroughnoise_b": "a szűrő szélessége a hangnál",
+        "tonethroughnoise_R": "amit a szűrő f-en túl átenged",
+        "tonethroughnoise_p": "a szűrő meredeksége",
+        "tonethroughnoise_g": "távolság a hangtól, a frekvenciájának részeként",
+        "tonethroughnoise_Delta": "a szint növekedése a szűrőben a hang miatt"
+      }
+    }
+  }
+}

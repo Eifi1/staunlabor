@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "fanboat": {
+      "at": {
+        "cart": "Sur un chariot léger se trouve un ventilateur et, devant lui, une voile. Le ventilateur souffle vers l’avant, en plein dans la voile. Ce faisant, il se pousse lui-même vers l’arrière, et le vent pousse la voile vers l’avant. Les deux sont fixés au même chariot.",
+        "page": "Ici, vous choisissez la voile et voyez le chariot d’en haut : l’air, les deux poussées et ce qu’il en reste."
+      },
+      "view_scene": "Un chariot sur une voie vu d’en haut, avec un ventilateur et une voile ; les points montrent l’air, les flèches en dessous les poussées sur le ventilateur et la voile et leur somme",
+      "view_chart": "Ce qui reste de la poussée du ventilateur, selon l’angle dont la voile dévie l’air",
+      "view_trick": "Quatre barres : la poussée du même ventilateur, retourné sans voile, puis devant trois voiles",
+      "push": {
+        "fan": "sur le ventilateur",
+        "sail": "sur la voile",
+        "net": "au total"
+      },
+      "chart": {
+        "most": "tirets : le maximum possible",
+        "axis": "déviation de l’air",
+        "caption": "Ce qui reste de la poussée du ventilateur : au-dessus de zéro vers l’avant, en dessous vers l’arrière. Le frottement des roues n’est pas déduit. Le point est votre voile. En tirets : la voile capte tout l’air, et celui-ci ne perd pas de vitesse."
+      },
+      "ways": {
+        "round": "ventilateur retourné, sans voile",
+        "ideal": "voile qui dévie de 120°, sans perte",
+        "cup": "voile qui dévie de 120°, avec perte",
+        "flat": "voile plate",
+        "caption": "La poussée vers l’avant avec le même ventilateur, en part de ce qu’il donne seul. Perte : l’air garde 78 % de sa vitesse."
+      },
+      "play": {
+        "title": "Soufflez dans votre propre voile",
+        "hint": "Que fait le chariot avec la voile plate ? Choisissez ensuite les trois autres et observez dans quelle direction l’air quitte le chariot.",
+        "sail": "La voile",
+        "sail_down": "Couchée",
+        "sail_small": "Trop petite",
+        "sail_flat": "Plate",
+        "sail_cup": "Creuse",
+        "caught": "Air capté",
+        "caught_hint": "Le reste continue vers l’avant, à côté de la voile.",
+        "turn": "Déviation de l’air",
+        "turn_hint": "90° : l’air part sur les côtés. Au-delà, la voile le renvoie ; à 180°, il repartirait droit en arrière.",
+        "kept": "Vitesse après la voile",
+        "kept_hint": "Ce que l’air garde en étant dévié. Avec une voile plate, cela ne change rien.",
+        "jet": "Vent du ventilateur",
+        "jet_hint": "Deux fois plus vite donne quatre fois la poussée.",
+        "friction": "Frottement des roues",
+        "friction_hint": "Si la poussée est plus petite, le chariot reste sur place.",
+        "fan": "Sur le ventilateur, vers l’arrière",
+        "fan_note": "{{air}} g d’air par seconde",
+        "sail_push": "Sur la voile, vers l’avant",
+        "net": "Reste",
+        "net_note": "{{pct}} % du ventilateur, avant frottement",
+        "enough": "La voile doit capter",
+        "enough_note": "au-delà, elle pousse vers l’avant",
+        "metre": "Le premier mètre dure",
+        "stands": "le chariot est à l’arrêt",
+        "end": "Vitesse finale",
+        "end_note": "sur une voie sans fin",
+        "caption": "Vu d’en haut ; l’avant est à droite. Le chariot est dessiné plus grand que sa voie, l’air plus lent qu’en réalité. La voie s’arrête au bout d’un mètre. Les flèches sont à l’échelle de la poussée du ventilateur ; le frottement n’est pas dessiné.",
+        "status": {
+          "forward": "Le chariot roule vers l’avant. Il reste {{pct}} % de la poussée du ventilateur, car la voile renvoie de l’air vers l’arrière.",
+          "back": "Le chariot roule vers l’arrière, avec {{pct}} % de la poussée du ventilateur : trop d’air passe à côté de la voile.",
+          "alone": "Le chariot roule vers l’arrière, avec toute la poussée du ventilateur : aucune voile ne capte l’air.",
+          "balance": "Le chariot ne bouge pas : autant le ventilateur pousse vers l’arrière, autant la voile pousse vers l’avant.",
+          "held": "Le chariot ne bouge pas : il reste bien {{pct}} % de la poussée du ventilateur, mais le frottement des roues la retient."
+        },
+        "enough_all_note": "même alors, le chariot reste seulement sur place"
+      },
+      "model": {
+        "intro": "Qui rejette de l’air est poussé dans l’autre sens. Cela vaut pour le ventilateur et pour la voile. Pour le chariot entier, seul compte donc ce qui le quitte : avant la mise en marche, l’air est au repos ; ensuite, il emporte de la quantité de mouvement, c’est-à-dire masse fois vitesse, et le chariot reçoit la poussée inverse.",
+        "fan": "La poussée sur le ventilateur, vers l’arrière : la masse d’air par seconde fois sa vitesse. À 3 m/s dans un jet de 20 cm de diamètre, cela fait 113 g par seconde et 0,340 N.",
+        "sail": "La poussée sur la voile, vers l’avant. Si la voile ne fait qu’arrêter l’air (90°), le cosinus est nul et la poussée est égale à celle sur le ventilateur. Si elle le renvoie, le cosinus est négatif et la poussée augmente.",
+        "sum": "Les deux ensemble. Le crochet contient exactement ce qui quitte le chariot vers l’avant : l’air qui passe à côté et l’air dévié. S’il est négatif, il en part davantage vers l’arrière, et le chariot est poussé vers l’avant.",
+        "answer": "La réponse dans ce modèle : oui, on peut souffler dans sa propre voile, mais seulement si elle renvoie l’air. Une voile plate annule exactement la poussée du ventilateur, et le chariot ne bouge pas. Une voile creuse qui dévie tout l’air de 120° en laisse 39 %, et le chariot roule vers l’avant. Pour cela, elle doit capter plus de 72 % de l’air. Avec une voile plate qui ne capte que la moitié de l’air, le chariot recule avec la moitié de la poussée ; sans voile, avec toute la poussée."
+      },
+      "computed": {
+        "motion": "Ce qui accélère le chariot : la poussée restante, moins le frottement et moins ce qu’il faut pour entraîner l’air au repos en roulant. Ce dernier frein croît avec la vitesse. Si le frottement dépasse la poussée restante, le chariot reste sur place.",
+        "run": "Le chemin après le temps t, dans le sens de la poussée restante. La vitesse s’approche de sa valeur finale, ici avec une constante de temps de 7,1 s. Avec la voile creuse, le premier mètre dure 4,1 s ; sans voile, 2,4 s.",
+        "values": "D’où viennent les chiffres : la masse, 580 g pour le chariot et 225 g pour la voile, est celle d’un appareil scolaire (PASCO ME-9485). Que l’air garde 78 % de sa vitesse découle d’une mesure de la NACA de 1954 : un hémisphère derrière une tuyère déviait le jet de 120° ; sans perte, cela donnerait 50 % d’inversion de poussée, on en a mesuré 39 %. Ce jet était bien plus rapide ; l’appliquer à un ventilateur est une hypothèse. Le vent, le diamètre du jet et le frottement sont eux aussi supposés.",
+        "real": "Et en réalité ? Avec une voile plate, les démonstrations ne s’accordent pas. À l’université du Maryland, le chariot reste sur place. Le fabricant, PASCO, annonce une petite accélération vers l’avant, car l’air rebondit un peu sur la voile, et conseille une assiette en carton courbée pour l’augmenter. À l’université de Californie à Santa Barbara, il roule lentement vers l’avant, mais seulement à la vitesse élevée. Cela concorde avec le modèle : avec le frottement réglé ici, la voile doit dévier l’air de plus de 94° environ avant que rien ne bouge. Nous n’avons trouvé aucune force mesurée sur un tel chariot.",
+        "left_out": "Laissés de côté : le jet qui s’élargit et entraîne de l’air, la pression sur la voile qui agit en retour sur le ventilateur, l’air qui quitte la voile dans de nombreuses directions, le ventilateur qui brasse plus ou moins d’air en roulant, et le vent de la marche sur le chariot."
+      },
+      "sweet": {
+        "trick": "L’astuce est de ne pas regarder le ventilateur et la voile, mais l’air qui quitte le chariot. S’il part sur les côtés, il ne se passe rien. S’il part vers l’arrière, le chariot avance. Pour cela, nul besoin de voile : il suffit de retourner le ventilateur pour avoir toute la poussée. La meilleure voile ne ferait qu’égaler ce résultat, si elle renvoyait tout l’air droit en arrière sans perte.",
+        "plane": "Sur certains avions à réaction, c’est justement ce qui sert. Après l’atterrissage, des coquilles se referment derrière le réacteur et renvoient le jet vers l’avant : c’est l’inversion de poussée, et le réacteur freine. Dans des essais de la NACA de 1955, un hémisphère plus grand atteignait jusqu’à 82 % de la poussée, en sens inverse.",
+        "boat": "Un bateau a lui aussi avancé ainsi. En 2011, l’émission de télévision « MythBusters » a placé une voile devant l’hélice d’un hydroglisseur de marais. Il a atteint environ 5 km/h vers l’avant ; avec l’hélice retournée et sans voile, c’était 32 km/h. Si la résistance de l’eau croît avec le carré de la vitesse, ce qui n’est vrai qu’en gros, il restait avec la voile environ 2 % de la poussée.",
+        "links": "Pour en savoir plus sur la poussée de l’eau et de l’air projetés, et sur la voile dans le vent :"
+      },
+      "symbols": {
+        "F": "poussée sur le ventilateur, vers l’arrière",
+        "S": "poussée sur la voile, vers l’avant",
+        "mdot": "masse d’air par seconde",
+        "v": "vitesse de l’air du ventilateur",
+        "rho": "masse volumique de l’air",
+        "d": "diamètre du jet",
+        "c": "part de l’air que la voile capte",
+        "e": "part de sa vitesse que l’air garde",
+        "theta": "angle dont la voile dévie l’air",
+        "M": "masse du chariot et de la voile",
+        "u": "vitesse du chariot",
+        "R": "frottement des roues",
+        "uend": "vitesse finale",
+        "tau": "constante de temps",
+        "x": "chemin parcouru par le chariot",
+        "t": "temps"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fanboat_F": "poussée sur le ventilateur, vers l’arrière",
+        "fanboat_S": "poussée sur la voile, vers l’avant",
+        "fanboat_mdot": "masse d’air par seconde",
+        "fanboat_v": "vitesse de l’air du ventilateur",
+        "fanboat_rho": "masse volumique de l’air",
+        "fanboat_d": "diamètre du jet",
+        "fanboat_c": "part de l’air que la voile capte",
+        "fanboat_e": "part de sa vitesse que l’air garde",
+        "fanboat_theta": "angle dont la voile dévie l’air",
+        "fanboat_M": "masse du chariot et de la voile",
+        "fanboat_R": "frottement des roues",
+        "fanboat_uend": "vitesse finale",
+        "fanboat_tau": "constante de temps",
+        "fanboat_x": "chemin parcouru par le chariot",
+        "fanboat_t": "temps"
+      },
+      "cases": {
+        "fanboat": {
+          "flat": {
+            "title": "Voile plate : deux poussées égales",
+            "setting": "La voile capte tout l’air et le dévie de 90°, donc sur les côtés.",
+            "reads": "La force sur la voile est aussi grande que celle sur le ventilateur : rapport 1.",
+            "why": "Vérifie le cas où tout s’annule. Dans la démonstration de l’université du Maryland, le chariot reste sur place."
+          },
+          "half": {
+            "title": "Dévié de 120°, sans perte : 50 %",
+            "setting": "La voile capte tout l’air, le dévie de 120°, et il garde toute sa vitesse.",
+            "reads": "Sans perte de pression, une déviation de 120° donnerait 50 % d’inversion de poussée.",
+            "why": "Vérifie le cosinus : ce qui pousse ici vers l’avant freine là-bas un avion à réaction."
+          },
+          "cup": {
+            "title": "Dévié de 120°, mesuré : 39 %",
+            "setting": "La voile creuse de la page. L’air garde 78 % de sa vitesse.",
+            "reads": "Un hémisphère derrière une tuyère a donné 39 % d’inversion en déviant le jet de 120°.",
+            "why": "Pas une vérification indépendante : les 78 % sont choisis d’après cette mesure, 39 sur 50. Le cas montre qu’ils sont bien employés."
+          },
+          "fan": {
+            "title": "Le ventilateur seul : 0,3405 N",
+            "setting": "La voile est couchée, le vent est de 3 m/s, le jet a 20 cm de diamètre.",
+            "reads": "La poussée est le débit massique fois la différence de vitesse.",
+            "why": "Vérifie la grandeur de la force, pas seulement des rapports.",
+            "step": "Surface : π · (0,1 m)² = 0,031416 m². Air par seconde : 1,2041 kg/m³ · 0,031416 m² · 3 m/s = 0,11348 kg/s. Fois 3 m/s : 0,3405 N."
+          },
+          "enough": {
+            "title": "Ce que la voile creuse doit capter : 71,94 %",
+            "setting": "Déviation de 120°, 78 % de la vitesse gardée. On cherche la part de l’air pour laquelle le chariot reste tout juste immobile.",
+            "reads": "Une voile trop petite n’annule pas toute la poussée du ventilateur, et le chariot recule.",
+            "why": "Vérifie que l’air qui passe à côté et l’air dévié sont bien mis en balance.",
+            "step": "L’air capté donne à la voile 1 + 0,39 = 1,39 fois la poussée qu’il a donnée au ventilateur. À l’équilibre, 1,39 · c = 1, donc c = 1/1,39 = 71,94 %."
+          },
+          "metre": {
+            "title": "Le premier mètre : 4,146 s",
+            "setting": "La voile creuse, 3 m/s de vent, 0,02 N de frottement, 805 g.",
+            "reads": "Le chariot pèse environ 580 g, la voile environ 225 g ; l’inversion est de 39 %.",
+            "why": "Vérifie la course par un calcul en pas d’une milliseconde.",
+            "step": "Poussée restante : 0,39 · 0,34045 N = 0,13278 N. Vitesse finale : (0,13278 − 0,02) N / 0,11348 kg/s = 0,9938 m/s. Constante de temps : 0,805 kg / 0,11348 kg/s = 7,0935 s. Pour x = 1 m, la parenthèse doit valoir 1,006 s ; c’est le cas à t = 4,146 s."
+          }
+        }
+      }
+    }
+  }
+}

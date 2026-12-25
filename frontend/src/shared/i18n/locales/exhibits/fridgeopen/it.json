@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "fridgeopen": {
+      "at": {
+        "kitchen": "Fa caldo, e in cucina c’è un apparecchio pieno di freddo. Perché allora non aprire la porta e rinfrescare la cucina?",
+        "page": "Qui un frigo sta in una cucina chiusa. Fasce colorate mostrano quanto calore prende davanti e cede dietro. Sotto scorre un giorno intero."
+      },
+      "view_scene": "Una cucina con un frigo; fasce mostrano il calore preso, quello ceduto e l’elettricità; sotto, la temperatura della cucina in un giorno per tre disposizioni",
+      "view_trick": "Calore che entra in cucina in funzione del coefficiente di prestazione: orizzontale all’interno, calante con il retro all’aperto",
+      "play": {
+        "title": "Lasciarlo aperto un giorno",
+        "hint": "Aprite prima la porta, poi mettete il retro all’aperto. Spostate entrambe le volte il coefficiente di prestazione: una volta cambia la giornata, l’altra no.",
+        "setup": "Come sta il frigo",
+        "setup_open": "Porta aperta",
+        "setup_closed": "Porta chiusa",
+        "setup_outside": "Aperta, retro all’aperto",
+        "name": {
+          "open": "aperto",
+          "closed": "chiuso",
+          "outside": "retro all’aperto"
+        },
+        "band": {
+          "drawn": "preso",
+          "released": "ceduto",
+          "electric": "elettricità"
+        },
+        "after": "dopo {{hours}} h",
+        "outdoors": "all’aperto",
+        "cop": "Coefficiente di prestazione",
+        "cop_hint": "Quanto calore la macchina prende davanti per ogni unità di elettricità. Circa 2 nei frigoriferi.",
+        "power": "Elettricità in funzione",
+        "power_hint": "Quanto assorbe il compressore. Con la porta aperta qui funziona sempre, con la porta chiusa solo per portare fuori i 40 W di calore che filtrano dalle pareti.",
+        "area": "Superficie della cucina",
+        "area_hint": "Più grande è la cucina, più muri e mobili devono scaldarsi con lei.",
+        "loss": "Calore da muri e fessure",
+        "loss_hint": "Quanto la cucina passa all’ambiente a 20 °C per ogni kelvin di differenza. 0 sarebbe una cucina perfettamente isolata.",
+        "status": {
+          "open": "No: in cucina restano {{watts}} W, esattamente l’elettricità. Dopo un giorno è a {{day}} °C.",
+          "closed": "Anche chiuso riscalda, in media con {{watts}} W. Dopo un giorno la cucina è a {{day}} °C.",
+          "outside": "Così raffredda: {{watts}} W passano dalla cucina all’esterno. Dopo un giorno è a {{day}} °C.",
+          "rests": "Dopo {{hours}} h la cucina è a {{day}} °C, fredda come l’interno del frigo. Da allora funziona solo per mantenerla così.",
+          "weak": "Dalle pareti qui filtra più di quanto questa macchina riesca a portare fuori: anche chiusa funziona sempre e riscalda con {{watts}} W, e dentro si resta sopra i 5 °C. Dopo un giorno la cucina è a {{day}} °C."
+        },
+        "gain": "Calore verso la cucina",
+        "hour": "Variazione dopo 1 ora",
+        "day": "Cucina dopo un giorno",
+        "settles": "Temperatura finale",
+        "settles_never": "nessuna fine: nulla esce",
+        "capacity": "Capacità termica della cucina",
+        "capacity_note": "costante di tempo {{hours}} h",
+        "kwh": "Elettricità quel giorno",
+        "caption": "Ogni fascia è larga quanto la sua parte del calore ceduto; con la porta chiusa sono medie tra funzionamento e pausa. Curve: un giorno per le tre disposizioni, all’inizio a 20 °C come l’ambiente. La scala si adatta, e il giorno dura qui 12 s."
+      },
+      "trick": {
+        "axis": "coefficiente di prestazione",
+        "caption": "Calore che una macchina da 100 W elettrici porta in cucina. Sotto la linea tratteggiata lo toglie."
+      },
+      "model": {
+        "intro": "Un frigo non produce freddo, sposta calore: dal suo interno ai tubi caldi sul retro. Non accade da solo, serve elettricità. Alla fine anche questa elettricità diventa calore ed esce dal retro.",
+        "moved": "Ciò che esce dietro è quanto è stato preso davanti, più l’elettricità. Con 100 W di elettricità e un coefficiente di prestazione di 2, sono 200 W davanti e 300 W dietro.",
+        "kept": "(a) Porta aperta, tutto nella stessa stanza: il calore preso viene dalla cucina e vi ritorna. Resta l’elettricità. (b) Retro all’aperto: il calore preso ha lasciato la cucina.",
+        "answer": "La risposta: no, un frigo aperto non rinfresca la cucina, la riscalda. In questo modello è più calda di 0,2 K dopo un’ora e a 22,9 °C invece di 20 dopo un giorno. Davanti alla porta aperta fa comunque fresco; dietro l’apparecchio fa tanto più caldo.",
+        "closed": "Anche il frigo chiuso riscalda la cucina. Ciò che prende è prima filtrato attraverso le sue pareti, qui 40 W, e di nuovo resta l’elettricità. Ma allora funziona di rado: sono in media 20 W, e dopo un giorno la cucina è a 20,6 °C. Qui una macchina migliore aiuta, perché con un coefficiente di prestazione di 4 bastano 10 W. La porta aperta nuoce perché la macchina non riposa mai."
+      },
+      "computed": {
+        "balance": "La cucina come un unico corpo con una sola temperatura: ciò che entra la scalda, e più è calda, più cede all’ambiente.",
+        "course": "La soluzione: la cucina si avvicina alla temperatura finale, prima in fretta, poi sempre più lentamente. Qui la costante di tempo è 27,5 h, e la fine sarebbe a 25 °C con la porta aperta, 21 °C chiusa e 10 °C con il retro all’aperto.",
+        "capacity": "Con l’aria si scaldano anche muri e mobili. Si prende un valore fisso per ogni metro quadrato di pavimento; 12 m² danno 1,98 MJ/K.",
+        "values": "I valori: 165 000 J/(K·m²) è quanto la norma ISO 13790 prende per edifici di tipo medio, qui secondo la libreria di programmi del Lawrence Berkeley National Laboratory. Un coefficiente di prestazione intorno a 2 è indicato dal RP-Energie-Lexikon. Si suppongono 100 W di elettricità, i 20 W/K della cucina e 40 W di calore che filtrano dalle pareti del frigo chiuso; con un coefficiente di 2 ciò dà in media i 20 W di un apparecchio parsimonioso, e il compressore funziona un quinto del tempo. Da queste ipotesi dipende quanto si scalda, ma non che si scaldi.",
+        "stored": "Un’eccezione all’inizio: nel frigo ci sono cose fredde, che scaldandosi assorbono calore. 10 kg, contati come acqua, richiedono 0,17 kWh da 5 a 20 °C, quanto l’elettricità fornisce in 1,7 h. Per quel tempo la cucina può perfino rinfrescarsi un po’. Ma questa riserva l’ha già pagata prima, quando fu raffreddata. Il modello la trascura.",
+        "left_out": "Trascurati: il calore che filtra di più nel frigo quando la cucina si scalda, l’aria che si scalda più in fretta dei muri, gli angoli caldi e freddi, la lampada, l’umidità che gela sulla superficie fredda, sole, persone e fornelli, e il coefficiente di prestazione che cambia con le temperature. Con il retro all’aperto, anche lì l’aria è a 20 °C. Qui il frigo non raffredda la cucina sotto i 5 °C: allora il termostato lo spegne."
+      },
+      "sweet": {
+        "trick": "È perché il frigo è troppo debole? No. Una macchina migliore prende più calore davanti, ma ne cede esattamente altrettanto in più dietro. Nella stessa stanza si annulla: che il coefficiente di prestazione sia 0,5 o 5, con la porta aperta restano in cucina i 100 W di elettricità.",
+        "outdoors": "Conta dove sta il retro. All’aperto cede lì il calore, e allora conta il coefficiente di prestazione: dalla cucina escono da 50 W con 0,5 fino a 500 W con 5. Così il frigo di questa pagina la porterebbe a 14,2 °C in un giorno. Un condizionatore con unità esterna sta così: il lato freddo nella stanza, quello caldo all’aperto.",
+        "links": "La stessa macchina, girata per riscaldare:"
+      },
+      "symbols": {
+        "in": "calore preso davanti al secondo",
+        "out": "calore ceduto dietro al secondo",
+        "P": "potenza elettrica con la macchina in funzione",
+        "eps": "coefficiente di prestazione in raffreddamento",
+        "q": "calore che entra in cucina al secondo",
+        "C": "capacità termica della cucina",
+        "T": "temperatura della cucina",
+        "T0": "temperatura dell’ambiente e all’inizio",
+        "K": "perdita di calore della cucina per kelvin",
+        "t": "tempo",
+        "tau": "costante di tempo",
+        "A": "superficie del pavimento della cucina",
+        "cA": "capacità termica per metro quadrato di pavimento"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fridgeopen_out": "calore ceduto dietro al secondo",
+        "fridgeopen_P": "potenza elettrica con la macchina in funzione",
+        "fridgeopen_eps": "coefficiente di prestazione in raffreddamento",
+        "fridgeopen_T": "temperatura della cucina",
+        "fridgeopen_T0": "temperatura dell’ambiente e all’inizio",
+        "fridgeopen_K": "perdita di calore della cucina per kelvin",
+        "fridgeopen_t": "tempo",
+        "fridgeopen_tau": "costante di tempo",
+        "fridgeopen_A": "superficie del pavimento della cucina",
+        "fridgeopen_cA": "capacità termica per metro quadrato di pavimento",
+        "fridgeopen_E": "elettricità in un giorno",
+        "fridgeopen_d": "parte del tempo in cui la macchina funziona"
+      },
+      "cases": {
+        "fridgeopen": {
+          "moved": {
+            "title": "Dietro escono 300 W",
+            "setting": "100 W di elettricità, coefficiente di prestazione 2, porta aperta.",
+            "reads": "Il coefficiente in riscaldamento supera di uno quello in raffreddamento; per un frigo quest’ultimo è circa 2.",
+            "why": "Verifica il cuore della risposta: dietro esce più di quanto entra davanti. (2 + 1) · 100 W = 300 W."
+          },
+          "economical": {
+            "title": "Un giorno chiuso: 0,5 kWh",
+            "setting": "Porta chiusa, 100 W per un quinto del tempo.",
+            "reads": "L’apparecchio più parsimonioso prodotto negli USA consuma circa mezzo kilowattora al giorno, pari a 20 W continui.",
+            "why": "Mostra da dove viene il quinto: dai 40 W che qui filtrano dalle pareti; sono scelti secondo questa fonte. La pagina calcola 0,48 kWh, il 4 % in meno della cifra arrotondata."
+          },
+          "sealed": {
+            "title": "Cucina isolata: 4,364 K in più dopo un giorno",
+            "setting": "Porta aperta, 100 W, 12 m²; nulla passa da muri e fessure.",
+            "reads": "L’energia non scompare. In un sistema isolato la sua somma resta uguale.",
+            "why": "Verifica la risposta con la sola conservazione dell’energia, senza sapere nulla dell’interno del frigo: qualcosa entra solo dal cavo.",
+            "step": "100 W · 86 400 s = 8,64 MJ. Diviso per 165 000 J/(K·m²) · 12 m² = 1,98 MJ/K dà 4,364 K."
+          },
+          "day": {
+            "title": "22,911 °C dopo un giorno",
+            "setting": "La cucina della pagina, porta aperta.",
+            "reads": "La temperatura di un corpo si avvicina alla fine esponenzialmente, con la costante di tempo C/K.",
+            "why": "Verifica l’andamento nel tempo quando la cucina perde anche calore.",
+            "step": "τ = 1,98 MJ/K : 20 W/K = 27,5 h, e e^(−24/27,5) = 0,4178. Alla fine sarebbero 100 W : 20 W/K = 5 K in più. Quindi 20 + 5 · (1 − 0,4178) = 22,911 °C."
+          },
+          "outdoors": {
+            "title": "Retro all’aperto: 14,178 °C",
+            "setting": "La cucina della pagina dopo un giorno, il retro del frigo all’aperto.",
+            "reads": "In un condizionatore con unità esterna il calore viene ceduto fuori, all’ambiente.",
+            "why": "Verifica il caso opposto: la stessa macchina raffredda appena il suo lato caldo non è più in cucina.",
+            "step": "La cucina perde 2 · 100 W = 200 W. Alla fine sarebbero 200 W : 20 W/K = 10 K in meno. Con 0,4178 dopo un giorno: 20 − 10 · (1 − 0,4178) = 14,178 °C."
+          },
+          "rests": {
+            "title": "Fredda come il frigo dopo 5,5 h",
+            "setting": "Retro all’aperto, 200 W, coefficiente di prestazione 5, una cucina isolata di 8 m².",
+            "reads": "La somma dell’energia resta uguale: ciò che manca alla cucina è stato portato fuori.",
+            "why": "Verifica l’istante in cui il termostato lascia riposare la macchina. Non raffredda la cucina oltre i 5 °C.",
+            "step": "165 000 J/(K·m²) · 8 m² = 1,32 MJ/K, per 15 K fanno 19,8 MJ. Diviso per 5 · 200 W = 1000 W dà 19 800 s = 5,5 h."
+          }
+        }
+      }
+    }
+  }
+}

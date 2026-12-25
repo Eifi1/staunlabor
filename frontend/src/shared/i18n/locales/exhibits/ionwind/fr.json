@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "ionwind": {
+      "at": {
+        "wires": "Quelques fils fins, derrière eux une grille reliée à la terre, et rien que de l’air entre les deux. Quand les fils sont sous 20 000 volts, la flamme de la bougie derrière la grille se penche. Rien ne tourne.",
+        "page": "Ici, vous réglez la tension et l’écart, et vous voyez combien de vent en sort et ce qu’il coûte. La page explique l’expérience, ce n’est pas un mode d’emploi pour la construire."
+      },
+      "view_scene": "Les fils, la grille, les ions entre les deux et la bougie derrière",
+      "view_chart": "Le vent à chaque tension",
+      "view_trick": "Le trajet d’un ion dans l’air et dans le vide",
+      "play": {
+        "title": "Mettre sous tension",
+        "hint": "Augmentez la tension et rapprochez les fils de la grille. Trop près, et il y a des étincelles au lieu du vent.",
+        "edge": "Juste avant l’étincelle",
+        "voltage": "Tension",
+        "voltage_hint": "Entre les fils et la grille reliée à la terre. Le vent croît avec ce qui dépasse la tension de seuil.",
+        "gap": "Écart",
+        "gap_hint": "Des fils à la grille. Plus près donne plus de vent, mais moins de poussée par watt.",
+        "onset": "Tension de seuil",
+        "onset_hint": "À partir d’ici, le fil crée des ions. Elle dépend du fil, de l’écart et de l’air ; la page suppose 7 kV.",
+        "area": "Surface",
+        "area_hint": "Le vent sort de cette surface. Elle change la poussée et la puissance, pas la vitesse.",
+        "wind_short": "Vent",
+        "caption": "À gauche, les fils fins vus en bout, comme des points ; au milieu, la grille. Entre les deux dérivent les ions (plus il y a de poussée, plus il y a de points) ; les traits sont l’air entraîné. Tout est dessiné bien plus lentement qu’en réalité.",
+        "status": {
+          "wind": "Il souffle à {{wind}} m/s. La poussée de {{force}} mN porterait {{grams}} g et demande {{power}} W.",
+          "off": "Jusqu’à {{onset}} kV, le fil ne crée pas d’ions ici : pas de courant, pas de vent, la flamme est droite.",
+          "spark": "{{kv}} kV sur {{gap}} mm : des étincelles jaillissent, et la page ne calcule plus de vent. Cet écart ne tient ici pas plus de {{limit}} kV."
+        },
+        "tiles": {
+          "wind": "Vent",
+          "ions": "Ions en moyenne",
+          "force": "Poussée",
+          "current": "Courant",
+          "power": "Puissance",
+          "economy": "Poussée par kilowatt",
+          "share": "Puissance dans le vent"
+        }
+      },
+      "chart": {
+        "wind": "Vent, m/s",
+        "voltage": "Tension, kV",
+        "spark": "gris : étincelles",
+        "caption": "Le vent à chaque tension, pour l’écart et la tension de seuil que vous avez choisis. Le point est votre réglage."
+      },
+      "trick": {
+        "air": "dans l’air",
+        "vacuum": "dans le vide",
+        "caption": "Un ion en route du fil vers la grille. En haut, il heurte une molécule après l’autre ; en bas, il tombe librement, de plus en plus vite. À droite, l’élan qu’il transmet, celui du vide compté pour un."
+      },
+      "model": {
+        "intro": "Tout près d’un fil fin, le champ électrique est si fort qu’il charge des molécules d’air. Ces particules chargées s’appellent des ions. Le champ les tire vers la grille, mais en chemin elles heurtent sans cesse d’autres molécules. Elles ne vont donc pas de plus en plus vite : elles dérivent seulement aussi vite que le champ est fort là où elles sont. Ce que le champ tire sur elles, elles le transmettent à l’air, choc après choc.",
+        "current": "Le courant à travers la surface A. Dans ce modèle, il n’en passe pas plus : les ions présents dans l’écart retiennent les suivants par leur propre charge. Le fil ne crée des ions qu’au-dessus de la tension de seuil V₀. La page suppose que ce courant maximal circule sur toute la surface.",
+        "push": "La poussée sur l’air. Plus le chemin est long, plus le champ tire longtemps sur chaque ion ; et moins l’ion est mobile, plus il arrive tard et plus il transmet.",
+        "wind": "Le plus grand vent que la poussée peut entraîner derrière la grille : sa pression F/A devient entièrement du mouvement.",
+        "numbers": "La page commence avec 20 kV sur 3 cm et une surface de 100 cm². Il circule alors 94 µA. Ils poussent avec 19 mN, le poids de 1,9 g, et le vent atteint 1,8 m/s. Les ions, eux, dérivent en moyenne à 65 m/s. Dans ce modèle, ils sont toujours 37 fois plus rapides que le vent.",
+        "cost": "Ce que coûte le vent : courant fois tension. Un watt pousse d’autant plus que l’écart est grand et la tension faible. η est la part de la puissance qui se trouve dans le vent. Le 2 vient de ce qu’à la grille ouverte, l’air n’a encore que la moitié de sa vitesse finale.",
+        "cost_numbers": "Avec les valeurs du début, cela fait 1,9 W : 10 N de poussée par kilowatt, et 0,9 % de la puissance est dans le vent. Le reste devient de la chaleur. Ce modèle ne dépasse jamais 1,4 %. En 2018, un chercheur parlait dans Physics World de « quelques pour cent seulement » pour le vent ionique.",
+        "measured": "On l’a aussi mesuré. En 2013, un mètre de fil poussait avec environ 57,5 mN chez Moreau et ses collègues, à 20 kV et 3 cm (lu sur un graphique). Si l’on donne au fil une bande aussi large que l’écart, le modèle arrive à 56 mN. Il n’est pas toujours aussi proche. À 10 kV, Moreau a mesuré environ 8,5 mN, et le modèle ne donne que 3 mN. Et à 24 kV sur 2 cm, au-delà de la limite d’étincelle de cette page, il donnerait 144 mN, et l’on a mesuré environ 119 mN."
+      },
+      "computed": {
+        "closed": "Rien n’est simulé pas à pas ici : courant, poussée, vent et coût découlent directement des formules. Si l’on met le courant dans la poussée, la mobilité des ions disparaît.",
+        "pressure": "Dans ce modèle, la poussée par mètre carré ne dépend que de la tension au-dessus de V₀ et de l’écart. À un écart double, il reste un quart de la poussée et moitié moins de vent, mais chaque watt pousse deux fois plus.",
+        "assumed": "Trois valeurs sont supposées. 7 kV avant que des ions apparaissent : c’est ce qu’il a fallu dans une expérience avec un fil de 0,1 mm pour qu’une poussée soit mesurable. Des étincelles au-dessus de 1 kV par millimètre, car ces appareils ont le plus souvent 1 mm d’écart par kilovolt. Et un gaz chaud qui monte dans la flamme à 1,5 m/s ; seule l’inclinaison de la flamme dessinée en dépend.",
+        "left_out": "Sont laissés de côté : la traînée des fils et de la grille, la façon dont V₀ dépend du fil, de l’écart et du temps qu’il fait, le vent qui faiblit derrière la grille, ainsi que le grésillement, la lueur et l’ozone près des fils. Une flamme contient aussi des ions, sur lesquels un champ tire ; c’est pourquoi la bougie se trouve ici derrière la grille reliée à la terre. La page ne calcule pas si le vent la souffle."
+      },
+      "sweet": {
+        "trick": "Oui, l’électricité peut faire du vent, justement parce que les ions n’avancent pas comme ils le voudraient. Dans le vide, un ion tomberait de plus en plus vite vers la grille et n’y céderait son élan qu’à l’arrivée. Dans l’air, il heurte sans cesse des molécules. Il met donc bien plus longtemps, le champ le tire pendant tout ce temps, et tout cela passe dans l’air.",
+        "ion": "À gauche, l’élan qu’un ion cède à l’air en chemin ; à droite, celui avec lequel il arriverait dans le vide s’il était aussi lourd qu’une molécule d’azote. À 20 kV et 3 cm, celui de gauche est 1860 fois plus grand, pour la même énergie.",
+        "price": "Le vent ne devient pas fort pour autant. À 1 kV par millimètre, un mètre carré porterait au plus 1 kg dans ce modèle, demanderait 1,5 kW et soufflerait à 4,1 m/s. Plus de tension donnerait des étincelles.",
+        "plane": "Cela a suffi à un avion : en 2018, au MIT, un appareil de 5 m d’envergure, sous 40 000 volts, s’est maintenu en l’air sur 60 m, sans pièce mobile dans sa propulsion. Cinq ans plus tôt, on y avait mesuré 110 N par kilowatt, contre 2 N pour un réacteur. Dans le modèle de cette page, il faudrait pour cela un écart de 33 cm à 20 kV, et il resterait par mètre carré un 121e de la poussée obtenue à 3 cm. Économe et fort à la fois, ici, c’est impossible.",
+        "links": "Des ions qui poussent dans l’espace vide :"
+      },
+      "symbols": {
+        "I": "courant",
+        "mu": "mobilité des ions dans l’air : leur vitesse par unité de champ",
+        "eps": "constante électrique",
+        "V": "tension entre les fils et la grille",
+        "V0": "tension de seuil, au-dessus de laquelle des ions se forment",
+        "d": "écart entre les fils et la grille",
+        "A": "surface d’où sort le vent",
+        "F": "poussée sur l’air",
+        "v": "vitesse du vent",
+        "rho": "masse volumique de l’air",
+        "P": "puissance électrique",
+        "eta": "part de la puissance qui est dans le vent",
+        "e": "charge d’un ion, une charge élémentaire",
+        "m": "masse de l’ion, ici celle d’une molécule d’azote",
+        "pair": "élan qu’un ion cède dans l’air",
+        "pvac": "élan avec lequel il arriverait dans le vide"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ionwind_I": "courant",
+        "ionwind_mu": "mobilité des ions dans l’air : leur vitesse par unité de champ",
+        "ionwind_eps": "constante électrique",
+        "ionwind_V": "tension entre les fils et la grille",
+        "ionwind_V0": "tension de seuil, au-dessus de laquelle des ions se forment",
+        "ionwind_d": "écart entre les fils et la grille",
+        "ionwind_A": "surface d’où sort le vent",
+        "ionwind_F": "poussée sur l’air",
+        "ionwind_v": "vitesse du vent",
+        "ionwind_rho": "masse volumique de l’air",
+        "ionwind_P": "puissance électrique",
+        "ionwind_eta": "part de la puissance qui est dans le vent",
+        "ionwind_e": "charge d’un ion, une charge élémentaire",
+        "ionwind_m": "masse de l’ion, ici celle d’une molécule d’azote",
+        "ionwind_pair": "élan qu’un ion cède dans l’air",
+        "ionwind_pvac": "élan avec lequel il arriverait dans le vide"
+      },
+      "cases": {
+        "ionwind": {
+          "current": {
+            "title": "Le courant à travers l’écart : 93,5 µA",
+            "setting": "La page telle qu’elle commence : 20 kV sur 30 mm, tension de seuil 7 kV, 100 cm².",
+            "reads": "Le courant d’ions par surface est 9·µ·ε·(φ − φ₀)²/(8·x³) : la loi de Mott et Gurney, la limite due à la charge d’espace, comptée depuis la tension de seuil. La poussée était mesurable dès 7 kV.",
+            "why": "Vérifie le courant dont tout le reste découle. À la main : 13 000 V sur 0,03 m donnent 9,35 mA par mètre carré, donc 93,5 µA sur 0,01 m²."
+          },
+          "wind": {
+            "title": "Le vent : 1,76 m/s",
+            "setting": "La page telle qu’elle commence : 20 kV sur 30 mm, tension de seuil 7 kV, 100 cm².",
+            "reads": "La vitesse moyenne du vent électrique est v = √(2·I·d/(µ·ρ·A)). L’air sec à 20 °C a une masse volumique de 1,2041 kg/m³.",
+            "why": "Vérifie la vitesse du dessin et du graphique. À la main : I·d/µ = 18,7 mN sur 0,01 m² font 1,87 Pa, et √(2 · 1,87/1,204) = 1,76 m/s."
+          },
+          "wire": {
+            "title": "Un mètre de fil, mesuré : 57,5 mN",
+            "setting": "20 kV sur 30 mm. La surface est de 300 cm² : une bande longue de 1 m et large de 3 cm, comme l’écart.",
+            "reads": "Les mesures de Moreau à 30 mm figurent sur la figure 4 de la source, à côté de son modèle. Pour elles, les auteurs ont ajusté la largeur à 17 mm et tenu compte de la traînée. Cette page prend la bande qui convenait à leurs propres mesures : aussi large que l’écart, et sans traînée.",
+            "why": "Vérifie la poussée sur une mesure et non sur une formule. La page arrive à 56,1 mN. La tolérance de 10 % est son propre choix : la valeur mesurée est lue sur la figure, et la largeur de la bande est reprise d’autres mesures."
+          },
+          "share": {
+            "title": "Ce qui arrive dans le vent : 0,88 %",
+            "setting": "La page telle qu’elle commence : 20 kV sur 30 mm, tension de seuil 7 kV, 100 cm².",
+            "reads": "Un rotor ouvert à l’arrêt demande au moins la puissance √(T³/(2·ρ·A)) pour la poussée T. Un chercheur indique « quelques pour cent seulement » de rendement pour le vent ionique.",
+            "why": "Vérifie combien il y a peu dans le vent. À la main : 18,7 mN demandent 16,5 mW dans le vent, et l’on fournit 1,87 W.",
+            "step": "Pour l’air, l’écart est comme un rotor ouvert de même surface : tous deux ne font qu’élever la pression. Sa puissance, divisée par courant fois tension, est la part cherchée."
+          },
+          "economy": {
+            "title": "Poussée par kilowatt à la limite de l’étincelle : 6,67 N",
+            "setting": "20 kV sur 20 mm : 1 mm d’écart par kilovolt.",
+            "reads": "La force est F = I·d/k, avec la mobilité k = 1,5·10⁻⁴ m²/(V·s) pour l’air ; l’écart est en général de 1 mm par kV. Au MIT, on a mesuré 110 N par kilowatt ; un réacteur en donne 2. En 2018, un avion y a volé ainsi.",
+            "why": "Vérifie ce que pousse un kilowatt quand le vent est le plus fort. À la main : 10⁻⁶ m/V divisé par 1,5·10⁻⁴ font 6,67 mN par watt. Les 110 N mesurés demandent un écart bien plus grand.",
+            "step": "La puissance est courant fois tension. En divisant la poussée I·d/µ par I·V, le courant disparaît et il reste d/(µ·V)."
+          },
+          "ion": {
+            "title": "Un ion dans l’air et dans le vide : 1856 contre 1",
+            "setting": "La page telle qu’elle commence : 20 kV sur 30 mm, tension de seuil 7 kV, 100 cm².",
+            "reads": "Une particule chargée dans un gaz n’est accélérée que jusqu’à la vitesse de dérive constante v = µ·E. Les chocs avec les molécules neutres donnent à celles-ci l’élan.",
+            "why": "Vérifie le nombre à côté du dessin de l’astuce. À la main : 3,20·10⁻¹⁷ N·s dans l’air contre 1,73·10⁻²⁰ N·s dans le vide.",
+            "step": "Dans l’air, le champ tire avec e·E et l’ion avance de µ·E par seconde : sur le chemin d, cela fait e·d/µ. Dans le vide, l’énergie e·V devient entièrement du mouvement, m·v²/2 = e·V, donc m·v = √(2·e·m·V)."
+          }
+        }
+      }
+    }
+  }
+}

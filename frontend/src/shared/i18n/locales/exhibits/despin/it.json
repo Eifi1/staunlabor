@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "despin": {
+      "at": {
+        "spin": "In volo gli ultimi stadi dei razzi girano spesso come una trottola, per mantenere la direzione. Poi gira anche il satellite sulla loro punta, e spesso più in fretta di quanto gli serva.",
+        "weights": "Un freno semplice non ha bisogno di ugelli né di propellente: attorno al satellite sono avvolte due corde, con un peso su ciascuna. Lasciati andare, i pesi volano verso l’esterno, le corde si srotolano e alla fine si sganciano. Gli ingegneri spaziali lo chiamano yo-yo.",
+        "you": "Qui decide Lei la lunghezza delle corde. All’inizio sono di 3 m, e poi il satellite continua a girare lentamente. Quale lunghezza lo ferma? E ne serve un’altra se gira due volte più in fretta?"
+      },
+      "view_scene": "Il satellite visto di fronte con due pesi appesi a corde; accanto il satellite ingrandito, la sua rotazione e la lunghezza della corda libera",
+      "view_spin": "La rotazione del satellite da quando si lasciano i pesi a poco dopo lo sgancio",
+      "view_cords": "La rotazione che resta alla fine secondo la lunghezza delle corde, per tre rotazioni iniziali",
+      "play": {
+        "title": "Fermi il satellite",
+        "hint": "All’inizio i pesi sono fissati al satellite e alla partenza vengono lasciati andare. Ogni modifica riavvolge le corde. Un segno meno davanti alla rotazione vuol dire: all’indietro.",
+        "rpm_unit": "giri/min",
+        "scene_spin": "Rotazione del satellite",
+        "scene_free": "Lunghezza libera di ogni corda",
+        "scene_slower": "Mostrato {{times}} volte più lento",
+        "scene_real": "Mostrato in tempo reale",
+        "to_end": "Fino allo sgancio",
+        "set_stop": "Adattare le corde",
+        "caption": "A sinistra satellite e corde sono in scala, solo i pesi sono disegnati più grandi di quanto siano. A destra il satellite ingrandito, con quel che resta delle corde avvolte.",
+        "cord": "Lunghezza di ogni corda",
+        "cord_hint": "Se sono troppo corte, il satellite continua a girare. Se sono troppo lunghe, alla fine gira all’indietro.",
+        "spin": "Rotazione all’inizio",
+        "spin_hint": "Più veloce vuol dire che tutto avviene più in fretta. La lunghezza giusta delle corde non cambia.",
+        "weight": "Ciascuno dei due pesi",
+        "weight_hint": "Pesi maggiori vogliono corde più corte.",
+        "inertia": "Momento d’inerzia del satellite",
+        "inertia_hint": "Quanto è difficile far girare il satellite e fermarlo. Cresce con la sua massa e con quanto questa è lontana dall’asse.",
+        "radius": "Raggio del satellite",
+        "radius_hint": "La distanza dall’asse a cui sono avvolte le corde.",
+        "stop_tile": "Corda che lo ferma",
+        "left_tile": "Rotazione alla fine",
+        "unwound_tile": "Rotazione quando si stacca l’ultimo tratto di corda",
+        "release_tile": "Tempo fino allo sgancio",
+        "speed_tile": "Velocità dei pesi alla fine",
+        "momentum_tile": "Momento angolare nei pesi",
+        "energy_tile": "Energia nei pesi",
+        "windings_tile": "Giri di ogni corda",
+        "status": {
+          "wound": "Le corde sono avvolte e il satellite gira a {{now}} giri/min.",
+          "unwinding": "Di ogni corda sono liberi {{free}} m. Rotazione del satellite: {{now}} giri/min.",
+          "swinging": "Le corde sono srotolate e si aprono verso l’esterno. Rotazione del satellite: {{now}} giri/min.",
+          "still": "Le corde si sono sganciate e il satellite sta fermo.",
+          "onward": "Le corde si sono sganciate e il satellite continua a girare a {{left}} giri/min. Erano troppo corte per fermarlo.",
+          "backwards": "Le corde si sono sganciate e il satellite gira all’indietro a {{left}} giri/min. Erano troppo lunghe per fermarlo."
+        }
+      },
+      "chart": {
+        "spin": "Rotazione del satellite, giri/min",
+        "time": "Tempo fino a",
+        "spin_caption": "Fino alla prima linea tratteggiata le corde si srotolano, fino alla seconda si aprono verso l’esterno, poi si sganciano. La linea verticale continua segna l’istante mostrato in alto.",
+        "cord": "Lunghezza della corda fino a",
+        "cords_caption": "Tre rotazioni all’inizio, tre curve per la rotazione alla fine. Tutte passano per lo zero a 4,00 m."
+      },
+      "sweet": {
+        "same": "Alla fine ogni peso è a 4 m di corda e 0,5 m di raggio dall’asse, in tutto 4,5 m. Un chilogrammo a quella distanza ha un momento d’inerzia di 1 kg per (4,5 m)², cioè 20,25 kg·m². È esattamente quanto aveva tutto l’insieme all’inizio: 20 il satellite e 0,25 i pesi appoggiati. Se là fuori i pesi girano in tondo tanto in fretta quanto prima girava il satellite, portano tutto lo slancio e tutta l’energia. Per il satellite non resta nulla.",
+        "film": "In tutto questo non è comparsa nessuna rotazione particolare. Se il satellite gira due volte più in fretta, nel modello lo stesso film scorre due volte più in fretta, e alla fine il satellite sta di nuovo fermo. A 30, 60 o 120 giri/min, 4 m di corda lo fermano.",
+        "miss": "Con 10 cm di corda di troppo, dopo 60 giri/min finisce per girare all’indietro a 1,3 giri/min. Nello spazio la parte più delicata è il momento d’inerzia: se nello stadio del razzo avanza del propellente, non lo si conosce con esattezza, e un po’ di rotazione resta."
+      },
+      "model": {
+        "kept": "Nulla fa girare il satellite dall’esterno e nel modello nulla fa attrito. Perciò due grandezze restano uguali se si contano insieme satellite e pesi: il momento angolare, cioè lo slancio della rotazione, e l’energia cinetica.",
+        "both": "In alto il momento angolare, in basso il doppio dell’energia cinetica: a sinistra nell’istante in cui le corde tese si sganciano, a destra prima di lasciare i pesi.",
+        "still": "Cerchiamo un satellite fermo alla fine, quindi ω = 0. Se allora si divide il quadrato della riga in alto per quella in basso, ω₀ e v spariscono.",
+        "cord": "La corda che lo ferma dipende dal momento d’inerzia, dai pesi e dal raggio. La rotazione iniziale non compare.",
+        "numbers": "Per il satellite con cui comincia questa pagina: 20 kg·m² diviso 1 kg, più (0,5 m)², fa 20,25 m². Quindi λ = 4,5 m e la corda è lunga 4 m. Partendo da 60 giri/min, i pesi volano via a 28,3 m/s.",
+        "unwinding": "Così il satellite rallenta mentre le corde si srotolano. La corda libera si allunga in modo uniforme.",
+        "last": "Con 4 m di corda tutto è srotolato dopo 1,27 secondi, e il satellite gira ancora a 7,0 giri/min. I pesi si prendono il resto solo quando le corde si aprono verso l’esterno: dopo 1,51 secondi sta fermo.",
+        "dawn": "Sulla sonda Dawn, nel 2007, c’erano due cavi di 12,15 m con 1,44 kg all’estremità di ciascuno. Da 46 giri/min passarono a 3 giri/min nel verso opposto. Dopo 4 secondi erano srotolati, scrive il Jet Propulsion Laboratory della NASA.",
+        "to_platform": "Anche chi si sporge sulla piattaforma girevole gira più piano, ma tiene per sé lo slancio:",
+        "to_reactionwheel": "Una ruota all’interno può assorbire lo slancio senza che nulla voli via:",
+        "to_explorer": "Che cosa può capitare a un satellite che continua a girare:"
+      },
+      "computed": {
+        "system": "Finché le corde si srotolano ci sono formule chiuse, anche per l’angolo del satellite. Poi ogni corda si apre attorno al punto in cui è fissata. L’angolo u dice di quanto: a 0 tocca il satellite come una tangente, a 90° punta dritta verso l’esterno.",
+        "swing": "Momento angolare ed energia danno insieme le due velocità di rotazione per ogni angolo u. Solo il tempo è calcolato in 60 passi, con il metodo di Runge e Kutta.",
+        "sources": "Il modello è quello di J. V. Fedor, della NASA, del 1961. Il suo esempio, il satellite S-30, doveva passare da 450 a 100 giri/min. Con i suoi numeri questa pagina arriva a 100,8, perché lui usò una formula semplificata e un peso arrotondato. Se alla fine restano meno di 0,05 giri/min, la pagina dice che sta fermo.",
+        "left_out": "Sono tralasciati la massa delle corde (Fedor ne conta un terzo con i pesi), l’aria, l’attrito, un satellite che oscilla, il propellente che sciaborda e la tecnica dei ganci. Si suppone che le due corde si sgancino proprio quando puntano dritte verso l’esterno."
+      },
+      "symbols": {
+        "I": "momento d’inerzia del satellite senza i pesi",
+        "m": "massa dei due pesi insieme",
+        "a": "raggio del satellite",
+        "ell": "lunghezza di ogni corda",
+        "omega0": "velocità di rotazione del satellite all’inizio",
+        "omega": "velocità di rotazione del satellite",
+        "v": "velocità dei pesi allo sgancio",
+        "lambda": "distanza dall’asse a cui i pesi hanno tutto lo slancio",
+        "l": "lunghezza libera della corda",
+        "t": "tempo da quando si lasciano i pesi",
+        "u": "angolo tra la corda e la tangente",
+        "s": "velocità di rotazione della corda rispetto al satellite",
+        "k": "abbreviazione"
+      }
+    },
+    "checks": {
+      "cases": {
+        "despin": {
+          "stop_cord": {
+            "title": "4 m di corda lo fermano",
+            "setting": "60 giri/min, corde di 4 m, pesi di 0,5 kg ciascuno, momento d’inerzia 20 kg·m², raggio 0,5 m.",
+            "reads": "L’equazione di Fedor per la lunghezza della corda, con rotazione nulla alla fine.",
+            "why": "Verifica la lunghezza di cui parla questa pagina. Nella formula non c’è nessuna rotazione iniziale."
+          },
+          "unwound": {
+            "title": "Tutto srotolato: ancora 7,03 giri/min",
+            "setting": "60 giri/min, corde di 4 m, pesi di 0,5 kg ciascuno, momento d’inerzia 20 kg·m², raggio 0,5 m.",
+            "reads": "La formula di Fedor per lo srotolamento, per tutta la corda.",
+            "why": "Verifica il primo tratto da solo: prima che le corde si aprano verso l’esterno, il satellite non è ancora fermo."
+          },
+          "s30": {
+            "title": "Il satellite S-30: da 450 a 100 giri/min",
+            "setting": "450 giri/min, corde di 206 pollici (5,23 m), i due pesi insieme 0,151 libbre (68,5 g), momento d’inerzia 2,5 slug·ft² (3,39 kg·m²), raggio 1,25 piedi (0,381 m).",
+            "reads": "La velocità di rotazione voluta alla fine, 10π/3 rad/s, in giri al minuto.",
+            "why": "Confronta con l’esempio calcolato della NASA. La pagina arriva a 100,8. È ammesso il 2 %, perché Fedor lesse un valore su una curva, semplificò la formula e arrotondò il peso."
+          },
+          "too_fast": {
+            "title": "Il 26 % in più all’inizio, il 26 % in più alla fine",
+            "setting": "Come S-30, ma con 567 invece di 450 giri/min.",
+            "reads": "La rotazione voluta alla fine, per quella reale diviso quella voluta all’inizio.",
+            "why": "Verifica che un errore all’inizio compaia nella stessa proporzione alla fine. Explorer XII girava così troppo in fretta: 189 invece di 150 giri/min. Perciò zero resta zero. È ammesso il 2 %, come per S-30.",
+            "step": "Per Explorer XII Fedor dà solo le rotazioni all’inizio e dice che l’errore compare nella stessa proporzione alla fine. Qui quell’errore è applicato a S-30: 100 giri/min · 189/150 = 126 giri/min."
+          },
+          "dawn": {
+            "title": "Dawn: srotolato dopo 4 secondi",
+            "setting": "46 giri/min, cavi di 12,15 m, pesi di 1,44 kg ciascuno, raggio 0,61 m, momento d’inerzia 411 kg·m².",
+            "reads": "La lunghezza dei cavi, divisa per il raggio per la velocità di rotazione.",
+            "why": "Confronta con una vera sonda: il modello dà 4,13 s, il 3,4 % in più. Il raggio è supposto, è quello del motore a razzo Star 48. Il momento d’inerzia non era in nessuna fonte; 411 è il valore che nel modello dà i 3 giri/min all’indietro, e per il tempo non conta. È ammesso il 10 %, perché «4 secondi» è arrotondato."
+          },
+          "speed": {
+            "title": "I pesi volano a 28,3 m/s",
+            "setting": "60 giri/min, corde di 4 m, pesi di 0,5 kg ciascuno, momento d’inerzia 20 kg·m², raggio 0,5 m.",
+            "reads": "La velocità di rotazione all’inizio, per la radice di tutto il momento d’inerzia diviso la massa dei pesi.",
+            "why": "Verifica che tutta l’energia sia nei pesi quando il satellite sta fermo. Sono 4,5 m per la velocità di rotazione di 60 giri/min.",
+            "step": "Fedor scrive la conservazione dell’energia. Se alla fine il satellite sta fermo, la sua parte sparisce, e ½·m·v² è uguale a tutta l’energia iniziale, ½·(I + m·a²)·ω₀²."
+          }
+        }
+      },
+      "symbols": {
+        "despin_I": "momento d’inerzia del satellite senza i pesi",
+        "despin_m": "massa dei due pesi insieme",
+        "despin_a": "raggio del satellite",
+        "despin_ell": "lunghezza di ogni corda",
+        "despin_omega0": "velocità di rotazione del satellite all’inizio",
+        "despin_v": "velocità dei pesi allo sgancio",
+        "despin_lambda": "distanza dall’asse a cui i pesi hanno tutto lo slancio",
+        "despin_omega_end": "velocità di rotazione del satellite quando la corda è tutta srotolata",
+        "despin_omega_f": "velocità di rotazione del satellite dopo lo sgancio",
+        "despin_n0": "rotazione voluta all’inizio",
+        "despin_n": "rotazione reale all’inizio",
+        "despin_nf": "rotazione voluta alla fine",
+        "despin_nr": "rotazione reale alla fine",
+        "despin_T": "tempo finché le corde sono srotolate"
+      }
+    }
+  }
+}

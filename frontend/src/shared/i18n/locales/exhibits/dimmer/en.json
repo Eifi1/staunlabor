@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "dimmer": {
+      "at": {
+        "knob": "There is a knob on the wall, and the lamp gets dimmer without steps. One might think the knob throttles the current as a tap does water. In truth there is a switch behind it that works very fast.",
+        "page": "The current from the socket keeps changing direction, and its voltage rises and falls in waves. Half a wave takes 10 ms, a hundredth of a second. Here you see which piece of it the dimmer leaves for the lamp."
+      },
+      "view_scene": "At the left two half waves of the mains voltage, the blocked piece dashed, the piece let through filled, under them the light of the lamp; at the right the switch and the lamp",
+      "view_chart": "Power and light of the lamp over the blocked time: little changes at the start and at the end, much in the middle",
+      "view_slices": "The power of half a wave in four slices of equal time: the outer ones carry little, the middle ones much",
+      "scene": {
+        "voltage": "Voltage at the lamp",
+        "light": "Light of the lamp"
+      },
+      "play": {
+        "title": "Turn the dimmer",
+        "hint": "First block a quarter of the time, 2.5 ms, then half of it. After that choose the lamp without afterglow.",
+        "edge": "What the dimmer blocks",
+        "edge_leading": "The beginning",
+        "edge_trailing": "The end",
+        "lamps": "Which lamp",
+        "lamps_filament": "Filament lamp",
+        "lamps_quick": "No afterglow",
+        "blocked": "Time blocked per half wave",
+        "blocked_hint": "From 0 (full light) to 10 ms (dark). Marked are one, two and three quarters.",
+        "lag": "Lag of the light",
+        "lag_hint": "How slowly the light follows the power. Marked is a filament; at 0 it follows at once.",
+        "status": {
+          "full": "The dimmer lets everything through.",
+          "none": "The dimmer blocks the whole wave: the lamp stays dark.",
+          "leading": "The dimmer blocks the first {{ms}} ms of every half wave. {{pct}} % of the power gets through.",
+          "trailing": "The dimmer blocks the last {{ms}} ms of every half wave. {{pct}} % of the power gets through.",
+          "out": "While it blocks, this lamp is dark.",
+          "swings": "The light swings by {{pct}} % about its middle."
+        },
+        "share": "Power let through",
+        "lamp": "Power of the lamp",
+        "rms": "Voltage at the lamp",
+        "rms_note": "effective value",
+        "jump": "Jump of the voltage",
+        "light": "Light of a filament lamp",
+        "light_note": "by a rule of thumb",
+        "ripple": "Swing of the light",
+        "ripple_note": "about its middle, 100 times a second",
+        "resistor": "A resistor in place of the dimmer would burn",
+        "caption": "Above, the mains voltage, {{peak}} V at its crest: dashed is what is blocked. Below, the light. The drawn lamp’s brightness goes with its square root and so mostly swings less. Everything runs two hundred times slower here than in reality."
+      },
+      "chart": {
+        "power": "power",
+        "light": "light of a filament lamp (rule of thumb)",
+        "time": "time let through",
+        "axis": "blocked, ms per half wave",
+        "caption": "What is left of power and light. The dots are your setting."
+      },
+      "slices": {
+        "caption": "Half a wave in four slices of 2.5 ms. Above each stands how much of the power it carries."
+      },
+      "model": {
+        "intro": "In every half wave the dimmer waits a while and then switches on. When the voltage passes through zero, it switches off again. That happens a hundred times a second. The piece of the wave let through stays as it is; it is only shorter.",
+        "moment": "The power in a resistance grows with the square of the voltage. Near the zero crossing it is tiny, at the crest twice the mean. While the dimmer blocks, it is zero. Here it blocks the beginning; if it blocks the end, the same holds mirrored.",
+        "share": "Added up over the time let through, this share of the full power is left. With half of the time blocked (α = π/2) it is exactly half, if the resistance stays the same: 30 of 60 W.",
+        "lag": "The light follows the power with a delay. If the power is larger than the light, it gets brighter, otherwise dimmer. A filament is hot and needs time to cool: here τ = 10.5 ms, about half a wave.",
+        "ripple": "That is why the filament lamp does not go out. In this model its light swings by 15 % about its middle undimmed, and by 29 % with half of the time blocked. A lamp without any lag, though, is then quite dark for 5 ms in every half wave.",
+        "eye": "A hundred changes a second are mostly not seen as flicker. But something that moves in such light may appear in steps instead of flowing. From when on a light looks steady:",
+        "led": "Light-emitting diodes hardly glow on. What one sees depends on the electronics in the lamp: some smooth the light well, others do not. Some of these lamps swing more on a dimmer than without one, and some pairs of lamp and dimmer do not get on well.",
+        "buzz": "The buzzing comes from the switching as well. With half of the time blocked the voltage jumps from 0 to 325 V at one blow. The sudden current shakes the choke, a coil in the dimmer, and sometimes the filament itself."
+      },
+      "computed": {
+        "how": "Reckoned with 230 V and 50 Hz, an ideal switch and a lamp that takes 60 W without the dimmer and whose resistance stays the same. Everything has closed formulas; only the brightest and the dimmest moment are searched for.",
+        "effective": "The effective voltage is the steady voltage that would give as much heat. At half the power it is 163 V, not 115.",
+        "light": "A rule of thumb for filament lamps: the light goes with the voltage to the power 3.4. At 163 V, which is half the power in this model, only 31 % of the light is left: with the cooler wire a larger part of the power goes into invisible heat and a smaller one into light. A real filament lamp takes more than half the power at 163 V, for its wire has less resistance when cooler.",
+        "measured": "Far from the rated voltage the rule is rough. At half the voltage it gives 9 % of the light; on real lamps on dimmers an American study measured about 15 %.",
+        "resistor": "In former times one dimmed with a resistor in front of the lamp. If the lamp is to get as much power, the resistor burns this much.",
+        "lag": "The lag τ = 10.5 ms is chosen so that the undimmed light swings by 15 %, as a review gives it for filament lamps at 50 Hz. At 60 Hz the model would give 13 %; the same review names 6 to 10 % there. So the 29 % with half of the time blocked are an estimate.",
+        "left_out": "Left out is that the filament’s resistance changes with its temperature. The lamp’s lag changes with it as well, and its light grows more steeply than its heat. Missing too are the small losses in the dimmer, its choke, and the electronics in lamps with light-emitting diodes."
+      },
+      "sweet": {
+        "trick": "A quarter of the time is not a quarter of the power. The first and the last quarter of the half wave carry only 9 % each, for the voltage is small there. The two middle ones carry 41 % each.",
+        "dial": "That is why next to nothing happens at the ends of the knob and everything in its middle. If the dimmer blocks a quarter of the time, 91 % of the power is left.",
+        "resistor": "And the dimmer stays almost cold. Open, no current flows; closed, hardly any voltage drops: both cost next to nothing. A resistor that leaves a 60 W lamp half its power would burn 12 W, at the worst 15 W, as much as the lamp itself then gets.",
+        "mains": "Where the fifty whole waves a second come from:"
+      },
+      "symbols": {
+        "p": "power at the moment, as a multiple of the mean without a dimmer",
+        "phi": "place in the half wave, from 0 to π",
+        "alpha": "blocked piece of the half wave, π being all of it",
+        "s": "share of the power that gets through",
+        "L": "light at the moment, as a multiple of the mean without a dimmer",
+        "tau": "lag of the light",
+        "t": "time",
+        "U": "effective voltage of the mains, 230 V",
+        "Ueff": "effective voltage at the lamp",
+        "Phi": "luminous flux of the dimmed filament lamp",
+        "Phi0": "luminous flux without a dimmer",
+        "PR": "power burnt in the resistor in series",
+        "P": "power of the lamp without a dimmer"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dimmer": {
+          "nearly_all": {
+            "title": "Hardly blocked: 97 %",
+            "setting": "The beginning is blocked, 1.67 ms (30° of 180°). Compared is the power let through.",
+            "reads": "With 150° of the half wave let through, 97 % of the power gets through.",
+            "why": "Checks the bright end of the knob. The page gives 97.12 %, the source names two digits."
+          },
+          "nearly_none": {
+            "title": "Nearly all blocked: 3 %",
+            "setting": "The beginning is blocked, 8.33 ms (150° of 180°). Compared is the power let through.",
+            "reads": "With only 30° of the half wave let through, 3 % of the power gets through.",
+            "why": "Checks the dark end of the knob. The page gives 2.88 %; the source rounds to one digit."
+          },
+          "jump": {
+            "title": "The jump in the middle: 325 V",
+            "setting": "5 ms are blocked, half of the half wave.",
+            "reads": "At half the power the dimmer switches its highest voltage, over 325 V in Europe.",
+            "why": "Checks the crest of the mains voltage, where the dimmer switches the hardest. The page gives 325.3 V."
+          },
+          "ripple": {
+            "title": "The swing of a filament lamp: 15 %",
+            "setting": "Nothing is blocked, the lag is the filament’s, 10.5 ms.",
+            "reads": "At 50 Hz the light of filament lamps swings a hundred times a second, by around 15 %.",
+            "why": "Shows what the lag was chosen by; it is no prediction. The page gives 14.99 %."
+          },
+          "half": {
+            "title": "Effective voltage at half the time: 162.6 V",
+            "setting": "5 ms are blocked, half of the half wave.",
+            "reads": "The effective value is the steady voltage that does as much work on the same resistance.",
+            "why": "Checks the effective voltage at a place where one sees it without reckoning.",
+            "step": "The two halves of the half wave mirror each other and carry the same power. Without one of them half is left. The power goes with the square of the voltage, so the effective voltage is 230 V/√2 = 162.6 V."
+          },
+          "resistor": {
+            "title": "The resistor of old: 12.43 W",
+            "setting": "5 ms are blocked: the lamp gets 30 W.",
+            "reads": "A variable resistor divides the voltage and turns its part into heat.",
+            "why": "Checks what the dimmer saves against the resistor.",
+            "step": "On the full mains 60 W/230 V = 0.261 A flow, at half the power 0.261/√2 = 0.184 A. Across the resistor lies the rest, 230 − 162.6 = 67.4 V. Current times voltage, reckoned without rounding, gives 12.43 W."
+          }
+        }
+      },
+      "symbols": {
+        "dimmer_s": "share of the power that gets through",
+        "dimmer_alpha": "blocked piece of the half wave, π being all of it",
+        "dimmer_U": "effective voltage of the mains, 230 V",
+        "dimmer_Ueff": "effective voltage at the lamp",
+        "dimmer_m": "swing of the light about its middle, as a share",
+        "dimmer_f": "mains frequency",
+        "dimmer_tau": "lag of the light",
+        "dimmer_PR": "power burnt in the resistor in series",
+        "dimmer_I": "effective current in lamp and resistor",
+        "dimmer_P": "power of the lamp without a dimmer",
+        "dimmer_dU": "jump of the voltage on switching"
+      }
+    }
+  }
+}

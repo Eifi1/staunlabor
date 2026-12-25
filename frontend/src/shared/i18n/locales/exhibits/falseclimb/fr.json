@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "falseclimb": {
+      "at": {
+        "dark": "La nuit, des nuages, pas d’horizon : un avion vole à plat et accélère. Pour qui est à bord et ne voit rien, le nez semble monter.",
+        "ear": "Dans l’oreille interne, de minuscules cristaux reposent sur de fins cils : les otolithes. Penchez la tête en arrière, ils glissent vers l’arrière. Quand vous accélérez, ils restent aussi en arrière.",
+        "you": "L’avion de gauche montre ce qui est, celui de droite ce que l’on ressent. Comparez les quatre vols, puis laissez voir l’horizon."
+      },
+      "play": {
+        "title": "Une poussée dans le noir",
+        "hint": "Lancez le vol ou choisissez-en un autre : après chaque changement, l’image se place à la fin de la poussée.",
+        "caption": "À gauche le réel, à droite le ressenti. Le poids et l’inertie forment ensemble une seule traction, et le cerveau prend peu à peu sa direction pour le bas.",
+        "chart_caption": "Le nez au fil du temps : la sensation suit la traction avec du retard et s’estompe après la poussée.",
+        "flight": "Vol",
+        "flights": {
+          "level": "À plat, plus vite",
+          "climb": "Montée régulière",
+          "dive": "Descend, plus vite",
+          "brake": "À plat, moins vite"
+        },
+        "view": "Vue",
+        "views": {
+          "none": "Rien à voir",
+          "horizon": "Horizon en vue"
+        },
+        "accel": "Accélération",
+        "accel_hint": "Dans l’axe du nez. Sous zéro, l’avion ralentit.",
+        "pitch": "Nez au-dessus de l’horizon",
+        "pitch_hint": "La position réelle. Elle reste la même pendant le vol.",
+        "push": "Durée de la poussée",
+        "tau": "Retard de la sensation",
+        "tau_hint": "Après ce temps, on ressent 63 % de l’inclinaison. On a mesuré environ 2 s, davantage dans des essais plus anciens.",
+        "status": {
+          "faster": "Après {{s}} s de poussée, le nez semble à {{felt}}° ; il est en réalité à {{real}}°.",
+          "slower": "Après {{s}} s de freinage, le nez semble à {{felt}}° ; il est en réalité à {{real}}°.",
+          "steady": "La vitesse ne change pas : le nez est à {{real}}° et on le ressent ainsi.",
+          "seen": "L’horizon est en vue : les yeux décident, et le nez est ressenti là où il est, à {{real}}°.",
+          "none": "Dans un essai en vol, l’illusion n’apparaissait qu’au-dessus de 0,2 m/s².",
+          "some": "Pour un changement aussi faible, tous n’ont pas signalé d’inclinaison dans un essai en vol.",
+          "all": "Pour un changement aussi fort, tous ont signalé une inclinaison dans un essai en vol."
+        },
+        "vector_tile": "Inclinaison selon la traction",
+        "felt_tile": "Ressentie en fin de poussée",
+        "fades_tile": "Temps jusqu’à ce que la sensation soit juste à 1° près",
+        "strength_tile": "Force de la traction",
+        "surplus_tile": "Excédent de poussée par kilogramme",
+        "climb_tile": "Montée régulière avec lui",
+        "gained_tile": "Vitesse gagnée"
+      },
+      "view_scene": "Deux avions de profil : à gauche la position réelle, à droite la position ressentie ; avec le poids, l’inertie et les deux ensemble en flèches",
+      "view_chart": "Diagramme : l’inclinaison du nez au fil du temps, réelle, selon la traction et ressentie",
+      "view_push": "Diagramme : le même excédent de poussée pour chaque inclinaison du nez, réelle et ressentie",
+      "scene": {
+        "real": "Réel",
+        "felt": "Ressenti",
+        "nose": "Nez {{deg}}°",
+        "weight": "Poids",
+        "inertia": "Inertie",
+        "sum": "Ensemble : dans l’oreille"
+      },
+      "chart": {
+        "real": "réel",
+        "pull": "selon la traction",
+        "felt": "ressenti",
+        "settled": "ressenti après un moment",
+        "axis_time": "Temps, s",
+        "axis_nose": "Nez au-dessus de l’horizon, °",
+        "dive": "descente",
+        "level": "à plat",
+        "climb": "montée"
+      },
+      "sweet": {
+        "ear": "L’oreille interne ne mesure le poids et l’inertie qu’ensemble, et une seule direction ne dit pas si l’on est incliné ou accéléré. Sans rien voir, le sens du haut et du bas n’est donc pas fiable.",
+        "surplus": "Ce que la poussée a de plus que la traînée rend l’avion plus rapide ou l’élève. Dans l’axe du nez, l’oreille ressent cet excédent, pas ce à quoi il sert.",
+        "same": "Avec un excédent de 2 m/s², le vol à plat qui accélère est ressenti comme 11,5°. En montée régulière, le nez est réellement à 11,8°. Et qui descend à 10° en accélérant de 3,7 m/s² ressent 11,7° vers le haut.",
+        "caption": "Le même excédent de 2 m/s² pour chaque inclinaison du nez : la sensation change à peine. Là où les lignes se croisent, la vitesse ne change pas et la sensation est juste.",
+        "trap": "Voilà le piège : qui baisse le nez parce qu’il semble trop haut accélère, et dans ce modèle il semble ensuite toujours aussi haut. L’horizon artificiel du cockpit montre la position réelle. Une vraie personne ressent en plus la rotation de l’avion ; cela manque ici."
+      },
+      "model": {
+        "intro": "Dans l’avion, deux choses agissent sur les cristaux : le poids vers le bas et, tant qu’il accélère, l’inertie vers l’arrière. Ensemble, ils tirent en biais, vers le bas et l’arrière. Le cerveau prend cette direction pour « le bas » : le plancher semble basculé en arrière et le nez levé.",
+        "pull": "Voici la hauteur du nez si la traction pointe vers « le bas » : en haut de la fraction, ce qui tire en longueur ; en bas, ce qui tire vers le plancher.",
+        "pull_numbers": "À plat avec 2 m/s², cela fait 11,5° ; en freinant de 2,8 m/s², 15,9° vers le bas. À 40 m/s², comme des essais l’ont reproduit pour un catapultage, la traction s’incline de 76°.",
+        "strength": "En vol horizontal, la traction est aussi plus forte que le poids seul. Si l’on accélère le nez baissé, elle peut être plus faible : à 2 m/s² et 10° vers le bas, 0,985 g.",
+        "strength_numbers": "Seule la force trahirait la différence avec une vraie inclinaison : à 2 m/s², 1,02 g au lieu de 1 g.",
+        "people": "Le modèle fait ressentir toute l’inclinaison. Dans un essai en centrifugeuse, c’était juste en moyenne : la traction penchait de 22,5° et l’on ressentait à peu près autant, avec une dispersion d’environ 8°. Dans un autre, à 30°, ce n’était que 12,4° et 14,5° (Eriksson et al., 2008).",
+        "accident": "Le 23 février 2019, un avion-cargo d’Atlas Air s’est écrasé dans la baie de Trinity, au Texas ; trois personnes sont mortes. Le bureau d’enquête NTSB a conclu que le copilote avait probablement subi cette illusion lorsque l’avion a accéléré de façon inattendue. Un calcul ultérieur à partir des données de vol a aussi trouvé l’illusion, sans pouvoir expliquer par elle la première poussée vers le bas (Groen et al., 2022)."
+      },
+      "computed": {
+        "system": "L’inclinaison du nez reste fixe ; on ne calcule que la fausse inclinaison ressentie en plus. Sa cible est l’écart entre la traction et la position réelle ; après la poussée, elle vaut zéro.",
+        "lag": "L’inclinaison ressentie poursuit sa cible, d’autant plus vite qu’elle en est loin.",
+        "solved": "Tant que dure la poussée, la solution s’écrit sans pas à pas ; ensuite l’inclinaison s’estompe de la même façon.",
+        "numbers": "Au départ de cette page, avec 2 m/s² et 2 s de retard, on ressent 7,3° après 2 s et 11,4° après 10 s. 4,9 s après la poussée, c’est moins de 1°. Les 2 s viennent d’une centrifugeuse et d’une inclinaison latérale ; des essais plus anciens ont trouvé des temps plus longs.",
+        "left_out": "Sont laissés de côté les canaux semi-circulaires, qui sentent les rotations, la pression du siège, ce que sait le pilote et les trajectoires courbes. Qui baisse vite le nez s’allège pendant ce temps, et la traction bascule encore plus en arrière. Que l’horizon supprime entièrement l’illusion est une simplification.",
+        "sinking": "La même oreille se trompe aussi de haut en bas :"
+      },
+      "symbols": {
+        "psi": "inclinaison du nez si la traction pointait vers le bas",
+        "a": "accélération dans l’axe du nez",
+        "g": "accélération de la pesanteur",
+        "theta": "inclinaison réelle du nez au-dessus de l’horizon",
+        "f": "force de la traction par kilogramme",
+        "s": "excédent de poussée par kilogramme",
+        "tau": "retard de la sensation",
+        "lambda": "fausse inclinaison ressentie",
+        "whole": "sa cible tant que dure la poussée",
+        "t": "temps depuis le début de la poussée"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "falseclimb_psi": "inclinaison du nez si la traction pointait vers le bas",
+        "falseclimb_a": "accélération dans l’axe du nez",
+        "falseclimb_g": "accélération de la pesanteur",
+        "falseclimb_theta": "inclinaison réelle du nez au-dessus de l’horizon",
+        "falseclimb_f": "force de la traction par kilogramme",
+        "falseclimb_s": "excédent de poussée par kilogramme",
+        "falseclimb_tau": "retard de la sensation",
+        "falseclimb_lambda": "fausse inclinaison ressentie"
+      },
+      "cases": {
+        "falseclimb": {
+          "centrifuge": {
+            "title": "22,5° dans la centrifugeuse",
+            "setting": "À plat, 4,1 m/s².",
+            "reads": "L’inclinaison de la traction que Groen et ses collègues donnent pour cette accélération.",
+            "why": "Vérifie l’inclinaison de la traction sur un essai. La source arrondit les deux nombres."
+          },
+          "half_g": {
+            "title": "27° à un demi-g",
+            "setting": "À plat, 4,9 m/s².",
+            "reads": "L’inclinaison d’un essai avec quatre astronautes, arrondie au degré.",
+            "why": "Vérifie la même inclinaison sur une seconde source. Les quatre y ont ressenti moins, 20°."
+          },
+          "climb": {
+            "title": "Monter et accélérer : 21,0°",
+            "setting": "Nez à 10° vers le haut, 2 m/s².",
+            "reads": "La formule d’un module d’enseignement de la Hong Kong Polytechnic University.",
+            "why": "Vérifie la traction quand l’avion monte et accélère à la fois."
+          },
+          "strength": {
+            "title": "La traction à 1,055 g",
+            "setting": "Nez à 10° vers le haut, 2 m/s².",
+            "reads": "La formule de la force, dans le même module.",
+            "why": "Vérifie avec quelle force le poids et l’inertie tirent ensemble."
+          },
+          "delay": {
+            "title": "Après 2 s, on ressent 7,29°",
+            "setting": "À plat, 2 m/s², la poussée dure 2 s.",
+            "reads": "L’équation du retard du module, avec le temps mesuré par Correia Grácio et ses collègues.",
+            "why": "Vérifie comment la sensation suit la traction.",
+            "step": "Avec une cible fixe, il manque encore après le temps t la part e puissance moins t sur τ. Après un τ, 1 − 1/e de l’inclinaison est là : 63,2 %."
+          },
+          "dive": {
+            "title": "En descente, 11,7° vers le haut",
+            "setting": "Nez à 10° sous l’horizon, 3,7 m/s².",
+            "reads": "Le poids et l’inertie, additionnés dans la cabine.",
+            "why": "Vérifie que le même excédent est ressenti presque pareil en descente et à plat.",
+            "step": "Sur les 3,7 m/s², le poids en fournit 1,7, que l’on ne ressent pas. En longueur reste l’excédent de 2 m/s², vers le plancher g · cos 10°."
+          }
+        }
+      }
+    }
+  }
+}

@@ -452,6 +452,103 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "editdistance",
         "ruin",
         "knots",
+        "elnino",
+        "forecast",
+        "rubblepile",
+        "wheelie",
+        "bowlinghook",
+        "falseclimb",
+        "carballoon",
+        "bikedynamo",
+        "thermocouple",
+        "timpani",
+        "gong",
+        "recuperation",
+        "fridgeopen",
+        "fingerball",
+        "tonethroughnoise",
+        "singersformant",
+        "rulerdrop",
+        "flashcharge",
+        "cableecho",
+        "waterhammer",
+        "fanboat",
+        "bloodflow",
+        "lakeice",
+        "knucklecrack",
+        "adaptivemirror",
+        "implant",
+        "docking",
+        "piezolighter",
+        "stereo",
+        "dtmf",
+        "goldilocks",
+        "guitarpickup",
+        "earthbulge",
+        "spinlaunch",
+        "somersault",
+        "cycloidpendulum",
+        "tetherball",
+        "wineglass",
+        "planeholes",
+        "soundflash",
+        "despin",
+        "toast",
+        "illusorytriangle",
+        "einsteindehaas",
+        "electriceel",
+        "sizeweight",
+        "chilli",
+        "megaphone",
+        "thedress",
+        "mentalrotation",
+        "contrastchart",
+        "equalloud",
+        "sunsync",
+        "leapyear",
+        "hattile",
+        "banana",
+        "seiche",
+        "bubbleraft",
+        "jelly",
+        "silver",
+        "franckhertz",
+        "windowglass",
+        "melting",
+        "dryice",
+        "airless",
+        "carbondioxide",
+        "seawater",
+        "mayonnaise",
+        "activecarbon",
+        "buswait",
+        "picturenails",
+        "tictactoe",
+        "cardhouse",
+        "parking",
+        "secretshare",
+        "io",
+        "neptune",
+        "jetlag",
+        "weighearth",
+        "glugging",
+        "teleportation",
+        "maxwelldemon",
+        "matchstick",
+        "startrails",
+        "findred",
+        "trackballs",
+        "barberpole",
+        "streetpainting",
+        "birdwire",
+        "solarstorm",
+        "dimmer",
+        "dram",
+        "aluminium",
+        "teslacoil",
+        "ionwind",
+        "aeolian",
+        "chalksqueak",
         "foehn",
         "magiceye",
         "machbands",
@@ -464,6 +561,7 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "chimneydraft",
         "countercurrent",
         "bayestest",
+        "candlesync",
         "condensate",
         "vulcanise",
         "forceplate",
@@ -668,6 +766,8 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
         "truss",
         "trebuchet",
         "camera",
+        "goldorigin",
+        "decaychain",
     }
     assert body["rocket"]["fill"] == 0.5 and body["rocket"]["gauge_pa"] == 400000.0
     assert [ball["diameter_m"] for ball in body["cannon"]["balls"]] == [0.10, 0.07, 0.05]
@@ -1972,6 +2072,162 @@ async def test_the_experiments_need_no_account(client: AsyncClient):
     assert body["ruin"] == {"mine": 10, "other": 30, "coin": "fair", "stake": "one"}
     pulled = {"tight": 0.0, "friction": 0.22, "pull_n": 100.0, "held_n": 0.0}
     assert body["knots"] == {**pulled, "knot": "reef", "diagram": "trefoil"}
+    assert body["elnino"] == {"shore_km": 10600.0, "echo": 0.7, "weather": 5.0, "seed": 8}
+    assert body["forecast"] == {"error": 10.0, "drive": 8.0, "seed": 124}
+    assert body["rubblepile"] == {"density": 2250.0, "diameter_m": 1000.0, "period_h": 4.0}
+    bike = {"wheelbase_m": 1.4, "centre_m": 0.7, "height_m": 0.7, "mass_kg": 240.0}
+    assert body["wheelie"] == {**bike, "grip": 1.2, "push_ms2": 5.0}
+    spun = {"spin_hz": 8.0, "diameter_m": 0.24, "build": "shell"}
+    assert body["fingerball"] == {**spun, "tip_m": 0.008, "patch_m": 0.003, "lean_deg": 2.0}
+    noise = {"fill": "noise", "noise_db": 70.0, "noise_hz": 1000.0, "wide_oct": 1.0}
+    assert body["tonethroughnoise"] == {**noise, "tone_db": 45.0, "gap_ms": 200.0}
+    upper = {"centre_hz": 3500.0, "span_hz": 2000.0}
+    assert body["singersformant"] == {**upper, "voice_db": 87.0, "orchestra_db": 90.0, "pitch_hz": 147.0}
+    assert body["implant"] == {"sound": "tune", "channels": 4, "note_hz": 523.3, "voice_hz": 120.0}
+    assert body["docking"] == {"height_km": 400.0, "gap_km": 5.0, "push_m_s": 0.3, "laps": 1}
+    assert body["somersault"] == {"posture": "tuck", "momentum": 75.0, "height_m": 10.0, "open_s": 0.865}
+    assert body["bikedynamo"] == {"speed_km_h": 15.0, "load_ohm": 12.0, "coil_mh": 107.6}
+    assert body["thermocouple"] == {"pair": "k", "hot_c": 1000.0, "cold_c": 20.0}
+    drum = {"tension_n_m": 5360.0, "strike_cm": 22.0, "depth_cm": 38.0, "time_s": 0.0}
+    assert body["timpani"] == {**drum, "surround": "kettle"}
+    assert body["gong"] == {"force_n": 80.0, "contact_s": 0.024, "thickness_m": 0.001}
+    fridge = {"setup": "open", "power_w": 100.0, "cop": 2.0}
+    assert body["fridgeopen"] == {**fridge, "area_m2": 12.0, "loss_w_k": 20.0}
+    crossing = {"height_m": 1000.0, "grade_pct": 8.0, "speed_km_h": 60.0}
+    assert body["recuperation"] == {**crossing, "mass_kg": 1800.0, "limit_kw": 60.0}
+    flight = {"accel_ms2": 2.0, "pitch_deg": 0.0, "push_s": 10.0}
+    assert body["falseclimb"] == {**flight, "tau_s": 2.0, "view": "none"}
+    assert body["carballoon"] == {"accel_ms2": 3.0, "push_s": 5.0, "string_m": 0.6, "diameter_m": 0.28}
+    assert body["bowlinghook"] == {
+        "speed_m_s": 8.0,
+        "revs_rpm": 350.0,
+        "rotation_deg": 45.0,
+        "oil_m": 12.2,
+        "aim_deg": 2.75,
+    }
+    assert body["earthbulge"] == {"radius_km": 6371.0, "density": 5513.0, "core": 0.0, "day_h": 23.9345}
+    arm = {"speed_m_s": 2100.0, "arm_m": 45.0, "material": "carbon", "safety": 2.0}
+    assert body["spinlaunch"] == {**arm, "mass_kg": 11_200.0, "width_m": 1.0, "angle_deg": 35.0}
+    strings = {"length_m": 1.0, "cheeks": 0.0}
+    assert body["cycloidpendulum"] == {**strings, "wide_deg": 50.0, "narrow_deg": 10.0}
+    puck = {"mass_kg": 0.27, "cord_m": 2.5, "pole_m": 0.05}
+    assert body["tetherball"] == {**puck, "speed_m_s": 5.0, "left": 0.5}
+    wine = {"strength_pct": 13.0, "slope_deg": 45.0, "film_um": 30.0, "air_mm": 10.0, "covered": False}
+    assert body["wineglass"] == wine
+    counting = {"flashes": 1, "beeps": 2, "delay_ms": 0.0}
+    assert body["soundflash"] == {**counting, "eye": 0.63, "ear": 0.33, "common": 0.62}
+    craft = {"spin_rpm": 60.0, "cord_m": 3.0, "weight_kg": 0.5}
+    assert body["despin"] == {**craft, "inertia_kg_m2": 20.0, "radius_m": 0.5}
+    slab = {"length_cm": 10.2, "thick_cm": 1.3, "grip": 0.32, "slide": 0.24}
+    assert body["toast"] == {**slab, "overhang_cm": 0.5, "push_m_s": 0.0, "height_cm": 76.0}
+    discs = {"side_cm": 8.0, "share": 0.6, "notch_deg": 60.0}
+    assert body["illusorytriangle"] == {**discs, "turn_deg": 0.0, "distance_cm": 60.0}
+    rod = {"diameter_mm": 2.0, "magnet_ka_m": 1700.0, "bearer": "iron", "extra_pct": 20.0}
+    assert body["einsteindehaas"] == {**rod, "swing_s": 4.0, "fade_s": 10.0, "scale_m": 2.0, "beat": 1.0}
+    stacked = {"cells": 4000, "columns": 70, "cell_ohm": 9.45, "water_us_cm": 100.0}
+    assert body["electriceel"] == {**stacked, "contact": "water", "return_ohm": 5000.0, "target_ohm": 1000.0}
+    boxes = {"small_cm3": 550.0, "large_cm3": 950.0, "small_g": 375.0, "large_g": 375.0}
+    assert body["sizeweight"] == boxes
+    assert body["chilli"] == {"temperature_c": 37.0, "capsaicin_nm": 10.0, "voltage_mv": -60.0}
+    cone = {"shape": "cone", "opening_cm": 24.0, "length_cm": 40.0}
+    assert body["megaphone"] == {**cone, "pitch_hz": 1000.0, "angle_deg": 0.0}
+    assert body["thedress"] == {"kelvin": 6500.0, "level": 1.0}
+    assert body["rulerdrop"] == {"fell_mm": 200.0, "note_mm": 137.0, "place": "earth"}
+    camera = {"capacitance_uf": 160.0, "volts": 320.0, "power_w": 1.2, "tube_ohm": 1.0}
+    assert body["flashcharge"] == {**camera, "waited_s": 7.0}
+    cable = {"kind": "open", "place_m": 1025.0, "length_m": 3000.0, "ohm": 33.0, "factor": 0.57}
+    assert body["cableecho"] == {**cable, "set_factor": 0.57, "width_us": 0.5, "loss_db_km": 3.0}
+    water = {"material": "copper", "length_m": 10.0, "bore_mm": 13.0, "wall_mm": 1.0, "speed_m_s": 1.5}
+    assert body["waterhammer"] == {**water, "close_ms": 5.0, "main_bar": 3.0}
+    blown = {"caught": 1.0, "turn_deg": 90.0, "kept": 0.78}
+    assert body["fanboat"] == {**blown, "jet_m_s": 3.0, "friction_n": 0.02}
+    heard = {"peak_cm_s": 72.0, "angle_deg": 60.0}
+    assert body["bloodflow"] == {**heard, "mhz": 5.0, "pulses_khz": 6.0}
+    assert body["lakeice"] == {"distance_m": 200.0, "thickness_cm": 10.0}
+    finger = {"pull_n": 0.0, "gap_mm": 0.93, "bubble_mm": 2.5}
+    mirror = {"diameter_m": 8.2, "fried_m": 0.12, "wind_m_s": 10.0}
+    assert body["adaptivemirror"] == {**mirror, "across": 39, "rate_hz": 1000.0}
+    assert body["knucklecrack"] == {**finger, "dissolved": 0.0, "minutes": 60.0}
+    igniter = {"force_n": 1000.0, "length_mm": 16.0, "diameter_mm": 6.5, "gap_mm": 3.0}
+    assert body["piezolighter"] == igniter
+    assert body["stereo"] == {"base_m": 2.5, "seat_cm": 0.0, "level_db": 0.0, "lead_ms": 0.0}
+    press = {"key": "5", "noise_db": 0.0, "listen_ms": 25.6}
+    assert body["dtmf"] == {**press, "off_percent": 0.0, "twist_db": 2.0, "seed": 3}
+    world = {"star_k": 5780.0, "light_suns": 1.0, "distance_au": 1.0}
+    assert body["goldilocks"] == {**world, "greenhouse": 1.64, "albedo": 0.3}
+    picked = {"pickup_m": 0.161925, "pluck_m": 0.1, "fret": 0, "material": "steel"}
+    assert body["guitarpickup"] == {**picked, "coils": "one", "width_m": 0.0254, "hum_m_s": 0.2}
+    pair = {"shape": 0, "mirrored": False, "in_depth": True}
+    assert body["mentalrotation"] == {**pair, "angle_deg": 120.0, "rate_deg_s": 60.0, "start_s": 1.0}
+    assert body["contrastchart"] == {"distance_cm": 60.0, "width_cm": 16.0, "across": 0.5, "up": 0.5}
+    assert body["equalloud"] == {"hz": 50.0, "loud_phon": 80.0, "down_db": 30.0}
+    assert body["startrails"] == {"latitude_deg": 47.0, "open_h": 3.0, "declination_deg": 38.78}
+    assert body["io"] == {"distance_km": 421_800.0, "eccentricity": 0.0041, "loss": 0.0109}
+    assert body["neptune"] == {"direction_deg": 250.0, "distance_au": 30.07, "mass_earths": 20.0}
+    assert body["jetlag"] == {"period_h": 24.5, "pull_h": 1.22, "zones": 6}
+    assert body["weighearth"] == {"lead_kg": 158.0, "gap_cm": 22.5, "swing_min": 13.9, "push_nn": 0.0}
+    bottle = {"height_cm": 16.0, "width_cm": 6.25, "opening_mm": 21.6}
+    assert body["glugging"] == {**bottle, "neck_cm": 2.5, "core_percent": 50.0}
+    bundle = {"bundles": 2, "candles": 3, "distance_cm": 2.2}
+    assert body["candlesync"] == {**bundle, "lag": 0.25, "coupled": True}
+    assert body["sunsync"] == {"height_km": 786.0, "tilt_deg": 90.0, "hour": 10.5}
+    calendar = {"rule": "none", "from_year": 2000, "years": 0}
+    assert body["leapyear"] == {**calendar, "year_days": 365.2422, "leap": 8, "cycle": 33}
+    assert body["hattile"] == {"steps": 2, "columns": 0, "rows": 0}
+    assert body["banana"] == {"mass_g": 118.0, "count": 1, "person_kg": 70.0, "half_h": 5.0}
+    noon = {"escape_km_s": 2.38, "radius_km": 1737.4, "kelvin": 390.0}
+    assert body["airless"] == {**noon, "mass_u": 28.014}
+    assert body["carbondioxide"] == {"molecule": "co2", "wavelength_um": 14.99, "celsius": 15.0}
+    assert body["seawater"] == {"salt_g_l": 35.0, "pressure_bar": 60.0, "exchanger": True}
+    assert body["mayonnaise"] == {"oil_ml": 150.0, "yolk_g": 17.0, "water_ml": 20.0, "whisk_um": 5.0}
+    assert body["activecarbon"] == {"pore_nm": 1.0, "carbon_g": 6.0, "dye_mg_l": 10.0}
+    assert body["buswait"] == {"every_min": 10.0, "spread": 1.0, "seed": 2}
+    assert body["picturenails"] == {"nails": 2, "word": "ab"}
+    assert body["tictactoe"] == {"board": ".........", "you": "x", "mistakes": 0.0}
+    assert body["cardhouse"] == {"lean_deg": 25.0, "table": 0.35, "card": 0.4, "storeys": 1}
+    car = {"circle_m": 11.1, "wheelbase_m": 2.62, "front_m": 0.85, "rear_m": 0.812, "width_m": 1.789}
+    assert body["parking"] == {**car, "parked_m": 1.789, "gap_m": 6.5, "angle_deg": 38.0, "ahead_m": 0.0}
+    curve = {"secret": 37, "a1": 71, "a2": 18, "prime": 101}
+    assert body["secretshare"] == {**curve, "reckoning": "remainders", "present": [2, 4], "guess": 60}
+    lake = {"length_km": 72.3, "depth_m": 152.7, "wind_m_s": 20.0}
+    assert body["seiche"] == {**lake, "fade_h": 24.0, "swing": "wind"}
+    raft = {"row": "gap", "stiffness": 4.0, "push_percent": 6.0, "foreign_percent": 50.0, "per_m2": 1e12}
+    assert body["bubbleraft"] == raft
+    assert body["jelly"] == {"gelatine_g": 2.0, "set_c": 5.0, "now_c": 5.0}
+    chances = {"engines": 0.39, "fuselage": 0.05, "fuel": 0.15, "rest": 0.02}
+    assert body["planeholes"] == {"planes": 400, "hits": 1.0, **chances, "armour": "none"}
+    assert body["silver"] == {"way": "foil", "layer_nm": 200.0, "area_cm2": 100.0, "minutes": 5.0}
+    assert body["franckhertz"] == {"gas": "mercury", "volts": 0.0, "hold_v": 1.5, "way_mm": 0.05}
+    assert body["windowglass"] == {"temperature_c": 20.0, "span": "cathedral", "height_m": 1.0, "cut": "even"}
+    vessel = {"pressure_bar": 1.01325, "celsius": -110.0, "turned": 0.0}
+    assert body["dryice"] == {**vessel, "ice_kg": 1.0, "room_m3": 10.0}
+    assert body["melting"] == {"heat_kj_mol_ns": 2.0, "hole": False, "seed": 1}
+    assert body["maxwelldemon"] == {"threshold": 1.0, "temperature_k": 300.0, "seed": 2}
+    stroke = {"pair": "strip", "force_n": 1.0, "speed_m_s": 1.0}
+    assert body["matchstick"] == {**stroke, "spots": 10, "strip_c": 100.0}
+    assert body["findred"] == {"things": 30, "red_share": 1.0, "look_ms": 60.0, "start_ms": 400.0}
+    assert body["trackballs"] == {"balls": 10, "targets": 4, "speed": 4.0, "look_ms": 70}
+    pit = {"kind": "pit", "size_m": 1.0, "near_m": 2.0, "eye_m": 1.6}
+    assert body["streetpainting"] == {**pit, "aside_m": 0.0, "back_m": 0.0, "viewer_m": 1.6}
+    stripes = {"slope_deg": 45.0, "period_cm": 3.0, "across_cm_s": 2.0, "pattern": "stripes"}
+    assert body["barberpole"] == {**stripes, "width_cm": 6.0, "height_cm": 18.0, "window": "slit", "way": "side"}
+    perch = {"wire": "middle", "current_a": 200.0, "feet_cm": 5.0, "touch": "wire"}
+    assert body["birdwire"] == {**perch, "line_kv": 20.0, "bird_kohm": 44.4}
+    storm = {"swing_nt": 100.0, "period_min": 5.0, "ground_ohm_m": 10_000.0}
+    assert body["solarstorm"] == {**storm, "length_km": 300.0, "line_kv": 765}
+    circuits = {"volts_kv": 20.0, "first_nf": 47.0, "coupling": 0.1}
+    assert body["teslacoil"] == {**circuits, "tuning_pct": 0.0, "loss_pct": 2.0}
+    assert body["dimmer"] == {"blocked_deg": 90.0, "edge": "leading", "lag_ms": 10.5}
+    assert body["ionwind"] == {"voltage_kv": 20.0, "gap_mm": 30.0, "onset_kv": 7.0, "area_cm2": 100.0}
+    assert body["goldorigin"] == {"power": 7.0, "caught": 141}
+    sent = {"tilt_deg": 60.0, "turn_deg": 40.0, "purity": 1.0}
+    assert body["teleportation"] == {**sent, "distance_km": 143.0, "phone": "call"}
+    assert body["decaychain"] == {"first": 0, "seconds": 31_557_600.0}
+    assert body["aeolian"] == {"diameter_mm": 2.0, "wind_ms": 5.0, "length_m": 10.0, "wave_ms": 200.0}
+    stroke = {"way": "pushed", "angle_deg": 45.0, "press_n": 3.0, "speed_m_s": 0.15}
+    assert body["chalksqueak"] == {**stroke, "free_mm": 45.0}
+    assert body["dram"] == {"power": True, "interval_s": 0.064, "temperature_c": 45.0}
+    assert body["aluminium"] == {"current_ka": 300.0, "gap_cm": 4.5, "yield_pct": 95.0}
     assert body["editdistance"] == {
         "a": "KITTEN",
         "b": "SITTING",

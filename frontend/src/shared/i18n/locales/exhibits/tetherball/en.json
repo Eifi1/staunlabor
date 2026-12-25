@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "tetherball": {
+      "names": {
+        "tube": "Pulled through the tube",
+        "pole": "Wound round the pole"
+      },
+      "view_pair": "Two balls from above, one on a cord through a tube, the other on a cord round a pole",
+      "view_speed": "Speed of both balls as the cord gets shorter",
+      "view_angle": "Cord and path of the two balls: at a right angle on the pole, at a smaller one on the tube",
+      "speed": {
+        "up": "Speed, m/s",
+        "along": "Cord still free",
+        "caption": "On the left the cord is still whole, to the right it gets shorter. The lines grow with the run."
+      },
+      "angle": {
+        "pull": "Pull",
+        "path": "Path",
+        "caption": "Both balls from above, shortly after the start. The pull points along the cord, the path where the ball is flying. Pole and slant are much exaggerated: with the page’s starting values it is only about 1° less than 90°."
+      },
+      "at": {
+        "balls": "Two equal balls circle equally fast on a smooth surface, each on a cord. One cord runs down through a tube in the middle, and a hand slowly pulls it in. The other is tied to a pole and winds round it as the ball circles.",
+        "guess": "Both cords are always equally long. Guess first: which ball is faster at the end?"
+      },
+      "play": {
+        "title": "Shorten both cords",
+        "hint": "Guess which ball gets faster, then start. The arrow on the ball shows its speed.",
+        "left": "Cord at the end",
+        "left_hint": "How much of the whole cord is still free when the run ends.",
+        "cord": "Cord at the start",
+        "pole": "Diameter of the pole",
+        "pole_hint": "A thick pole winds up the cord faster. The hand at the tube then pulls faster too. The 10 cm are assumed.",
+        "speed": "Speed at the start",
+        "mass": "Mass of the ball",
+        "mass_hint": "A volleyball weighs 260 to 280 g. The mass changes energy and work, but no speed.",
+        "caption": "Seen from above, without gravity or friction. The dashed circle is the whole cord. Behind each ball is the last stretch of its way.",
+        "work_tile": "Work done by the hand",
+        "tube_energy": "Energy, ball on the tube",
+        "pole_energy": "Energy, ball on the pole",
+        "tube_momentum": "Angular momentum, tube",
+        "pole_momentum": "Angular momentum, pole",
+        "tube_turns": "Turns per second, tube",
+        "pole_turns": "Turns per second, pole",
+        "status": {
+          "guess": "Both balls fly at {{speed}} m/s, both cords are still whole. Which one is faster at the end?",
+          "running": "Both cords are getting shorter at the same rate.",
+          "done": "{{cord}} m of cord left. On the tube the ball flies at {{tube}} m/s, on the pole at {{pole}} m/s. The hand has done {{work}} J of work."
+        }
+      },
+      "sweet": {
+        "answer": "The ball gets faster only if someone pulls the cord in. If the cord merely winds up, the speed stays the same.",
+        "across": "A cord can speed a ball up only if it pulls at least a little in the direction the ball is flying. On the pole the ball always flies exactly across its cord. The cord only turns it. On the tube the ball gives way to the pull of the hand, and its path leans inwards. So the pull drives it on, and the energy comes from the hand.",
+        "looks": "On the pole the ball still looks faster and faster. Its laps get shorter, so it completes more of them: at half the cord twice as many per second, at the same speed. On the tube it is four times as many."
+      },
+      "model": {
+        "intro": "Both balls come closer to the middle at the same rate. What differs is where the cord pulls: on the tube exactly towards the middle, on the pole just past it, towards the rim.",
+        "pole": "First the pole. The cord runs straight from the rim of the pole to the ball. The ball turns about that point on the rim, so it flies across the cord.",
+        "no_work": "A force across the motion does no work. The ball gains no energy and loses none, and its speed stays.",
+        "torque": "Angular momentum is the momentum of going round. Because the cord pulls past the middle, it slows this down: it falls in step with the free cord.",
+        "pole_numbers": "At half the cord the ball’s angular momentum has fallen from 3.38 to 1.69 kg·m²/s. It has not vanished: the pole passes it on to the Earth. The energy stays at 3.4 J.",
+        "tube": "Now the tube. Here the pull aims exactly at the middle and cannot change the angular momentum.",
+        "kept": "The angular momentum stays. So half the cord means twice the speed.",
+        "work": "This is the work the hand does until the circle has only the radius ℓ. Afterwards all of it is in the motion of the ball.",
+        "tube_numbers": "At half the cord the ball flies at 10 instead of 5 m/s. Its energy is four times as large, 13.5 instead of 3.4 J, and 10.1 J of it come from the hand. That is not easy: at the end the cord pulls with 21.6 N, at the start it was 2.7 N. On the pole it is only 5.4 N at the end.",
+        "real": "It goes this smoothly only in the model. With a real ball on a pole the cord hangs at a slant. The ball rises and sinks, and gravity changes its speed as it does. The air slows it down as well.",
+        "platform_link": "By the same law as on the tube, you get faster yourself when you make yourself small:"
+      },
+      "computed": {
+        "system": "Both cords follow the same differential equation. The hand here pulls exactly as fast as the pole winds. That is this page’s choice, so that only the direction of the pull differs.",
+        "cord": "The shorter the cord, the faster it goes. The solution is a ready formula, without time steps. Down to half the cord it takes 9.4 s.",
+        "angles": "This is how far each cord has turned. Down to half the cord it is 4.0 turns on the pole and 5.5 on the tube. The ball on the pole follows the involute of a circle, the one on the tube a logarithmic spiral.",
+        "slant": "With the starting values, the ball on the tube comes 2 cm inwards for every metre round. The speed shown is the one round. The inward motion would then add 0.04 % to energy and pull, and at no setting more than 1 %. That is left out.",
+        "left_out": "Also left out are gravity, air and friction, the mass, thickness and stretch of the cord, the size and spin of the ball, and a pole that gives."
+      },
+      "symbols": {
+        "P": "power of the cord on the ball",
+        "T": "pull of the cord",
+        "vv": "velocity of the ball, with its direction",
+        "v": "speed of the ball",
+        "v0": "speed at the start",
+        "L": "angular momentum of the ball about the middle",
+        "t": "time",
+        "a": "radius of the pole",
+        "m": "mass of the ball",
+        "l": "free length of the cord",
+        "l0": "length of the whole cord",
+        "W": "work done by the hand",
+        "phip": "angle the cord on the pole has turned",
+        "phit": "angle the cord on the tube has turned"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tetherball": {
+          "pulled": {
+            "title": "Pulling in takes work: 9.375 J",
+            "setting": "A ball of 250 g circles at 5 m/s, 1 m out, and is pulled in to 0.5 m.",
+            "reads": "The pull goes to the middle, so the angular momentum stays. The angular velocity rises from 5 to 20 per second.",
+            "why": "Checks the work of the hand. By hand: 12.5 J at the end minus 3.125 J at the start. The source rounds to 12, 3 and 9 J."
+          },
+          "faster": {
+            "title": "Half the radius, four times the turns",
+            "setting": "The page’s start, down to half the cord.",
+            "reads": "If the string is pulled through a hole in the middle, the angular momentum stays. At half the radius the moment of inertia is a quarter.",
+            "why": "Checks the turns per second of the ball on the tube, the end against the start. By hand: 1/0.5² = 4."
+          },
+          "wound": {
+            "title": "On the pole the energy stays: 3.125 J",
+            "setting": "The same ball of 250 g at 5 m/s, the cord winding up to 0.5 m.",
+            "reads": "A force across the motion does no work. So the ball keeps the energy it began with.",
+            "why": "Checks the energy of the ball on the pole at half the cord. By hand: ½ · 0.25 · 5² = 3.125 J."
+          },
+          "involute": {
+            "title": "The ball follows an involute: 1.251 m",
+            "setting": "The page’s start, down to half the cord, 1.25 m.",
+            "reads": "The end of a taut string winding round a circle traces the circle’s involute. These formulas give its place.",
+            "why": "Checks where the page draws the ball. By hand: u = 1.25/0.05 = 25, so d = 0.05 · √(1 + 25²) = 1.251 m."
+          },
+          "winding_time": {
+            "title": "How long the pole winds: 9.375 s",
+            "setting": "The page’s start, down to half the cord.",
+            "reads": "The length of the circle’s involute, divided by the speed of the ball.",
+            "why": "Checks how long the run takes. By hand: 0.05/2 · (50² − 25²) = 46.875 m, so 9.375 s at 5 m/s.",
+            "step": "The source gives only the length of the curve. The stretch between the whole and half the cord is the difference of two such lengths. As the speed stays the same, length over speed gives the time."
+          },
+          "taken": {
+            "title": "The pole takes half: 1.6875 kg·m²/s",
+            "setting": "The page’s start, down to half the cord.",
+            "reads": "Newton’s second law for the ball. The cord pulls it towards the point where it leaves the pole.",
+            "why": "Checks the angular momentum of the ball on the pole against a quite different calculation. At the start it was 3.375 kg·m²/s.",
+            "step": "The sources say only that the angular momentum is not conserved. Here the ball is followed in 20,000 small time steps, with nothing assumed about the winding. At the end its angular momentum is read off."
+          }
+        }
+      },
+      "symbols": {
+        "tetherball_I": "moment of inertia of the ball, before and after",
+        "tetherball_omega": "angular velocity, before and after",
+        "tetherball_r": "radius of the circle",
+        "tetherball_W0": "work done by the cord on the ball",
+        "tetherball_E": "kinetic energy of the ball",
+        "tetherball_XY": "place of the ball, measured from the pole",
+        "tetherball_u": "free cord divided by the radius of the pole",
+        "tetherball_d": "distance of the ball from the middle of the pole",
+        "tetherball_xy": "place of the ball",
+        "tetherball_vxy": "velocity along x and y",
+        "tetherball_W": "work done by the hand",
+        "tetherball_m": "mass of the ball",
+        "tetherball_v0": "speed at the start",
+        "tetherball_a": "radius of the pole",
+        "tetherball_l": "free length of the cord",
+        "tetherball_t": "time",
+        "tetherball_l0": "length of the whole cord",
+        "tetherball_v": "speed of the ball",
+        "tetherball_T": "pull of the cord",
+        "tetherball_L": "angular momentum of the ball about the middle"
+      }
+    }
+  }
+}

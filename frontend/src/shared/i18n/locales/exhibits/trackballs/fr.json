@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "trackballs": {
+      "at": {
+        "field": "Dix balles identiques se trouvent sur un champ sombre. Quelques-unes sont marquées en orange. Puis les marques disparaissent, et toutes les balles se mêlent pendant huit secondes.",
+        "do": "Ne perdez pas de vue les balles marquées et touchez à la fin celles que c’était. Commencez par quatre. Essayez ensuite avec plus de balles, ou des balles plus rapides.",
+        "private": "Vos résultats restent sur cette page : rien n’est enregistré, rien n’est envoyé. Une série est une expérience, pas un test de votre personne."
+      },
+      "view_field": "Un champ sombre avec des balles identiques",
+      "view_kept": "Combien de balles le modèle a encore à la fin, selon le nombre à suivre",
+      "view_limit": "Combien de fois par seconde une autre balle peut prendre la place : mesuré, 7, 4 et 2,6 fois avec une, deux et trois balles",
+      "ball": "Balle {{n}}",
+      "chart": {
+        "targets": "Balles à suivre",
+        "kept": "Encore justes à la fin",
+        "limit": "Balles par seconde à la même place",
+        "all": "Aucune perdue",
+        "model": "Modèle avec un regard qui fait le tour",
+        "mine": "Vous, sans les coups de chance",
+        "model_limit": "Modèle, 70 ms par regard",
+        "measured": "Mesuré, Holcombe et Chen 2013"
+      },
+      "run": {
+        "title": "Lesquelles étaient-ce ?",
+        "hint": "Retenez les balles orange et lancez. Toutes vont à la même vitesse et s’évitent.",
+        "targets": "À suivre",
+        "speed": "Vitesse",
+        "speed_hint": "Ø est le diamètre d’une balle. 4 Ø/s veut dire qu’une balle parcourt chaque seconde quatre fois sa largeur.",
+        "balls": "Balles dans le champ",
+        "balls_hint": "Plus il y a de balles, plus elles s’approchent. Deux au moins ne sont pas à suivre.",
+        "start": "Lancer",
+        "stop": "Stop",
+        "solve": "Vérifier",
+        "caption": "Orange avec un point : les balles à retenir.",
+        "caption_done": "Orange avec un point : les balles cherchées. Anneau : celles que vous avez touchées.",
+        "right_tile": "Justes en moyenne",
+        "followed_tile": "Suivies, pas devinées",
+        "runs_tile": "Séries ainsi",
+        "status": {
+          "idle": "Prêt. À retenir : {{n}}.",
+          "shown": "Retenez les balles marquées : {{n}}.",
+          "moving": "À ne pas perdre de vue : {{n}}.",
+          "picking": "Lesquelles étaient-ce ? Touchées : {{picked}} sur {{n}}.",
+          "all": "Toutes trouvées : {{n}} sur {{n}}. Et plus vite ?",
+          "some": "Justes : {{right}} sur {{n}}. Si vous avez deviné le reste, vous en avez suivi environ {{k}}.",
+          "chance": "Justes : {{right}} sur {{n}}. Pas plus que ce qu’on trouve en moyenne à l’aveugle."
+        }
+      },
+      "play": {
+        "title": "Un modèle avec un seul regard",
+        "hint": "Le modèle regarde un instant une balle après l’autre et ne retient que l’endroit où elle était. Quand il revient, il prend la balle la plus proche de cet endroit. Après votre série, il parcourt le même champ, ralenti quatre fois.",
+        "again": "Nouveau champ",
+        "look": "Durée d’un regard",
+        "look_hint": "70 ms correspondent à la valeur mesurée avec une seule balle. C’est une hypothèse du modèle, pas une mesure sur vous.",
+        "round_tile": "Retour à la même balle après",
+        "gone_tile": "Chemin parcouru entre-temps",
+        "limit_tile": "Limite pour des balles en file",
+        "kept_tile": "Encore justes à la fin",
+        "kept_note": "sur {{n}}, moyenne de {{runs}} champs",
+        "mean": "En moyenne sur {{runs}} champs, le modèle a encore {{held}} balles sur {{n}} à la fin.",
+        "now": "Encore justes : {{held}} sur {{n}}.",
+        "end": "Encore justes à la fin : {{held}} sur {{n}}.",
+        "caption_field": "Orange avec un point : les balles que le modèle doit suivre. Anneau : celles qu’il prend pour elles. Double anneau : son regard.",
+        "caption_kept": "Moyenne de {{runs}} champs, pour ce nombre de balles et cette vitesse. Avec beaucoup de balles, le modèle en a aussi quelques-unes justes par hasard ; la ligne peut donc remonter à droite."
+      },
+      "model": {
+        "intro": "Le modèle n’a qu’un regard. Il fait le tour : un instant sur la première balle, un instant sur la deuxième, et ainsi de suite, puis de nouveau sur la première. Entre-temps, il ne sait d’une balle que l’endroit où il l’a vue en dernier.",
+        "round": "Un tour dure autant que tous les regards ensemble.",
+        "keeps": "Si les balles se suivent à distance égale, la bonne reste la plus proche tant qu’elle parcourt en un tour moins de la moitié de cette distance.",
+        "limit": "On en tire combien de balles par seconde peuvent au plus passer au même endroit. En suivre deux fois plus divise la limite par deux.",
+        "numbers": "Ici, un regard dure 70 ms. Avec quatre balles, il revient après 280 ms ; à 4 diamètres par seconde, la balle est alors 1,12 diamètre plus loin. Sur dix balles, dont quatre à suivre, le modèle en a encore 2,9 justes à la fin en moyenne. À 1 diamètre par seconde, il en garde jusqu’à huit dans les 40 champs ; à 8, une seule à coup sûr.",
+        "open": "Que l’attention fasse vraiment le tour reste une question ouverte. Pylyshyn et Storm ont estimé en 1988 qu’un tel regard donnerait dans leur expérience environ 40 % de réponses justes au plus. Les gens en ont donné 87 %, et les deux auteurs en ont conclu qu’on suit plusieurs choses en même temps. Les limites de Holcombe et Chen, elles, s’accordent avec un regard qui fait le tour."
+      },
+      "computed": {
+        "balls": "Les balles vont tout droit et toujours à la même vitesse. Au bord, elles font demi-tour. Si deux s’approchent à moins de 1,6 diamètre, chacune inverse la part de son chemin qui mène vers l’autre. Le calcul les fait avancer toutes les 10 ms. Les places de départ et les directions sont tirées au sort.",
+        "right": "Qui a suivi quelques balles et devine le reste en trouve encore quelques-unes : dans la proportion des balles cherchées parmi les autres.",
+        "followed": "Résolu pour K : c’est le nombre de balles qu’on a sans doute suivies. Avec trois justes sur quatre, parmi dix balles, cela fait 2,8. À l’aveugle, on en trouverait 1,6 en moyenne ; autant ou moins compte pour zéro.",
+        "one_run": "Une seule série dit peu de chose : tantôt les balles restent éloignées, tantôt on a de la chance. Seule la moyenne de plusieurs montre quelque chose. La page la calcule séparément pour chaque réglage.",
+        "left_out": "Le modèle ne retient que des lieux, pas la direction d’une balle. Il manque aussi les mouvements des yeux, l’entraînement, la fatigue et les différences entre les gens."
+      },
+      "sweet": {
+        "answer": "Il n’y a pas de nombre fixe. Longtemps, on a pris environ quatre pour la limite. En 2007, Alvarez et Franconeri ont trouvé qu’on peut suivre jusqu’à huit choses si elles sont lentes, mais une seule si elles sont très rapides.",
+        "trick": "Le modèle montre comment cela peut venir. Avec deux balles, le regard revient deux fois moins souvent qu’avec une seule, et chaque balle a parcouru entre-temps le double. Ce qui compte, c’est donc le nombre multiplié par la vitesse : deux fois plus de balles, mais deux fois moins vite.",
+        "caption": "Combien de fois par seconde une autre balle pouvait prendre la place de la balle suivie : mesuré, 7, 4 et 2,6 fois. Le modèle, réglé avec 70 ms sur la première valeur, donne 7,1, 3,6 et 2,4.",
+        "findred": "Quand on cherche aussi, un regard peut aller d’une chose à l’autre :",
+        "sevendigits": "Et combien on peut retenir quand rien ne bouge :"
+      },
+      "symbols": {
+        "N": "nombre de balles à suivre",
+        "tau": "durée d’un regard",
+        "T": "durée d’un tour",
+        "v": "vitesse des balles, en diamètres par seconde",
+        "d": "distance de balle à balle, en diamètres",
+        "f": "balles par seconde qui passent au même endroit",
+        "K": "balles réellement suivies",
+        "n": "nombre total de balles dans le champ",
+        "c": "balles touchées à raison"
+      }
+    },
+    "checks": {
+      "cases": {
+        "trackballs": {
+          "one": {
+            "title": "Une balle : mesuré, 7 par seconde",
+            "setting": "1 balle sur 10 à suivre, 70 ms par regard.",
+            "reads": "Avec une balle, le regard revient après 70 ms.",
+            "why": "Vérifie que 70 ms correspondent à la première valeur mesurée. Le modèle est réglé sur elle ; l’accord ne prouve donc rien ici."
+          },
+          "two": {
+            "title": "Deux balles : mesuré, 4 par seconde",
+            "setting": "2 balles sur 10 à suivre, 70 ms par regard.",
+            "reads": "Deux balles, un tour deux fois plus long, une limite deux fois plus basse.",
+            "why": "Vérifie la prédiction du modèle sur une mesure à laquelle rien n’a été ajusté. Elle est 11 % trop basse."
+          },
+          "three": {
+            "title": "Trois balles : mesuré, 2,6 par seconde",
+            "setting": "3 balles sur 10 à suivre, 70 ms par regard.",
+            "reads": "Trois balles, un tour trois fois plus long, un tiers de la limite.",
+            "why": "Vérifie la prédiction sur la troisième mesure. Elle est 8 % trop basse."
+          },
+          "eight": {
+            "title": "Lentement, jusqu’à huit",
+            "setting": "8 balles sur 16 à suivre, 1 diamètre par seconde, 70 ms par regard.",
+            "reads": "Dans 40 champs, le modèle ne perd aucune des huit.",
+            "why": "Vérifie qu’une vitesse lente permet huit balles dans le modèle aussi. La vitesse dite « lente » est choisie ici ; le résumé lu n’en donne aucune."
+          },
+          "guess": {
+            "title": "Trois justes sur quatre : 2,8 suivies",
+            "setting": "10 balles, 4 à suivre, dont 3 touchées à raison.",
+            "reads": "Une partie des trois réussites a pu être de la chance.",
+            "why": "Vérifie, avec la formule publiée, comment la page retire les coups de chance. Que l’on devine vraiment le reste est l’hypothèse de la formule."
+          },
+          "row": {
+            "title": "Une file de balles jusqu’à en perdre une",
+            "setting": "4 balles à suivre, 70 ms par regard. Le calcul prend une longue file de balles au lieu du champ de la page.",
+            "reads": "Au-delà de 1,79 balle par seconde au même endroit, le modèle prend la mauvaise.",
+            "why": "Vérifie les regards mêmes du modèle : la file accélère jusqu’à ce qu’il perde une balle, et la vitesse est comparée à la formule.",
+            "step": "Selon la source, le regard ne voit qu’une balle à la fois. Après 4 · 70 ms = 280 ms, il est de retour. Si la file a avancé de plus de la moitié de la distance, la balle suivante est plus proche de l’endroit retenu. Cela fait 0,5 distance en 0,28 s, soit 1,79 par seconde."
+          }
+        }
+      },
+      "symbols": {
+        "trackballs_f": "balles par seconde qui passent au même endroit",
+        "trackballs_N": "nombre de balles à suivre",
+        "trackballs_tau": "durée d’un regard",
+        "trackballs_K": "balles réellement suivies",
+        "trackballs_n": "nombre total de balles dans le champ",
+        "trackballs_c": "balles touchées à raison",
+        "trackballs_KM": "balles que le modèle a encore à la fin, en moyenne",
+        "trackballs_Kj": "la même chose dans un seul champ",
+        "trackballs_j": "numéro du champ"
+      }
+    }
+  }
+}

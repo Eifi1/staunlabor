@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "seiche": {
+      "at": {
+        "shore": "Certains jours, l’eau du Léman monte lentement de 20 à 30 cm puis redescend, sans qu’on voie la moindre vague. À l’autre bout du lac, c’est l’inverse au même moment. Le lac entier oscille, comme l’eau d’une baignoire. C’est ce qu’on appelle une seiche.",
+        "page": "Vous voyez ici un lac coupé dans sa longueur. Un coup de vent a poussé l’eau vers la droite et s’arrête d’un coup. Réglez la longueur et la profondeur du lac, et regardez combien de temps dure un aller-retour."
+      },
+      "view_lake": "Le lac en coupe longitudinale, l’eau basculant d’une rive à l’autre",
+      "view_shores": "Le niveau de l’eau aux deux rives au fil du temps",
+      "view_times": "Trois barres : la durée d’un aller-retour du Léman, calculée deux fois et mesurée une fois",
+      "scene": {
+        "held": "Le vent retient l’eau",
+        "held_still": "Prêt à partir",
+        "clock": "Libre depuis {{hours}} h",
+        "wind": "Vent {{speed}} m/s",
+        "node": "Nœud"
+      },
+      "play": {
+        "title": "Lâchez le lac",
+        "hint": "Regardez l’eau passer de l’autre côté, puis changez la longueur et la profondeur. Chaque changement remet le lac au départ.",
+        "geneva": "Léman",
+        "erie": "Lac Érié",
+        "swing": "Le départ",
+        "wind": "penché par le vent",
+        "one": "un nœud",
+        "two": "deux nœuds",
+        "length": "Longueur du lac",
+        "length_hint": "D’une rive à l’autre. Deux fois plus long, c’est deux fois plus de temps en route. Les repères : 72 km pour le Léman, 388 km pour le lac Érié.",
+        "depth": "Profondeur de l’eau",
+        "depth_hint": "La même partout. En eau profonde, une onde aussi longue court plus vite : quatre fois la profondeur, deux fois la vitesse.",
+        "blow": "Vent avant le lâcher",
+        "blow_hint": "Il souffle dans la longueur du lac, assez longtemps pour que l’eau se tienne en pente. Il fixe la hauteur, pas le rythme. 20 m/s font 72 km/h.",
+        "fade": "Amortissement",
+        "fade_hint": "Le temps qu’il faut pour que le balancement se réduise à un bon tiers (1/e). Les 24 h sont supposées, pas mesurées.",
+        "caption": "Un aller-retour dure {{seconds}} secondes à l’image, pour tous les lacs. En tirets : l’eau au départ. Les hauteurs sont très exagérées, différemment pour chaque lac ; ce sont les nombres sur les rives qui comptent.",
+        "status": {
+          "wind": "Dans ce modèle, un aller-retour du lac dure {{period}}. Le vent avait mis l’eau {{tilt}} plus haut à droite qu’à gauche.",
+          "one": "Un nœud : au milieu, l’eau garde sa hauteur, les rives montent et descendent tour à tour. Un aller-retour dure {{period}} dans le modèle.",
+          "two": "Deux nœuds : les deux rives montent et descendent ensemble, le milieu à l’inverse. Dans le modèle, cela se répète toutes les {{period}}, deux fois plus souvent qu’avec un nœud.",
+          "steep": "La différence de hauteur au départ dépasse un cinquième de la profondeur de l’eau. Pour cela, le calcul est trop simple."
+        },
+        "period": "Aller-retour",
+        "second": "Avec deux nœuds",
+        "tilt": "Dénivelé dû au vent",
+        "speed": "Vitesse de l’onde",
+        "swings": "Allers-retours jusqu’à 1/e"
+      },
+      "chart": {
+        "caption": "Le niveau de l’eau aux deux rives pendant huit allers-retours. Le trait vertical : maintenant.",
+        "axis_level": "Niveau de l’eau, {{unit}}",
+        "axis_swings": "Allers-retours",
+        "left": "rive gauche",
+        "right": "rive droite"
+      },
+      "sweet": {
+        "yes": "Oui : un lac entier peut osciller. Aucun vent ne le pousse plus. L’eau soulevée retombe et court vers l’autre rive sous forme d’une onde très longue et plate, y est renvoyée et revient. Son rythme n’est donc que le temps de trajet de cette onde, aller et retour.",
+        "why": "Pourquoi mesure-t-on 73 minutes sur le Léman et non 62, comme pour le lac uniforme de cette page ? Parce que son étroit bout occidental, le Petit-Lac, n’a que 41 m de profondeur moyenne. L’onde y court deux fois moins vite que dans le Grand-Lac, profond de 172 m. Le Petit-Lac, c’est un tiers du chemin et la moitié du temps.",
+        "both": "Les deux bassins ensemble donnent 79 minutes, un peu trop cette fois. Le vrai lac n’est pas fait de deux boîtes non plus ; la mesure se situe entre les deux calculs."
+      },
+      "trick": {
+        "caption": "Un aller-retour dans le Léman, en minutes. La mesure date de 1879, avec des limnigraphes aux deux bouts.",
+        "even": "calculé, même profondeur partout",
+        "measured": "mesuré",
+        "basins": "calculé, deux bassins"
+      },
+      "model": {
+        "intro": "Un lac est long de bien des kilomètres, mais profond de quelques centaines de mètres seulement. Pour une onde aussi longue que lui, c’est une flaque. En eau peu profonde, la vitesse d’une onde ne dépend que de la profondeur.",
+        "speed": "C’est la vitesse de l’onde. Pour 152,7 m, la profondeur moyenne du Léman, cela fait 39 m/s, soit 139 km/h.",
+        "period": "La formule de Merian : deux fois la longueur, divisée par la vitesse. Pour le Léman pris comme un lac uniforme de 72,3 km, cela donne 62 minutes.",
+        "nodes": "Un lac peut aussi osciller avec plusieurs nœuds, des endroits où l’eau garde sa hauteur. Avec deux nœuds, c’est deux fois plus rapide : 31 minutes dans ce modèle, environ 35 mesurées.",
+        "across": "Le lac oscille aussi en travers. À l’endroit le plus large, 13,8 km pour 172 m de profondeur, la formule donne 11 minutes ; entre Morges et Thonon, Forel en a trouvé environ 10.",
+        "tilt": "Voici de combien l’eau est plus haute sur la rive vers laquelle le vent souffle. Il tire sur la surface jusqu’à ce que la pente l’équilibre. Pour 20 m/s sur le Léman, cela ne fait que 6,4 cm dans le modèle ; selon la valeur de κ dans la littérature, de 4 à 7.",
+        "heights": "Sur le Léman, 20 à 30 cm sont habituels. Le modèle explique donc le rythme, pas la hauteur : la pression de l’air lance elle aussi des seiches, et c’est au bout étroit et peu profond, près de Genève, que l’eau monte le plus.",
+        "erie": "Sur le lac Érié, long et peu profond, 388 km et 19 m en moyenne, le même vent penche l’eau de 2,7 m dans le modèle, et un aller-retour dure 15,8 h. On y a mesuré jusqu’à 16 pieds, 4,9 m, lors de tempêtes.",
+        "bath": "La même formule vaut presque telle quelle dans la baignoire : longue de 1,5 m et remplie sur 20 cm, elle fait un aller-retour en 2,1 secondes.",
+        "basins": "Quand un lac n’a pas partout la même profondeur, on additionne les trajets, chacun à sa vitesse. Petit-Lac : 23,3 km pour 41 m, 39 minutes. Grand-Lac : 49 km pour 172 m, 40 minutes.",
+        "to_fundy": "Un bassin ouvert à un bout, qui oscille au rythme de la marée :",
+        "to_tsunami": "Une autre onde longue, pour qui même l’océan est peu profond :",
+        "to_resonance": "Ce qui arrive quand on pousse quelque chose à son propre rythme :"
+      },
+      "computed": {
+        "system": "Tout le modèle en deux équations : l’eau s’écoule selon la pente de sa surface et elle est freinée ; là où il en arrive plus qu’il n’en part, elle monte. Rien ne traverse les deux rives.",
+        "solution": "La surface inclinée du départ est une somme d’oscillations pures à 1, 3, 5 … nœuds ; celle à un seul nœud fournit 81 % de la hauteur aux rives. Chacune oscille pour elle-même et s’amortit. La page en additionne 40, sans pas de temps.",
+        "assumed": "L’amortissement en 24 h est supposé : aucune source lue ne le donne pour le Léman ; la NOAA parle en général d’heures, voire de jours. Avec 24 h, le Léman se balance 23 fois dans le modèle avant qu’il n’en reste qu’un bon tiers. Le frottement ralentit un peu le rythme, de 5 % au plus aux extrémités des curseurs ; la durée affichée est celle sans frottement.",
+        "left_out": "Laissés de côté : la courbure du lac, sa largeur et son vrai fond ; la pression de l’air ; le fait que le vent se lève et tombe lentement ; la rotation de la Terre ; et les seiches à l’intérieur du lac, entre l’eau chaude et l’eau froide. Le calcul ne vaut que tant que les hauteurs restent petites devant la profondeur ; pour des lacs très longs et peu profonds et un vent fort, il n’est plus juste."
+      },
+      "symbols": {
+        "c": "vitesse de l’onde longue",
+        "g": "accélération de la pesanteur",
+        "h": "profondeur de l’eau",
+        "T": "durée d’un aller-retour",
+        "L": "longueur du lac",
+        "Tn": "durée avec n nœuds",
+        "n": "nombre de nœuds",
+        "S": "dénivelé d’une rive à l’autre tant que le vent souffle",
+        "kappa": "prise du vent sur l’eau, 3,3·10⁻⁶",
+        "U": "vitesse du vent",
+        "L1": "longueurs du Petit-Lac et du Grand-Lac",
+        "c1": "vitesse de l’onde dans les deux bassins",
+        "u": "courant vers la droite",
+        "eta": "hauteur de l’eau au-dessus de la moyenne",
+        "x": "position, depuis la rive gauche",
+        "t": "temps écoulé depuis le lâcher",
+        "lambda": "freinage par frottement, 2/τ",
+        "tau": "temps pour que l’oscillation tombe à 1/e",
+        "omega": "pulsation de l’oscillation à n nœuds"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "seiche_T": "durée d’un aller-retour",
+        "seiche_L": "longueur du lac",
+        "seiche_g": "accélération de la pesanteur",
+        "seiche_h": "profondeur de l’eau",
+        "seiche_S": "dénivelé d’une rive à l’autre tant que le vent souffle",
+        "seiche_kappa": "prise du vent sur l’eau, 3,3·10⁻⁶",
+        "seiche_U": "vitesse du vent",
+        "seiche_L1": "longueurs du Petit-Lac et du Grand-Lac",
+        "seiche_c1": "vitesse de l’onde dans les deux bassins",
+        "seiche_lambda": "freinage par frottement, 2/τ",
+        "seiche_T2": "durée avec deux nœuds",
+        "seiche_b1": "largeurs moyennes des deux bassins, surface sur longueur",
+        "seiche_omega1": "pulsation de l’oscillation la plus lente, 2π/T",
+        "seiche_a": "hauteur à la rive droite",
+        "seiche_um": "courant au milieu"
+      },
+      "cases": {
+        "seiche": {
+          "even": {
+            "title": "Le Léman comme lac uniforme : 62,3 min",
+            "setting": "Longueur 72,3 km, profondeur 152,7 m, vent 20 m/s, amortissement 24 h, penché par le vent.",
+            "reads": "Deux fois la longueur, divisée par la vitesse de l’onde.",
+            "why": "Vérifie la formule de Merian. Avec la longueur et la profondeur moyenne de tout le lac, elle reste 15 % au-dessous des 73 minutes mesurées."
+          },
+          "second": {
+            "title": "Deux nœuds : 35 min mesurées",
+            "setting": "Longueur 72,3 km, profondeur 152,7 m, vent 20 m/s, amortissement 24 h, deux nœuds.",
+            "reads": "Avec deux nœuds, le trajet de ventre à ventre et retour est moitié moins long.",
+            "why": "Vérifie le lac avec la mesure de 1879, « 35 minutes environ ». Le lac uniforme donne 31,1 minutes, 11 % de moins ; 12 % sont admis, car le vrai lac n’est pas une boîte."
+          },
+          "basins": {
+            "title": "Le Léman en deux bassins : 73 min mesurées",
+            "setting": "Longueur 72,3 km, profondeur 152,7 m, vent 20 m/s, amortissement 24 h, un nœud.",
+            "reads": "Les temps de trajet dans le Petit-Lac et le Grand-Lac, additionnés, aller et retour.",
+            "why": "Vérifie l’astuce de la page avec la mesure. Les deux bassins donnent 78,5 minutes, 7,5 % de trop ; 8 % sont admis, car deux boîtes ne font pas non plus un lac. Le bouton règle pour cela le lac uniforme à un nœud."
+          },
+          "erie": {
+            "title": "Coup de vent sur le lac Érié : 2,75 m",
+            "setting": "Longueur 388 km, profondeur 19 m, vent 20 m/s, amortissement 24 h, penché par le vent.",
+            "reads": "L’entraînement du vent, divisé par la pesanteur et la profondeur, fois la longueur.",
+            "why": "Vérifie de combien le vent penche l’eau. La source calcule la montée sur une rive ; il en manque autant sur l’autre, d’où le double ici."
+          },
+          "matched": {
+            "title": "Deux bassins, résolus réunis : 77,8 min",
+            "setting": "Longueur 72,3 km, profondeur 152,7 m, vent 20 m/s, amortissement 24 h, un nœud.",
+            "reads": "À la limite des deux bassins, hauteur et débit doivent être égaux des deux côtés.",
+            "why": "Vérifie si l’on peut simplement additionner les temps de trajet. La somme, 78,5 minutes, s’écarte de 0,95 %, car elle néglige ce que renvoie la marche du fond ; 1,5 % sont admis.",
+            "step": "Aucune source lue ne le calcule ainsi. Dans chaque bassin, la hauteur est un cosinus depuis la rive ; hauteur et débit égaux à la limite donnent l’équation. La largeur de chaque bassin est sa surface divisée par sa longueur, et la solution la plus lente se trouve par dichotomie."
+          },
+          "fading": {
+            "title": "Dix heures plus tard à la rive droite : −1,41 cm",
+            "setting": "Longueur 72,3 km, profondeur 152,7 m, vent 20 m/s, amortissement 24 h, un nœud.",
+            "reads": "La hauteur à la rive et le courant au milieu s’entraînent l’un l’autre, le frottement freine.",
+            "why": "Vérifie le rythme et l’amortissement par un autre chemin : en 20 000 petits pas de temps au lieu de la formule toute faite.",
+            "step": "En mettant une oscillation à un nœud dans les deux équations de l’onde longue, il reste ces deux-ci. Le départ est la moitié du dénivelé dû au vent, sans courant."
+          }
+        }
+      }
+    }
+  }
+}

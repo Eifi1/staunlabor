@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "planeholes": {
+      "at": {
+        "plane": "A fleet flies out and is shot at, equally densely all over the plane. You see only what can be seen on the ground: the holes of the planes that came back, all copied onto one picture.",
+        "armour": "There is armour enough for one part only. Choose which one gets it: the same shots strike once more, and you see how many planes come back now. The plane and its numbers are a worked example, not a particular type."
+      },
+      "view_scene": "A plane from above with the holes of all the planes that came back",
+      "view_reckon": "Four bars: for each part, the reckoned danger that a hit there brings the plane down",
+      "view_trick": "Four bars: for each part, the holes per square metre on the planes that came back, beside all the hits",
+      "play": {
+        "title": "The fleet and its holes",
+        "hint": "Starting sends out a new fleet. Armour one part and compare how many planes come back.",
+        "caption": "Each dot is a hole in one of the planes that came back. The numbers on the right count them for each part, its name is on the left. The armoured part has a thick edge.",
+        "back_of": "{{back}} of {{sent}} back",
+        "seen_dot": "hole, came back",
+        "lost_dot": "hit, lost",
+        "source": "Whose planes",
+        "source_fleet": "Your own fleet",
+        "source_wald": "Wald’s example",
+        "armour": "Armour",
+        "no_armour": "none",
+        "show": "Show",
+        "show_back": "only those back",
+        "show_all": "the lost ones too",
+        "planes": "Planes",
+        "planes_hint": "The smaller the fleet, the more chance misleads: with 50 planes the reckoning often points to the wrong part.",
+        "hits": "Hits per plane, on average",
+        "hits_hint": "Some planes get no hit, others several.",
+        "down_engines": "Crash after a hit on an engine",
+        "down_fuselage": "Crash after a hit on the fuselage",
+        "down_fuel": "Crash after a hit on a tank",
+        "down_rest": "Crash after a hit on the rest",
+        "down_hint": "At 100% the planes that came back have not a single hole in the engines, unless the engines are armoured.",
+        "back_tile": "Came back",
+        "lost_tile": "Lost",
+        "holes_tile": "Holes in the planes that came back",
+        "mean_tile": "Back, on average over many such fleets",
+        "down_tile": "Crash after a hit anywhere",
+        "saved_tile": "More back on average thanks to the armour",
+        "wald_note": "In 1943 the statistician Abraham Wald showed with these invented numbers how it is done: 400 planes fly out, 359 come back, with 202 holes. Where the other 41 were hit, nobody knows. Wald gives only the number of holes on each part; exactly where they lie here is drawn at random.",
+        "status": {
+          "start": "No plane has set off yet.",
+          "running": "The planes are coming back …",
+          "back": "Back: {{back}} of {{sent}} planes. Holes per square metre: {{engines}} in the engines, {{fuselage}} in the fuselage.",
+          "armoured": "Without armour the same shots would have left {{bare}}.",
+          "wald": "Reckoned back from the holes: a hit on an engine leads to a crash with {{engines}}%, one on the fuselage with {{fuselage}}%."
+        }
+      },
+      "parts": {
+        "engines": "Engines",
+        "fuselage": "Fuselage",
+        "fuel": "Tanks",
+        "rest": "Rest"
+      },
+      "reckon": {
+        "holes": "{{count}} holes, {{density}} per m²",
+        "caption": "Bar: danger that a hit there leads to a crash, worked out from the holes of the returned planes alone. Line: the danger that is set, armour included. Where chance gives a value below naught, it says 0.",
+        "caption_wald": "Bar: danger that a hit there leads to a crash, worked out from Wald’s numbers. He himself arrived at 39, 5, 15 and 2%."
+      },
+      "chart": {
+        "holes": "{{count}} holes",
+        "per_m2": "{{all}} per m²",
+        "caption": "Average of many fleets of 400 planes, holes per square metre. Frame: all the hits. Filled: what can be seen of them on the planes that came back."
+      },
+      "model": {
+        "intro": "The model has two chances. The first spreads the hits: each lands anywhere, on a large part more often than on a small one. The second decides whether it brings the plane down, and that depends only on the part hit. A plane comes back if it survives every one of its hits.",
+        "back": "So many planes come back on average. The more hits and the more dangerous they are, the fewer; e is Euler’s number, 2.718.",
+        "holes": "So many holes a part has on average, on all the returned planes together: only the hits it survived, and only on planes that are there.",
+        "numbers": "With 400 planes and one hit on average, 344 come back and 56 do not. The engines of those that came back have 57 holes in all. Had all 400 come back, there would be 108. These are averages; a single fleet strays from them.",
+        "armour": "The armour here halves the danger of a hit on its part. That half is our assumption. On the engines it brings 19 more planes back on average, on the tanks 4, on the fuselage 3, on the rest one. The model does not count its weight.",
+        "wald": "During the Second World War, Abraham Wald worked for the Statistical Research Group at Columbia University in New York. In eight memoranda he showed how to infer the lost planes from the returned ones alone. Armour is mentioned there only in passing: such results could show where it belongs. The areas and dangers on this page come from his example, which he himself calls hypothetical.",
+        "assumed": "One thing must be known from elsewhere: how densely the shots strike each part. A part with no holes at all may be the most dangerous one, or one that no shot ever reaches. From the returned planes alone, Wald wrote, the two cannot be told apart. Here the shots strike equally densely everywhere.",
+        "regression": "Another selection that misleads:",
+        "bayestest": "Another question where one must think of those one does not see:"
+      },
+      "computed": {
+        "drawn": "Every fleet is drawn at random: for each plane the number of hits, for each hit the place and the outcome. What a plane would still receive after the fatal hit is counted too. So exactly the same shots strike with and without armour.",
+        "root": "Wald’s equation for the chance q of surviving a hit. On the left stands how many planes were hit, scaled up from the returned ones; on the right the same number, counted directly. The computer narrows q down until both sides agree.",
+        "rounded": "For his example Wald gives q = 0.850. Solved exactly, his equation gives 0.847. That is why this page shows 6 instead of 5% for the fuselage and 16 instead of 15% for the tanks.",
+        "scatter": "A single fleet tells it only roughly. With 400 planes the value worked out for the engines varies by about 7 percentage points, with 50 by about 20. With 50 planes the reckoning points to a wrong part in about four fleets out of ten, with 400 rarely.",
+        "left_out": "Left out: aimed shots, hidden parts, different kinds of bullets, planes already weakened by earlier hits, losses for other reasons and the weight of the armour."
+      },
+      "sweet": {
+        "missing": "The returned planes have the fewest holes per square metre where a hit is most dangerous, provided the shots strike equally densely everywhere. There every square metre of armour helps most; here it belongs on the engines. Every square metre gets 33 hits. On the fuselage of the returned planes 27 of them can be seen, on the engines only 17; the other holes are in planes that are no longer there. If a whole part is armoured, its size counts too: a large one that is almost as dangerous can bring more planes home.",
+        "part": "Wald’s reversal: if a part has a smaller share of the holes than of the area, hits there are survived less well than elsewhere.",
+        "area": "The mere number of holes misleads. The tanks have only 45 on average, the engines 57, but the tanks are also much smaller. It is the same in Wald’s example: 31 against 39.",
+        "elsewhere": "The mistake is called survivorship bias: one looks only at what has passed a selection. It is also there in a comparison of companies that leaves out those that went under."
+      },
+      "symbols": {
+        "R": "planes that came back",
+        "N": "planes sent out",
+        "lambda": "hits per plane, on average",
+        "q": "chance of surviving a hit anywhere",
+        "gamma": "share of part i in the plane’s area",
+        "qi": "chance of surviving a hit on part i",
+        "H": "holes on part i, on all returned planes together",
+        "Aj": "returned planes with exactly j holes",
+        "A0": "returned planes without a hole",
+        "j": "number of holes in a plane",
+        "delta": "share of part i in all the holes seen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "planeholes": {
+          "wald_plane": {
+            "title": "Wald’s plane as a whole",
+            "setting": "Wald’s example: 400 sent, 359 back, 240 of them without a hole.",
+            "reads": "Wald: 0.850.",
+            "why": "Tests the way back at its origin. The exact solution of his equation is 0.847."
+          },
+          "wald_engines": {
+            "title": "Wald’s engines",
+            "setting": "Wald’s example: 39 of the 202 holes in the engines.",
+            "reads": "Wald: 0.39.",
+            "why": "Tests the step from the holes to one part. The page arrives at 0.393."
+          },
+          "wald_fuselage": {
+            "title": "Wald’s fuselage",
+            "setting": "Wald’s example: 78 of the 202 holes in the fuselage.",
+            "reads": "Wald: 0.95.",
+            "why": "Tests the part with the most holes. The page arrives at 0.944, because it solves his equation exactly."
+          },
+          "back": {
+            "title": "So many come back",
+            "setting": "400 planes, one hit on average.",
+            "reads": "344.3 planes, summed by hand.",
+            "why": "Tests the finished formula against the sum over every number of hits.",
+            "step": "The probability of n hits after Poisson, times the chance of surviving all n. For one hit it is 0.85 by Wald’s areas and values."
+          },
+          "engine_holes": {
+            "title": "Holes in the engines",
+            "setting": "400 planes, one hit on average.",
+            "reads": "56.5 holes, summed by hand.",
+            "why": "Tests what is seen on the ground.",
+            "step": "Of n hits any one can be the one on the engine, and all must be survived. This is summed over all n after Poisson."
+          },
+          "armour": {
+            "title": "Armour on the engines",
+            "setting": "The same fleet, the engines armoured.",
+            "reads": "18.6 planes more, summed by hand.",
+            "why": "Tests what the armour brings. That it halves the danger is our assumption.",
+            "step": "The sum of the returned planes twice: with 0.61 and with 0.805 as the chance of surviving a hit on an engine. The difference is the result."
+          }
+        }
+      },
+      "symbols": {
+        "planeholes_q": "chance of surviving a hit anywhere",
+        "planeholes_N": "planes sent out",
+        "planeholes_lambda": "hits per plane, on average",
+        "planeholes_qi": "chance of surviving a hit on this part",
+        "planeholes_delta": "share of the part in all the holes seen",
+        "planeholes_gamma": "share of the part in the area",
+        "planeholes_R": "planes that came back",
+        "planeholes_n": "hits on one plane",
+        "planeholes_H": "holes in the engines of the returned planes",
+        "planeholes_g": "chance that a hit lands on an engine and is survived",
+        "planeholes_dR": "more planes back thanks to the armour",
+        "planeholes_qarm": "chance of surviving a hit, with armour"
+      }
+    }
+  }
+}

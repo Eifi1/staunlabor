@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "glugging": {
+      "at": {
+        "bottles": "Zwei gleiche Flaschen stehen kopfüber, beide voll Wasser. Die eine wird einfach geöffnet: Sie gluckert. Die andere hat jemand vorher im Kreis geschwenkt, sodass sich das Wasser darin dreht. Welche ist zuerst leer?",
+        "you": "Hier ziehen Sie beide Stopfen zugleich. Sie bestimmen die Flasche, ihre Öffnung und wie stark sich das Wasser dreht."
+      },
+      "view_scene": "Zwei Flaschen kopfüber: links gluckert das Wasser heraus, rechts läuft es als Strudel um einen Kern aus Luft",
+      "view_chart": "Wie viel Wasser noch in beiden Flaschen ist, über die Zeit",
+      "view_trick": "Wie lange die Flasche mit Strudel braucht, je nach Breite des Luftkerns, verglichen mit der gluckernden",
+      "scene": {
+        "glugging": "gluckert",
+        "swirled": "mit Strudel",
+        "left": "noch {{percent}} %",
+        "empty": "leer nach {{s}} s"
+      },
+      "chart": {
+        "time": "Zeit, s",
+        "water": "Wasser, %",
+        "core": "Breite des Luftkerns, % der Öffnung",
+        "empty": "leer nach, s",
+        "glugging_line": "gluckernd: {{s}} s",
+        "caption": "Gluckernd sinkt das Wasser gleichmässig, mit Strudel immer langsamer: Je weniger Wasser darüber steht, desto schwächer drückt es."
+      },
+      "play": {
+        "title": "Zwei Flaschen um die Wette",
+        "hint": "Öffnen Sie beide Flaschen. Suchen Sie dann einen Strudel, der langsamer ist als das Gluckern.",
+        "caption": "Je Gluck eine Blase, im Takt und in der Grösse des Modells. Wo die Blasen gerade sind, ist nur angedeutet. Kleine Flaschen sind vergrössert, grosse verkleinert.",
+        "half_litre": "Halber Liter",
+        "narrow": "Enge Öffnung",
+        "strong": "Starker Strudel",
+        "time": "Zeit",
+        "time_hint": "Hält beide Flaschen an und schiebt die Zeit von Hand.",
+        "core_percent": "Breite des Luftkerns",
+        "core_percent_hint": "Wie viel von der Breite der Öffnung die Luft im Strudel einnimmt. Ein stärkerer Strudel hat einen breiteren Kern.",
+        "opening_mm": "Öffnung",
+        "opening_mm_hint": "Die Weite der Öffnung und des Halses, innen gemessen.",
+        "height_cm": "Höhe der Flasche",
+        "height_cm_hint": "Der Bauch der Flasche ohne den Hals.",
+        "width_cm": "Breite der Flasche",
+        "width_cm_hint": "Der Bauch der Flasche, innen gemessen.",
+        "neck_cm": "Länge des Halses",
+        "neck_cm_hint": "Ändert in diesem Modell nur den Takt des Gluckerns, nicht die Zeiten.",
+        "litres": "Inhalt",
+        "glug": "Gluckernd leer nach",
+        "swirl": "Mit Strudel leer nach",
+        "holds": "So viel dünnere Luft hält das Wasser",
+        "holds_note": "volle Flasche: {{pa}} Pa weniger als draussen",
+        "rhythm": "Takt des Gluckerns",
+        "rhythm_note": "halb leer; je Gluck {{ml}} mL",
+        "per_second": "pro s",
+        "turns": "Umdrehungen im Strudel",
+        "turns_note": "an der Wand des Bauchs, am Anfang",
+        "status": {
+          "ready": "Beide Flaschen sind voll und zu. Öffnen Sie sie.",
+          "both": "Links wechseln sich Wasser und Luft ab. Rechts gehen beide zugleich durch die Öffnung.",
+          "swirled_empty": "Die Flasche mit Strudel ist nach {{swirl}} s leer. Die andere gluckert weiter.",
+          "glugged_empty": "Die gluckernde Flasche ist nach {{glug}} s leer. Dieser Strudel braucht länger.",
+          "end_faster": "Mit Strudel {{swirl}} s, gluckernd {{glug}} s: {{times}}-mal so lang.",
+          "end_slower": "Gluckernd {{glug}} s, mit Strudel {{swirl}} s: {{times}}-mal so lang. Dieser Strudel lohnt sich nicht.",
+          "end_even": "Fast gleich schnell: gluckernd {{glug}} s, mit Strudel {{swirl}} s."
+        }
+      },
+      "sweet": {
+        "turns": "Eine Flasche gluckert, weil Wasser und Luft durch dieselbe Öffnung müssen. Läuft Wasser hinaus, hat die Luft in der Flasche mehr Platz und wird dünner. Bei 16 cm Wasser genügt es, dass ihr Druck 1.5 % unter dem von draussen liegt: Dann hält die Luft unter der Öffnung das Wasser fest. Erst wenn eine Blase hineinkommt, läuft es weiter. Jede Blase ist ein Gluck.",
+        "side": "Dreht sich das Wasser, drängt es nach aussen, und in der Mitte bleibt ein Kern aus Luft frei. Durch ihn steigt die Luft hinauf, während rundherum das Wasser hinunterläuft. Niemand muss mehr warten. Ist der Kern halb so breit wie die Öffnung, ist die Flasche in diesem Modell nach 2.6 s leer statt nach 8.5 s.",
+        "caption": "Für die Flasche mit einem halben Liter. Gestrichelt: mit Strudel. Der Punkt ist der Kern, mit dem die Seite beginnt.",
+        "too_much": "Mehr Schwung hilft aber nicht immer. Bei einem Kern von 15 bis 65 % der Breite ist die Flasche hier mindestens doppelt so schnell leer. Ab 80 % läuft das Wasser nur noch als dünner Ring hinaus, und Gluckern wäre schneller. Ein sehr schmaler Kern bremst die Luft. Wie schmal er sein darf, bevor er abreisst und die Flasche doch gluckert, sagt das Modell nicht."
+      },
+      "model": {
+        "intro": "Das Modell nimmt die Flasche als steifes Rohr mit flachem Boden und einer Öffnung, genau senkrecht. Es rechnet zwei Wege: Wasser und Luft abwechselnd, und beide nebeneinander.",
+        "time_intro": "Gluckernd sinkt das Wasser gleichmässig, von voll bis leer. Clanet und Searby zeigten 2004 an Röhren im Labor, dass vor allem die Öffnung bestimmt, wie lange es dauert.",
+        "time": "Die Zeit wächst mit dem Inhalt und fällt steil mit der Öffnung: Eine 1.5-mal so weite Öffnung leert die Flasche 2.8-mal so schnell.",
+        "time_measured": "Die Zahl 3.7 stammt von 454 Flaschen, die Hans Mayer und seine Studierenden leerten (veröffentlicht 2019). Eine einzelne Flasche kann davon deutlich abweichen: Eine Sirupflasche mit 375 mL war nach 6.6 s leer, die Regel sagt 9.8 s. Für die Flasche mit einem halben Liter sagt sie 8.5 s; gefilmt wurden rund 8 s. Mit einer Öffnung von 30 mm wären es 3.7 s.",
+        "rhythm": "Die Zeit von Gluck zu Gluck. Die Luft über dem Wasser ist die Feder, das Wasser die Masse, die daran schwingt. Mehr Luft ist eine weichere Feder und schwingt langsamer.",
+        "rhythm_measured": "Halb leer kommt die Flasche mit einem halben Liter so auf 10 Gluck pro Sekunde, jeder mit 5.7 mL: eine Blase von 22 mm, so breit wie die Öffnung. In einem Rohr mit 4.25 Litern massen Forschende in Lyon rund 6 pro Sekunde, das Modell sagt 5.4. Weiche Flaschen gluckern seltener und in grösseren Zügen; das rechnet das Modell nicht.",
+        "swirl_intro": "Zum Vergleich dient eine Flasche ohne Boden: Von oben kommt Luft nach, und das Wasser läuft frei hinaus.",
+        "open": "Torricellis Zeit. Für die Flasche mit einem halben Liter sind es 1.5 s. Schneller geht es in diesem Modell nicht. Im Film war diese Flasche mit abgeschnittenem Ende schon nach rund 1 s leer; das Modell braucht also etwa anderthalbmal so lang.",
+        "swirl": "Der Strudel braucht länger, weil dem Wasser nur ein Ring bleibt. Der erste Teil unter der Wurzel ist dieser Ring, der zweite der Druck, den die Luft in einem engen Kern verliert.",
+        "swirl_measured": "Diese Formel ist hier hergeleitet und an keiner Messung geprüft. Dass es verwickelter ist, fanden Caquas, Pastur und Genty 2024: Eine gedrehte Flasche leert sich auf drei verschiedene Arten, und welche davon herrscht, bestimmt, wie rasch es geht.",
+        "to_vessel": "Warum ein offenes Gefäss immer langsamer ausläuft:",
+        "to_drain": "Woher der Trichter in der Mitte kommt:",
+        "to_bottles": "Auch hier ist die Luft in der Flasche eine Feder, und man hört sie als Ton:"
+      },
+      "computed": {
+        "spring": "Verschiebt sich das Wasser um ξ, wird die Luft darüber zusammengedrückt oder gedehnt und treibt es zurück. Die Luft wird dabei so rasch gedehnt, dass sie sich nicht aufwärmen kann; darum steht γ in der Formel.",
+        "motion": "Masse mal Beschleunigung ist die Rückstellkraft der Luft, beides je Fläche. Das ist die Gleichung einer Feder, und ihre Schwingung hat die Dauer T von oben. Sie gilt für kleine Schwingungen.",
+        "levels": "Alles andere sind Formeln ohne Zeitschritte: der Wasserstand gluckernd eine Gerade, mit Strudel ein Quadrat, das bei leer endet, und die Zahl der Gluck die Summe über alle Takte.",
+        "core": "Im Strudel dreht sich das Wasser umso schneller, je näher es der Mitte ist, wie 1/r. Von allen Kernen, die Bernoullis Gesetz dann zulässt, nimmt das Modell den, bei dem am meisten Wasser hinausläuft. So gehört zu jedem Kern ein Schwung: Beim halb so breiten Kern läuft das Wasser am Anfang einmal pro Sekunde an der Wand entlang.",
+        "left_out": "Nicht im Modell: die Schulter der Flasche, eine weiche Wand, Schaum, Zähigkeit, das Wasser im Hals als zusätzliche Höhe und ein Strudel, der unterwegs schwächer wird oder abreisst. Der Kern bleibt hier von Anfang bis Ende gleich breit; das ist eine Annahme."
+      },
+      "symbols": {
+        "te": "Zeit, bis die gluckernde Flasche leer ist",
+        "t0": "Zeit, bis die Flasche ohne Boden leer ist",
+        "ts": "Zeit, bis die Flasche mit Strudel leer ist",
+        "volume": "Inhalt der Flasche",
+        "hole": "Weite der Öffnung",
+        "g": "Fallbeschleunigung",
+        "period": "Zeit von einem Gluck zum nächsten",
+        "rho": "Dichte des Wassers",
+        "rhoa": "Dichte der Luft",
+        "air": "Höhe der Luft über dem Wasser",
+        "water": "Höhe des Wassers",
+        "mass": "Höhe an Wasser, die der Hals und die Öffnung zusätzlich zählen: (D/d)²·(l + πd/4), l die Länge des Halses",
+        "gamma": "Verhältnis der spezifischen Wärmen der Luft, 1.4",
+        "p0": "Luftdruck draussen",
+        "width": "Breite der Flasche",
+        "height": "Höhe der Flasche",
+        "core": "Anteil des Luftkerns an der Fläche der Öffnung",
+        "xi": "Verschiebung des Wassers"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "glugging_te": "Zeit, bis die gluckernde Flasche leer ist",
+        "glugging_t0": "Zeit, bis die Flasche ohne Boden leer ist",
+        "glugging_ts": "Zeit, bis die Flasche mit Strudel leer ist",
+        "glugging_volume": "Inhalt der Flasche",
+        "glugging_hole": "Weite der Öffnung",
+        "glugging_g": "Fallbeschleunigung",
+        "glugging_period": "Zeit von einem Gluck zum nächsten",
+        "glugging_rho": "Dichte des Wassers",
+        "glugging_rhoa": "Dichte der Luft",
+        "glugging_air": "Höhe der Luft über dem Wasser",
+        "glugging_water": "Höhe des Wassers",
+        "glugging_mass": "Höhe an Wasser, die der Hals und die Öffnung zusätzlich zählen: (D/d)²·(l + πd/4), l die Länge des Halses",
+        "glugging_gamma": "Verhältnis der spezifischen Wärmen der Luft, 1.4",
+        "glugging_p0": "Luftdruck draussen",
+        "glugging_width": "Breite der Flasche",
+        "glugging_height": "Höhe der Flasche",
+        "glugging_core": "Anteil des Luftkerns an der Fläche der Öffnung",
+        "glugging_neck": "Länge des Halses",
+        "glugging_f": "Gluck pro Sekunde"
+      },
+      "cases": {
+        "glugging": {
+          "scaling": {
+            "title": "Ein Rohr mit 4.25 Litern: 33.2 s",
+            "setting": "Ein Rohr im Labor, 44.7 cm hoch und 11 cm breit, mit einem Loch von 30 mm und ohne Hals.",
+            "reads": "Die Zeit, bis das Rohr gluckernd leer ist, nach Clanet und Searby.",
+            "why": "Vergleicht zwei Regeln, die an verschiedenen Flaschen gewonnen wurden. Diese Seite kommt auf 32.2 s; beide Zahlen sind gerundet, erlaubt sind 5 %."
+          },
+          "filmed": {
+            "title": "Gefilmt: rund 8 s",
+            "setting": "Die Flasche mit einem halben Liter, 16 cm hoch und 6.25 cm breit, Öffnung 21.6 mm.",
+            "reads": "Die Zeit, bis die Flasche gluckernd leer ist.",
+            "why": "Vergleicht die Regel mit einer einzelnen Flasche, die Forschende in Kalifornien filmten. Sie war 17.4 cm hoch und oben schmaler; hier ist sie ein gerades Rohr mit gleichem Inhalt. Erlaubt sind 8 %."
+          },
+          "rhythm": {
+            "title": "Gemessen: 6 Gluck pro Sekunde",
+            "setting": "Ein Rohr im Labor, 44.7 cm hoch und 11 cm breit, mit einem Loch von 30 mm und ohne Hals.",
+            "reads": "Wie oft das Rohr gluckert, wenn 21 cm Wasser darin stehen.",
+            "why": "Vergleicht die Luftfeder mit Druckmessungen aus Lyon. Im Wasser schwammen dort zu einem Zehntel Kügelchen. Das Modell kommt auf 5.4 pro Sekunde; erlaubt sind 15 %."
+          },
+          "spring": {
+            "title": "Halb leer: 0.098 s je Gluck",
+            "setting": "Die Flasche mit einem halben Liter, 16 cm hoch und 6.25 cm breit, Öffnung 21.6 mm.",
+            "reads": "Die Zeit von einem Gluck zum nächsten mit 8 cm Luft über 8 cm Wasser und 2.5 cm Hals.",
+            "why": "Prüft den Takt, mit dem die Blasen auf dieser Seite kommen.",
+            "step": "Clanet und Searby nennen die Luft als Feder, Kenton das Gesetz P·V^γ. Eine Verschiebung ξ ändert den Druck um γ·p₀·ξ/z. Er treibt die Wassersäule h und dazu das Wasser im Hals, das (D/d)²-mal so stark beschleunigt wird. Das gibt die Schwingung einer Masse an einer Feder."
+          },
+          "torricelli": {
+            "title": "Ohne Boden: 1.51 s",
+            "setting": "Die Flasche mit einem halben Liter, 16 cm hoch und 6.25 cm breit, Öffnung 21.6 mm.",
+            "reads": "Die Zeit, bis das Wasser frei hinausgelaufen ist.",
+            "why": "Prüft den Massstab, an dem diese Seite den Strudel misst, gegen die Formel, nicht gegen eine Messung: Im Film war die Flasche mit abgeschnittenem Ende nach rund 1 s leer."
+          },
+          "swirl": {
+            "title": "Mit halb so breitem Kern: 2.62 s",
+            "setting": "Die Flasche mit einem halben Liter, 16 cm hoch und 6.25 cm breit, Öffnung 21.6 mm.",
+            "reads": "Die Zeit, bis die Flasche mit Strudel leer ist.",
+            "why": "Prüft die Rechnung für den Strudel von Hand. Eine Messung dazu wurde nicht gefunden.",
+            "step": "Halbe Breite heisst x = 1/4 der Fläche. Bernoulli mit einer Drehung wie 1/r lässt durch einen Ring mit dem Kern y höchstens (1−y)·√(1−S/y) von Torricellis Strom; am meisten ist es √((1−x)³/(1+x)). Dazu kommt der Druck, den die Luft im Kern verliert, mit den Verlustzahlen 1 und 1.2 der Quelle."
+          }
+        }
+      }
+    }
+  }
+}

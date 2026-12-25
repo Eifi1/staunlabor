@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "piezolighter": {
+      "at": {
+        "lighter": "Muchos encendedores de gas y de barbacoa no llevan ni pila ni piedra. Al apretar el botón se tensa un muelle. Con un clic se suelta y lanza un pequeño martillo contra una barrita de cerámica. Entre dos cables salta una chispa, y el gas arde.",
+        "page": "Aquí golpea usted, con la lentitud suficiente para verlo, o aprieta la barra solo con el pulgar. Usted elige con qué fuerza pega el martillo, qué tamaño tiene la barra y qué distancia debe saltar la chispa."
+      },
+      "view_scene": "A la izquierda el martillo con su muelle, o el pulgar; en el centro la barra de cerámica, de cuyos extremos salen dos cables hasta el hueco de la derecha, donde salta la chispa",
+      "view_chart": "La tensión en el hueco según la fuerza: sube en línea recta hasta que salta la chispa y vuelve a empezar desde cero",
+      "view_trick": "Fuerza y recorrido del pulgar en el botón y del martillo en la barra, como barras en pasos de diez",
+      "play": {
+        "title": "Dé el golpe",
+        "hint": "Apriete primero con el pulgar. Después tome el martillo y ensanche o estreche el hueco: ¿salta aún la chispa, y basta para el gas?",
+        "by": "Qué aprieta la barra",
+        "by_thumb": "Solo el pulgar",
+        "by_hammer": "El martillo",
+        "force_n": "Fuerza sobre la barra",
+        "force_n_hint": "A la izquierda del todo, el pulgar con 10 N. Están marcados 1000 N, supuestos para el martillo.",
+        "gap_mm": "Hueco",
+        "gap_mm_hint": "La distancia que debe saltar la chispa. Están marcados 3 mm.",
+        "length_mm": "Longitud de la barra",
+        "length_mm_hint": "El doble de larga da el doble de tensión. Están marcados 8 y 16 mm.",
+        "diameter_mm": "Diámetro de la barra",
+        "diameter_mm_hint": "La mitad de gruesa da cuatro veces la tensión. Están marcados 6,5 mm.",
+        "status": {
+          "none": "Sin chispa: en el hueco hay {{volts}} kV y aguanta hasta {{need}} kV. Harían falta {{newton}} N.",
+          "weak": "A {{newton}} N salta una chispa, pero solo tiene {{energy}} mJ. El butano necesita al menos {{least}} mJ.",
+          "lights": "A {{newton}} N salta la chispa, con {{energy}} mJ. En este modelo basta: el butano necesita al menos {{least}} mJ.",
+          "beyond": "La barra está a {{stress}} MPa. El cálculo solo está respaldado hasta {{straight}} MPa; más allá las cifras son inseguras."
+        },
+        "open": "Tensión sin chispa",
+        "breakdown": "La chispa salta a",
+        "spark_n": "Primera chispa con",
+        "sparks": "Chispas hasta la fuerza total",
+        "spark_mj": "Energía de una chispa",
+        "stress": "Presión en la barra",
+        "charge": "Carga desplazada",
+        "capacitance": "Capacidad de la barra",
+        "squeeze": "Compresión de la barra",
+        "work_note": "Trabajo {{work}} mJ; el muelle guarda {{spring}} mJ",
+        "caption": "El impulso y el golpe van ralentizados. La fuerza tarda aquí 3 s en subir, y unos 6 µs en un encendedor que se midió: medio millón de veces menos. Tras el golpe la chispa se queda, más pálida. Barra y hueco están a la misma escala; la compresión es demasiado pequeña para verse."
+      },
+      "chart": {
+        "across": "tensión en el hueco",
+        "open": "sin chispa",
+        "limit": "aquí salta la chispa",
+        "caption": "La tensión según la fuerza. En este modelo cada chispa la pone a cero, y la fuerza creciente vuelve a cargar la barra."
+      },
+      "trick": {
+        "thumb": "El pulgar en el botón",
+        "hammer": "El martillo en la barra",
+        "force": "Fuerza",
+        "path": "Recorrido",
+        "caption": "Cada factor diez se dibuja igual de largo. El recorrido del martillo es la compresión de la barra, calculada para 1000 N, 16 mm de longitud y 6,5 mm de diámetro."
+      },
+      "model": {
+        "intro": "Al comprimir algunos cristales, las cargas positivas se desplazan en ellos respecto a las negativas, y aparece carga en los dos extremos. Es la piezoelectricidad; Jacques y Pierre Curie la descubrieron en 1880.",
+        "charge": "La carga crece en la misma proporción que la fuerza. El tamaño de la barra no influye.",
+        "capacitor": "Los dos extremos son a la vez las placas de un condensador, con la cerámica en medio. Su capacidad dice cuánta carga admite por voltio. Una barra larga y delgada admite muy poca.",
+        "voltage": "Poca carga sobre una capacidad aún menor da una tensión alta. Más fuerza, una barra más larga o más delgada: las tres cosas la elevan.",
+        "numbers": "Con una barra de 16 mm de longitud y 6,5 mm de diámetro: 1000 N desplazan 385 nC, unas diezmillonésimas de culombio. Pero la barra solo tiene 32 pF, así que aparecen 12,0 kV. Los 3 mm de aire del hueco aguantan unos 9 kV, que se alcanzan ya con 751 N: salta la chispa.",
+        "quartz": "También funciona al revés: si se aplica una tensión, el cristal se deforma. Así se mantiene vibrando un cuarzo:"
+      },
+      "computed": {
+        "ceramic": "En rigor, la barrita no es un solo cristal, sino una cerámica de muchos diminutos, titanato circonato de plomo. Al fabricarla, una tensión alta los orienta. Todo tiene fórmulas cerradas; nada se calcula paso a paso en el tiempo. Tras cada chispa la tensión empieza aquí desde cero. Es una simplificación: cuando la cerámica cede después, vuelve una parte de la tensión, y las chispas siguientes llegarían antes y serían más.",
+        "gap": "El aire aguanta unos 3 millones de voltios por metro, es decir, 3 kV por milímetro. Por encima empieza a conducir.",
+        "energy": "La energía de una chispa es la de un condensador cargado. Pero la chispa es tan breve que la cerámica no puede moverse entretanto; inmóvil, solo entrega la parte 1 − k², aquí el 49 %.",
+        "squeeze": "Esto se comprime la barra mientras no se va carga. La mitad de la fuerza por este recorrido es el trabajo que entra en ella.",
+        "values": "Los valores de la cerámica proceden de un manual de datos de Philips de 1986, para el tipo PXE 21, desarrollado para encender: d = 385 · 10⁻¹² C/N, ε 1750 veces la del vacío, s = 18,6 · 10⁻¹² por Pa. El tamaño de la barra y los 1000 N son aquí supuestos. A partir de 0,25 mJ se puede encender el butano en el aire, si la mezcla es la más favorable.",
+        "real": "Se ha medido un encendedor de barbacoa (Jaenicke y otros, 2020): 10 N en el botón, un muelle con 62 mJ, una subida de unos 6 µs. Allí saltaron dos chispas a la vez, una en cada extremo de la barra, con 0,96 mJ en total, el 1,5 % de la energía del muelle. Aquí es una chispa de 0,63 mJ. No se indica el tamaño de aquella barra, así que solo puede compararse el orden de magnitud.",
+        "air": "Los 3 kV por milímetro son una regla redonda, y los huecos estrechos aguantan más. Entre dos bolas a 1 mm Paschen midió 5,0 kV; en el encendedor de barbacoa fueron unos 5 kV en 1,3 mm. De qué depende lo muestra:",
+        "left_out": "Se omite: cómo recorre el golpe la barra como onda, qué pasa al soltar, las pérdidas en el cable, los cables puntiagudos o sucios y el aire húmedo, y cómo llega el gas al hueco."
+      },
+      "sweet": {
+        "trick": "¿Por qué no aprieta el pulgar directamente el cristal? Sus 10 N darían 120 V. Eso no basta para ningún hueco como el de un encendedor: según la curva de Paschen, el aire necesita al menos unos 330 V. El botón cambia recorrido por fuerza: el pulgar tensa el muelle a lo largo de 12 mm. El martillo se detiene en algo más de 4 milésimas de milímetro, y en un recorrido tan corto basta poca energía para 1000 N. En este modelo son 2,2 de los 62 mJ del muelle.",
+        "slow": "La rapidez no importa aquí, solo la fuerza. Un peso de 77 kg, puesto despacio sobre la barra, daría la misma chispa en este modelo. Habría tiempo de sobra: a través de la propia cerámica la carga tarda unos 26 minutos en bajar a algo más de un tercio. Por una superficie húmeda o sucia puede irse antes.",
+        "gap": "Un hueco estrecho ayuda a la chispa y perjudica a la llama. Con 1 mm la chispa salta ya a 250 N, pero solo tiene 0,07 mJ, demasiado poco para el butano. En este modelo basta a partir de unos 1,9 mm. Con 4 mm, los 1000 N se quedan cortos por muy poco."
+      },
+      "symbols": {
+        "Q": "carga en cada extremo de la barra",
+        "d": "carga por newton, fija para la cerámica",
+        "F": "fuerza sobre la barra",
+        "C": "capacidad de la barra",
+        "epsilon": "permitividad de la cerámica: cuánto ayuda a almacenar carga",
+        "A": "área de un extremo de la barra",
+        "h": "longitud de la barra",
+        "U": "tensión entre los extremos",
+        "Ud": "tensión a la que salta la chispa",
+        "Ed": "campo que aguanta el aire",
+        "a": "anchura del hueco",
+        "W": "energía de una chispa",
+        "k": "factor de acoplamiento: lo unidas que están presión y tensión",
+        "s": "flexibilidad de la cerámica: con qué facilidad cede",
+        "y": "compresión de la barra"
+      }
+    },
+    "checks": {
+      "cases": {
+        "piezolighter": {
+          "cylinder": {
+            "title": "El cilindro del manual: 25 kV",
+            "setting": "Una barra de 20 mm de longitud a 50 MPa; con 6,5 mm de diámetro son 1659 N. Se compara la casilla «Tensión sin chispa».",
+            "reads": "Un cilindro de 20 mm de longitud da 25 kV a 50 000 kPa, y hasta ahí la tensión es proporcional a la presión.",
+            "why": "Comprueba el núcleo de la página, de fuerza a tensión, con una curva del fabricante. No se dice de qué tipo es; la página calcula con PXE 21 y obtiene 24,86 kV, un 0,6 % menos."
+          },
+          "coupling": {
+            "title": "El factor de acoplamiento: 0,72",
+            "setting": "Es propio de la cerámica y no depende de ningún regulador.",
+            "reads": "La tabla da para PXE 21 un factor de acoplamiento de 0,72.",
+            "why": "Comprueba que la carga por newton, la permitividad y la flexibilidad se han leído bien: de ellas resulta 0,717. De este factor depende cuánta energía recibe la chispa."
+          },
+          "leak": {
+            "title": "Cuánto dura la carga: más de 25 min",
+            "setting": "También este tiempo es propio de la cerámica y no depende de ningún regulador.",
+            "reads": "La tabla da para PXE 21 una constante de tiempo de más de 25 minutos.",
+            "why": "Comprueba la resistividad y la frase sobre apretar despacio. La tabla da un límite inferior; el cálculo da 25,8 minutos, un poco por encima."
+          },
+          "spring": {
+            "title": "El muelle del encendedor de barbacoa: 62,4 mJ",
+            "setting": "867 N/m, tensado 12 mm.",
+            "reads": "De la constante y el recorrido medidos resultan 62,4 mJ, con un margen de 4,1 mJ.",
+            "why": "Comprueba la reserva de la que se nutren el martillo y la chispa."
+          },
+          "thumb": {
+            "title": "El pulgar en la barra: 119,9 V",
+            "setting": "10 N sobre la barra de 16 mm de longitud y 6,5 mm de diámetro.",
+            "reads": "Para comprimir los muelles del encendedor hacen falta 10 N.",
+            "why": "Comprueba por qué no funciona sin martillo.",
+            "step": "La carga es 385 · 10⁻¹² C/N por 10 N, es decir, 3,85 nC. La capacidad es 1750 · 8,85 · 10⁻¹² F/m por 33,18 mm² entre 16 mm, es decir, 32,12 pF. Al dividir resultan 119,9 V."
+          },
+          "spark": {
+            "title": "La energía de una chispa: 0,632 mJ",
+            "setting": "Un hueco de 3 mm con la barra de 16 mm de longitud y 6,5 mm de diámetro.",
+            "reads": "El aire empieza a dejar pasar la chispa a unos 3 kV por milímetro.",
+            "why": "Comprueba la cifra que decide si arde el gas.",
+            "step": "3 mm aguantan 9 kV. k² = (385 · 10⁻¹²)² / (18,6 · 10⁻¹² · 1750 · 8,85 · 10⁻¹²) = 0,5145. De los 32,12 pF quedan, pues, 15,59 pF. La mitad por 9000² da 0,632 mJ."
+          }
+        }
+      },
+      "symbols": {
+        "piezolighter_U": "tensión entre los extremos",
+        "piezolighter_d": "carga por newton, fija para la cerámica",
+        "piezolighter_epsilon": "permitividad de la cerámica: cuánto ayuda a almacenar carga",
+        "piezolighter_F": "fuerza sobre la barra",
+        "piezolighter_h": "longitud de la barra",
+        "piezolighter_A": "área de un extremo de la barra",
+        "piezolighter_C": "capacidad de la barra",
+        "piezolighter_k": "factor de acoplamiento: lo unidas que están presión y tensión",
+        "piezolighter_s": "flexibilidad de la cerámica: con qué facilidad cede",
+        "piezolighter_W": "energía de una chispa",
+        "piezolighter_sigma": "presión en la barra",
+        "piezolighter_tau": "tiempo en que la carga baja a algo más de un tercio",
+        "piezolighter_rho": "resistividad de la cerámica",
+        "piezolighter_Wf": "energía del muelle tensado",
+        "piezolighter_c": "constante del muelle",
+        "piezolighter_x": "recorrido con que se tensa el muelle"
+      }
+    }
+  }
+}

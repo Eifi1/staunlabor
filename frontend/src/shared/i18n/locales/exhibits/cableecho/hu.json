@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "cableecho": {
+      "at": {
+        "cable": "Az út alatt kábel fekszik, és valahol elszakadt. Látni semmit sem lehet, és senki sem akar 3 km utat felásni. Ezért egy műszer az egyik végén rövid feszültségimpulzust küld bele, és megvárja, mi jön vissza.",
+        "you": "Itt a földben fekvő kábelt látja, alatta pedig a feszültséget, amelyet a műszer mér. Ön választja ki a hibát és a helyét, és beállítja, milyen sebességgel számoljon a műszer."
+      },
+      "view_scene": "Fent a földben fekvő kábel a hibával és az impulzussal, lent a műszeren mért feszültség az idő függvényében",
+      "view_trick": "A szakadás helye az egyik és a másik végről mérve, a beállított sebesség függvényében; a vonalak a valódi sebességnél metszik egymást",
+      "scene": {
+        "device": "Műszer",
+        "open": "Szakadás: {{m}} m",
+        "short": "Rövidzárlat: {{m}} m",
+        "joint": "Rossz kötés: {{m}} m",
+        "leak": "Átvezetés: {{m}} m",
+        "sound": "Nyitott vég: {{m}} m",
+        "shows": "A műszer szerint {{m}} m",
+        "voltage": "Feszültség a műszeren",
+        "time": "Az impulzus óta eltelt idő, µs"
+      },
+      "chart": {
+        "near": "A felől",
+        "far": "B felől",
+        "both": "a kettőből",
+        "place": "Hely, m A-tól",
+        "speed": "beállított sebesség, a fényé = 1"
+      },
+      "play": {
+        "title": "Küldjön impulzust a kábelbe",
+        "hint": "Válasszon hibát, és indítsa el az impulzust. Állítsa el azután a műszer sebességét: rossz helyen ásatna Önnel.",
+        "kind": "A hiba",
+        "kinds": {
+          "open": "Szakadás",
+          "short": "Rövidzárlat",
+          "joint": "Rossz kötés",
+          "leak": "Átvezetés",
+          "sound": "Nincs hiba"
+        },
+        "caption": "A teljes görbe a valóságban {{us}} µs, itt {{s}} s. Az időtengely úgy áll, hogy az első visszhang mindig pontosan a hibája alatt kezdődik. A háromszög azt mutatja, hol ásnának a műszer szerint; ha ez a kábelen túl van, a jobb szélen áll.",
+        "place_m": "A hiba helye",
+        "place_m_hint": "Ilyen messze van a hiba a műszertől, a kábel mentén.",
+        "ohm": "A hiba ellenállása",
+        "ohm_hint": "Csak a kötésnél és az átvezetésnél. A kötésnél a nagy ellenállás zavar jobban, az átvezetésnél a kicsi.",
+        "set_factor": "A műszeren beállított sebesség",
+        "set_factor_hint": "Ezzel számítja ki a műszer az időből a helyet; a fénysebesség hányada. A kábelhez kell illenie.",
+        "factor": "Sebesség a kábelben",
+        "factor_hint": "Milyen gyorsan fut valóban az impulzus, a fénysebesség hányadaként. Egy erősáramú kábelé 0,57, egy polietilén szigetelésű telefonkábelé 0,66.",
+        "length_m": "A kábel hossza",
+        "length_m_hint": "A műszertől a másik, nyitott végig.",
+        "width_us": "Az impulzus hossza",
+        "width_us_hint": "A hosszú impulzus eltakarja a közeli hibákat: még kifelé tart, amikor a visszhangjuk már megjön.",
+        "loss_db_km": "Veszteség",
+        "loss_db_km_hint": "Ennyit gyengül az impulzus minden kilométeren, oda és vissza. A valóságban a rövid impulzus többet veszít, mint a hosszú.",
+        "echo": "Visszhang ennyi idő után",
+        "near": "Műszer az A végen",
+        "far": "Műszer a B végen",
+        "far_note": "együtt {{sum}} m; a kábel {{length}} m",
+        "both": "A két mérésből",
+        "both_none": "nincs hiba",
+        "blind": "Vakfolt",
+        "blind_note": "a műszer előtt",
+        "unread": "túl gyenge visszhang",
+        "status": {
+          "open": "{{us}} µs múlva az impulzus {{percent}} %-a jön vissza, egyenes állásban: szakadás. A műszer {{m}} m-t mutat.",
+          "short": "{{us}} µs múlva az impulzus {{percent}} %-a jön vissza, fejjel lefelé: rövidzárlat. A műszer {{m}} m-t mutat.",
+          "joint": "{{us}} µs múlva az impulzus {{percent}} %-a jön vissza, egyenes állásban, mint a szakadásról. A többi továbbfut. A műszer {{m}} m-t mutat.",
+          "leak": "{{us}} µs múlva az impulzus {{percent}} %-a jön vissza, fejjel lefelé, mint a rövidzárlatról. A többi az átvezetésen folyik el, vagy továbbfut. A műszer {{m}} m-t mutat.",
+          "sound": "Csak {{us}} µs múlva jön vissza az impulzus {{percent}} %-a, a nyitott végről. A műszer {{m}} m-t mutat.",
+          "lost": "A hibáról az impulzusnak kevesebb mint ezredrésze jön vissza. Így a műszer nem találja meg.",
+          "blind": "A visszhang már {{us}} µs múlva megkezdődik, amikor az impulzus még kifelé tart. A kettő egymásra rakódik, és a helyet nehéz leolvasni.",
+          "too_far": "Ez {{off}} m-rel több a valódinál: a műszeren túl nagy sebesség van beállítva.",
+          "too_near": "Ez {{off}} m-rel kevesebb a valódinál: a műszeren túl kis sebesség van beállítva."
+        }
+      },
+      "sweet": {
+        "trick": "A műszer csak egy időt mér. Az impulzus elfut a szakadásig, ott nem mehet tovább, és visszafordul. Ebben a kábelben minden mikroszekundumban 171 m-t tesz meg; mivel oda és vissza kell mennie, egy mikroszekundum 85 m-t jelent. A 12 µs tehát azt jelenti, hogy a szakadás 1025 m-re van.",
+        "wrong": "Csakhogy ismerni kell a sebességet, és az kábelenként más. Ha itt a műszer a fénysebesség 0,57-szerese helyett 0,60-szorosával számol, 1079 m-t mutat, és 54 m-rel arrébb ásnak. A másik végről mérve 1975 m helyett 2079 m jön ki. Ez együtt 3158 m-es kábel volna, pedig 3000 m hosszú. A hiba elárulja magát, és az ismert hosszal kiesik.",
+        "caption": "Az oldal kábele 3000 m hosszú, a szakadás 1025 m-nél van. Mindegyik vonal azt mutatja, hol van a szakadás az egyik végről mérve, a beállított sebességtől függően. A és B csak a valódi sebességnél ért egyet (pont). Szaggatott vonal: a két mérésből együtt kapott hely, bármely sebességnél ugyanaz.",
+        "both": "A valódi hely: mindkét mérés ugyanazzal a tényezővel hibás, és ez az arányban kiesik. A sebességet nem is kell ismerni, csak a hosszt."
+      },
+      "model": {
+        "intro": "A modell egyenletes kábelt vesz, amelyben minden impulzus megtartja az alakját. Az impulzus feszültség- és áramhullám, és mindenütt egyforma gyorsan fut. A műszer a visszhangig eltelt időt méri.",
+        "place": "A műszer által mutatott hely: a beállított sebesség szorozva az idővel, osztva kettővel, mert az impulzus oda-vissza megy.",
+        "speed": "Az impulzus sebessége főleg a szigeteléstől függ. A fénysebesség 0,57-szerese egy táblázat értéke középfeszültségű kábelre. Egy 0,66-os telefonkábelben ugyanaz a 12 µs 1187 m-t jelentene. A gyártó, a Megger azzal számol, hogy a sebességet talán csak 1 % pontossággal ismerik: ez kilométerenként 10 m.",
+        "resistance": "Miért jön vissza egyáltalán valami? A hullámban a feszültség és az áram aránya állandó: ez a Z₀ hullámellenállás, itt 33 Ω. Ahol a hullám más Z ellenállásba ütközik, az arány már nem illik. A hullám egy részének vissza kell fordulnia.",
+        "share": "Az impulzusnak a visszatérő hányada. Ha Z egyenlő Z₀-lal, semmi sem jön vissza.",
+        "signs": "Az előjel elárulja a hibát. Szakadásnál Z végtelen nagy, az egész impulzus egyenes állásban jön vissza, és ott a feszültség egy pillanatra megduplázódik. Rövidzárlatnál Z nulla: ott a feszültségnek nullának kell maradnia, és az impulzus fejjel lefelé fordul vissza.",
+        "faults": "Az ellenállás, amelybe a hullám rossz kötésnél és átvezetésnél ütközik. A kötésnél R a kábel többi része előtt van, az átvezetésnél mellette. R = 33 Ω esetén mindkétszer egyharmad jön vissza, a kötésről egyenes állásban, az átvezetésről fejjel lefelé.",
+        "loss": "Útközben az impulzus gyengül. Kilométerenként 3 dB-lel, ahogy egy jelentés egy erősáramú kábelben futó 0,1 µs-os impulzusra kiszámította, az 1025 m-nél lévő szakadásról még 49 % ér vissza, az ép kábel nyitott végéről 13 %. A valóságban az impulzus közben szélesebb és kerekebb is lesz. Ez itt hiányzik.",
+        "blind": "Az egészen közeli hibák elrejtőznek. Amíg az impulzus még kifelé tart, a visszhangjuk elvész benne. 0,5 µs-nál ez a vakfolt 43 m-ig ér, 2 µs-nál 171 m-ig. A rövid impulzus tehát közelebbre lát, de a valóságban útközben hamarabb gyengül.",
+        "to_ultrasound": "Ugyanez hanggal, a testben:",
+        "to_powerline": "Mennyit veszít egy vezeték üzem közben, és miért kell neki nagy feszültség:"
+      },
+      "computed": {
+        "system": "A kábelen a feszültség és az áram a hullámegyenletnek engedelmeskedik. Megoldásai jobbra és balra futó impulzusok, amelyek nem zavarják egymást. Ezért időlépések nélkül számolunk: minden helyen összeadjuk az éppen ott lévő impulzusokat.",
+        "waves": "A műszer és a hiba között, először veszteség nélkül: a kifelé tartó impulzus és a visszafelé tartó visszhangja.",
+        "solved": "Minden impulzus fél szinuszhullám, a megtett út szerint gyengítve. Amit a kötés vagy az átvezetés átenged, a nyitott végig fut, visszafordul, és a kettő között ingázik. Minden visszatéréskor eljut belőle valamennyi a műszerhez. Ezeket a visszhangokat addig számoljuk, amíg százezredrésznél kevesebb nem marad.",
+        "left_out": "Nincs a modellben: hogy a gyors impulzusok jobban gyengülnek és elkenődnek, a zaj, az elágazások és a további kötések. A műszer itt pontosan illik a kábelhez; a valóságban a vezetékei utánrezegnek, és olvashatatlanná teszik az első métereket. És a kábel nem mindig fekszik egyenesen: a mérés az ő hosszát adja, nem az útét."
+      },
+      "symbols": {
+        "rho": "az impulzus visszatérő hányada",
+        "Z": "az ellenállás, amelybe a hullám ütközik",
+        "Z0": "a kábel hullámellenállása",
+        "ZM": "ez az ellenállás a kötésnél",
+        "ZL": "ez az ellenállás az átvezetésnél",
+        "R": "magának a hibának az ellenállása",
+        "s": "a műszer által mutatott hely",
+        "kset": "a műszeren beállított sebesség, c hányadaként",
+        "c": "fénysebesség vákuumban",
+        "t": "az impulzustól a visszhangig eltelt idő",
+        "u": "feszültség a kábelen",
+        "f": "az impulzus alakja, ahogy a műszer kiadja",
+        "x": "távolság a műszertől a kábel mentén",
+        "tnow": "az impulzus óta eltelt idő",
+        "d": "a hiba valódi helye az A végtől",
+        "v": "az impulzus sebessége a kábelben",
+        "L": "a kábel hossza",
+        "sA": "mérés az A végről",
+        "sB": "mérés a B végről"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cableecho": {
+          "reading": {
+            "title": "Rossz sebesség: 609,6 m helyett 624,8 m",
+            "setting": "5000 láb hosszú kábel, szakadás 2000 lábnál. A kábelé 0,6, a műszeren 0,615 áll; az arány a példából következik, a 0,6 választott érték.",
+            "reads": "A hely, amelyet az A végen lévő műszer mutat.",
+            "why": "Azt ellenőrzi, hogy a túl nagy sebesség annyival tolja-e el a helyet, mint egy gyártó példájában."
+          },
+          "corrected": {
+            "title": "Mindkét végről: 609,6 m",
+            "setting": "Ugyanaz a kábel ugyanazzal a rossz sebességgel.",
+            "reads": "A hely a két mérésből és a kábel hosszából.",
+            "why": "Az oldal trükkjét ellenőrzi: a két méréssel a rossz sebesség kiesik."
+          },
+          "time": {
+            "title": "Oda és vissza: 12,00 µs",
+            "setting": "Az oldal kábele, szakadás 1025 m-nél, sebesség 0,57.",
+            "reads": "A visszhang kezdetéig eltelt idő.",
+            "why": "Azt a számot ellenőrzi, amellyel az oldal kezdődik.",
+            "step": "A forrás a hosszból és az időből számítja a sebességet, és a kettes tényezőt az oda-vissza úttal magyarázza. Az időre rendezve: a kétszeres út osztva a sebességgel. A nyomtatott képletben „/ 2” áll, ahol e magyarázat szerint „szorozva 2-vel” kell."
+          },
+          "joint": {
+            "title": "66 Ω-os kötés: a fele jön vissza",
+            "setting": "66 Ω-os rossz kötés a 33 Ω-os kábelben, veszteség nélkül.",
+            "reads": "Az első visszhang magassága az impulzus hányadaként.",
+            "why": "A visszhang képletét ellenőrzi olyan hibánál, amely csak egy részt ver vissza.",
+            "step": "A hullám a kötésbe ütközik, mögötte pedig a kábel többi részébe, amely 33 Ω-ként hat rá. A kettő sorba van kötve: 66 + 33 = 99 Ω. A forrás képletébe helyettesítve: (99 − 33)/(99 + 33) = 0,5."
+          },
+          "half": {
+            "title": "6700 láb után a fele marad",
+            "setting": "0,1 µs-os impulzus, 1000 lábanként 0,9 dB veszteség, a szakadás félúton: oda-vissza 2042 m.",
+            "reads": "A visszhang magassága az impulzus hányadaként.",
+            "why": "Azt ellenőrzi, hogy a veszteség oda és vissza is számít-e. A forrás 6700 lábra kerekít; 0,5 % eltérés megengedett."
+          },
+          "blind": {
+            "title": "Koaxkábel vakfoltja: 135 m",
+            "setting": "1 µs-os impulzus 0,85-ös sebességű koaxkábelben.",
+            "reads": "A műszer előtti vakfolt hossza.",
+            "why": "A modell 127 m-es vakfoltját egy gyártó tipikus értékével veti össze. A gyártó nem adja meg a kábel sebességét; a 0,85 a koaxkábelre adott példája. 6 % eltérés megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "cableecho_sA": "mérés az A végről",
+        "cableecho_sB": "mérés a B végről",
+        "cableecho_d": "a hiba valódi helye az A végtől",
+        "cableecho_L": "a kábel hossza",
+        "cableecho_c": "fénysebesség vákuumban",
+        "cableecho_t": "az impulzustól a visszhangig eltelt idő",
+        "cableecho_rho": "az impulzus visszatérő hányada",
+        "cableecho_Z": "az ellenállás, amelybe a hullám ütközik",
+        "cableecho_Z0": "a kábel hullámellenállása",
+        "cableecho_R": "magának a hibának az ellenállása",
+        "cableecho_k": "sebesség a kábelben, c hányadaként",
+        "cableecho_u": "az impulzusnak a 2d út után megmaradó hányada",
+        "cableecho_b": "a vakfolt hossza",
+        "cableecho_w": "az impulzus hossza"
+      }
+    }
+  }
+}

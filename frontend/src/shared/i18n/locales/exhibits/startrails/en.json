@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "startrails": {
+      "at": {
+        "camera": "On a clear night, put a camera on a tripod and leave the shutter open for an hour or more. In the picture no star is a point then. Each has drawn an arc, and all the arcs lie round the same middle, right beside the pole star.",
+        "travel": "Take the camera travelling and the arcs would look different everywhere. Here you travel from the pole to the equator and to the southern hemisphere and open the shutter there. The sky is computed, not photographed."
+      },
+      "view_sky": "The night sky in front of the camera as a half circle over the horizon, with the trails of the stars",
+      "view_dome": "The same sky from outside: the ground as a disc, above it the circles of the stars round the axis of the sky",
+      "view_latitude": "The Earth from the side: the angle between the horizon and the pole star is as large as the latitude",
+      "drawing": {
+        "north": "N",
+        "east": "E",
+        "south": "S",
+        "west": "W",
+        "pole": "celestial pole",
+        "open": "{{hours}} h open",
+        "turned": "turned by {{deg}}°",
+        "to_pole": "to the pole star",
+        "horizon": "horizon",
+        "equator": "equator"
+      },
+      "play": {
+        "title": "Leave the shutter open",
+        "hint": "Let the sky turn. Then travel to the pole and to the equator and compare how the trails lie against the horizon.",
+        "caption": "The half of the sky in front of the camera: the horizon at the bottom, the point above your head at the very top. An hour passes in a second. The marked star is drawn thick. The other stars are scattered by lot; only the pole star has its real distance from the celestial pole.",
+        "dome_caption": "The same sky from outside, seen from the west. The marked star’s circle is thick, its part under the horizon dashed; the line on the ground shows which way you look. At the pole the circles lie flat, even though the picture above bends them.",
+        "place": "Place",
+        "places": {
+          "pole": "North Pole",
+          "middle": "47° north",
+          "equator": "Equator",
+          "south": "34° south"
+        },
+        "look": "Looking",
+        "looks": {
+          "north": "north",
+          "east": "east",
+          "south": "south",
+          "west": "west"
+        },
+        "latitude": "Latitude",
+        "latitude_hint": "North of the equator positive, south of it negative. Right at the pole the letters on the horizon are missing, for there is neither east nor west there.",
+        "open": "Shutter open",
+        "open_hint": "After 23.93 hours the sky has turned once all the way. Outside the polar night it is nowhere dark for that long; the Sun is left out here.",
+        "star": "Marked star",
+        "star_hint": "Its angle from the celestial equator: 90° is the northern celestial pole, −90° the southern. Vega has 38.8°. When the shutter opens it is a quarter turn before its highest point, in some places still below the horizon.",
+        "pole_tile": "Height of celestial pole",
+        "turned_tile": "Sky has turned by",
+        "trail_tile": "The star’s trail",
+        "highest_tile": "Star at its highest",
+        "lowest_tile": "Star at its lowest",
+        "up_tile": "Above the horizon",
+        "steep_tile": "Angle at the horizon",
+        "limit_tile": "Never sets from",
+        "north_of": "latitude north",
+        "south_of": "latitude south",
+        "status": {
+          "north": "The celestial pole stands {{pole}}° high in the north, as high as the latitude.",
+          "south": "The celestial pole stands {{pole}}° high in the south, as high as the latitude.",
+          "equator": "On the equator the stars rise straight up and go straight down.",
+          "pole": "At the pole all stars run level in a circle; none rises or sets.",
+          "always": "The marked star never sets here.",
+          "never": "The marked star never rises here.",
+          "crosses": "The marked star is above the horizon for {{hours}} hours in every turn.",
+          "edge": "The marked star stays right on the horizon."
+        },
+        "now": {
+          "ahead": "It now stands {{deg}}° high in the picture.",
+          "behind": "It now stands {{deg}}° high, but behind the camera.",
+          "below": "It is now under the horizon."
+        }
+      },
+      "model": {
+        "intro": "The stars are so far away that each lies in the same direction from anywhere on Earth. Those directions stay; the Earth turns beneath them. Whoever rides along sees it the other way round: the sky turns about the Earth’s axis, drawn on into the sky. Its two ends there are called the celestial poles, and midway between them lies the celestial equator.",
+        "turning": "This is how far the sky turns while the shutter is open, and how long a star’s trail becomes. Close to the celestial pole the circle is small and the trail short.",
+        "numbers": "In one hour it is 15.04°, in three hours 45°. A whole turn takes 23 hours and 56 minutes. So night after night every star reaches the same place 3.9 minutes earlier. A star at the celestial equator draws a trail of 3.8° in a quarter of an hour, the pole star one of only half a degree in three hours.",
+        "height": "This is how high a star stands. For the celestial pole itself, δ = 90°, only sin φ is left: it stands as high as the latitude.",
+        "ends": "The highest and the lowest place on a star’s circle. Below naught means under the horizon.",
+        "sets": "If even the lowest place is above naught, the star never sets. At 47° north this holds for all stars less than 47° from the celestial pole. Vega just misses it: it sinks 4.2° under the horizon and is up for 19.9 of 23.9 hours. From 51.2° north on it never sets.",
+        "rises": "This is how far a star is from its highest point when it rises or sets. If the equation has no solution, its circle does not cut the horizon.",
+        "steep": "At this angle a star’s trail meets the horizon.",
+        "places": "On the equator φ = 0, and the angle is 90° for every star: all rise straight up and are above for half a turn. At 47° latitude the celestial equator meets the horizon at 43°. At the pole no circle cuts the horizon; all lie parallel to it.",
+        "real": "In reality the air bends the light and lifts a star at the horizon by a good half degree: it rises a little earlier and sets a little later than here. And nearly everywhere the morning ends the picture long before a circle has closed.",
+        "foucault": "A pendulum shows the same turning without a look at the sky:",
+        "seasons": "The Sun too draws such an arc every day, a high one in summer, a flat one in winter:",
+        "parallax": "The direction to a nearby star does not stay quite the same:"
+      },
+      "symbols": {
+        "phi": "latitude, south of the equator negative",
+        "delta": "angle of the star from the celestial equator (declination), south negative",
+        "theta": "angle by which the sky has turned",
+        "T": "time of one whole turn, 23.934 h",
+        "t": "time the shutter is open",
+        "ell": "length of the trail on the sky, as an angle",
+        "a": "height of the star above the horizon",
+        "h": "angle by which the star has turned since its highest point",
+        "a_max": "greatest height of the star",
+        "a_min": "smallest height of the star, negative under the horizon",
+        "h0": "angle turned from the highest point to the horizon",
+        "psi": "angle between trail and horizon",
+        "x": "place in the picture to the right; 1 is the edge",
+        "y": "place in the picture upwards; 1 is the point above your head",
+        "f": "part of the direction straight ahead, where the camera looks",
+        "r": "part of the direction to the right",
+        "u": "part of the direction upwards"
+      },
+      "computed": {
+        "closed": "Nothing is followed step by step here. The latitude, the time and a star’s place give its direction at once: how far north, how far east and how far up. For a trail this is repeated every 5° of the turning.",
+        "picture": "This is how a direction gets into the picture. The projection is called stereographic: every circle on the sky stays a circle in the picture or becomes a straight line, and the horizon stays straight. A camera’s lens mostly distorts in another way, above all near the edge.",
+        "left_out": "Left out: the bending of light in the air, daylight, mountains on the horizon, the slow wandering of the Earth’s axis and the stars’ own motion."
+      },
+      "sweet": {
+        "why": "The stars draw no circles at all; the camera does. The Earth carries it once round the axis in 23 hours and 56 minutes. Every star keeps its angle to the axis, and whatever is always at the same angle from a line lies on a circle round that line. At the pole the axis points straight up, so the circles lie flat. On the equator the axis lies along the ground, so the circles stand upright.",
+        "latitude": "That is why the sky gives away where on Earth one stands. The pole star is so far away that the lines of sight from everywhere are parallel. So its angle to the horizon is the same as the angle between your place and the equator.",
+        "caption": "The ground you stand on touches the Earth like a board leaning on a ball. Both coloured angles are equal, here 47°.",
+        "polaris": "The pole star is not quite exact: in 2018 it stood 0.66° beside the celestial pole. Whoever reads the latitude from its height alone is therefore up to 0.66° out, which is some 70 km.",
+        "precession": "And it does not stay there for ever:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "startrails": {
+          "pole": {
+            "title": "As high as the latitude",
+            "setting": "35° south, open for 6 hours, a star 35° from the southern celestial pole.",
+            "reads": "The visible celestial pole stands as high as the latitude.",
+            "why": "Checks that the pole is in the right place in the southern hemisphere too. The marked star just touches the horizon there."
+          },
+          "turn": {
+            "title": "Open for three hours",
+            "setting": "47° north, open for 3 hours, a star at the celestial equator.",
+            "reads": "A turn takes 86,164.0905 seconds; three hours of it are 45.12°.",
+            "why": "Checks the pace of the sky against the time the Earth takes for a turn against the stars."
+          },
+          "trail": {
+            "title": "The trail at 60°",
+            "setting": "47° north, open for 2 hours, a star 60° from the celestial equator.",
+            "reads": "15° an hour, times cos 60°, times two hours: 15°.",
+            "why": "Checks that trails near the pole are shorter. The source rounds to 15° an hour, so 0.3 % is allowed."
+          },
+          "vega": {
+            "title": "Where Vega never sets",
+            "setting": "52° north, open for 6 hours, Vega at 38° 47′.",
+            "reads": "North of 51° 13′ Vega never sets.",
+            "why": "Checks the limit on a real star. With the bending of light in the air it would lie a little further south."
+          },
+          "tilt": {
+            "title": "Aslant from the horizon",
+            "setting": "47° north, open for 6 hours, a star at the celestial equator.",
+            "reads": "The celestial equator meets the horizon at 90° minus the latitude: 43°.",
+            "why": "Checks the angle at which stars rise."
+          },
+          "up": {
+            "title": "How long Vega is up",
+            "setting": "47° north, open for 12 hours, Vega at 38° 47′.",
+            "reads": "In every turn it is above the horizon for 19.88 hours.",
+            "why": "Checks where a star’s circle cuts the horizon.",
+            "step": "From cos h₀ = −tan 47° · tan 38.78° follows h₀ = 149.5°. From rising to setting the sky turns by twice that, 299.0°. At 15.041° an hour that is 19.88 hours."
+          }
+        }
+      },
+      "symbols": {
+        "startrails_phi": "latitude, south of the equator negative",
+        "startrails_delta": "angle of the star from the celestial equator (declination), south negative",
+        "startrails_theta": "angle by which the sky has turned",
+        "startrails_T": "time of one whole turn, 23.934 h",
+        "startrails_t": "time the shutter is open",
+        "startrails_ell": "length of the trail on the sky, as an angle",
+        "startrails_h0": "angle turned from the highest point to the horizon",
+        "startrails_psi": "angle between trail and horizon",
+        "startrails_aP": "height of the celestial pole above the horizon",
+        "startrails_phi0": "latitude from which on the star never sets",
+        "startrails_tup": "time above the horizon in one turn"
+      }
+    }
+  }
+}

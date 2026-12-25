@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "tictactoe": {
+      "at": {
+        "board": "Neun Felder, zwei Zeichen: Das Kreuz beginnt, dann setzen beide abwechselnd. Wer drei in einer Reihe hat, waagrecht, senkrecht oder schräg, gewinnt. Ist das Brett voll, ohne dass das jemand geschafft hat, steht es unentschieden.",
+        "play": "Hier spielen Sie gegen die Seite. Sie kennt keine Tricks und lernt nichts dazu. Sie spielt vor jedem Zug im Voraus alle Spiele zu Ende, die noch möglich sind. Schlagen lässt sie sich so nicht. Lassen Sie sie einen Teil ihrer Züge auslosen, dann geht es."
+      },
+      "view_board": "Das Spielbrett mit neun Feldern",
+      "view_chart": "Aussichten, wenn man nur rät: Sieg, Unentschieden und Niederlage, je nachdem, wie oft die Seite ihren Zug auslost",
+      "view_tree": "Drei leere Felder, das Kreuz ist dran: alle Züge und Antworten als Baum, zwei Äste abgeschnitten",
+      "scene": {
+        "empty": "Feld {{n}}, leer",
+        "worth": "Feld {{n}}, leer, Wert {{value}}",
+        "cross": "Feld {{n}}, Kreuz",
+        "nought": "Feld {{n}}, Kreis"
+      },
+      "chart": {
+        "share": "So viele Züge lost die Seite aus, in %",
+        "chance": "Aussicht in %",
+        "wins": "Sie gewinnen",
+        "draws": "unentschieden",
+        "losses": "die Seite gewinnt"
+      },
+      "play": {
+        "title": "Spielen Sie gegen die Seite",
+        "hint": "Tippen Sie auf ein leeres Feld. Mit der Tastatur: Tabulator und Eingabetaste. Von Ihrem Spiel wird nichts gespeichert oder gesendet.",
+        "open": "Werte auch bei meinem Zug zeigen",
+        "open_hint": "Bei ihrem eigenen Zug zeigt die Seite immer, was sie ausgerechnet hat.",
+        "caption": "Die Felder sind von 1 bis 9 nummeriert.",
+        "caption_open": "Grosse Zahl: was das Feld dem bringt, der dran ist. Plus ist ein Sieg, 0 unentschieden, Minus eine Niederlage, wenn danach beide fehlerfrei spielen. Kleine Zahl: so viele Spiele sind danach noch möglich.",
+        "chart_caption": "So geht es aus, wenn Sie jeden Zug auslosen. Der senkrechte Strich steht bei der jetzigen Einstellung.",
+        "mistakes": "Ausgeloste Züge der Seite",
+        "mistakes_hint": "Bei 0 % spielt die Seite immer einen der besten Züge. Bei 100 % nimmt sie irgendein leeres Feld.",
+        "first": "Es beginnt",
+        "firsts": {
+          "x": "Ich",
+          "o": "Die Seite"
+        },
+        "ahead": "Was von hier aus noch kommen kann",
+        "games": "Mögliche Spiele",
+        "positions": "Stellungen in allen Spielen",
+        "pruned": "Stellungen, wenn man Äste abschneidet",
+        "different": "Verschiedene Stellungen",
+        "ends": "So enden diese Spiele: × gewinnt {{cross}}, ○ gewinnt {{nought}}, unentschieden {{drawn}}.",
+        "guess": "Wenn Sie von diesem Anfang an nur raten",
+        "wins": "Sie gewinnen",
+        "draws": "Unentschieden",
+        "losses": "Die Seite gewinnt",
+        "status": {
+          "your_turn": "Sie sind dran. Ihr Zeichen ist {{mark}}.",
+          "page_sees": "Die Seite sieht alle Spiele, die noch möglich sind: {{games}}. Sie setzt auf Feld {{square}}.",
+          "page_draws": "Die Seite lost diesen Zug aus: Feld {{square}}.",
+          "page_took": "Die Seite setzte auf Feld {{square}}. Sie sind dran.",
+          "page_drew": "Die Seite setzte ausgelost auf Feld {{square}}. Sie sind dran.",
+          "end": {
+            "you": "Sie haben gewonnen.",
+            "page": "Die Seite hat gewonnen.",
+            "drawn": "Unentschieden."
+          }
+        }
+      },
+      "model": {
+        "intro": "Ein Spiel zwischen zwei Gegnern lässt sich als Baum zeichnen: Aus jeder Stellung wächst für jeden erlaubten Zug ein Ast, bis das Spiel zu Ende ist. Dort steht fest, wer gewonnen hat. Der Computer rechnet deshalb von hinten nach vorn.",
+        "end": "Jedes Ende bekommt eine Zahl, aus der Sicht des Kreuzes. Ein Sieg zählt mehr, je mehr Felder noch leer sind, eine Niederlage entsprechend weniger. So nimmt die Seite den schnellen Sieg und schiebt eine Niederlage hinaus. Diese Abstufung haben wir gewählt; für die Frage, wer gewinnt, genügen +1, 0 und −1.",
+        "minimax": "Jede andere Stellung bekommt ihre Zahl von den Stellungen einen Zug weiter. Das Kreuz nimmt den grössten Wert, der Kreis den kleinsten. Darum heisst das Verfahren Minimax.",
+        "least_bad": "Die Seite nimmt also an, dass Sie immer am besten antworten, und wählt den Zug, der dann am wenigsten schadet. Fallen stellt sie nicht: Sind mehrere Züge gleich gut, lost sie einen davon aus.",
+        "cut": "Vieles muss man gar nicht ansehen. Hat das Kreuz schon einen Zug, der ihm α sichert, und findet der Kreis auf einen anderen Zug eine Antwort, die nur β bringt, nicht mehr als α, so ist dieser andere Zug erledigt. Seine übrigen Antworten ändern nichts mehr. Umgekehrt gilt es genauso. Das heisst Alpha-Beta-Suche, und sie wählt gleich gut wie die ganze.",
+        "draw": "Spielen beide fehlerfrei, endet Tic-Tac-Toe unentschieden, wo auch immer das Kreuz beginnt. Beginnt es in einer Ecke, rettet den Kreis nur noch die Mitte.",
+        "bigger": "Bei Schach geht das nicht, der Baum ist viel zu gross. Ein Programm, das so sucht, schaut nur eine Anzahl Züge weit und schätzt dann, wie gut die Stellung ist. Für Dame auf 64 Feldern in der englischen Spielweise wurde 2007 gezeigt: Auch dort können beide ein Unentschieden erzwingen.",
+        "history": "Schon 1952 spielte ein Computer an der Universität Cambridge dieses Spiel fehlerfrei. A. S. Douglas hatte ihn für seine Doktorarbeit über den Umgang von Mensch und Rechner programmiert.",
+        "others": "Verwandt: ein Spiel, für das eine Regel genügt, eine Maschine, die aus Fehlern lernt, und die einfachste, die alles rechnen kann:"
+      },
+      "computed": {
+        "system": "Hier läuft keine Differentialgleichung. Die Seite probiert von der jetzigen Stellung aus jeden Zug, jede Antwort und so fort und zählt mit.",
+        "count": "Die Zahl der Spiele ist die Summe über alle nächsten Züge; ein Ende zählt als eines. Vom leeren Brett aus sind es 255 168. Neun Felder liessen sich in 362 880 Reihenfolgen füllen, aber viele Spiele sind vorher zu Ende. Das Kreuz gewinnt in 131 184 davon, der Kreis in 77 904, und 46 080 enden unentschieden.",
+        "cost": "Wer alle diese Spiele durchgeht, trifft 549 946 Stellungen an. Mit dem Abschneiden sind es 20 866, also 3.8 %. Wie viele es sind, hängt davon ab, in welcher Reihenfolge man die Felder prüft; die Seite geht sie von 1 bis 9 durch. Wirklich verschieden sind nur 5478. Darum merkt sich die Seite, was sie schon ausgerechnet hat.",
+        "guess": "Wer nur rät, dessen Aussicht ist bei seinem Zug der Mittelwert über alle leeren Felder. Beim Zug der Seite mischen sich zwei Mittelwerte: der über alle Felder, wenn sie auslost, und der über die besten, wenn sie rechnet.",
+        "results": "Gegen die fehlerfreie Seite gewinnt so niemand. Fangen Sie an, reicht es in 22 % der Spiele zum Unentschieden, sonst in 3 %. Lost die Seite die Hälfte ihrer Züge aus und beginnen Sie, gewinnen Sie 28 %. Raten beide, gewinnt in 58 %, wer anfängt, und in 29 % der andere.",
+        "left_out": "Weggelassen: dass viele Stellungen durch Drehen und Spiegeln auseinander hervorgehen, was noch mehr Arbeit spart, grössere Bretter, und wie Menschen wirklich spielen. Ausgeloste Züge sind dafür nur ein einfacher Ersatz."
+      },
+      "symbols": {
+        "V": "Wert der Stellung für das Kreuz, wenn danach niemand einen Fehler macht",
+        "f": "Felder, die am Ende noch leer sind",
+        "ends": "Ende: Das Kreuz gewinnt, niemand gewinnt, der Kreis gewinnt",
+        "Vi": "Werte der Stellungen nach jedem möglichen Zug i",
+        "movers": "Das Kreuz ist dran, der Kreis ist dran",
+        "alpha": "Wert, den das Kreuz schon sicher hat",
+        "beta": "Wert, auf den der Kreis es schon drücken kann",
+        "N": "Zahl der Spiele, die von einer Stellung aus möglich sind",
+        "Ni": "Zahl der Spiele nach dem Zug i",
+        "Z": "Zahl der möglichen Züge",
+        "W": "Aussicht, wenn die Seite dran ist",
+        "m": "Anteil der Züge, die die Seite auslost",
+        "Wall": "Mittlere Aussicht über alle leeren Felder",
+        "Wbest": "Mittlere Aussicht über die besten Züge der Seite"
+      },
+      "sweet": {
+        "trick": "Drei Felder sind noch leer, und das Kreuz ist dran. Der Kreis hat oben zwei in der Reihe. Lesen Sie den Baum von unten: Der Kreis nimmt immer die kleinste Zahl, das Kreuz danach die grösste.",
+        "caption": "Oben das Kreuz, unten die Antworten des Kreises. −2: Der Kreis gewinnt, ein Feld bleibt leer. 0: unentschieden, auch nach dem letzten Zug. Gestrichelt und mit Fragezeichen: Diese Äste braucht niemand mehr anzusehen.",
+        "answer": "So spielt der Computer dieses Spiel: Er probiert alles bis zum Ende durch, rechnet mit der besten Antwort und nimmt den Zug, der dann am wenigsten schadet. Gewinnen kann das Kreuz hier nicht mehr. Aber ein Zug hält unentschieden, die beiden anderen verlieren. Sobald der Kreis auf einen davon eine siegreiche Antwort hat, ist er abgehakt. Bei grossen Spielen wie Schach geht das nicht: Ein Programm, das so sucht, schaut dort nur eine Anzahl Züge weit und schätzt dann."
+      }
+    },
+    "checks": {
+      "cases": {
+        "tictactoe": {
+          "games": {
+            "title": "255 168 Spiele",
+            "setting": "Leeres Brett; die Zahl steht bei «Mögliche Spiele».",
+            "reads": "Wikipedia, Game complexity: Eine genaue Zählung ergibt 255 168 mögliche Spiele.",
+            "why": "Prüft, dass die Seite jedes Spiel zählt, und keines über sein Ende hinaus. Genau gleich."
+          },
+          "first": {
+            "title": "Das Kreuz gewinnt 131 184",
+            "setting": "Leeres Brett; die Zahl steht unter den Kacheln bei «So enden diese Spiele».",
+            "reads": "OEIS, A061527: Auf dem Brett mit drei mal drei Feldern gewinnt das Kreuz 131 184 Spiele.",
+            "why": "Prüft, dass jedes Ende dem richtigen Zeichen gutgeschrieben wird. Genau gleich."
+          },
+          "positions": {
+            "title": "5478 Stellungen",
+            "setting": "Leeres Brett; die Zahl steht bei «Verschiedene Stellungen».",
+            "reads": "Wikipedia, Game complexity: Ohne die unerlaubten bleiben 5478 Stellungen.",
+            "why": "Prüft, dass gleiche Stellungen aus verschiedenen Spielen nur einmal zählen und nach einem Sieg niemand weiterspielt. Genau gleich."
+          },
+          "edge": {
+            "title": "Vier Antworten auf den Rand",
+            "setting": "Kreuz auf Feld 2, Sie sind der Kreis; zählen Sie die Felder mit einer 0.",
+            "reads": "Wikipedia, Tic-tac-toe: Auf einen Anfang am Rand hilft nur die Mitte, eine Ecke daneben oder der Rand gegenüber.",
+            "why": "Prüft Minimax an einem Rat, der ohne Rechnen in jedem Buch stehen könnte. Genau gleich."
+          },
+          "cut": {
+            "title": "Zehn statt vierzehn Stellungen",
+            "setting": "Das Brett aus «Der Trick»; die Zahl steht bei «Stellungen, wenn man Äste abschneidet».",
+            "reads": "Wikipedia, Alpha–beta pruning: Ein Zug wird nicht weiter geprüft, sobald er nachweislich schlechter ist als ein früher geprüfter.",
+            "why": "Prüft das Abschneiden an einem Baum, der auf ein Blatt passt. Genau gleich.",
+            "step": "Der ganze Baum hat das Brett, 3 Züge, 6 Antworten und 4 letzte Züge, zusammen 14. Bei zwei Zügen verliert das Kreuz schon auf die erste Antwort. Die zweite und der letzte Zug danach fallen weg, beide Male 2 Stellungen."
+          },
+          "guess": {
+            "title": "Halb ausgelost, halb verloren",
+            "setting": "Dasselbe Brett, die Seite lost 50 % ihrer Züge aus; die Zahl steht bei «Die Seite gewinnt».",
+            "reads": "Wikipedia, Tic-tac-toe: Hat der Gegner zwei in der Reihe, muss man das dritte Feld selbst besetzen.",
+            "why": "Prüft die Aussichten beim Raten an einem Anfang, bei dem man alle Spiele aufschreiben kann. Bis auf Rundung gleich.",
+            "step": "Zwei von drei geratenen Feldern verhindern die Reihe nicht. Dann gewinnt die Seite, ausser sie lost (die Hälfte) und trifft das falsche der zwei Felder (wieder die Hälfte): 2/3 · 3/4 = 1/2."
+          }
+        }
+      },
+      "symbols": {
+        "tictactoe_N": "Zahl der möglichen Spiele",
+        "tictactoe_orders": "Reihenfolgen, neun Felder zu füllen: 362 880",
+        "tictactoe_Nx": "Spiele, die das Kreuz gewinnt",
+        "tictactoe_S": "Zahl der verschiedenen Stellungen",
+        "tictactoe_R": "Antworten, die das Unentschieden halten",
+        "tictactoe_K": "Stellungen, die mit dem Abschneiden geprüft werden",
+        "tictactoe_P": "Aussicht, dass die Seite gewinnt",
+        "tictactoe_m": "Anteil der ausgelosten Züge"
+      }
+    }
+  }
+}

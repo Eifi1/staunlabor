@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "carballoon": {
+      "at": {
+        "seat": "Das Auto fährt an, und Sie werden in den Sitz gedrückt. Eine Kugel, die an einer Schnur von der Decke hängt, schwingt nach hinten.",
+        "balloon": "Ein Heliumballon, der am Boden angebunden ist, macht das Gegenteil: Er neigt sich nach vorn, in Fahrtrichtung. Beim Bremsen kippt er nach hinten.",
+        "you": "Wählen Sie eine Fahrt, und vergleichen Sie die beiden Schnüre. Lassen Sie das Auto dann losfahren: Beide schwingen um dieselbe schräge Linie."
+      },
+      "play": {
+        "title": "Ballon und Kugel im Auto",
+        "hint": "Nach jeder Änderung zeigt das Bild, wo beide zur Ruhe kämen, wenn der Schub lange genug anhielte. Starten Sie die Fahrt, um sie schwingen zu sehen.",
+        "caption": "Gestrichelt die Linie, um die jede Schnur schwingt. Die dünnen Linien verbinden Orte gleichen Luftdrucks, von einer zur nächsten sind es 2 Pa.",
+        "chart_caption": "Neigung beider Schnüre über die Zeit. Über null steht der Ballon vorne und die Kugel hinten.",
+        "drive": "Fahrt",
+        "drives": {
+          "gentle": "Sanft anfahren",
+          "brisk": "Zügig anfahren",
+          "brake": "Stark bremsen",
+          "steady": "Gleiches Tempo"
+        },
+        "accel": "Beschleunigung",
+        "accel_hint": "Unter null bremst das Auto.",
+        "push": "Dauer des Schubs",
+        "string": "Länge der Schnüre",
+        "string_hint": "Vom Knoten bis zur Mitte des Ballons und der Kugel.",
+        "diameter": "Durchmesser des Ballons",
+        "diameter_hint": "Ändert den Auftrieb und das Schwingen, nicht die schräge Linie.",
+        "status": {
+          "steady": "Gleiches Tempo, egal wie schnell: Beide Schnüre stehen senkrecht.",
+          "faster": "Das Auto beschleunigt: Der Ballon neigt sich nach vorn, die Kugel hängt nach hinten. Beide Schnüre schwingen um eine Linie, die {{lean}}° schräg steht.",
+          "slower": "Das Auto bremst: Der Ballon neigt sich nach hinten, die Kugel hängt nach vorn. Beide Schnüre schwingen um eine Linie, die {{lean}}° schräg steht.",
+          "over": "Der Schub ist vorbei, das Auto fährt gleichmässig weiter: Beide Schnüre schwingen um die Senkrechte."
+        },
+        "lean_tile": "Schräge Linie",
+        "balloon_tile": "Ballon schwingt bis",
+        "ball_tile": "Kugel schwingt bis",
+        "pressure_tile": "Mehr Druck hinten als vorne",
+        "slope_tile": "Gleiches Bild parkiert bei Steigung",
+        "bend_tile": "Gleiche Neigung in der Kurve bei 50 km/h, Radius",
+        "period_tile": "Ballon einmal hin und her",
+        "lift_tile": "Der Ballon könnte tragen"
+      },
+      "scene": {
+        "rear": "hinten",
+        "front": "vorne",
+        "settled": "zur Ruhe gekommen"
+      },
+      "chart": {
+        "axis_time": "Zeit (s)",
+        "balloon": "Ballon",
+        "ball": "Kugel",
+        "line": "Linie der Ruhelage"
+      },
+      "view_car": "Ein Auto von der Seite, darin ein am Boden angebundener Ballon und eine Kugel an der Decke",
+      "view_chart": "Neigung von Ballon und Kugel über die Zeit",
+      "view_slope": "Dasselbe Auto parkiert an einer Steigung, beide Schnüre senkrecht",
+      "model": {
+        "air": "Auch die Luft im geschlossenen Auto muss beschleunigt werden. Jemand muss sie schieben, und das tut die Rückwand: Hinten steigt der Druck, vorne sinkt er.",
+        "pressure": "Der Druckunterschied zwischen hinten und vorne ist die Dichte der Luft mal die Beschleunigung mal die Länge des Innenraums.",
+        "pressure_numbers": "Bei 3 m/s² und einem Innenraum von 2.5 m sind es 9.0 Pa. Das ist wenig, aber von derselben Grösse wie der Unterschied, der Ballone steigen lässt: Einen Meter höher ist der Luftdruck 11.8 Pa kleiner.",
+        "slant": "Beides zusammen, der Druckabfall nach oben und der nach vorne, ergibt einen Abfall schräg nach vorn oben. Der Tangens des Winkels ist die Beschleunigung geteilt durch die Schwerebeschleunigung.",
+        "slant_numbers": "Bei 3 m/s², etwa von 0 auf 100 km/h in 9 s, steht die Linie 17.0° schräg, bei 6 m/s² sind es 31.5°. Weder die Grösse des Ballons noch das Gewicht der Kugel kommen in der Formel vor.",
+        "sign": "Alles, was leichter ist als die verdrängte Luft, wird dieser Linie entlang nach vorn oben gedrückt: der Heliumballon. Was schwerer ist, bleibt zurück und zieht nach hinten unten: die Kugel, ein mit Luft gefüllter Ballon und Sie.",
+        "bend": "Auch eine Kurve ist eine Beschleunigung, zur Mitte der Kurve hin: das Quadrat der Geschwindigkeit geteilt durch den Radius.",
+        "bend_numbers": "Mit 50 km/h durch eine Kurve von 64 m Radius gibt wieder 3 m/s² und 17.0°. Sie werden nach aussen gedrückt, der Ballon neigt sich nach innen."
+      },
+      "computed": {
+        "system": "Die Linie sagt, wo beide zur Ruhe kommen. Weil der Schub in diesem Modell schlagartig einsetzt und beide aus der Senkrechten starten, schwingen sie zuerst darüber hinaus. Ballon und Kugel gehorchen dabei derselben Gleichung.",
+        "swing": "Die Schnur wird zur schrägen Linie zurückgeholt, umso schneller, je grösser k und je kürzer sie ist. Der letzte Teil ist der Luftwiderstand, der mit dem Quadrat der Geschwindigkeit wächst.",
+        "moved": "k vergleicht, was zieht, mit dem, was bewegt werden muss: Zum Körper selbst kommt die halbe Masse der verdrängten Luft hinzu, die eine Kugel beim Schwingen mitnimmt.",
+        "numbers": "Ein Ballon von 28 cm wiegt mit Haut und Helium 4.9 g, verdrängt 13.8 g Luft und nimmt 6.9 g davon mit: k ist 0.75, bei der Kugel fast 1. Mit den Startwerten der Seite schwingt der Ballon bis 29.6°; nach gut vier Sekunden ist sein Ausschlag um die schräge Linie nur noch halb so gross. Die Kugel schwingt bis 34.0° und fast ungebremst weiter.",
+        "left_out": "Angenommen sind 3 g Haut, eine Holzkugel von 80 g und 6 cm und ein fester Widerstandsbeiwert von 0.47. Weggelassen sind das Gewicht der Schnur, Luftzug und Lüftung, das Nicken des Autos und Stösse gegen Wände oder aneinander. Gemessene Winkel aus einem Auto haben wir in keiner Quelle gefunden."
+      },
+      "sweet": {
+        "slope": "Der Trick: Parkieren Sie das Auto an einer Steigung. Jetzt ist nichts mehr rätselhaft: Der Ballon steigt gerade nach oben, die Kugel hängt gerade nach unten, und nur das Auto steht schräg.",
+        "caption": "Ohne Motor, an einer Steigung von 31 %: Im Auto sieht alles gleich aus wie beim Anfahren mit 3 m/s².",
+        "same": "Im geschlossenen Auto lassen sich Beschleunigung und Neigung nicht am Winkel unterscheiden. Nur ist der gemeinsame Zug beim Anfahren etwas stärker, hier 1.05-mal das Gewicht.",
+        "fall": "Und wenn die Schwerkraft gar nicht mehr zu spüren ist, wie in einem frei fallenden Lift? Dann ist der Luftdruck überall gleich, und der Ballon kennt weder oben noch unten: Er steigt nicht.",
+        "ear": "Auch das Innenohr kann die beiden Fälle nicht trennen, und im Flugzeug wird das gefährlich:"
+      },
+      "symbols": {
+        "dp": "Druckunterschied zwischen hinten und vorne",
+        "rho": "Dichte der Luft",
+        "a": "Beschleunigung des Autos nach vorn",
+        "cabin": "Länge des Innenraums",
+        "phi": "Neigung der Linie gegen die Senkrechte",
+        "g": "Schwerebeschleunigung",
+        "a_side": "Beschleunigung zur Kurvenmitte",
+        "v": "Geschwindigkeit",
+        "r": "Radius der Kurve",
+        "l": "Länge der Schnur bis zur Mitte des Körpers",
+        "k": "Zug im Verhältnis zur bewegten Masse",
+        "m": "Masse des Körpers, beim Ballon mit Helium",
+        "volume": "Rauminhalt des Körpers",
+        "phi_now": "Neigung der Schnur; Punkte stehen für Ableitungen nach der Zeit",
+        "c": "Stärke des Luftwiderstands",
+        "drag": "Widerstandsbeiwert einer Kugel",
+        "area": "Querschnitt des Körpers"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "carballoon_a": "Beschleunigung des Autos nach vorn",
+        "carballoon_g": "Schwerebeschleunigung",
+        "carballoon_rho": "Dichte der Luft",
+        "carballoon_m": "Masse des Körpers, beim Ballon mit Helium",
+        "carballoon_v_volume": "Rauminhalt des Körpers",
+        "carballoon_phi": "Neigung der Linie gegen die Senkrechte",
+        "carballoon_dp": "Druckunterschied zwischen hinten und vorne",
+        "carballoon_l_cabin": "Länge des Innenraums",
+        "carballoon_r": "Radius der Kurve",
+        "carballoon_v": "Geschwindigkeit",
+        "carballoon_a_side": "Beschleunigung zur Kurvenmitte",
+        "carballoon_l": "Länge der Schnur bis zur Mitte des Körpers",
+        "carballoon_k": "Zug im Verhältnis zur bewegten Masse",
+        "carballoon_d": "Durchmesser des Ballons",
+        "carballoon_t": "Dauer einer Schwingung hin und her"
+      },
+      "cases": {
+        "carballoon": {
+          "slant": {
+            "title": "Die Linie steht 17.0° schräg",
+            "setting": "3 m/s², Ballon 28 cm, Schnüre 0.6 m.",
+            "reads": "Das Druckfeld in einem beschleunigten Gefäss, wie es Pickett angibt.",
+            "why": "Prüft den Winkel, um den sich die ganze Seite dreht.",
+            "step": "Der Druck fällt nach oben mit g und nach vorne mit a. Am stärksten fällt er in der Richtung, deren Tangens a/g ist."
+          },
+          "pressure": {
+            "title": "Beim Bremsen vorne 18.1 Pa mehr",
+            "setting": "Bremsen mit 6 m/s², Innenraum 2.5 m.",
+            "reads": "Dasselbe Druckfeld, der Länge des Innenraums nach. Das Minus heisst: hinten weniger als vorne.",
+            "why": "Prüft, was den Ballon schiebt, und dass es sich beim Bremsen umkehrt.",
+            "step": "Dichte 1.2041 kg/m³ mal −6 m/s² mal 2.5 m."
+          },
+          "lift": {
+            "title": "Der Ballon trägt 8.9 g",
+            "setting": "3 m/s², Ballon 28 cm, Schnüre 0.6 m.",
+            "reads": "Was ein Kubikmeter Helium bei 0 °C trägt, nach Wikipedia.",
+            "why": "Prüft, was die Schnur des Ballons spannt. Die Quelle rundet, daher 0.1 % Spielraum.",
+            "step": "Bei 20 °C sind beide Gase um 273.15/293.15 dünner. Das mal 11.5 Liter, weniger 3 g Haut."
+          },
+          "bend": {
+            "title": "Dieselbe Neigung in einer Kurve von 161 m",
+            "setting": "Sanft anfahren mit 1.2 m/s²; Kurve mit 50 km/h.",
+            "reads": "Die Formel für die Beschleunigung auf einer Kreisbahn, nach dem Radius aufgelöst.",
+            "why": "Prüft, dass eine Kurve wie das Anfahren zählt, nur zur Seite."
+          },
+          "period": {
+            "title": "Der Ballon schwingt in 1.75 s hin und her",
+            "setting": "3 m/s², Ballon 28 cm, Schnüre 0.6 m.",
+            "reads": "Die Formel für das einfache Pendel und die mitgenommene Luft einer Kugel.",
+            "why": "Prüft die Gleichung des Schwingens, für kleine Ausschläge und ohne Widerstand.",
+            "step": "Statt des Gewichts zieht der Auftrieb, verstärkt um die Beschleunigung. Bewegt werden Ballon und halbe verdrängte Luft."
+          }
+        }
+      }
+    }
+  }
+}

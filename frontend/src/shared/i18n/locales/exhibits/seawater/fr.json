@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "seawater": {
+      "view_scene": "Un litre d’eau salée sous un piston ; dessous, une membrane et un récipient avec l’eau douce",
+      "view_chart": "La contre-pression du reste selon la part passée",
+      "view_price": "Énergie pour un mètre cube d’eau potable de différentes sources",
+      "scene": {
+        "push": "votre pression",
+        "counter": "contre-pression",
+        "membrane": "membrane",
+        "sea": "eau salée",
+        "fresh": "eau douce"
+      },
+      "chart": {
+        "up": "pression (bar)",
+        "along": "part passée",
+        "push": "votre pression",
+        "caption": "La courbe montre avec quelle force le reste repousse. L’aire au-dessous est le plus petit travail nécessaire. L’aire entre la courbe et la ligne en tirets est le surcoût d’une pleine pression dès le début."
+      },
+      "price": {
+        "surface": "traiter l’eau d’une rivière ou d’un lac",
+        "ground": "traiter l’eau souterraine",
+        "least": "mer : le plus petit travail possible",
+        "single": "mer : une seule pression, sans pertes",
+        "exchanger": "mer : avec pompe et échangeur de pression",
+        "without": "mer : sans échangeur de pression",
+        "whole": "une usine de dessalement entière, environ",
+        "caption": "Énergie pour un mètre cube d’eau potable, en kWh. Les deux barres du haut et celle du bas viennent de sources ; le modèle calcule les quatre autres pour 35 g/L de sel et 60 bar. La partie claire tout en bas montre combien les usines diffèrent."
+      },
+      "at": {
+        "sea": "L’eau de mer contient environ 35 grammes de sel par litre. Beaucoup d’usines la pressent à 40 à 82 bar contre une membrane, une fine peau qui laisse passer l’eau et retient le sel. C’est l’osmose inverse.",
+        "page": "Ici, un litre d’eau salée se trouve sous un piston. Avec quelle force faut-il presser pour que l’eau douce vienne ? Et pourquoi le piston s’arrête-t-il avant que tout soit passé ?"
+      },
+      "play": {
+        "title": "Quelle pression faut-il pour de l’eau douce ?",
+        "hint": "Réglez la pression et le sel. Le piston descend jusqu’à ce que le reste repousse aussi fort que lui.",
+        "caption": "Les points sont le sel. Il reste entièrement en haut, si bien que le reste devient de plus en plus salé. La vitesse du piston est supposée.",
+        "pressure": "Pression",
+        "pressure_hint": "Les usines de dessalement travaillent à 40 à 82 bar.",
+        "salt": "Sel dans l’eau",
+        "salt_hint": "La mer en a en moyenne environ 35 g/L.",
+        "exchanger": "Réutiliser la pression de l’eau restante",
+        "exchanger_hint": "Un échangeur de pression la transmet à de l’eau salée neuve. Cela ne change que l’énergie de l’usine, pas le piston.",
+        "won_tile": "Eau douce tirée de l’eau salée",
+        "brine_tile": "Sel dans le reste",
+        "osmotic_tile": "Nécessaire pour la première goutte",
+        "plant_tile": "Énergie de l’usine",
+        "least_tile": "Plus petite énergie possible",
+        "none": "pas d’eau douce",
+        "status": {
+          "nothing": "Cette pression ne suffit pas. L’eau salée repousse avec {{osmotic}} bar et il ne vient pas d’eau douce.",
+          "hardly": "La pression dépasse à peine les {{osmotic}} bar avec lesquels l’eau salée repousse. Presque rien ne passe.",
+          "reused": "Sur 100 litres d’eau salée, {{litres}} passent en eau douce. Dans ce modèle, chaque mètre cube en coûte {{energy}} kWh. Le minimum à ce rendement est de {{least}} kWh.",
+          "wasted": "Sur 100 litres d’eau salée, {{litres}} passent en eau douce. La pression du reste est perdue. Chaque mètre cube coûte donc dans ce modèle {{energy}} kWh au lieu d’un minimum de {{least}}."
+        }
+      },
+      "sweet": {
+        "answer": "Le sel repousse. D’elle-même, l’eau douce va vers l’eau salée. Pour inverser cela, il faut presser plus fort que cette attirance : avec l’eau de mer, 28 bar dans le modèle. Et à chaque litre qui passe, le reste devient plus salé et repousse plus fort. Si un peu plus de la moitié de l’eau passe, même une machine parfaite a donc besoin de 1,1 kWh par mètre cube. De quoi le soulever de 410 mètres.",
+        "steps": "Le reste est affaire de technique. Une seule pression du début à la fin, 60 bar, coûte 1,7 kWh, car au début elle est plus forte que nécessaire. La pompe et l’échangeur de pression perdent un peu : 2,2. Sans échangeur, la pression de l’eau restante est perdue : 3,9. Les usines entières ont besoin d’environ 3 à 5,5 kWh, en partie parce qu’elles traitent l’eau avant et après la membrane.",
+        "choice": "Moins de pression économise de l’énergie, mais donne moins d’eau. Avec un échangeur de pression, 34,5 bar est le plus économe dans ce modèle, 1,5 kWh. Mais seuls 18 litres sur 100 passent : pour un mètre cube d’eau douce, une usine devrait pomper et nettoyer 5,5 mètres cubes d’eau de mer au lieu de 1,9 à 60 bar. Sans échangeur, le plus économe est le double de la pression osmotique, 56 bar.",
+        "brine": "Il reste une saumure. À 60 bar, elle contient 74 g/L, un peu plus du double du sel de la mer. Dans le modèle, seule la pression décide de sa salinité finale, quelle que soit celle de l’eau au départ. Aux États-Unis, la plupart des usines doivent la diluer avant de la rejeter en mer."
+      },
+      "model": {
+        "intro": "Quand une membrane sépare l’eau douce de l’eau salée, l’eau va vers le sel. C’est l’osmose. La pression qui l’arrête tout juste s’appelle pression osmotique. Si l’on presse plus fort, elle s’inverse.",
+        "osmotic": "La pression osmotique croît avec le nombre de particules dissoutes et avec la température.",
+        "numbers": "Le modèle prend tout le sel pour du sel de cuisine, compte 1,9 particule par unité et calcule à 25 °C. Pour 35 g/L, cela donne 28 bar. Pour l’eau de mer, qui contient aussi d’autres sels, on indique environ 27.",
+        "share": "Le sel reste dans le reste. Quand une part Y est passée, le reste repousse plus fort, et le piston s’arrête lorsque cela égale sa propre pression.",
+        "share_numbers": "À 60 bar, 53 litres d’eau de mer sur 100 passent. Pour la moitié, il faut le double de la pression osmotique, 56 bar. Aucune pression ne fait tout passer.",
+        "least": "Le plus petit travail consiste à ne presser à chaque instant qu’autant que le reste repousse. C’est l’aire sous la courbe divisée par la part passée.",
+        "least_numbers": "36 bar correspondent à 1 kWh par mètre cube. Si la moitié passe, le modèle donne 1,09 kWh. Le ministère américain de l’Énergie indique 1,06, et cela pour tout procédé, même sans membrane.",
+        "plant": "Dans une usine, une pompe met l’eau sous pression et l’échangeur transmet la pression de l’eau restante à de l’eau de mer neuve. La formule divise ce que la pompe doit fournir elle-même par l’eau douce obtenue.",
+        "plant_numbers": "La pompe transforme 80 % de son énergie en pression, l’échangeur en transmet 95 % ; les deux valeurs viennent d’une étude. À 60 bar, cela donne 2,2 kWh. Sans échangeur, son rendement est nul et l’on arrive à 3,9.",
+        "links": "Comment l’eau va d’elle-même là où il y a le plus de particules dissoutes :"
+      },
+      "computed": {
+        "piston": "Pression, part et énergie sont des formules toutes faites. Il y en a une aussi pour le piston : elle donne le temps pour chaque part. La page cherche à l’inverse la part pour un temps donné, en coupant l’intervalle en deux encore et encore.",
+        "course": "L’eau coule d’autant plus vite que votre pression dépasse la contre-pression. C’est pourquoi le piston ralentit de plus en plus vers la fin.",
+        "assumed": "La perméabilité k de la membrane est supposée. Elle décide seulement de la vitesse du piston, ni de la part ni de l’énergie. La page saute les derniers 0,2 % du trajet, sinon le piston n’arriverait jamais.",
+        "left_out": "Les vraies membranes laissent passer un peu de sel, le sel s’y accumule et l’eau frotte dans d’étroits canaux. Les usines pressent donc plus fort qu’il ne faudrait ici. Une saumure très salée ne suit la formule simple qu’à peu près. Et seule l’énergie est comptée : l’usine, les membranes et l’entretien coûtent aussi de l’argent."
+      },
+      "symbols": {
+        "pi0": "pression osmotique de l’eau salée au début",
+        "P": "pression du piston ou de la pompe",
+        "Y": "part de l’eau passée par la membrane",
+        "i": "particules par unité de sel, ici 1,9",
+        "c": "sel dans l’eau en quantité de matière",
+        "R": "constante des gaz",
+        "T": "température, ici 298 K",
+        "W": "énergie de l’usine par mètre cube d’eau douce",
+        "exchanger": "part de la pression transmise par l’échangeur",
+        "pump": "rendement de la pompe",
+        "Wmin": "plus petit travail par mètre cube d’eau douce",
+        "t": "temps",
+        "k": "perméabilité de la membrane pour un litre d’eau"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "seawater_pi0": "pression osmotique de l’eau salée au début",
+        "seawater_P": "pression du piston ou de la pompe",
+        "seawater_Y": "part de l’eau passée par la membrane",
+        "seawater_i": "particules par unité de sel, ici 1,9",
+        "seawater_c": "sel dans l’eau en quantité de matière",
+        "seawater_R": "constante des gaz",
+        "seawater_T": "température, ici 298 K",
+        "seawater_exchanger": "part de la pression transmise par l’échangeur",
+        "seawater_pump": "rendement de la pompe",
+        "seawater_W": "énergie par mètre cube d’eau douce",
+        "seawater_S": "sel dans l’eau restante",
+        "seawater_S0": "sel dans l’eau au début"
+      },
+      "cases": {
+        "seawater": {
+          "osmotic": {
+            "title": "Pression osmotique de l’eau de mer : environ 27 bar",
+            "setting": "De l’eau à 35 g/L de sel, la pression tout juste trop faible.",
+            "reads": "La pression osmotique à vaincre est donnée à environ 27 bar.",
+            "why": "Vérifie le point de départ de tout le calcul. La page trouve 28,2 bar, car elle prend tout le sel pour du sel de cuisine. 5 % sont admis."
+          },
+          "brine": {
+            "title": "Sel dans le reste : 70 g/L",
+            "setting": "De l’eau à 35 g/L de sel, à la pression qui en fait passer la moitié : 56,4 bar.",
+            "reads": "Si la moitié passe en eau douce, le sel du reste monte de 35 000 à 70 000 parties par million.",
+            "why": "Vérifie qu’aucun sel ne se perd. La page lit 35 000 parties par million comme 35 g/L."
+          },
+          "least": {
+            "title": "Plus petit travail possible : 1,06 kWh/m³",
+            "setting": "De l’eau à 35 g/L de sel, à la pression qui en fait passer la moitié : 56,4 bar.",
+            "reads": "Pour ce rendement à 25 °C, le ministère américain de l’Énergie indique 1,06 kWh par mètre cube comme limite inférieure.",
+            "why": "Vérifie l’aire sous la courbe avec un calcul fondé sur les propriétés de la vraie eau de mer. La page trouve 1,09. 3 % sont admis."
+          },
+          "single": {
+            "title": "Une seule pression : 1,6 kWh/m³",
+            "setting": "De l’eau à 35 g/L de sel, à la pression qui en fait passer la moitié : 56,4 bar.",
+            "reads": "Une étude donne environ 1,6 kWh par mètre cube comme limite pratique de l’osmose inverse à ce rendement.",
+            "why": "Vérifie le passage du plus petit travail à la pression constante. La page trouve 1,57. 3 % sont admis, car la source arrondit."
+          },
+          "without": {
+            "title": "Usine sans échangeur de pression : 3,81 kWh/m³",
+            "setting": "De l’eau à 34,4 g/L de sel sous 56,6 bar, la pression du reste inutilisée.",
+            "reads": "Une étude trouve le minimum à un rendement de 51 % : 4,0 kWh. Sans le nettoyage de l’eau de mer, il reste 3,81.",
+            "why": "Vérifie ce que coûte la perte de la pression du reste. La page trouve 3,85, en partie parce que sa membrane ne laisse passer aucun sel. 2 % sont admis.",
+            "step": "L’étude ajoute 0,095 kWh de nettoyage par mètre cube d’eau de mer. À un rendement de 51 %, cela fait 0,095 / 0,51 = 0,19 kWh par mètre cube d’eau douce. On les retranche de 4,0."
+          },
+          "exchanger": {
+            "title": "Usine avec échangeur de pression : 2,09 kWh/m³",
+            "setting": "De l’eau à 34,4 g/L de sel sous 55,5 bar, la pression du reste réutilisée.",
+            "reads": "La même étude donne 2,28 kWh à un rendement de 50 %. Sans le nettoyage de l’eau de mer, il reste 2,09.",
+            "why": "Vérifie le gain dû à l’échangeur de pression, avec les rendements de l’étude. La page trouve 2,02. La formule de l’étude elle-même donne moins que ce qu’elle indique ; elle ne dit pas pourquoi. 5 % sont admis.",
+            "step": "L’étude ajoute 0,095 kWh de nettoyage par mètre cube d’eau de mer. À un rendement de 50 %, cela fait 0,19 kWh par mètre cube d’eau douce. On les retranche de 2,28."
+          }
+        }
+      }
+    }
+  }
+}

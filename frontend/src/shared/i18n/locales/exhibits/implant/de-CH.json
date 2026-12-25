@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "implant": {
+      "at": {
+        "wires": "Ein Cochlea-Implantat kann Menschen helfen, die taub oder hochgradig schwerhörig sind. Es macht den Schall nicht lauter, sondern umgeht die geschädigten Teile des Ohrs: Ein Prozessor zerlegt den Klang in Kanäle, und kleine Elektroden im Innenohr reizen damit direkt den Hörnerv. Das normale Hören stellt es nicht wieder her.",
+        "try": "Schicken Sie ein Lied durch 4 Kanäle, dann durch 20, und danach fünf gesungene Vokale. Schalten Sie den Ton ein und vergleichen Sie mit dem Original. Was kommt durch, was geht verloren?"
+      },
+      "view_channels": "Eine Runde, die Zeit nach rechts, die Tonhöhe nach oben: der Klang als Linien und die Kanäle, in die er fällt, als Flächen.",
+      "view_levels": "Ein Augenblick: die Töne des Klangs als Striche und die Stärke jedes Kanals als Balken, tiefe Töne links, hohe rechts.",
+      "view_trick": "Wie viel von den Vokalen und von den Tonschritten des Liedes übrig bleibt, für 1 bis 32 Kanäle.",
+      "view": {
+        "in": "was hineingeht: die Töne des Klangs",
+        "out": "was herauskommt: wie stark jeder Kanal ist",
+        "vowel": "Vokal «{{vowel}}»",
+        "note": "Ton {{note}} von {{notes}}"
+      },
+      "levels_caption": "Vom Muster der Striche bleibt pro Kanal eine einzige Zahl: die Höhe des Balkens. Wo die Striche darin standen, erfährt der Nerv nicht.",
+      "trick": {
+        "axis": "Zahl der Kanäle",
+        "vowels": "richtig erkannte Vokale",
+        "tune": "Tonschritte des Liedes, die bleiben",
+        "caption": "Im Modell, gemittelt über 12 Tonarten des Liedes und 11 Stimmhöhen."
+      },
+      "play": {
+        "title": "Schicken Sie Klänge durch die Kanäle",
+        "hint": "Die Runde wiederholt sich ohne Ende, bis Sie anhalten.",
+        "sound": "Was hineingeht",
+        "sounds": {
+          "tune": "Lied",
+          "vowels": "Vokale"
+        },
+        "heard": "Was Sie hören",
+        "heards": {
+          "original": "Original",
+          "tones": "Kanäle als Töne",
+          "noise": "Kanäle als Rauschen"
+        },
+        "take": "{{channels}} Kanäle",
+        "channels": "Zahl der Kanäle",
+        "channels_hint": "Alle gleich lang im Innenohr, zusammen von 100 bis 8000 Hz. Die Marken stehen bei 4 und 20.",
+        "note_hz": "Erster Ton des Liedes",
+        "note_hz_hint": "Gepfiffen, also reine Töne. Am Anfang ist es das c, das im Klavier drei Halbtöne über dem a mit 440 Hz liegt.",
+        "voice_hz": "Tonhöhe der Stimme",
+        "voice_hz_hint": "So hoch werden die Vokale gesungen. Am Anfang 120 Hz.",
+        "sound_hint": "Stellen Sie zuerst leise. Ihr Browser rechnet die Klänge. Es ist eine Simulation für gesunde Ohren, wie sie die Forschung benutzt; wie es mit einem Implantat klingt, kann die Seite nicht zeigen. Nichts wird gespeichert.",
+        "caption": "Je kräftiger die Fläche, desto stärker der Kanal. Töne im selben Kanal kommen gleich heraus. Was schwächer ist als 50 dB unter dem ganzen Klang, ist nicht gezeichnet.",
+        "vowels_tile": "Vokale erkannt, von {{of}}",
+        "changes_tile": "Tonschritte, die bleiben, von {{of}}",
+        "off_tile": "Ton höchstens daneben, in Halbtönen",
+        "wide_tile": "Ein Kanal im Innenohr",
+        "status": {
+          "tune_none": "Alle Töne des Liedes landen im selben Kanal. Die Melodie ist weg, der Rhythmus bleibt.",
+          "tune_some": "Tonschritte des Liedes, die bleiben: {{kept}} von {{changes}}. Bei den übrigen landen beide Töne im selben Kanal und kommen gleich heraus.",
+          "tune_all": "Alle {{changes}} Tonschritte bleiben: Die Töne nebeneinander landen immer in verschiedenen Kanälen.",
+          "vowels_one": "Ein einziger Kanal: Alle Vokale kommen gleich heraus.",
+          "vowels_all": "Alle fünf Vokale lassen sich im Modell noch auseinanderhalten: Jeder füllt die Kanäle anders.",
+          "vowels_some": "Vokale, die das Modell richtig erkennt: {{right}} von 5. Die übrigen verwechselt es."
+        }
+      },
+      "sweet": {
+        "answer": "Es meldet dem Hörnerv nur, wie stark der Klang in jedem Bereich der Tonhöhen gerade ist. Welche Töne im Bereich liegen, sagt es nicht. Für einen Vokal genügt das: Er ist ein grobes Muster aus starken und schwachen Bereichen. Eine Melodie steckt gerade in dem, was verloren geht.",
+        "numbers": "Im Modell sind mit 4 Kanälen 96 % der Vokale zu erkennen, aber es bleiben nur 12 % der Tonschritte. Mit 20 Kanälen sind es alle Vokale und 62 % der Tonschritte, mit 32 Kanälen 86 %.",
+        "people": "Bei Menschen zeigt sich dasselbe, mit eigenen Zahlen: In einem Versuch war Sprache schon mit drei Kanälen gut zu verstehen (Shannon und andere, 1995). Um bekannte Melodien ohne ihren Rhythmus zu erkennen, brauchten Menschen mit gesundem Gehör bis zu 32 (Kong und andere, 2004)."
+      },
+      "model": {
+        "intro": "Der Prozessor arbeitet wie ein Vocoder: Er teilt den Klang in Kanäle auf, misst in jedem die Stärke und wirft die feine Welle weg.",
+        "bands": "So liegen die Grenzen der Kanäle: gleich lange Stücke des Innenohrs, übersetzt in Tonhöhen mit der Karte von Greenwood.",
+        "bands_numbers": "Mit 4 Kanälen ist jedes Stück 6.3 mm lang, mit 20 noch 1.3 mm. Im gesunden Ohr hätten in diesem Bereich rund 30 seiner eigenen Filter nebeneinander Platz. Wirkliche Prozessoren haben eigene Tabellen; die gleichen Stücke sind eine Wahl der Seite.",
+        "strength": "Die Stärke eines Kanals ist der quadratische Mittelwert dessen, was er durchlässt. Für einen gleichmässigen Klang ist das die Summe über die Teiltöne im Kanal.",
+        "lost": "In der Formel kommt nur vor, wie gross die Teiltöne sind, nicht wo im Kanal sie liegen. Darum klingen zwei Töne im selben Kanal danach gleich. Wirkliche Implantate übertragen noch einen Rest: Schwankt die Stärke im Takt der Stimme, ist deren Tonhöhe zu ahnen, meist bis 300 oder 500 Hz.",
+        "output": "So macht die Seite die Kanäle hörbar: für jeden ein fester Ton in seiner Mitte, so stark wie gemessen. Beim Rauschen treten viele zufällige Töne aus dem Kanal an seine Stelle.",
+        "studies": "Mischt man die Hülle eines Klangs mit der feinen Welle eines anderen, so entscheidet die Hülle, welche Wörter man versteht, und die feine Welle, welche Tonhöhe man hört (Smith, Delgutte und Oxenham, 2002). Das Implantat überträgt vor allem die Hülle. Menschen mit Implantat erkannten Melodien denn auch hauptsächlich am Rhythmus (Kong und andere, 2004).",
+        "nerve": "Mehr Drähte helfen nicht beliebig. Die Implantate in einer Übersicht von 2008 haben 12 bis 22 Elektroden. In einem Versuch von 2001 verstanden ihre Träger Sprache aber nur bis etwa sieben oder acht Elektroden immer besser; Menschen mit gesundem Gehör gewannen in der Simulation bis mindestens 20 Kanäle dazu (Friesen und andere). Im Modell ist jeder Kanal für sich; im Ohr erreicht der Strom einer Elektrode auch Nachbarn.",
+        "to_cochlea": "Warum jede Tonhöhe ihren Ort im Innenohr hat:",
+        "to_vowels": "Wie aus einem Summen fünf Vokale werden:"
+      },
+      "computed": {
+        "closed": "Geschlossene Formeln, keine Schritte in der Zeit. Ob ein Vokal erkennbar bleibt, entscheidet ein Vergleich mit den fünf bekannten Mustern:",
+        "compare": "Für jeden bekannten Vokal v misst die Seite in Dezibel, wie weit jeder Kanal von dessen Muster abweicht. Weichen alle gleich ab, ist der Klang nur lauter oder leiser. Es gewinnt der Vokal mit der kleinsten Streuung.",
+        "listener": "Dieser Zuhörer ist ein Rechner: Er kennt die Muster genau, hört kein Störgeräusch und nutzt auch sehr leise Kanäle. Er zeigt, was die Kanäle noch enthalten, nicht, was ein Mensch versteht. Bei einer Stimme mit 120 Hz genügen ihm zwei Kanäle.",
+        "sound": "Lied und Vokale sind gerechnet: das Lied aus reinen Tönen, die Vokale aus den Teiltönen einer Stimme in den Rachenformen, die Story mit Magnetresonanz gemessen hat. Alle Töne und Vokale sind gleich stark.",
+        "left_out": "Weggelassen: Mitlaute und alles, was sich im Klang rasch ändert; die Stauchung der Lautstärken auf den kleinen Spielraum des Nervs; dass manche Geräte in jedem Augenblick nur die stärksten Kanäle senden; dass eine Elektrode 25 mm tief im Innenohr erst am Ort von rund 513 Hz sitzt und alles höher ankommt; und dass das Hören mit Implantat gelernt werden muss."
+      },
+      "symbols": {
+        "f": "Grenze Nummer i zwischen den Kanälen, von 0 bis N",
+        "x": "ihr Ort im Innenohr, als Anteil seiner Länge von 35 mm, vom inneren Ende her; x₀ gehört zu 100 Hz, x_N zu 8000 Hz",
+        "N": "Zahl der Kanäle",
+        "E": "Stärke im Kanal i",
+        "s": "Klang im Kanal i",
+        "T": "Dauer, über die gemittelt wird",
+        "a": "Ausschlag des Teiltons h, für alle Teiltöne im Kanal i",
+        "y": "Klang, der herauskommt",
+        "m": "Tonhöhe in der Mitte des Kanals i",
+        "t": "Zeit",
+        "D": "Streuung der Abweichungen vom Vokal v",
+        "d": "Abweichung im Kanal i",
+        "mean": "Mittelwert aller Abweichungen",
+        "V": "Leistung, die der bekannte Vokal v in den Kanal i brächte"
+      }
+    },
+    "checks": {
+      "cases": {
+        "implant": {
+          "wide": {
+            "title": "Ein Kanal von vieren: 6.337 mm",
+            "setting": "4 Kanäle.",
+            "reads": "Greenwoods Karte für den Menschen, 35 mm Länge, Klänge von 100 bis 8000 Hz.",
+            "why": "Prüft, dass die Kanäle gleich lange Stücke des Innenohrs sind.",
+            "step": "Die Karte umgekehrt: 100 Hz liegt bei 0.0817 der Länge, 8000 Hz bei 0.8059. Der Abstand mal 35 mm, geteilt durch 4."
+          },
+          "ear": {
+            "title": "Die Filter des gesunden Ohrs: 29.92",
+            "setting": "Bereich des Prozessors, 100 bis 8000 Hz.",
+            "reads": "Die Skala zählt die Filter des Ohrs unterhalb einer Tonhöhe: 21.4 · log₁₀(1 + 4.37 · f), f in kHz.",
+            "why": "Prüft, wie viele Filter das gesunde Ohr im selben Bereich hat. Die Quelle rundet 21.33 auf 21.4, darum weicht die Seite um 0.3 % ab."
+          },
+          "sixth": {
+            "title": "Der höchste Ton des Liedes: 880 Hz",
+            "setting": "Das Lied beginnt mit dem c über dem a mit 440 Hz.",
+            "reads": "Auf dem Klavier hat das sechste a 880 Hz; das Lied steigt vom c bis zum a.",
+            "why": "Prüft die Tonhöhen des Liedes."
+          },
+          "changes": {
+            "title": "20 Kanäle: 5 von 7 Tonschritten",
+            "setting": "Das Lied ab 523.3 Hz, 20 Kanäle.",
+            "reads": "Die Noten des Liedes, ohne Wiederholungen: c g a g f e d c.",
+            "why": "Prüft, welche Tonschritte übrig bleiben.",
+            "step": "Für jeden Ton zählt man die Kanalgrenzen darunter: 5, 7, 8, 7, 7, 6, 6, 5. Zweimal steht dieselbe Zahl nebeneinander, bei g–f und e–d. Es bleiben 5 Wechsel."
+          },
+          "off": {
+            "title": "Daneben: 6.63 Halbtöne",
+            "setting": "Das Lied ab 523.3 Hz, 4 Kanäle.",
+            "reads": "Greenwoods Karte; zwölf Halbtöne sind eine Verdoppelung.",
+            "why": "Prüft, wie weit der Ton im Kanal vom gepfiffenen entfernt ist.",
+            "step": "Der zweite von vier Kanälen hat seine Mitte bei 767.4 Hz. Das ist das 1.466-Fache des ersten Tons, also 6.63 Halbtöne mehr. Die anderen Töne liegen näher."
+          },
+          "power": {
+            "title": "Vokal «a», zweiter Kanal: 0.899",
+            "setting": "Vokale mit 120 Hz, 4 Kanäle.",
+            "reads": "Der Prozessor filtert den Klang und nimmt die Hülle; nach Parseval ist das mittlere Quadrat die Summe über die Teiltöne.",
+            "why": "Prüft die Stärke eines Kanals am Klang selbst.",
+            "step": "Die Welle des «a» wird an 400 Stellen einer Periode ausgerechnet, einmal ganz, einmal nur mit den Teiltönen von 444 bis 1269 Hz. Das Verhältnis der mittleren Quadrate ist 0.899."
+          }
+        }
+      },
+      "symbols": {
+        "implant_x": "Ort im Innenohr, als Anteil der Länge vom inneren Ende her",
+        "implant_f": "Tonhöhe",
+        "implant_Delta": "Länge eines Kanals",
+        "implant_n": "Zahl der Filter nebeneinander",
+        "implant_k": "Nummer des Kanals, ab 0 gezählt, für die Töne des Liedes",
+        "implant_delta": "Abstand in Halbtönen",
+        "implant_p": "Anteil des zweiten Kanals an der Leistung",
+        "implant_s2": "Klang im zweiten Kanal",
+        "implant_s": "ganzer Klang",
+        "implant_T": "Dauer einer Periode"
+      }
+    }
+  }
+}

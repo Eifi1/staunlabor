@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "falseclimb": {
+      "at": {
+        "dark": "Night, clouds, no horizon: an aircraft flies level and speeds up. To someone inside who sees nothing, the nose seems to rise.",
+        "ear": "In the inner ear, tiny stones lie on fine hairs: the otoliths. Tip your head back and they slide to the rear. When you are sped up, they lag behind to the rear as well.",
+        "you": "The aircraft on the left shows what is, the one on the right what is felt. Compare the four flights, and let the horizon come into view."
+      },
+      "play": {
+        "title": "A push in the dark",
+        "hint": "Start the flight, or choose another: after every change the picture stands at the end of the push.",
+        "caption": "Real on the left, felt on the right. Weight and inertia make one pull together, and the brain bit by bit takes its direction for down.",
+        "chart_caption": "The nose over time: the feeling follows the pull late and fades again after the push.",
+        "flight": "Flight",
+        "flights": {
+          "level": "Level, faster",
+          "climb": "Steady climb",
+          "dive": "Diving, faster",
+          "brake": "Level, slower"
+        },
+        "view": "View",
+        "views": {
+          "none": "Nothing to see",
+          "horizon": "Horizon in sight"
+        },
+        "accel": "Acceleration",
+        "accel_hint": "Along the nose. Below zero the aircraft slows down.",
+        "pitch": "Nose above the horizon",
+        "pitch_hint": "How it really stands. It stays the same during the flight.",
+        "push": "Length of the push",
+        "tau": "Delay of the feeling",
+        "tau_hint": "After this time 63% of the lean is felt. About 2 s were measured, more in older experiments.",
+        "status": {
+          "faster": "After {{s}} s of push the nose feels like {{felt}}°; it really stands at {{real}}°.",
+          "slower": "After {{s}} s of slowing down the nose feels like {{felt}}°; it really stands at {{real}}°.",
+          "steady": "The speed stays the same: the nose stands at {{real}}° and feels like it.",
+          "seen": "The horizon is in sight: the eyes decide, and the nose feels to be where it is, at {{real}}°.",
+          "none": "In a study in flight the illusion set in only above 0.2 m/s².",
+          "some": "At so weak a change, not everyone in a study in flight reported a tilt.",
+          "all": "At so strong a change, everyone in a study in flight reported a tilt."
+        },
+        "vector_tile": "Pitch by the pull",
+        "felt_tile": "Felt at the end of the push",
+        "fades_tile": "Time until the feeling is right to 1°",
+        "strength_tile": "Strength of the pull",
+        "surplus_tile": "Surplus thrust per kilogram",
+        "climb_tile": "Steady climb with it",
+        "gained_tile": "Speed gained"
+      },
+      "view_scene": "Two aircraft from the side: on the left as it really stands, on the right as it feels; with weight, inertia and both together as arrows",
+      "view_chart": "Chart: the nose’s pitch over time, real, by the pull and felt",
+      "view_push": "Chart: the same surplus thrust at every pitch of the nose, real and felt",
+      "scene": {
+        "real": "Real",
+        "felt": "Felt",
+        "nose": "Nose {{deg}}°",
+        "weight": "Weight",
+        "inertia": "Inertia",
+        "sum": "Together: the pull in the ear"
+      },
+      "chart": {
+        "real": "real",
+        "pull": "by the pull",
+        "felt": "felt",
+        "settled": "felt after a while",
+        "axis_time": "Time, s",
+        "axis_nose": "Nose above the horizon, °",
+        "dive": "dive",
+        "level": "level",
+        "climb": "climb"
+      },
+      "sweet": {
+        "ear": "The inner ear measures weight and inertia only together, and from one direction alone nobody can read whether they are tilted or being sped up. That is why, with nothing to see, the sense of up and down is not reliable.",
+        "surplus": "What the thrust has over the drag either makes the aircraft faster or lifts it. Along the nose the ear feels just this surplus, not what it is spent on.",
+        "same": "With a surplus of 2 m/s², level flight that speeds up feels like 11.5°. In the steady climb the nose really stands 11.8° up. And whoever flies 10° downwards, speeding up by 3.7 m/s², feels 11.7° upwards.",
+        "caption": "The same surplus of 2 m/s² at every pitch of the nose: the feeling hardly changes. Where the lines cross, the speed stays the same and the feeling is right.",
+        "trap": "That is the trap: whoever lowers the nose because it seems too high gets faster, and in this model it then still seems just as high. The artificial horizon in the cockpit shows how the aircraft really stands. A real person also feels the aircraft turning; that is missing here."
+      },
+      "model": {
+        "intro": "In the aircraft two things act on the little stones: weight downwards and, as long as it speeds up, inertia to the rear. Together they pull at a slant, down and back. The brain takes this direction for “down”, so the floor seems tipped back and the nose up.",
+        "pull": "This is how high the nose stands if the pull points “down”: on top of the fraction what pulls lengthwise, below it what pulls to the floor.",
+        "pull_numbers": "Level with 2 m/s² it is 11.5°; slowing down by 2.8 m/s², 15.9° downwards. At 40 m/s², as experiments have imitated it for a catapult launch, the pull leans by 76°.",
+        "strength": "In level flight the pull is also stronger than weight alone. Speeding up with the nose down, it can be weaker: at 2 m/s² and 10° down 0.985 g.",
+        "strength_numbers": "Only the strength would give away the difference from a real tilt: at 2 m/s² 1.02 g instead of 1 g.",
+        "people": "The model lets a person feel the whole lean. In one centrifuge experiment that was right on average: the pull leant by 22.5°, and about as much was felt, with a spread of some 8°. In another, at 30°, it was only 12.4° and 14.5° (Eriksson et al., 2008).",
+        "accident": "On 23 February 2019 an Atlas Air cargo aircraft crashed into Trinity Bay in Texas; three people died. The accident investigators of the NTSB concluded that the first officer likely experienced this illusion as the aircraft unexpectedly sped up. A later calculation from the flight data found the illusion too, but could not explain the first push downwards by it (Groen et al., 2022)."
+      },
+      "computed": {
+        "system": "The nose’s pitch stays fixed; only the false lean felt on top of it is worked out. Its target is the difference between the pull and the real pitch; after the push it is zero.",
+        "lag": "The lean felt runs after its target, the faster the farther it is from it.",
+        "solved": "While the push lasts, the solution can be written down without steps; afterwards the lean fades in the same way.",
+        "numbers": "At this page’s start, with 2 m/s² and a delay of 2 s, 7.3° are felt after 2 s and 11.4° after 10 s. 4.9 s after the push it is less than 1°. The 2 s come from a centrifuge and a lean to the side; older experiments found longer times.",
+        "left_out": "Left out are the semicircular canals, which feel turning, the pressure of the seat, what the pilot knows, and curved paths. Whoever lowers the nose quickly gets lighter meanwhile, and the pull tips back even further. That the horizon does away with the illusion entirely is a simplification.",
+        "sinking": "The same ear is fooled up and down as well:"
+      },
+      "symbols": {
+        "psi": "pitch of the nose if the pull pointed down",
+        "a": "acceleration along the nose",
+        "g": "gravitational acceleration",
+        "theta": "real pitch of the nose above the horizon",
+        "f": "strength of the pull per kilogram",
+        "s": "surplus thrust per kilogram",
+        "tau": "delay of the feeling",
+        "lambda": "false lean that is felt",
+        "whole": "its target while the push lasts",
+        "t": "time since the push began"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "falseclimb_psi": "pitch of the nose if the pull pointed down",
+        "falseclimb_a": "acceleration along the nose",
+        "falseclimb_g": "gravitational acceleration",
+        "falseclimb_theta": "real pitch of the nose above the horizon",
+        "falseclimb_f": "strength of the pull per kilogram",
+        "falseclimb_s": "surplus thrust per kilogram",
+        "falseclimb_tau": "delay of the feeling",
+        "falseclimb_lambda": "false lean that is felt"
+      },
+      "cases": {
+        "falseclimb": {
+          "centrifuge": {
+            "title": "22.5° in the centrifuge",
+            "setting": "Level, 4.1 m/s².",
+            "reads": "The lean of the pull that Groen and others give for this acceleration.",
+            "why": "Checks the lean of the pull against an experiment. The source rounds both numbers."
+          },
+          "half_g": {
+            "title": "27° at half a g",
+            "setting": "Level, 4.9 m/s².",
+            "reads": "The lean from an experiment with four astronauts, rounded to a degree.",
+            "why": "Checks the same lean against a second source. What the four felt there was less, 20°."
+          },
+          "climb": {
+            "title": "Climbing and speeding up: 21.0°",
+            "setting": "Nose 10° up, 2 m/s².",
+            "reads": "The formula in a teaching module of the Hong Kong Polytechnic University.",
+            "why": "Checks the pull when the aircraft climbs and speeds up at once."
+          },
+          "strength": {
+            "title": "The pull at 1.055 g",
+            "setting": "Nose 10° up, 2 m/s².",
+            "reads": "The formula for the strength in the same teaching module.",
+            "why": "Checks how hard weight and inertia pull together."
+          },
+          "delay": {
+            "title": "After 2 s, 7.29° are felt",
+            "setting": "Level, 2 m/s², the push lasts 2 s.",
+            "reads": "The equation of the delay in the teaching module, with the time Correia Grácio and others measured.",
+            "why": "Checks how the feeling runs after the pull.",
+            "step": "With a fixed target, the share still missing after the time t is e to the minus t over τ. After one τ, 1 − 1/e of the lean is there: 63.2%."
+          },
+          "dive": {
+            "title": "Diving, 11.7° upwards",
+            "setting": "Nose 10° below the horizon, 3.7 m/s².",
+            "reads": "Weight and inertia, added up in the cabin.",
+            "why": "Checks that the same surplus feels nearly alike in a dive and in level flight.",
+            "step": "Of the 3.7 m/s², weight supplies 1.7, which is not felt. Lengthwise the surplus of 2 m/s² is left, towards the floor g · cos 10°."
+          }
+        }
+      }
+    }
+  }
+}

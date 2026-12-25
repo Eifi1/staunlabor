@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "fingerball": {
+      "at": {
+        "ball": "A basketball spins on a fingertip. As long as it spins fast, it stands up there as if it were fixed. It slows down, begins to wobble and falls. Without spin it does not last a second.",
+        "finger": "How fast must it spin, and what holds it up? Here the finger keeps still. Whoever performs the trick steers with the finger and strikes the ball on from the side; the page does not compute that."
+      },
+      "view_scene": "The ball on the fingertip from the side, with its seams; dashed, the line from the fingertip through its middle.",
+      "view_chart": "The ball’s spin and its lean over time; dashed, the spin it needs.",
+      "view_trick": "The spin needed over the ball’s width, for a hollow and a solid ball.",
+      "play": {
+        "title": "Spin it and let go",
+        "hint": "The ball stands a little askew and is let go with the spin you set. Every change lets it go afresh. In real time the seams fade, as they would only flicker.",
+        "caption": "Top left the spin, top right the lean. What is drawn is the ball turning about the dashed line; that it also rolls a little on the fingertip is computed but not drawn. When it slips off, the picture stops.",
+        "spin": "Spin at the start",
+        "turns_unit": "turns/s",
+        "spin_hint": "Turns a second. The mark: what this ball needs on this finger in the model.",
+        "diameter": "Width of the ball",
+        "diameter_hint": "Its diameter. The marks: a tennis ball and a basketball.",
+        "patch": "Rubbing patch (radius)",
+        "patch_hint": "How far round the middle the ball touches the skin. The 3 mm at the start are assumed; a finger pad pressed flat on acrylic glass with 1.7 N touches 133 mm², a radius of 6.5 mm (the second mark). At 0 nothing rubs.",
+        "tip": "Roundness of the fingertip (radius)",
+        "tip_hint": "A study of fingertips assumes 8 mm. 0 is the point of a needle.",
+        "lean": "Lean when let go",
+        "lean_hint": "Nobody lets the ball go exactly upright.",
+        "build": "The ball is",
+        "shell": "hollow",
+        "solid": "solid",
+        "least_tile": "Spin needed",
+        "solid_tile": "Solid it would need",
+        "shell_tile": "Hollow it would need",
+        "loss_tile": "Lost every second",
+        "above_tile": "Above the spin needed until",
+        "fell_tile": "Slips off after",
+        "never": "does not slow down",
+        "not_in_a_minute": "not within a minute",
+        "status": {
+          "now": "After {{t}} s: {{spin}} turns/s, {{least}} turns/s are needed. The ball leans by {{lean}}°.",
+          "stays": "After {{t}} s it is still on the finger: {{spin}} turns/s, {{least}} turns/s are needed, leaning by {{lean}}°.",
+          "fell": "After {{t}} s it slips off, at {{spin}} turns/s and a lean of {{lean}}°. Needed for small leans: {{least}} turns/s."
+        },
+        "slips_before": "slips off before that"
+      },
+      "chart": {
+        "caption": "Above, the spin: friction takes the same amount away every second. Below, the lean: if it was small when let go, it stays small as long as the spin is enough; then it grows.",
+        "axis_spin": "Spin in turns/s",
+        "least_line": "dashed: needed {{least}}",
+        "axis_lean": "Lean in °",
+        "axis_t": "Time in s"
+      },
+      "trick": {
+        "caption": "The spin needed on the page’s fingertip (radius 8 mm). The wider the ball, the slower it may spin.",
+        "tennis": "Tennis ball",
+        "basket": "Basketball",
+        "solid": "solid",
+        "shell": "hollow",
+        "axis_spin": "spin needed in turns/s",
+        "axis_width": "width of the ball in cm"
+      },
+      "sweet": {
+        "trick": "The trick: spin turns falling over into sidestepping. When the ball leans, its weight pulls it further out. But as soon as it moves, its spin bends its way sideways, the more strongly the faster it spins. If it spins fast enough, its way bends back before it has got far: it circles closely round the upright instead of falling.",
+        "size": "Big, hollow balls make it easy. The hollow ball of 24 cm needs 5.8 turns/s in the model, a solid one of the same size 8.8. Twice as wide, 4.0 turns/s are enough, and the same rubbing patch takes away only a quarter as much spin. A ball the size of a tennis ball needs 11.7 turns/s and slows down thirteen times as fast."
+      },
+      "model": {
+        "intro": "The page computes a ball that rolls without sliding on the round tip of a finger held still. The arrow n points from the middle of the fingertip to the middle of the ball: when it is vertical, the ball stands exactly on top.",
+        "rolling": "The ball rolls: where its middle goes follows from how it turns. The dot over n means change in time.",
+        "turning": "Newton and Euler for the ball, the finger’s push eliminated. The first term is the sidestep caused by the spin σ, the second the weight that wants to tip it over, the third the friction. The mass drops out: with the same rubbing patch, a heavy ball needs no more spin.",
+        "small_intro": "For small leans this can be solved by hand. Seen from above, the middle of the ball stands at the place u beside the fingertip.",
+        "small": "The weight drives u outwards, the spin bends every motion sideways; the i stands for that quarter turn.",
+        "least": "Above this spin a small lean stays small, below it the lean grows. For a solid ball c = 35, as in Routh 1892; for a thin shell it becomes 15 (derived).",
+        "least_numbers": "The page’s ball, 24 cm wide and hollow, needs 5.8 turns/s on a fingertip of 8 mm radius; on the point of a needle it would be 5.6, on a dome of 20 mm radius 6.0. This holds for small leans only: let go 10° askew and losing no spin, the ball still slips off when it spins 2% faster than needed; with 10% more it stays up.",
+        "rub_intro": "The ball touches the finger not in a point but over a small patch. There it rubs on the skin as it turns.",
+        "rub": "With an even pressure on a circle of radius a, this torque brakes the ball, equally strongly at every spin. That is why the spin falls along a straight line.",
+        "rub_numbers": "With μ = 0.9, the mean for fingertips on rubber hoses (Seo and Armstrong 2009), and an assumed 3 mm, the ball loses 0.29 turns/s every second. Let go at 8 turns/s, it is down to the spin needed after 7.7 s. Much hangs on the 3 mm: with 6.5 mm it would be 3.5 s. We found no measurement under a ball. A heavy ball presses the skin wider; that does not come by itself here, you set the patch.",
+        "slip": "The run ends where the finger would have to push the ball sideways harder than friction allows: there it slips off.",
+        "end_numbers": "The page’s ball slips off after 9.0 s, still at 5.4 turns/s and leaning by 27°. Until it is down to the spin needed, its lean stays below 6°. Without spin, from a lean of 2°, it slips after 0.57 s.",
+        "to_gyroscope": "A heavy wheel on a string sidesteps too instead of falling:",
+        "to_tippe": "A top that friction does not topple but turns on its head:"
+      },
+      "computed": {
+        "system": "The state is six numbers: the direction n and the angular velocity ω. Both obey the equations above at large leans too; the run does not need the simple formula for the spin needed, it comes out of the run.",
+        "step": "One step of the classical Runge–Kutta method. It is 2 ms long; a run lasts a minute at most. The browser computes the same lines as the server.",
+        "left_out": "Left out: the hand that steers and strikes the ball on; the air; that the skin gives way, and that a patch already rubbing round holds less sideways; the thickness of the ball’s wall and the valve. Below 0.5 rad/s the model lets the friction fade, so that a still ball does not tremble."
+      },
+      "symbols": {
+        "r": "radius of the ball",
+        "b": "radius of the fingertip",
+        "n": "direction from the middle of the fingertip to the middle of the ball, length 1",
+        "omega": "angular velocity of the ball",
+        "sigma": "spin about the direction n (2π times the turns a second)",
+        "g": "acceleration of free fall, 9.80665 m/s²",
+        "z": "direction straight up, length 1",
+        "k": "moment of inertia divided by m·r²: 2/3 hollow, 2/5 solid",
+        "alpha": "spin that friction takes each second",
+        "u": "place of the ball’s middle beside the upright, seen from above, as a complex number (a share of r + b)",
+        "i": "imaginary unit: a quarter turn",
+        "beta": "r/(r + b)",
+        "least": "spin needed",
+        "c": "number for the build: 15 hollow, 35 solid",
+        "M": "torque of friction",
+        "mu": "coefficient of friction of skin on rubber, 0.9",
+        "m": "mass of the ball",
+        "a": "radius of the rubbing patch",
+        "across": "push of the finger across n",
+        "along": "push of the finger along n",
+        "y": "state: n and ω",
+        "h": "time step",
+        "stages": "the four slopes of a step"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fingerball": {
+          "solid": {
+            "title": "Solid: 8.79 turns/s",
+            "setting": "A solid ball of 24 cm on a fingertip of 8 mm radius.",
+            "reads": "Routh, 1892: a sphere spinning on the highest point of a fixed sphere is stable if n² > 35·g·(a + b)/a², with b the radius of the fixed sphere and a that of the spinning one.",
+            "why": "Checks the spin a solid ball needs: 55.24 rad/s, divided by 2π."
+          },
+          "point": {
+            "title": "On the point of a needle: 5.57 turns/s",
+            "setting": "The page’s hollow ball on a tip with no roundness.",
+            "reads": "Fowler, after Landau: an upright top is stable if Ω₃² > 4·I₁′·M·g·ℓ/I₃².",
+            "why": "Checks that on the point of a needle the ball is an ordinary top.",
+            "step": "Put in are the hollow sphere’s moments of inertia, 2/3·m·r² about its axis and m·r² more about the tip, and ℓ = r. What is left is 15·g/r."
+          },
+          "page": {
+            "title": "The page’s ball: 5.76 turns/s",
+            "setting": "The hollow ball of 24 cm on a fingertip of 8 mm radius.",
+            "reads": "Routh, 1892: stable for n² > 35·g·(a + b)/a², for a solid sphere. Hollow sphere: I = 2/3·m·r².",
+            "why": "Checks the spin needed that the page shows.",
+            "step": "Routh’s 35 is 4·(1 + k)/k² with k = 2/5. With the hollow sphere’s k = 2/3 it becomes 15."
+          },
+          "back": {
+            "title": "Too slow, and yet back: 22.96°",
+            "setting": "The hollow ball on the point of a needle, losing no spin, 2% slower than needed (5.46 turns/s), let go 0.1° askew.",
+            "reads": "Fowler: a top let go upright but spinning too slowly falls away and comes back. Its largest lean θ follows from cos(θ/2) = Ω₃/Ω₃crit.",
+            "why": "Checks the run step by step, far beyond small leans. The source lets go exactly upright, the page 0.1° off it; one part in a thousand is allowed."
+          },
+          "time": {
+            "title": "Above the spin needed until 7.67 s",
+            "setting": "The page’s ball: 8 turns/s, 24 cm, hollow, a rubbing patch of 3 mm radius.",
+            "reads": "Mechanics Map: on a circular area under even pressure the friction torque is M = 2/3·μ·F·R. Seo and Armstrong: μ = 0.9 for fingertips on rubber hoses.",
+            "why": "Checks when the spin in the run falls below the one needed. The 3 mm are assumed.",
+            "step": "The friction torque divided by the moment of inertia 2/3·m·r² gives the loss of 0.29 turns/s each second; the spin above the one needed divided by it gives the time."
+          }
+        }
+      },
+      "symbols": {
+        "fingerball_least": "spin needed",
+        "fingerball_g": "acceleration of free fall, 9.80665 m/s²",
+        "fingerball_r": "radius of the ball",
+        "fingerball_b": "radius of the fingertip",
+        "fingerball_I3": "moment of inertia about the axis",
+        "fingerball_I1": "moment of inertia across it, about the tip",
+        "fingerball_m": "mass of the ball",
+        "fingerball_c": "number for the build",
+        "fingerball_k": "moment of inertia divided by m·r²",
+        "fingerball_theta": "largest lean",
+        "fingerball_spin": "spin when let go",
+        "fingerball_t": "time until the spin needed",
+        "fingerball_start": "spin at the start, 8 turns/s",
+        "fingerball_alpha": "spin lost each second",
+        "fingerball_mu": "coefficient of friction, 0.9",
+        "fingerball_a": "radius of the rubbing patch, 3 mm"
+      }
+    }
+  }
+}

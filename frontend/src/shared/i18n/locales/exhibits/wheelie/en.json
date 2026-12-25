@@ -1,0 +1,204 @@
+{
+  "experiments": {
+    "wheelie": {
+      "at": {
+        "bike": "A motorbike and its rider, seen from the side. Under the wheels, two bars show how much each one carries. The dot in the middle is the centre of mass: you can think of all the mass as gathered there.",
+        "you": "Open the throttle more and more and watch what is left at the front. Then brake: now it is the rear wheel that grows light. Move the centre of mass, and the limit moves with it.",
+        "real": "Our motorbike is computed: a stiff body on two wheels, with no springs and no wind. The numbers say nothing about any particular real motorbike."
+      },
+      "view_scene": "A motorbike and its rider from the side. A slanted arrow points from the centre of mass to the road, and under each wheel a bar stands for its load",
+      "view_load": "The load on the rear wheel and on the front wheel for every throttle and brake: one rises as the other falls",
+      "view_hold": "The push that keeps the lifted wheel hovering, over its angle: it falls to nothing at the balance point",
+      "view_trick": "A triangle of the centre of mass and the two places where the tyres touch the road",
+      "scene": {
+        "rear": "rear {{n}} N",
+        "front": "front {{n}} N",
+        "time": "time: {{s}} s",
+        "angle": "tipped: {{deg}}°"
+      },
+      "chart": {
+        "rear": "rear wheel",
+        "front": "front wheel",
+        "needed": "holds the wheel",
+        "held": "your throttle or brake",
+        "axis_push": "braking (−) and throttle (+), m/s²",
+        "axis_load": "load, 100 % = the whole weight",
+        "axis_angle": "angle of the lifted wheel, degrees",
+        "axis_hold": "throttle, m/s²",
+        "axis_brake": "brake, m/s²",
+        "load_caption": "Who carries how much? The lines end where the tyre passes on no more push. Shown is the load at the moment the push sets in.",
+        "hold_caption": "While the dashed line is above the curve, the wheel goes on rising. The gap grows with every degree."
+      },
+      "trick": {
+        "centre": "centre of mass",
+        "throttle": "throttle: {{g}} g",
+        "brake": "brake: {{g}} g",
+        "front_lifts": "front wheel lifts",
+        "rear_lifts": "rear wheel lifts",
+        "caption": "The motorbike from the start. Dashed, the pull straight down while it stands; in colour, the slanted pull at the two limits."
+      },
+      "play": {
+        "title": "Open the throttle",
+        "hint": "Move the slider slowly to the right until the front wheel lifts. Then go left: what lifts when you brake?",
+        "caption": "Wheels, wheelbase and centre of mass are to one scale; machine and rider are a sketch. The arrow is the pull of weight and inertia together. The picture stops at the balance point. The model turns about a fixed spot, which is why the tyre dips a little into the road.",
+        "machine": "Vehicle",
+        "machines": {
+          "sport": "motorbike",
+          "bicycle": "bicycle",
+          "long": "long and low"
+        },
+        "just_up": "Throttle until it lifts",
+        "just_over": "Brake until it lifts",
+        "push": "Throttle (+) and brake (−)",
+        "push_hint": "How fast the vehicle is to gain or lose speed. 9.8 m/s² is 1 g, as strong as free fall.",
+        "height": "Height of the centre of mass",
+        "height_hint": "Above the road, rider included.",
+        "centre": "Centre of mass ahead of the rear wheel",
+        "centre_hint": "Measured level, from the place where the rear tyre touches the road.",
+        "wheelbase": "Wheelbase",
+        "wheelbase_hint": "From wheel to wheel. It changes the load, but not the limit under throttle.",
+        "mass": "Mass with rider",
+        "mass_hint": "It changes the load, but neither of the two limits.",
+        "grip": "Grip of the tyres",
+        "grip_hint": "A tyre pushes at most this many times its load. 1.2 is assumed, for a sticky tyre on a dry road.",
+        "in_g": "= {{g}} g",
+        "liftoff_tile": "Front wheel lifts at",
+        "tip_tile": "Rear wheel lifts under braking at",
+        "drive_tile": "The rear tyre passes on no more than",
+        "brake_tile": "The front tyre alone brakes no harder than",
+        "foot_tile": "Arrow meets the road this far ahead of the rear wheel",
+        "balance_tile": "Balance point of the front wheel",
+        "hold_tile": "Throttle that holds the wheel halfway there",
+        "power_tile": "Power to lift at 50 km/h",
+        "status": {
+          "rest": "With neither throttle nor brake the front wheel carries {{front}} % of the weight, the rear wheel {{rear}} %.",
+          "drive": "The front wheel still carries {{share}} % of the weight. At {{a}} m/s² it is nothing.",
+          "drive_never": "The front wheel still carries {{share}} % of the weight. It cannot lift here: above {{a}} m/s² the rear wheel spins first.",
+          "drive_slip": "The rear wheel spins: the tyre passes on no more than {{a}} m/s². The front wheel stays on the ground.",
+          "drive_up": "The front wheel lifts. With the throttle left like this, it reaches the balance point after {{s}} s.",
+          "drive_slow": "The front wheel lifts, but slowly: after {{s}} s it has not yet reached the balance point.",
+          "brake": "The rear wheel still carries {{share}} % of the weight. Slowing at {{a}} m/s² it is nothing.",
+          "brake_never": "The rear wheel still carries {{share}} % of the weight. It cannot lift here: above {{a}} m/s² the front wheel slides first.",
+          "brake_slip": "The front wheel slides: alone it brakes no harder than {{a}} m/s². The rear wheel stays on the ground.",
+          "brake_up": "The rear wheel lifts. With the brake left like this, it reaches the balance point after {{s}} s.",
+          "brake_slow": "The rear wheel lifts, but slowly: after {{s}} s it has not yet reached the balance point.",
+          "slip_too": "The tyre slides meanwhile and passes on only {{a}} m/s²."
+        }
+      },
+      "sweet": {
+        "trick": "The road pushes at the very bottom, at the rear tyre. The mass that has to speed up sits higher. The push below and the sluggish mass above turn the motorbike backwards, and only its weight holds against it.",
+        "pull": "A single arrow tells it. Take the weight, which pulls down, and the inertia, which pulls backwards under throttle, together: they make one slanted pull. As long as it meets the road between the wheels, both stay down. Once it lands exactly under the rear wheel, the front wheel carries nothing.",
+        "foot": "This far ahead of the rear wheel the slanted pull meets the road. Without throttle it is the distance b, with every bit of throttle less, and at zero the front wheel lifts.",
+        "after": "Then it gets delicate. Once the wheel is up, the centre of mass is higher and further back, and less throttle would hold it there. Leave the throttle as it is, and the bike tips ever faster. At the balance point the centre of mass is exactly above the rear wheel, and it would take no throttle at all."
+      },
+      "model": {
+        "intro": "Two wheels carry the weight, and the road pushes at the rear wheel. Reckon the turning about the place where one tyre stands, and only the load of the other wheel is left.",
+        "loads": "The load in front and behind. Together they are the whole weight. What goes missing in front is added behind: for a push a, the amount m·a·h/L. Under braking a is negative, and it all runs the other way.",
+        "load_numbers": "With the values from the start, each wheel carries 1177 N at rest. At 5 m/s² it is still 577 N in front and 1777 N behind.",
+        "limits": "At the first acceleration the front wheel carries nothing any more, at the second deceleration the rear wheel. The mass stands in neither.",
+        "limit_numbers": "Our centre of mass is 70 cm ahead of the rear wheel and 70 cm up, which makes 1.00 g. Moved 10 cm back, 0.86 g is enough. On an upright bicycle it is, says Wikipedia, about 60 cm behind the front wheel and 120 cm up: under braking the rear wheel then lifts at only 0.5 g.",
+        "measured": "An engineering firm measured it on three sport bikes, braked at the front until they pitched over: 0.80 to 0.86 g on average. Our motorbike would reach 1.00 g. The abstract does not say where the centre of mass of the three was, and ours is assumed.",
+        "grip_intro": "For the wheel to rise, the road has to take up the push as well. A tyre pushes with at most μ times its load.",
+        "grip": "This is how hard the rear tyre can accelerate while both wheels are on the ground. The more load moves back, the better it holds. If μ is at least as large as b/h, the front wheel lifts before the rear wheel spins.",
+        "grip_numbers": "Our motorbike needs a grip of at least 1.0 for that. For rubber on dry asphalt Wikipedia gives often 0.5 to 0.8. With 0.8 only 6.5 m/s² would be possible, and the front wheel would stay down. That is why long, low machines tend to slide rather than lift a wheel.",
+        "power": "The least power the lift takes. It grows with the speed: so it comes easier slow than fast. The wind is not counted.",
+        "power_numbers": "Our motorbike needs 32.7 kW at 50 km/h, and twice that at 100 km/h.",
+        "countersteer": "How a motorbike gets into a bend is shown by"
+      },
+      "computed": {
+        "system": "After the lift the motorbike turns as a stiff body about the place where the other wheel stands.",
+        "turn": "The push turns the motorbike up, the weight turns it back. With every degree the lever of the push grows longer and that of the weight shorter.",
+        "turn_numbers": "At 11 m/s² our motorbike is at the balance point after 0.99 s, 45° up, turning there at 161 degrees a second.",
+        "hold": "This throttle would keep the wheel hovering at the angle θ. On the ground it is the limit for lifting, at the balance point it is zero.",
+        "cartpole": "A cart that keeps a pole upright solves the same task:",
+        "solved": "The loads and limits are formulas. The turn is worked out by the page in steps of 1 ms with the Runge–Kutta method, up to the balance point, for 3 s at most. Braking starts from 90 km/h, with the front brake only.",
+        "assumed": "The mass of 240 kg and the inertia against tipping come from a published model of a racing motorcycle. The wheelbase of 1.4 m is that of a sports bike. Assumed are the place of the centre of mass and the grip, for the bicycle also its mass and wheelbase, and everything about the long, low machine.",
+        "left_out": "Left out are the springs, the pull of the chain, the wind and the rider’s movements. Also missing is that the wheels themselves have to turn faster: that lifts the front wheel a little earlier. And the load that the upward turn changes at the tyre is not counted in the grip."
+      },
+      "symbols": {
+        "Nf": "load on the front wheel",
+        "Nr": "load on the rear wheel",
+        "m": "mass with rider",
+        "a": "acceleration, negative under braking",
+        "g": "gravitational acceleration, 9.80665 m/s²",
+        "L": "wheelbase",
+        "b": "distance of the centre of mass ahead of the rear wheel",
+        "h": "height of the centre of mass",
+        "amax": "acceleration at which the front wheel lifts",
+        "dmax": "deceleration at which the rear wheel lifts",
+        "amu": "greatest acceleration the rear tyre passes on",
+        "mu": "grip of the tyre, no unit",
+        "P": "power needed",
+        "v": "speed",
+        "theta": "angle by which the motorbike is tipped",
+        "phi": "angle of the centre of mass above the road, seen from the rear wheel, on the ground",
+        "r": "distance of the centre of mass from the place where the tyre stands",
+        "k": "radius of gyration, 0.5 m: how far the mass is spread round its centre",
+        "ahold": "throttle that keeps the wheel hovering",
+        "x": "place where the slanted pull meets the road, measured ahead of the rear wheel"
+      }
+    },
+    "checks": {
+      "cases": {
+        "wheelie": {
+          "liftoff": {
+            "title": "Lifting at 14.7 m/s²",
+            "setting": "Wheelbase 1.5 m, centre of mass 75 cm ahead of the rear wheel and 50 cm up: the measures of a published model.",
+            "reads": "The formula in Wikipedia, “Wheelie”.",
+            "why": "Checks the limit at which the front wheel carries nothing."
+          },
+          "transfer": {
+            "title": "At 5 m/s², 600 N move to the rear",
+            "setting": "The motorbike from the start, throttle 5 m/s².",
+            "reads": "Wikipedia’s weight transfer equation.",
+            "why": "Checks how much load the front wheel loses under throttle."
+          },
+          "bicycle": {
+            "title": "The upright bicycle tips at half a g",
+            "setting": "Centre of mass 60 cm behind the front wheel and 120 cm up.",
+            "reads": "For these measures Wikipedia gives 0.5 g at most.",
+            "why": "Checks the limit under braking at which the rear wheel lifts."
+          },
+          "sliding": {
+            "title": "Both wheels sliding: still 235 N behind",
+            "setting": "The motorbike from the start, braked at 0.8 g; the slider shows −7.8.",
+            "reads": "Wikipedia’s formula for two locked wheels at a grip of 0.8.",
+            "why": "Checks the load on the rear wheel shortly before the limit."
+          },
+          "power": {
+            "title": "32.7 kW to lift at 50 km/h",
+            "setting": "The motorbike from the start.",
+            "reads": "The least power in Wikipedia, “Wheelie”.",
+            "why": "Checks the least power the lift takes."
+          },
+          "turning": {
+            "title": "At the balance point at 2.81 rad/s",
+            "setting": "The motorbike from the start, throttle 11 m/s².",
+            "reads": "The energy: the work push and weight have done up to there.",
+            "why": "Checks the turn that the page works out step by step.",
+            "step": "Per kilogram the push does the work a·b, for the centre of mass moves back by b. The weight takes away g·(r − h), for it rises by r − h. What is left is the energy of the turning."
+          }
+        }
+      },
+      "symbols": {
+        "wheelie_a": "acceleration",
+        "wheelie_g": "gravitational acceleration",
+        "wheelie_b": "distance of the centre of mass ahead of the rear wheel",
+        "wheelie_h": "height of the centre of mass",
+        "wheelie_L": "wheelbase",
+        "wheelie_m": "mass with rider",
+        "wheelie_amin": "least acceleration that lifts",
+        "wheelie_dN": "load that moves from the front to the rear wheel",
+        "wheelie_dmax": "greatest deceleration before pitching over",
+        "wheelie_c": "distance of the centre of mass behind the front wheel",
+        "wheelie_Nr": "load on the rear wheel",
+        "wheelie_mu": "grip of the tyres",
+        "wheelie_P": "least power needed",
+        "wheelie_v": "speed",
+        "wheelie_omega": "rate of turning at the balance point",
+        "wheelie_k": "radius of gyration",
+        "wheelie_r": "distance of the centre of mass from the rear wheel’s place on the road"
+      }
+    }
+  }
+}

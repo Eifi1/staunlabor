@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "decaychain": {
+      "at": {
+        "stone": "An atom of uranium-238 decays and is a different atom from then on. That one decays too, and so does the next. After fourteen decays it is lead, and lead it remains.",
+        "page": "Here you begin with a pure sample, nothing but uranium-238 for instance, and let it age, from ten seconds to ten billion years. You see how often each station of the chain decays and how many atoms are there at the moment."
+      },
+      "view_chain": "The chain’s fourteen stations and lead, one below the other: half-life, a bar for the decays, a bar for the atoms",
+      "view_course": "Course over time: how often each station decays, with a line at the sample’s age",
+      "view_gram": "Fourteen bars: how many atoms of each station go with a gram of old uranium, in steps of ten",
+      "units": {
+        "days": "days",
+        "years": "years",
+        "myr": "million years",
+        "gyr": "billion years",
+        "gyr_short": "bn years"
+      },
+      "axis": {
+        "minute": "1 min",
+        "hour": "1 h",
+        "day": "1 day",
+        "year": "1 year",
+        "kyr": "1000 y",
+        "myr": "1 m y",
+        "gyr": "1 bn y"
+      },
+      "chart": {
+        "half_life": "Half-life",
+        "ticks": "Decays",
+        "atoms": "Atoms",
+        "lasts": "lasts"
+      },
+      "play": {
+        "title": "Let a sample age",
+        "hint": "Let time run and watch one station after another catch up. Then begin with radon-222: what happens in the first few hours?",
+        "beginning": "The pure sample is made of",
+        "age": "Age of the sample",
+        "age_hint": "The slider moves in steps of ten. While it runs, the sample gets ten times as old every second.",
+        "caption": "A full bar on the left means: this station decays as often as the pure sample did at the start. On the right are the atoms in steps of ten, from one in 10²² of the atoms at the start up to all of them. α and β are two kinds of decay. Pale: stations before the pure sample.",
+        "course_caption": "How often each station decays, measured by the start. Thick: the pure sample. A name stands where a station reaches half the height. Some lines lie on top of each other, and a name is then left out; others stay too low to be seen.",
+        "left": "{{name}} still there",
+        "lead": "Already lead-206",
+        "total": "All decays, measured by the start",
+        "status": {
+          "age": "Age of the sample: {{time}}.",
+          "gone": "{{name}} has all but gone.",
+          "lead": "Practically everything is lead-206.",
+          "most": "Most of it is now {{most}}.",
+          "untouched": "Practically all the {{name}} is still there.",
+          "left": "{{p}}% of the {{name}} is still there.",
+          "all": "In step, that is as often as {{name}} to within 2%: all {{n}} later stations.",
+          "some": "In step, that is as often as {{name}} to within 2%: {{k}} of {{n}} later stations."
+        }
+      },
+      "model": {
+        "kinds": "There are two kinds of decay here. In α the nucleus throws out a packet of two protons and two neutrons. In β a neutron turns into a proton and an electron flies off. The number after the name counts protons and neutrons together; β leaves it as it is.",
+        "sum": "This is why there are fourteen: from 238 particles to 206 takes eight α. They carry off 16 protons. For uranium’s 92 to become lead’s 82, six β must be added.",
+        "chance": "Nobody can predict when a single atom will decay. This page works with very many atoms, where only the average counts. How chance turns into a smooth curve is shown by:",
+        "activity": "How often a station decays depends on two things: how many atoms are there and how short their half-life is. In a gram of pure uranium-238 there are some 12,400 decays a second.",
+        "change": "Each station gains what the one before it loses, and loses what decays there.",
+        "uranium": "Pure uranium-238 soon has company: after a good four months the first two later stations are in step, and the sample radiates three times as often as at the start. Then nothing happens for a long time. Uranium-234 and thorium-230 need hundreds of thousands of years. Only after 1.5 million years are all thirteen in step.",
+        "radium": "Pure radium-226 has five later stations in step after 22 days. The last three wait for lead-210 with its half-life of 22 years; all eight are in step after 110 years.",
+        "gas": "After five hours, pure radon-222 and its later stations together decay almost five times as often as at the start, though nothing was added. Radon is the only station that is a gas. What it does in a house is shown by:"
+      },
+      "computed": {
+        "system": "The model is a system of fifteen equations, one for each station and one for the lead. Harry Bateman found a formula for it in 1910.",
+        "doubling": "The table P says what share of the atoms gets from one station to another in a given time. The same time twice in a row is twice the time. So some seventy doublings lead from a tenth of a millisecond to ten billion years.",
+        "digits": "Bateman’s formula itself is poor for computing here: right at the start its terms almost cancel, and no correct digits are left. Doubling only adds and multiplies and never subtracts.",
+        "data": "The half-lives come from the NUBASE2020 collection. The limit of 2% for “in step” is our own choice.",
+        "natural": "In nature no rock begins with pure uranium-238. Uranium-234 is uranium too and always comes along. Then thorium-230 is the slowest station, and a report for the US Environmental Protection Agency (EPA) gives some 500,000 years to equilibrium if nothing interferes.",
+        "left_out": "Left out: rare side branches, at most 0.16% at any station; that water and escaping radon carry stations away, which is common in ores; and the chains of uranium-235 and thorium-232, which end at other kinds of lead."
+      },
+      "sweet": {
+        "answer": "Uranium becomes lead, but not in one go. After 4.46 billion years only half of it has got there. On the way lie thirteen stations, and after a long time they all decay equally often, whether their half-life is 245,500 years or 0.16 milliseconds.",
+        "fills": "This settles by itself. A station fills up as long as it gains more than decays there. More atoms mean more decays, until as much goes as comes. And what comes is set by the slow uranium at the beginning.",
+        "balance": "If all decay equally often, the amounts are in the ratio of the half-lives: what lasts long piles up, what decays fast is hardly ever there.",
+        "caption": "Atoms at each station that go with a gram of uranium-238 when all are in step. The bars go in steps of ten; each of these stations decays some 12,400 times a second.",
+        "few": "Of polonium-214 there are only three atoms on average in the gram of uranium. Yet as many of them decay each second as of the uranium itself, because new ones keep forming.",
+        "radium": "Radium-226 comes to 0.34 grams per tonne of uranium. That is how little there is to extract for anyone who wants radium from ore.",
+        "clock": "All this holds for rock from which nothing escapes. Then the lead that has gathered also tells how old the rock is, provided one knows how much lead was in it at the start:"
+      },
+      "symbols": {
+        "nucleons": "protons and neutrons in the uranium and the lead nucleus",
+        "protons": "protons in the uranium and the lead nucleus",
+        "A": "decays of station i per second",
+        "N": "atoms at station i",
+        "lambda": "share that decays per second",
+        "T": "half-life of station i",
+        "before": "atoms at the station before",
+        "t": "time",
+        "P": "table of the shares that get from station to station in the time t",
+        "pair_N": "atoms at station i and atoms of uranium-238",
+        "pair_lambda": "share that decays per second, there and for uranium-238",
+        "pair_T": "half-lives there and of uranium-238"
+      }
+    },
+    "checks": {
+      "cases": {
+        "decaychain": {
+          "fourteen": {
+            "title": "Old uranium decays fourteen times as often",
+            "setting": "Pure uranium-238, ten million years old.",
+            "reads": "From uranium to lead-206 there are 8 α and 6 β decays, and in equilibrium every station decays equally often.",
+            "why": "Checks that all fourteen stations decay equally often in the end. The page is 0.15% lower, since some uranium has already gone."
+          },
+          "three": {
+            "title": "Three times the decays after a year",
+            "setting": "Pure uranium-238, one year old.",
+            "reads": "Once the first two later stations are in equilibrium, pure uranium-238 radiates three times as much as the uranium alone.",
+            "why": "Checks the beginning of the chain: thorium-234 and protactinium-234m are there, everything after them not yet."
+          },
+          "radium": {
+            "title": "Radium in old uranium: 0.339 mg per kg",
+            "setting": "Pure uranium-238, ten million years old.",
+            "reads": "The US Geological Survey (USGS) gives 3.39 · 10⁻⁷ per cent of radium-226 for one per cent of uranium.",
+            "why": "Checks the amount at the sixth station. The source, of 1959, counts all uranium and uses the half-lives of its day."
+          },
+          "natural": {
+            "title": "Uranium-234 in natural uranium: 0.0054%",
+            "setting": "Pure uranium-238, ten million years old; 99.2742% of it, uranium-238’s share of natural uranium.",
+            "reads": "Natural uranium is measured to hold 0.0054 ± 0.0005% uranium-234.",
+            "why": "Checks that the chain explains the measured share. The page arrives at 0.00546%."
+          },
+          "progeny": {
+            "title": "Radon’s children after 4½ hours: 97%",
+            "setting": "Pure radon-222, 4½ hours old.",
+            "reads": "The US Environmental Protection Agency (EPA) counts radon 4½ hours after separating it; by then the short-lived products have reached more than 97% of equilibrium.",
+            "why": "Checks bismuth-214 against the fresh radon. The source does not say what the 97% refers to."
+          },
+          "month": {
+            "title": "Radium wins back its radon in a month",
+            "setting": "Pure radium-226, 30 days old.",
+            "reads": "The radon is allowed to come to equilibrium for some 30 days; half-lives 3.8215 days and 1600 years.",
+            "why": "Checks the doubling against Bateman’s formula for two stations.",
+            "step": "After 30 days 2 to the power of −30/3.8215 is still missing, that is 0.43%. So radon decays 99.57% as often as the radium."
+          }
+        }
+      },
+      "symbols": {
+        "decaychain_T": "half-lives",
+        "decaychain_A": "decays of station i per second",
+        "decaychain_A0": "decays of the pure uranium at the start",
+        "decaychain_m": "masses of radium-226 and uranium",
+        "decaychain_N": "atoms of uranium-234 and uranium-238",
+        "decaychain_ABi": "decays of bismuth-214 after 4½ hours",
+        "decaychain_ARn": "decays of the radon at the start",
+        "decaychain_Apair": "decays of radon-222 and radium-226",
+        "decaychain_lambda": "share that decays per second",
+        "decaychain_t": "age of the sample",
+        "decaychain_q": "factor, here almost exactly 1"
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "dram": {
+      "at": {
+        "memory": "Tutto ciò su cui un computer sta lavorando si trova nella sua memoria principale: in miliardi di celle minuscole. Qui una cella carica significa 1, una vuota 0. Ma le celle perdono carica. Perciò la memoria rilegge sé stessa di continuo e riempie ciò che è ancora pieno.",
+        "you": "Qui 40 celle piene conservano un cuore. Tolga la corrente e lo guardi svanire. Oppure lasci la corrente e rinfreschi troppo di rado."
+      },
+      "view_scene": "A sinistra 80 celle di memoria con un cuore di celle piene, ciascuna riempita secondo la sua carica; a destra la cella più debole ingrandita",
+      "view_chart": "Carica della cella più debole e di quella mediana nel tempo, con la metà come linea tratteggiata",
+      "view_trick": "Tre barre: tutte le celle di una memoria da 32 GB e le poche che non reggerebbero 256 o 128 millisecondi",
+      "scene": {
+        "on": "Corrente accesa",
+        "off": "Senza corrente",
+        "weakest": "cella più debole"
+      },
+      "chart": {
+        "charge": "carica",
+        "time": "tempo dalla scrittura",
+        "weakest": "la più debole",
+        "middle": "la mediana",
+        "caption_on": "Per quattro intervalli. Se al momento del refresh una cella è ancora sopra la metà, torna piena. Se è sotto, viene svuotata.",
+        "caption_off": "Senza corrente nulla viene riempito. Sotto la metà la cella verrebbe letta come vuota."
+      },
+      "weak": {
+        "all": "tutte le celle di una memoria da 32 GB",
+        "lost": "troppo deboli per un intervallo di {{interval}}"
+      },
+      "play": {
+        "title": "Il cuore nella memoria",
+        "hint": "Tolga la corrente. Cerchi poi l’intervallo più lungo con cui, a corrente accesa, non si perde alcun bit, anche al caldo.",
+        "caption": "Un secondo sullo schermo vale {{each}} nella memoria. Bordo spesso: piena meno di metà, verrebbe letta come vuota. Il triangolo indica l’ultima riga rinfrescata. Se le righe si susseguono troppo in fretta non c’è, e l’immagine mostra sempre lo stesso momento fra due refresh.",
+        "power": "Corrente",
+        "power_on": "accesa",
+        "power_off": "tolta",
+        "case_standard": "Ogni 64 ms",
+        "case_late": "Troppo di rado",
+        "case_cold": "Raffreddata, senza corrente",
+        "time": "Tempo",
+        "time_hint": "Ferma e regola il momento a mano.",
+        "interval": "Intervallo di refresh",
+        "interval_hint": "Dopo questo tempo tocca di nuovo a ogni riga. Di solito 0,064 s. Spostandolo, l’immagine va alla fine. Senza corrente non cambia nulla.",
+        "temperature": "Temperatura",
+        "temperature_hint": "Il calore fa perdere carica più in fretta. È stato misurato da 50 a 70 °C; oltre è prolungato.",
+        "wrong": "Bit persi",
+        "wrong_note": "su {{full}} celle piene",
+        "weakest": "La cella più debole regge",
+        "weakest_note": "la mediana {{middle}}",
+        "nudge": "Segnale in lettura",
+        "nudge_note": "cella più debole, piena al {{charge}} %",
+        "row": "In un chip: una riga ogni",
+        "row_note": "8192 righe, nella vecchia SDRAM {{busy}} % del tempo",
+        "row_off": "nessuna senza corrente",
+        "tested": "Tenuta minima provata",
+        "tested_note": "convertito con prudenza da 45 °C",
+        "status": {
+          "start_on": "Il cuore è appena stato scritto: {{full}} celle sono piene. La corrente c’è, con un refresh ogni {{interval}}.",
+          "start_off": "Il cuore è appena stato scritto: {{full}} celle sono piene. In questo momento manca la corrente.",
+          "on_keeps": "Dopo {{time}} tutte le {{full}} celle piene sono ancora leggibili. Anche la più debole regge {{weakest}} e tocca a lei ogni {{interval}}: sempre in tempo.",
+          "on_fine": "Dopo {{time}} non si è ancora perso nulla. Ma la cella più debole regge solo {{weakest}}, e il refresh arriva solo ogni {{interval}}.",
+          "on_lost": "Dopo {{time}} sono persi {{wrong}} bit su {{full}}, anche se la corrente c’è. Per loro il refresh arriva troppo tardi.",
+          "off_fine": "{{time}} senza corrente e tutto è ancora leggibile. La cella più debole regge {{weakest}}.",
+          "off_lost": "{{time}} senza corrente: sono persi {{wrong}} bit su {{full}}. Se la corrente tornasse ora, verrebbero letti come vuoti.",
+          "off_gone": "{{time}} senza corrente: il cuore è sparito. Tutte le {{full}} celle verrebbero lette come vuote."
+        }
+      },
+      "sweet": {
+        "trick": "Qui leggere vuol dire anche riscrivere. L’amplificatore in fondo alla linea chiede una cosa sola: piena più di metà o meno? Ciò che ha di più lo riempie del tutto, ciò che ha di meno lo svuota del tutto. Così il 70 % torna 100 % e la perdita sparisce senza traccia. Ma il 49 % diventa 0 %. Un refresh che arriva tardi non salva il bit: rende l’errore definitivo.",
+        "pace": "Perché allora ogni 64 millisecondi, se quasi tutte le celle reggono molto di più? Perché tutte vengono rinfrescate allo stesso ritmo, e lo detta la più debole. In una memoria da 32 GB, cioè 275 miliardi di celle, in media solo circa 30 non reggerebbero il doppio dell’intervallo: una su 9 miliardi.",
+        "caption": "Ogni barra è un numero di celle; qui passi uguali significano ogni volta dieci volte di più. Cifre da Liu e altri (2012), arrotondate.",
+        "margin": "In questo modello è la più debole delle 40 celle piene a dettare il ritmo: a 45 °C regge 2,2 secondi. Con un refresh solo ogni 10 secondi, alla fine manca mezzo cuore, anche se la corrente non è mai mancata. Con 64 millisecondi perde al massimo il 2 % e resta ben sopra la metà."
+      },
+      "model": {
+        "answer": "Senza corrente un computer dimentica perché la sua memoria principale non fissa i bit: li rinnova soltanto, di continuo. Ogni cella è un minuscolo condensatore dietro un interruttore, un transistor. Anche spento non isola del tutto, e la carica si disperde. Se manca la corrente, nulla la ripristina più.",
+        "leak": "Così si scarica una cella piena in questo modello: dopo ogni tempo di tenuta T ne resta solo la metà. Che la perdita sia sempre proporzionale alla carica è un’ipotesi.",
+        "read": "Per leggerla, la cella viene collegata a una lunga linea che attende a metà della tensione. La linea contiene molta più carica della cella e perciò si sposta solo di poco.",
+        "nudge": "Di tanto una cella sposta la sua linea: verso l’alto se c’è più di metà della tensione, altrimenti verso il basso. L’amplificatore, qui perfetto, legge il segno.",
+        "electrons": "Con i valori di una simulazione pubblicata (24 femtofarad nella cella, 144 nella linea, 1,2 volt) circa 180 000 elettroni separano il pieno dal vuoto. Una cella piena sposta la linea di 86 millivolt. Gli amplificatori reali hanno rumore e perdono il bit un po’ sopra la metà.",
+        "warmth": "Come il tempo di tenuta cala con la temperatura: dieci gradi in più gli tolgono qui il 39 %. Così si è comportata la maggior parte delle celle misurate; le peggiori perdevano il 46 %.",
+        "measured": "Liu e altri lo misurarono nel 2013 su chip di memoria da 50 a 70 °C. A 45 °C nessuna delle loro celle cedette in meno di 1,5 secondi. Convertito con prudenza, sono 126 millisecondi a 85 °C, ancora quasi il doppio dei 64 richiesti. Sopra gli 85 °C lo standard DDR3 richiede refresh due volte più frequenti.",
+        "cold": "Dimenticare richiede dunque tempo. Nel 2008 Halderman e altri spensero computer tra 25 e 44 °C: tutto era perso solo dopo 2,5–35 secondi, secondo la macchina. In una memoria raffreddata a circa −50 °C dopo un minuto nessun bit era sbagliato, in quella calda già il 41 %; al 50 % tutto è perso, perché metà è giusta per caso. Qui, a −50 °C, la cella più debole regge 4 minuti e la mediana 19. È un calcolo ben oltre ciò che è stato misurato.",
+        "to_hamming": "Se un bit cambia comunque, un calcolo aiuta a trovarlo:",
+        "to_transistor": "L’interruttore davanti a ogni cella:"
+      },
+      "computed": {
+        "solved": "Ogni carica è una formula; nessun passo si basa sul precedente. Le otto righe si alternano, distribuite in modo uniforme sull’intervallo. Se fra due refresh passa più del tempo di tenuta di una cella, dopo è vuota e lo resta.",
+        "busy": "La parte del tempo che un chip dedica al refresh. In un vecchio chip SDRAM con 8192 righe, 30 nanosecondi per riga e 64 millisecondi è lo 0,38 %, una riga ogni 7,8 microsecondi. Nella DRAM del 2012, secondo Liu e altri, un comando di refresh durava circa 300 nanosecondi, anch’esso ogni 7,8 microsecondi: quasi il 4 % del tempo.",
+        "chosen": "I tempi di tenuta delle 80 celle sono scelti: a 45 °C circa 10 secondi al centro e da 2 a 46 per quelle piene, perché si possa guardare. L’ordine è fisso, non sorteggiato a ogni corsa.",
+        "left_out": "Non sono nel modello: celle il cui stato vuoto significa 1, vicine che si disturbano, celle il cui tempo di tenuta cambia di colpo, bit invertiti dalla radiazione e la correzione d’errore di alcune memorie."
+      },
+      "symbols": {
+        "V": "tensione della cella",
+        "V0": "tensione della cella piena",
+        "t": "tempo dall’ultimo refresh",
+        "T": "tempo di tenuta: fino a metà della carica",
+        "dV": "spostamento della linea in lettura",
+        "C": "capacità della cella",
+        "CL": "capacità della linea",
+        "T45": "tempo di tenuta a 45 °C",
+        "theta": "temperatura della memoria",
+        "b": "parte del tempo dedicata al refresh",
+        "N": "numero di righe",
+        "tz": "tempo per una riga",
+        "I": "intervallo di refresh"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "dram_V": "tensione della cella",
+        "dram_V0": "tensione della cella piena",
+        "dram_T": "tempo di tenuta: fino a metà della carica",
+        "dram_dV": "spostamento della linea in lettura",
+        "dram_C": "capacità della cella",
+        "dram_CL": "capacità della linea",
+        "dram_T45": "tempo di tenuta a 45 °C",
+        "dram_theta": "temperatura della memoria",
+        "dram_N": "numero di righe",
+        "dram_tz": "tempo per una riga",
+        "dram_I": "intervallo di refresh",
+        "dram_T85": "tempo di tenuta a 85 °C",
+        "dram_gap": "tempo da una riga alla successiva",
+        "dram_S": "tempo per tutte le righe insieme"
+      },
+      "cases": {
+        "dram": {
+          "gap": {
+            "title": "Una riga ogni 7,8 µs",
+            "setting": "Corrente accesa, 45 °C, refresh ogni 64 ms; un chip da 8192 righe.",
+            "reads": "Il tempo da una riga alla successiva.",
+            "why": "Verifica come la memoria distribuisce il lavoro. Le fonti arrotondano 7,8125 a 7,8."
+          },
+          "busy": {
+            "title": "0,246 ms per tutte le righe",
+            "setting": "Come prima, 4 cicli a 133 MHz per riga.",
+            "reads": "Il tempo che il refresh occupa in 64 ms.",
+            "why": "Verifica quanto poco tempo costa il riempimento a un vecchio chip SDRAM; quelli più recenti ne richiedono di più. La fonte arrotonda a tre cifre."
+          },
+          "ten_warmer": {
+            "title": "Dieci gradi in più: 39,2 % in meno",
+            "setting": "La cella mediana a 50 e a 60 °C.",
+            "reads": "Di quanto si accorcia il suo tempo di tenuta.",
+            "why": "Verifica l’effetto del calore nell’intervallo misurato."
+          },
+          "hot": {
+            "title": "Tenuta minima a 85 °C: 126 ms",
+            "setting": "Corrente accesa, 85 °C. A 45 °C erano stati provati almeno 24 giri da 64 ms.",
+            "reads": "Il tempo di tenuta minimo provato, convertito a 85 °C.",
+            "why": "Verifica la conversione prudente con la legge più ripida."
+          },
+          "nudge": {
+            "title": "Una cella piena sposta di 85,7 mV",
+            "setting": "Appena scritta: 1,2 V nella cella, 0,6 V sulla linea.",
+            "reads": "Lo spostamento della linea in lettura.",
+            "why": "Verifica quanto è piccolo il segnale che l’amplificatore deve leggere."
+          }
+        }
+      }
+    }
+  }
+}

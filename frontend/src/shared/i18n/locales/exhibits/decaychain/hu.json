@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "decaychain": {
+      "at": {
+        "stone": "Egy urán-238-atom elbomlik, és onnantól más atom. Az is elbomlik, majd a következő is. Tizennégy bomlás után ólom, és az is marad.",
+        "page": "Itt Ön tiszta mintával kezd, például csupa urán-238-cal, és hagyja öregedni, tíz másodperctől tízmilliárd évig. Látja, milyen gyakran bomlik a lánc minden állomása, és hány atom van ott éppen."
+      },
+      "view_chain": "A lánc tizennégy állomása és az ólom egymás alatt: felezési idő, egy sáv a bomlásoknak, egy sáv az atomoknak",
+      "view_course": "Időbeli lefolyás: milyen gyakran bomlik minden állomás, vonallal a minta koránál",
+      "view_gram": "Tizennégy sáv: hány atom tartozik minden állomásról egy gramm régi uránhoz, tízes lépésekben",
+      "units": {
+        "days": "nap",
+        "years": "év",
+        "myr": "millió év",
+        "gyr": "milliárd év",
+        "gyr_short": "Mrd év"
+      },
+      "axis": {
+        "minute": "1 min",
+        "hour": "1 h",
+        "day": "1 nap",
+        "year": "1 év",
+        "kyr": "1000 év",
+        "myr": "1 M év",
+        "gyr": "1 Mrd év"
+      },
+      "chart": {
+        "half_life": "Felezési idő",
+        "ticks": "Bomlások",
+        "atoms": "Atomok",
+        "lasts": "marad"
+      },
+      "play": {
+        "title": "Öregítsen egy mintát",
+        "hint": "Indítsa el az időt, és nézze, ahogy egyik állomás a másik után felzárkózik. Azután kezdjen radon-222-vel: mi történik az első órákban?",
+        "beginning": "A tiszta minta anyaga",
+        "age": "A minta kora",
+        "age_hint": "A csúszka tízes lépésekben halad. Lejátszáskor a minta másodpercenként tízszer olyan öreg lesz.",
+        "caption": "Bal oldalt a teli sáv azt jelenti: ez az állomás olyan gyakran bomlik, mint a tiszta minta az elején. Jobbra az atomok láthatók tízes lépésekben, a kezdeti atomok 10²²-ed részétől az összesig. Az α és a β kétféle bomlás. Halványan: a tiszta minta előtti állomások.",
+        "course_caption": "Milyen gyakran bomlik minden állomás a kezdethez képest. Vastagon: a tiszta minta. Név ott áll, ahol egy állomás eléri a fél magasságot. Néhány vonal egymáson fekszik, ilyenkor hiányzik egy név; mások túl alacsonyan maradnak, hogy látszanának.",
+        "left": "{{name}}, ami még megvan",
+        "lead": "Már ólom-206",
+        "total": "Az összes bomlás a kezdethez képest",
+        "status": {
+          "age": "A minta kora: {{time}}.",
+          "gone": "Az állomás ({{name}}) szinte teljesen eltűnt.",
+          "lead": "Gyakorlatilag minden ólom-206.",
+          "most": "A legtöbb most ez: {{most}}.",
+          "untouched": "{{name}}: gyakorlatilag még mind megvan.",
+          "left": "{{name}}: még {{p}}% van meg belőle.",
+          "all": "Ütemben, vagyis 2%-on belül ugyanolyan gyakran bomlik, mint {{name}}: mind a {{n}} későbbi állomás.",
+          "some": "Ütemben, vagyis 2%-on belül ugyanolyan gyakran bomlik, mint {{name}}: {{k}} a {{n}} későbbi állomásból."
+        }
+      },
+      "model": {
+        "kinds": "Kétféle bomlás fordul elő. α-bomláskor az atommag két protonból és két neutronból álló csomagot lök ki. β-bomláskor egy neutron protonná alakul, és egy elektron elrepül. A név utáni szám a protonokat és a neutronokat együtt számolja; a β nem változtatja meg.",
+        "sum": "Ezért van tizennégy: 238 részecskétől 206-ig nyolc α kell. Ezek 16 protont visznek el. Ahhoz, hogy az urán 92-jéből az ólom 82-je legyen, hat β-nak kell hozzájönnie.",
+        "chance": "Hogy egyetlen atom mikor bomlik el, azt senki sem tudja megjósolni. Ez az oldal nagyon sok atommal számol, ahol csak az átlag számít. Hogyan lesz a véletlenből sima görbe, azt ez mutatja meg:",
+        "activity": "Hogy egy állomás milyen gyakran bomlik, két dologtól függ: hány atom van ott, és milyen rövid a felezési idejük. Egy gramm tiszta urán-238-ban másodpercenként mintegy 12 400 bomlás történik.",
+        "change": "Minden állomás megkapja, amit az előző elveszít, és elveszíti, ami nála elbomlik.",
+        "uranium": "A tiszta urán-238 hamar társaságot kap: jó négy hónap után az első két későbbi állomás ütemben van, és a minta háromszor olyan gyakran sugároz, mint az elején. Azután sokáig nem történik semmi. Az urán-234-nek és a tórium-230-nak több százezer év kell. Csak 1,5 millió év után van ütemben mind a tizenhárom.",
+        "radium": "A tiszta rádium-226-nak 22 nap után öt későbbi állomása van ütemben. Az utolsó három az ólom-210-re vár, amelynek 22 év a felezési ideje; mind a nyolc 110 év után van ütemben.",
+        "gas": "Öt óra múlva a tiszta radon-222 és későbbi állomásai együtt csaknem ötször olyan gyakran bomlanak, mint az elején, bár semmi sem jött hozzá. A radon az egyetlen állomás, amely gáz. Hogy mit csinál egy házban, azt ez mutatja meg:"
+      },
+      "computed": {
+        "system": "A modell tizenöt egyenletből álló rendszer: állomásonként egy, és egy az ólomhoz. Harry Bateman 1910-ben képletet talált rá.",
+        "doubling": "A P táblázat megmondja, hogy adott idő alatt az atomok mekkora része jut el egyik állomástól a másikig. Kétszer egymás után ugyanaz az idő: kétszeres idő. Így mintegy hetven kettőzés vezet egy tized ezredmásodperctől tízmilliárd évig.",
+        "digits": "Maga a Bateman-képlet itt rosszul használható számolásra: az elején a tagjai szinte kioltják egymást, és egyetlen helyes számjegy sem marad. Kettőzéskor csak összeadunk és szorzunk, sohasem vonunk ki.",
+        "data": "A felezési idők a NUBASE2020 gyűjteményből valók. Az „ütemben” 2%-os határa a mi választásunk.",
+        "natural": "A természetben egyetlen kőzet sem tiszta urán-238-cal kezd. Az urán-234 is urán, és mindig vele tart. Ekkor a tórium-230 a leglassabb állomás, és az amerikai környezetvédelmi hivatalnak (EPA) készült jelentés mintegy 500 000 évet ad meg az egyensúlyig, ha semmi sem szól közbe.",
+        "left_out": "Kihagyva: ritka mellékágak, egy állomáson legfeljebb 0,16%; hogy a víz és az elszökő radon állomásokat visz el, ami ércekben gyakori; valamint az urán-235 és a tórium-232 láncai, amelyek másfajta ólomnál végződnek."
+      },
+      "sweet": {
+        "answer": "Az uránból ólom lesz, de nem egyszerre. 4,46 milliárd év után is csak a fele jutott el odáig. Útközben tizenhárom állomás van, és hosszú idő után mind ugyanolyan gyakran bomlik, akár 245 500 év a felezési ideje, akár 0,16 ezredmásodperc.",
+        "fills": "Ez magától beáll. Egy állomás addig telik, amíg többet kap, mint amennyi ott elbomlik. Több atom több bomlást jelent, míg annyi megy el, amennyi jön. Azt pedig, hogy mennyi jön, a lánc elején álló lassú urán szabja meg.",
+        "balance": "Ha mind ugyanolyan gyakran bomlik, a mennyiségek úgy aránylanak, mint a felezési idők: ami sokáig tart, felgyűlik, ami gyorsan bomlik, szinte sosincs ott.",
+        "caption": "Egy gramm urán-238-hoz tartozó atomok állomásonként, ha mind ütemben van. A sávok tízes lépésekben haladnak; ezen állomások mindegyike másodpercenként mintegy 12 400-szor bomlik.",
+        "few": "Polónium-214-ből átlagosan csak három atom van a gramm uránban. Mégis annyi bomlik el belőle másodpercenként, mint magából az uránból, mert folyton újak keletkeznek.",
+        "radium": "A rádium-226 tonnányi uránonként 0,34 grammot tesz ki. Ilyen keveset nyerhet ki, aki rádiumot akar az ércből.",
+        "clock": "Mindez olyan kőzetre igaz, amelyből semmi sem szökik el. Ekkor a felgyűlt ólom azt is elárulja, milyen idős a kőzet, ha tudjuk, mennyi ólom volt benne már az elején:"
+      },
+      "symbols": {
+        "nucleons": "protonok és neutronok az urán- és az ólommagban",
+        "protons": "protonok az urán- és az ólommagban",
+        "A": "az i állomás bomlásai másodpercenként",
+        "N": "atomok az i állomáson",
+        "lambda": "a másodpercenként elbomló rész",
+        "T": "az i állomás felezési ideje",
+        "before": "atomok az előző állomáson",
+        "t": "idő",
+        "P": "a t idő alatt állomásról állomásra jutó részek táblázata",
+        "pair_N": "atomok az i állomáson és urán-238-atomok",
+        "pair_lambda": "a másodpercenként elbomló rész ott és az urán-238-nál",
+        "pair_T": "felezési idők ott és az urán-238-nál"
+      }
+    },
+    "checks": {
+      "cases": {
+        "decaychain": {
+          "fourteen": {
+            "title": "A régi urán tizennégyszer olyan gyakran bomlik",
+            "setting": "Tiszta urán-238, tízmillió éves.",
+            "reads": "Az urántól az ólom-206-ig 8 α- és 6 β-bomlás van, és egyensúlyban minden állomás ugyanolyan gyakran bomlik.",
+            "why": "Ellenőrzi, hogy végül mind a tizennégy állomás ugyanolyan gyakran bomlik. Az oldal 0,15%-kal alacsonyabb, mert egy kevés urán már eltűnt."
+          },
+          "three": {
+            "title": "Egy év után háromszor annyi bomlás",
+            "setting": "Tiszta urán-238, egyéves.",
+            "reads": "Ha az első két későbbi állomás egyensúlyban van, a tiszta urán-238 háromszor annyit sugároz, mint az urán egymaga.",
+            "why": "A lánc elejét ellenőrzi: a tórium-234 és a protaktínium-234m már megvan, a többi még nem."
+          },
+          "radium": {
+            "title": "Rádium a régi uránban: 0,339 mg/kg",
+            "setting": "Tiszta urán-238, tízmillió éves.",
+            "reads": "Az amerikai földtani szolgálat (USGS) egy százalék uránhoz 3,39 · 10⁻⁷ százalék rádium-226-ot ad meg.",
+            "why": "A hatodik állomás mennyiségét ellenőrzi. Az 1959-es forrás az összes uránt számolja, és az akkori felezési időket használja."
+          },
+          "natural": {
+            "title": "Urán-234 a természetes uránban: 0,0054%",
+            "setting": "Tiszta urán-238, tízmillió éves; ennek 99,2742%-a, az urán-238 része a természetes uránban.",
+            "reads": "A természetes uránban 0,0054 ± 0,0005% urán-234-et mérnek.",
+            "why": "Ellenőrzi, hogy a lánc megmagyarázza a mért részt. Az oldal 0,00546%-ot ad."
+          },
+          "progeny": {
+            "title": "A radon leányelemei 4½ óra után: 97%",
+            "setting": "Tiszta radon-222, 4½ órás.",
+            "reads": "Az amerikai környezetvédelmi hivatal (EPA) az elválasztás után 4½ órával számlálja a radont; addigra a rövid életű termékek elérték az egyensúly több mint 97%-át.",
+            "why": "A bizmut-214-et a friss radonhoz méri. A forrás nem mondja meg, mire vonatkozik a 97%."
+          },
+          "month": {
+            "title": "A rádium egy hónap alatt visszanyeri radonját",
+            "setting": "Tiszta rádium-226, 30 napos.",
+            "reads": "A radont mintegy 30 napig hagyják egyensúlyba jutni; felezési idők: 3,8215 nap és 1600 év.",
+            "why": "A kettőzést a két állomásra vonatkozó Bateman-képlettel veti össze.",
+            "step": "30 nap után még 2 a −30/3,8215-ön hiányzik, vagyis 0,43%. A radon tehát 99,57%-ban olyan gyakran bomlik, mint a rádium."
+          }
+        }
+      },
+      "symbols": {
+        "decaychain_T": "felezési idők",
+        "decaychain_A": "az i állomás bomlásai másodpercenként",
+        "decaychain_A0": "a tiszta urán bomlásai az elején",
+        "decaychain_m": "a rádium-226 és az urán tömege",
+        "decaychain_N": "urán-234- és urán-238-atomok",
+        "decaychain_ABi": "a bizmut-214 bomlásai 4½ óra után",
+        "decaychain_ARn": "a radon bomlásai az elején",
+        "decaychain_Apair": "a radon-222 és a rádium-226 bomlásai",
+        "decaychain_lambda": "a másodpercenként elbomló rész",
+        "decaychain_t": "a minta kora",
+        "decaychain_q": "szorzó, itt szinte pontosan 1"
+      }
+    }
+  }
+}

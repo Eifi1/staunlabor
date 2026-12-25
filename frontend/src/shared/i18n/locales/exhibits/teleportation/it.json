@@ -1,0 +1,189 @@
+{
+  "experiments": {
+    "teleportation": {
+      "at": {
+        "labs": "Due laboratori sono molto lontani. In uno c’è l’atomo 1, il cui stato deve passare dall’altra parte. Di una coppia intrecciata, due atomi con uno stato comune, l’atomo 2 è qui e l’atomo 3 là.",
+        "arrow": "Lo stato è disegnato qui come una freccia. Qui si misurano insieme gli atomi 1 e 2, e la freccia dell’atomo 1 sparisce. Il risultato, due bit, viene telefonato all’altro laboratorio. Là si gira l’atomo 3 di conseguenza, e la sua freccia punta dove puntava quella dell’atomo 1.",
+        "page": "Regoli la freccia, mandi un atomo dopo l’altro e poi tolga la telefonata. L’esperimento è calcolato, non misurato; le prove reali sono più sotto."
+      },
+      "view_scene": "Due laboratori: qui gli atomi 1 e 2, là l’atomo 3, ognuno una sfera con la freccia del suo stato",
+      "view_results": "Quante volte è uscito ciascuno dei quattro risultati",
+      "view_tilt": "Quanto spesso la risposta è giusta, secondo l’inclinazione della freccia",
+      "view_labs": "Ciò che hanno misurato tre laboratori, accanto al limite di misurare e telefonare",
+      "scene": {
+        "here": "Qui",
+        "there": "Là",
+        "atom": "Atomo {{n}}",
+        "measured": "Misurato: {{bits}}",
+        "gone": "La freccia non c’è più",
+        "call": "due bit",
+        "no_call": "nessuna chiamata",
+        "same": "come l’atomo 1",
+        "other": "al contrario",
+        "count": "{{same}} su {{n}} come l’atomo 1"
+      },
+      "turns": {
+        "none": "non girare",
+        "z": "mezzo giro su z",
+        "x": "mezzo giro su x",
+        "y": "mezzo giro su y"
+      },
+      "results": {
+        "caption": "I quattro risultati, ciò che chiedono là e quante volte sono usciti. Il tratto è la probabilità, il 25 % per ciascuno, qualunque cosa si mandi: i due bit non rivelano nulla della freccia."
+      },
+      "tilt": {
+        "sent": "coppia intrecciata e telefonata",
+        "measured": "solo misurare e telefonare",
+        "average": "la sua media su tutte le direzioni",
+        "guessed": "a caso",
+        "axis": "inclinazione della freccia",
+        "caption": "Quanto spesso la risposta là è giusta. Con una coppia perfetta, sempre. Chi si limita a misurare, per esempio lungo la verticale, indovina sempre le frecce verticali e solo metà delle volte quelle orizzontali; in media il 66,7 %."
+      },
+      "labs": {
+        "calcium": "calcio, 2004",
+        "beryllium": "berillio, 2004",
+        "satellite": "satellite, 2017",
+        "classical": "misurare e telefonare, al massimo",
+        "caption": "Quanto bene è arrivato lo stato: due prove con atomi carichi in trappole, una con particelle di luce mandate da terra a un satellite. La linea tratteggiata è il meglio che si ottiene in media senza intreccio."
+      },
+      "play": {
+        "title": "Mandare uno stato dall’altra parte",
+        "hint": "Mandi uno stato dall’altra parte e guardi se l’atomo 3 risponde come avrebbe fatto l’atomo 1. Poi scelga «senza telefonata».",
+        "one": "1 atomo",
+        "hundred": "100 atomi",
+        "again": "Da capo",
+        "phone": "I due bit",
+        "with_call": "con telefonata",
+        "without_call": "senza telefonata",
+        "tilt": "Inclinazione della freccia",
+        "tilt_hint": "0° è dritto in su, 180° in giù. I due angoli fissano tutto lo stato.",
+        "turn": "Rotazione intorno alla verticale",
+        "purity": "Quota intrecciata",
+        "purity_hint": "Il resto delle coppie è rumore: due atomi che non sanno nulla l’uno dell’altro. Il segno, 33 %: solo al di sopra la coppia vale più di misurare e telefonare.",
+        "distance": "Distanza fra i laboratori",
+        "distance_hint": "Con particelle di luce ci si è riusciti su 143 km nell’aria e fino a 1400 km verso un satellite. Atomi a simili distanze sono un’ipotesi di questo modello.",
+        "share": "Finora come l’atomo 1",
+        "called": "Probabilità con telefonata",
+        "silent_share": "Probabilità senza telefonata",
+        "unheard": "Freccia media là prima della telefonata (lunghezza)",
+        "light": "La telefonata dura almeno",
+        "no_call": "nessuna telefonata",
+        "caption": "Ogni atomo è una sfera, il suo stato una freccia; un punto vuol dire: nessuna direzione propria. La linea punteggiata unisce ciò che è intrecciato. Quattro frecce pallide: è una di quelle, là non si sa quale. z punta in alto, x in avanti, y a destra. La telefonata è molto rallentata.",
+        "status": {
+          "perfect": "Con la telefonata, l’atomo 3 risponde sempre come avrebbe fatto l’atomo 1: lo stato è dall’altra parte.",
+          "better": "Con questa coppia e la telefonata, l’atomo 3 risponde come l’atomo 1 nel {{share}} % dei casi, più del {{limit}} % che misurare e telefonare dà al massimo in media.",
+          "no_better": "Con questa coppia e la telefonata, l’atomo 3 risponde come l’atomo 1 nel {{share}} % dei casi, non più del {{limit}} % che misurare e telefonare può raggiungere in media.",
+          "silent": "Senza la telefonata, l’atomo 3 risponde come l’atomo 1 nel {{share}} % dei casi: come una moneta lanciata, qualunque stato si mandi.",
+          "count": "Mandati: {{n}}, come l’atomo 1: {{same}}."
+        }
+      },
+      "model": {
+        "arrow_intro": "Si tratta di un atomo di cui contano solo due stati, 0 e 1: un qubit. La meccanica quantistica ammette anche ogni loro combinazione, e ciascuna corrisponde a una direzione su una sfera. Da qui la freccia.",
+        "arrow": "Lo stato dell’atomo 1: lo fissano due angoli, inclinazione e rotazione.",
+        "pair": "Gli atomi 2 e 3 sono intrecciati: solo insieme hanno uno stato, nessuno per sé. Ora non si misura l’atomo 1 da solo, ma soltanto come stanno gli atomi 1 e 2 l’uno rispetto all’altro. I risultati possibili sono quattro, gli stati di Bell.",
+        "expand": "Lo stesso stato dei tre atomi, ordinato secondo i quattro risultati. Ognuno porta il fattore 1/2, quindi ognuno esce con probabilità 1/4. E ognuno lascia l’atomo 3 in uno stato con gli stessi α e β, solo scambiati o con un altro segno.",
+        "turns": "Sulla sfera ognuno di questi cambiamenti è mezzo giro intorno a z, x o y, oppure nessuno. Quale sia, lo dicono i due bit. Chi li conosce gira l’atomo 3 intorno allo stesso asse, e la freccia sta come quella mandata.",
+        "silence": "Senza i bit resta solo che è una di quattro frecce, tutte ugualmente probabili. Per questo qui nulla va più veloce della luce: la misura serve là solo quando la telefonata è arrivata. Su 143 km dura almeno 0,48 millisecondi, su 1400 km 4,67.",
+        "cancel": "Le quattro frecce possibili in media si annullano esattamente, qualunque stato si mandi. Chi non sente nulla vede là una comune moneta.",
+        "clone_intro": "Perché qui non resta un originale? Perché di uno stato sconosciuto non può esistere una copia esatta. Dopo la misura l’atomo 1 è intrecciato con l’atomo 2 e non ha più una freccia propria.",
+        "clone": "Se una copiatrice potesse raddoppiare ogni stato, la somiglianza fra due stati dovrebbe essere uguale al suo quadrato. Funziona solo per 0 e 1: per stati del tutto diversi o uguali, non per tutti.",
+        "noise": "Nessuna coppia è perfetta. Se solo la quota V è intrecciata e il resto è rumore, lo stato arriva solo in parte: ecco quanto spesso l’atomo 3 risponde come l’atomo 1. Con V = 50 % è il 75 %.",
+        "measure": "E senza alcuna coppia? Si misura l’atomo 1 lungo la verticale, si telefona «su» o «giù», e là qualcuno dispone così l’atomo 3. Secondo l’inclinazione è giusto sempre o solo metà delle volte; in media su tutte le direzioni, in 2/3 dei casi. Senza intreccio in media non si ottiene di più.",
+        "labs": "È stato fatto davvero. Con gli atomi ci sono riusciti due gruppi nel 2004: con berillio carico lo stato è arrivato giusto in media al 78 %, con calcio carico al 75 %, entrambi in trappole, non a chilometri di distanza. Nel 2017 un gruppo ha mandato lo stato di particelle di luce da terra a un satellite lontano fino a 1400 km: 80 %.",
+        "meaning": "Né materia né energia cambiano lato. Dall’altra parte deve già esserci un atomo che prenda lo stato. E ciò che si trasmette è lo stato di un qubit, non quello di un atomo intero, tanto meno quello di una persona."
+      },
+      "symbols": {
+        "psi": "stato da mandare",
+        "kets": "i due stati 0 e 1 (freccia in su, in giù)",
+        "amplitudes": "parti dei due stati (ampiezze)",
+        "tilt": "inclinazione della freccia dalla verticale",
+        "turn": "rotazione intorno alla verticale",
+        "i": "unità immaginaria, i² = −1",
+        "pair": "stato intrecciato degli atomi 2 e 3",
+        "bell": "i quattro risultati possibili sugli atomi 1 e 2 (stati di Bell)",
+        "third": "stato in cui si trova allora l’atomo 3",
+        "arrows": "le quattro frecce possibili dell’atomo 3, secondo i bit",
+        "overlap": "somiglianza di due stati: 1 se uguali, 0 se del tutto diversi",
+        "F": "probabilità che l’atomo 3 risponda come l’atomo 1 (fedeltà)",
+        "V": "quota intrecciata",
+        "Fm": "la stessa probabilità se si misura e si telefona soltanto",
+        "b": "le due ampiezze dell’atomo 3 dopo il risultato",
+        "B": "ampiezze dello stato di Bell trovato",
+        "psi_i": "ampiezze dell’atomo 1, α e β",
+        "P": "ampiezze della coppia di atomi 2 e 3",
+        "p": "probabilità di questo risultato",
+        "s": "freccia mandata",
+        "r": "freccia dell’atomo 3, più corta di 1 con rumore"
+      },
+      "computed": {
+        "system": "Qui non c’è alcuna equazione differenziale da risolvere. I tre atomi hanno insieme otto ampiezze; per ciascuno dei quattro risultati la pagina calcola che cosa ne resta per l’atomo 3.",
+        "project": "Lo stato comune viene confrontato con lo stato di Bell trovato; restano le due ampiezze dell’atomo 3. Che ogni risultato abbia probabilità 1/4 esce dal calcolo, non vi è messo.",
+        "mixture": "La pagina calcola una coppia rumorosa come miscela dei quattro stati di Bell: quello giusto con il peso (1 + 3V)/4, gli altri tre con (1 − V)/4 ciascuno.",
+        "match": "Interrogato lungo la freccia mandata, l’atomo 3 risponde con questa frequenza come l’atomo 1: sempre se le frecce sono uguali, metà delle volte se l’atomo 3 non ne ha.",
+        "draw": "Ogni atomo mandato richiede due numeri casuali: uno per il risultato qui, uno per la risposta là. Vengono da un seme; dopo «Da capo» ce n’è uno nuovo.",
+        "left_out": "Tralasciato: come si crea, conserva e distribuisce una coppia, le particelle di luce perse, gli errori nel misurare e nel girare (qui stanno tutti nella quota intrecciata), e che con particelle di luce specchi e divisori di fascio da soli non distinguono tutti e quattro i risultati."
+      },
+      "sweet": {
+        "answer": "Si può teletrasportare un atomo? No. L’atomo resta qui, e nulla di esso vola dall’altra parte. Si trasmette il suo stato, a un altro atomo che là già aspetta, e per questo bisogna telefonare due bit.",
+        "question": "Il trucco è la domanda. Chi chiede all’atomo 1 della sua freccia riceve una sola risposta, sì o no, e così distrugge il resto. Perciò all’atomo 1 non si chiede mai nulla. Si chiede solo come stanno gli atomi 1 e 2 l’uno rispetto all’altro. La risposta è puro caso, non dice nulla della freccia e perciò la lascia intatta.",
+        "bits": "La freccia può puntare in qualsiasi direzione; descriverla esattamente richiederebbe un numero illimitato di cifre. Eppure si telefonano solo due bit. Non descrivono la freccia, dicono soltanto quale mezzo giro manca ancora. Chi intercetta la telefonata, quindi, non ne viene a sapere nulla.",
+        "more": "Esperimenti affini:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "teleportation": {
+          "quarter": {
+            "title": "Ogni risultato ugualmente spesso: 1/4",
+            "setting": "Una coppia perfetta, la freccia inclinata di 20°.",
+            "reads": "Il risultato della misura sono due bit, 00, 01, 10 o 11, ciascuno con la stessa probabilità di 1/4.",
+            "why": "Verifica che i bit non rivelino nulla dello stato. A mano: ognuna delle quattro parti porta 1/2, e il suo quadrato è 1/4."
+          },
+          "arrives": {
+            "title": "Con la telefonata arriva: 1",
+            "setting": "Una coppia perfetta, la freccia inclinata di 110° e girata di 250°.",
+            "reads": "L’atomo nell’altro luogo viene modificato in uno di tre modi o per niente; dopo, il suo stato è identico a quello mandato. I tre cambiamenti sono mezzi giri intorno a x, y e z.",
+            "why": "Verifica i quattro giri in una volta: se uno fosse sbagliato, la probabilità resterebbe sotto 1. A mano: frecce uguali, quindi ogni risposta è uguale."
+          },
+          "silent": {
+            "title": "Senza la telefonata: 1/2",
+            "setting": "Una coppia perfetta, ma nessuno telefona.",
+            "reads": "I quattro risultati sono ugualmente probabili, e gli stati che lasciano differiscono di mezzi giri.",
+            "why": "Verifica che senza la telefonata non si trasmette nulla, quindi nemmeno nulla più veloce della luce.",
+            "step": "Mezzo giro intorno a z conserva la z della freccia e inverte x e y, e così per x e y. Sommando le quattro frecce, ogni direzione compare due volte con più e due con meno: somma 0. Resta 1/2."
+          },
+          "half": {
+            "title": "Metà coppia, metà rumore: 3/4",
+            "setting": "Quota intrecciata 50 %, con telefonata.",
+            "reads": "Con uno stato di Werner la cui quota intrecciata è 1/2, lo stato arriva con la fedeltà 3/4. È più del limite classico di 2/3.",
+            "why": "Verifica il rumore, che la pagina calcola come miscela di quattro coppie. A mano: (1 + 1/2)/2 = 3/4."
+          },
+          "limit": {
+            "title": "La coppia che non serve più: 2/3",
+            "setting": "Quota intrecciata 1/3, con telefonata.",
+            "reads": "Chi può soltanto misurare e telefonare in modo classico raggiunge per un qubit, in media, al massimo la fedeltà 2/3.",
+            "why": "Verifica il segno sul cursore: proprio qui la coppia vale quanto nessuna.",
+            "step": "Con la quota V la fedeltà è (1 + V)/2; la fonte ne dà il valore 3/4 per V = 1/2. Uguagliandola a 2/3 si ha V = 1/3."
+          },
+          "light": {
+            "title": "La telefonata al satellite: 4,67 ms",
+            "setting": "1400 km fra qui e là.",
+            "reads": "I due bit viaggiano per vie ordinarie, al massimo alla velocità della luce: 299 792 458 m/s. Da terra a un satellite si è arrivati fino a 1400 km.",
+            "why": "Verifica l’attesa minima: prima, lo stato là non è utilizzabile.",
+            "step": "Distanza divisa per la velocità della luce: 1 400 000 m / 299 792 458 m/s = 0,00467 s."
+          }
+        }
+      },
+      "symbols": {
+        "teleportation_p": "probabilità di questo risultato",
+        "teleportation_F": "probabilità che l’atomo 3 risponda come l’atomo 1 (fedeltà)",
+        "teleportation_V": "quota intrecciata",
+        "teleportation_s": "freccia mandata",
+        "teleportation_r": "le quattro frecce possibili dell’atomo 3",
+        "teleportation_t": "durata minima della telefonata",
+        "teleportation_d": "distanza fra i laboratori",
+        "teleportation_c": "velocità della luce"
+      }
+    }
+  }
+}

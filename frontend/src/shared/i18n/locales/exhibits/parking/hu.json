@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "parking": {
+      "at": {
+        "gap": "Egy utca felülnézetből, két parkoló autó és köztük egy rés. Ön a harmadik autóban ül, és egyetlen mozdulattal szeretne beállni: tolatva, előbb teljesen a járdaszegély felé, majd teljesen az úttest felé tekert kormánnyal.",
+        "page": "Három dolog van a kezében: a rés, a hely, ahol elkezdi, és a pillanat, amikor átkormányoz. Az első próba nem sikerül. Itt minden geometria: az autók pontos téglalapok, a kerekek sosem csúsznak."
+      },
+      "view_scene": "Az utca felülről: két autó parkol a járdaszegélynél, és az autó tolatva áll be közéjük",
+      "view_trick": "Rajz: a kör, amelyen az első sarok éppen elfér az elöl álló autó mellett",
+      "drawing": {
+        "kerb": "Járdaszegély",
+        "to_kerb": "1. ív: kormány teljesen a járda felé",
+        "to_road": "2. ív: kormány teljesen az úttest felé",
+        "centre": "a kör közepe"
+      },
+      "play": {
+        "title": "Parkolás egyetlen mozdulattal",
+        "hint": "Állítsa be a rést és az utat, majd indítsa el a tolatást. Az első érintésnél az autó megáll. Ha ezután változtat valamin, a kép azonnal mutatja, hogyan végződik az új út.",
+        "caption": "A színes autó tolat, tehát balra halad. A szaggatott vonal a járda felőli első sarkának útja.",
+        "car": "Az Ön autója",
+        "compact": "Kompakt autó",
+        "small": "Törpeautó",
+        "fit": "Pontos kormányzás",
+        "least": "Legkisebb rés",
+        "gap": "Rés",
+        "gap_hint": "Az elöl álló autó hátsó lökhárítójától a hátul álló elsőig.",
+        "ahead": "Indulás az elöl álló autó farához képest előrébb",
+        "ahead_hint": "0-nál az Ön autójának fara egy vonalban van az elöl állóéval. A mínusz hátrébbat jelent. Oldalt fél méter van a két autó között.",
+        "angle": "Átkormányzás ennél",
+        "angle_hint": "Ennyire áll ferdén az autó, amikor a kormány a másik oldalra fordul.",
+        "way": "Út",
+        "way_hint": "Itt kézzel tolhatja előre és hátra a mozgást. Az út felénél van az átkormányzás.",
+        "circle": "Fordulókör átmérője",
+        "circle_hint": "A külső első kerék köre teljesen kitekert kormánnyal, szegélytől szegélyig. Minél hosszabb és szélesebb az autó, annál kevésbé engedi szűkre ez az oldal.",
+        "wheelbase": "Tengelytáv",
+        "wheelbase_hint": "A hátsó tengelytől az elsőig. Az autót is hosszabbá teszi.",
+        "front": "Első túlnyúlás",
+        "front_hint": "Az első tengelytől az első lökhárítóig. Ez is hosszabbá teszi az autót.",
+        "parked": "A parkoló autók szélessége",
+        "parked_hint": "Minél szélesebb az elöl álló autó, annál jobban belóg a sarka az Ön útjába.",
+        "least_tile": "Legkisebb rés",
+        "extra_tile": "… ebből több az autónál",
+        "long_tile": "Az autó hossza",
+        "fit_tile": "Megfelelő szög",
+        "swing_tile": "Az orr kilendül az úttestre",
+        "nose_tile": "Előre menetben: kerék a vonalon túl",
+        "status": {
+          "waiting": "Az autó indulásra kész a sor mellett, a kormány teljesen a járda felé tekerve.",
+          "first": "Az autó fara a járda felé tart, az orra kilendül az úttestre.",
+          "second": "Átkormányozva: az autó újra kiegyenesedik, az orra visszatér az úttestről.",
+          "short": "Nekiment az elöl álló autónak. Ez a rés legalább {{cm}} cm-rel rövid az egyetlen mozdulathoz.",
+          "front": "Nekiment az elöl álló autónak. A rés elég hosszú volna, csak ez az út nem jó.",
+          "behind": "Nekiment a hátul álló autónak.",
+          "kerb": "Az egyik kerék a szegélynél van, mielőtt az autó egyenesen állna.",
+          "far": "Semmihez sem ért hozzá, de az autó {{kerb}} m-re áll a szegélytől.",
+          "parked": "Beállt: {{kerb}} cm-re a szegélytől, elöl {{ahead}} m, hátul {{behind}} m hellyel."
+        },
+        "least_note": "centiméterre felkerekítve"
+      },
+      "model": {
+        "intro": "Teljesen kitekert kormánnyal az egész autó egy mellette lévő pont körül fordul. Ez a hátsó tengely meghosszabbításán van, mert a hátsó kerekek nem kormányzottak, és csak a tengelyre merőlegesen gördülhetnek. Az autó minden része a saját körén jár e pont körül.",
+        "wheel": "Ez a járda felőli hátsó kerék köre a második ívben, amikor a kormány teljesen az úttest felé van tekerve. Kisebb, mint az előtte lévő első keréké, amelyet a gyártók szegélyek közötti fordulókörként adnak meg: a hátsó kerekek levágják a kanyart.",
+        "corner": "A legnagyobb kört ekkor az ugyanezen az oldalon lévő első sarok járja be, mert kívül van, és a legmesszebb a hátsó tengelytől.",
+        "circles": "A kompakt autónál, egy VW Golf méreteivel, ez 4,89 m a hátsó keréknek és 6,00 m a saroknak.",
+        "gap": "Ha az autó a végén egészen a hátul állóhoz ér, az első sarka éppen elkerülte az elöl álló autó sarkát. Ebből a körből adódik a legkisebb rés. A képlet Simon Blackburn matematikustól származik, aki 2009-ben a Vauxhall autógyár megbízásából írta le.",
+        "numbers": "A kompakt autónál centiméterre felkerekítve 5,95 m jön ki: 4,28 m autó és még valamivel több mint 1,66 m. A törpeautónak, egy Smart Fortwo méreteivel, ugyanazok között a szomszédok között 3,95 m kell. Az autó saját szélessége nem szerepel a képletben, a hátsó túlnyúlás pedig csak hosszként számít.",
+        "arcs": "Befelé két egyforma hosszú ív vezet. Az első ferdére állítja az autót, a második kiegyenesíti, és a kettő együtt oldalra tolja.",
+        "turn": "Ennyire kell ferdén állnia az autónak, hogy a végén egy sorba kerüljön a többivel. A kompakt autónál ez 44,5°.",
+        "start": "A legkisebb résnél úgy indul, hogy a fara 35 cm-rel az elöl álló autóé mögött van, tehát majdnem egy vonalban. Az első ívben az orra legfeljebb 1,11 m-rel lendül kijjebb az úttestre. A másodikban a hátsó sarka mintegy 7 cm-rel túlnyúlik a parkoló autók vonalán; a szegély itt 20 cm-rel van e vonal mögött.",
+        "real": "Ez a milliméterre pontos határ, nem tanács. És csak egyetlen mozdulatra érvényes: aki elégszer megy előre és hátra, ebben a modellben minden olyan résbe beáll, amely akár csak egy kicsit is hosszabb az autónál.",
+        "differential": "Miért kell a belső és a külső kerekeknek különböző sebességgel forogniuk:"
+      },
+      "symbols": {
+        "rho": "a második ívben a járda felőli hátsó kerék távolsága a kör közepétől",
+        "R": "a második ívben az első sarok távolsága a kör közepétől",
+        "r": "a szegélyek közötti fordulókör átmérőjének fele",
+        "l": "tengelytáv",
+        "k": "első túlnyúlás",
+        "G": "legkisebb rés",
+        "L": "az autó hossza",
+        "b": "a parkoló autók szélessége",
+        "phi": "az átkormányzás szöge",
+        "c": "oldalsó távolság az elöl álló autótól induláskor, itt 0,5 m",
+        "m": "a hátsó tengely közepe által bejárt ívek sugara",
+        "w": "a saját autó szélessége",
+        "x": "a hátsó tengely helye az utca mentén",
+        "y": "a hátsó tengely helye az utcára merőlegesen",
+        "start": "a hátsó tengely helye induláskor",
+        "psi": "az autó elfordulása az indulás óta"
+      },
+      "computed": {
+        "closed": "A körökhöz nem kell apró lépésekben számolni: hogy hol áll az autó, az út minden pontján közvetlenül következik abból a szögből, amennyivel elfordult.",
+        "arc": "Ez az első ív a hátsó tengely közepére. A második ugyanaz, fél fordulattal elforgatva.",
+        "steps": "Hogy az autó nekimegy-e valaminek, azt az oldal az út 800 pontján ellenőrzi. Érintésnek számít, ha két téglalap egy milliméternél jobban átfedi egymást, vagy ha egy kerék ennyivel túljut a szegély peremén.",
+        "left_out": "Kimaradt a gumik szélessége és csúszása, a lekerekített sarkok, a tükrök és a forgalom. A kerekek itt egy síkban vannak az autó oldalával, és a kormányt álló helyzetben tekerik. Hogy a Golfból mennyi van az első tengely előtt, az feltevés: 85 cm. Tíz centiméterrel több vagy kevesebb 3 cm-rel tolja el az 1,66 m-t."
+      },
+      "sweet": {
+        "corner": "Parkoláskor hátrafelé néz az ember, de hogy milyen hosszú rés kell, az elöl dől el: a járda felőli sarok járja be a legnagyobb kört, és el kell férnie az elöl álló autó sarka mellett. A megfelelő úton az autó fara a második ívben magától a helyére kerül. Rossz indulással vagy szöggel viszont hátul vagy a szegélynél is hozzáérhet valamihez.",
+        "caption": "Az autó az út végén, hátul tartalék nélkül. Mindkét pont az első sarok körén van. A köztük lévő hossz az a hely, amennyivel a résnek hosszabbnak kell lennie.",
+        "backwards": "Ezért áll be az ember tolatva. Előre menetben az autónak ugyanazon a körön kellene kiegyenesednie, és az első kerék menne elöl: 0,66 m-rel túljutna azon a vonalon, amelynél az autók állnak, vagyis fel a járdára. Tolatva a hátsó kerekek mennek elöl, és azok a vonalon belül maradnak.",
+        "tighter": "A szűk fordulókör segít: 11,1 helyett 10,1 m átmérővel a kompakt autónak 20 cm-rel kevesebb kell. A széles szomszéd árt: ha az elöl álló autó 1,79 m helyett 2,00 m széles, 12 cm-rel több."
+      }
+    },
+    "checks": {
+      "cases": {
+        "parking": {
+          "typical": {
+            "title": "A forrás saját példája",
+            "setting": "Fordulókör 10,8 m, tengelytáv 2,6 m, első túlnyúlás 1,3 m, az elöl álló autó 1,7 m széles.",
+            "reads": "A résnek 1,43 m-rel hosszabbnak kell lennie az autónál.",
+            "why": "Az oldal képletét azzal a számmal ellenőrzi, amelyet a szerzője maga számolt ki. A 6,50 m-es résben az autó ezen az úton így is nekimegy a másiknak."
+          },
+          "compact": {
+            "title": "A kompakt autó",
+            "setting": "Fordulókör 11,1 m, tengelytáv 2,62 m, első túlnyúlás 0,85 m, hossz 4,282 m, az autók 1,789 m szélesek.",
+            "reads": "A legkisebb rés 5,945 m hosszú.",
+            "why": "Azt a számot ellenőrzi, amelyről az oldal szól, egy valódi autó méreteivel.",
+            "step": "A méretek a forrás képletébe kerülnek; az első túlnyúlás feltevés. A hátsó kerék 4,893 m-re jár a középponttól, a sarok 5,998 m-re. Ebből 5,133 m adódik az elöl álló autó sarkáig, mínusz 3,47 m, vagyis 1,663 m-rel több a hossznál."
+          },
+          "wall": {
+            "title": "A törpeautó sarkának köre",
+            "setting": "Fordulókör 6,95 m, tengelytáv 1,873 m, első túlnyúlás 0,424 m.",
+            "reads": "Falak között az autónak 7,30 m átmérőjű kör kell.",
+            "why": "Az első sarok körét ellenőrzi, amelyből minden következik. Az oldal 7,44 m-t kap, mert az ő autójának éles sarkai vannak, a valódinak lekerekítettek."
+          },
+          "turn": {
+            "title": "Az átkormányzás szöge",
+            "setting": "Kompakt autó, 0,5 m-re az elöl álló autó mellett.",
+            "reads": "Akkor kell átkormányozni, amikor az autó 44,46°-ban ferdén áll.",
+            "why": "Azt ellenőrzi, hogy a két ív pontosan a parkoló autók sorába tolja az autót.",
+            "step": "A forrás szerint a hátsó tengely közepe két ellentétes ívet jár be, itt 3,998 m sugárral. Mindkettő m(1 − cos φ)-vel tolja oldalra, a kettő együtt 1,789 m + 0,5 m-rel. Ebből adódik a szög."
+          },
+          "rolled": {
+            "title": "Lépésről lépésre gördítve",
+            "setting": "Kompakt autó, 6,50 m-es rés, indulás egy vonalban, átkormányzás 38°-nál.",
+            "reads": "A teljes út 0,641 m-rel az elöl álló autó mögött ér véget.",
+            "why": "Az autó helyét egy másik úton ellenőrzi, a kész körök nélkül. Az autó már előbb megáll, mert nekimegy a másiknak.",
+            "step": "Az autó 40 000 apró lépésben gördül hátra, mindig arra, amerre éppen áll, és közben mindig az út és a forrásbeli ívek sugarának hányadosával fordul el."
+          }
+        }
+      },
+      "symbols": {
+        "parking_r": "a fordulókör átmérőjének fele",
+        "parking_l": "tengelytáv",
+        "parking_k": "első túlnyúlás",
+        "parking_b": "a parkoló autó szélessége",
+        "parking_rho": "a külső hátsó kerék távolsága a kör közepétől",
+        "parking_R": "az első sarok távolsága a kör közepétől",
+        "parking_e": "az autó hosszán felül szükséges hely",
+        "parking_m": "a hátsó tengely íveinek sugara",
+        "parking_w": "a saját autó szélessége",
+        "parking_G": "legkisebb rés",
+        "parking_L": "az autó hossza",
+        "parking_D": "a falak közötti fordulókör átmérője",
+        "parking_phi": "az átkormányzás szöge",
+        "parking_c": "oldalsó távolság induláskor",
+        "parking_x": "a hátsó tengely helye az utca mentén",
+        "parking_psi": "az autó elfordulása az indulás óta",
+        "parking_ds": "egy lépés útja"
+      }
+    }
+  }
+}

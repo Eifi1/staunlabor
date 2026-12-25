@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "decaychain": {
+      "at": {
+        "stone": "Un átomo de uranio-238 se desintegra y pasa a ser otro átomo. Este también se desintegra, y el siguiente igual. Tras catorce desintegraciones es plomo, y plomo se queda.",
+        "page": "Aquí empieza usted con una muestra pura, por ejemplo solo uranio-238, y la deja envejecer, de diez segundos a diez mil millones de años. Verá con qué frecuencia se desintegra cada estación de la cadena y cuántos átomos hay en ella."
+      },
+      "view_chain": "Las catorce estaciones de la cadena y el plomo, una debajo de otra: periodo de semidesintegración, una barra para las desintegraciones y otra para los átomos",
+      "view_course": "Evolución en el tiempo: con qué frecuencia se desintegra cada estación, con una línea en la edad de la muestra",
+      "view_gram": "Catorce barras: cuántos átomos de cada estación acompañan a un gramo de uranio antiguo, en pasos de diez",
+      "units": {
+        "days": "días",
+        "years": "años",
+        "myr": "millones de años",
+        "gyr": "miles de millones de años",
+        "gyr_short": "10⁹ años"
+      },
+      "axis": {
+        "minute": "1 min",
+        "hour": "1 h",
+        "day": "1 día",
+        "year": "1 año",
+        "kyr": "1000 a",
+        "myr": "10⁶ años",
+        "gyr": "10⁹ años"
+      },
+      "chart": {
+        "half_life": "Semiperiodo",
+        "ticks": "Desint.",
+        "atoms": "Átomos",
+        "lasts": "dura"
+      },
+      "play": {
+        "title": "Deje envejecer una muestra",
+        "hint": "Deje correr el tiempo y observe cómo una estación tras otra alcanza a la primera. Empiece luego con radón-222: ¿qué ocurre en las primeras horas?",
+        "beginning": "La muestra pura es de",
+        "age": "Edad de la muestra",
+        "age_hint": "El control avanza en pasos de diez. Al reproducir, la muestra se hace diez veces más vieja cada segundo.",
+        "caption": "Una barra llena a la izquierda significa: esta estación se desintegra tan a menudo como la muestra pura al principio. A la derecha están los átomos en pasos de diez, desde uno de cada 10²² átomos iniciales hasta todos. α y β son dos tipos de desintegración. Pálidas: estaciones anteriores a la muestra pura.",
+        "course_caption": "Con qué frecuencia se desintegra cada estación, comparado con el principio. Gruesa: la muestra pura. Hay un nombre donde una estación alcanza la mitad de la altura. Algunas líneas se superponen y entonces falta un nombre; otras quedan demasiado bajas para verse.",
+        "left": "Queda de {{name}}",
+        "lead": "Ya es plomo-206",
+        "total": "Desintegraciones totales frente al principio",
+        "status": {
+          "age": "Edad de la muestra: {{time}}.",
+          "gone": "El {{name}} ha desaparecido casi por completo.",
+          "lead": "Prácticamente todo es plomo-206.",
+          "most": "La mayor parte es ahora {{most}}.",
+          "untouched": "El {{name}} sigue ahí prácticamente entero.",
+          "left": "Del {{name}} queda el {{p}} %.",
+          "all": "Al compás, es decir, con la misma frecuencia que {{name}} con un 2 % de margen: las {{n}} estaciones siguientes.",
+          "some": "Al compás, es decir, con la misma frecuencia que {{name}} con un 2 % de margen: {{k}} de {{n}} estaciones siguientes."
+        }
+      },
+      "model": {
+        "kinds": "Hay dos tipos de desintegración. En la α, el núcleo expulsa un paquete de dos protones y dos neutrones. En la β, un neutrón se convierte en protón y un electrón sale volando. El número tras el nombre cuenta protones y neutrones juntos; la β no lo cambia.",
+        "sum": "Por eso son catorce: para pasar de 238 partículas a 206 hacen falta ocho α. Se llevan 16 protones. Para que los 92 del uranio se conviertan en los 82 del plomo, deben añadirse seis β.",
+        "chance": "Nadie puede predecir cuándo se desintegra un átomo concreto. Esta página calcula con muchísimos átomos, donde solo cuenta el promedio. Cómo el azar se vuelve una curva suave lo muestra:",
+        "activity": "La frecuencia con que se desintegra una estación depende de dos cosas: cuántos átomos hay y lo corto que es su semiperiodo. En un gramo de uranio-238 puro hay unas 12 400 desintegraciones por segundo.",
+        "change": "Cada estación recibe lo que pierde la anterior y pierde lo que se desintegra en ella.",
+        "uranium": "El uranio-238 puro pronto tiene compañía: tras algo más de cuatro meses, las dos primeras estaciones siguientes van al compás y la muestra irradia tres veces más a menudo que al principio. Después no pasa nada durante mucho tiempo. El uranio-234 y el torio-230 necesitan cientos de miles de años. Solo tras 1,5 millones de años van las trece al compás.",
+        "radium": "El radio-226 puro tiene cinco estaciones siguientes al compás a los 22 días. Las tres últimas esperan al plomo-210, con su semiperiodo de 22 años; las ocho lo están a los 110 años.",
+        "gas": "A las cinco horas, el radón-222 puro y sus estaciones siguientes se desintegran juntos casi cinco veces más a menudo que al principio, aunque no se añadió nada. El radón es la única estación que es un gas. Lo que hace en una casa lo muestra:"
+      },
+      "computed": {
+        "system": "El modelo es un sistema de quince ecuaciones, una por estación y otra para el plomo. Harry Bateman halló una fórmula para él en 1910.",
+        "doubling": "La tabla P dice qué parte de los átomos pasa de una estación a otra en un tiempo dado. Dos veces seguidas el mismo tiempo es el doble de tiempo. Así, unas setenta duplicaciones llevan de una décima de milisegundo a diez mil millones de años.",
+        "digits": "La propia fórmula de Bateman sirve mal para calcular aquí: justo al principio sus términos casi se anulan y no queda ninguna cifra correcta. Al duplicar solo se suma y se multiplica, nunca se resta.",
+        "data": "Los semiperiodos proceden de la colección NUBASE2020. El límite del 2 % para «al compás» es elección nuestra.",
+        "natural": "En la naturaleza ninguna roca empieza con uranio-238 puro. El uranio-234 también es uranio y siempre lo acompaña. Entonces el torio-230 es la estación más lenta, y un informe para la agencia ambiental de EE. UU. (EPA) da unos 500 000 años hasta el equilibrio si nada interfiere.",
+        "left_out": "Omitido: ramas laterales raras, como mucho el 0,16 % en una estación; que el agua y el radón que escapa se llevan estaciones, algo frecuente en las menas; y las cadenas del uranio-235 y del torio-232, que acaban en otros tipos de plomo."
+      },
+      "sweet": {
+        "answer": "El uranio se convierte en plomo, pero no de golpe. Tras 4460 millones de años solo la mitad ha llegado. Por el camino hay trece estaciones y, después de mucho tiempo, todas se desintegran con la misma frecuencia, tanto si su semiperiodo es de 245 500 años como de 0,16 milisegundos.",
+        "fills": "Esto se regula solo. Una estación se llena mientras recibe más de lo que se desintegra en ella. Más átomos significan más desintegraciones, hasta que sale tanto como entra. Y lo que entra lo marca el lento uranio del principio.",
+        "balance": "Si todas se desintegran con la misma frecuencia, las cantidades guardan la proporción de los semiperiodos: lo que dura mucho se acumula, lo que se desintegra rápido casi nunca está.",
+        "caption": "Átomos de cada estación que acompañan a un gramo de uranio-238 cuando todas van al compás. Las barras van en pasos de diez; cada una de estas estaciones se desintegra unas 12 400 veces por segundo.",
+        "few": "Del polonio-214 solo hay tres átomos de media en el gramo de uranio. Aun así, cada segundo se desintegran tantos como del propio uranio, porque se forman otros sin cesar.",
+        "radium": "El radio-226 llega a 0,34 gramos por tonelada de uranio. Así de poco puede extraer quien quiera obtener radio de la mena.",
+        "clock": "Todo esto vale para una roca de la que nada escapa. Entonces el plomo acumulado revela también la edad de la roca, siempre que se sepa cuánto plomo había ya al principio:"
+      },
+      "symbols": {
+        "nucleons": "protones y neutrones en el núcleo de uranio y en el de plomo",
+        "protons": "protones en el núcleo de uranio y en el de plomo",
+        "A": "desintegraciones de la estación i por segundo",
+        "N": "átomos en la estación i",
+        "lambda": "parte que se desintegra por segundo",
+        "T": "semiperiodo de la estación i",
+        "before": "átomos en la estación anterior",
+        "t": "tiempo",
+        "P": "tabla de las partes que pasan de estación a estación en el tiempo t",
+        "pair_N": "átomos en la estación i y átomos de uranio-238",
+        "pair_lambda": "parte que se desintegra por segundo, allí y en el uranio-238",
+        "pair_T": "semiperiodos de esa estación y del uranio-238"
+      }
+    },
+    "checks": {
+      "cases": {
+        "decaychain": {
+          "fourteen": {
+            "title": "El uranio antiguo se desintegra catorce veces más",
+            "setting": "Uranio-238 puro, de diez millones de años.",
+            "reads": "Del uranio al plomo-206 hay 8 desintegraciones α y 6 β, y en equilibrio cada estación se desintegra con la misma frecuencia.",
+            "why": "Comprueba que al final las catorce estaciones se desintegran con la misma frecuencia. La página queda un 0,15 % por debajo, porque algo de uranio ya ha desaparecido."
+          },
+          "three": {
+            "title": "Tras un año, el triple de desintegraciones",
+            "setting": "Uranio-238 puro, de un año.",
+            "reads": "Cuando las dos primeras estaciones siguientes están en equilibrio, el uranio-238 puro irradia el triple que el uranio solo.",
+            "why": "Comprueba el comienzo de la cadena: el torio-234 y el protactinio-234m están, todo lo posterior aún no."
+          },
+          "radium": {
+            "title": "Radio en uranio antiguo: 0,339 mg por kg",
+            "setting": "Uranio-238 puro, de diez millones de años.",
+            "reads": "El Servicio Geológico de EE. UU. (USGS) da 3,39 · 10⁻⁷ por ciento de radio-226 por cada uno por ciento de uranio.",
+            "why": "Comprueba la cantidad en la sexta estación. La fuente, de 1959, cuenta todo el uranio y usa los semiperiodos de entonces."
+          },
+          "natural": {
+            "title": "Uranio-234 en el uranio natural: 0,0054 %",
+            "setting": "Uranio-238 puro, de diez millones de años; de él, el 99,2742 %, la parte del uranio-238 en el uranio natural.",
+            "reads": "En el uranio natural se mide un 0,0054 ± 0,0005 % de uranio-234.",
+            "why": "Comprueba que la cadena explica la parte medida. La página llega al 0,00546 %."
+          },
+          "progeny": {
+            "title": "Los hijos del radón a las 4½ horas: 97 %",
+            "setting": "Radón-222 puro, de 4½ horas.",
+            "reads": "La agencia ambiental de EE. UU. (EPA) cuenta el radón 4½ horas después de separarlo; entonces los productos de vida corta han alcanzado más del 97 % del equilibrio.",
+            "why": "Comprueba el bismuto-214 frente al radón fresco. La fuente no dice a qué se refiere el 97 %."
+          },
+          "month": {
+            "title": "El radio recupera su radón en un mes",
+            "setting": "Radio-226 puro, de 30 días.",
+            "reads": "Se deja que el radón llegue al equilibrio durante unos 30 días; semiperiodos de 3,8215 días y 1600 años.",
+            "why": "Comprueba la duplicación frente a la fórmula de Bateman para dos estaciones.",
+            "step": "A los 30 días falta aún 2 elevado a −30/3,8215, es decir, el 0,43 %. Así, el radón se desintegra un 99,57 % tan a menudo como el radio."
+          }
+        }
+      },
+      "symbols": {
+        "decaychain_T": "semiperiodos",
+        "decaychain_A": "desintegraciones de la estación i por segundo",
+        "decaychain_A0": "desintegraciones del uranio puro al principio",
+        "decaychain_m": "masas de radio-226 y de uranio",
+        "decaychain_N": "átomos de uranio-234 y de uranio-238",
+        "decaychain_ABi": "desintegraciones del bismuto-214 a las 4½ horas",
+        "decaychain_ARn": "desintegraciones del radón al principio",
+        "decaychain_Apair": "desintegraciones del radón-222 y del radio-226",
+        "decaychain_lambda": "parte que se desintegra por segundo",
+        "decaychain_t": "edad de la muestra",
+        "decaychain_q": "factor, aquí casi exactamente 1"
+      }
+    }
+  }
+}

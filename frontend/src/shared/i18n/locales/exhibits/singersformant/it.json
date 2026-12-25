@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "singersformant": {
+      "at": {
+        "stage": "Davanti a un’intera orchestra una persona canta senza microfono. L’orchestra è più forte di lei, eppure la si sente.",
+        "try": "Qui vede di che cosa sono fatti i due suoni: l’orchestra come superficie, la voce come aste, una per ogni parziale. Passi da «come parlando» a «come cantando» e guardi quali aste sporgono dalla superficie. Con l’audio acceso lo sente anche."
+      },
+      "view_spectrum": "Livello secondo l’altezza del suono, da 0 a 5 kHz: la media dell’orchestra come superficie, i parziali della voce come aste, sopra le sue cinque risonanze.",
+      "view_trick": "Di quanto ogni parziale sta sopra o sotto l’orchestra, con le risonanze come parlando e come cantando.",
+      "view": {
+        "orchestra": "l’orchestra in media",
+        "heard": "parziale della voce che la raggiunge",
+        "hidden": "parziale che resta sotto",
+        "tract": "ciò che gola e bocca rinforzano"
+      },
+      "trick": {
+        "orchestra": "l’orchestra",
+        "speaking": "risonanze come parlando",
+        "singing": "risonanze come cantando",
+        "caption": "Distanza di ogni parziale dall’orchestra nel modello: voce 87 dB, orchestra 90 dB, fondamentale 147 Hz. Sopra la linea dello 0 sporge."
+      },
+      "play": {
+        "title": "Avvicini le risonanze",
+        "hint": "Da F1 a F5 sono le risonanze della gola e della bocca, le formanti. F1 e F2 fanno la vocale e qui restano ferme. F3, F4 e F5 si possono spostare.",
+        "way": "Le risonanze alte stanno",
+        "ways": {
+          "speaking": "come parlando",
+          "singing": "come cantando"
+        },
+        "span_hz": "Distanza da F3 a F5",
+        "span_hz_hint": "Parlando circa 2000 Hz, in un basso misurato circa 600 Hz (il segno).",
+        "centre_hz": "Posizione di F4",
+        "centre_hz_hint": "F3 e F5 stanno alla stessa distanza sotto e sopra. Il segno indica la vocale cantata.",
+        "voice_db": "Livello della voce",
+        "voice_db_hint": "Tutti i parziali insieme. Spostando le risonanze non cambia.",
+        "orchestra_db": "Livello dell’orchestra",
+        "orchestra_db_hint": "Nel calcolo di Sundberg 90 dB, quando suona forte.",
+        "pitch_hz": "Nota cantata",
+        "pitch_hz_hint": "La fondamentale. I parziali stanno a due, tre, quattro volte la sua frequenza e così via.",
+        "sound_hint": "Abbassi prima il volume. Al posto dell’orchestra c’è un rumore con il suo spettro medio. La voce canta due secondi e tace per uno. La pagina non sa con quale forza arriva. Non si salva nulla.",
+        "caption": "Verso destra l’altezza del suono, verso l’alto il livello. Ciò che sta sotto 30 dB non è disegnato.",
+        "low_tile": "Miglior parziale sotto 2 kHz, sopra l’orchestra",
+        "high_tile": "Miglior parziale oltre 2 kHz, sopra l’orchestra",
+        "needed_tile": "Livello che serve alla voce",
+        "excess_tile": "F3 più forte che parlando di",
+        "excess_enough": "da {{db}} dB Sundberg parla di formante del cantante",
+        "excess_little": "una formante del cantante richiede {{db}} dB",
+        "status": {
+          "none": "Nel modello nessun parziale della voce raggiunge l’orchestra. Al migliore mancano {{db}} dB.",
+          "low": "Nel modello la voce sporge dall’orchestra solo sotto 2 kHz, al massimo di {{db}} dB.",
+          "high": "Nel modello la voce sporge dall’orchestra solo sopra 2 kHz, al massimo di {{db}} dB.",
+          "both": "Nel modello la voce sporge dall’orchestra sotto e sopra 2 kHz, al massimo di {{db}} dB."
+        }
+      },
+      "sweet": {
+        "answer": "La voce non deve coprire l’orchestra. Basta che sporga in un punto, e sceglie quello in cui l’orchestra è debole: intorno a 3 kHz. Lì i cantanti formati, soprattutto uomini e contralti, avvicinano tre risonanze. Quella gobba si chiama formante del cantante.",
+        "numbers": "Le due voci del disegno sono ugualmente forti. Con le risonanze come parlando, tutti i parziali stanno sotto l’orchestra. Se F3, F4 e F5 si avvicinano, ne sporgono tre, il migliore di 3,7 dB. Eppure solo il 5,7 % della potenza sta oltre 2 kHz; prima era lo 0,3 %. Per raggiungere l’orchestra bastano ora 83,3 dB invece di 90,0: poco più di un quinto della potenza.",
+        "notes": "Dipende dalla nota: se nessun parziale cade sulla gobba, nel modello serve a poco; a 262 Hz, per esempio, non sporge nulla. Su tutte le note da 80 a 400 Hz risparmia in media 5,4 dB. Le voci vere cantano con il vibrato: i loro parziali vanno avanti e indietro e sfiorano di continuo la gobba."
+      },
+      "model": {
+        "intro": "Una nota cantata è fatta di molti parziali, un’orchestra di moltissimi. La pagina li confronta altezza per altezza.",
+        "orchestra": "Lo spettro medio di un’orchestra: è più forte intorno a 450 Hz e sopra cala di 9 dB per ottava. Così Johan Sundberg riassunse nel 1972 tre registrazioni, di Wagner e Mozart.",
+        "orchestra_note": "A 3 kHz di 90 dB ne restano 65,4. Come Sundberg, la pagina pone il punto più alto uguale al livello totale, il che favorisce semmai l’orchestra. Sotto 450 Hz la linea qui resta orizzontale, una semplificazione.",
+        "envelope": "Con questa forza un parziale lascia la bocca. Ciò che danno le corde vocali cala di 12 dB per ottava, l’irradiazione dalle labbra ne restituisce 6. Si aggiunge ciò che gola e bocca rinforzano.",
+        "tract": "Ogni risonanza rinforza ciò che le sta vicino. La formula vale accanto alle risonanze; proprio su di esse la loro larghezza limita il guadagno, e la pagina ne tiene conto.",
+        "tract_note": "F1 e F2 stanno a 500 e 1000 Hz, per una vocale tra a e o. Parlando, F3, F4 e F5 stanno a 2500, 3500 e 4500 Hz. Per il canto la pagina prende 2500, 2800 e 3100 Hz: arrotondato, ciò che Sundberg trovò nel 1970 in un basso sulla vocale a, 2480, 2730 e 3100 Hz.",
+        "nearer": "Se la distanza tra due risonanze si dimezza, ciascuna guadagna 6 dB. F4 ha due vicine e perciò guadagna il doppio.",
+        "numbers": "Parlando, nel modello F3 sta 31,7 dB sotto F1; cantando solo 19,1 dB. Sono 12,6 dB in più. Da 6 dB in su, propose Sundberg nel 1995, si può parlare di formante del cantante.",
+        "larynx": "Come si avvicinano le risonanze? Secondo Sundberg, allargando la gola rispetto all’uscita del breve tubo sopra le corde vocali. Quel tubo risuona allora per conto suo, a circa 2,8 kHz. Molti cantanti abbassano per questo la laringe.",
+        "measured": "Lo stesso Sundberg calcolò nel 1972 con medie misurate: fino a 3 kHz il parlato cala di 15 dB o più, il canto professionale solo di circa 6. Contro un’orchestra di 90 dB basterebbero così circa 70 dB invece di circa 80. Il modello risparmia meno, perché non sa che una voce più forte guadagna più in alto che in basso.",
+        "who": "Sundberg descrive la gobba negli uomini e nei contralti: nei bassi intorno a 2,2 kHz, nei baritoni a 2,7, nei tenori a 3,2. Nei soprani non la trovò: accordano le loro risonanze in altro modo. In coro era più debole che da solista, e chi canta in un microfono non ne ha bisogno.",
+        "to_vowels": "Come le risonanze fanno vocali diverse dallo stesso ronzio:",
+        "to_masking": "Perché un suono forte ne nasconde uno debole:"
+      },
+      "computed": {
+        "closed": "Formule chiuse, senza passi nel tempo. Si calcolano tutti i parziali fino a 5 kHz.",
+        "sum": "Il livello della voce è la somma delle potenze di tutti i parziali. Quando le risonanze si spostano, tutto viene regolato perché resti uguale.",
+        "needed": "La voce intera deve avere almeno questo livello perché il suo miglior parziale raggiunga l’orchestra.",
+        "heard": "Un parziale vale come udibile quando raggiunge la linea dell’orchestra. È la regola approssimativa di Sundberg del 1972, provata con una sola persona.",
+        "sound": "Il rumore nell’altoparlante è fatto di toni di altezza casuale, in ogni terzo d’ottava forti quanto chiede la linea dell’orchestra. Un’orchestra vera suona note, con pause e attacchi.",
+        "left_out": "Tralasciati: il vibrato, le parole, la sala, gli alti e bassi dell’orchestra, e che più parziali nella stessa banda dell’orecchio si aiutano a vicenda. Anche le risonanze sopra F5 sono solo quelle di un tubo diritto di 17,5 cm."
+      },
+      "symbols": {
+        "O": "livello dell’orchestra alla frequenza f",
+        "LO": "livello dell’orchestra",
+        "f": "frequenza",
+        "L": "livello di un parziale alla frequenza f",
+        "L0": "spostamento che dà a tutta la voce il suo livello",
+        "T": "rinforzo dato da gola e bocca",
+        "Fk": "risonanze F1, F2, F3 e così via",
+        "DeltaL": "ciò che F4 guadagna quando F3 e F5 sono a metà distanza",
+        "LV": "livello di tutta la voce",
+        "Ln": "livello del parziale n",
+        "Lmin": "livello che serve a tutta la voce",
+        "On": "livello dell’orchestra a quel parziale"
+      }
+    },
+    "checks": {
+      "cases": {
+        "singersformant": {
+          "orchestra": {
+            "title": "L’orchestra a 3 kHz: 65 dB",
+            "setting": "Un’orchestra di 90 dB.",
+            "reads": "Sundberg, 1972: a 3 kHz l’orchestra è calata di circa 25 dB, a 65 dB.",
+            "why": "Verifica la linea dell’orchestra. 9 dB per ottava da 450 Hz danno 65,4 dB."
+          },
+          "speech": {
+            "title": "F3 sotto F1 parlando: 30 dB",
+            "setting": "Le risonanze come parlando.",
+            "reads": "Sundberg, 1995: senza formante del cantante F3 sta 30 dB sotto F1, con F1 = 500 e F2 = 1000 Hz.",
+            "why": "Verifica il modello della voce. La fonte legge il valore su una curva e usa altre larghezze delle risonanze, perciò la pagina se ne scosta di quasi 2 dB."
+          },
+          "nearer": {
+            "title": "A metà distanza: 12,04 dB",
+            "setting": "Le risonanze come cantando.",
+            "reads": "Sundberg da Fant: se la distanza tra due risonanze si dimezza, entrambe guadagnano 6 dB.",
+            "why": "Verifica che cosa porta l’avvicinamento. La regola è esatta solo per vicine molto prossime; la pagina ottiene 12,14 dB.",
+            "step": "La distanza da F3 a F5 scende da 1200 a 600 Hz. F4 ha due vicine, ciascuna arriva a metà distanza: due volte 20 · lg 2."
+          },
+          "spoken": {
+            "title": "Livello necessario parlando: 90,0 dB",
+            "setting": "Le risonanze come parlando, fondamentale 147 Hz.",
+            "reads": "12 dB per ottava in meno dalla sorgente, l’orchestra secondo Sundberg, udibile da pari forza.",
+            "why": "Verifica tutto il calcolo della pagina per una seconda via.",
+            "step": "Il rinforzo è costruito in altro modo: un tubo diritto come 1/cos, tolte le sue cinque risonanze più basse e messe quelle della vocale. Il settimo parziale, 1029 Hz, raggiunge per primo l’orchestra."
+          },
+          "sung": {
+            "title": "Livello necessario cantando: 83,3 dB",
+            "setting": "Le risonanze come cantando, fondamentale 147 Hz.",
+            "reads": "Le stesse ipotesi che parlando.",
+            "why": "Verifica quanto risparmia l’avvicinamento.",
+            "step": "La stessa seconda via con F3, F4 e F5 a 2500, 2800 e 3100 Hz. Ora il primo è il 17º parziale, a 2499 Hz."
+          },
+          "share": {
+            "title": "Potenza oltre 2 kHz: 5,73 %",
+            "setting": "Le risonanze come cantando, fondamentale 147 Hz.",
+            "reads": "12 dB per ottava in meno dalla sorgente.",
+            "why": "Verifica quanto poca voce fa la differenza.",
+            "step": "Per la seconda via, le potenze di tutti i parziali da 2 kHz in su, divise per la somma di tutti fino a 5 kHz."
+          }
+        }
+      },
+      "symbols": {
+        "singersformant_O": "livello dell’orchestra alla frequenza f",
+        "singersformant_LO": "livello dell’orchestra",
+        "singersformant_Ln": "livello del parziale n",
+        "singersformant_LV": "livello di tutta la voce",
+        "singersformant_Lmin": "livello che serve a tutta la voce",
+        "singersformant_On": "livello dell’orchestra a quel parziale",
+        "singersformant_DeltaL": "ciò che F4 guadagna quando F3 e F5 sono a metà distanza",
+        "singersformant_L13": "livello alla prima e alla terza risonanza",
+        "singersformant_F13": "prima e terza risonanza",
+        "singersformant_p": "quota della potenza oltre 2 kHz",
+        "singersformant_fn": "frequenza del parziale n"
+      }
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "experiments": {
+    "picturenails": {
+      "at": {
+        "wall": "Egy kép zsinóron függ. A zsinór két vége a kerethez van erősítve, közben két szög körül fut. Ha kihúzunk egy szöget, a másik rendszerint még megtartja.",
+        "play": "Tekerje fel úgy a zsinórt, hogy a kép a két szögön függjön, és leessen, bármelyiket húzza is ki a kettő közül."
+      },
+      "view_scene": "Kép egy számozott szögek köré tekert zsinóron, minden menet a szöge színében",
+      "play": {
+        "title": "Tekerés és húzás",
+        "hint": "Tekerje a zsinórt a szögek köré, balról jobbra olvasva. Aztán húzzon ki egy szöget.",
+        "nails": "A szögek száma",
+        "nail": "{{nail}}. szög",
+        "wind": "Az óramutató járásával egyezően: {{nail}}. szög",
+        "wind_back": "Az óramutató járásával ellentétesen: {{nail}}. szög",
+        "pull": "{{nail}}. szög kihúzása",
+        "unwind": "A zsinór letekerése",
+        "back": "A szögek visszaütése",
+        "caption": "Az ugyanazon szög körüli későbbi menetek kijjebb fekszenek. A számítás súrlódás nélküli: egy igazi zsinór elakadhat.",
+        "turns_tile": "Menetek",
+        "left_tile": "Ebből megmaradt",
+        "net_tile": "{{nail}}. szög: oda mínusz vissza",
+        "enough": "Leesik e szög nélkül: {{sets}}",
+        "presets": {
+          "usual": "Ahogy szokás",
+          "any_one": "Bármelyik egy leejti",
+          "any_two": "Kettő kell, hogy leessen",
+          "any_three": "Három kell, hogy leessen"
+        },
+        "status": {
+          "none": "A zsinór egyetlen szöget sem kerül meg: a kép a padlón fekszik.",
+          "moving": "Kihúzva: {{nail}}. szög. Ami kioltja egymást, visszahúzódik.",
+          "hangs": "A kép függ. Menetek: {{turns}}. Húzzon ki egy szöget.",
+          "falls": "A kép leesik: egy menet sem marad. Kihúzott szög: {{nails}}.",
+          "still": "A kép még függ. Kihúzott szög: {{nails}}. Megmaradt menetek: {{turns}}."
+        }
+      },
+      "word": {
+        "label": "A zsinór útja menetről menetre",
+        "clockwise": "{{nail}}. szög, az óramutató járásával egyezően",
+        "counter": "{{nail}}. szög, az óramutató járásával ellentétesen",
+        "gone": "{{turn}}, feloldódott"
+      },
+      "symbols": {
+        "x1": "egy menet az 1. szög körül az óramutató járásával egyezően",
+        "x2": "egy menet a 2. szög körül az óramutató járásával egyezően",
+        "back1": "ugyanez a menet az óramutató járásával ellentétesen",
+        "back2": "ugyanez a menet az óramutató járásával ellentétesen",
+        "one": "a zsinór egyetlen szöget sem kerül meg",
+        "PQ": "két tekerés, amelyeknek nincs közös szöge",
+        "backPQ": "ugyanezek a tekerések visszafelé",
+        "L1": "menetek, ha szögenként bővítünk",
+        "L2": "menetek, ha feleket illesztünk össze",
+        "n": "a szögek száma"
+      },
+      "model": {
+        "word": "Írja le a zsinór útját a kereten lévő bal végétől a jobbig. Minden menet egy szög körül egy jel: x₁ azt jelenti, egyszer az óramutató járásával egyezően az 1. szög körül, x₁⁻¹ azt, egyszer ellentétesen. Így lesz a tekerésből szó.",
+        "cancel": "Két szabály elég. Ha egy menet és az ellentéte ugyanazon szög körül egymás mellé kerül, kioltják egymást: a zsinór lecsúszik a szögről. Aki pedig kihúz egy szöget, annak minden jelét kihúzza. Ha nem marad jel, a kép leesik. Ha marad, függ.",
+        "trick": "A trükk: az 1. szög körül, a 2. szög körül, vissza az 1. szög körül, vissza a 2. szög körül. Sehol sem áll menet az ellentéte mellett, tehát a zsinór tart. A matematikában az ilyen szót kommutátornak hívják.",
+        "without": "Az 1. szög nélkül a 2. szög körüli két menet egymás mellé kerül, és kioltja egymást. A 2. szög nélkül ugyanez történik az 1. szög körüliekkel.",
+        "order": "Aki csak számol, már az elején nullát kap: minden szög körül egyszer oda, egyszer vissza. A képet egyedül a sorrend tartja. Összeadásnál a sorrend felcserélhető, a zsinórnál nem: előbb az 1., aztán a 2. szög más út, mint fordítva.",
+        "rings": "Ha a két szöget nagy gyűrűvé hajlítva, a zsinórt pedig zártnak képzeljük, a trükkből a Borromeo-gyűrűk mintája lesz: három gyűrű összetart, bár semelyik kettő nem kapcsolódik egymásba. Erik Demaine és szerzőtársai szerint a két szög rejtvényét A. Spivak adta fel 1997-ben.",
+        "real": "A modell nem ismer súrlódást. Egy igazi zsinór elakadhat, ilyenkor segíteni kell: Demaine bemutatóin a kötelet kibogozzák, és meghúzzák a végeit. Hiányoznak itt a szögfejek is, amelyekbe a zsinór beleakadna.",
+        "knots": "A csomónál fordítva van, azt éppen a súrlódás tartja:"
+      },
+      "computed": {
+        "search": "Az oldal balról jobbra olvassa a szót, és kihúzza az egymást kioltó szomszédokat, amíg van mit. Az oldal egyik tesztje végigpróbál minden rövid szót. Két szögnél négynél kevesebb menettel nem megy; négy menettel 108 szó van ilyen szomszédok nélkül, és közülük 8 teljesíti. Három szögnél tíz menet a legkevesebb.",
+        "more": "Több szögnél a trükkbe magukat is tekeréseket teszünk. Ha P feloldódik vagy Q feloldódik, az egész kioltja magát.",
+        "long": "Ha szögenként bővítünk, L₁ menet kell, minden szöggel több mint kétszer annyi. Ha mindig két egyforma felet illesztünk össze, csak L₂. Ez a második képlet 2, 4, 8, 16 és így tovább szögre érvényes.",
+        "picture": "A számítás csak a szóval dolgozik. A hurkok szélessége és az egyes lépések ideje választott. Hogy a zsinór melyik darabja van elöl, mindegy, mert mindkét vége a képnél van.",
+        "left_out": "Kimaradt a súrlódás, a zsinór vastagsága és merevsége, valamint a kép súlya. Az oldal legfeljebb 24 menetet fogad el."
+      },
+      "table": {
+        "nails": "szögek",
+        "one_by_one": "szögenként",
+        "by_halves": "felekből",
+        "caption": "Ennyi menet kell a kétféle felépítéshez, hogy a kép leessen, amint bármelyik szög hiányzik."
+      },
+      "sweet": {
+        "answer": "Igen. Tekerje a zsinórt az óramutató járásával egyezően az 1. szög köré, aztán ugyanígy a 2. köré, majd ellentétesen az 1. köré, végül ellentétesen a 2. szög köré.",
+        "how": "Mindkét szög elválasztja a másikon az odát a visszától. Ha az egyik hiányzik, a másikon az oda és a vissza találkozik, és feloldja egymást.",
+        "try": "Kézzel is megy, egy másik ember ujjaival szögek helyett. Három szöghöz a szerzőknek nem egészen egy méter zsinór elég volt.",
+        "two": "Az ellenkezője is lehetséges: három szögnél a kép bármelyik egy szög hiányát elviselheti, és csak kettő nélkül esik le. Demaine és szerzőtársai bebizonyították, hogy minden ilyen szabály feltekerhető, ha egy leesett képnek további húzástól nem kell újra függenie."
+      }
+    },
+    "checks": {
+      "cases": {
+        "picturenails": {
+          "trick": {
+            "title": "A trükk: bármelyik szög leejti a képet",
+            "setting": "Két szög, négy menet: 1 oda, 2 oda, 1 vissza, 2 vissza.",
+            "reads": "Demaine és mások: ha a két szög egyikét eltávolítjuk, minden kioltja egymást, és a kép leesik.",
+            "why": "Megszámolja azokat az egyes szögeket, amelyek nélkül a kép leesik. 2 kell legyen, és mindkettővel függenie kell."
+          },
+          "three": {
+            "title": "Három szög: tíz menet",
+            "setting": "Három szög, tíz menet.",
+            "reads": "Demaine és mások: szögenként felépítve a tekerés 2ⁿ + 2ⁿ⁻¹ − 2 jelből áll, és leesik, bármelyik szöget távolítjuk el.",
+            "why": "A felépítést ellenőrzi, és azt is, hogy a kép bármelyik egy szög nélkül leesik. Különben itt nulla állna."
+          },
+          "four_long": {
+            "title": "Négy szög, szögenként: 22 menet",
+            "setting": "Négy szög, 22 menet.",
+            "reads": "Demaine és mások: 2ⁿ + 2ⁿ⁻¹ − 2 jel; négy szögre 22-t adnak meg.",
+            "why": "A hosszú felépítést ellenőrzi, ahol kiderülne, ha a sorrend rosszul fordulna meg."
+          },
+          "four_short": {
+            "title": "Négy szög felekből: 16 menet",
+            "setting": "Négy szög, 16 menet.",
+            "reads": "Demaine és mások: ez a sorozat 16 jelből áll a 22 helyett.",
+            "why": "A rövid felépítést ellenőrzi: 6 menettel kevesebb, és a kép így is leesik bármelyik egy szög nélkül."
+          },
+          "two_of_three": {
+            "title": "Háromból kettő kell, hogy leessen",
+            "setting": "Három szög, hat menet: 1, 2, 3 oda, aztán 1, 2, 3 vissza.",
+            "reads": "Demaine és mások, 2. rejtvény: bármelyik két szög nélkül a kép leesik, egyetlen egy nélkül függ.",
+            "why": "Azt is ellenőrzi, mikor kell a képnek fennmaradnia. Ha túl könnyen esne le, 4-nél több lenne.",
+            "step": "Három szögből hét különböző csoport húzható ki: három egyes, három pár és mind a három. A három párnál és mind a háromnál kell leesnie, tehát 4-nél."
+          },
+          "mixed": {
+            "title": "Az 1. szög, vagy a 2. és a 3. együtt",
+            "setting": "Három szög, hat menet: 1, 2, 3 oda, aztán 1, 3, 2 vissza.",
+            "reads": "Demaine és mások, 3. rejtvény: az első szög nélkül a kép leesik, a második és a harmadik együttes hiányában is, de csak az egyikük nélkül nem.",
+            "why": "Az előző esettől csak az utolsó két menet sorrendjében tér el. Aki nem figyel a sorrendre, kétszer ugyanazt kapja.",
+            "step": "A hét csoportból négyben benne van az 1. szög. Ehhez jön a 2. és a 3. párja: összesen 5."
+          }
+        }
+      },
+      "symbols": {
+        "picturenails_x1": "egy menet az 1. szög körül az óramutató járásával egyezően",
+        "picturenails_x2": "egy menet a 2. szög körül az óramutató járásával egyezően",
+        "picturenails_x3": "egy menet a 3. szög körül az óramutató járásával egyezően",
+        "picturenails_back": "ugyanez a menet az óramutató járásával ellentétesen, minden szögre",
+        "picturenails_turns": "a menetek száma",
+        "picturenails_n": "a szögek száma"
+      }
+    }
+  }
+}

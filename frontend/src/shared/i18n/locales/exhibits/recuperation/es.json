@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "recuperation": {
+      "at": {
+        "car": "Un coche eléctrico puede frenar sin usar los frenos. Entonces las ruedas hacen girar el motor, que trabaja como generador: convierte el movimiento otra vez en electricidad, y esta va a la batería. Se llama frenada regenerativa o recuperación.",
+        "page": "Aquí un coche así cruza un puerto de montaña: sube por un lado y baja otro tanto por el otro. Debajo de la montaña se ve cómo la batería se vacía y se vuelve a llenar."
+      },
+      "view_scene": "Un coche cruza un puerto; debajo, la carga de la batería, que baja en la subida y sube en la bajada, pero no hasta el principio",
+      "view_balance": "Barras: adónde ha ido la electricidad de todo el puerto",
+      "view_trick": "La parte que vuelve en llano según el camino de parada a parada, a 50 y a 120 km/h",
+      "play": {
+        "title": "Cruce el puerto",
+        "hint": "Haga primero el puerto el doble de alto y luego la mitad de empinado. Una de las dos cosas cambia la parte que vuelve; la otra no.",
+        "battery": "La batería en lo alto",
+        "battery_room": "Tiene sitio",
+        "battery_full": "Está llena",
+        "height": "Altura del puerto",
+        "height_hint": "Sobre el valle, igual a ambos lados.",
+        "grade": "Pendiente",
+        "grade_hint": "Cuántos metros se sube por cada 100 m de camino horizontal.",
+        "speed": "Velocidad",
+        "speed_hint": "La misma al subir y al bajar.",
+        "mass": "Masa del coche",
+        "mass_hint": "Con todo lo que lleva dentro.",
+        "limit": "La batería admite como máximo",
+        "limit_hint": "Una batería llena no admite nada; una fría, poco. De lo que pasa de ahí se encargan los frenos de fricción.",
+        "status": {
+          "normal": "Subida: {{up}} kWh; en la bajada vuelven {{down}} kWh: {{pct}} %.",
+          "limited": "La batería no admite más de {{limit}} kW; el resto se vuelve calor en los frenos.",
+          "full": "Subida: {{up}} kWh; en la bajada no vuelve nada: la batería no admite nada y los frenos se calientan.",
+          "flat": "Subida: {{up}} kWh. El puerto es demasiado suave para esta velocidad: también cuesta abajo tiene que tirar el motor, y no vuelve nada."
+        },
+        "up": "Gastado al subir",
+        "down": "Ganado al bajar",
+        "net": "Todo el puerto cuesta",
+        "share": "Vuelve de la subida",
+        "share_note": "alcanza para otros {{m}} m de altura",
+        "wheels": "Potencia de las ruedas al bajar",
+        "wheels_note": "de ella, a la batería {{kw}} kW",
+        "way": "Camino por lado",
+        "way_note": "{{min}} min de viaje",
+        "charge": "Carga de la batería",
+        "caption": "El puerto está dibujado más empinado de lo que es, y el viaje dura aquí siempre 12 s. La curva de abajo muestra la carga de la batería, medida desde la salida; su escala se adapta. La distancia final a la línea discontinua es lo que ha costado el puerto."
+      },
+      "balance": {
+        "back": "de vuelta",
+        "tyres": "neumáticos",
+        "air": "aire",
+        "drive": "motor y batería",
+        "friction": "frenos de fricción",
+        "caption": "Adónde ha ido la electricidad que dio la batería, subida y bajada juntas. Una barra llena sería todo."
+      },
+      "trick": {
+        "town": "50 km/h",
+        "motorway": "120 km/h",
+        "axis": "camino de parada a parada, km",
+        "caption": "En llano, con el coche de 1800 kg: la parte de la electricidad que vuelve en cada parada. Puntos: una parada cada 500 m a 50 km/h y una cada 20 km a 120 km/h. Discontinua: el límite superior."
+      },
+      "model": {
+        "intro": "Un coche en lo alto del puerto tiene energía guardada en su altura. No está perdida: al rodar cuesta abajo vuelve a salir. Se pierde lo que se llevan por el camino los neumáticos y el aire, y una parte en cada paso por el motor y la batería.",
+        "height": "La energía de la altura. 1800 kg a 1000 m son 4,9 kWh.",
+        "passes": "Al subir, la batería paga la altura y las resistencias, y paga más de lo que llega a las ruedas. Al bajar, los neumáticos y el aire se llevan primero su parte, y de lo que dan las ruedas otra vez solo una parte llega a la batería. Esta fórmula vale mientras la batería lo admita todo y la carretera sea bastante empinada.",
+        "share": "La parte que vuelve. La altura ya no aparece: un puerto el doble de alto cuesta el doble y devuelve el doble. Lo que cuenta es la relación entre el tirón de la pendiente y las resistencias.",
+        "answer": "La respuesta para este coche, en este modelo: con un 8 % de pendiente y a 60 km/h, la subida cuesta 7,0 kWh y vuelven 3,3 kWh, es decir, el 47 %. Con un 4 % es el 30 %; con un 12 %, el 54 %. A 100 km/h en vez de 60 la parte baja al 35 %, porque el aire se lleva más. Nunca pasa del 71 %, ni siquiera sin neumáticos ni aire."
+      },
+      "computed": {
+        "forces": "Lo que frena al coche: los neumáticos con una parte fija del peso, el aire con el cuadrado de la velocidad.",
+        "limit": "La potencia que entra en la batería cuesta abajo. Está limitada. Lo que el generador daría de más se vuelve calor en los frenos de fricción. Si el paréntesis es negativo, el motor tiene que tirar también cuesta abajo.",
+        "stops": "En llano, la energía del movimiento ocupa el lugar de la altura. En cada parada vuelve en parte; lo que neumáticos y aire se han llevado hasta allí, no. Simplificado: la resistencia actúa en todo el camino como a plena velocidad, y la batería lo admite todo.",
+        "values": "El coche es inventado, pero corriente: 1800 kg, una resistencia de rodadura del 1 % del peso y un área de resistencia al aire de 0,65 m². De la batería a las ruedas y de vuelta se supone un rendimiento de 0,84 en cada sentido. Juntos dan el 71 %, según un análisis de un Nissan Leaf que indica un 70 % para ida y vuelta.",
+        "real": "Frente a la medición: el club automovilístico alemán ADAC hizo subir y bajar a tres coches, en un banco de pruebas, la carretera del Kesselberg, en Baviera, 5,5 km en cada sentido (informe de 2024). De sus cifras de subida y bajada se deduce que un Dacia Spring recuperó el 27 %, un Tesla Model Y el 36 % y un BMW i7 el 44 %. El modelo da 29, 36 y 38 % si se suponen 253 m de altura y 60 km/h; ninguno de los dos datos está en el informe. El propio ADAC indica 35, 40 y 50 %: al parecer cuenta lo que entró en la batería sin restar lo que el motor necesitó a ratos en la bajada.",
+        "left_out": "Se deja fuera: la calefacción y las luces, un rendimiento que cambia con la velocidad y la carga, las curvas y paradas, el viento, los últimos metros antes de pararse y que solo las ruedas motrices pueden recuperar. El modelo tampoco comprueba si el motor tiene fuerza bastante para la subida."
+      },
+      "sweet": {
+        "trick": "En ciudad, un coche eléctrico recupera mucho; en autopista, poco. No es por la velocidad, sino por lo poco que se frena allí. Con una parada cada 500 m a 50 km/h vuelve en este modelo el 41 %; con una cada 20 km a 120 km/h, solo el 5 %.",
+        "same": "Con el mismo número de paradas ocurre lo contrario. Con una parada por kilómetro es el 44 % a 120 km/h y el 29 % a 50 km/h: el coche rápido tiene tanta más energía de movimiento que la mayor resistencia del aire se queda atrás. La condición es que la batería lo admita todo. Desde 120 km/h, incluso una frenada suave de 1 m/s² supone 60 kW en las ruedas.",
+        "measured": "Medido, en la media de 19 coches, fue el 33 % en ciudad y el 12 % en autopista, en un ciclo de conducción fijo en el banco de pruebas (mediciones de Green NCAP, evaluadas por el ADAC). Recuperar no hace que conducir sea gratis: gasta menos electricidad quien no tiene que frenar.",
+        "links": "Lo que cuesta conducir a velocidad constante y lo larga que es una frenada:"
+      },
+      "symbols": {
+        "Eh": "energía de la altura",
+        "m": "masa del coche",
+        "g": "aceleración de la gravedad",
+        "h": "altura del puerto",
+        "Eup": "electricidad que cuesta la subida",
+        "Edown": "electricidad que vuelve cuesta abajo",
+        "eta": "rendimiento entre batería y ruedas, en cada sentido",
+        "F": "fuerza de neumáticos y aire juntos",
+        "s": "camino por lado",
+        "alpha": "ángulo de la pendiente",
+        "cR": "coeficiente de rodadura",
+        "rho": "densidad del aire",
+        "cwA": "área de resistencia al aire",
+        "v": "velocidad",
+        "P": "potencia hacia la batería",
+        "Pmax": "potencia máxima que admite la batería",
+        "q": "parte que vuelve",
+        "K": "energía de movimiento del coche",
+        "d": "camino de parada a parada"
+      }
+    },
+    "checks": {
+      "cases": {
+        "recuperation": {
+          "spring": {
+            "title": "Dacia Spring en el Kesselberg: 26,8 %",
+            "setting": "1180 kg, 253 m de altura en 5,5 km, 60 km/h. La altura y la velocidad no están en el informe; son las de la carretera sobre Kochel am See y su límite de velocidad.",
+            "reads": "Cuesta arriba 26,35 kWh/100 km, cuesta abajo −7,05: vuelve el 26,8 %.",
+            "why": "Prueba el modelo con un coche ligero. Da el 28,7 %, un 7,4 % más; se admite un 10 %, porque toma la misma forma y el mismo rendimiento para todos los coches."
+          },
+          "model_y": {
+            "title": "Tesla Model Y en el Kesselberg: 36,1 %",
+            "setting": "2186 kg; lo demás, como con el Dacia.",
+            "reads": "Cuesta arriba 48,74 kWh/100 km, cuesta abajo −17,6: vuelve el 36,1 %.",
+            "why": "El modelo da el 35,8 %. Solo se acerca tanto en la proporción: en la subida y en la bajada se queda más de un 10 % corto, y eso se compensa."
+          },
+          "i7": {
+            "title": "BMW i7 cuesta arriba: 59,34 kWh/100 km",
+            "setting": "2830 kg; lo demás, como con el Dacia. Se compara la subida, convertida a 100 km.",
+            "reads": "Cuesta arriba, el i7 gastó 59,34 kWh/100 km.",
+            "why": "Prueba solo la subida. El modelo da 55,0, un 7,3 % menos. Al recuperar, el coche real es mejor que el modelo: 44 en vez de 38 %."
+          },
+          "leaf": {
+            "title": "Ida y vuelta por motor y batería: 70 %",
+            "setting": "El puerto de la página. De la parte que vuelve se han descontado neumáticos y aire.",
+            "reads": "En ida y vuelta, el rendimiento de la frenada llega al 70 %.",
+            "why": "Prueba que cada paso por motor y batería cuenta exactamente una vez: 0,84 · 0,84 = 70,6 %. El valor 0,84 se eligió según esta fuente."
+          },
+          "limit": {
+            "title": "Cargada con 15,9 kW: 2,224 kWh",
+            "setting": "El puerto con un 12 % de pendiente; la batería admite como máximo 15,9 kW.",
+            "reads": "Esa fue la mayor potencia que entró en la batería del Dacia Spring en la bajada.",
+            "why": "Prueba el límite: sin él volverían 3,564 kWh.",
+            "step": "Las ruedas darían más, así que la batería carga toda la bajada con 15,9 kW. Con un 12 %, 1000 m de altura son 8,393 km de camino, a 60 km/h 8,393 min. 15,9 kW · 8,393/60 h = 2,224 kWh."
+          },
+          "gentle": {
+            "title": "Demasiado suave: −2,074 kWh",
+            "setting": "Un 2 % de pendiente y 100 km/h.",
+            "reads": "La resistencia de rodadura es cerca de una centésima del peso; la del aire, ½·c_d·A·ρ·v².",
+            "why": "Prueba el caso en que cuesta abajo no vuelve nada: el rendimiento tiene entonces que dividir y no multiplicar.",
+            "step": "Peso 17 658 N. La altura da 17,658 MJ, los neumáticos se llevan 8,829 MJ en 50 km de camino horizontal, y el aire, con 301,95 N en 50,01 km, 15,101 MJ. Faltan 6,272 MJ = 1,742 kWh; divididos por 0,84 son 2,074 kWh."
+          }
+        }
+      },
+      "symbols": {
+        "recuperation_q": "parte que vuelve",
+        "recuperation_eta": "rendimiento entre batería y ruedas, en cada sentido",
+        "recuperation_m": "masa del coche",
+        "recuperation_g": "aceleración de la gravedad",
+        "recuperation_alpha": "ángulo de la pendiente",
+        "recuperation_F": "fuerza de neumáticos y aire juntos",
+        "recuperation_Eup": "electricidad que cuesta la subida",
+        "recuperation_s": "camino por lado",
+        "recuperation_Pmax": "potencia máxima que admite la batería",
+        "recuperation_v": "velocidad",
+        "recuperation_h": "altura del puerto",
+        "recuperation_Edown": "electricidad que vuelve cuesta abajo"
+      }
+    }
+  }
+}

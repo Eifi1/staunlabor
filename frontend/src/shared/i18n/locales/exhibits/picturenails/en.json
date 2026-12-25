@@ -1,0 +1,139 @@
+{
+  "experiments": {
+    "picturenails": {
+      "at": {
+        "wall": "A picture hangs on a cord. Both its ends are fixed to the frame, and in between it runs round two nails. Pull out one nail, and usually the other still holds.",
+        "play": "Wind the cord so that the picture hangs on both nails and falls whichever of the two you pull."
+      },
+      "view_scene": "A picture on a cord wound round numbered nails, each turn in the colour of its nail",
+      "play": {
+        "title": "Wind and pull",
+        "hint": "Wind the cord round the nails, read from left to right. Then pull a nail.",
+        "nails": "Number of nails",
+        "nail": "Nail {{nail}}",
+        "wind": "Clockwise round nail {{nail}}",
+        "wind_back": "Counterclockwise round nail {{nail}}",
+        "pull": "Pull nail {{nail}}",
+        "unwind": "Unwind the cord",
+        "back": "Put the nails back",
+        "caption": "Later turns round the same nail lie further out. This is reckoned without friction: a real cord can jam.",
+        "turns_tile": "Turns",
+        "left_tile": "Of these, left",
+        "net_tile": "Nail {{nail}}: there minus back",
+        "enough": "It falls without nail: {{sets}}",
+        "presets": {
+          "usual": "As usual",
+          "any_one": "Any single one drops it",
+          "any_two": "It takes two to drop it",
+          "any_three": "It takes three to drop it"
+        },
+        "status": {
+          "none": "The cord goes round no nail: the picture lies on the floor.",
+          "moving": "Nail {{nail}} is out. Whatever undoes itself draws back.",
+          "hangs": "The picture hangs. Turns: {{turns}}. Pull a nail.",
+          "falls": "The picture falls: without nail {{nails}} no turn is left.",
+          "still": "The picture still hangs. Turns left without nail {{nails}}: {{turns}}."
+        }
+      },
+      "word": {
+        "label": "The way of the cord, turn by turn",
+        "clockwise": "Nail {{nail}}, clockwise",
+        "counter": "Nail {{nail}}, counterclockwise",
+        "gone": "{{turn}}, undone"
+      },
+      "symbols": {
+        "x1": "one turn clockwise round nail 1",
+        "x2": "one turn clockwise round nail 2",
+        "back1": "the same turn counterclockwise",
+        "back2": "the same turn counterclockwise",
+        "one": "the cord goes round no nail",
+        "PQ": "two windings that share no nail",
+        "backPQ": "the same windings backwards",
+        "L1": "turns when nail after nail is added",
+        "L2": "turns when halves are put together",
+        "n": "number of nails"
+      },
+      "model": {
+        "word": "Write down the way of the cord, from its left end at the frame to its right one. Each turn round a nail is a sign: x₁ means once clockwise round nail 1, x₁⁻¹ once counterclockwise. The winding becomes a word.",
+        "cancel": "Two rules are enough. Where a turn and its opposite round the same nail stand side by side, they undo each other: the cord slips off the nail. And pulling a nail strikes out all its signs. If no sign is left, the picture falls. Otherwise it hangs.",
+        "trick": "The trick: round nail 1, round nail 2, back round nail 1, back round nail 2. Nowhere does a turn stand beside its opposite, so the cord holds. In mathematics such a word is called a commutator.",
+        "without": "Without nail 1 the two turns round nail 2 stand side by side and undo each other. Without nail 2 the same happens to those round nail 1.",
+        "order": "If you only count, you get zero from the start: round each nail once there and once back. What holds the picture is the order alone. In a sum it may be changed, with the cord it may not: first nail 1 and then nail 2 is a different way from the reverse.",
+        "rings": "Imagine both nails bent into large rings and the cord closed, and the trick becomes the pattern of the Borromean rings: three rings hold together although no two of them are linked. According to Erik Demaine and his co-authors, the puzzle of the two nails was posed by A. Spivak in 1997.",
+        "real": "The model knows no friction. A real cord can jam, and then it needs help: when Demaine performs the trick, the rope is untangled and pulled at its ends. Nail heads on which the cord would catch are missing here too.",
+        "knots": "With a knot it is the other way round, friction is just what holds it:"
+      },
+      "computed": {
+        "search": "The page reads the word from left to right and strikes out neighbours that undo each other until nothing more goes. A test of this page tries out all short words. For two nails it cannot be done with fewer than four turns; with four there are 108 words without such neighbours, and 8 of them do it. For three nails ten turns are the fewest.",
+        "more": "For more nails, windings are put into the trick in their turn. If P comes undone or Q comes undone, the whole undoes itself.",
+        "long": "If nail after nail is added, it takes L₁ turns, more than twice as many with each nail. If two halves of the same size are put together each time, it takes only L₂. This second formula holds for 2, 4, 8, 16 and so on nails.",
+        "picture": "Only the word is reckoned with. How wide the loops are and how long each step takes was chosen. Which piece of cord lies in front does not matter, because both ends are at the picture.",
+        "left_out": "Left out are friction, the cord’s thickness and stiffness, and the picture’s weight. The page takes no more than 24 turns."
+      },
+      "table": {
+        "nails": "nails",
+        "one_by_one": "nail by nail",
+        "by_halves": "in halves",
+        "caption": "How many turns the two ways of building take so that the picture falls as soon as any nail is gone."
+      },
+      "sweet": {
+        "answer": "Yes. Wind the cord clockwise round nail 1, then the same round nail 2, then counterclockwise round nail 1, and last counterclockwise round nail 2.",
+        "how": "Each nail keeps the other’s turn there apart from its turn back. When one is gone, there and back meet at the other and undo each other.",
+        "try": "It works by hand too, with a second person’s fingers as nails. For three nails, just under a metre of cord was enough for the authors.",
+        "two": "The opposite works too: on three nails the picture can forgive any single missing nail and fall only without two. Demaine and his co-authors proved that every such rule can be wound, as long as a fallen picture need not hang again when more nails are pulled."
+      }
+    },
+    "checks": {
+      "cases": {
+        "picturenails": {
+          "trick": {
+            "title": "The trick: either nail drops the picture",
+            "setting": "Two nails, four turns: 1 there, 2 there, 1 back, 2 back.",
+            "reads": "Demaine and others: if either nail is removed, everything cancels and the picture falls.",
+            "why": "Counts the single nails without which the picture falls. There must be 2, and with both it must hang."
+          },
+          "three": {
+            "title": "Three nails: ten turns",
+            "setting": "Three nails, ten turns.",
+            "reads": "Demaine and others: built nail by nail, the winding has 2ⁿ + 2ⁿ⁻¹ − 2 signs, and it falls whichever nail is removed.",
+            "why": "Checks the way of building and also that the picture falls without any single nail. Otherwise this would say zero."
+          },
+          "four_long": {
+            "title": "Four nails, nail by nail: 22 turns",
+            "setting": "Four nails, 22 turns.",
+            "reads": "Demaine and others: 2ⁿ + 2ⁿ⁻¹ − 2 signs; for four nails they give 22.",
+            "why": "Checks the long way of building, where an order reversed wrongly would show."
+          },
+          "four_short": {
+            "title": "Four nails in halves: 16 turns",
+            "setting": "Four nails, 16 turns.",
+            "reads": "Demaine and others: this sequence has 16 signs instead of the 22.",
+            "why": "Checks the short way of building: 6 turns fewer, and the picture still falls without any single nail."
+          },
+          "two_of_three": {
+            "title": "It takes two of three to drop it",
+            "setting": "Three nails, six turns: 1, 2, 3 there, then 1, 2, 3 back.",
+            "reads": "Demaine and others, puzzle 2: without any two nails the picture falls, without any single one it hangs.",
+            "why": "Also checks when the picture has to stay up. If it fell too easily, there would be more than 4.",
+            "step": "From three nails seven different groups can be pulled: three single ones, three pairs and all three. It should fall for the three pairs and for all three, so for 4."
+          },
+          "mixed": {
+            "title": "Nail 1, or 2 and 3 together",
+            "setting": "Three nails, six turns: 1, 2, 3 there, then 1, 3, 2 back.",
+            "reads": "Demaine and others, puzzle 3: without the first nail the picture falls, also without the second and third together, but not without one of these alone.",
+            "why": "Differs from the case before only in the order of the last two turns. Anyone who ignores the order gets the same result twice.",
+            "step": "Four of the seven groups contain nail 1. The pair of 2 and 3 is added: 5 in all."
+          }
+        }
+      },
+      "symbols": {
+        "picturenails_x1": "one turn clockwise round nail 1",
+        "picturenails_x2": "one turn clockwise round nail 2",
+        "picturenails_x3": "one turn clockwise round nail 3",
+        "picturenails_back": "the same turn counterclockwise, for each nail",
+        "picturenails_turns": "number of turns",
+        "picturenails_n": "number of nails"
+      }
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "experiments": {
+    "cableecho": {
+      "at": {
+        "cable": "A cable lies under the road, and somewhere it is broken. There is nothing to see, and nobody wants to dig up 3 km of road. So a device at one end sends in a short pulse of voltage and waits for what comes back.",
+        "you": "Here you see the cable in the ground and, below it, the voltage the device measures. You choose the fault and its place. And you set the speed the device reckons with."
+      },
+      "view_scene": "Above, the cable in the ground with the fault and the pulse; below, the voltage at the device over time",
+      "view_trick": "The place of the break as measured from one end and from the other, over the speed set; the lines cross at the true speed",
+      "scene": {
+        "device": "Device",
+        "open": "Break at {{m}} m",
+        "short": "Short circuit at {{m}} m",
+        "joint": "Bad joint at {{m}} m",
+        "leak": "Leak at {{m}} m",
+        "sound": "Open end at {{m}} m",
+        "shows": "Device shows {{m}} m",
+        "voltage": "Voltage at the device",
+        "time": "Time since the pulse, µs"
+      },
+      "chart": {
+        "near": "from A",
+        "far": "from B",
+        "both": "from both",
+        "place": "Place, m from A",
+        "speed": "speed set, share of light’s"
+      },
+      "play": {
+        "title": "Send a pulse into the cable",
+        "hint": "Choose a fault and let the pulse run. Then change the speed on the device: it would have you dig in the wrong place.",
+        "kind": "The fault",
+        "kinds": {
+          "open": "Break",
+          "short": "Short circuit",
+          "joint": "Bad joint",
+          "leak": "Leak",
+          "sound": "No fault"
+        },
+        "caption": "The whole trace takes {{us}} µs in reality and {{s}} s here. Its time axis is laid so that every first echo begins right under its fault. The triangle shows where the device would have you dig; if that is beyond the cable, it stands at the right edge.",
+        "place_m": "Place of the fault",
+        "place_m_hint": "How far the fault is from the device, along the cable.",
+        "ohm": "Resistance of the fault",
+        "ohm_hint": "Only for the joint and the leak. In a joint a large resistance disturbs more, in a leak a small one.",
+        "set_factor": "Speed set on the device",
+        "set_factor_hint": "The device uses it to turn the time into a place; a share of the speed of light. It has to fit the cable.",
+        "factor": "Speed in the cable",
+        "factor_hint": "How fast the pulse really runs, as a share of the speed of light. A power cable has 0.57, a telephone cable with polyethylene 0.66.",
+        "length_m": "Length of the cable",
+        "length_m_hint": "From the device to the other end, which is open.",
+        "width_us": "Length of the pulse",
+        "width_us_hint": "A long pulse hides faults close by, for it is still going out when their echo arrives.",
+        "loss_db_km": "Loss",
+        "loss_db_km_hint": "How much weaker the pulse gets on every kilometre, there and back. In reality a short pulse loses more than a long one.",
+        "echo": "Echo after",
+        "near": "Device at end A",
+        "far": "Device at end B",
+        "far_note": "{{sum}} m together; the cable has {{length}} m",
+        "both": "From both readings",
+        "both_none": "no fault",
+        "blind": "Blind spot",
+        "blind_note": "in front of the device",
+        "unread": "echo too weak",
+        "status": {
+          "open": "After {{us}} µs {{percent}} % of the pulse comes back, upright: a break. The device shows {{m}} m.",
+          "short": "After {{us}} µs {{percent}} % of the pulse comes back, upside down: a short circuit. The device shows {{m}} m.",
+          "joint": "After {{us}} µs {{percent}} % of the pulse comes back, upright as from a break. The rest runs on. The device shows {{m}} m.",
+          "leak": "After {{us}} µs {{percent}} % of the pulse comes back, upside down as from a short circuit. The rest goes through the leak or runs on. The device shows {{m}} m.",
+          "sound": "Only after {{us}} µs does {{percent}} % of the pulse come back, from the open end. The device shows {{m}} m.",
+          "lost": "Less than a thousandth of the pulse comes back from the fault. The device does not find it this way.",
+          "blind": "The echo begins after only {{us}} µs, while the pulse is still going out. The two overlap, and the place is hard to read.",
+          "too_far": "That is {{off}} m too far: the speed set on the device is too high.",
+          "too_near": "That is {{off}} m short: the speed set on the device is too low."
+        }
+      },
+      "sweet": {
+        "trick": "The device measures nothing but a time. The pulse runs to the break, cannot go on there and turns back. In this cable it covers 171 m in every microsecond; since it has to go there and back, each microsecond stands for 85 m. So 12 µs mean that the break is 1025 m away.",
+        "wrong": "But one has to know the speed, and it differs from cable to cable. If the device reckons with 0.60 instead of 0.57 of the speed of light here, it shows 1079 m, and one digs 54 m off. Measured from the other end it is 2079 m instead of 1975. Together that would make a cable of 3158 m. But it has 3000. The error gives itself away, and with the known length it cancels out.",
+        "caption": "This page’s cable, 3000 m long, the break at 1025 m. Each line shows where it is by the measurement from one end, depending on the speed set. Only at the true speed do A and B agree (dot). Dashed: the place from both readings together, the same at every speed.",
+        "both": "The true place: both readings are wrong by the same factor, and in the ratio it cancels. One need not know the speed at all, only the length."
+      },
+      "model": {
+        "intro": "The model takes a uniform cable in which every pulse keeps its shape. It is a wave of voltage and current and runs equally fast everywhere. The device clocks the time until the echo.",
+        "place": "The place the device shows: the speed set times the time, divided by two because the pulse goes there and back.",
+        "speed": "How fast a pulse runs depends mostly on the insulation. 0.57 of the speed of light is a table’s value for a medium-voltage cable. In a telephone cable with 0.66 the same 12 µs would stand for 1187 m. The maker Megger reckons that the speed may be known only to 1 %: that is 10 m on a kilometre.",
+        "resistance": "Why does anything come back at all? In a wave, voltage and current stand in a fixed ratio, the characteristic impedance Z₀, here 33 Ω. Where the wave meets a different resistance Z, the ratio no longer fits. A part of the wave has to turn back.",
+        "share": "The share of the pulse that comes back. If Z equals Z₀, nothing does.",
+        "signs": "The sign gives the fault away. At a break Z is infinitely large, the whole pulse comes back upright, and for a moment the voltage there doubles. At a short circuit Z is naught: the voltage there has to stay naught, and the pulse turns back upside down.",
+        "faults": "The resistance the wave meets at a bad joint and at a leak. In the joint R lies in front of the rest of the cable, in the leak beside it. With R = 33 Ω a third comes back both times, upright from the joint, upside down from the leak.",
+        "loss": "On its way the pulse gets weaker. With 3 dB a kilometre, as a report calculated for a pulse of 0.1 µs in a power cable, 49 % still arrive from the break at 1025 m, and 13 % from the open end of a sound cable. In reality the pulse also gets wider and rounder. That is missing here.",
+        "blind": "Faults very close by hide. As long as the pulse is still going out, their echo is lost in it. At 0.5 µs this blind spot reaches 43 m, at 2 µs 171 m. So a short pulse sees closer, but in reality it weakens sooner on its way.",
+        "to_ultrasound": "The same with sound, inside the body:",
+        "to_powerline": "What a line loses in service, and why it needs a high voltage:"
+      },
+      "computed": {
+        "system": "Voltage and current on the cable obey the wave equation. Its solutions are pulses that run to the right and to the left without disturbing one another. So it is computed without time steps: at every place the pulses that are there at the moment are added up.",
+        "waves": "Between the device and the fault, at first without losses: the pulse on its way out and its echo on the way back.",
+        "solved": "Every pulse is half a sine wave, weakened according to the way it has behind it. What a joint or a leak lets through runs to the open end, turns back and goes to and fro between the two. At every return some of it reaches the device. These echoes are counted until less than a hundred-thousandth is left.",
+        "left_out": "Not in the model: that quick pulses are weakened and smeared more, the noise, branches and further joints. The device is matched exactly to the cable here; in reality its leads ring and make the first metres unreadable. And a cable does not always lie straight: what is measured is its length, not the road’s."
+      },
+      "symbols": {
+        "rho": "share of the pulse that comes back",
+        "Z": "resistance the wave meets",
+        "Z0": "characteristic impedance of the cable",
+        "ZM": "this resistance at the joint",
+        "ZL": "this resistance at the leak",
+        "R": "resistance of the fault itself",
+        "s": "place the device shows",
+        "kset": "speed set on the device, as a share of c",
+        "c": "speed of light in a vacuum",
+        "t": "time from the pulse to the echo",
+        "u": "voltage on the cable",
+        "f": "shape of the pulse as the device sends it",
+        "x": "distance from the device along the cable",
+        "tnow": "time since the pulse",
+        "d": "true place of the fault, from end A",
+        "v": "speed of the pulse in the cable",
+        "L": "length of the cable",
+        "sA": "reading from end A",
+        "sB": "reading from end B"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cableecho": {
+          "reading": {
+            "title": "Wrong speed: 624.8 instead of 609.6 m",
+            "setting": "A cable of 5000 feet with a break at 2000 feet. The cable has 0.6, the device is set to 0.615; the ratio follows from the example, the 0.6 is chosen.",
+            "reads": "The place the device at end A shows.",
+            "why": "Checks that a speed set too high shifts the place as far as in a maker’s example."
+          },
+          "corrected": {
+            "title": "From both ends: 609.6 m",
+            "setting": "The same cable with the same wrong speed.",
+            "reads": "The place from both readings and the length of the cable.",
+            "why": "Checks this page’s trick: with both readings the wrong speed drops out."
+          },
+          "time": {
+            "title": "There and back: 12.00 µs",
+            "setting": "This page’s cable, the break at 1025 m, speed 0.57.",
+            "reads": "The time until the echo begins.",
+            "why": "Checks the figure this page begins with.",
+            "step": "The source reckons the speed from length and time and explains the factor of two by the way there and back. Solved for the time: twice the way over the speed. Its printed formula has “/ 2” where by that explanation it must be “times 2”."
+          },
+          "joint": {
+            "title": "Joint of 66 Ω: half comes back",
+            "setting": "A bad joint of 66 Ω in the cable of 33 Ω, without loss.",
+            "reads": "The height of the first echo, as a share of the pulse.",
+            "why": "Checks the formula for the echo at a fault that throws back only a part.",
+            "step": "The wave meets the joint and behind it the rest of the cable, which acts on it like 33 Ω. The two are in series: 66 + 33 = 99 Ω. Put into the source’s formula: (99 − 33)/(99 + 33) = 0.5."
+          },
+          "half": {
+            "title": "Half is left after 6700 feet",
+            "setting": "A pulse of 0.1 µs, 0.9 dB lost on 1000 feet, the break halfway: 2042 m there and back.",
+            "reads": "The height of the echo, as a share of the pulse.",
+            "why": "Checks that the loss counts on the way there and on the way back. The source rounds to 6700 feet; 0.5 % is allowed."
+          },
+          "blind": {
+            "title": "Blind spot in a coaxial cable: 135 m",
+            "setting": "A pulse of 1 µs in a coaxial cable with speed 0.85.",
+            "reads": "The length of the blind spot in front of the device.",
+            "why": "Compares the model’s blind spot, 127 m, with a maker’s typical value. The maker does not give the speed of the cable; 0.85 is its example for a coaxial cable. 6 % is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "cableecho_sA": "reading from end A",
+        "cableecho_sB": "reading from end B",
+        "cableecho_d": "true place of the fault, from end A",
+        "cableecho_L": "length of the cable",
+        "cableecho_c": "speed of light in a vacuum",
+        "cableecho_t": "time from the pulse to the echo",
+        "cableecho_rho": "share of the pulse that comes back",
+        "cableecho_Z": "resistance the wave meets",
+        "cableecho_Z0": "characteristic impedance of the cable",
+        "cableecho_R": "resistance of the fault itself",
+        "cableecho_k": "speed in the cable, as a share of c",
+        "cableecho_u": "share of the pulse left after the way 2d",
+        "cableecho_b": "length of the blind spot",
+        "cableecho_w": "length of the pulse"
+      }
+    }
+  }
+}

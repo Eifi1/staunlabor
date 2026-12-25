@@ -1,0 +1,152 @@
+{
+  "experiments": {
+    "bloodflow": {
+      "at": {
+        "probe": "A probe sends ultrasound into an artery, a tone nobody hears. The blood throws a small part of it back. Because it moves, this echo is a little higher than the probe’s tone, or lower if the blood flows away.",
+        "you": "Here you hold the probe. You set its angle, the blood’s speed and the probe’s tone. Turn the sound on and you hear the difference in time with the heart."
+      },
+      "view_scene": "Above, the artery with the flowing blood and the probe at its angle; below, the difference between echo and probe over one heartbeat",
+      "view_trick": "The error in the speed over the angle, if the angle is taken 5° too large: moderate up to 60°, then rising steeply",
+      "scene": {
+        "angle": "Angle {{deg}}°",
+        "probe": "Probe",
+        "flow": "The blood flows to the right, now at {{v}} cm/s",
+        "difference": "Echo minus the probe’s tone, as read, kHz",
+        "time": "time in the heartbeat, s"
+      },
+      "chart": {
+        "off": "speed read too high, by %",
+        "angle": "true angle"
+      },
+      "play": {
+        "title": "Hold the probe to the artery",
+        "hint": "Set the angle to 90° and then to 45°. Once the difference vanishes, once the curve’s peak jumps to the other side.",
+        "caption": "In colour: what the instrument reads. Thin: the real difference, as far as it fits the picture. Dashed: plus and minus half the pulse rate; only between them can the instrument read. The blood cells are drawn much too large and much too slow.",
+        "angle_deg": "Angle to the flow",
+        "angle_deg_hint": "At 0° the blood flows straight at the probe, at 90° across it, at 180° straight away from it.",
+        "peak_cm_s": "Blood’s speed, peak",
+        "peak_cm_s_hint": "72 cm/s was the mean in the left carotid artery of 50 healthy men. At its slowest the blood here always has 29% of the peak.",
+        "mhz": "Probe’s tone",
+        "mhz_hint": "In millions of oscillations a second. A higher tone makes the difference larger, and the speed that can be read smaller.",
+        "pulses_khz": "Pulse rate",
+        "pulses_khz_hint": "Thousand pulses a second. With more pulses the instrument reads faster blood, but unambiguously only from less deep.",
+        "volume": "Volume",
+        "sound_hint": "The difference as a tone, as high as the instrument reads it. In an artery not all blood flows equally fast. There it hisses instead of whistling.",
+        "shift": "Difference at the peak",
+        "read": "The instrument reads",
+        "speed": "From that, the speed",
+        "limit": "Fastest speed readable",
+        "depth": "Unambiguous to a depth of",
+        "off": "Error, angle 5° too large",
+        "off_none": "cannot be said so near 90°",
+        "across": "nothing to read across the flow",
+        "status": {
+          "silent": "The echo is as good as level with the probe’s tone. There is no audible tone, although the blood is flowing.",
+          "toward": "At the peak the echo is {{hz}} Hz higher than the probe’s tone. With the angle this gives a speed of {{speed}} cm/s.",
+          "away": "At the peak the echo is {{hz}} Hz lower than the probe’s tone: the blood flows away from it, at {{speed}} cm/s.",
+          "backwards": "At the peak the difference is {{hz}} Hz, more than half the pulse rate, {{limit}} Hz. The instrument reads {{read}} cm/s instead of {{speed}}: the blood seems to flow backwards.",
+          "slower": "At the peak the difference is {{hz}} Hz, more than half the pulse rate, {{limit}} Hz. The instrument reads {{read}} cm/s instead of {{speed}}, much too little."
+        }
+      },
+      "sweet": {
+        "trick": "The echo is hardly higher than the probe’s tone: with the values this page starts from, 5,000,000 Hz become 5,002,338 Hz at the peak of the heartbeat. A tone is hard to measure that precisely. So one mixes the echo with the tone sent out. Together the two swell and fade 2338 times a second, and that is a tone one can hear.",
+        "speed": "The blood’s speed, from the difference measured. The instrument knows the probe’s tone; the angle it has to be told.",
+        "angle": "Much hangs on the angle. At 90° the difference vanishes, however fast the blood flows. And the nearer one gets to that angle, the dearer a mistake becomes. Take the angle 5° too large, and at 30° you read 6% too much, at 60° 18%, and at 80° almost double. A professional review therefore asks for an angle below 60°.",
+        "caption": "By how much the speed comes out too high if one takes the angle 5° too large."
+      },
+      "model": {
+        "intro": "The tone is shifted twice. If the blood flows towards the probe, it meets more waves each second than the probe sends out. And while it throws them back it flows on and crowds them once more. Both times it is almost the same amount, hence the two in the formula.",
+        "shift": "By this much the echo is higher than the probe’s tone; a minus means lower. Only the part of the speed that points towards the probe counts.",
+        "angle": "That one can hear it comes from the sizes. Blood flows at 0.72 m/s, sound runs at 1540 m/s, and the probe oscillates five million times a second. At 60° that makes 2338 Hz at the peak of the heartbeat and 682 Hz at the slowest moment, both well within hearing.",
+        "pulses": "So that the instrument knows how deep an echo comes from, it sends pulses and waits. It thus learns of the difference only once a pulse. Until the next pulse the oscillation of the difference may get on by half a turn at most. Otherwise there is no telling whether it ran forwards or backwards.",
+        "read": "What the instrument reads: the real difference, moved by as many whole pulse rates as it takes to fall between the two limits.",
+        "wheel": "At the start of this page the limit is 3000 Hz. Tilt the probe from 60° to 45°, and the difference at the peak grows to 3306 Hz. What is read is −2694 Hz, and 72 cm/s forwards become 59 cm/s backwards. Only the peak jumps over; where the blood flows more slowly the curve is right.",
+        "depth": "More pulses help, but not without end: the echo should be back before the next pulse goes out. At 6000 pulses a second that reaches 12.8 cm deep, at 8000 only 9.6 cm.",
+        "fastest": "The fastest blood that is still read correctly. A lower tone of the probe helps too: straight on, at 0°, 72 cm/s are read wrongly at 5 MHz even with 8000 pulses, and correctly at 4 MHz.",
+        "cells": "The echo comes from the red blood cells. Shigeo Satomura, who with Ziro Kaneko in Japan built the first instrument of this kind, still took the noise for eddies in the blood. Only Kanemasa Kato in Osaka made clear that it comes from the blood cells, moving at different speeds.",
+        "to_doppler": "The same effect with a horn, and what happens faster than sound:",
+        "to_ultrasound": "How such echoes become a picture:",
+        "to_strobe": "A wheel, too, seems to turn backwards if one sees it too seldom:"
+      },
+      "computed": {
+        "beat": "The heart beats once a second here. The curve of the speed is chosen for this page and is no measurement. Only its two ends are measured, 72 and 21 cm/s: means from the left common carotid artery of 50 healthy men in Bangladesh.",
+        "curve": "The blood’s speed during one beat: in 0.12 s from the slowest value to the peak, then gradually back.",
+        "closed": "All the rest is formulas, without time steps. The formula for the difference is an approximation. Here it departs from the exact one by at most 0.13%. Sound has 1540 m/s everywhere.",
+        "left_out": "Not in the model: that the blood flows more slowly at the edge than in the middle. An instrument therefore hears many tones at once. The movement of the artery’s wall, the damping, the noise and the width of the beam are missing too. Whether the blood comes or goes, only the curve shows here; the tone sounds the same both times. The page explains a way of measuring and judges no artery."
+      },
+      "symbols": {
+        "shift": "difference between the echo and the probe’s tone",
+        "read": "difference as the instrument reads it",
+        "rate": "pulse rate: pulses a second",
+        "c": "speed of sound in tissue",
+        "f0": "the probe’s tone",
+        "theta": "angle between the flow and the way to the probe",
+        "v": "the blood’s speed",
+        "d": "depth the echo comes from",
+        "N": "whole number the difference is moved by",
+        "vmax": "fastest blood read correctly",
+        "vt": "the blood’s speed at the moment t",
+        "vs": "slowest speed in the beat",
+        "vp": "speed at the peak",
+        "t": "time since the beat began",
+        "tau": "time to the peak"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "bloodflow_shift": "difference between the echo and the probe’s tone",
+        "bloodflow_read": "difference as the instrument reads it",
+        "bloodflow_rate": "pulse rate: pulses a second",
+        "bloodflow_c": "speed of sound in tissue",
+        "bloodflow_f0": "the probe’s tone",
+        "bloodflow_theta": "angle between the flow and the way to the probe",
+        "bloodflow_v": "the blood’s speed",
+        "bloodflow_d": "depth the echo comes from",
+        "bloodflow_q": "share by which the speed is read too high"
+      },
+      "cases": {
+        "bloodflow": {
+          "echo": {
+            "title": "A textbook’s example: 649 Hz",
+            "setting": "Blood at 20 cm/s straight at the probe, a probe of 2.5 MHz.",
+            "reads": "This is how large the difference is when the blood flows straight at the probe. OpenStax takes 1540 m/s in tissue and finds a beat of 649 Hz between the echo and the probe’s tone.",
+            "why": "The textbook works the two shifts out one by one. Checks that the formula’s factor of two is right; 0.1% is allowed, since the source rounds."
+          },
+          "across": {
+            "title": "Across the flow: nothing",
+            "setting": "The probe exactly across the flow, at 90°.",
+            "reads": "The difference grows with the cosine of the angle, and at 90° that is naught. By the source it then looks as though nothing flowed in the vessel.",
+            "why": "Checks that flowing blood vanishes at this angle, as the source says."
+          },
+          "twice": {
+            "title": "At least two pulses an oscillation",
+            "setting": "2000 pulses a second, 5 MHz, 60°. The speed is chosen so that the peak lies exactly at the limit.",
+            "reads": "Every oscillation of the difference must be sampled at least twice. For 1000 Hz the source names at least 2000 pulses a second.",
+            "why": "Checks the instrument’s limit on the source’s example: 1000 Hz need at least 2000 pulses a second."
+          },
+          "backwards": {
+            "title": "Too fast: −2400 instead of 3600 Hz",
+            "setting": "Blood at 110.88 cm/s at 60° and 5 MHz, 6000 pulses a second.",
+            "reads": "What lies beyond the limit the instrument reads moved by a whole pulse rate. By the sources it so always appears within the limits.",
+            "why": "Checks that blood too fast appears with the right amount and the wrong sign.",
+            "step": "The speed formula gives 3600 Hz. By the sources a difference appears moved by whole pulse rates within the limits ±3000 Hz. One pulse rate less: 3600 − 6000 = −2400 Hz."
+          },
+          "depth": {
+            "title": "8000 pulses reach 9.6 cm deep",
+            "setting": "8000 pulses a second, that is one every 125 µs.",
+            "reads": "The sound goes there and back and takes the time 2d/c for it. From the greatest depth d the echo arrives just before the next pulse.",
+            "why": "Checks what more pulses cost.",
+            "step": "The source gives the time to the echo, t = 2d/c. It may be at most as long as the gap between two pulses. Solved for the depth: 1540 m/s · 125 µs / 2 = 9.625 cm."
+          },
+          "angle": {
+            "title": "5° off at 60°: 18% too much",
+            "setting": "The probe at 60°; the instrument has been told 65°.",
+            "reads": "The instrument divides the difference by the cosine of the angle it has been told. If that is 5° too large, it reads the speed too high by the share q.",
+            "why": "Checks the figure with which this page warns of steep angles.",
+            "step": "The measured difference stays the same; the instrument only divides by the wrong cosine. From the source’s formula follows the ratio of the two speeds: cos 60° / cos 65° = 1.183."
+          }
+        }
+      }
+    }
+  }
+}
