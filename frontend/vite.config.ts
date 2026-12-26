@@ -58,6 +58,10 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       output: {
+        // Every module runs in the order its imports say, whichever chunk it stands in:
+        // with the groups below and without this, the charts' chunk called a helper before
+        // it was there, and the 145 pages with a chart broke in the built site alone.
+        strictExecutionOrder: true,
         codeSplitting: {
           // A group takes what it names and nothing with it: its dependencies along, the
           // charts' chunk held helpers the shell needs too, and every page loaded recharts.
