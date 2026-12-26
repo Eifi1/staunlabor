@@ -29,7 +29,7 @@ const BEER = "#d99a2b";
 /** The bubbles drawn: how many at first, their radius at first and at the end. */
 const BUBBLES = { count: 150, from: 2, to: 5 };
 
-const minutesX = (s: number) => PLOT.left + (s / TIME_S[1]) * (PLOT.right - PLOT.left);
+const minutesX = (s: number, left = PLOT.left) => left + (s / TIME_S[1]) * (PLOT.right - left);
 const cmY = (cm: number) => VIEW.base - cm * VIEW.cm;
 const MINUTES = [0, 1, 2, 3, 4, 5, 6] as const;
 
@@ -107,12 +107,12 @@ function marksOf(setup: Setup) {
   return marks.filter(({ s }) => s <= TIME_S[1]);
 }
 
-function TimeAxis({ base, name }: { base: number; name: string }) {
+function TimeAxis({ base, name, left }: { base: number; name: string; left?: number }) {
   const locale = useLocale();
   return (
     <g fontSize={FONT} className="fill-current">
       {MINUTES.map((m) => (
-        <text key={m} x={minutesX(60 * m)} y={base + 16} textAnchor="middle">
+        <text key={m} x={minutesX(60 * m, left)} y={base + 16} textAnchor="middle">
           {formatNumber(m, 0, locale)}
         </text>
       ))}
@@ -199,15 +199,15 @@ export function FoamView({ setup }: { setup: Setup }) {
   );
 }
 
-/** The three beers on a height axis on which every halving is one equal step down. */
-const LOG = { height: 246, top: 46, base: 200, highest: 20, lowest: 0.4 };
+/** The three beers on a height axis on which every halving is one equal step down; no mug stands beside it. */
+const LOG = { left: 40, height: 246, top: 46, base: 200, highest: 20, lowest: 0.4 };
 const logY = (cm: number) =>
   LOG.base -
   (Math.log(Math.max(LOG.lowest, cm) / LOG.lowest) / Math.log(LOG.highest / LOG.lowest)) * (LOG.base - LOG.top);
 const THREE: readonly { beer: Beer; hue: number; at: number; dash?: string }[] = [
-  { beer: "erdinger", hue: 2, at: 100 },
-  { beer: "augustiner", hue: 4, at: 184, dash: "7 3" },
-  { beer: "budvar", hue: 1, at: 280, dash: "2 3" },
+  { beer: "erdinger", hue: 2, at: 40 },
+  { beer: "augustiner", hue: 4, at: 140, dash: "7 3" },
+  { beer: "budvar", hue: 1, at: 250, dash: "2 3" },
 ];
 
 /** All readings with the best law of halves through each beer, straight on this axis. */
@@ -224,20 +224,20 @@ export function HalvesChart() {
       data-no-dock
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <text x={100} y={13} fontSize={FONT} className="fill-current">
+      <text x={12} y={13} fontSize={FONT} className="fill-current">
         {c("height")}
       </text>
       {[0.5, 1, 2, 4, 8, 16].map((cm) => (
         <g key={cm}>
-          <line x1={PLOT.left} y1={logY(cm)} x2={PLOT.right} y2={logY(cm)} stroke="currentColor" strokeOpacity={0.2} />
-          <text x={PLOT.left - 6} y={logY(cm) + 4} fontSize={FONT} textAnchor="end" className="fill-current">
+          <line x1={LOG.left} y1={logY(cm)} x2={PLOT.right} y2={logY(cm)} stroke="currentColor" strokeOpacity={0.2} />
+          <text x={LOG.left - 6} y={logY(cm) + 4} fontSize={FONT} textAnchor="end" className="fill-current">
             {formatNumber(cm, cm < 1 ? 1 : 0, locale)}
           </text>
         </g>
       ))}
-      <line x1={PLOT.left} y1={LOG.top} x2={PLOT.left} y2={LOG.base} stroke="currentColor" />
-      <line x1={PLOT.left} y1={LOG.base} x2={PLOT.right} y2={LOG.base} stroke="currentColor" />
-      <TimeAxis base={LOG.base} name={c("time")} />
+      <line x1={LOG.left} y1={LOG.top} x2={LOG.left} y2={LOG.base} stroke="currentColor" />
+      <line x1={LOG.left} y1={LOG.base} x2={PLOT.right} y2={LOG.base} stroke="currentColor" />
+      <TimeAxis base={LOG.base} name={c("time")} left={LOG.left} />
       {THREE.map(({ beer, hue: index, at, dash }) => {
         const setup: Setup = { beer, law: "halves", half_s: bestHalfS(beer, "halves"), time_s: 0 };
         const [heights, errors] = BEERS[beer];
@@ -248,9 +248,9 @@ export function HalvesChart() {
               {t(`experiments.beerfoam.play.beer_${beer}`)}
             </text>
             <line
-              x1={minutesX(0)}
+              x1={LOG.left}
               y1={logY(heightCm(setup, 0))}
-              x2={minutesX(TIME_S[1])}
+              x2={PLOT.right}
               y2={logY(heightCm(setup, TIME_S[1]))}
               stroke={hue(index)}
               strokeWidth={2.5}
@@ -259,7 +259,7 @@ export function HalvesChart() {
             {SECONDS.map((s, i) => (
               <Reading
                 key={s}
-                x={minutesX(s)}
+                x={minutesX(s, LOG.left)}
                 y={logY(heights[i])}
                 low={logY(heights[i] - errors[i])}
                 high={logY(heights[i] + errors[i])}

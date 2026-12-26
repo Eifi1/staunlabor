@@ -107,17 +107,20 @@ function GazeSliders({ visit, onChange }: { visit: Visit; onChange: (change: Par
   const p = (key: string) => t(`experiments.followinggaze.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("angle")}
-        unit="°"
-        value={visit.angle_deg}
-        min={ANGLE_DEG[0]}
-        max={ANGLE_DEG[1]}
-        step={1}
-        digits={0}
-        hint={p("angle_hint")}
-        onChange={(v) => onChange({ angle_deg: clamp(v, ANGLE_DEG) })}
-      />
+      {/* The clock moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocus={() => onChange({ angle_deg: visit.angle_deg })}>
+        <SliderField
+          label={p("angle")}
+          unit="°"
+          value={visit.angle_deg}
+          min={ANGLE_DEG[0]}
+          max={ANGLE_DEG[1]}
+          step={1}
+          digits={0}
+          hint={p("angle_hint")}
+          onChange={(v) => onChange({ angle_deg: clamp(v, ANGLE_DEG) })}
+        />
+      </div>
       <SliderField
         label={p("gaze")}
         unit="°"

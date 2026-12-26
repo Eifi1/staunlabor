@@ -95,19 +95,23 @@ function NeutronstarSliders({ star, onChange }: { star: Star; onChange: (change:
   const p = (key: string) => t(`experiments.neutronstar.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("radius")}
-        unit="km"
-        value={star.radius_km}
-        min={RADIUS_KM[0]}
-        max={RADIUS_KM[1]}
-        step={1}
-        digits={star.radius_km < 100 ? 2 : 0}
-        log
-        marks={[STARS.typical.radius_km, STARS.sirius.radius_km, STARS.sun.radius_km]}
-        hint={p("radius_hint")}
-        onChange={(v) => onChange({ radius_km: clamp(v, RADIUS_KM) })}
-      />
+      {/* The clock moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocus={() => onChange({})}>
+        <SliderField
+          label={p("radius")}
+          unit="km"
+          value={star.radius_km}
+          min={RADIUS_KM[0]}
+          max={RADIUS_KM[1]}
+          step={1}
+          digits={star.radius_km < 100 ? 2 : 0}
+          log
+          marks={[STARS.typical.radius_km, STARS.sirius.radius_km, STARS.sun.radius_km]}
+          hint={p("radius_hint")}
+          readoutClassName="w-40"
+          onChange={(v) => onChange({ radius_km: clamp(v, RADIUS_KM) })}
+        />
+      </div>
       <SliderField
         label={p("mass")}
         unit="M☉"

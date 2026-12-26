@@ -12,7 +12,6 @@ import { ZeemanPage, ZeemanPreview } from "./zeeman-page";
 
 const X = E.zeeman;
 const P = X.play;
-const SPACE = "\u00a0";
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{{${key}}}`, value), line);
 const status = () =>
@@ -23,8 +22,8 @@ const status = () =>
 const spectrum = () => screen.findByRole("img", { name: X.view_spectrum });
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
-/** How often the page shows this field: the checks may show it too. */
-const reads = (field: string) => screen.queryAllByText(`${field}${SPACE}T`).length;
+/** A tile, its label, value and unit in one line; empty while the page holds it back. */
+const tile = (label: string) => screen.queryByText(label)?.closest(".\\@container")?.textContent ?? "";
 const open = async () => {
   renderWithProviders(<ZeemanPage />);
   await spectrum();
@@ -57,9 +56,9 @@ describe("the magnet on the sun", () => {
 
   it("reads the field with the ruler", async () => {
     await open();
-    const before = reads("0.272");
+    expect(tile(P.reads_tile)).not.toContain("0.272");
     setSlider(P.ruler, 25.2);
-    expect(reads("0.272")).toBe(before + 1);
+    expect(tile(P.reads_tile)).toMatch(/0\.272\s*T$/);
   });
 
   it("has no field outside the spot", async () => {
@@ -84,9 +83,10 @@ describe("the magnet on the sun", () => {
     press(P.unknown);
     expect(status()).toContain(P.status.hidden);
     expect(screen.getByText(P.field_hidden)).toBeInTheDocument();
-    expect(screen.queryByText(`0.340${SPACE}T`)).not.toBeInTheDocument();
+    for (const label of [P.here_tile, P.apart_tile, P.jump_tile]) expect(tile(label)).toBe("");
     setSlider(P.ruler, 31);
     press(P.tell);
+    expect(tile(P.here_tile)).toContain("0.340");
     // 31.0 of 31.5 pm: 0.334 T for 0.340.
     expect(status()).toContain(fill(P.status.told, { field: "0.340", reads: "0.334", off: "2" }));
   });
@@ -95,9 +95,9 @@ describe("the magnet on the sun", () => {
     await open();
     const buttons = await screen.findAllByRole("button", { name: E.checks.set_up });
     expect(buttons).toHaveLength(6);
-    const before = reads("0.272");
+    expect(tile(P.reads_tile)).not.toContain("0.272");
     act(() => fireEvent.click(buttons[1]));
-    expect(reads("0.272")).toBe(before + 1);
+    expect(tile(P.reads_tile)).toMatch(/0\.272\s*T$/);
     expect(status()).toContain(P.status.seen_2);
   });
 

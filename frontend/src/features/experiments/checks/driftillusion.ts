@@ -26,7 +26,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: String.raw`\operatorname{sgn} D`, key: "driftillusion_sgn" }],
   },
   by_hand: {
-    tex: String.raw`\begin{aligned} D = \big(&\arctan 0.6 + \arctan 0.9 \\ &- \arctan 0.3 - \arctan 1.2\big) \\ &/ \arctan 3 \end{aligned}`,
+    tex: String.raw`\begin{aligned} D = \frac{1}{\arctan 3} \big(&\arctan 0.6 \\ {}+{} &\arctan 0.9 \\ {}-{} &\arctan 0.3 \\ {}-{} &\arctan 1.2\big) \end{aligned}`,
     symbols: [D],
   },
 });

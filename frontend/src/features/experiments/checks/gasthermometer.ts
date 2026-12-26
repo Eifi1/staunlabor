@@ -14,7 +14,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [ZERO, BETA],
   },
   dioxide: {
-    tex: String.raw`t_0 = -(\theta_0 - \Delta) = -(273.05 - 4.6)`,
+    tex: String.raw`\begin{aligned} t_0 &= -(\theta_0 - \Delta) \\ &= -(273.05 - 4.6) \end{aligned}`,
     symbols: [
       ZERO,
       { tex: String.raw`\theta_0`, key: "gasthermometer_theta0", unit: "°C" },

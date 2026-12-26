@@ -116,7 +116,7 @@ export function CondensingTrick() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{aligned} T_c &= \frac{8a}{27 R b} \\ p_c &= \frac{a}{27 b^2} \end{aligned}`}
+        tex={String.raw`\begin{aligned} T_c &= \frac{8a}{27 R b} \\[6pt] p_c &= \frac{a}{27 b^2} \end{aligned}`}
         reads={p("sweet.critical")}
         symbols={[
           symbol("T_c", "Tc", "K"),

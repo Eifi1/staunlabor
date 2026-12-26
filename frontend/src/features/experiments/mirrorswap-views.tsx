@@ -294,6 +294,7 @@ export function SheetView() {
               fontSize={40}
               fontWeight={700}
               textAnchor="middle"
+              className="fill-current text-primary"
             >
               R7
             </text>

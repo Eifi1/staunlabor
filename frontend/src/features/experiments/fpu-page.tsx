@@ -167,18 +167,21 @@ function FpuControls({
         hint={p("strength_hint")}
         onChange={(v) => onChain({ ...chain, strength: within(v, STRONGEST[chain.springs]) })}
       />
-      <SliderField
-        label={p("swing")}
-        unit=""
-        value={swing}
-        min={0}
-        max={MOST_SWINGS}
-        step={1}
-        digits={0}
-        marks={[146]}
-        hint={p("swing_hint")}
-        onChange={(v) => onSwing(Math.round(within(v, MOST_SWINGS)))}
-      />
+      {/* The clock moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocus={() => onSwing(swing)}>
+        <SliderField
+          label={p("swing")}
+          unit=""
+          value={swing}
+          min={0}
+          max={MOST_SWINGS}
+          step={1}
+          digits={0}
+          marks={[146]}
+          hint={p("swing_hint")}
+          onChange={(v) => onSwing(Math.round(within(v, MOST_SWINGS)))}
+        />
+      </div>
       <ToggleGroup
         label={p("springs")}
         labelPlacement="above"

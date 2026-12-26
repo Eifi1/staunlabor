@@ -3,7 +3,7 @@ import cases from "./microphone.json";
 
 export const CHECKS = exhibitChecks(cases, {
   resonance: {
-    tex: String.raw`\begin{gathered} f_0 = \frac{1}{2\pi\sqrt{L\,C}} \\ L = 896\ \tfrac{\text{kg}}{\text{m}^4}, \quad C = 2.83 \cdot 10^{-13}\ \tfrac{\text{m}^5}{\text{N}} \end{gathered}`,
+    tex: String.raw`\begin{gathered} f_0 = \frac{1}{2\pi\sqrt{L\,C}} \\ L = 896\ \tfrac{\text{kg}}{\text{m}^4} \\ C = 2.83 \cdot 10^{-13}\ \tfrac{\text{m}^5}{\text{N}} \end{gathered}`,
     symbols: [
       { tex: "f_0", key: "microphone_f0", unit: "Hz" },
       { tex: "L", key: "microphone_L", unit: "kg/m⁴" },

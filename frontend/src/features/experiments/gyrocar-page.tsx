@@ -170,6 +170,7 @@ function MotorSliders({ drive, onChange }: { drive: Drive; onChange: (next: Part
         digits={0}
         marks={[0]}
         hint={p("centre_hint")}
+        readoutClassName="w-36"
         disabled={off}
         onChange={(v) => onChange({ centre_nm_deg: clamp(v, CENTRES_NM) })}
       />
@@ -203,6 +204,7 @@ function GyrocarSliders({ drive, onChange }: { drive: Drive; onChange: (next: Pa
         step={50}
         digits={0}
         hint={p("spin_hint")}
+        readoutClassName="w-36"
         onChange={(v) => onChange({ spin_rpm: clamp(v, SPINS_RPM) })}
       />
       <SliderField
@@ -214,6 +216,7 @@ function GyrocarSliders({ drive, onChange }: { drive: Drive; onChange: (next: Pa
         step={50}
         digits={0}
         hint={p("brake_hint")}
+        readoutClassName="w-36"
         disabled={drive.frame === "locked"}
         onChange={(v) => onChange({ brake_nms: clamp(v, BRAKES_NMS) })}
       />

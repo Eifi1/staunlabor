@@ -3,7 +3,7 @@ import cases from "./perihelion.json";
 
 /** The turning by a planet's pull, as the model has it; the three planets' cases share it. */
 const TURNING = {
-  tex: String.raw`\begin{aligned} \Delta = \frac1e \oint \Big[ &{-P}\cos\nu \\ {}+{} &Q\left(1 + \frac rp\right)\sin\nu \Big]\, d\nu \end{aligned}`,
+  tex: String.raw`\begin{aligned} \Delta &= \frac1e \oint \Big[{-P}\cos\nu \\ &\quad + Q\left(1 + \frac rp\right)\sin\nu \Big]\, d\nu \end{aligned}`,
   symbols: [
     { tex: String.raw`\Delta`, key: "perihelion_delta", unit: "rad" },
     { tex: "P", key: "perihelion_P" },

@@ -185,7 +185,7 @@ function Chart({
       {up.ticks.map((v) => (
         <g key={v}>
           <line x1={left} y1={y(v)} x2={right} y2={y(v)} stroke="currentColor" strokeOpacity={0.15} />
-          <Words x={left - 5} y={y(v) + 4} anchor="end">
+          <Words x={left - 8} y={y(v) + 4} anchor="end">
             {formatNumber(v, 0, locale)}
           </Words>
         </g>

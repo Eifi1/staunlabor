@@ -18,6 +18,12 @@ const plain = (text: string) => text.replace(/\u00a0/g, " ");
 const fill = (line: string, values: Record<string, string>) =>
   plain(Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line));
 const scene = () => screen.findByRole("img", { name: X.view_glow });
+/** Types a stretch into the slider's field: the track itself runs in logarithms. */
+const stretch = (value: string) => {
+  const field = screen.getByRole("textbox", { name: `${P.stretch} (×)` });
+  fireEvent.change(field, { target: { value } });
+  fireEvent.blur(field);
+};
 const status = (era: keyof typeof P.status, temperature: string) => fill(P.status[era], { temperature });
 
 beforeEach(() => {
@@ -39,11 +45,12 @@ describe("the oldest light", () => {
   it("goes dark for an eye, and ends as microwaves today", async () => {
     renderWithProviders(<CosmicglowPage />);
     const view = within(await scene());
-    setSlider(P.stretch, "10");
+    stretch("10");
     expect(await screen.findByText(status("infrared", "297"))).toBeInTheDocument();
-    setSlider(P.stretch, "1050");
+    stretch("1050");
     expect(await screen.findByText(status("microwave", "2.83"))).toBeInTheDocument();
-    setSlider(P.stretch, "1089");
+    // The track's last step is today, not a rounding short of it.
+    setSlider(P.stretch, screen.getByRole("slider", { name: P.stretch }).getAttribute("max")!);
     expect(await screen.findByText(status("today", "2.73"))).toBeInTheDocument();
     expect(view.getByText("1.06 mm · 2.73 K")).toBeInTheDocument();
   });

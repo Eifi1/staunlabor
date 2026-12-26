@@ -61,10 +61,10 @@ const place = (power: number, low: number, high: number) =>
 const powerLabel = (power: number) => (power === 0 ? "1" : `10${superscriptNumber(power)}`);
 
 /** A tick's words, kept inside the drawing. */
-function Tick({ x, y, label }: { x: number; y: number; label: string }) {
+function Tick({ x, y, label, font = FONT }: { x: number; y: number; label: string; font?: number }) {
   const anchor = x < 24 ? "start" : x > WIDTH - 24 ? "end" : "middle";
   return (
-    <text x={x} y={y} fontSize={FONT} textAnchor={anchor} className="fill-current">
+    <text x={x} y={y} fontSize={font} textAnchor={anchor} className="fill-current">
       {label}
     </text>
   );
@@ -192,7 +192,8 @@ export function ProductView({
   );
 }
 
-const SPAN = { low: -70, high: 10, height: 172, first: 14, row: 40, base: 146 } as const;
+/** Drawn within a card, narrower than the play's views: so the words are larger here. */
+const SPAN = { low: -70, high: 10, height: 172, first: 14, row: 40, base: 146, font: 12 } as const;
 
 /** Three spans of N on one scale: Green Bank's guesses multiplied, the published estimates, eight in ten of the draws at `odds`. */
 export function SpanView({ odds }: { odds: Odds }) {
@@ -225,7 +226,7 @@ export function SpanView({ odds }: { odds: Odds }) {
             height={10}
             fill={hue(i === 2 ? DRAWS_HUE : GUESSED_HUE)}
           />
-          <text x={SIDE_GAP} y={SPAN.first + i * SPAN.row} fontSize={FONT} className="fill-current" {...HALO}>
+          <text x={SIDE_GAP} y={SPAN.first + i * SPAN.row} fontSize={SPAN.font} className="fill-current" {...HALO}>
             {t(`experiments.drake.spans.${key}`)}
           </text>
         </g>
@@ -241,7 +242,7 @@ export function SpanView({ odds }: { odds: Odds }) {
           strokeWidth={2}
         />
       ))}
-      <g fontSize={FONT} className="fill-current" {...HALO}>
+      <g fontSize={SPAN.font} className="fill-current" {...HALO}>
         <text x={at(median) - 4} y={drawn + 32} textAnchor="end">
           {t("experiments.drake.spans.median", { value: write(median) })}
         </text>
@@ -251,7 +252,7 @@ export function SpanView({ odds }: { odds: Odds }) {
       </g>
       <line x1={SIDE_GAP} y1={SPAN.base} x2={WIDTH - SIDE_GAP} y2={SPAN.base} stroke="currentColor" />
       {[-60, -40, -20, 0].map((power) => (
-        <Tick key={power} x={at(power)} y={SPAN.base + 15} label={powerLabel(power)} />
+        <Tick key={power} x={at(power)} y={SPAN.base + 15} label={powerLabel(power)} font={SPAN.font} />
       ))}
     </svg>
   );

@@ -17,7 +17,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: String.raw`\lambda`, key: "shipwake_l", unit: "m" }, LONGEST],
   },
   sum: {
-    tex: String.raw`\begin{gathered} \zeta = \frac{\int P(K)\,\sin\psi\,\cos^{-4}\theta\,\mathrm{d}\theta}{\int P(K)\,\cos^{-4}\theta\,\mathrm{d}\theta} \\ \psi = \frac{K}{b}\,(x\cos\theta - y\sin\theta) \\ K = \frac{1}{\mathrm{Fr}^2\cos^2\theta}, \quad P = e^{-K^2/4\pi^2} \end{gathered}`,
+    tex: String.raw`\begin{gathered} \zeta = \frac{\int P\,\sin\psi\,\cos^{-4}\theta\,\mathrm{d}\theta}{\int P\,\cos^{-4}\theta\,\mathrm{d}\theta} \\ \psi = \frac{K}{b}\,(x\cos\theta - y\sin\theta) \\ K = \frac{1}{\mathrm{Fr}^2\cos^2\theta} \\ P = e^{-K^2/4\pi^2} \end{gathered}`,
     symbols: [
       { tex: String.raw`\zeta`, key: "shipwake_zeta" },
       { tex: String.raw`\theta`, key: "shipwake_theta", unit: "rad" },

@@ -303,21 +303,24 @@ function HammerthrowPlay({ start, preview = false, paused = false }: { start: Ha
           </figure>
         </div>
         <div className={SIDE.column}>
-          <SliderField
-            label={p("play.turned")}
-            unit=""
-            value={turned}
-            min={0}
-            max={thrown.turns}
-            step={0.05}
-            digits={2}
-            hint={p("play.turned_hint")}
-            onChange={(v) => {
-              setRunning(false);
-              // The track's last step counts as the end, however the browser rounds it.
-              setTurned(v > thrown.turns - 0.01 ? thrown.turns : Math.max(0, v));
-            }}
-          />
+          {/* The clock moves this one: it stands once the reader is in the field, or it would type over him. */}
+          <div onFocus={() => setRunning(false)}>
+            <SliderField
+              label={p("play.turned")}
+              unit=""
+              value={turned}
+              min={0}
+              max={thrown.turns}
+              step={0.05}
+              digits={2}
+              hint={p("play.turned_hint")}
+              onChange={(v) => {
+                setRunning(false);
+                // The track's last step counts as the end, however the browser rounds it.
+                setTurned(v > thrown.turns - 0.01 ? thrown.turns : Math.max(0, v));
+              }}
+            />
+          </div>
           <p className="text-sm font-medium text-primary" role="status">
             {status}
           </p>

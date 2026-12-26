@@ -37,7 +37,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [...SHARE, ...TIME],
   },
   origin: {
-    tex: String.raw`\left(1 - \frac{t}{T}\right)^{3/4} + \left(1 - \frac{r_0^2}{R^2}\right)^{3/2} = 1`,
+    tex: String.raw`\begin{gathered} \left(1 - \frac{t}{T}\right)^{3/4} \\ + \left(1 - \frac{r_0^2}{R^2}\right)^{3/2} = 1 \end{gathered}`,
     symbols: [{ tex: "r_0", key: "coffeering_r0", unit: "m" }, { tex: "R", key: "coffeering_R", unit: "m" }, ...TIME],
   },
   bath: {

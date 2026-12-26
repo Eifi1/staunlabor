@@ -222,7 +222,7 @@ export function SpreadView({ gas, setup, now }: { gas: Gas; setup: Setup; now: S
 }
 
 /** The trick's chart, in its own units: three gases at 20 °C. */
-const CHART = { width: 320, height: 200, left: 16, right: 306, top: 16, base: 160, end: 4000 };
+const CHART = { width: 320, height: 200, left: 16, right: 300, top: 16, base: 160, end: 4000 };
 const PAGE: Omit<Setup, "gas"> = { temperature_c: 20, limit: 2, start: "equal", seed: 1 };
 /** Each gas's dash, and where its name stands: m/s, and above the axis. */
 const CURVES: { gas: GasName; hue: number; dash?: string; at: number; up: number }[] = [

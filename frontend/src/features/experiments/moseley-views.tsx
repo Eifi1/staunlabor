@@ -189,7 +189,7 @@ export function DriftView({ ladder, shown }: { ladder: Ladder; shown: MoseleyFig
         <text x={placeX(37.5)} y={driftY(7.2) + 4} textAnchor="end">
           {words("l")}
         </text>
-        <text x={placeX(51)} y={driftY(0.4) + 4}>
+        <text x={placeX(51)} y={driftY(1.2) + 4}>
           {words("k")}
         </text>
       </g>

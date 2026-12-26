@@ -138,18 +138,21 @@ function GasthermometerControls({
         onChange={(gas: Gas) => onSetup({ gas })}
         options={GASES.map((value) => ({ value, label: p(`gases.${value}`) }))}
       />
-      <SliderField
-        label={p("look")}
-        unit="°C"
-        value={lookC}
-        min={LOOK_C[0]}
-        max={LOOK_C[1]}
-        step={1}
-        digits={0}
-        marks={[-200, -100, 0]}
-        hint={p("look_hint")}
-        onChange={(v) => onLook(clamp(v, LOOK_C))}
-      />
+      {/* The clock moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocus={() => onLook(lookC)}>
+        <SliderField
+          label={p("look")}
+          unit="°C"
+          value={lookC}
+          min={LOOK_C[0]}
+          max={LOOK_C[1]}
+          step={1}
+          digits={0}
+          marks={[-200, -100, 0]}
+          hint={p("look_hint")}
+          onChange={(v) => onLook(clamp(v, LOOK_C))}
+        />
+      </div>
       <SliderField
         label={p("fill")}
         unit="bar"

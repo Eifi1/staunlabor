@@ -5,7 +5,7 @@
  * "Set it up"; and the preview. The frames are faked, so that no run takes its real seconds.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, fireEvent, screen } from "@testing-library/react";
+import { act, fireEvent, screen, within } from "@testing-library/react";
 import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
 import { E, legends, mockExperiments, setSlider } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
@@ -44,7 +44,8 @@ afterEach(() => {
   vi.useRealTimers();
 });
 
-describe("particles pushed in time", () => {
+// A run draws some 700 frames: seven seconds alone, and up to 45 beside the whole suite.
+describe("particles pushed in time", { timeout: 240_000 }, () => {
   it("opens on the small machine under way, three drawings, every equation explained", async () => {
     renderWithProviders(<CyclotronPage />);
     await machine();
@@ -53,18 +54,19 @@ describe("particles pushed in time", () => {
     expect(legends()).toHaveLength(12);
     expect(status()).toContain(P.status.running);
     expect(screen.getByRole("radio", { name: P.sizes.small })).toBeChecked();
-    expect(screen.getByText(`5,782${SPACE}km/s`)).toBeInTheDocument();
+    expect(screen.getByText("5,782 km/s")).toBeInTheDocument();
   });
 
   it("brings the proton to the edge, and back to the start by restart", async () => {
     renderWithProviders(<CyclotronPage />);
-    await machine();
+    // The chart below names the whole run's pushes; counted is in the machine's own drawing.
+    const view = await machine();
     runOut();
     expect(status()).toContain(EDGE);
-    expect(screen.getByText(`${X.scene.pushes} 44`)).toBeInTheDocument();
+    expect(view).toHaveTextContent(`${X.scene.pushes} 44`);
     press(PLAY.restart);
     expect(status()).toContain(P.status.running);
-    expect(screen.getByText(`${X.scene.pushes} 1`)).toBeInTheDocument();
+    expect(within(view).getByText(`${X.scene.pushes} 1`)).toBeInTheDocument();
   });
 
   it("shows one swing of the voltage a second in time", async () => {
@@ -91,7 +93,7 @@ describe("particles pushed in time", () => {
     wait(11);
     expect(status()).toContain(fill(P.status.edge, { pushes: "425", energy: `595${SPACE}MeV`, share: "79.1" }));
     expect(screen.getByText(P.ceiling_none)).toBeInTheDocument();
-  }, 60_000);
+  });
 
   it("pushes an alpha particle twice as hard", async () => {
     renderWithProviders(<CyclotronPage />);

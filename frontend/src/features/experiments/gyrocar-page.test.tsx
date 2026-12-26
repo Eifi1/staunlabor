@@ -15,6 +15,8 @@ const G = E.gyrocar;
 const S = G.play.status;
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
+/** The weight over the person's head, as the library reads a text: its hard space as a plain one. */
+const load = (kg: string) => fill(G.scene.load, { kg }).replace(/\u00a0/g, " ");
 const status = () => screen.getAllByRole("status").map((element) => element.textContent);
 const says = (line: string) => waitFor(() => expect(status()).toContain(line));
 const scene = () => screen.findByRole("img", { name: G.view_scene });
@@ -80,7 +82,7 @@ describe("the car on two wheels", () => {
     await scene();
     setSlider(G.play.load, "75");
     await says(fill(S.leans, { deg: "1.5", tip: "3.8" }));
-    expect(screen.getByText(fill(G.scene.load, { kg: "75" }))).toBeInTheDocument();
+    expect(screen.getByText(load("75"))).toBeInTheDocument();
     setSlider(G.play.load, "0");
     setSlider(G.play.push, "0");
     await says(fill(S.sways, { deg: "5.3" }));
@@ -100,7 +102,7 @@ describe("the car on two wheels", () => {
   it("previews the car with somebody on the running board, no controls", async () => {
     renderWithProviders(<GyrocarPreview paused />);
     expect(await scene()).toBeInTheDocument();
-    expect(screen.getByText(fill(G.scene.load, { kg: "150" }))).toBeInTheDocument();
+    expect(screen.getByText(load("150"))).toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
     expect(screen.queryByRole("slider")).not.toBeInTheDocument();
   });

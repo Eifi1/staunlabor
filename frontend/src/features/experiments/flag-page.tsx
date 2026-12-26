@@ -112,6 +112,7 @@ function FlagSliders({ flag, onFlag }: { flag: Flag; onFlag: (next: Partial<Flag
         label={p("sheet")}
         labelPlacement="above"
         size="sm"
+        overflow="wrap"
         value={flag.sheet}
         onChange={(sheet: Sheet) => onFlag({ sheet, mass_g: SHEETS[sheet][1] })}
         options={(Object.keys(SHEETS) as Sheet[]).map((value) => ({ value, label: p(value) }))}

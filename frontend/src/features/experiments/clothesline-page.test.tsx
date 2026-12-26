@@ -67,7 +67,7 @@ describe("the line that never gets straight", () => {
     renderWithProviders(<ClotheslinePage />);
     await scene();
     act(() => fireEvent.click(screen.getByRole("radio", { name: F.play.kind_slack })));
-    await says(line(S.loaded, "54.7 cm", 3615.5, "4.6"));
+    await says(line(S.loaded, "54.7 cm", 3615.49, "4.6"));
     expect(screen.getByRole("slider", { name: F.play.person })).toBeInTheDocument();
     act(() => fireEvent.click(screen.getByRole("radio", { name: F.play.kind_line })));
     await says(line(S.loaded, "10.7 cm", 119, "11.7"));

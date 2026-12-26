@@ -192,9 +192,12 @@ function PointwalkerPlay({ start }: { start: Show }) {
   });
 
   const still = !running && seconds === 0;
+  // The start is the moment at which arms and legs pass: only eight of the eleven dots are seen then.
+  const covered = still && !show.scattered && show.dots !== "ankles";
   const pairs = n(shown.pairs, 0);
   const says = [
     still ? p("status.still", { all: pairs, pairs }) : p("status.moving", { kept: n(shown.after_cycle, 0), pairs }),
+    ...(covered ? [p("status.covered")] : []),
     ...(still || shown.turn === 0 ? [] : [p(shown.turn > 0 ? "status.clockwise" : "status.counter")]),
   ].join(" ");
   return (

@@ -189,7 +189,7 @@ function HeavywaterPlay({ start, preview = false, paused = false }: { start: Gla
               if (on && over) setSeconds(0);
               setRunning(on);
             }}
-            started={seconds > 0}
+            started={seconds > 0 && !over}
           />
           <RestartButton onClick={() => setSeconds(0)} onRunningChange={setRunning} />
         </>

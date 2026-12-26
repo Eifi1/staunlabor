@@ -70,7 +70,8 @@ function FromAbove({
   done: boolean;
 }) {
   const { y, height, perMm, start } = ABOVE;
-  const liquid = useMemo(() => pool(setup, 2 * STEPS), [setup]);
+  // Finely, or the round front of a very long pool becomes a gable.
+  const liquid = useMemo(() => pool(setup, 8 * STEPS), [setup]);
   const middle = height / 2;
   const at = start + (mm ?? 0) * perMm;
   const strip = (breadth: number) => ({ y: middle - (breadth * perMm) / 2, height: breadth * perMm });

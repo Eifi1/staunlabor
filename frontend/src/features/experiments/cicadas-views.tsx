@@ -116,7 +116,7 @@ export function SceneView({ cicadas, year }: { cicadas: Cicadas; year: number })
       aria-label={t("experiments.cicadas.view_sheet")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <text x={left - 6} y={22} fontSize={12} textAnchor="end" className="fill-current">
+      <text x={4} y={22} fontSize={12} className="fill-current">
         {t("experiments.cicadas.drawing.year")}
       </text>
       <text x={right} y={22} fontSize={14} textAnchor="end" className="fill-current">

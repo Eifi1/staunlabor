@@ -52,8 +52,7 @@ MOST_BOUNCES = 2
 #: The two antennas' distance, cm, and the loss, dB.
 APART_CM = (1.0, 15.0)
 LOSS_DB = (0.0, 70.0)
-#: The map's cells and the steps along the line, in cm.
-CELL_CM = 0.5
+#: The steps along the line, in cm.
 STEP_CM = 0.1
 
 
@@ -178,21 +177,6 @@ def level_dbm(s: Setup, x_cm: float, y_cm: float) -> float:
     """The level the phone has at this place: its one antenna's, or the better of two."""
     here = one_dbm(s, x_cm, y_cm)
     return here if s.antennas == 1 else max(here, one_dbm(s, x_cm + s.apart_cm, y_cm))
-
-
-def level_map(s: Setup) -> list[list[float]]:
-    """The level at the middle of every cell of the patch, row by row from below."""
-    columns, rows = round(PATCH_CM[0] / CELL_CM), round(PATCH_CM[1] / CELL_CM)
-    return [
-        [level_dbm(s, (column + 0.5) * CELL_CM, (row + 0.5) * CELL_CM) for column in range(columns)]
-        for row in range(rows)
-    ]
-
-
-def dead_share(levels: list[list[float]]) -> float:
-    """The share of the map's cells in which the connection breaks off."""
-    cells = [level for row in levels for level in row]
-    return sum(level < HOLDS_DBM for level in cells) / len(cells)
 
 
 def level_line(s: Setup) -> list[float]:

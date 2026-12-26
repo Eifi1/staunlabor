@@ -159,8 +159,8 @@ export function StripView({ tune, slot }: { tune: Tune; slot: number }) {
   );
 }
 
-/** The chart in its own units. */
-const CHART = { width: 360, height: 262, left: 30, right: 348, top: 26, base: 218 };
+/** The chart in its own units: a semitone high enough for the word in the lowest band. */
+const CHART = { width: 360, height: 295, left: 30, right: 348, top: 26, base: 251 };
 const TICKS_MS = [100, 200, 300, 400];
 const TICKS_ST = [0, 5, 10, 15];
 const chartX = (gapMs: number) =>
@@ -216,7 +216,7 @@ function Regions() {
         <text x={CHART.right - 8} y={chartY(8)} textAnchor="end">
           {name("either")}
         </text>
-        <text x={CHART.right - 8} y={CHART.base - 2.5} fontSize={10.5} textAnchor="end">
+        <text x={CHART.right - 8} y={CHART.base - 3.5} fontSize={10.5} textAnchor="end">
           {name("gallop")}
         </text>
       </g>

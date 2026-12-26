@@ -46,7 +46,7 @@ describe("why some cicadas come every 17 years", () => {
   it("draws the sheet and the chart, every equation explained, and starts with 17 against 4", async () => {
     renderWithProviders(<CicadasPage />);
     await sheet();
-    expect(screen.getByRole("img", { name: fill(X.view_luck) })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: X.view_luck })).toBeInTheDocument();
     // Three in the model, one in how it is computed, one in the trick, six check cases.
     expect(legends()).toHaveLength(11);
     expect(status()).toHaveTextContent(fill(P.status.pair, { cycle: "17", rival: "4" }));

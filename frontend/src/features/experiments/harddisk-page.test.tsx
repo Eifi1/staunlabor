@@ -23,8 +23,10 @@ const says = (find: string, read: string, share: string) =>
       fill(G.play.status, { find, read, share }),
     ),
   );
+/** The search by text reads the page's hard spaces as plain ones; what it looks for has none either. */
+const plain = (text: string) => text.replaceAll("\u00a0", " ");
 const captionOf = (number: string, value: string) =>
-  fill(G.play.caption, { number, size: fill(G.play.size_kb, { value }) });
+  plain(fill(G.play.caption, { number, size: fill(G.play.size_kb, { value }) }));
 const piece = () => screen.getByTestId("piece").getAttribute("d");
 
 function reduceMotion(reduced: boolean) {
@@ -89,7 +91,7 @@ describe("the head that flies over the disc", () => {
     act(() => fireEvent.click(screen.getByRole("button", { name: G.play.next })));
     expect(screen.getByText(captionOf("2", "100"))).toBeInTheDocument();
     // 10.0 ms of swinging, 0.8 of waiting and 0.7 of reading.
-    expect(screen.getByText("11.6\u00a0ms")).toBeInTheDocument();
+    expect(screen.getByText("11.6 ms")).toBeInTheDocument();
   });
 
   it("turns where motion is welcome", async () => {

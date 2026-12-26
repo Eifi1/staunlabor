@@ -40,11 +40,11 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [STEAM],
   },
   oven: {
-    tex: String.raw`\begin{gathered} ${MOIST} \\[4pt] T = 358.15\ \mathrm{K}, \quad p_\mathrm{w} = 57.867\ \mathrm{kPa} \end{gathered}`,
+    tex: String.raw`\begin{gathered} ${MOIST} \\[4pt] T = 358.15\ \mathrm{K} \\ p_\mathrm{w} = 57.867\ \mathrm{kPa} \end{gathered}`,
     symbols: [VOLUME, AMOUNT, MOLE, HEAT, AIR, STEAM],
   },
   early: {
-    tex: String.raw`\begin{gathered} ${MOIST} \\[4pt] T = 293.15\ \mathrm{K}, \quad p_\mathrm{w} = 2.339\ \mathrm{kPa} \end{gathered}`,
+    tex: String.raw`\begin{gathered} ${MOIST} \\[4pt] T = 293.15\ \mathrm{K} \\ p_\mathrm{w} = 2.339\ \mathrm{kPa} \end{gathered}`,
     symbols: [VOLUME, AMOUNT, MOLE, HEAT, AIR, STEAM],
   },
 });

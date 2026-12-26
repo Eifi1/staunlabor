@@ -137,6 +137,7 @@ function MoonmirrorControls({
       step={step}
       digits={digits}
       hint={p(`${name}_hint`)}
+      readoutClassName="w-36"
       onChange={(v) => onLink({ ...link, [key]: clamp(v, range) })}
     />
   );

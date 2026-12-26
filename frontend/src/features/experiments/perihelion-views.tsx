@@ -22,7 +22,7 @@ const ORBIT_HUE = 0;
 const SCENE = { width: 460, height: 360, x: 230, y: 180, half: 134, line: 164, wedge: 46 };
 /** How many laps stay drawn behind Mercury, and through how many points each. */
 const TRAIL_LAPS = 12;
-const LAP_POINTS = 48;
+const LAP_POINTS = 96;
 
 const at = (x: number, y: number) =>
   `${(SCENE.x + SCENE.half * x).toFixed(1)},${(SCENE.y - SCENE.half * y).toFixed(1)}`;

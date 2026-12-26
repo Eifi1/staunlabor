@@ -149,17 +149,20 @@ function MirrorswapControls({ pose, onPose, f }: { pose: Pose; onPose: (next: Po
   const p = (key: string) => t(`experiments.mirrorswap.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("angle")}
-        unit="°"
-        value={pose.angle_deg}
-        min={ANGLE_DEG[0]}
-        max={ANGLE_DEG[1]}
-        step={5}
-        digits={0}
-        hint={p("angle_hint")}
-        onChange={(v) => onPose({ ...pose, angle_deg: clamp(v, ANGLE_DEG) })}
-      />
+      {/* The clock moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocus={() => onPose(pose)}>
+        <SliderField
+          label={p("angle")}
+          unit="°"
+          value={pose.angle_deg}
+          min={ANGLE_DEG[0]}
+          max={ANGLE_DEG[1]}
+          step={5}
+          digits={0}
+          hint={p("angle_hint")}
+          onChange={(v) => onPose({ ...pose, angle_deg: clamp(v, ANGLE_DEG) })}
+        />
+      </div>
       {pose.mirror === "corner" && (
         <SliderField
           label={p("joint")}

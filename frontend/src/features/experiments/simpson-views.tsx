@@ -255,7 +255,8 @@ export function ResultTable({ mix, shown }: { mix: Mix; shown: Outcome }) {
   );
 }
 
-const DEPARTMENT = { left: 66, right: 384, first: 22, row: 36, offset: 8, foot: 30 } as const;
+/** Drawn within a card, narrower than the play's views: so the words are larger here. */
+const DEPARTMENT = { left: 66, right: 384, first: 22, row: 36, offset: 8, foot: 30, font: 12 } as const;
 /** A point's area is the share of all applications: this many units of radius for the root of a per cent. */
 const POINT = 1.6;
 
@@ -287,7 +288,7 @@ export function DepartmentView({ shown }: { shown: Admissions }) {
   const sumMark = (rate: number) => (
     <>
       <circle cx={x(rate)} r={5} />
-      <text x={x(rate) + 9} y={4} fontSize={FONT} className="fill-current" {...HALO}>
+      <text x={x(rate) + 9} y={4} fontSize={DEPARTMENT.font} className="fill-current" {...HALO}>
         {percent(rate, 0)}
       </text>
     </>
@@ -308,7 +309,7 @@ export function DepartmentView({ shown }: { shown: Admissions }) {
       <line x1={8} y1={y(count) - 18} x2={WIDTH - 8} y2={y(count) - 18} stroke="currentColor" strokeOpacity={0.6} />
       {shown.departments.map(({ name, men, women, men_share, women_share }, row) => (
         <g key={name}>
-          <text x={8} y={y(row) + 4} fontSize={FONT} className="fill-current">
+          <text x={8} y={y(row) + 4} fontSize={DEPARTMENT.font} className="fill-current">
             {p("name", { name })}
           </text>
           {pair(
@@ -320,19 +321,26 @@ export function DepartmentView({ shown }: { shown: Admissions }) {
       ))}
       {sums.map(({ key, women, men }, i) => (
         <g key={key}>
-          <text x={8} y={y(count + i) + 4} fontSize={FONT} fontWeight={600} className="fill-current" {...HALO}>
+          <text
+            x={8}
+            y={y(count + i) + 4}
+            fontSize={DEPARTMENT.font}
+            fontWeight={600}
+            className="fill-current"
+            {...HALO}
+          >
             {p(key)}
           </text>
           {pair(count + i, sumMark(women), sumMark(men))}
         </g>
       ))}
-      <g fontSize={FONT} className="fill-current">
+      <g fontSize={DEPARTMENT.font} className="fill-current">
         {TICKS.map((tick) => (
-          <text key={tick} x={x(tick)} y={base + 12} textAnchor="middle">
+          <text key={tick} x={x(tick)} y={base + 13} textAnchor="middle">
             {tick}
           </text>
         ))}
-        <text x={(DEPARTMENT.left + DEPARTMENT.right) / 2} y={base + 25} textAnchor="middle">
+        <text x={(DEPARTMENT.left + DEPARTMENT.right) / 2} y={base + 26} textAnchor="middle">
           {p("axis")}
         </text>
       </g>

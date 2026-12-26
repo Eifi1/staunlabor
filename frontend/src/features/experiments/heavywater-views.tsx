@@ -223,10 +223,10 @@ export function StepsView() {
             </text>
           </g>
         ))}
-        <text x={136} y={102} textAnchor="start" fontWeight={600}>
+        <text x={110} y={90} textAnchor="start" fontWeight={600}>
           {change(ICE_KG_M3, WATER_KG_M3)}
         </text>
-        <text x={222} y={92} textAnchor="end" fontWeight={600}>
+        <text x={244} y={90} textAnchor="end" fontWeight={600}>
           {change(HEAVY_ICE_KG_M3, ICE_KG_M3)}
         </text>
       </g>

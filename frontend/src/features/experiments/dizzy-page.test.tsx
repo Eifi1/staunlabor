@@ -25,7 +25,9 @@ const type = (label: string, unit: string, value: string) => {
   fireEvent.change(field, { target: { value } });
   fireEvent.blur(field);
 };
-const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
+/** Buttons are found by their name with plain spaces: a figure stands before its unit with a hard one. */
+const press = (name: string) =>
+  act(() => fireEvent.click(screen.getByRole("button", { name: (words) => words.replaceAll("\u00a0", " ") === name })));
 const scene = () => screen.findByRole("img", { name: X.view });
 const said = (chair: string, felt: string) => screen.findByText(`${chair} ${felt}`);
 

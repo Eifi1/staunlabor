@@ -177,7 +177,7 @@ export function WaitChart({ setup }: { setup: Setup }) {
         {lines.map((speed) => (
           <g key={speed}>
             <line x1={left} y1={y(speed)} x2={right} y2={y(speed)} stroke="currentColor" strokeOpacity={0.15} />
-            <text x={left - 5} y={y(speed) + 4} textAnchor="end">
+            <text x={left - 9} y={y(speed) + 4} textAnchor="end">
               {formatNumber(speed, step < 1 ? 1 : 0, locale)}
             </text>
           </g>
@@ -185,7 +185,7 @@ export function WaitChart({ setup }: { setup: Setup }) {
         {[0, 60, 120, 180, 240].map((wait) => (
           <g key={wait}>
             <line x1={x(wait)} y1={base} x2={x(wait)} y2={base + 4} stroke="currentColor" />
-            <text x={x(wait)} y={base + 17} textAnchor="middle">
+            <text x={x(wait)} y={base + 17} textAnchor={wait === MOST_WAIT_MIN ? "end" : "middle"}>
               {formatNumber(wait, 0, locale)}
             </text>
           </g>

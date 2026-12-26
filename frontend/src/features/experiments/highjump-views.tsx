@@ -31,11 +31,13 @@ function barM(jump: Jump, shown: HighjumpFigures, t: number): number {
   return Math.max(0.03, jump.bar_cm / 100 - (G * fallen * fallen) / 2);
 }
 
+const RULER_X = 358;
+
 /** Metres above the ground, with the bar's height as set. */
 function Ruler({ y, bar }: { y: (metres: number) => number; bar: number }) {
   const locale = useLocale();
   const hue = useChartHue();
-  const x = 358;
+  const x = RULER_X;
   return (
     <g>
       <line x1={x} y1={y(0)} x2={x} y2={y(3.2)} stroke="currentColor" />
@@ -130,7 +132,7 @@ export function SceneView({ jump, shown, at }: { jump: Jump; shown: HighjumpFigu
       aria-label={t("experiments.highjump.view_scene")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <line x1={8} y1={SCENE.ground} x2={392} y2={SCENE.ground} stroke="currentColor" strokeOpacity={0.6} />
+      <line x1={8} y1={SCENE.ground} x2={RULER_X} y2={SCENE.ground} stroke="currentColor" strokeOpacity={0.6} />
       <line x1={x(0)} y1={y(0)} x2={x(0)} y2={y(jump.bar_cm / 100)} stroke="currentColor" strokeOpacity={0.35} />
       <Jumper body={body} at={place} />
       <rect
@@ -152,7 +154,6 @@ export function SceneView({ jump, shown, at }: { jump: Jump; shown: HighjumpFigu
         strokeDasharray="2 4"
         strokeLinecap="round"
       />
-      <circle cx={x(0)} cy={y(bar) + 3} r={3} fill={hue(BAR_HUE)} />
       <circle
         cx={centre[0]}
         cy={centre[1]}
@@ -161,6 +162,8 @@ export function SceneView({ jump, shown, at }: { jump: Jump; shown: HighjumpFigu
         stroke="var(--bg-surface-2)"
         strokeWidth={1.5}
       />
+      {/* Over the centre of mass, which passes a finger's breadth above it and would hide it. */}
+      <circle cx={x(0)} cy={y(bar) + 3} r={3} fill={hue(BAR_HUE)} />
       <Ruler y={y} bar={jump.bar_cm / 100} />
     </svg>
   );

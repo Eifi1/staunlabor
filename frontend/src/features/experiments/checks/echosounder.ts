@@ -12,7 +12,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "t", key: "echosounder_t", unit: "s" }, H, { tex: "c", key: "echosounder_c", unit: "m/s" }],
   },
   top: {
-    tex: String.raw`\begin{aligned} c &= a_1 + a_2 T + a_3 T^2 + a_4 T^3 \\ &\quad + a_5 (S - 35) + a_8 T (S - 35) \end{aligned}`,
+    tex: String.raw`\begin{aligned} c &= a_1 + a_2 T + a_3 T^2 \\ &\quad + a_4 T^3 + a_5 (S - 35) \\ &\quad + a_8 T (S - 35) \end{aligned}`,
     symbols: [
       { tex: "c", key: "echosounder_c", unit: "m/s" },
       { tex: "T", key: "echosounder_T", unit: "°C" },

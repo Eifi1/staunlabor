@@ -25,8 +25,16 @@ pytestmark = pytest.mark.unit
 PAGE = engine.Setup()
 
 
+def level_map(setup: engine.Setup) -> list[float]:
+    """The page's map: the level at the middle of every cell of half a centimetre."""
+    across, up = (round(2 * side) for side in engine.PATCH_CM)
+    return [engine.level_dbm(setup, (i + 0.5) / 2, (j + 0.5) / 2) for j in range(up) for i in range(across)]
+
+
 def share(setup: engine.Setup) -> float:
-    return engine.dead_share(engine.level_map(setup))
+    """The part of the map in which the connection breaks off."""
+    levels = level_map(setup)
+    return sum(level < engine.HOLDS_DBM for level in levels) / len(levels)
 
 
 def test_the_page_starts_in_a_dead_spot_a_hundredth_as_strong_as_the_direct_wave_alone():
@@ -134,7 +142,7 @@ def test_how_much_of_the_patch_is_dead():
 
 def test_in_the_router_s_own_room_the_dips_are_there_but_nothing_breaks_off():
     near = replace(PAGE, loss_db=0.0)
-    levels = [level for row in engine.level_map(near) for level in row]
+    levels = level_map(near)
     assert min(levels) > engine.HOLDS_DBM + 10
     assert max(levels) - min(levels) > 40
     assert share(replace(PAGE, loss_db=70.0)) == 1
@@ -180,8 +188,7 @@ def test_the_room_the_patch_and_the_bounds():
     assert all(p + c / 100 < r for p, c, r in zip(engine.PATCH_M, engine.PATCH_CM, engine.ROOM_M, strict=True))
     # The second antenna, 15 cm further right at the most, is still in the room.
     assert engine.PATCH_M[0] + (engine.PATCH_CM[0] + engine.APART_CM[1]) / 100 < engine.ROOM_M[0]
-    levels = engine.level_map(PAGE)
-    assert len(levels) == 80 and len(levels[0]) == 120 and len(engine.level_line(PAGE)) == 601
+    assert len(level_map(PAGE)) == 80 * 120 and len(engine.level_line(PAGE)) == 601
     assert math.isclose(engine.SENT_DBM, 10 * math.log10(100))
 
 

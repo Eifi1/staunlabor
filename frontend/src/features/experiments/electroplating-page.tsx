@@ -147,8 +147,8 @@ function ElectroplatingControls({
           { key: "rate", label: p("rate_tile"), value: shown.mg_per_min, digits: 1, unit: "mg/min" },
           { key: "layer", label: p("layer_tile"), value: shown.layer_um, digits: 2, unit: "µm" },
           { key: "each", label: p("each_tile"), value: shown.min_per_um, digits: 2, unit: "min" },
-          { key: "electrons", label: p("electrons_tile"), value: shown.electrons / 1e21, digits: 2, unit: "10²¹" },
-          { key: "atoms", label: p("atoms_tile"), value: shown.atoms / 1e21, digits: 2, unit: "10²¹" },
+          { key: "electrons", label: p("electrons_tile"), value: shown.electrons / 1e21, digits: 2, unit: "· 10²¹" },
+          { key: "atoms", label: p("atoms_tile"), value: shown.atoms / 1e21, digits: 2, unit: "· 10²¹" },
           {
             key: "middle",
             label: p("middle_tile"),

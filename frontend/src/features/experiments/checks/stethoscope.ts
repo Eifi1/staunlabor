@@ -50,7 +50,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   quarter: {
-    tex: String.raw`\begin{gathered} D = -10\,\lg\left(\sinh^2 \alpha L + \cos^2 \beta L\right) \\[2pt] \beta = \frac{2\pi f}{c} + \alpha \end{gathered}`,
+    tex: String.raw`\begin{aligned} D &= -10\,\lg\bigl(\sinh^2 \alpha L \\ &\qquad + \cos^2 \beta L\bigr) \\[2pt] \beta &= \frac{2\pi f}{c} + \alpha \end{aligned}`,
     symbols: [
       { tex: "D", key: "stethoscope_along", unit: "dB" },
       DAMPING,

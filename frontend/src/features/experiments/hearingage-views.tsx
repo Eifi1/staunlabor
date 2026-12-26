@@ -81,7 +81,7 @@ function PitchAxis() {
           </text>
         </g>
       ))}
-      <text x={8} y={SCENE.heads + 31}>
+      <text x={SCENE.left - 6} y={SCENE.base + 18} textAnchor="end">
         Hz
       </text>
       <text x={SCENE.right} y={SCENE.base + 18} textAnchor="end">

@@ -29,7 +29,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [BESSEL, SWING],
   },
   steel: {
-    tex: String.raw`\begin{gathered} M = -\frac{86\,400\ \text{s}}{2}\,(2\alpha_m - 3\alpha_s - e), \\[0.4em] \alpha_m = 17\cdot 10^{-6}, \\ \alpha_s = 10.8\cdot 10^{-6}, \\ e = -200\cdot 10^{-6} \end{gathered}`,
+    tex: String.raw`\begin{gathered} M = -\tfrac{1}{2}\, 86\,400\ \text{s} \\ {} \cdot (2\alpha_m - 3\alpha_s - e), \\[0.4em] \alpha_m = 17\cdot 10^{-6}, \\ \alpha_s = 10.8\cdot 10^{-6}, \\ e = -200\cdot 10^{-6} \end{gathered}`,
     symbols: [
       RATE,
       { tex: String.raw`\alpha_m`, key: "watchbalance_am", unit: "1/°C" },

@@ -39,7 +39,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   limit: {
-    tex: String.raw`k\,\frac{a}{w^*} = 1 \ \Rightarrow\ w^* = k\,a = 3 \cdot 0.375°`,
+    tex: String.raw`\begin{gathered} k\,\frac{a}{w^*} = 1 \\ w^* = k\,a = 3 \cdot 0.375° \end{gathered}`,
     symbols: [
       { tex: "w^*", key: "troxler_wstar", unit: "°" },
       { tex: "k", key: "troxler_k" },

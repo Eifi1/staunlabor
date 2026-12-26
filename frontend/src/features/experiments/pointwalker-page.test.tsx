@@ -19,7 +19,8 @@ const P = X.play;
 const plain = (text: string) => text.replace(/\u00a0/g, " ");
 const fill = (line: string, values: Record<string, string>) =>
   plain(Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line));
-const still = (pairs: string) => fill(P.status.still, { all: pairs, pairs });
+/** Still, and not scattered: some of the dots cover each other. */
+const still = (pairs: string) => `${fill(P.status.still, { all: pairs, pairs })} ${P.status.covered}`;
 const moving = (kept: string, pairs: string, turn?: string) =>
   [fill(P.status.moving, { kept, pairs }), ...(turn ? [turn] : [])].join(" ");
 const walker = () => screen.findByRole("img", { name: X.view_walker });

@@ -8,7 +8,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { formatNumber } from "@/shared/lib/format";
-import { E, legends, mockExperiments, setSlider } from "@/test/experiments";
+import { E, legends, mockExperiments } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { CoastlinePage, CoastlinePreview } from "./coastline-page";
 
@@ -73,7 +73,10 @@ describe("the coast that keeps growing", () => {
     await walk();
     press(P.halve);
     says(done(P.status.coasts.britain, 69, 50, 9, 3459));
-    setSlider(P.ruler, "10");
+    // Typed, not dragged: the track runs in logarithms.
+    const field = screen.getByRole("textbox", { name: `${P.ruler} (km)` });
+    fireEvent.change(field, { target: { value: "10" } });
+    fireEvent.blur(field);
     says(done(P.status.coasts.britain, 530, 10, 10, 5310));
     expect(screen.getByRole("button", { name: P.halve })).toBeDisabled();
   });

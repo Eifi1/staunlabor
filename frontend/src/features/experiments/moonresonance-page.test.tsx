@@ -45,7 +45,7 @@ describe("Three moons in step", () => {
   it("draws moons, angle and meeting places, every equation explained, and says that the angle rests", async () => {
     renderWithProviders(<MoonresonancePage />);
     const view = within(await scene());
-    for (const name of Object.values(X.moons)) expect(view.getByText(name)).toBeInTheDocument();
+    for (const name of Object.values<string>(X.moons)) expect(view.getByText(name)).toBeInTheDocument();
     expect(view.getByText(fill(X.scene.day, { value: "0" }))).toBeInTheDocument();
     expect(view.getByText(fill(X.scene.angle, { value: "180" }))).toBeInTheDocument();
     expect(screen.getByRole("img", { name: X.view_angle })).toBeInTheDocument();

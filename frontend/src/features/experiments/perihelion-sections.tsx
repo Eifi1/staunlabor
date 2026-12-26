@@ -45,7 +45,7 @@ export function PerihelionModel() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{aligned} \Delta = \frac1e \oint \Big[ &{-P}\cos\nu \\ {}+{} &Q\left(1 + \frac rp\right)\sin\nu \Big]\, d\nu \end{aligned}`}
+        tex={String.raw`\begin{aligned} \Delta &= \frac1e \oint \Big[{-P}\cos\nu \\ &\quad + Q\left(1 + \frac rp\right)\sin\nu \Big]\, d\nu \end{aligned}`}
         reads={m("turning")}
         symbols={[
           { tex: String.raw`\Delta`, meaning: s("delta"), unit: "rad" },

@@ -17,7 +17,7 @@ import { STAGE, VIEW_FRAME } from "./stage";
 /** The colours: the water, and silver iodide's curve beside the glass's. */
 const WATER_HUE = 1;
 const IODIDE_HUE = 2;
-const ICE_HUE = 4;
+const SEED_HUE = 4;
 
 /** The rack: ten tubes in a bath, a line of words above and two below. */
 const RACK = { width: 360, height: 222, head: 17, bath: 44, floor: 172, lines: [192, 212] } as const;
@@ -91,7 +91,7 @@ export function RackView({ setup, shown, grown }: { setup: Setup; shown: CoolFig
             <circle cx={TUBE.first + tube * TUBE.apart} cy={TUBE.foot - 5} r={2.6} fill={hue(IODIDE_HUE)} />
           )}
           {each > 0 && (
-            <path d={needles(tube, each, shown.ice_share)} stroke={hue(ICE_HUE)} strokeWidth={1.6} fill="none" />
+            <path d={needles(tube, each, shown.ice_share)} stroke="currentColor" strokeWidth={1.6} fill="none" />
           )}
           <path d={outline(tube, TUBE.top)} fill="none" stroke="currentColor" strokeWidth={1.6} />
         </g>
@@ -226,14 +226,14 @@ export function SeedChart() {
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
       <Axes title={w("axis_seed")} />
-      <polyline points={curve} fill="none" stroke={hue(ICE_HUE)} strokeWidth={2.5} />
+      <polyline points={curve} fill="none" stroke={hue(SEED_HUE)} strokeWidth={2.5} />
       {named.map(({ below_k, seed }) => {
         const [x, y] = [acrossOf(below_k), heightOf(seed / SEED_TOP_NM)];
         // The first stands right of its dot, the others above, the last ending with the frame.
         const first = below_k === NAMED_K[0];
         return (
           <g key={below_k}>
-            <circle cx={x} cy={y} r={4} fill={hue(ICE_HUE)} stroke="currentColor" />
+            <circle cx={x} cy={y} r={4} fill={hue(SEED_HUE)} stroke="currentColor" />
             <text
               x={first ? x + 10 : x}
               y={first ? y + 4 : y - 10}

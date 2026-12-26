@@ -31,7 +31,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: String.raw`\Delta E`, key: "oberth_dE", unit: "MJ/kg" }, SPEED, PUSH],
   },
   gas: {
-    tex: String.raw`\begin{aligned} E_\text{gas} = \int_0^{\Delta v} &\tfrac12\bigl[(v + w - u)^2 - v^2\bigr] \\ &\cdot e^{(\Delta v - w)/u}\,\frac{dw}{u} \end{aligned}`,
+    tex: String.raw`\begin{aligned} E_\text{gas} &= \int_0^{\Delta v} \tfrac12\bigl[(v + w - u)^2 \\ &\qquad - v^2\bigr] \cdot e^{(\Delta v - w)/u}\,\frac{dw}{u} \end{aligned}`,
     symbols: [
       { tex: String.raw`E_\text{gas}`, key: "oberth_Egas", unit: "MJ/kg" },
       SPEED,

@@ -24,7 +24,8 @@ import {
 } from "./simulate/pointwalker";
 import { STAGE, VIEW_FRAME } from "./stage";
 
-/** The dots', the lines' and the ankles' loops' colours. */
+/** The dots' and the ankles' loops' colours in the charts; the walker's own dots shine in the text's colour, since the
+ *  palette's blue is hardly seen in the dark. */
 const DOT_HUE = 2;
 const LOOP_HUE = 4;
 
@@ -54,7 +55,6 @@ const sceneY = (y: number) => SCENE.foot - y * SCENE.body;
 /** The dots and nothing else, or, where the reader asks for them, the lines between the joints. */
 export function WalkerView({ show, seconds, lines = false }: { show: Show; seconds: number; lines?: boolean }) {
   const { t } = useTranslation();
-  const hue = useChartHue();
   const moved = useMemo(() => shifts(show), [show]);
   const lit = CHOICES[show.dots];
   const at = places(show, moved, seconds);
@@ -80,7 +80,7 @@ export function WalkerView({ show, seconds, lines = false }: { show: Show; secon
           />
         ))}
       {at.map(([x, y], i) => (
-        <circle key={lit[i]} cx={sceneX(x)} cy={sceneY(y)} r={SCENE.dot} fill={hue(DOT_HUE)} />
+        <circle key={lit[i]} cx={sceneX(x)} cy={sceneY(y)} r={SCENE.dot} className="fill-current" />
       ))}
     </svg>
   );

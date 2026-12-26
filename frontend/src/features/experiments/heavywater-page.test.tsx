@@ -87,7 +87,7 @@ describe("the ice cube that sinks", () => {
     const cases = screen.getAllByRole("button", { name: new RegExp(E.checks.set_up) });
     act(() => fireEvent.click(cases[5]));
     expect(status()).toBe(floats("91.7"));
-    expect(screen.getByRole("textbox", { name: `${P.cube} (%)` })).toHaveValue("0.0");
+    expect(screen.getByRole("textbox", { name: `${P.cube} (%)` })).toHaveValue("0");
   });
 
   it("shows only the glass in the preview", async () => {

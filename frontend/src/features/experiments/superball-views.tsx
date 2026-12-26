@@ -292,7 +292,7 @@ export function TouchView() {
               const y = line + out * (14 + 17 * k);
               const side = Math.sign(speed);
               return (
-                <g key={k} opacity={k === 0 ? 0.55 : 1}>
+                <g key={k} opacity={k === 0 ? 0.75 : 1}>
                   <line
                     x1={cx}
                     y1={y}

@@ -96,7 +96,12 @@ export function SceneView({ setup, shown, seconds }: { setup: Setup; shown: Kett
   const s = (key: string) => t(`experiments.kettlesong.scene.${key}`);
   const level = shown.level_db;
   const rows: [number, string, string][] = [
-    [20, s("water"), `${formatNumber(setup.water_c, 0, locale)}\u00a0°C`],
+    // Never "100 °C" before it boils, as rounding would have it from 99.5 °C on.
+    [
+      20,
+      s("water"),
+      `${formatNumber(setup.water_c < BOILS_C ? Math.min(99, setup.water_c) : BOILS_C, 0, locale)}\u00a0°C`,
+    ],
     [40, s("loudness"), level === null ? s("none") : `${formatNumber(Math.round(level) + 0, 0, locale)}\u00a0dB`],
   ];
   const water = { x: left, y: top, width: right - left, height: base - top };

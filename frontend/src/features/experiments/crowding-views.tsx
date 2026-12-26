@@ -110,12 +110,12 @@ export function GazeView({ setup, shown }: { setup: Setup; shown: CrowdingFigure
           {FLANKERS[1]}
         </Glyph>
       </g>
-      {/* On either side of the cross, so that they never meet, however near the letters stand. */}
-      <g fontSize={12.5} className="fill-current">
-        <text x={cx - 14} y={HEIGHT - 8} textAnchor="end">
+      {/* Under their letters, but never so near the cross that they meet, nor out of the view. */}
+      <g fontSize={13.5} textAnchor="middle" className="fill-current">
+        <text x={cx - Math.min(138, Math.max(34, angle))} y={HEIGHT - 8}>
           {v("alone")}
         </text>
-        <text x={cx + 14} y={HEIGHT - 8}>
+        <text x={cx + Math.max(58, angle)} y={HEIGHT - 8}>
           {v("flanked")}
         </text>
       </g>

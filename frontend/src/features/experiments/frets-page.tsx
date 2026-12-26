@@ -96,7 +96,7 @@ function Controls({ setup, onSetup }: { setup: Setup; onSetup: (next: Setup) => 
   const cured = clamp(tenths(shown.needed_mm), SETBACK_MM);
   return (
     <>
-      <p className="text-sm font-medium text-primary" data-testid="note-says">
+      <p className="text-sm font-medium text-primary" role="status" data-testid="note-says">
         {useStatus(setup)}
       </p>
       <SliderField

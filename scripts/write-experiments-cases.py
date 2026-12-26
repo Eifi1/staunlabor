@@ -32664,10 +32664,12 @@ def _wifihole_cases(out: dict[str, Any]) -> None:
     names = (
         "LIGHT_M_S BANDS_MHZ PERMITTIVITY SENT_DBM HOLDS_DBM LOWEST_DBM ROOM_M ROUTER_M PATCH_M PATCH_CM MOST_BOUNCES"
     )
-    names += " APART_CM LOSS_DB CELL_CM STEP_CM"
+    names += " APART_CM LOSS_DB STEP_CM"
+    across, up = (round(2 * side) for side in e.PATCH_CM)
     rows = []
     for s in setups:
-        levels = e.level_map(s)
+        # The page's map: the level at the middle of every cell of half a centimetre.
+        levels = [[e.level_dbm(s, (i + 0.5) / 2, (j + 0.5) / 2) for i in range(across)] for j in range(up)]
         rows.append(
             {
                 "setup": asdict(s),
@@ -32675,7 +32677,7 @@ def _wifihole_cases(out: dict[str, Any]) -> None:
                 "waves": [asdict(w) for w in e.waves(s, s.x_cm, s.y_cm)],
                 "line": e.level_line(s)[::50],
                 "map": [row[::10] for row in levels[::10]],
-                "dead": e.dead_share(levels),
+                "dead": sum(level < e.HOLDS_DBM for row in levels for level in row) / (across * up),
             }
         )
     out["wifihole"] = {"constants": {name: getattr(e, name) for name in names.split()}, "setups": rows}

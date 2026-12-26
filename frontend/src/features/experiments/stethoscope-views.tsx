@@ -137,7 +137,15 @@ export function ListeningView({ s, shown, swing }: { s: Listening; shown: Stetho
       aria-label={t("experiments.stethoscope.view")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <rect x={0} y={0} width={SCENE.skin} height={SCENE.height} fill="currentColor" fillOpacity={0.14} />
+      {/* From well left of the view: where the frame is wider than the scene, the chest still fills its edge. */}
+      <rect
+        x={-SCENE.width}
+        y={0}
+        width={SCENE.width + SCENE.skin}
+        height={SCENE.height}
+        fill="currentColor"
+        fillOpacity={0.14}
+      />
       <line x1={SCENE.skin} y1={0} x2={SCENE.skin} y2={SCENE.height} stroke="currentColor" strokeOpacity={0.4} />
       <Head x={end} y={SCENE.tube} />
       <Head x={end} y={SCENE.open} />
@@ -217,7 +225,7 @@ function Axes({ span, levels, marks, across }: AxesProps) {
 }
 
 const PITCH_SPAN = [-30, 30] as const;
-const STEPS = 240;
+const STEPS = 480;
 const PITCHES = Array.from({ length: STEPS + 1 }, (_, k) =>
   // The last one is the end itself, not a rounding beyond it.
   k === STEPS ? HZ[1] : HZ[0] * (HZ[1] / HZ[0]) ** (k / STEPS),

@@ -98,17 +98,20 @@ function KettlesongSliders({ setup, onSetup }: { setup: Setup; onSetup: (next: P
   const p = (key: string) => t(`experiments.kettlesong.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("water")}
-        unit="°C"
-        value={setup.water_c}
-        min={START_C}
-        max={BOILS_C}
-        step={0.5}
-        digits={1}
-        hint={p("water_hint")}
-        onChange={(v) => onSetup({ water_c: clamp(v, START_C, BOILS_C) })}
-      />
+      {/* The clock moves this one: it stands once the reader is in the field, or it would type over him. */}
+      <div onFocus={() => onSetup({ water_c: setup.water_c })}>
+        <SliderField
+          label={p("water")}
+          unit="°C"
+          value={setup.water_c}
+          min={START_C}
+          max={BOILS_C}
+          step={0.5}
+          digits={1}
+          hint={p("water_hint")}
+          onChange={(v) => onSetup({ water_c: clamp(v, START_C, BOILS_C) })}
+        />
+      </div>
       <SliderField
         label={p("power")}
         unit="W"

@@ -340,7 +340,7 @@ function Chart({
         <g key={v}>
           <line x1={x(v)} y1={base} x2={x(v)} y2={base + 4} stroke="currentColor" />
           <Words x={x(v)} y={base + 16} anchor="middle">
-            {formatNumber(v, v < 1 ? 1 : 0, locale)}
+            {formatNumber(v, v > 0 && v < 1 ? 1 : 0, locale)}
           </Words>
         </g>
       ))}

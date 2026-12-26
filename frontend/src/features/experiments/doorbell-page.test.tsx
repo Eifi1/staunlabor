@@ -18,6 +18,8 @@ const G = E.doorbell;
 const STATUS = G.play.status;
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
+/** As the library reads a text: its hard spaces as plain ones. */
+const plain = (line: string) => line.replace(/\u00a0/g, " ");
 const scene = () => screen.findByRole("img", { name: G.view_scene });
 /** One of the page's status lines says it (the notice that nobody has checked it is one too). */
 const says = (line: string) =>
@@ -107,7 +109,7 @@ describe("the bell that switches itself off", () => {
     fireEvent.click(screen.getByRole("button", { name: PLAY.pause }));
     setSlider(G.play.battery, "2.3");
     await says(fill(STATUS.held, { reach: "0.55" }));
-    expect(screen.getByText(fill(G.scene.time, { n: "0.00" }))).toBeInTheDocument();
+    expect(screen.getByText(plain(fill(G.scene.time, { n: "0.00" })))).toBeInTheDocument();
   }, 180_000);
 
   it("greys the sound out where the browser has none", async () => {

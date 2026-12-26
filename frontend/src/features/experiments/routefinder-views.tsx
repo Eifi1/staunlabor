@@ -26,7 +26,8 @@ import {
 } from "./simulate/routefinder";
 import { STAGE, VIEW_FRAME } from "./stage";
 
-const INK_HUE = 0;
+// Blue, as the caption names it.
+const INK_HUE = 2;
 const ROUTE_HUE = 4;
 
 /** The plan in its own units: the first crossing's place and the length of a block. */

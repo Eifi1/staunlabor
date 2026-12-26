@@ -24,11 +24,11 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "g^*", key: "forgetting_gbest", unit: "d" }, { tex: "P", key: "forgetting_P" }, GAP, DELAY],
   },
   by_hand: {
-    tex: String.raw`\begin{gathered} P = A\,(0.011\,T + 1)^{-R} \\ A = 0.76 + 0.24\,e^{-0.017\,g} \\ R = 1 + 0.092\,[\ln(g + 1) - 3.453]^2 \end{gathered}`,
+    tex: String.raw`\begin{gathered} P = A\,(0.011\,T + 1)^{-R} \\ A = 0.76 + 0.24\,e^{-0.017\,g} \\ \begin{aligned} R &= 1 + 0.092 \\ &\quad \cdot [\ln(g + 1) - 3.453]^2 \end{aligned} \end{gathered}`,
     symbols: [{ tex: "P", key: "forgetting_P" }, FRESH, RATE, GAP, DELAY],
   },
   crossing: {
-    tex: String.raw`A\,(0.011\,T + 1)^{-R} = (0.011\,T + 1)^{-R_0}`,
+    tex: String.raw`\begin{aligned} &A\,(0.011\,T + 1)^{-R} \\ &\quad = (0.011\,T + 1)^{-R_0} \end{aligned}`,
     symbols: [DELAY, FRESH, RATE, { tex: "R_0", key: "forgetting_R0" }],
   },
   half_gone: {

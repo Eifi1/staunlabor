@@ -31,7 +31,8 @@ function water(setup: Setup, t: number, n: number, kind = setup.kind): Point[] {
   const [back, ahead] = seen(setup);
   return Array.from({ length: n + 1 }, (_, i): Point => {
     const [x, height] = surface({ ...setup, kind }, -back + ((back + ahead) * i) / n, t);
-    return [Math.max(-back, Math.min(ahead, x)), height];
+    // The calm water ahead falls behind the rider too: without the last point kept there the water ended short of the edge.
+    return [i === n ? ahead : Math.max(-back, Math.min(ahead, x)), height];
   });
 }
 
@@ -227,17 +228,15 @@ export function HeightsView({ depthM }: { depthM: number }) {
               fillOpacity={0.3}
             />
             <polyline points={line(points)} fill="none" stroke={hue(WATER_HUE)} strokeWidth={2} />
-            <text
-              x={left + 4}
-              y={still - 42}
-              fontSize={12}
-              className="fill-current"
-              stroke="var(--bg-surface-2)"
-              strokeWidth={4}
-              paintOrder="stroke"
-            >
-              {`${n(100 * high, 0)}\u00a0cm: ${n(3.6 * f.speed_m_s, 1)}\u00a0km/h, ${n(f.length_m, 1)}\u00a0m`}
-            </text>
+            {/* In two lines: in one it ran into the line of the calm speed. */}
+            <g fontSize={12} className="fill-current">
+              <text x={left + 4} y={still - 42} fontWeight={600}>
+                {`${n(100 * high, 0)}\u00a0cm`}
+              </text>
+              <text x={left + 4} y={still - 27}>
+                {`${n(3.6 * f.speed_m_s, 1)}\u00a0km/h, ${n(f.length_m, 1)}\u00a0m`}
+              </text>
+            </g>
           </g>
         );
       })}

@@ -169,7 +169,8 @@ function SteppermotorReadout({ setup, state, shown }: { setup: Setup; state: Sta
   const locale = useLocale();
   const p = (key: string, o?: Record<string, string>) => t(`experiments.steppermotor.play.${key}`, o);
   const number = (v: number, digits: number) => formatNumber(plain(v), digits, locale);
-  const short = missing(setup, state);
+  // As the line's own two places differ: at the end stop the head stands between two of its places of rest.
+  const apart = Math.abs(Math.round(field(setup, state)) - Math.round(state.q));
   const partDigits = setup.drive === "micro" ? 4 : 1;
   return (
     <>
@@ -178,8 +179,8 @@ function SteppermotorReadout({ setup, state, shown }: { setup: Setup; state: Sta
           counted: number(field(setup, state), 0),
           head: number(state.q, 0),
           mm: number(state.q * STEP_MM, 1),
-          apart: number(Math.abs(short), 0),
-          apart_mm: number(Math.abs(short) * STEP_MM, 1),
+          apart: number(apart, 0),
+          apart_mm: number(apart * STEP_MM, 1),
           sag: formatNumber(shown.lag_mm ?? 0, 2, locale),
         })}
       </p>

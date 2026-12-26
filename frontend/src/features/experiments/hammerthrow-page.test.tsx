@@ -23,7 +23,8 @@ const status = () =>
 const scene = () => screen.findByRole("img", { name: X.view_scene });
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
-const behind = (cm: string) => screen.getByText(fill(X.scene.behind, { cm }));
+/** The label writes a hard space before the unit; the query reads the page's text with plain ones. */
+const behind = (cm: string) => screen.getByText(fill(X.scene.behind, { cm }).replaceAll("\u00a0", " "));
 const END = fill(P.status.end, { speed: "28.0", pull: "3,348", weights: "3.1", far: "81.4" });
 const START = fill(P.status.start, { speed: "14.0", pull: "837", weights: "0.8" });
 

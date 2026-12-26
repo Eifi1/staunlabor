@@ -34,11 +34,11 @@ const CHART_POINTS = 260;
 
 const LEVELS = { width: 460, height: 260, top: 62, low: 192, step: 22 };
 
-/** The line's colour at the lamp's full brightness; the infrared one, which no eye sees, in grey. */
-function colourOf(line: Line): string {
+/** The line's colour at the lamp's full brightness, 0 to 1 on the screen; the infrared one, which no eye sees, in grey. */
+function colourOf(line: Line): number[] {
   const rgb = linearRgb(matching(LINE_NM[line])).map((c) => Math.max(0, c));
   const top = Math.max(...rgb);
-  return top > 0 ? css(onScreen(rgb.map((c) => c / top))) : "rgb(200 200 200)";
+  return top > 0 ? [...onScreen(rgb.map((c) => c / top))] : [0.78, 0.78, 0.78];
 }
 
 /** Where a band's gradient needs a stop: close together at the three parts, each up to where it has faded. */
@@ -67,45 +67,35 @@ function Spectrum({ spot }: { spot: Spot }) {
   const { cy, radius, reach } = SCENE;
   const colour = colourOf(spot.line);
   const bands = useMemo(() => {
-    const quiet = { from: 1, to: reach, bright: BRIGHT.sun, stops: stopsOf({ ...spot, across: reach }) };
+    const quiet = { to: reach, bright: BRIGHT.sun, stops: stopsOf({ ...spot, across: reach }) };
     const inner = Array.from({ length: BANDS }, (_, k) => {
       const middle = (k + 0.5) / BANDS;
       return {
-        from: k / BANDS,
         to: (k + 1) / BANDS,
         bright: middle < UMBRA ? BRIGHT.core : BRIGHT.rim,
         stops: stopsOf({ ...spot, across: middle }),
       };
     });
-    return [...inner, quiet];
+    return [quiet, ...inner.reverse()];
   }, [spot, reach]);
   return (
     <g>
-      <rect
-        x={SPECTRUM.x}
-        y={cy - reach * radius}
-        width={SPECTRUM.width}
-        height={2 * reach * radius}
-        fill="rgb(0 0 0)"
-      />
-      {bands.map(({ from, to, bright, stops }, k) => (
-        <g key={from}>
+      {/* The widest band first and each narrower one on top, all opaque: side by side, or see-through where they
+          overlap, their edges showed as thin stripes across the spectrum. */}
+      {bands.map(({ to, bright, stops }, k) => (
+        <g key={to}>
           <linearGradient id={`${id}-${k}`}>
             {stops.map((stop, at) => (
-              <stop key={at} offset={stop.at} stopColor={colour} stopOpacity={bright * stop.light} />
+              <stop key={at} offset={stop.at} stopColor={css(colour.map((c) => c * bright * stop.light))} />
             ))}
           </linearGradient>
-          {[-to, from].map((edge, side) => (
-            <rect
-              key={side}
-              x={SPECTRUM.x}
-              y={cy + edge * radius}
-              width={SPECTRUM.width}
-              // A hair over its own height, or the bands' edges show as thin dark lines.
-              height={(to - from) * radius + (side === 0 || k === bands.length - 1 ? 0 : 0.4)}
-              fill={`url(#${id}-${k})`}
-            />
-          ))}
+          <rect
+            x={SPECTRUM.x}
+            y={cy - to * radius}
+            width={SPECTRUM.width}
+            height={2 * to * radius}
+            fill={`url(#${id}-${k})`}
+          />
         </g>
       ))}
     </g>

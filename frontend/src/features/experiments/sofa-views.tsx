@@ -86,7 +86,8 @@ export function CornerView({ setup, way, ride }: { setup: Setup; way: number; ri
       <clipPath id={id}>
         <path d={FLOOR} />
       </clipPath>
-      <rect width={PIC.size} height={PIC.size} fill="currentColor" opacity={0.12} />
+      {/* Three pictures wide: the frame may be wider than the view, and the walls stopped short of its sides. */}
+      <rect x={-PIC.size} width={3 * PIC.size} height={PIC.size} fill="currentColor" opacity={0.12} />
       <g transform={`translate(${origin[0]} ${origin[1]}) scale(${PIC.k} ${-PIC.k})`}>
         <g data-testid="corridor" transform={ride ? back : undefined}>
           <path d={FLOOR} fill="var(--bg-surface)" />

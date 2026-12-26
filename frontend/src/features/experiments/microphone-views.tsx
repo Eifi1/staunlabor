@@ -250,7 +250,7 @@ export function ResponseChart({ setup, start }: { setup: Setup; start: Setup }) 
         <text x={4} y={13}>
           {c("axis_mv")}
         </text>
-        <text x={CHART.right} y={13} textAnchor="end" fill={hue(START_HUE)}>
+        <text x={CHART.right} y={13} textAnchor="end">
           {c("start")}
         </text>
         <text x={at - 4} y={28} textAnchor="end">

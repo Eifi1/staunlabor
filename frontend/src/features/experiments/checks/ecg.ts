@@ -37,7 +37,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   swapped: {
-    tex: String.raw`\begin{gathered} \alpha' = 180^\circ + \arctan\frac{2\,U'_{II} - U'_I}{\sqrt{3}\;U'_I}, \\[0.4em] U'_I = -\cos 60^\circ, \\[0.4em] U'_{II} = \cos(60^\circ - 120^\circ) \end{gathered}`,
+    tex: String.raw`\begin{gathered} \alpha' = 180^\circ \\ {} + \arctan\frac{2\,U'_{II} - U'_I}{\sqrt{3}\;U'_I}, \\[0.4em] U'_I = -\cos 60^\circ, \\[0.4em] U'_{II} = \cos(60^\circ - 120^\circ) \end{gathered}`,
     symbols: [
       { tex: String.raw`\alpha'`, key: "ecg_alpha_swapped", unit: "°" },
       { tex: "U'_I", key: "ecg_U1_swapped" },

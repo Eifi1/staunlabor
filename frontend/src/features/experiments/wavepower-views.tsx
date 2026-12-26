@@ -26,8 +26,19 @@ const stopped = (metres: number) => Math.min(MOST_SWING_M, Math.max(-MOST_SWING_
 
 /** The scene in its own units, narrow so that its words are read on a phone: a metre is `metre` wide and deep, and what goes
  *  up and down is drawn `lift` a metre, twice as large; the still water at `water`, the buoy `free` out of it. The ground is 50 m
- *  down, too near for long waves: the caption says so. */
-const SCENE = { width: 360, height: 296, middle: 180, water: 84, metre: 4, lift: 8, free: 20, generator: 264 };
+ *  down, too near for long waves: the caption says so. The sea goes on `beyond` both
+ *  edges, for a frame wider than the scene. */
+const SCENE = {
+  width: 360,
+  height: 296,
+  middle: 180,
+  water: 84,
+  metre: 4,
+  lift: 8,
+  free: 20,
+  generator: 264,
+  beyond: 60,
+};
 
 /** The buoy in the wave from the side, its rope to the generator on the ground, and what each of them carries. */
 export function SceneView({ buoy, shown, t: seconds }: { buoy: Buoy; shown: BuoyFigures; t: number }) {
@@ -35,9 +46,9 @@ export function SceneView({ buoy, shown, t: seconds }: { buoy: Buoy; shown: Buoy
   const locale = useLocale();
   const hue = useChartHue();
   const s = (key: string, o?: Record<string, string>) => t(`experiments.wavepower.scene.${key}`, o);
-  const { width, height, middle, water, metre, lift, free, generator } = SCENE;
-  const surface = Array.from({ length: width / 4 + 1 }, (_, n) => {
-    const x = 4 * n;
+  const { width, height, middle, water, metre, lift, free, generator, beyond } = SCENE;
+  const surface = Array.from({ length: (width + 2 * beyond) / 4 + 1 }, (_, n) => {
+    const x = 4 * n - beyond;
     // A place further along the wave's way sees the crest later.
     const later = ((x - middle) / metre / shown.length_m) * buoy.period_s;
     return [x, water - lift * heights(buoy, seconds - later)[0]] as const;
@@ -54,7 +65,7 @@ export function SceneView({ buoy, shown, t: seconds }: { buoy: Buoy; shown: Buoy
     >
       <polygon
         data-testid="water"
-        points={`${line(surface)} ${width},${height} 0,${height}`}
+        points={`${line(surface)} ${width + beyond},${height} ${-beyond},${height}`}
         fill={hue(WAVE_HUE)}
         fillOpacity={0.22}
       />
@@ -71,7 +82,7 @@ export function SceneView({ buoy, shown, t: seconds }: { buoy: Buoy; shown: Buoy
       />
       <polyline points={line(surface)} fill="none" stroke={hue(WAVE_HUE)} strokeWidth={2.4} />
       <rect x={middle - 24} y={generator} width={48} height={22} rx={3} fill="currentColor" />
-      <line x1={0} y1={generator + 22} x2={width} y2={generator + 22} stroke="currentColor" />
+      <line x1={-beyond} y1={generator + 22} x2={width + beyond} y2={generator + 22} stroke="currentColor" />
       <g stroke="currentColor">
         <line x1={middle + 38} y1={water} x2={middle + 38} y2={water + deep} />
         <line x1={middle + 34} y1={water} x2={middle + 42} y2={water} />

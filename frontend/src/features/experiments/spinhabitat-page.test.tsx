@@ -97,8 +97,8 @@ describe("the ring that gives weight by turning", () => {
     type(P.rpm, "1/min", "0.5");
     type(P.height, "m", "5");
     type(P.speed, "m/s", "20.5");
-    expect(await screen.findByText(`${P.status.drifts} ${P.status.all}`)).toBeInTheDocument();
-    expect(screen.getByText(X.drawing.drifts)).toBeInTheDocument();
+    expect(await screen.findByText(fill(`${P.status.drifts} ${P.status.all}`))).toBeInTheDocument();
+    expect(screen.getByText(fill(X.drawing.drifts))).toBeInTheDocument();
     // Too large a ring for its turning: no throw of the page is as fast as the hand.
     type(P.rpm, "1/min", "9.5");
     type(P.radius, "m", "100");

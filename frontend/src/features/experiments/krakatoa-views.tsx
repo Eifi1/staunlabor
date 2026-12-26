@@ -193,7 +193,7 @@ function Passages({ y, times, now }: { y: number; times: readonly (number | null
         if (h === null) return null;
         const up = k % 2 === 0;
         return (
-          <g key={k} opacity={h <= now ? 1 : 0.4}>
+          <g key={k} opacity={h <= now ? 1 : 0.6}>
             <line
               x1={hourX(h)}
               y1={y}
@@ -208,6 +208,7 @@ function Passages({ y, times, now }: { y: number; times: readonly (number | null
               fontSize={10}
               textAnchor="middle"
               className="fill-current"
+              {...HALO}
             >
               {k + 1}
             </text>
@@ -248,11 +249,11 @@ export function PassagesChart({
         strokeOpacity={0.7}
         strokeDasharray="3 3"
       />
-      <text x={CHART.left} y={13} fontSize={10} className="fill-current">
+      <text x={CHART.left + 5} y={13} fontSize={10} className="fill-current">
         {c("reckoned")}
       </text>
       <Passages y={CHART.reckoned} times={shown.passages_h} now={hours} />
-      <text x={CHART.left} y={93} fontSize={10} className="fill-current" {...HALO}>
+      <text x={CHART.left + 5} y={93} fontSize={10} className="fill-current" {...HALO}>
         {c("read")}
       </text>
       {seen.length ? (
@@ -282,7 +283,7 @@ export function PassagesChart({
 }
 
 /** The trick's chart in its own units; the ring's length is drawn up to `top` km. */
-const TRICK = { width: 340, height: 186, left: 44, right: 328, foot: 150, head: 28, top: 60_000 };
+const TRICK = { width: 340, height: 186, left: 44, right: 318, foot: 150, head: 28, top: 60_000 };
 const HALF_KM = Math.PI * EARTH_KM;
 
 /** How long the ring is after which way: on the ball, where it shrinks again, and on a flat world, where it only grows. */

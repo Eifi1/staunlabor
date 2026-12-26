@@ -33,7 +33,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [FILTER, { tex: String.raw`\lg`, key: "overtonesing_lg" }],
   },
   hand: {
-    tex: String.raw`\begin{gathered} |T(f)| = \prod_{k=1}^{5} \left| \frac{p_k\, \bar p_k}{(jf + p_k)(jf + \bar p_k)} \right| \\ p_k = b_k + j F_k, \quad f = n f_0 \end{gathered}`,
+    tex: String.raw`\begin{gathered} |T(f)| = \\ \prod_{k=1}^{5} \left| \frac{p_k\, \bar p_k}{(jf + p_k)(jf + \bar p_k)} \right| \\ p_k = b_k + j F_k, \quad f = n f_0 \end{gathered}`,
     symbols: [FILTER, HALF_WIDTH, RESONANCE, PARTIAL, DRONE, { tex: "j", key: "overtonesing_j" }],
   },
 });

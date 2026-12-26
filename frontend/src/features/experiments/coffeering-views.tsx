@@ -97,6 +97,8 @@ function Section({ drop, done, shown }: { drop: Drop; done: number; shown: Coffe
   return (
     <g>
       <line x1={cx - r - 40} y1={base} x2={cx + r + 40} y2={base} stroke="currentColor" strokeWidth={2} />
+      {/* On the cloth's own light ground, as from above: on the dark page's the arrows inside were lost. */}
+      <path d={capPath(deep)} fill={CLOTH} />
       <path d={capPath(deep)} fill={WATER} fillOpacity={0.55} stroke="currentColor" />
       {drop.air === "hole" && <path d={capPath(5 * done)} fill={COFFEE} />}
       {sides.map((side) => (
@@ -178,7 +180,7 @@ export function DropView({ drop, done, shown }: { drop: Drop; done: number; show
   );
 }
 
-const CHART = { width: 360, height: 244, left: 46, right: 344, top: 24, base: 200 };
+const CHART = { width: 360, height: 244, left: 46, right: 336, top: 24, base: 200 };
 const SPAN = CHART.right - CHART.left;
 const RISE = CHART.base - CHART.top;
 

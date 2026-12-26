@@ -11,7 +11,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [NEEDED, QUIET],
   },
   eight: {
-    tex: String.raw`\begin{aligned} L_{\min} &= T + 0.00506\,(40 - 18)^{2.328} \\ T &= 12.6\ \text{dB} \end{aligned}`,
+    tex: String.raw`\begin{aligned} L_{\min} &= T + 0.00506 \\ &\quad \cdot (40 - 18)^{2.328} \\ T &= 12.6\ \text{dB} \end{aligned}`,
     symbols: [NEEDED, QUIET],
   },
   sixteen: {

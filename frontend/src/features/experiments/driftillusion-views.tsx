@@ -265,7 +265,7 @@ export function DetectorsView({ pattern, shown }: { pattern: Pattern; shown: Dri
           <Bar x={x + 1} value={bent} fill={hue(bent < 0 ? AGAINST_HUE : ALONG_HUE)} />
         </g>
       ))}
-      <g className="fill-current" fontSize={15}>
+      <g className="fill-current" fontSize={17}>
         <text x={8} y={ROW.zero - 40}>
           {r("right")}
         </text>

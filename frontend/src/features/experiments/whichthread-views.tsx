@@ -180,6 +180,11 @@ export function ForcesChart({ pull, shown }: { pull: Pull; shown: ThreadFigures 
   const digits = shown.break_s < 0.2 ? 3 : 2;
   const line = (force: "upper_n" | "lower_n") =>
     course.map((one) => `${x(one.time_s).toFixed(1)},${y(one[force]).toFixed(1)}`).join(" ");
+  // Neither name on its line: the upper one over the curve, which never falls; the lower one under its line, or over it
+  // where a slow pull at a heavy ball leaves no room beneath.
+  const early = y(course[32].upper_n) - 7;
+  const beneath = y(course[36].lower_n) < CHART.base - 20;
+  const late = beneath ? CHART.base - 7 : y(course[62].lower_n) - 7;
   return (
     <svg
       viewBox={`0 0 ${CHART.width} ${CHART.height}`}
@@ -221,8 +226,8 @@ export function ForcesChart({ pull, shown }: { pull: Pull; shown: ThreadFigures 
       />
       <circle cx={x(shown.time_s)} cy={y(shown.upper_n)} r={4.5} fill={hue(UPPER_HUE)} />
       <circle cx={x(shown.time_s)} cy={y(shown.lower_n)} r={4.5} fill={hue(LOWER_HUE)} />
-      <Words x={CHART.left + 8} y={y(shown.weight_n) - 7} anchor="start" text={p("upper")} />
-      <Words x={x(0.42 * shown.break_s) + 8} y={CHART.base - 7} anchor="start" text={p("lower")} />
+      <Words x={CHART.left + 8} y={early} anchor="start" text={p("upper")} />
+      <Words x={x(0.42 * shown.break_s) + 8} y={late} anchor="start" text={p("lower")} />
       {[0, 0.5, 1].map((part) => (
         <text
           key={part}

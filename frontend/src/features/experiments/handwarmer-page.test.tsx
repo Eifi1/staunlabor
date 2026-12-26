@@ -16,6 +16,8 @@ const H = E.handwarmer;
 const STATUS = H.play.status;
 const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{{${key}}}`, value), line);
+/** As the library reads a text: its hard spaces as plain ones. */
+const plain = (line: string) => line.replace(/\u00a0/g, " ");
 const click = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const scene = () => screen.findByRole("img", { name: H.view_scene });
 /** One of the page's status regions says it (the notice that nobody has checked it is one too). */
@@ -76,19 +78,19 @@ describe("the bag that rusts to keep warm", () => {
   it("never gets to 40 °C in the cold", async () => {
     renderWithProviders(<HandwarmerPage />);
     await scene();
-    expect(screen.queryByText(H.play.average_note)).not.toBeInTheDocument();
+    expect(screen.queryByText(plain(H.play.average_note))).not.toBeInTheDocument();
     setSlider(H.play.around, "0");
     await says(fill(STATUS.start, { t: "0.0" }));
-    expect(screen.getByText(H.play.average_note)).toBeInTheDocument();
+    expect(screen.getByText(plain(H.play.average_note))).toBeInTheDocument();
   });
 
   it("says when a bag is still warm as the clock stops", async () => {
     renderWithProviders(<HandwarmerPage />);
     await scene();
-    expect(screen.queryByText(H.play.warm_note)).not.toBeInTheDocument();
+    expect(screen.queryByText(plain(H.play.warm_note))).not.toBeInTheDocument();
     setSlider(H.play.iron, "40");
     setSlider(H.play.air, "1");
-    await waitFor(() => expect(screen.getByText(H.play.warm_note)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByText(plain(H.play.warm_note))).toBeInTheDocument());
   });
 
   it("warms up where motion is welcome", async () => {

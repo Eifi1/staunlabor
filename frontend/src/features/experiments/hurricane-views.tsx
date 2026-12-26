@@ -67,22 +67,23 @@ function RoundMap({ cx, km, trail, eyeKm }: { cx: number; km: number; trail: rea
         />
       )}
       <g clipPath={`url(#${clip})`}>
-        {Array.from({ length: PARTS }, (_, part) => {
-          const [x, y] = place(now, part);
-          return (
-            <g key={part}>
-              <polyline
-                points={points(trail.map((state) => place(state, part)))}
-                fill="none"
-                stroke={hue(0)}
-                strokeOpacity={0.55}
-                strokeWidth={1.5}
-              />
-              <circle cx={x} cy={y} r={3.5} fill={hue(0)} />
-            </g>
-          );
-        })}
+        {Array.from({ length: PARTS }, (_, part) => (
+          <polyline
+            key={part}
+            points={points(trail.map((state) => place(state, part)))}
+            fill="none"
+            stroke={hue(0)}
+            strokeOpacity={0.55}
+            strokeWidth={1.5}
+          />
+        ))}
       </g>
+      {/* Outside the clip, whole even on the rim, where the ring starts. */}
+      {now[0] <= km * 1000 &&
+        Array.from({ length: PARTS }, (_, part) => {
+          const [x, y] = place(now, part);
+          return <circle key={part} cx={x} cy={y} r={3.5} fill={hue(0)} />;
+        })}
       <circle cx={cx} cy={SCENE.y} r={1.5} className="fill-current" />
     </g>
   );
@@ -161,7 +162,7 @@ function Key({ entries }: { entries: readonly Entry[] }) {
             strokeWidth={2}
             strokeDasharray={dash}
           />
-          <text x={113} y={12 + 12 * i} fontSize={9.5} className="fill-current">
+          <text x={113} y={12 + 12 * i} fontSize={10.5} className="fill-current">
             {name}
           </text>
         </g>
@@ -177,7 +178,7 @@ function Axes({ mostMs, farKm }: { mostMs: number; farKm: number }) {
   const n = (v: number) => formatNumber(v, 0, locale);
   const y = (v: number) => CHART.base - (v / mostMs) * (CHART.base - CHART.top);
   return (
-    <g className="fill-current" fontSize={9.5}>
+    <g className="fill-current" fontSize={10.5}>
       <line x1={CHART.left} y1={CHART.base} x2={CHART.right} y2={CHART.base} stroke="currentColor" />
       <line x1={CHART.left} y1={CHART.top} x2={CHART.left} y2={CHART.base} stroke="currentColor" />
       {[0, mostMs / 2, mostMs].map((v) => (
@@ -316,7 +317,8 @@ export function TrickView({ storm, f }: { storm: Storm; f: HurricaneFigures }) {
           <circle cx={meet[0]} cy={meet[1]} r={4} className="fill-current" />
           <text
             x={Math.min(meet[0] + 8, CHART.right - 44)}
-            y={CHART.base - 8}
+            // Beside a low crossing the two curves run on down to the axis: its name stands above them.
+            y={meet[1] > CHART.base - 30 ? meet[1] - 8 : CHART.base - 8}
             fontSize={11}
             fontWeight={600}
             className="fill-current"

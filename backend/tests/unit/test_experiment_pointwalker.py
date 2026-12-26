@@ -96,6 +96,11 @@ def test_the_body_rises_and_sinks_5_cm_twice_a_cycle_highest_as_the_legs_pass():
     # The lowest an ankle gets is the height of a standing foot.
     assert min(dots[8][1] for dots in CYCLE) == pytest.approx(0.039, abs=0.0005)
     assert engine.START_AT == 0.25
+    # So at the start elbows, wrists and knees lie one behind the other, as the page says; the ankles do not.
+    start = engine.pose(engine.START_AT)
+    for left, right in ((2, 4), (3, 5), (7, 9)):
+        assert start[left] == pytest.approx(start[right])
+    assert math.dist(start[8], start[10]) > 0.05
 
 
 def test_of_55_pairs_13_are_left_after_a_fifth_of_a_second_and_11_after_a_cycle():

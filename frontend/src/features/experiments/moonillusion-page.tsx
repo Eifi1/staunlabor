@@ -154,6 +154,7 @@ function MeasureCard({ start }: { start: Moon }) {
             digits={0}
             marks={[start.distance_km]}
             hint={p("distance_hint")}
+            readoutClassName="w-36"
             onChange={(v) => setMoon({ ...moon, distance_km: clamp(v, DISTANCE_KM) })}
           />
           <Figures

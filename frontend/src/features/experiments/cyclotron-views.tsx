@@ -145,16 +145,16 @@ export function MachineView({
           voltage={steady ? null : Math.cos(2 * Math.PI * swings)}
         />
       ))}
-      <path d={way} fill="none" stroke={hue(WAY_HUE)} strokeOpacity={0.75} strokeWidth={1.5} />
+      <path d={way} fill="none" stroke="currentColor" strokeOpacity={0.75} strokeWidth={1.5} />
       {steady ? (
-        <circle cx={cx} cy={cy} r={Math.min(r, SCENE.r)} fill="none" stroke={hue(WAY_HUE)} strokeWidth={4} />
+        <circle cx={cx} cy={cy} r={Math.min(r, SCENE.r)} fill="none" stroke="currentColor" strokeWidth={4} />
       ) : (
         <>
           {now.across_m !== 0 && (
             <path
               d={`M${x(0)},${y(here.along_m)} A${r},${r} 0 0 0 ${px},${py}`}
               fill="none"
-              stroke={hue(WAY_HUE)}
+              stroke="currentColor"
               strokeWidth={3}
             />
           )}

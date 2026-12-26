@@ -185,8 +185,8 @@ export function PlaceView({ ring }: { ring: Ring }) {
             key={i}
             x={x(i * slice)}
             y={stands}
-            // A hair wider than the slice, so that no seam shows between two.
-            width={x(slice) - x(0) + (i < STRIP.slices - 1 ? 0.5 : 0)}
+            // Wider than the slice, so that no seam shows between two.
+            width={x(slice) - x(0) + (i < STRIP.slices - 1 ? 2 : 0)}
             height={STRIP.thick}
             fill={colourAt(first + ((i + 0.5) * slice) / ring.period_s, "colour")}
           />

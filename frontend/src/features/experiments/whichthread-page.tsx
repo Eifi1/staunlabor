@@ -268,21 +268,24 @@ function WhichthreadPlay({ start }: { start: Pull }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <SliderField
-            label={p("play.at")}
-            unit="%"
-            value={100 * at}
-            min={0}
-            max={100}
-            step={1}
-            digits={0}
-            hint={p("play.at_hint")}
-            onChange={(v) => {
-              setRunning(false);
-              // The track's last step counts as the end, however the browser rounds it.
-              setAt(v > 99.5 ? 1 : Math.max(0, v / 100));
-            }}
-          />
+          {/* The clock moves this one: it stands once the reader is in the field, or it would type over him. */}
+          <div onFocus={() => setRunning(false)}>
+            <SliderField
+              label={p("play.at")}
+              unit="%"
+              value={100 * at}
+              min={0}
+              max={100}
+              step={1}
+              digits={0}
+              hint={p("play.at_hint")}
+              onChange={(v) => {
+                setRunning(false);
+                // The track's last step counts as the end, however the browser rounds it.
+                setAt(v > 99.5 ? 1 : Math.max(0, v / 100));
+              }}
+            />
+          </div>
           <p className="text-sm font-medium text-primary" role="status">
             {status}
           </p>

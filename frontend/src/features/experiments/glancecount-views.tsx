@@ -233,7 +233,14 @@ export function AnswersView({ setup }: { setup: Setup }) {
           opacity={i + 1 === setup.shown ? 1 : 0.45}
         />
       ))}
-      <text x={x(setup.shown)} y={y(exact) - 4} fontSize={12} textAnchor="middle" className="fill-current">
+      {/* Over the first bar the share begins at the bar, or it ran into the axis' own 100. */}
+      <text
+        x={setup.shown === 1 ? x(1) - wide / 2 + 1 : x(setup.shown)}
+        y={y(exact) - 4}
+        fontSize={12}
+        textAnchor={setup.shown === 1 ? "start" : "middle"}
+        className="fill-current"
+      >
         {t("experiments.glancecount.percent", { pct: formatNumber(100 * exact, 0, locale) })}
       </text>
       {[1, 5, 10, 15, 20].map((k) => (

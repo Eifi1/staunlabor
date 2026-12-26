@@ -55,6 +55,8 @@ describe("the club that takes the swing", () => {
     // Four in the background, one in how it is computed, six check cases.
     expect(legends()).toHaveLength(11);
     expect(status()).toContain(START);
+    // The readout beside the swing ends on the line's speed, not a tenth above it.
+    expect((await scene()).textContent).toContain("47.1 m/s");
   });
 
   it("loses speed by a push from the start and gains by a late one", async () => {

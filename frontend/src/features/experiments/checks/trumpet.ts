@@ -13,7 +13,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [own(11), own(8)],
   },
   pipe: {
-    tex: String.raw`\begin{aligned} \tfrac{5\pi}{2} &= k\,L + \arctan(0.6133\,r\,k_0) \\ k &= k_0\left(1 + \frac{1.044}{r}\sqrt{\frac{\ell}{k_0}}\right) \\ k_0 &= \frac{2\pi f}{c} \end{aligned}`,
+    tex: String.raw`\begin{aligned} \tfrac{5\pi}{2} &= k\,L \\ &\quad + \arctan(0.6133\,r\,k_0) \\ k &= k_0\left(1 + \frac{1.044}{r}\sqrt{\frac{\ell}{k_0}}\right) \\ k_0 &= \frac{2\pi f}{c} \end{aligned}`,
     symbols: [
       { tex: "f", key: "trumpet_f", unit: "Hz" },
       { tex: "k", key: "trumpet_k", unit: "1/m" },

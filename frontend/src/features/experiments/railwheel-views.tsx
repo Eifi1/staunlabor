@@ -131,7 +131,7 @@ function Behind({ setup, y }: { setup: Setup; y: number }) {
         {v("behind")}
       </text>
       <text x={cx} y={rail + 20} fontSize={12} fontWeight={700} textAnchor="middle" className="fill-current">
-        {`${Math.abs(y) < 5e-6 ? "" : y > 0 ? "← " : "→ "}${n(Math.abs(y) * 1000, 1)} mm`}
+        {`${Math.abs(y) < 5e-5 ? "" : y > 0 ? "← " : "→ "}${n(Math.abs(y) * 1000, 1)} mm`}
       </text>
       <text x={cx - half} y={rail + 38} fontSize={11} textAnchor="middle" className="fill-current">
         {`${v("left")} ${radius(1)} mm`}

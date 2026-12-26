@@ -31,7 +31,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "t", key: "welding_t", unit: "mm" }],
   },
   thin: {
-    tex: String.raw`\begin{gathered} T_S - T_0 = \frac{q}{2\pi k d}\,e^{-\frac{v\,\xi}{2a}}\,K_0\!\left(\frac{v R}{2a}\right), \\[0.4em] b = 2\max\sqrt{R^2 - \xi^2} \end{gathered}`,
+    tex: String.raw`\begin{gathered} T_S - T_0 = \frac{q}{2\pi k d}\,e^{-\frac{v\,\xi}{2a}} \\ {} \cdot K_0\!\left(\frac{v R}{2a}\right), \\[0.4em] b = 2\max\sqrt{R^2 - \xi^2} \end{gathered}`,
     symbols: [
       { tex: "b", key: "welding_b", unit: "m" },
       { tex: "K_0", key: "welding_K0" },
@@ -57,7 +57,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   pace: {
-    tex: String.raw`\begin{gathered} T_S - T_0 = \max_\xi \frac{q\,e^{c\,|\xi|}}{2\pi k d}\,\bigl[K_0(c\,|\xi|) \\ {} + 2\textstyle\sum_n (-1)^n K_0(c_n |\xi|)\bigr], \\[0.4em] c = \frac{v}{2a}, \quad c_n^2 = c^2 + \frac{n^2\pi^2}{d^2} \end{gathered}`,
+    tex: String.raw`\begin{gathered} T_S - T_0 = \max_\xi \frac{q\,e^{c\,|\xi|}}{2\pi k d} \\ {} \cdot \bigl[K_0(c\,|\xi|) \\ {} + 2\textstyle\sum_n (-1)^n K_0(c_n |\xi|)\bigr], \\[0.4em] c = \frac{v}{2a}, \quad c_n^2 = c^2 + \frac{n^2\pi^2}{d^2} \end{gathered}`,
     symbols: [
       { tex: "v", key: "welding_v_most", unit: "m/s" },
       { tex: "T_S", key: "welding_TS", unit: "°C" },

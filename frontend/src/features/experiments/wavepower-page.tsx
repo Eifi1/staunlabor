@@ -127,6 +127,7 @@ function WavepowerSliders({ buoy, onBuoy }: { buoy: Buoy; onBuoy: (next: Buoy) =
         step={1}
         digits={1}
         log
+        readoutClassName="w-40"
         hint={p("brake_hint")}
         onChange={(v) => onBuoy({ ...buoy, brake: clamp(v, BRAKE) })}
       />

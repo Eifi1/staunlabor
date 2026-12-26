@@ -120,6 +120,8 @@ export function SwingView({ swung, t }: { swung: Downswing; t: number }) {
   const s = (key: string) => tr(`experiments.golfswing.scene.${key}`);
   const now = stateAt(swung, t);
   const ball = placesOf(swung.states[swung.states.length - 1]).head;
+  // At the ball the page's lines give the speed towards the target, a tenth less than the whole: the readout ends on theirs.
+  const head = t >= swung.times_s[swung.times_s.length - 1] ? impactMs(swung) : speedOf(now);
   const gone = Array.from({ length: Math.floor(t / GHOST_S) + 1 }, (_, k) => k * GHOST_S);
   return (
     <svg
@@ -142,7 +144,7 @@ export function SwingView({ swung, t }: { swung: Downswing; t: number }) {
       ))}
       <Links state={now} />
       <circle cx={ball[0] + 9} cy={ball[1]} r={4} className="fill-surface stroke-current" strokeWidth={1.5} />
-      <Readout y={24} name={s("head")} speed={speedOf(now)} colour={hue(CLUB_HUE)} />
+      <Readout y={24} name={s("head")} speed={head} colour={hue(CLUB_HUE)} />
       <Readout y={72} name={s("hands")} speed={ARM_M * now[1]} colour={hue(ARMS_HUE)} />
       <text x={SCENE.texts} y={122} fontSize={12} className="fill-current">
         {`${formatNumber(t, 3, locale)} s`}

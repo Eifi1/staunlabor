@@ -19,8 +19,8 @@ const fill = (line: string, values: Record<string, string> = {}) =>
   Object.entries(values)
     .reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line)
     .replace(/\u00a0/g, " ");
-/** The day so many days after 21 March as the page writes it. */
-const on = (day: number) => dateText(2027, day, "en", { day: "numeric", month: "long" });
+/** The day so many days after 21 March as the page writes it, in its own tag for English. */
+const on = (day: number) => dateText(2027, day, "en-GB", { day: "numeric", month: "long" });
 const rule = (year: number, moon: number, easter: number) =>
   fill(P.status.rule, { year: String(year), moon: on(moon), easter: on(easter) });
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));

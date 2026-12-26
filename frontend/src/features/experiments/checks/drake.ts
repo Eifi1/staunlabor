@@ -27,7 +27,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: String.raw`\overline{N}`, key: "drake_mean" }],
   },
   known_life: {
-    tex: String.raw`\begin{gathered} P = \tfrac12 + \tfrac1\pi \int_0^\infty \frac{\sin(u x)}{u}\, S(u)\, \mathrm{d}u \\ S(u) = \prod_{k=1}^{6} \frac{\sin(w_k u/2)}{w_k u/2} \\ x = -\lg\!\left(1 - \mathrm{e}^{-r}\right) - 3.5, \quad r = 1 \end{gathered}`,
+    tex: String.raw`\begin{gathered} P = \tfrac12 + \tfrac1\pi \\ {} \cdot \int_0^\infty \frac{\sin(u x)}{u}\, S(u)\, \mathrm{d}u \\ S(u) = \prod_{k=1}^{6} \frac{\sin(w_k u/2)}{w_k u/2} \\ x = -\lg\!\left(1 - \mathrm{e}^{-r}\right) - 3.5 \\ r = 1 \end{gathered}`,
     symbols: [
       PROBABILITY,
       { tex: "w_k", key: "drake_w" },

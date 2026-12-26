@@ -148,6 +148,7 @@ function Mixture({ setup, change }: { setup: Setup; change: (part: Partial<Setup
           step={step}
           digits={digits}
           hint={p(`${key}_hint`)}
+          readoutClassName="w-40"
           onChange={(v) => change({ [key]: clamp(v, min, max) })}
         />
       ))}

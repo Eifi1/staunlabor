@@ -121,6 +121,20 @@ describe("loud before it boils", () => {
     await says(fill(STATUS.silent, { starts: "69" }));
   });
 
+  it("stands still for a reader who types a temperature while it heats", async () => {
+    renderWithProviders(<KettlesongPage />);
+    await scene();
+    act(() => fireEvent.click(screen.getByRole("button", { name: "Start" })));
+    expect(await screen.findByRole("button", { name: "Pause" })).toBeInTheDocument();
+    const field = screen.getByRole("textbox", { name: new RegExp(`^${K.play.water}`) });
+    act(() => field.focus());
+    // Running on, the next frame would write its own temperature over the typed one.
+    await waitFor(() => expect(screen.queryByRole("button", { name: "Pause" })).not.toBeInTheDocument());
+    fireEvent.change(field, { target: { value: "57" } });
+    fireEvent.blur(field);
+    await says(STATUS.loudest);
+  });
+
   it("sets up a check case: the kettle at 95 °C", async () => {
     renderWithProviders(<KettlesongPage />);
     await scene();
