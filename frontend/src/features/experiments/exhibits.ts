@@ -1298,21 +1298,21 @@ export const TWENTIETH_SERIES = "2026-12-24";
 
 /**
  * The day the twenty-first series ships (`docs/plan.md`, "The twenty-first
- * series"): a hundred exhibits, every topic to about ninety. Provisional until they ship.
+ * series"): a hundred exhibits, every topic to about ninety.
  */
-export const TWENTYFIRST_SERIES = "2026-12-28";
+export const TWENTYFIRST_SERIES = "2026-12-27";
 
 /**
- * The day the twenty-second series ships (`docs/plan.md`, "The twentysecond
- * series"): a hundred exhibits, every topic to about ninety. Provisional until they ship.
+ * The day the twenty-second series ships (`docs/plan.md`, "The twenty-second
+ * series"): a hundred exhibits, every topic to about ninety.
  */
-export const TWENTYSECOND_SERIES = "2026-12-28";
+export const TWENTYSECOND_SERIES = "2026-12-27";
 
 /**
  * The day the twenty-third series ships (`docs/plan.md`, "The twenty-third
- * series"): two hundred exhibits, over all the topics. Provisional until they ship.
+ * series"): two hundred exhibits, over all the topics.
  */
-export const TWENTYTHIRD_SERIES = "2026-12-28";
+export const TWENTYTHIRD_SERIES = "2026-12-27";
 
 // The list in two halves: TypeScript compares every entry of one with every other and
 // gives up at a million pairs, so with 1045 in one ("union type that is too complex") it

@@ -299,7 +299,7 @@ writes from `exhibits.ts` and `daily-start.ts`; `daily.test.ts` fails when it is
 **The weeks before it** (`SHOWN_WEEKS` in `daily-start.ts`) count as shown once each.
 The first five, cradle, waterwheel, wave, coriolis and sky, came from a random draw in
 rounds of every exhibit with a memory (Marcel chose it on 2026-11-12), which held a new
-exhibit back to the next round and went for that; from 2026-12-28 the rule above
+exhibit back to the next round and went for that; from 2026-12-27 the rule above
 picked the weeks, until the deploy that brought the days.
 
 **The previews are the pages' own auto modes** (`preview-mode.tsx`): each

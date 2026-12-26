@@ -10,13 +10,13 @@ import type { Exhibit } from "./exhibits";
  */
 
 /** The first day with an exhibit of its own: the day of the deploy that brings
- *  the rule (provisional until then, as a series' start day is). */
-export const DAILY_FROM = "2026-12-28";
+ *  the rule. */
+export const DAILY_FROM = "2026-12-27";
 
 /** The exhibits of the weeks before it, by their Mondays, as the site showed
  *  them (Marcel, 2026-11-20 to 2026-12-25: one a week). Each counts as shown
- *  once. Should the deploy come later, the weeks the live site shows until then
- *  go on the end: plates (2026-12-28), then what `staunlabor.app` shows. */
+ *  once. The day's rule took over on the last day of the sky's week, so no week is
+ *  missing here. */
 export const SHOWN_WEEKS: readonly (readonly [monday: string, exhibit: Exhibit])[] = [
   ["2026-11-23", "cradle"],
   ["2026-11-30", "waterwheel"],
