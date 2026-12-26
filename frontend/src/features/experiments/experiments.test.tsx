@@ -282,10 +282,11 @@ describe("the overview", { timeout: 480_000 }, () => {
   it("counts the site in figures, the checked exhibits as the server says", async () => {
     await renderOverview();
     const band = screen.getByRole("region", { name: E.overview.facts.label });
-    expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.exhibits}\\s*${EXHIBITS.length}`));
-    // The tile writes its figure in the reader's way: past a thousand (the tenth
-    // series, 2026-12-19) with a group separator, "1,064" in English.
-    const equations = new Intl.NumberFormat("en").format(EQUATION_COUNT);
+    // The tile writes its figure in the reader's way: past a thousand (the equations
+    // since the tenth series, the exhibits since the twenty-third) with a group
+    // separator, "1,064" in English.
+    const [exhibits, equations] = [EXHIBITS.length, EQUATION_COUNT].map((n) => new Intl.NumberFormat("en").format(n));
+    expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.exhibits}\\s*${exhibits}`));
     expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.equations}\\s*${equations}`));
     expect(band).toHaveTextContent(new RegExp(`${E.overview.facts.languages}\\s*7`));
     // The topics are the one figure with a page of their own behind it.

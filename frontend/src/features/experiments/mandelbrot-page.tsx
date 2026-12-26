@@ -299,7 +299,7 @@ function MandelbrotCard({ start }: { start: Setup }) {
         </>
       }
     >
-      <div className={`${SIDE.grid} ${SIDE.cap["3xl"]}`}>
+      <div className={`${SIDE.grid} ${SIDE.cap["2xl"]}`}>
         <div className={`${SIDE.top} flex flex-wrap gap-2`} role="group" aria-label={p("looks")}>
           {LOOKS.map((one) => (
             <Button key={one.key} size="sm" variant="secondary" onClick={() => setLook(one.look)}>
