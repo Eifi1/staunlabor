@@ -5,109 +5,110 @@ import and its line here, not there.
 
 from __future__ import annotations
 
-from staunlabor.domain.checks import Case
-
 # The twenty-third series' second hundred's cases: `from staunlabor.domain.checks import <id>`, a line each.
-from staunlabor.domain.checks import archimedes
-from staunlabor.domain.checks import ashcloud
-from staunlabor.domain.checks import atommilk
-from staunlabor.domain.checks import autopilot
-from staunlabor.domain.checks import ballbearing
-from staunlabor.domain.checks import bandgap
-from staunlabor.domain.checks import bankedcurve
-from staunlabor.domain.checks import batterycar
-from staunlabor.domain.checks import bicyclepump
-from staunlabor.domain.checks import binarycards
-from staunlabor.domain.checks import blockchain
-from staunlabor.domain.checks import boltstretch
-from staunlabor.domain.checks import bonfire
-from staunlabor.domain.checks import butterflyeffect
-from staunlabor.domain.checks import cablereel
-from staunlabor.domain.checks import clingballoon
-from staunlabor.domain.checks import creakingdoor
-from staunlabor.domain.checks import crust
-from staunlabor.domain.checks import deathspiral
-from staunlabor.domain.checks import discusthrow
-from staunlabor.domain.checks import distantthunder
-from staunlabor.domain.checks import doorhandle
-from staunlabor.domain.checks import dough
-from staunlabor.domain.checks import drawers
-from staunlabor.domain.checks import doorcloser
-from staunlabor.domain.checks import doorviewer
-from staunlabor.domain.checks import dustcyclone
-from staunlabor.domain.checks import earbones
-from staunlabor.domain.checks import earpop
-from staunlabor.domain.checks import edgedetect
-from staunlabor.domain.checks import eggwhite
-from staunlabor.domain.checks import escalator
-from staunlabor.domain.checks import eulersolid
-from staunlabor.domain.checks import fireworks
-from staunlabor.domain.checks import firstnumber
-from staunlabor.domain.checks import flettner
-from staunlabor.domain.checks import flytrap
-from staunlabor.domain.checks import friendsfriends
-from staunlabor.domain.checks import gammaspec
-from staunlabor.domain.checks import gaussgun
-from staunlabor.domain.checks import glory
-from staunlabor.domain.checks import groupwave
-from staunlabor.domain.checks import halfmoon
-from staunlabor.domain.checks import halo
-from staunlabor.domain.checks import hammernail
-from staunlabor.domain.checks import headon
-from staunlabor.domain.checks import heavywall
-from staunlabor.domain.checks import herdimmunity
-from staunlabor.domain.checks import hibernate
-from staunlabor.domain.checks import hiddenplanet
-from staunlabor.domain.checks import horsecart
-from staunlabor.domain.checks import hundredflood
-from staunlabor.domain.checks import hydrogenline
-from staunlabor.domain.checks import kidney
-from staunlabor.domain.checks import kitefly
-from staunlabor.domain.checks import knothold
-from staunlabor.domain.checks import kochisland
-from staunlabor.domain.checks import longjump
-from staunlabor.domain.checks import lookback
-from staunlabor.domain.checks import lotus
-from staunlabor.domain.checks import lumens
-from staunlabor.domain.checks import magicmug
-from staunlabor.domain.checks import mandelbrot
-from staunlabor.domain.checks import metaldetector
-from staunlabor.domain.checks import mousefall
-from staunlabor.domain.checks import noglare
-from staunlabor.domain.checks import papertowel
-from staunlabor.domain.checks import permafrost
-from staunlabor.domain.checks import phonebooks
-from staunlabor.domain.checks import picketfence
-from staunlabor.domain.checks import pinhole
-from staunlabor.domain.checks import plumbline
-from staunlabor.domain.checks import polling
-from staunlabor.domain.checks import rectifier
-from staunlabor.domain.checks import riverstones
-from staunlabor.domain.checks import robotarm
-from staunlabor.domain.checks import rulercompass
-from staunlabor.domain.checks import saturnrings
-from staunlabor.domain.checks import sauerkraut
-from staunlabor.domain.checks import screwthread
-from staunlabor.domain.checks import smallvillages
-from staunlabor.domain.checks import speedyvoice
-from staunlabor.domain.checks import splittune
-from staunlabor.domain.checks import spraycan
-from staunlabor.domain.checks import stairclimb
-from staunlabor.domain.checks import starcolour
-from staunlabor.domain.checks import steamburn
-from staunlabor.domain.checks import sugarcurve
-from staunlabor.domain.checks import tapbeads
-from staunlabor.domain.checks import threeflips
-from staunlabor.domain.checks import turnedice
-from staunlabor.domain.checks import twotasks
-from staunlabor.domain.checks import upwardstem
-from staunlabor.domain.checks import uraniumpellet
-from staunlabor.domain.checks import warmrock
-from staunlabor.domain.checks import warmcity
-from staunlabor.domain.checks import weighinorbit
-from staunlabor.domain.checks import wirelesscharge
-from staunlabor.domain.checks import wordlist
-from staunlabor.domain.checks import wordvectors
+from staunlabor.domain.checks import (
+    Case,
+    archimedes,
+    ashcloud,
+    atommilk,
+    autopilot,
+    ballbearing,
+    bandgap,
+    bankedcurve,
+    batterycar,
+    bicyclepump,
+    binarycards,
+    blockchain,
+    boltstretch,
+    bonfire,
+    butterflyeffect,
+    cablereel,
+    clingballoon,
+    creakingdoor,
+    crust,
+    deathspiral,
+    discusthrow,
+    distantthunder,
+    doorcloser,
+    doorhandle,
+    doorviewer,
+    dough,
+    drawers,
+    dustcyclone,
+    earbones,
+    earpop,
+    edgedetect,
+    eggwhite,
+    escalator,
+    eulersolid,
+    fireworks,
+    firstnumber,
+    flettner,
+    flytrap,
+    friendsfriends,
+    gammaspec,
+    gaussgun,
+    glory,
+    groupwave,
+    halfmoon,
+    halo,
+    hammernail,
+    headon,
+    heavywall,
+    herdimmunity,
+    hibernate,
+    hiddenplanet,
+    horsecart,
+    hundredflood,
+    hydrogenline,
+    kidney,
+    kitefly,
+    knothold,
+    kochisland,
+    longjump,
+    lookback,
+    lotus,
+    lumens,
+    magicmug,
+    mandelbrot,
+    metaldetector,
+    mousefall,
+    noglare,
+    papertowel,
+    permafrost,
+    phonebooks,
+    picketfence,
+    pinhole,
+    plumbline,
+    polling,
+    rectifier,
+    riverstones,
+    robotarm,
+    rulercompass,
+    saturnrings,
+    sauerkraut,
+    screwthread,
+    smallvillages,
+    speedyvoice,
+    splittune,
+    spraycan,
+    stairclimb,
+    starcolour,
+    steamburn,
+    sugarcurve,
+    tapbeads,
+    threeflips,
+    turnedice,
+    twotasks,
+    upwardstem,
+    uraniumpellet,
+    warmcity,
+    warmrock,
+    weighinorbit,
+    wirelesscharge,
+    wordlist,
+    wordvectors,
+)
 
 TWENTYTHIRD_B_CASES: dict[str, tuple[Case, ...]] = {
     # The twenty-third series.

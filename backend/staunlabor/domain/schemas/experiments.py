@@ -15158,6 +15158,7 @@ class HammernailIn(_In):
     path_m: float = Field(ge=0.1, le=1, default=0.5)
     hammer_kg: float = Field(ge=0.1, le=2, default=0.5)
 
+
 # ── falling from the tenth floor ─────────────────────────────────────────────
 # No route: the page asks the port (``simulate/mousefall.ts``).
 
@@ -15169,6 +15170,7 @@ class MousefallIn(_In):
     height_m: float = Field(ge=3, le=1000, default=30.0)
     mass_kg: float = Field(ge=0.002, le=1000, default=4.0)
     spread: float = Field(ge=0.3, le=3, default=1.0)
+
 
 # ── the discus against the wind ──────────────────────────────────────────────
 # No route: the page asks the port (``simulate/discusthrow.ts``).

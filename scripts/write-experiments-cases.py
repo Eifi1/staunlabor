@@ -36612,7 +36612,9 @@ def _electricfence_cases(out: dict[str, Any]) -> None:
             }
             for f in fences
         ],
-        "lines": [[t, e.line_mc(t), e.socket_mc(t)] for t in (0.0, 0.001, 0.5, 20.0, 200.0, 201.0, 2631.0, 2632.0, 1e4, 3e5)],
+        "lines": [
+            [t, e.line_mc(t), e.socket_mc(t)] for t in (0.0, 0.001, 0.5, 20.0, 200.0, 201.0, 2631.0, 2632.0, 1e4, 3e5)
+        ],
     }
 
 
@@ -36918,10 +36920,14 @@ def _vanishingdots_cases(out: dict[str, Any]) -> None:
     read of them; and runs written out, among them one without a gap."""
     e = motion_blind
     names = "TURNS_PER_S STEPS STEP_DECADES DOTS WIDE_CM DOT_DEG OUT_DEG CROSS_DEG SPACING_DEG CLEAR_DEG PICTURE_DEG LENGTH_S LEAST_S"
-    setups = [e.Setup(p, step, dots) for p in e.TURNS_PER_S for step in range(e.STEPS[0], e.STEPS[1] + 1) for dots in e.DOTS]
+    setups = [
+        e.Setup(p, step, dots) for p in e.TURNS_PER_S for step in range(e.STEPS[0], e.STEPS[1] + 1) for dots in e.DOTS
+    ]
     setups += [e.Setup(wide_cm=wide, dot_deg=dot) for wide in e.WIDE_CM for dot in e.DOT_DEG]
     lots = []
-    for seed, setup in enumerate((e.Setup(), e.Setup(dots=1), e.Setup("none", 7, 1), e.Setup("static", 1, 3), e.Setup("slow", 4, 3)), 1):
+    for seed, setup in enumerate(
+        (e.Setup(), e.Setup(dots=1), e.Setup("none", 7, 1), e.Setup("static", 1, 3), e.Setup("slow", 4, 3)), 1
+    ):
         dots = e.minute(setup, seed)
         gone = e.together(dots)
         told = asdict(e.read(gone, e.LENGTH_S))
@@ -36932,7 +36938,9 @@ def _vanishingdots_cases(out: dict[str, Any]) -> None:
         "study": {p: [asdict(told) for told in e.study(p)] for p in e.TURNS_PER_S},
         "setups": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
         "lots": lots,
-        "runs": [{"spans": spans, "length_s": length, "reading": asdict(e.read(spans, length))} for spans, length in runs],
+        "runs": [
+            {"spans": spans, "length_s": length, "reading": asdict(e.read(spans, length))} for spans, length in runs
+        ],
     }
 
 
@@ -36942,9 +36950,18 @@ def _curvedtrack_cases(out: dict[str, Any]) -> None:
     e = magnetic_track
     page = e.Setup()
     proton, muon = replace(page, particle="proton"), replace(page, particle="muon")
-    setups = [page, replace(page, plate_mm=0.0), replace(page, charge=-1, from_below=False), replace(page, plate_mm=4.738)]
+    setups = [
+        page,
+        replace(page, plate_mm=0.0),
+        replace(page, charge=-1, from_below=False),
+        replace(page, plate_mm=4.738),
+    ]
     setups += [replace(proton, plate_mm=0.0), replace(proton, momentum_mev=310.4, plate_mm=2.02, charge=-1), proton]
-    setups += [replace(muon, plate_mm=2.0, from_below=False), replace(muon, momentum_mev=150.0), replace(muon, plate_mm=0.0)]
+    setups += [
+        replace(muon, plate_mm=2.0, from_below=False),
+        replace(muon, momentum_mev=150.0),
+        replace(muon, plate_mm=0.0),
+    ]
     ends = itertools.product(("electron", "muon", "proton"), e.MOMENTUM, e.FIELD_T, (1.0, 9.0))
     setups += [e.Setup(particle, 1, True, *rest) for particle, *rest in ends]
     rows = []
@@ -36956,7 +36973,9 @@ def _curvedtrack_cases(out: dict[str, Any]) -> None:
         }
         row = {"setup": asdict(s), "points": [len(f.before_cm), len(f.after_cm)], "figures": {**asdict(f), **thin}}
         rows.append(row)
-    names = "BEND MASS_MEV BETHE_K AIR_LEAST RADIATION_CM HALF_CM MOMENTUM FIELD_T PLATE_MM SEEN AT_REST STEP_SHARE STEP_CM"
+    names = (
+        "BEND MASS_MEV BETHE_K AIR_LEAST RADIATION_CM HALF_CM MOMENTUM FIELD_T PLATE_MM SEEN AT_REST STEP_SHARE STEP_CM"
+    )
     out["curvedtrack"] = {
         "constants": {name: getattr(e, name) for name in [*names.split(), "STEP_TURN", "APART_CM"]},
         "rows": rows,
@@ -37211,7 +37230,14 @@ def _taxinumbers_cases(out: dict[str, Any]) -> None:
                 "exact": [asdict(rule) for rule in e.exact(taxis, met)],
                 "trial": asdict(e.trial(taxis, met, seed)),
             }
-            for taxis, met, seed in ((500, 5, 1994), (500, 1, 1994), (500, 2, 3), (20, 10, 0), (2000, 10, 9), (777, 7, 1995))
+            for taxis, met, seed in (
+                (500, 5, 1994),
+                (500, 1, 1994),
+                (500, 2, 3),
+                (20, 10, 0),
+                (2000, 10, 9),
+                (777, 7, 1995),
+            )
         ],
     }
 
@@ -37331,7 +37357,9 @@ def _sextant_cases(out: dict[str, Any]) -> None:
     sights = [e.Sight(), e.Sight(reading_deg=e.figures(e.Sight()).drum_deg), e.Sight(reading_deg=59.81)]
     sights += [e.Sight(phi, 12.5, delta, 2.0, 45.0) for phi in e.LATITUDE_DEG for delta in e.DECLINATION_DEG]
     sights += [e.Sight(phi, 0.0, 10.0, 0.0, 89.7, 7.0) for phi in (9.9, 10.0, 10.1)]
-    sights += [e.Sight(20.0, lam, -5.0, 30.0, r, s) for lam in e.LONGITUDE_DEG for r in e.READING_DEG for s in e.CLOCK_S]
+    sights += [
+        e.Sight(20.0, lam, -5.0, 30.0, r, s) for lam in e.LONGITUDE_DEG for r in e.READING_DEG for s in e.CLOCK_S
+    ]
     names = "DIP_MIN HALF_SUN_MIN BENNETT DEG_PER_HOUR MILE_KM PRACTICE_MILES HORIZON_MIRROR_DEG HALVINGS LATITUDE_DEG"
     names += " LONGITUDE_DEG DECLINATION_DEG EYE_M READING_DEG CLOCK_S"
     out["sextant"] = {
@@ -37459,12 +37487,15 @@ def _elephantcall_cases(out: dict[str, Any]) -> None:
     calls = [e.Call(), e.Call(0.0), e.Call(3.0), e.Call(0.2), e.Call(-0.1, 60.0), e.Call(-1.69, 47.0, 500.0)]
     calls += [e.Call(k, db, hz) for k in e.WARMER_K for db in e.NEEDS_DB for hz in e.PITCH_HZ]
     ways = (1.0, 100.0, 985.0, 2500.0, 10_000.0, 30_000.0)
-    rays = [(k, a, m) for k in (-3.0, -1.0, 0.0, 3.0) for a in (0.0, 2.0, 5.0, 8.0) for m in (0.0, 700.0, 3000.0, 20_000.0)]
+    rays = [
+        (k, a, m) for k in (-3.0, -1.0, 0.0, 3.0) for a in (0.0, 2.0, 5.0, 8.0) for m in (0.0, 700.0, 3000.0, 20_000.0)
+    ]
     names = "SOUND_0C_M_S GROUND_K LAYER_M CALL_DB NOON_K WARMER_K NEEDS_DB PITCH_HZ FIRST_ROOT ROOTS SERIES_FROM FARTHEST_M HALVINGS"
     out["elephantcall"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "calls": [
-            {"call": asdict(c), "figures": asdict(e.figures(c)), "levels": [[m, e.level_db(c, m)] for m in ways]} for c in calls
+            {"call": asdict(c), "figures": asdict(e.figures(c)), "levels": [[m, e.level_db(c, m)] for m in ways]}
+            for c in calls
         ],
         "rays": [[*ray, e.ray_height_m(*ray)] for ray in rays],
     }
@@ -37496,7 +37527,10 @@ def _squid_cases(out: dict[str, Any]) -> None:
     e = squid_ring
     rings = [e.Ring(), e.Ring(0.5, 1.0, 20.0), e.Ring(0.55, 1.0, 20.0)]
     rings += [
-        e.Ring(b, a, i) for b in (0.0, 0.3, 0.9, 1.15, 2.31, 5.0) for a in (0.1, 1.0, 2.7, 4.0) for i in (1.0, 10.0, 19.5, 40.0)
+        e.Ring(b, a, i)
+        for b in (0.0, 0.3, 0.9, 1.15, 2.31, 5.0)
+        for a in (0.1, 1.0, 2.7, 4.0)
+        for i in (1.0, 10.0, 19.5, 40.0)
     ]
     names = "PLANCK_J_S CHARGE_C FLUX_QUANTUM_WB GAP_UA SHUNT_OHM MILLIONTH_NT FIELD_NT AREA_MM2 BIAS_UA"
     out["squid"] = {
@@ -37517,7 +37551,9 @@ def _starcolour_cases(out: dict[str, Any]) -> None:
     thermometer over the range of the colour index."""
     e = star_colour
     stars = [e.Star(), *(e.Star(real.temperature_k, real.radius_sun) for real in e.REAL.values())]
-    stars += [e.Star(t, r) for t in (2500.0, 3900.0, 5300.0, 6000.0, 7300.0, 10000.0, 30000.0) for r in (0.005, 1.0, 1000.0)]
+    stars += [
+        e.Star(t, r) for t in (2500.0, 3900.0, 5300.0, 6000.0, 7300.0, 10000.0, 30000.0) for r in (0.005, 1.0, 1000.0)
+    ]
     names = "SUN_K TEMPERATURE_K RADIUS_SUN SCALE_K SLOPE FEET WORD_FROM_K"
     out["starcolour"] = {
         "constants": {
@@ -37525,7 +37561,9 @@ def _starcolour_cases(out: dict[str, Any]) -> None:
             "REAL": {name: asdict(real) for name, real in e.REAL.items()},
         },
         "rows": [{"star": asdict(s), "figures": asdict(e.figures(s))} for s in stars],
-        "thermometer": [{"index": c, "kelvin": e.thermometer_k(c)} for c in (-0.48, -0.21, 0.0, 0.42, 0.656, 1.85, 2.82)],
+        "thermometer": [
+            {"index": c, "kelvin": e.thermometer_k(c)} for c in (-0.48, -0.21, 0.0, 0.42, 0.656, 1.85, 2.82)
+        ],
     }
 
 
@@ -37652,7 +37690,13 @@ def _ashcloud_cases(out: dict[str, Any]) -> None:
     """The column that stays up: the page's start and its buttons, every slider's ends, rising and falling back, on both sides of the edge
     between them; each with moments along the climb."""
     e = eruption_column
-    asked: list[dict[str, float]] = [{}, {"speed_m_s": 90.0}, {"rate_kg_s": 1e6}, {"speed_m_s": 103.0}, {"speed_m_s": 104.0}]
+    asked: list[dict[str, float]] = [
+        {},
+        {"speed_m_s": 90.0},
+        {"rate_kg_s": 1e6},
+        {"speed_m_s": 103.0},
+        {"speed_m_s": 104.0},
+    ]
     asked += [{"rate_kg_s": rate, "speed_m_s": speed} for rate in e.RATE_KG_S for speed in e.SPEED_M_S]
     asked += [{"gas_pct": gas, "heat_c": heat} for gas in e.GAS_PCT for heat in e.HEAT_C]
     asked += [{"speed_m_s": 100.0, "rate_kg_s": rate} for rate in (1.65e8, 1.75e8)]
@@ -37682,7 +37726,11 @@ def _phonebooks_cases(out: dict[str, Any]) -> None:
     names += " CHART_SHEETS CHART_STEP"
     page = e.Setup()
     corners = itertools.product((10, 60, 120, 122, 400), e.GAP_MM, e.THICKNESS_MM, e.FRICTION, ("whole", "thinned"))
-    setups = [*(replace(page, gap_mm=20.0 * step) for step in range(1, 11)), page, *(e.Setup(*corner) for corner in corners)]
+    setups = [
+        *(replace(page, gap_mm=20.0 * step) for step in range(1, 11)),
+        page,
+        *(e.Setup(*corner) for corner in corners),
+    ]
     out["phonebooks"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "rows": [
@@ -37693,7 +37741,9 @@ def _phonebooks_cases(out: dict[str, Any]) -> None:
             }
             for s in setups
         ],
-        "ladders": [{"setup": asdict(s), "ladder": e.ladder(s)} for s in (page, replace(page, gap_mm=200.0, books="thinned"))],
+        "ladders": [
+            {"setup": asdict(s), "ladder": e.ladder(s)} for s in (page, replace(page, gap_mm=200.0, books="thinned"))
+        ],
     }
 
 
@@ -37702,7 +37752,9 @@ def _boltstretch_cases(out: dict[str, Any]) -> None:
     no load, the page's and the greatest, and a load that leaves no torque right; the figures and what becomes of the joint."""
     e = bolt_preload
     names = "GRAVITY PITCH_MM GRADES FLANK_DEG NUT_ARM STRESS_DEPTH STIFFER GRIP_MM STEEL_MPA FRICTION HAND_N SPANNER_CM LOAD_KN"
-    corners = itertools.product(e.PITCH_MM, e.GRADES, (0.08, 0.17, 0.3), (10.0, 90.0, 400.0), (10.0, 28.0), (0.0, 10.0, 30.0))
+    corners = itertools.product(
+        e.PITCH_MM, e.GRADES, (0.08, 0.17, 0.3), (10.0, 90.0, 400.0), (10.0, 28.0), (0.0, 10.0, 30.0)
+    )
     setups = [e.Setup(), e.Setup(hand_n=100.0, load_kn=22.0), *(e.Setup(*corner) for corner in corners)]
     out["boltstretch"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
@@ -37751,7 +37803,13 @@ def _bandgap_cases(out: dict[str, Any]) -> None:
     and hot, under light the eye sees and does not; the figures, and the levels with their electrons."""
     e = band_gap
     names = "APART_EV MEET_NM FADE_NM LOOSE_EV K_EV HC_EV_NM PLACES_CM3 ZERO_C WARMER_K ATOMS SPACING_NM GAP_EV WARMTH_C LIGHT_NM"
-    solids = [(0.5, -50.0, 120.0), (0.67, 27.0, 2000.0), (1.12, 100.0, 1107.0), (5.47, 400.0, 226.0), (10.0, -50.0, 550.0)]
+    solids = [
+        (0.5, -50.0, 120.0),
+        (0.67, 27.0, 2000.0),
+        (1.12, 100.0, 1107.0),
+        (5.47, 400.0, 226.0),
+        (10.0, -50.0, 550.0),
+    ]
     rows = [
         e.Setup(atoms, spacing, electrons)
         for atoms in (1, 2, 7, 24)
@@ -37761,7 +37819,10 @@ def _bandgap_cases(out: dict[str, Any]) -> None:
     rows += [e.Setup(gap_ev=gap, warmth_c=warmth, light_nm=light) for gap, warmth, light in solids]
     out["bandgap"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
-        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s)), "ladder": [asdict(at) for at in e.ladder(s)]} for s in rows],
+        "rows": [
+            {"setup": asdict(s), "figures": asdict(e.figures(s)), "ladder": [asdict(at) for at in e.ladder(s)]}
+            for s in rows
+        ],
     }
 
 
@@ -37829,7 +37890,11 @@ def _firstgirl_cases(out: dict[str, Any]) -> None:
     out["firstgirl"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "villages": [
-            {"setup": asdict(v), "first": [e.children(v, family) for family in range(1, 21)], "village": asdict(e.village(v))}
+            {
+                "setup": asdict(v),
+                "first": [e.children(v, family) for family in range(1, 21)],
+                "village": asdict(e.village(v)),
+            }
             for v in villages
         ],
         "expected": [
@@ -37967,7 +38032,8 @@ def _glory_cases(out: dict[str, Any]) -> None:
     ]
     ends = itertools.product(("glory", "corona"), e.RADIUS_UM, e.SPREAD_PCT)
     setups += [
-        e.Setup(side, radius, spread, e.CLOUD_M[k % 2], e.SEAT_PCT[k // 2 % 2]) for k, (side, radius, spread) in enumerate(ends)
+        e.Setup(side, radius, spread, e.CLOUD_M[k % 2], e.SEAT_PCT[k // 2 % 2])
+        for k, (side, radius, spread) in enumerate(ends)
     ]
     names = (
         "RADIUS_UM SPREAD_PCT CLOUD_M SEAT_PCT LENGTH_M SUN_RADIUS_DEG SUN_K SEEN_NM INDEX_STEP_NM WATER_INDEX STEP_DEG ANGLES STEPS SIZES "
@@ -37994,13 +38060,24 @@ def _saturnrings_cases(out: dict[str, Any]) -> None:
     setups = [page, replace(page, kind="disc"), *(replace(page, radius_km=r) for r in (112_500.0, 89_870.0, 100_000.0))]
     ends = list(itertools.product(e.RADIUS_KM, e.LOOK_DEG, e.THICK_M, e.MODEL_KM))
     setups += [e.Setup(kind, *of) for kind in ("pieces", "disc") for of in ends]
-    ways = [(kind, r, h) for kind in ("pieces", "disc") for r in (e.INNER_KM, 100_000.0, e.OUTER_KM) for h in (0.0, 7.5, e.LAST_H)]
+    ways = [
+        (kind, r, h)
+        for kind in ("pieces", "disc")
+        for r in (e.INNER_KM, 100_000.0, e.OUTER_KM)
+        for h in (0.0, 7.5, e.LAST_H)
+    ]
     names = "GM SATURN_KM SATURN_H NEAREST_KM INNER_KM OUTER_KM MIDDLE_KM PAPER_MM BOUNCE TILT_DEG LAST_H RADIUS_KM LOOK_DEG THICK_M MODEL_KM"
     out["saturnrings"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
         "ways": [
-            {"kind": k, "radius_km": r, "hours": h, "speed_km_s": e.speed_km_s(k, r), "turned_deg": e.turned_deg(k, r, h)}
+            {
+                "kind": k,
+                "radius_km": r,
+                "hours": h,
+                "speed_km_s": e.speed_km_s(k, r),
+                "turned_deg": e.turned_deg(k, r, h),
+            }
             for k, r, h in ways
         ],
         "heights": [[deg, e.height_share(deg)] for deg in (0.0, 45.0, 90.0, 200.0, 450.0, 700.0)],
@@ -38012,10 +38089,20 @@ def _halo_cases(out: dict[str, Any]) -> None:
     glints any more, the sliders' ends; the first glints of some skies, and where points of the horizon stand from the Sun."""
     e = ice_halo
     page = e.Setup()
-    setups = [page, *(replace(page, incidence_deg=i, nm=nm) for i, nm in ((41.0, 580.0), (41.0, 650.0), (89.0, 580.0), (10.0, 433.0)))]
+    setups = [
+        page,
+        *(
+            replace(page, incidence_deg=i, nm=nm)
+            for i, nm in ((41.0, 580.0), (41.0, 650.0), (89.0, 580.0), (10.0, 433.0))
+        ),
+    ]
     flat = ((48.0, 40.0), (79.0, 60.0), (55.0, 30.0), (60.0, 0.0), (60.0, 60.0), (60.0, 60.5), (60.0, 61.0))
     setups += [replace(page, kind="flat", incidence_deg=i, sun_deg=sun) for i, sun in flat]
-    setups += [e.Setup(kind, *ends) for kind in ("tumbling", "flat") for ends in itertools.product(e.INCIDENCE_DEG, e.SUN_DEG, e.SEEN_NM)]
+    setups += [
+        e.Setup(kind, *ends)
+        for kind in ("tumbling", "flat")
+        for ends in itertools.product(e.INCIDENCE_DEG, e.SUN_DEG, e.SEEN_NM)
+    ]
     skies = (("tumbling", 30.0), ("flat", 0.0), ("flat", 30.0), ("flat", 60.0), ("flat", 61.0))
     names = "WEDGE_DEG FROM_NM STEP_NM ICE_INDEX INCIDENCE_DEG SUN_DEG SEEN_NM NEAR_DEG LITTLE_DEG TILTS TURNS MOST_GLINTS MOST_TRIES"
     out["halo"] = {
@@ -38025,7 +38112,9 @@ def _halo_cases(out: dict[str, Any]) -> None:
             {"kind": kind, "sun_deg": sun, "seed": 22, "glints": [asdict(g) for g in e.glints(kind, sun, 22, 40)]}
             for kind, sun in skies
         ],
-        "places": [[sun, aside, *e.place(sun, 0.0, aside)] for sun in (0.0, 25.0, 70.0) for aside in (-90.0, -35.0, 10.0)],
+        "places": [
+            [sun, aside, *e.place(sun, 0.0, aside)] for sun in (0.0, 25.0, 70.0) for aside in (-90.0, -35.0, 10.0)
+        ],
     }
 
 
@@ -38244,7 +38333,9 @@ def _packets_cases(out: dict[str, Any]) -> None:
         end = {name: getattr(state, name) for name in ("time", "sent", "twice", "whole_ms", "answered", "arrived")}
         end |= {"losses": [asdict(x) for x in state.losses], "history": state.history}
         cuts_at = [[ms, line] for ms, line in cuts.items()]
-        rows.append({"setup": asdict(setup), "cut": cut, "toggles": cuts_at, "until": until, "shots": shots, "end": end})
+        rows.append(
+            {"setup": asdict(setup), "cut": cut, "toggles": cuts_at, "until": until, "shots": shots, "end": end}
+        )
     names = "PIECES SENDER RECEIVER LINES WAITING TIMEOUT_MS LATER"
     out["packets"] = {
         "constants": {n: getattr(e, n) for n in names.split()},
@@ -38295,7 +38386,9 @@ def _chaosgame_cases(out: dict[str, Any]) -> None:
     setups.append(e.Setup(points=e.POINTS[1]))
     grown = e.fern(2000, 1)
     out["chaosgame"] = {
-        "constants": {name: getattr(e, name) for name in ("SIDES", "SHARE", "POINTS", "DRAWS", "DEPTH", "NEAR", "FERN")},
+        "constants": {
+            name: getattr(e, name) for name in ("SIDES", "SHARE", "POINTS", "DRAWS", "DEPTH", "NEAR", "FERN")
+        },
         "corners": [{"sides": sides, "at": e.corners(sides)} for sides in range(e.SIDES[0], e.SIDES[1] + 1)],
         "setups": [
             {"setup": asdict(s), "last": [asdict(jump) for jump in e.jumps(s)[-20:]], "figures": asdict(e.figures(s))}
@@ -38309,14 +38402,26 @@ def _expandingspace_cases(out: dict[str, Any]) -> None:
     """The stars that were too faint: matter alone, empty, dark energy alone, both, the bends to either side and growth that neither
     slows nor speeds up; the points, the allowed universes, the best without a bend, and times back and ahead."""
     e = supernova_expansion
-    mixtures = ((1.0, 0.0), (0.0, 0.0), (0.0, 1.0), (1.0, 1.0), (0.3, 0.7), (0.3, 0.0), (0.5, 0.25), (0.01, 0.99), (0.2, 0.56))
+    mixtures = (
+        (1.0, 0.0),
+        (0.0, 0.0),
+        (0.0, 1.0),
+        (1.0, 1.0),
+        (0.3, 0.7),
+        (0.3, 0.0),
+        (0.5, 0.25),
+        (0.01, 0.99),
+        (0.2, 0.56),
+    )
     setups = [e.Setup(matter, dark, point) for matter, dark in mixtures for point in (0, 24, 30)]
     out["expandingspace"] = {
         "constants": {name: getattr(e, name) for name in ("MATTER", "DARK", "ALLOWED", "HARDLY", "ROUNDING")},
         "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
         "gaps": [{"matter": matter, "dark": dark, "gaps": e.gaps(matter, dark)} for matter, dark in mixtures],
         "measured": [asdict(seen) for seen in e.measured()],
-        "spans": [{"above": above, "spans": [asdict(span) for span in e.spans(above)]} for above in (e.ALLOWED, e.HARDLY)],
+        "spans": [
+            {"above": above, "spans": [asdict(span) for span in e.spans(above)]} for above in (e.ALLOWED, e.HARDLY)
+        ],
         "best_flat": e.best_flat(),
         "ago": [[z, m, d, e.ago_gyr(z, m, d)] for z in (-0.6, 1.0, 49.0) for m, d in ((1.0, 0.0), (0.3, 0.7))],
     }
@@ -38409,9 +38514,19 @@ def _marsday_cases(out: dict[str, Any]) -> None:
         e.Setup(12, 20.0, 12.0, -12.0),
     ]
     landers = {name.upper(): at for name, at in e.LANDERS.items()}
-    moments = [915148800.0, 1073137591.0, 1344230277.0, 1483228799.0, 1483228800.0, 1613681040.0, 1798286400.0, 4102444800.0]
+    moments = [
+        915148800.0,
+        1073137591.0,
+        1344230277.0,
+        1483228799.0,
+        1483228800.0,
+        1613681040.0,
+        1798286400.0,
+        4102444800.0,
+    ]
     out["marsday"] = {
-        "constants": {name: getattr(e, name) for name in names.split()} | {name: asdict(at) for name, at in landers.items()},
+        "constants": {name: getattr(e, name) for name in names.split()}
+        | {name: asdict(at) for name, at in landers.items()},
         "runs": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
         "clocks": [
             {"unix_s": moment, "lander": asdict(at), "shows": asdict(e.lander_clock(moment, at))}
@@ -38425,7 +38540,9 @@ def _chimneyspiral_cases(out: dict[str, Any]) -> None:
     """The chimney in the wind: the page's start, both sides of the lock, two swings possible, each slider's ends and the check
     cases' settings; the time loop from rest and out of a wide swing, a frame and a minute long."""
     e = vortex_lock_in
-    names = "DIAMETER_M WALL_M STEEL_KG_M3 MASS_KG_M STEEL_BEAT AIR_KG_M3 STROUHAL LIFT DRAG COUPLING GROWTH CALM STEP_S"
+    names = (
+        "DIAMETER_M WALL_M STEEL_KG_M3 MASS_KG_M STEEL_BEAT AIR_KG_M3 STROUHAL LIFT DRAG COUPLING GROWTH CALM STEP_S"
+    )
     names += " HALVINGS BOUNDS BEND_PUSH BEND_PULL LEAST_BAND_M_S"
     page = e.Setup()
     setups = [page, e.Setup(3.2), e.Setup(3.6), e.Setup(3.1), e.Setup(3.7), e.Setup(1.0), e.Setup(4.5)]
@@ -38490,11 +38607,19 @@ def _cablestay_cases(out: dict[str, Any]) -> None:
     e = cable_stayed
     page = e.Setup()
     setups = [page, replace(page, spread=1.0), replace(page, spread=0.35, built=3), replace(page, cables=3, built=1)]
-    setups += [e.Setup(300.0, 20.0, 12, 12, 1.0), e.Setup(50.0, 120.0, 12, 5), e.Setup(10.0, 5.0, 1, 1), e.Setup(1e3, 1e3, 40, 40)]
+    setups += [
+        e.Setup(300.0, 20.0, 12, 12, 1.0),
+        e.Setup(50.0, 120.0, 12, 5),
+        e.Setup(10.0, 5.0, 1, 1),
+        e.Setup(1e3, 1e3, 40, 40),
+    ]
     names = "ROAD_KN_M STRESS_KPA STEEL_KN_M3 TONNE_KN SPAN_TO_HEIGHT ARM_M HEIGHT_M CABLES"
     out["cablestay"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
-        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s)), "stays": [asdict(one) for one in e.stays(s)]} for s in setups],
+        "rows": [
+            {"setup": asdict(s), "figures": asdict(e.figures(s)), "stays": [asdict(one) for one in e.stays(s)]}
+            for s in setups
+        ],
     }
 
 
@@ -38507,17 +38632,28 @@ def _overshootdot_cases(out: dict[str, Any]) -> None:
     setups = [
         page,
         *(replace(page, speed_pct_s=v) for v in (*e.SPEED_PCT_S, *e.RUN_SPEEDS)),
-        *(replace(page, widths_away=n, speed_pct_s=v) for n in (*e.WIDTHS_AWAY, seat) for v in (3.0, 35.7, 124.99, 130.0)),
+        *(
+            replace(page, widths_away=n, speed_pct_s=v)
+            for n in (*e.WIDTHS_AWAY, seat)
+            for v in (3.0, 35.7, 124.99, 130.0)
+        ),
         *(replace(page, run_on_ms=ms) for ms in e.RUN_ON_MS),
     ]
     runs = []
-    for seed, setup in ((1, page), (2, page), (3, replace(page, scatter_pct=0.0)), (4, replace(page, run_on_ms=60.0, scatter_pct=3.0))):
+    for seed, setup in (
+        (1, page),
+        (2, page),
+        (3, replace(page, scatter_pct=0.0)),
+        (4, replace(page, run_on_ms=60.0, scatter_pct=3.0)),
+    ):
         passes = e.plan(seed)
         pointed = e.answers(setup, passes, seed)
         shifts = [e.shift_pct(p.heading, p.end_pct, at) for p, at in zip(passes, pointed, strict=True)]
         means = [asdict(e.tally(shifts)), asdict(e.tally(shifts[:4]))]
         plan = [asdict(p) for p in passes]
-        runs.append({"seed": seed, "setup": asdict(setup), "plan": plan, "pointed": pointed, "shifts": shifts, "means": means})
+        runs.append(
+            {"seed": seed, "setup": asdict(setup), "plan": plan, "pointed": pointed, "shifts": shifts, "means": means}
+        )
     names = "WIDTHS_AWAY SPEED_PCT_S RUN_ON_MS SCATTER_PCT RUN_SPEEDS REPEATS WAY_PCT ENDS_PCT BEFORE_MS AFTER_MS LABORATORY"
     out["overshootdot"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
@@ -38545,7 +38681,9 @@ def _sunsetlate_cases(out: dict[str, Any]) -> None:
             {
                 "setup": asdict(s),
                 "figures": asdict(e.figures(s)),
-                "heights": [[h, e.seen_arcmin(h, s.air_c), e.lift_arcmin(h, s.air_c), e.since_min(s, h)] for h in heights],
+                "heights": [
+                    [h, e.seen_arcmin(h, s.air_c), e.lift_arcmin(h, s.air_c), e.since_min(s, h)] for h in heights
+                ],
             }
             for s in setups
         ],
@@ -38615,20 +38753,42 @@ def _smallworld_cases(out: dict[str, Any]) -> None:
     each; two curves; the paper's two rules and the letters."""
     e = small_world
     names = "PEOPLE FRIENDS CHAINS WORLD WORLD_FRIENDS"
-    setups = [(100, 4, 0, 50, 5), (100, 4, 1, 50, 5), (100, 4, 10, 50, 5), (100, 4, 200, 1, 5), (20, 4, 2, 10, 0), (20, 6, 60, 19, 7)]
-    setups += [(20, 10, 33, 7, 4_294_967_295), (100, 6, 40, 73, 2), (100, 10, 500, 99, 1), (500, 4, 25, 250, 3), (500, 10, 250, 11, 5)]
+    setups = [
+        (100, 4, 0, 50, 5),
+        (100, 4, 1, 50, 5),
+        (100, 4, 10, 50, 5),
+        (100, 4, 200, 1, 5),
+        (20, 4, 2, 10, 0),
+        (20, 6, 60, 19, 7),
+    ]
+    setups += [
+        (20, 10, 33, 7, 4_294_967_295),
+        (100, 6, 40, 73, 2),
+        (100, 10, 500, 99, 1),
+        (500, 4, 25, 250, 3),
+        (500, 10, 250, 11, 5),
+    ]
 
     def answer(people: int, friends: int, moved: int, other: int, seed: int) -> dict[str, Any]:
         plan = e.moves(people, friends, seed)
         known = e.town(people, plan, moved)
         last = [list(move) for move in plan[-3:]]
-        return {"last": last, "net": asdict(e.measure(known)), "way": e.way(known, 0, other), "far": e.handshakes(known, other)}
+        return {
+            "last": last,
+            "net": asdict(e.measure(known)),
+            "way": e.way(known, 0, other),
+            "far": e.handshakes(known, other),
+        }
 
     out["smallworld"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "towns": [{"setup": list(setup), **answer(*setup)} for setup in setups],
-        "curves": [{"town": list(town), "rows": e.curve(town[0], e.moves(*town))} for town in ((100, 4, 5), (20, 6, 3))],
-        "rules": [[n, k, e.ring_rule(n, k), e.random_rule(n, k)] for n, k in ((100, 4), (500, 10), (e.WORLD, e.WORLD_FRIENDS))],
+        "curves": [
+            {"town": list(town), "rows": e.curve(town[0], e.moves(*town))} for town in ((100, 4, 5), (20, 6, 3))
+        ],
+        "rules": [
+            [n, k, e.ring_rule(n, k), e.random_rule(n, k)] for n, k in ((100, 4), (500, 10), (e.WORLD, e.WORLD_FRIENDS))
+        ],
         "letters": e.letters(),
     }
 
@@ -38712,8 +38872,19 @@ def _tidalpower_cases(out: dict[str, Any]) -> None:
     """Power from ebb and flood: the page's start, another wait and tide, the checks' settings, the sliders' ends; a run and the waits."""
     e = tidal_barrage
     page = e.Plant()
-    plants = [page, replace(page, wait_h=3.7), replace(page, range_m=4.0), e.Plant(10.0, 3.0, 9.0), e.Plant(6.71, 4.0, 240 / 37.2)]
-    plants += [e.Plant(2.0, 6.0, 40.0, 6), e.Plant(2.0, 0.0, 5.0, 48), e.Plant(14.0, 0.0, 40.0, 6), e.Plant(14.0, 6.0, 5.0, 48)]
+    plants = [
+        page,
+        replace(page, wait_h=3.7),
+        replace(page, range_m=4.0),
+        e.Plant(10.0, 3.0, 9.0),
+        e.Plant(6.71, 4.0, 240 / 37.2),
+    ]
+    plants += [
+        e.Plant(2.0, 6.0, 40.0, 6),
+        e.Plant(2.0, 0.0, 5.0, 48),
+        e.Plant(14.0, 0.0, 40.0, 6),
+        e.Plant(14.0, 6.0, 5.0, 48),
+    ]
     names = "G0 DENSITY TIDE_H EFFICIENCY TURBINE_W TURBINE_M3_S GATES_M3_S TIDE_STEPS STEP_S RATED_M YEAR_H SETTLED_M SETTLING_TIDES"
     names += " RANGE_M WAIT_H AREA_KM2 TURBINES WAITS"
     out["tidalpower"] = {
@@ -38728,7 +38899,17 @@ def _tidalpower_cases(out: dict[str, Any]) -> None:
 def _fourdegrees_cases(out: dict[str, Any]) -> None:
     """The flask of water with a riser tube: each vessel at both ends, about its turn and part frozen; the maker's readings."""
     e = water_anomaly
-    states = [(12.0, 0.0), (8.0, 0.0), (5.0, 0.0), (4.1, 0.0), (0.5, 0.0), (0.0, 0.0), (0.0, 0.01), (0.0, 0.5), (0.0, 1.0)]
+    states = [
+        (12.0, 0.0),
+        (8.0, 0.0),
+        (5.0, 0.0),
+        (4.1, 0.0),
+        (0.5, 0.0),
+        (0.0, 0.0),
+        (0.0, 0.01),
+        (0.0, 0.5),
+        (0.0, 1.0),
+    ]
     setups = [e.Setup(vessel, temp, frozen) for vessel in e.GAMMA_PER_K for temp, frozen in states]
     names = "GAMMA_PER_K FLASK_ML BORE_MM TUBE_MM FILL_MM ICE_KG_M3 MOLECULE_KG TEMP_C"
     names += " READINGS_FROM_C READINGS_STEP_K READINGS_MM"
@@ -38770,7 +38951,13 @@ def _layerprint_cases(out: dict[str, Any]) -> None:
     """The hollow ball from a 3D printer: whole, as domes and as bowls, with supports and without, at the start and at the sliders'
     ends, nothing printed to all of it; the figures and each piece's six lowest and six highest layers."""
     e = layer_printing
-    builds = ((40.0, 2.0, 0.2, 0.45), (20.0, 5.0, 0.05, 0.8), (20.0, 1.0, 0.3, 0.4), (100.0, 5.0, 0.3, 0.8), (57.0, 3.3, 0.13, 0.6))
+    builds = (
+        (40.0, 2.0, 0.2, 0.45),
+        (20.0, 5.0, 0.05, 0.8),
+        (20.0, 1.0, 0.3, 0.4),
+        (100.0, 5.0, 0.3, 0.8),
+        (57.0, 3.3, 0.13, 0.6),
+    )
     setups = [e.Setup()]
     for way in e.WAYS:
         for number, build in enumerate(builds):
@@ -38808,7 +38995,19 @@ def _randomplayer_cases(out: dict[str, Any]) -> None:
         for way in e.WAYS:
             setups += [e.Setup(moves, e.SIDES[seed % 2], way, games, 2**32 - seed) for games in (10, 100, 1000)]
     setups += [e.Setup(way=way, games=e.MOST_GAMES) for way in e.WAYS]
-    names = ("COLUMNS", "ROWS", "WAYS", "SIDES", "FEWEST_GAMES", "MOST_GAMES", "EXPLORE", "MOST_EMPTY", "TRAP", "BUDGETS", "RIGHT")
+    names = (
+        "COLUMNS",
+        "ROWS",
+        "WAYS",
+        "SIDES",
+        "FEWEST_GAMES",
+        "MOST_GAMES",
+        "EXPLORE",
+        "MOST_EMPTY",
+        "TRAP",
+        "BUDGETS",
+        "RIGHT",
+    )
     out["randomplayer"] = {
         "constants": {name: getattr(e, name) for name in names},
         "searches": [{"setup": asdict(s), "search": asdict(e.search(s))} for s in setups],
@@ -38816,7 +39015,9 @@ def _randomplayer_cases(out: dict[str, Any]) -> None:
             {"moves": moves, "seed": seed, "columns": e.playout(moves, seed)} for moves in places for seed in (1, 2, 3)
         ],
         "endless": [
-            {"moves": moves, "columns": [asdict(c) for c in e.endless(moves)]} for moves in places if moves.startswith(e.TRAP)
+            {"moves": moves, "columns": [asdict(c) for c in e.endless(moves)]}
+            for moves in places
+            if moves.startswith(e.TRAP)
         ],
     }
 
@@ -38832,7 +39033,9 @@ def _antenna_cases(out: dict[str, Any]) -> None:
     out["antenna"] = {
         "constants": {name: getattr(e, name) for name in ("FREQUENCY_MHZ", "WAVES", "RESONANT_WAVES")},
         "rows": [{"setup": asdict(setup), "figures": asdict(e.figures(setup))} for setup in setups],
-        "bare": [[waves, e.share(waves)] for waves in (0.04, 0.17, 0.25, 0.44, 0.52, 0.66, 0.93, 1.07, 1.31, 1.44, 1.5)],
+        "bare": [
+            [waves, e.share(waves)] for waves in (0.04, 0.17, 0.25, 0.44, 0.52, 0.66, 0.93, 1.07, 1.31, 1.44, 1.5)
+        ],
         "coils": [[waves, *e.coil_share(waves)] for waves in (0.04, 0.13, 0.25, 0.38, 0.48)],
     }
 
@@ -38841,11 +39044,23 @@ def _coolroof_cases(out: dict[str, Any]) -> None:
     """A roof cooler than the air: the page's roof, painted ordinary white and black, under the film, a mirror, damp air and the
     bounds, each at night, in the morning and at noon."""
     e = white_paint_cooling
-    roofs = [e.Roof(), e.Roof(0.71, 0.91), e.Roof(0.05, 0.91), e.Roof(film=True), e.Roof(emits=0.05), e.Roof(humidity_pct=80.0)]
+    roofs = [
+        e.Roof(),
+        e.Roof(0.71, 0.91),
+        e.Roof(0.05, 0.91),
+        e.Roof(film=True),
+        e.Roof(emits=0.05),
+        e.Roof(humidity_pct=80.0),
+    ]
     ends = zip(e.REFLECTS, e.EMITS, e.NOON_W_M2, e.AIR_C, e.HUMIDITY_PCT, e.WIND_M_S, strict=True)
     roofs += [e.Roof(*end, film=film) for end in ends for film in (False, True)]
     rows = [
-        {"roof": asdict(roof), "hour": hour, "figures": asdict(e.figures(roof, hour)), "surface_c": e.surface_c(roof, hour)}
+        {
+            "roof": asdict(roof),
+            "hour": hour,
+            "figures": asdict(e.figures(roof, hour)),
+            "surface_c": e.surface_c(roof, hour),
+        }
         for roof in roofs
         for hour in (0.0, 6.0, 8.5, 12.0, 24.0)
     ]
@@ -38858,7 +39073,14 @@ def _stadiumwave_cases(out: dict[str, Any]) -> None:
     """The stadium's wave: the page's figures for ten crowds, and each crowd's run at some of its steps: who is up, how
     far the wave has got, when the middle row rose, and a sum over every seat's state and pull that no other crowd has."""
     e = excitable_wave
-    changes: list[dict[str, float]] = [{}, {"side_pct": 0}, {"side_pct": -90}, {"group": 14}, {"rest_s": 30}, {"rest_s": 0}]
+    changes: list[dict[str, float]] = [
+        {},
+        {"side_pct": 0},
+        {"side_pct": -90},
+        {"group": 14},
+        {"rest_s": 30},
+        {"rest_s": 0},
+    ]
     changes += [{"side_pct": 50, "threshold_pct": 25, "group": 26}, {"threshold_pct": 45, "side_pct": 0}]
     changes += [{"threshold_pct": 10, "reaction_s": 0.1, "group": 80}, {"reaction_s": 0.6, "side_pct": 35.0}]
     rows = []
@@ -38905,7 +39127,9 @@ def _centrifuge_cases(out: dict[str, Any]) -> None:
     out["centrifuge"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
-        "paces": [[cells, pull, e.pace_mm_s(cells, pull)] for cells, pull in ((1.0, 1.0), (15.0, 1409.0), (20.0, 4529.0))],
+        "paces": [
+            [cells, pull, e.pace_mm_s(cells, pull)] for cells, pull in ((1.0, 1.0), (15.0, 1409.0), (20.0, 4529.0))
+        ],
         "layers": [
             {
                 "haematocrit_pct": share,
@@ -38946,7 +39170,9 @@ def _waterstrider_cases(out: dict[str, Any]) -> None:
     e = surface_walker
     page = e.Setup()
     setups = [replace(page, animal=animal) for animal in e.ANIMALS]
-    setups += [replace(page, riders=riders) for riders in (10, 13, 14)] + [replace(page, times=times) for times in (3.76, 3.77)]
+    setups += [replace(page, riders=riders) for riders in (10, 13, 14)] + [
+        replace(page, times=times) for times in (3.76, 3.77)
+    ]
     setups += [replace(page, tension_mn_m=36.0, contact_deg=angle) for angle in (168.0, 90.0, 9.0, 8.0, 0.0)]
     ends = itertools.product(e.ANIMALS, e.TIMES, e.RIDERS, e.TENSION_MN_M, (30.0, 180.0))
     setups += [e.Setup(*end) for end in ends]
@@ -38992,7 +39218,9 @@ def _hydrogenstore_cases(out: dict[str, Any]) -> None:
     setups = [page, replace(page, hours=336.0, fills=2.0), e.Setup(0.74, 0.0, 0.55, 1.0), replace(page, hours=24.0)]
     setups += [e.Setup(0.5, 14.0, 0.3, 0.9, 1000.0, 365.0, 20.0), e.Setup(0.9, 0.0, 0.7, 1.0, 1.0, 1.0, 0.0)]
     setups += [replace(page, fills=26.0, hours=100.0), replace(page, fills=52.0, price_ct=10.0)]
-    names = "HHV_KWH_KG PUT_IN_KWH BATTERY_ROUND_TRIP LAKE_ROUND_TRIP BATTERY_TOTALS LAKE_TOTALS HYDROGEN_TOTALS INTEREST"
+    names = (
+        "HHV_KWH_KG PUT_IN_KWH BATTERY_ROUND_TRIP LAKE_ROUND_TRIP BATTERY_TOTALS LAKE_TOTALS HYDROGEN_TOTALS INTEREST"
+    )
     names += " PAID_OFF_YEARS YEAR_H ELECTROLYSER SQUEEZE_KWH_KG CELL ELECTRONICS HOURS FILLS PRICE_CT LOOKS"
     out["hydrogenstore"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
@@ -39004,7 +39232,9 @@ def _honeycoil_cases(out: dict[str, Any]) -> None:
     """Honey that coils itself up: the page's start and every kind of coiling, to the sliders' ends; the figures, the thread's number
     of points and its three highest, and for some liquids the curve against height."""
     e = liquid_rope
-    ends = [e.Setup(nu, q, d, h) for nu in (5.0, 2000.0) for q in (0.002, 2.0) for d in (0.5, 50.0) for h in (0.3, 30.0)]
+    ends = [
+        e.Setup(nu, q, d, h) for nu in (5.0, 2000.0) for q in (0.002, 2.0) for d in (0.5, 50.0) for h in (0.3, 30.0)
+    ]
     page = e.Setup()
     falls = [e.Setup(nu, 0.08, 8.0, h) for nu in (60.0, 350.0) for h in (1.0, 1.5, 3.0, 7.0, 10.0, 24.0)]
     setups = [page, *falls, e.Setup(1000.0, 0.0038, 0.68, 0.48), e.Setup(300.0, 0.094, 5.0, 20.6), *ends]
@@ -39059,7 +39289,9 @@ def _gaussgun_cases(out: dict[str, Any]) -> None:
         film = asdict(e.film(s))
         thin = {name: [p for k, p in enumerate(way) if k % 10 == 0 or k == len(way) - 1] for name, way in film.items()}
         rows.append({"setup": asdict(s), "figures": asdict(e.figures(s)), **thin})
-    names = "BALL_KG RADIUS_M WELL_MJ YIELD_MAGNET YIELD_STEEL YIELD_A_BALL MOST_BALLS PUSH_M_S RUN_M AWAY_M STEP_M STAGES"
+    names = (
+        "BALL_KG RADIUS_M WELL_MJ YIELD_MAGNET YIELD_STEEL YIELD_A_BALL MOST_BALLS PUSH_M_S RUN_M AWAY_M STEP_M STAGES"
+    )
     out["gaussgun"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
 
 
@@ -39068,7 +39300,13 @@ def _headon_cases(out: dict[str, Any]) -> None:
     all are before the touch, while the fronts fold and after."""
     e = head_on_crash
     page = e.Setup()
-    trials = [page, e.Setup(1800, 12000), e.Setup(900, 12000), e.Setup(1000, 2000, 64.37376, 64.37376), e.Setup(1400, 1400, 100, 0)]
+    trials = [
+        page,
+        e.Setup(1800, 12000),
+        e.Setup(900, 12000),
+        e.Setup(1000, 2000, 64.37376, 64.37376),
+        e.Setup(1400, 1400, 100, 0),
+    ]
     trials += [e.Setup(*ends) for ends in itertools.product(e.OWN_KG, e.OTHER_KG, e.OWN_KMH, e.OTHER_KMH, e.WALL_KMH)]
     times = (-0.06, -0.01, 0.0, 0.01, 0.03, 0.044, 0.05, 0.1)
     names = "KMH OWN_KG OTHER_KG OWN_KMH OTHER_KMH WALL_KMH TEST_KMH TEST_CRUSH_M RATE_S"
@@ -39086,15 +39324,35 @@ def _numberlock_cases(out: dict[str, Any]) -> None:
     """The combination lock: the page's start, the checks' locks and the sliders' ends, both ways; each with its figures, the wheels at
     the first try, on the way and at the last, and the chances from none to more than all tries."""
     e = combination_lock
-    locks = ((4, 10, 249), (5, 10, 249), (3, 100, 249), (3, 40, 1), (3, 66, 7), (2, 4, 0), (6, 4, 2**32 - 1), (6, 100, 12345))
+    locks = (
+        (4, 10, 249),
+        (5, 10, 249),
+        (3, 100, 249),
+        (3, 40, 1),
+        (3, 66, 7),
+        (2, 4, 0),
+        (6, 4, 2**32 - 1),
+        (6, 100, 12345),
+    )
     rows = []
     for wheels, positions, seed in locks:
         for way in e.WAYS:
             setup = e.Setup(wheels, positions, way, 2.0 if positions < 50 else 7.5, seed)
             shown = e.figures(setup)
             needed = shown.whole_needed if way == "whole" else shown.wheels_needed
-            stops = sorted({1, min(2, needed), (needed + 1) // 3 or 1, (2 * needed + 1) // 3, max(1, needed - 1), needed})
-            tries = [0, 1, wheels, shown.wheels_most // 2, shown.wheels_most, shown.settings // 3, shown.settings, shown.settings + 1]
+            stops = sorted(
+                {1, min(2, needed), (needed + 1) // 3 or 1, (2 * needed + 1) // 3, max(1, needed - 1), needed}
+            )
+            tries = [
+                0,
+                1,
+                wheels,
+                shown.wheels_most // 2,
+                shown.wheels_most,
+                shown.settings // 3,
+                shown.settings,
+                shown.settings + 1,
+            ]
             rows.append(
                 {
                     "setup": asdict(setup),
@@ -39210,7 +39468,9 @@ def _longjump_cases(out: dict[str, Any]) -> None:
     e = long_jump_angle
     angles = (45.0, 5.0, 20.8, 21.4, 25.4, 33.3, 50.0)
     jumps = [e.Jump(man, angle, pace) for man in e.ATHLETES for angle in angles for pace in (100.0, 90.0, 110.0)]
-    constants = {name: getattr(e, name) for name in "G_M_S2 ANGLE_DEG PACE PARTS LANDS_HIGH LANDS_AHEAD".split()}
+    constants = {
+        name: getattr(e, name) for name in ["G_M_S2", "ANGLE_DEG", "PACE", "PARTS", "LANDS_HIGH", "LANDS_AHEAD"]
+    }
     constants["ATHLETES"] = {name: asdict(man) for name, man in e.ATHLETES.items()}
     men = [
         {
@@ -39281,7 +39541,9 @@ def _discusthrow_cases(out: dict[str, Any]) -> None:
         "rows": rows,
         "best": [[v, w, asdict(e.best_throw(v, w))] for v in (18.0, 28.0) for w in (-10.0, -3.5, 0.0, 10.0)],
         "by_wind": {"best": [asdict(b) for b in e.best_by_wind(25.0)], "own": e.range_by_wind(e.Throw())},
-        "coefficients": [[deg, *e.coefficients(deg)] for deg in (-100.0, -90.0, -12.5, 0.0, 7.5, 25.0, 89.0, 90.0, 135.0)],
+        "coefficients": [
+            [deg, *e.coefficients(deg)] for deg in (-100.0, -90.0, -12.5, 0.0, 7.5, 25.0, 89.0, 90.0, 135.0)
+        ],
     }
 
 
@@ -39293,7 +39555,13 @@ def _flettner_cases(out: dict[str, Any]) -> None:
         "AIR_KG_M3 ACROSS_M HEIGHT_M ROTORS TRIAL_KN TRIAL_HP EFFICIENCY ROTOR_TRIAL_KN ROTOR_TRIAL_HP KNOT_M_S HP_W LIFT DRAG "
         "DRAG_STILL POWER LARGEST_RATIO FASTEST_M_S HALVINGS LEAST_N WIND_M_S WIND_DEG TURNS_MIN"
     )
-    trips = [e.Trip(), e.Trip(6.0, 90.0, -120.0), e.Trip(6.0, 90.0, 0.0), e.Trip(6.0, 20.0, 120.0), e.Trip(6.0, 10.0, 120.0)]
+    trips = [
+        e.Trip(),
+        e.Trip(6.0, 90.0, -120.0),
+        e.Trip(6.0, 90.0, 0.0),
+        e.Trip(6.0, 20.0, 120.0),
+        e.Trip(6.0, 10.0, 120.0),
+    ]
     trips += [e.Trip(6.0, 135.0, 60.0), e.Trip(6.0, 170.0, -120.0), e.Trip(6.0, 180.0, 0.0), e.Trip(6.0, 180.0, 120.0)]
     trips += [e.Trip(2.0, 90.0, 150.0), e.Trip(2.0, 180.0, 150.0), e.Trip(12.0, 0.0, -150.0), e.Trip(12.0, 60.0, 150.0)]
     trips += [e.Trip(12.0, 90.0, 5.0), e.Trip(5.7, 103.0, 85.0)]
@@ -39305,7 +39573,11 @@ def _metaldetector_cases(out: dict[str, Any]) -> None:
     """The treasure in the sand: every find at the page's start, close by, far down and beside the coil, both ends of every slider, a
     find just let through and one just not; the voltage along the way."""
     e = metal_detector
-    asked: list[dict[str, float]] = [{}, {"depth_m": 0.05, "coil_m": 0.5, "side_m": 0.25}, {"depth_m": 0.5, "side_m": -0.5}]
+    asked: list[dict[str, float]] = [
+        {},
+        {"depth_m": 0.05, "coil_m": 0.5, "side_m": 0.25},
+        {"depth_m": 0.5, "side_m": -0.5},
+    ]
     asked += [{"coil_m": size, "depth_m": 0.1, "side_m": 0.08} for size in e.COIL_M]
     asked += [{"side_m": side} for side in (0.05, 0.25, 0.3)]
     asked += [{"reject_us": us, "depth_m": 0.27} for us in (11.55, 11.56, 25.0, 80.0)]
@@ -39318,7 +39590,9 @@ def _metaldetector_cases(out: dict[str, Any]) -> None:
         }
         for setup in setups
     ]
-    names = "MU0 FINDS POLES AMPLITUDES TURNS CURRENT_A EARLY_US LATE_US LEAST_UV TONE_HZ DEPTH_M SIDE_M COIL_M REJECT_US"
+    names = (
+        "MU0 FINDS POLES AMPLITUDES TURNS CURRENT_A EARLY_US LATE_US LEAST_UV TONE_HZ DEPTH_M SIDE_M COIL_M REJECT_US"
+    )
     out["metaldetector"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
 
 
@@ -39351,7 +39625,12 @@ def _flytrap_cases(out: dict[str, Any]) -> None:
         "constants": {name: getattr(e, name) for name in names.split()},
         "setup": asdict(e.Setup()),
         "rows": [
-            {"touches": row, "signals": e.signals(row), "shuts": e.shuts_s(row), "charges": [[t, e.charge(row, t)] for t in (0.0, 9.0, 50.0)]}
+            {
+                "touches": row,
+                "signals": e.signals(row),
+                "shuts": e.shuts_s(row),
+                "charges": [[t, e.charge(row, t)] for t in (0.0, 9.0, 50.0)],
+            }
             for row in rows
         ],
         "left": [[held, e.left_s(held)] for held in (0.0, 4.0, 6.0, 9.9)],
@@ -39359,7 +39638,11 @@ def _flytrap_cases(out: dict[str, Any]) -> None:
         "needed": [[gap, e.touches_needed(gap)] for gap in (2.0, 16.1, 16.2, 31.0, 36.0, 36.3, 36.5, 60.0)],
         "hopeless": e.hopeless_gap_s(),
         "critical": e.critical_alpha(),
-        "rests": [[bend, alpha, e.natural_bend(bend, alpha), e.cross_bend(bend, alpha)] for bend in (-2.0, -0.5, 1.0) for alpha in (0.5, 1.0)],
+        "rests": [
+            [bend, alpha, e.natural_bend(bend, alpha), e.cross_bend(bend, alpha)]
+            for bend in (-2.0, -0.5, 1.0)
+            for alpha in (0.5, 1.0)
+        ],
         "leaves": leaves,
     }
 
@@ -39409,7 +39692,9 @@ def _dough_cases(out: dict[str, Any]) -> None:
     for dough in doughs:
         ends = e.limit(dough)
         times = sorted({0.0, 0.1, 0.25, 0.6, 1.3, 2.4, 4.0, min(ends.hours, 4.0)})
-        rows.append({"dough": asdict(dough), "limit": asdict(ends), "states": [[h, asdict(e.state(dough, h))] for h in times]})
+        rows.append(
+            {"dough": asdict(dough), "limit": asdict(ends), "states": [[h, asdict(e.state(dough, h))] for h in times]}
+        )
     names = """FLOUR_G WATER_G DOUGH_G_ML AIR_SHARE BUBBLES_MM3 GAS_ML_G_H DISSOLVED_G_100ML CO2_G_MOL GLUCOSE_G_MOL MOLAR_L SAFE
     PACE GRANULE_UM STIFFENING THINNER_PCT YEAST_G HOURS"""
     out["dough"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
@@ -39450,7 +39735,9 @@ def _doorcloser_cases(out: dict[str, Any]) -> None:
     shares = (0.0, 0.05, 0.215, 0.5, 0.8, 0.83, 0.95, 1 - 1e-9, 1.0, 1 + 1e-9, 1.02, 2.0, 3.0)
     doors = [e.Door(kind, oil_nms=e.oil_for(page, zeta)) for kind in e.KINDS for zeta in shares]
     ends = [(mass, spring) for mass in e.MASS_KG for spring in e.SPRING_NM]
-    doors += [e.Door(kind, mass, spring, oil) for kind in e.KINDS for mass, spring in ends for oil in (0.1, 20.0, 100.0)]
+    doors += [
+        e.Door(kind, mass, spring, oil) for kind in e.KINDS for mass, spring in ends for oil in (0.1, 20.0, 100.0)
+    ]
     rows = [
         {
             "setup": asdict(door),
@@ -39459,7 +39746,11 @@ def _doorcloser_cases(out: dict[str, Any]) -> None:
         }
         for door in [page, *doors]
     ]
-    oils = [[asdict(door), zeta, e.oil_for(door, zeta)] for door in (page, e.Door("swing", 120, 5, 3)) for zeta in (0.2, 1.0, 3.0)]
+    oils = [
+        [asdict(door), zeta, e.oil_for(door, zeta)]
+        for door in (page, e.Door("swing", 120, 5, 3))
+        for zeta in (0.2, 1.0, 3.0)
+    ]
     names = "KINDS WIDTH_M OPEN_DEG NEAR_DEG RULE_DEG MASS_KG SPRING_NM OIL_NMS HALVINGS"
     out["doorcloser"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows, "oils": oils}
 
@@ -39467,7 +39758,9 @@ def _doorcloser_cases(out: dict[str, Any]) -> None:
 def _eggwhite_cases(out: dict[str, Any]) -> None:
     """Egg white turns to snow: every reading's time and the times between, each with no yolk, some and the most."""
     e = egg_foam
-    bowls = [e.Bowl(s, drops) for s in (1065, 0, 1, 30, 60, 100, 180, 345, 500, 705) for drops in (0, 0.25, 1, 2.25, 3, 4)]
+    bowls = [
+        e.Bowl(s, drops) for s in (1065, 0, 1, 30, 60, 100, 180, 345, 500, 705) for drops in (0, 0.25, 1, 2.25, 3, 4)
+    ]
     names = """G0 WHITE_G PROTEIN_G LIQUID_KG_M3 CEILING HALF_S END_UM END_S FINER PROTEIN_MG_M2 DROP_MG FAT_SHARE FILM_NM OIL_G_CM3 JAMMED
     FACTOR TENSION_N_M MEASURED_S WHITE_PA WHOLE_PA WHISK_S YOLK_DROPS"""
     out["eggwhite"] = {
@@ -39498,13 +39791,18 @@ def _kochisland_cases(out: dict[str, Any]) -> None:
     bumps half grown; and the plant after four rounds."""
     e = koch_snowflake
     bends = (0.0, 10.0, 30.0, 45.0, 60.0, 61.0, 75.0)
-    setups = [e.Setup(), *(e.Setup(steps, bend, zoom) for bend in bends for steps, zoom in ((1, 0), (5, 1), (18, 4), (80, 20)))]
+    setups = [
+        e.Setup(),
+        *(e.Setup(steps, bend, zoom) for bend in bends for steps, zoom in ((1, 0), (5, 1), (18, 4), (80, 20))),
+    ]
     sides = [(0, 60.0, 1.0), (1, 60.0, 0.3), (3, 60.0, 1.0), (3, 75.0, 0.5), (2, 0.0, 1.0)]
     names = "STEPS BEND_DEG ZOOM SIDE_MM ATOM_MM PLANT_RULES PLANT_DEG"
     out["kochisland"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "setups": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
-        "sides": [{"steps": n, "bend_deg": bend, "grown": grown, "points": e.side(n, bend, grown)} for n, bend, grown in sides],
+        "sides": [
+            {"steps": n, "bend_deg": bend, "grown": grown, "points": e.side(n, bend, grown)} for n, bend, grown in sides
+        ],
         "plant": {"rounds": 4, "strokes": e.plant(4)},
     }
 
@@ -39565,7 +39863,13 @@ def _eulersolid_cases(out: dict[str, Any]) -> None:
     setups = [e.Setup()]
     for solid, (corners, faces) in e.MOST.items():
         half = e.Setup(solid, corners // 2 + 1, faces // 2 - 1)
-        setups += [e.Setup(solid, 0, 0), e.Setup(solid, corners, 0), e.Setup(solid, 0, faces), half, e.Setup(solid, corners, faces)]
+        setups += [
+            e.Setup(solid, 0, 0),
+            e.Setup(solid, corners, 0),
+            e.Setup(solid, 0, faces),
+            half,
+            e.Setup(solid, corners, faces),
+        ]
     out["eulersolid"] = {
         "constants": {name: getattr(e, name) for name in ("MOST", "CUT_AT", "ROOF_DEG", "RING")},
         "shares": [asdict(share) for share in e.shares()],
@@ -39647,7 +39951,8 @@ def _hundredflood_cases(out: dict[str, Any]) -> None:
         e.Setup(1000, 100, 10.0, 10, 7),
     ]
     rows = [
-        {"setup": asdict(s), "outlook": asdict(e.outlook(s)), "street": e.street(s), "record": asdict(e.record(s))} for s in setups
+        {"setup": asdict(s), "outlook": asdict(e.outlook(s)), "street": e.street(s), "record": asdict(e.record(s))}
+        for s in setups
     ]
     bands = [
         {"period": period, "measured": measured, "band": e.band(period, measured)}
@@ -39677,7 +39982,9 @@ def _smallvillages_cases(out: dict[str, Any]) -> None:
         schools = e.league(setup)
         years = [{"number": n, **asdict(e.year(setup, schools, n))} for n in (0, 1, 1999)]
         schools = [asdict(school) for school in schools]
-        rows.append({"setup": asdict(setup), "schools": schools, "years": years, "tally": asdict(e.gather(setup, 1000, 30))})
+        rows.append(
+            {"setup": asdict(setup), "schools": schools, "years": years, "tally": asdict(e.gather(setup, 1000, 30))}
+        )
     single = [
         {"size": n, "chance": p, "spread": e.spread(n, p), "extremes": e.extremes(n, p)}
         for n in (10, 15, 20, 50, 100, 1000)
@@ -39694,7 +40001,10 @@ def _friendsfriends_cases(out: dict[str, Any]) -> None:
     e = friendship_paradox
     names = "PEOPLE FEWEST_LINKS MOST_LINKS MARKETVILLE"
     nets: list[tuple[Any, list[tuple[int, int]]]] = [(e.Setup(net=net), []) for net in e.PEOPLE]
-    nets += [(e.Setup("town", uneven, links, seed), []) for uneven, links, seed in ((0.0, 40, 2), (1.0, 160, 4_294_967_295), (0.5, 100, 7))]
+    nets += [
+        (e.Setup("town", uneven, links, seed), [])
+        for uneven, links, seed in ((0.0, 40, 2), (1.0, 160, 4_294_967_295), (0.5, 100, 7))
+    ]
     nets += [(e.Setup(seed=9), [(0, 1), (3, 5)]), (e.Setup("star", seed=3), [(0, 9), (1, 2), (2, 1)])]
     rows = []
     for setup, changes in nets:
@@ -39717,13 +40027,22 @@ def _picketfence_cases(out: dict[str, Any]) -> None:
     wide pickets, two of them, Oppel's railing; each with its figures and some pickets' way, echo and tone with the next."""
     e = picket_echo
     fences = [e.Fence()]
-    fences += [e.Fence(distance_m=a, beside_m=b) for a, b in ((0.5, 0.0), (1.0, 0.0), (10.0, 0.0), (30.0, 0.0), (0.0, 3.0), (2.0, 20.0))]
-    fences += [e.Fence(spacing_m=0.05, pickets=1200), e.Fence(spacing_m=0.3, pickets=2, distance_m=30.0), e.Fence(0.1509, 1177, 19.9)]
+    fences += [
+        e.Fence(distance_m=a, beside_m=b)
+        for a, b in ((0.5, 0.0), (1.0, 0.0), (10.0, 0.0), (30.0, 0.0), (0.0, 3.0), (2.0, 20.0))
+    ]
+    fences += [
+        e.Fence(spacing_m=0.05, pickets=1200),
+        e.Fence(spacing_m=0.3, pickets=2, distance_m=30.0),
+        e.Fence(0.1509, 1177, 19.9),
+    ]
     rows = []
     for fence in fences:
         times = e.arrivals_s(fence)
         kept = sorted({0, fence.pickets // 3, fence.pickets - 2})
-        picks = [{"n": n, "path_m": e.path_m(fence, n), "back_s": times[n], "tone_hz": e.pitch_hz(fence, n)} for n in kept]
+        picks = [
+            {"n": n, "path_m": e.path_m(fence, n), "back_s": times[n], "tone_hz": e.pitch_hz(fence, n)} for n in kept
+        ]
         rows.append({"fence": asdict(fence), "figures": asdict(e.figures(fence)), "picks": picks})
     constants = {name: getattr(e, name) for name in ("SOUND_M_S", "HEARING_HZ", "MOST_PICKETS")}
     out["picketfence"] = {"constants": constants, "rows": rows}
@@ -39774,8 +40093,17 @@ def _doorviewer_cases(out: dict[str, Any]) -> None:
     e = door_viewer
     names = "GLASS AIR BUILDS SIDES EYE_MM ASIDE_M AWAY_M VISITOR_M ROOM_M STEEPEST_DEG HALVINGS PUPIL_MM PUPIL_STEPS AIM_STEPS"
     looks = [e.Look(b, s, mm) for b, s, mm in itertools.product(e.BUILDS, e.SIDES, (10.0, 15.0, 28.0, 60.0, 100.0))]
-    looks += [e.Look(aside_m=0.0), e.Look(aside_m=3.0, away_m=0.3), e.Look("hole", aside_m=0.05), e.Look(eye_mm=100.0, aside_m=3.0)]
-    lines = [(look, deg) for look in (e.Look(), e.Look("slim"), e.Look(side="outside")) for deg in (0.0, 1.0, -5.0, 7.3, 9.8, 12.0, 60.0)]
+    looks += [
+        e.Look(aside_m=0.0),
+        e.Look(aside_m=3.0, away_m=0.3),
+        e.Look("hole", aside_m=0.05),
+        e.Look(eye_mm=100.0, aside_m=3.0),
+    ]
+    lines = [
+        (look, deg)
+        for look in (e.Look(), e.Look("slim"), e.Look(side="outside"))
+        for deg in (0.0, 1.0, -5.0, 7.3, 9.8, 12.0, 60.0)
+    ]
     out["doorviewer"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "rows": [{"look": asdict(look), "figures": asdict(e.figures(look))} for look in looks],
@@ -39824,7 +40152,10 @@ def _wordvectors_cases(out: dict[str, Any]) -> None:
     asked += [("woman", "pawn", "boy"), ("princess", "girl", "pawn")]
     setups = [e.Setup(*words, chess, rule) for words in asked for chess in (0, 3, 12) for rule in e.RULES]
     out["wordvectors"] = {
-        "constants": {name: getattr(e, name) for name in "RULES NEIGHBOURS WORDS TEXT CHESS_LINE MOST_CHESS KIN".split()},
+        "constants": {
+            name: getattr(e, name)
+            for name in ["RULES", "NEIGHBOURS", "WORDS", "TEXT", "CHESS_LINE", "MOST_CHESS", "KIN"]
+        },
         "runs": [{"setup": asdict(s), "found": asdict(e.reckon(s))} for s in setups],
         "points": [{"chess": chess, "rows": e.points(chess)} for chess in (0, 1, 12)],
         "scores": [e.score(chess) for chess in range(e.MOST_CHESS + 1)],
@@ -39837,14 +40168,22 @@ def _wordlist_cases(out: dict[str, Any]) -> None:
     e = serial_position
     setups = [e.Setup()]
     setups += [e.Setup(words, pace_s, pause_s, words) for words, pace_s, pause_s, _ in e.MEASURED]
-    setups += [e.Setup(words, pace_s, pause_s, 1) for words in (10, 40) for pace_s in (1.0, 2.5) for pause_s in (0.0, 30.0)]
+    setups += [
+        e.Setup(words, pace_s, pause_s, 1) for words in (10, 40) for pace_s in (1.0, 2.5) for pause_s in (0.0, 30.0)
+    ]
     setups += [e.Setup(12, 1.5, 7.0, 3), e.Setup(27, 2.0, 5.0, 20), e.Setup(33, 1.7, 0.4, 9)]
-    lists = [[seed, number, e.drawn(seed, number)] for seed, number in ((1962, 0), (1962, 3), (1962, 4), (0, 1), (4_294_967_295, 9))]
+    lists = [
+        [seed, number, e.drawn(seed, number)]
+        for seed, number in ((1962, 0), (1962, 3), (1962, 4), (0, 1), (4_294_967_295, 9))
+    ]
     answers = [[k < 4 or k > 11 for k in range(e.LIST)], [k % 3 == 0 for k in range(e.LIST)], [False] * e.LIST]
     names = "PLACES RATE_S SEARCHES WORDS PACE_S PAUSE_S LIST SHOWN_S BLANK_S COUNTING_S POOL ENDS MEASURED"
     out["wordlist"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
-        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s)), "places": [asdict(w) for w in e.curve(s)]} for s in setups],
+        "rows": [
+            {"setup": asdict(s), "figures": asdict(e.figures(s)), "places": [asdict(w) for w in e.curve(s)]}
+            for s in setups
+        ],
         "lists": lists,
         "tallies": [{"lists": answers[:k], "tally": asdict(e.tally(answers[:k]))} for k in (1, 2, 3)],
     }
@@ -39884,8 +40223,18 @@ def _hiddenplanet_cases(out: dict[str, Any]) -> None:
         "REACH EDGE WITHIN SEED TELESCOPE_M WAVE_UM DISTANCE_LY ROUGH_NM"
     )
     seen = e.Setup("jupiter", 33.0, 6.0, 0.5, "on", 0.03)
-    drawn = [e.Setup(), seen, e.Setup("young", 133.0, 8.0, 1.65, "off", 20.0), e.Setup("earth", 33.0, 30.0, 10.0, "on", 5.0)]
-    setups = [*drawn, replace(seen, rough_nm=5.0), e.Setup("earth", 33.0, 6.0, 0.5, "on", 0.01), e.Setup("earth", 150.0, 1.0, 20.0)]
+    drawn = [
+        e.Setup(),
+        seen,
+        e.Setup("young", 133.0, 8.0, 1.65, "off", 20.0),
+        e.Setup("earth", 33.0, 30.0, 10.0, "on", 5.0),
+    ]
+    setups = [
+        *drawn,
+        replace(seen, rough_nm=5.0),
+        e.Setup("earth", 33.0, 6.0, 0.5, "on", 0.01),
+        e.Setup("earth", 150.0, 1.0, 20.0),
+    ]
     setups += [e.Setup("young", 133.0, 8.0, 1.65, "on", 5.0), e.Setup("young", 133.0, 40.0, 1.65, "off", 0.1)]
     setups += [e.Setup("jupiter", 10.0, 40.0, 0.4, "off", 5.0), e.Setup("young", 10.0, 40.0, 0.4, "on", 0.005)]
     out["hiddenplanet"] = {
@@ -39923,18 +40272,36 @@ def _magicmug_cases(out: dict[str, Any]) -> None:
     """The mug that changes colour: every coating from the cold and from the heat, with hot, lukewarm and iced drinks, in rooms from
     one end of the slider to the other; the figures and the mug at moments up to the end of the clock."""
     e = thermochromic
-    pours = [(90.0, 20.0), (90.0, 30.0), (40.0, 20.0), (70.0, 20.0), (5.0, 30.0), (30.0, 30.0), (95.0, 0.0), (95.0, 35.0), (5.0, 0.0)]
+    pours = [
+        (90.0, 20.0),
+        (90.0, 30.0),
+        (40.0, 20.0),
+        (70.0, 20.0),
+        (5.0, 30.0),
+        (30.0, 30.0),
+        (95.0, 0.0),
+        (95.0, 35.0),
+        (5.0, 0.0),
+    ]
     mugs = [e.Mug(coating, before, *pour) for coating in e.COATINGS for before in e.BEFORE for pour in pours]
     times = (0.0, 5.0, 20.0, 96.0, 1000.0, 3600.0, e.END_S)
     rows = [
         {"mug": asdict(mug), "figures": asdict(e.figures(mug)), "moments": [asdict(e.moment(mug, s)) for s in times]}
         for mug in mugs
     ]
-    branches = [[c, *e.branches(loop, c)] for loop in e.COATINGS.values() for c in (-30.0, -15.0, 0.0, 25.0, 37.0, 55.0)]
+    branches = [
+        [c, *e.branches(loop, c)] for loop in e.COATINGS.values() for c in (-30.0, -15.0, 0.0, 25.0, 37.0, 55.0)
+    ]
     names = "DRINK_G WATER_J_GK WALL_G PORCELAIN_J_GK INSIDE_W_K ROOM_W_K END_S DRINK_C ROOM_C BEFORE"
     constants = {name: getattr(e, name) for name in names.split()}
     constants["COATINGS"] = {name: asdict(loop) for name, loop in e.COATINGS.items()}
-    out["magicmug"] = {"constants": constants, "turning_s": e.turning_s(), "times": times, "branches": branches, "rows": rows}
+    out["magicmug"] = {
+        "constants": constants,
+        "turning_s": e.turning_s(),
+        "times": times,
+        "branches": branches,
+        "rows": rows,
+    }
 
 
 def _warmcity_cases(out: dict[str, Any]) -> None:
@@ -40002,8 +40369,19 @@ def _fireworks_cases(out: dict[str, Any]) -> None:
     and the sliders' ends."""
     e = firework_shell
     names = "AIR_KG_M3 G_M_S2 DRAG SPEED_M_S SCATTER DRIFT_M_S STARS RIM STEPS"
-    bursts = [e.Burst(), e.Burst(air=False), e.Burst(scatter=0.3), e.Burst(scatter=0.3, air=False), e.Burst(drift_m_s=30.0)]
-    bursts += [e.Burst("2.5", 28.0, 0.0, 40.0), e.Burst("4", 60.0), e.Burst("6", 101.0), e.Burst("2.5", 10.0, 0.5, 40.0)]
+    bursts = [
+        e.Burst(),
+        e.Burst(air=False),
+        e.Burst(scatter=0.3),
+        e.Burst(scatter=0.3, air=False),
+        e.Burst(drift_m_s=30.0),
+    ]
+    bursts += [
+        e.Burst("2.5", 28.0, 0.0, 40.0),
+        e.Burst("4", 60.0),
+        e.Burst("6", 101.0),
+        e.Burst("2.5", 10.0, 0.5, 40.0),
+    ]
     bursts += [e.Burst("6", 150.0, 0.5, 40.0, air=False)]
     rows = []
     for burst in bursts:
@@ -40099,7 +40477,9 @@ def _mousefall_cases(out: dict[str, Any]) -> None:
     out["mousefall"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "rows": rows,
-        "speeds": [[end, h, e.speed_after(end, h)] for end in (5.5, 14.0, 76.0, 156.0) for h in (0.0, 1.0, 40.0, 1000.0)],
+        "speeds": [
+            [end, h, e.speed_after(end, h)] for end in (5.5, 14.0, 76.0, 156.0) for h in (0.0, 1.0, 40.0, 1000.0)
+        ],
     }
 
 
@@ -40108,7 +40488,25 @@ def _halfmoon_cases(out: dict[str, Any]) -> None:
     what the earth sees of the heap."""
     e = moon_brightness
     names = "WAXING WANING MOST_DEG SURGE SURGE_DEG FULL_MAG CANDLE_MAG FOOT_CANDLE_LX MOST_DAY PERIOD GRAINS TOP RAYS CLEAR HALVINGS"
-    days = (e.Night().day, -12.0, -10.3, -5.0, -3.1, -2.24, -1.0, -0.33, -0.05, 0.0, 0.2, 0.9, 2.3, 4.0, -e.Night().day, 9.7, 12.0)
+    days = (
+        e.Night().day,
+        -12.0,
+        -10.3,
+        -5.0,
+        -3.1,
+        -2.24,
+        -1.0,
+        -0.33,
+        -0.05,
+        0.0,
+        0.2,
+        0.9,
+        2.3,
+        4.0,
+        -e.Night().day,
+        9.7,
+        12.0,
+    )
     rows = []
     for day in days:
         f = e.figures(e.Night(day))
@@ -40120,7 +40518,16 @@ def _halfmoon_cases(out: dict[str, Any]) -> None:
 def _distantthunder_cases(out: dict[str, Any]) -> None:
     """Far thunder: what the air leaves of the eight octaves, from the flash's side to the farthest, in cold and warm, dry and moist air."""
     e = sound_absorption_air
-    airs = [(20.0, 70.0), (20.0, 10.0), (10.0, 100.0), (-10.0, 10.0), (-10.0, 100.0), (35.0, 10.0), (35.0, 100.0), (3.5, 42.0)]
+    airs = [
+        (20.0, 70.0),
+        (20.0, 10.0),
+        (10.0, 100.0),
+        (-10.0, 10.0),
+        (-10.0, 100.0),
+        (35.0, 10.0),
+        (35.0, 100.0),
+        (3.5, 42.0),
+    ]
     ways = [e.Way(metres, *air) for metres in (100.0, 300.0, 1000.0, 5000.0, 20_000.0) for air in airs]
     names = "BANDS_HZ SOUND_0 ZERO_K DISTANCE_M CELSIUS HUMIDITY NEAR_M TENTH_DB PITCH_HZ HALVINGS"
     out["distantthunder"] = {
@@ -40142,8 +40549,17 @@ def _groupwave_cases(out: dict[str, Any]) -> None:
             now = share * f.run_s
             crest, middle = e.crest_m(s, waves, now), e.group_m(s, now)
             places = [middle - 0.6 * f.group_m, middle, crest, crest + 0.3 * f.group_m]
-            moments.append({"now": now, "crest": crest, "group": middle, "water": [[x, *e.water(s, waves, x, now)] for x in places]})
-        rows.append({"setup": asdict(s), "figures": asdict(f), "parts": [waves[i] for i in (0, 20, 48)], "moments": moments})
+            moments.append(
+                {
+                    "now": now,
+                    "crest": crest,
+                    "group": middle,
+                    "water": [[x, *e.water(s, waves, x, now)] for x in places],
+                }
+            )
+        rows.append(
+            {"setup": asdict(s), "figures": asdict(f), "parts": [waves[i] for i in (0, 20, 48)], "moments": moments}
+        )
     names = "G TENSION_N_M DENSITY_KG_M3 PATH EDGE SIDE_WAVES REACH STEPS ALIKE WAVE_CM WAVES"
     out["groupwave"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
 
@@ -40154,18 +40570,32 @@ def _gammaspec_cases(out: dict[str, Any]) -> None:
     e = gamma_spectrum
     names = """ELECTRON_KEV REFERENCE_KEV RADIUS_CM LENGTH_CM DISTANCE_CM LOWEST_KEV MOST_COUNTS SEED BLUR_PCT MARK_KEV GRID_KEV
     NUCLEI THALLIUM_PCT SAMPLES"""
-    looks = [e.Look(s, c, e.CRYSTALS[c].blur_pct, mark_kev=kev) for s, c in itertools.product(e.SAMPLES, e.CRYSTALS) for kev in (59.5, 596.0, 1460.8)]
-    looks += [e.Look(), e.Look(counts=0), e.Look("granite", "germanium", 15.0, 777, 1173.0), e.Look("smoke", "nai", 0.1, 1, 20.0)]
+    looks = [
+        e.Look(s, c, e.CRYSTALS[c].blur_pct, mark_kev=kev)
+        for s, c in itertools.product(e.SAMPLES, e.CRYSTALS)
+        for kev in (59.5, 596.0, 1460.8)
+    ]
+    looks += [
+        e.Look(),
+        e.Look(counts=0),
+        e.Look("granite", "germanium", 15.0, 777, 1173.0),
+        e.Look("smoke", "nai", 0.1, 1, 20.0),
+    ]
     runs = []
     for s, c in itertools.product(e.SAMPLES, e.CRYSTALS):
         run = e.pulses(s, c)
         some = [*range(0, 40), *range(1999, e.MOST_COUNTS, 2000)]
-        runs.append({"sample": s, "crystal": c, "quanta": run.quanta, "pulses": [[k, asdict(run.pulses[k])] for k in some]})
+        runs.append(
+            {"sample": s, "crystal": c, "quanta": run.quanta, "pulses": [[k, asdict(run.pulses[k])] for k in some]}
+        )
     out["gammaspec"] = {
-        "constants": {name: getattr(e, name) for name in names.split()} | {"CRYSTALS": {k: asdict(v) for k, v in e.CRYSTALS.items()}},
+        "constants": {name: getattr(e, name) for name in names.split()}
+        | {"CRYSTALS": {k: asdict(v) for k, v in e.CRYSTALS.items()}},
         "rows": [{"look": asdict(look), "figures": asdict(e.figures(look))} for look in looks],
         "runs": runs,
-        "spectra": [{"look": asdict(look), "counted": e.spectrum(look, 20.0, 40.0, 60)} for look in (*looks[:12], *looks[-4:])],
+        "spectra": [
+            {"look": asdict(look), "counted": e.spectrum(look, 20.0, 40.0, 60)} for look in (*looks[:12], *looks[-4:])
+        ],
     }
 
 
@@ -40207,7 +40637,9 @@ def _autopilot_cases(out: dict[str, Any]) -> None:
     for cruise in cruises:
         run = e.drive(cruise)
         kept = [[k, asdict(sample)] for k, sample in enumerate(run.samples) if k % 40 == 0]
-        rows.append({"cruise": asdict(cruise), "count": len(run.samples), "samples": kept, "figures": asdict(run.figures)})
+        rows.append(
+            {"cruise": asdict(cruise), "count": len(run.samples), "samples": kept, "figures": asdict(run.figures)}
+        )
     names = """MASS_KG GRAVITY ROLLING AIR_KG_M3 DRAG FRONT_M2 TORQUE_NM BEST_RAD_S FALLS GEAR SET_M_S LEAST_M_S FOOT_S BEND_S UNWIND RUN_S
     STEP_S EVERY NEAR_KMH TAIL_S SAME_KMH P I D SLOPE_DEG LAG_S"""
     out["autopilot"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
@@ -40256,13 +40688,17 @@ def _batterycar_cases(out: dict[str, Any]) -> None:
     setups += [replace(flight, range_km=km) for km in (500.0, 669.0, 1000.0)]
     setups += [replace(flight, range_km=1000.0, battery_wh_kg=780.0), replace(page, engine=0.3, speed_km_h=130.0)]
     for vehicle in e.VEHICLES:
-        setups += [e.Setup(vehicle, 50.0, 1000.0, 0.95, 0.5, 30.0, 40.0), e.Setup(vehicle, 2000.0, 50.0, 0.5, 0.1, 180.0, 8.0)]
+        setups += [
+            e.Setup(vehicle, 50.0, 1000.0, 0.95, 0.5, 30.0, 40.0),
+            e.Setup(vehicle, 2000.0, 50.0, 0.5, 0.1, 180.0, 8.0),
+        ]
     names = """PETROL_WH_KG KEROSENE_WH_KG PETROL_KG_L CAR_KG PLANE_KG DRAG_M2 PERSON_KG J_WH AIR_KG_M3 GRAVITY ROLLING
     RANGE_KM BATTERY_WH_KG ELECTRIC ENGINE SPEED_KM_H GLIDE"""
     out["batterycar"] = {
         "constants": {name: getattr(e, name) for name in names.split()} | {"FLIGHT": asdict(flight)},
         "rows": [
-            {"setup": asdict(s), "figures": asdict(e.figures(s)), "third_kg": e.fuel_kg(s, s.range_km / 3)} for s in setups
+            {"setup": asdict(s), "figures": asdict(e.figures(s)), "third_kg": e.fuel_kg(s, s.range_km / 3)}
+            for s in setups
         ],
     }
 
@@ -40273,8 +40709,14 @@ def _firstnumber_cases(out: dict[str, Any]) -> None:
     e = anchoring
     page = e.Setup()
     names = "TRUTHS WHEEL DIE STUDENTS CHANGES SIDES OWN_MIDDLE OWN_SPREAD LOW_MOST HIGH_LEAST PULL_MOST PEOPLE_LEAST PEOPLE_MOST BINS"
-    asked = [page, replace(page, people=10, pull_pct=0.0), replace(page, seed=0, people=11, low=0, high=100, pull_pct=90.0)]
-    asked += [replace(page, seed=4_294_967_295, people=500, low=40, high=60, pull_pct=pull) for pull in (0.0, 36.4, 77.5)]
+    asked = [
+        page,
+        replace(page, people=10, pull_pct=0.0),
+        replace(page, seed=0, people=11, low=0, high=100, pull_pct=90.0),
+    ]
+    asked += [
+        replace(page, seed=4_294_967_295, people=500, low=40, high=60, pull_pct=pull) for pull in (0.0, 36.4, 77.5)
+    ]
     asked += [replace(page, seed=seed, people=10, low=40, high=60, pull_pct=80.0) for seed in range(12)]
     readers = [
         [(50, 70, 60)],
@@ -40311,8 +40753,28 @@ def _butterflyeffect_cases(out: dict[str, Any]) -> None:
     out["butterflyeffect"] = {
         "constants": {
             name: getattr(e, name)
-            for name in "AIRS SIGMA B HEATS STEP STEPS DURATION APART DIGITS WEATHERS LEAD LATER START_WEATHER START_DIGIT MANY "
-            "GROWTH_UNITS CLIMATE_UNITS TWIN REACH BIN".split()
+            for name in [
+                "AIRS",
+                "SIGMA",
+                "B",
+                "HEATS",
+                "STEP",
+                "STEPS",
+                "DURATION",
+                "APART",
+                "DIGITS",
+                "WEATHERS",
+                "LEAD",
+                "LATER",
+                "START_WEATHER",
+                "START_DIGIT",
+                "MANY",
+                "GROWTH_UNITS",
+                "CLIMATE_UNITS",
+                "TWIN",
+                "REACH",
+                "BIN",
+            ]
         },
         "runs": [{"setup": asdict(s), "figures": asdict(e.figures(s, e.pair(s)))} for s in setups],
         "growth_rate": e.growth_rate(),
@@ -40327,10 +40789,14 @@ def _threeflips_cases(out: dict[str, Any]) -> None:
     e = penney_game
     page = e.Setup()
     pairs = [(first, second) for first in e.TRIPLES for second in e.TRIPLES if first != second]
-    drawn = [(page.seed, 1, page.first, page.second), (page.seed, 3000, "HTT", "HHT"), (4_294_967_295, 777, "HHH", "THH")]
+    drawn = [
+        (page.seed, 1, page.first, page.second),
+        (page.seed, 3000, "HTT", "HHT"),
+        (4_294_967_295, 777, "HHH", "THH"),
+    ]
     drawn += [(0, 57, "HTH", "THT"), (page.seed + 1, 100, "TTT", "HHH")]
     out["threeflips"] = {
-        "constants": {name: getattr(e, name) for name in "TRIPLES MOST_GAMES STEPS APART".split()},
+        "constants": {name: getattr(e, name) for name in ["TRIPLES", "MOST_GAMES", "STEPS", "APART"]},
         "answers": [{"first": first, "answer": e.answer(first)} for first in e.TRIPLES],
         "leading": [{"row": a, "other": b, "number": e.leading(a, b)} for a in e.TRIPLES for b in e.TRIPLES],
         "duels": [{"first": a, "second": b, "duel": asdict(e.duel(a, b))} for a, b in pairs],
@@ -40354,7 +40820,12 @@ def _lotus_cases(out: dict[str, Any]) -> None:
     e = lotus_leaf
     page = e.Setup()
     setups = [replace(page, surface=surface, dirty=dirty) for surface in e.SURFACES for dirty in (True, False)]
-    setups += [replace(page, volume_ul=1.95), replace(page, wax_deg=90.0), replace(page, wax_deg=90.1), replace(page, share_pct=6.25)]
+    setups += [
+        replace(page, volume_ul=1.95),
+        replace(page, wax_deg=90.0),
+        replace(page, wax_deg=90.1),
+        replace(page, share_pct=6.25),
+    ]
     ends = itertools.product(e.SURFACES, e.VOLUME_UL, (90.0,), e.WAX_DEG, e.SHARE_PCT, e.ROUGHNESS)
     setups += [e.Setup(*end) for end in ends]
     names = "TENSION_N_M DENSITY_KG_M3 G_M_S2 CAPILLARY_MM SHAPE PINNING HALF_SPREAD_DEG GRAIN_M ADHESION_N_M REAL_CONTACT GRAIN_COVER"
@@ -40388,20 +40859,33 @@ def _mandelbrot_cases(out: dict[str, Any]) -> None:
     """The Mandelbrot set: places that fly off early and late, that stay for sure, that go round and that never do either, magnified
     and not; the last places of each way, the figures, and small pictures of the map and of the starts."""
     e = mandelbrot_set
-    places = ((1.0, 0.0), (-1.0, 0.0), (0.2501, 0.0), (-0.75, 1e-4), (0.25, 0.5), (-0.75, 0.0), (0.0, 1.0), (1e-6, 1.0), (-2.0, 0.0))
+    places = (
+        (1.0, 0.0),
+        (-1.0, 0.0),
+        (0.2501, 0.0),
+        (-0.75, 1e-4),
+        (0.25, 0.5),
+        (-0.75, 0.0),
+        (0.0, 1.0),
+        (1e-6, 1.0),
+        (-2.0, 0.0),
+    )
     more = ((-1.31, 0.0), (0.0, 0.0), (-2.0, -1.2), (-0.745, 0.1), (0.28, 0.53))
     # Beside the bulbs' feet, where counting alone finds the wrong number of places.
     more += ((-0.7499, 0.0), (-0.7501, 0.0), (-0.12499999875, 0.64943245246))
     setups = [e.Setup(), e.Setup(shown=0)]
     setups += [e.Setup(re, im, shown=20) for re, im in places + more]
-    setups += [e.Setup(-0.7757, 0.1365, -0.7757, 0.1365, zeros, 1000, 200) for zeros in (0.5, 3.0, 9.0, 13.0, 13.9, 15.0)]
+    setups += [
+        e.Setup(-0.7757, 0.1365, -0.7757, 0.1365, zeros, 1000, 200) for zeros in (0.5, 3.0, 9.0, 13.0, 13.9, 15.0)
+    ]
     drawn = [e.Setup(), e.Setup(-1.0, 0.0, -0.75, 0.1, 1.0, 150), e.Setup(0.0, 1.0, -1.75, 0.0, 2.0, 100)]
     names = ("RE", "IM", "ZEROS", "LIMIT", "SHOWN", "FAR", "LONG", "TRIP", "CLOSED", "COLUMNS", "WIDTH", "TALL")
     out["mandelbrot"] = {
         "constants": {name: getattr(e, name) for name in (*names, "JULIA_WIDTH", "JULIA_LIMIT")},
         "rows": [{"setup": asdict(s), "last": e.orbit(s)[-5:], "figures": asdict(e.figures(s))} for s in setups],
         "pictures": [
-            {"setup": asdict(s), "columns": 24, "rows": 18, "map": e.picture(s, 24, 18), "starts": e.julia(s, 24, 18)} for s in drawn
+            {"setup": asdict(s), "columns": 24, "rows": 18, "map": e.picture(s, 24, 18), "starts": e.julia(s, 24, 18)}
+            for s in drawn
         ],
     }
 
@@ -40446,7 +40930,10 @@ def _cablereel_cases(out: dict[str, Any]) -> None:
     e = cable_reel
     page = e.Setup()
     setups = [page, *(replace(page, watts=1000.0, layers=n) for n in range(e.MOST_LAYERS + 1))]
-    setups += [e.Setup(watts, layers, 30.0) for watts, layers in ((3500.0, 0), (3500.0, 6), (1700.0, 6), (1500.0, 4), (2000.0, 1))]
+    setups += [
+        e.Setup(watts, layers, 30.0)
+        for watts, layers in ((3500.0, 0), (3500.0, 6), (1700.0, 6), (1500.0, 4), (2000.0, 1))
+    ]
     setups += [e.Setup(watts, layers, room) for watts in e.WATTS for layers in (0, 6) for room in e.ROOM_C]
     names = """HEAT RISE SHORT_C OHM_M RATED_A RATED_AIR_C LASTING_C THICK_M COPPER_KG_M PLASTIC_KG_M PLASTIC_HEAT CONDUCTS MAINS_V
     LENGTH_M CORE_M TURNS MOST_LAYERS WATTS ROOM_C STEP_S KEPT MOST_MIN STILL_K PAIR_OHM CAPACITY LOSS"""
@@ -40472,7 +40959,12 @@ def _tapbeads_cases(out: dict[str, Any]) -> None:
     e = plateau_rayleigh
     page = e.Stream()
     pushed = replace(page, mode="push")
-    streams = [page, *(replace(pushed, wave_radii=w) for w in (3.0, 6.0, 6.3, 9.0, 15.0, 20.0)), e.Stream(0.001, 2.0), e.Stream(0.0025, 0.4)]
+    streams = [
+        page,
+        *(replace(pushed, wave_radii=w) for w in (3.0, 6.0, 6.3, 9.0, 15.0, 20.0)),
+        e.Stream(0.001, 2.0),
+        e.Stream(0.0025, 0.4),
+    ]
     streams += [replace(pushed, ripple_m=r, wave_radii=w) for r in e.RIPPLE_M for w in (4.0, 9.0)]
     streams += [e.Stream(*end) for end in itertools.product(e.DIAMETER_M, e.SPEED_M_S, e.HEIGHT_M)]
     names = """G0 WATER_KG_M3 WATER_N_M BOLTZMANN_J_K ROOM_K JETTING THRESHOLD STEP TRIED LONGEST_S TERMS DIAMETER_M SPEED_M_S HEIGHT_M
@@ -40480,7 +40972,9 @@ def _tapbeads_cases(out: dict[str, Any]) -> None:
     rows = []
     for stream in streams:
         run = e.course(stream)
-        rows.append({"stream": asdict(stream), "figures": asdict(e.figures(stream)), "steps": len(run), "course": run[::13]})
+        rows.append(
+            {"stream": asdict(stream), "figures": asdict(e.figures(stream)), "steps": len(run), "course": run[::13]}
+        )
     out["tapbeads"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "growth": [[r, e.growth(r)] for r in (3.0, 6.28, 6.29, 9.0, 12.5, 40.0)],
@@ -40493,12 +40987,23 @@ def _atommilk_cases(out: dict[str, Any]) -> None:
     figures and how many atoms are what, of some weeks every seventh point of the course."""
     e = isotope_generator
     names = "MOTHER_H DAUGHTER_H SHARE START_GBQ WEEK_H MOST_EVERY_H ATOMS STEP_H"
-    plans: list[tuple[float, list[float]]] = [(0.0, []), (24.0, []), (1.0, []), (7.0, []), (72.0, []), (0.0, [5.25, 30.5]), (24.0, [28.0, 24.0])]
+    plans: list[tuple[float, list[float]]] = [
+        (0.0, []),
+        (24.0, []),
+        (1.0, []),
+        (7.0, []),
+        (72.0, []),
+        (0.0, [5.25, 30.5]),
+        (24.0, [28.0, 24.0]),
+    ]
     rows = []
     for every, hand in plans:
         for hours in (0.0, 0.4, 5.25, 24.0, 30.0, 47.3, 72.0, 168.0):
             cow = e.Cow(every, hours)
-            found = {"figures": asdict(e.figures(cow, hand)), "kinds": "".join(map(str, e.kinds(cow, hand, int(hours) + 1)))}
+            found = {
+                "figures": asdict(e.figures(cow, hand)),
+                "kinds": "".join(map(str, e.kinds(cow, hand, int(hours) + 1))),
+            }
             rows.append({"cow": asdict(cow), "by_hand": hand, "seed": int(hours) + 1, **found})
     weeks = []
     for every, hand in plans:
@@ -40576,14 +41081,22 @@ def _plumbline_cases(out: dict[str, Any]) -> None:
     page = e.Setup()
     pyramid = e.Setup("pyramid", 146.5, 51.8, 0.25, 2000.0, 5515.0)
     dome = e.Setup("dome", 4828.0, 45.0, 0.0, 5515.0, 5515.0)
-    setups = [replace(each, share=share) for each in (page, pyramid, dome) for share in (each.share, 0.0, 0.1, 0.5, 0.93, 1.0)]
+    setups = [
+        replace(each, share=share) for each in (page, pyramid, dome) for share in (each.share, 0.0, 0.1, 0.5, 0.93, 1.0)
+    ]
     setups += [replace(page, height_m=high, slope_deg=slope) for high in e.HEIGHT_M for slope in e.SLOPE_DEG]
     setups += [replace(page, rock_kg_m3=rock, earth_kg_m3=earth) for rock in e.ROCK_KG_M3 for earth in e.EARTH_KG_M3]
     names = "EARTH_M ARCSEC MEASURED_ARCSEC LINE_M RINGS WAYS GOLDEN CLOSE HEIGHT_M SLOPE_DEG ROCK_KG_M3 EARTH_KG_M3"
     out["plumbline"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "rows": [
-            {"setup": asdict(s), "figures": asdict(e.figures(s)), "matching": e.matching_kg_m3(s), "best": e.best_place(s)} for s in setups
+            {
+                "setup": asdict(s),
+                "figures": asdict(e.figures(s)),
+                "matching": e.matching_kg_m3(s),
+                "best": e.best_place(s),
+            }
+            for s in setups
         ],
     }
 
@@ -40594,12 +41107,22 @@ def _twotasks_cases(out: dict[str, Any]) -> None:
     runs = []
     for seed, count in ((1927, 16), (1928, 32), (0, 16), (4294967295, 32)):
         cards = e.session(seed, count)
-        runs.append({"seed": seed, "count": count, "cards": [asdict(c) | {"key": e.answer_to(c.digit, c.question)} for c in cards]})
+        runs.append(
+            {
+                "seed": seed,
+                "count": count,
+                "cards": [asdict(c) | {"key": e.answer_to(c.digit, c.question)} for c in cards],
+            }
+        )
     longer = {"alone": 0.0, "same": 60.0, "new": 110.0}
     found = []
     for seed, count, kept in ((1927, 16, 1.0), (7, 32, 1.0), (11, 32, 0.1), (12, 16, 0.0)):
         answers = [
-            e.Answer(c.kind, stroop_effect.draw(seed + 1, i) < kept, 600.0 + longer[c.kind] + 300.0 * stroop_effect.draw(seed, i))
+            e.Answer(
+                c.kind,
+                stroop_effect.draw(seed + 1, i) < kept,
+                600.0 + longer[c.kind] + 300.0 * stroop_effect.draw(seed, i),
+            )
             for i, c in enumerate(e.session(seed, count))
             if c.kind != "first"
         ]
@@ -40631,7 +41154,9 @@ def _turnedice_cases(out: dict[str, Any]) -> None:
             for _ in range(200):
                 tilt, rate = e.step(block, tilt, rate)
             runs.append({"start": math.radians(start), "tilt": tilt, "rate": rate})
-        around = [{"tilt": x, "lift": e.lift_m(block, x), "arm": e.arm_m(block, x), "sunk": e.sunk_m(block, x)} for x in tilts]
+        around = [
+            {"tilt": x, "lift": e.lift_m(block, x), "arm": e.arm_m(block, x), "sunk": e.sunk_m(block, x)} for x in tilts
+        ]
         rows.append({"block": asdict(block), "figures": asdict(e.figures(block)), "around": around, "runs": runs})
     names = "HEIGHT_M WIDTH_M UNDER DRAG STEP_S NUDGE_DEG WATCHED_S WALK HALVINGS"
     out["turnedice"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
@@ -40744,9 +41269,16 @@ def _kidney_cases(out: dict[str, Any]) -> None:
     page = e.Setup()
     setups = [replace(page, gfr_ml_min=gfr) for gfr in (125.0, 87.5, 62.5, 12.5, 0.5, 0.0, 150.0)]
     setups += [replace(page, gfr_ml_min=0.0, sessions=n) for n in range(1, 8)]
-    setups += [replace(page, gfr_ml_min=0.0, sessions=6, hours=2.0), replace(page, gfr_ml_min=12.5, sessions=3, hours=7.5)]
+    setups += [
+        replace(page, gfr_ml_min=0.0, sessions=6, hours=2.0),
+        replace(page, gfr_ml_min=12.5, sessions=3, hours=7.5),
+    ]
     ends = [(made, water) for made in e.MADE_G for water in e.WATER_L]
-    setups += [e.Setup(gfr, n, hours, *end) for gfr, n, hours in ((0.0, 7, 8.0), (150.0, 1, 2.0), (3.0, 0, 4.0)) for end in ends]
+    setups += [
+        e.Setup(gfr, n, hours, *end)
+        for gfr, n, hours in ((0.0, 7, 8.0), (150.0, 1, 2.0), (3.0, 0, 4.0))
+        for end in ends
+    ]
     rows = []
     for setup in setups:
         levels = e.course(setup)
@@ -40763,7 +41295,9 @@ def _kidney_cases(out: dict[str, Any]) -> None:
     out["kidney"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "rows": rows,
-        "settled": [[gfr, made, e.settled_mmol_l(gfr, made)] for gfr in (0.5, 12.5, 87.5, 150.0) for made in (10.0, 25.0)],
+        "settled": [
+            [gfr, made, e.settled_mmol_l(gfr, made)] for gfr in (0.5, 12.5, 87.5, 150.0) for made in (10.0, 25.0)
+        ],
         "cleared": [[gfr, e.kidneys_l(gfr)] for gfr in (0.0, 12.5, 125.0)],
     }
 
@@ -40772,8 +41306,18 @@ def _creakingdoor_cases(out: dict[str, Any]) -> None:
     """The door that creaks only slowly: boxes from the sliders' ends and between, the figures and a record of each, one from a box that
     sticks and one from a box that glides, and the fault's quakes."""
     e = stick_slip
-    boxes = [e.Box(), e.Box(0.02), e.Box(0.15), e.Box(0.35), e.Box(0.05, 500.0), e.Box(0.15, 500.0), e.Box(0.05, 60.0, 1.0, 0.3)]
-    boxes += [e.Box(v, k, m, mu) for v in e.SPEEDS_M_S for k in e.SPRINGS_N_M for m in e.MASSES_KG for mu in (0.31, 0.6)]
+    boxes = [
+        e.Box(),
+        e.Box(0.02),
+        e.Box(0.15),
+        e.Box(0.35),
+        e.Box(0.05, 500.0),
+        e.Box(0.15, 500.0),
+        e.Box(0.05, 60.0, 1.0, 0.3),
+    ]
+    boxes += [
+        e.Box(v, k, m, mu) for v in e.SPEEDS_M_S for k in e.SPRINGS_N_M for m in e.MASSES_KG for mu in (0.31, 0.6)
+    ]
     names = "G0 SLIDE_MU FALL_M_S DRAG_KG_S LEFT_SHARE STEP_S SAMPLE_STEPS LONGEST_SLIP_S HALVINGS FASTEST_M_S BORDER_N_M SPEEDS_M_S "
     names += "SPRINGS_N_M MASSES_KG STICK_MUS BLOCKS NEIGHBOUR WEAKENING DROP FAULT_STEP RUN_IN QUAKES SEED"
     rows = []
@@ -40782,7 +41326,9 @@ def _creakingdoor_cases(out: dict[str, Any]) -> None:
         records = []
         for start in starts:
             readings, end = e.record(box, start, 100)
-            records.append({"start": asdict(start), "readings": [asdict(s) for s in readings[9::10]], "end": asdict(end)})
+            records.append(
+                {"start": asdict(start), "readings": [asdict(s) for s in readings[9::10]], "end": asdict(end)}
+            )
         rows.append({"box": asdict(box), "figures": asdict(e.figures(box)), "records": records})
     out["creakingdoor"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
@@ -40842,7 +41388,12 @@ def _speedyvoice_cases(out: dict[str, Any]) -> None:
     every, rows = 97, []
     for setup in setups:
         result = e.played(setup)
-        row = {"setup": asdict(setup), "figures": asdict(e.figures(setup)), "every": every, "count": len(result.samples)}
+        row = {
+            "setup": asdict(setup),
+            "figures": asdict(e.figures(setup)),
+            "every": every,
+            "count": len(result.samples),
+        }
         rows.append(row | {"samples": result.samples[::every], "middles": result.middles})
     out["speedyvoice"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
