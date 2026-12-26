@@ -93,8 +93,8 @@ def test_above_1840_w_the_full_reel_finds_no_rest_below_160_degrees():
 
 def test_the_voltage_and_the_heat_of_the_whole_cable():
     assert f"{2 * 0.0133 * 50 * 2000 / 230:.0f}" == "12"
-    cold, hot = course(Setup()).rows[0], course(Setup()).rows[-1]
-    assert f"{engine.lost_v(Setup(), cold):.0f}" == "12" and engine.lost_v(Setup(), hot) > 17
+    run = course(Setup())
+    assert f"{run.lost_v[0]:.0f}" == "12" and run.lost_v[-1] > 17
 
 
 def test_at_rest_all_the_heat_leaves_through_the_two_outer_layers():

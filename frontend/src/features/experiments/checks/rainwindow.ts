@@ -21,7 +21,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [H, W],
   },
   width: {
-    tex: String.raw`\begin{gathered} V = \tfrac{\pi}{3}\,r^3\,(2 + \cos\theta)(1 - \cos\theta)^2 \\ w = 2\,r\sin\theta \end{gathered}`,
+    tex: String.raw`\begin{gathered} V = \tfrac{\pi}{3}\,r^3\,(2 + \cos\theta) \\ \cdot\;(1 - \cos\theta)^2 \\ w = 2\,r\sin\theta \end{gathered}`,
     symbols: [
       V,
       { tex: "r", key: "rainwindow_r", unit: "m" },

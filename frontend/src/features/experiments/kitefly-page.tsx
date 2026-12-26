@@ -44,6 +44,8 @@ const FRAME_S = 0.1;
 const TRAIL = { apart_m: 0.6, most: 90 } as const;
 /** Slower than this, in m/s, the kite counts as keeping its height. */
 const STILL_M_S = 0.05;
+/** This close to its angle at rest, in degrees, a kite that does not move is said to stay: one just let go hangs still too. */
+const REST_DEG = 1;
 /** The preview's round, in seconds: in, held, out, held. */
 const ROUND = { reel_s: 5, held_s: 5 } as const;
 
@@ -129,12 +131,14 @@ export function KiteflyPreview({ paused }: PreviewProps) {
  * Which of the status lines holds: from how the kite moves, what the hand does and how much more wind the kite feels than blows. The
  * lines that name the felt wind as the cause stand only while it is so: a kite that falls in a weak wind feels more of it, not less.
  */
-function statusKey(shown: KiteflyFigures, state: State, pace: number, extra: number): string {
+function statusKey(shown: KiteflyFigures, state: State, now: Moment, pace: number, wind: number): string {
+  const extra = now.felt_m_s - wind;
   const hand = pace < 0 ? "_in" : pace > 0 ? "_out" : "";
   if (state.vy_m_s > STILL_M_S) return pace < 0 && extra < STILL_M_S ? "rises" : `rises${hand}`;
   if (state.y_m <= 0) return shown.flies ? "lifts" : "lies";
   if (state.vy_m_s < -STILL_M_S) return pace > 0 && extra > -STILL_M_S ? "sinks" : `sinks${hand}`;
-  return pace === 0 && shown.flies && Math.abs(state.vx_m_s) < STILL_M_S ? "rests" : "level";
+  const still = Math.abs(state.vx_m_s) < STILL_M_S && Math.abs(now.angle_deg - shown.angle_deg) < REST_DEG;
+  return pace === 0 && shown.flies && still ? "rests" : "level";
 }
 
 /** The kite's numbers now, and the two that hold for this kite in any wind. */
@@ -323,7 +327,7 @@ function KiteflyPlay({ start, preview = false, paused = false }: { start: Kitefl
         </div>
         <div className={SIDE.column}>
           <p className="text-sm font-medium text-primary" role="status">
-            {p(`play.status.${statusKey(shown, state, pace, now.felt_m_s - setup.wind_m_s)}`, values)}
+            {p(`play.status.${statusKey(shown, state, now, pace, setup.wind_m_s)}`, values)}
           </p>
           <KiteflyControls setup={setup} onSetup={change} />
           <KiteflyTiles shown={shown} state={state} now={now} />

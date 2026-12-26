@@ -251,6 +251,7 @@ function GasgeneratorPlay({ start, preview = false, paused = false }: { start: G
             label={p("fuel")}
             labelPlacement="above"
             size="sm"
+            overflow="wrap"
             value={generator.fuel}
             onChange={(fuel: FuelName) =>
               change({

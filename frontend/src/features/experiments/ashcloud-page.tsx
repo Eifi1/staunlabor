@@ -139,6 +139,7 @@ function Controls({ vent, onChange }: { vent: Vent; onChange: (change: Partial<V
         digits={0}
         log
         hint={p("rate_hint")}
+        readoutClassName="w-40"
         onChange={(v) => onChange({ rate_kg_s: clamp(Math.round(v) * KG_A_TONNE, RATE_KG_S) })}
       />
       <SliderField

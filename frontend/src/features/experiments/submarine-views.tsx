@@ -39,7 +39,8 @@ function Hull() {
   );
 }
 
-/** The boat in the sea at its depth, the line it should keep, the denser water below; above, the time and the speed. */
+/** The water is three views wide: on a low window the view is narrower than its frame, and the sea must still fill it.
+ *  The boat in the sea at its depth, the line it should keep, the denser water below; above, the time and the speed. */
 export function SeaView({ setup, state, at_s }: { setup: Setup; state: State; at_s: number }) {
   const { t } = useTranslation();
   const locale = useLocale();
@@ -56,25 +57,25 @@ export function SeaView({ setup, state, at_s }: { setup: Setup; state: State; at
       aria-label={t("experiments.submarine.view_sea")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <rect width={SEA.width} height={SEA.height} rx={8} fill={hue(WATER_HUE)} fillOpacity={0.16} />
+      <rect x={-SEA.width} width={3 * SEA.width} height={SEA.height} fill={hue(WATER_HUE)} fillOpacity={0.16} />
       {setup.layer_kg_m3 > 0 && (
         <g fill={hue(WATER_HUE)} data-testid="layer">
           {Array.from({ length: strips }, (_, k) => (
             <rect
               key={k}
-              x={0}
+              x={-SEA.width}
               y={layerTop + k * strip}
-              width={SEA.width}
+              width={3 * SEA.width}
               height={strip}
               fillOpacity={((k + 0.5) / strips) * dark}
             />
           ))}
-          <rect x={0} y={layerBase} width={SEA.width} height={SEA.height - layerBase} fillOpacity={dark} />
+          <rect x={-SEA.width} y={layerBase} width={3 * SEA.width} height={SEA.height - layerBase} fillOpacity={dark} />
         </g>
       )}
       <line
         x1={58}
-        x2={SEA.width}
+        x2={2 * SEA.width}
         y1={seaY(TRIM_M)}
         y2={seaY(TRIM_M)}
         stroke="currentColor"

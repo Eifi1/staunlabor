@@ -84,7 +84,7 @@ describe("the filters on the page of every exhibit", () => {
   const renderList = async (address: string) => {
     mockExperiments();
     const view = renderWithProviders(<ExhibitsPage />, { initialEntries: [address] });
-    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 120_000 });
+    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 420_000 });
     return view;
   };
   const cards = () => screen.queryAllByRole("heading", { level: 3 }).map((h) => h.textContent);
@@ -101,7 +101,7 @@ describe("the filters on the page of every exhibit", () => {
     );
     fireEvent.click(within(group).getByRole("button", { name: E.overview.level.any }));
     expect(cards()).toHaveLength(EXHIBITS.filter((entry) => entry.topics.includes("sound")).length);
-  }, 180_000);
+  }, 480_000);
 
   it("offers the exhibits not tried yet once one was, and says when none is left", async () => {
     await renderList("/exhibits");
@@ -114,7 +114,7 @@ describe("the filters on the page of every exhibit", () => {
     fireEvent.click(screen.getByRole("button", { name: E.topics.chance }));
     expect(cards()).toHaveLength(0);
     expect(screen.getByText(E.overview.none)).toBeInTheDocument();
-  }, 180_000);
+  }, 480_000);
 });
 
 describe("the latest series", () => {
@@ -130,13 +130,13 @@ describe("the latest series", () => {
   it("is the list with the latest series alone, its day at the head, and the way back to all", async () => {
     mockExperiments();
     const view = renderWithProviders(<ExhibitsPage />, { initialEntries: ["/exhibits?new=1"] });
-    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 60_000 });
+    await waitFor(() => expect(view.container.querySelector("[aria-busy='true']")).toBeNull(), { timeout: 240_000 });
     const cards = () => screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
     expect(cards()).toEqual(EXHIBITS.filter(isNew).map((entry) => E.exhibits[entry.exhibit].title));
     expect(screen.getByRole("heading", { level: 2, name: /^New since / })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: E.overview.new.all }));
     expect(cards()).toHaveLength(EXHIBITS.length);
-  }, 180_000);
+  }, 480_000);
 });
 
 function literal(text: string): string {

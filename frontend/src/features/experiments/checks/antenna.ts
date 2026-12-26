@@ -31,7 +31,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [LENGTH, { tex: String.raw`f_\text{MHz}`, key: "antenna_fMHz", unit: "MHz" }],
   },
   coil: {
-    tex: String.raw`\begin{gathered} h = \frac{R_c}{R + R_c}, \quad R_c = \frac{|X|}{Q} \\[4pt] |X| = \frac{120}{\pi\ell/\lambda}\left(\ln\frac{\ell}{d} - 1\right) \\[4pt] R = 1.97\ \Omega, \quad \frac{\ell}{d} = 100, \quad Q = 100 \end{gathered}`,
+    tex: String.raw`\begin{gathered} h = \frac{R_c}{R + R_c}, \quad R_c = \frac{|X|}{Q} \\[4pt] |X| = \frac{120}{\pi\ell/\lambda}\left(\ln\frac{\ell}{d} - 1\right) \\[4pt] R = 1.97\ \Omega \\[4pt] \frac{\ell}{d} = 100, \quad Q = 100 \end{gathered}`,
     symbols: [
       { tex: "h", key: "antenna_h" },
       { tex: "R_c", key: "antenna_Rc", unit: "Ω" },

@@ -229,9 +229,6 @@ export function FrontView({ start }: { start: Setup }) {
               fillOpacity={way === 1 ? 0.8 : 0.12}
               stroke={ink}
             />
-            <text x={x(at)} y={FRONT.foot - high - 4} fontSize={10} textAnchor="middle" className="fill-current">
-              {formatNumber(percent, 0, locale)}
-            </text>
             <Person x={x(at)} up={false} ink={way === 1 ? "currentColor" : hue(REST_HUE)} faint={way === 1} />
           </g>
         );
@@ -240,6 +237,24 @@ export function FrontView({ start }: { start: Setup }) {
         <Person key={i} x={x(BEHIND + i)} up ink={hue(UP_HUE)} faint={false} />
       ))}
       <path d={`M8,${line}H${FRONT.width - 8}`} stroke="currentColor" strokeDasharray="4 3" />
+      {/* Over the line, on a ground of their own: a share just under the threshold stands on it. */}
+      <g fontSize={10} textAnchor="middle" className="fill-current">
+        {sides.map(({ at, k, way }) => {
+          const percent = 100 * share(c, k, way);
+          return (
+            <text
+              key={at}
+              x={x(at)}
+              y={FRONT.foot - percent * FRONT.percent - 4}
+              stroke="var(--bg-surface-2)"
+              strokeWidth={4}
+              paintOrder="stroke"
+            >
+              {formatNumber(percent, 0, locale)}
+            </text>
+          );
+        })}
+      </g>
       <text x={x(BEHIND + 1)} y={line - 5} fontSize={10} textAnchor="middle" className="fill-current">
         {w("need", { need: formatNumber(need, 0, locale) })}
       </text>

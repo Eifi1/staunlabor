@@ -301,8 +301,8 @@ export function FillingChart({ setup }: { setup: Setup }) {
   );
 }
 
-/** The voltage the gap needs, as a dashed line with its words. */
-function Needed({ at, text }: { at: number; text: string }) {
+/** The voltage the gap needs, as a dashed line with its words: above it at the right, or under it at the left. */
+function Needed({ at, text, under = false }: { at: number; text: string; under?: boolean }) {
   return (
     <>
       <line
@@ -314,7 +314,14 @@ function Needed({ at, text }: { at: number; text: string }) {
         strokeWidth={1.8}
         strokeDasharray="6 4"
       />
-      <text x={PLOT.right - 2} y={at - 6} fontSize={12} textAnchor="end" className="fill-current" {...RIM}>
+      <text
+        x={under ? PLOT.left + 6 : PLOT.right - 2}
+        y={under ? at + 16 : at - 6}
+        fontSize={12}
+        textAnchor={under ? "start" : "end"}
+        className="fill-current"
+        {...RIM}
+      >
         {text}
       </text>
     </>
@@ -401,6 +408,7 @@ export function BreakChart({ setup }: { setup: Setup }) {
     >
       <polyline points={path(course)} fill="none" stroke={colour} strokeWidth={2.8} />
       <Needed
+        under
         at={y(needed_v / 1000)}
         text={t("experiments.ignition.chart.needs", {
           mm: formatNumber(setup.gap_mm, 1, locale),

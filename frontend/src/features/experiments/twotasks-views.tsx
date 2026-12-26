@@ -101,11 +101,11 @@ function Heaps({ answers }: { answers: Answer[] }) {
         <Lane key={kind} kind={kind} answers={answers.filter((a) => a.kind === kind)} most={most} />
       ))}
       {ticks.map((ms) => (
-        <text key={ms} x={x(ms)} y={283} fontSize={11} textAnchor="middle" className="fill-current">
+        <text key={ms} x={x(ms)} y={283} fontSize={12} textAnchor="middle" className="fill-current">
           {formatNumber(ms / 1000, step < 1000 ? 1 : 0, locale)}
         </text>
       ))}
-      <text x={RUN.right} y={297} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={RUN.right} y={297} fontSize={12} textAnchor="end" className="fill-current">
         {t("experiments.twotasks.chart.answer")}
       </text>
     </g>
@@ -229,7 +229,7 @@ function StagesKey() {
       {swatches.map(({ key, mark }, k) => (
         <g key={key} transform={`translate(${STAGES.left + (k % 2) * 156} ${158 + Math.floor(k / 2) * 18})`}>
           {mark}
-          <text x={22} y={9.5} fontSize={11} className="fill-current">
+          <text x={22} y={9.5} fontSize={12} className="fill-current">
             {t(`experiments.twotasks.stages.${key}`)}
           </text>
         </g>
@@ -319,11 +319,11 @@ export function StagesView({ pair, shown }: { pair: Pair; shown: TwotasksFigures
       {block("second", secondDecided, pair.press_ms, second)}
       <line x1={STAGES.left} y1={122} x2={STAGES.right} y2={122} stroke="currentColor" />
       {ticks.map((ms) => (
-        <text key={ms} x={x(ms)} y={135} fontSize={11} textAnchor="middle" className="fill-current">
+        <text key={ms} x={x(ms)} y={135} fontSize={12} textAnchor="middle" className="fill-current">
           {formatNumber(ms / 1000, step < 1000 ? 1 : 0, locale)}
         </text>
       ))}
-      <text x={STAGES.right} y={149} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={STAGES.right} y={149} fontSize={12} textAnchor="end" className="fill-current">
         {t("experiments.twotasks.chart.time")}
       </text>
       <StagesKey />
@@ -358,13 +358,13 @@ export function WaitView({ pair, shown }: { pair: Pair; shown: TwotasksFigures }
       {Array.from({ length: Math.floor(most / step) + 1 }, (_, k) => k * step).map((ms) => (
         <g key={ms}>
           <line x1={WAIT.left} y1={y(ms)} x2={WAIT.right} y2={y(ms)} stroke="currentColor" opacity={ms ? 0.2 : 1} />
-          <text x={WAIT.left - 6} y={y(ms) + 4} fontSize={11} textAnchor="end" className="fill-current">
+          <text x={WAIT.left - 6} y={y(ms) + 4} fontSize={12} textAnchor="end" className="fill-current">
             {formatNumber(ms / 1000, 1, locale)}
           </text>
         </g>
       ))}
       {[0, 250, 500, 750, 1000].map((ms) => (
-        <text key={ms} x={x(ms)} y={WAIT.foot + 15} fontSize={11} textAnchor="middle" className="fill-current">
+        <text key={ms} x={x(ms)} y={WAIT.foot + 15} fontSize={12} textAnchor="middle" className="fill-current">
           {formatNumber(ms / 1000, 2, locale)}
         </text>
       ))}
@@ -378,10 +378,10 @@ export function WaitView({ pair, shown }: { pair: Pair; shown: TwotasksFigures }
       />
       <polyline points={line.join(" ")} fill="none" stroke={second} strokeWidth={3} />
       <circle cx={x(pair.delay_ms)} cy={y(shown.second_ms)} r={5.5} fill={second} stroke="var(--bg-surface)" />
-      <text x={6} y={14} fontSize={11} className="fill-current">
+      <text x={6} y={14} fontSize={12} className="fill-current">
         {t("experiments.twotasks.chart.second")}
       </text>
-      <text x={WAIT.right} y={WAIT.foot + 33} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={WAIT.right} y={WAIT.foot + 33} fontSize={12} textAnchor="end" className="fill-current">
         {t("experiments.twotasks.chart.delay")}
       </text>
     </svg>

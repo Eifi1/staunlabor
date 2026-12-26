@@ -227,12 +227,12 @@ function Axes({ xs, ys, along }: { xs: readonly Tick[]; ys: readonly Tick[]; alo
       <line x1={CHART.left} y1={CHART.base} x2={CHART.right} y2={CHART.base} stroke="currentColor" />
       <line x1={CHART.left} y1={CHART.top} x2={CHART.left} y2={CHART.base} stroke="currentColor" />
       {ys.map(({ at, name }) => (
-        <text key={name} x={CHART.left - 5} y={up(at) + 3.5} textAnchor="end">
+        <text key={at} x={CHART.left - 5} y={up(at) + 3.5} textAnchor="end">
           {name}
         </text>
       ))}
       {xs.map(({ at, name }) => (
-        <text key={name} x={across(at)} y={CHART.base + 14} textAnchor="middle">
+        <text key={at} x={across(at)} y={CHART.base + 14} textAnchor="middle">
           {name}
         </text>
       ))}
@@ -252,7 +252,8 @@ export function DepthChart({ cell, f }: { cell: Cell; f: CellFigures }) {
   const deepest = Math.min(cell.diameter_um / 2, 2 * f.rim_um);
   const [unit, size] = lengthUnit(deepest);
   const line = Array.from({ length: SAMPLES + 1 }, (_, i) => {
-    const pressure = pressureMmhg(cell, (deepest * i) / SAMPLES, f.rim_um);
+    // The share first: (deepest * i) / SAMPLES can end a rounding below the middle, where the pressure is not defined.
+    const pressure = pressureMmhg(cell, deepest * (i / SAMPLES), f.rim_um);
     return [across(i / SAMPLES), up(pressure / cell.outside_mmhg)] as const;
   });
   const n = (value: number) => formatNumber(value, 0, locale);

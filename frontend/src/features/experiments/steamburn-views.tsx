@@ -118,7 +118,8 @@ export function GramView({ shown, now }: { shown: SteamFigures; now: Moment }) {
             {t(`experiments.steamburn.play.tiles.${key}_j`)}
           </text>
           <text x={x + width / 2} y={323} fontSize={14} fontWeight={600} textAnchor="middle" className="fill-current">
-            {`${n(celsius)}\u00a0°C`}
+            {/* A rounding's hair below nought would read "−0". */}
+            {`${n(Math.round(celsius) || 0)}\u00a0°C`}
           </text>
         </g>
       ))}
@@ -183,6 +184,8 @@ function Jug({
         {t(`experiments.steamburn.scene.${side}`)}
       </text>
       <rect x={x - half} y={milkY} width={2 * half} height={floor - milkY} fill={MILK} />
+      {/* The milk's surface: its white hardly stands out from a light page. */}
+      <line x1={x - half} y1={milkY} x2={x + half} y2={milkY} stroke="currentColor" strokeOpacity={0.6} />
       <rect x={x - half} y={waterY} width={2 * half} height={milkY - waterY} fill={hue(WATER_HUE)} />
       {side === "steam" ? (
         <>

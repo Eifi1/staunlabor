@@ -5,7 +5,7 @@
  */
 import { beforeEach, describe, expect, it } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
-import { E, legends, mockExperiments, setSlider } from "@/test/experiments";
+import { E, legends, mockExperiments } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { HummingbirdPage, HummingbirdPreview } from "./hummingbird-page";
 
@@ -67,7 +67,10 @@ describe("the bird that stands still", () => {
   it("asks hardly more of a heavier bird on the same wings", async () => {
     renderWithProviders(<HummingbirdPage />);
     await scene();
-    setSlider(M.play.mass, "10.06");
+    // The mass's track is logarithmic, so that its own positions are no masses: the field takes the grams.
+    const field = screen.getByRole("textbox", { name: `${M.play.mass} (g)` });
+    act(() => fireEvent.change(field, { target: { value: "10.06" } }));
+    act(() => fireEvent.blur(field));
     await waitFor(async () => expect(await drawn()).toContain(work("3.9")));
     await says(S.easy);
   });

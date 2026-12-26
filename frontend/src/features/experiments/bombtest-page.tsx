@@ -12,7 +12,7 @@ import { BuildPending } from "./build-pending";
 import { settingNumber, useCheckSetting, type CheckSetting } from "./check-setting";
 import { CHECKS } from "./checks/bombtest";
 import { ExhibitFrame } from "./exhibit-frame";
-import { startsRunning, useRunning } from "./play";
+import { useRunning } from "./play";
 import { RestartButton, RunPauseButton } from "./play-controls";
 import { PreviewPending, type PreviewMode, type PreviewProps } from "./preview-mode";
 import {

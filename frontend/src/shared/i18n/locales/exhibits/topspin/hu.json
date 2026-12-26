@@ -40,7 +40,7 @@
         "after_tile": "Sebesség a pattanás után",
         "after_note": "előtte {{before}}; ugyanígy leesve pörgés nélkül {{plain}} km/h",
         "kick_tile": "Utána ilyen magasra pattan",
-        "kick_note": "levegő nélkül számolva",
+        "kick_note": "levegővel és pörgéssel számolva",
         "out_note": "csak a pályára eső labdáknál",
         "caption": "Feleolyan gyors, mint a valóságban. A magasságok meg vannak nyújtva, a labda nagyítva. A nyíl a pörgés okozta erő. Ami messzebbre repül, kimegy a képből.",
         "status": {
@@ -72,7 +72,7 @@
         "answer": "Mert a labda felfelé dobja a levegőt. A teteje az elhaladó levegővel szemben forog, az alja vele együtt. Alul ezért a levegő tovább tapad a labdához, és mögötte felfelé térül el. Ami felfelé dobja a levegőt, azt az lefelé nyomja. Ez a Magnus-hatás. Az oldal ütésénél ez kezdetben 0,33 N, a labda súlyának 59 %-a, és ehhez jön még a súly.",
         "caption": "A labda oldalról, jobbra repül. A levegő csak vázlat, nincs kiszámolva.",
         "window": "Ez azért segít, mert egy ütés kétféleképpen ronthat: túl laposan a hálóba megy, túl meredeken pedig ki. 1 m magasról, 108 km/h sebességgel ebben a modellben pörgés nélkül csak a 4,0° és 8,2° közötti szögek visznek a pályára. Másodpercenként 40 fordulattal 6,6° és 15,0° közöttiek, vagyis nagyjából kétszer akkora a mozgástér. 144 km/h sebességnél pörgés nélkül 1,4° marad, 50 fordulattal 4,7°.",
-        "kick": "Ugyanaz a pont pörgés nélkül is eltalálható, laposabb, 5,1°-os ütéssel. De az csak 23 cm-rel megy a háló fölött, nem 71 cm-rel. És laposabban érkezik, 13°-os szögben, nem 20°-osban. Salakon utána 0,8 m magasra pattan, a topspines labda 1,4 m magasra."
+        "kick": "Ugyanaz a pont pörgés nélkül is eltalálható, laposabb, 5,1°-os ütéssel. De az csak 23 cm-rel megy a háló fölött, nem 71 cm-rel. És laposabban érkezik, 13°-os szögben, nem 20°-osban. Salakon utána 0,6 m magasra pattan, a topspines labda 1,0 m magasra."
       },
       "model": {
         "intro": "A repülő labdára a súlya és a levegő hat. A levegő fékezi, és ha a labda pörög, a repülésre merőlegesen is nyomja.",
@@ -81,12 +81,12 @@
         "drag": "A pörgés fékez is: az oldal ütésénél az ellenállás együtthatója 0,55-ről 0,69-re nő. Mindkét képletet Rod Cross fizikus adja meg, a másodikat A. Stepanek mérései alapján.",
         "measured": "Mennyire igaz ez? Cross és C. Lindsey repülő teniszlabdákat filmezett. Amikor a felszín sebessége a labdáénak 0,14–0,53-szorosa volt, 0,1 és 0,3 közötti Magnus-együtthatókat találtak, ütésenként nagyon eltérőket. A képlet ott 0,11 és 0,26 közötti értéket ad.",
         "bounce": "Pattanáskor az a pont számít, amely a talajhoz ér. Pörgés nélkül a labda teljes sebességével csúszik, topspinnel lassabban. Ha a labda megtapad, a második sorban álló részt veszíti el. A súrlódás azonban nem vehet el többet a harmadik sornál: ilyenkor a labda végig csúszik.",
-        "courts": "Az oldal ütésénél a sebesség salakon 63 km/h-ról 47 km/h-ra esik. Ha a labda ugyanígy, de pörgés nélkül érkezne, 33 km/h maradna. Füvön kevésbé pattan magasra, 1,4 m helyett 0,9 m-re. Hogy egy labda pattanáskor akár vissza is fordulhat, azt itt láthatja:"
+        "courts": "Az oldal ütésénél a sebesség salakon 63 km/h-ról 47 km/h-ra esik. Ha a labda ugyanígy, de pörgés nélkül érkezne, 33 km/h maradna. Füvön kevésbé pattan magasra, 1,0 m helyett 0,7 m-re. Hogy egy labda pattanáskor akár vissza is fordulhat, azt itt láthatja:"
       },
       "computed": {
         "motion": "A súly lefelé húz, a légellenállás a repülés ellen, a Magnus-erő pedig rá merőlegesen hat.",
         "solved": "A számítás a Runge–Kutta-módszerrel, 10 ms-os lépésekben történik, egyszer pörgéssel, egyszer anélkül. A labda 57 g tömegű, sugara 3,3 cm. A háló középen 0,914 m magas, és 11,887 m-re áll az alapvonaltól. Az oldal a határszögeket felezéssel keresi meg.",
-        "ground": "Salakra itt e_y = 0,85 és μ = 0,9 érvényes, fűre 0,675 és 0,55. Salaknál ezek Cross számai, a 0,9 a legnagyobb, amit megad; fűnél a tartományai közepe. e_x = 0,2 annak a közepe, amit a legtöbb labdára megad. A labda vékony üreges gömbnek számít.",
+        "ground": "Salakon itt a lefelé tartó sebesség 0,85 része jön vissza, és a súrlódási együttható 0,9; füvön 0,675 és 0,55. Salaknál ezek Cross számai, a 0,9 a legnagyobb, amit megad; fűnél a tartományai közepe. Az érintkezési pont visszarugózásának 0,2-es értéke annak a közepe, amit a legtöbb labdára megad. A labda vékony üreges gömbnek számít.",
         "disagree": "A mérések ellentmondanak egymásnak: Cross és Lindsey repülés közben 0,51 körüli ellenállási együtthatót talált, amely a pörgéssel nem nőtt. Így számolva másodpercenként 40 fordulatnál 8,4° helyett 6,8° a mozgástér, pörgés nélkül 4,2° helyett 4,0°. Az előny kisebb lesz, de megmarad.",
         "left_out": "Kimaradt: a szél, az oldalpörgés, a keresztütések, a labda mérete a hálónál és a vonalon, valamint az, hogy a pörgés repülés közben gyengül. Lassú, nagyon erősen topspines labdáknál az oldal a mérések határán túl számol. Ugyanez a hatás lefelé helyett oldalra:"
       },

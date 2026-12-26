@@ -244,6 +244,11 @@ export function GapsView({ numbers, read }: { numbers: readonly number[]; read: 
   const up = (gap: number) => (GAPS.tall * gap) / Math.max(1, ...read.gaps);
   const at = (i: number) => LEFT + pitch * (i + 0.5);
   const mean = GAPS.foot - up(read.gap);
+  /** The foot of the number over a bar: above the dashed line where that would run through it. */
+  const over = (gap: number) => {
+    const y = GAPS.foot - up(gap) - 5;
+    return mean < y + 3 && mean > y - 12 ? mean - 5 : y;
+  };
   const last = ordered.length;
   return (
     <svg
@@ -276,7 +281,7 @@ export function GapsView({ numbers, read }: { numbers: readonly number[]; read: 
       <line x1={LEFT} x2={RIGHT} y1={mean} y2={mean} stroke={hue(GAP_HUE)} strokeWidth={1.5} strokeDasharray="4 3" />
       <g fontSize={11} textAnchor="middle" fill="var(--text-primary)" className="tabular-nums">
         {read.gaps.map((gap, i) => (
-          <text key={ordered[i]} x={at(i)} y={GAPS.foot - up(gap) - 5} style={HALO}>
+          <text key={ordered[i]} x={at(i)} y={over(gap)} style={HALO}>
             {String(gap)}
           </text>
         ))}

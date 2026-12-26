@@ -154,7 +154,8 @@ function PlaceField({
         value={value * 100}
         min={NEAREST_END * 100}
         max={(1 - NEAREST_END) * 100}
-        step={100 / GRID}
+        // A hair under the grid: at the grid itself the last step rounds to just past `max`, and the right end stays out of reach.
+        step={100 / GRID - 1e-9}
         digits={1}
         marks={PARTS.map((d) => 100 / d)}
         hint={p(`${which}_hint`)}

@@ -16,6 +16,7 @@ const REACH = 0.2;
 const DAY_S = 86_400;
 const KM_M = 1000;
 const FARTHEST_KM = 1000;
+const FLOATS_KM = [10, 40, 70, 100] as const;
 const HALVINGS = 60;
 
 type Range = readonly [number, number];
@@ -44,6 +45,7 @@ export interface UpwellingFigures {
   front_km: number;
   reach_m: number;
   drift_m_s: number;
+  floats_km: number[];
 }
 
 const within = (value: number, [low, high]: Range) => value >= low && value <= high;
@@ -101,10 +103,7 @@ export function layerM(coast: Coast, days: number, awayKm: number): number {
   return coast.layer_m * (1 - share * Math.exp(-x / radiusM(coast)));
 }
 
-export function waterKm(coast: Coast, days: number, startKm: number): number {
-  checkCoast(coast);
-  daysOk(days);
-  awayOk(startKm);
+function waterKm(coast: Coast, days: number, startKm: number): number {
   const radius = radiusM(coast);
   const share = Math.min(1, impulseMs(coast, days) / waveMs(coast));
   const start = startKm * KM_M;
@@ -146,5 +145,6 @@ export function figures(coast: Coast, days: number): UpwellingFigures {
     front_km: frontM(coast, days) / KM_M,
     reach_m: reach,
     drift_m_s: (Math.SQRT2 * Math.PI * transport) / reach,
+    floats_km: FLOATS_KM.map((start) => waterKm(coast, days, start)),
   };
 }

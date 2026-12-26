@@ -86,7 +86,7 @@ export function DiscusthrowComputed() {
     <>
       <p>{p("computed.steps")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} m\,\dot v_x &= -\frac{D\,(v_x + w) + L\,v_y}{u} \\ m\,\dot v_y &= -m\,g - \frac{D\,v_y - L\,(v_x + w)}{u} \end{aligned}`}
+        tex={String.raw`\begin{aligned} m\,\dot v_x &= -\frac{D\,(v_x + w) + L\,v_y}{u} \\[6pt] m\,\dot v_y &= -m\,g - \frac{D\,v_y - L\,(v_x + w)}{u} \end{aligned}`}
         reads={p("computed.motion")}
         symbols={[
           symbol("m", "m", "kg"),

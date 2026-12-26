@@ -118,12 +118,15 @@ function Controls({
   onSetup,
   yaw,
   onYaw,
+  onHold,
   shown,
 }: {
   setup: Setup;
   onSetup: (change: Partial<Setup>) => void;
   yaw: number;
   onYaw: (yaw: number) => void;
+  /** The reader takes the first turn in hand. */
+  onHold: () => void;
   shown: TesseractFigures;
 }) {
   const { t } = useTranslation();
@@ -150,7 +153,8 @@ function Controls({
           b: formatNumber(Math.abs(shown.cell_b), 2, locale),
         })}
       </p>
-      {row("turn_deg", "turn", TURN_DEG)}
+      {/* The body stops as soon as its turn is taken in hand, or its next frame would write over a number being typed. */}
+      <div onFocus={onHold}>{row("turn_deg", "turn", TURN_DEG)}</div>
       {row("second_deg", "second", TILT_DEG)}
       {row("third_deg", "third", TILT_DEG)}
       <SliderField
@@ -287,7 +291,14 @@ function TesseractCard({ start }: { start: Setup }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <Controls setup={setup} onSetup={change} yaw={yaw} onYaw={setYaw} shown={shown} />
+          <Controls
+            setup={setup}
+            onSetup={change}
+            yaw={yaw}
+            onYaw={setYaw}
+            onHold={() => setRunning(false)}
+            shown={shown}
+          />
         </div>
       </div>
     </WidgetCard>

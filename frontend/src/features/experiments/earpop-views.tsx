@@ -59,8 +59,12 @@ function Tube({ open }: { open: boolean }) {
   const wall = (side: number) => {
     // The walls run 7 either side of the line from (222, 178) to (316, 240), square to it.
     const [dx, dy] = [0.55 * side, -0.83 * side];
-    const bend = open ? 7 : -6.2;
-    return `M${222 + 7 * dx},${178 + 7 * dy}Q${269 + bend * dx},${209 + bend * dy} ${316 + 7 * dx},${240 + 7 * dy}`;
+    /** The point `along` the line, from 0 to 1, and `off` it towards this wall. */
+    const at = (along: number, off: number) =>
+      `${(222 + 94 * along + off * dx).toFixed(1)},${(178 + 62 * along + off * dy).toFixed(1)}`;
+    // Shut, the walls lie on each other for half the way: pinched at one point only, they looked like two crossed lines.
+    if (open) return `M${at(0, 7)}L${at(1, 7)}`;
+    return `M${at(0, 7)}Q${at(0.12, 1.2)} ${at(0.25, 1.2)}L${at(0.75, 1.2)}Q${at(0.88, 1.2)} ${at(1, 7)}`;
   };
   return (
     <g>

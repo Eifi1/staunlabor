@@ -29,9 +29,16 @@ export function verdict(times: number): "smelled" | "edge" | "lost" {
 const CUBE = { width: 360, height: 244, x: 14, y: 74, side: 138, dx: 40, dy: -36 } as const;
 /** The most molecules a cube holds: `FEWEST` of the engine times 2.5³. */
 const MOST_DOTS = 313;
-/** Evenly spread places in a cube: the multiples of three irrational shares, their whole parts dropped. */
+/** How far a molecule stands off its even place at most, as a share of the cube's side: without it the places line up in columns,
+ *  which reads as a crystal and not as air. */
+const OFF = 0.13;
+/** A share of 0 to 1 that looks drawn by lot and is the same at each visit. */
+const lot = (n: number) => (((Math.sin(n * 12.9898) * 43758.5453) % 1) + 1) % 1;
+/** Evenly spread places in a cube, each a little off: the multiples of three irrational shares, their whole parts dropped. */
 const PLACES = Array.from({ length: MOST_DOTS }, (_, i) =>
-  [0.8191725134, 0.6710436067, 0.5497004779].map((share) => (0.5 + (i + 1) * share) % 1),
+  [0.8191725134, 0.6710436067, 0.5497004779].map(
+    (share, axis) => (0.5 + (i + 1) * share + OFF * lot(3 * i + axis + 1)) % 1,
+  ),
 );
 
 /** The cube's three edges at the back, dashed, and its front with the top and the right side. */

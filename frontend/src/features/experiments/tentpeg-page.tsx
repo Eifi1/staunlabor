@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, ToggleGroup, useFrameLoop } from "@eifi1/ui-kit";
 import { useLocale } from "@/shared/i18n/index";
-import { formatNumber } from "@/shared/lib/format";
 import type { TentpegRequest } from "@/shared/types/experiments";
 import { SliderField } from "@/shared/ui/slider-field";
 import { Figures, WidgetCard } from "@/shared/ui/widget";

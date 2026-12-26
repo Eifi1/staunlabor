@@ -145,7 +145,7 @@ class TopspinFigures:
     after_m_s: float
     after_plain_m_s: float
     grips: bool
-    #: How high the ball rises after the bounce, without the air.
+    #: How high the ball rises after the bounce, in the air and with the spin it then has.
     kick_m: float
 
 
@@ -283,5 +283,5 @@ def figures(stroke: Stroke) -> TopspinFigures:
         after_m_s=after.along_m_s,
         after_plain_m_s=bounce(end.vx_m_s, -end.vy_m_s, 0.0, stroke.court).along_m_s,
         grips=after.grips,
-        kick_m=after.up_m_s**2 / (2 * G),
+        kick_m=max(moment.y_m for moment in rebound(stroke, end)),
     )

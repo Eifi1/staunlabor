@@ -12,7 +12,7 @@ const TIMES = String.raw`\frac{L}{d}`;
 
 export const CHECKS = exhibitChecks(cases, {
   shortest: {
-    tex: String.raw`\begin{aligned} \cos\frac{d}{R} = {}& \sin\varphi_1\sin\varphi_2 \\ & + \cos\varphi_1\cos\varphi_2\cos\lambda_{12} \end{aligned}`,
+    tex: String.raw`\begin{gathered} \cos\frac{d}{R} = \sin\varphi_1\sin\varphi_2 \\ {} + \cos\varphi_1\cos\varphi_2\cos\lambda_{12} \end{gathered}`,
     symbols: [D, R, PHI_1, PHI_2, { tex: String.raw`\lambda_{12}`, key: "migrationbird_lambda12", unit: "°" }],
   },
   stars: {

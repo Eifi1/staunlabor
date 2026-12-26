@@ -79,11 +79,6 @@ export function timesFaster(celsius: number): number {
   return pace(celsius) / pace(BOIL_C);
 }
 
-/** How long crust kept at a temperature takes to be half brown, minutes. */
-export function halfBrownMin(celsius: number): number {
-  return Math.log(2) / pace(celsius) / 60;
-}
-
 /** The engine's `_Loaf`: half a loaf in layers; it changes as the time passes. */
 class Loaf {
   private readonly setup: Setup;

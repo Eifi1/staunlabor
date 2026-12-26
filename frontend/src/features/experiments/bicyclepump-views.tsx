@@ -38,8 +38,8 @@ const BARREL = { x: 85, top: 150, base: 268, piston: 8, rod: 110, handle: 64 } a
 const TYRE = { x: 255, y: 197, r: 72, thick: 20 } as const;
 /** The words beside the pump: their middle and their lines. */
 const WORDS = { x: 245, y: [46, 64, 82] } as const;
-/** The grains that stand for one stroke's air, as shares of the barrel's width and height. */
-const GRAINS = Array.from({ length: 18 }, (_, k): Point => [(k * 0.618 + 0.3) % 1, (k * 0.377 + 0.12) % 1]);
+/** The grains that stand for one stroke's air, as shares of the barrel's width and height, scattered evenly and in no lines. */
+const GRAINS = Array.from({ length: 18 }, (_, k): Point => [(k * 0.7549 + 0.3) % 1, (k * 0.5698 + 0.12) % 1]);
 
 /** Half the drawn barrel's width: it grows with the pump's bore, not to scale. */
 const halfOf = (rig: Rig) => 11 + 0.4 * (rig.bore_mm - BORE_MM[0]);

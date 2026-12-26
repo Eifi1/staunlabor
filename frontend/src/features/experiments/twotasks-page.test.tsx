@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { E, legends, mockExperiments, setSlider } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
-import { answerTo, session } from "./simulate/twotasks";
+import { session } from "./simulate/twotasks";
 import { TwotasksPage, TwotasksPreview } from "./twotasks-page";
 
 const X = E.twotasks;
@@ -74,8 +74,7 @@ describe("the second has to wait", () => {
             : fill(X.run.progress, { n: String(inBlock), all: card.block === 2 ? "16" : "4" }),
         );
         // The very first card, which does not count, and the first counted one wrong, the rest right.
-        const rightKey = answerTo(card.digit, card.question);
-        const key = k > 1 ? rightKey : 1 - rightKey;
+        const key = k > 1 ? card.key : 1 - card.key;
         act(() => {
           fireEvent.keyDown(window, { key: key === 1 ? "ArrowRight" : "ArrowLeft" });
         });

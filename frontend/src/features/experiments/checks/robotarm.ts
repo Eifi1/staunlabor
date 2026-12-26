@@ -18,7 +18,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: String.raw`\beta`, key: "robotarm_beta", unit: "°" }, UPPER, FORE, CUP, ELBOW],
   },
   shoulder: {
-    tex: String.raw`\begin{gathered} \theta_1 = \operatorname{atan2}(y,\,x) - \alpha \\ \alpha = \operatorname{atan2}(b\sin\theta_2,\; a + b\cos\theta_2) \end{gathered}`,
+    tex: String.raw`\begin{aligned} \theta_1 &= \operatorname{atan2}(y,\,x) - \alpha \\ \alpha &= \operatorname{atan2}(b\sin\theta_2, \\ &\qquad\quad a + b\cos\theta_2) \end{aligned}`,
     symbols: [SHOULDER, CUP, { tex: String.raw`\alpha`, key: "robotarm_alpha", unit: "°" }, UPPER, FORE, ELBOW],
   },
   ring: {

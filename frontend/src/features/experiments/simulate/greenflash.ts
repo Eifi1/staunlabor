@@ -251,7 +251,7 @@ export function figures(s: Setup): GreenflashFigures {
   const whole = brightness(sun, leftLight(depth, WAVELENGTHS_NM[WAVELENGTHS_NM.length - 1]));
   const near = 0.01;
   return {
-    green_s: seconds(s, sky, -apart),
+    green_s: seconds(s, sky, edgeOf(sky, GREEN_NM)),
     apart_arcsec: apart * 60,
     sinks_arcsec_s: (2 * near * 60) / (seconds(s, sky, -near) - seconds(s, sky, near)),
     strip_arcmin: strip(sky),

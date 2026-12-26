@@ -101,7 +101,7 @@ CASES: tuple[Case, ...] = (
         unit="mmol/L",
         # 53 g in 180 L, and seven tenths of the filtering.
         expected=lambda: 53 / 180 * 1000 / 60 / 0.7,
-        measured=lambda: _figures(gfr=87.5).high_mmol_l or 0.0,
+        measured=lambda: engine.settled_mmol_l(87.5, 25.0),
         tolerance=1e-6,
         sources=(_DONORS, _TABLE),
         derived=True,

@@ -121,7 +121,7 @@ export function SceneView({ setup, best }: { setup: Setup; best: number }) {
 }
 
 /** Both charts' frame in its own units. */
-const CHART = { width: 360, height: 206, left: 50, right: 346, top: 20, base: 162 };
+const CHART = { width: 360, height: 206, left: 50, right: 336, top: 20, base: 162 };
 const STEPS = 40;
 
 const across = (share: number) => CHART.left + share * (CHART.right - CHART.left);

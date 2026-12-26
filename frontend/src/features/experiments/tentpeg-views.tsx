@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { LINE_DEG, MEASURED_LEAN, holdN, pullN, type Pitch, type TentpegFigures } from "./simulate/tentpeg";
+import { LINE_DEG, MEASURED_LEAN, WIND_N, holdN, pullN, type Pitch, type TentpegFigures } from "./simulate/tentpeg";
 import { STAGE, VIEW_FRAME } from "./stage";
 
 const NBSP = "\u00a0";
@@ -47,8 +47,11 @@ function Arrow({ from, to, colour, id }: { from: Point; to: Point; colour: strin
   );
 }
 
-/** The scene in its own units: where the peg goes in, the most room for pole and line, how far a peg given way stands out. */
-const SCENE = { width: 520, height: 300, left: 150, ground: 180, high: 132, wide: 270, out: 34 } as const;
+/**
+ * The scene in its own units: where the peg goes in, the most room for pole and line, how far a peg given way stands out, the
+ * strongest wind's arrow (it blows at the pole's top from the free side, where the steepest line still leaves it room).
+ */
+const SCENE = { width: 520, height: 300, left: 150, ground: 180, high: 132, wide: 270, out: 34, wind: 180 } as const;
 const PEG = { long: 100, short: 67, head: 13 } as const;
 
 /** The tent's edge with its pole, the line, the peg in the ground and the wind; the peg half drawn out when it gives way. */
@@ -92,7 +95,7 @@ export function PitchView({ pitch, shown }: { pitch: Pitch; shown: TentpegFigure
         stroke={hue(2)}
       />
       <path d={`M${top[0]},${SCENE.ground} V${top[1] - 4}`} stroke="currentColor" strokeWidth={5} />
-      <Arrow from={top} to={[top[0] + (80 * pitch.wind_n) / 300, top[1]]} colour={hue(1)} id="wind" />
+      <Arrow from={[top[0] - (SCENE.wind * pitch.wind_n) / WIND_N[1], top[1]]} to={top} colour={hue(1)} id="wind" />
       {out && (
         <path
           d={`M${at(hole)} L${at(along(hole, up, -long))}`}

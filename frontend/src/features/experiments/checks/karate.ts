@@ -27,7 +27,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   knock: {
-    tex: String.raw`\begin{gathered} Q = \frac{m\,M}{m + M}\cdot\frac{v^2}{2} \\ M = 2\,\varrho\,b\,L\,d \int_0^{1/2} \! (3s - 4s^3)^2\,\mathrm{d}s \end{gathered}`,
+    tex: String.raw`\begin{gathered} Q = \frac{m\,M}{m + M}\cdot\frac{v^2}{2} \\ M = 2\,\varrho\,b\,L\,d \\ {}\cdot \int_0^{1/2} \! (3s - 4s^3)^2\,\mathrm{d}s \end{gathered}`,
     symbols: [
       { tex: "Q", key: "karate_Q", unit: "J" },
       HAND,

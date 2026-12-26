@@ -100,7 +100,7 @@ describe("three tiny bones in the ear", () => {
     act(() => fireEvent.click(cases[0]));
     expect(status()).toBe(says(S.bare, { share: "0.11 %", back: "99.89 %" }));
     act(() => fireEvent.click(cases[3]));
-    expect(fieldOf(P.drum, "mm²")).toHaveValue("64.0");
+    expect(fieldOf(P.drum, "mm²")).toHaveValue("64");
     expect(drawn(drawing)).toContain("26.0");
   });
 

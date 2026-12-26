@@ -275,7 +275,7 @@ export function TrickView() {
       <text x={x + half + 20} y={y + 5} fontSize={14} className="fill-current">
         {s("half")}
       </text>
-      <text x={x + 36} y={y + r - 5} fontSize={14} className="fill-current">
+      <text x={x} y={y + r + 34} fontSize={14} className="fill-current">
         {s("still")}
       </text>
     </svg>

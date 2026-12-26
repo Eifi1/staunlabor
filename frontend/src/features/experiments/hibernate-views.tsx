@@ -50,7 +50,7 @@ function Marmot({ bodyC, massG, awake }: { bodyC: number; massG: number; awake: 
   return (
     <g>
       <path
-        d={`M${CHAMBER.x - 74} 212Q${CHAMBER.x} 196 ${CHAMBER.x + 74} 212Q${CHAMBER.x} 226 ${CHAMBER.x - 74} 212Z`}
+        d={`M${CHAMBER.x - 74} 212Q${CHAMBER.x} 196 ${CHAMBER.x + 74} 212Q${CHAMBER.x} 216 ${CHAMBER.x - 74} 212Z`}
         fill={HAY}
       />
       <g transform={`translate(${CHAMBER.x} 208) scale(${size.toFixed(4)})`} stroke={INK} strokeWidth={1.5}>
@@ -151,7 +151,7 @@ export function SceneView({ den, f, day }: { den: Den; f: WinterFigures; day: nu
         <text x={CHAMBER.x} y={122} fontWeight={600}>
           {say(`scene.${empty ? "empty" : now.phase}`)}
         </text>
-        <text x={CHAMBER.x} y={229}>
+        <text x={CHAMBER.x} y={230}>
           {say("scene.burrow", { burrow: formatNumber(den.burrow_c, 1, locale) })}
         </text>
       </g>

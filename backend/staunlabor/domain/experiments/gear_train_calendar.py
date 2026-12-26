@@ -111,6 +111,8 @@ class MoonFigures:
     anomaly_deg: float
     wobble_deg: float
     most_deg: float
+    #: How far the real Moon is ahead of its mean pace at the same angle from the perigee.
+    sky_deg: float
     #: How far the machine's Moon is ahead of the mean real one, degrees and days.
     drift_deg: float
     drift_d: float
@@ -207,6 +209,7 @@ def figures(setup: Setup) -> MoonFigures:
         anomaly_deg=anomaly,
         wobble_deg=ahead,
         most_deg=math.degrees(math.asin(setup.offset_mm / PIN_MM)),
+        sky_deg=moon_wobble_deg(anomaly),
         drift_deg=360 * a_year * t,
         drift_d=a_year * t * SYNODIC_D,
         day_off_y=1 / abs(a_year * SYNODIC_D),

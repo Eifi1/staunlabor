@@ -71,6 +71,7 @@ export interface MoonFigures {
   anomaly_deg: number;
   wobble_deg: number;
   most_deg: number;
+  sky_deg: number;
   drift_deg: number;
   drift_d: number;
   day_off_y: number;
@@ -119,7 +120,7 @@ export function glyphs(): Glyph[] {
     const start = MONTH_UNITS * (month - 1);
     const [full] = fromNode((start + FULL_AT) % ECLIPSE_YEAR_UNITS);
     const [fresh, north] = fromNode((start + NEW_AT) % ECLIPSE_YEAR_UNITS);
-    const lunar = full <= NEAR && !lunarBefore;
+    const lunar: boolean = full <= NEAR && !lunarBefore;
     const solar = fresh <= (north ? NEAR : NEAR_SOUTH);
     lunarBefore = lunar;
     if (lunar || solar) out.push({ month, lunar, solar });
@@ -158,6 +159,7 @@ export function figures(s: Setup): MoonFigures {
     anomaly_deg: anomaly,
     wobble_deg: ahead,
     most_deg: deg(Math.asin(s.offset_mm / PIN_MM)),
+    sky_deg: moonWobbleDeg(anomaly),
     drift_deg: 360 * aYear * t,
     drift_d: aYear * t * SYNODIC_D,
     day_off_y: 1 / Math.abs(aYear * SYNODIC_D),

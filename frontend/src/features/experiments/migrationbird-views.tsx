@@ -97,9 +97,13 @@ function landOnGlobe(ring: readonly Seen[]): string {
 /** A way on the globe, its near part and the part that lies behind. */
 function wayOnGlobe(points: readonly Seen[]): { near: string; far: string } {
   const parts = { near: "", far: "" };
+  let last = "";
   points.slice(1).forEach((to, i) => {
     const from = points[i];
-    parts[from[2] + to[2] >= 0 ? "near" : "far"] += line([onGlobe(from), onGlobe(to)]);
+    const side = from[2] + to[2] >= 0 ? "near" : "far";
+    // One stroke as long as the way stays on a side: a dashed line begun anew at every step would look whole.
+    parts[side] += side === last ? line([from, to].map(onGlobe)).replace(/^M[^L]*/, "") : line([from, to].map(onGlobe));
+    last = side;
   });
   return parts;
 }
@@ -121,7 +125,7 @@ function Bird({ way }: { way: readonly Point[] }) {
   const turn = (Math.atan2(y - back[1], x - back[0]) * 180) / Math.PI + 90;
   return (
     <path
-      d="M0,-9C2,-6 2,-4 2,-3L12,1L11,4L2,3L1.5,7L4,10H-4L-1.5,7L-2,3L-11,4L-12,1L-2,-3C-2,-4 -2,-6 0,-9Z"
+      d="M0,-10C1.8,-8.6 2.2,-6.8 2.2,-5C6,-9 10.5,-7.5 14,-1C10,-3.4 6,-1.8 2.4,2.5L3.8,9.5L0,8L-3.8,9.5L-2.4,2.5C-6,-1.8 -10,-3.4 -14,-1C-10.5,-7.5 -6,-9 -2.2,-5C-2.2,-6.8 -1.8,-8.6 0,-10Z"
       transform={`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${turn.toFixed(1)})`}
       fill={hue(BIRD_HUE)}
       stroke="var(--bg-surface-2)"

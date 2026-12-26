@@ -115,6 +115,21 @@ describe("the shadow of a four-dimensional cube", () => {
     says(fill(P.status.b_outside, { a: "0.42", b: "3.38" }));
   });
 
+  it("leaves a turn alone while it is typed", async () => {
+    renderWithProviders(<TesseractPage />);
+    await shadow();
+    press(P.start);
+    run(5);
+    const field = screen.getByRole("textbox", { name: new RegExp(`^${P.turn}`) });
+    act(() => field.focus());
+    fireEvent.change(field, { target: { value: "180" } });
+    run(5);
+    expect(field).toHaveValue("180");
+    act(() => field.blur());
+    run(5);
+    says(fill(P.status.b_outside, { a: "0.42", b: "3.38" }));
+  });
+
   it("walks round the shadow without changing it", async () => {
     renderWithProviders(<TesseractPage />);
     await shadow();

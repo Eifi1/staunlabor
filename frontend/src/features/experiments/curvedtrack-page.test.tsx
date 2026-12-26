@@ -3,7 +3,7 @@
  * track tells with lead, without it, turned round, of a slow proton and of a muon the lead stops; the flight and what ends it; the
  * check cases' "Set it up"; and the preview.
  */
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen } from "@testing-library/react";
 import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
 import { E, legends, mockExperiments, setSlider } from "@/test/experiments";
@@ -28,6 +28,10 @@ const slide = (name: string, value: number) => act(() => void setSlider(name, va
 beforeEach(() => {
   useTried.getState().forget();
   mockExperiments();
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
 });
 
 describe("the track bends", () => {
@@ -79,6 +83,27 @@ describe("the track bends", () => {
     press(PLAY.start);
     expect(screen.getByTestId("curvedtrack-flying")).toBeInTheDocument();
     slide(X.play.field, 1);
+    expect(screen.queryByTestId("curvedtrack-flying")).not.toBeInTheDocument();
+  });
+
+  it("shows the whole track again once it has flown, though a frame was still under way", async () => {
+    let frames: FrameRequestCallback[] = [];
+    let now = performance.now();
+    vi.stubGlobal("requestAnimationFrame", (frame: FrameRequestCallback) => frames.push(frame));
+    // Nothing is called off: the browser may run a frame after the last drawing and before the loop hears of the end.
+    vi.stubGlobal("cancelAnimationFrame", () => {});
+    const frame = () => {
+      const due = frames;
+      frames = [];
+      now += 100;
+      act(() => due.forEach((call) => call(now)));
+    };
+    renderWithProviders(<CurvedtrackPage />);
+    await chamber();
+    press(PLAY.start);
+    for (let i = 0; i < 200 && screen.queryByTestId("curvedtrack-flying"); i++) frame();
+    expect(screen.queryByTestId("curvedtrack-flying")).not.toBeInTheDocument();
+    frame();
     expect(screen.queryByTestId("curvedtrack-flying")).not.toBeInTheDocument();
   });
 

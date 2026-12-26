@@ -21,6 +21,8 @@ const fill = (line: string, values: Record<string, string>) =>
 const status = () => plain(document.querySelector("p[role=status]")?.textContent ?? "");
 const body = () => plain(document.body.textContent ?? "");
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
+/** How many dots: the choice's options are radios. */
+const choose = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 const scene = () => screen.findByRole("img", { name: T.view.scene });
 const turned = () => screen.getByTestId("pattern").getAttribute("transform");
 
@@ -95,7 +97,7 @@ describe("the dots that vanish", () => {
     expect(screen.getAllByTestId("own-span")).toHaveLength(1);
     expect(screen.getAllByTestId("own")).toHaveLength(1);
     // A run with three dots is not drawn among those with one.
-    press(T.run.dot_counts["1"]);
+    choose(T.run.dot_counts["1"]);
     expect(screen.queryByTestId("own")).not.toBeInTheDocument();
     expect(status()).toBe(plain(S.idle));
   }, 180_000);
@@ -132,10 +134,10 @@ describe("the dots that vanish", () => {
     renderWithProviders(<VanishingdotsPage />);
     await scene();
     expect(body()).toContain(fill(T.study.three, { pct: "58", rate: "18.4", all: "1.6" }));
-    press(T.run.dot_counts["1"]);
+    choose(T.run.dot_counts["1"]);
     expect(screen.getAllByTestId("dot")).toHaveLength(1);
     await waitFor(() => expect(body()).toContain(fill(T.study.one, { pct: "25", rate: "10.9" })));
-    press(T.run.patterns.none);
+    choose(T.run.patterns.none);
     expect(screen.queryByTestId("pattern")).not.toBeInTheDocument();
     await waitFor(() => expect(body()).toContain(fill(T.study.one, { pct: "4", rate: "2.2" })));
     setSlider(T.run.step, 1);

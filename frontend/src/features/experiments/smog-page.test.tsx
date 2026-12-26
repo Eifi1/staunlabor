@@ -32,13 +32,18 @@ const clock = async () => (await scene()).textContent;
 /** Frames taken by hand: each lets 50 ms pass. */
 function fakeFrames() {
   let now = 0;
-  let waiting: FrameRequestCallback[] = [];
-  vi.stubGlobal("requestAnimationFrame", (call: FrameRequestCallback) => waiting.push(call));
-  vi.stubGlobal("cancelAnimationFrame", () => {});
+  let id = 0;
+  let waiting = new Map<number, FrameRequestCallback>();
+  vi.stubGlobal("requestAnimationFrame", (call: FrameRequestCallback) => {
+    waiting.set(++id, call);
+    return id;
+  });
+  // A frame called off must not come: the day would run on after its stop.
+  vi.stubGlobal("cancelAnimationFrame", (gone: number) => void waiting.delete(gone));
   return (frames: number) => {
     for (let k = 0; k < frames; k += 1) {
-      const calls = waiting;
-      waiting = [];
+      const calls = [...waiting.values()];
+      waiting = new Map();
       now += 50;
       act(() => calls.forEach((call) => call(now)));
     }

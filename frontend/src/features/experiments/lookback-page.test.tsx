@@ -94,7 +94,7 @@ describe("how far back one can see", () => {
     type(WAY, "60");
     expect(status()).toContain(nearer);
     press(X.targets.andromeda);
-    expect(field(WAY)).toHaveValue("100.0");
+    expect(field(WAY)).toHaveValue("100");
     type(WAY, "10");
     expect(status()).toContain(nearer);
   });

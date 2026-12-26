@@ -90,20 +90,31 @@ function CountatomsLoop({ start, paused = false }: { start: Setup } & Omit<Previ
   return <BallView setup={{ ...start, zoom: Math.min(ZOOM[1], (clock % round) * PREVIEW.rate) }} />;
 }
 
-function CountatomsSliders({ setup, change }: { setup: Setup; change: (part: Partial<Setup>) => void }) {
+/** Whoever is in the zoom's field stops the run (`onHold`), or the next frame would write over what he types. */
+function CountatomsSliders({
+  setup,
+  change,
+  onHold,
+}: {
+  setup: Setup;
+  change: (part: Partial<Setup>) => void;
+  onHold: () => void;
+}) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.countatoms.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("zoom")}
-        unit=""
-        value={setup.zoom}
-        {...DEPTH}
-        digits={1}
-        hint={p("zoom_hint")}
-        onChange={(v) => change({ zoom: clamp(v, DEPTH) })}
-      />
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("zoom")}
+          unit=""
+          value={setup.zoom}
+          {...DEPTH}
+          digits={1}
+          hint={p("zoom_hint")}
+          onChange={(v) => change({ zoom: clamp(v, DEPTH) })}
+        />
+      </div>
       <SliderField
         label={p("diameter")}
         unit="mm"
@@ -244,7 +255,7 @@ function CountatomsPlay({ setup, onChange }: { setup: Setup; onChange: Change })
           <HeldAnswer held={held}>
             <KnownDigits setup={setup} />
           </HeldAnswer>
-          <CountatomsSliders setup={setup} change={change} />
+          <CountatomsSliders setup={setup} change={change} onHold={() => setRunning(false)} />
           <CountatomsTiles setup={setup} held={held} />
         </div>
       </div>

@@ -102,7 +102,10 @@ describe("which three come first", () => {
     expect(picked(P.second, "HHT")).toHaveAttribute("aria-pressed", "true");
     expect(picked(P.second, "HTH")).toBeDisabled();
     act(() => fireEvent.click(picked(P.second, "TTT")));
-    setSlider(P.games, "25");
+    // The slider's track is logarithmic, so the number is typed.
+    const games = screen.getByRole("textbox", { name: P.games });
+    fireEvent.change(games, { target: { value: "25" } });
+    fireEvent.blur(games);
     await says(line(25, "HTH", "TTT"));
   });
 

@@ -240,12 +240,12 @@ export function ChargeView({ touches, t_s }: { touches: readonly number[]; t_s: 
 }
 
 /** The shapes' chart in its own units: the natural bend from 1 to −2 along it, the leaf's own bend up it. */
-const SHAPES = { width: 360, height: 268, left: 34, right: 346, top: 30, base: 190, high: 1.1, low: -1.4 } as const;
+const SHAPES = { width: 360, height: 274, left: 34, right: 346, top: 30, base: 190, high: 1.1, low: -1.4 } as const;
 /** The three leaves drawn, by their bulge, 1/m. */
 const LEAVES = [
-  ["flat", 7, "2 4", 230],
-  ["typical", 10, undefined, 245],
-  ["bulged", 15, "8 4", 260],
+  ["flat", 7, "2 4", 236],
+  ["typical", 10, undefined, 251],
+  ["bulged", 15, "8 4", 266],
 ] as const;
 const shapeX = (natural: number) => SHAPES.left + ((1 - natural) / 3) * (SHAPES.right - SHAPES.left);
 const shapeY = (bend: number) =>

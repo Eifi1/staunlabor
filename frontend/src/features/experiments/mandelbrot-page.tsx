@@ -200,17 +200,20 @@ function Controls({
         hint={p("limit_hint")}
         onChange={(v) => onSetup({ limit: Math.round(clamp(v, LIMIT)) })}
       />
-      <SliderField
-        label={p("shown")}
-        unit=""
-        value={setup.shown}
-        min={SHOWN[0]}
-        max={SHOWN[1]}
-        step={1}
-        digits={0}
-        hint={p("shown_hint")}
-        onChange={(v) => onSetup({ shown: Math.round(clamp(v, SHOWN)) })}
-      />
+      {/* The rounds stop as soon as the reader is in the field, or the next frame would overwrite what is typed. */}
+      <div onFocusCapture={() => onSetup({ shown: setup.shown })}>
+        <SliderField
+          label={p("shown")}
+          unit=""
+          value={setup.shown}
+          min={SHOWN[0]}
+          max={SHOWN[1]}
+          step={1}
+          digits={0}
+          hint={p("shown_hint")}
+          onChange={(v) => onSetup({ shown: Math.round(clamp(v, SHOWN)) })}
+        />
+      </div>
       <Figures
         tiles={[
           { key: "distance", label: p("distance_tile"), value: shown.distance, digits: 3, unit: "" },

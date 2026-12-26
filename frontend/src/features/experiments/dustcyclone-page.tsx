@@ -188,6 +188,7 @@ function DustcycloneControls({
         step={10}
         digits={0}
         hint={p("dust_hint")}
+        readoutClassName="w-36"
         onChange={(v) => onSetup({ ...setup, dust_kg_m3: within(...DUST_KG_M3, Math.round(v)) })}
       />
       <p className="text-sm font-medium text-primary" role="status">

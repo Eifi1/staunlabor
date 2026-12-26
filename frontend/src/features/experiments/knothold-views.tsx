@@ -150,7 +150,8 @@ export function HitchView({ setup, shown }: { setup: Setup; shown: KnotholdFigur
         />
       )}
       <g fontSize={13} className="fill-current">
-        <text x={free} y={38} textAnchor="middle">
+        {/* Clear of the thickest rope's round end, which reaches 11 above `end`. */}
+        <text x={free} y={30} textAnchor="middle">
           {s("free", { force: forceText(setup.hand_n, locale) })}
         </text>
         <text x={load + 54} y={down + 19}>
@@ -247,7 +248,8 @@ export function HoldChart({ setup }: { setup: Setup }) {
           </g>
         ))}
         <path d={`M${CHART.left},${CHART.top} V${CHART.base} H${CHART.right}`} fill="none" stroke="currentColor" />
-        <text x={8} y={(CHART.top + CHART.base) / 2 + 4} fontSize={14}>
+        {/* Between two of the marks, which it would run into beside one. */}
+        <text x={14} y={y(0.375) + 4} fontSize={14}>
           μ
         </text>
         {[0, 0.25, 0.5].map((level) => (

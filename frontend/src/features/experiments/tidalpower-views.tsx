@@ -126,7 +126,7 @@ function Head({ plant, now }: { plant: Plant; now: Moment }) {
   );
 }
 
-/** Sea, dam and basin at one moment of the tide. */
+/** Sea, dam and basin at one moment of the tide; the water reaches past the view, which a low window makes narrower than its frame. */
 export function BarrageView({ plant, now }: { plant: Plant; now: Moment }) {
   const { t } = useTranslation();
   const locale = useLocale();
@@ -143,11 +143,11 @@ export function BarrageView({ plant, now }: { plant: Plant; now: Moment }) {
         {`${formatNumber(now.power_mw, 0, locale)}${NBSP}MW`}
       </text>
       <g fill={colour} opacity={0.4}>
-        <rect data-testid="sea" x={0} y={sea} width={DAM.left} height={BED_Y - sea} />
-        <rect data-testid="basin" x={DAM.right} y={basin} width={400 - DAM.right} height={BED_Y - basin} />
+        <rect data-testid="sea" x={-400} y={sea} width={400 + DAM.left} height={BED_Y - sea} />
+        <rect data-testid="basin" x={DAM.right} y={basin} width={800 - DAM.right} height={BED_Y - basin} />
       </g>
       <Dam phase={now.phase} turn={now.phase === "hold" ? 0 : (5 * now.step) % 360} colour={colour} />
-      <path d={`M0,${BED_Y} H400`} stroke="currentColor" strokeWidth={2} />
+      <path d={`M-400,${BED_Y} H800`} stroke="currentColor" strokeWidth={2} />
       <Head plant={plant} now={now} />
       <text x={DAM.left / 2} y={256} fontSize={14} textAnchor="middle" className="fill-current">
         {p("view.sea")}

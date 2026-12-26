@@ -11,7 +11,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   half: {
-    tex: String.raw`\begin{gathered} \frac{E'}{E} = \frac{\sin^2\varphi_1 + \sin^2\varphi_2 + \sin^2\varphi_3}{3} \\ \varphi = 75^\circ,\ 195^\circ,\ 315^\circ \end{gathered}`,
+    tex: String.raw`\begin{gathered} \frac{E'}{E} = \frac{1}{3}\,\bigl(\sin^2\varphi_1 \\ {} + \sin^2\varphi_2 + \sin^2\varphi_3\bigr) \\ \varphi = 75^\circ,\ 195^\circ,\ 315^\circ \end{gathered}`,
     symbols: [
       { tex: "E", key: "bolas_E", unit: "J" },
       { tex: "E'", key: "bolas_E1", unit: "J" },

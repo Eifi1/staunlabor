@@ -156,6 +156,14 @@ export function LoafView({ setup, now }: { setup: Setup; now: Moment }) {
       <text x={PLOT.middle} y={warmY(BOIL_C) - 6} fontSize={13} textAnchor="end" className="fill-current" {...HALO}>
         {s(pot ? "pot" : "boils")}
       </text>
+      {/* A ground of its own: near the oven's heat or at 100 °C a dashed line ran through the figures. */}
+      <rect
+        x={PLOT.face + 10}
+        y={warmY(now.surface_c) - 20}
+        width={52}
+        height={15}
+        style={{ fill: "var(--bg-surface-2)" }}
+      />
       <text
         x={PLOT.face + 12}
         y={warmY(now.surface_c) - 7}

@@ -235,7 +235,7 @@ export function ShareChart({ setup }: { setup: Setup }) {
         <line key={edge} x1={left} y1={y(edge)} x2={right} y2={y(edge)} stroke="currentColor" strokeDasharray="4 3" />
       ))}
       {[1, 0, -1].map((edge) => (
-        <text key={edge} x={left - 5} y={y(edge) + 3} fontSize={10} textAnchor="end" className="fill-current">
+        <text key={edge} x={left - 8} y={y(edge) + 3} fontSize={10} textAnchor="end" className="fill-current">
           {formatNumber(100 * edge, 0, locale)}
         </text>
       ))}

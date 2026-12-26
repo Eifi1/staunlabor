@@ -56,7 +56,6 @@ function trails(setup: Setup, year: number) {
 }
 
 function Ground() {
-  const locale = useLocale();
   return (
     <>
       <rect
@@ -75,18 +74,25 @@ function Ground() {
         ))}
       </g>
       <path d={`M${FIELD.x - 5} ${FIELD.y}h10M${FIELD.x} ${FIELD.y - 5}v10`} stroke="currentColor" strokeWidth={1.5} />
-      <g fontSize={11} className="fill-current" style={HALO}>
-        {RINGS_M.map((radius) => (
-          <text
-            key={radius}
-            x={FIELD.x + FIELD.metre * radius * Math.SQRT1_2 + 3}
-            y={FIELD.y - FIELD.metre * radius * Math.SQRT1_2}
-          >
-            {`${formatNumber(radius, 0, locale)}\u00a0m`}
-          </text>
-        ))}
-      </g>
     </>
+  );
+}
+
+/** The rings' radii, drawn after the ways: these run through every place a word could stand at. */
+function RingWords() {
+  const locale = useLocale();
+  return (
+    <g fontSize={11} className="fill-current" style={HALO}>
+      {RINGS_M.map((radius) => (
+        <text
+          key={radius}
+          x={FIELD.x + FIELD.metre * radius * Math.SQRT1_2 + 3}
+          y={FIELD.y - FIELD.metre * radius * Math.SQRT1_2}
+        >
+          {`${formatNumber(radius, 0, locale)}\u00a0m`}
+        </text>
+      ))}
+    </g>
   );
 }
 
@@ -110,6 +116,7 @@ export function PoleView({ setup, year }: { setup: Setup; year: number }) {
         <polyline points={line(seen)} stroke="currentColor" strokeWidth={1.5} strokeOpacity={0.9} />
         <polyline points={line(model)} stroke={hue(FREE_HUE)} strokeWidth={2.5} />
       </g>
+      <RingWords />
       <circle cx={spotX(real)} cy={spotY(real)} r={4} fill="currentColor" />
       <circle cx={spotX(now)} cy={spotY(now)} r={6} fill={hue(FREE_HUE)} stroke="var(--bg-surface-2)" />
       <g fontSize={11} className="fill-current">

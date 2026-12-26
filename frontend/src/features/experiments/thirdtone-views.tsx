@@ -217,10 +217,10 @@ export function GrowthChart({ setup, shown }: { setup: Setup; shown: ThirdFigure
       <polyline points={levelLine("one_side")} stroke={hue(THIRD_HUE)} strokeWidth={2.5} fill="none" />
       <polyline points={levelLine("both_sides")} stroke={hue(OTHER_HUE)} strokeWidth={2.5} fill="none" />
       <g fontSize={11} className="fill-current">
-        <text x={chartX(71)} y={chartY(78)} textAnchor="end">
+        <text x={chartX(71)} y={chartY(83)} textAnchor="end">
           {c("played")}
         </text>
-        <text x={chartX(69)} y={chartY(27)} textAnchor="end">
+        <text x={chartX(59)} y={chartY(5)} textAnchor="end">
           {c("one_side")}
         </text>
         <text x={CHART.right} y={chartY(4)} textAnchor="end">

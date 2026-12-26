@@ -36,7 +36,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   millionth: {
-    tex: String.raw`\begin{aligned} \Delta V &= I_0 R\,\Big(\sin\frac{\pi B_2 A}{\Phi_0} - \sin\frac{\pi B_1 A}{\Phi_0}\Big) \\ B_1 &= 0.50\ \text{nT}, \quad B_2 = 0.55\ \text{nT} \end{aligned}`,
+    tex: String.raw`\begin{aligned} \Delta V &= I_0 R\,\Big(\sin\frac{\pi B_2 A}{\Phi_0} \\ &\quad - \sin\frac{\pi B_1 A}{\Phi_0}\Big) \\ B_1 &= 0.50\ \text{nT} \\ B_2 &= 0.55\ \text{nT} \end{aligned}`,
     symbols: [
       { tex: String.raw`\Delta V`, key: "squid_dV", unit: "V" },
       { tex: "I_0", key: "squid_I0", unit: "A" },

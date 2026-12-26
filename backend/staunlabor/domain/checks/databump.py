@@ -105,7 +105,7 @@ def _above(sigma: float) -> float:
 
 
 def _figures(setup: engine.Setup) -> engine.BumpFigures:
-    return engine.figures(setup, engine.collect(setup), ())
+    return engine.figures(setup, engine.collect(setup))
 
 
 CASES: tuple[Case, ...] = (

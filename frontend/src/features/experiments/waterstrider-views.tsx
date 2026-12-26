@@ -220,7 +220,7 @@ const CHART = {
 } as const;
 /** Where each animal's name stands beside its dot. */
 const NAMES: Readonly<Record<Animal, { dx: number; dy: number; anchor: "start" | "end" }>> = {
-  paludum: { dx: -8, dy: 8, anchor: "end" },
+  paludum: { dx: -12, dy: 8, anchor: "end" },
   tigrina: { dx: -4, dy: 18, anchor: "end" },
   gigas: { dx: 6, dy: -8, anchor: "start" },
 };

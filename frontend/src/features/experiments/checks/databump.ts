@@ -24,7 +24,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   expected: {
-    tex: String.raw`\begin{gathered} Z^2 = 2\,(s + b)\,\ln\Big(1 + \frac{s}{b}\Big) - 2s \\ s = 149.9, \quad b = 3930.8 \end{gathered}`,
+    tex: String.raw`\begin{gathered} Z^2 = 2\,(s + b)\,\ln\Big(1 + \frac{s}{b}\Big) \\ {} - 2s \\ s = 149.9, \quad b = 3930.8 \end{gathered}`,
     symbols: [
       { tex: "Z", key: "databump_Z", unit: "σ" },
       { tex: "s", key: "databump_s" },
@@ -32,7 +32,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   needed: {
-    tex: String.raw`\begin{gathered} D = \frac{5^2}{Z_1^2} \\ Z_1^2 = 2\,(s + b)\,\ln\Big(1 + \frac{s}{b}\Big) - 2s \end{gathered}`,
+    tex: String.raw`\begin{gathered} D = \frac{5^2}{Z_1^2} \\ Z_1^2 = 2\,(s + b)\,\ln\Big(1 + \frac{s}{b}\Big) \\ {} - 2s \end{gathered}`,
     symbols: [
       { tex: "D", key: "databump_D" },
       { tex: "Z_1", key: "databump_Z1", unit: "σ" },

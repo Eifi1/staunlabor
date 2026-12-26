@@ -96,6 +96,13 @@ describe("how one counts atoms", () => {
     setSlider(C.play.zoom, 8.2);
     press(PLAY.start);
     expect(screen.queryByTestId("crystal")).not.toBeInTheDocument();
+    // Whoever is in the field stops it before he has typed anything.
+    run(5);
+    const field = screen.getByRole("textbox", { name: C.play.zoom });
+    act(() => field.focus());
+    const shown = (field as HTMLInputElement).value;
+    run(20);
+    expect(field).toHaveValue(shown);
   });
 
   it("knows more digits the better the ball is read, and says which reading spoils it", async () => {

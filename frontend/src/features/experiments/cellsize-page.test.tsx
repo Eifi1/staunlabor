@@ -9,6 +9,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
 import { E, legends, mockExperiments, setSlider } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
+import { DepthChart } from "./cellsize-views";
+import { figures } from "./simulate/cellsize";
 import { CellsizePage, CellsizePreview } from "./cellsize-page";
 
 const M = E.cellsize;
@@ -86,6 +88,26 @@ describe("why cells are small", () => {
     expect(buttons).toHaveLength(6);
     act(() => fireEvent.click(buttons[5]));
     await says(M.play.status.starved_ball, STARVED);
+  });
+
+  it("draws the pressure down to the middle at every width the run passes through", () => {
+    // Widths between the whole numbers: the last sample must not end a rounding below the middle.
+    const cell = { shape: "ball", use: 1, outside_mmhg: 100 } as const;
+    for (let i = 0; i < 200; i++) {
+      const wide = { ...cell, diameter_um: 1.1 * 1.03 ** i };
+      const { unmount } = renderWithProviders(<DepthChart cell={wide} f={figures(wide)} />);
+      expect(screen.getByRole("img", { name: M.view_depth })).toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it("stops growing when the reader goes to the width's field", async () => {
+    renderWithProviders(<CellsizePage />);
+    await scene();
+    press("Start");
+    expect(screen.getByRole("button", { name: "Pause" })).toBeInTheDocument();
+    fireEvent.focus(screen.getByRole("textbox", { name: `${M.play.diameter} (µm)` }));
+    expect(screen.queryByRole("button", { name: "Pause" })).not.toBeInTheDocument();
   });
 
   it("lets the cell grow as wide as a football", async () => {

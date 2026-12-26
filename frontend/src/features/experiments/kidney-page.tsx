@@ -137,6 +137,7 @@ function Controls({ setup, onChange }: { setup: Setup; onChange: (change: Partia
       <SliderField
         label={p("gfr")}
         unit="mL/min"
+        readoutClassName="w-40"
         value={setup.gfr_ml_min}
         min={GFR_ML_MIN[0]}
         max={GFR_ML_MIN[1]}

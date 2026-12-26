@@ -43,7 +43,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   awake: {
-    tex: String.raw`n = \frac{O}{24\,C\,(T_W - T_B)}\,\ln\frac{m_0}{m_0 - F}`,
+    tex: String.raw`\begin{gathered} n = \frac{O}{24\,C\,(T_W - T_B)} \\ {} \cdot \ln\frac{m_0}{m_0 - F} \end{gathered}`,
     symbols: [
       { tex: "n", key: "hibernate_n", unit: "d" },
       OXYGEN,

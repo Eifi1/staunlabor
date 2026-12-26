@@ -82,9 +82,9 @@ def test_the_search_finds_the_strongest_window() -> None:
 
 
 def test_the_start_shows_a_bump_that_is_not_the_particle(
-    runs: tuple[tuple[int, ...], ...], empty: tuple[float, ...]
+    runs: tuple[tuple[int, ...], ...],
 ) -> None:
-    f = bump.figures(PAGE, runs, empty)
+    f = bump.figures(PAGE, runs)
     assert f.pairs == 59_182
     assert f.best.at_gev == 145
     assert round(f.best.sigma, 1) == 2.6
@@ -94,7 +94,7 @@ def test_the_start_shows_a_bump_that_is_not_the_particle(
 
 
 def test_the_particles_window_150_among_some_3900(runs: tuple[tuple[int, ...], ...]) -> None:
-    f = bump.figures(PAGE, runs, ())
+    f = bump.figures(PAGE, runs)
     assert round(f.window_extra) == 150
     assert round(f.window_ground, -2) == 3900
     assert round(math.sqrt(f.window_ground)) == 63
@@ -103,15 +103,15 @@ def test_the_particles_window_150_among_some_3900(runs: tuple[tuple[int, ...], .
 
 
 def test_four_times_the_data_make_twice_the_sigma(runs: tuple[tuple[int, ...], ...]) -> None:
-    one = bump.figures(PAGE, runs, ())
-    four = bump.figures(replace(PAGE, data=4.0), runs, ())
+    one = bump.figures(PAGE, runs)
+    four = bump.figures(replace(PAGE, data=4.0), runs)
     assert four.window_extra == pytest.approx(4 * one.window_extra)
     assert four.expected_sigma == pytest.approx(2 * one.expected_sigma)
     assert four.needed_data == pytest.approx(one.needed_data)
 
 
-def test_with_more_data_the_particle_stands_out(runs: tuple[tuple[int, ...], ...], empty: tuple[float, ...]) -> None:
-    found = [bump.figures(replace(PAGE, data=(i + 1) / 10), runs, empty) for i in range(100)]
+def test_with_more_data_the_particle_stands_out(runs: tuple[tuple[int, ...], ...]) -> None:
+    found = [bump.figures(replace(PAGE, data=(i + 1) / 10), runs) for i in range(100)]
     # Past five sigma from 4.2 times the data on, always at the particle's place, and never by chance elsewhere before.
     assert [f.best.sigma >= bump.DISCOVERY for f in found].index(True) == 41
     assert all(f.best.sigma >= bump.DISCOVERY and f.there and f.alike == 0 for f in found[41:])
@@ -123,7 +123,7 @@ def test_without_the_particle_the_same_draw_never_comes_to_a_hint() -> None:
     none = bump.collect(replace(PAGE, strength=0.0))
     sigmas = [bump.look(counts, (i + 1) / 10).sigma for i, counts in enumerate(none)]
     assert max(sigmas) < bump.HINT
-    f = bump.figures(replace(PAGE, strength=0.0), none, ())
+    f = bump.figures(replace(PAGE, strength=0.0), none)
     assert f.needed_data is None and not f.there and f.expected_sigma == f.extra == 0
 
 

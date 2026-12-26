@@ -221,14 +221,14 @@ export function FallView({
       {marks.map((m, i) => (
         <g key={i}>
           <line
-            x1={48}
+            x1={52}
             x2={SCENE.right}
             y1={SCENE.top + k * m}
             y2={SCENE.top + k * m}
             stroke="currentColor"
             strokeOpacity={i === 2 ? 1 : 0.2}
           />
-          <text x={45} y={SCENE.top + k * m + 4} fontSize={12} textAnchor="end" className="fill-current">
+          <text x={49} y={SCENE.top + k * m + 4} fontSize={12} textAnchor="end" className="fill-current">
             {`${formatNumber(m, i === 1 && height < 20 ? 1 : 0, locale)}\u00a0m`}
           </text>
         </g>

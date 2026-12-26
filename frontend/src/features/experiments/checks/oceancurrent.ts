@@ -26,7 +26,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: String.raw`q_{\text{min}}`, key: "oceancurrent_qmin", unit: "m³/s" }, K, ALPHA, D_T],
   },
   reversed: {
-    tex: String.raw`\begin{gathered} X = -\alpha\,\Delta T \\ Y = \tfrac12 X - \tfrac12\sqrt{X^2 + 4\,\beta S_0 F/k} \\ q = k\,(Y - X) \end{gathered}`,
+    tex: String.raw`\begin{gathered} X = -\alpha\,\Delta T \\ 2\,Y = X - \sqrt{X^2 + 4\,\beta S_0 F/k} \\ q = k\,(Y - X) \end{gathered}`,
     symbols: [{ tex: "X", key: "oceancurrent_x" }, { tex: "Y", key: "oceancurrent_y" }, Q, K, ALPHA, D_T, BETA, S_0, F],
   },
   stops_mixed: {

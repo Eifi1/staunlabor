@@ -5,7 +5,7 @@
  * the state and the play, `sugarcurve-sections.tsx` the text below it.
  */
 
-import { useMemo } from "react";
+import { useId, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
@@ -79,9 +79,21 @@ function Givers({ setup, now, insulin }: { setup: Setup; now: Minute; insulin: s
   const { x, y, width, height } = STOMACH;
   const full = (now.stomach_g / setup.sugar_g) * height;
   const at = PLACES.pancreas;
+  const round = useId();
   return (
     <g>
-      <rect x={x} y={y + height - full} width={width} height={full} fill="currentColor" fillOpacity={0.3} />
+      <clipPath id={round}>
+        <rect x={x} y={y} width={width} height={height} rx={6} />
+      </clipPath>
+      <rect
+        x={x}
+        y={y + height - full}
+        width={width}
+        height={full}
+        clipPath={`url(#${round})`}
+        fill="currentColor"
+        fillOpacity={0.3}
+      />
       <rect x={x} y={y} width={width} height={height} rx={6} fill="none" stroke="currentColor" />
       <Flow x={PLACES.stomach} y0={79} y1={104} flow={now.gut_g_min} />
       <path

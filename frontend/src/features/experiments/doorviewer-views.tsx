@@ -84,7 +84,7 @@ export function EyeView({ look, shown }: { look: Look; shown: DoorviewerFigures 
 }
 
 /** The cut through the door: units a millimetre, and where the front glass stands with the eye inside and outside. */
-const RAYS = { width: 480, height: 206, cy: 103, perMm: 6.8, inside: 136, outside: 258, lines: 5, on: 90 } as const;
+const RAYS = { width: 480, height: 206, cy: 103, perMm: 6.8, inside: 136, outside: 242, lines: 5, on: 90 } as const;
 
 /** How deep a surface lies at the height `y`, mm: a sphere up to its opening, flat beyond. */
 function profile(s: Surface, y: number): number {

@@ -210,7 +210,7 @@ function StutterbrakePlay({ drive, onDrive }: { drive: Drive; onDrive: (next: Dr
       hint={p("hint")}
       actions={
         <>
-          <RunPauseButton running={running} onRunningChange={run} started={clock > 0} />
+          <RunPauseButton running={running && !over} onRunningChange={run} started={clock > 0 && !over} />
           <RestartButton onClick={() => setClock(0)} />
         </>
       }

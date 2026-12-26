@@ -152,7 +152,10 @@ function AtommilkPlay({ start, preview = false, paused = false }: { start: Cow }
   const passing = running && (preview || !ended);
 
   // The preview begins the week again at its end; on the page it rests there.
-  useFrameLoop(passing, (dt) => setHours((h) => (h >= WEEK_H ? 0 : Math.min(WEEK_H, h + HOURS_PER_S * dt))));
+  // A frame still under way when the end is reached must not begin it again there.
+  useFrameLoop(passing, (dt) =>
+    setHours((h) => (h < WEEK_H ? Math.min(WEEK_H, h + HOURS_PER_S * dt) : preview ? 0 : h)),
+  );
 
   // A check case's "Set it up": the clock's pace and the hour, nothing milked by hand.
   useCheckSetting("atommilk", (setting) => {

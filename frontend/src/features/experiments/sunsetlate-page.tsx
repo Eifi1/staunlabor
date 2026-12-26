@@ -249,6 +249,7 @@ function SunsetlatePlay({ start }: { start: Setup }) {
             label={p("season")}
             labelPlacement="above"
             size="sm"
+            overflow="wrap"
             value={setup.season}
             onChange={(season: Season) => change({ season })}
             options={SEASONS.map((season) => ({ value: season, label: p(season) }))}

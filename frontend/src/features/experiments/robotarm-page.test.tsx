@@ -72,7 +72,7 @@ describe("the arm that reckons backwards", () => {
     renderWithProviders(<RobotarmPage />);
     await table();
     pick(P.whos.arm);
-    says(P.status.arm.inside, { shoulder: "90.0", elbow: "-90.0", other_shoulder: "16.3", other_elbow: "90.0" });
+    says(P.status.arm.inside, { shoulder: "90.0", elbow: "−90.0", other_shoulder: "16.3", other_elbow: "90.0" });
     press(P.rim);
     says(P.status.arm.stretched, { shoulder: "90.0" });
     press(P.beyond);

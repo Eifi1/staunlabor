@@ -265,16 +265,19 @@ function DoughPlay({ start }: { start: Dough }) {
         </div>
         <div className={SIDE.column}>
           <StatusLine ends={ends} now={now} />
-          <SliderField
-            label={p("hours")}
-            unit="h"
-            value={hours}
-            min={HOURS[0]}
-            max={HOURS[1]}
-            step={0.05}
-            digits={2}
-            onChange={goTo}
-          />
+          {/* The run stops as soon as the reader is in the field, or the next frame would overwrite what is typed. */}
+          <div onFocusCapture={() => setRunning(false)}>
+            <SliderField
+              label={p("hours")}
+              unit="h"
+              value={hours}
+              min={HOURS[0]}
+              max={HOURS[1]}
+              step={0.05}
+              digits={2}
+              onChange={goTo}
+            />
+          </div>
           <Controls dough={dough} onChange={(change) => setDough((was) => ({ ...was, ...change }))} />
           <Tiles ends={ends} now={now} />
         </div>

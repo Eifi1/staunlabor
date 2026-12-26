@@ -24,8 +24,6 @@ const OXYGEN_HUE = 0;
 /** A gas flame's blue and the burnt gas behind it, the same in both themes. */
 const FLAME = "rgb(58 124 255)";
 const BURNT = "rgb(255 150 50)";
-/** Words over a line: the drawing's ground around each letter. */
-const HALO = { paintOrder: "stroke", stroke: "var(--bg-surface-2)", strokeWidth: 4, strokeLinejoin: "round" } as const;
 
 /** The room with its dots, and the tube with a sample of its air. */
 const ROOM = { width: 360, height: 216, x: 34, y: 30, w: 208, h: 136, step: 8, columns: 25, rows: 16 } as const;
@@ -224,10 +222,23 @@ export function LimitsView({ setup }: { setup: Setup }) {
       <g fontSize={12} textAnchor="middle" className="fill-current">
         {NAMES.map((name, i) => {
           const { lower_pct: lower, upper_pct: upper } = GASES[name];
+          const band = `${short(lower)}–${short(upper)}\u00a0%`;
+          const middle = along(Math.sqrt(lower * upper));
+          const wide = 6.6 * band.length;
           return (
-            <text key={name} x={along(Math.sqrt(lower * upper))} y={top + row * i + 12} style={HALO}>
-              {`${short(lower)}–${short(upper)}\u00a0%`}
-            </text>
+            <g key={name}>
+              {/* A ground of its own: the dashed line would stand between the figures. */}
+              <rect
+                x={middle - wide / 2}
+                y={top + row * i + 1}
+                width={wide}
+                height={13}
+                style={{ fill: "var(--bg-surface-2)" }}
+              />
+              <text x={middle} y={top + row * i + 12}>
+                {band}
+              </text>
+            </g>
           );
         })}
         <text x={Math.min(right - 26, Math.max(left + 26, here))} y={13} fontWeight={600}>

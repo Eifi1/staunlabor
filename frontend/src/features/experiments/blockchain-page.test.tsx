@@ -23,10 +23,15 @@ const race = () => plain(screen.getByTestId("race").textContent ?? "");
 const chain = () => screen.findByRole("img", { name: X.view_chain });
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const forge = (entry: string) => act(() => fireEvent.click(screen.getByRole("radio", { name: entry })));
-const frames = (ms: number) =>
-  act(async () => {
-    vi.advanceTimersByTime(ms);
-  });
+const FRAME_MS = 16;
+/** Plays the frames of `ms`, each in an `act` of its own: the page draws between two frames, as in a browser. */
+const frames = async (ms: number) => {
+  for (let done = 0; done < ms; done += FRAME_MS) {
+    await act(async () => {
+      vi.advanceTimersByTime(FRAME_MS);
+    });
+  }
+};
 
 beforeEach(() => {
   useTried.getState().forget();

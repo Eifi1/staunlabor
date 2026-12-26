@@ -31,6 +31,8 @@ export interface Card {
   question: number;
   block: number;
   kind: Kind | "first";
+  /** The right key: 0 the left one, 1 the right one. */
+  key: number;
 }
 
 /** The engine's `Answer`. */
@@ -121,7 +123,7 @@ function digits(seed: number, count: number): number[] {
 }
 
 /** The right key: 0 (left) for smaller and for odd, 1 (right) for larger and for even. */
-export function answerTo(digit: number, question: number): number {
+function answerTo(digit: number, question: number): number {
   return Number(question === 0 ? digit > MIDDLE : digit % 2 === 0);
 }
 
@@ -135,7 +137,7 @@ export function session(seed: number, count: number): Card[] {
     return digits((seed + block * BLOCK) >>> 0, size + 1).map((digit, i): Card => {
       const question = mixed ? Math.floor(i / 2) % 2 : [0, 1, 0, 1, 0][block];
       const kind = i === 0 ? "first" : !mixed ? "alone" : i % 2 ? "same" : "new";
-      return { digit, question, block, kind };
+      return { digit, question, block, kind, key: answerTo(digit, question) };
     });
   });
 }

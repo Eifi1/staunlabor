@@ -124,8 +124,8 @@ interface Plot {
   hours: number;
 }
 
-const WEEK: Plot = { width: 500, height: 236, left: 46, right: 484, top: 40, bottom: 204, hours: WEEK_H };
-const GROWTH: Plot = { width: 460, height: 246, left: 46, right: 444, top: 40, bottom: 212, hours: 72 };
+const WEEK: Plot = { width: 500, height: 236, left: 46, right: 474, top: 40, bottom: 204, hours: WEEK_H };
+const GROWTH: Plot = { width: 460, height: 246, left: 46, right: 434, top: 40, bottom: 212, hours: 72 };
 
 const plotX = (plot: Plot, hours: number) => plot.left + (hours / plot.hours) * (plot.right - plot.left);
 const plotY = (plot: Plot, gbq: number) => plot.bottom - (gbq / START_GBQ) * (plot.bottom - plot.top);
@@ -139,7 +139,7 @@ function Axes({ plot, every, names }: { plot: Plot; every: number; names: readon
   const ticks = Array.from({ length: plot.hours / every + 1 }, (_, k) => k * every);
   return (
     <>
-      <g fontSize={13} className="fill-current">
+      <g fontSize={14} className="fill-current">
         <text x={8} y={20}>
           GBq
         </text>

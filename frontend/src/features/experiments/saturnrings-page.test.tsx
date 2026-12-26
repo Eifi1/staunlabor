@@ -65,10 +65,9 @@ describe("Saturn's rings", () => {
     expect(view.textContent).toBe("t = 0.0 h");
     vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
     press("Start");
-    act(() => {
-      vi.advanceTimersByTime(500);
-    });
-    expect(view.textContent).not.toBe("t = 0.0 h");
+    // Half a second; a frame at a time, as each goes on from the one drawn before it.
+    for (let frame = 0; frame < 32; frame++) act(() => void vi.advanceTimersByTime(16));
+    expect(Number.parseFloat(view.textContent.replace("t = ", ""))).toBeCloseTo(1, 0);
   });
 
   it("show the model as thick as paper where the ring is 30 m thick", async () => {

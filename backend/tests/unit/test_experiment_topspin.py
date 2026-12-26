@@ -84,8 +84,8 @@ def test_a_flat_shot_without_spin_to_the_same_spot_passes_the_net_lower_and_boun
     flat = replace(PAGE, spin_rev_s=0.0, angle_deg=5.1)
     f = e.figures(flat)
     assert f.lands_m == pytest.approx(spot, abs=0.03) and f.over_net_m is not None
-    assert f"{100 * (f.over_net_m - e.NET_HIGH_M):.0f} {f.landing_deg:.0f} {f.kick_m:.1f}" == "23 13 0.8"
-    assert f"{e.figures(PAGE).kick_m:.1f}" == "1.4"
+    assert f"{100 * (f.over_net_m - e.NET_HIGH_M):.0f} {f.landing_deg:.0f} {f.kick_m:.1f}" == "23 13 0.6"
+    assert f"{e.figures(PAGE).kick_m:.1f}" == "1.0"
 
 
 def test_the_force_is_0_33_newtons_59_per_cent_of_the_weight_and_the_skin_runs_at_8_3():
@@ -145,7 +145,7 @@ def test_slow_shots_with_the_most_topspin_go_beyond_what_was_measured():
 def test_the_bounce_on_clay_and_on_grass():
     clay, grass = e.figures(PAGE), e.figures(replace(PAGE, court="grass"))
     assert f"{clay.before_m_s * KMH:.0f} {clay.after_m_s * KMH:.0f} {clay.after_plain_m_s * KMH:.0f}" == "63 47 33"
-    assert f"{clay.kick_m:.1f} {grass.kick_m:.1f}" == "1.4 0.9" and clay.grips and grass.grips
+    assert f"{clay.kick_m:.1f} {grass.kick_m:.1f}" == "1.0 0.7" and clay.grips and grass.grips
     assert e.COURTS["clay"] == (0.85, 0.9)
     # The middle of Cross's ranges for grass, 0.6 to 0.75 and 0.5 to 0.6; and of his 0.1 to 0.3 for most balls that grip.
     assert e.COURTS["grass"] == pytest.approx(((0.6 + 0.75) / 2, (0.5 + 0.6) / 2)) and pytest.approx(0.2) == e.GRIP
@@ -169,8 +169,9 @@ def test_the_ball_flies_on_from_the_bounce():
     landing = e.fly(e.struck(30.0, 10.0, 1.0), e.edge_m_s(40.0))[-1]
     way = e.rebound(PAGE, landing)
     assert (way[0].t_s, way[0].x_m) == (landing.t_s, landing.x_m)
-    # The air takes a little of the height reckoned without it; spin pushes it down too.
-    assert 1.0 < max(m.y_m for m in way) < e.figures(PAGE).kick_m
+    # The height the page states is that of the way it draws; without the air and the spin it would be 1.4 m.
+    assert max(m.y_m for m in way) == e.figures(PAGE).kick_m
+    assert way[0].vy_m_s ** 2 / (2 * e.G) == pytest.approx(1.4, abs=0.05)
     assert way[-1].x_m > e.COURT_M
 
 
@@ -220,7 +221,7 @@ def test_the_german_words_carry_the_page_s_figures():
     for figure in (
         "von 63 auf 47 km/h",
         "33 km/h",
-        "0.9 m statt 1.4 m",
+        "0.7 m statt 1.0 m",
         "6.8° Spielraum statt 8.4°",
         "4.0° statt 4.2°",
     ):

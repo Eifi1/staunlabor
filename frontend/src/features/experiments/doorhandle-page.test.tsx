@@ -85,7 +85,7 @@ describe("the shock from the door handle", () => {
     act(() => fireEvent.click(buttons[5]));
     await says(line("15", "16\u00a0V", null, "under"));
     expect(screen.queryByTestId("spark")).not.toBeInTheDocument();
-    expect(screen.getByText(P.no_gap)).toBeInTheDocument();
+    expect(screen.getByText(P.no_gap.replace(/\u00a0/g, " "))).toBeInTheDocument();
   });
 
   it("says what can be felt after one, three and five steps", async () => {

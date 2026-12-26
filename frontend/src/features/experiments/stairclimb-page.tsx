@@ -121,6 +121,7 @@ function Controls({ setup, onChange }: { setup: Setup; onChange: Change }) {
         step={1}
         digits={0}
         hint={p("pace_hint")}
+        readoutClassName="w-44"
         onChange={(v) => onChange({ pace_min: clamp(v, PACE_MIN) })}
       />
       <SliderField
@@ -234,7 +235,7 @@ function StairclimbPlay({ start, preview = false, paused = false }: { start: Sta
       hint={p("hint")}
       actions={
         <>
-          <RunPauseButton running={running} started={climbed > 0} onRunningChange={run} />
+          <RunPauseButton running={running} started={climbed > 0 && progress < 1} onRunningChange={run} />
           <RestartButton onClick={() => setClimbed(0)} onRunningChange={setRunning} />
         </>
       }

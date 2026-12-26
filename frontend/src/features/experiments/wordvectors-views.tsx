@@ -211,6 +211,9 @@ export function LikenessView({ setup, found }: { setup: Setup; found: Reckoning 
   );
 }
 
+/** Close cells on a phone, or five long words side by side make the table scroll. */
+const CELL = "px-1 sm:px-2";
+
 /** The reckoning in whole numbers: a row for each neighbour that occurs, a column for each word, the result and the answer. */
 export function CountTable({ setup, found }: { setup: Setup; found: Reckoning }) {
   const { t } = useTranslation();
@@ -236,9 +239,9 @@ export function CountTable({ setup, found }: { setup: Setup; found: Reckoning })
     <Table density="compact" aria-label={w("text.table")}>
       <TableHead>
         <TableRow>
-          <TableHeaderCell>{w("text.neighbour")}</TableHeaderCell>
+          <TableHeaderCell className={CELL}>{w("text.neighbour")}</TableHeaderCell>
           {columns.map(({ key, head }) => (
-            <TableHeaderCell key={key} align="end">
+            <TableHeaderCell key={key} align="end" className={CELL}>
               {head}
             </TableHeaderCell>
           ))}
@@ -247,11 +250,11 @@ export function CountTable({ setup, found }: { setup: Setup; found: Reckoning })
       <TableBody>
         {shown.map(({ near, i }) => (
           <TableRow key={near}>
-            <TableHeaderCell scope="row" size="sm">
+            <TableHeaderCell scope="row" size="sm" className={CELL}>
               {w(`near.${near}`)}
             </TableHeaderCell>
             {columns.map(({ key, counts }) => (
-              <TableCell key={key} align="end" className="tabular-nums">
+              <TableCell key={key} align="end" className={`${CELL} tabular-nums`}>
                 {signed(counts[i], 0, locale)}
               </TableCell>
             ))}

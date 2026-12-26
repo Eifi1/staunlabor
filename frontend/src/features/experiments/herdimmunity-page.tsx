@@ -137,7 +137,7 @@ function HerdimmunityPlay({ setup, onSetup }: { setup: Setup; onSetup: (next: Se
       hint={p("hint")}
       actions={
         <>
-          <RunPauseButton running={running && !over} started={round > 0} onRunningChange={go} />
+          <RunPauseButton running={running && !over} started={round > 0 && !over} onRunningChange={go} />
           <RestartButton onClick={() => setRound(0)} onRunningChange={setRunning} />
           <IconAction
             icon={Dices}
@@ -302,7 +302,7 @@ function Hundred({ setup, reached }: { setup: Setup; reached: number | null }) {
           { key: "small", label: f("small"), value: bars[0], digits: 0 },
         ]}
       />
-      <figure className="space-y-1">
+      <figure className="mx-auto w-full max-w-md space-y-1">
         <HundredView bars={bars} marked={reached === null || settled !== setup ? null : tenthOf(reached, count)} />
         <figcaption className="text-center text-caption text-muted">{f("caption")}</figcaption>
       </figure>

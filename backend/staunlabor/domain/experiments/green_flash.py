@@ -293,7 +293,7 @@ def figures(s: Setup) -> GreenflashFigures:
     # The slope of the sun's height over the turned angle, at the moment the red sets.
     near = 0.01
     return GreenflashFigures(
-        green_s=seconds(s, view, -apart),
+        green_s=seconds(s, view, edge_of(view, GREEN_NM)),
         apart_arcsec=apart * 60,
         sinks_arcsec_s=2 * near * 60 / (seconds(s, view, -near) - seconds(s, view, near)),
         strip_arcmin=_strip(view),

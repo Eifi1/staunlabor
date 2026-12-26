@@ -77,10 +77,12 @@ function Flyer() {
   const { handX: x, handY: y, ground } = SKY;
   return (
     <g stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" fill="none">
-      <circle cx={x - 13} cy={y - 22} r={4.5} fill="currentColor" stroke="none" />
+      <circle cx={x - 13} cy={y - 19} r={4.5} fill="currentColor" stroke="none" />
       <polyline
-        points={line([x - 1, y], [x - 13, y - 11], [x - 13, ground - 3], [x - 3, ground - 6], [x + 3, ground - 1])}
+        points={line([x - 13, y - 14], [x - 13, ground - 3], [x - 3, ground - 6], [x + 3, ground - 1])}
+        strokeLinejoin="round"
       />
+      <line x1={x - 1} y1={y} x2={x - 13} y2={y - 10} />
     </g>
   );
 }

@@ -125,7 +125,14 @@ export function TableView({
       onPointerUp={release}
       onPointerCancel={release}
     >
-      <line x1={0} x2={TABLE.width} y1={TABLE.strip} y2={TABLE.strip} stroke="currentColor" strokeOpacity={0.4} />
+      <line
+        x1={-TABLE.width}
+        x2={2 * TABLE.width}
+        y1={TABLE.strip}
+        y2={TABLE.strip}
+        stroke="currentColor"
+        strokeOpacity={0.4}
+      />
       <Ring inner_cm={shown.inner_cm} outer_cm={shown.outer_cm} />
       {reckons && (
         <line

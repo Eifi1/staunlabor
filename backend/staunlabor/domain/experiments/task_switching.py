@@ -58,12 +58,14 @@ _BLOCK = 1_000_003
 @dataclass(frozen=True)
 class Card:
     """One card: its digit, the question (0 smaller or larger, 1 odd or even), the block, and what it counts as: ``alone``, ``same`` or
-    ``new``, or ``first`` where a block begins and nothing is counted."""
+    ``new``, or ``first`` where a block begins and nothing is counted; and its right key."""
 
     digit: int
     question: int
     block: int
     kind: str
+    #: 0 the left one, 1 the right one.
+    key: int
 
 
 @dataclass(frozen=True)
@@ -198,7 +200,7 @@ def session(seed: int, count: int) -> tuple[Card, ...]:
         for i, digit in enumerate(digits((seed + block * _BLOCK) & _MASK, size + 1)):
             question = i // 2 % 2 if mixed else (0, 1, 0, 1, 0)[block]
             kind = "first" if i == 0 else "alone" if not mixed else "same" if i % 2 else "new"
-            cards.append(Card(digit, question, block, kind))
+            cards.append(Card(digit, question, block, kind, answer_to(digit, question)))
     return tuple(cards)
 
 

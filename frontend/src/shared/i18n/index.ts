@@ -85,13 +85,15 @@ export const changeLanguage = bootstrap.changeLanguage;
  *  the fallback, fetched in one wave. */
 export const withWords = bootstrap.withWords;
 
-/** `from` laid into `into`, a nested object into the one already there. */
+/** `from` laid into `into`, a nested object into the one already there. Every object
+ *  in `into` was made here, so it is written to and not copied: a copy for each of
+ *  1045 parts took the review's catalogue half a minute. */
 function mergeWords(into: Words, from: Words): Words {
   for (const [key, value] of Object.entries(from)) {
     const held = into[key];
     into[key] =
       typeof value === "object" && value !== null
-        ? mergeWords(typeof held === "object" && held !== null ? { ...held } : {}, value as Words)
+        ? mergeWords((typeof held === "object" && held !== null ? held : {}) as Words, value as Words)
         : value;
   }
   return into;

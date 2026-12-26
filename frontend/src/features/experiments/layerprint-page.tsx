@@ -144,22 +144,33 @@ function Outcome({ setup, shown }: { setup: Setup; shown: LayerprintFigures }) {
 }
 
 /** How far the print has come, the layers and the thread, the ball and its wall. */
-function Sliders({ setup, onSetup }: { setup: Setup; onSetup: (change: Partial<Setup>) => void }) {
+function Sliders({
+  setup,
+  onSetup,
+  onHold,
+}: {
+  setup: Setup;
+  onSetup: (change: Partial<Setup>) => void;
+  onHold: () => void;
+}) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.layerprint.play.${key}`);
   return (
     <>
-      <SliderField
-        label={p("done")}
-        unit="%"
-        value={setup.done_pct}
-        min={0}
-        max={100}
-        step={0.5}
-        digits={1}
-        hint={p("done_hint")}
-        onChange={(v) => onSetup({ done_pct: clamp(v, [0, 100]) })}
-      />
+      {/* Whoever is in this field stops the print, or the next frame would write over what he types. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("done")}
+          unit="%"
+          value={setup.done_pct}
+          min={0}
+          max={100}
+          step={0.5}
+          digits={1}
+          hint={p("done_hint")}
+          onChange={(v) => onSetup({ done_pct: clamp(v, [0, 100]) })}
+        />
+      </div>
       <SliderField
         label={p("layer")}
         unit="mm"
@@ -302,7 +313,7 @@ function LayerprintCard({ start }: { start: Setup }) {
         </div>
         <div className={SIDE.column}>
           <Outcome setup={setup} shown={shown} />
-          <Sliders setup={setup} onSetup={change} />
+          <Sliders setup={setup} onSetup={change} onHold={() => setRunning(false)} />
         </div>
       </div>
     </WidgetCard>

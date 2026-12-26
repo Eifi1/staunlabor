@@ -115,7 +115,8 @@ describe("the cart that pulls back", () => {
     press("Start");
     pass(20);
     expect(page()).toContain(plain(S.smooth));
-    expect((await drawn()).match(/\b0 N/g)?.length).toBeGreaterThanOrEqual(6);
+    // The three pairs' six numbers and the three sums; they follow one another without a space, so no word boundary parts them.
+    expect((await drawn()).match(/(?<![\d,.])0 N/g)).toHaveLength(9);
   }, 180_000);
 
   it("sets up a check case", async () => {

@@ -114,7 +114,7 @@ export function SceneView({ setup, hour, shown }: { setup: Setup; hour: number; 
       aria-label={t("experiments.warmcity.view_scene")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <rect x={0} y={sky} width={SCENE.width} height={ground - sky} fill={skyColour(height)} />
+      <rect x={-SCENE.width} y={sky} width={3 * SCENE.width} height={ground - sky} fill={skyColour(height)} />
       {height > 0 ? (
         <circle data-testid="sun" cx={20 + 360 * day} cy={166 - 90 * height} r={9} fill="rgb(255,214,64)" />
       ) : (
@@ -202,7 +202,7 @@ export function DayChart({ hour, shown }: { hour: number; shown: WarmcityFigures
         <circle key={key} cx={x(hour)} cy={y(at(curve, hour))} r={5} fill={colour} stroke="currentColor" />
       ))}
       {ticks.map((celsius) => (
-        <text key={celsius} x={DAY.left - 6} y={y(celsius) + 4} fontSize={12} textAnchor="end" className="fill-current">
+        <text key={celsius} x={DAY.left - 9} y={y(celsius) + 4} fontSize={12} textAnchor="end" className="fill-current">
           {formatNumber(celsius, 0, locale)}
         </text>
       ))}
@@ -259,12 +259,13 @@ export function CausesChart({ alone, together }: { alone: Causes; together: numb
             height={11}
             fill={hue(key === "together" ? 1 : 0)}
           />
+          {/* The axis stands beside the bars only: drawn through, it cut the words above them. */}
+          <path d={`M${x(0)},21 v17`} stroke="currentColor" />
           <text x={x(Math.max(0, value)) + 6} y={34} fontSize={13} fontWeight={600} className="fill-current">
             {degrees(value, locale)}
           </text>
         </g>
       ))}
-      <path d={`M${x(0)},22 V${rows.length * BARS.row}`} stroke="currentColor" />
     </svg>
   );
 }

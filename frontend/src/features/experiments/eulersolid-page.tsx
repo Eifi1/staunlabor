@@ -86,18 +86,21 @@ export function EulersolidPreview({ paused }: PreviewProps) {
   return <SolidView setup={{ ...FOOTBALL, cuts }} view={{ ...START, yaw: (START.yaw + PACE_DEG_S * time) % FULL }} />;
 }
 
-/** The line itself, how many corners and roofs, from where one looks, and what is counted. */
+/** The line itself, how many corners and roofs, from where one looks, and what is counted. Whoever is in the field of the way
+ *  round stops the turning (`onHold`), or the next frame would write over what he types. */
 function Controls({
   setup,
   onSetup,
   view,
   onView,
+  onHold,
   shown,
 }: {
   setup: Setup;
   onSetup: (change: Partial<Setup>) => void;
   view: View;
   onView: (change: Partial<View>) => void;
+  onHold: () => void;
   shown: EulersolidFigures;
 }) {
   const { t } = useTranslation();
@@ -142,17 +145,19 @@ function Controls({
         hint={p("roofs_hint")}
         onChange={(v) => onSetup({ roofs: Math.round(clamp(v, [0, faces])) })}
       />
-      <SliderField
-        label={p("yaw")}
-        unit="°"
-        value={view.yaw}
-        min={YAW[0]}
-        max={YAW[1]}
-        step={1}
-        digits={0}
-        hint={p("yaw_hint")}
-        onChange={(v) => onView({ yaw: clamp(v, YAW) })}
-      />
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("yaw")}
+          unit="°"
+          value={view.yaw}
+          min={YAW[0]}
+          max={YAW[1]}
+          step={1}
+          digits={0}
+          hint={p("yaw_hint")}
+          onChange={(v) => onView({ yaw: clamp(v, YAW) })}
+        />
+      </div>
       <SliderField
         label={p("tilt")}
         unit="°"
@@ -247,6 +252,7 @@ function EulersolidCard({ start }: { start: Setup }) {
               if (part.yaw !== undefined) setRunning(false);
               setView((v) => ({ ...v, ...part }));
             }}
+            onHold={() => setRunning(false)}
             shown={shown}
           />
         </div>

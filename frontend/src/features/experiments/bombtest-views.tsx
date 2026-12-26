@@ -213,7 +213,13 @@ export function ChainView({
         {words("bright")}
       </text>
       {hasSensor && (
-        <text x={SCENE.first} y={SCENE.height - 12} fontSize={14} className="fill-current">
+        <text
+          x={(SCENE.first + SCENE.last) / 2}
+          y={SCENE.height - 12}
+          fontSize={14}
+          textAnchor="middle"
+          className="fill-current"
+        >
           {words("sensor")}
         </text>
       )}

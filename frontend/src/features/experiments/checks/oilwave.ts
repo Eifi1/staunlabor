@@ -13,7 +13,7 @@ const HALF = { tex: "T", key: "oilwave_T", unit: "s" };
 
 /** Where a wave can live on a viscous fluid with an elastic skin: both stresses on the surface naught. */
 const FULL = {
-  tex: String.raw`\begin{gathered} (\varrho s + 2\eta k^2 + kA)(\eta m^2 + \eta k^2 + mP) \\ {} = k^2\,(2\eta m + A)(2\eta k + P) \\ m^2 = k^2 + \varrho s/\eta \\ A = \frac{\varrho g + \sigma k^2}{s}, \quad P = \frac{E k^2}{s} \end{gathered}`,
+  tex: String.raw`\begin{gathered} (\varrho s + 2\eta k^2 + kA) \\ {} \cdot (\eta m^2 + \eta k^2 + mP) \\ {} = k^2\,(2\eta m + A)(2\eta k + P) \\ m^2 = k^2 + \varrho s/\eta \\ A = \frac{\varrho g + \sigma k^2}{s}, \quad P = \frac{E k^2}{s} \end{gathered}`,
   symbols: [
     { tex: "s", key: "oilwave_s", unit: "1/s" },
     { tex: "m", key: "oilwave_m", unit: "1/m" },

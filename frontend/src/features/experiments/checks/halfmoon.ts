@@ -19,7 +19,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [LIGHT, MISSING, ANGLE],
   },
   half_light: {
-    tex: String.raw`\begin{gathered} 0.026\,\alpha + 4\cdot10^{-9}\,\alpha^4 = 2.5\,\lg 2, \\ d = \frac{\alpha}{360^\circ}\,S \end{gathered}`,
+    tex: String.raw`\begin{gathered} 0.026\,\alpha + 4\cdot10^{-9}\,\alpha^4 \\ {} = 2.5\,\lg 2, \\ d = \frac{\alpha}{360^\circ}\,S \end{gathered}`,
     symbols: [ANGLE, { tex: "d", key: "halfmoon_d", unit: "d" }, { tex: "S", key: "halfmoon_S", unit: "d" }],
   },
   last_degrees: {

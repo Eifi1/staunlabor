@@ -224,7 +224,8 @@ function ArchimedesCard({ start }: { start: Setup }) {
             </figcaption>
           </figure>
         </div>
-        <div className={SIDE.column}>
+        {/* A field entered while the cut runs is the reader's: the cut stops where the slider says it is. */}
+        <div className={SIDE.column} onFocusCapture={() => running && stop()}>
           <Controls
             setup={setup}
             onSetup={(part) => {

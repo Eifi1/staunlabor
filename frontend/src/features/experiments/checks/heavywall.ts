@@ -29,7 +29,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   hole: {
-    tex: String.raw`\begin{aligned} \Delta R &= 10\,\lg\!\left(1 + s\,(10^{R/10} - 1)\right) \\ s &= 0.0001 \end{aligned}`,
+    tex: String.raw`\begin{aligned} \Delta R ={}& 10\,\lg\big(1 \\ &+ s\,(10^{R/10} - 1)\big) \\ s ={}& 0.0001 \end{aligned}`,
     symbols: [{ tex: String.raw`\Delta R`, key: "heavywall_loss", unit: "dB" }, { tex: "s", key: "heavywall_s" }, R],
   },
   even: {

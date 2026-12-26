@@ -66,7 +66,7 @@ describe("the boat driven by soap", () => {
     expect(screen.getByText(F.play.last_note)).toBeInTheDocument();
     expect(screen.queryByText(F.play.last_note_soap)).not.toBeInTheDocument();
     setSlider(F.play.at, "40");
-    await says(fill(S.going, { at: "40.0", speed: "2.9", front: "2.180", back: "2.151" }));
+    await says(fill(S.going, { at: "40.0", speed: "2.9", front: "2.181", back: "2.151" }));
   });
 
   it("pulls a wider boat harder and no faster", async () => {

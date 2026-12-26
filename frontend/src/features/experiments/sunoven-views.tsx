@@ -211,7 +211,8 @@ export function WarmingChart({
           textAnchor="middle"
           className="fill-current"
         >
-          {formatNumber((horizon * k) / 4, 0, locale)}
+          {/* A quarter of 10 is 2.5: rounded, the ticks read 3, 5, 8. */}
+          {formatNumber((horizon * k) / 4, Number.isInteger(horizon / 4) ? 0 : 1, locale)}
         </text>
       ))}
       <text x={WARM.right} y={WARM.base + 38} fontSize={13} textAnchor="end" className="fill-current">

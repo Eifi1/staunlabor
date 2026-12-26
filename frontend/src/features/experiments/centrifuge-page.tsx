@@ -155,6 +155,7 @@ function Sliders({ setup, onChange }: { setup: Setup; onChange: (key: keyof Setu
         step={step}
         digits={digits}
         marks={marks}
+        readoutClassName={key === "rpm" ? "w-36" : undefined}
         hint={t(`experiments.centrifuge.play.${key}_hint`)}
         onChange={(v) => onChange(key, clamp(v, low, high))}
       />

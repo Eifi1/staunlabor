@@ -127,6 +127,17 @@ describe("solids that fill space", () => {
     expect(drawn()).toEqual(set);
   });
 
+  it("stands still as soon as a reader enters the angle's field", async () => {
+    renderWithProviders(<SpacefillPage />);
+    await ring();
+    press(P.start);
+    run(10);
+    act(() => screen.getByRole("slider", { name: P.yaw }).focus());
+    const held = drawn();
+    run(10);
+    expect(drawn()).toEqual(held);
+  });
+
   it("sets up a case", async () => {
     renderWithProviders(<SpacefillPage />);
     await ring();

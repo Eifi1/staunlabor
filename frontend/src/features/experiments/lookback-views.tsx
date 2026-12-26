@@ -433,7 +433,14 @@ export function HorizonChart() {
       {things.map(({ travel_yr: travel, distance_ly: far }, k) => (
         <g key={FAR_THINGS[k]}>
           <circle cx={x(travel / 1e9)} cy={y(far / 1e9)} r={5} fill={hue(THING_HUE)} />
-          <text x={x(travel / 1e9) - 11} y={y(far / 1e9) + 5} fontSize={14} textAnchor="end" className="fill-current">
+          {/* The nearest one stands where the curve is still flat: its name goes above the line. */}
+          <text
+            x={x(travel / 1e9) - 11}
+            y={y(far / 1e9) + (k === 0 ? -4 : 5)}
+            fontSize={14}
+            textAnchor="end"
+            className="fill-current"
+          >
             {t(`experiments.lookback.targets.${FAR_THINGS[k]}`)}
           </text>
         </g>

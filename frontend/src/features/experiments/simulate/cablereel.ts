@@ -120,6 +120,8 @@ export interface Course {
   rows: number[][];
   lasting_s: number | null;
   short_s: number | null;
+  /** The voltage the whole cable keeps for itself at each row, V. */
+  lost_v: number[];
 }
 
 /** The warming from the moment of switching on: until 160 °C, until nothing changes any more, or for eight hours. */
@@ -162,11 +164,11 @@ export function course(setup: Setup): Course {
     rows.push(row);
     if (short !== null || Math.max(...row.map((c1, k) => Math.abs(c1 - was[k]))) < STILL_K) break;
   }
-  return { rows, lasting_s: lasting, short_s: short };
+  return { rows, lasting_s: lasting, short_s: short, lost_v: rows.map((row) => lostV(setup, row)) };
 }
 
 /** The voltage the whole cable keeps for itself at a row of temperatures, V. */
-export function lostV(setup: Setup, row: readonly number[]): number {
+function lostV(setup: Setup, row: readonly number[]): number {
   const ohms = sum(lengthsM(setup.layers).map((m, k) => m * PAIR_OHM * (1 + RISE * (row[k] - 20))));
   return (setup.watts / MAINS_V) * ohms;
 }

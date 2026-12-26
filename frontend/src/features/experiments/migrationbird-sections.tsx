@@ -52,7 +52,7 @@ export function MigrationbirdModel() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{aligned} \cos\frac{d}{R} = {}& \sin\varphi_1\sin\varphi_2 \\ & + \cos\varphi_1\cos\varphi_2\cos\lambda_{12} \end{aligned}`}
+        tex={String.raw`\begin{gathered} \cos\frac{d}{R} = \sin\varphi_1\sin\varphi_2 \\ {} + \cos\varphi_1\cos\varphi_2\cos\lambda_{12} \end{gathered}`}
         reads={p("model.shortest")}
         symbols={[
           symbol("d", "d", "km"),

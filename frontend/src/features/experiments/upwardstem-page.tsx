@@ -171,25 +171,30 @@ function Controls({
   hour,
   onChange,
   onHour,
+  onHold,
 }: {
   setup: Setup;
   hour: number;
   onChange: (change: Partial<Setup>) => void;
   onHour: (hour: number) => void;
+  onHold: () => void;
 }) {
   const { p } = useWords();
   return (
     <>
-      <SliderField
-        label={p("hour")}
-        unit="h"
-        value={hour}
-        min={0}
-        max={DAY_H}
-        step={0.1}
-        digits={1}
-        onChange={(v) => onHour(clamp(v, [0, DAY_H]))}
-      />
+      {/* A number typed while the clock runs would be overwritten by the next frame: the reader in the field stops it. */}
+      <div onFocus={onHold}>
+        <SliderField
+          label={p("hour")}
+          unit="h"
+          value={hour}
+          min={0}
+          max={DAY_H}
+          step={0.1}
+          digits={1}
+          onChange={(v) => onHour(clamp(v, [0, DAY_H]))}
+        />
+      </div>
       <SliderField
         label={p("tilt")}
         unit="°"
@@ -390,7 +395,7 @@ function UpwardstemPlay({ start }: { start: Setup }) {
         </div>
         <div className={SIDE.column}>
           <StatusLine setup={setup} shown={shown} />
-          <Controls setup={setup} hour={hour} onChange={change} onHour={pick} />
+          <Controls setup={setup} hour={hour} onChange={change} onHour={pick} onHold={() => setRunning(false)} />
           <Tiles setup={setup} shown={shown} />
         </div>
       </div>

@@ -268,7 +268,7 @@ function RunAxes({ reach }: { reach: number }) {
           {t("experiments.autopilot.chart.foot")}
         </text>
         {marks.map(([y, text]) => (
-          <text key={y} x={CHART.left - 6} y={y + 4} textAnchor="end">
+          <text key={y} x={CHART.left - 9} y={y + 4} textAnchor="end">
             {text}
           </text>
         ))}

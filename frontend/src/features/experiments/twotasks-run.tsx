@@ -16,7 +16,6 @@ import { Figures, WidgetCard } from "@/shared/ui/widget";
 import {
   COUNTS,
   EXHIBIT_SEED,
-  answerTo,
   compare,
   session,
   type Answer,
@@ -58,7 +57,7 @@ const IDLE: Run = { seed: EXHIBIT_SEED - 1, phase: "idle", cards: [], at: 0, ans
 function answered(run: Run, key: number, ms: number): Run {
   if (run.phase !== "card") return run;
   const card = run.cards[run.at];
-  const right = key === answerTo(card.digit, card.question);
+  const right = key === card.key;
   const next = run.cards[run.at + 1];
   return {
     ...run,

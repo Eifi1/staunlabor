@@ -141,7 +141,7 @@ export function PaceChart({ sheet, shown }: { sheet: Sheet; shown: InvisibleinkF
       <circle cx={now} cy={y(shown.paper_delta)} r={5} fill={hue(1)} stroke="currentColor" />
       <circle cx={now} cy={y(shown.ink_delta)} r={5} fill={hue(0)} stroke="currentColor" />
       {[0, 20, 40, 60].map((delta) => (
-        <text key={delta} x={PACE.left - 6} y={y(delta) + 4} fontSize={12} textAnchor="end" className="fill-current">
+        <text key={delta} x={PACE.left - 9} y={y(delta) + 4} fontSize={12} textAnchor="end" className="fill-current">
           {formatNumber(delta, 0, locale)}
         </text>
       ))}

@@ -84,9 +84,8 @@ describe("the drop on the pane", () => {
     pick(R.play.surfaces.teflon);
     vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
     press("Start");
-    act(() => {
-      vi.advanceTimersByTime(4000);
-    });
+    // Frame by frame, each drawn before the next: one jump of four seconds would be drawn once only.
+    for (let k = 0; k < 250; k += 1) act(() => void vi.advanceTimersByTime(16));
     const drop = Number(screen.getByTestId("drop").getAttribute("cy"));
     // 15 cm at one and a half units a millimetre, from 45 on.
     expect(drop).toBeCloseTo(270, 5);

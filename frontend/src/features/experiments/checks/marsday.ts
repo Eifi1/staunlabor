@@ -6,7 +6,7 @@ const S = { tex: "S", key: "marsday_S", unit: "d" };
 
 export const CHECKS = exhibitChecks(cases, {
   spirit: {
-    tex: String.raw`\begin{gathered} M = \frac{2453008.07471 - 2451549.5}{1.0274912517} \\ {} + 44796 - 0.0009626 \\ h = 24\,(M - \lfloor M\rfloor) \end{gathered}`,
+    tex: String.raw`\begin{gathered} M = \frac{\begin{gathered} 2453008.07471 \\ {} - 2451549.5 \end{gathered}}{1.0274912517} \\ {} + 44796 - 0.0009626 \\ h = 24\,(M - \lfloor M\rfloor) \end{gathered}`,
     symbols: [{ tex: "M", key: "marsday_M" }, H],
   },
   landing: {

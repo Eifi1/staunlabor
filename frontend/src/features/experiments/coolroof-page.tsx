@@ -156,6 +156,7 @@ function CoolroofControls({ roof, onChange }: { roof: Roof; onChange: (next: Par
           step={step}
           digits={digits}
           hint={p(`${key}_hint`)}
+          readoutClassName={key === "noon_w_m2" ? "w-36" : undefined}
           onChange={(v) => onChange({ ...roof, [key]: Math.min(hi, Math.max(lo, v)) / per })}
         />
       ))}

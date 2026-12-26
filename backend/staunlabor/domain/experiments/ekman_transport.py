@@ -53,6 +53,8 @@ LATITUDE_DEG = (10.0, 60.0)
 LAYER_M = (20.0, 100.0)
 MOST_DAYS = 40.0
 FARTHEST_KM = 1000.0
+#: Where the page's floats lie before the wind, km off the coast.
+FLOATS_KM = (10.0, 40.0, 70.0, 100.0)
 #: Halvings in the search for where a bit of water went: from 3000 km to a millionth of a millimetre.
 HALVINGS = 60
 
@@ -184,6 +186,8 @@ class UpwellingFigures:
     #: How deep the wind reaches, and the speed of the water at the surface in Ekman's spiral.
     reach_m: float
     drift_m_s: float
+    #: Where the floats of the page are now, km off the coast.
+    floats_km: tuple[float, ...]
 
 
 def figures(coast: Coast, days: float) -> UpwellingFigures:
@@ -205,4 +209,5 @@ def figures(coast: Coast, days: float) -> UpwellingFigures:
         front_km=_front_m(coast, days) / KM_M,
         reach_m=reach,
         drift_m_s=math.sqrt(2) * math.pi * transport / reach,
+        floats_km=tuple(water_km(coast, days, start) for start in FLOATS_KM),
     )

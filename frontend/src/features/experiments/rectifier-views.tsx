@@ -208,11 +208,11 @@ export function WaveChart({ supply, cycles }: { supply: Supply; cycles: number }
   const hue = useChartHue();
   const drawn = useMemo(() => waves(supply), [supply]);
   const now = waveX(cycles % 2);
-  const rows = [
+  const rows: { key: keyof typeof drawn; colour: string; width: number; dash?: string }[] = [
     { key: "source", colour: "currentColor", width: 1.5, dash: "4 3" },
-    { key: "fed", colour: hue(0), width: 3, dash: undefined },
-    ...(supply.diodes === 0 ? [] : [{ key: "shut", colour: hue(1), width: 3, dash: undefined }]),
-  ] as const;
+    { key: "fed", colour: hue(0), width: 3 },
+    ...(supply.diodes === 0 ? [] : [{ key: "shut" as const, colour: hue(1), width: 3 }]),
+  ];
   return (
     <svg
       viewBox={`0 0 ${WAVE.width} 256`}
@@ -300,7 +300,13 @@ export function CapacitorChart({ supply }: { supply: Supply }) {
           </text>
         ))}
         {[0.1, 1, 10, 100, 1000, 10_000].map((uf) => (
-          <text key={uf} x={fieldX(uf)} y={FIELD.base + 16} textAnchor="middle">
+          <text
+            key={uf}
+            x={fieldX(uf)}
+            y={FIELD.base + 16}
+            textAnchor={uf === 10_000 ? "end" : "middle"}
+            dx={uf === 10_000 ? 10 : 0}
+          >
             {formatNumber(uf, uf < 1 ? 1 : 0, locale)}
           </text>
         ))}

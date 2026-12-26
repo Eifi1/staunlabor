@@ -27,7 +27,7 @@ const NBSP = "\u00a0";
 /** The hues of the model and the protein, of the measured egg white and of the measured whole egg. */
 const HUES = { own: 0, white: 1, whole: 2 } as const;
 /** What is drawn in its own colour, by day and by night: egg white, snow, yolk's fat, and the words on the snow. */
-const EGG = { liquid: "#e8d98c", snow: "#fffdf6", fat: "#e6a100", words: "#33302a" } as const;
+const EGG = { liquid: "#cfd6c4", snow: "#fffdf6", fat: "#e6a100", words: "#33302a" } as const;
 
 /** The first drawing in its own units: a glass 8 cm wide, 20 units to a centimetre, and the microscope's circle. */
 const GLASS = { width: 360, height: 250, left: 14, foot: 232, unit: 20, across_cm: 8, tall_cm: 9.6 } as const;

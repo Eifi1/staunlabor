@@ -42,7 +42,7 @@ export function RiverstonesModel() {
         symbols={[{ tex: String.raw`D_\text{max}`, meaning: s("Dmax") }, depth, slope]}
       />
       <Equation
-        tex={String.raw`\begin{aligned} w &= \frac{1.65\, g D^2}{18\nu + \sqrt{0.75 \cdot 1.65\, g D^3}} \\ w &< \sqrt{g\, h\, S} \end{aligned}`}
+        tex={String.raw`\begin{aligned} w &= \frac{1.65\, g D^2}{18\nu + \sqrt{0.75 \cdot 1.65\, g D^3}} \\[6pt] w &< \sqrt{g\, h\, S} \end{aligned}`}
         reads={m("floats")}
         symbols={[
           { tex: "w", meaning: s("w") },

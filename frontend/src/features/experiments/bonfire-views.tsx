@@ -36,7 +36,6 @@ export function useBonfireWords() {
 
 /** The scene from the side: the ground's line, the room for it, px, and the least heights it holds, m. */
 const SIDE_VIEW = { left: 14, wide: 332, ground: 112, tall: 98 } as const;
-const PERSON_M = 1.75;
 const BOARD_M = 2;
 /** The room left of the fire and right of the person's front, m. */
 const MARGIN_M = { fire: 0.4, person: 0.9 } as const;

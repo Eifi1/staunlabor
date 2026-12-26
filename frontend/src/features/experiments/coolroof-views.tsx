@@ -189,7 +189,8 @@ const SPECTRUM = {
   base: 230,
   from: 4,
   to: 30,
-  most: 14,
+  /** A black surface at 45 °C, the hottest air the page takes, sends 42 at most. */
+  most: 45,
 } as const;
 const PER_UM = 0.25;
 const UM = 1e-6;
@@ -256,7 +257,7 @@ export function SpectrumChart({ roof }: { roof: Roof }) {
       />
       <path d={`M${roofLine.join(" L")}`} fill="none" stroke={hue(0)} strokeWidth={3.5} />
       <path d={`M${skyLine.join(" L")}`} fill="none" stroke="currentColor" strokeWidth={2} strokeDasharray="5 3" />
-      {[0, 5, 10].map((power) => (
+      {[0, 20, 40].map((power) => (
         <text
           key={power}
           x={SPECTRUM.left - 6}

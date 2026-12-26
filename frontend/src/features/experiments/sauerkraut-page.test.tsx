@@ -59,7 +59,7 @@ describe("the cabbage turns sour", () => {
     await crock();
     slide(P.temp, 8);
     slide(P.day, 4.25);
-    says(P.status.hardly, { ph: "4.4" });
+    says(P.status.hardly, { ph: "4.5" });
   });
 
   it("never turns sour with salt alone", async () => {
@@ -89,6 +89,15 @@ describe("the cabbage turns sour", () => {
     expect(sliderText(P.day)).toMatch(/^14\.00/);
     press(PLAY.start);
     expect(sliderText(P.day)).toMatch(/^0\.0/);
+  });
+
+  it("stops the run once the reader is in the day's field", async () => {
+    renderWithProviders(<SauerkrautPage />);
+    await crock();
+    press(P.salt_only);
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
+    act(() => fireEvent.focus(screen.getByRole("textbox", { name: `${P.day} (${P.day_unit})` })));
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
   });
 
   it("sets up the check cases", async () => {

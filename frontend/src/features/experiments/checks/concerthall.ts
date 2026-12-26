@@ -14,7 +14,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [DISTANCE, REVERB, VOLUME],
   },
   forty: {
-    tex: String.raw`\begin{aligned} G &= 10 \lg\!\left(\frac{100}{r^2} + 2.08\, e^{-0.02\, r}\right) \\ &\approx 0\ \mathrm{dB} \end{aligned}`,
+    tex: String.raw`\begin{aligned} G = {}& 10 \lg\!\biggl(\frac{100}{r^2} \\ & + 2.08\, e^{-0.02\, r}\biggr) \\ \approx {}& 0\ \mathrm{dB} \end{aligned}`,
     symbols: [STRENGTH, DISTANCE, LG],
   },
   decay: {

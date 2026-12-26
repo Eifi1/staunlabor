@@ -90,13 +90,17 @@ describe("the wind along the coast", () => {
     motion(false);
     // The frames are taken by hand: each call lets 50 ms pass.
     let now = 0;
-    let waiting: FrameRequestCallback[] = [];
-    vi.stubGlobal("requestAnimationFrame", (call: FrameRequestCallback) => waiting.push(call));
-    vi.stubGlobal("cancelAnimationFrame", () => {});
+    let id = 0;
+    const waiting = new Map<number, FrameRequestCallback>();
+    vi.stubGlobal("requestAnimationFrame", (call: FrameRequestCallback) => {
+      waiting.set(++id, call);
+      return id;
+    });
+    vi.stubGlobal("cancelAnimationFrame", (gone: number) => void waiting.delete(gone));
     const pass = (frames: number) => {
       for (let k = 0; k < frames; k += 1) {
-        const calls = waiting;
-        waiting = [];
+        const calls = [...waiting.values()];
+        waiting.clear();
         now += 50;
         act(() => calls.forEach((call) => call(now)));
       }

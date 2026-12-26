@@ -8,7 +8,7 @@ const PRESSURE = { tex: "P_e", key: "starspectrum_Pe", unit: "Pa" };
 
 export const CHECKS = exhibitChecks(cases, {
   peak: {
-    tex: String.raw`n(T) = (1 - y)\,4\,e^{-E/(kT)} \to \max`,
+    tex: String.raw`\begin{gathered} n(T) = (1 - y)\,4\,e^{-E/(kT)} \\ n(T) \to \max \end{gathered}`,
     symbols: [{ tex: "n", key: "starspectrum_n" }, { tex: "y", key: "starspectrum_y" }, STEP, THERMAL],
   },
   hydrogen: {

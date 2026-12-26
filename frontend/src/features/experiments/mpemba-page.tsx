@@ -32,9 +32,8 @@ import {
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 
-/** One experiment, whatever its hours, takes this long to watch, s; a frame counts for this much at most. */
+/** One experiment, whatever its hours, takes this long to watch, s. */
 const PLAY_S = 12;
-const LONGEST_FRAME_S = 0.1;
 /** The preview's experiment of the series, how long it takes, s, where it starts and when it begins again, in shares of an experiment:
  *  4.5 s in, when its picture is taken, the hot water has its first ice and the cold one is still liquid. */
 const PREVIEW = { run: 1, play_s: 17, from: 0.05, round: 1.15 } as const;
@@ -245,9 +244,7 @@ function MpembaPlay({ start }: { start: MpembaRequest }) {
   const minute = share * longest(shown);
   const played = over ? run + 1 : run;
 
-  useFrameLoop(running && !over, (dt) =>
-    setShare((before) => Math.min(1, before + Math.min(LONGEST_FRAME_S, dt) / PLAY_S)),
-  );
+  useFrameLoop(running && !over, (dt) => setShare((before) => Math.min(1, before + dt / PLAY_S)));
 
   /** Another beaker or freezer: the experiments so far are worked out anew, this one to its end. */
   const change = (next: Partial<Setup>) => {

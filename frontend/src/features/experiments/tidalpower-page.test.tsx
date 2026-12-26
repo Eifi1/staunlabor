@@ -32,7 +32,10 @@ function fakeFrames() {
   let now = 0;
   let waiting: FrameRequestCallback[] = [];
   vi.stubGlobal("requestAnimationFrame", (call: FrameRequestCallback) => waiting.push(call));
-  vi.stubGlobal("cancelAnimationFrame", () => {});
+  // As in a browser: a frame called off never comes, or the paused loop would run on.
+  vi.stubGlobal("cancelAnimationFrame", () => {
+    waiting = [];
+  });
   return (frames: number) => {
     for (let k = 0; k < frames; k += 1) {
       const calls = waiting;

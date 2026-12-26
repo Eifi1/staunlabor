@@ -286,16 +286,19 @@ function SauerkrautPlay({ start }: { start: Crock }) {
         </div>
         <div className={SIDE.column}>
           <StatusLine now={now} ends={ends} lactic={crock.lactic} />
-          <SliderField
-            label={p("day")}
-            unit={p("day_unit")}
-            value={day}
-            min={DAYS[0]}
-            max={DAYS[1]}
-            step={0.25}
-            digits={2}
-            onChange={goTo}
-          />
+          {/* Whoever is in the day's field stops the run, or the next frame would write over what he types. */}
+          <div onFocusCapture={() => setRunning(false)}>
+            <SliderField
+              label={p("day")}
+              unit={p("day_unit")}
+              value={day}
+              min={DAYS[0]}
+              max={DAYS[1]}
+              step={0.25}
+              digits={2}
+              onChange={goTo}
+            />
+          </div>
           <Controls crock={crock} onChange={(change) => setCrock((was) => ({ ...was, ...change }))} />
           <Tiles now={now} ends={ends} />
         </div>

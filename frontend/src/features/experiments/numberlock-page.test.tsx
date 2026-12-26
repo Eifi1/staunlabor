@@ -26,10 +26,15 @@ const choose = (name: string) => act(() => fireEvent.click(screen.getByRole("rad
 const turn = (wheel: number, times: number) => {
   for (let k = 0; k < times; k++) press(fill(P.up, { wheel: String(wheel) }));
 };
-const frames = (ms: number) =>
-  act(async () => {
-    vi.advanceTimersByTime(ms);
-  });
+const FRAME_MS = 16;
+/** Plays the frames of `ms`, each in an `act` of its own: the page draws between two frames, as in a browser. */
+const frames = async (ms: number) => {
+  for (let done = 0; done < ms; done += FRAME_MS) {
+    await act(async () => {
+      vi.advanceTimersByTime(FRAME_MS);
+    });
+  }
+};
 const fakeFrames = () => vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
 
 beforeEach(() => {

@@ -36,7 +36,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   volume: {
-    tex: String.raw`\int_0^h \varphi\,\mathrm{d}x = \varphi_0\,H = 0.45 \cdot 80\ \text{mm}`,
+    tex: String.raw`\begin{aligned} \int_0^h \varphi\,\mathrm{d}x &= \varphi_0\,H \\ &= 0.45 \cdot 80\ \text{mm} \end{aligned}`,
     symbols: [
       SHARE,
       { tex: "x", key: "centrifuge_x", unit: "mm" },

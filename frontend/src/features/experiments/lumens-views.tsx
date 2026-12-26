@@ -161,7 +161,7 @@ export function LampView({ lamp, f }: { lamp: Lamp; f: LampFigures }) {
 }
 
 /** The charts' frame in their own units. */
-const CHART = { width: 330, height: 212, left: 34, right: 316, top: 48, base: 170 } as const;
+const CHART = { width: 330, height: 212, left: 34, right: 302, top: 48, base: 170 } as const;
 const tall = CHART.base - CHART.top;
 
 const points = (list: readonly (readonly [number, number])[]) =>

@@ -92,7 +92,10 @@ describe("the bird that keeps its home clock", () => {
     let now = 0;
     let waiting: FrameRequestCallback[] = [];
     vi.stubGlobal("requestAnimationFrame", (call: FrameRequestCallback) => waiting.push(call));
-    vi.stubGlobal("cancelAnimationFrame", () => {});
+    // Only one loop asks for frames here: calling one off empties the queue, or the landed bird would set out again.
+    vi.stubGlobal("cancelAnimationFrame", () => {
+      waiting = [];
+    });
     const pass = (frames: number) => {
       for (let k = 0; k < frames; k += 1) {
         const calls = waiting;

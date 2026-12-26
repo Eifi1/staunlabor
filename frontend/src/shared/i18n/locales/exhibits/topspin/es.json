@@ -40,7 +40,7 @@
         "after_tile": "Velocidad tras el bote",
         "after_note": "antes {{before}}; con igual caída sin efecto {{plain}} km/h",
         "kick_tile": "Después sube hasta",
-        "kick_note": "calculado sin aire",
+        "kick_note": "calculado con aire y efecto",
         "out_note": "solo para pelotas que caen dentro",
         "caption": "A la mitad de la velocidad real. Las alturas están estiradas y la pelota, ampliada. La flecha es la fuerza del efecto. Lo que vuela más lejos sale de la imagen.",
         "status": {
@@ -72,7 +72,7 @@
         "answer": "Porque la pelota lanza el aire hacia arriba. Su parte superior gira contra el aire que pasa y la inferior va con él. Por eso, abajo el aire se queda más tiempo pegado a la pelota y detrás de ella se desvía hacia arriba. Quien lanza aire hacia arriba es empujado hacia abajo. Es el efecto Magnus. En el golpe de esta página son 0,33 N al principio, el 59 % del peso de la pelota, y el peso se suma.",
         "caption": "La pelota de lado; vuela hacia la derecha. El aire es un esquema, no está calculado.",
         "window": "Esto ayuda porque un golpe puede fallar de dos maneras: muy plano, da en la red; muy alto, se va fuera. Desde 1 m de altura y a 108 km/h, en este modelo solo caen dentro sin efecto los ángulos de 4,0° a 8,2°. Con 40 vueltas por segundo son de 6,6° a 15,0°, más o menos el doble de margen. A 144 km/h quedan 1,4° sin efecto y 4,7° con 50 vueltas.",
-        "kick": "También sin efecto se puede acertar en el mismo sitio, con un golpe más plano, a 5,1°. Pero pasa solo 23 cm por encima de la red en vez de 71 cm. Y llega más plano, a 13° en vez de 20°. En tierra batida bota después a 0,8 m; la pelota con topspin, a 1,4 m."
+        "kick": "También sin efecto se puede acertar en el mismo sitio, con un golpe más plano, a 5,1°. Pero pasa solo 23 cm por encima de la red en vez de 71 cm. Y llega más plano, a 13° en vez de 20°. En tierra batida bota después a 0,6 m; la pelota con topspin, a 1,0 m."
       },
       "model": {
         "intro": "Sobre la pelota en vuelo actúan su peso y el aire. El aire la frena y, si gira, también la empuja de través al vuelo.",
@@ -81,12 +81,12 @@
         "drag": "El efecto también frena: en el golpe de esta página el coeficiente de resistencia sube de 0,55 a 0,69. Ambas fórmulas las da el físico Rod Cross, la segunda según mediciones de A. Stepanek.",
         "measured": "¿Hasta qué punto es cierto? Cross y C. Lindsey filmaron pelotas de tenis en vuelo. Cuando la piel iba de 0,14 a 0,53 veces tan rápido como la pelota, hallaron coeficientes de Magnus de 0,1 a 0,3, muy distintos de un golpe a otro. La fórmula da ahí de 0,11 a 0,26.",
         "bounce": "En el bote cuenta el punto que toca el suelo. Sin efecto resbala a toda la velocidad de la pelota; con topspin, más despacio. Si la pelota agarra, pierde la parte de la segunda línea. Pero el rozamiento no puede quitar más que la tercera línea: entonces la pelota resbala hasta el final.",
-        "courts": "En el golpe de esta página la velocidad baja en tierra batida de 63 a 47 km/h. Si la pelota llegara igual pero sin efecto, quedarían 33 km/h. En hierba bota menos alto, 0,9 m en vez de 1,4 m. Cómo una pelota puede incluso volver atrás al botar lo muestra"
+        "courts": "En el golpe de esta página la velocidad baja en tierra batida de 63 a 47 km/h. Si la pelota llegara igual pero sin efecto, quedarían 33 km/h. En hierba bota menos alto, 0,7 m en vez de 1,0 m. Cómo una pelota puede incluso volver atrás al botar lo muestra"
       },
       "computed": {
         "motion": "El peso tira hacia abajo, la resistencia contra el vuelo y la fuerza de Magnus de través.",
         "solved": "Se calcula con el método de Runge-Kutta en pasos de 10 ms, una vez con efecto y otra sin él. La pelota pesa 57 g y tiene 3,3 cm de radio. La red mide 0,914 m de alto en el centro y está a 11,887 m de la línea de fondo. La página busca los ángulos límite partiendo el intervalo por la mitad.",
-        "ground": "Para la tierra batida valen aquí e_y = 0,85 y μ = 0,9; para la hierba, 0,675 y 0,55. Para la tierra son los números de Cross, y 0,9 es el máximo que da; para la hierba, el centro de sus márgenes. e_x = 0,2 es el centro de lo que da para la mayoría de las pelotas. La pelota cuenta como esfera hueca delgada.",
+        "ground": "Para la tierra batida vale aquí: vuelve 0,85 de la velocidad hacia abajo, y el coeficiente de rozamiento es 0,9; para la hierba, 0,675 y 0,55. Para la tierra son los números de Cross, y 0,9 es el máximo que da; para la hierba, el centro de sus márgenes. El 0,2 con que rebota el punto de contacto es el centro de lo que da para la mayoría de las pelotas. La pelota cuenta como esfera hueca delgada.",
         "disagree": "Las mediciones se contradicen: en vuelo, Cross y Lindsey hallaron un coeficiente de resistencia de alrededor de 0,51 que no crecía con el efecto. Calculado así, con 40 vueltas por segundo quedan 6,8° de margen en vez de 8,4°, y sin efecto 4,0° en vez de 4,2°. La ventaja se reduce, pero se mantiene.",
         "left_out": "No se tiene en cuenta: el viento, el efecto lateral, los golpes cruzados, el tamaño de la pelota en la red y en la línea, ni que el giro se debilita en vuelo. Con pelotas lentas y muchísimo topspin la página va más allá de lo medido. El mismo efecto de lado en vez de hacia abajo lo muestra"
       },

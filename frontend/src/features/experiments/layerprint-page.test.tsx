@@ -120,6 +120,14 @@ describe("the hollow ball from a 3D printer", () => {
     expect(screen.getByTestId("nozzle")).toBeInTheDocument();
   }, 60_000);
 
+  it("holds the print once the reader is in the field of its progress", async () => {
+    renderWithProviders(<LayerprintPage />);
+    await screen.findByRole("button", { name: PLAY.start });
+    press(PLAY.start);
+    act(() => fireEvent.focus(screen.getByRole("textbox", { name: `${P.done} (%)` })));
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
+  });
+
   it("sets up a case", async () => {
     renderWithProviders(<LayerprintPage />);
     await section();

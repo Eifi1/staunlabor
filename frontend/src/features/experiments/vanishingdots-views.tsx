@@ -83,6 +83,8 @@ export function SceneView({ setup, angle_deg }: { setup: Setup; angle_deg: numbe
       role="img"
       aria-label={t("experiments.vanishingdots.view.scene")}
       className={`mx-auto w-full rounded-lg border border-subtle ${STAGE.wide}`}
+      // The frame is wider than the square picture on a wide screen: the ground goes on to its edges.
+      style={{ backgroundColor: ground }}
     >
       <rect x={-SIZE / 2} y={-SIZE / 2} width={SIZE} height={SIZE} fill={ground} />
       {setup.pattern !== "none" && (

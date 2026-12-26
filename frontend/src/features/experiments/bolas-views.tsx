@@ -268,7 +268,7 @@ export function SplitView() {
       <text x={tipX + 5} y={tipY + 1} fontSize={11} className="fill-current">
         {word("flight")}
       </text>
-      <text x={ballX - 9} y={tipY + 12} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={ballX - 14} y={tipY + 30} fontSize={11} textAnchor="end" className="fill-current">
         {word("across")}
       </text>
       <text x={(ballX + tipX) / 2} y={y + 24} fontSize={11} textAnchor="middle" className="fill-current">

@@ -124,6 +124,21 @@ describe("the chaos game", () => {
     expect(points()).toBeLessThan(5);
   }, 60_000);
 
+  it("leaves a number of jumps alone while it is typed", async () => {
+    renderWithProviders(<ChaosgamePage />);
+    await game();
+    press(PLAY.start);
+    run(5);
+    const field = screen.getByRole("textbox", { name: P.points });
+    act(() => field.focus());
+    fireEvent.change(field, { target: { value: "77" } });
+    run(5);
+    expect(field).toHaveValue("77");
+    act(() => field.blur());
+    run(5);
+    expect(points()).toBe(77);
+  });
+
   it("draws other corners for new draws, the same number of them", async () => {
     renderWithProviders(<ChaosgamePage />);
     await game();

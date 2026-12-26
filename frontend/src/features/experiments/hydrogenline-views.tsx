@@ -156,6 +156,8 @@ export function GalaxyMap({
       role="img"
       aria-label={t("experiments.hydrogenline.view_map")}
       className={`${VIEW_FRAME} ${STAGE.wide} select-none ${onLongitude ? "cursor-pointer" : ""}`}
+      // The frame is wider than the square map on a wide screen: the night goes on to its edges.
+      style={{ backgroundColor: NIGHT.sky }}
       onClick={onLongitude ? pick : undefined}
     >
       <rect width={MAP.size} height={MAP.size} fill={NIGHT.sky} />

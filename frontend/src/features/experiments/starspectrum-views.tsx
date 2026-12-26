@@ -33,6 +33,8 @@ import { STAGE, VIEW_FRAME } from "./stage";
 const FROM_NM = 390;
 const TO_NM = 700;
 const TICKS_NM = [400, 450, 500, 550, 600, 650, 700];
+/** The tick that stands without its number: beside the last one, which carries the unit, it would run into it. */
+const CROWDED_NM = 650;
 const DARK = "rgb(10 10 16)";
 /** The palette's blue for what is ready to swallow light, its orange for the star now. */
 const READY = 0;
@@ -144,7 +146,7 @@ export function SpectrumView({ star, shown }: { star: Star; shown: StarFigures }
         </text>
         {TICKS_NM.map((nm) => (
           <text key={nm} x={xOf(nm)} y={foot + 16} textAnchor={nm === TO_NM ? "end" : "middle"}>
-            {nm === TO_NM ? `${nm}\u00a0nm` : nm}
+            {nm === TO_NM ? `${nm}\u00a0nm` : nm === CROWDED_NM ? null : nm}
           </text>
         ))}
       </g>

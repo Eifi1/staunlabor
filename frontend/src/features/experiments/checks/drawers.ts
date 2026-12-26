@@ -40,7 +40,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [CHILD, LEFT, GRAVITY, REACH, MORE],
   },
   strap: {
-    tex: String.raw`\begin{aligned} F\,h = g\,\bigl(&k\,m\,(x - \tfrac12 D) \\ &+ c\,(1.08\,x + a) - \tfrac12\,B\,D\bigr) \end{aligned}`,
+    tex: String.raw`\begin{aligned} F\,h = g\,\bigl(&k\,m\,(x - \tfrac12 D) \\ &+ c\,(1.08\,x + a) \\ &- \tfrac12\,B\,D\bigr) \end{aligned}`,
     symbols: [
       { tex: "F", key: "drawers_F", unit: "N" },
       { tex: "h", key: "drawers_h", unit: "m" },

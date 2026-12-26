@@ -293,17 +293,20 @@ function GreenflashPlay({ start }: { start: Setup }) {
           <p className="text-sm font-medium text-primary" role="status">
             {says}
           </p>
-          <SliderField
-            label={p("edge")}
-            unit="′"
-            value={edge}
-            min={TO_ARCMIN}
-            max={FROM_ARCMIN}
-            step={0.01}
-            digits={2}
-            hint={p("edge_hint")}
-            onChange={(v) => hold(clamp(v, [TO_ARCMIN, FROM_ARCMIN]))}
-          />
+          {/* A number typed while the clock runs would be overwritten by the next frame: the reader in the field stops it. */}
+          <div onFocus={() => setRunning(false)}>
+            <SliderField
+              label={p("edge")}
+              unit="′"
+              value={edge}
+              min={TO_ARCMIN}
+              max={FROM_ARCMIN}
+              step={0.01}
+              digits={2}
+              hint={p("edge_hint")}
+              onChange={(v) => hold(clamp(v, [TO_ARCMIN, FROM_ARCMIN]))}
+            />
+          </div>
           <GreenflashSliders setup={setup} onChange={change} />
           <GreenflashTiles shown={shown} />
         </div>

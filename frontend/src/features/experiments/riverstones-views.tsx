@@ -25,7 +25,7 @@ export function digitsOf(value: number): number {
   return Math.min(8, Math.max(0, (value < 10 ? 1 : 2) - Math.floor(Math.log10(value))));
 }
 
-const RIVER = { width: 372, height: 334, left: 30, right: 362, top: 42, foot: 226 } as const;
+const RIVER = { width: 388, height: 334, left: 30, right: 362, top: 42, foot: 226 } as const;
 const LENS = { x: 278, y: 96, r: 66, half: 44 } as const;
 /** Every so many km the largest stone that rolls there is drawn. */
 const PLACES = [0, 25, 50, 75, 100, 125, 150, 175, 200] as const;

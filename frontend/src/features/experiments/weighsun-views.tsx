@@ -194,7 +194,7 @@ export function ScalesView({
 }
 
 /** Distance to the right and the lap upwards, each a power of ten a step: km from 10^5.4 to 10^11.5, days from 1 to 100 000. */
-const CHART = { width: 400, height: 322, left: 58, right: 390, top: 46, base: 272 };
+const CHART = { width: 400, height: 322, left: 64, right: 390, top: 46, base: 272 };
 const KM = { least: 5.4, most: 11.5 };
 const DAYS = { least: 0, most: 5 };
 const CENTRES = ["earth", "jupiter", "sun", "hole"] as const;

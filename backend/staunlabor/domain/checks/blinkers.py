@@ -2,7 +2,7 @@
 a vernier's slide; by turns half-way (derived); the quickest against the slowest a UN regulation allows (derived); and the second
 one starting late, by the vernier's rule (derived).
 
-What is measured is the engine's :func:`figures` and :func:`moment`, which the browser port (``simulate/blinkers.ts``) is held to.
+What is measured is the engine's :func:`figures` and :func:`moment`, the caliper's :func:`vernier` beside them, which the browser port (``simulate/blinkers.ts``) is held to.
 None of the sources watched two cars: what is checked is the reckoning, not how steadily real indicators flash.
 """
 
@@ -94,8 +94,9 @@ CASES: tuple[Case, ...] = (
     Case(
         key="late",
         unit="s",
-        # 0.16 s is two of the ten steps of 0.08 s; eight are left, each a flash of 0.72 s.
-        expected=lambda: (10 - 2) * 0.72,
+        # 0.16 s is two of the ten steps of 0.08 s, as 0.2 mm is on the caliper, whose second mark then meets the rule; eight
+        # steps are left, each a flash of 0.72 s.
+        expected=lambda: (10 - engine.vernier(0.16 / 0.80).mark) * 0.72,
         measured=lambda: engine.figures(_LATE).meetings_s[0],
         tolerance=1e-9,
         sources=(_SHIFT, _SCALE),

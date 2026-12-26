@@ -128,7 +128,8 @@ function useStatus(setup: Setup, start: Setup, shown: PlumblineFigures): string 
   const locale = useLocale();
   const s = (key: string, values?: Record<string, string>) => t(`experiments.plumbline.play.status.${key}`, values);
   if (setup.share === 1) return s("top");
-  const lean = { lean: arcsec(shown.lean_arcsec, locale), sum: arcsec(shown.sum_arcsec, locale) };
+  // The sum to one digit, as the measurement: with two it often is not twice the rounded lean (4.16 and 8.31).
+  const lean = { lean: arcsec(shown.lean_arcsec, locale), sum: arcsec(shown.sum_arcsec, locale, 1) };
   const says = s("lean", lean);
   if (!atSchiehallion(setup, start)) return says;
   const measured = arcsec(MEASURED_ARCSEC, locale, 1);

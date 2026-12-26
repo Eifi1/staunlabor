@@ -81,7 +81,7 @@ export function StringView({ setup, ringing }: { setup: Setup; ringing: Ringing 
       ))}
       <polyline points={line} fill="none" stroke={hue(STRING_HUE)} strokeWidth={2} strokeLinejoin="round" />
       <path d={`M${pluck - 7},5 L${pluck + 7},5 L${pluck},20 Z`} fill={hue(PLUCK_HUE)} />
-      <text {...beside(pluck)} y={14} fontSize={10} fill={hue(PLUCK_HUE)}>
+      <text {...beside(pluck)} y={14} fontSize={10} className="fill-current">
         {shareText(setup.pluck_at, locale)}
       </text>
       <rect
@@ -94,7 +94,7 @@ export function StringView({ setup, ringing }: { setup: Setup; ringing: Ringing 
         fill={hue(FINGER_HUE)}
         fillOpacity={finger ? 0.85 : 0.5}
       />
-      <text {...beside(touch)} y={FINGER.foot - 4} fontSize={10} fill={hue(FINGER_HUE)}>
+      <text {...beside(touch)} y={FINGER.foot - 4} fontSize={10} className="fill-current">
         {shareText(setup.touch_at, locale)}
       </text>
       <text x={VIEW.nut - 5} y={VIEW.height - 5} fontSize={10} className="fill-current">
@@ -176,7 +176,7 @@ export function PartialsView({ setup, ringing }: { setup: Setup; ringing: Ringin
               {n}
             </text>
             {missing.includes(n) && (
-              <text x={centre} y={BARS.crosses} fontSize={12} textAnchor="middle" fill={hue(PLUCK_HUE)}>
+              <text x={centre} y={BARS.crosses} fontSize={12} textAnchor="middle" className="fill-current">
                 ×
               </text>
             )}
@@ -202,7 +202,7 @@ export function MirrorView({ at }: { at: number }) {
       aria-label={t("experiments.pluckpoint.view.mirror")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <text x={MIRROR.left} y={14} fontSize={10} fill={hue(PLUCK_HUE)}>
+      <text x={MIRROR.left} y={14} fontSize={10} className="fill-current">
         {t("experiments.pluckpoint.view.wakes")}
       </text>
       {NUMBERS.map((n, i) => {
@@ -239,7 +239,7 @@ export function MirrorView({ at }: { at: number }) {
           </g>
         );
       })}
-      <text x={MIRROR.left} y={MIRROR.height - 6} fontSize={10} fill={hue(FINGER_HUE)}>
+      <text x={MIRROR.left} y={MIRROR.height - 6} fontSize={10} className="fill-current">
         {t("experiments.pluckpoint.view.takes")}
       </text>
     </svg>

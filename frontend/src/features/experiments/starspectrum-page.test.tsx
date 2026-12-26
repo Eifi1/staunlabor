@@ -5,6 +5,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
 import { E, legends, mockExperiments } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { StarspectrumPage, StarspectrumPreview } from "./starspectrum-page";
@@ -71,7 +72,7 @@ afterEach(() => {
 
 const SUN = [
   star("5,772", "G"),
-  seen(`${N.calcium}, ${N.iron}, ${N.magnesium}, ${N.sodium}, and ${N.hydrogen}`, "393"),
+  seen(`${N.calcium}, ${N.iron}, ${N.magnesium}, ${N.sodium} and ${N.hydrogen}`, "393"),
   hidden(N.helium),
 ];
 
@@ -96,7 +97,7 @@ describe("a star writes what it is made of", () => {
     await says(
       star("9,000", "A"),
       seen(`${N.hydrogen} and ${N.calcium}`, "656"),
-      hidden(`${N.helium}, ${N.sodium}, ${N.magnesium}, and ${N.iron}`),
+      hidden(`${N.helium}, ${N.sodium}, ${N.magnesium} and ${N.iron}`),
     );
     pick("B");
     await waitFor(() => expect(screen.getByTestId("seen-helium")).toBeInTheDocument());
@@ -110,7 +111,7 @@ describe("a star writes what it is made of", () => {
     await spectrum();
     pick("B");
     await waitFor(() => expect(screen.getByRole("radio", { name: "B" })).toBeChecked());
-    act(() => fireEvent.click(screen.getByRole("button", { name: /^(start|run|resume|continue)/i })));
+    act(() => fireEvent.click(screen.getByRole("button", { name: PLAY.run })));
     runOut();
     await waitFor(() => expect(screen.getByRole("radio", { name: "O" })).toBeChecked());
     expect(screen.getAllByRole("status").some((e) => plain(e.textContent).startsWith(star("40,000", "O")))).toBe(true);
@@ -139,7 +140,7 @@ describe("a star writes what it is made of", () => {
     act(() => fireEvent.click(buttons[1]));
     await says(
       star("5,777", "G"),
-      seen(`${N.calcium}, ${N.iron}, ${N.hydrogen}, ${N.magnesium}, and ${N.sodium}`, "393"),
+      seen(`${N.calcium}, ${N.iron}, ${N.hydrogen}, ${N.magnesium} and ${N.sodium}`, "393"),
       hidden(N.helium),
     );
   });

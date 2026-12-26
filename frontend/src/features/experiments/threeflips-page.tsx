@@ -175,17 +175,20 @@ function GameCard({ play, shown, score, running, onRunning, onPlay }: CardProps)
             taken={play.first}
             onChoose={(second) => go({ second })}
           />
-          <SliderField
-            label={p("games")}
-            unit=""
-            value={play.games}
-            min={1}
-            max={MOST_GAMES}
-            step={1}
-            digits={0}
-            log
-            onChange={(v) => go({ games: Math.min(MOST_GAMES, Math.max(1, Math.round(v))), out: null })}
-          />
+          {/* The run counts the games up: it stops as soon as the reader goes to the field, or a typed number is written over. */}
+          <div onFocusCapture={() => onRunning(false)}>
+            <SliderField
+              label={p("games")}
+              unit=""
+              value={play.games}
+              min={1}
+              max={MOST_GAMES}
+              step={1}
+              digits={0}
+              log
+              onChange={(v) => go({ games: Math.min(MOST_GAMES, Math.max(1, Math.round(v))), out: null })}
+            />
+          </div>
           <GameFigures play={play} score={score} />
         </div>
       </div>
@@ -214,7 +217,7 @@ function RowPicker({
           <Button
             key={row}
             size="sm"
-            variant="secondary"
+            variant={row === chosen ? "default" : "secondary"}
             aria-label={`${label}: ${letters(row)}`}
             aria-pressed={row === chosen}
             disabled={row === taken}

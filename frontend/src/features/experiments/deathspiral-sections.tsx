@@ -105,7 +105,7 @@ export function DeathspiralComputed() {
       <p>{c("steady")}</p>
       <p>{c("closer_text")}</p>
       <Equation
-        tex={String.raw`\begin{gathered} \omega' = \frac{\omega}{s^2} \\ F' = \frac{F}{s^3} \end{gathered}`}
+        tex={String.raw`\begin{gathered} \omega' = \frac{\omega}{s^2} \\[6pt] F' = \frac{F}{s^3} \end{gathered}`}
         reads={c("closer")}
         symbols={[
           { tex: String.raw`\omega, \omega'`, meaning: s("omegas"), unit: "rad/s" },

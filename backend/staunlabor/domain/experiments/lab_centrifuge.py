@@ -127,11 +127,6 @@ def share_at(height_mm: float, path_mm: float, haematocrit_pct: float) -> float:
     return (low + high) / 2
 
 
-def clear_pct(path_mm: float, haematocrit_pct: float) -> float:
-    """How much of the plasma stands clear above the cells, %."""
-    return 100 * (TUBE_MM - edge_mm(path_mm, haematocrit_pct)) / (TUBE_MM * (1 - haematocrit_pct / 100))
-
-
 def _half_path_mm(haematocrit_pct: float) -> float:
     """The lone clump's path at which half of the plasma is clear."""
     start = haematocrit_pct / 100

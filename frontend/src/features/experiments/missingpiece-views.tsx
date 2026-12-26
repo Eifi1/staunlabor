@@ -212,12 +212,12 @@ function TrickTune({ tune, top }: { tune: Tune; top: number }) {
   const many = useMemo(() => choices(tune), [tune]);
   return (
     <g className="fill-current">
-      <text x={12} y={top - 8} fontSize={13} fontWeight={600}>
+      <text x={12} y={top - 8} fontSize={14} fontWeight={600}>
         {t(`experiments.missingpiece.play.tunes.${tune}`)}
       </text>
       {TRICK_HEARD.map((heard, i) => (
         <Fragment key={heard}>
-          <text x={TRICK.left - 8} y={top + i * TRICK.row + 13} fontSize={12} textAnchor="end">
+          <text x={TRICK.left - 8} y={top + i * TRICK.row + 13} fontSize={13.5} textAnchor="end">
             {t(`experiments.missingpiece.trick.${heard}`)}
           </text>
           <rect
@@ -227,7 +227,7 @@ function TrickTune({ tune, top }: { tune: Tune; top: number }) {
             height={TRICK.row - 6}
             fill={hue(tune === "dice" ? NOISE_HUE : TONE_HUE)}
           />
-          <text x={trickX(many[i]) + 5} y={top + i * TRICK.row + 13} fontSize={12} fontWeight={600}>
+          <text x={trickX(many[i]) + 5} y={top + i * TRICK.row + 13} fontSize={13.5} fontWeight={600}>
             {formatNumber(many[i], 0, locale)}
           </text>
         </Fragment>
@@ -259,7 +259,7 @@ export function TrickView() {
             stroke="currentColor"
             strokeOpacity={many === 1 ? 1 : 0.16}
           />
-          <text x={trickX(many)} y={TRICK.base + 2} fontSize={12} textAnchor="middle" className="fill-current">
+          <text x={trickX(many)} y={TRICK.base + 2} fontSize={13.5} textAnchor="middle" className="fill-current">
             {formatNumber(many, 0, locale)}
           </text>
         </Fragment>
@@ -267,7 +267,7 @@ export function TrickView() {
       <text
         x={(TRICK.left + TRICK.right) / 2}
         y={TRICK.base + 24}
-        fontSize={13}
+        fontSize={14}
         textAnchor="middle"
         className="fill-current"
       >

@@ -179,7 +179,8 @@ export function ApartView({ apartSt, marks }: { apartSt: number; marks: readonly
         fillOpacity={0.35}
       />
       <line x1={median} y1={SCALE.top - 4} x2={median} y2={SCALE.axis} stroke={hue(2)} strokeWidth={3} />
-      <line x1={SCALE.left} y1={SCALE.axis} x2={SCALE.right} y2={SCALE.axis} stroke="currentColor" />
+      {/* A little longer than the slider goes, or the dot would hang off its end. */}
+      <line x1={SCALE.left - 12} y1={SCALE.axis} x2={SCALE.right + 12} y2={SCALE.axis} stroke="currentColor" />
       <g fontSize={11} className="fill-current">
         <text x={(first + third) / 2} y={20} textAnchor="middle">
           {name("dowling")}

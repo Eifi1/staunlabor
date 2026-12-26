@@ -289,20 +289,23 @@ function EarpopPlay({ start, preview = false, paused = false }: { start: Ride } 
           <p className="text-sm font-medium text-primary" role="status">
             {status}
           </p>
-          <SliderField
-            label={p("clock")}
-            unit="min"
-            value={minute}
-            min={0}
-            max={end}
-            step={0.1}
-            digits={1}
-            hint={p("clock_hint")}
-            onChange={(v) => {
-              setRunning(false);
-              setMinute(within(0, end, v));
-            }}
-          />
+          {/* The clock moves this field: it stops when the reader goes there, or a typed time is written over. */}
+          <div onFocusCapture={() => setRunning(false)}>
+            <SliderField
+              label={p("clock")}
+              unit="min"
+              value={minute}
+              min={0}
+              max={end}
+              step={0.1}
+              digits={1}
+              hint={p("clock_hint")}
+              onChange={(v) => {
+                setRunning(false);
+                setMinute(within(0, end, v));
+              }}
+            />
+          </div>
           <RideSliders ride={ride} onRide={change} />
           <Figures tiles={tilesOf(p, found)} />
         </div>

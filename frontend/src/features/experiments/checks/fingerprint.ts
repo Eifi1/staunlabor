@@ -14,7 +14,7 @@ const CHANCE = [
 
 export const CHECKS = exhibitChecks(cases, {
   shared: {
-    tex: `${EQUATION_19} ${String.raw`M = 176,\ m = n = 36,\ q = 12 \end{gathered}`}`,
+    tex: `${EQUATION_19} ${String.raw`M = 176,\ q = 12 \\ m = n = 36 \end{gathered}`}`,
     symbols: CHANCE,
   },
   guideline: {

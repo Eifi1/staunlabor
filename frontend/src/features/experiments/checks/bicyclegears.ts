@@ -21,11 +21,11 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "n^*", key: "bicyclegears_nbest", unit: "1/min" }],
   },
   flat: {
-    tex: String.raw`\eta P = R\,v = 175\ \text{W}, \quad \alpha = 0`,
+    tex: String.raw`\begin{gathered} \eta P = R\,v = 175\ \text{W} \\ \alpha = 0 \end{gathered}`,
     symbols: [SHARE, POWER, ROAD, SPEED, { tex: String.raw`\alpha`, key: "bicyclegears_alpha", unit: "°" }],
   },
   climb: {
-    tex: String.raw`\eta P = R\,v = 175\ \text{W}, \quad \tan\alpha = 0.07`,
+    tex: String.raw`\begin{gathered} \eta P = R\,v = 175\ \text{W} \\ \tan\alpha = 0.07 \end{gathered}`,
     symbols: [SHARE, POWER, ROAD, SPEED, { tex: String.raw`\alpha`, key: "bicyclegears_alpha", unit: "°" }],
   },
   pedal: {

@@ -118,43 +118,74 @@ function useStatus({ matter }: Setup, { slowing, worse }: ExpandingspaceFigures)
   return `${p(`pace.${pace}`)} ${p(`fit.${fit}`)}`;
 }
 
+/**
+ * A slider of whole numbers that keeps to its ends. Someone who types 40 where 31 is the last and already chosen changes
+ * nothing, so the field would go on saying 40: it is drawn anew then.
+ */
+function WholeSlider({
+  label,
+  unit,
+  hint,
+  value,
+  ends,
+  onChange,
+}: {
+  label: string;
+  unit: string;
+  hint: string;
+  value: number;
+  ends: readonly [number, number];
+  onChange: (v: number) => void;
+}) {
+  const [refused, setRefused] = useState(0);
+  return (
+    <SliderField
+      key={refused}
+      label={label}
+      unit={unit}
+      value={value}
+      min={ends[0]}
+      max={ends[1]}
+      step={1}
+      digits={0}
+      hint={hint}
+      onChange={(v) => {
+        const kept = clamp(Math.round(v), ends);
+        if (kept === value) setRefused((n) => n + 1);
+        else onChange(kept);
+      }}
+    />
+  );
+}
+
 /** What it is made of, and the point looked at. */
 function ExpandingspaceControls({ setup, onChange }: { setup: Setup; onChange: (change: Partial<Setup>) => void }) {
   const { p } = useWords();
   return (
     <>
-      <SliderField
+      <WholeSlider
         label={p("matter")}
         unit="%"
         value={percentOf(setup.matter)}
-        min={percentOf(MATTER[0])}
-        max={percentOf(MATTER[1])}
-        step={1}
-        digits={0}
+        ends={[percentOf(MATTER[0]), percentOf(MATTER[1])]}
         hint={p("matter_hint")}
         onChange={(v) => onChange({ matter: clamp(v / 100, MATTER) })}
       />
-      <SliderField
+      <WholeSlider
         label={p("dark")}
         unit="%"
         value={percentOf(setup.dark)}
-        min={percentOf(DARK[0])}
-        max={percentOf(DARK[1])}
-        step={1}
-        digits={0}
+        ends={[percentOf(DARK[0]), percentOf(DARK[1])]}
         hint={p("dark_hint")}
         onChange={(v) => onChange({ dark: clamp(v / 100, DARK) })}
       />
-      <SliderField
+      <WholeSlider
         label={p("point")}
         unit=""
         value={setup.point + 1}
-        min={1}
-        max={POINT_COUNT}
-        step={1}
-        digits={0}
+        ends={[1, POINT_COUNT]}
         hint={p("point_hint")}
-        onChange={(v) => onChange({ point: clamp(Math.round(v), [1, POINT_COUNT]) - 1 })}
+        onChange={(v) => onChange({ point: v - 1 })}
       />
     </>
   );

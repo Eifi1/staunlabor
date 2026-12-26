@@ -40,7 +40,7 @@
         "after_tile": "Vitesse après le rebond",
         "after_note": "avant {{before}} ; même chute sans effet {{plain}} km/h",
         "kick_tile": "Rebondit ensuite à",
-        "kick_note": "calculé sans l’air",
+        "kick_note": "calculé avec l’air et l’effet",
         "out_note": "seulement pour les balles dans le court",
         "caption": "Deux fois plus lent qu’en réalité. Les hauteurs sont étirées et la balle est agrandie. La flèche est la force due à l’effet. Ce qui vole plus loin sort de l’image.",
         "status": {
@@ -72,7 +72,7 @@
         "answer": "Parce que la balle projette l’air vers le haut. Son dessus tourne contre l’air qui passe, son dessous l’accompagne. En bas, l’air reste donc plus longtemps contre la balle et il est dévié vers le haut derrière elle. Qui projette de l’air vers le haut est poussé vers le bas. C’est l’effet Magnus. Pour la frappe de cette page, cela fait 0,33 N au départ, 59 % du poids de la balle, et le poids s’y ajoute.",
         "caption": "La balle vue de côté, elle vole vers la droite. L’air est un croquis, il n’est pas calculé.",
         "window": "C’est utile, car une frappe peut échouer de deux façons : trop à plat, elle va dans le filet ; trop haut, elle sort. Depuis 1 m de haut et à 108 km/h, seuls les angles de 4,0° à 8,2° tombent dans le court sans effet dans ce modèle. Avec 40 tours par seconde, c’est de 6,6° à 15,0°, soit environ deux fois plus de marge. À 144 km/h, il reste 1,4° sans effet et 4,7° avec 50 tours.",
-        "kick": "On peut aussi toucher le même endroit sans effet, avec une frappe plus à plat, à 5,1°. Mais elle ne passe que 23 cm au-dessus du filet au lieu de 71 cm. Et elle arrive plus à plat, à 13° au lieu de 20°. Sur terre battue, elle rebondit ensuite à 0,8 m, la balle liftée à 1,4 m."
+        "kick": "On peut aussi toucher le même endroit sans effet, avec une frappe plus à plat, à 5,1°. Mais elle ne passe que 23 cm au-dessus du filet au lieu de 71 cm. Et elle arrive plus à plat, à 13° au lieu de 20°. Sur terre battue, elle rebondit ensuite à 0,6 m, la balle liftée à 1,0 m."
       },
       "model": {
         "intro": "Sur la balle en vol agissent son poids et l’air. L’air la freine et, si elle tourne, il la pousse aussi en travers de son vol.",
@@ -81,12 +81,12 @@
         "drag": "L’effet freine aussi : pour la frappe de cette page, le coefficient de traînée passe de 0,55 à 0,69. Les deux formules sont données par le physicien Rod Cross, la seconde d’après des mesures d’A. Stepanek.",
         "measured": "Est-ce juste ? Cross et C. Lindsey ont filmé des balles de tennis en vol. Quand la peau allait 0,14 à 0,53 fois aussi vite que la balle, ils ont trouvé des coefficients de Magnus de 0,1 à 0,3, très différents d’une frappe à l’autre. La formule y donne 0,11 à 0,26.",
         "bounce": "Au rebond, c’est le point qui touche le sol qui compte. Sans effet, il glisse à la pleine vitesse de la balle ; avec du lift, plus lentement. Si la balle accroche, elle perd la part de la deuxième ligne. Mais le frottement ne peut pas prendre plus que la troisième ligne : la balle glisse alors jusqu’au bout.",
-        "courts": "Pour la frappe de cette page, la vitesse tombe sur terre battue de 63 à 47 km/h. Si la balle arrivait de la même façon mais sans effet, il resterait 33 km/h. Sur gazon, elle rebondit moins haut, à 0,9 m au lieu de 1,4 m. Comment une balle peut même faire demi-tour au rebond :"
+        "courts": "Pour la frappe de cette page, la vitesse tombe sur terre battue de 63 à 47 km/h. Si la balle arrivait de la même façon mais sans effet, il resterait 33 km/h. Sur gazon, elle rebondit moins haut, à 0,7 m au lieu de 1,0 m. Comment une balle peut même faire demi-tour au rebond :"
       },
       "computed": {
         "motion": "Le poids tire vers le bas, la traînée contre le vol, la force de Magnus en travers.",
         "solved": "Le calcul se fait par la méthode de Runge-Kutta par pas de 10 ms, une fois avec l’effet et une fois sans. La balle pèse 57 g et a 3,3 cm de rayon. Le filet est haut de 0,914 m au milieu et se trouve à 11,887 m de la ligne de fond. La page cherche les angles limites par dichotomie.",
-        "ground": "Pour la terre battue, on prend ici e_y = 0,85 et μ = 0,9, pour le gazon 0,675 et 0,55. Pour la terre battue, ce sont les nombres de Cross, 0,9 étant le maximum qu’il donne ; pour le gazon, le milieu de ses fourchettes. e_x = 0,2 est le milieu de ce qu’il donne pour la plupart des balles. La balle compte comme une sphère creuse et mince.",
+        "ground": "Pour la terre battue, on prend ici ceci : 0,85 de la vitesse vers le bas revient, et le coefficient de frottement est 0,9 ; pour le gazon, 0,675 et 0,55. Pour la terre battue, ce sont les nombres de Cross, 0,9 étant le maximum qu’il donne ; pour le gazon, le milieu de ses fourchettes. Le 0,2 avec lequel le point de contact rebondit est le milieu de ce qu’il donne pour la plupart des balles. La balle compte comme une sphère creuse et mince.",
         "disagree": "Les mesures se contredisent : en vol, Cross et Lindsey ont trouvé un coefficient de traînée d’environ 0,51 qui n’augmentait pas avec l’effet. En calculant ainsi, 40 tours par seconde laissent 6,8° de marge au lieu de 8,4°, et sans effet 4,0° au lieu de 4,2°. Le gain diminue, mais il reste.",
         "left_out": "Laissés de côté : le vent, l’effet latéral, les frappes croisées, la taille de la balle au filet et sur la ligne, et le fait que la rotation s’affaiblit en vol. Pour les balles lentes avec énormément de lift, la page va au-delà des mesures. Le même effet, de côté au lieu de vers le bas :"
       },

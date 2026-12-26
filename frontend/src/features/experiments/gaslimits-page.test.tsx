@@ -47,6 +47,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+/** So many frames of 16 ms, each drawn before the next, as in a browser. */
+const pass = (frames: number) => {
+  for (let i = 0; i < frames; i += 1) act(() => vi.advanceTimersByTime(16));
+};
 const fakeFrames = () => vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
 
 describe("when a gas will light", () => {
@@ -90,12 +94,12 @@ describe("when a gas will light", () => {
     expect(screen.getByRole("button", { name: PLAY.restart })).toBeDisabled();
     const before = track().getAttribute("aria-valuetext");
     press(PLAY.start);
-    act(() => vi.advanceTimersByTime(1500));
+    pass(90);
     const after = track().getAttribute("aria-valuetext");
     expect(after).not.toBe(before);
     expect(view).toHaveTextContent(X.scene.burns);
     act(() => fireEvent.focus(track()));
-    act(() => vi.advanceTimersByTime(1000));
+    pass(30);
     expect(track().getAttribute("aria-valuetext")).toBe(after);
     press(PLAY.restart);
     expect(view).toHaveTextContent(X.scene.rich);

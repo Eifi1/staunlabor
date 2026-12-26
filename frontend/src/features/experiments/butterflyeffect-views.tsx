@@ -11,7 +11,6 @@ import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
 import {
   BIN,
-  DURATION,
   REACH,
   STEPS,
   climate,
@@ -128,7 +127,7 @@ export function WingsView({ seen, shown, t: now }: { seen: Pair; shown: WingFigu
 }
 
 /** The time line: 6 to a unit of time, 3.3 to one of the turning over. */
-const TIME = { width: 360, height: 196, left: 42, right: 342, middle: 96, x: 6, y: 3.3 } as const;
+const TIME = { width: 360, height: 206, left: 42, right: 342, middle: 96, x: 6, y: 3.3 } as const;
 const timeX = (t: number) => TIME.left + TIME.x * t;
 
 export function TimeView({ seen, t: now }: { seen: Pair; t: number }) {
@@ -171,7 +170,7 @@ export function TimeView({ seen, t: now }: { seen: Pair; t: number }) {
         <text x={8} y={17}>
           {name("turning")}
         </text>
-        <text x={TIME.right} y={TIME.height - 3} textAnchor="end">
+        <text x={TIME.right} y={TIME.height - 8} textAnchor="end">
           {name("time")}
         </text>
         {[-20, 0, 20].map((x) => (
@@ -201,7 +200,7 @@ function predicted(rows: readonly { digit: number; mean: number }[]) {
   const at = (digit: number) => middle + each * (digit - (first + last) / 2);
   return { x1: digitX(first), y1: digitY(at(first)), x2: digitX(last), y2: digitY(at(last)) };
 }
-/** The digits whose mean is written beside its dot. */
+/** The digits whose mean is written, above its bar. */
 const NAMED = [3, 12];
 
 export function PrecisionView() {
@@ -240,9 +239,9 @@ export function PrecisionView() {
           <circle cx={digitX(digit)} cy={digitY(mean)} r={4.5} fill={hue(HUES.first)} />
           {NAMED.includes(digit) && (
             <text
-              x={digitX(digit) - 7}
-              y={digitY(mean) - 6}
-              textAnchor="end"
+              x={digitX(digit)}
+              y={digitY(most) - 9}
+              textAnchor="middle"
               fontSize={LABEL}
               fontWeight={600}
               className="fill-current"

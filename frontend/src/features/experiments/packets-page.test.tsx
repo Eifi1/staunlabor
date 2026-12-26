@@ -52,7 +52,7 @@ describe("the picture in pieces", () => {
     renderWithProviders(<PacketsPage />);
     await net();
     expect(screen.getByRole("img", { name: X.view_chart })).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: fill(X.view_trick, { loss: "2" }) })).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: X.view_trick.replace("{{loss}}", "2") })).toBeInTheDocument();
     // Three in the model, one in the trick, six check cases.
     expect(legends()).toHaveLength(10);
     expect(says(P.status.start)).toBeInTheDocument();

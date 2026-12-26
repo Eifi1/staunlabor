@@ -95,7 +95,7 @@ describe("the gamma spectrum", () => {
     press(T.play.banana);
     expect(screen.getByText(T.guess.wrong)).toBeInTheDocument();
     press(T.play.granite);
-    expect(screen.getByText(T.guess.because.granite)).toBeInTheDocument();
+    expect(screen.getByText(plain(T.guess.because.granite))).toBeInTheDocument();
     press(T.guess.other);
     expect(screen.getByText(T.guess.ask)).toBeInTheDocument();
   });

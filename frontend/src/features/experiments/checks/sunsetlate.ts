@@ -7,7 +7,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "h_1", key: "sunsetlate_h1", unit: "′" }],
   },
   flat: {
-    tex: String.raw`R(0^\circ) - R(0.5^\circ) = 34' - 29' = 5'`,
+    tex: String.raw`\begin{aligned} R(0^\circ) - R(0.5^\circ) &= 34' - 29' \\ &= 5' \end{aligned}`,
     symbols: [{ tex: "R", key: "sunsetlate_R", unit: "′" }],
   },
   cold: {

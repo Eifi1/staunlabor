@@ -102,10 +102,13 @@ function statusKey(setup: Setup, shown: ChaosgameFigures): string {
 function Controls({
   setup,
   onSetup,
+  onHold,
   shown,
 }: {
   setup: Setup;
   onSetup: (change: Partial<Setup>) => void;
+  /** The reader takes the number of jumps in hand. */
+  onHold: () => void;
   shown: ChaosgameFigures;
 }) {
   const { t } = useTranslation();
@@ -125,17 +128,20 @@ function Controls({
       <p className="text-sm font-medium text-primary" role="status">
         {t(`experiments.chaosgame.play.status.${statusKey(setup, shown)}`, values)}
       </p>
-      <SliderField
-        label={p("points")}
-        unit=""
-        value={setup.points}
-        min={POINTS[0]}
-        max={POINTS[1]}
-        step={1}
-        digits={0}
-        hint={t("experiments.chaosgame.play.points_hint", tiles)}
-        onChange={(v) => onSetup({ points: Math.round(clamp(v, POINTS)) })}
-      />
+      {/* The jumping stops as soon as their number is taken in hand, or its next frame would write over a number being typed. */}
+      <div onFocus={onHold}>
+        <SliderField
+          label={p("points")}
+          unit=""
+          value={setup.points}
+          min={POINTS[0]}
+          max={POINTS[1]}
+          step={1}
+          digits={0}
+          hint={t("experiments.chaosgame.play.points_hint", tiles)}
+          onChange={(v) => onSetup({ points: Math.round(clamp(v, POINTS)) })}
+        />
+      </div>
       <SliderField
         label={p("share")}
         unit=""
@@ -268,7 +274,7 @@ function ChaosgameCard({ start }: { start: Setup }) {
           </figure>
         </div>
         <div className={SIDE.column}>
-          <Controls setup={setup} onSetup={change} shown={shown} />
+          <Controls setup={setup} onSetup={change} onHold={() => setRunning(false)} shown={shown} />
         </div>
       </div>
     </WidgetCard>

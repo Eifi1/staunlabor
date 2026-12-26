@@ -26,11 +26,11 @@ const choose = (name: string) => act(() => fireEvent.click(screen.getByRole("rad
 const clock = (key: "zero" | "first" | "solid") =>
   Array.from(screen.getByTestId(`clock-${key}`).querySelectorAll("td"), (cell) => cell.textContent);
 /** A tile's text: its label and its number. */
-const tile = (label: string) => screen.getByText(label).closest(".\\@container")?.textContent ?? "";
+const tile = (label: string) => screen.getByText(plain(label)).closest(".\\@container")?.textContent ?? "";
 
 let frames: FrameRequestCallback[] = [];
 let now = 0;
-/** Lets so many frames of a tenth of a second go by. */
+/** Lets so many frames go by, a tenth of a second apart; the kit counts 0.05 s of each, so 240 play the twelve seconds of a run. */
 function run(count: number) {
   now = Math.max(now, performance.now());
   for (let i = 0; i < count && frames.length > 0; i++) {
@@ -71,7 +71,7 @@ describe("hot against cold in the freezer", () => {
   it("plays the first experiment to its end: the cold water wins all three stopwatches", async () => {
     renderWithProviders(<MpembaPage />);
     await scene();
-    run(130);
+    run(245);
     says(status("cold_cold", 1));
     expect(clock("zero")).toEqual(["254", "206", M.clocks.cold]);
     expect(clock("first")).toEqual(["370", "207", M.clocks.cold]);
@@ -85,7 +85,7 @@ describe("hot against cold in the freezer", () => {
     await scene();
     press(P.next);
     says(status("running", 2));
-    run(130);
+    run(245);
     says(status("hot_hot", 2));
     expect(clock("zero")[2]).toBe(M.clocks.cold);
     press(PLAY.restart);

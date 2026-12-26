@@ -226,11 +226,11 @@ export function LadderChart({ setup }: { setup: Setup }) {
           </text>
         ))}
         {rows.map((_, count) => (
-          <text key={count} x={across(count)} y={CHART.base + 17} textAnchor="middle">
+          <text key={count} x={across(count)} y={CHART.base + 21} textAnchor="middle">
             {formatNumber(count, 0, locale)}
           </text>
         ))}
-        <text x={(CHART.left + CHART.right) / 2} y={CHART.base + 35} textAnchor="middle">
+        <text x={(CHART.left + CHART.right) / 2} y={CHART.base + 38} textAnchor="middle">
           {say("chart.open")}
         </text>
       </g>

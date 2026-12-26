@@ -36,6 +36,7 @@ from __future__ import annotations
 import math
 from bisect import bisect_right
 from dataclasses import dataclass
+from functools import cache
 from itertools import accumulate
 
 #: ATLAS, table 4: the pairs counted from 100 to 160 GeV, those expected of the particle, and the peak's σ, GeV.
@@ -211,6 +212,7 @@ def look(counts: tuple[int, ...], data: float) -> Look:
     return best
 
 
+@cache
 def empty_searches() -> tuple[float, ...]:
     """The strongest bump, in sigma, of each of a thousand searches with ``data = 1`` and no particle."""
     tables = [_chances(background(_edge(k), _edge(k + 1))) for k in range(BINS)]
@@ -220,8 +222,8 @@ def empty_searches() -> tuple[float, ...]:
     )
 
 
-def figures(setup: Setup, runs: tuple[tuple[int, ...], ...], empty: tuple[float, ...]) -> BumpFigures:
-    """The page's numbers for one amount of data, to a tenth: ``runs`` are :func:`collect`'s, ``empty`` the empty searches'."""
+def figures(setup: Setup, runs: tuple[tuple[int, ...], ...]) -> BumpFigures:
+    """The page's numbers for one amount of data, to a tenth: ``runs`` are :func:`collect`'s."""
     slices = math.floor(setup.data * SLICES_PER_DATA + 0.5)
     counts, data = runs[slices - 1], slices / SLICES_PER_DATA
     half = WINDOW * BIN_GEV / 2
@@ -239,5 +241,5 @@ def figures(setup: Setup, runs: tuple[tuple[int, ...], ...], empty: tuple[float,
         needed_data=data * (DISCOVERY / expected) ** 2 if expected > 0 else None,
         best=best,
         there=setup.strength > 0 and abs(best.at_gev - setup.mass_gev) <= half,
-        alike=sum(z >= best.sigma for z in empty),
+        alike=sum(z >= best.sigma for z in empty_searches()),
     )

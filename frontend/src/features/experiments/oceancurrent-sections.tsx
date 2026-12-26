@@ -44,7 +44,7 @@ export function OceancurrentModel() {
         ]}
       />
       <Equation
-        tex={String.raw`\begin{aligned} F_{\text{max}} &= \frac{(q_0 + d)^2}{4\,k\beta S_0} \\ F_{\text{min}} &= \frac{q_0\,d}{k\beta S_0} \end{aligned}`}
+        tex={String.raw`\begin{aligned} F_{\text{max}} &= \frac{(q_0 + d)^2}{4\,k\beta S_0} \\[6pt] F_{\text{min}} &= \frac{q_0\,d}{k\beta S_0} \end{aligned}`}
         reads={m("ends")}
         symbols={[
           { tex: String.raw`F_{\text{max}}`, meaning: s("Fmax"), unit: "m³/s" },
@@ -66,7 +66,7 @@ export function OceancurrentComputed() {
     <>
       <p>{c("values")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} q = {}& \frac{q_0 - d}{2} \\ & + \sqrt{\frac{(q_0 + d)^2}{4} - k\beta S_0 F} \end{aligned}`}
+        tex={String.raw`\begin{aligned} q = {}& \frac{q_0 - d}{2} \\[6pt] & + \sqrt{\frac{(q_0 + d)^2}{4} - k\beta S_0 F} \end{aligned}`}
         reads={c("rest")}
         symbols={[
           { tex: "q", meaning: s("q"), unit: "m³/s" },

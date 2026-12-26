@@ -19,7 +19,7 @@ const scene = () => screen.findByRole("img", { name: W.view_scene });
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 const lean = (one: string, both: string) => fill(W.play.status.lean, { lean: one, sum: both });
 const measured = { measured: "11.6″" };
-const TOO_MUCH = `${lean("10.39″", "20.78″")} ${fill(W.play.status.too_much, measured)}`;
+const TOO_MUCH = `${lean("10.39″", "20.8″")} ${fill(W.play.status.too_much, measured)}`;
 
 beforeEach(() => {
   useTried.getState().forget();
@@ -42,10 +42,10 @@ describe("the mountain that pulls the plumb line", () => {
     renderWithProviders(<PlumblinePage />);
     await scene();
     press(W.play.weigh);
-    await says(`${lean("5.80″", "11.60″")} ${fill(W.play.status.match, { ...measured, times: "1.8" })}`);
+    await says(`${lean("5.80″", "11.6″")} ${fill(W.play.status.match, { ...measured, times: "1.8" })}`);
     expect(sliderText(W.play.earth)).toMatch(/4\.48/);
     setSlider(W.play.earth, 5.515);
-    await says(`${lean("4.71″", "9.42″")} ${fill(W.play.status.too_little, measured)}`);
+    await says(`${lean("4.71″", "9.4″")} ${fill(W.play.status.too_little, measured)}`);
   });
 
   it("hangs straight on the top and leans most at the strongest pull", async () => {
@@ -61,9 +61,9 @@ describe("the mountain that pulls the plumb line", () => {
     renderWithProviders(<PlumblinePage />);
     await scene();
     press(W.play.mountain_newton);
-    await says(lean("78.16″", "156.31″"));
+    await says(lean("78.16″", "156.3″"));
     press(W.play.mountain_pyramid);
-    await says(lean("0.83″", "1.66″"));
+    await says(lean("0.83″", "1.7″"));
     press(W.play.mountain_schiehallion);
     await says(TOO_MUCH);
   });
@@ -74,9 +74,9 @@ describe("the mountain that pulls the plumb line", () => {
     const buttons = await screen.findAllByRole("button", { name: E.checks.set_up });
     expect(buttons).toHaveLength(6);
     act(() => fireEvent.click(buttons[1]));
-    await says(lean("7.34″", "14.68″"));
+    await says(lean("7.34″", "14.7″"));
     act(() => fireEvent.click(buttons[5]));
-    await says(lean("0.83″", "1.66″"));
+    await says(lean("0.83″", "1.7″"));
   });
 
   it("previews the lines on the mountain, no controls", async () => {

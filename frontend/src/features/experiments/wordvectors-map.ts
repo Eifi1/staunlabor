@@ -35,10 +35,11 @@ const widthOf = (text: string) =>
 
 /** Where a name may stand round its dot, the best place first. */
 const ROUND: readonly (readonly [number, number, Label["anchor"]])[] = [
-  [10, 4, "start"],
-  [-10, 4, "end"],
-  [0, -11, "middle"],
-  [0, 20, "middle"],
+  // Clear of the ring round the answer and of the result's diamond.
+  [13, 4, "start"],
+  [-13, 4, "end"],
+  [0, -13, "middle"],
+  [0, 22, "middle"],
   [8, -8, "start"],
   [-8, -8, "end"],
   [8, 17, "start"],

@@ -94,7 +94,7 @@ describe("the speedometer on a bicycle", () => {
     pick(P.method_count);
     const second = { gate: "1", fewest: "2", most: "3", low: "15.2", high: "22.7", truly: "20.0" };
     expect(await said(P.status.jump, second, "0.22")).toBeInTheDocument();
-    pick("5 s");
+    pick("5\u00a0s");
     const five = { gate: "5", fewest: "13", most: "14", low: "19.7", high: "21.2", truly: "20.0" };
     expect(await said(P.status.jump, five, "8.22")).toBeInTheDocument();
   });

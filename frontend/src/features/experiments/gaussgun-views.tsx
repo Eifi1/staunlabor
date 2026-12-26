@@ -64,7 +64,8 @@ function Hollow({ at, side, wellMj, between }: { at: number; side: 1 | -1; wellM
         textAnchor={side > 0 ? "start" : "end"}
         className="fill-current"
       >
-        {`${formatNumber(wellMj > 0 ? -wellMj : 0, 1, locale)}${NBSP}mJ`}
+        {/* Far off the well is a hair below naught, which would read −0.0. */}
+        {`${formatNumber(wellMj >= 0.05 ? -wellMj : 0, 1, locale)}${NBSP}mJ`}
       </text>
     </g>
   );

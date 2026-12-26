@@ -27,7 +27,7 @@ const value = (name: string) => Number((screen.getByRole("slider", { name }) as 
 
 let frames: FrameRequestCallback[] = [];
 let clock = 0;
-/** Lets a run go on for so many frames of a tenth of a second. */
+/** Lets a run go on for so many frames; the loop takes a twentieth of a second at most for each. */
 function run(count: number) {
   clock = Math.max(clock, performance.now());
   for (let i = 0; i < count && frames.length > 0; i++) {
@@ -88,7 +88,7 @@ describe("what ruler and compass cannot do", () => {
     run(20);
     expect(value(P.steps)).toBe(2);
     press(P.start_halve);
-    run(90);
+    run(130);
     expect(value(P.steps)).toBe(8);
     press(P.start_halve);
     expect(value(P.steps)).toBe(1);
@@ -102,7 +102,7 @@ describe("what ruler and compass cannot do", () => {
     expect(lines()).toContain(says("ruler_misses", false, { angle: "60", between: "8.95" }));
     expect(screen.queryByTestId("thirds")).not.toBeInTheDocument();
     press(P.start_ruler);
-    run(40);
+    run(80);
     expect(lines()).toContain(says("ruler_fits", false, { angle: "60", found: "20.0" }));
     expect(screen.getByTestId("thirds")).toBeInTheDocument();
     const place = (id: string) => ["cx", "cy"].map((name) => screen.getByTestId(id).getAttribute(name));

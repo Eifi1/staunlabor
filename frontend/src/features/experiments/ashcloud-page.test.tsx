@@ -43,7 +43,7 @@ describe("the column that stays up", () => {
   it("opens with a column almost thirty kilometres high, the drawings and every equation explained", async () => {
     renderWithProviders(<AshcloudPage />);
     expect(plain((await scene()).textContent)).toContain("29.5 km");
-    for (const name of [X.view_density, X.view_trick]) expect(screen.getByLabelText(name)).toBeInTheDocument();
+    for (const name of [X.view_density, X.view_trick]) expect(screen.getByLabelText(plain(name))).toBeInTheDocument();
     // Four in the model, one in how it is computed, six check cases.
     expect(legends()).toHaveLength(11);
     says(P.status.rises, { top: "29.5", lift: "612" });

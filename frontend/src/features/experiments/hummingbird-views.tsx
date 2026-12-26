@@ -177,12 +177,12 @@ const up = (work: number) => CHART.base - (Math.log10(work) / CHART.high) * (CHA
 
 /** Where each bird's name stands beside its dot, so that no two and no line meet. */
 const NAME: Record<BirdKey, { dx: number; dy: number; anchor: "start" | "middle" | "end" }> = {
-  hummingbird: { dx: 8, dy: 5, anchor: "start" },
-  giant: { dx: 8, dy: 5, anchor: "start" },
-  starling: { dx: 8, dy: 6, anchor: "start" },
-  mallard: { dx: 7, dy: 20, anchor: "start" },
-  goose: { dx: 8, dy: 14, anchor: "start" },
-  swan: { dx: 0, dy: -9, anchor: "middle" },
+  hummingbird: { dx: 13, dy: 5, anchor: "start" },
+  giant: { dx: 13, dy: 5, anchor: "start" },
+  starling: { dx: 13, dy: 5, anchor: "start" },
+  mallard: { dx: 9, dy: 21, anchor: "start" },
+  goose: { dx: 10, dy: 16, anchor: "start" },
+  swan: { dx: 0, dy: -13, anchor: "middle" },
 };
 
 function ChartAxes() {

@@ -174,6 +174,7 @@ export function SceneView({ ride, f, at, meter }: { ride: Ride; f: RideFigures; 
           {say("scene.meter")}
         </text>
       </g>
+      <Motor f={f} />
       <rect x={184} y={172} width={130} height={34} rx={4} fill="var(--bg-surface)" stroke="currentColor" />
       <text x={304} y={196} fontSize={20} fontWeight={600} textAnchor="end" className="fill-current">
         {`${formatNumber(meter, 1, locale)}\u00a0Wh`}

@@ -114,6 +114,15 @@ describe("the stem that finds its way up", () => {
     expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
   });
 
+  it("stands still while an hour is typed, or the next frame would overwrite it", async () => {
+    renderWithProviders(<UpwardstemPage />);
+    await stem();
+    press(PLAY.start);
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
+    act(() => screen.getByRole("slider", { name: P.hour }).focus());
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
+  });
+
   it("sets up the check cases", async () => {
     renderWithProviders(<UpwardstemPage />);
     await stem();

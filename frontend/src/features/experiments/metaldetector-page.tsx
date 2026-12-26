@@ -115,21 +115,32 @@ function StatusLine({ setup, shown }: { setup: Setup; shown: DetectorFigures }) 
   );
 }
 
-function Controls({ setup, onChange }: { setup: Setup; onChange: (change: Partial<Setup>) => void }) {
+function Controls({
+  setup,
+  onChange,
+  onTyping,
+}: {
+  setup: Setup;
+  onChange: (change: Partial<Setup>) => void;
+  onTyping: () => void;
+}) {
   const { p } = useWords();
   return (
     <>
-      <SliderField
-        label={p("side")}
-        unit="cm"
-        value={100 * setup.side_m}
-        min={100 * SIDE_M[0]}
-        max={100 * SIDE_M[1]}
-        step={1}
-        digits={0}
-        hint={p("side_hint")}
-        onChange={(v) => onChange({ side_m: clamp(v / 100, SIDE_M) })}
-      />
+      {/* The sweep would write over a number being typed. */}
+      <div onFocusCapture={onTyping}>
+        <SliderField
+          label={p("side")}
+          unit="cm"
+          value={100 * setup.side_m}
+          min={100 * SIDE_M[0]}
+          max={100 * SIDE_M[1]}
+          step={1}
+          digits={0}
+          hint={p("side_hint")}
+          onChange={(v) => onChange({ side_m: clamp(v / 100, SIDE_M) })}
+        />
+      </div>
       <SliderField
         label={p("depth")}
         unit="cm"
@@ -293,7 +304,7 @@ function MetaldetectorPlay({ start }: { start: Setup }) {
         <div className={SIDE.column}>
           <StatusLine setup={setup} shown={shown} />
           <SoundSwitch checked={soundOn} onChange={setSoundOn} available={tones.available} hint={p("sound_hint")} />
-          <Controls setup={setup} onChange={change} />
+          <Controls setup={setup} onChange={change} onTyping={() => setRunning(false)} />
           <Tiles shown={shown} />
         </div>
       </div>

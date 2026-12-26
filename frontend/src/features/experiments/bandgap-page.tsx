@@ -213,7 +213,7 @@ function SolidCard({ setup, shown, onChange }: CardProps) {
               <Button
                 key={key}
                 size="sm"
-                variant="secondary"
+                variant={setup.gap_ev === gap ? "default" : "secondary"}
                 aria-pressed={setup.gap_ev === gap}
                 onClick={() => onChange({ gap_ev: gap })}
               >

@@ -11,15 +11,7 @@ import { useTranslation } from "react-i18next";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import {
-  BODY_KG,
-  figures,
-  GOAL_MM,
-  resistance,
-  strike,
-  type HammernailFigures,
-  type Swing,
-} from "./simulate/hammernail";
+import { BODY_KG, GOAL_MM, resistance, strike, type HammernailFigures, type Swing } from "./simulate/hammernail";
 import { STAGE, VIEW_FRAME } from "./stage";
 
 /** The colours: the wood's force and the nail struck, the hand's push, a whole weight. */

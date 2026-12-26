@@ -26,7 +26,8 @@ const done = (pylon: string, deck: string) =>
 const building = (built: string, deck: string) => says(fill(S.building, { built, all: "8", deck }));
 const bridge = () => screen.findByRole("img", { name: C.view_scene });
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
-const choose = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
+/** The arrangements can all be unpressed (the slider stands in between), so the kit makes them buttons, not radios. */
+const arrangement = (name: string) => screen.getByRole("button", { name });
 
 let frames: FrameRequestCallback[] = [];
 let clock = 0;
@@ -65,7 +66,7 @@ describe("the bridge on slanting cables", () => {
     // Three in the model, two in how it is computed, five check cases.
     expect(legends()).toHaveLength(10);
     await done("20.0", "11.1");
-    expect(screen.getByRole("radio", { name: C.play.fan })).toBeChecked();
+    expect(arrangement(C.play.fan)).toHaveAttribute("aria-pressed", "true");
     // Eight steps on either side.
     expect(steps()).toBe(16);
   });
@@ -73,12 +74,12 @@ describe("the bridge on slanting cables", () => {
   it("presses the road twice as hard as a harp", async () => {
     renderWithProviders(<CablestayPage />);
     await bridge();
-    choose(C.play.harp);
+    press(C.play.harp);
     await done("20.0", "22.2");
     // The slider that spreads the cables has no name for a value in between.
     setSlider(C.play.spread, 35);
     for (const name of [C.play.fan, C.play.semi, C.play.harp])
-      expect(screen.getByRole("radio", { name })).not.toBeChecked();
+      expect(arrangement(name)).toHaveAttribute("aria-pressed", "false");
   });
 
   it("presses harder with a lower pylon, and shows the ring only where the chart reaches", async () => {
@@ -122,6 +123,19 @@ describe("the bridge on slanting cables", () => {
     expect(screen.getByRole("button", { name: PLAY.start })).toBeEnabled();
   });
 
+  it("lets a number of pairs be typed while the bridge grows", async () => {
+    renderWithProviders(<CablestayPage />);
+    await bridge();
+    press(PLAY.start);
+    const field = screen.getByRole("textbox", { name: C.play.built });
+    act(() => field.focus());
+    fireEvent.change(field, { target: { value: "5" } });
+    run(20);
+    expect(field).toHaveValue("5");
+    fireEvent.blur(field);
+    expect(steps()).toBe(10);
+  });
+
   it("sets up the check cases", async () => {
     renderWithProviders(<CablestayPage />);
     await bridge();
@@ -131,7 +145,7 @@ describe("the bridge on slanting cables", () => {
     await done("30.0", "22.5");
     act(() => fireEvent.click(buttons[4]));
     await done("20.0", "11.5");
-    expect(screen.getByRole("radio", { name: C.play.harp })).toBeChecked();
+    expect(arrangement(C.play.harp)).toHaveAttribute("aria-pressed", "true");
   });
 
   it("previews the bridge, no controls", async () => {

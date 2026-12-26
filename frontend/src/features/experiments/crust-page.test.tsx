@@ -28,13 +28,13 @@ const setUp = async (index: number) => {
 };
 const BAKED = { minutes: "40", surface: "172", dry: "8.9", brown: "75", middle: "79" };
 
-/** Frames by hand: each lets a tenth of a second pass. */
+/** Frames by hand, each a twentieth of a second: the page's loop counts no longer step. */
 let frames: FrameRequestCallback[] = [];
 let now = 0;
 const passSeconds = (seconds: number) => {
-  for (let i = 0; i < seconds * 10; i += 1) {
+  for (let i = 0; i < seconds * 20; i += 1) {
     act(() => {
-      now += 100;
+      now += 50;
       const due = frames;
       frames = [];
       due.forEach((frame) => frame(now));

@@ -23,7 +23,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [FLOW, { tex: "L", key: "hundredflood_L" }],
   },
   drift: {
-    tex: String.raw`\begin{aligned} h_{100} &= h - 99 \cdot 3.57 \\ z &= 1 - 0.0525 \cdot \frac{h_{100} - 2583.24}{586.87} \\ T_{100} &= \frac{1}{1 - e^{-z^{1/0.0525}}} \end{aligned}`,
+    tex: String.raw`\begin{aligned} h_{100} &= h - 99 \cdot 3.57 \\ z &= 1 - 0.0525 \\ &\quad \cdot \frac{h_{100} - 2583.24}{586.87} \\ T_{100} &= \frac{1}{1 - e^{-z^{1/0.0525}}} \end{aligned}`,
     symbols: [LAST, HEIGHT, { tex: "h_{100}", key: "hundredflood_h100" }, { tex: "z", key: "hundredflood_z" }],
   },
   reading: {

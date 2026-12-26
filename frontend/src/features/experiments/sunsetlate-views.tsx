@@ -18,6 +18,8 @@ import { STAGE, VIEW_FRAME } from "./stage";
 const DUSK = "#2a2233";
 const SEA = "#12212c";
 const PALE = "#ece7dc";
+/** A ground three views wide: on a low window the view is narrower than its frame, and the sky must still fill it. */
+const wide = (width: number) => ({ x: -width, width: 3 * width });
 const SUN = css(hue(lamp(SUN_K), sunLight(0)));
 
 /** The scene: 1.8 units a minute of arc, the horizon at `sea`. */
@@ -45,6 +47,27 @@ function outline(height: number, airC: number): string {
     .join("L")}Z`;
 }
 
+/** The Sun beyond the frame, as at midnight far north: an arrow says which way and how high, or the picture would be empty. */
+function Away({ height }: { height: number }) {
+  const locale = useLocale();
+  const above = up(height) + HALF_SUN_MIN * SCENE.perArcmin < 0;
+  if (!above && up(height) - HALF_SUN_MIN * SCENE.perArcmin <= SCENE.height) return null;
+  const [tip, back] = above ? [10, 1] : [SCENE.height - 10, -1];
+  return (
+    <g>
+      <path
+        d={`M${SCENE.middle},${tip + 28 * back} V${tip} m-6,${8 * back} l6,${-8 * back} l6,${8 * back}`}
+        fill="none"
+        stroke={PALE}
+        strokeWidth={2}
+      />
+      <text x={SCENE.middle + 14} y={tip + 14 * back + 4} fontSize={12.5} fill={PALE}>
+        {`${formatNumber(height / 60, 1, locale)}°`}
+      </text>
+    </g>
+  );
+}
+
 /** The Sun as the air shows it, over the sea, and dashed where it truly stands; a degree's marks at the left. */
 export function SceneView({ setup, height }: { setup: Setup; height: number }) {
   const { t } = useTranslation();
@@ -58,8 +81,8 @@ export function SceneView({ setup, height }: { setup: Setup; height: number }) {
       aria-label={t("experiments.sunsetlate.view_scene")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <rect width={SCENE.width} height={SCENE.height} fill={DUSK} />
-      <rect y={SCENE.sea} width={SCENE.width} height={SCENE.height - SCENE.sea} fill={SEA} />
+      <rect {...wide(SCENE.width)} height={SCENE.height} fill={DUSK} />
+      <rect {...wide(SCENE.width)} y={SCENE.sea} height={SCENE.height - SCENE.sea} fill={SEA} />
       {seen !== "" && <path d={seen} fill={SUN} />}
       <circle
         cx={SCENE.middle}
@@ -78,6 +101,7 @@ export function SceneView({ setup, height }: { setup: Setup; height: number }) {
       <text x={label} y={up(height) + 4} fontSize={12.5} fill={PALE}>
         {t("experiments.sunsetlate.scene.truly")}
       </text>
+      <Away height={height} />
       {[1, 0, -1].map((degree) => (
         <g key={degree}>
           <line x1={0} y1={up(60 * degree)} x2={8} y2={up(60 * degree)} stroke={PALE} strokeWidth={1.5} />
@@ -105,8 +129,9 @@ export function LiftChart() {
   const locale = useLocale();
   const tall = figures({ latitude_deg: 0, season: "equinox", air_c: BENNETT_C }).tall_arcmin;
   const edges = [
-    { key: "lower", seen: 0 },
-    { key: "upper", seen: tall },
+    { key: "lower", seen: 0, raise: 1 },
+    // Its words stand clear above the line of 30′.
+    { key: "upper", seen: tall, raise: 8 },
   ].map((edge) => ({ ...edge, lift: liftArcmin(edge.seen, BENNETT_C) }));
   return (
     <svg
@@ -150,10 +175,10 @@ export function LiftChart() {
         {t("experiments.sunsetlate.chart.height")}
       </text>
       <polyline points={CURVE} fill="none" stroke="var(--text-primary)" strokeWidth={2.5} />
-      {edges.map(({ key, seen, lift }) => (
+      {edges.map(({ key, seen, lift, raise }) => (
         <g key={key}>
           <circle cx={chartX(seen / 60)} cy={chartY(lift)} r={4.5} fill="var(--text-primary)" />
-          <text x={chartX(seen / 60) + 11} y={chartY(lift) - 1} fontSize={12} className="fill-current">
+          <text x={chartX(seen / 60) + 11} y={chartY(lift) - raise} fontSize={12} className="fill-current">
             {t(`experiments.sunsetlate.chart.${key}`, { lift: formatNumber(lift, 1, locale) })}
           </text>
         </g>
@@ -184,7 +209,7 @@ export function RayView() {
       aria-label={t("experiments.sunsetlate.view_ray")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <rect width={RAY.width} height={RAY.height} fill={DUSK} />
+      <rect {...wide(RAY.width)} height={RAY.height} fill={DUSK} />
       <circle cx={eye.x} cy={eye.y + 5 + earth} r={earth} fill={SEA} />
       <line x1={eye.x} y1={eye.y} x2={sun.x} y2={eye.y} stroke={PALE} strokeWidth={1.5} strokeDasharray="4 4" />
       <path d={`M${sun.x},${sun.y}Q176,${eye.y} ${eye.x},${eye.y}`} fill="none" stroke={SUN} strokeWidth={2.5} />

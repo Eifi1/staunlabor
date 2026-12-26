@@ -31,6 +31,8 @@ const SCENE = { width: 330, height: 264, sea: 216, middle: 165, perArcmin: 30 } 
 const DUSK = "#2a2233";
 const SEA = "#12212c";
 const PALE = "#ece7dc";
+/** A ground three views wide: on a low window the view is narrower than its frame, and the sky must still fill it. */
+const wide = (width: number) => ({ x: -width, width: 3 * width });
 /** The colours the sun is painted in, nm, the most bent first: each covers what the next ones leave. */
 const PAINTED = Array.from({ length: 14 }, (_, k) => 440 + 20 * k);
 /** Places between two that the engine computes, so that a strip's round end is round. */
@@ -80,11 +82,11 @@ export function SceneView({ setup, shown, edge }: { setup: Setup; shown: Greenfl
       aria-label={t("experiments.greenflash.view_scene")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <rect width={SCENE.width} height={SCENE.height} fill={DUSK} />
+      <rect {...wide(SCENE.width)} height={SCENE.height} fill={DUSK} />
       {PAINTED.map((nm, k) => (
         <path key={nm} d={outline(sky, edge, nm)} fill={colours[k]} />
       ))}
-      <rect y={SCENE.sea} width={SCENE.width} height={SCENE.height - SCENE.sea} fill={SEA} />
+      <rect {...wide(SCENE.width)} y={SCENE.sea} height={SCENE.height - SCENE.sea} fill={SEA} />
       <path
         d={`M12,${SCENE.sea + 18}v10m0,-5h${SCENE.perArcmin}m0,-5v10`}
         fill="none"
@@ -177,9 +179,9 @@ export function ImagesView() {
       aria-label={t("experiments.greenflash.view_images")}
       className={`${VIEW_FRAME} ${STAGE.wide}`}
     >
-      <rect width={SKETCH.width} height={SKETCH.height} fill={DUSK} />
+      <rect {...wide(SKETCH.width)} height={SKETCH.height} fill={DUSK} />
       <circle cx={x} cy={sea + radius - apart} r={radius} fill={green} />
-      <rect y={sea} width={SKETCH.width} height={SKETCH.height - sea} fill={SEA} />
+      <rect {...wide(SKETCH.width)} y={sea} height={SKETCH.height - sea} fill={SEA} />
       <circle
         cx={x}
         cy={sea + radius - apart}

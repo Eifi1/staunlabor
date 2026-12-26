@@ -173,7 +173,7 @@ export function WaterKey() {
   );
 }
 
-const CHART = { width: 340, height: 206, left: 34, right: 330, top: 18, base: 166 } as const;
+const CHART = { width: 340, height: 210, left: 34, right: 330, top: 24, base: 170 } as const;
 const HOUR_STEPS = [0.5, 1, 2, 5, 10, 20] as const;
 
 /** Both temperatures up to `minute`: a dot where ice begins, a square where all is ice; dashed, the freezer. */

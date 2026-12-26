@@ -223,6 +223,7 @@ function StreetControls({ setup, onOpen }: { setup: Setup; onOpen: (next: Setup)
       <SliderField
         label={p("drift")}
         unit={p("drift_unit")}
+        readoutClassName="w-48"
         value={setup.drift}
         min={DRIFT[0]}
         max={DRIFT[1]}

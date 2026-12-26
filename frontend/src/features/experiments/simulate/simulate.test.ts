@@ -37051,15 +37051,13 @@ describe("the port of the wind along the coast (upwelling)", () => {
   it("gives the engine's figures, layers, drifting water and spiral, on the engine's constants", () => {
     // Kept to the port itself: they show in every figure compared below.
     const own = ["OMEGA_RAD_S", "AIR_KG_M3", "WATER_KG_M3", "REDUCED_G", "REACH", "DAY_S", "KM_M"];
-    expectEngineConstants([upwelling], c.constants, [...own, "FARTHEST_KM", "HALVINGS"]);
+    expectEngineConstants([upwelling], c.constants, [...own, "FARTHEST_KM", "FLOATS_KM", "HALVINGS"]);
     for (const { coast, moments } of c.coasts) {
-      for (const { days, figures, layer, water } of moments) {
+      for (const { days, figures, layer } of moments) {
         const says = `${JSON.stringify(coast)} day ${days}`;
         expect(differences(figures, upwelling.figures(coast, days)), says).toEqual([]);
         // Compared as such, not by their own size: metres and kilometres that may be naught up to rounding.
         for (const [km, m] of layer) expect(Math.abs(upwelling.layerM(coast, days, km) - m), says).toBeLessThan(1e-8);
-        for (const [km, to] of water)
-          expect(Math.abs(upwelling.waterKm(coast, days, km) - to), says).toBeLessThan(1e-8);
       }
     }
     for (const [depth, [along, across]] of c.spiral as [number, [number, number]][]) {
@@ -37076,7 +37074,6 @@ describe("the port of the wind along the coast (upwelling)", () => {
     expect(refused({ layer_m: Number.NaN })).toThrow(/the warm layer, m, is 20 to 100/);
     expect(() => upwelling.figures(page, 41)).toThrow(/the wind blows 0 to 40 days/);
     expect(() => upwelling.layerM(page, 1, -1)).toThrow(/the place is 0 to 1000 km/);
-    expect(() => upwelling.waterKm(page, 1, 1001)).toThrow(/the place is 0 to 1000 km/);
     expect(() => upwelling.spiral(2.1)).toThrow(/0 to 2 times/);
   });
 });
@@ -38014,7 +38011,9 @@ describe("the port of the blood in the centrifuge (centrifuge)", () => {
     for (const row of c.layers) {
       const says = `${row.haematocrit_pct} % ${row.path_mm} mm`;
       expect(centrifuge.edgeMm(row.path_mm, row.haematocrit_pct), says).toBeCloseTo(row.edge_mm, 6);
-      expect(centrifuge.clearPct(row.path_mm, row.haematocrit_pct), says).toBeCloseTo(row.clear_pct, 6);
+      const clear =
+        (100 * (c.constants.TUBE_MM - row.edge_mm)) / (c.constants.TUBE_MM * (1 - row.haematocrit_pct / 100));
+      expect(centrifuge.clearPct(row.path_mm, row.haematocrit_pct), says).toBeCloseTo(clear, 6);
       for (const [height, share] of row.shares) {
         expect(centrifuge.shareAt(height, row.path_mm, row.haematocrit_pct), `${says} ${height}`).toBeCloseTo(share, 9);
       }
@@ -39317,7 +39316,12 @@ describe("the port of the fence that sings back (picketfence)", () => {
       const arrivals = picketfence.arrivalsS(fence);
       expect(arrivals, says).toHaveLength(fence.pickets);
       for (const { n, path_m, back_s, tone_hz } of picks) {
-        const ours = { n, path_m: picketfence.pathM(fence, n), back_s: arrivals[n], tone_hz: picketfence.pitchHz(fence, n) };
+        const ours = {
+          n,
+          path_m: picketfence.pathM(fence, n),
+          back_s: arrivals[n],
+          tone_hz: picketfence.pitchHz(fence, n),
+        };
         expect(differences({ n, path_m, back_s, tone_hz }, ours), says).toEqual([]);
       }
     }
@@ -39693,7 +39697,8 @@ describe("the port of the city that stays warm at night (warmcity)", () => {
 
   it("gives the engine's days and causes, on the engine's constants", () => {
     // Kept to the port itself: they show in every figure compared below.
-    const own = "DAY_S SUNRISE_H SUNSET_H ABOVE_C SWING_K WARMEST_H STILL BY_WIND MIXED_NIGHT MIXED_NOON RADIATES CLEAR_W_M2";
+    const own =
+      "DAY_S SUNRISE_H SUNSET_H ABOVE_C SWING_K WARMEST_H STILL BY_WIND MIXED_NIGHT MIXED_NOON RADIATES CLEAR_W_M2";
     const bounds = "WALLS STONE GREEN WIND_M_S SUN_W_M2";
     expectEngineConstants([warmcity], c.constants, [...own.split(" "), ...bounds.split(" ")]);
     for (const { setup, figures, causes } of c.rows) {
@@ -40779,7 +40784,7 @@ describe("the port of the cable wrapped in itself (cablereel)", () => {
       const { rows, lasting_s, short_s } = run;
       const port = { minutes: rows.length, lasting_s, short_s, at: course.at, rows: course.at.map((k) => rows[k]) };
       expect(differences(course, port), JSON.stringify(setup)).toEqual([]);
-      expect(cablereel.lostV(setup, rows[rows.length - 1])).toBeCloseTo(lost_v, 8);
+      expect(run.lost_v[rows.length - 1]).toBeCloseTo(lost_v, 8);
     }
   });
 
@@ -40806,7 +40811,13 @@ describe("the port of the jet that breaks into drops (tapbeads)", () => {
       expect(differences(figures, tapbeads.figures(stream)), JSON.stringify(stream)).toEqual([]);
       const run = tapbeads.course(stream);
       expect(run).toHaveLength(steps);
-      expect(differences(course, run.filter((_, k) => k % 13 === 0)), JSON.stringify(stream)).toEqual([]);
+      expect(
+        differences(
+          course,
+          run.filter((_, k) => k % 13 === 0),
+        ),
+        JSON.stringify(stream),
+      ).toEqual([]);
     }
   });
 
@@ -41025,8 +41036,7 @@ describe("the port of two things at once (twotasks)", () => {
     expect(differences(c.published, twotasks.published())).toEqual([]);
     for (const { seed, count, cards } of c.runs) {
       const dealt = twotasks.session(seed, count);
-      const keyed = dealt.map((card) => ({ ...card, key: twotasks.answerTo(card.digit, card.question) }));
-      expect(keyed, String(seed)).toEqual(cards);
+      expect(dealt, String(seed)).toEqual(cards);
     }
     for (const { seed, answers, found } of c.found) {
       expect(differences(found, twotasks.compare(answers as twotasks.Answer[], seed)), String(seed)).toEqual([]);
@@ -41060,7 +41070,8 @@ describe("the port of the block that floats (turnedice)", () => {
     // Kept to the port itself: they show in every figure compared below.
     expectEngineConstants([turnedice], c.constants, ["DRAG", "WATCHED_S", "WALK", "HALVINGS"]);
     // An arm that is naught comes out as rounding in both: compared as lengths, not by its share.
-    const alike = (here: number, there: number, says: string) => expect(Math.abs(here - there), says).toBeLessThan(1e-12);
+    const alike = (here: number, there: number, says: string) =>
+      expect(Math.abs(here - there), says).toBeLessThan(1e-12);
     for (const { block, figures, around, runs } of c.rows) {
       const says = JSON.stringify(block);
       expect(differences(figures, turnedice.figures(block)), says).toEqual([]);
@@ -41271,7 +41282,16 @@ describe("the port of hot in front, cold behind (bonfire)", () => {
     // Kept to the port itself: they show in every figure compared below.
     const kept = [
       ...["SIGMA", "ZERO_C", "BURN_KW_M2", "RADIATED", "FLAME_WIDTH", "FLAME_HEAT", "SKIN_K", "SKIN_EMISSIVITY"],
-      ...["STILL_W_M2_K", "WIND_W_M2_K", "WIND_POWER", "FLAME_STEPS", "ROUND_STEPS", "HALVINGS", "FARTHEST_M", "STEP_IN"],
+      ...[
+        "STILL_W_M2_K",
+        "WIND_W_M2_K",
+        "WIND_POWER",
+        "FLAME_STEPS",
+        "ROUND_STEPS",
+        "HALVINGS",
+        "FARTHEST_M",
+        "STEP_IN",
+      ],
     ];
     expectEngineConstants([bonfire], c.constants, kept);
     for (const { setup, figures, taken } of c.rows) {
@@ -41340,10 +41360,7 @@ describe("the port of the brown crust (crust)", () => {
         expect(differences(moment, run[index]), JSON.stringify({ setup, index })).toEqual([]);
       }
     }
-    for (const { celsius, times, half_min } of c.pace) {
-      expect(crust.timesFaster(celsius)).toBeCloseTo(times, 9);
-      expect(crust.halfBrownMin(celsius)).toBeCloseTo(half_min, 6);
-    }
+    for (const { celsius, times } of c.pace) expect(crust.timesFaster(celsius)).toBeCloseTo(times, 9);
   });
 
   it("reads a straight line between its half minutes and rests at its end", () => {

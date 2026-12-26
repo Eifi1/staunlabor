@@ -51,7 +51,7 @@ function TuneEquations() {
       />
       <p>{m("note_numbers")}</p>
       <Equation
-        tex={String.raw`P(x_1 \dots x_n) = \sum_{k,\,c} P(k)\,P(c) \prod_{i} R(x_i)`}
+        tex={String.raw`\begin{gathered} P(x_1 \dots x_n) \\ = \sum_{k,\,c} P(k)\,P(c) \prod_{i} R(x_i) \end{gathered}`}
         reads={m("tune")}
         symbols={[
           { tex: "P", meaning: s("P") },

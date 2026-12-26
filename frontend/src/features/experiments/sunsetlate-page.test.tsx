@@ -95,6 +95,8 @@ describe("the Sun that has already set", () => {
     await says(`${S.under} ${S.air_day} ${at(S.highest, -0.4)}`);
     setSlider(P.latitude, "70");
     await says(at(S.night, -3.4));
+    // The Sun is below the frame there: the drawing says how far instead of standing empty.
+    expect(await scene()).toHaveTextContent("−3.4°");
     expect(screen.getByRole("button", { name: P.to_touch })).toBeDisabled();
   });
 

@@ -100,8 +100,16 @@ function useStatus(cell: Cell, f: CellFigures): string {
   return say(ratio < 1 ? "play.status.fed" : `play.status.starved_${cell.shape}`, values);
 }
 
+interface ControlsProps {
+  cell: Cell;
+  onCell: (next: Partial<Cell>) => void;
+  /** The reader has gone to the field the run itself moves. */
+  onHold: () => void;
+  f: CellFigures;
+}
+
 /** Shape, width, use and the oxygen outside, what follows and the figures. */
-function CellControls({ cell, onCell, f }: { cell: Cell; onCell: (next: Partial<Cell>) => void; f: CellFigures }) {
+function CellControls({ cell, onCell, onHold, f }: ControlsProps) {
   const { say } = useCellWords();
   const status = useStatus(cell, f);
   const p = (key: string) => say(`play.${key}`);
@@ -118,20 +126,23 @@ function CellControls({ cell, onCell, f }: { cell: Cell; onCell: (next: Partial<
         onChange={(shape: Shape) => onCell({ shape })}
         options={SHAPES.map((value) => ({ value, label: p(value) }))}
       />
-      <SliderField
-        label={p("diameter")}
-        unit="µm"
-        value={cell.diameter_um}
-        min={DIAMETER_UM[0]}
-        max={DIAMETER_UM[1]}
-        step={1}
-        digits={cell.diameter_um < 100 ? 1 : 0}
-        log
-        marks={[14, f.widest_um]}
-        hint={p("diameter_hint")}
-        readoutClassName="w-40"
-        onChange={(v) => onCell({ diameter_um: clamp(v, DIAMETER_UM) })}
-      />
+      {/* The run widens the cell: it stops when the reader goes to the field, or a typed width is written over. */}
+      <div onFocusCapture={onHold}>
+        <SliderField
+          label={p("diameter")}
+          unit="µm"
+          value={cell.diameter_um}
+          min={DIAMETER_UM[0]}
+          max={DIAMETER_UM[1]}
+          step={1}
+          digits={cell.diameter_um < 100 ? 1 : 0}
+          log
+          marks={[14, f.widest_um]}
+          hint={p("diameter_hint")}
+          readoutClassName="w-40"
+          onChange={(v) => onCell({ diameter_um: clamp(v, DIAMETER_UM) })}
+        />
+      </div>
       <SliderField
         label={p("use")}
         unit="×"
@@ -245,7 +256,7 @@ function CellsizePlay({ cell, first, onCell }: { cell: Cell; first: Cell; onCell
           </figure>
         </div>
         <div className={SIDE.column}>
-          <CellControls cell={cell} onCell={set} f={f} />
+          <CellControls cell={cell} onCell={set} onHold={() => setRunning(false)} f={f} />
         </div>
       </div>
     </WidgetCard>

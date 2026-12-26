@@ -53,15 +53,20 @@ function bowlPoints(upM: number): string {
   return [...side(-1), ...side(1)].join(" ");
 }
 
-/** The tube's middle line: out of the bowl, from `x` on, up, over the edge and down to its outlet. */
-function tubePath(bore: number, x = BOWL_X): string {
+/** The tube's middle line: out of the bowl, up, over the edge and down to its outlet. */
+function tubePath(bore: number): string {
   const low = heightY(-MOUTH_M) + bore / 2;
   const top = EDGE_Y - bore / 2;
   const bend = bore / 2 + 4;
   return (
-    `M${x},${low} H${RISE_X - bend} Q${RISE_X},${low} ${RISE_X},${low - bend} V${top + bend} ` +
+    `M${BOWL_X},${low} H${RISE_X - bend} Q${RISE_X},${low} ${RISE_X},${low - bend} V${top + bend} ` +
     `Q${RISE_X},${top} ${RISE_X + bend},${top} H${FALL_X - bend} Q${FALL_X},${top} ${FALL_X},${top + bend} V${heightY(-LEG_M)}`
   );
+}
+
+/** The tube's round beginning under the bowl's lowest point: a square one would stick out of the bowl as a step. */
+function TubeFoot({ bore, wall = 0, fill }: { bore: number; wall?: number; fill: string }) {
+  return <circle cx={BOWL_X} cy={heightY(-MOUTH_M) + bore / 2} r={bore / 2 + wall} fill={fill} />;
 }
 
 /** The water in the tube: all of it while the siphon runs, else what stands before the edge and what runs over it. */
@@ -72,7 +77,12 @@ function TubeWater({ flush, now, colour }: { flush: Flush; now: Moment; colour: 
   const level = heightY(above);
   const spills = !now.siphon && above > 0.0015;
   const stream = Math.max(2, 0.8 * bore * Math.min(1, (1000 * above) / flush.bore_mm));
-  const path = <path d={tubePath(bore)} fill="none" stroke={colour} strokeWidth={bore} />;
+  const path = (
+    <>
+      <path d={tubePath(bore)} fill="none" stroke={colour} strokeWidth={bore} />
+      <TubeFoot bore={bore} fill={colour} />
+    </>
+  );
   if (now.siphon) return <g data-testid="full-tube">{path}</g>;
   return (
     <>
@@ -168,11 +178,13 @@ export function ToiletView({ flush, now }: { flush: Flush; now: Moment }) {
         {`${formatNumber(now.seconds, 1, locale)}${NBSP}s`}
       </text>
       <polyline points={bowlPoints(RIM_M)} fill="none" stroke="currentColor" strokeWidth={6} strokeLinejoin="round" />
-      <path d={tubePath(bore, BOWL_X - 3)} fill="none" stroke="currentColor" strokeWidth={bore + 6} />
+      <path d={tube} fill="none" stroke="currentColor" strokeWidth={bore + 6} />
+      <TubeFoot bore={bore} wall={3} fill="currentColor" />
       <path d={PIPE_PATH} fill="none" stroke="currentColor" strokeWidth={PIPE.width + 4} />
       <path d={PIPE_PATH} fill="none" stroke="var(--bg-surface)" strokeWidth={PIPE.width} />
       <polygon points={bowlPoints(RIM_M)} fill="var(--bg-surface)" />
       <path d={tube} fill="none" stroke="var(--bg-surface)" strokeWidth={bore} />
+      <TubeFoot bore={bore} fill="var(--bg-surface)" />
       <g opacity={0.6}>
         <polygon points={bowlPoints(aboveEdgeM(now.bowl_m3) + DEEP_M)} fill={colour} />
         <TubeWater flush={flush} now={now} colour={colour} />

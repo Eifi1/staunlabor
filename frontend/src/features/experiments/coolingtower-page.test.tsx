@@ -21,6 +21,8 @@ const says = (text: string) =>
   waitFor(() => expect(screen.getAllByRole("status").map((element) => element.textContent)).toContain(text));
 const tower = () => screen.findByRole("img", { name: F.view_flow.tower });
 const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name })));
+/** No plant is chosen once a slider has moved, so the kit makes the plants buttons that are pressed or not. */
+const plant = (name: string) => screen.getByRole("button", { name });
 const choose = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 
 const START = { heat: mw("3,000"), power: mw("1,007"), waste: mw("1,993"), least: mw("1,601") };
@@ -38,7 +40,7 @@ describe("two thirds for the cooling tower", () => {
     // Three in the model, two in how it is computed, one in the trick, five check cases.
     expect(legends()).toHaveLength(11);
     await says(line(S.tower, S.real, START));
-    expect(screen.getByRole("radio", { name: F.play.plant_nuclear })).toBeChecked();
+    expect(plant(F.play.plant_nuclear)).toHaveAttribute("aria-pressed", "true");
   });
 
   it("still gives more than half away as a perfect machine", async () => {
@@ -61,10 +63,10 @@ describe("two thirds for the cooling tower", () => {
   it("changes the plant", async () => {
     renderWithProviders(<CoolingtowerPage />);
     await tower();
-    choose(F.play.plant_coal);
+    press(F.play.plant_coal);
     const coal = { heat: mw("3,000"), power: mw("1,082"), waste: mw("1,918"), least: mw("1,067") };
     await says(line(S.tower, S.real, coal));
-    choose(F.play.plant_geothermal);
+    press(F.play.plant_geothermal);
     const steam = { heat: mw("3,000"), power: mw("478"), waste: mw("2,522"), least: mw("2,025") };
     await says(line(S.tower, S.real, steam));
   });

@@ -58,6 +58,8 @@ export function useTime(): (seconds: number) => string {
 export const percent = (value: number, locale: string) => formatNumber(value, value < 9.95 ? 1 : 0, locale);
 
 const SLICES = 30;
+/** From this share of clear plasma on the pale line is drawn, %: earlier the plasma is hardly thicker than the line. */
+const PALE_FROM = 5;
 
 /** The blood in a tube, its bottom's middle at the origin and its length upwards: the plasma, and the cells the denser the redder. */
 function Blood({ path, haematocrit, width, mm }: { path: number; haematocrit: number; width: number; mm: number }) {
@@ -77,7 +79,7 @@ function Blood({ path, haematocrit, width, mm }: { path: number; haematocrit: nu
           fillOpacity={0.3 + 0.7 * shareAt((i + 0.5) * thick, path, haematocrit)}
         />
       ))}
-      {clearPct(path, haematocrit) >= 50 && (
+      {clearPct(path, haematocrit) >= PALE_FROM && (
         <rect x={-width / 2} y={-edge * mm - 1} width={width} height={1.4} fill={PALE} />
       )}
       <rect

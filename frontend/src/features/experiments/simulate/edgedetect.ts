@@ -71,12 +71,15 @@ function check(s: Setup): void {
   if (!Number.isInteger(s.x) || !Number.isInteger(s.y) || !inside) throw new Error("the pixel is not in the picture");
 }
 
-/** Sky, sun, meadow, tree, and the house with its roof, door and window. */
+/** The house's front: its door, its window of four panes, its wall. */
+function front(x: number, y: number): number {
+  if (x >= 14 && x <= 17 && y >= 21) return 70;
+  return x >= 21 && x <= 25 && y >= 19 && y <= 23 && x !== 23 && y !== 21 ? 40 : 205;
+}
+
+/** Sky, sun, meadow, tree, and the house under its roof. */
 function house(x: number, y: number): number {
-  if (x >= 10 && x <= 29 && y >= 16 && y <= 28) {
-    if (x >= 14 && x <= 17 && y >= 21) return 70;
-    return x >= 21 && x <= 25 && y >= 19 && y <= 23 && x !== 23 && y !== 21 ? 40 : 205;
-  }
+  if (x >= 10 && x <= 29 && y >= 16 && y <= 28) return front(x, y);
   if (y >= 5 && y <= 15 && x >= 24 - y && x <= 15 + y) return 60;
   if (x >= 37 && x <= 38 && y >= 22 && y <= 28) return 70;
   if ((2 * x - 75) ** 2 + (2 * y - 38) ** 2 <= 100) return 100;
@@ -168,9 +171,10 @@ export function filtered(image: Picture, weights: readonly number[], divisor: nu
   );
 }
 
-/** Everything at the pixel looked at; `image` is the setup's picture with its noise. */
-export function figures(s: Setup, image: Picture = picture(s.picture, s.noise)): EdgedetectFigures {
+/** Everything at the pixel looked at; `drawnFrom` is the setup's picture with its noise, where the page has it already. */
+export function figures(s: Setup, drawnFrom?: Picture): EdgedetectFigures {
   check(s);
+  const image = drawnFrom ?? picture(s.picture, s.noise);
   const patch = patchOf(image, s.x, s.y);
   const value = answer(patch, s.weights, s.divisor);
   return {

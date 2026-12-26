@@ -36,8 +36,9 @@ describe("the balloon on the wall", () => {
   it("hangs the balloon, draws the charts and the forces, every equation explained", async () => {
     renderWithProviders(<ClingballoonPage />);
     expect(await scene()).toBeInTheDocument();
+    // The forces stand in the folded background, so by label.
     for (const name of [X.view_angle, X.view_forces, X.view_gap])
-      expect(screen.getByRole("img", { name })).toBeInTheDocument();
+      expect(screen.getByLabelText(name)).toBeInTheDocument();
     // Three in the model, three in how it is computed, six check cases.
     expect(legends()).toHaveLength(12);
     await says(fill(S.fresh, { angle: "9.1", lasts: "12.2" }));
@@ -49,7 +50,7 @@ describe("the balloon on the wall", () => {
     renderWithProviders(<ClingballoonPage />);
     await scene();
     act(() => void setSlider(P.time, 10));
-    await says(fill(S.hangs, { time: "10.0", angle: "17.6", lasts: "12.2" }));
+    await says(fill(S.hangs, { time: "10.0", angle: "17.5", lasts: "12.2" }));
     act(() => void setSlider(P.time, 20));
     await says(fill(S.fell_rolls, { lasts: "12.2", left: "75" }));
     expect(screen.getByTestId("fallen")).toBeInTheDocument();

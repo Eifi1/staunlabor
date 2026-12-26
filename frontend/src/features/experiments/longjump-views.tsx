@@ -287,7 +287,7 @@ export function TrickView() {
     .map((p) => `${f1(x(p.ahead_m_s))},${f1(y(p.up_m_s))}`)
     .join(" ");
   const names = [
-    { key: "best", at: [246, 130], anchor: "middle", deg: best.angle_deg, m: best.reach_m },
+    { key: "best", at: [234, 122], anchor: "end", deg: best.angle_deg, m: best.reach_m },
     { key: "steep", at: [118, 174], anchor: "start", deg: 45, m: steep.reach_m },
     { key: "held", at: [208, 58], anchor: "start", deg: 45, m: steep.held_m },
   ] as const;

@@ -267,7 +267,8 @@ function CurvedtrackPlay({ start }: { start: CurvedtrackRequest }) {
 
   useFrameLoop(running, (dt) => {
     const next = (clock ?? 0) + dt;
-    if (next < FLIGHT_S) setClock(next);
+    // A frame still under way when the flight ends finds no clock: it must not begin another flight.
+    if (next < FLIGHT_S) setClock((now) => (now === null ? null : next));
     else {
       setClock(null);
       setRunning(false);

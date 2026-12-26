@@ -7,6 +7,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { DEFAULT_PLAY_CONTROLS_LABELS as PLAY } from "@eifi1/ui-kit";
 import { E, legends, mockExperiments, setSlider } from "@/test/experiments";
 import { renderWithProviders } from "@/test/render";
 import { EulersolidPage, EulersolidPreview } from "./eulersolid-page";
@@ -120,6 +121,13 @@ describe("corners minus edges plus faces", () => {
     expect(drawn()).toEqual(set);
     setSlider(P.tilt, "-40");
     expect(drawn()).not.toEqual(set);
+    // Whoever is in the field stops it before he has typed anything.
+    press(PLAY.run);
+    run(5);
+    act(() => screen.getByRole("textbox", { name: `${P.yaw} (°)` }).focus());
+    const held = drawn();
+    run(10);
+    expect(drawn()).toEqual(held);
   });
 
   it("sets up a case", async () => {

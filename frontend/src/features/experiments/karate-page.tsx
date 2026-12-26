@@ -276,6 +276,7 @@ function KaratePlay({ start, preview = false, paused = false }: { start: KarateR
             label={p("play.grain")}
             labelPlacement="above"
             size="sm"
+            overflow="wrap"
             value={blow.grain}
             onChange={(grain: Grain) => change({ ...blow, grain })}
             options={GRAINS.map((grain) => ({ value: grain, label: p(`play.grains.${grain}`) }))}

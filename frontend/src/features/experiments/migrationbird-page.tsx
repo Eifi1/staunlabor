@@ -187,6 +187,7 @@ function FlightSliders({ setup, onSetup }: { setup: Setup; onSetup: (next: Parti
         digits={0}
         marks={[0]}
         hint={p("wind_hint")}
+        readoutClassName="w-48"
         onChange={(v) => onSetup({ wind_km: clamp(v, -MOST_WIND_KM, MOST_WIND_KM) })}
       />
     </>

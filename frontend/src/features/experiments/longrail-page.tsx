@@ -239,9 +239,11 @@ function LongrailPlay({ track, onTrack }: { track: Track; onTrack: (next: Track)
     setBent(shown.buckles);
   };
   useFrameLoop(moving !== null, (dt) => {
-    const next = (moving ?? 0) + dt;
+    // A frame still under way when the track has come to rest must not push it again.
+    if (moving === null) return;
+    const next = moving + dt;
     if (next >= MOTION.all_s) rest();
-    else setMoving(next);
+    else setMoving((now) => (now === null ? null : next));
   });
   /** Pushes, or for a reader who asked for reduced motion goes straight to where the track comes to rest. */
   const push = () => {

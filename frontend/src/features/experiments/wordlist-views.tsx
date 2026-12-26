@@ -23,7 +23,7 @@ const PAUSE_HUE = 4;
 const FOUND_HUE = 0;
 
 const W = 400;
-const LEFT = 40;
+const LEFT = 44;
 const RIGHT = 392;
 
 /** The shares' axis: three lines from 0 to 100 %, `y` where a share stands. */
@@ -33,7 +33,7 @@ function ShareAxis({ y }: { y: (share: number) => number }) {
       {[0, 0.5, 1].map((share) => (
         <g key={share}>
           <line x1={LEFT} y1={y(share)} x2={RIGHT} y2={y(share)} stroke="currentColor" strokeOpacity={0.25} />
-          <text x={LEFT - 5} y={y(share) + 4} fontSize={11} textAnchor="end" className="fill-current">
+          <text x={LEFT - 5} y={y(share) + 4} fontSize={12} textAnchor="end" className="fill-current">
             {`${100 * share}\u00a0%`}
           </text>
         </g>
@@ -51,7 +51,7 @@ function PlaceNumbers({ words, x, y }: { words: number; x: (place: number) => nu
   return (
     <g>
       {places.map((place) => (
-        <text key={place} x={x(place)} y={y} fontSize={11} textAnchor="middle" className="fill-current">
+        <text key={place} x={x(place)} y={y} fontSize={12} textAnchor="middle" className="fill-current">
           {place}
         </text>
       ))}
@@ -109,14 +109,14 @@ export function RunView({
           {modes.map(({ mode, colour, at }) => (
             <g key={mode}>
               <rect x={LEFT + at * 176} y={124} width={9} height={9} fill={colour} />
-              <text x={LEFT + 14 + at * 176} y={133} fontSize={11} className="fill-current">
+              <text x={LEFT + 14 + at * 176} y={133} fontSize={12} className="fill-current">
                 {t(`experiments.wordlist.chart.${mode}`)}
               </text>
             </g>
           ))}
           <ShareAxis y={y} />
           <PlaceNumbers words={LIST} x={x} y={229} />
-          <text x={RIGHT} y={244} fontSize={11} textAnchor="end" className="fill-current">
+          <text x={RIGHT} y={244} fontSize={12} textAnchor="end" className="fill-current">
             {t("experiments.wordlist.chart.place")}
           </text>
           {modes.map(({ mode, colour, at }) => (
@@ -162,7 +162,7 @@ export function CurveView({ setup }: { setup: Setup }) {
       {legend.map(({ key, colour, at, line }) => (
         <g key={key}>
           <rect x={at} y={9 + line * 16} width={9} height={9} fill={colour} />
-          <text x={at + 14} y={18 + line * 16} fontSize={11} className="fill-current">
+          <text x={at + 14} y={18 + line * 16} fontSize={12} className="fill-current">
             {t(`experiments.wordlist.chart.${key}`)}
           </text>
         </g>
@@ -170,14 +170,14 @@ export function CurveView({ setup }: { setup: Setup }) {
       {measured && (
         <g>
           <circle cx={272} cy={13.5} r={3.4} fill="var(--bg-surface-2)" stroke="currentColor" strokeWidth={1.8} />
-          <text x={282} y={18} fontSize={11} className="fill-current">
+          <text x={282} y={18} fontSize={12} className="fill-current">
             {t("experiments.wordlist.chart.measured")}
           </text>
         </g>
       )}
       <ShareAxis y={y} />
       <PlaceNumbers words={setup.words} x={x} y={227} />
-      <text x={RIGHT} y={243} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={RIGHT} y={243} fontSize={12} textAnchor="end" className="fill-current">
         {t("experiments.wordlist.chart.place")}
       </text>
       {words.map((word, k) => (
@@ -249,14 +249,14 @@ export function PauseView() {
       {curves.map(({ mode, colour }, k) => (
         <g key={mode}>
           <rect x={LEFT} y={9 + k * 16} width={9} height={9} fill={colour} />
-          <text x={LEFT + 14} y={18 + k * 16} fontSize={11} className="fill-current">
+          <text x={LEFT + 14} y={18 + k * 16} fontSize={12} className="fill-current">
             {t(`experiments.wordlist.chart.${mode}`)}
           </text>
         </g>
       ))}
       <ShareAxis y={y} />
       <PlaceNumbers words={20} x={x} y={215} />
-      <text x={RIGHT} y={230} fontSize={11} textAnchor="end" className="fill-current">
+      <text x={RIGHT} y={230} fontSize={12} textAnchor="end" className="fill-current">
         {t("experiments.wordlist.chart.place")}
       </text>
       {curves.map(({ mode, colour, shares, model }) => (

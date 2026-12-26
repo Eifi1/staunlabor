@@ -40,7 +40,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "w", key: "upwelling_w", unit: "m/s" }, Q, R],
   },
   spiral: {
-    tex: String.raw`q = \int_0^\infty v_0\,e^{-az}\cos\!\left(\tfrac{\pi}{4} - az\right)dz`,
+    tex: String.raw`\begin{gathered} q = \int_0^\infty v_0\,e^{-az} \\ {}\cdot \cos\!\left(\tfrac{\pi}{4} - az\right)dz \end{gathered}`,
     symbols: [
       Q,
       { tex: "v_0", key: "upwelling_v0", unit: "m/s" },

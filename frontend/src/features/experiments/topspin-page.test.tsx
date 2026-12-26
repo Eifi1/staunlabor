@@ -84,11 +84,14 @@ describe("the ball that drops into the court", () => {
   it("bounces lower on grass", async () => {
     const { container } = renderWithProviders(<TopspinPage />);
     await court();
-    expect(container.textContent).toContain("1.4");
+    // The height of the drawn way after the bounce, not the higher one reckoned without the air.
+    const kicks = (metres: string) => new RegExp(`${K.play.kick_tile}\\s*${metres.replace(".", "\\.")}\\s*m`);
+    expect(container.textContent).toMatch(kicks("1.0"));
     act(() => fireEvent.click(screen.getByRole("radio", { name: K.play.grass })));
     await waitFor(() =>
       expect(container.textContent).toContain(fill(K.play.after_note, { before: "63", plain: "42" })),
     );
+    expect(container.textContent).toMatch(kicks("0.7"));
   });
 
   it("sets up a check case's shot", async () => {

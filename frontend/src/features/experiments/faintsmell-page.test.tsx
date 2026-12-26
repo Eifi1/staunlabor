@@ -38,6 +38,11 @@ function line(state: keyof typeof P.status, setup: Setup): string {
 const says = (words: string) =>
   expect(screen.getAllByRole("status").map((element) => element.textContent)).toContain(words);
 
+/** A second of frames, each drawn before the next one comes, as in a browser. */
+const aSecond = () => {
+  for (let i = 0; i < 63; i += 1) act(() => vi.advanceTimersByTime(16));
+};
+
 beforeEach(() => {
   mockExperiments();
 });
@@ -97,11 +102,11 @@ describe("one in a hundred billion", () => {
     press(PLAY.start);
     const slider = () => screen.getByRole("slider", { name: P.tenths });
     const before = slider().getAttribute("aria-valuetext");
-    act(() => vi.advanceTimersByTime(1000));
+    aSecond();
     const after = slider().getAttribute("aria-valuetext");
     expect(after).not.toBe(before);
     act(() => fireEvent.focus(slider()));
-    act(() => vi.advanceTimersByTime(1000));
+    aSecond();
     expect(slider().getAttribute("aria-valuetext")).toBe(after);
   });
 

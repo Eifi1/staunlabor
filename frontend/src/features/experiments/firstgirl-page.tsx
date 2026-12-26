@@ -174,17 +174,20 @@ function VillageCard({ setup, start, found, running, onRunning, onSetup }: CardP
           <VillageStatus setup={setup} found={found} running={running} />
         </div>
         <div className={SIDE.column}>
-          <SliderField
-            label={p("families")}
-            unit=""
-            value={setup.families}
-            min={1}
-            max={MOST_FAMILIES}
-            step={1}
-            digits={0}
-            log
-            onChange={(value) => go(whole(value, 1, MOST_FAMILIES))}
-          />
+          {/* A number typed while the families run would be overwritten by the next ones: the run stops. */}
+          <div onFocusCapture={() => onRunning(false)}>
+            <SliderField
+              label={p("families")}
+              unit=""
+              value={setup.families}
+              min={1}
+              max={MOST_FAMILIES}
+              step={1}
+              digits={0}
+              log
+              onChange={(value) => go(whole(value, 1, MOST_FAMILIES))}
+            />
+          </div>
           <SliderField
             label={p("most")}
             unit=""

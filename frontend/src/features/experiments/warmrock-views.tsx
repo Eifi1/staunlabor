@@ -37,7 +37,7 @@ export const steeper = (setup: Setup) => (PER_M * setup.width_km * 1000) / SCENE
 /** Where a column of rock is as warm as `level`: at the ground where even that is warmer, and never under the drawing. */
 function heightOf(setup: Setup, place: number, ground: number, level: number): number {
   if (rockC(setup, place, ground) >= level) return ground;
-  let [low, high] = [SCENE.foot_m, ground];
+  let [low, high]: [number, number] = [SCENE.foot_m, ground];
   if (rockC(setup, place, low) <= level) return low;
   for (let n = 0; n < 18; n++) {
     const middle = (low + high) / 2;

@@ -178,17 +178,20 @@ function GamesCard({
             digits={0}
             onChange={(v) => onSetup({ ...setup, stake: whole(v, 1, STAKE_HIGH) })}
           />
-          <SliderField
-            label={p("games")}
-            unit=""
-            value={setup.games}
-            min={1}
-            max={MOST_GAMES}
-            step={1}
-            digits={0}
-            log
-            onChange={(v) => go(whole(v, 1, MOST_GAMES))}
-          />
+          {/* Whoever is in this field stops the games, or the next step would write over what he types. */}
+          <div onFocusCapture={() => onRunning(false)}>
+            <SliderField
+              label={p("games")}
+              unit=""
+              value={setup.games}
+              min={1}
+              max={MOST_GAMES}
+              step={1}
+              digits={0}
+              log
+              onChange={(v) => go(whole(v, 1, MOST_GAMES))}
+            />
+          </div>
           <GamesFigures setup={setup} series={series} />
         </div>
       </div>

@@ -18,7 +18,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   slope: {
-    tex: String.raw`\begin{aligned} &T_2(V_1) - T_2(V_2) \\ &= V_2 - V_1 = 300\ \text{ms} - 100\ \text{ms} \end{aligned}`,
+    tex: String.raw`\begin{aligned} &T_2(V_1) - T_2(V_2) \\ &= V_2 - V_1 \\ &= 300\ \text{ms} - 100\ \text{ms} \end{aligned}`,
     symbols: [
       { tex: "T_2", key: "twotasks_T2", unit: "ms" },
       { tex: "V_1", key: "twotasks_V1", unit: "ms" },
@@ -36,7 +36,7 @@ export const CHECKS = exhibitChecks(cases, {
     ],
   },
   free: {
-    tex: String.raw`V_0 = E + U = 300\ \text{ms} + 80\ \text{ms}`,
+    tex: String.raw`\begin{aligned} V_0 &= E + U \\ &= 300\ \text{ms} + 80\ \text{ms} \end{aligned}`,
     symbols: [
       { tex: "V_0", key: "twotasks_V0", unit: "ms" },
       { tex: "E", key: "twotasks_E", unit: "ms" },

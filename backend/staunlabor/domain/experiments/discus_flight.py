@@ -226,11 +226,6 @@ def best_by_wind(speed_m_s: float) -> tuple[Best, ...]:
     return tuple(best_throw(speed_m_s, wind) for wind in winds())
 
 
-def range_by_wind(thrown: Throw) -> tuple[float, ...]:
-    """The reader's own throw, unchanged, in each of the chart's winds."""
-    return tuple(flight(Throw(w, thrown.speed_m_s, thrown.release_deg, thrown.tilt_deg)).range_m for w in winds())
-
-
 def figures(thrown: Throw) -> Figures:
     """The page's numbers for a throw: in its wind, in still air, in the same wind turned round, and without air."""
 

@@ -47,6 +47,8 @@ describe("the magnet that shoots", () => {
   it("opens with the ball waiting, the drawings there and every equation explained", async () => {
     renderWithProviders(<GaussgunPage />);
     expect(await row()).toBeInTheDocument();
+    // Far off, the ball's energy is naught without a sign.
+    expect(await row()).not.toHaveTextContent("−0.0");
     for (const name of [S.view_stages, S.view_blow]) expect(screen.getByRole("img", { name })).toBeInTheDocument();
     // Four in the model, two in how it is computed, six check cases.
     expect(legends()).toHaveLength(12);

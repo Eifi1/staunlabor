@@ -210,6 +210,6 @@ export function figures(stroke: Stroke): TopspinFigures {
     after_m_s: after.along_m_s,
     after_plain_m_s: bounce(end.vx_m_s, -end.vy_m_s, 0, stroke.court).along_m_s,
     grips: after.grips,
-    kick_m: after.up_m_s ** 2 / (2 * G),
+    kick_m: Math.max(...rebound(stroke, end).map((moment) => moment.y_m)),
   };
 }

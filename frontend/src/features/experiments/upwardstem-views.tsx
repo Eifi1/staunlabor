@@ -154,7 +154,8 @@ export function StemView({
       <Cell angle={tip} floating={turning} colour={hue(HUES.grains)} />
       <g fontSize={15} className="fill-current">
         {!turning && (
-          <text x={46} y={45}>
+          // High beside the arrow: lower down the tip of a stem that has gone past upright runs over the word.
+          <text x={46} y={21}>
             {t("experiments.upwardstem.chart.down")}
           </text>
         )}
@@ -229,7 +230,7 @@ export function TipView({
           {t("experiments.upwardstem.chart.time")}
         </text>
         {ticks.map((deg) => (
-          <text key={deg} x={CHART.left - 6} y={y(deg) + 4} textAnchor="end">
+          <text key={deg} x={CHART.left - 9} y={y(deg) + 4} textAnchor="end">
             {`${formatNumber(deg, 0, locale)}°`}
           </text>
         ))}

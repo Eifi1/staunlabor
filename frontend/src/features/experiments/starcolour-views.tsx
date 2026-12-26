@@ -218,17 +218,21 @@ const TICKS_L: readonly (readonly [number, string])[] = [
 ];
 const lightY = (log: number) => MAP.top + ((MAP.most - log) / (MAP.most - MAP.least)) * (MAP.foot - MAP.top);
 const SIZES = [0.01, 1, 100];
+/** Clear of the reader's ring, which may lie round any of them. */
+const OVER: Place = { dx: 0, dy: -14, anchor: "middle" };
+const UNDER: Place = { dx: 0, dy: 22, anchor: "middle" };
 const MAP_PLACES: Record<RealName, Place> = {
-  bellatrix: ABOVE,
-  sirius_b: { dx: -8, dy: 18, anchor: "start" },
-  rigel: { dx: 0, dy: -13, anchor: "middle" },
-  sirius: ABOVE,
-  procyon: ABOVE,
-  sun: BELOW,
-  arcturus: BELOW,
-  aldebaran: { dx: 9, dy: 15, anchor: "start" },
-  betelgeuse: ABOVE,
-  proxima: { dx: 17, dy: 18, anchor: "end" },
+  bellatrix: OVER,
+  sirius_b: { dx: -8, dy: 22, anchor: "start" },
+  rigel: OVER,
+  sirius: OVER,
+  procyon: OVER,
+  sun: UNDER,
+  arcturus: UNDER,
+  aldebaran: { dx: 13, dy: 15, anchor: "start" },
+  // To the left: over its dot runs the line of a million Suns.
+  betelgeuse: { dx: -14, dy: 4, anchor: "end" },
+  proxima: { dx: 17, dy: 22, anchor: "end" },
 };
 /** The light of a star of this size at the scale's end, as a power of ten. */
 const endLog = (radius: number, kelvin: number) => 2 * Math.log10(radius) + 4 * Math.log10(kelvin / SUN_K);

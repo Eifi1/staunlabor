@@ -37284,7 +37284,7 @@ def _databump_cases(out: dict[str, Any]) -> None:
         runs.append(
             {
                 "setup": asdict(s),
-                "figures": asdict(e.figures(s, counts, empty)),
+                "figures": asdict(e.figures(s, counts)),
                 "counts": [[i, counts[i]] for i in (0, 9, 99)],
                 "path": [e.look(c, (i + 1) / e.SLICES_PER_DATA).sigma for i, c in enumerate(counts)],
             }
@@ -37636,10 +37636,7 @@ def _crust_cases(out: dict[str, Any]) -> None:
     out["crust"] = {
         "constants": {name: getattr(e, name) for name in names.split()},
         "rows": rows,
-        "pace": [
-            {"celsius": c, "times": e.times_faster(c), "half_min": e.half_brown_min(c)}
-            for c in (60.0, 100.0, 160.0, 200.0, 220.0)
-        ],
+        "pace": [{"celsius": c, "times": e.times_faster(c)} for c in (60.0, 100.0, 160.0, 200.0, 220.0)],
     }
 
 
@@ -38216,7 +38213,7 @@ def _upwelling_cases(out: dict[str, Any]) -> None:
     the wind, on the way, late and at the last day; the layer's profile, where the water went, and the spiral."""
     e = ekman_transport
     names = "OMEGA_RAD_S AIR_KG_M3 WATER_KG_M3 REDUCED_G REACH DAY_S KM_M"
-    names += " WIND_M_S LATITUDE_DEG LAYER_M MOST_DAYS FARTHEST_KM HALVINGS"
+    names += " WIND_M_S LATITUDE_DEG LAYER_M MOST_DAYS FARTHEST_KM FLOATS_KM HALVINGS"
     coasts = [
         e.Coast(*values)
         for values in (
@@ -38235,7 +38232,6 @@ def _upwelling_cases(out: dict[str, Any]) -> None:
                         "days": days,
                         "figures": asdict(e.figures(coast, days)),
                         "layer": [[km, e.layer_m(coast, days, km)] for km in places],
-                        "water": [[km, e.water_km(coast, days, km)] for km in places],
                     }
                     for days in (0.0, 5.0, 17.3, 40.0)
                 ],
@@ -39135,7 +39131,6 @@ def _centrifuge_cases(out: dict[str, Any]) -> None:
                 "haematocrit_pct": share,
                 "path_mm": path,
                 "edge_mm": e.edge_mm(path, share),
-                "clear_pct": e.clear_pct(path, share),
                 "shares": [[height, e.share_at(height, path, share)] for height in (0.0, 0.5, 7.0, 30.0, 45.0, 70.0)],
             }
             for share in (36.0, 45.0, 55.0)
@@ -39540,7 +39535,10 @@ def _discusthrow_cases(out: dict[str, Any]) -> None:
         "constants": {name: getattr(e, name) for name in names.split()},
         "rows": rows,
         "best": [[v, w, asdict(e.best_throw(v, w))] for v in (18.0, 28.0) for w in (-10.0, -3.5, 0.0, 10.0)],
-        "by_wind": {"best": [asdict(b) for b in e.best_by_wind(25.0)], "own": e.range_by_wind(e.Throw())},
+        "by_wind": {
+            "best": [asdict(b) for b in e.best_by_wind(25.0)],
+            "own": [e.flight(e.Throw(w)).range_m for w in e.winds()],
+        },
         "coefficients": [
             [deg, *e.coefficients(deg)] for deg in (-100.0, -90.0, -12.5, 0.0, 7.5, 25.0, 89.0, 90.0, 135.0)
         ],
@@ -40947,7 +40945,7 @@ def _cablereel_cases(out: dict[str, Any]) -> None:
                 "setup": asdict(setup),
                 "figures": asdict(e.figures(setup)),
                 "course": {**course, "at": kept, "rows": [run.rows[k] for k in kept]},
-                "lost_v": e.lost_v(setup, run.rows[-1]),
+                "lost_v": run.lost_v[-1],
             }
         )
     out["cablereel"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
@@ -41111,7 +41109,7 @@ def _twotasks_cases(out: dict[str, Any]) -> None:
             {
                 "seed": seed,
                 "count": count,
-                "cards": [asdict(c) | {"key": e.answer_to(c.digit, c.question)} for c in cards],
+                "cards": [asdict(c) for c in cards],
             }
         )
     longer = {"alone": 0.0, "same": 60.0, "new": 110.0}

@@ -322,6 +322,14 @@ export function WobbleChart({ setup, shown }: { setup: Setup; shown: MoonFigures
         stroke={hue(MOON_HUE)}
         strokeWidth={2.5}
       />
+      <circle
+        cx={x(shown.anomaly_deg)}
+        cy={y(shown.sky_deg)}
+        r={4}
+        fill="var(--bg-surface)"
+        stroke="currentColor"
+        strokeWidth={2}
+      />
       <circle cx={x(shown.anomaly_deg)} cy={y(shown.wobble_deg)} r={5} fill={hue(MOON_HUE)} stroke="currentColor" />
     </svg>
   );

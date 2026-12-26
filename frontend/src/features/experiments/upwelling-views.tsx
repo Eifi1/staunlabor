@@ -10,7 +10,7 @@ import { useTranslation } from "react-i18next";
 import { useLocale } from "@/shared/i18n/index";
 import { formatNumber } from "@/shared/lib/format";
 import { useChartHue } from "@/shared/state/palette-store";
-import { figures, layerM, spiral, waterKm, type Coast } from "./simulate/upwelling";
+import { figures, layerM, spiral, type Coast } from "./simulate/upwelling";
 import { STAGE, VIEW_FRAME } from "./stage";
 
 const COLD_HUE = 0;
@@ -59,8 +59,6 @@ function Arrow({
 /** The section in its own units: 150 km of sea, 120 m deep, the coast at the right. */
 const SCENE = { width: 420, height: 262, left: 46, coast: 386, top: 98, floor: 234, km: 150, m: 120 };
 const STEP_KM = 1.5;
-/** Where the floats lie before the wind, km off the coast. */
-const FLOATS_KM = [10, 40, 70, 100] as const;
 
 const sceneX = (km: number) => SCENE.coast - (km / SCENE.km) * (SCENE.coast - SCENE.left);
 const sceneY = (m: number) => SCENE.top + (Math.min(m, SCENE.m) / SCENE.m) * (SCENE.floor - SCENE.top);
@@ -178,11 +176,10 @@ export function SceneView({ coast, days }: { coast: Coast; days: number }) {
       {shown.offshore && days > 0 && near < floor - 24 && (
         <Arrow from={[sceneX(46), floor - 12]} to={[sceneX(6), near]} color={hue(COLD_HUE)} width={3} head={10} />
       )}
-      {FLOATS_KM.map((start) => {
-        const km = waterKm(coast, days, start);
-        return km > SCENE.km ? null : (
+      {shown.floats_km.map((km, i) =>
+        km > SCENE.km ? null : (
           <circle
-            key={start}
+            key={i}
             cx={sceneX(km)}
             cy={top}
             r={4.5}
@@ -190,8 +187,8 @@ export function SceneView({ coast, days }: { coast: Coast; days: number }) {
             strokeWidth={1.5}
             fill={hue(WATER_HUE)}
           />
-        );
-      })}
+        ),
+      )}
       {far > 16 && (
         <text x={left + 6} y={top + 17} {...text}>
           {w("warm")}

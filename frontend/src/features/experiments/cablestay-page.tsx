@@ -92,7 +92,15 @@ function CablestayLoop({ start, paused = false }: { start: Setup } & Omit<Previe
   return <BridgeView setup={{ ...start, built, spread }} />;
 }
 
-function CablestaySliders({ setup, change }: { setup: Setup; change: (part: Partial<Setup>) => void }) {
+function CablestaySliders({
+  setup,
+  change,
+  onTyping,
+}: {
+  setup: Setup;
+  change: (part: Partial<Setup>) => void;
+  onTyping: () => void;
+}) {
   const { t } = useTranslation();
   const p = (key: string) => t(`experiments.cablestay.play.${key}`);
   return (
@@ -145,17 +153,20 @@ function CablestaySliders({ setup, change }: { setup: Setup; change: (part: Part
         hint={p("cables_hint")}
         onChange={(v) => change({ cables: Math.round(clamp(v, CABLES)) })}
       />
-      <SliderField
-        label={p("built")}
-        unit=""
-        value={setup.built}
-        min={1}
-        max={setup.cables}
-        step={1}
-        digits={0}
-        hint={p("built_hint")}
-        onChange={(v) => change({ built: Math.round(clamp(v, { min: 1, max: setup.cables })) })}
-      />
+      {/* The next pair would write over a number being typed. */}
+      <div onFocusCapture={onTyping}>
+        <SliderField
+          label={p("built")}
+          unit=""
+          value={setup.built}
+          min={1}
+          max={setup.cables}
+          step={1}
+          digits={0}
+          hint={p("built_hint")}
+          onChange={(v) => change({ built: Math.round(clamp(v, { min: 1, max: setup.cables })) })}
+        />
+      </div>
     </>
   );
 }
@@ -256,7 +267,7 @@ function CablestayPlay({ bridge, onChange }: { bridge: Setup; onChange: Change }
         </div>
         <div className={SIDE.column}>
           <CablestayStatus setup={setup} />
-          <CablestaySliders setup={setup} change={change} />
+          <CablestaySliders setup={setup} change={change} onTyping={() => setRunning(false)} />
           <CablestayTiles setup={setup} />
         </div>
       </div>

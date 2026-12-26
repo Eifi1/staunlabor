@@ -29,7 +29,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [CHANCE, SHARE, BLOCKS],
   },
   tries: {
-    tex: String.raw`\bar N = \sum_{j=1}^{\infty} j\,w\,(1-w)^{j-1}, \quad w = 2^{-8}`,
+    tex: String.raw`\begin{gathered} \bar N = \sum_{j=1}^{\infty} j\,w\,(1-w)^{j-1} \\ w = 2^{-8} \end{gathered}`,
     symbols: [
       { tex: String.raw`\bar N`, key: "blockchain_N" },
       { tex: "j", key: "blockchain_j" },

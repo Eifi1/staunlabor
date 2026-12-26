@@ -12,7 +12,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: String.raw`D_\text{max}`, key: "riverstones_Dmax" }],
   },
   fall: {
-    tex: String.raw`w = \frac{16.17\, D^2}{1.8 \cdot 10^{-5} + \sqrt{12.1275\, D^3}}`,
+    tex: String.raw`w = \frac{16.17\, D^2}{1.8{\cdot}10^{-5} + \sqrt{12.1275 D^3}}`,
     symbols: [FALL, WIDTH],
   },
   first_km: {

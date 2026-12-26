@@ -88,6 +88,20 @@ describe("the treasure in the sand", () => {
     says(P.status.sounds, { uv: "32", us: "72.2" });
   });
 
+  it("stops the sweep for a number being typed", async () => {
+    renderWithProviders(<MetaldetectorPage />);
+    await sand();
+    vi.useFakeTimers({ toFake: ["requestAnimationFrame", "cancelAnimationFrame", "performance"] });
+    press(PLAY.start);
+    const field = screen.getByRole("textbox", { name: `${P.side} (cm)` });
+    act(() => field.focus());
+    fireEvent.change(field, { target: { value: "7" } });
+    for (let frame = 0; frame < 30; frame++) act(() => void vi.advanceTimersByTime(16));
+    expect(field).toHaveValue("7");
+    fireEvent.blur(field);
+    expect(sliderText(P.side)).toMatch(/^7\b/);
+  });
+
   it("sets up the check cases", async () => {
     renderWithProviders(<MetaldetectorPage />);
     await sand();

@@ -71,7 +71,8 @@ CASES: tuple[Case, ...] = (
         unit="%",
         # 0.25 widths of 0.56 degrees are 0.14: g = 0.141.
         expected=lambda: 100 * (2 ** _small(0.14) - 1),
-        measured=lambda: _error("small", 0.25),
+        # The drawn curve begins here, and ends at the next case's distance.
+        measured=lambda: 100 * engine.by_gap("small")[0][1],
         # One formula: rounding only.
         tolerance=1e-9,
         sources=(_FORM, _SCALE, _TABLE),
@@ -82,7 +83,7 @@ CASES: tuple[Case, ...] = (
         unit="%",
         # 4 widths are 2.24 degrees: g = −0.256.
         expected=lambda: 100 * (2 ** _large(2.24) - 1),
-        measured=lambda: _error("large", 4.0),
+        measured=lambda: 100 * engine.by_gap("large")[-1][1],
         tolerance=1e-9,
         sources=(_FORM, _SCALE, _TABLE),
         setting={"ring": "large", "gap": 4.0},

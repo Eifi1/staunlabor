@@ -141,6 +141,8 @@ class Course:
     #: When the hottest metre passes 60 °C and 160 °C, s; None where it does not within the run.
     lasting_s: float | None
     short_s: float | None
+    #: The voltage the whole cable keeps for itself at each row, V.
+    lost_v: list[float]
 
 
 def course(setup: Setup) -> Course:
@@ -183,7 +185,12 @@ def course(setup: Setup) -> Course:
             rows.append([room + theta for theta in above])
             if SHORT_C in passed or max(abs(p - q) for p, q in zip(rows[-1], rows[-2], strict=True)) < STILL_K:
                 break
-    return Course(rows=rows, lasting_s=passed.get(LASTING_C), short_s=passed.get(SHORT_C))
+    return Course(
+        rows=rows,
+        lasting_s=passed.get(LASTING_C),
+        short_s=passed.get(SHORT_C),
+        lost_v=[lost_v(setup, row) for row in rows],
+    )
 
 
 def lost_v(setup: Setup, row: list[float]) -> float:

@@ -124,7 +124,8 @@ function PaneSide({ pane, shown, now }: { pane: Pane; shown: RainwindowFigures; 
   const upper = p(-a + hb * Math.cos(back), hb * Math.sin(back));
   const lower = p(a - hf * Math.cos(front), hf * Math.sin(front));
   const outline = `M${p(-a, 0)} C${upper} ${lower} ${p(a, 0)} Z`;
-  const [wx, wy] = at(0, a * Math.tan((front + back) / 4) * 0.5);
+  // The arrow stands clear of the drop and of the angles' lines, and above the drop where the pane lies nearly flat.
+  const [wx, wy] = at(0, a * Math.tan((front + back) / 4) + 18 + 24 * c);
   const edges = [
     { key: "back", u: -1, angle: back, degrees: shown.back_deg },
     { key: "front", u: 1, angle: front, degrees: shown.front_deg },

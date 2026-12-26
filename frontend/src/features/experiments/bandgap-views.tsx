@@ -147,7 +147,7 @@ export function ChainView({ setup }: { setup: Setup }) {
     >
       <Atoms setup={setup} />
       <Fan atoms={setup.atoms} />
-      <g className="fill-current" fontSize={13}>
+      <g className="fill-current" fontSize={15}>
         <path d={`M${CHAIN.left},${CHAIN.top} V${CHAIN.base} H${CHAIN.right}`} fill="none" stroke="currentColor" />
         <text x={8} y={CHAIN.top - 10}>
           {c("energy")}

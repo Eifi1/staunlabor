@@ -12,6 +12,7 @@ The page draws the browser port (``simulate/migrationbird.ts``), held to this en
 
 from __future__ import annotations
 
+import itertools
 import math
 from dataclasses import asdict
 
@@ -75,6 +76,12 @@ def _between_km(lat1: float, lat2: float, east: float) -> float:
     return _BALL_KM * math.acos(math.sin(a) * math.sin(b) + math.cos(a) * math.cos(b) * math.cos(lam))
 
 
+def _drawn_km() -> float:
+    """The shortest way as the page draws it, its stretches added up."""
+    way = engine.great_circle("greenland", 12)
+    return sum(_between_km(p[1], q[1], q[0] - p[0]) for p, q in itertools.pairwise(way))
+
+
 def _blown_km() -> float:
     """On Mercator's map the bird under a steady wind flies a straight line too, of another slope."""
     course = math.radians(155.2)
@@ -90,8 +97,9 @@ _BY_CLOCK = engine.Setup(compass="home_clock", course_deg=133.7)
 _BLOWN = engine.Setup(compass="stars", course_deg=155.2, wind_km=20.0)
 
 
-def _times(setup: engine.Setup) -> float:
-    f = engine.figures(setup)
+def _times(compass: engine.Compass) -> float:
+    """The detour on the course the engine finds to the goal, the one its setting above has."""
+    f = engine.figures(engine.Setup(compass=compass, course_deg=engine.best_course("greenland", compass)))
     return f.flown_km / f.shortest_km
 
 
@@ -106,7 +114,7 @@ CASES: tuple[Case, ...] = (
         key="shortest",
         unit="km",
         expected=lambda: _between_km(_NORTH, _SOUTH, _GOAL - _WEST),
-        measured=lambda: engine.figures(_BY_CLOCK).shortest_km,
+        measured=_drawn_km,
         tolerance=1e-6,
         sources=(_COSINES, _TABLE),
         setting=asdict(_BY_CLOCK),
@@ -115,7 +123,7 @@ CASES: tuple[Case, ...] = (
         key="stars",
         unit="",
         expected=lambda: 1.01,
-        measured=lambda: _times(_BY_STARS),
+        measured=lambda: _times("stars"),
         tolerance=0.005,
         sources=(_TABLE, _STARS),
         setting=asdict(_BY_STARS),
@@ -124,7 +132,7 @@ CASES: tuple[Case, ...] = (
         key="clock",
         unit="",
         expected=lambda: 1.00,
-        measured=lambda: _times(_BY_CLOCK),
+        measured=lambda: _times("home_clock"),
         tolerance=0.005,
         sources=(_TABLE, _CLOCK),
         setting=asdict(_BY_CLOCK),
@@ -133,7 +141,7 @@ CASES: tuple[Case, ...] = (
         key="sunset",
         unit="",
         expected=lambda: 1.09,
-        measured=lambda: _times(_BY_SUNSET),
+        measured=lambda: _times("sunset"),
         tolerance=0.005,
         sources=(_TABLE, _FIXED),
         setting=asdict(_BY_SUNSET),

@@ -122,6 +122,7 @@ function SaturnringsSliders({ setup, onSetup }: { setup: Setup; onSetup: (next: 
           max={ends[1]}
           step={step}
           digits={digits}
+          readoutClassName={key === "radius_km" ? "w-40" : undefined}
           hint={p(`${word}_hint`)}
           onChange={(v) => onSetup({ ...setup, [key]: settled(v, step, ends) })}
         />

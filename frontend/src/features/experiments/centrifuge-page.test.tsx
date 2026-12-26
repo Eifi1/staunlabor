@@ -39,10 +39,10 @@ describe("the blood in the centrifuge", () => {
   it("has the spun blood largely separated after ten minutes, the other after days", async () => {
     renderWithProviders(<CentrifugePage />);
     const view = await scene();
-    press(X.play.ten_minutes.replace("\u00a0", " "));
+    press(X.play.ten_minutes);
     expect(status()).toContain(fill(S.separated, { spun: "81", rack: "0.2" }));
     expect(view.textContent).toContain(fill(X.scene.clear, { p: "81" }));
-    press(X.play.one_day.replace("\u00a0", " "));
+    press(X.play.one_day);
     expect(status()).toContain(fill(S.separated, { spun: "96", rack: "34" }));
   });
 
@@ -50,7 +50,7 @@ describe("the blood in the centrifuge", () => {
     renderWithProviders(<CentrifugePage />);
     await scene();
     setSlider(X.play.rpm, 0);
-    press(X.play.ten_minutes.replace("\u00a0", " "));
+    press(X.play.ten_minutes);
     expect(status()).toContain(fill(S.standing, { spun: "0.2", rack: "0.2" }));
     setSlider(X.play.rpm, 1000);
     expect(status()).toContain(fill(S.spinning, { spun: "0.2", rack: "0.2" }));

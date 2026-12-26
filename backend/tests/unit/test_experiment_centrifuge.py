@@ -14,7 +14,7 @@ import pytest
 
 from staunlabor.domain.checks import results
 from staunlabor.domain.experiments import lab_centrifuge as engine
-from staunlabor.domain.experiments.lab_centrifuge import Setup, clear_pct, edge_mm, figures, pace_mm_s, share_at
+from staunlabor.domain.experiments.lab_centrifuge import Setup, edge_mm, figures, pace_mm_s, share_at
 
 pytestmark = pytest.mark.unit
 
@@ -23,8 +23,13 @@ F = figures(PAGE)
 MINUTE, DAY = 60.0, 86400.0
 
 
+def _clear_pct(path_mm: float, haematocrit_pct: float) -> float:
+    """How much of the plasma stands clear above the cells, %: worked out here, as the page does from the edge's height."""
+    return 100 * (80 - edge_mm(path_mm, haematocrit_pct)) / (80 * (1 - haematocrit_pct / 100))
+
+
 def _clear(cells: float, pull: float, seconds: float) -> float:
-    return clear_pct(pace_mm_s(cells, pull) * seconds, 45.0)
+    return _clear_pct(pace_mm_s(cells, pull) * seconds, 45.0)
 
 
 def test_3000_turns_a_minute_at_14_cm_pull_1409_times_as_strongly_as_the_earth():
@@ -46,7 +51,7 @@ def test_half_the_plasma_is_clear_after_a_minute_and_a_half_or_35_hours():
     for setup in (PAGE, replace(PAGE, haematocrit_pct=36), replace(PAGE, haematocrit_pct=55)):
         f = figures(setup)
         path = f.half_s * f.alone_um_s / 1000
-        assert clear_pct(path, setup.haematocrit_pct) == pytest.approx(50, abs=1e-6)
+        assert _clear_pct(path, setup.haematocrit_pct) == pytest.approx(50, abs=1e-6)
 
 
 def test_ten_minutes_in_the_rotor_are_9_8_days_in_the_rack():

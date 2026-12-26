@@ -31,8 +31,9 @@ describe("the peg and the shallow line", () => {
   it("draws the peg holding, the charts and the forces, every equation explained", async () => {
     renderWithProviders(<TentpegPage />);
     expect(await scene()).toBeInTheDocument();
+    // Some stand in folded parts, where a role has no accessible name: found by their label.
     for (const name of [X.view_chart, X.view_forces, X.view_lean])
-      expect(screen.getByRole("img", { name })).toBeInTheDocument();
+      expect(screen.getByLabelText(name)).toBeInTheDocument();
     // Two in the model, two in how it is computed, six check cases.
     expect(legends()).toHaveLength(10);
     says(line(S.holds, 57, 75));
@@ -66,7 +67,7 @@ describe("the peg and the shallow line", () => {
     expect(screen.getByRole("button", { name: X.play.square })).toBeDisabled();
     act(() => fireEvent.click(screen.getByRole("radio", { name: X.play.sand })));
     says(line(S.holds, 57, 76));
-    act(() => fireEvent.click(screen.getByRole("radio", { name: X.play.short.replace("\u00a0", " ") })));
+    act(() => fireEvent.click(screen.getByRole("radio", { name: X.play.short })));
     says(line(S.gives, 57, 22));
   });
 

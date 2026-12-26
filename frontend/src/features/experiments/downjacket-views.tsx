@@ -207,7 +207,7 @@ function Axes({ xs, along, above }: { xs: readonly { at: number; name: string }[
       <line x1={CHART.left} y1={CHART.base} x2={CHART.right} y2={CHART.base} stroke="currentColor" />
       <line x1={CHART.left} y1={CHART.top} x2={CHART.left} y2={CHART.base} stroke="currentColor" />
       {[0, 50, 100].map((percent) => (
-        <text key={percent} x={CHART.left - 5} y={up(percent / 100) + 4} textAnchor="end">
+        <text key={percent} x={CHART.left - 8} y={up(percent / 100) + 4} textAnchor="end">
           {percent}
         </text>
       ))}

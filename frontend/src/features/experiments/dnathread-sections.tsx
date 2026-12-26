@@ -69,7 +69,7 @@ export function DnathreadComputed() {
     <>
       <p>{p("computed.how")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} L_F &= L\,\frac{F}{D} \\ d_F &= d\,\frac{F}{D} \end{aligned}`}
+        tex={String.raw`\begin{aligned} L_F &= L\,\frac{F}{D} \\[6pt] d_F &= d\,\frac{F}{D} \end{aligned}`}
         reads={p("computed.football")}
         symbols={[
           symbol("L_F", "LF", "m"),

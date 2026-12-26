@@ -40,7 +40,7 @@ function PieceEquations() {
       />
       <p>{m("pieces_intro")}</p>
       <Equation
-        tex={String.raw`\begin{aligned} y(t) &= \sum_k w(t - kH)\,x(t - kH + m_k) \\ m_k &= r\,k\,H + \delta_k \\ w(s) &= \cos^2\frac{\pi s}{2H}, \quad |s| \le H \end{aligned}`}
+        tex={String.raw`\begin{aligned} y(t) &= \sum_k w(t - kH) \\ &\qquad {} \cdot x(t - kH + m_k) \\ m_k &= r\,k\,H + \delta_k \\ w(s) &= \cos^2\frac{\pi s}{2H}, \quad |s| \le H \end{aligned}`}
         reads={m("pieces")}
         symbols={[
           { tex: "k", meaning: s("k") },
@@ -110,7 +110,7 @@ export function SpeedyvoiceComputed() {
     <>
       <p>{c("voice")}</p>
       <Equation
-        tex={String.raw`\min_{\delta_k} \sum_{0 \le s < H} \big(x(m_{k-1} + s) - x(m_k - H + s)\big)^2`}
+        tex={String.raw`\begin{gathered} \min_{\delta_k} \sum_{0 \le s < H} \big(x(m_{k-1} + s) \\ {} - x(m_k - H + s)\big)^2 \end{gathered}`}
         reads={c("search")}
         symbols={[
           { tex: "m_{k-1}", meaning: s("before"), unit: "s" },

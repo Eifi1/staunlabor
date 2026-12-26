@@ -27,7 +27,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [LAP, { tex: "U", key: "stadiumwave_U" }, SPEED],
   },
   stopped: {
-    tex: String.raw`T_{\text{rest}} = 30\ \text{s} > T = 20\ \text{s} \;\Rightarrow\; n = 0`,
+    tex: String.raw`\begin{gathered} T_{\text{rest}} = 30\ \text{s} > T = 20\ \text{s} \\ \Rightarrow\; n = 0 \end{gathered}`,
     symbols: [
       { tex: String.raw`T_{\text{rest}}`, key: "stadiumwave_Trest", unit: "s" },
       LAP,

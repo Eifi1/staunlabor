@@ -99,12 +99,15 @@ function Controls({
   onSetup,
   yaw,
   onYaw,
+  onHold,
   shown,
 }: {
   setup: Setup;
   onSetup: (change: Partial<Setup>) => void;
   yaw: number;
   onYaw: (yaw: number) => void;
+  /** The view stands still, for a hand on its angle. */
+  onHold: () => void;
   shown: SpacefillFigures;
 }) {
   const { t } = useTranslation();
@@ -144,17 +147,20 @@ function Controls({
         hint={p("pull_hint")}
         onChange={(v) => onSetup({ pull: clamp(v, PULL) })}
       />
-      <SliderField
-        label={p("yaw")}
-        unit="°"
-        value={yaw}
-        min={YAW.range[0]}
-        max={YAW.range[1]}
-        step={1}
-        digits={0}
-        hint={p("yaw_hint")}
-        onChange={(v) => onYaw(clamp(v, YAW.range))}
-      />
+      {/* A reader who types an angle is not overtaken by the turning pieces. */}
+      <div onFocus={onHold}>
+        <SliderField
+          label={p("yaw")}
+          unit="°"
+          value={yaw}
+          min={YAW.range[0]}
+          max={YAW.range[1]}
+          step={1}
+          digits={0}
+          hint={p("yaw_hint")}
+          onChange={(v) => onYaw(clamp(v, YAW.range))}
+        />
+      </div>
       <Figures
         tiles={[
           { key: "filled", label: p("filled_tile"), value: shown.filled_deg, digits: 2, unit: "°" },
@@ -255,6 +261,7 @@ function SpacefillCard({ start }: { start: Setup }) {
               setRunning(false);
               setYaw(to);
             }}
+            onHold={() => setRunning(false)}
             shown={shown}
           />
         </div>

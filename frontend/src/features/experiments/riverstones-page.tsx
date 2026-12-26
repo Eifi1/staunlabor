@@ -237,6 +237,7 @@ function Controls({
         digits={2}
         log
         hint={p("wear_hint")}
+        readoutClassName="w-40"
         onChange={(v) => onSetup({ ...setup, wear_per_km: clamp(v / 100, WEAR_PER_KM) })}
       />
       <SliderField

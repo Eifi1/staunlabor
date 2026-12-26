@@ -163,7 +163,7 @@ export function SkyView({ setup, shown }: { setup: Setup; shown: HiddenFigures }
 }
 
 /** Both charts' frame: brightness by powers of ten, the star's own on top. */
-const CHART = { width: 420, height: 318, left: 52, right: 408, top: 84, bottom: 262 } as const;
+const CHART = { width: 420, height: 328, left: 52, right: 408, top: 94, bottom: 272 } as const;
 const DECADES = 12;
 const TICKS = [0, 3, 6, 9, 12] as const;
 const POWERS = ["1", "10⁻³", "10⁻⁶", "10⁻⁹", "10⁻¹²"] as const;

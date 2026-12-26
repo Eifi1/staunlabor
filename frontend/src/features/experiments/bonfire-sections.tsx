@@ -124,7 +124,7 @@ export function BonfireComputed() {
     <>
       <p>{p("computed.how")}</p>
       <Equation
-        tex={String.raw`\begin{gathered} F = \frac{1}{\pi}\int \big(c(\theta_o) + c(\theta_u)\big)\cos(\psi - \varphi)\,\mathrm{d}\psi \\ c(\theta) = \tfrac{1}{2}\theta + \tfrac{1}{4}\sin 2\theta \end{gathered}`}
+        tex={String.raw`\begin{gathered} F = \frac{1}{\pi}\int \big(c(\theta_o) + c(\theta_u)\big) \\ {} \cdot \cos(\psi - \varphi)\,\mathrm{d}\psi \\ c(\theta) = \tfrac{1}{2}\theta + \tfrac{1}{4}\sin 2\theta \end{gathered}`}
         reads={p("computed.sum")}
         symbols={[
           symbol("F", "F"),

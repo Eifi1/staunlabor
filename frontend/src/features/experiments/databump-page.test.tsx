@@ -18,7 +18,7 @@ const fill = (line: string, values: Record<string, string>) =>
   Object.entries(values).reduce((text, [key, value]) => text.replace(`{{${key}}}`, value), line);
 const bump = (at: string, sigma: string) => fill(S.bump, { at, sigma });
 const counts = () => screen.findByRole("img", { name: X.view_counts });
-const go = () => act(() => fireEvent.click(screen.getByRole("button", { name: PLAY.start })));
+const go = (name: string = PLAY.start) => act(() => fireEvent.click(screen.getByRole("button", { name })));
 /** The page's own line among the status regions (the stat tiles have empty ones), its hard spaces kept. */
 const says = (line: string) =>
   waitFor(() => expect(screen.getAllByRole("status").map((element) => element.textContent)).toContain(line));
@@ -76,7 +76,8 @@ describe("the bump in the data", () => {
     renderWithProviders(<DatabumpPage />);
     await counts();
     setSlider(X.play.strength, "0");
-    go();
+    // The first summer's data stand already, so the run goes on rather than begins.
+    go(PLAY.run);
     await says(`${bump("144.0", "2.2")} ${S.weak} ${S.none}`);
   });
 

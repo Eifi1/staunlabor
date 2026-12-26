@@ -29,8 +29,9 @@ import {
 import { SIDE } from "./stage";
 import { useExperimentsDefaults } from "./use-experiments";
 
-/** The film runs from shortly before the touch to shortly after it, in the crash's own seconds, this many times slowed. */
-const FROM_S = -0.06;
+/** The film runs from shortly before the touch, with a car at 100 km/h still whole in the picture, to shortly after it, in the crash's
+ *  own seconds, this many times slowed. */
+const FROM_S = -0.055;
 const TO_S = 0.1;
 const SLOWER = 25;
 /** How long the preview rests before it begins again, in the crash's own seconds. */

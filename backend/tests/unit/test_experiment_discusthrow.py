@@ -148,7 +148,7 @@ def test_a_finer_step_lands_in_the_same_place(monkeypatch: pytest.MonkeyPatch) -
 
 
 def test_the_readers_throw_in_every_wind_meets_its_own_range() -> None:
-    ranges = dict(zip(e.winds(), e.range_by_wind(Throw()), strict=True))
+    ranges = {wind: e.flight(Throw(wind)).range_m for wind in e.winds()}
     assert len(ranges) == 21
     f = e.figures(Throw())
     assert (ranges[5], ranges[0], ranges[-5]) == (f.range_m, f.still_m, f.turned_m)

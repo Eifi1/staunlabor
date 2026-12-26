@@ -28,7 +28,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "G_K", key: "snowball_GK", unit: "W/m²" }, OUT, { tex: "A_0", key: "snowball_A0", unit: "W/m²" }],
   },
   latitude: {
-    tex: String.raw`\begin{gathered} 0.347\,\eta^2 + 0.766\,\eta - 0.596 = 0 \\ \varphi = \arcsin\eta \end{gathered}`,
+    tex: String.raw`\begin{gathered} 0.347\,\eta^2 + 0.766\,\eta \\ {} - 0.596 = 0 \\ \varphi = \arcsin\eta \end{gathered}`,
     symbols: [
       { tex: String.raw`\eta`, key: "snowball_eta" },
       { tex: String.raw`\varphi`, key: "snowball_phi", unit: "°" },

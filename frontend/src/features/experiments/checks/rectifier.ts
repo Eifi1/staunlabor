@@ -24,7 +24,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [{ tex: "g", key: "rectifier_g" }, DROP, CREST],
   },
   fast: {
-    tex: String.raw`\begin{aligned} q &= 2\pi f R C, \quad v = \frac{2\,U_D}{\hat U} \\ -q\cos\alpha &= \sin\alpha - v \\ \sin\beta - v &= (\sin\alpha - v) \\ &\quad \cdot e^{-(\pi + \beta - \alpha)/q} \\ \Delta U &= \hat U\,(1 - \sin\beta) \end{aligned}`,
+    tex: String.raw`\begin{aligned} q &= 2\pi f R C \\ v &= \frac{2\,U_D}{\hat U} \\ -q\cos\alpha &= \sin\alpha - v \\ \sin\beta - v &= (\sin\alpha - v) \\ &\quad \cdot e^{-(\pi + \beta - \alpha)/q} \\ \Delta U &= \hat U\,(1 - \sin\beta) \end{aligned}`,
     symbols: [
       { tex: "q", key: "rectifier_q" },
       PACE,

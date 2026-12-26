@@ -26,7 +26,7 @@ export const CHECKS = exhibitChecks(cases, {
     symbols: [RANGE[0], RANGE[2]],
   },
   stream: {
-    tex: String.raw`u = \sqrt{(v\cos\beta + w)^2 + (v\sin\beta)^2}`,
+    tex: String.raw`\begin{aligned} u^2 ={}& (v\cos\beta + w)^2 \\ &+ (v\sin\beta)^2 \end{aligned}`,
     symbols: [
       { tex: "u", key: "discusthrow_u", unit: "m/s" },
       { tex: "v", key: "discusthrow_v", unit: "m/s" },

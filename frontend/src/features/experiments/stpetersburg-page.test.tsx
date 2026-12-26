@@ -111,6 +111,15 @@ describe("what is this game worth", () => {
     await says(line(1714, 1, 20));
   });
 
+  it("holds still once the reader is in the field of the games", async () => {
+    frames();
+    renderWithProviders(<StpetersburgPage />);
+    await ready();
+    press(PLAY.start);
+    act(() => fireEvent.focus(screen.getByRole("textbox", { name: P.games })));
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
+  });
+
   it("names the worth of a game for another bank and another purse", async () => {
     renderWithProviders(<StpetersburgPage />);
     await ready();

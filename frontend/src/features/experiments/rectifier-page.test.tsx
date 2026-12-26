@@ -19,7 +19,8 @@ const fill = (line: string, values: Record<string, string>) =>
 /** The line under the sliders: the kit's tiles have empty status regions of their own, so it is found by its words. */
 const says = (line: string, values: Record<string, string>) =>
   waitFor(() => expect(screen.getAllByRole("status").map((e) => plain(e.textContent))).toContain(fill(line, values)));
-const press = (name: string) => act(() => fireEvent.click(screen.getByRole("button", { name: plain(name) })));
+const press = (name: string) =>
+  act(() => fireEvent.click(screen.getByRole("button", { name: (words) => plain(words) === plain(name) })));
 const pick = (name: string) => act(() => fireEvent.click(screen.getByRole("radio", { name })));
 /** Types a number into a slider's field: its track is logarithmic. */
 const type = (label: string, unit: string, value: number) => {

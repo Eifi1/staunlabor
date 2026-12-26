@@ -64,6 +64,18 @@ describe("the green flash", () => {
     await says(fill(P.status.gone, { seconds: "1.5" }));
   });
 
+  it("stands still while a place is typed, or the next frame would overwrite it", async () => {
+    // This reader has not asked for reduced motion, so the sun really runs.
+    const asked = window.matchMedia;
+    vi.stubGlobal("matchMedia", (query: string) => ({ ...asked(query), matches: false }));
+    renderWithProviders(<GreenflashPage />);
+    await scene();
+    press(PLAY.start);
+    expect(screen.getByRole("button", { name: PLAY.pause })).toBeInTheDocument();
+    act(() => screen.getByRole("slider", { name: P.edge }).focus());
+    expect(screen.queryByRole("button", { name: PLAY.pause })).not.toBeInTheDocument();
+  });
+
   it("makes the strip a quarter as tall without the mirage, and tall enough right by the water", async () => {
     renderWithProviders(<GreenflashPage />);
     await scene();

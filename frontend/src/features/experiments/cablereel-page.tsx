@@ -19,7 +19,6 @@ import {
   course,
   figures,
   LASTING_C,
-  lostV,
   MOST_LAYERS,
   ROOM_C,
   SHORT_C,
@@ -38,11 +37,15 @@ const PREVIEW_FROM_MIN = 40;
 
 const clamp = (v: number, [low, high]: readonly [number, number]) => Math.min(high, Math.max(low, v));
 
-/** The temperatures between two kept minutes, on the line between them. */
-function rowAt(run: Course, minute: number): number[] {
+/** The temperatures and the voltage lost between two kept minutes, on the line between them. */
+function momentOf(run: Course, minute: number): { row: number[]; lost: number } {
   const before = Math.min(Math.floor(minute), run.rows.length - 1);
-  const after = run.rows[Math.min(before + 1, run.rows.length - 1)];
-  return run.rows[before].map((c, k) => c + (after[k] - c) * (minute - before));
+  const next = Math.min(before + 1, run.rows.length - 1);
+  const between = (from: number, to: number) => from + (to - from) * (minute - before);
+  return {
+    row: run.rows[before].map((c, k) => between(c, run.rows[next][k])),
+    lost: between(run.lost_v[before], run.lost_v[next]),
+  };
 }
 
 /**
@@ -90,7 +93,7 @@ function CablereelLoop({ start, paused = false }: { start: Setup } & Omit<Previe
   const offM = useMemo(() => figures(start).off_m, [start]);
   const end = run.rows.length - 1;
   useFrameLoop(running, (dt) => setMinute((was) => (was >= end ? 0 : Math.min(end, was + dt * MINUTES_A_SECOND))));
-  return <ReelView setup={start} row={rowAt(run, minute)} offM={offM} />;
+  return <ReelView setup={start} row={momentOf(run, minute).row} offM={offM} />;
 }
 
 /** What the device draws, the layers left on the reel, the air. */
@@ -205,7 +208,7 @@ function CablereelPlay({ start }: { start: Setup }) {
     return true;
   });
 
-  const row = rowAt(run, minute);
+  const { row, lost } = momentOf(run, minute);
   const status = useStatus(setup, shown, run, minute, row);
   return (
     <WidgetCard
@@ -237,7 +240,7 @@ function CablereelPlay({ start }: { start: Setup }) {
           <div className="space-y-4">
             <CablereelSliders setup={setup} onChange={(part) => set({ ...setup, ...part })} />
           </div>
-          <CablereelTiles shown={shown} run={run} lost={lostV(setup, row)} />
+          <CablereelTiles shown={shown} run={run} lost={lost} />
         </div>
       </div>
     </WidgetCard>

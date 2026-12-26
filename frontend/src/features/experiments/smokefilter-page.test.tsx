@@ -17,7 +17,7 @@ const S = P.status;
 const plain = (text: string) => text.replaceAll("\u00a0", " ");
 /** The line under the sliders, its spaces plain; the kit's tiles have empty `status` regions of their own. */
 const status = () => {
-  const openings = Object.values(S).map((text) => plain(text.split("{{")[0]));
+  const openings = Object.values(S as Record<string, string>).map((text) => plain(text.split("{{")[0]));
   const lines = screen.getAllByRole("status").map((element) => plain(element.textContent ?? ""));
   return lines.find((line) => openings.some((opening) => line.startsWith(opening)));
 };

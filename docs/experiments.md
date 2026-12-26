@@ -60170,7 +60170,7 @@ prints them ("Ball Trajectories", chapter 42), the second after Stepanek. The bo
 
 **What it shows.** 108 km/h, 40 turns a second, 10° from 1 m: in, 4.4 m before the line; without spin 2.3 m beyond it. The force is 0.33 N at the hit, 59 % of the weight.
 4.0° to 8.2° land in without spin, 6.6° to 15.0° with it; at 144 km/h 1.4° against 4.7° (50 turns). A flat shot at 5.1° comes down on the same spot, but passes the net 23 cm
-up instead of 71, arrives at 13° instead of 20° and kicks up 0.8 m on clay instead of 1.4. All in this model.
+up instead of 71, arrives at 13° instead of 20° and kicks up 0.6 m on clay instead of 1.0, air and spin counted as in the drawing (without them 0.8 and 1.4). All in this model.
 
 **What checking found** (read on 2026-12-26). Wikipedia's "Topspin" and "Magnus effect" hold but have no numbers. It says topspin makes the bounce lower and flatter;
 Cross says such a ball lands more steeply and kicks up higher. Both can be: for the same landing, spin keeps more of the forward speed, but the landing is not the same. **Where the sources
