@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "wirelesscharge": {
+      "at": {
+        "device": "Dans le chargeur se trouve une bobine de fil plate, au dos du téléphone une seconde. Entre les deux, il n’y a que du plastique, du verre ou un plateau de table. Le courant alternatif de la bobine du bas crée un champ magnétique, et ce champ entraîne un courant dans celle du haut.",
+        "you": "Déplacez le téléphone sur le côté et soulevez-le. Cherchez l’endroit où plus rien n’arrive, puis continuez."
+      },
+      "view_table": "Chargeur et téléphone en coupe, avec leurs bobines, les lignes de champ et la part qui arrive",
+      "view_share": "La part qui arrive selon le décalage du téléphone : avec condensateur, sans, et à courant égal dans le chargeur",
+      "view_coupling": "Le couplage selon le décalage : il baisse, passe par zéro et devient faiblement négatif plus loin",
+      "scene": {
+        "phone": "Téléphone",
+        "charger": "Chargeur",
+        "arrives": "{{share}} % arrivent"
+      },
+      "chart": {
+        "with": "avec condensateur",
+        "without": "sans condensateur",
+        "held": "puissance à courant égal dans le chargeur",
+        "percent": "part qui arrive, %",
+        "aside": "décalage, mm",
+        "coupling": "Couplage k",
+        "from_below": "plus de champ d’en bas",
+        "from_behind": "plus par l’arrière"
+      },
+      "play": {
+        "title": "Déplacer le téléphone",
+        "hint": "Jusqu’où arrive-t-il encore quelque chose ?",
+        "to_middle": "Milieu",
+        "to_shifted": "2 cm à côté",
+        "to_spot": "Point mort",
+        "capacitor": "La bobine du téléphone est",
+        "with": "avec condensateur",
+        "without": "sans condensateur",
+        "caption_table": "En coupe, vu de côté ; les points sont les fils. Flèches : dans quel sens le champ du chargeur traverse la bobine du téléphone, pas son intensité. La barre montre la part qui arrive au mieux.",
+        "caption_share": "En gras, votre réglage ; le point est votre téléphone. La troisième courbe montre ce qui resterait de la puissance du milieu si le chargeur n’ajustait pas son courant.",
+        "offset": "Décalage",
+        "offset_hint": "Du milieu d’une bobine au milieu de l’autre.",
+        "gap": "Distance entre les bobines",
+        "gap_hint": "À la verticale : le boîtier, une coque ou un plateau de table.",
+        "quality": "Qualité des bobines",
+        "quality_hint": "Plus elle est haute, moins le fil chauffe. En grande série, on peut attendre des valeurs autour de 100.",
+        "share_tile": "Arrive, au plus",
+        "share_note_without": "sans condensateur : {{other}} %",
+        "share_note_with": "avec condensateur : {{other}} %",
+        "heat_tile": "Chaleur dans les bobines",
+        "heat_note": "pour que {{watts}} W arrivent",
+        "heat_none": "moins de 1 % arriverait",
+        "held_tile": "Puissance à courant égal",
+        "held_note": "par rapport au milieu, à la même hauteur",
+        "coupling_tile": "Couplage k",
+        "coupling_note": "au milieu : {{middle}}",
+        "merit_tile": "Couplage fois qualité, U",
+        "merit_note": "avec condensateur, la part ne dépend que de lui",
+        "spot_tile": "Point mort",
+        "spot_note": "si loin du milieu, à cette distance",
+        "status": {
+          "middle": "Exactement l’une au-dessus de l’autre : au mieux, {{share}} % arrivent.",
+          "aside": "À {{aside}} mm du milieu : au mieux, {{share}} % arrivent encore, contre {{middle}} % au milieu.",
+          "dead": "Point mort à {{spot}} mm : autant de champ monte à travers la bobine qu’il n’en descend. Presque rien n’arrive.",
+          "little": "Ici, moins de 1 % arrive : les bobines partagent trop peu de champ.",
+          "beyond": "À {{aside}} mm, au-delà du point mort à {{spot}} mm : le champ qui revient apporte de nouveau, au mieux, {{share}} %."
+        }
+      },
+      "sweet": {
+        "answer": "Par le champ magnétique. Il monte au milieu de la bobine du bas et revient par l’extérieur. Si le téléphone est au-dessus, le champ traverse sa bobine et, comme il change sans cesse, il y entraîne un courant. Une table en bois ne le gêne guère.",
+        "caption": "Le couplage des deux bobines à 4 mm de distance : la part de champ qui leur est commune. Sous zéro, plus de champ traverse le téléphone par l’arrière que par le bas.",
+        "spot": "L’astuce, c’est le chemin du retour. À côté de la bobine, le même champ redescend. À 4 mm de distance, les deux trajets s’annulent à 25,0 mm du milieu, alors que les bobines se recouvrent encore : rien n’y arrive. À 30 mm, le retour l’emporte et, au mieux, 66,8 % arrivent de nouveau.",
+        "real": "Cela vaut pour le modèle de deux bobines rondes identiques dans l’air. Sur de vraies bobines de 30 mm de diamètre, on a mesuré la même allure : une baisse, un passage par zéro, puis des valeurs faiblement négatives. Certains chargeurs récents ne laissent pas les choses en arriver là : un anneau d’aimants attire le téléphone au milieu."
+      },
+      "model": {
+        "intro": "Chaque bobine compte ici dix spires rondes dans un même plan, de 19 à 40 mm de diamètre. On calcule d’abord combien de champ les deux bobines partagent, puis combien de puissance se change en chaleur dans leur fil en chemin.",
+        "turns": "Ce qu’une spire transmet à une autre : on fait la somme sur toutes les paires de petits bouts de fil. Ceux de même sens comptent en positif, les opposés en négatif, les proches plus que les lointains.",
+        "coupling": "Toutes les paires de spires réunies, comparées à une bobine seule. 1 voudrait dire que tout le champ est commun. Au milieu, on a ici 0,625, à 20 mm 0,103. Les valeurs typiques vont de 0,3 à 0,6.",
+        "losses": "Un couplage faible ne veut pas encore dire que la puissance est perdue. Le champ qui passe à côté du téléphone revient à la bobine. Dans ce modèle, n’est perdu que ce que le courant change en chaleur dans le fil. Un couplage faible demande plus de courant, donc plus de chaleur.",
+        "merit": "Couplage fois qualité. La qualité compare la tension que la bobine produit à celle que son fil consomme. Deux bobines deux fois meilleures compensent un couplage deux fois plus faible.",
+        "share": "La plus grande part qui puisse arriver, avec un condensateur dans le téléphone et la charge la plus favorable. Elle ne dépend que de U.",
+        "numbers": "Avec une qualité de 100 et 4 mm de distance, cela donne 96,9 % au milieu et encore 82,4 % à 20 mm. Pour que 5 W arrivent, 0,2 W se change en chaleur dans les bobines, à côté 1,1 W. Même à travers 20 mm de table, au plus 85,9 % arriveraient au milieu.",
+        "capacitor": "Le condensateur, c’est la résonance. La bobine du téléphone s’oppose au courant même qu’elle doit fournir ; un condensateur adapté annule exactement cet effet, comme une balançoire poussée au bon rythme. Sans lui, 94,3 % arrivent encore au milieu, mais à 20 mm seulement 34,5 %, et 5 W coûtent 9,5 W de chaleur.",
+        "held": "Si le chargeur gardait son courant et que la charge restait la même, la puissance baisserait avec le carré du couplage : à 9 mm, à environ la moitié, à 20 mm, à 2,7 %. C’est pourquoi un chargeur s’ajuste.",
+        "to_transformer": "Avec du fer à travers les deux bobines, presque aucun champ ne s’égare :",
+        "to_rfid": "Avec bien moins de puissance, une carte vit du champ de son lecteur :"
+      },
+      "computed": {
+        "closed": "Les deux bobines forment cent paires de spires. Le champ d’une spire est donné par une formule ; le long de la seconde, on fait la somme en 32 pas égaux sur un demi-tour. La page trouve le point mort en coupant un intervalle en deux trente fois. Aucun pas de temps n’est nécessaire.",
+        "potential": "Le potentiel vecteur d’une spire. Sommé le long d’une seconde spire, il donne M₁₂ par ampère. K et E sont calculés par la moyenne arithmético-géométrique.",
+        "general": "La part dans les deux cas : σ vaut 0 avec condensateur et 1 sans. x est la charge la plus favorable. Avec σ = 0, on retrouve la formule simple du haut.",
+        "assumed": "Nos choix : deux bobines identiques, dix spires en une couche, un fil de 1 mm, une qualité de 100, 4 mm de distance et 5 W pour le téléphone. Les diamètres de 19 et 40 mm sont ceux que Wikipédia donne pour une bobine de référence dans un chargeur ; là, il s’agit de 20 spires en deux couches et, dans le téléphone, d’un rectangle.",
+        "left_out": "Absents du modèle : les feuilles magnétiques derrière les bobines, qui font passer plus de champ, le métal du téléphone, les pertes de l’électronique, et le fait qu’une vraie charge est rarement la plus favorable. Beaucoup de chargeurs travaillent d’ailleurs exprès un peu à côté de la résonance. Un condensateur dans le chargeur aussi ne changerait rien ici à la part, seulement à la tension nécessaire. Un vrai appareil donne donc d’autres chiffres, pas seulement un peu plus bas."
+      },
+      "symbols": {
+        "M12": "ce que deux spires se transmettent",
+        "M": "ce que les bobines entières se transmettent (inductance mutuelle)",
+        "mu0": "constante magnétique",
+        "l": "petits bouts des deux fils, avec leur direction",
+        "s": "distance entre les deux bouts",
+        "k": "couplage des deux bobines",
+        "L": "inductance d’une bobine",
+        "U": "couplage fois qualité",
+        "Q": "qualité d’une bobine",
+        "omega": "pulsation du courant alternatif",
+        "R": "résistance d’une bobine",
+        "eta": "part de la puissance qui arrive",
+        "P": "puissance dans le téléphone, ici et au milieu",
+        "k0": "couplage ici et au milieu",
+        "A": "potentiel vecteur de la spire",
+        "I": "courant dans la spire",
+        "a": "rayon de la spire",
+        "r": "distance à son axe",
+        "z": "hauteur au-dessus de son plan",
+        "g": "nombre tiré des deux intégrales",
+        "KE": "intégrales elliptiques complètes de m",
+        "m": "mesure de la position, de 0 à 1",
+        "x": "charge la plus favorable, rapportée à la résistance de la bobine",
+        "N": "dénominateur : toute la puissance qui entre",
+        "sigma": "0 avec condensateur, 1 sans"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "wirelesscharge_mu0": "constante magnétique",
+        "wirelesscharge_l": "petits bouts des deux fils, avec leur direction",
+        "wirelesscharge_s": "distance entre les deux bouts",
+        "wirelesscharge_k": "couplage des deux bobines",
+        "wirelesscharge_L": "inductance d’une bobine",
+        "wirelesscharge_U": "couplage fois qualité",
+        "wirelesscharge_Q": "qualité d’une bobine",
+        "wirelesscharge_omega": "pulsation du courant alternatif",
+        "wirelesscharge_R": "résistance d’une bobine",
+        "wirelesscharge_eta": "part de la puissance qui arrive",
+        "wirelesscharge_M": "inductance mutuelle",
+        "wirelesscharge_Mij": "inductance mutuelle des spires i et j",
+        "wirelesscharge_r": "rayon des deux spires",
+        "wirelesscharge_z": "distance entre les deux plans",
+        "wirelesscharge_d": "décalage des deux milieux",
+        "wirelesscharge_I1": "courant dans la bobine du chargeur",
+        "wirelesscharge_I2": "courant dans la bobine du téléphone",
+        "wirelesscharge_RL": "résistance de la charge"
+      },
+      "cases": {
+        "wirelesscharge": {
+          "turns": {
+            "title": "Deux spires côte à côte : −24,57 nH",
+            "setting": "Téléphone à 30 mm, où le couplage est aussi négatif. Le calcul prend les dimensions de la source.",
+            "reads": "La somme sur toutes les paires de petits bouts de fil des deux cercles.",
+            "why": "Vérifie la brique dont tout découle, signe compris : le champ vient de l’arrière. Le nombre figure dans un article qui refait l’exemple d’un manuel."
+          },
+          "share": {
+            "title": "À 20 mm : 82,4 %",
+            "setting": "4 mm de distance, qualité 100, avec condensateur.",
+            "reads": "La plus grande part possible, tirée du seul produit couplage fois qualité.",
+            "why": "Vérifie la formule qui fixe la part avec condensateur. Le U vient de la page elle-même."
+          },
+          "coils": {
+            "title": "Les bobines entières, bout par bout : 0,161",
+            "setting": "10 mm de distance, 15 mm de décalage.",
+            "reads": "Les cent paires de spires, divisées par l’inductance d’une bobine.",
+            "why": "Vérifie le couplage par une autre voie, sans intégrales elliptiques.",
+            "step": "Chaque spire est coupée en 64 bouts droits, et la formule pour deux cercles est sommée sur toutes les paires de bouts. S’y ajoute l’inductance : chaque spire seule, selon la formule d’un cercle de fil rond, et ce que les spires d’une bobine se transmettent."
+          },
+          "bare": {
+            "title": "Sans condensateur : 34,5 %",
+            "setting": "À 20 mm, 4 mm de distance, qualité 100, sans condensateur.",
+            "reads": "Le courant dans le téléphone, tiré de la tension transmise, puis la plus grande part sur toutes les charges.",
+            "why": "Vérifie ce qu’apporte le condensateur. Le couplage vient de la page elle-même.",
+            "step": "Les sources disent que le champ crée une tension dans la bobine du haut et que la résonance aide quand le couplage est faible. On en tire le circuit, et la meilleure charge est cernée par essais plutôt que par la formule de la page."
+          },
+          "measured": {
+            "title": "Mesuré sur de vraies bobines : 0,43",
+            "setting": "Téléphone au milieu, 6,7 mm de distance.",
+            "reads": "La distance est agrandie dans le rapport des diamètres ; le couplage reste le même.",
+            "why": "Confronte le modèle à une mesure. Avec 0,46, il est 8 % plus haut ; la source ne donne ni les spires ni le diamètre intérieur des bobines mesurées.",
+            "step": "La valeur est lue sur un graphique, à environ 0,01 près : bobines de 30 mm de diamètre, à 5 mm, sans décalage. Celles de la page font 40 mm. Si toutes les longueurs grandissent dans le même rapport, le couplage reste le même ; 5 deviennent ainsi 6,7 mm."
+          }
+        }
+      }
+    }
+  }
+}

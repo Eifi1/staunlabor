@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "screwthread": {
+      "at": {
+        "screw": "Une vis serre deux plaques l’une contre l’autre. Deux doigts la serrent. Les plaques repoussent alors de toute leur force, et pourtant la vis ne ressort pas.",
+        "page": "Vous voyez ici la vis en coupe et, à côté, un tour de son filetage, déroulé. Rendez la rampe plus raide ou plus lisse, jusqu’à ce que la vis ne tienne plus."
+      },
+      "view_scene": "À gauche, une vis dans deux plaques ; à droite, un tour de son filetage déroulé en rampe, avec une charge dessus et une ligne en tirets pour la rampe la plus raide que retient le frottement",
+      "view_budget": "Trois barres : où va le couple au serrage, ce qui retient ensuite la vis et ce qui la fait revenir",
+      "scene": {
+        "starts": "filets : {{n}}",
+        "ramp": "Rampe : {{deg}}°",
+        "friction": "Le frottement retient jusqu’à {{deg}}°",
+        "round": "un tour : {{mm}} mm",
+        "lead": "hauteur par tour : {{mm}} mm"
+      },
+      "budget": {
+        "ramp": "rampe",
+        "thread": "frottement dans le filetage",
+        "head": "frottement sous la tête",
+        "tighten": "Serrage : {{nm}} N·m",
+        "holds": "Ce qui retient : {{nm}} N·m",
+        "back": "Ce qui fait revenir : {{nm}} N·m"
+      },
+      "play": {
+        "title": "Tient-elle ?",
+        "hint": "Déplacez le curseur « Filets » et faites rouler la tête sur des billes.",
+        "size": "Taille",
+        "head": "Sous la tête",
+        "head_rubs": "frottement",
+        "head_rolls": "roulement",
+        "joint": "Les plaques",
+        "joint_still": "au repos",
+        "joint_slides": "glissent",
+        "caption": "En orange, la rampe ; en tirets bleus, la plus raide que retient le frottement dans le filetage. La rampe est dessinée de même longueur pour toutes les tailles ; son angle est exact. De combien la vis revient n’est pas calculé.",
+        "torque_nm": "Couple des doigts",
+        "torque_nm_hint": "Force fois bras de levier au serrage. Avec un petit tournevis entre les doigts, 60 dentistes ont atteint 0,34 N·m en moyenne.",
+        "starts": "Filets",
+        "starts_hint": "Autant de filets s’enroulent côte à côte autour de la vis. Chaque filet de plus rend la rampe plus raide. Les vis ordinaires en ont un.",
+        "friction": "Coefficient de frottement",
+        "friction_hint": "Dans le filetage et sous la tête. 0 serait sans aucun frottement ; 0,15 est une valeur usuelle dans les calculs de vis.",
+        "clamp_tile": "force de serrage",
+        "kg_tile": "aussi lourd que",
+        "loosen_tile": "couple de desserrage",
+        "loosen_none": "Elle revient d’elle-même.",
+        "ramp_tile": "angle de la rampe",
+        "share_tile": "part qui monte la rampe",
+        "least_tile": "le filetage seul tient dès un coefficient de",
+        "status": {
+          "holds": "La vis tient. Elle appuie avec {{newton}} N, comme un poids de {{kg}} kg. Pour la desserrer, il faut {{nm}} N·m.",
+          "head": "Le filetage seul ne tiendrait pas : la rampe fait {{ramp}}°, et le frottement n’y retient que jusqu’à {{rough}}°. Le frottement sous la tête retient quand même la vis. Pour la desserrer, il faut {{nm}} N·m.",
+          "even": "À la limite : ce qui retient et ce qui fait revenir sont presque égaux.",
+          "turns": "La vis revient d’elle-même. La rampe fait {{ramp}}°, et dans le filetage le frottement ne retient que jusqu’à {{rough}}°. Il manque {{nm}} N·m.",
+          "slides": "La vis appuyait avec {{newton}} N. Maintenant les plaques glissent de part et d’autre, le frottement ne la retient plus et la rampe la fait revenir avec {{nm}} N·m."
+        }
+      },
+      "model": {
+        "intro": "Coupez en pensée un tour du filetage et déroulez-le. On obtient une rampe : aussi longue que le tour de la vis, aussi haute que le chemin que fait la vis à chaque tour. Sur la vis M6 du début, elle monte de 1 mm sur 16,8 mm, soit 3,4°.",
+        "slope": "La raideur de la rampe : l’avance par tour divisée par la circonférence au milieu du filetage.",
+        "tighten": "Le couple de serrage. La première partie pousse la charge vers le haut de la rampe, contre le frottement. La seconde fait tourner la tête, qui frotte sur la plaque.",
+        "head": "0,625 fois le diamètre est le bras de levier du frottement sous la tête : on compte avec un anneau en moyenne 1,25 fois plus large que la vis.",
+        "loosen": "Le couple de desserrage. On descend maintenant la rampe, et le frottement freine dans l’autre sens. Si le résultat est inférieur à zéro, la vis revient d’elle-même.",
+        "lower": "Voilà pourquoi desserrer est plus facile que serrer : au serrage, on travaille contre la rampe et le frottement ; au desserrage, la rampe aide. Ici, il faut 28 % de moins. Une thèse de doctorat donne 15 à 20 % comme typiques ; plus le frottement est grand, plus la différence est petite.",
+        "link_avalanche": "Une pente qui tient jusqu’à un certain angle :",
+        "link_capstan": "Une autre aide faite de frottement seul :"
+      },
+      "computed": {
+        "how": "La page calcule avec des formules, sans pas de temps. Le couple donne la force de serrage, et celle-ci le couple de desserrage. Le même coefficient de frottement vaut dans le filetage et sous la tête.",
+        "flank": "L’angle le plus raide que retient le frottement dans le filetage. Les flancs du filetage sont inclinés de 30° et se pressent donc plus fort que la vis ne tire. Le frottement en devient un peu plus efficace.",
+        "middle": "Le diamètre moyen du filetage, tel que le fixe la norme ISO des filetages métriques.",
+        "sources": "La formule du couple se trouve dans un manuel de la NASA sur les vis, de 1990. Les pas sont ceux du filetage métrique normal. Plusieurs filets à ces pas ne sont ici qu’un moyen de rendre la rampe plus raide. En réalité, le frottement varie beaucoup : le manuel donne des coefficients de 0,04 à 1,10, selon la matière et la lubrification. Le couple n’indique donc qu’à peu près la force de serrage d’une vraie vis.",
+        "left_out": "Ne sont pas compris : le fait que le frottement au repos est en général plus grand qu’en mouvement, la souplesse de la vis et des plaques, et la question de savoir si le filetage supporte la force. Pour des plaques qui glissent, la page met le frottement à zéro. Une étude donne au plus 0,02 ; même ainsi, la rampe fait encore revenir une vis à un filet, mais de justesse."
+      },
+      "sweet": {
+        "answer": "Une vis reste serrée parce que sa rampe est plus douce que la plus raide que le frottement peut retenir. Les plaques appuient bien sur la rampe, mais la charge ne glisse pas, comme une caisse reste posée sur une planche peu inclinée. Appuyer plus fort n’y change rien, car le frottement croît avec la force.",
+        "condition": "Le filetage seul tient tant que la rampe est moins raide que l’angle de frottement. C’est ce qu’on appelle l’autoblocage.",
+        "price": "Le frottement a son prix. Sur la vis du début, seuls 13 % de votre couple montent la rampe ; le frottement en avale 87 %. Sans lui, les mêmes doigts appuieraient avec 2199 N au lieu de 294 N. Mais dès qu’ils lâcheraient, la vis reviendrait.",
+        "caption": "Votre vis. Toutes les barres sont à la même échelle. Si celle du milieu est plus longue que celle du bas, la vis tient.",
+        "steep": "Avec plus de filets, la rampe devient plus raide. Si la tête roule sur des billes, une M6 avec un coefficient de frottement de 0,15 tient avec deux filets, mais plus avec trois. Si la tête frotte, même six tiennent dans ce modèle.",
+        "shake": "Alors pourquoi des vis se desserrent-elles malgré tout ? Le plus grand danger vient de plaques qui glissent de part et d’autre, en travers de la vis. Gerhard Junker l’a montré en 1969. Ce qui glisse déjà dans une direction se laisse facilement pousser dans toute autre. Le frottement ne retient alors plus la rotation, et la rampe a le champ libre.",
+        "back": "Voilà avec quelle force la rampe seule fait revenir la vis. Un filetage plus fin avance moins par tour ; il est donc ramené plus faiblement.",
+        "link_phonebooks": "Deux livres que seul le frottement tient ensemble :"
+      },
+      "symbols": {
+        "phi": "angle de la rampe",
+        "rho": "angle de frottement, la rampe la plus raide que retient le frottement dans le filetage",
+        "l": "avance de la vis par tour : pas fois nombre de filets",
+        "d2": "diamètre moyen du filetage",
+        "d": "diamètre de la vis",
+        "F": "force de serrage",
+        "mu": "coefficient de frottement",
+        "T": "couple de serrage",
+        "Tback": "couple de desserrage",
+        "P": "pas, la distance d’un filet au suivant",
+        "TR": "couple avec lequel la rampe fait revenir la vis"
+      }
+    },
+    "checks": {
+      "cases": {
+        "screwthread": {
+          "slope": {
+            "title": "Le filetage d’une M8 monte d’environ 3°",
+            "setting": "M8, un filet.",
+            "reads": "« angle de la rampe ».",
+            "why": "Vérifie le filetage déroulé à l’aide d’une thèse de doctorat sur les vis. Elle donne des degrés entiers, la page calcule 3,17° ; d’où l’écart."
+          },
+          "smooth": {
+            "title": "Sans frottement, la vis appuie avec 2199 N",
+            "setting": "M6, un filet, frottement 0, 0,35 N·m.",
+            "reads": "« force de serrage ».",
+            "why": "Vérifie la rampe seule : sans frottement, tout le travail des doigts doit passer dans la force de serrage."
+          },
+          "rule": {
+            "title": "1 N·m sur une M8 donne environ 625 N",
+            "setting": "M8, un filet, frottement 0,15, 1 N·m.",
+            "reads": "« force de serrage ».",
+            "why": "Vérifie toute la formule avec la règle pratique au facteur 0,20. La règle l’arrondit pour toutes les tailles ; ici, il vaut 0,197. Le manuel de la NASA met en garde contre son usage aveugle."
+          },
+          "tenth": {
+            "title": "Il reste un dixième de l’effort",
+            "setting": "M8, un filet, frottement 0,20.",
+            "reads": "« part qui monte la rampe ».",
+            "why": "Vérifie la répartition du couple. La source donne 10 % pour les vis en général ; ici, c’est 9,7 %."
+          },
+          "three": {
+            "title": "Trois filets demandent un frottement de 0,155",
+            "setting": "M6, trois filets, tête sur billes.",
+            "reads": "« le filetage seul tient dès un coefficient de ».",
+            "why": "Vérifie la limite de l’autoblocage.",
+            "step": "Un filetage tient si l’angle de frottement est plus grand que l’angle de la rampe. La rampe monte de 3 sur 16,81 ; les flancs inclinés ajoutent cos 30°. Cela donne 0,1546."
+          },
+          "loosen": {
+            "title": "Desserrer demande 0,254 N·m",
+            "setting": "M6, un filet, frottement 0,15, 0,35 N·m.",
+            "reads": "« couple de desserrage ».",
+            "why": "Vérifie le chemin du retour, en bas de la rampe.",
+            "step": "Dans la formule du manuel, la rampe change de signe au desserrage, tandis que le frottement agit toujours contre le mouvement. De 0,35 N·m résultent 293,7 N, puis 0,2537 N·m."
+          }
+        }
+      },
+      "symbols": {
+        "screwthread_l": "avance de la vis par tour : pas fois nombre de filets",
+        "screwthread_d2": "diamètre moyen du filetage",
+        "screwthread_T": "couple de serrage",
+        "screwthread_F": "force de serrage",
+        "screwthread_d": "diamètre de la vis",
+        "screwthread_phi": "angle de la rampe",
+        "screwthread_mu": "coefficient de frottement",
+        "screwthread_Tback": "couple de desserrage",
+        "screwthread_rho": "angle de frottement, la rampe la plus raide que retient le frottement dans le filetage",
+        "screwthread_eta": "part du couple qui monte la rampe",
+        "screwthread_mustar": "plus petit coefficient de frottement avec lequel le filetage seul tient"
+      }
+    }
+  }
+}

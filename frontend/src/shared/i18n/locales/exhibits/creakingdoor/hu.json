@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "creakingdoor": {
+      "at": {
+        "door": "Nyisson ki lassan egy régi ajtót, és nyikorog. Lökje be gyorsan, és gyakran néma marad.",
+        "page": "Itt ugyanezt a játékot látja nagyban és lassítva: egy szalag magával visz egy ládát, egy rugó visszatartja. Ön dönti el, milyen gyorsan fut a szalag."
+      },
+      "view_scene": "Láda egy futó szalagon, rugóval a bal oldali falhoz kötve",
+      "view_pull": "A rugó húzása az utolsó nyolc másodpercben, szaggatottal az a húzás, ameddig a láda tapad",
+      "view_map": "Térkép a sebesség és a rugó merevsége szerint: balra a láda rángat, jobbra siklik, középen mindkettő lehetséges",
+      "view_fault": "Egy hatvan ládából álló sor négyszáz rengése, mindegyik egy függőleges vonal a megcsúszott ládák fölött; a legtöbb parányi, néhány a sor felénél is hosszabb",
+      "play": {
+        "title": "Indítsa el a szalagot",
+        "hint": "A láda rángat. Gyorsítsa a szalagot, amíg siklani nem kezd, majd lassítsa lépésről lépésre: olyan sebességnél is siklik még, amelynél előbb rángatott.",
+        "hold": "Rövid lefogás",
+        "pulls": "Így húzva",
+        "pull_slow": "lassan",
+        "pull_fast": "gyorsan",
+        "pull_stiff": "merev rugó",
+        "pull_oiled": "olajozva",
+        "speed": "A szalag sebessége",
+        "speed_hint": "Az ajtónál: milyen gyorsan nyitja.",
+        "spring": "A rugó merevsége",
+        "spring_hint": "Az az erő newtonban, amely egy méterrel nyújtaná meg. Az ajtónál: milyen merev az ajtólap és a zsanér.",
+        "grip": "Tapadási súrlódás",
+        "grip_hint": "A súrlódási együttható nyugalomban. Csúszáskor itt 0,3 felé tart; ha mindkettő 0,3, semmi sem tapad jobban, mint ahogy csúszik.",
+        "mass": "A láda tömege",
+        "mass_hint": "A nehezebb láda erősebben nyomja a szalagot, ezért jobban tapad.",
+        "caption": "A láda oldalról. Amíg a szalaghoz tapad, más a színe.",
+        "pull_caption": "A rugó húzása: nő, amíg a láda tapad, és esik, amikor elszakad.",
+        "map_caption": "A szalag sebessége és a rugó merevsége; a pont Ön. A középső mezőben azon múlik, mit tett a láda előtte.",
+        "rate": "Rántás másodpercenként",
+        "slide": "Csúszás rántásonként",
+        "most": "Legerősebb húzás",
+        "least": "Leggyengébb húzás",
+        "glide": "Húzás siklás közben",
+        "from": "Tartósan siklik ettől",
+        "until": "Legfeljebb eddig rángat",
+        "status": {
+          "jerks": "Rángat, másodpercenként körülbelül {{rate}} rántással. Egyenletesen siklani csak {{from}} cm/s fölött tud.",
+          "waking": "Még siklik, de ennél a sebességnél ez nem marad így: a lengés nő, {{from}} cm/s közelében csak lassan, amíg rángatni nem kezd.",
+          "both_jerks": "Rángat, másodpercenként körülbelül {{rate}} rántással. Ennél a sebességnél siklani is tudna; {{until}} cm/s fölött a rángatás biztosan megszűnik.",
+          "both_glides": "Siklik. Fogja le egy pillanatra, és ennél a sebességnél rángatva megy tovább; ez {{until}} cm/s sebességig lehetséges.",
+          "glides": "Siklik. Így csak {{until}} cm/s alatt tud rángatni.",
+          "calming": "A rángatás elhal, mindjárt siklik.",
+          "oiled": "Siklik, mégpedig bármilyen sebességnél: nem tapad jobban, mint ahogy csúszik."
+        }
+      },
+      "scene": {
+        "sticks": "tapad",
+        "slides": "csúszik"
+      },
+      "chart": {
+        "hold": "eddig tart a tapadás",
+        "now": "most"
+      },
+      "map": {
+        "jerks": "rángat",
+        "either": "attól függ",
+        "glides": "siklik"
+      },
+      "fault": {
+        "blocks": "láda",
+        "way": "a lemez útja",
+        "caption": "400 rengés egymás után. Minden vonal a megcsúszott ládákat fogja át; kiemelve az a 16, amely legalább a fél sort megmozdította."
+      },
+      "model": {
+        "intro": "Ami nyugszik, jobban tapad, mint ami már csúszik. A szalag magával viszi a ládát, a rugó addig nyúlik, amíg erősebben nem húz, mint amennyit a tapadás elbír. Ekkor a láda elszakad, a súrlódás hirtelen csökken, és a rugó visszarántja. Amint megint olyan gyors, mint a szalag, újra megtapad.",
+        "motion": "A tömeg és a gyorsulás szorzata a szalag súrlódása mínusz a rugó húzása. Amíg a láda tapad, a kettő egyenlő.",
+        "friction": "A súrlódás csúszás közben. A tapadás előnyéből az elszakadáskor csak egy rész marad, és ez annál inkább elfogy, minél gyorsabban csúszik a láda a szalagon. Cserébe egy kis ellenállás nő a sebességgel. Valahol a kettő között a legkisebb a súrlódás.",
+        "from": "Ennél a sebességnél a legkisebb a súrlódás, kezdetben 7,8 cm/s-nál. Ha a szalag lassabb, a nagyobb sebesség kevésbé fékezi a ládát: minden kis zavar nő, amíg a láda rángatni nem kezd. Ha gyorsabb, a zavar elhal. Ha a gyök alatti érték kisebb 1-nél, nincs ilyen sebesség.",
+        "until": "A már megindult rángatás tovább kitart: a láda a rugón visszaleng, és közben újra el kell érnie a szalag sebességét. A csillapítás minden lengéskor elvesz valamennyit. Kezdetben 22 cm/s sebességig éri utol a szalagot, 400 N/m-es merev rugóval 18 cm/s sebességig.",
+        "links": "Ugyanez a tapadás és elszakadás csikorgatja a krétát és szólaltatja meg a húrt:"
+      },
+      "computed": {
+        "box": "A láda ezredmásodperces lépésekben követi a rá ható erőket. Ebből adódik, mikor szakad el és mikor tapad meg újra. A rángatás határát az oldal úgy találja meg, hogy sok sebességnél végigkövet egy rántást.",
+        "fault": "A sor: minden láda a lemezhez és két szomszédjához kapcsolódik, és súrlódása a sebességgel csökken. A lemez addig halad, amíg egy láda el nem szakad, aztán áll, amíg minden újra nyugalomba nem jut. A hosszakat abban a nyúlásban mérjük, amelynél egy magányos láda elszakad.",
+        "assumed": "A láda számai feltevések: csúszási súrlódás 0,3, az előnyből megmaradó 30 %, amely nagyjából 3 cm/s alatt fogy el, és 1,5 kg/s ellenállás. Zsanéron semmit sem mértünk, és mérést sem találtunk. Az oldal cm/s értékei tehát a ládára érvényesek, nem az Ön ajtajára.",
+        "left_out": "Kimaradt: a várakozással növő tapadási súrlódás és a rántás előtti kúszás. Papírral papíron végzett kísérletekben nagyon kis sebességnél ez a kúszás szabta meg a mozgást; itt hiányzik. Hiányzik az ajtó hangja is, a sornál pedig a mélység, a kőzet és az utórengések."
+      },
+      "sweet": {
+        "why": "A zsanérban egy csap forog egy hüvelyben. Ha lassan nyit, a csap egy pillanatra megtapad, miközben az ajtó továbbhalad: kissé megfeszül, mint a rugó. Aztán a csap elszakad, utánaugrik, és újra megtapad. A sok apró rántást egymás után nyikorgásnak hallja. Ha gyorsan nyit, a csap már nem éri utol a mozgást, és nem tud újra megtapadni: siklik. Az olaj másképp segít: elveszi a tapadás előnyét.",
+        "past": "A láda mást is megmutat: kezdetben 8 és 22 cm/s között nemcsak a sebesség dönt, hanem az is, mi volt előtte. Ha rángat, tovább rángathat; ha siklik, tovább siklik. Egy lökés vagy hirtelen sebességváltás átlökheti az egyikből a másikba.",
+        "fault": "Kössön össze hatvan ládát rugókkal egy sorba, függessze mindet egy lassan haladó lemezre, és kész a modell, amellyel R. Burridge és L. Knopoff 1967-ben földrengéseket utánzott. Minden láda ugyanannak az egyszerű szabálynak engedelmeskedik, mégis alig hasonlít egyik rántás a másikra: 400 rengésből 250 egyetlen ládát mozdított meg, 16 legalább a fél sort. A tíz legnagyobb adta az egész mozgás 41 %-át.",
+        "quakes": "A Földben is tapadnak egy törés oldalai, amíg el nem szakadnak, és ott is sokkal gyakoribbak a kis rengések, mint a nagyok. A sorban két nagy rengés egyszer 0,23 egységnyi út után követte egymást, máskor csak 1,38 után. Valódi rengést a modell nem jelez előre. Így találják meg egy rengés helyét:"
+      },
+      "symbols": {
+        "m": "a láda tömege",
+        "a": "a láda gyorsulása",
+        "R": "a szalag súrlódása a ládán",
+        "k": "a rugó merevsége",
+        "x": "a rugó nyúlása",
+        "w": "sebesség, amellyel a láda a szalagon csúszik",
+        "N": "a láda súlya, tömeg szorozva 9,81 m/s²-tel",
+        "mus": "súrlódási együttható tapadáskor",
+        "muk": "súrlódási együttható gyors csúszáskor, itt 0,3",
+        "s": "a tapadás előnyéből az elszakadáskor megmaradó rész, itt 0,3",
+        "w0": "sebesség, amelynél ez a maradék a felére csökken, itt 0,03 m/s",
+        "c": "a sebességgel növő ellenállás, itt 1,5 kg/s",
+        "wstar": "a legkisebb súrlódás sebessége",
+        "u": "az i-edik láda útja",
+        "udd": "a gyorsulása",
+        "D": "a lemez útja",
+        "phi": "a sebességgel csökkenő súrlódás; tapadáskor legfeljebb 1",
+        "l2": "a szomszédok közti rugók merevsége a lemezhez vezetőéhez képest, itt 4"
+      }
+    },
+    "checks": {
+      "cases": {
+        "creakingdoor": {
+          "limit": {
+            "title": "23 cm/s fölött megszűnik a rángatás",
+            "setting": "Mint kezdetben: 60 N/m, 1 kg, tapadási súrlódás 0,5.",
+            "reads": "F.-J. Elmer (Bázeli Egyetem): egy kritikus sebesség fölött eltűnik a tapadás és csúszás váltakozása. Az ajtó nyikorgása elkerülhető, ha gyorsabban mozgatjuk.",
+            "why": "A térkép felső határát Elmer képletével veti össze. Ez gyenge csillapításra szóló közelítés; pontosan számolva az ő súrlódása itt csak 17,7 cm/s-ig jutna. Az oldal súrlódása az elszakadáskor kevésbé esik, és ez 22,3-re emeli a határt. A 23,0-hoz való közelség ezért részben véletlen."
+          },
+          "hold": {
+            "title": "4,9 N-nál szakad el",
+            "setting": "Ugyanaz a láda csak 2 cm/s sebességű szalagon.",
+            "reads": "Elmer: eltűnő sebességnél a rugó legnagyobb nyúlása a tapadási erő osztva a merevséggel.",
+            "why": "Azt ellenőrzi, hogy a láda éppen akkor szakad el, amikor a rugó erősebben húz, mint amennyit a tapadás elbír. Utána a szalag még egy kicsit továbbviszi, ezért 4,91 N."
+          },
+          "oiled": {
+            "title": "A tapadás előnye nélkül nincs rántás",
+            "setting": "Tapadási súrlódás 0,3, ugyanannyi, mint csúszáskor; a szalag sebessége 5 cm/s.",
+            "reads": "Elmer: a tapadás és csúszás váltakozásához a csúszási súrlódásnak kisebbnek kell lennie a tapadásinál.",
+            "why": "Azt ellenőrzi, hogy a rángatás a különbségből ered, nem a számításból: az elszakadás utáni 1000 leolvasásban a láda soha nem tapad."
+          },
+          "least": {
+            "title": "7,8 cm/s fölött tartósan siklik",
+            "setting": "Mint kezdetben: 1 kg, tapadási súrlódás 0,5.",
+            "reads": "Elmer: az egyenletes siklás csak akkor stabil, ha a súrlódás nő a sebességgel.",
+            "why": "A térkép bal és középső mezője közti határt ellenőrzi.",
+            "step": "A súrlódás akkor nő, ha a c ellenállás gyorsabban nő, mint ahogy az előny maradéka fogy. Ez az s·N·(μs − μk)/(w₀·(1 + w/w₀)²) meredekséggel fogy. A kettő 0,0785 m/s-nál egyenlő, itt felezéssel megkeresve."
+          },
+          "pace": {
+            "title": "A sor lépést tart a lemezzel",
+            "setting": "A 60 ládából álló sor 400 rengésen át.",
+            "reads": "Mori és Kawamura: minden tömb rugóval kapcsolódik a mozgó lemezhez.",
+            "why": "Az összes rengés könyvelését ellenőrzi: ha egy rántás elveszne vagy kétszer számítana, a lemez és a ládák eltávolodnának. Itt 1,03 adódik; 5 % nem számít, mert a ládák hol jobban, hol kevésbé maradnak le.",
+            "step": "A lemezhez vezető egyik rugó sem nyúlik a végtelenségig, mert a láda előbb elszakad. Egy láda tehát átlagosan ugyanakkora utat tesz meg, mint a lemez: az arány 1."
+          }
+        }
+      },
+      "symbols": {
+        "creakingdoor_mus": "súrlódási együttható tapadáskor",
+        "creakingdoor_muk": "súrlódási együttható gyors csúszáskor, itt 0,3",
+        "creakingdoor_N": "a láda súlya, tömeg szorozva 9,81 m/s²-tel",
+        "creakingdoor_c": "a sebességgel növő ellenállás, itt 1,5 kg/s",
+        "creakingdoor_k": "a rugó merevsége",
+        "creakingdoor_m": "a láda tömege",
+        "creakingdoor_wstar": "a legkisebb súrlódás sebessége",
+        "creakingdoor_s": "a tapadás előnyéből az elszakadáskor megmaradó rész, itt 0,3",
+        "creakingdoor_w0": "sebesség, amelynél ez a maradék a felére csökken, itt 0,03 m/s",
+        "creakingdoor_D": "a lemez útja",
+        "creakingdoor_vc": "sebesség, amely fölött a rángatás megszűnik",
+        "creakingdoor_F": "húzás, amelynél a láda elszakad",
+        "creakingdoor_n": "leolvasások, amelyeknél a láda tapad, 1000-ből",
+        "creakingdoor_ubar": "egy láda átlagos útja"
+      }
+    }
+  }
+}

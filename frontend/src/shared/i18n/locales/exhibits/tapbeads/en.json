@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "tapbeads": {
+      "at": {
+        "tap": "Turn a water tap almost off. A smooth, clear thread runs out at the top. A hand’s length further down it glitters and patters: there it is already separate drops. The eye is too slow to see them.",
+        "page": "Here time is slowed fifty times, and a magnifier shows the place where the stream breaks. You set its thickness, its speed and how far it falls, and you can push it at the tap."
+      },
+      "view_stream": "Left, the stream from the tap to the basin with a scale; right, a magnifier on the place where it breaks into drops",
+      "view_growth": "Curve: how fast a ripple grows over its length in stream radii, with the path of the ripple that breaks the stream",
+      "view_neck": "Two rippled streams: with the short ripple the water flows back into the neck, with the long one out of it",
+      "chart": {
+        "short": "too short",
+        "axis": "length of the ripple in stream radii",
+        "caption": "The higher the curve, the faster a ripple of that length grows. The ring marks the ripple that breaks the stream as it is at the tap, the dot the same ripple where the stream breaks. In between, the fall has stretched it."
+      },
+      "trick": {
+        "short": "4 radii: back into the neck",
+        "long": "9 radii: out into the bellies"
+      },
+      "play": {
+        "title": "Make the stream break up",
+        "hint": "Turn the tap up: does the stream hold for longer? Then push it, and look for the ripple that breaks it soonest.",
+        "to_break": "Magnifier to the break",
+        "mode": "The stream",
+        "mode_still": "left alone",
+        "mode_push": "pushed",
+        "diameter": "Thickness at the tap",
+        "speed": "Speed at the tap",
+        "speed_hint": "After that the water falls freely and gets faster.",
+        "height": "Height above the basin",
+        "wave": "Length of the ripple in stream radii",
+        "wave_hint": "Measured at the tap. The fall then stretches the ripple.",
+        "ripple": "Height of the ripple at the tap",
+        "ripple_hint": "A micrometre is a thousandth of a millimetre. The water’s own ripples are over twenty thousand times lower.",
+        "look": "Magnifier, distance from the tap",
+        "caption": "Left, the whole fall, with the stream drawn too thick. Right, 3 cm of it in true proportion. In reality the drops come out unequal, often with small ones in between.",
+        "break": "Breaks after",
+        "after": "This takes",
+        "width": "Stream thickness there",
+        "drop": "Drop thickness",
+        "rate": "Drops per second",
+        "wave_tile": "Ripple at the tap",
+        "wave_note": "in stream radii",
+        "saved": "Surface saved",
+        "flow": "Flow of water",
+        "status": {
+          "drips": "So little water probably makes no stream; the tap drips. Drawn faintly is what the calculation would give for a stream.",
+          "whole": "The stream falls {{height}} cm and reaches the basin whole. It would break after {{cm}} cm.",
+          "own": "After {{cm}} cm the stream breaks by itself, into {{drops}} drops per second, each {{mm}} mm thick.",
+          "pushed": "Your push sets the beat: after {{cm}} cm the stream breaks, into {{drops}} drops per second, each {{mm}} mm thick.",
+          "overtaken": "Your push comes too late, the water’s own ripples are faster: after {{cm}} cm the stream breaks, into {{drops}} drops per second, each {{mm}} mm thick."
+        }
+      },
+      "model": {
+        "skin": "Water keeps its surface as small as it can. A stream is a poor shape for that; drops are better. The way there begins with a shallow ripple on the stream: bellies and necks take turns.",
+        "area": "A shallow ripple makes the surface smaller only if x is less than 1, that is, if the ripple is longer than the stream’s circumference. That is 6.28 radii. A shorter ripple costs surface and does not grow.",
+        "race": "Of the long ripples the fastest wins. Just above the circumference there is little to gain; in very long ripples the water has far to go. The best length is 9.01 radii.",
+        "rate": "This is Rayleigh’s formula for the growth rate. On a stream 2 mm thick the best ripple gets 2.7 times as high every 10.8 milliseconds.",
+        "falling": "As it falls, the water gets faster and the stream thinner. Every ripple is drawn out lengthwise with it.",
+        "stretch": "So at this page’s tap a ripple of only 2.7 radii wins. There it is still too short to grow. The fall stretches it until it measures 20 radii where the stream breaks.",
+        "start": "Where does the first ripple come from? Knocks and noise can set it off. But even quite calm water trembles, because it is warm. In 158 experiments Kooij and others measured how far a stream stays whole: the lengths fit this trembling, whatever nozzle it came from.",
+        "heat": "At 20 °C this gives 0.45 ångström, just under half a ten-millionth of a millimetre.",
+        "arcs": "Smooth jets that stay whole for a long time are shown by:"
+      },
+      "computed": {
+        "sum": "The page follows a ripple in small steps of time. In each step the growth rate is the one for the radius and the wavelength the stream has at that moment. It tries many ripples in this way and takes the one whose neck closes first.",
+        "breaks": "s is the height of the ripple divided by the radius. When s reaches 1, the neck is closed and the stream has broken.",
+        "drop": "A drop holds the water of one wavelength. Its thickness follows from that.",
+        "inertia": "One thing is simplified, the ripple’s inertia: the page lets it grow at once as fast as suits the moment. With the inertia included, the stream breaks after 19 cm instead of 17.",
+        "bottle": "Real streams often break sooner. In 2023 Paisie and Sergiu let water run out of a hole in a bottle cap: a stream 2.3 mm thick stayed whole for 14 cm. The model gives it 52 cm if only heat disturbs it. With a push of one to ten micrometres it is 19 to 12 cm.",
+        "left_out": "Left out are the water’s viscosity, the air, the small drops between the big ones, and the chance in the first ripples. When a tap drips instead of running, the page takes from photographs of a single tube."
+      },
+      "sweet": {
+        "answer": "Because drops have less surface than a stream. Surface tension presses the water out of every neck as soon as the ripples on the stream are long enough. The neck then gets narrower still, the pressure in it higher still, and in the end it snaps.",
+        "caption": "The arrows show where the water flows. The ripples are drawn far too high.",
+        "necks": "At a neck two curvatures work against each other. Around its girth the stream is tighter there, which raises the pressure. Along its length it is hollowed, which lowers it. With short ripples the hollow is sharp and wins: the neck fills up again. With long ripples the tight girth wins.",
+        "hill": "From as little as 4.5 radii per drop, the finished drops would have less surface than the stream. Yet a ripple grows only from 6.28 radii on: a shorter one would first have to make the surface larger. At 9.01 radii the drops save 21 %.",
+        "late": "At the top the stream looks smooth although the ripple is already on its way. In the model it grows 22 million times by the time the stream breaks. After 14 of the 17 cm it is only a twentieth of the radius high. Everything visible happens in the last few centimetres.",
+        "printer": "Some ink-jet printers make use of this: a vibrating element pushes the jet of ink at the right beat, with ripples of about nine radii. The drops then come out equal. In this page’s falling water a shorter ripple works best, about six radii at the tap, because the fall still stretches it."
+      },
+      "symbols": {
+        "dA": "change of the surface, as a share",
+        "s": "height of the ripple divided by the radius",
+        "x": "circumference of the stream divided by the wavelength",
+        "a": "radius of the stream",
+        "lambda": "wavelength",
+        "omega": "growth rate of the ripple",
+        "sigma": "surface tension",
+        "rho": "density of water",
+        "bessel": "modified Bessel functions, from the flow in a round stream",
+        "v": "speed of the water",
+        "g": "acceleration of free fall",
+        "t": "time since the tap",
+        "zero": "speed, radius and wavelength at the tap",
+        "delta": "height of the ripples that come from heat",
+        "k": "Boltzmann constant",
+        "T": "temperature",
+        "moment": "radius and wavelength at time t′",
+        "d": "drop thickness",
+        "tap": "radius and wavelength at the tap"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tapbeads": {
+          "fastest": {
+            "title": "Nine radii grow fastest",
+            "setting": "Pushed, the ripple 9 radii long.",
+            "reads": "Wikipedia gives 9.02 radii, Eggers and Villermaux give 9.01.",
+            "why": "Tests the growth rate: only with the right Bessel functions is its peak here."
+          },
+          "shortest": {
+            "title": "Nothing shorter than the circumference grows",
+            "setting": "Pushed, the ripple 6.3 radii long.",
+            "reads": "With water, Plateau found in 1873 a limit between 3.13 and 3.18 times the diameter. The middle is 6.31 radii.",
+            "why": "Tests the page’s limit, 6.28 radii, against an experiment."
+          },
+          "efold": {
+            "title": "e times as high in 10.8 ms",
+            "setting": "Left alone, 2 mm thick.",
+            "reads": "Bush’s lecture gives the time in which the fastest ripple grows by a factor of e, 2.7 times.",
+            "why": "Tests how fast the growth is, not only which ripple wins."
+          },
+          "whole": {
+            "title": "A thin, fast stream",
+            "setting": "Left alone, 1 mm thick, at 2 m/s.",
+            "reads": "The law of Kooij and others, divided by the speed: 60 milliseconds until the stream breaks.",
+            "why": "Tests start and growth together. 8 % is allowed, because the page’s stream falls and gets thinner, the law’s does not."
+          },
+          "drop": {
+            "title": "Drops twice as thick as the stream",
+            "setting": "Pushed, 2 mm thick, the ripple 9 radii long.",
+            "reads": "Martin, Hoath and Hutchings: at a wavelength of nine radii the drops have about twice the radius of the stream.",
+            "why": "Tests the water in a drop. More exactly it is 1.89 times; 6 % is allowed."
+          },
+          "stretched": {
+            "title": "With the ripple’s inertia",
+            "setting": "The page’s stream, left alone.",
+            "reads": "The equation of motion of the stretched ripple, solved in small steps: the stream breaks after 19 cm.",
+            "why": "Tests the page’s simplification, which gives 17 cm. 10 % is allowed.",
+            "step": "Eggers and Villermaux give two equations for a stretched stream, one for the radius and one for the speed. Put together, with g/v as the stretch per second and a ripple that is stretched along, they give this equation for s."
+          }
+        }
+      },
+      "symbols": {
+        "tapbeads_lambda": "wavelength",
+        "tapbeads_a": "radius of the stream",
+        "tapbeads_rho": "density of water",
+        "tapbeads_sigma": "surface tension",
+        "tapbeads_t": "time in which the ripple grows by a factor of e",
+        "tapbeads_whole": "time until the stream breaks",
+        "tapbeads_D": "diameter of the stream",
+        "tapbeads_delta": "height of the ripples at the start",
+        "tapbeads_Z": "Ohnesorge number, a measure of viscosity, here 0.004",
+        "tapbeads_d": "drop thickness",
+        "tapbeads_s": "height of the ripple divided by the radius",
+        "tapbeads_g": "acceleration of free fall",
+        "tapbeads_v": "speed of the water",
+        "tapbeads_omega": "growth rate of the ripple, as on the page"
+      }
+    }
+  }
+}

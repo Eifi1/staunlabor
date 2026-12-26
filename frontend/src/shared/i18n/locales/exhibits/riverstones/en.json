@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "riverstones": {
+      "at": {
+        "river": "A river drops steeply in the gorge, gently in the valley and hardly at all before the sea. Boulders lie in the gorge, gravel in the valley, and sand and mud reach the sea.",
+        "do": "Put a sharp-edged stone at the source and send it off with the flood. Where does it turn round, and where does it stay? Try a boulder too, and sand and mud."
+      },
+      "river": {
+        "view": "The river from the side, from the source to the sea, with the stone on its bed and the same stone enlarged",
+        "gorge": "gorge",
+        "valley": "valley",
+        "sea": "sea",
+        "width": "{{size}} mm wide",
+        "largest": "Largest stone that still rolls here, in mm",
+        "km": "kilometres from the source"
+      },
+      "play": {
+        "title": "A stone on its travels",
+        "hint": "On starting, the stone travels down from the source. Change the stone, the wear or the flood, and you see at once where it ends.",
+        "caption": "Dashed: the stone at the source, a cube. Height, depth of water and stones are not drawn to one scale, and how often the stone turns is only hinted at.",
+        "kind": "Put at the source",
+        "kinds": {
+          "boulder": "Boulder",
+          "cobble": "Stone",
+          "pebble": "Pebble",
+          "sand": "Sand",
+          "mud": "Mud"
+        },
+        "km": "Place in the river",
+        "km_hint": "Moves the stone to a place on its way. It goes no further than its end.",
+        "stone": "Width at the source",
+        "wear": "Wear",
+        "wear_unit": "% per km",
+        "wear_hint": "By so much a round stone gets narrower on each kilometre it rolls. Soft rock wears much faster than hard rock.",
+        "depth": "Depth of the flood",
+        "depth_hint": "In the model the water is equally deep from the source to the sea."
+      },
+      "status": {
+        "start": "At the source: sharp-edged, {{size}} mm wide. The way begins.",
+        "stuck": "Stays at the source: even here, where it is steepest, this flood rolls only stones up to {{largest}} mm.",
+        "floats": "Kilometre {{km}}: floats in the water, {{size}} mm wide as at the start.",
+        "sand": "Kilometre {{km}}: rolls along the bed, {{size}} mm wide as at the start. In the model, grains this small do not wear.",
+        "edges": "Kilometre {{km}}: the corners are wearing off. {{left}}% of the weight is left, the width has stayed: {{size}} mm.",
+        "round": "Kilometre {{km}}: round and {{size}} mm wide. {{left}}% of the weight is left.",
+        "rest": "Kilometre {{km}}: here the stone stays, {{size}} mm wide, with {{left}}% of its weight. This flood no longer rolls larger ones here.",
+        "sea": "In the sea, {{size}} mm wide, with {{left}}% of the weight. Here the slope ends, and what the river still carried sinks to the bottom."
+      },
+      "figures": {
+        "title": "At kilometre {{km}}",
+        "weight": "Weight",
+        "left": "Weight left",
+        "largest": "Rolls here up to",
+        "falls": "Sinks in still water",
+        "rolls": "Rolls from kilometre",
+        "round": "Last corner gone at"
+      },
+      "zones": {
+        "view": "Width of the stones against the way: at the top they stay, in the middle they roll, at the bottom they float; and the ways of five stones",
+        "size": "Width, in mm",
+        "lies": "stays",
+        "rolls": "rolls",
+        "floats": "floats",
+        "caption": "Dashed: five stones that are 500, 200, 30, 1 and 0.02 mm wide at the source, with a flood 2 m deep and 1% of wear per km. The dot shows where each one ends."
+      },
+      "model": {
+        "intro": "Two things happen to a stone in a river. The water pulls at it, more weakly the flatter the river. And every knock chips a little off it.",
+        "largest": "How hard the water pulls at the bed is given by its depth times the slope. A stone rolls once this pull reaches a fixed share of its weight under water. Albert Shields found this rule; Meyer-Peter and Müller determined the value 0.047. Under water, quartz weighs 1.65 times the water it displaces.",
+        "floats": "This is how fast a grain sinks in still water, after Ferguson and Church. If it sinks more slowly than the square root of gravity, depth and slope, the eddies carry it and it floats. In reality the change is gradual: near the limit a grain is now in the water, now on the bed. The page draws one sharp line.",
+        "wear": "Every kilometre rolled takes the same fraction of the stone’s volume. Sternberg described the size of the stones this way; for the volume, by experiments of Gábor Domokos and others, it holds from the first corner on.",
+        "width": "At first only the corners vanish and the width stays. Once the ball that fits into the cube is left, the width shrinks too. That ball still has 52% of the volume.",
+        "example": "With 2 m of depth and a slope of 3%, a boulder of 774 mm rolls at the source. At kilometre 100 it is only 44 mm, before the sea 2.6 mm.",
+        "meander_link": "In the flat valley the river lays itself in loops:"
+      },
+      "symbols": {
+        "Dmax": "width of the largest stone that rolls, in m",
+        "h": "depth of the water, in m",
+        "S": "slope: metres of height for each metre of way, a pure number",
+        "w": "speed of sinking in still water, in m/s",
+        "D": "width of the grain, in m",
+        "g": "acceleration of gravity, 9.81 m/s²",
+        "nu": "viscosity of water, a millionth of a m²/s",
+        "V": "volume of the stone, in m³",
+        "V0": "volume at the source, in m³",
+        "alpha": "wear of the width, 0.01 per km at the page’s start",
+        "x": "way rolled, in km",
+        "b": "width of the stone, in m",
+        "b0": "width at the source, in m"
+      },
+      "computed": {
+        "river": "The river is invented: 200 km long, with a slope of 3% at the source, falling to 37% of itself every 35 km. So it rises 1047 m above the sea. The flood is equally deep everywhere.",
+        "way": "For every stone the browser looks for three places: from where it no longer floats, where the last corner is gone, and where it is as wide as the largest stone that still rolls there. That is where it stays. There are formulas for this; nothing has to be worked out step by step.",
+        "shape": "Between cube and ball we draw a body in between, equally wide and with exactly the volume that is left. That the cube becomes a ball is a simplification: real river stones are seldom as round as a ball.",
+        "left_out": "Much is left out: time, since a stone lies still for long between two floods; stones that break; that knocks are harder in the steep gorge; small stones hiding behind large ones; and everything that slopes and side streams throw in along the way. That grains under 2 mm do not wear is our assumption.",
+        "hjulstrom": "An older picture of this is Filip Hjulström’s curve of 1935, with the speed of the water in place of depth and slope. It shows something missing here: once fine mud lies on the bed it sticks together, and it takes faster water again to loosen it."
+      },
+      "sweet": {
+        "answer": "It is the way that makes a stone round: corners stick out, so knocks hit them first. By the time the last one is gone, a cube has lost almost half its weight and is still as wide. That ever smaller stones lie downstream is mainly the slope’s doing, for the river and the wear we chose. The flatter the river, the more weakly the water pulls, and the big stones stay behind.",
+        "both": "In our river the stone of 200 mm shows both. By the time it stays at kilometre 61, what the flood can roll has dropped from 774 to 135 mm, to less than a fifth. The stone itself has become only a third narrower, but it has lost 84% of its weight: 18 of 21 kg turned into sand and mud. These figures hold for our choice of river and wear.",
+        "nature": "How much of this is wear and how much is sorting has long been debated and depends on the rock and the river. In a tropical mountain stream the stones were round after about one kilometre. From the stones’ shapes and sizes over about ten kilometres the researchers worked out with a model of wear: knocks took more than a third of their mass, but their width shrank mainly by sorting. And in a flume 21 m long, too short for wear, finer stones lay at the lower end than at the upper.",
+        "mud": "And the mud? In still water a grain of 0.02 mm needs 47 minutes to sink one metre. In the river the eddies lift it again and again. Only in the sea does it come to rest.",
+        "dunes_link": "The wind, too, carries sand and drops it again:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "riverstones": {
+          "largest": {
+            "title": "A boulder of 774 mm rolls at the source",
+            "setting": "Stone of 200 mm, wear 1% per km, a flood 2 m deep, at the source.",
+            "reads": "“Rolls here up to”.",
+            "why": "Tests what the river can move. By hand: 2 · 0.03 divided by 1.65 · 0.047 gives 0.774 m."
+          },
+          "fall": {
+            "title": "A grain of sand sinks 12.6 cm a second",
+            "setting": "Sand of 1 mm, at the source.",
+            "reads": "“Sinks in still water”.",
+            "why": "Tests when a grain floats. The source reckons with 9.8 instead of 9.81 m/s², so 0.1% is allowed."
+          },
+          "first_km": {
+            "title": "The first kilometre takes about a tenth",
+            "setting": "Stone of 200 mm, wear 3% per km, a flood 2 m deep, kilometre 1.",
+            "reads": "100% less “Weight left”.",
+            "why": "Tests the wear against the estimate of Domokos and others. Their “about 1 km” is rounded, exactly it would be 1.17 km; so 15% is allowed."
+          },
+          "ball": {
+            "title": "Without corners, 52% is left",
+            "setting": "Stone of 200 mm, wear 1% per km, a flood 2 m deep, kilometre 21.6.",
+            "reads": "“Weight left”, at a width of 200 mm.",
+            "why": "Tests the place where the cube has become a ball: it has π/6 of the volume. The place is rounded to 0.1 km, so 0.2% is allowed."
+          },
+          "end": {
+            "title": "The stone stays at kilometre 61",
+            "setting": "Stone of 200 mm, wear 1% per km, a flood 2 m deep, at the end of its way.",
+            "reads": "The kilometre in the line below the picture.",
+            "why": "Tests how slope and wear work together. Without wear the stone would stay as early as kilometre 47.",
+            "step": "Both widths fall in a straight line in the logarithm: that of the largest rolling stone by 1/35 per km, that of the round stone by 0.01 per km, but only from kilometre 21.57, where the corners are gone. Set equal, the lines meet at 61.23 km."
+          },
+          "sand": {
+            "title": "Sand floats up to kilometre 126",
+            "setting": "Sand of 1 mm, a flood 2 m deep, kilometre 100.",
+            "reads": "“Rolls from kilometre”.",
+            "why": "Checks the limit between floating and rolling. The source’s table calls a grain only half suspended from a Rouse number of 1.2 on, here from about kilometre 75.",
+            "step": "By the source a grain rolls once its Rouse number passes 2.5, that is once w is larger than 2.5 · 0.4 = 1 times √(g·h·S). With w = 0.1263 m/s that comes at a slope of 0.081%, which the river reaches at 126.3 km."
+          }
+        }
+      },
+      "symbols": {
+        "riverstones_D": "Width of the grain, 0.001 m",
+        "riverstones_Dmax": "Width of the largest stone that rolls, in m",
+        "riverstones_w": "Speed of sinking in still water, in m/s",
+        "riverstones_left": "Share of the volume that is left, from 0 to 1",
+        "riverstones_x": "Place looked for, in km from the source",
+        "riverstones_x1": "Place where the last corner is gone, in km"
+      }
+    }
+  }
+}

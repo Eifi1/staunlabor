@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "spraycan": {
+      "at": {
+        "can": "A can of gas duster, cut open, the kind used to blow dust away. There is no air in it but a liquefied gas: liquid below, its vapour above. Beside it stands a thermometer that shows the can’s temperature.",
+        "play": "Press the button and hold it for a minute. Then try it with a can that is nearly empty. And for comparison let liquid out instead of gas. When does it do for frost?"
+      },
+      "view_can": "A spray can cut open, liquid in it and a jet coming out of its nozzle, beside it a thermometer",
+      "view_cooling": "The can’s temperature over 60 seconds of spraying, below it, dashed, the gas’s boiling point",
+      "view_filling": "Two curves over the filling: with gas let out, a nearly empty can is much colder after ten seconds than a full one; with liquid let out, every can stays nearly as warm as the room",
+      "drawn": {
+        "clock": "after {{value}} s",
+        "temperature": "{{value}} °C",
+        "pressure": "pressure: {{value}} bar",
+        "out": "sprayed: {{value}} g",
+        "flow": "flow: {{value}} g/s"
+      },
+      "chart": {
+        "time": "time, s",
+        "temperature": "temperature, °C",
+        "can": "can",
+        "boiling": "the gas’s boiling point",
+        "cooling_caption": "The dot shows the moment you see above. The dotted line is at 0 °C.",
+        "filling": "filling at the start, g",
+        "after_ten": "temperature after ten seconds, °C",
+        "vapour": "gas let out",
+        "liquid": "liquid let out",
+        "filling_caption": "Computed for isobutane in a room at 20 °C, with a valve that lets 1 g/s through at that temperature."
+      },
+      "play": {
+        "title": "Spray the can cold",
+        "hint": "One second here is four seconds of spraying. Whenever you change something, it starts again.",
+        "caption": "The thermometer shows the temperature of the whole can, the mark on it the gas’s boiling point. Jet and frost are only hinted at; the frost appears as soon as the can is at 0 °C.",
+        "tap": "What comes out",
+        "vapour": "Gas",
+        "liquid": "Liquid",
+        "gas": "In the can",
+        "butane": "Butane",
+        "isobutane": "Isobutane",
+        "r134a": "R-134a",
+        "fill": "Filling at the start",
+        "fill_hint": "Liquid and vapour together. In the model the can holds half a litre.",
+        "flow": "Flow through the valve at 20 °C",
+        "flow_hint": "The data sheet of one gas duster gives 0.5 g/s. According to a manufacturer, strong ones are up to three times as powerful. As the can gets colder, the flow slackens.",
+        "room": "Temperature of the room",
+        "room_hint": "The can starts at this temperature too.",
+        "evaporated_tile": "Evaporated in the can",
+        "heat_tile": "Heat that took",
+        "latent_tile": "Heat per gram, at room temperature",
+        "frost_tile": "0 °C reached after",
+        "never": "not within this minute",
+        "boiling_tile": "The gas’s boiling point",
+        "half_tile": "Valve shut: half warmed up in",
+        "warm": "not cooled yet",
+        "status": {
+          "shut": "The can is as warm as the room.",
+          "colder": "In the model the can is at {{value}} °C, {{drop}} °C colder than the room.",
+          "frost": "In the model the can is at {{value}} °C. If the air is humid enough, frost forms.",
+          "floor": "It hardly gets any colder: the can is at the boiling point of {{boiling}} °C, and next to nothing comes out any more.",
+          "liquid": "Liquid comes out. Next to nothing evaporates in the can: it is only {{drop}} °C colder than the room.",
+          "dry": "After {{at}} s all the liquid is gone, at {{value}} °C. The model stops here."
+        }
+      },
+      "model": {
+        "intro": "Why does the can turn cold? The gas that comes out first has to form from liquid inside the can. Evaporating takes heat, and the liquid takes it from what is nearest: from itself and from the metal.",
+        "balance": "The heat that evaporating takes is missing from the can afterwards. For isobutane at 20 °C it is 334 J for every gram. That much heat would warm 80 g of water by 1 °C.",
+        "capacity": "How far the temperature falls depends on how much is still in the can. The liquid counts most, the metal little: with 100 g of isobutane it makes up 15%.",
+        "to_clay": "The same cold, with water and clay:",
+        "pressure": "With the temperature the pressure falls too. In the can of isobutane it is 3.0 bar at 20 °C and still 1.6 bar at 0 °C. That is why the jet grows weaker the longer you spray. At the boiling point the pressure is that of the air outside, and nothing drives the gas out any more.",
+        "to_pump": "A machine that lives on a gas boiling in the cold at low pressure:",
+        "liquid": "Many cans, hairspray for instance, let liquid out through a dip tube. Then only so much has to evaporate in the can that the vapour fills the space left free. For isobutane that is 0.014 g for every gram that comes out.",
+        "outside": "The cold has not vanished: the liquid evaporates only outside, and cools whatever it hits. According to the data sheet of a gas duster, contact with the liquid may cause frostbite.",
+        "frost": "Frost is frozen water from the air. At 20 °C and 50% humidity the can mists over as soon as it is colder than about 9 °C. Below 0 °C that can turn to frost.",
+        "to_dew": "When the air gives up its water:"
+      },
+      "computed": {
+        "energy": "The model keeps account of the energy in the can, twenty times a second. The gas that comes out takes energy with it, the air in the room gives a little back. From the energy and the mass that are left follows the temperature.",
+        "tables": "Pressure, density and heat of liquid and vapour come from the tables of the American institute NIST, from −30 to 30 °C. In between they are interpolated.",
+        "nozzle": "The flow follows the pressure as through a nozzle. As long as the pressure in the can is more than about 1.7 times that outside, the gas goes through the nozzle at the speed of sound.",
+        "half": "With the valve shut again, the can warms up slowly. In this time half of its difference from the room goes. After a minute’s spraying at 1 g/s from the full can of isobutane it is 15 minutes. Only the way down is quick: at the start evaporating at that rate takes 334 W, while the air supplies only 13 W even at −11.7 °C.",
+        "assumed": "Assumed are a can of half a litre with 85 g of steel, 0.04 m² of surface and an exchange of 10 W/(m²·K) with the air, the low end of what Wikipedia gives for air.",
+        "measured": "A measurement by Jerry Adams calls for caution. He ran a half-full canister of butane under a camping stove for three minutes. 7 g evaporated from it, and it cooled by 4 °C. Reckoned from the grams alone it would be nearly 9 °C. He suspects that heat came in from the air and the flame. The full canister cooled by not quite 2 °C: measured too, the emptier, the colder.",
+        "left_out": "Left out are the heat of the hand and that of the water settling on the can, mixtures of several gases, and anything dissolved in the propellant. Also, the whole can has a single temperature here; a real one is coldest where the liquid stands inside."
+      },
+      "sweet": {
+        "emptier": "The trick lies in what is still inside. When 1 g of isobutane evaporates, a can holding 100 g gets 1.2 °C colder in the model, one holding 30 g 2.9 °C. There is less there to give up the heat. So at 1 g/s the full can (250 g) is still at 15 °C after ten seconds and takes 47.5 s to reach 0 °C. The nearly empty one (30 g) is almost there after ten seconds; at 0.5 g/s, one data sheet’s figure, only after 21 s.",
+        "liquid": "With liquid let out at 1 g/s, the full can stays at 19.9 °C in the same ten seconds. What matters is not how much comes out, but how much of it evaporates inside the can.",
+        "floor": "And there is a limit, the boiling point at the air’s pressure: −11.7 °C for isobutane, −26.1 °C for R-134a. Pure butane boils at −0.5 °C already. With it, the can hardly gets colder than melting ice in the model."
+      },
+      "symbols": {
+        "L": "heat a gram takes to evaporate",
+        "dm": "mass that evaporates",
+        "C": "heat the can and its contents give up per degree",
+        "dT": "how much colder the can gets",
+        "m": "mass of the liquid in the can",
+        "c": "heat a gram of the liquid gives up per degree",
+        "ms": "mass of the steel",
+        "cs": "heat a gram of steel gives up per degree",
+        "dmv": "mass that evaporates in the can",
+        "dm_liquid": "mass of the liquid that comes out",
+        "rho_v": "density of the vapour in the can",
+        "rho_l": "density of the liquid",
+        "E": "energy of the can and its contents",
+        "t": "time",
+        "K": "heat the air gives per second and degree of difference",
+        "Ta": "temperature of the room",
+        "T": "temperature of the can",
+        "flow": "mass that comes out per second",
+        "h": "energy a gram of it takes along",
+        "half": "time until half the difference from the room is gone"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spraycan": {
+          "boiling": {
+            "title": "The boiling point of R-134a",
+            "setting": "R-134a, 30 g, after a minute.",
+            "reads": "MG Chemicals, data sheet of a duster of pure R-134a: boiling point −26.2 °C.",
+            "why": "Checks the limit below which escaping gas cannot cool the can. What is compared is the tile “The gas’s boiling point”, −26.1 °C; the can itself has only reached −23.4 °C after the minute."
+          },
+          "pressure": {
+            "title": "The pressure in the can",
+            "setting": "Isobutane, 21.1 °C, valve still shut.",
+            "reads": "NIOSH Pocket Guide to Chemical Hazards: vapour pressure of isobutane 3.1 atm at 70 °F.",
+            "why": "Checks the pressure that drives the gas out."
+          },
+          "latent": {
+            "title": "The heat for a gram of butane",
+            "setting": "Butane, a room at 5 °C.",
+            "reads": "Jerry Adams (2017): 386 J evaporate 1 g of butane.",
+            "why": "Checks the heat of evaporation. The source’s value fits 0 °C; at 5 °C it takes a little less."
+          },
+          "cooling": {
+            "title": "Ten seconds worked out by hand",
+            "setting": "Isobutane, 250 g, after 10 s.",
+            "reads": "NIST: isobutane at 20 °C, 334.33 J/g to evaporate, 2.3982 J/(g·K). Adams: 85 g of steel, 0.49 J/(g·K).",
+            "why": "Checks the cooling of the full can by a single division.",
+            "step": "The 9.27 g that have come out after 10 s are read off the page. One takes it that exactly as much has evaporated, and divides the heat for it by what liquid and metal give up per degree. That the vapour in the can changes as it cools is left out; hence the small difference."
+          },
+          "liquid": {
+            "title": "Vapour for the empty space",
+            "setting": "Isobutane, 250 g, liquid let out, after 10 s.",
+            "reads": "NIST: isobutane at 20 °C, liquid 556.86 kg/m³, vapour 7.9134 kg/m³.",
+            "why": "Checks how little evaporates in the can when liquid comes out.",
+            "step": "Liquid and vapour always fill the whole can. The liquid that goes has to be replaced by vapour, and the fraction follows from that. The 9.99 g are read off the page."
+          },
+          "warming": {
+            "title": "Half warmed up",
+            "setting": "Isobutane, 250 g, after 60 s.",
+            "reads": "Wikipedia: air exchanges 10 to 100 W/(m²·K). NIST: 2.3982 J/(g·K) at 20 °C.",
+            "why": "Checks how slowly the can recovers in the room.",
+            "step": "Left are 209.6 g of isobutane and 85 g of steel. With 0.04 m² and 10 W/(m²·K) the air gives 0.4 W per degree. The difference then falls exponentially. Cold liquid gives up a little less per degree than at 20 °C, hence the small difference."
+          }
+        }
+      },
+      "symbols": {
+        "spraycan_L": "heat a gram takes to evaporate",
+        "spraycan_c": "heat a gram of the liquid gives up per degree",
+        "spraycan_steel": "heat the steel gives up per degree: 85 g times 0.49 J/(g·K)",
+        "spraycan_pT": "pressure of the vapour above the liquid at the temperature T",
+        "spraycan_Tb": "boiling point at the air’s pressure",
+        "spraycan_p0": "pressure of the air",
+        "spraycan_hv": "energy of a gram of vapour",
+        "spraycan_hl": "energy of a gram of liquid",
+        "spraycan_dT": "cooling of the can",
+        "spraycan_dm": "mass that has come out",
+        "spraycan_M": "filling at the start",
+        "spraycan_dmv": "mass that has evaporated in the can",
+        "spraycan_rhov": "density of the vapour",
+        "spraycan_rhol": "density of the liquid",
+        "spraycan_half": "time until half the difference from the room is gone",
+        "spraycan_m": "mass still in the can",
+        "spraycan_K": "heat the air gives per second and degree of difference"
+      }
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "smallvillages": {
+      "view": "Cien escuelas por tamaño, cada una con la proporción de alumnos que aprobaron, y el embudo del azar",
+      "axes": {
+        "passed": "aprobados, en %",
+        "size": "Alumnos, escuelas por orden de tamaño"
+      },
+      "at": {
+        "league": "Cien escuelas hacen cada año la misma prueba. Aquí cada alumno aprueba con la misma probabilidad, 60 de 100. Ninguna escuela es, pues, mejor que otra. Aun así hay una clasificación.",
+        "do": "Deje pasar los años y mire de dónde salen las diez mejores y las diez peores. ¿Qué cambia si todas las escuelas tienen el mismo tamaño? ¿Y si algunas son de verdad mejores?"
+      },
+      "play": {
+        "title": "Cien escuelas, una prueba",
+        "hint": "Al ponerlo en marcha pasa un año tras otro, primero de uno en uno y luego a pasos mayores. Toque una escuela para elegirla.",
+        "caption": "Cada marca es una escuela. Triángulos hacia arriba: las diez mejores del año; hacia abajo: las diez peores. El anillo señala la escuela elegida. Entre las líneas discontinuas, en el embudo, están casi todas las escuelas mientras solo las distinga el azar.",
+        "next": "Un año más",
+        "smallest": "Escuela más pequeña",
+        "smallest_hint": "La mayor tiene siempre 1000 alumnos; las demás quedan en medio. En el extremo derecho todas son iguales.",
+        "pupils": "alumnos",
+        "differ": "Diferencias reales",
+        "differ_hint": "Cuánto se dispersan las probabilidades verdaderas de las escuelas, en puntos porcentuales. No tienen que ver con el tamaño. Con 0 todas son igual de buenas.",
+        "points": "puntos",
+        "chance": "Probabilidad de aprobar",
+        "chosen": "Escuela elegida",
+        "chosen_hint": "La número 1 es la más pequeña; la 100, la más grande."
+      },
+      "status": {
+        "year": "Año {{year}}.",
+        "school": "Escuela elegida: aprobaron {{passed}} de {{size}} alumnos, el {{share}} %, puesto {{place}} de 100.",
+        "ends": "De las veinte escuelas más pequeñas salen {{best}} de las diez mejores y {{worst}} de las diez peores.",
+        "equal": "Todas las escuelas tienen más o menos el mismo tamaño. No decide él quién acaba en un extremo."
+      },
+      "figures": {
+        "school_title": "El azar en la escuela elegida",
+        "spread": "Dispersión",
+        "points": "puntos",
+        "above": "Probabilidad de 10 puntos por encima o más",
+        "below": "Probabilidad de 10 puntos por debajo o más",
+        "years_title": "Todos los años hasta ahora",
+        "years": "Años",
+        "outside": "Escuelas fuera del embudo, por año"
+      },
+      "fifths": {
+        "view": "Barras para cinco tamaños de escuela: a la izquierda su parte de los puestos entre las diez mejores, a la derecha entre las diez peores",
+        "axis": "Alumnos por escuela, veinte escuelas cada vez",
+        "best": "entre las diez mejores",
+        "worst": "entre las diez peores",
+        "caption": "De dónde salieron las mejores y las peores, en porcentaje, en todos los años hasta ahora. Línea discontinua: 20 %, lo que sería si el tamaño no influyera."
+      },
+      "chance": {
+        "view": "Barras para escuelas de 10 a 1000 alumnos: a la izquierda la probabilidad de un resultado al menos 10 puntos por encima de la probabilidad verdadera, a la derecha al menos 10 puntos por debajo",
+        "axis": "Alumnos por escuela",
+        "best": "aprueba el 70 % o más",
+        "worst": "aprueba el 50 % o menos",
+        "caption": "Qué probabilidad tiene un resultado tan alejado solo por azar, en porcentaje, si cada alumno aprueba con una probabilidad del 60 %."
+      },
+      "model": {
+        "intro": "Cada alumno es como un lanzamiento de una moneda trucada: aprueba con la probabilidad p, sin depender de los demás. La escuela cuenta cuántos de n aprobaron y comunica la proporción. Ese es todo el modelo.",
+        "binomial": "La probabilidad de que aprueben exactamente k de n alumnos. El primer factor cuenta qué k pueden ser; los otros dos dan la probabilidad de cada una de esas elecciones.",
+        "spread": "Esto es lo que suele apartarse la proporción de una escuela de la probabilidad verdadera. El número de alumnos está bajo la raíz: con cuatro veces más alumnos la dispersión se reduce a la mitad.",
+        "example": "Con una probabilidad del 60 % son 11,0 puntos para 20 alumnos y solo 1,5 para 1000.",
+        "funnel": "El embudo alcanza tres dispersiones hacia cada lado. Si solo manda el azar, alrededor del 99,7 % de las escuelas queda dentro. Es ancho a la izquierda y estrecho a la derecha porque a la izquierda n es pequeño.",
+        "real": "Si las escuelas son de verdad distintas, el embudo lo delata. Con diferencias reales de 5 puntos, en la liga sorteada aquí quedan fuera 12 de cada 100 escuelas de media en vez de 0,3, y casi siempre grandes. En una escuela pequeña la misma diferencia se pierde en el azar.",
+        "galton_link": "Cómo de muchos pequeños azares nace una dispersión lo muestran unas bolas en un tablero de clavos:"
+      },
+      "symbols": {
+        "P": "probabilidad de que aprueben exactamente k alumnos",
+        "k": "número de alumnos que aprobaron",
+        "n": "número de alumnos de la escuela",
+        "p": "probabilidad de aprobar de cada alumno, de 0 a 1",
+        "sigma": "dispersión de la proporción (desviación típica); 0,01 es un punto porcentual",
+        "share": "proporción de alumnos que aprobaron"
+      },
+      "computed": {
+        "league": "Los tamaños suben desde la escuela más pequeña hasta 1000 alumnos en proporciones iguales. Las diferencias reales se sortean una vez y se mantienen con los años. Ambas cosas son elección nuestra.",
+        "years": "Para cada escuela y cada año el navegador saca un número al azar y lee en la primera fórmula cuántos aprueban. Luego ordena las proporciones; los empates los decide el sorteo. Así hasta 1000 años.",
+        "left_out": "Se deja fuera que los alumnos de una escuela se parecen, comparten clases y en parte siguen allí el año siguiente. Lo primero y lo segundo hacen que las escuelas reales se dispersen más; lo tercero, que un año se parezca más al siguiente. Tampoco figuran las ventajas y desventajas del tamaño mismo."
+      },
+      "sweet": {
+        "answer": "Porque en una escuela pequeña unos pocos alumnos mueven mucho el resultado. Con 20 alumnos, cada uno más que aprueba sube la proporción 5 puntos; con 1000, 0,1. Por eso las escuelas pequeñas quedan a menudo muy por encima o muy por debajo de la media, y las grandes casi nunca. Los dos extremos de la clasificación son de las pequeñas.",
+        "long_run": "En la liga de arriba, con 20 a 1000 alumnos y todas las escuelas igual de buenas, las veinte más pequeñas ponen durante 1000 años el 50 % de las diez mejores y el 49 % de las diez peores. Las veinte más grandes llegan al 0,4 % en cada extremo.",
+        "hospitals": "En 1974 Amos Tversky y Daniel Kahneman preguntaron: en un hospital nacen unos 45 bebés al día y en otro unos 15. ¿Cuál registra al año más días con más del 60 % de niños varones? De 95 estudiantes, 53 dijeron que más o menos los mismos. Calculando con la misma probabilidad para niños y niñas, son 55 días en el pequeño y 25 en el grande.",
+        "counties": "El estadístico Howard Wainer lo mostró en 2007 con el cáncer de riñón en los condados de Estados Unidos. Los de tasas más bajas son en su mayoría muy rurales, y uno piensa en el aire sano. Pero los de tasas más altas también lo son. Lo que tienen en común es que vive poca gente en ellos.",
+        "schools": "Hacia el año 2000 se destinaron en Estados Unidos grandes sumas a escuelas más pequeñas, en parte porque entre las mejores había muchas pequeñas. Wainer y Harris Zwerling examinaron 1662 escuelas de Pensilvania. Entre las 50 mejores de quinto curso había cuatro veces más de las más pequeñas de lo esperado, y entre las 50 peores aún más. En conjunto el resultado apenas dependía allí del tamaño; en undécimo curso les fue mejor a las grandes.",
+        "judge": "Una clasificación dice, pues, poco mientras falten los tamaños. Por eso los hospitales, por ejemplo, se comparan con un gráfico de embudo. Quien queda fuera merece una mirada más atenta. Quien queda dentro puede ser aun así mejor o peor; solo que no se ve.",
+        "regression_link": "Por qué a un año excelente suele seguirle uno mediano:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smallvillages": {
+          "coin": {
+            "title": "Seis lanzamientos, cuatro caras: 5,95 %",
+            "setting": "Una moneda trucada que sale cara con la probabilidad 0,3, lanzada seis veces.",
+            "reads": "La probabilidad de exactamente cuatro caras.",
+            "why": "Comprueba la fórmula con la que se sortean las escuelas. A mano: 15 · 0,0081 · 0,49 = 0,059535."
+          },
+          "spread": {
+            "title": "100 alumnos: 5 puntos de dispersión",
+            "setting": "La escuela más pequeña tiene 100 alumnos; la probabilidad de aprobar es del 50 %.",
+            "reads": "«Dispersión» de la escuela elegida si es la más pequeña.",
+            "why": "Comprueba la raíz. A mano: √(0,25/100) = 0,05."
+          },
+          "small": {
+            "title": "Hospital pequeño: 55 días",
+            "setting": "15 nacimientos al día, niños y niñas igual de probables, durante un año. Como escuela: 15 alumnos, probabilidad del 50 %.",
+            "reads": "Días con más del 60 % de varones.",
+            "why": "Comprueba el borde de la distribución con pocos niños.",
+            "step": "Tversky y Kahneman solo dicen que en el hospital pequeño son más. Más del 60 % de 15 son 10 niños o más. De los 32 768 órdenes posibles, 4944 tienen tantos, es decir, el 15,1 %; por 365 días."
+          },
+          "large": {
+            "title": "Hospital grande: 25 días",
+            "setting": "45 nacimientos al día, niños y niñas igual de probables, durante un año. Como escuela: 45 alumnos, probabilidad del 50 %.",
+            "reads": "Días con más del 60 % de varones.",
+            "why": "Comprueba que con el triple de nacimientos los valores extremos son más raros.",
+            "step": "Más del 60 % de 45 son 28 niños o más. Sumando los órdenes con 28 a 45 niños y dividiendo por 2⁴⁵ queda el 6,8 %; por 365 días."
+          },
+          "funnel": {
+            "title": "En el embudo está el 99,7 %",
+            "setting": "Todas las escuelas tienen 1000 alumnos; la probabilidad de aprobar es del 60 %.",
+            "reads": "La probabilidad de quedar como mucho a tres dispersiones de la probabilidad verdadera.",
+            "why": "Comprueba la anchura del embudo. La fuente calcula con la campana de Gauss; los alumnos se cuentan en números enteros, por eso se permite el 0,1 %."
+          },
+          "equal": {
+            "title": "Todas del mismo tamaño: 20 de 100",
+            "setting": "Todas las escuelas tienen 1000 alumnos, la probabilidad es del 60 %, durante 1000 años.",
+            "reads": "Parte de las primeras veinte escuelas en los puestos entre las diez mejores.",
+            "why": "Comprueba que la ventaja de las pequeñas desaparece cuando ninguna lo es. Es un sorteo, por eso se permite el 5 %.",
+            "step": "Wainer espera que el 3 % más pequeño de las escuelas ocupe el 3 % de los puestos si el tamaño no influye. Del mismo modo, a veinte de cien escuelas les corresponde el 20 % de los puestos."
+          }
+        }
+      },
+      "symbols": {
+        "smallvillages_p": "probabilidad de aprobar de cada alumno",
+        "smallvillages_n": "número de alumnos de la escuela",
+        "smallvillages_k": "número de varones, o de alumnos que aprueban",
+        "smallvillages_T": "días al año",
+        "smallvillages_sigma": "dispersión de la proporción (desviación típica)",
+        "smallvillages_P4": "probabilidad de exactamente cuatro caras",
+        "smallvillages_P": "probabilidad de que se cumpla lo del paréntesis",
+        "smallvillages_A": "parte de los puestos entre las diez mejores"
+      }
+    }
+  }
+}

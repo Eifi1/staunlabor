@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "doorhandle": {
+      "at": {
+        "door": "Un día seco de invierno, unos pasos por la moqueta, la mano va al picaporte y suena un chasquido. A veces hasta se ve la chispa.",
+        "page": "Aquí alguien camina por una moqueta hacia la puerta. Con cada paso queda algo de carga en el cuerpo. Debajo se ven el dedo y el picaporte ampliados y la tensión tras cada paso.",
+        "model": "Es un modelo de cálculo. Cuánta carga aporta de verdad un paso depende de la suela, del suelo y del aire. Nuestros valores los hemos elegido nosotros."
+      },
+      "view_scene": "Alguien camina por una moqueta hacia una puerta y alarga la mano al picaporte",
+      "view_spark": "La yema del dedo y el picaporte, muy ampliados, con la distancia entre ambos",
+      "view_voltage": "La tensión del cuerpo tras cada paso",
+      "view_current": "La corriente de la descarga durante un microsegundo",
+      "view_ladder": "Cuatro cargas comparadas: perceptible, esta descarga, valla eléctrica, fibrilación",
+      "scene": {
+        "step": "paso {{n}} de {{of}}",
+        "carpet": "Moqueta",
+        "finger": "Yema del dedo",
+        "handle": "Picaporte",
+        "caption": "Los puntos sobre el cuerpo son cargas; los de la moqueta, las cargas contrarias. Cuál de los dos queda positivo depende del material. Arriba a la izquierda está la tensión del cuerpo.",
+        "spark_caption": "El dedo se acerca hasta que el aire intermedio cede. Aquí la chispa dura un cuarto de segundo; en realidad es un millón de veces más breve."
+      },
+      "chart": {
+        "voltage": "Tensión del cuerpo, en kilovoltios",
+        "steps": "Pasos",
+        "current": "Corriente por el dedo, en amperios",
+        "ns": "Nanosegundos",
+        "body": "tensión del cuerpo",
+        "felt": "desde aquí se nota la descarga",
+        "caption": "La línea discontinua es la puerta; la curva fina muestra cómo seguiría sin ella. Con suelas conductoras, la curva se queda en el suelo."
+      },
+      "ladder": {
+        "felt": "Carga mínima perceptible",
+        "shock": "Esta descarga",
+        "fence": "Valla eléctrica, un pulso",
+        "line": "Desde aquí fibrilación, en un modelo"
+      },
+      "play": {
+        "title": "A la puerta, por favor",
+        "hint": "Deje caminar a la persona. Luego baje la resistencia de las suelas: ¿a partir de dónde ya no se nota nada?",
+        "steps": "Pasos hasta la puerta",
+        "steps_hint": "Aquí un paso dura medio segundo.",
+        "step_charge": "Carga por paso",
+        "step_charge_hint": "Depende de la suela y del suelo. El valor lo hemos elegido, no está medido.",
+        "leak": "Resistencia de suelas y suelo",
+        "leak_hint": "En el extremo izquierdo, en 0,1 GΩ, está el límite superior del calzado ESD, el que se lleva al trabajar con electrónica. El aire seco y la moqueta seca van a la derecha.",
+        "body": "Capacidad del cuerpo",
+        "body_hint": "Cuánta carga admite el cuerpo por voltio. Quienes ensayan electrónica cuentan con 100 pF; otras estimaciones llegan a 300 pF y más.",
+        "voltage": "Tensión en la puerta",
+        "charge": "Carga en el cuerpo",
+        "energy": "Energía de la descarga",
+        "gap": "Longitud de la chispa",
+        "no_gap": "no se calcula por debajo de 0,67 kV",
+        "peak": "Corriente al principio",
+        "tau": "Tiempo de caída de la descarga",
+        "leaks": "Tiempo de caída estando quieto",
+        "status": {
+          "steps": "Pasos hasta la puerta: {{steps}}.",
+          "spark": "El cuerpo llega con {{volts}}; la chispa salta a {{gap}} mm de distancia.",
+          "no_spark": "El cuerpo llega con solo {{volts}}, demasiado poco para una chispa que podamos calcular.",
+          "under": "Eso queda por debajo de la carga mínima que notaron, de media, los sujetos de ensayo.",
+          "maybe": "Que se note depende de cómo y dónde dé.",
+          "felt": "Eso se nota.",
+          "painful": "Eso se nota claramente. Es al menos 3,5 veces el umbral; a partir de ahí, los sujetos de ensayo calificaron de dolorosa, de media, una descarga en el dedo."
+        }
+      },
+      "model": {
+        "charging": "Donde la suela se separa de la moqueta, las cargas quedan separadas: unas en el zapato, las otras en la moqueta. Se llama triboelectricidad, aunque basta con tocar y separar. Si la suela conduce mal, la carga se acumula en el cuerpo. En el picaporte encuentra una salida.",
+        "intro": "En el modelo, el cuerpo es un condensador, un depósito de carga, y las suelas y el suelo son una resistencia por la que se escapa despacio.",
+        "voltage": "La tensión sube primero deprisa y luego más despacio, porque con ella crece también la fuga. Tras 15 pasos son 10,0 kV; si se caminara sin fin, la fórmula llegaría a 32 kV.",
+        "stored": "Diez mil voltios son muchos, pero el depósito es pequeño: solo 1,00 µC, una millonésima de culombio, y 5,0 mJ. Con eso se podría levantar un gramo medio metro.",
+        "current": "Cuando salta la chispa, el cuerpo se descarga por el dedo. Quienes ensayan electrónica toman para ello 1500 Ω. La corriente empieza entonces en 6,7 A y cada 150 ns cae al 37 %.",
+        "felt": "¿Qué se nota de ello? En sacudidas tan breves, para los nervios solo cuenta la carga. Reilly y Larkin (1984) hallaron, según el ensayo, de 0,09 a 0,26 µC como carga mínima perceptible de media; las personas difieren mucho en esto. En el dedo, 3,5 veces esa carga se consideró dolorosa.",
+        "real": "Las descargas reales son más desordenadas. Viheriäkoski y otros (2025) midieron más de 130 en once personas: la resistencia variaba mucho y era de media bastante mayor que la de los ensayos, y a menudo eran varias descargas seguidas. A 2000 V la mayoría notó algo; a 8000 V, a cinco de once les resultó molesto.",
+        "left_out": "No se calculan el pie levantado, la carga que escapa al aire, la piel ni el primer nanosegundo, en el que la mano se descarga antes que el cuerpo."
+      },
+      "computed": {
+        "closed": "Para la tensión y la corriente hay fórmulas cerradas; cada posición de los controles se calcula de nuevo. Solo la longitud de la chispa procede de una medición.",
+        "gap": "Friedrich Paschen midió en 1889 con qué tensión salta una chispa entre dos bolas. Entre sus puntos de medida trazamos rectas. Así, 10,0 kV bastan para 2,5 mm de aire.",
+        "hand": "Un dedo no es una bola, y la chispa salta con retraso. Por eso una mano rápida se acerca más, y su chispa es más corta que aquí.",
+        "chosen": "La carga por paso, el medio segundo y los 200 GΩ están elegidos para que salga una carga corriente. Wikipedia da como habitual para el cuerpo de 1 a 10 kV. Que aquí aparezcan 10 kV no demuestra, pues, nada."
+      },
+      "sweet": {
+        "answer": "Porque ha reunido carga por el camino y solo en el picaporte puede salir. La moqueta y la suela separan carga en cada paso, y las suelas secas la retienen. Muy cerca del metal, el aire ya no aguanta la tensión, y todo fluye de golpe por un punto del dedo.",
+        "little": "¿Y los diez mil voltios? Dicen con qué fuerza empuja la carga, no cuánta hay. Al principio fluyen en el modelo 6,7 A, casi como en la valla eléctrica. Al cabo de un microsegundo queda el 0,13 %.",
+        "compare": "También para el corazón cuenta la carga en las sacudidas breves, y aquí hay poca: un pulso de la valla eléctrica de nuestra propia página lleva unas 750 veces más. En el modelo de Panescu y otros (2015), la fibrilación ventricular a un microsegundo empieza en 1 mC, unas 1000 veces más.",
+        "firm": "El truco está en cómo se agarra: Reilly y Larkin escriben que la chispa de la moqueta molesta menos con un toque firme que con uno vacilante. La presión tapa el pinchazo. Con el golpe más fuerte hizo falta más o menos el doble de tensión que con el más leve para que alguien notara algo.",
+        "not_all": "La chispa no es inofensiva para todo. Según Wikipedia, algunos componentes electrónicos se dañan ya con unos 100 V, y para encender vapores de hidrocarburos bastan de 0,2 a 2 mJ. Por eso quienes trabajan con ello llevan calzado conductor. Con calzado ESD de 0,1 GΩ como máximo se llega, en el modelo, con 16 V.",
+        "fence": "Muchos voltios y más carga:",
+        "balloon": "Qué más puede la electricidad por frotamiento:",
+        "spark": "Cuándo cede el aire:"
+      },
+      "trick": {
+        "current": "La descarga del principio: 10,0 kV, 100 pF, 1500 Ω. La superficie coloreada es la carga. Todo el ancho es un microsegundo.",
+        "ladder": "La escala va en potencias de diez, de 0,01 a 10 000 µC. La marca de abajo procede de un modelo y no separa lo inofensivo de lo mortal."
+      },
+      "symbols": {
+        "U": "tensión del cuerpo",
+        "q": "carga que aporta un paso",
+        "T": "duración de un paso, 0,5 s",
+        "R": "resistencia de suelas y suelo",
+        "C": "capacidad del cuerpo",
+        "Q": "carga en el cuerpo",
+        "E": "energía almacenada",
+        "I": "corriente por el dedo",
+        "RK": "resistencia en la descarga, 1500 Ω",
+        "tau": "tiempo hasta que la corriente cae al 37 %",
+        "d": "longitud de la chispa",
+        "d12": "distancias de los dos puntos de medida vecinos",
+        "U12": "tensiones de esos dos puntos",
+        "t_walk": "tiempo desde el primer paso",
+        "t_shock": "tiempo desde la chispa"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "doorhandle_Q": "carga en el cuerpo",
+        "doorhandle_C": "capacidad del cuerpo",
+        "doorhandle_U": "tensión del cuerpo",
+        "doorhandle_E": "energía almacenada",
+        "doorhandle_d": "longitud de la chispa",
+        "doorhandle_d12": "distancias de los dos puntos de medida vecinos",
+        "doorhandle_U12": "tensiones de esos dos puntos",
+        "doorhandle_RK": "resistencia en la descarga, 1500 Ω",
+        "doorhandle_I": "corriente por el dedo",
+        "doorhandle_tau": "tiempo hasta que la corriente cae al 37 %",
+        "doorhandle_q": "carga que aporta un paso",
+        "doorhandle_T": "duración de un paso, 0,5 s",
+        "doorhandle_R": "resistencia de suelas y suelo",
+        "doorhandle_t": "tiempo desde la chispa",
+        "doorhandle_I0": "corriente al principio"
+      },
+      "cases": {
+        "doorhandle": {
+          "felt": {
+            "title": "2000 V en 100 pF: 0,2 µC, ya se nota",
+            "setting": "Un cuerpo de 100 pF a 2000 V. El paseo está como al principio.",
+            "reads": "La carga es capacidad por tensión.",
+            "why": "Une dos ensayos. A 2000 V la mayoría de once personas notó algo (2025). Calculado con los 100 pF del circuito de ensayo son 0,2 µC; la fuente no da la carga misma. El valor cae en el intervalo de 0,09 a 0,26 µC que hallaron Reilly y Larkin en 1984. Se compara con el centro; se admite todo el intervalo."
+          },
+          "energy": {
+            "title": "60 mJ en el caso extremo",
+            "setting": "Un cuerpo de 300 pF a 20 000 V, más de lo que dan los controles. El paseo está como al principio.",
+            "reads": "La mitad de la capacidad por el cuadrado de la tensión.",
+            "why": "Comprueba la energía con una estimación de Wikipedia para el cuerpo humano."
+          },
+          "gap": {
+            "title": "Con 5 kV, cerca de un milímetro",
+            "setting": "Una chispa con 5000 V. El paseo está como al principio.",
+            "reads": "La recta entre los dos puntos de medida más próximos.",
+            "why": "Compara las bolas de Paschen con una chispa como la que salta de una mano con metal: 0,85 mm. La página obtiene 0,99 mm. Es de esperar que la mano en movimiento se acerque más; se admite un 20 %."
+          },
+          "peak": {
+            "title": "Con 2000 V fluyen 1,33 A",
+            "setting": "El circuito de ensayo: 100 pF, 1500 Ω, 2000 V. El paseo está como al principio.",
+            "reads": "Tensión dividida por resistencia.",
+            "why": "Comprueba la corriente en el primer instante, antes de que el cuerpo se haya descargado apreciablemente.",
+            "step": "Al principio toda la tensión está en la resistencia: 2000 V/1500 Ω = 1,333 A."
+          },
+          "gone": {
+            "title": "Al cabo de un microsegundo casi todo ha pasado",
+            "setting": "El paseo del principio, 1000 ns después de la chispa.",
+            "reads": "En tiempos iguales, la corriente cae en proporciones iguales.",
+            "why": "Comprueba lo breve que es la descarga: queda el 0,127 % de la corriente.",
+            "step": "1500 Ω por 100 pF son 150 ns. 1000 ns son 6,67 de ellos, y e^(−6,67) es 0,00127."
+          },
+          "shoes": {
+            "title": "Con calzado ESD, solo 16 V",
+            "setting": "El paseo del principio, pero con 0,1 GΩ hacia el suelo: el valor máximo del calzado ESD.",
+            "reads": "La corriente de los pasos por la resistencia.",
+            "why": "Comprueba dónde se queda la tensión cuando la carga puede escapar.",
+            "step": "0,08 µC en 0,5 s son 0,16 µA. A través de 100 MΩ dan 16 V. El tiempo de estabilización, 0,01 s, es despreciable frente al paseo."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "gammaspec": {
+      "at": {
+        "crystal": "Davanti a un cristallo c’è un campione: una banana, un pezzo di granito, un fungo. Dentro decadono nuclei atomici, e molti emettono così un quanto gamma, una singola porzione di luce molto energetica. Se colpisce il cristallo, c’è un impulso. Più energia vi resta, più l’impulso è alto.",
+        "page": "Qui un contatore ordina gli impulsi secondo la loro energia. Scelga un campione, metta il segno su un picco e legga quale nucleo ha lì la sua riga."
+      },
+      "view_spectrum": "Lo spettro del campione: quanti impulsi sono contati a quale energia",
+      "view_close": "Lo spettro per 100 keV a sinistra e a destra del segno e, sotto, le righe della tabella",
+      "view_twin": "Granito tra 540 e 652 keV: nello ioduro di sodio una gobba larga, nel germanio due righe separate",
+      "nuclei": {
+        "K-40": "potassio 40",
+        "Cs-137": "cesio 137",
+        "Am-241": "americio 241",
+        "Co-60": "cobalto 60",
+        "Ra-226": "radio 226",
+        "Pb-214": "piombo 214",
+        "Bi-214": "bismuto 214",
+        "Ac-228": "attinio 228",
+        "Pb-212": "piombo 212",
+        "Bi-212": "bismuto 212",
+        "Tl-208": "tallio 208"
+      },
+      "play": {
+        "title": "Chi emette qui?",
+        "hint": "Porti il segno su un picco. Se vanno bene più nuclei, cambi il cristallo.",
+        "next": "Riga successiva",
+        "sample": "Davanti al cristallo",
+        "banana": "Banana",
+        "granite": "Granito",
+        "bolete": "Fungo",
+        "smoke": "Rivelatore di fumo",
+        "cobalt": "Cobalto",
+        "crystal": "Cristallo",
+        "nai": "Ioduro di sodio",
+        "germanium": "Germanio",
+        "mark": "Segno",
+        "mark_hint": "L’energia che Lei cerca nella tabella.",
+        "blur": "Sfocatura",
+        "blur_hint": "Larghezza di un picco a metà altezza, in percento della sua energia, data a 661,7 keV. Ogni cristallo porta il suo valore abituale.",
+        "counts": "Impulsi contati",
+        "counts_hint": "Con pochi impulsi non si riconosce ancora nessun picco.",
+        "caption": "Tutti gli impulsi ordinati per energia. Perché si vedano anche le parti piatte, l’altezza cresce con la radice: quattro volte tanti impulsi, il doppio dell’altezza. La fascia arancione è larga quanto la sfocatura. Il tratteggio è il bordo della riga segnata.",
+        "close_caption": "Il tratto attorno al segno, qui con la sua altezza vera. Sotto, le righe di tutti i nuclei della tabella; in grassetto ciò che va bene per il segno.",
+        "width_tile": "Sfocatura al segno",
+        "line_tile": "La riga più forte del campione in quel punto",
+        "whole_tile": "Di questi con tutta l’energia nel cristallo",
+        "edge_tile": "Bordo di questa riga",
+        "caught_tile": "Catturati tra i quanti che arrivano",
+        "time_tile": "Quanto durerebbe davvero",
+        "time_note": "il campione come un punto, a 10 cm dal cristallo",
+        "day": "d",
+        "status": {
+          "empty": "Non è ancora contato nessun impulso.",
+          "none": "A {{kev}} keV nessun nucleo della tabella ha una riga. Gli impulsi in questo punto vengono da quanti che hanno lasciato nel cristallo solo una parte della loro energia, oppure dal fianco di un picco.",
+          "one": "A {{kev}} keV va bene un solo nucleo della tabella: {{names}}.",
+          "many": "A {{kev}} keV vanno bene più nuclei: {{names}}. Con una sfocatura simile qui non si può decidere.",
+          "absent": "A {{kev}} keV la tabella ha questa voce: {{names}}. Ma questo campione lì non emette nulla: nessun picco ha qui il suo centro."
+        }
+      },
+      "guess": {
+        "title": "Che cosa c’è davanti al cristallo?",
+        "hint": "Confronti con gli spettri qui sopra. È uno dei cinque campioni, misurato con ioduro di sodio.",
+        "other": "Altro campione",
+        "view": "Lo spettro di un campione sconosciuto, 4000 impulsi",
+        "ask": "Che cos’è?",
+        "wrong": "Non va bene. Confronti a quali energie stanno i picchi.",
+        "because": {
+          "banana": "Giusto, una banana. L’unico picco sta a 1461 keV, quello del potassio 40. La parte piatta alla sua sinistra è della stessa riga.",
+          "granite": "Giusto, granito. Molti picchi uno accanto all’altro: il potassio 40 e in più i nuclei che vengono dopo il radio e il torio, fino a 2615 keV.",
+          "bolete": "Giusto, il fungo. Potassio 40 a 1461 keV come nella banana e in più cesio 137 a 662 keV.",
+          "smoke": "Giusto, il rivelatore di fumo. Tutto sta a 60 keV, la riga dell’americio 241.",
+          "cobalt": "Giusto, cobalto. Due picchi alti quasi uguali a 1173 e 1332 keV sono del cobalto 60."
+        }
+      },
+      "model": {
+        "intro": "Dopo un decadimento un nucleo atomico ha spesso ancora troppa energia. La cede come quanto gamma. Quanta sia non dipende dal caso, ma dai livelli che un nucleo può avere, e questi sono diversi per ogni tipo di nucleo.",
+        "line": "Un nucleo cade da un livello a uno più basso. Il quanto gamma porta via la differenza.",
+        "line_numbers": "Questa energia si chiama riga. Il potassio 40 ne ha una a 1460,8 keV, il cesio 137 una a 661,7 keV. Per il granito questa pagina calcola con 31 righe di otto tipi di nuclei; tralascia quelle deboli e alcune altre. Di solito emette il nucleo che resta dopo il decadimento. La riga porta comunque il nome di quello che è decaduto.",
+        "edge": "Spesso il quanto rimbalza una sola volta su un elettrone del cristallo e vola fuori. Allora questo è il massimo che può lasciare: quando rimbalza dritto da dove è venuto.",
+        "edge_numbers": "Per questo ogni riga ha, a sinistra del suo picco, una parte piatta con un bordo. Per il potassio 40 sta a 1243 keV, per il cesio 137 a 477 keV. Questa parte piatta non è un altro nucleo.",
+        "blur": "La stessa energia non dà sempre impulsi di uguale altezza. Per questo un picco è largo, e la sua larghezza cresce con la radice dell’energia.",
+        "blur_numbers": "Lo ioduro di sodio rende la riga del cesio larga circa 50 keV, il germanio 1,4 keV. Due righe più vicine della loro stessa larghezza si fondono in una.",
+        "samples": "Il fungo è un boleto baio del nord-est della Polonia. Il suo potassio è naturale. Il suo cesio 137 è nato dalla fissione nucleare; i ricercatori lo riconducono soprattutto all’incidente di Černobyl’. Il granito è Vånga rosso della Svezia.",
+        "real": "Una misura vera è più faticosa. Anche le pareti, il pavimento e la persona accanto all’apparecchio emettono quanti gamma, perciò il cristallo sta in un mantello di piombo. In questo modello una banana richiederebbe undici giorni per 20 000 impulsi, un rivelatore di fumo 46 secondi. E un nucleo che non emette quanti gamma qui non si tradisce.",
+        "to_compton": "Che cosa succede in un rimbalzo:",
+        "to_banana": "Che cosa significa per le persone il potassio della banana:",
+        "to_starspectrum": "Anche le stelle si tradiscono con le righe:"
+      },
+      "symbols": {
+        "E": "energia della riga, quella che porta il quanto gamma",
+        "Ea": "energia del nucleo prima",
+        "Eb": "energia del nucleo dopo",
+        "EK": "energia del bordo",
+        "mc2": "energia a riposo dell’elettrone, 511 keV",
+        "B": "larghezza del picco a metà altezza",
+        "b": "sfocatura alla riga del cesio, come frazione",
+        "E0": "energia della riga del cesio, 661,7 keV",
+        "x": "cammino fino al prossimo evento",
+        "u": "numero a caso tra 0 e 1",
+        "rho": "densità del cristallo",
+        "mu": "quanto un grammo di cristallo ferma i quanti",
+        "w": "quanto spesso un quanto rimbalza in questa direzione",
+        "theta": "angolo del rimbalzo",
+        "k": "parte dell’energia che conserva"
+      },
+      "computed": {
+        "system": "La pagina segue ogni quanto gamma da solo. Il caso decide quale riga ha e dove vola, ma allo stesso modo a ogni visita: lo stesso campione dà gli stessi 20 000 impulsi.",
+        "way": "Fin qui vola un quanto nel cristallo prima che gli succeda qualcosa. Se esce prima, è perso.",
+        "bounce": "Poi viene assorbito, oppure rimbalza, oppure diventa un elettrone e un positrone. Se rimbalza, alcune direzioni escono più spesso di altre, secondo la formula di Klein e Nishina.",
+        "source": "Quanto spesso succede ogni cosa viene dalle tabelle del NIST, le righe da quelle del Laboratoire National Henri Becquerel. I due cristalli qui hanno la stessa misura, 7,6 cm di larghezza e di lunghezza.",
+        "measured": "Nulla di tutto questo è ritoccato perché il risultato torni. In questo modello il 58 % degli impulsi del cesio conserva tutta l’energia; R. L. Heath ha misurato il 53,6 %. Per il cobalto è il 39 % contro il 35,7 %. Il modello sta quindi un po’ troppo in alto.",
+        "left_out": "Non sono calcolati la radiazione della stanza, ciò che rimbalza da pareti e piombo, ciò che assorbe il campione stesso, gli elettroni e i raggi X che sfuggono al bordo del cristallo, i raggi X emessi dagli atomi stessi del campione, due quanti nello stesso momento e le righe che escono meno di tre volte su 100 decadimenti. Al granito mancano inoltre il radio 224 a 241,0 keV e il piombo 210 a 46,5 keV, benché entrambi escano circa quattro volte su 100 decadimenti, e tutte le righe dell’uranio. L’uranio 235 emette a 185,7 keV, così vicino al radio 226 a 186,2 keV che in realtà i due condividono un solo picco."
+      },
+      "sweet": {
+        "trick": "Il trucco: non si misura quanto irradia, ma con quale energia. Ogni tipo di nucleo emette solo le proprie energie. Se nello spettro c’è un picco a 1460,8 keV, era potassio 40. Quanto sia sicuro dipende dalla sfocatura.",
+        "numbers": "Nel granito il tallio 208 sta a 583,2 keV e il bismuto 214 a 609,3 keV, a soli 26 keV. Lo ioduro di sodio lì sfuma su 47 keV e mostra una gobba. Il germanio sfuma solo su 1,3 keV e li separa. In cambio va raffreddato molto.",
+        "caption": "Gli stessi 112 keV dello spettro del granito nei due cristalli, ciascuno tirato fino al suo valore più alto."
+      },
+      "view": {
+        "axis": "Energia in keV"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gammaspec": {
+          "potassium": {
+            "title": "Potassio nel fungo: 1460,8 keV",
+            "setting": "Fungo davanti a ioduro di sodio, segno a 1461 keV.",
+            "reads": "L’energia della riga è la differenza tra due livelli del nucleo.",
+            "why": "Verifica che la riga stia dove un laboratorio la legge nei suoi funghi."
+          },
+          "caesium_whole": {
+            "title": "Impulsi interi del cesio: 53,6 %",
+            "setting": "Fungo davanti a ioduro di sodio, segno a 661,7 keV.",
+            "reads": "La parte degli impulsi nel picco tra tutti gli impulsi di questa riga.",
+            "why": "Verifica l’inseguimento dei quanti con una misura. La pagina dà 57,7 %, probabilmente perché lascia fuori le perdite al bordo del cristallo e la diffusione dall’ambiente. È ammesso uno scarto del 9 %."
+          },
+          "cobalt_whole": {
+            "title": "Impulsi interi del cobalto: 35,7 %",
+            "setting": "Cobalto davanti a ioduro di sodio, segno a 1332,5 keV.",
+            "reads": "La stessa parte a energia doppia: più quanti ne lasciano solo un pezzo.",
+            "why": "Verifica lo stesso ad alta energia. La pagina dà 39,2 %; è ammesso uno scarto del 12 %. La tabella stampa 1,382 MeV; la riga del cobalto sta a 1,332."
+          },
+          "germanium": {
+            "title": "Sfocatura del germanio: 2,0 keV",
+            "setting": "Cobalto davanti a germanio, sfocatura 0,21 %, segno a 1332,5 keV.",
+            "reads": "La larghezza cresce con la radice dell’energia.",
+            "why": "Verifica il valore iniziale del germanio con un apparecchio vero. La pagina dà 1,97 keV. In un altro punto l’articolo dà 1,72 keV per il suo apparecchio; perciò è ammesso uno scarto del 15 %."
+          },
+          "edge": {
+            "title": "Il bordo del potassio: 1243,4 keV",
+            "setting": "Banana davanti a ioduro di sodio, segno a 1460,8 keV.",
+            "reads": "Il massimo che un solo rimbalzo lascia nel cristallo.",
+            "why": "Verifica dove finisce la parte piatta dello spettro.",
+            "step": "1460,822 − 1460,822/(1 + 2 · 1460,822/510,999) = 1243,4 keV."
+          },
+          "caught": {
+            "title": "Quanti catturati: 49,2 %",
+            "setting": "Banana davanti a ioduro di sodio, segno a 1460,8 keV.",
+            "reads": "La parte dei quanti che non attraversano il cristallo in linea retta, in media su tutte le direzioni.",
+            "why": "Verifica il tiro dei dadi con un calcolo senza caso. La pagina dà 48,6 %.",
+            "step": "I valori del NIST per sodio e iodio danno 0,0476 cm²/g a 1460,8 keV; con la densità di 3,67 g/cm³ sono 0,175 per cm. Il cammino nel cristallo misura fino a 7,8 cm secondo la direzione. In media sulle direzioni resta il 49,2 %."
+          }
+        }
+      },
+      "symbols": {
+        "gammaspec_P": "parte degli impulsi interi",
+        "gammaspec_Np": "impulsi nel picco",
+        "gammaspec_N": "tutti gli impulsi di questa riga",
+        "gammaspec_E": "energia della riga",
+        "gammaspec_Ea": "energia del nucleo prima",
+        "gammaspec_Eb": "energia del nucleo dopo",
+        "gammaspec_B": "larghezza del picco a metà altezza",
+        "gammaspec_b": "sfocatura alla riga del cesio, come frazione",
+        "gammaspec_E0": "energia della riga del cesio, 661,7 keV",
+        "gammaspec_EK": "energia del bordo",
+        "gammaspec_mc2": "energia a riposo dell’elettrone, 511 keV",
+        "gammaspec_eta": "parte dei quanti catturati; le parentesi indicano la media su tutte le direzioni",
+        "gammaspec_rho": "densità del cristallo",
+        "gammaspec_mu": "quanto un grammo di cristallo ferma i quanti",
+        "gammaspec_s": "cammino dritto nel cristallo"
+      }
+    }
+  }
+}

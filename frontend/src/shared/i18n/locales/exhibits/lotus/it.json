@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "lotus": {
+      "at": {
+        "leaf": "Una foglia di loto impolverata, un po’ inclinata, e sopra una goccia d’acqua. Sta sulla foglia come una perla. La lasci andare: rotola giù, e dietro di lei la foglia è pulita.",
+        "you": "Inclini la foglia, cambi la goccia e, per confronto, la metta sulla cera liscia oppure prema l’acqua tra le punte della foglia. Quando corre la goccia, e che cosa succede alla polvere?"
+      },
+      "view_scene": "Una foglia inclinata vista di lato, con una goccia d’acqua e granelli di polvere",
+      "view_contact": "Molto ingrandito: che cosa c’è sotto la goccia",
+      "view_chart": "L’inclinazione a partire dalla quale la goccia corre, secondo la parte solida sotto di essa, per tre superfici",
+      "play": {
+        "title": "A quale inclinazione corre la goccia?",
+        "hint": "Scelga una superficie e un’inclinazione, poi faccia partire la goccia. Si può solo se l’inclinazione basta.",
+        "surface": "Superficie",
+        "surfaces": {
+          "air": "ruvida, con aria",
+          "wet": "ruvida, inzuppata",
+          "smooth": "cera liscia"
+        },
+        "tilt": "Inclinazione della foglia",
+        "tilt_hint": "0° è orizzontale, 90° verticale.",
+        "volume": "Grandezza della goccia",
+        "volume_hint": "10 µL formano una palla di 2,7 mm di diametro.",
+        "share": "Parte solida sotto la goccia",
+        "share_hint": "Questa parte della superficie è fatta di punte, il resto è aria. Conta solo sulla foglia ruvida con aria.",
+        "wax": "Angolo di contatto su cera liscia",
+        "wax_hint": "L’angolo con cui l’acqua sta sul materiale liscio. Fino a 90° si infila negli incavi e l’aria va persa.",
+        "roughness": "Ruvidità",
+        "roughness_hint": "Quante volte la superficie reale è più grande della sua pianta. Conta solo se la foglia è inzuppata.",
+        "dirty": "Polvere sulla foglia",
+        "dirty_hint": "Uno strato rado di granelli di 50 µm di diametro.",
+        "status": {
+          "crept": "Con questo angolo di contatto l’acqua si infila tra le punte; la foglia è inzuppata.",
+          "sticks": "La goccia aderisce tanto che resta perfino su una foglia verticale.",
+          "holds": "La goccia resta ferma. Corre solo a partire da {{roll}}°; l’inclinazione è di {{tilt}}°.",
+          "runs": "La goccia corre a partire da {{roll}}°; l’inclinazione è di {{tilt}}°.",
+          "washes": "La goccia corre a partire da {{roll}}°; l’inclinazione è di {{tilt}}°. Solleva i granelli sul suo cammino e li porta con sé.",
+          "smears": "La goccia corre a partire da {{roll}}°; l’inclinazione è di {{tilt}}°. Passando bagna la foglia. Che cosa succede ai granelli, qui il modello non lo calcola.",
+          "leaves": "La goccia corre a partire da {{roll}}°; l’inclinazione è di {{tilt}}°. In questo modello lascia lì i granelli: aderiscono alla cera un po’ più forte di quanto l’acqua possa tirare."
+        },
+        "tiles": "Qualche cifra",
+        "roll_tile": "Corre a partire da",
+        "roll_never": "resta perfino su una foglia verticale",
+        "angle_tile": "Angolo della goccia",
+        "base_tile": "Larghezza alla base",
+        "weight_tile": "Forza peso",
+        "hold_tile": "Tenuta del bordo",
+        "dirt_tile": "Tenuta per i granelli",
+        "grip_tile": "Aderenza di un granello",
+        "grip_note": "rispetto alla trazione massima dell’acqua",
+        "grains_tile": "Granelli sul cammino",
+        "grains_note": "per centimetro, in uno strato rado",
+        "air_tile": "L’aria resta da sola",
+        "air_note": "solo da questa ruvidità",
+        "air_never": "mai con questo angolo di contatto"
+      },
+      "scene": {
+        "tilt": "Inclinazione {{tilt}}°",
+        "from": "corre da {{roll}}°",
+        "never": "resta anche in verticale",
+        "caption": "Grandezza e forma della goccia sono calcolate, per una foglia orizzontale. I granelli sono sei volte troppo grandi e troppo pochi. La velocità della goccia non è calcolata."
+      },
+      "contact": {
+        "water": "Acqua",
+        "air": "Aria",
+        "leaf": "Foglia",
+        "wax": "Cera liscia",
+        "caption": "Sotto la goccia, molto ingrandito. Viste dall’alto, le punte occupano la parte scelta; perciò in questo taglio sono più larghe. La loro altezza è solo disegnata."
+      },
+      "chart": {
+        "air": "Ruvida, aria sotto la goccia",
+        "wet": "Ruvida, inzuppata",
+        "smooth": "Cera liscia",
+        "stays": "resta sempre",
+        "no_air": "niente aria",
+        "axis": "parte solida sotto la goccia",
+        "caption": "Inclinazione a partire dalla quale questa goccia corre. La curva vale per la foglia ruvida con aria e finisce dove la goccia resta anche in verticale. Il punto è la Sua scelta."
+      },
+      "model": {
+        "intro": "Una goccia tocca il suo appoggio con un angolo, misurato attraverso l’acqua. Più grande è questo angolo di contatto, più la goccia somiglia a una palla. Sui materiali lisci l’acqua non supera circa 120°. La foglia di loto sì, perché è ruvida: ha minuscole gobbe, e su queste stanno tubicini di cera ancora più sottili.",
+        "tops": "Se la goccia poggia solo sulle punte, queste sono la parte solida φ, e il resto sotto di essa è aria. Con il 2 % e 105° l’angolo sale a 170°. È la formula di Cassie e Baxter.",
+        "soaked": "Se l’acqua riempie anche gli incavi, vale la formula di Wenzel: la ruvidità r rafforza soltanto ciò che la cera già fa. Con r = 2 i 105° diventano appena 121°.",
+        "which": "Da sole queste formule non dicono quale caso si verifica. Da sé l’aria resterebbe qui solo a partire da una ruvidità di 3,8. Al di sotto la foglia inzuppata sarebbe lo stato più favorevole, ma prima bisogna spingervi dentro l’acqua. Fino ad allora la goccia poggia sull’aria.",
+        "edge": "Ciò che trattiene una goccia è il suo bordo. Davanti avanza solo quando è più ripido dell’angolo di avanzamento; dietro si stacca solo quando è più piatto dell’angolo di arretramento. La tenuta è tanto minore quanto più stretta è la base della goccia e quanto più vicini sono questi due angoli. Sulle punte valgono entrambe le cose.",
+        "roll": "La goccia corre appena la parte del suo peso che tira giù lungo la foglia vince la tenuta del bordo e quella dovuta ai granelli.",
+        "numbers": "La goccia di 10 µL pesa 98 µN. Sulla foglia poggia su appena 1,2 mm, sulla cera liscia su 3,1 mm. Sulla foglia corre a partire da 8,6°, senza polvere già da 3,9°, sulla cera liscia solo da 20,8°. Se la foglia è inzuppata servono addirittura 37,2°: la ruvidità senza aria peggiora le cose. Per le gocce piccole è più difficile: sulla foglia impolverata 1 µL corre solo da 25°, 50 µL già da 4,2°.",
+        "real": "Il modello chiede piuttosto troppa inclinazione. Su pilastrini che occupano un sedicesimo della superficie, Geyer e coautori hanno misurato da 9° a 10° per 6 µL; il modello dà 14°. Per la foglia di loto si riportano circa 3° e angoli da 162° a 164°. Che qui una goccia pulita corra già da 3,9° non prova nulla: la parte del 2 % è stata scelta per questo. Sulla foglia vera le gobbe hanno altezze diverse e lasciano l’acqua una dopo l’altra, il che trattiene meno.",
+        "to_rainwindow": "Perché le gocce piccole restano sul vetro:",
+        "to_waterstrider": "Chi sta su zampe che l’acqua non bagna:"
+      },
+      "computed": {
+        "intro": "Per prima viene la forma della goccia. Nemmeno con un angolo vicino a 180° poggia su un punto, perché il suo peso la appiattisce. Se ne segue il fianco dalla cima al bordo in 120 passi, e la curvatura in cima si restringe finché il volume è giusto.",
+        "shape": "L’equazione di Young e Laplace: più si scende sotto la cima, più alta è la pressione e più forte la curvatura.",
+        "spread": "La differenza dei coseni sulle punte, secondo Reyssat e Quéré, le cui misure hanno dato a = 3,8. Conosciamo il loro lavoro solo da ciò che ne riferiscono altri. La formula va bene fino a una parte di circa il 40 %.",
+        "dirt": "Per i granelli calcoliamo come Geyer e coautori: la pelle della goccia tira ogni granello come una molla finché si stacca, e questo lavoro frena. Per la loro goccia, che poggiava su 0,5 mm, ne vengono i loro 3 µN circa. La nostra poggia su 1,2 mm e raccoglie quasi 2000 granelli per centimetro; perciò sono 7,9 µN.",
+        "assumed": "Supponiamo: 105° per la cera del loto se fosse liscia; una ruvidità di 2; sulla cera liscia i due angoli del bordo a 6° da quello di mezzo, come misurato sul teflon; e che la polvere aderisca alla cera come al rivestimento di Geyer, con 0,11 N/m. Gobbe e tubicini contano insieme come una sola parte.",
+        "left_out": "Tralasciati: la velocità della goccia, la sua asimmetria sul pendio e l’urto della pioggia. Manca anche una goccia già piena di granelli: su uno strato spesso di sporco si è bloccata nelle prove di Geyer, e allora servono altre gocce. I granelli più piccoli degli spazi tra le punte possono restarvi impigliati."
+      },
+      "sweet": {
+        "flat": "Liscio non vuol dire pulito. Sulla cera liscia un granello poggia in pieno e nel modello l’acqua gli passa accanto. Sulle punte tocca la foglia solo in pochi posti. Nello stesso punto la goccia tira con tutta la sua pelle.",
+        "grain": "A sinistra l’aderenza del granello, a destra la trazione massima dell’acqua. Il raggio R si semplifica: la grandezza del granello non conta, conta solo che meno dell’88 % del suo appoggio tocchi davvero. Sulla foglia ruvida contiamo il 20 %. Lì l’acqua potrebbe tirare 4,4 volte più forte di quanto il granello aderisca, sulla cera liscia solo 0,88 volte. È un margine stretto: il lavoro di adesione è solo stimato. Se fosse un po’ minore, la goccia porterebbe via i granelli anche lì.",
+        "both": "La ruvidità aiuta dunque due volte: la goccia aderisce appena alla foglia e corre via, e lo sporco aderisce appena alla foglia e se ne va con lei. Entrambe le cose hanno bisogno dell’aria sotto la goccia.",
+        "history": "All’inizio molti non vollero credere che il ruvido resti più pulito. Il botanico Wilhelm Barthlott racconta che il suo articolo con Christoph Neinhuis fu respinto più volte; un revisore scrisse che l’effetto loto esisteva solo nella fantasia degli autori. Uscì nel 1997."
+      },
+      "symbols": {
+        "shown": "angolo con cui sta la goccia",
+        "theta": "angolo di contatto su cera liscia",
+        "phi": "parte solida della superficie sotto la goccia",
+        "r": "ruvidità: superficie reale divisa per la sua pianta",
+        "FK": "tenuta del bordo",
+        "kF": "fattore di forma, 24/π³ = 0,77",
+        "gamma": "tensione superficiale dell’acqua, 0,0728 N/m",
+        "w": "larghezza su cui poggia la goccia",
+        "Delta": "differenza dei coseni al bordo",
+        "advancing": "angolo di avanzamento, al bordo davanti",
+        "receding": "angolo di arretramento, al bordo dietro",
+        "alpha": "inclinazione a partire dalla quale la goccia corre",
+        "FS": "tenuta dovuta ai granelli",
+        "rho": "densità dell’acqua, 998 kg/m³",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "V": "volume della goccia",
+        "psi": "pendenza della pelle della goccia in quel punto",
+        "along": "cammino lungo la pelle, dalla cima",
+        "b": "raggio di curvatura in cima",
+        "z": "profondità sotto la cima",
+        "x": "distanza dall’asse centrale",
+        "a": "numero misurato, 3,8",
+        "R": "raggio di un granello",
+        "sigma": "parte dell’appoggio di un granello che tocca davvero",
+        "work": "lavoro di adesione tra granello e cera, 0,11 N/m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lotus": {
+          "tops": {
+            "title": "Sulle punte",
+            "setting": "Tutto come all’inizio della pagina.",
+            "reads": "Se il liquido poggia sulle punte, cos θ* = φ (cos θ + 1) − 1.",
+            "why": "Verifica l’angolo della goccia sull’aria: 170,1°."
+          },
+          "soaked": {
+            "title": "La foglia inzuppata",
+            "setting": "Ruvida e inzuppata, il resto come all’inizio.",
+            "reads": "Se il liquido tocca tutta la superficie ruvida, cos θ* = r cos θ.",
+            "why": "Verifica l’angolo della goccia senza aria: 121,2°."
+          },
+          "air": {
+            "title": "Quando l’aria resta da sola",
+            "setting": "Tutto come all’inizio della pagina.",
+            "reads": "L’aria sotto la goccia è più favorevole appena la ruvidità supera un limite.",
+            "why": "Verifica questo limite: 3,81."
+          },
+          "dust": {
+            "title": "La tenuta dovuta ai granelli",
+            "setting": "Una goccia di 1,95 µL, il resto come all’inizio. Poggia su 0,5 mm, come quella della fonte.",
+            "reads": "Con 0,5 mm di larghezza e granelli di 25 µm di raggio la polvere trattiene la goccia con circa 3 µN.",
+            "why": "Verifica la forza che costa sollevare i granelli: 3,25 µN. È ammesso l’1 %, perché la fonte arrotonda i suoi numeri."
+          },
+          "edge": {
+            "title": "La tenuta del bordo",
+            "setting": "Tutto come all’inizio della pagina.",
+            "reads": "La tenuta è fattore di forma per tensione superficiale per larghezza per differenza dei coseni; sulle punte questa segue dalla parte solida.",
+            "why": "Verifica la tenuta della goccia pulita e con essa la larghezza su cui poggia.",
+            "step": "La larghezza si trova per una seconda via, a passi di uguale lunghezza lungo la pelle della goccia invece che a rotazioni uguali: 1,226 mm. Con essa la formula dà 6,64 µN."
+          },
+          "grain": {
+            "title": "Un granello sulla cera liscia",
+            "setting": "Cera liscia, il resto come all’inizio.",
+            "reads": "Un granello aderisce con tre mezzi per π per il raggio per il lavoro di adesione, per la parte che tocca davvero.",
+            "why": "Verifica se la goccia può portare via il granello. Sopra 1 non può. Qui è di poco.",
+            "step": "L’acqua tira al massimo con tutto il contorno del granello per la tensione superficiale. Il raggio si semplifica e resta 1,13."
+          }
+        }
+      },
+      "symbols": {
+        "lotus_theta": "angolo di contatto su cera liscia",
+        "lotus_shown": "angolo con cui sta la goccia",
+        "lotus_phi": "parte solida della superficie sotto la goccia",
+        "lotus_r": "ruvidità: superficie reale divisa per la sua pianta",
+        "lotus_w": "larghezza su cui poggia la goccia",
+        "lotus_gamma": "tensione superficiale dell’acqua",
+        "lotus_work": "lavoro di adesione tra granello e cera",
+        "lotus_sigma": "parte dell’appoggio di un granello che tocca davvero",
+        "lotus_FS": "tenuta dovuta ai granelli",
+        "lotus_k": "costante elastica della pelle della goccia su un granello",
+        "lotus_FK": "tenuta del bordo",
+        "lotus_a": "numero misurato, 3,8",
+        "lotus_R": "raggio di un granello"
+      }
+    }
+  }
+}

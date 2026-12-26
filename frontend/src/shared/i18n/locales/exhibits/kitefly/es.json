@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "kitefly": {
+      "at": {
+        "meadow": "En un prado sube una cometa sujeta por un hilo. El viento sopla constante desde la izquierda y la mano sujeta el hilo. La cometa sube, va más despacio y se queda quieta en el aire.",
+        "you": "Recoja el hilo o déjelo salir. Haga más fuerte el viento y más pesada la cometa. ¿Cuándo sube y cuándo baja?"
+      },
+      "view_sky": "El prado visto de lado: la mano, el hilo, la cometa y su recorrido",
+      "view_forces": "Las cuatro fuerzas sobre la cometa, como flechas",
+      "view_chart": "El ángulo del hilo con cada viento, para esta cometa",
+      "view_trick": "El ángulo del hilo con cada viento, para una cometa atada plana y otra atada empinada",
+      "sky": {
+        "wind": "Viento: {{wind}}"
+      },
+      "forces": {
+        "lift": "Sustentación",
+        "drag": "Resistencia",
+        "weight": "Peso",
+        "pull": "Tirón del hilo",
+        "caption": "Las fuerzas en este instante. La flecha más larga se dibuja siempre igual de larga; los números dicen cuánto valen. Cuando la cometa está quieta, se anulan."
+      },
+      "chart": {
+        "angle": "Ángulo del hilo",
+        "wind": "Viento en m/s",
+        "caption": "Así de empinado queda el hilo cuando la cometa está en reposo. El punto corresponde a su viento. En reposo, ningún viento lleva esta cometa por encima de la línea discontinua."
+      },
+      "trick": {
+        "flat": "plana: {{deg}}°",
+        "steep": "empinada: {{deg}}°",
+        "caption": "La misma cometa, atada de dos maneras. Las líneas discontinuas indican lo más empinado que puede quedar el hilo."
+      },
+      "play": {
+        "title": "Sujete el hilo",
+        "hint": "Espere a que la cometa se quede quieta. Después recoja el hilo, vuelva a sujetarlo y déjelo salir. Pruebe lo mismo con un viento de 2 m/s.",
+        "again": "Soltar la cometa de nuevo",
+        "caption": "Las líneas están a 10 m unas de otras. La cometa y la persona están dibujadas mucho más grandes. Los puntos muestran el recorrido de la cometa.",
+        "reel": "La mano",
+        "reel_in": "recoger",
+        "reel_hold": "sujetar",
+        "reel_out": "soltar hilo",
+        "wind": "Viento",
+        "wind_hint": "A qué velocidad sopla el aire sobre el prado, igual en todas partes.",
+        "tilt": "Inclinación de la cometa al viento",
+        "tilt_hint": "Lo empinada que está la superficie en el viento. En una cometa de verdad se ajusta con las bridas, las cuerdas cortas entre la cometa y el hilo.",
+        "mass": "Masa de la cometa",
+        "mass_hint": "Con armazón y cola. La superficie es siempre de 0,5 m².",
+        "pace": "Velocidad de la mano",
+        "pace_hint": "A qué ritmo se acorta o se alarga el hilo, entre 10 m y 60 m.",
+        "tiles": "La cometa ahora",
+        "angle_tile": "Ángulo con el suelo",
+        "height_tile": "Altura sobre la mano",
+        "line_tile": "Hilo fuera",
+        "felt_tile": "Viento que nota la cometa",
+        "least_tile": "Viento mínimo que necesita",
+        "limit_tile": "Ángulo máximo en reposo",
+        "status": {
+          "rests": "La cometa está quieta. El hilo sube con {{angle}}°, la cometa está a {{height}} m de altura y tira con {{pull}} N.",
+          "rises": "La cometa sube.",
+          "rises_in": "Usted tira, la cometa nota más viento y sube.",
+          "rises_out": "El hilo sale y, aun así, la cometa sube.",
+          "sinks": "La cometa baja.",
+          "sinks_in": "El hilo se acorta tan deprisa que la cometa pierde altura.",
+          "sinks_out": "La cometa cede con el viento, lo nota menos y baja.",
+          "level": "La cometa mantiene ahora mismo su altura.",
+          "lies": "La cometa está en el suelo. Mientras usted no tire, solo la sostiene un viento de más de {{least}} m/s.",
+          "lifts": "La cometa está en el suelo. Este viento podría sostenerla."
+        }
+      },
+      "model": {
+        "intro": "Una cometa pesa más que el aire. La mantiene arriba el aire que choca con su superficie inclinada: se desvía hacia abajo y a cambio empuja la cometa hacia arriba. Esa parte se llama sustentación. A la vez la empuja en la dirección del viento: es la resistencia del aire.",
+        "air": "Las dos fuerzas crecen con el cuadrado del viento: el doble de viento, cuatro veces más fuerza. Los dos coeficientes dicen cuánto valen con una inclinación dada.",
+        "balance_intro": "A ellas se suman el peso y el tirón del hilo. La cometa está quieta cuando las cuatro se anulan. El hilo solo puede tirar en su propia dirección. Por eso toma justo la inclinación con la que compensa lo que dejan las otras tres.",
+        "balance": "Hacia arriba queda la sustentación menos el peso; en la dirección del viento, la resistencia. De ambas salen el ángulo del hilo y su tirón.",
+        "numbers": "La cometa de esta página tiene una superficie de 0,5 m², una masa de 150 g y una inclinación de 15° al viento. Con 5 m/s la sustentación es de 5,2 N, la resistencia de 3,4 N y el peso de 1,5 N. El hilo sube con 48° y tira con 5,0 N. Con 10 m/s son 55°, pero 23,6 N: mucho más tirón y apenas más altura.",
+        "ends": "Hay dos límites. Por debajo del primer valor la sustentación es menor que el peso y la cometa se queda en el suelo. Aquí son 2,7 m/s. Con muchísimo viento el peso casi no cuenta y el ángulo se acerca al segundo valor. Aquí son 57°.",
+        "felt_intro": "Hasta quedarse quieta, la cometa misma se mueve. Entonces no cuenta el viento sobre el prado, sino el que nota la cometa.",
+        "felt": "Al viento se le resta el movimiento propio de la cometa. Quien tira de ella contra el viento le da más viento. Quien la deja ir con el viento le quita parte.",
+        "reel": "Un ejemplo con 30 m de hilo y 5 m/s: si lo recoge a 2 m/s, a los 5 s está a 69° en vez de 48°. Pero la cometa solo gana 0,3 m; luego baja, porque el hilo se acorta. Si lo deja salir de 30 m a 40 m, la cometa primero baja de 22 m a 15 m. Solo después sube a 30 m. Con un viento de solo 2 m/s, recoger deprisa levanta la cometa del suelo hasta 18 m si al principio hay 40 m fuera. Después vuelve a bajar.",
+        "to_wing": "De dónde viene la sustentación se ve en otra página:"
+      },
+      "computed": {
+        "intro": "Aquí la cometa es una superficie plana de cuatro esquinas, de 1 m de ancho y 1 m de largo. Para superficies así hay fórmulas.",
+        "plate": "La primera fórmula da la sustentación de una superficie corta y ancha. La segunda da la resistencia: una parte por la superficie inclinada y otra por los remolinos de los bordes.",
+        "source": "La resistencia y el equilibrio vienen de las páginas de la NASA sobre cometas; la sustentación, de Helmbold. La NASA la calcula de otro modo y obtiene un coeficiente de 1,30 a 15°. En un túnel de viento de Málaga fue de unos 0,63 en una placa lisa; la fórmula de Helmbold da 0,68. En la resistencia, la placa tenía solo unos 0,19 y aquí son 0,44. La diferencia representa el armazón, la tela y la cola: es una suposición. Con los valores de la placa, el hilo estaría con mucho viento a unos 73° en lugar de 57°.",
+        "motion": "Por el camino vale la ley de Newton: la suma de las cuatro fuerzas cambia el movimiento. El hilo es un muelle rígido que solo puede tirar. Si no está tenso, no tira nada.",
+        "steps": "Se calcula en pasos de 5 ms con el método de Runge y Kutta. La cometa conserva siempre la misma inclinación respecto al viento que nota. La NASA supone lo mismo para una cometa en equilibrio.",
+        "left_out": "Quedan fuera: el peso del hilo y el viento que lo empuja (ambos mantienen más baja una cometa con mucho hilo), las rachas, el viento más fuerte de arriba, el balanceo lateral y el desprendimiento de la corriente. Cómo fijan la inclinación las bridas y la cola no se calcula: la página la da por supuesta."
+      },
+      "sweet": {
+        "line": "Es precisamente el hilo lo que mantiene arriba la cometa. Sin él pronto se iría con el viento, apenas notaría aire y caería. El hilo la sujeta para que el aire tenga que pasar a su lado.",
+        "ratio": "Entonces, ¿por qué no sube sin parar? Más viento aumenta la sustentación, pero también la resistencia en la misma medida. Su relación no cambia, y al final solo cuenta eso. El viento más fuerte solo hace que el peso importe menos.",
+        "bridle": "Por eso importa la inclinación. Con 4 m/s, el hilo de la cometa atada empinada está a 43° y el de la plana solo a 17°. Con 12 m/s es al revés, 55° frente a 58°: la superficie plana frena menos.",
+        "hand": "Y con la mano usted mismo puede hacer viento. Recoger le da viento a la cometa; soltar hilo se lo quita. Pero la altura solo se gana de verdad si al final hay más hilo fuera o aumenta el viento."
+      },
+      "symbols": {
+        "L": "sustentación, perpendicular al viento",
+        "D": "resistencia, en la dirección del viento",
+        "rho": "densidad del aire",
+        "V": "viento que nota la cometa",
+        "A": "superficie de la cometa",
+        "CL": "coeficiente de sustentación",
+        "CD": "coeficiente de resistencia",
+        "beta": "ángulo del hilo con el suelo",
+        "W": "peso de la cometa",
+        "T": "tirón del hilo",
+        "V0": "viento mínimo que sostiene la cometa",
+        "betainf": "ángulo al que se acerca el hilo con mucho viento",
+        "Vvec": "viento que nota la cometa, con su dirección",
+        "w": "viento sobre el prado",
+        "v": "velocidad de la cometa",
+        "alpha": "inclinación de la cometa al viento",
+        "Lambda": "anchura al cuadrado entre la superficie, aquí 2",
+        "m": "masa de la cometa",
+        "t": "tiempo",
+        "r": "distancia de la cometa a la mano",
+        "s": "longitud del hilo fuera",
+        "k": "rigidez del hilo",
+        "c": "rozamiento en el hilo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kitefly": {
+          "plate": {
+            "title": "Sustentación de una placa en el túnel de viento: unos 0,43",
+            "setting": "5 m/s de viento, 10° de inclinación.",
+            "reads": "El coeficiente de sustentación, es decir, la sustentación sin viento ni superficie.",
+            "why": "Comprueba la fórmula de la sustentación con una medición. La página tiene 0,45. El valor medido se leyó a ojo en un gráfico."
+          },
+          "square": {
+            "title": "El doble de viento, cuatro veces más sustentación",
+            "setting": "10 m/s de viento, 15° de inclinación.",
+            "reads": "Cuántas veces mayor es la sustentación que con 5 m/s.",
+            "why": "Comprueba que la fuerza crece con el cuadrado del viento."
+          },
+          "pulled": {
+            "title": "Recoger hace viento: 3 m/s",
+            "setting": "2 m/s de viento, 15° de inclinación. La cometa está en el suelo y la mano puede tirar a 1 m/s.",
+            "reads": "El viento que nota la cometa cuando se tira de ella contra el viento a 1 m/s.",
+            "why": "Comprueba que el movimiento de la cometa se suma al viento. El número vale para el momento en que se mueve por el suelo a esa velocidad."
+          },
+          "angle": {
+            "title": "El ángulo con 5 m/s: 48°",
+            "setting": "5 m/s de viento, 15° de inclinación, 150 g.",
+            "reads": "Lo empinado que está el hilo cuando la cometa está en reposo.",
+            "why": "Comprueba todo el equilibrio. No se encontró ningún ángulo medido para una cometa así.",
+            "step": "La sustentación es de 5,234 N, el peso de 1,471 N y la resistencia de 3,355 N. El cociente es 1,121, la tangente de 48,3°."
+          },
+          "least": {
+            "title": "El viento mínimo: 2,65 m/s",
+            "setting": "2,6 m/s de viento, por muy poco insuficiente, 15° de inclinación, 150 g.",
+            "reads": "El viento con el que la sustentación iguala justo al peso.",
+            "why": "Comprueba a partir de cuándo despega la cometa.",
+            "step": "Se igualan sustentación y peso y se despeja el viento."
+          },
+          "limit": {
+            "title": "El límite con mucho viento: 57°",
+            "setting": "12 m/s de viento, 15° de inclinación, 150 g.",
+            "reads": "El ángulo al que se acerca el hilo. Nunca lo alcanza del todo.",
+            "why": "Comprueba que más viento no levanta la cometa sin límite.",
+            "step": "Con muchísimo viento el peso desaparece de la ecuación. Queda el cociente de los coeficientes, 1,560, la tangente de 57,3°."
+          }
+        }
+      },
+      "symbols": {
+        "kitefly_L": "sustentación, perpendicular al viento",
+        "kitefly_D": "resistencia, en la dirección del viento",
+        "kitefly_W": "peso de la cometa",
+        "kitefly_CL": "coeficiente de sustentación",
+        "kitefly_CD": "coeficiente de resistencia",
+        "kitefly_V": "viento que nota la cometa",
+        "kitefly_rho": "densidad del aire",
+        "kitefly_A": "superficie de la cometa",
+        "kitefly_alpha": "inclinación de la cometa al viento",
+        "kitefly_Lambda": "anchura al cuadrado entre la superficie, aquí 2",
+        "kitefly_L10": "sustentación con 10 m/s",
+        "kitefly_L5": "sustentación con 5 m/s",
+        "kitefly_w": "viento sobre el prado",
+        "kitefly_u": "velocidad a la que se recoge el hilo",
+        "kitefly_beta": "ángulo del hilo con el suelo",
+        "kitefly_V0": "viento mínimo que sostiene la cometa",
+        "kitefly_betainf": "ángulo al que se acerca el hilo con mucho viento"
+      }
+    }
+  }
+}

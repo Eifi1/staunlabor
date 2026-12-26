@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "weighinorbit": {
+      "names": {
+        "scale": "Mérleg",
+        "chair": "Lengőszék"
+      },
+      "view_scene": "Ugyanaz a személy kétszer: egy mérlegen és egy székben, amely két rugó között leng",
+      "view_chart": "Egy lengés ideje a székben ülő személy tömege szerint",
+      "chart": {
+        "swing": "egy lengés, s",
+        "mass": "a személy tömege, kg",
+        "caption": "A vonal az a képlet, amely szerint a szék mér. A karikák súlyok, amelyeket 1966-ban egy a NASA számára készült prototípuson lengettek. A mérés után a személy is megjelenik egy ponttal; a szaggatott vonal a kijelzett értékhez vezet."
+      },
+      "at": {
+        "float": "Föld körüli pályán a személy és a mérleg együtt esik a Föld körül. Egyik sem nyomja a másikat, és a mérleg nullát mutat. Mégis jó volna tudni, fogy-e valaki egy hosszú repülés alatt.",
+        "chair": "Mellette egy szék áll két rugó között. Oldalra húzzák, elengedik, és ide-oda leng. Mit árulhat el ez a kilogrammokról?"
+      },
+      "play": {
+        "title": "Egy személy, két műszer",
+        "hint": "Először olvassa le a mérleget, aztán indítsa el a széket. Utána ismételje meg a Holdon és a Földön: mi változik, és mi marad?",
+        "where": "Hely",
+        "where_orbit": "Föld körüli pálya",
+        "where_moon": "Hold",
+        "where_earth": "Föld",
+        "person": "A személy tömege",
+        "person_hint": "Minél nagyobb a tömeg, annál lomhábban jár ide-oda a szék.",
+        "swings": "Mért lengések",
+        "swings_hint": "Az óra ennyi lengésen át jár, majd osztani kell. A prototípus 1–7 lengést tudott számolni; 3 vált be a legjobban.",
+        "loose": "Laza rész a testben",
+        "loose_hint": "A személynek ez a része nem ül szorosan, például szervek vagy zsírszövet. Hogy valójában mennyi, nem tudjuk: az érték szabadon választható.",
+        "own": "A laza rész saját üteme",
+        "own_hint": "Ennyiszer lengene másodpercenként a laza rész, ha a test többi része nyugalomban volna. A szoros hevederek gyorsítják ezt az ütemet. Ha semmi sem laza, ennek a csúszkának nincs hatása.",
+        "caption": "Balra a személy a mérlegen áll vagy fölötte lebeg, jobbra a székben ül. Az óra a középen való áthaladástól áthaladásig jár. A laza rész egy folt a hasban; a székhez képesti előnye háromszorosára nagyítva látszik.",
+        "scale_tile": "A mérleg ennyit mutat",
+        "chair_tile": "A szék ennyit mutat",
+        "swing_tile": "Egy lengés ideje",
+        "late_tile": "Ennyivel több, ha kézzel 0,1 s-mal későn állítjuk le",
+        "sag_tile": "Ennyire nyújtaná meg a szék a rugóit, ha rajtuk függne",
+        "status": {
+          "held": "A mérleg {{scale}} kg-ot mutat. A széket még tartják.",
+          "let_go": "Elengedve. Az óra akkor indul, amikor a szék először halad át középen.",
+          "timed": "Az óra jár. Lengés: {{number}}, összesen {{total}}.",
+          "done": "A szék {{chair}} kg-ot mutat, a mérleg {{scale}} kg-ot.",
+          "hardly": "A testben levő laza rész 0,1 kg-nál kevesebbel téríti el a széket.",
+          "too_much": "A széknél ez {{extra}} kg többlet, mert a testben egy laza rész is vele leng."
+        }
+      },
+      "sweet": {
+        "answer": "Nem azt kérdezzük, mekkora erővel nyom a személy, hanem hogy milyen nehéz mozgásba hozni. Nyomni csak ott tud, ahol valami egy alátéthez szorítja. Tehetetlensége viszont mindenütt van: minél nagyobb a tömeg, annál lassabban fordul vissza a szék. Ezért az időt mérjük, és azt számítjuk át kilogrammra.",
+        "swing": "Kötélen függő hinta erre nem jó. A Földön gyerekkel és szülővel szinte ugyanabban az ütemben jár, mert ott a nehézségi erő húz, és kétszeres tömeget kétszer akkora erővel húz. Föld körüli pályán a hinta vissza sem tér. Olyan erő kell, amely nem függ a tömegtől: a rugóké.",
+        "why": "Mire jó ez a fáradság? A Skylab űrállomás első legénysége 1973-ban egy hónap alatt 3–6 fontot fogyott, vagyis nagyjából 1,4–2,7 kg-ot. Ezt egy ilyen székkel mérték. A NASA műszere a Nemzetközi Űrállomáson ehelyett egyenletes erővel húz, és azt méri, milyen gyorsan jön mozgásba a személy. Ez is tehetetlenség."
+      },
+      "model": {
+        "intro": "Két rugó húzza vissza a széket középre, annál erősebben, minél messzebb van. A nehézségi erő nem szerepel ebben a számításban, mert a szék vízszintesen gördül.",
+        "swing": "Ennyi ideig tart egy lengés. Ha 75 kg ül a székben, 1,82 s. Ha négyszer akkora tömeg mozog, kétszer annyi ideig tart. Hogy milyen messzire leng ki a szék, az nem számít.",
+        "weigh": "Ugyanaz a képlet a tömegre rendezve: így mér a szék.",
+        "loose": "Az ember azonban nem fémsúly. A szervek és a zsírszövet kissé elcsúsznak. Ebben a modellben a test egy része saját rugón függ, és valamivel messzebbre leng ki, mint a szék.",
+        "too_much": "A laza rész ezért erősebben húzza a széket, mint amennyi a tömegéből következne, és a kijelzett érték túl nagy lesz. Ha 10 kg laza, saját üteme pedig 2 Hz, a szék 75 helyett 75,8 kg-ot mutat. 4 Hz-nél a többlet csak 0,2 kg. Ezért rögzítik szorosan a személyt.",
+        "water": "Hogy mennyire félremehet a mérés, azt 1966-ban egy részben vízzel töltött tartállyal végzett próba mutatta meg. A tartály 8,6 kg volt, a szék 10,9 kg-ot mért. A modellben ez akkor jön ki, ha a víz a tartályban magától nagyjából 1,8 Hz-cel lötyög.",
+        "hang": "És ha a Földön egyszerűen a rugóira akasztanánk a széket? Ugyanabban az ütemben lengene. De már nyugalomban is megnyújtaná a rugókat.",
+        "sag": "Ez a hossz a nehézségi erőtől függ: 75 kg-mal a Földön 82 cm, a Holdon 14 cm, Föld körüli pályán nulla. Így működik a rugós mérleg, és ezért mond csődöt odafent. Az idő mindhárom helyen ugyanannyi.",
+        "float_link": "Miért nem nyom semmi Föld körüli pályán, pedig ott a nehézségi erő majdnem akkora, mint a talajon:"
+      },
+      "computed": {
+        "prototype": "A szék adatai egy prototípusból származnak, amelyet a Lockheed 1966-ban épített a NASA-nak, és a Földön próbált ki. Legfeljebb 250 fontnyi súlyt hordozott, és három lengést ezredmásodperces leolvasással mértek.",
+        "set": "Két mérés állítja be a széket: üresen és 113,4 kg-mal. Ebből a két rugóra együtt 1020 N/m, az üres székre 10,2 kg adódik. Külön vizsgálva a rugók 998 N/m-t adtak, 2 %-kal kevesebbet.",
+        "curve": "E két pont között a képlet legfeljebb 0,6 kg-mal többet mér. A prototípus tehát nem követi egészen. Építői a súlyt egy olyan táblázatból olvasták le, amelyet a méréseikhez illesztettek.",
+        "two": "Laza résszel két egymáshoz kapcsolt dolog leng. Ennek az egyenletnek két megoldása van: egy lassú és egy gyors közös lengés. Az oldal csak a lassúval számol, és elhagyja a súrlódást.",
+        "late": "Ennyit számít egy időmérési hiba. 75 kg-nál és 3 lengésnél 0,1 s körülbelül 3,2 kg-ot jelent, egyetlen lengésnél majdnem 10 kg-ot. A kézi 0,1 s feltevés.",
+        "skylab": "A Skylabon a NASA egyik honlapjának leírása szerint a mérés gondos munkával 0,1 %-ra volt pontos. 75 kg-nál ez 75 g. Ehhez ennél a széknél három lengést 2,4 ezredmásodperc pontossággal kellene megmérni.",
+        "left_out": "Kimaradt a súrlódás, amely lassan megállítja a széket, a légzés, a rugók tömege és az űrállomásra ható visszalökés. A személy nem mozog. A Skylabon az űrhajósok a mérés alatt visszatartották a lélegzetüket."
+      },
+      "symbols": {
+        "T": "egy lengés ideje oda és vissza",
+        "M0": "az üres szék tömege",
+        "m": "a személy tömege",
+        "K": "a két rugó együttes merevsége",
+        "mA": "a szék által mutatott tömeg",
+        "mL": "a laza rész tömege",
+        "f": "a szék lengéseinek száma másodpercenként",
+        "fL": "a laza rész lengéseinek száma másodpercenként, ha a többi nem mozog",
+        "s": "a rugók megnyúlása nyugalomban",
+        "g": "a nehézségi gyorsulás az adott helyen",
+        "m1": "a beállításhoz használt súly tömege",
+        "T1": "egy lengés ideje ezzel a súllyal",
+        "T0": "egy lengés ideje üres székkel",
+        "M1": "minden szorosan rögzített rész tömege a székkel együtt",
+        "omega": "a közös lengés körfrekvenciája, 2π-szer a másodpercenkénti lengésszám",
+        "b": "rövidítés a második sorhoz",
+        "omegaL": "a laza rész saját körfrekvenciája",
+        "dm": "a tömeg hibája",
+        "dt": "a mért idő hibája",
+        "n": "a mért lengések száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "weighinorbit": {
+          "springs": {
+            "title": "Két rugó, külön vizsgálva: 998 N/m",
+            "setting": "Az 1966-os prototípus, az üres székkel és 250 fonttal beállítva.",
+            "reads": "Két rugó, egyenként hüvelykenként 2,85 font erővel, együtt 998 N/m. A lengésekből 1020 N/m adódik.",
+            "why": "Azt a merevséget ellenőrzi, amellyel az oldal számol: ez mért időkből származik, az összehasonlító érték súlyokból. 2,5 % eltérés megengedett, mert a rugók értéke csak háromjegyű.",
+            "step": "A jelentés egy rugó merevségét adja meg. Hogy a kettő összeadódik, és hogy hüvelykenként egy font erő 175 N/m, az a mi lépésünk."
+          },
+          "hundred": {
+            "title": "100 font, három lengés: 4,422 s",
+            "setting": "45,4 kg-os súly a prototípus székében.",
+            "reads": "A jelentésben mért érték 4,422 s. A képlet 4,402 s-ot ad.",
+            "why": "Ezt a mérést nem használtuk a beállításhoz. A 0,5 % különbség nagyobb az óra szórásánál: a prototípus nem követi egészen a képletet."
+          },
+          "people": {
+            "title": "Két ember: 29,5 kg különbség",
+            "setting": "Két kísérleti személy, 130,4 és 195,4 font. Itt a nehezebb áll be, 88,6 kg.",
+            "reads": "Három lengés 5,037 s és 5,980 s ideig tartott. Ebből a szék 29,8 kg különbséget mér.",
+            "why": "A mérést embereken ellenőrzi súlyok helyett. 1,2 % eltérés megengedett.",
+            "step": "Mindketten ugyanazt a hevederzetet viselték, amely velük lengett. A két mért érték különbségéből a tömege kiesik."
+          },
+          "blade": {
+            "title": "70 kg egy fűrészlapon: 18,7 s",
+            "setting": "A NASA iskolai kérdése: 50 g-mal egy fűrészlap 0,5 s alatt leng oda és vissza. Mennyi ideig tart ez 70 kg-mal?",
+            "reads": "1400-szor akkora tömeg, tehát 37,4-szer annyi idő.",
+            "why": "Azt ellenőrzi, hogy az idő a tömeg négyzetgyökével nő. A gomb a 70 kg-ot az oldal székébe ülteti, amelynek rugói sokkal merevebbek."
+          },
+          "loose": {
+            "title": "10 kg laza: a szék 75,8 kg-ot mutat",
+            "setting": "75 kg, ebből 10 kg laza, 2 Hz saját ütemmel.",
+            "reads": "A laza rész úgy húzza a széket, mint 10,8 kg.",
+            "why": "A két összekapcsolt lengés megoldását ellenőrzi egy második úton.",
+            "step": "A jelentés csak annyit mond, hogy a laza részek meghosszabbítják a lengést. Hogy mennyivel, az a laza rész mozgásegyenletéből következik, amelyet itt újra és újra alkalmazunk, amíg már semmi sem változik."
+          },
+          "moon": {
+            "title": "A Holdon: egyhatod",
+            "setting": "75 kg a mérlegen, a Holdon.",
+            "reads": "Egy rugós mérleg ott egyhatodot mutat, vagyis 12,5 kg-ot.",
+            "why": "A mérleget ellenőrzi. Az oldal 1,625 m/s² értékkel számol, és 12,4 kg-ot kap, mert a Hold nehézségi ereje nem egészen hatoda a földinek."
+          }
+        }
+      },
+      "symbols": {
+        "weighinorbit_K": "a két rugó együttes merevsége",
+        "weighinorbit_k": "egy rugó merevsége",
+        "weighinorbit_m1": "a beállításhoz használt súly tömege",
+        "weighinorbit_T1": "egy lengés ideje ezzel a súllyal",
+        "weighinorbit_T0": "egy lengés ideje üres székkel",
+        "weighinorbit_T": "egy lengés ideje",
+        "weighinorbit_M0": "az üres szék tömege",
+        "weighinorbit_m": "a személy vagy a súly tömege",
+        "weighinorbit_mab": "a két személy tömege",
+        "weighinorbit_Tab": "egy lengés ideje az egyik és a másik személlyel",
+        "weighinorbit_blade_T2": "egy lengés ideje a személlyel",
+        "weighinorbit_blade_T1": "egy lengés ideje a kis tömeggel",
+        "weighinorbit_blade_m2": "a személy tömege",
+        "weighinorbit_blade_m1": "kis tömeg",
+        "weighinorbit_mA": "a szék által mutatott tömeg",
+        "weighinorbit_mL": "a laza rész tömege",
+        "weighinorbit_f": "a szék lengéseinek száma másodpercenként",
+        "weighinorbit_fL": "a laza rész lengéseinek száma másodpercenként, ha a többi nem mozog",
+        "weighinorbit_mW": "a mérleg által mutatott érték",
+        "weighinorbit_g": "a nehézségi gyorsulás az adott helyen",
+        "weighinorbit_gE": "a nehézségi gyorsulás a Földön"
+      }
+    }
+  }
+}

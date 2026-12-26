@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "kochisland": {
+      "view_island": "Balra egy bélyeg a csipkés szigettel egy szaggatott körben, jobbra a legfelső csúcsa a nagyító alatt",
+      "view_growth": "Két görbe tíz lépésen át: a part egyre gyorsabban nő, a terület szinte megáll",
+      "view_plant": "Elágazó növény csupa egyforma hosszú vonásból",
+      "scene": {
+        "lens": "Nagyító: {{width}}",
+        "step": "{{n}}. lépés",
+        "shore": "Part"
+      },
+      "growth": {
+        "shore": "Part",
+        "area": "Terület",
+        "times": "Hányszorosa a kezdetinek",
+        "steps": "Lépések",
+        "caption": "Tíz lépés után a part 17,8-szer olyan hosszú, mint az elején, a terület 1,6-szer akkora."
+      },
+      "plant": {
+        "caption": "A növény öt kör után: 1488 egyforma hosszú vonás, két szabály szerint rajzolva."
+      },
+      "at": {
+        "rule": "Rajzoljon egy egyenlő oldalú háromszöget. Ez a sziget, a vonal pedig a partja. Vegye ki minden oldal középső harmadát, és tegyen oda egy csúcsot, amelynek két oldala ugyanolyan hosszú, mint ez a harmad. Aztán tegye ugyanezt minden új darabbal.",
+        "here": "Itt a számítógép rajzol. A háromszög oldala 20 mm, a bélyeg 28-szor 33 mm. Ön dönti el, hány lépés legyen, és milyen meredekek legyenek a csúcsok."
+      },
+      "play": {
+        "title": "Növessze a partot",
+        "hint": "Először lépjen egyesével, aztán hagyja futni. Figyelje a part hosszát és a kört.",
+        "one": "Egy lépés",
+        "steps": "Lépések",
+        "steps_hint": "Ennyiszer kerültek csúcsok a partra. A jelnél egy partdarab már nem hosszabb, mint amilyen széles egy atom.",
+        "bend": "A csúcsok meredeksége",
+        "bend_hint": "60°-nál ez Koch szabálya. 0°-nál minden lapos. A meredekebb csúcsok jobban megnyújtják a partot, és minden új darab ilyenkor hosszabb a régi harmadánál.",
+        "zoom": "Nagyító mélyebbre",
+        "zoom_hint": "Minden fokozat annyira nagyítja fel a legfelső csúcsot, hogy a következő, kisebb darab töltse ki a nagyítót.",
+        "caption": "A szaggatott kör minden lépés után körülfogja a szigetet. A nagyító a keretben lévő részt mutatja, a szám a keret szélessége. Öt lépésnél mélyebbre nem rajzolunk. Ha a nagyító meredek csúcsok mellett is sima sarkot mutat, a lépések nem érnek ilyen mélyre.",
+        "edge_tile": "A part hossza",
+        "area_tile": "A sziget területe",
+        "area_end_tile": "Terület végtelen sok lépés után",
+        "piece_tile": "Egy egyenes darab",
+        "dimension_tile": "A part dimenziója",
+        "status": {
+          "start": "A sziget még háromszög. A partja {{edge}} hosszú.",
+          "flat": "A csúcsok laposan fekszenek. A part hossza {{edge}} marad, akárhány lépést tesz.",
+          "drawn": "{{n}}. lépés: a part hossza {{edge}}. Minden lépéstől {{growth}}%-kal hosszabb lesz.",
+          "fine": "{{n}}. lépés: a part hossza {{edge}}, egy darabé {{piece}}. A rajznak ez túl finom, a nagyítónak nem.",
+          "atom": "{{n}}. lépés: a part hossza {{edge}}. Egy darabé már csak {{piece}}, nem több, mint egy atom szélessége. Ilyen finom part csak gondolatban létezik."
+        }
+      },
+      "model": {
+        "rule": "Minden lépés ugyanazt teszi minden egyenes darabbal: az eleje és a vége marad, közéjük két ugyanolyan hosszú darab kerül csúcsként. Egy darabból négy lesz.",
+        "shrink": "Ennyiszer kisebbek az új darabok, attól függően, milyen meredek a csúcs. 60°-nál pontosan háromszor.",
+        "more": "Négy darab, mindegyik harmadakkora: együtt a harmadával hosszabbak, mint előtte. És ez minden lépésnél megismétlődik.",
+        "shore": "A part n lépés után. Mivel 4 osztva k-val nagyobb 1-nél, amint a csúcsok nem laposak, a part minden határon túlnő.",
+        "numbers": "A 60 mm-ből öt lépés után 253 mm lesz, 3072 darabból. Tíz lépés után már több mint egy méter.",
+        "less": "A terület másként viselkedik. Minden lépés négyszer annyi csúcsot tesz hozzá, de mindegyiknek csak kilencedakkora a területe. Együtt négy kilencedét adják annak, amit az előző lépés adott. Az ilyen járulékok összege akkor is véges, ha sosem érnek véget.",
+        "area": "60°-os csúcsokkal a sziget végül a háromszög nyolcötöde lesz: 173,2 helyett 277,1 mm².",
+        "between": "Egy végtelen part több, mint egy közönséges vonal, és mégsem felület. Hogy mennyivel több, azt a dimenzió mondja meg. A sima vonalé 1, a felületé 2.",
+        "dimension": "A part három oldala közül végül mindegyik önmaga négy másolatából áll, és minden másolat k-szor kisebb. 60°-nál ez 1,262.",
+        "history": "Helge von Koch svéd matematikus 1904-ben írta le a szabályt. Olyan vonalat keresett, amelynek sehol sincs érintője, és háromszög helyett egy szakaszból indult. A zárt hópehely egyik munkájában sem szerepel. Edward Kasner és James Newman tette ismertté egy 1940-es könyvben, és már ők megírták, hogy ráfér egy bélyegre. 2000-ben a svéd posta valóban bélyegre nyomtatta."
+      },
+      "computed": {
+        "solved": "Az oldal a hosszt és a területet képletekkel számolja, 80 lépésre is. Legfeljebb ötöt rajzol le: a darabok ekkor 0,08 mm hosszúak.",
+        "area": "A terület végtelen sok lépés után, bármilyen meredekségnél. A tört az összes csúcs összege.",
+        "lens": "A nagyító nem egy felnagyított rajzot mutat. A csúcsnál a part ismétli önmagát: k-szorosára nagyítva olyan, mint előtte, csak eggyel kevesebb lépéssel. Ezért elég a csúcsot a maradék lépésekkel újra lerajzolni.",
+        "left_out": "Kimaradtak a befelé mutató csúcsok, a véletlen csúcsok és más kezdő alakzatok. 60°-nál meredekebben a csúcsok túlnyúlnak a háromszög csúcsain átmenő körön. Az oldal ilyenkor nagyobb kört rajzol."
+      },
+      "sweet": {
+        "answer": "Igen, gondolatban ráfér. Hosszabbnak lenni és több helyet foglalni két külön dolog. Minden lépés ugyanolyan arányban nyújtja meg a partot, ezért az vég nélkül nő. Az új csúcsok viszont olyan gyorsan zsugorodnak, hogy egyre kevesebb hely kell nekik. Egyik sem nyúlik ki soha a körből.",
+        "real": "A valóságban hamarabb vége van. 18 lépés után egy darab nem hosszabb, mint amilyen széles egy atom, és a part 10,6 m. Végtelen csak a matematikában. Ott 71 lépés után 44 500 km hosszú lenne, hosszabb az Egyenlítőnél.",
+        "word": "Az egész alakzat elfér egy rövid szabályban. Szövegként is leírható, amelyben minden jel egy utasítás a ceruzának.",
+        "koch_rule": "Minden vonás helyére négy vonás kerül, köztük fordulásokkal. Koch szigeténél minden jel 60°-kal fordít.",
+        "plant": "Aristid Lindenmayer biológus 1968-ban ilyen szabályokkal írta le, hogyan nőnek az egyszerű élőlények. Két szabályból és egy 25°-os szögből növény lesz. Az alakja nem foglal több helyet, mint ez a sor.",
+        "plant_rule": "X nem rajzol semmit, ez a rügy: hajtás lesz belőle négy új rüggyel. Minden vonásból körönként két egyforma hosszú lesz, egymás után.",
+        "coastline_link": "Mi történik, ha egy igazi partot mérünk meg:",
+        "chaosgame_link": "Itt is rövid szabályból lesz nagy minta:"
+      },
+      "symbols": {
+        "k": "ennyiszer kisebbek az új darabok",
+        "alpha": "a csúcsok meredeksége",
+        "U": "a part hossza n lépés után",
+        "s": "a háromszög oldala, itt 20 mm",
+        "n": "a lépések száma",
+        "A0": "a háromszög területe",
+        "Aend": "terület végtelen sok lépés után",
+        "D": "a part dimenziója",
+        "F": "egy vonás rajzolása",
+        "X": "rügy, nem rajzol semmit",
+        "turn": "fordulás balra, fordulás jobbra",
+        "keep": "a hely megjegyzése, visszatérés oda"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kochisland": {
+          "edge": {
+            "title": "Part öt lépés után",
+            "setting": "60°-os csúcsok, öt lépés.",
+            "reads": "Minden lépés a harmadával nyújtja meg a partot.",
+            "why": "A lerajzolt vonalat, darabonként összeadva, a szakirodalommal veti össze: 252,8 mm."
+          },
+          "area": {
+            "title": "Terület öt lépés után",
+            "setting": "60°-os csúcsok, öt lépés.",
+            "reads": "A terület n lépés után, a háromszögéből.",
+            "why": "A lerajzolt területet a szakirodalommal veti össze: 275,3 mm²."
+          },
+          "limit": {
+            "title": "Terület végtelen sok lépés után",
+            "setting": "60°-os csúcsok, 80 lépés.",
+            "reads": "A háromszög területének nyolcötöde.",
+            "why": "Ellenőrzi, hogy a terület megállapodik: 277,1 mm². 80 lépés után már nem látszik különbség."
+          },
+          "dimension": {
+            "title": "A part dimenziója",
+            "setting": "60°-os csúcsok.",
+            "reads": "Négy másolat, mindegyik háromszor kisebb.",
+            "why": "A dimenziót a szakirodalommal veti össze: 1,262."
+          },
+          "bend": {
+            "title": "Laposabb csúcsok",
+            "setting": "45°-os csúcsok, a hegyüknél tehát 90°.",
+            "reads": "Ugyanez a számítás a hegy szögével.",
+            "why": "A dimenziót más szögnél veti össze egy irodalmi képlettel: 1,129."
+          },
+          "atom": {
+            "title": "Part atomnyi darabokból",
+            "setting": "60°-os csúcsok, 18 lépés.",
+            "reads": "Először a lépések száma, felfelé kerekítve, aztán a part.",
+            "why": "Ellenőrzi, milyen hosszú a part, amikor egy darab nem hosszabb, mint amilyen széles egy atom: 10 643 mm.",
+            "step": "A források lépésenként egy harmadot és egy atomra 0,1 nm-t adnak meg. 20 mm az 200 millió atom. Ezt kell harmadolni, amíg legfeljebb egy marad: 17,4-szer, tehát 18 lépés. Ez kerül a part képletébe."
+          }
+        }
+      },
+      "symbols": {
+        "kochisland_U": "a part hossza n lépés után",
+        "kochisland_s": "a háromszög oldala",
+        "kochisland_n": "a lépések száma",
+        "kochisland_A": "terület n lépés után",
+        "kochisland_Ainf": "terület végtelen sok lépés után",
+        "kochisland_D": "a part dimenziója",
+        "kochisland_a": "a csúcs hegyének szöge",
+        "kochisland_d": "egy atom szélessége"
+      }
+    }
+  }
+}

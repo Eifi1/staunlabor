@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "mousefall": {
+      "at": {
+        "haldane": "Plus on tombe de haut, plus on arrive vite. Pour un cheval, cela vaut dans ce modèle sur des centaines de mètres ; pour une souris, sur environ huit étages seulement. Le biologiste J. B. S. Haldane écrivait en 1926 qu’on peut laisser tomber une souris dans un puits de mille yards : en bas, elle reçoit un léger choc et s’en va, pourvu que le sol soit assez mou.",
+        "you": "Ici tombent côte à côte une souris, un animal dont vous choisissez la masse et un cheval, avec une boule sans air. C’est une expérience de pensée : aucun animal n’est lâché, et ce que l’atterrissage fait à un corps n’est pas calculé ici."
+      },
+      "view_scene": "La chute vue de côté : souris, votre animal et cheval en train de tomber avec les flèches du poids et de la résistance de l’air, à côté une boule sans air",
+      "view_chart": "La vitesse selon la distance de chute pour la souris, votre animal, le cheval et sans air",
+      "view_trick": "La dureté de l’arrivée selon la masse, pour des chutes de 3, 30 et 300 m",
+      "scene": {
+        "mouse": "souris",
+        "own": "votre animal",
+        "horse": "cheval",
+        "bare": "sans air",
+        "any_mass": "toute masse",
+        "clock": "{{s}} s après le lâcher",
+        "clock_fast": "{{s}} s après le lâcher, accéléré {{x}} fois"
+      },
+      "chart": {
+        "axis": "vitesse en km/h",
+        "foot": "distance de chute en mètres",
+        "caption": "Sans air, tous vont aussi vite. Plus un animal est léger, plus sa ligne s’aplatit tôt : là, l’air pousse autant que son poids."
+      },
+      "trick": {
+        "axis": "comme sans air de … mètres",
+        "foot": "masse de l’animal",
+        "from": "de {{m}} m",
+        "caption": "Les deux échelles vont par facteurs de dix. À gauche, les lignes de 30 et 300 m se confondent : la hauteur y est indifférente pour une souris. À droite, elles s’écartent beaucoup."
+      },
+      "play": {
+        "title": "Laisser tomber souris et cheval",
+        "hint": "Passez du dixième étage au puits et observez la vitesse de la souris. Rendez ensuite votre animal plus léger ou plus lourd.",
+        "caption": "Tous les animaux sont dessinés à la même taille, la hauteur est à l’échelle. La flèche vers le bas est le poids, celle vers le haut la résistance de l’air par rapport au poids. En dessous, la vitesse et, après l’arrivée, la durée de la chute.",
+        "floors": "Dixième étage, 30 m",
+        "shaft": "Le puits de Haldane, 914 m",
+        "height": "Hauteur de chute",
+        "height_hint": "Un étage compte ici pour 3 m. Mille yards font 914 m.",
+        "mass": "Masse de votre animal",
+        "mass_hint": "Les repères sont la souris, 0,02 kg, et le cheval, 500 kg. Au départ, 4 kg, à peu près un chat.",
+        "spread": "Surface face à l’air",
+        "spread_hint": "À 1, votre animal est à plat ventre comme un parachutiste. Moins : ramassé ou tête la première ; plus : largement étalé.",
+        "landing": "Vitesse à l’arrivée",
+        "end": "Vitesse limite",
+        "near": "95 % de celle-ci après",
+        "time": "Durée de la chute",
+        "energy_mouse": "Énergie par kg, souris",
+        "energy_own": "Énergie par kg, votre animal",
+        "energy_horse": "Énergie par kg, cheval",
+        "as_from": "comme sans air de {{m}} m",
+        "bare": "Sans air, ce serait",
+        "status": {
+          "limit": "Votre animal arrive à {{v}} km/h. Sa vitesse limite de {{end}} km/h est pratiquement atteinte : de plus haut, il n’irait guère plus vite.",
+          "halfway": "Votre animal arrive à {{v}} km/h ; sans air, ce serait {{bare}} km/h. Il n’atteindrait pratiquement sa vitesse limite de {{end}} km/h qu’après {{near}} m.",
+          "early": "L’air n’a encore guère freiné votre animal : {{v}} km/h au lieu de {{bare}} km/h sans air. Il est encore loin de sa vitesse limite de {{end}} km/h.",
+          "bare": "Votre animal arrive à {{v}} km/h, au km/h près aussi vite que sans air. Il est encore loin de sa vitesse limite de {{end}} km/h."
+        }
+      },
+      "sweet": {
+        "surface": "L’air pousse sur la surface d’un animal, la pesanteur tire sur sa masse. Si un animal est dix fois plus petit qu’un autre dans chaque direction, il a un centième de sa surface, mais seulement un millième de son poids. À vitesse égale, l’air compte dix fois plus pour le petit. C’est pourquoi, pour la souris, il égale ici presque le poids après environ huit étages déjà.",
+        "most": "Dans ce modèle, la souris arrive donc de n’importe quelle hauteur tout au plus aussi fort qu’après une chute de 10 m sans air. Pour le cheval, c’est 296 m. À la vitesse limite, chaque kilogramme de cheval apporte 29 fois plus d’énergie que chaque kilogramme de souris.",
+        "low": "De faible hauteur, être petit aide peu : après 3 m, la souris, à 26 km/h, va presque aussi vite que le cheval, à 28 km/h.",
+        "landing": "La vitesse n’est que la moitié de la raison. Ce qu’un corps supporte dépend aussi du sol, de la posture et de sa constitution, et ce modèle ne le calcule pas. Que la souris s’en aille, c’est Haldane qui le dit, sans citer d’expérience."
+      },
+      "model": {
+        "intro": "Dans le modèle, deux forces agissent : le poids vers le bas et la résistance de l’air vers le haut. Tous les animaux ont la même forme, seule la taille diffère. C’est une hypothèse, car une souris n’est pas un cheval rétréci.",
+        "balance": "La résistance de l’air croît avec le carré de la vitesse. À la vitesse limite, elle égale le poids, et l’animal n’accélère plus.",
+        "size": "À forme égale, la surface croît moins vite que la masse. La vitesse limite augmente donc comme la racine sixième de la masse : 64 fois plus lourd veut dire deux fois plus vite. La référence est un parachutiste de 75 kg qui atteint 200 km/h à plat ventre. On en tire 51 km/h pour la souris, 123 km/h pour un animal de 4 kg et 274 km/h pour le cheval.",
+        "energy": "Un animal arrive aussi fort qu’après une chute sans air de cette hauteur, et telle est l’énergie qu’apporte chaque kilogramme. Si la chute est courte, l’air ne freine guère. Si elle est longue, on reste à la limite : 10 m pour la souris, 296 m pour le cheval. La limite croît comme la longueur du corps.",
+        "cat": "Le chat montre combien le modèle est grossier : des vétérinaires comptaient en 1987 avec environ 97 km/h, le modèle donne 123 km/h à un animal de 4 kg. Selon leur chiffre, il tombe donc plus lentement qu’un parachutiste rétréci.",
+        "to_scaling": "Ce que la taille fait encore à un corps, on le voit ici :",
+        "to_parachute": "Comment une personne atteint deux fois une vitesse limite :",
+        "to_raindrop": "Le même équilibre pour une goutte :"
+      },
+      "computed": {
+        "motion": "Voilà tout le mouvement : au début, un animal accélère comme sans air ; à la vitesse limite, plus du tout.",
+        "solved": "Cette équation se résout d’un seul coup, sans petits pas de temps. La page connaît ainsi la vitesse et la distance à tout instant.",
+        "numbers": "L’air pèse 1,21 kg par mètre cube. Le parachutiste a alors la résistance d’une surface de 0,39 m² avec un coefficient de 1. Les masses de la souris et du cheval, 20 g et 500 kg, sont choisies.",
+        "left_out": "On laisse de côté les rotations et les culbutes, le pelage et la queue, le vent, les parois d’un puits et le fait que l’air devient plus dense vers le bas."
+      },
+      "symbols": {
+        "ve": "vitesse limite",
+        "m": "masse de l’animal",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "rho": "masse volumique de l’air",
+        "C": "coefficient de traînée",
+        "A": "surface face à l’air",
+        "vM": "vitesse limite du parachutiste, 55,6 m/s",
+        "mM": "masse du parachutiste, 75 kg",
+        "h": "distance de chute",
+        "v": "vitesse",
+        "t": "temps depuis le lâcher",
+        "h0": "hauteur d’où une chute sans air finit aussi fort",
+        "H": "plus grande hauteur de ce genre",
+        "Em": "énergie par kilogramme à l’arrivée"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "mousefall_ve": "vitesse limite",
+        "mousefall_m": "masse de l’animal",
+        "mousefall_g": "accélération de la pesanteur, 9,81 m/s²",
+        "mousefall_rho": "masse volumique de l’air",
+        "mousefall_C": "coefficient de traînée",
+        "mousefall_A": "surface face à l’air",
+        "mousefall_vM": "vitesse limite du parachutiste, 55,6 m/s",
+        "mousefall_mM": "masse du parachutiste, 75 kg",
+        "mousefall_h": "distance de chute",
+        "mousefall_v": "vitesse",
+        "mousefall_t": "temps depuis le lâcher",
+        "mousefall_e": "énergie par kilogramme à la vitesse limite, cheval et souris",
+        "mousefall_mm": "masse du cheval et de la souris"
+      },
+      "cases": {
+        "mousefall": {
+          "diver": {
+            "title": "Dix secondes pour 348 m",
+            "setting": "348 m, 75 kg, surface 1.",
+            "reads": "Le temps qu’il faut à une personne de 75 kg pour cette distance.",
+            "why": "Vérifie l’approche de la vitesse limite. La source compte avec 56 m/s, cette page avec 55,6 m/s."
+          },
+          "head_first": {
+            "title": "350 km/h tête la première",
+            "setting": "75 kg, surface 0,32.",
+            "reads": "La vitesse limite d’un parachutiste qui tombe tête la première.",
+            "why": "Vérifie le curseur de la surface. La source prend 0,18 m² avec un coefficient de 0,70, soit 0,32 fois la valeur à plat ventre."
+          },
+          "haldane": {
+            "title": "Le facteur dix de Haldane",
+            "setting": "Un animal de 500 g à côté du cheval de 500 kg.",
+            "reads": "Combien l’air compte davantage, à vitesse égale, pour l’animal dix fois plus petit dans chaque direction.",
+            "why": "Le cœur de l’idée de Haldane : un millième du poids, un centième de la surface."
+          },
+          "mouse_mph": {
+            "title": "Environ 30 miles à l’heure pour la souris",
+            "setting": "20 g, surface 1.",
+            "reads": "La vitesse limite de la souris ; 30 miles à l’heure font 48 km/h.",
+            "why": "Une seconde estimation, tout aussi grossière : la source part d’un ours, cette page d’un parachutiste. Aucune n’a été mesurée sur une souris."
+          },
+          "tenth_floor": {
+            "title": "La souris du dixième étage",
+            "setting": "30 m de chute, la souris de 20 g.",
+            "reads": "La vitesse de la souris à l’arrivée.",
+            "why": "Le chiffre principal de la page, recalculé à la main.",
+            "step": "La vitesse limite est 55,6 m/s fois (0,02/75) à la puissance un sixième, soit 14,1 m/s. Pour 30 m, la souris met 3,11 s. Elle va alors à 13,7 m/s, soit 49,4 km/h."
+          },
+          "energy": {
+            "title": "29 fois plus d’énergie par kilogramme",
+            "setting": "Cheval de 500 kg et souris de 20 g à la vitesse limite.",
+            "reads": "Combien d’énergie en plus chaque kilogramme de cheval apporte au maximum.",
+            "why": "Le chiffre derrière l’astuce. Il ne dépend que du rapport des masses, pas du parachutiste.",
+            "step": "La vitesse limite croît comme la racine sixième de la masse, l’énergie par kilogramme comme son carré, donc comme la racine cubique. Le cheval est 25 000 fois plus lourd, et la racine cubique en est 29,2."
+          }
+        }
+      }
+    }
+  }
+}

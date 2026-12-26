@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "stairclimb": {
+      "at": {
+        "stairs": "Un escalier, une personne et une tablette de chocolat. Chaque marche élève tout le corps un peu plus haut, et l’énergie nécessaire vient de la nourriture.",
+        "page": "Faites monter la personne : un étage, une cage d’escalier, la tour Eiffel ou aussi haut que l’Everest. Devinez d’abord : un carré de chocolat suffit-il, une rangée, ou faut-il toute la tablette ?"
+      },
+      "view_climb": "À gauche une tablette de chocolat et ce que son énergie est devenue, à droite une personne sur des escaliers à côté du but avec une échelle de hauteurs",
+      "view_pace": "Deux graphiques selon l’allure : le chocolat diminue lentement, la puissance monte en ligne droite",
+      "goals": {
+        "storey": "Un étage",
+        "stairwell": "Cage d’escalier",
+        "eiffel": "Tour Eiffel",
+        "everest": "Everest"
+      },
+      "scene": {
+        "bar": "100 g de chocolat au lait",
+        "bar_of": "Tablette {{bar}} sur {{bars}}",
+        "became": "Jusqu’ici, c’est devenu",
+        "work": "Hauteur",
+        "heat": "Chaleur produite",
+        "rest": "Corps au repos"
+      },
+      "pace": {
+        "grams": "Chocolat en g",
+        "watts": "Puissance de la montée en W",
+        "muscles": "Muscles",
+        "rest": "Corps au repos",
+        "axis": "Marches par minute",
+        "caption": "La tour Eiffel pour une personne de 70 kg, à une allure de 20 à 210 marches par minute. Sont marquées 60 et 120."
+      },
+      "play": {
+        "title": "En montant",
+        "hint": "Devinez d’abord, puis lancez. Doublez ensuite l’allure et comparez le chocolat et la puissance.",
+        "goal": "Jusqu’où",
+        "pace_min": "Allure",
+        "per_minute": "marches/min",
+        "pace_hint": "60 marches par minute, c’est une par seconde. Un adulte en forme fournit en moyenne 50 à 150 W pendant une heure d’effort soutenu.",
+        "person_kg": "Poids de la personne",
+        "step_cm": "Hauteur d’une marche",
+        "efficiency": "Part qui élève",
+        "efficiency_hint": "De l’énergie que consomment les muscles, 18 à 26 % devient du travail, 25 % en moyenne sur plusieurs minutes. Le reste devient de la chaleur.",
+        "caption": "Chaque carré est un vingt-quatrième de tablette, un peu plus de 4 g. L’échelle des hauteurs s’adapte au but ; la personne et les escaliers ne sont pas à l’échelle, et le temps dessiné n’est pas le temps réel, qui figure sous « Temps sans pause ».",
+        "status": {
+          "ready": "{{height}} m à monter. Combien de chocolat faudra-t-il ?",
+          "going": "Ça monte, et le chocolat diminue.",
+          "done": "{{height}} m gravis, dans ce modèle avec {{grams}} g de chocolat au lait. Sur ses {{food}} kJ, {{work}} kJ sont devenus de la hauteur."
+        },
+        "tiles": {
+          "chocolate": "Chocolat au lait",
+          "squares": "Carrés de la tablette",
+          "food": "Énergie de la nourriture",
+          "kcal": "En kilocalories",
+          "time": "Temps sans pause",
+          "steps": "Marches",
+          "work_w": "Puissance de la montée",
+          "food_w": "Dépense de tout le corps",
+          "square_storeys": "Étages (3 m) par carré"
+        }
+      },
+      "model": {
+        "intro": "Qui monte se soulève soi-même. La quantité de travail ne dépend que du poids et de la hauteur, ni du chemin ni de l’allure.",
+        "work": "Le travail est la masse fois l’accélération de la pesanteur fois la hauteur.",
+        "work_numbers": "La plateforme supérieure de la tour Eiffel se trouve à 276 m, 1665 marches au-dessus du sol. En général, on n’y accède qu’en ascenseur. Pour 70 kg, cela fait 189 kJ.",
+        "food": "Les muscles consomment plus d’énergie qu’ils n’en rendent en travail ; on divise donc par leur part. S’y ajoute ce que le reste du corps continue de consommer, comme au repos, tant que dure la montée.",
+        "food_numbers": "Sur plusieurs minutes, les muscles transforment en moyenne un quart de leur énergie en travail. Les 189 kJ deviennent ainsi 758. Au repos, on compte 1 kcal par kilogramme et par heure, soit 1,16 W/kg ; à une marche par seconde, cela ajoute 135 kJ. En tout, 893 kJ ou 213 kcal : 40 g de chocolat au lait, un peu moins de dix des 24 carrés d’une tablette.",
+        "food_link": "D’où vient le nombre sur l’emballage du chocolat, c’est ce que montre",
+        "measured": "Est-ce exact ? Sur un escalier de 27 m, 103 personnes ont dépensé en moyenne 19,7 kcal ; le modèle donne 17,4. Sur huit études recensées par un article scientifique, sept donnent la hauteur des marches et se laissent comparer : elles se situent entre 35 % au-dessous et 11 % au-dessus du modèle. Les 40 g sont donc une valeur approximative.",
+        "down": "Le modèle ne compte que la montée. Sur le même escalier, la descente a aussi demandé de l’énergie, 9,0 kcal, un peu moins de la moitié de la montée : les muscles en consomment même quand ils ne font que freiner."
+      },
+      "computed": {
+        "closed": "Chaque nombre découle d’une formule ; rien n’est calculé pas à pas dans le temps. La montée est seulement dessinée.",
+        "time": "Le temps est la hauteur divisée par la hauteur d’une marche et par le nombre de marches par seconde.",
+        "time_numbers": "Des marches de 16,6 cm, une par seconde : cela fait 28 minutes jusqu’à la plateforme. Un étage de 3 m demande 0,4 g de chocolat, un dixième de carré. Aussi haut que l’Everest, de la mer au sommet et sans pause, ce seraient 15 heures et 1,3 kg.",
+        "left_out": "Ne sont pas comptés les paliers, les premières minutes avant que le souffle ne suive, la fatigue ni l’air raréfié de l’Everest. Un sprint court puise aussi dans des réserves qui se passent d’oxygène ; la part d’un quart n’y vaut pas. Ce qu’il faut manger, cette page ne le dit pas."
+      },
+      "sweet": {
+        "trick": "Monter deux fois plus vite est bien plus éprouvant. Cela consomme-t-il aussi deux fois plus ? Dans ce modèle, non : le travail reste le même, il est seulement fait plus tôt. Ce qui double, c’est la puissance.",
+        "power": "La puissance est le travail divisé par le temps. Moitié moins de temps, c’est deux fois plus de puissance.",
+        "numbers": "À 60 marches par minute, ce sont 114 W et 40 g ; à 120 marches, 228 W et 37 g. On économise 8 %, car le reste du corps consomme deux fois moins longtemps. Dans ce modèle, avec 70 kg, aucune allure ne permet de descendre sous 34 g : c’est ce qu’il faut aux seuls muscles s’ils changent un quart en travail.",
+        "runner": "En 2019, le vainqueur d’une course sur la tour Eiffel a mis moins de huit minutes. Avec 70 kg, il faut pour cela monter à plus de 395 W. Un adulte en forme fournit en moyenne 50 à 150 W pendant une heure d’effort soutenu.",
+        "two_steps": "Les mesures non plus ne montrent pas que la hâte coûte forcément plus : 14 personnes ont monté une fois chaque marche et une fois deux par deux, chacune à son allure. Deux par deux, elles allaient plus vite, et pour 15 m elles ont dépensé 12 % d’énergie en moins, estimée d’après leur pouls.",
+        "pedal_link": "Jusqu’où va la puissance des jambes sur un vélo, c’est ce que montre"
+      },
+      "symbols": {
+        "W": "travail de la montée",
+        "m": "masse de la personne",
+        "g": "accélération de la pesanteur, 9,81",
+        "h": "hauteur",
+        "E": "énergie de la nourriture",
+        "eta": "part que les muscles changent en travail",
+        "r": "dépense au repos par kilogramme, 1,16",
+        "t": "durée de la montée",
+        "P": "puissance de la montée",
+        "s": "hauteur d’une marche",
+        "n": "marches par seconde"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "stairclimb_W": "travail de la montée",
+        "stairclimb_m": "masse de la personne",
+        "stairclimb_g": "accélération de la pesanteur, 9,81",
+        "stairclimb_h": "hauteur",
+        "stairclimb_E": "énergie de la nourriture",
+        "stairclimb_eta": "part que les muscles changent en travail",
+        "stairclimb_r": "dépense au repos par kilogramme, 1,16",
+        "stairclimb_t": "durée de la montée",
+        "stairclimb_P": "puissance de la montée",
+        "stairclimb_PE": "dépense de tout le corps",
+        "stairclimb_v": "hauteur gagnée par seconde",
+        "stairclimb_mS": "chocolat au lait",
+        "stairclimb_q": "énergie par gramme de chocolat, 22 400"
+      },
+      "cases": {
+        "stairclimb": {
+          "stairwell": {
+            "title": "27 m d’escalier : 19,7 kcal mesurées",
+            "setting": "Cage d’escalier de 27 m, 61 kg, 95 marches de 15 cm par minute.",
+            "reads": "L’énergie de la nourriture en kilocalories.",
+            "why": "Vérifie tout le modèle avec une mesure. C’est la moyenne de 103 personnes ; le modèle est 12 % au-dessous, 15 % sont admis."
+          },
+          "moving": {
+            "title": "Sur un escalier mécanique en marche : 704 W",
+            "setting": "67 kg, 70 marches de 20 cm par minute.",
+            "reads": "La dépense de tout le corps.",
+            "why": "Vérifie la dépense par seconde. 18 personnes ont dépensé en moyenne 10,1 kcal par minute, soit 704 W. Le modèle n’est pas aussi proche, à 2 %, pour toutes les études ; 5 % sont admis."
+          },
+          "work": {
+            "title": "Le travail jusqu’à la plateforme : 189,5 kJ",
+            "setting": "Tour Eiffel, 70 kg.",
+            "reads": "L’énergie devenue hauteur.",
+            "why": "Vérifie que seuls comptent le poids et la hauteur.",
+            "step": "70 kg · 9,80665 m/s² · 276 m = 189 464 J."
+          },
+          "chocolate": {
+            "title": "La tour Eiffel en chocolat : 39,9 g",
+            "setting": "Tour Eiffel, 70 kg, 60 marches de 16,6 cm par minute, un quart élève.",
+            "reads": "Le chocolat au lait en grammes.",
+            "why": "Vérifie le nombre dont vit cette page.",
+            "step": "Muscles : 4 · 189 464 J = 757 858 J. Durée : 276 m divisés par 0,166 m font 1662,7 marches, donc 1662,7 s. Au repos : 70 kg · 4184 J/(kg·h) · 1662,7 s / 3600 s/h = 135 266 J. En tout 893 124 J ; divisés par 22 400 J/g, cela fait 39,87 g."
+          },
+          "run": {
+            "title": "En haut en huit minutes : 395 W",
+            "setting": "Tour Eiffel, 70 kg, 208 marches de 16,6 cm par minute.",
+            "reads": "La puissance de la montée.",
+            "why": "Vérifie l’allure et la puissance avec une course. Le vainqueur est resté sous huit minutes ; les 70 kg sont supposés, ce n’est pas son poids.",
+            "step": "189 464 J divisés par 8 · 60 s font 394,7 W. À 208 marches par minute, il faut 7 minutes et 59,6 secondes ; la page s’écarte donc de moins d’un millième."
+          }
+        }
+      }
+    }
+  }
+}

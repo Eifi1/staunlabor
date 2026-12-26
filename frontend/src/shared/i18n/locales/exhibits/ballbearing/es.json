@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "ballbearing": {
+      "view_bearing": "Rodamiento de bolas visto de lado: dos anillos, bolas entre ellos y tres contadores al lado",
+      "view_coast": "Barras: cuánto tiempo sigue girando la rueda sobre bolas, sobre acero engrasado y sobre acero seco",
+      "view_trick": "Una bola entre dos carriles: quieta abajo, en el centro la mitad de rápida que arriba",
+      "at": {
+        "bearing": "Un rodamiento de bolas tiene dos anillos y una hilera de bolas entre ellos. Una jaula mantiene separadas las bolas. Cuando el anillo interior gira con el eje, las bolas ruedan, en vez de rozar acero contra acero.",
+        "you": "Haga girar el anillo interior o el exterior y lea en los contadores hasta dónde llegan las bolas. Debajo se ve cuánto tiempo sigue girando una rueda pesada sobre este rodamiento."
+      },
+      "play": {
+        "title": "El rodamiento",
+        "hint": "Cuente usted: una vuelta del anillo, ¿y hasta dónde llega la bola con borde de color?",
+        "caption": "Cuanto más intenso es el color de una bola, más carga lleva. La imagen va más despacio que el rodamiento real.",
+        "driven": "Qué gira",
+        "inner": "Eje (dentro)",
+        "outer": "Buje (fuera)",
+        "ball_size": "Grosor de las bolas",
+        "ball_size_hint": "El círculo por el que corren sigue midiendo 39,0 mm. De las bolas gruesas caben menos.",
+        "balls": "Número de bolas",
+        "mass": "Masa de la rueda",
+        "mass_hint": "Cambia la carga sobre las bolas, pero no el tiempo que la rueda sigue girando.",
+        "turns": "Velocidad de giro",
+        "turns_hint": "Vale para las cifras y el giro libre, no para el ritmo de la imagen.",
+        "one_turn": "Una vuelta",
+        "cage_tile": "Jaula",
+        "cage_note": "tantas vueltas dan las bolas",
+        "ball_tile": "Giro propio",
+        "ball_note": "de cada bola, contado desde la jaula",
+        "passes_tile": "Pasos",
+        "passes_note": "Tantas veces pasa una bola por el mismo punto del anillo quieto. Un daño allí golpea a este ritmo.",
+        "heaviest_tile": "Mayor carga",
+        "heaviest_note": "en la bola justo en la dirección de la carga, de {{weight}} N de peso",
+        "carrying_tile": "Bolas que cargan",
+        "carrying_note": "de {{balls}}, cuando una está justo en la dirección de la carga",
+        "moment_tile": "Rozamiento",
+        "moment_note": "par de frenado; sobre acero engrasado sería 20 veces mayor",
+        "status": {
+          "inner": "Una vuelta del eje hace avanzar las bolas {{cage}} vueltas: menos de la mitad.",
+          "outer": "Una vuelta del buje hace avanzar las bolas {{cage}} vueltas: más de la mitad."
+        }
+      },
+      "scene": {
+        "inner": "Eje",
+        "outer": "Buje",
+        "cage": "Bolas en la jaula",
+        "ball": "Bola sobre sí misma",
+        "load": "Peso de la rueda",
+        "carries": "lleva más carga",
+        "full": "Eje: velocidad entera",
+        "half": "Centro de la bola: la mitad",
+        "still": "Anillo exterior: quieto"
+      },
+      "chart": {
+        "rolling": "Sobre bolas",
+        "oiled": "Acero sobre acero engrasado",
+        "dry": "Acero sobre acero seco",
+        "caption": "Tanto tiempo seguiría girando una rueda de 40 cm de diámetro si solo la frenara este rozamiento. El aire y las juntas detienen antes una rueda real."
+      },
+      "model": {
+        "intro": "El modelo supone que las bolas ruedan sobre ambos anillos sin resbalar. Todo lo demás sobre su velocidad se deduce entonces de la geometría.",
+        "middle": "En el anillo exterior, que está quieto, la bola está inmóvil en el punto de contacto; en el interior va tan rápido como su borde. Su centro queda en medio y lleva la mitad de la velocidad.",
+        "cage": "El círculo de los centros de las bolas es más ancho que el anillo interior. Por eso queda menos de la mitad de las vueltas: 0,398 en este rodamiento. Si gira en cambio el anillo exterior, es más de la mitad, 0,602. Las dos juntas dan exactamente uno.",
+        "spin": "Al mismo tiempo cada bola gira sobre sí misma, 2,36 veces por vuelta del eje, contado desde la jaula. Las bolas pequeñas giran más veces.",
+        "load": "Bajo el peso el eje se hunde un poco y aprieta las bolas que tiene debajo. Cuanto más lejos está una bola de la dirección de la carga, menos lleva; a partir de 90° no lleva nada. Con nueve bolas y un peso de 981 N, la más baja lleva hasta 478 N, casi la mitad. Si gira el buje, la rueda cuelga del anillo exterior y cargan las bolas de arriba.",
+        "moment": "También al rodar queda algo de rozamiento. Se indica, como al deslizar, como fracción de la carga, referida al borde del eje: 0,0015 para bolas, 0,03 para acero engrasado y 0,3 para acero seco.",
+        "coast": "Este par consume de manera uniforme el momento angular de la rueda. Una rueda pesada tiene más momento angular, pero también más rozamiento en la misma medida: la masa se cancela. A 300 vueltas por minuto son 57 min sobre bolas, 171 s sobre acero engrasado y 17 s sobre acero seco.",
+        "kin": "El mismo cálculo con dientes en vez de bolas, y una rueda que debe girar mucho tiempo:"
+      },
+      "computed": {
+        "bearing": "El rodamiento es un modelo corriente, el 6205: 25 mm de agujero, nueve bolas de 7,94 mm en un círculo de 39,0 mm. Las medidas proceden de la lista de un banco de ensayos de la Case Western Reserve University.",
+        "direct": "Aquí nada se resuelve paso a paso: cada cifra sale directamente de una fórmula. Solo la carga se reparte de nuevo entre las bolas en cada imagen. La fuente calcula con una bola justo en la dirección de la carga; la página usa la misma regla también entre medias y omite el pequeño resto transversal.",
+        "friction": "El valor 0,0015 es de A. Palmgren. B. J. Hamrock y W. J. Anderson, de la NASA, lo llaman aproximado pero útil; según la lubricación, el rozamiento puede variar en un factor de 5. Los valores de acero sobre acero son de un libro de texto. Si en un cojinete liso el eje flota del todo sobre aceite, roza mucho menos de lo que se indica aquí.",
+        "left_out": "No se calculan el aire, las juntas y la grasa espesa, el juego entre bolas y anillos, el leve resbalar en las ranuras ni la fuerza centrífuga de las bolas. El control solo comprueba si las bolas caben una junto a otra; en un rodamiento real a menudo entrarían menos."
+      },
+      "sweet": {
+        "answer": "Algo menos de media vuelta. Una bola que rueda es como una palanca apoyada abajo en el anillo quieto: arriba empuja el eje a toda velocidad, y el centro avanza a la mitad.",
+        "caption": "Una bola entre los dos anillos, dibujados rectos. Las flechas muestran la velocidad.",
+        "circle": "En el rodamiento redondo las bolas tienen además un camino más largo que el borde del anillo interior. Por eso la mitad se queda aquí en 0,398. Cuanto más pequeñas son las bolas, más se acerca uno a 0,5.",
+        "sliding": "Como las bolas ruedan, casi nada tiene que deslizar. Con los valores de esta página, en el rodamiento hay 20 veces menos rozamiento que entre superficies de acero engrasadas y 200 veces menos que entre superficies secas."
+      },
+      "symbols": {
+        "vM": "velocidad del centro de la bola",
+        "v": "velocidad en el borde del anillo interior",
+        "n": "vueltas del anillo por segundo",
+        "D": "diámetro del círculo de los centros de las bolas",
+        "d": "diámetro de una bola",
+        "nK": "vueltas de la jaula cuando gira el anillo interior",
+        "nKo": "vueltas de la jaula cuando gira el anillo exterior",
+        "nB": "vueltas de una bola sobre sí misma, vistas desde la jaula",
+        "Q": "carga sobre una bola",
+        "Q0": "carga sobre la bola justo en la dirección de la carga",
+        "psi": "ángulo de una bola respecto a la dirección de la carga, menor de 90",
+        "F": "peso que descansa en el rodamiento",
+        "M": "par de frenado",
+        "mu": "coeficiente de rozamiento",
+        "r": "radio del eje, 0,0125",
+        "t": "tiempo hasta pararse",
+        "m": "masa de la rueda",
+        "R": "radio de la rueda, 0,2",
+        "g": "aceleración de la gravedad, 9,81"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ballbearing_d": "diámetro de una bola",
+        "ballbearing_D": "diámetro del círculo de los centros de las bolas",
+        "ballbearing_n": "vueltas del anillo por segundo",
+        "ballbearing_Q0": "carga sobre la bola justo en la dirección de la carga",
+        "ballbearing_F": "peso que descansa en el rodamiento",
+        "ballbearing_psi": "ángulo de una bola respecto a la dirección de la carga, menor de 90",
+        "ballbearing_t": "tiempo hasta pararse",
+        "ballbearing_R": "radio de la rueda, 0,2",
+        "ballbearing_mu": "coeficiente de rozamiento",
+        "ballbearing_g": "aceleración de la gravedad, 9,81",
+        "ballbearing_r": "radio del eje, 0,0125",
+        "ballbearing_k": "vueltas de la jaula por vuelta del anillo",
+        "ballbearing_b": "vueltas de una bola por vuelta del anillo, vistas desde la jaula",
+        "ballbearing_f": "bolas que pasan cada segundo por un punto del anillo quieto",
+        "ballbearing_z": "número de bolas"
+      },
+      "cases": {
+        "ballbearing": {
+          "cage": {
+            "title": "La jaula: 0,39828",
+            "setting": "El inicio de esta página: nueve bolas de 7,94 mm, gira el eje.",
+            "reads": "La lista del banco de ensayos da para la jaula del 6205 0,39828 veces la velocidad del eje.",
+            "why": "Comprueba la respuesta a la pregunta de la página con un rodamiento real. También la lista estará seguramente calculada, no medida."
+          },
+          "spin": {
+            "title": "La bola en ambos anillos: 4,7135",
+            "setting": "El inicio de esta página: nueve bolas de 7,94 mm, gira el eje.",
+            "reads": "Para un punto de una bola la lista da 4,7135 veces la velocidad del eje.",
+            "why": "Comprueba el giro propio de las bolas. En cada vuelta propia el punto toca una vez el anillo interior y una vez el exterior; por eso vale el doble."
+          },
+          "passes": {
+            "title": "Pasos: 35,848 por segundo",
+            "setting": "El mismo rodamiento a 600 vueltas por minuto, es decir, diez por segundo.",
+            "reads": "Para el anillo exterior la lista da 3,5848 veces la velocidad del eje, por diez.",
+            "why": "Comprueba el número de bolas: solo con nueve sale la cifra. Por estas frecuencias se reconocen los daños de un rodamiento."
+          },
+          "hub": {
+            "title": "Cuando gira el buje: 0,628",
+            "setting": "Gira el anillo exterior, las nueve bolas miden 10 mm.",
+            "reads": "Hamrock y Anderson dan la fórmula para los dos anillos a la vez. Aquí el interior está quieto.",
+            "why": "Comprueba el signo: ahora es más de la mitad, y con bolas más gruesas aún más."
+          },
+          "heaviest": {
+            "title": "La bola en la dirección de la carga: 956 N",
+            "setting": "Nueve bolas y una rueda de 200 kg, es decir, un peso de 1962 N.",
+            "reads": "La tabla de Oswald, Zaretsky y Poplawski da para nueve bolas la suma 2,052. Tantas veces cabe la mayor carga en el peso.",
+            "why": "Comprueba cómo se reparte el peso. Si las nueve llevaran lo mismo, serían solo 218 N."
+          },
+          "coast": {
+            "title": "Giro libre desde 600 vueltas: 6832 s",
+            "setting": "Una rueda de 100 kg y 40 cm de diámetro a 600 vueltas por minuto, sobre bolas.",
+            "reads": "El coeficiente de rozamiento 0,0015 se refiere al agujero del rodamiento. De él se deduce el par de frenado.",
+            "why": "Comprueba el cálculo con el momento angular. A una rueda real la frenan también el aire y las juntas, y el coeficiente de rozamiento es solo un valor aproximado.",
+            "step": "El momento angular es ½·100·0,2²·2π·10 = 125,7 kg·m²/s, el par 0,0015·981·0,0125 = 0,0184 N·m. Dividido, da 6832 s."
+          }
+        }
+      }
+    }
+  }
+}

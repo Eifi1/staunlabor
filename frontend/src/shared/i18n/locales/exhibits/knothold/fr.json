@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "knothold": {
+      "at": {
+        "rope": "Une corde entoure un poteau. Une charge pend à un bout, l’autre est libre. Elle est attachée par un nœud de cabestan : le brin du milieu passe en biais par-dessus les deux autres.",
+        "play": "Tirez plus fort, prenez un poteau plus gros ou une corde plus lisse. Comparez aussi avec une corde qui fait seulement deux tours autour du poteau."
+      },
+      "view_scene": {
+        "hitch": "Un nœud de cabestan sur un poteau horizontal, la charge en bas, le bout libre en haut",
+        "turns": "Une corde enroulée deux fois autour d’un poteau horizontal, la charge en bas, le bout libre en haut"
+      },
+      "view_bars": "La tension dans chaque brin de la corde, du bout libre à la charge",
+      "view_chart": "À partir de quel coefficient de frottement le nœud de cabestan tient tout seul, selon la grosseur du poteau comparée à celle de la corde",
+      "scene": {
+        "holds": "Tient",
+        "slips": "Glisse",
+        "post": "Poteau : {{size}}",
+        "rope": "Corde : {{size}}",
+        "free": "bout libre : {{force}}"
+      },
+      "play": {
+        "title": "Tient-il tout seul ?",
+        "hint": "Tirez plus fort. Prenez ensuite un poteau de plus en plus gros, jusqu’à ce que la corde glisse.",
+        "way": "Attache",
+        "harder": "Tirer plus fort",
+        "hold": "Retenir le bout libre",
+        "friction": "Coefficient de frottement μ",
+        "friction_hint": "Corde sur poteau. Une corde d’escalade sur l’acier a environ 0,25, le polyester sur le bois environ 0,4, le Dyneema, très lisse, sur l’aluminium environ 0,085.",
+        "post": "Grosseur du poteau",
+        "post_hint": "Le diamètre. 1000 mm, c’est un très gros tronc d’arbre.",
+        "rope": "Grosseur de la corde",
+        "load": "Traction de la charge",
+        "load_hint": "1000 N, c’est à peu près le poids de 100 kg.",
+        "hand": "Retenue du bout libre",
+        "hand_hint": "La force avec laquelle quelqu’un retient le bout libre. À 0 N, il pend librement.",
+        "needed": "Nécessaire au bout libre",
+        "gain": "Un tour complet : ηε",
+        "press": "Pression sur chaque brin du dessous",
+        "threshold": "Tient seul dès μ",
+        "most": "Poteau le plus gros pour cela",
+        "caption": "Les numéros suivent la corde du bout libre (0) à la charge (4). Les cordes très fines et très grosses ne sont pas dessinées à l’échelle. La vitesse à laquelle la corde glisse n’est pas calculée.",
+        "ways": {
+          "hitch": "Nœud de cabestan",
+          "turns": "Enroulée seulement"
+        },
+        "status": {
+          "locks": "Il tient tout seul : personne n’a besoin de retenir le bout libre. Si la charge tire plus fort, la corde se plaque plus fort.",
+          "held_hitch": "Il ne tient que parce que quelqu’un retient le bout libre. Sans cette main, la corde glisserait.",
+          "held_turns": "Elle ne tient que parce que quelqu’un retient le bout libre. Enroulée seulement, la corde ne tient jamais tout à fait seule.",
+          "slips_hitch": "La corde glisse : avec {{need}} N au bout libre, elle tiendrait. Dans le modèle, elle tient seule sur ce poteau dès μ = {{threshold}}.",
+          "slips_turns": "La corde glisse : avec {{need}} N au bout libre, elle tiendrait. Il n’y a aucun endroit où elle se coince elle-même."
+        }
+      },
+      "bars": {
+        "caption": "La tension dans chaque brin quand le frottement retient tout ce qu’il peut. En 0 figure ce qu’il faut au moins au bout libre."
+      },
+      "chart": {
+        "alone": "Le nœud tient tout seul",
+        "hand": "Il faut retenir le bout libre",
+        "axis": "poteau, en grosseurs de corde",
+        "caption": "La limite vaut pour le nœud de cabestan. Le point est votre réglage ; il est vide quand la corde est seulement enroulée."
+      },
+      "model": {
+        "intro": "Une corde tendue autour d’un poteau frotte partout où elle le touche. Le coefficient de frottement μ (mu) dit à quel point deux surfaces s’accrochent. Le frottement peut prendre à sa charge une partie de la traction, et la tension n’est donc pas la même partout dans la corde.",
+        "turn": "D’un brin au suivant, un tour plus loin, la tension peut croître au plus du facteur ε (epsilon). Pour μ = 0,25, il vaut 4,8.",
+        "turns": "Mais deux tours seuls ne suffisent jamais tout à fait. Pour μ = 0,25, il reste au bout libre 43 N d’une charge de 1000 N. Si personne n’y retient la corde, elle glisse. Pour en savoir plus :",
+        "over": "Dans le nœud de cabestan, le brin du milieu (2) passe par-dessus les deux autres. Il les plaque contre le poteau, et ils y frottent davantage.",
+        "pinch": "Sous le croisement, la tension peut croître encore une fois, d’une part η (êta) de la tension du brin du dessus.",
+        "loop": "La corde s’aide alors elle-même : le brin 1 fait le tour du poteau et devient le brin 2, et le brin 2 appuie de nouveau sur le début du brin 1.",
+        "hold": "Sur un tour complet, cela donne le facteur ηε. S’il vaut au moins 1, il ne reste rien à retenir au bout libre.",
+        "numbers": "Au départ, le facteur vaut 1,28 et le nœud de cabestan tient. Avec un poteau trois fois plus gros, il ne vaut que 0,82, et il manque 7,3 N au bout libre.",
+        "scale": "La force avec laquelle la charge tire n’apparaît pas dans cette condition. Une traction double appuie deux fois plus fort : dans ce modèle, le nœud de cabestan tient sous n’importe quelle charge ou sous aucune."
+      },
+      "computed": {
+        "sources": "Le calcul remonte à Benjamin Bayman (1977). Son article n’est pas en accès libre. Cette page suit deux exposés qui en ont été faits, par Ben Crowell et par Matt Krauel.",
+        "kink": "La force avec laquelle le croisement appuie découle ici de la forme : le brin du dessus est tendu et se plie sur celui du dessous. Pour les cordes fines, on retrouve presque exactement l’approximation de Crowell. Si la corde est plus grosse par rapport au poteau, elle appuie moins ici que chez lui.",
+        "needed": "Voilà ce qu’il faut au bout libre tant que ηε est inférieur à 1. Sinon, c’est zéro. Sans croisement, η est nul.",
+        "halving": "La condition ηε = 1 ne se résout pas simplement en μ. L’ordinateur coupe 60 fois en deux l’intervalle où se trouve la solution.",
+        "drawn": "Dans une corde au repos, les forces seules ne fixent pas la répartition de la tension. Le dessin montre le cas où le frottement retient tout ce qu’il peut, à partir de la charge.",
+        "left_out": "Le frottement de la corde sur elle-même est laissé de côté ; il aide à tenir. Sont aussi laissés de côté le petit bout de corde qui ne touche pas le poteau près d’un croisement, le fait que les croisements sont tout proches et la raideur ou la souplesse de la corde. Les secousses et le glissement lent manquent également. Selon Crowell, η ne peut généralement pas être prédit avec précision pour de vraies cordes, et la tension peut croître d’un tour à l’autre bien moins que ne le dit la formule."
+      },
+      "sweet": {
+        "answer": "Le nœud de cabestan tient parce que la charge elle-même plaque la corde contre le poteau. Le brin du dessus appuie sur celui du dessous, et plus la charge tire fort, plus il appuie.",
+        "thick": "Sur un gros poteau, le brin du dessus se plie moins et appuie donc moins. Si le poteau est dix fois plus gros que la corde, μ = 0,23 suffit dans le modèle ; s’il est cent fois plus gros, il faut 0,33. Crowell rapporte qu’un nœud de cabestan en fil à coudre autour d’un doigt glisse toujours.",
+        "smooth": "Avec du Dyneema très lisse sur l’aluminium (μ d’environ 0,085), le nœud de cabestan ne tient dans le modèle pour aucune grosseur réglable ici. Le polyester sur le bois (environ 0,4) tient dans le modèle avec 10 mm de corde même sur un tronc d’un mètre. Mais Crowell met en garde : qui fait un nœud de cabestan autour d’un gros tronc d’arbre peut avoir une mauvaise surprise.",
+        "extra": "Un tour de plus aide-t-il ? Le nœud que les marins anglais appellent « rolling hitch » en a un de plus que le nœud de cabestan. D’après le calcul de Krauel, la condition reste la même : ηε doit valoir au moins 1. Ce qui compte, c’est la boucle qui se coince elle-même.",
+        "reality": "La réalité est plus emmêlée. Tomohiko Sano et ses collègues ont suspendu des poids à des nœuds de cabestan faits de tiges de silicone très molles (2022). Les poids légers tenaient, les lourds glissaient, et d’autant plus tôt que la tige était fine par rapport au poteau. Avec leur coefficient de frottement de 0,32, tous devraient tenir dans le modèle, sous n’importe quel poids. Cette page ne dit pas si un nœud porte une charge en toute sécurité.",
+        "to_knots": "Deux cordelettes qui se tiennent sans poteau :"
+      },
+      "symbols": {
+        "mu": "coefficient de frottement de la corde sur le poteau",
+        "eps": "facteur dont la tension croît au plus en un tour",
+        "eta": "part de la tension du dessus dont la tension croît au plus sous le croisement",
+        "T0": "tension au bout libre",
+        "T1": "tension après le premier croisement",
+        "T2": "tension dans le brin du milieu, celui du dessus",
+        "T4": "traction de la charge",
+        "q": "grosseur de la corde divisée par celle du poteau"
+      }
+    },
+    "checks": {
+      "cases": {
+        "knothold": {
+          "thin": {
+            "title": "Une corde fine sur un gros poteau",
+            "setting": "Nœud de cabestan, corde de 2 mm, poteau de 1000 mm, μ = 0,25.",
+            "reads": "Crowell : pour une corde fine, la part vaut environ 4μ fois la racine du rapport des rayons, ici 0,0447.",
+            "why": "Vérifie la force avec laquelle un croisement appuie. La page prend la forme exacte et se trouve 0,4 % plus bas."
+          },
+          "turns": {
+            "title": "Deux tours sans croisement",
+            "setting": "Enroulée seulement, μ = 0,25, charge de 1000 N.",
+            "reads": "Krauel, inégalité 3 : sur n tours, la tension croît au plus du facteur εⁿ.",
+            "why": "Vérifie la corde enroulée à laquelle le nœud de cabestan est comparé.",
+            "step": "ε² vaut e puissance 4π · 0,25, soit e puissance π = 23,1. 1000 N divisés par 23,1 font 43,2 N."
+          },
+          "walked": {
+            "title": "Le nœud de cabestan sur un poteau trop gros",
+            "setting": "Nœud de cabestan, corde de 10 mm, poteau de 300 mm, μ = 0,25, charge de 1000 N.",
+            "reads": "Krauel, inégalités 5a à 5d : la tension de brin en brin.",
+            "why": "Suit la corde brin par brin au lieu de prendre la formule toute faite.",
+            "step": "Le milieu de la corde du dessus est à 155 mm de l’axe, au-dessus du croisement à 165 mm. Cela donne η = 0,171 ; ε vaut 4,81. Avec 1 N au bout libre, T₂ = 4,81/(1 − 0,825) = 27,4 N et T₄ = 4,98 · 27,4 = 137 N. Pour 1000 N, il faut donc 7,3 N."
+          },
+          "threshold": {
+            "title": "Quand le nœud de cabestan tient tout seul",
+            "setting": "Nœud de cabestan, corde de 10 mm, poteau de 100 mm, μ = 0,23.",
+            "reads": "Crowell : si le produit vaut au moins 1, le nœud ne peut pas glisser, même sans tension au bout libre.",
+            "why": "Vérifie la limite par une autre voie.",
+            "step": "Pour ces grosseurs, η = 1,066 μ. Avec μ = 0,2263, ε = 4,146, et 1,066 · 0,2263 · 4,146 donne 1,000."
+          },
+          "other": {
+            "title": "Un autre modèle pour comparer",
+            "setting": "Nœud de cabestan, corde de 10 mm, poteau de 100 mm, μ = 0,2.",
+            "reads": "Leuthäusser, tableau 1 : le nœud de cabestan tient dès 0,2 environ.",
+            "why": "Leuthäusser compte aussi le frottement de la corde sur elle-même et n’indique aucune grosseur de poteau. Cette page trouve 0,226. C’est pourquoi 15 % sont permis ; sur un autre poteau, l’écart serait autre."
+          },
+          "double": {
+            "title": "Une charge double",
+            "setting": "Nœud de cabestan, corde de 10 mm, poteau de 300 mm, μ = 0,25, charge de 2000 N.",
+            "reads": "Sano et d’autres, à propos du modèle de Maddocks et Keller : quand le nœud glisse, les tensions aux deux bouts sont proportionnelles.",
+            "why": "Vérifie qu’une charge double demande exactement une retenue double au bout libre. Les expériences de Sano contredisent cette prédiction."
+          }
+        }
+      },
+      "symbols": {
+        "knothold_mu": "coefficient de frottement de la corde sur le poteau",
+        "knothold_eps": "facteur dont la tension croît au plus en un tour",
+        "knothold_eta": "part de la tension du dessus dont la tension croît au plus sous le croisement",
+        "knothold_T0": "tension au bout libre",
+        "knothold_T1": "tension après le premier croisement",
+        "knothold_T2": "tension dans le brin du milieu, celui du dessus",
+        "knothold_T4": "traction de la charge",
+        "knothold_r": "rayon de la corde",
+        "knothold_R": "rayon du poteau"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "edgedetect": {
+      "view_grid": "À gauche une image avec la grille, à droite la réponse, en dessous le calcul pour un pixel",
+      "view_disc": "Un disque clair et ses bords : verticaux seulement, horizontaux seulement, toutes les directions",
+      "labels": {
+        "picture": "Image",
+        "answer": "Réponse",
+        "disc": "Disque",
+        "across": "Bords verticaux",
+        "down": "Bords horizontaux",
+        "strength": "Les deux ensemble"
+      },
+      "at": {
+        "pixels": "Pour un ordinateur, une image grise est un tableau de nombres. Chaque nombre donne la luminosité d’un pixel : 0 est noir, 255 est blanc. Nulle part ce tableau ne contient de ligne autour de la maison.",
+        "grid": "Faites glisser une grille de neuf nombres sur l’image. À chaque endroit, neuf pixels sont combinés avec les neuf nombres, et il en sort un nouveau nombre. Neuf autres nombres tirent de la même image une image toute différente."
+      },
+      "kernels": {
+        "copy": "Copie",
+        "blur": "Flou",
+        "sharpen": "Net",
+        "outline": "Contours",
+        "upright": "Bords verticaux",
+        "level": "Bords horizontaux",
+        "own": "Vos nombres"
+      },
+      "pictures": {
+        "house": "Maison",
+        "disc": "Disque",
+        "sharp": "Bord franc",
+        "soft": "Bord doux"
+      },
+      "play": {
+        "title": "Neuf nombres sur l’image",
+        "hint": "Choisissez une grille et touchez un pixel. Son calcul figure sous les images. Laissez courir la grille : elle avance pixel par pixel.",
+        "kernel": "Grille",
+        "picture": "Image",
+        "noise": "Bruit",
+        "noise_hint": "Des erreurs au hasard sur chaque pixel, comme sur une photo prise dans le noir. Le nombre est leur taille habituelle en niveaux de luminosité.",
+        "column": "Colonne",
+        "row": "Ligne",
+        "own_grid": "Vos neuf nombres",
+        "cell": "Ligne {{row}}, colonne {{column}} : {{weight}}",
+        "weight": "Nombre choisi",
+        "weight_hint": "Choisissez ci-dessus l’une des neuf cases et réglez ici son nombre. Si les neuf font zéro ensemble, il ne reste que des différences.",
+        "divisor": "Diviseur",
+        "caption_change": "À droite, c’est clair là où la réponse est grande ; on ne voit pas si elle est au-dessus ou au-dessous de zéro. Noir veut dire zéro. En bas : neuf pixels fois neuf nombres, additionnés puis divisés.",
+        "caption_tone": "À droite, la réponse devient une nouvelle luminosité ; au-dessous de 0 elle reste noire, au-dessus de 255 blanche. En bas : neuf pixels fois neuf nombres, additionnés puis divisés."
+      },
+      "status": {
+        "change": "Les nombres font zéro ensemble, mais ici il reste quelque chose : {{answer}}. La luminosité change.",
+        "cancel": "Les nombres font zéro ensemble, et ici tout s’annule : la réponse est {{answer}}.",
+        "copy": "Seul le pixel du milieu compte : {{from}} devient {{to}}. L’image reste telle quelle.",
+        "keep": "Une surface uniforme garde sa luminosité. Ici, {{from}} devient {{to}}.",
+        "alter": "Après la division, les nombres font ensemble {{sum}} : les surfaces uniformes changent aussi de luminosité. Ici, {{from}} devient {{to}}."
+      },
+      "figures": {
+        "answer": "Réponse ici",
+        "strength": "Bord ici, toute direction",
+        "balance": "Somme des neuf nombres, divisée",
+        "gain": "Fois le bruit"
+      },
+      "model": {
+        "intro": "La grille est posée, son milieu sur un pixel, et couvre aussi les huit voisins. Chacun des neuf nombres est multiplié par la luminosité qu’il recouvre. On les appelle des poids, car ils disent combien compte un pixel.",
+        "sum": "Les neuf produits sont additionnés puis divisés. C’est la réponse pour ce seul pixel ; ensuite la grille avance.",
+        "tone": "Neuf nombres égaux divisés par neuf donnent la moyenne : l’image devient floue. Dans la grille « Net », le milieu compte cinq fois et quatre voisins sont soustraits : les différences grandissent. Dans les deux cas, les poids font un ensemble, et les surfaces gardent leur luminosité.",
+        "nought": "Si les poids font zéro ensemble, une surface uniforme répond par zéro, qu’elle soit claire ou sombre. C’est ce qui fait de la grille un chercheur de bords.",
+        "difference": "Au bord gauche du mur de la maison, il y a des pixels de 150 à gauche et de 205 à droite. La grille soustrait la gauche de la droite. Il reste la différence : 55.",
+        "upright": "La grille des bords verticaux, présentée par Irwin Sobel et Gary Feldman en 1968. La ligne du milieu compte double ; divisée par 4, la réponse est exactement le saut de luminosité là où deux surfaces uniformes se touchent à un bord vertical. Un bord flou répond plus faiblement.",
+        "turned": "Cette grille ne voit pas un bord horizontal : la luminosité y est la même à gauche et à droite. Pour cela, il y a la même grille tournée d’un quart de tour.",
+        "both": "Les deux réponses ensemble, comme deux côtés d’un angle droit, donnent la force du bord. Sa direction compte alors peu : un bord incliné à 45 degrés ne répond que 6 % plus fort qu’un bord droit.",
+        "grain": "Une photo a du bruit : chaque pixel est un peu à côté. Ce sont aussi des différences, et la grille les prend pour des bords.",
+        "gain": "Voilà la part du bruit qui passe dans la réponse, si chaque pixel est à côté indépendamment des autres.",
+        "compare": "La grille « Contours » répond à un bord droit entre surfaces uniformes par le triple du saut, mais au bruit par 8,49 fois. Pour « Bords verticaux », c’est une fois et 0,87 fois. Rapporté au bruit, un bord vertical s’y détache 3,3 fois plus nettement. Montez le bruit et comparez."
+      },
+      "computed": {
+        "pictures": "Les images sont dessinées sur cette page à partir de nombres. La maison a 48 × 36 pixels. Le bord franc et le bord doux sont deux lignes de l’article de Wikipédia sur la détection de contours.",
+        "drawn": "Si les poids font zéro ensemble, la page dessine la taille de la réponse sans son signe, sinon la réponse elle-même. Au bord de l’image, les pixels extérieurs remplacent les voisins manquants.",
+        "turn": "En mathématiques, le procédé s’appelle convolution. La grille y est d’abord tournée d’un demi-tour. Ici, elle est posée telle que vous la voyez ; pour les deux grilles de bords, cela ne change que le signe.",
+        "left_out": "Sont laissés de côté les couleurs, les grilles plus grandes et tout ce qui vient ensuite : décider à partir de quand une réponse compte comme bord, amincir les bords épais, relier les morceaux en lignes."
+      },
+      "sweet": {
+        "answer": "L’ordinateur ne voit pas de ligne, il calcule une différence. Si les neuf nombres font zéro ensemble, les surfaces uniformes disparaissent, et là où la luminosité change, il reste quelque chose. Pour des bords dans toutes les directions, l’exemple ci-dessous emploie deux grilles.",
+        "caption": "La grille des bords verticaux laisse le disque ouvert en haut et en bas, celle des bords horizontaux à gauche et à droite. Ensemble, elles ferment le cercle.",
+        "limits": "Mais un bord dans l’image n’est pas encore la limite d’une chose. Une ombre ou un motif change aussi la luminosité. Et tous les bords ne sont pas nets : le bord franc répond par 146 au plus, le bord doux par 107 au plus. Où placer la limite, quelqu’un doit en décider.",
+        "network": "Les réseaux de neurones pour les images travaillent avec de telles grilles, mais personne n’y met les nombres à la main. Un réseau connu de 2012 avait dans sa première couche 96 grilles de 11 × 11 nombres pour chacune des trois couleurs. Il a appris à partir de 1,2 million d’images. Ensuite, beaucoup de ces grilles réagissaient à des rayures d’une certaine direction, d’autres à des taches de couleur.",
+        "perceptron_link": "Comment une machine apprend ses poids de ses erreurs :",
+        "cat": "David Hubel et Torsten Wiesel ont trouvé quelque chose de semblable dans le cerveau des chats. Certaines cellules nerveuses du cortex visuel sont excitées par la lumière sur une bande et freinées par la lumière juste à côté. Un bord ou un trait dans la bonne direction les fait réagir. Une lumière uniforme les laisse muettes : excitation et inhibition s’annulent, comme avec neuf nombres qui font zéro ensemble.",
+        "machbands_link": "Et ce que notre œil fait d’un passage du sombre au clair :"
+      },
+      "symbols": {
+        "g": "réponse au pixel, en niveaux de luminosité",
+        "xy": "colonne et ligne du pixel",
+        "ij": "pas depuis le milieu de la grille vers la droite et vers le bas : −1, 0 ou 1",
+        "w": "poids : le nombre de la grille à cet endroit, sans unité",
+        "f": "luminosité dans l’image, de 0 à 255 niveaux",
+        "d": "diviseur, sans unité",
+        "Gx": "réponse de la grille des bords verticaux, en niveaux de luminosité",
+        "Gy": "réponse de la grille des bords horizontaux, en niveaux de luminosité",
+        "G": "force du bord, en niveaux de luminosité",
+        "r": "bruit dans la réponse divisé par le bruit dans l’image, sans unité"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "edgedetect_g": "réponse au pixel, en niveaux de luminosité",
+        "edgedetect_Gx": "réponse de la grille des bords verticaux, en niveaux de luminosité",
+        "edgedetect_G": "force du bord, en niveaux de luminosité",
+        "edgedetect_r": "bruit dans la réponse divisé par le bruit dans l’image, sans unité",
+        "edgedetect_n": "place du bord, les pixels comptés à partir de 1",
+        "edgedetect_mean_g": "réponse moyenne sur toute l’image, en niveaux de luminosité",
+        "edgedetect_mean_f": "luminosité moyenne de l’image, en niveaux",
+        "edgedetect_h": "saut de luminosité au bord, en niveaux"
+      },
+      "cases": {
+        "edgedetect": {
+          "place": {
+            "title": "Où se trouve le bord",
+            "setting": "Le bord franc : 5, 7, 6, 4, 152, 148, 149. Grille des bords verticaux.",
+            "reads": "Le milieu entre les deux pixels aux réponses les plus fortes.",
+            "why": "Compare la grille à ce que l’on voit : le bord est entre le 4e et le 5e pixel, donc à 4,5."
+          },
+          "even": {
+            "title": "Le ciel vide",
+            "setting": "La maison, un pixel du ciel. La grille de Prewitt, sans le milieu doublé.",
+            "reads": "La réponse de la grille.",
+            "why": "Vérifie qu’une surface uniforme répond par 0."
+          },
+          "average": {
+            "title": "Flou, mais aussi clair",
+            "setting": "La maison, grille « Flou » : neuf uns, divisés par 9.",
+            "reads": "La luminosité moyenne des 1728 réponses.",
+            "why": "Vérifie que des poids qui font un ensemble laissent l’image aussi claire en moyenne : 138,9."
+          },
+          "step": {
+            "title": "Le mur de la maison",
+            "setting": "La maison, bord gauche du mur. Grille des bords verticaux.",
+            "reads": "La réponse de la grille.",
+            "why": "Vérifie qu’un bord droit répond par son saut : 55.",
+            "step": "La source décrit la grille comme la différence entre droite et gauche, lissée sur trois lignes avec les poids 1, 2 et 1. Sur chaque ligne, la différence est 205 moins 150. Quatre fois 55, divisé par 4, donne 55."
+          },
+          "slant": {
+            "title": "Le toit en pente",
+            "setting": "La maison, bord gauche du toit, 45 degrés.",
+            "reads": "Le bord en toute direction, avec les deux grilles.",
+            "why": "Vérifie la force de la réponse d’un bord incliné : 95,5 pour un saut de 90.",
+            "step": "La source réunit les deux réponses selon Pythagore. À un bord de 45 degrés, seuls les poids 1 et 2 de chaque grille ont en face un pixel différent : toutes deux répondent par 3 fois 90, divisé par 4, soit 67,5. Ensemble, cela fait 95,5."
+          },
+          "noise": {
+            "title": "La moyenne de neuf pixels",
+            "setting": "La maison, grille « Flou ».",
+            "reads": "Fois le bruit.",
+            "why": "Vérifie que la moyenne de neuf pixels réduit le bruit à un tiers : 0,333.",
+            "step": "La source le dit pour toute moyenne : sa dispersion est celle d’une seule valeur divisée par la racine carrée de leur nombre. Avec neuf pixels, c’est un tiers."
+          }
+        }
+      }
+    }
+  }
+}

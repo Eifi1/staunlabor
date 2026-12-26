@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "gaussgun": {
+      "at": {
+        "rail": "Auf einer Schiene ist ein starker Magnet befestigt, so gross wie die Stahlkugeln neben ihm. Auf der einen Seite haften drei davon in einer Reihe. Von der anderen lassen Sie langsam eine vierte Stahlkugel heranrollen.",
+        "you": "Es klackt, und die äusserste Kugel schiesst davon. Schicken Sie gleich noch eine los, ohne etwas zurückzusetzen. Was geschieht dann?"
+      },
+      "view_row": "Die Reihe auf der Schiene und darunter die Energie der Kugeln im Magnetfeld",
+      "view_stages": "Das Tempo der letzten Kugel nach einer bis zehn Kanonen hintereinander",
+      "view_blow": "Was bei der letzten Kugel ankommt und was das Losreissen kostet, für zwei Kugeln nacheinander",
+      "scene": {
+        "energy": "Energie der Kugel im Magnetfeld"
+      },
+      "stages": {
+        "speed": "Tempo in m/s nach 1 bis 10 Kanonen",
+        "caption": "Zehn gleiche Kanonen hintereinander, jede bekommt die Kugel der vorigen. Unterwegs geht in dieser Rechnung nichts verloren."
+      },
+      "blow": {
+        "first": "Erste Kugel",
+        "second": "Zweite Kugel, nichts zurückgesetzt",
+        "passed": "kommt bei der letzten Kugel an",
+        "leave": "braucht sie, um sich loszureissen",
+        "caption": "Bei der ersten Kugel kommt weit mehr an, als das Losreissen kostet. Bei der zweiten reicht es nicht."
+      },
+      "play": {
+        "title": "Lassen Sie eine Kugel los",
+        "hint": "Schicken Sie erst eine Kugel los und dann gleich die nächste. Danach setzen Sie die Reihe von Hand zurück und versuchen es noch einmal.",
+        "send": "Kugel loslassen",
+        "next": "Nächste Kugel",
+        "reset": "Von Hand zurücksetzen",
+        "caption": "Zehnfach verlangsamt. Bunt sind die ankommende Kugel, der Magnet und die letzte Kugel. Unten fällt die erste links in eine Mulde, die letzte muss rechts aus ihrer heraus. Eine langsame bleibt am Ende des Films im Bild stehen.",
+        "middle": "In der Mitte",
+        "magnet": "Magnet",
+        "steel": "Stahlkugel",
+        "behind": "Kugeln hinter der Mitte",
+        "behind_hint": "Je weiter die letzte Kugel vom Magneten weg liegt, desto leichter reisst sie sich los. Aber jede Kugel schluckt etwas vom Stoss. Vorne und hinten zusammen sind es höchstens 9.",
+        "front": "Kugeln vor der Mitte",
+        "front_hint": "Hier kommt die neue Kugel an. Mit einem Magneten in der Mitte haftet sie danach, und es ist eine mehr.",
+        "push": "Tempo beim Loslassen",
+        "push_hint": "So schnell rollt die Kugel, solange sie weit weg vom Magneten ist.",
+        "tiles": "Dieser Schuss",
+        "impact_tile": "Tempo beim Aufprall",
+        "exit_tile": "Tempo der letzten Kugel",
+        "pull_tile": "Zug des Magneten beim Aufprall",
+        "pulled_tile": "Energie aus dem Magnetfeld",
+        "share_tile": "Kommt durch die Reihe",
+        "lost_tile": "In der Reihe verloren",
+        "leave_tile": "Kosten fürs Losreissen",
+        "reset_tile": "Arbeit der Hand beim Zurücksetzen",
+        "reset_note": "unter null: der Magnet zieht dabei mehr, als er kostet",
+        "settles_tile": "Nach sehr vielen Kanonen",
+        "status": {
+          "ready": "Die Kugel liegt bereit. Stahlkugeln vor der Mitte: {{front}}, dahinter: {{behind}}.",
+          "rolls": "Die Kugel rollt an, und der Magnet zieht sie immer stärker.",
+          "rolls_steel": "Die Kugel rollt gleichmässig heran. Nichts zieht an ihr.",
+          "times": "Die letzte Kugel schiesst mit {{exit}} m/s davon, {{times}}-mal so schnell, wie Sie die erste losgelassen haben ({{push}} m/s).",
+          "faster": "Die letzte Kugel rollt mit {{exit}} m/s davon, nur wenig schneller, als Sie die erste losgelassen haben ({{push}} m/s).",
+          "same": "Die letzte Kugel rollt mit {{exit}} m/s davon, praktisch so schnell, wie Sie die erste losgelassen haben.",
+          "slower": "Die letzte Kugel rollt mit {{exit}} m/s davon, langsamer, als Sie die erste losgelassen haben ({{push}} m/s).",
+          "held": "Keine Kugel fliegt. Bei der letzten kommen {{passed}} mJ an, das Losreissen würde {{leave}} mJ kosten. Die neue Kugel haftet jetzt auch.",
+          "full": "Für noch eine Kugel ist kein Platz. Setzen Sie die Reihe von Hand zurück."
+        }
+      },
+      "model": {
+        "in_intro": "Weit weg vom Magneten spürt die Kugel fast nichts von ihm. Je näher sie kommt, desto stärker zieht er. Auf diesem Weg gibt ihr das Magnetfeld Energie, und sie wird schneller.",
+        "in": "Zur Energie beim Loslassen kommt die Energie aus dem Magnetfeld. Aus der Summe folgt das Tempo beim Aufprall.",
+        "wells": "Eine Gruppe in Lyon hat den Zug an Stahlkugeln von 28 g gemessen und daraus die Energie bestimmt: 72 mJ, wenn die Kugel den Magneten selbst trifft, 7.2 mJ mit einer Kugel dazwischen, 1.4 mJ mit zweien. Für jede weitere nimmt diese Seite an, dass der Wert noch einmal im selben Verhältnis sinkt wie bei der zweiten. Die erste Kugel trifft so mit 2.27 m/s auf.",
+        "through_intro": "Der Aufprall läuft als Druckwelle von Kugel zu Kugel. Unterwegs geht ein Teil der Energie verloren, mit einem Magneten in der Reihe deutlich mehr als ohne.",
+        "through": "Dieser Anteil der Energie kommt bei der letzten Kugel an. Jede Kugel der Reihe kostet 2.4 Prozentpunkte. Ohne Magnet steht 0.95 statt 0.61. Mit Magnet und drei Kugeln dahinter kommen 51 % durch.",
+        "to_cradle": "Derselbe Stoss, ganz ohne Magnet:",
+        "out": "Was ankommt, minus was die letzte Kugel braucht, um vom Magneten wegzukommen. Ist das nicht mehr als null, bleibt sie haften.",
+        "numbers": "Bei drei Kugeln hinter dem Magneten und 0.10 m/s beim Loslassen: Das Magnetfeld gibt 72.0 mJ, in der Reihe gehen 35.1 mJ verloren, das Losreissen kostet 1.4 mJ. Es bleiben 35.7 mJ. Das sind 1.60 m/s, 16-mal so schnell wie losgelassen.",
+        "hand": "So viel arbeitet die Hand, wenn sie die haftende Kugel vorne abzieht und hinten wieder anlegt. Hier sind es 70.6 mJ. Mit derselben Arbeit hebt man die Kugel 26 cm hoch.",
+        "momentum": "Auch der Schwung kommt nicht aus dem Nichts. Während der Magnet die Kugel zu sich zieht, zieht sie ebenso stark an ihm. Er rutscht nur nicht, weil er auf der Schiene befestigt ist. So nimmt die Schiene den Gegenschwung auf."
+      },
+      "computed": {
+        "intro": "Für das Ergebnis genügen die Energien vor und nach dem Stoss. Nur für den Film muss man wissen, wann die Kugel wo ist.",
+        "way": "Die Energie im Magnetfeld nimmt mit der sechsten Potenz des Abstands ab. Sie gibt das Tempo an jedem Ort, und das Tempo gibt die Zeit.",
+        "sum": "Die Zeit wird in Schritten von 2 mm zusammengezählt. Trifft die Kugel direkt auf den Magneten, passt dieser Verlauf zur gemessenen Kraft. Liegen schon Kugeln dazwischen, nimmt die Seite dieselbe Form an. Der Stoss durch die Reihe dauert so kurz, dass er als Augenblick gezeichnet ist.",
+        "stages": "Stehen mehrere gleiche Kanonen hintereinander, beginnt jede mit der Energie der vorigen. Verloren geht immer derselbe Anteil, dazu kommt immer dieselbe Energie. Darum nähert sich die Kugel einer Grenze. Hier sind das 2.29 m/s, und nach fünf Kanonen hat sie 98 % davon.",
+        "source": "Das Modell und die Messwerte stammen von Arsène Chemin und vier weiteren Forschenden (American Journal of Physics, 2017). Wie schnell die letzte Kugel nach einer einzelnen Kanone dieser Grösse ist, geben sie nicht an. Hier ist es aus ihren Zahlen gerechnet. Der Verlust mit Magnet stammt aus einer einzigen Reihe von sieben Kugeln. Zehn Kanonen hintereinander haben sie mit kleineren Kugeln gemessen: Auch dort nahm das Tempo am Ende nicht mehr zu.",
+        "left_out": "Weggelassen sind: Reibung, Luft und das Rollen der Kugeln, weitere Kugeln, die sich mit der letzten lösen, und ein Magnet, der doch ein Stück rutscht."
+      },
+      "sweet": {
+        "near_far": "Der Trick ist der Abstand. Die erste Kugel fällt bis an den Magneten heran, wo er am stärksten zieht. Die letzte startet zwei Kugeln weiter weg, wo er nur noch schwach zieht. Das Magnetfeld gibt also viel und nimmt wenig zurück.",
+        "second": "Danach haftet die erste Kugel am Magneten. Die nächste trifft auf sie und bekommt nur noch 7.2 mJ. Genau so viel müsste jetzt die letzte bezahlen, denn auf beiden Seiten liegt eine Kugel dazwischen. Weil im Stoss etwas verloren geht, reicht es bei sanftem Anrollen nicht.",
+        "hand": "Die Energie kommt also aus dem Magnetfeld, und die Hand hat sie dort hineingesteckt. Wer die Kugel vom Magneten abzieht und hinten wieder anlegt, lädt die Kanone neu. Umsonst ist kein Schuss."
+      },
+      "symbols": {
+        "K0": "Energie der Kugel beim Loslassen",
+        "K1": "Energie beim Aufprall",
+        "Un": "Energie aus dem Magnetfeld, mit n Kugeln dazwischen",
+        "Um": "Energie fürs Losreissen, mit m − 1 Kugeln dazwischen",
+        "n": "Stahlkugeln vor der Mitte",
+        "m": "Stahlkugeln hinter der Mitte",
+        "v1": "Tempo beim Aufprall",
+        "M": "Masse einer Kugel",
+        "eta": "Anteil der Energie, der durch die Reihe kommt",
+        "K": "Energie, die der letzten Kugel bleibt",
+        "W": "Arbeit der Hand",
+        "x": "Abstand der Kugelmitte vom Magneten",
+        "x0": "dieser Abstand beim Berühren der Reihe",
+        "Ux": "Energie aus dem Magnetfeld bis zu diesem Ort",
+        "vx": "Tempo an diesem Ort",
+        "t": "Zeit",
+        "Ki": "Energie nach der Kanone Nummer i",
+        "Kinf": "Energie nach sehr vielen Kanonen"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gaussgun_K0": "Energie der Kugel beim Loslassen",
+        "gaussgun_v1": "Tempo beim Aufprall",
+        "gaussgun_M": "Masse einer Kugel",
+        "gaussgun_eta": "Anteil der Energie, der durch die Reihe kommt",
+        "gaussgun_n": "Stahlkugeln vor der Mitte",
+        "gaussgun_m": "Stahlkugeln hinter der Mitte",
+        "gaussgun_K": "Energie, die der letzten Kugel bleibt",
+        "gaussgun_W": "Arbeit der Hand",
+        "gaussgun_Kinf": "Energie nach sehr vielen Kanonen",
+        "gaussgun_U0": "Energie aus dem Magnetfeld, wenn die Kugel den Magneten berührt",
+        "gaussgun_U2": "Energie fürs Losreissen mit zwei Kugeln dazwischen",
+        "gaussgun_F": "Zug des Magneten beim Berühren",
+        "gaussgun_R": "Radius einer Kugel",
+        "gaussgun_vinf": "Tempo nach sehr vielen Kanonen"
+      },
+      "cases": {
+        "gaussgun": {
+          "impact": {
+            "setting": "Magnet, drei Kugeln dahinter, 0.10 m/s beim Loslassen.",
+            "title": "Der Aufprall: 2.27 m/s",
+            "reads": "Das Tempo der ersten Kugel, wenn sie den Magneten berührt.",
+            "why": "Prüft, dass die ganze Energie aus dem Magnetfeld zu Bewegung wird. Mit einer Hochgeschwindigkeitskamera fand die Gruppe das bestätigt."
+          },
+          "pull": {
+            "setting": "Magnet, drei Kugeln dahinter, 0.10 m/s beim Loslassen.",
+            "title": "Der Zug beim Berühren: etwa 25 N",
+            "reads": "Wie stark der Magnet an der Kugel zieht, die ihn berührt.",
+            "why": "Prüft den Verlauf der Energie mit dem Abstand. Die Seite hat 22.7 N, die Quelle nennt «typischerweise 25 N»."
+          },
+          "out": {
+            "setting": "Magnet, drei Kugeln dahinter, 0.10 m/s beim Loslassen.",
+            "title": "Was der letzten Kugel bleibt: 35.7 mJ",
+            "reads": "Die Bewegungsenergie der letzten Kugel weit weg vom Magneten.",
+            "why": "Prüft die ganze Rechnung eines Schusses. Gemessen gibt die Quelle diesen Wert nicht an.",
+            "step": "Vier Kugeln mit Magnet lassen 0.61 − 0.024 · 4 = 0.514 der Energie durch. Von 72.14 mJ sind das 37.1 mJ, und 1.4 mJ kostet das Losreissen."
+          },
+          "many": {
+            "setting": "Magnet, drei Kugeln dahinter, 0.10 m/s beim Loslassen.",
+            "title": "Nach sehr vielen Kanonen: 2.29 m/s",
+            "reads": "Das Tempo, dem sich die Kugel nähert.",
+            "why": "Prüft, wo die Reihe von Kanonen aufhört, schneller zu machen.",
+            "step": "An der Grenze nimmt jede Kanone so viel weg, wie sie gibt. Aus K = 0.514 · (K + 72) − 1.4 folgt K = 73.3 mJ und daraus das Tempo."
+          },
+          "hand": {
+            "setting": "Magnet, drei Kugeln dahinter, 0.10 m/s beim Loslassen.",
+            "title": "Zurücksetzen von Hand: 70.6 mJ",
+            "reads": "Die Arbeit, um die Reihe wieder so hinzulegen wie vor dem Schuss.",
+            "why": "Prüft, woher die Energie des Schusses am Ende kommt.",
+            "step": "Die Kugel vom Magneten abzuziehen, kostet 72 mJ. Beim Anlegen hinten, mit zwei Kugeln dazwischen, gibt das Magnetfeld 1.4 mJ zurück."
+          },
+          "seven": {
+            "setting": "Magnet, zwei Kugeln davor, vier dahinter.",
+            "title": "Sieben Kugeln mit Magnet: 44 % kommen durch",
+            "reads": "Der Anteil der Energie, der bei der letzten Kugel ankommt.",
+            "why": "Prüft die Formel für den Verlust an der einen Reihe, die mit Magnet gemessen wurde. Die Seite hat 44.2 %."
+          }
+        }
+      }
+    }
+  }
+}

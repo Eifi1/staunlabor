@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "herdimmunity": {
+      "view": "Ville de {{people}} personnes, dont {{open}} sans protection ; malades en ce moment : {{ill}}, ont été malades : {{had}}",
+      "view_hundred": "Barres : combien de flambées sur cent ont atteint quelle part des personnes sans protection",
+      "hundred_axis": "sans protection tombés malades, %",
+      "chart": {
+        "view": "La part qui doit être immunisée monte avec R₀, d’abord vite, puis lentement vers 100 %",
+        "axis_share": "immunisés requis, %",
+        "axis_r0": "contaminations par personne, R₀",
+        "flu": "Grippe, en plus",
+        "measles": "Rougeole"
+      },
+      "at": {
+        "town": "Une ville de 1600 personnes. Les carrés verts sont vaccinés, les points bleus non. Une personne sans protection attrape la rougeole et en contamine d’autres, qui en contaminent d’autres encore.",
+        "do": "Lancez la flambée. Augmentez ensuite la part des vaccinés jusqu’à ce que les chaînes se rompent. Enfin, faites habiter ensemble les personnes sans protection."
+      },
+      "play": {
+        "title": "La chaîne se rompt-elle ?",
+        "hint": "Une fois lancée, la flambée avance tour après tour. Le dé tire au sort une autre flambée dans la même ville. « Jusqu’à la fin » montre tout de suite l’issue.",
+        "caption": "Carrés verts : vaccinés. Points bleus : sans protection. Rouge : malades en ce moment, avec une ligne depuis la personne qui les a contaminés. Anneaux : ont été malades et sont maintenant immunisés. Qui habite à un bord a des voisins au bord opposé.",
+        "dice": "Autre flambée",
+        "to_end": "Jusqu’à la fin",
+        "measles": "Rougeole",
+        "flu": "Grippe",
+        "r0": "Contagion R₀",
+        "r0_hint": "Le nombre de personnes qu’un malade contamine en moyenne tant que personne n’est immunisé. Les repères : 15 pour la rougeole et 1,3 pour la grippe saisonnière. Ce 1,3 a été mesuré alors que beaucoup étaient déjà immunisés.",
+        "vaccinated": "Vaccinés",
+        "vaccinated_hint": "Dans le modèle, le vaccin protège entièrement. Qui n’est pas vacciné compte comme sans protection.",
+        "clustered": "Regroupés",
+        "clustered_hint": "Cette part des personnes sans protection habite en quatre groupes. À 0 %, toutes sont dispersées au hasard.",
+        "meet": "Qui rencontre qui ?",
+        "neighbours": "surtout les voisins",
+        "anyone": "tous autant"
+      },
+      "status": {
+        "start": "Une personne sur {{all}} sans protection est malade. Parmi les contacts contagieux d’un malade, {{met}} en moyenne ont lieu au début avec des personnes sans protection.",
+        "fades": "C’est moins d’un : la plupart des chaînes se rompent vite.",
+        "even": "C’est tout juste un : le plus souvent, cela reste limité.",
+        "grows": "C’est plus d’un : cela peut devenir une grande flambée.",
+        "gap": "Selon la formule simple, il y a assez de vaccinés, mais les personnes sans protection habitent ensemble.",
+        "round": "Tour {{round}} : nouveaux malades {{fresh}}, jusqu’ici {{sofar}} sur {{all}} sans protection.",
+        "over": "C’est fini. Sur {{all}} personnes sans protection, {{ill}} ont été malades et {{spared}} épargnées.",
+        "all": "C’est fini. Les {{all}} personnes sans protection ont toutes été malades."
+      },
+      "figures": {
+        "title": "La même ville, cent flambées",
+        "threshold": "Immunisés requis, 1 − 1/R₀",
+        "mean": "Sans protection malades, en moyenne",
+        "small": "Flambées sous un dixième",
+        "caption": "Sur cent flambées : à gauche les petites, à droite celles qui ont atteint presque toutes les personnes sans protection. La barre de votre flambée est encadrée dès qu’elle est finie."
+      },
+      "model": {
+        "intro": "Un malade a un certain nombre de contacts contagieux. Si l’un d’eux touche quelqu’un sans protection, cette personne tombe malade. S’il touche un vacciné ou quelqu’un qui a déjà eu la maladie, la chaîne s’arrête là. Cette protection, qui atteint aussi les non-vaccinés, s’appelle l’immunité collective.",
+        "threshold": "Sans immunisés, une personne en contamine R₀ autres en moyenne. Si la part p est immunisée, il en reste R₀·(1 − p). Si c’est moins de 1, les malades diminuent de tour en tour. On suppose que tous se rencontrent aussi souvent.",
+        "threshold_numbers": "Pour la rougeole, on compte d’ordinaire avec un R₀ de 12 à 18, ce qui donne 92 à 94 % d’immunisés. Pour la grippe saisonnière, on ne peut pas déterminer R₀, car beaucoup sont immunisés par d’anciennes grippes ou par un vaccin. Malgré cette immunité, une personne en contaminait encore 1,3 autre en moyenne (intervalle de confiance de 1,2 à 1,4). Parmi les personnes encore sans protection, 23 % devraient donc être immunisées en plus, entre 17 et 29 %. Pour la rougeole aussi, R₀ dépend de la façon dont les gens vivent, et les méthodes l’estiment différemment.",
+        "effect": "Si un vaccin ne protège pas tous ceux qui le reçoivent, il faut plus de vaccinés que d’immunisés. Si E est plus petit que p_c, vacciner tout le monde ne suffit même pas.",
+        "effect_numbers": "Un exemple avec un chiffre supposé : si 95 vaccinés sur 100 devenaient immunisés, il faudrait à R₀ = 15 un peu plus de 98 % de vaccinés au lieu de 93 %. Dans la ville ci-dessus, le vaccin protège entièrement, donc E = 1.",
+        "met": "Quand les personnes sans protection habitent ensemble, elles se rencontrent plus souvent entre elles. Ce qui compte alors n’est pas leur part dans la ville, mais leur part parmi les contacts d’un malade.",
+        "met_numbers": "Dans la ville à 95 % de vaccinés et R₀ = 15, un malade a 0,73 contact avec des personnes sans protection si elles sont dispersées, et 4,53 si elles habitent en quatre groupes. Le nombre de vaccinés est le même dans les deux cas. Les quatre groupes sont un cas extrême que nous avons choisi.",
+        "epidemic_link": "Comment une vague monte et retombe quand tous se rencontrent autant :"
+      },
+      "symbols": {
+        "r0": "contaminations par un malade, en moyenne, quand personne n’est immunisé",
+        "p": "part des immunisés",
+        "pc": "part qui doit être immunisée",
+        "vc": "part qui doit être vaccinée",
+        "e": "part des vaccinés qui deviennent immunisés",
+        "r": "contacts contagieux d’un malade avec des personnes sans protection, en moyenne au début",
+        "q": "part des contacts qui touchent des personnes sans protection",
+        "pk": "probabilité d’avoir exactement k contacts contagieux",
+        "k": "nombre de contacts contagieux d’un malade",
+        "euler": "nombre d’Euler, 2,718"
+      },
+      "computed": {
+        "town": "La ville est un carré de 40 places sur 40. Qui rencontre surtout ses voisins a 8 contacts sur 10 parmi les 48 personnes alentour et les autres n’importe où. Nous avons choisi ces nombres et les quatre groupes, ils ne sont pas mesurés.",
+        "lot": "Le nombre de contacts contagieux d’un malade est tiré au sort, avec R₀ pour moyenne. Ensuite, on tire au sort pour chaque contact la personne qu’il touche.",
+        "hundred": "Le navigateur calcule chaque ville cent fois, chaque fois avec une autre première personne et d’autres contacts. Le dé parcourt ces cent flambées l’une après l’autre.",
+        "mean": "Le nombre de contacts avec des personnes sans protection est une moyenne sur elles toutes au début. Au milieu d’un groupe, il est plus élevé. En outre, un même voisin peut être rencontré deux fois, si bien qu’un peu moins de gens tombent malades que ce nombre ne le laisse attendre.",
+        "left_out": "Beaucoup de choses manquent : les vaccins dont la protection est incomplète ou diminue, la durée de la maladie, les familles, les écoles et les voyages. Le modèle ignore aussi que les malades restent chez eux et que certaines personnes en rencontrent bien plus que d’autres."
+      },
+      "sweet": {
+        "answer": "Les chaînes de contamination s’arrêtent aux vaccinés. S’ils sont assez nombreux, un malade rencontre en moyenne moins d’une personne sans protection. La chaîne se rompt alors le plus souvent avant d’arriver aux autres.",
+        "town": "Dans la ville ci-dessus, avec la rougeole et des personnes sans protection dispersées, cela aide longtemps peu : à 80 % de vaccinés, 83 % des personnes sans protection tombent encore malades, en moyenne sur cent flambées. À 90 %, c’est 13 %, à 95 %, plus que 3 %.",
+        "caption": "Au-dessus de la courbe, assez de gens sont immunisés, si tous se rencontrent aussi souvent. En épais : les plages de la grippe et de la rougeole. Pour la grippe, cette part s’ajoute à l’immunité déjà présente. Le point vert est votre ville.",
+        "clusters": "Mais la part seule ne suffit pas. Si, dans ce modèle, à 95 % de vaccinés, toutes les personnes sans protection habitent dans les quatre groupes, 85 % d’entre elles tombent malades en moyenne au lieu de 3 %. C’est un cas extrême, avec des groupes et des contacts que nous avons choisis : un malade y rencontre environ 6 fois plus de personnes sans protection. En revanche, si tous se rencontrent aussi souvent, les groupes ne changent presque rien.",
+        "truelove": "Shaun Truelove et ses collègues l’ont calculé en 2019 pour la rougeole, avec R₀ = 15 et 95 % d’immunisés : un fort regroupement faisait passer les contaminations par personne de 0,75 à 1,29, soit seulement 1,7 fois plus, et l’immunité requise de 93 à 96 %. Ils rappellent le cas de l’Ohio, où 380 personnes d’une communauté amish ont eu la rougeole en 2014, alors que dans tout l’État plus de 92 % des enfants de maternelle étaient vaccinés.",
+        "who": "Pour la rougeole, l’Organisation mondiale de la Santé indique au moins 95 % avec deux doses de vaccin. Elle avertit aussi qu’une moyenne nationale élevée peut cacher des lacunes dans certaines communautés.",
+        "friends_link": "Pourquoi les personnes bien reliées comptent ici davantage :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "herdimmunity": {
+          "measles": {
+            "title": "Rougeole : 93 % d’immunisés",
+            "setting": "R₀ = 15. Le bouton règle aussi 94 % de vaccinés, juste au-dessus.",
+            "reads": "La part d’immunisés à partir de laquelle un malade contamine en moyenne moins d’une personne.",
+            "why": "Vérifie le seuil. À la main : 14/15 = 0,9333, que la source arrondit à 93 %. 0,5 % est admis."
+          },
+          "flu": {
+            "title": "Grippe : 23 % en plus",
+            "setting": "1,3 contamination par personne, bien qu’une partie soit déjà immunisée. Le bouton règle aussi 24 % de vaccinés, juste au-dessus ; la ville représente alors les personnes encore sans protection.",
+            "reads": "La part des personnes encore sans protection qui doit être immunisée en plus, pour qu’un malade contamine en moyenne moins d’une personne.",
+            "why": "Vérifie la même formule pour une faible contagion. Le 1,3 vient de Chowell et ses collègues. À la main : 0,3/1,3 = 0,2308, que le tableau de Wikipédia arrondit à 23 %. 0,5 % est admis."
+          },
+          "met": {
+            "title": "95 % de vaccinés : 0,75 contact",
+            "setting": "R₀ = 15, 95 % de vaccinés, dispersés, et tous se rencontrent aussi souvent.",
+            "reads": "Combien de contacts contagieux d’un malade touchent des personnes sans protection, comptés dans la ville.",
+            "why": "Vérifie le comptage dans la ville. Personne ne se rencontre soi-même, c’est donc 79 sur 1599 au lieu de 80 sur 1600, soit 0,741. 2 % sont admis."
+          },
+          "clusters": {
+            "title": "Regroupés : 96 % au lieu de 93 %",
+            "setting": "R₀ = 15. À cause du regroupement, un malade rencontre 1,72 fois plus de personnes sans protection, d’après Truelove et ses collègues.",
+            "reads": "La part qui doit être immunisée avec ce regroupement.",
+            "why": "Vérifie le seuil pour des personnes sans protection qui habitent ensemble. À la main : 1 − 1/25,8 = 0,961. 0,5 % est admis."
+          },
+          "wave": {
+            "title": "Sans vaccin : 80 % tombent malades",
+            "setting": "R₀ = 2, personne n’est vacciné, tous se rencontrent aussi souvent.",
+            "reads": "La part qui tombe malade, en moyenne sur celles des cent flambées qui ont atteint plus d’un dixième.",
+            "why": "Vérifie les flambées tirées au sort avec la formule de la fin d’une vague, qui donne r = 0,797. Elle ignore les chaînes qui se rompent tôt par hasard, celles-ci ne comptent donc pas. 1 % est admis."
+          },
+          "who": {
+            "title": "Les 95 % de l’OMS",
+            "setting": "R₀ = 18, le haut de la plage pour la rougeole, et 95 % de vaccinés.",
+            "reads": "La part qui doit être immunisée à la contagion la plus forte.",
+            "why": "Compare le seuil avec l’objectif de l’Organisation mondiale de la Santé. À la main : 17/18 = 0,944, juste au-dessous du nombre rond 95 %. 1 % est admis."
+          }
+        }
+      },
+      "symbols": {
+        "herdimmunity_R0": "contaminations par un malade, en moyenne, quand personne n’est immunisé",
+        "herdimmunity_pc": "part qui doit être immunisée",
+        "herdimmunity_v": "part des vaccinés",
+        "herdimmunity_R": "contacts contagieux d’un malade avec des personnes sans protection, en moyenne",
+        "herdimmunity_pcs": "part qui doit être immunisée quand les personnes sans protection habitent ensemble",
+        "herdimmunity_phi": "combien de fois plus souvent un contact touche des personnes sans protection que si elles sont dispersées",
+        "herdimmunity_r": "part qui a été malade à la fin",
+        "herdimmunity_Rp": "contaminations par un malade au début, en moyenne, quand une partie est déjà immunisée",
+        "herdimmunity_extra": "part des personnes encore sans protection qui doit être immunisée en plus"
+      }
+    }
+  }
+}

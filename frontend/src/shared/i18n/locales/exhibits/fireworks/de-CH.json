@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "fireworks": {
+      "at": {
+        "shell": "Eine Feuerwerksbombe ist eine Kugel aus Papier oder Karton. In ihr liegen kleine Presslinge, die Sterne, rund um eine Ladung. Hoch oben platzt sie: Die Ladung zündet die Sterne und schleudert sie nach allen Seiten.",
+        "you": "Hier lassen Sie eine solche Bombe platzen. Sie bestimmen ihre Grösse, die Geschwindigkeit der Sterne und ob sie alle gleich schnell starten. Und Sie können die Luft wegnehmen."
+      },
+      "view_scene": "Das Feuerwerk von der Seite: die Sterne mit ihren Leuchtspuren, der Umriss der Kugel, der Ort des Platzens und die sinkende Mitte",
+      "view_chart": "Die Breite der Kugel über der Zeit, mit und ohne Luft",
+      "view_trick": "Dieselbe Bombe ohne und mit Luft, je fünf Umrisse in gleichen Zeitabständen",
+      "scene": {
+        "after": "{{s}} s nach dem Platzen",
+        "burnt": "nach {{s}} s ausgebrannt",
+        "metres": "{{m}} m"
+      },
+      "chart": {
+        "axis": "Breite der Kugel in Metern",
+        "foot": "Sekunden nach dem Platzen",
+        "air": "mit Luft",
+        "free": "ohne Luft",
+        "caption": "Der Punkt läuft mit der Zeit auf der Linie des gezeigten Feuerwerks. Die gepunktete Linie ist die Breite, die ein Branchenverband für diese Bombe angibt."
+      },
+      "trick": {
+        "free": "ohne Luft",
+        "air": "mit Luft",
+        "wide": "{{m}} m breit",
+        "caption": "Die Bombe von 14 cm mit 97 m/s, zweimal im selben Massstab. Zwischen zwei Umrissen liegen je 0.38 s. Die Punkte sind die Mitten."
+      },
+      "play": {
+        "title": "Eine Bombe platzen lassen",
+        "hint": "Nehmen Sie die Luft weg: Bleibt es rund? Und dann lassen Sie die Sterne ungleich schnell starten.",
+        "caption": "Die Wege sind massstäblich, die Sterne viel grösser gezeichnet. Das Kreuz ist der Ort des Platzens, der kleine Kreis die Mitte der Kugel. Gestrichelt: der Umriss für Sterne, die genau gleich schnell starten. Der Massstab richtet sich nach dem Feuerwerk.",
+        "shell": "Durchmesser der Bombe",
+        "colour": "Farbe der Sterne",
+        "metals": {
+          "strontium": "Rot: Strontium",
+          "sodium": "Gelb: Natrium",
+          "barium": "Grün: Barium",
+          "copper": "Blau: Kupfer",
+          "aluminium": "Weiss: Aluminium"
+        },
+        "air": "Mit Luft",
+        "air_hint": "Ausgeschaltet bremst nichts mehr. Die Schwerkraft bleibt.",
+        "speed": "Geschwindigkeit der Sterne",
+        "speed_hint": "So schnell fliegen sie im Augenblick des Platzens von der Bombe weg.",
+        "take_fit": "Passend zur Bombe: {{v}} m/s",
+        "scatter": "Ungleich schnell, bis zu ±",
+        "scatter_hint": "Um so viel weichen die Sterne höchstens von der eingestellten Geschwindigkeit ab.",
+        "drift": "Eigene Fahrt der Bombe",
+        "drift_hint": "So schnell fliegt sie noch zur Seite, wenn sie platzt. Bei 0 platzt sie am höchsten Punkt eines senkrechten Schusses.",
+        "status": {
+          "round": "So gut wie rund: Beim Verlöschen ist die Kugel {{wide}} m breit und {{high}} m hoch, ihre Mitte ist {{fall}} m gefallen.",
+          "free": "Genau rund: Beim Verlöschen ist die Kugel {{wide}} m breit und {{high}} m hoch, ihre Mitte ist {{fall}} m gefallen.",
+          "dented": "Nicht mehr ganz rund: Beim Verlöschen ist das Bild {{wide}} m breit und {{high}} m hoch, seine Mitte ist {{fall}} m gefallen.",
+          "scattered_air": "Ungleich schnelle Sterne: Beim Verlöschen sind sie {{near}} bis {{far}} m von der Mitte entfernt. Ohne Luft wären es {{free_near}} bis {{free_far}} m.",
+          "scattered_free": "Ungleich schnelle Sterne ohne Luft: Beim Verlöschen sind sie {{near}} bis {{far}} m von der Mitte entfernt."
+        },
+        "width": "Breite der Kugel",
+        "height": "Höhe der Kugel",
+        "outline_note": "gestrichelter Umriss, am Ende",
+        "free": "Breite ohne Luft",
+        "table": "Übliche Breite",
+        "table_note": "Angabe des Verbands, Mittelwert",
+        "near": "Nächster Stern",
+        "far": "Fernster Stern",
+        "centre_note": "von der Mitte, am Ende",
+        "fall": "Fall der Mitte",
+        "aside": "Weg der Mitte zur Seite",
+        "end": "Endgeschwindigkeit",
+        "end_note": "ein Stern, der zur Seite startete",
+        "burn": "Brenndauer",
+        "up": "Höhe beim Platzen"
+      },
+      "model": {
+        "intro": "Im Modell schleudert die Ladung jeden Stern gleich schnell weg, nur in eine andere Richtung. Nach einer Sekunde sind darum alle gleich weit gekommen, nach zwei ebenso. Alle Punkte, die gleich weit von einem Ort entfernt sind, bilden eine Kugel.",
+        "free": "Ohne Luft hat ein Stern zwei Wege hinter sich: den geraden in seine Richtung und den Fall. Der erste ist für alle gleich lang, der zweite für alle derselbe. Der Fall verschiebt die Kugel, er verbiegt sie nicht.",
+        "flying": "Fliegt die Bombe beim Platzen noch, so haben alle Sterne diese Geschwindigkeit zusätzlich. Ohne Luft wandert die Kugel dann als Ganzes mit und bleibt rund.",
+        "air": "Die Luft bremst mit dem Quadrat der Geschwindigkeit. Den Beiwert 0.5 haben Forscher 2006 an einem brennenden Stern bestimmt, den sie senkrecht hochschossen und filmten. Weil die Luft in jede Richtung gleich stark bremst, bleibt die Kugel fast rund, nur viel kleiner.",
+        "colour": "Die Farbe macht ein Metall im Stern: Strontium brennt rot, Natrium gelb, Barium grün, Kupfer blau, Aluminium weiss. In diesem Modell ändert sie nur das Bild. In Wirklichkeit brennen verschiedene Mischungen auch verschieden schnell; die Brenndauern hier sind an silberweissen Sternen gemessen.",
+        "to_flamecolour": "Woher ein Metall seine Farbe nimmt, zeigt:",
+        "to_thunder": "Den Knall hört man später als das Licht, aus 300 m Entfernung rund 0.9 s. Was der Schall unterwegs noch tut, zeigt:"
+      },
+      "computed": {
+        "steps": "Jeder der 160 Sterne wird für sich berechnet, in sechzig Schritten von seinem Start bis zum Verlöschen. Ihre Richtungen sind gleichmässig über die Kugel verteilt. Den gestrichelten Umriss geben 72 weitere, die in der Bildebene genau mit der eingestellten Geschwindigkeit starten. Alles rechnet Ihr Browser; nichts wird gespeichert oder verschickt.",
+        "shells": "Masse, Durchmesser und Brenndauer der Sterne stammen aus Messungen von 2006, für vier Grössen japanischer Bomben. Wie hoch diese platzen und wie breit sie sich öffnen, steht in einer Tabelle des japanischen Feuerwerksverbands. Wir verwenden die Mitte seiner Bereiche.",
+        "speed": "Wie schnell die Sterne dieser Bomben starten, gibt keine der Quellen an. Wir haben es ausgerechnet: Es ist die Geschwindigkeit, mit der ein Stern in seiner Brenndauer bis an den Rand der üblichen Kugel kommt. Die Schwerkraft ist hier weggelassen.",
+        "compared": "Für die vier Bomben ergeben sich 28, 60, 97 und 101 m/s. T. Shimizu berechnete 1957 aus Fotografien platzender Bomben 50 bis 130 m/s; seine waren etwa so gross wie die beiden mittleren hier. Seine Luft bremst um ein Fünftel stärker als unsere.",
+        "left_out": "Weggelassen ist, dass ein Stern beim Brennen kleiner und leichter wird. Die Luft bremst ihn dann immer stärker: Brennte er gleichmässig bis auf nichts ab, bliebe die Kugel bei gleichem Start etwa ein Sechstel kleiner. Für die Kugeln der Tabelle müssten die Sterne dann 28 bis 48 % schneller starten, bei der Bombe von 14 cm mit rund 141 m/s, also über Shimizus Bereich. Es fehlen auch der Wind, die Drehung der Bombe und eine Hülle, die auf einer Seite zuerst nachgibt. Dafür steht der Regler für ungleich schnelle Sterne."
+      },
+      "sweet": {
+        "equal": "Rund wird das Feuerwerk, weil keine Richtung bevorzugt ist: Alle Sterne starten gleich schnell, also sind alle immer gleich weit.",
+        "fall": "Die Schwerkraft ändert daran nichts, weil sie alle Sterne gleich stark beschleunigt. Ohne Luft sinkt die Mitte in 1.9 s um 17.7 m, mit Luft um 8.5 m.",
+        "evens": "Die Luft hilft der Kugel sogar: Wer schneller startet, wird stärker gebremst. Weichen die Sterne beim Start um bis zu 30 % von der eingestellten Geschwindigkeit ab, so weichen ihre Abstände am Ende nur noch um −19 bis +14 % ab. Und sie bremst früh: Die halbe Breite ist schon nach 0.6 von 1.9 s erreicht."
+      },
+      "symbols": {
+        "r": "Ort eines Sterns, vom Platzen aus",
+        "v": "Geschwindigkeit der Sterne beim Start",
+        "vt": "Geschwindigkeit eines Sterns, mit Richtung",
+        "t": "Zeit seit dem Platzen",
+        "n": "Richtung des Sterns, Länge 1",
+        "g": "Fallbeschleunigung, 9.8 m/s² nach unten",
+        "k": "Bremsung durch die Luft je Meter Weg",
+        "rho": "Dichte der Luft, 1.205 kg/m³",
+        "CD": "Widerstandsbeiwert eines Sterns, 0.5",
+        "A": "Querschnitt des Sterns",
+        "m": "Masse des Sterns",
+        "B": "Breite der Kugel beim Verlöschen",
+        "T": "Brenndauer eines Sterns"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fireworks_v": "Geschwindigkeit der Sterne beim Start",
+        "fireworks_k": "Bremsung durch die Luft je Meter Weg",
+        "fireworks_T": "Brenndauer eines Sterns",
+        "fireworks_B": "Breite der Kugel beim Verlöschen",
+        "fireworks_rho": "Dichte der Luft, 1.205 kg/m³",
+        "fireworks_CD": "Widerstandsbeiwert eines Sterns, 0.5",
+        "fireworks_g": "Fallbeschleunigung, 9.8 m/s²",
+        "fireworks_pull": "Kraft der Luft je Quadratmeter Querschnitt, geteilt durch das Quadrat der Geschwindigkeit",
+        "fireworks_h": "grösste Höhe des Sterns",
+        "fireworks_s": "Fall der Mitte",
+        "fireworks_d": "Weg der Mitte zur Seite",
+        "fireworks_u": "Geschwindigkeit der Bombe beim Platzen"
+      },
+      "cases": {
+        "fireworks": {
+          "speed": {
+            "title": "So schnell starten die Sterne",
+            "setting": "Bombe von 14 cm, übliche Kugel 155 m breit, Brenndauer 1.9 s.",
+            "reads": "Die Startgeschwindigkeit, die aus der Breite der Kugel folgt. Verglichen wird mit der Mitte der 50 bis 130 m/s, die Shimizu aus Fotografien berechnete.",
+            "why": "Unser Wert liegt in Shimizus Bereich, solange der Stern beim Brennen nicht schrumpft. Die Quelle nennt für viele Ladungen nur diesen weiten Bereich, darum ist die Toleranz gross: Sie reicht genau bis an dessen Enden."
+          },
+          "pull": {
+            "title": "Wie stark die Luft bremst",
+            "setting": "Luft von 1.205 kg/m³, Beiwert 0.5.",
+            "reads": "Die Zahl, mit der das Quadrat der Geschwindigkeit malgenommen wird, bei Shimizu 0.366.",
+            "why": "Zwei Messungen an verschiedenen Sternen, ein halbes Jahrhundert auseinander. Seine liegt um ein Fünftel höher."
+          },
+          "shot": {
+            "title": "Ein Stern, senkrecht hochgeschossen",
+            "setting": "Ein Stern von 22 mm und 8.48 g mit 91 m/s. Er ist grösser als die Sterne dieser Seite; eingestellt wird nur seine Geschwindigkeit.",
+            "reads": "Wie hoch er steigt. Die gefilmte Höhe, rund 90 m, ist aus dem Diagramm der Arbeit abgelesen.",
+            "why": "Prüft Luft und Schwerkraft zusammen. Der Beiwert stammt aus demselben Versuch, die Höhe ist also keine unabhängige Probe, aber eine auf Rechenfehler."
+          },
+          "width": {
+            "title": "369 m breit ohne Luft",
+            "setting": "Bombe von 14 cm, 97 m/s, keine Luft.",
+            "reads": "Wie breit die Kugel ist, wenn die Sterne verlöschen.",
+            "why": "Der Kern der Seite: Die Schwerkraft kommt in der Breite nicht vor.",
+            "step": "Der Stern nach rechts kommt 97 m/s · 1.9 s = 184.3 m weit, der nach links ebenso. Zusammen sind es 368.6 m."
+          },
+          "fall": {
+            "title": "Die Mitte fällt wie ein Stein",
+            "setting": "Bombe von 14 cm, 97 m/s, keine Luft.",
+            "reads": "Wie tief die Mitte der Kugel gesunken ist, wenn die Sterne verlöschen.",
+            "why": "Zeigt, dass die Schwerkraft die Kugel nur verschiebt.",
+            "step": "Der Stern nach oben und der nach unten fallen beide um ½ · 9.8 m/s² · (1.9 s)² = 17.69 m tiefer, als sie ohne Schwerkraft wären. Die Mitte zwischen ihnen also auch."
+          },
+          "drift": {
+            "title": "Die Bombe flog noch",
+            "setting": "Bombe von 14 cm, 97 m/s, eigene Fahrt 30 m/s, keine Luft.",
+            "reads": "Wie weit die Mitte der Kugel zur Seite gewandert ist.",
+            "why": "Die Kugel ist gleich breit wie ohne Fahrt, sie steht nur an einem anderen Ort.",
+            "step": "Jeder Stern hat zusätzlich 30 m/s zur Seite. In 1.9 s sind das für alle 57 m."
+          }
+        }
+      }
+    }
+  }
+}

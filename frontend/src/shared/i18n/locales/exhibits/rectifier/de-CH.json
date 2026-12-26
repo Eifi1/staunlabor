@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "rectifier": {
+      "at": {
+        "socket": "Aus der Steckdose kommt Wechselstrom: Fünfzigmal in der Sekunde schiebt er hin und zieht wieder zurück. Ein Telefon braucht Strom, der immer in die gleiche Richtung fliesst. Das Ladegerät formt den einen in den anderen um.",
+        "page": "Hier liegt eine solche Schaltung offen da, mit 12 V statt der Netzspannung. Wählen Sie keine, eine oder vier Dioden und schalten Sie den Kondensator ein und aus. In Zeitlupe sehen Sie, welchen Weg der Strom nimmt und was beim Gerät ankommt."
+      },
+      "view_scene": "Die Schaltung: links die Quelle, in der Mitte die Dioden, dann der Kondensator und rechts das Gerät; der Weg des Stroms ist hervorgehoben",
+      "view_wave": "Die Spannung der Quelle und die Spannung am Gerät über zwei Schwingungen",
+      "view_capacitor": "Wie stark die Spannung schwankt, je nach Grösse des Kondensators, bei 50 und bei 100 000 Hz",
+      "circuits": {
+        "old": "Wie früher: 50 Hz",
+        "new": "Wie heute: 100 kHz"
+      },
+      "scene": {
+        "source": "Quelle",
+        "diodes": "Dioden",
+        "diode": "Diode",
+        "capacitor": "Kondensator",
+        "device": "Gerät",
+        "forth": "Strom hin",
+        "back": "Strom zurück",
+        "fed": "Die Quelle speist das Gerät",
+        "stored": "Der Kondensator speist das Gerät",
+        "shut": "Dioden zu: kein Strom",
+        "fills": "und füllt den Kondensator"
+      },
+      "chart": {
+        "volts": "Spannung, V",
+        "source": "Quelle",
+        "fed": "am Gerät, von der Quelle gespeist",
+        "shut": "am Gerät, während die Dioden zu sind",
+        "wave_caption": "Der senkrechte Strich ist der Augenblick, den die Zeichnung oben zeigt.",
+        "varies": "Schwankung, V",
+        "size": "Kondensator, µF",
+        "pace": "bei {{hertz}} Hz",
+        "own": "wie oben eingestellt",
+        "capacitor_caption": "Beide Achsen gehen in Zehnerschritten, für das oben eingestellte Gerät. Die zwei Kurven sind gleich, nur um das 2000-Fache verschoben. Unter 0.01 V sind sie abgeschnitten."
+      },
+      "play": {
+        "title": "Vom Wechselstrom zum Gleichstrom",
+        "hint": "Beginnen Sie ohne Diode, nehmen Sie dann eine, dann vier und zuletzt den Kondensator dazu. Vergleichen Sie danach 50 Hz mit 100 kHz.",
+        "caption": "Zeitlupe: Eine Schwingung dauert hier {{slow}} Sekunden, in Wirklichkeit {{real}}. Offene Dioden sind farbig. Der Kondensator ist so hoch gefüllt, wie seine Spannung ist.",
+        "diodes": "Dioden",
+        "none": "Keine",
+        "one": "Eine",
+        "four": "Vier",
+        "smoothed": "Kondensator eingeschaltet",
+        "smoothed_hint": "Er füllt sich an der Quelle und speist das Gerät, solange die Dioden zu sind.",
+        "smoothed_bare": "Erst mit einer Diode: Ohne sie ist kein Kondensator in der Schaltung.",
+        "capacitor": "Grösse des Kondensators",
+        "capacitor_hint": "Wie viel Ladung er je Volt aufnimmt.",
+        "load": "Widerstand des Geräts",
+        "load_hint": "Je kleiner, desto mehr Strom zieht das Gerät.",
+        "hertz": "Frequenz der Quelle",
+        "hertz_hint": "Das Stromnetz hat in Europa 50 Hz. In einem heutigen Ladegerät schwingt der Strom zehntausende bis hunderttausende Male in der Sekunde.",
+        "drop": "Spannung, die eine Diode behält",
+        "drop_hint": "Gewöhnliche Dioden aus Silizium etwa 0.7 V, Schottky-Dioden etwa 0.3 V. Bei 0 V wäre die Diode vollkommen.",
+        "mean_tile": "Spannung am Gerät, im Mittel",
+        "current_tile": "Strom durch das Gerät, im Mittel",
+        "ripple_tile": "Schwankung der Spannung",
+        "rule_tile": "Schwankung nach der Faustregel",
+        "rule_note": "gilt nur für kleine Schwankungen hinter einem Kondensator",
+        "feeding_tile": "Zeit, in der die Quelle speist",
+        "status": {
+          "alternating": "Hin und her: Die Spannung am Gerät geht {{pulses}}-mal in der Sekunde von {{low}} bis {{high}} V und zurück. Im Mittel bleibt nichts.",
+          "pulsing": "Nur noch vorwärts, aber stossweise: Die Spannung steigt {{pulses}}-mal in der Sekunde auf {{high}} V und fällt wieder auf null.",
+          "rippled": "Immer vorwärts: Die Spannung am Gerät schwankt {{pulses}}-mal in der Sekunde zwischen {{low}} und {{high}} V.",
+          "steady": "Fast wie aus einer Batterie: {{high}} V, und die Spannung schwankt um weniger als {{least}} V."
+        }
+      },
+      "sweet": {
+        "answer": "Vier Ventile und ein Vorrat. Die Ventile heissen Dioden und lassen den Strom nur in eine Richtung durch. Schiebt die Quelle hin, gehen zwei von ihnen auf; zieht sie zurück, die zwei anderen. Durch das Gerät fliesst der Strom beide Male gleich herum. Dazwischen fiele die Spannung auf null. Darum steht dahinter der Vorrat, ein Kondensator: Er füllt sich nahe jedem Scheitel der Welle und speist das Gerät bis zum nächsten.",
+        "faster": "Je schneller die Wellen kommen, desto kleiner darf der Vorrat sein. Bei 50 Hz liegen zwei Scheitel hinter der Brücke 10 ms auseinander, bei 100 000 Hz nur 5 µs. Darum schwankt die Spannung bei 2000-mal höherer Frequenz mit einem Kondensator von 1.1 µF gleich stark wie bei 50 Hz mit 2200 µF.",
+        "charger": "Ein Ladegerät von heute richtet deshalb meist zweimal gleich. Zuerst die Netzspannung: Aus 230 V Wechselspannung, am Scheitel 325 V, wird eine hohe Gleichspannung. Ein elektronischer Schalter macht daraus wieder Wechselstrom, nun mit zehntausenden bis hunderttausenden Schwingungen in der Sekunde. Ein kleiner Transformator bringt ihn auf die niedrige Spannung, und dann wird er noch einmal gleichgerichtet und geglättet. Diese Seite rechnet nur eine solche Stufe, mit 12 V.",
+        "price": "Umsonst ist das nicht. Eine solche Schaltung braucht viel mehr Bauteile, und bei gleich starkem Magnetfeld geht im Kern des Transformators umso mehr Energie verloren, je höher die Frequenz ist. Für niedrige Spannungen nimmt man oft Schottky-Dioden: Sie schalten schneller um und behalten weniger Spannung für sich.",
+        "history": "Die Brücke aus vier Dioden heisst oft nach Leo Graetz, der sie 1897 veröffentlichte. Karol Pollak hatte sie aber schon im Dezember 1895 in Grossbritannien patentieren lassen.",
+        "link_mains": "Woher das Hin und Her im Netz kommt:",
+        "link_lithium": "Was der Gleichstrom im Telefon dann tut:"
+      },
+      "model": {
+        "valve": "Eine Diode ist für den Strom, was ein Rückschlagventil für das Wasser ist: In der einen Richtung geht sie auf, in der anderen bleibt sie zu. Eine gewöhnliche Diode aus Silizium behält dabei etwa 0.7 V für sich. Im Modell ist dieser Betrag fest.",
+        "bridge": "Eine einzige Diode lässt nur jede zweite Halbwelle durch, in der anderen fliesst nichts. Vier Dioden klappen auch diese um. Dafür stehen dem Strom immer zwei im Weg, und das kostet 1.4 V: Von 17.0 V am Scheitel der Quelle bleiben 15.6 V.",
+        "turned": "Die Spannung am Gerät hinter vier Dioden, ohne Kondensator: die Welle der Quelle, jede zweite Hälfte umgeklappt, weniger zwei Dioden. Wo das unter null läge, sind alle Dioden zu, und am Gerät liegen 0 V. Im Mittel sind es 9.4 V, mit einer einzigen Diode 5.1 V.",
+        "store": "Der Kondensator hält Ladung bereit. Steigt die Quelle über seine Spannung, gehen die Dioden auf, und sie füllt ihn und speist zugleich das Gerät. Sinkt sie wieder, gehen die Dioden zu, und er speist das Gerät allein. Dabei fällt seine Spannung.",
+        "rule": "Ungefähr um so viel schwankt die Spannung: beim doppelten Strom doppelt so stark, beim doppelten Kondensator oder der doppelten Frequenz halb so stark. Die Regel tut so, als speiste der Kondensator das Gerät von Scheitel zu Scheitel allein, und sagt darum etwas zu viel: mit 2200 µF und 20 Ω 3.3 V, wo das Modell 2.6 V ergibt. Je kleiner die Schwankung, desto besser stimmt sie. Hinter einer einzigen Diode fällt die 2 weg.",
+        "transformer": "So viel Wechselspannung gibt eine Wicklung um einen Eisenkern. Bei höherer Frequenz genügt für die gleiche Spannung ein dünnerer Kern, wenn Windungen und Magnetfeld gleich bleiben. In alten Netzteilen machte der Transformator für 50 Hz den grössten Teil von Gewicht und Grösse aus.",
+        "link_transformer": "Wie der Strom ohne Draht durch einen Transformator kommt:",
+        "link_led": "Es gibt auch Dioden, die leuchten:"
+      },
+      "computed": {
+        "how": "Die Seite rechnet mit Formeln, ohne Zeitschritte, und zeigt den Zustand lange nach dem Einschalten. Solange Dioden offen sind, folgt die Spannung am Gerät der Quelle. Zu rechnen bleibt, wann die Dioden zugehen und wann sie wieder aufgehen.",
+        "lets_go": "An dieser Stelle α der Welle, hinter dem Scheitel, gehen die beiden offenen Dioden zu: Von hier an sänke die Quelle schneller, als das Gerät den Kondensator leert. Bei einer einzigen Diode fällt die 2 vor der Diodenspannung weg.",
+        "falls": "Danach leert das Gerät den Kondensator allein, erst schneller, dann langsamer. In der Zeit R mal C sinkt die Spannung auf 37 %.",
+        "meets": "Wo diese Kurve die nächste ansteigende Halbwelle trifft, gehen die Dioden wieder auf. Diese Stelle sucht die Seite, indem sie den möglichen Bereich sechzigmal halbiert.",
+        "left_out": "Weggelassen: Quelle und Drähte haben hier keinen Widerstand. Ein echter Transformator flacht die Scheitel ab, und der Kondensator füllt sich langsamer und länger. Eine echte Diode behält bei mehr Strom etwas mehr Spannung und braucht Zeit zum Umschalten. Zerhacker, Transformator und Regelung eines Ladegeräts sind beschrieben, aber nicht gerechnet.",
+        "sources": "Die Formeln für die Mittelwerte und die 0.7 V stehen in Wikipedia unter «Rectifier», die Faustregel unter «Ripple (electrical)». Die 12 V der Quelle, 2200 µF und 20 Ω sind Annahmen dieser Seite."
+      },
+      "symbols": {
+        "U": "Spannung am Gerät",
+        "crest": "Spannung der Quelle am Scheitel, 17.0",
+        "f": "Frequenz",
+        "t": "Zeit",
+        "UD": "Spannung, die eine Diode behält, 0.7",
+        "dU": "Schwankung der Spannung am Gerät",
+        "I": "Strom durch das Gerät",
+        "C": "Kapazität des Kondensators",
+        "E": "Wechselspannung einer Wicklung",
+        "N": "Zahl der Windungen",
+        "A": "Querschnitt des Kerns",
+        "B": "grösstes Magnetfeld im Kern",
+        "R": "Widerstand des Geräts",
+        "alpha": "Stelle der Welle, an der die Dioden zugehen",
+        "U0": "Spannung, wenn die Dioden zugehen",
+        "waited": "Zeit, seit die Dioden zu sind"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rectifier_crest": "Spannung der Quelle am Scheitel, 17.0",
+        "rectifier_dU": "Schwankung der Spannung am Gerät",
+        "rectifier_I": "Strom durch das Gerät",
+        "rectifier_f": "Frequenz",
+        "rectifier_C": "Kapazität des Kondensators",
+        "rectifier_R": "Widerstand des Geräts",
+        "rectifier_alpha": "Stelle der Welle, an der die Dioden zugehen",
+        "rectifier_UD": "Spannung, die eine Diode behält",
+        "rectifier_mean": "Spannung am Gerät, im Mittel",
+        "rectifier_Um": "höchste Spannung am Gerät",
+        "rectifier_US": "Spannung der Quelle, wie ein Messgerät sie anzeigt, 12",
+        "rectifier_g": "Anteil der Zeit ohne Strom",
+        "rectifier_q": "Produkt aus Frequenz, Widerstand und Kapazität",
+        "rectifier_v": "Anteil des Scheitels, den zwei Dioden behalten",
+        "rectifier_beta": "Stelle der nächsten Halbwelle, an der die Dioden aufgehen"
+      },
+      "cases": {
+        "rectifier": {
+          "four": {
+            "title": "Vier vollkommene Dioden: 10.8 V im Mittel",
+            "setting": "Vier Dioden, die keine Spannung behalten, ohne Kondensator.",
+            "reads": "Die Spannung am Gerät, im Mittel.",
+            "why": "Prüft die umgeklappte Welle an der Formel aus dem Lehrbuch."
+          },
+          "one": {
+            "title": "Eine vollkommene Diode: die Hälfte davon",
+            "setting": "Eine Diode, die keine Spannung behält, ohne Kondensator.",
+            "reads": "Die Spannung am Gerät, im Mittel.",
+            "why": "Prüft, dass eine einzige Diode genau halb so viel bringt wie vier vollkommene."
+          },
+          "rule": {
+            "title": "Ein Gerät, das wenig Strom zieht",
+            "setting": "Vier Dioden, 2200 µF, 50 Hz und ein Gerät von 200 Ω.",
+            "reads": "Die Schwankung der Spannung am Gerät.",
+            "why": "Prüft die Schwankung an der Faustregel. Die Regel lässt den Kondensator bis zum nächsten Scheitel allein speisen und sagt darum etwas zu viel; daher die weite Grenze."
+          },
+          "crest": {
+            "title": "Zwei Dioden im Weg: höchstens 15.6 V",
+            "setting": "Vier Dioden zu 0.7 V, ohne Kondensator, am Scheitel der Welle.",
+            "reads": "Die höchste Spannung am Gerät.",
+            "why": "Prüft, was die Brücke kostet.",
+            "step": "Der Scheitel einer Sinuswelle ist die Wurzel aus 2 mal die gemessene Spannung. Davon gehen laut Quelle zwei Dioden zu je 0.7 V ab."
+          },
+          "gaps": {
+            "title": "Lücken von zusammen 5.3 % der Zeit",
+            "setting": "Vier Dioden zu 0.7 V, ohne Kondensator, wo die Quelle durch null geht.",
+            "reads": "Der Anteil der Zeit, in der alle Dioden zu sind.",
+            "why": "Prüft, wann die Dioden auf- und zugehen.",
+            "step": "Die Dioden sind zu, solange die Quelle unter 1.4 V liegt. Am Anfang und am Ende jeder Halbwelle dauert das je den Arkussinus von 1.4 durch 17.0."
+          },
+          "fast": {
+            "title": "Bei 100 kHz genügen 1.1 µF",
+            "setting": "Vier Dioden, 1.1 µF, 100 kHz und ein Gerät von 20 Ω.",
+            "reads": "Die Schwankung der Spannung am Gerät.",
+            "why": "Prüft den Trick der Seite: Die Spannung schwankt um 2.6 V, gleich viel wie bei 50 Hz mit 2200 µF.",
+            "step": "Die Dioden gehen zu, wo der Kondensator allein den Strom des Geräts liefert. Von dort fällt die Spannung, bis die nächste Halbwelle sie trifft. Beide Stellen wurden durch wiederholtes Einsetzen gerechnet, nicht wie auf der Seite."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "rectifier": {
+      "at": {
+        "socket": "Dalla presa esce corrente alternata: cinquanta volte al secondo spinge in un verso e poi tira nell’altro. A un telefono serve una corrente che scorra sempre nello stesso verso. Il caricatore trasforma l’una nell’altra.",
+        "page": "Ecco un circuito simile, aperto, con 12 V invece della tensione di rete. Scelga nessun diodo, uno o quattro, e inserisca o tolga il condensatore. Al rallentatore si vede quale strada prende la corrente e che cosa arriva all’apparecchio."
+      },
+      "view_scene": "Il circuito: a sinistra la sorgente, al centro i diodi, poi il condensatore e a destra l’apparecchio; la strada della corrente è evidenziata",
+      "view_wave": "La tensione della sorgente e la tensione all’apparecchio in due oscillazioni",
+      "view_capacitor": "Quanto varia la tensione secondo la grandezza del condensatore, a 50 e a 100 000 Hz",
+      "circuits": {
+        "old": "Come una volta: 50 Hz",
+        "new": "Come oggi: 100 kHz"
+      },
+      "scene": {
+        "source": "sorgente",
+        "diodes": "diodi",
+        "diode": "diodo",
+        "capacitor": "condensatore",
+        "device": "apparecchio",
+        "forth": "corrente: andata",
+        "back": "corrente: ritorno",
+        "fed": "La sorgente alimenta l’apparecchio",
+        "stored": "Il condensatore alimenta l’apparecchio",
+        "shut": "Diodi chiusi: niente corrente",
+        "fills": "e riempie il condensatore"
+      },
+      "chart": {
+        "volts": "Tensione, V",
+        "source": "sorgente",
+        "fed": "all’apparecchio, alimentato dalla sorgente",
+        "shut": "all’apparecchio, con i diodi chiusi",
+        "wave_caption": "La linea verticale è l’istante mostrato dal disegno in alto.",
+        "varies": "Variazione, V",
+        "size": "Condensatore, µF",
+        "pace": "a {{hertz}} Hz",
+        "own": "come impostato sopra",
+        "capacitor_caption": "I due assi vanno per fattori di dieci, per l’apparecchio impostato sopra. Le due curve sono uguali, solo spostate di un fattore 2000. Sotto 0,01 V sono tagliate."
+      },
+      "play": {
+        "title": "Dalla corrente alternata alla continua",
+        "hint": "Cominci senza diodi, poi ne prenda uno, poi quattro e infine aggiunga il condensatore. Confronti quindi 50 Hz con 100 kHz.",
+        "caption": "Al rallentatore: un’oscillazione dura qui {{slow}} secondi, in realtà {{real}}. I diodi aperti sono colorati. Il condensatore è pieno fino all’altezza della sua tensione.",
+        "diodes": "Diodi",
+        "none": "Nessuno",
+        "one": "Uno",
+        "four": "Quattro",
+        "smoothed": "Condensatore inserito",
+        "smoothed_hint": "Si riempie dalla sorgente e alimenta l’apparecchio finché i diodi sono chiusi.",
+        "smoothed_bare": "Solo con un diodo: senza, nel circuito non c’è il condensatore.",
+        "capacitor": "Grandezza del condensatore",
+        "capacitor_hint": "Quanta carica prende per ogni volt.",
+        "load": "Resistenza dell’apparecchio",
+        "load_hint": "Più è piccola, più corrente assorbe l’apparecchio.",
+        "hertz": "Frequenza della sorgente",
+        "hertz_hint": "La rete elettrica in Europa ha 50 Hz. In un caricatore di oggi la corrente oscilla decine o centinaia di migliaia di volte al secondo.",
+        "drop": "Tensione che trattiene un diodo",
+        "drop_hint": "I normali diodi al silicio circa 0,7 V, i diodi Schottky circa 0,3 V. Con 0 V il diodo sarebbe perfetto.",
+        "mean_tile": "Tensione media all’apparecchio",
+        "current_tile": "Corrente media nell’apparecchio",
+        "ripple_tile": "Variazione della tensione",
+        "rule_tile": "Variazione secondo la regola pratica",
+        "rule_note": "vale solo per piccole variazioni dietro un condensatore",
+        "feeding_tile": "Tempo in cui alimenta la sorgente",
+        "status": {
+          "alternating": "Avanti e indietro: la tensione all’apparecchio va da {{low}} a {{high}} V e torna, {{pulses}} volte al secondo. In media non resta nulla.",
+          "pulsing": "Solo in avanti, ma a strappi: {{pulses}} volte al secondo la tensione sale a {{high}} V e ricade a zero.",
+          "rippled": "Sempre in avanti: la tensione all’apparecchio varia tra {{low}} e {{high}} V, {{pulses}} volte al secondo.",
+          "steady": "Quasi come da una pila: {{high}} V, e la tensione varia di meno di {{least}} V."
+        }
+      },
+      "sweet": {
+        "answer": "Quattro valvole e una riserva. Le valvole si chiamano diodi e lasciano passare la corrente in un solo verso. Quando la sorgente spinge, se ne aprono due; quando tira indietro, le altre due. Nell’apparecchio la corrente scorre entrambe le volte nello stesso verso. Nel mezzo la tensione cadrebbe a zero. Per questo dietro c’è la riserva, un condensatore: si riempie vicino a ogni cresta dell’onda e alimenta l’apparecchio fino alla successiva.",
+        "faster": "Più in fretta arrivano le onde, più piccola può essere la riserva. A 50 Hz due creste dietro il ponte distano 10 ms, a 100 000 Hz solo 5 µs. Perciò, con una frequenza 2000 volte più alta, la tensione varia con un condensatore da 1,1 µF tanto quanto a 50 Hz con 2200 µF.",
+        "charger": "Per questo un caricatore di oggi di solito raddrizza due volte. Prima la tensione di rete: 230 V alternati, 325 V alla cresta, diventano un’alta tensione continua. Un interruttore elettronico ne fa di nuovo corrente alternata, ora con decine o centinaia di migliaia di oscillazioni al secondo. Un piccolo trasformatore la porta alla tensione bassa, poi viene raddrizzata e livellata ancora una volta. Questa pagina calcola uno solo di questi stadi, a 12 V.",
+        "price": "Non è gratis. Un circuito simile richiede molti più componenti e, a parità di campo magnetico, più alta è la frequenza, più energia si perde nel nucleo del trasformatore. Per le basse tensioni si usano spesso diodi Schottky: commutano più in fretta e trattengono meno tensione.",
+        "history": "Il ponte di quattro diodi porta spesso il nome di Leo Graetz, che lo pubblicò nel 1897. Ma Karol Pollak lo aveva già brevettato in Gran Bretagna nel dicembre 1895.",
+        "link_mains": "Da dove viene l’avanti e indietro della rete:",
+        "link_lithium": "Che cosa fa poi la corrente continua nel telefono:"
+      },
+      "model": {
+        "valve": "Un diodo è per la corrente ciò che una valvola di non ritorno è per l’acqua: in un verso si apre, nell’altro resta chiuso. Un normale diodo al silicio trattiene circa 0,7 V. Nel modello questo valore è fisso.",
+        "bridge": "Un solo diodo lascia passare solo una semionda su due; nell’altra non scorre nulla. Quattro diodi ribaltano anche quella. In cambio la corrente ne trova sempre due sulla sua strada, e questo costa 1,4 V: dei 17,0 V alla cresta della sorgente restano 15,6 V.",
+        "turned": "La tensione all’apparecchio dietro quattro diodi, senza condensatore: l’onda della sorgente, una metà su due ribaltata, meno due diodi. Dove sarebbe sotto zero, tutti i diodi sono chiusi e l’apparecchio ha 0 V. In media sono 9,4 V, con un solo diodo 5,1 V.",
+        "store": "Il condensatore tiene pronta della carica. Quando la sorgente supera la sua tensione, i diodi si aprono e la sorgente lo riempie e intanto alimenta l’apparecchio. Quando scende di nuovo, i diodi si chiudono e lui alimenta da solo l’apparecchio. Nel frattempo la sua tensione cala.",
+        "rule": "All’incirca di tanto varia la tensione: il doppio con il doppio della corrente, la metà con un condensatore doppio o una frequenza doppia. La regola fa come se il condensatore alimentasse da solo l’apparecchio da cresta a cresta, e perciò dà un po’ troppo: con 2200 µF e 20 Ω 3,3 V, dove il modello dà 2,6 V. Più piccola è la variazione, meglio vale. Dietro un solo diodo il 2 sparisce.",
+        "transformer": "Questa è la tensione alternata che dà un avvolgimento attorno a un nucleo di ferro. A una frequenza più alta basta un nucleo più sottile per la stessa tensione, se le spire e il campo magnetico restano uguali. Nei vecchi alimentatori il trasformatore per 50 Hz costituiva la maggior parte del peso e dell’ingombro.",
+        "link_transformer": "Come passa la corrente in un trasformatore senza filo:",
+        "link_led": "Ci sono anche diodi che fanno luce:"
+      },
+      "computed": {
+        "how": "La pagina calcola con formule, senza passi di tempo, e mostra lo stato molto dopo l’accensione. Finché ci sono diodi aperti, la tensione all’apparecchio segue la sorgente. Resta da calcolare quando i diodi si chiudono e quando si riaprono.",
+        "lets_go": "In questo punto α dell’onda, oltre la cresta, i due diodi aperti si chiudono: da qui in poi la sorgente scenderebbe più in fretta di quanto l’apparecchio svuoti il condensatore. Con un solo diodo il 2 davanti alla tensione del diodo sparisce.",
+        "falls": "Poi l’apparecchio svuota da solo il condensatore, prima più in fretta, poi più lentamente. Nel tempo R per C la tensione scende al 37 %.",
+        "meets": "Dove questa curva incontra la successiva semionda che sale, i diodi si riaprono. La pagina cerca quel punto dimezzando sessanta volte l’intervallo possibile.",
+        "left_out": "Tralasciato: la sorgente e i fili qui non hanno resistenza. Un vero trasformatore appiattisce le creste, e il condensatore si riempie più lentamente e più a lungo. Un vero diodo trattiene un po’ più tensione con più corrente e ha bisogno di tempo per commutare. L’interruttore, il trasformatore e la regolazione di un caricatore sono descritti, ma non calcolati.",
+        "sources": "Le formule per le medie e gli 0,7 V sono in Wikipedia alla voce «Rectifier», la regola pratica alla voce «Ripple (electrical)». I 12 V della sorgente, 2200 µF e 20 Ω sono ipotesi di questa pagina."
+      },
+      "symbols": {
+        "U": "tensione all’apparecchio",
+        "crest": "tensione della sorgente alla cresta, 17,0",
+        "f": "frequenza",
+        "t": "tempo",
+        "UD": "tensione che trattiene un diodo, 0,7",
+        "dU": "variazione della tensione all’apparecchio",
+        "I": "corrente nell’apparecchio",
+        "C": "capacità del condensatore",
+        "E": "tensione alternata di un avvolgimento",
+        "N": "numero di spire",
+        "A": "sezione del nucleo",
+        "B": "campo magnetico massimo nel nucleo",
+        "R": "resistenza dell’apparecchio",
+        "alpha": "punto dell’onda in cui i diodi si chiudono",
+        "U0": "tensione quando i diodi si chiudono",
+        "waited": "tempo da quando i diodi sono chiusi"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rectifier_crest": "tensione della sorgente alla cresta, 17,0",
+        "rectifier_dU": "variazione della tensione all’apparecchio",
+        "rectifier_I": "corrente nell’apparecchio",
+        "rectifier_f": "frequenza",
+        "rectifier_C": "capacità del condensatore",
+        "rectifier_R": "resistenza dell’apparecchio",
+        "rectifier_alpha": "punto dell’onda in cui i diodi si chiudono",
+        "rectifier_UD": "tensione che trattiene un diodo",
+        "rectifier_mean": "tensione media all’apparecchio",
+        "rectifier_Um": "tensione massima all’apparecchio",
+        "rectifier_US": "tensione della sorgente come la indica uno strumento, 12",
+        "rectifier_g": "parte del tempo senza corrente",
+        "rectifier_q": "prodotto di frequenza, resistenza e capacità",
+        "rectifier_v": "parte della cresta che trattengono due diodi",
+        "rectifier_beta": "punto della semionda successiva in cui i diodi si aprono"
+      },
+      "cases": {
+        "rectifier": {
+          "four": {
+            "title": "Quattro diodi perfetti: 10,8 V in media",
+            "setting": "Quattro diodi che non trattengono tensione, senza condensatore.",
+            "reads": "La tensione media all’apparecchio.",
+            "why": "Verifica l’onda ribaltata con la formula dei manuali."
+          },
+          "one": {
+            "title": "Un diodo perfetto: la metà",
+            "setting": "Un diodo che non trattiene tensione, senza condensatore.",
+            "reads": "La tensione media all’apparecchio.",
+            "why": "Verifica che un solo diodo dia esattamente la metà di quattro perfetti."
+          },
+          "rule": {
+            "title": "Un apparecchio che assorbe poca corrente",
+            "setting": "Quattro diodi, 2200 µF, 50 Hz e un apparecchio da 200 Ω.",
+            "reads": "La variazione della tensione all’apparecchio.",
+            "why": "Verifica la variazione con la regola pratica. La regola lascia che il condensatore alimenti da solo fino alla cresta successiva e perciò dà un po’ troppo; da qui il margine ampio."
+          },
+          "crest": {
+            "title": "Due diodi sulla strada: al massimo 15,6 V",
+            "setting": "Quattro diodi da 0,7 V, senza condensatore, alla cresta dell’onda.",
+            "reads": "La tensione massima all’apparecchio.",
+            "why": "Verifica quanto costa il ponte.",
+            "step": "La cresta di un’onda sinusoidale è la radice di 2 per la tensione misurata. Da lì si tolgono, secondo la fonte citata, due diodi da 0,7 V ciascuno."
+          },
+          "gaps": {
+            "title": "Vuoti per il 5,3 % del tempo in tutto",
+            "setting": "Quattro diodi da 0,7 V, senza condensatore, dove la sorgente passa per lo zero.",
+            "reads": "La parte del tempo in cui tutti i diodi sono chiusi.",
+            "why": "Verifica quando i diodi si aprono e si chiudono.",
+            "step": "I diodi sono chiusi finché la sorgente è sotto 1,4 V. All’inizio e alla fine di ogni semionda ciò dura l’arcoseno di 1,4 su 17,0."
+          },
+          "fast": {
+            "title": "A 100 kHz bastano 1,1 µF",
+            "setting": "Quattro diodi, 1,1 µF, 100 kHz e un apparecchio da 20 Ω.",
+            "reads": "La variazione della tensione all’apparecchio.",
+            "why": "Verifica il trucco della pagina: la tensione varia di 2,6 V, quanto a 50 Hz con 2200 µF.",
+            "step": "I diodi si chiudono dove il condensatore da solo fornisce la corrente dell’apparecchio. Da lì la tensione cala finché la incontra la semionda successiva. I due punti sono stati calcolati reinserendo più volte il risultato, non come nella pagina."
+          }
+        }
+      }
+    }
+  }
+}

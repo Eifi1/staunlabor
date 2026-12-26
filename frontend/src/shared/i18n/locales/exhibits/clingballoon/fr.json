@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "clingballoon": {
+      "at": {
+        "rub": "On frotte un ballon sur les cheveux et on le pose contre le mur. Il y reste, sans colle et sans ficelle.",
+        "play": "Vous choisissez la charge, le ballon et le mur, puis vous laissez filer le temps. Observez ce que fait le ballon avant de tomber."
+      },
+      "view_scene": "Ballon contre le mur, avec la zone frottée et la charge contraire dans le mur",
+      "view_angle": "Angle dont le ballon a roulé, en fonction du temps",
+      "view_forces": "Poids et traction sur le ballon, avec leurs distances au point de contact",
+      "view_gap": "Traction du mur selon la distance de la zone frottée, avec le poids",
+      "play": {
+        "title": "Laissez le ballon accroché",
+        "hint": "Laissez filer le temps et suivez la zone frottée. Essayez ensuite un autre mur ou moins de charge.",
+        "caption": "L’arc coloré est la zone frottée avec sa charge (−). Dans le mur se trouve la charge contraire qu’elle fait apparaître (+). Les signes montrent où se trouve la charge et pâlissent quand elle diminue.",
+        "chart_caption": "D’abord le ballon roule lentement, puis de plus en plus vite. À la ligne pointillée, il tombe. S’il ne tient pas du tout, il n’y a pas de courbe.",
+        "time": "Temps depuis le frottement",
+        "time_hint": "Le déroulement est accéléré : il dure toujours autant jusqu’à la chute.",
+        "density": "Charge par mètre carré",
+        "density_hint": "Ce que porte la zone juste après le frottement. La valeur de départ est supposée ; nous n’avons trouvé aucune mesure pour un ballon frotté sur des cheveux.",
+        "spot": "Rayon de la zone frottée",
+        "spot_hint": "Une zone plus grande porte plus de charge et ramène mieux le ballon.",
+        "mass": "Masse du caoutchouc",
+        "mass_hint": "Le poids de l’air intérieur est porté presque entièrement par l’air autour. C’est le caoutchouc qui compte.",
+        "friction": "Coefficient de frottement",
+        "friction_hint": "À quel point le caoutchouc accroche au mur : 0 serait parfaitement glissant. Pour du caoutchouc sec sur du béton, Wikipédia donne 1,0 tant qu’il accroche.",
+        "half_life": "Demi-vie de la charge",
+        "half_life_hint": "Après ce temps, il reste la moitié de la charge. L’air humide la raccourcit. Nous ignorons sa durée pour un ballon au mur.",
+        "wall": "Mur",
+        "walls": {
+          "metal": "Métal",
+          "concrete": "Béton",
+          "plastic": "Polystyrène",
+          "paper": "Pile de papier"
+        },
+        "pull": "Traction du mur",
+        "least": "Traction minimale nécessaire",
+        "weight": "Poids",
+        "lasts": "Tient en tout",
+        "charge": "Charge de la zone",
+        "now": "Charge par m² maintenant",
+        "too_little": "trop peu",
+        "spark_note": "étincelles dès {{most}} environ",
+        "status": {
+          "never_rolls": "Il ne tient pas : le mur attire trop peu et le ballon roule aussitôt vers le bas.",
+          "never_slides": "Il ne tient pas : avec ce frottement, le mur attire trop peu et le ballon glisse aussitôt.",
+          "fresh": "Il tient, après avoir roulé de {{angle}}°. Dans ce modèle, il tombe après {{lasts}} min.",
+          "hangs": "Après {{time}} min, il a roulé de {{angle}}°. Il tombe après {{lasts}} min.",
+          "brink": "Il tient encore de justesse : après {{lasts}} min, il tombe.",
+          "fell_rolls": "Après {{lasts}} min, il a roulé et il est tombé. Il restait encore {{left}} % de la charge.",
+          "fell_slides": "Après {{lasts}} min, il a glissé et il est tombé. Il restait encore {{left}} % de la charge."
+        }
+      },
+      "scene": {
+        "time": "Après {{minutes}} min",
+        "pull": "Traction : {{force}}",
+        "weight": "Poids : {{force}}",
+        "angle": "A roulé de {{angle}}°",
+        "least": "Il faudrait : {{force}}"
+      },
+      "chart": {
+        "angle": "De combien le ballon a roulé",
+        "rolls": "Ici il roule et tombe",
+        "slides": "Ici il glisse et tombe",
+        "time": "Minutes depuis le frottement",
+        "pull": "Traction du mur (mN)",
+        "weight": "Poids du ballon (mN)",
+        "gap": "Distance au mur (cm)"
+      },
+      "model": {
+        "wall": "En frottant, des électrons passent des cheveux au ballon, et la zone frottée est chargée négativement. Le mur dans son ensemble n’est pas chargé. Mais dans chacune de ses molécules, les charges se décalent un peu, les positives vers le ballon, les négatives à l’opposé. Dans un métal, les électrons reculent même librement. Une charge contraire fait ainsi face à la zone.",
+        "image": "Un mur épais et plan agit comme une image de la charge dans un miroir, de signe contraire, aussi loin derrière la surface. Elle porte la fraction K de la charge : toute la charge pour un métal, 64 % pour le béton, 44 % pour le polystyrène, 17 % pour le papier.",
+        "pull_intro": "La zone et son image s’attirent. Tout près l’une de l’autre, elles seraient comme deux grandes plaques chargées. Au bord et quand la distance croît, une partie se perd.",
+        "pull": "À distance égale, la traction croît avec le carré de la charge : moitié de charge, un quart de la traction. Pour le ballon du début de la page, le mur tire avec 124 mN juste après le frottement, un peu plus de six fois son poids de 19,6 mN.",
+        "balance_intro": "Pourtant, le ballon ne reste pas simplement en place. Il ne touche le mur qu’en un point, et son poids agit bien en avant. Il roule donc un peu vers le bas. La zone se retrouve alors au-dessus du point de contact, et la traction qu’elle subit ramène le ballon.",
+        "caption": "Le point marque l’endroit du contact. Le poids W agit à la distance R de lui, la traction F plus haut de Rθ.",
+        "balance": "Autour du point de contact, les deux forces font tourner autant l’une que l’autre. L’angle, en radians, est donc le poids divisé par la traction. Juste après le frottement, cela fait ici 9°.",
+        "falls": "Quand la charge s’écoule, la traction faiblit et l’angle grandit. Mais en roulant, la zone s’éloigne aussi du mur, ce qui affaiblit encore la traction. Jusqu’à 26°, elle peut ramener ce ballon, pas au-delà. Alors le ballon part en roulant.",
+        "friction": "Le frottement porte le poids tant que le mur tire assez fort. Là aussi, c’est le poids divisé par la traction qui compte. S’il dépasse le coefficient de frottement, le ballon glisse avant de partir en roulant. Avec un coefficient de 0,2, cela arrive après 4,1 min, à 11°."
+      },
+      "computed": {
+        "gap_intro": "Le ballon rond ne touche qu’en un point. En moyenne, la zone est à une distance d du mur :",
+        "gap": "Sans rouler, ce serait 9 mm pour une zone de 7 cm de rayon. Juste avant que le ballon parte en roulant, c’est 23 mm.",
+        "share": "S additionne toutes les paires de charges de deux disques égaux, la zone et son image. Juste après le frottement, il reste 56 % de ce que donneraient de grandes plaques.",
+        "leak_intro": "Avec le temps, la charge s’écoule. Le modèle suppose qu’en des temps égaux disparaît toujours la même fraction :",
+        "leak": "Après chaque demi-vie T, il reste la moitié. La page trouve l’angle à chaque instant en coupant sans cesse en deux l’intervalle possible.",
+        "unknown": "Le modèle ne dit pas combien dure la demi-vie ; les 30 min du début sont un choix. Un groupe autour de Joshua Méndez Harper a laissé flotter librement dans l’air des grains chargés. Dans l’air sec, il a fallu 2 à 8 jours pour que la moitié de la charge disparaisse, dans l’air presque saturé un jour ou moins. Pour des travaux antérieurs sur des échantillons serrés ou attachés, il cite de quelques secondes à quelques heures. Il soupçonne que de la charge s’y écoulait aussi par le matériau.",
+        "assumed": "On suppose aussi un ballon de 14 cm de rayon, une zone ronde uniformément chargée et que sa distance moyenne vaille pour toutes ses parties. Devant du béton, la zone peut porter au plus 32 µC/m² environ, devant un métal 27 µC/m². Au-delà, le champ dépasse 3 MV/m et des étincelles jaillissent dans l’air.",
+        "left_out": "Sont laissés de côté : le col et la forme d’œuf du ballon, le caoutchouc qui adhère de lui-même au mur et freine le roulement, les murs qui conduisent un peu et agissent presque comme un métal, la charge hors de la zone et les courants d’air. De plus, un vrai ballon s’aplatit un peu contre le mur, ce qui freine aussi le roulement."
+      },
+      "sweet": {
+        "answer": "Parce qu’il amène le mur à l’attirer. Sa charge attire à elle la charge contraire du mur et repousse celle de même signe. La contraire est plus proche, l’attraction l’emporte donc. Le ballon est ainsi pressé contre le mur, et c’est seulement alors que le frottement peut porter son poids.",
+        "caption": "Traction du mur sur votre zone fraîchement frottée, tenue à plat devant le mur, et poids de votre ballon.",
+        "close": "Cela n’agit que de près. Pour le ballon du début de la page, le mur tire avec 127 mN à 1 cm, avec 33 mN à 5 cm et avec 12 mN seulement à 10 cm, moins que son poids.",
+        "early": "Et cela finit plus tôt qu’on ne le croit. Dans le modèle, ce ballon tombe après 12 min, avec encore 75 % de sa charge. Car la traction doit aussi empêcher le ballon de partir en roulant. Avec cette zone, il faut au moins 2,2 fois le poids.",
+        "home": "Vous pouvez le vérifier chez vous : là où le ballon touche le mur, tracez-y un trait visible de côté et regardez toutes les quelques minutes. Le modèle dit que le trait tourne lentement. Si le caoutchouc adhère un peu de lui-même, le trait peut aussi rester en place jusqu’à ce que le ballon tombe d’un coup.",
+        "water": "Un objet chargé attire aussi l’eau, mais surtout d’une autre façon :"
+      },
+      "symbols": {
+        "F": "la traction du mur sur la zone",
+        "W": "le poids du ballon",
+        "K": "la fraction de la charge que porte l’image",
+        "eps": "à quel point les charges du mur se laissent décaler (permittivité relative)",
+        "sigma": "la charge par mètre carré de la zone",
+        "eps0": "la constante électrique",
+        "a": "le rayon de la zone",
+        "S": "ce qui reste de la traction de grandes plaques",
+        "R": "le rayon du ballon",
+        "theta": "l’angle dont le ballon a roulé",
+        "d": "la distance moyenne de la zone au mur",
+        "h": "distance de la zone à son image, en rayons de la zone",
+        "s": "écart latéral de deux charges, en rayons de la zone",
+        "o": "la fraction de deux disques égaux qui se recouvre encore quand on les décale de s",
+        "sigma_t": "la charge par mètre carré au temps t",
+        "sigma_0": "la charge par mètre carré juste après le frottement",
+        "t": "le temps depuis le frottement",
+        "T": "la demi-vie de la charge"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "clingballoon_K": "la fraction de la charge que porte l’image",
+        "clingballoon_W": "le poids du ballon",
+        "clingballoon_sigma": "la charge par mètre carré de la zone",
+        "clingballoon_eps0": "la constante électrique",
+        "clingballoon_eps": "à quel point les charges du mur se laissent décaler (permittivité relative)",
+        "clingballoon_a": "le rayon de la zone",
+        "clingballoon_T": "la demi-vie de la charge",
+        "clingballoon_theta": "l’angle dont le ballon a roulé",
+        "clingballoon_F": "la traction du mur",
+        "clingballoon_mu": "le coefficient de frottement",
+        "clingballoon_p": "la traction sur chaque mètre carré de la zone",
+        "clingballoon_q": "la charge de toute la zone",
+        "clingballoon_d": "la distance de la zone au mur",
+        "clingballoon_E": "le champ auquel des étincelles jaillissent dans l’air",
+        "clingballoon_t": "le temps du frottement à la chute"
+      },
+      "cases": {
+        "clingballoon": {
+          "image": {
+            "title": "Image dans le béton : 0,636",
+            "setting": "Mur en béton, permittivité relative 4,5.",
+            "reads": "La fraction de la charge que porte l’image.",
+            "why": "Vérifie la réponse d’un mur qui ne conduit pas. Sans cette fraction, tout mur tiendrait aussi bien qu’un métal."
+          },
+          "pressure": {
+            "title": "Traction par mètre carré : 22,6 Pa",
+            "setting": "Mur en métal, 20 µC/m².",
+            "reads": "La traction par mètre carré tout près du mur.",
+            "why": "Vérifie l’intensité de la traction, dont tout le reste découle.",
+            "step": "Une grande surface chargée a le champ σ/(2ε₀). L’image dans le métal est une telle surface. Chaque mètre carré de la zone, de charge σ, subit donc σ fois ce champ."
+          },
+          "far": {
+            "title": "À un mètre de distance : 7,2 µN",
+            "setting": "Une zone de 3 cm de rayon avec 20 µC/m², à 1 m d’un mur en métal. La page règle la zone et le mur, pas la distance.",
+            "reads": "La traction du mur sur toute la zone.",
+            "why": "Vérifie comment la traction baisse avec la distance. De loin, la zone doit agir comme une charge ponctuelle. Elle ne l’est pas tout à fait, on admet donc un millième d’écart.",
+            "step": "La zone porte 56,5 nC. Son image est à 1 m derrière le mur, donc à 2 m de la zone. La loi de Coulomb donne la traction entre les deux."
+          },
+          "spark": {
+            "title": "L’air n’admet pas plus de charge : 26,6 µC/m²",
+            "setting": "Mur en métal.",
+            "reads": "La charge par mètre carré à laquelle des étincelles jaillissent dans l’air.",
+            "why": "Vérifie que les curseurs n’admettent que des charges possibles devant chacun de ces murs."
+          },
+          "slide": {
+            "title": "Mur glissant : il faut 98 mN",
+            "setting": "Ballon de 2 g, coefficient de frottement 0,2.",
+            "reads": "La plus faible traction à laquelle le ballon ne glisse pas encore.",
+            "why": "Vérifie l’autre façon de tomber : ici, le ballon glisse avant de partir en roulant.",
+            "step": "Le frottement porte au plus le coefficient multiplié par la traction. Pour porter le poids de 19,6 mN, le mur doit tirer cinq fois plus fort."
+          },
+          "lasts": {
+            "title": "Jusqu’à la chute : 12,2 min",
+            "setting": "Le ballon du début de la page, fraîchement frotté.",
+            "reads": "Combien de temps le ballon tient.",
+            "why": "Vérifie tout le modèle par un second calcul. Ce n’est pas une mesure ; la demi-vie de 30 min est elle aussi choisie. On admet un millième, car le second calcul est lui aussi approché.",
+            "step": "La zone et son image sont découpées en anneaux fins, et toutes les paires additionnées selon la loi de Coulomb. Le ballon tient tant que la traction multipliée par l’angle atteint le poids pour un angle quelconque. La traction baisse avec le carré de la charge, d’où la racine."
+          }
+        }
+      }
+    }
+  }
+}

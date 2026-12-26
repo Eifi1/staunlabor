@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "edgedetect": {
+      "view_grid": "A sinistra un’immagine con la griglia, a destra la risposta, sotto il calcolo per un pixel",
+      "view_disc": "Un disco chiaro e i suoi bordi: solo verticali, solo orizzontali, tutte le direzioni",
+      "labels": {
+        "picture": "Immagine",
+        "answer": "Risposta",
+        "disc": "Disco",
+        "across": "Bordi verticali",
+        "down": "Bordi orizzontali",
+        "strength": "Insieme"
+      },
+      "at": {
+        "pixels": "Per un computer un’immagine grigia è una tabella di numeri. Ogni numero è la luminosità di un pixel: 0 è nero, 255 è bianco. In nessun punto della tabella c’è una linea attorno alla casa.",
+        "grid": "Fate scorrere una griglia di nove numeri sull’immagine. In ogni punto nove pixel vengono combinati con i nove numeri e ne esce un numero nuovo. Altri nove numeri ricavano dalla stessa immagine un’immagine del tutto diversa."
+      },
+      "kernels": {
+        "copy": "Copia",
+        "blur": "Morbido",
+        "sharpen": "Nitido",
+        "outline": "Contorni",
+        "upright": "Bordi verticali",
+        "level": "Bordi orizzontali",
+        "own": "Numeri propri"
+      },
+      "pictures": {
+        "house": "Casa",
+        "disc": "Disco",
+        "sharp": "Bordo netto",
+        "soft": "Bordo sfumato"
+      },
+      "play": {
+        "title": "Nove numeri sull’immagine",
+        "hint": "Scegliete una griglia e toccate un pixel. Sotto le immagini c’è il suo calcolo. Fate scorrere la griglia: avanza pixel per pixel.",
+        "kernel": "Griglia",
+        "picture": "Immagine",
+        "noise": "Rumore",
+        "noise_hint": "Errori casuali su ogni pixel, come in una foto scattata al buio. Il numero è la loro grandezza tipica in livelli di luminosità.",
+        "column": "Colonna",
+        "row": "Riga",
+        "own_grid": "I vostri nove numeri",
+        "cell": "Riga {{row}}, colonna {{column}}: {{weight}}",
+        "weight": "Numero scelto",
+        "weight_hint": "Scegliete sopra una delle nove caselle e regolate qui il suo numero. Se tutte e nove danno zero, restano solo le differenze.",
+        "divisor": "Divisore",
+        "caption_change": "A destra è chiaro dove la risposta è grande; non si vede se sta sopra o sotto lo zero. Nero vuol dire zero. In basso: nove pixel per nove numeri, sommati e divisi.",
+        "caption_tone": "A destra la risposta è una nuova luminosità; sotto 0 resta nera, sopra 255 bianca. In basso: nove pixel per nove numeri, sommati e divisi."
+      },
+      "status": {
+        "change": "I numeri danno zero, eppure qui resta qualcosa: {{answer}}. La luminosità cambia.",
+        "cancel": "I numeri danno zero e qui tutto si annulla: la risposta è {{answer}}.",
+        "copy": "Conta solo il pixel centrale: {{from}} diventa {{to}}. L’immagine resta com’è.",
+        "keep": "Una superficie uniforme mantiene la sua luminosità. Qui {{from}} diventa {{to}}.",
+        "alter": "Dopo la divisione i numeri danno {{sum}}: anche le superfici uniformi cambiano luminosità. Qui {{from}} diventa {{to}}."
+      },
+      "figures": {
+        "answer": "Risposta qui",
+        "strength": "Bordo qui, ogni direzione",
+        "balance": "Somma dei nove numeri, divisa",
+        "gain": "Volte il rumore"
+      },
+      "model": {
+        "intro": "La griglia sta con il centro su un pixel e copre anche gli otto vicini. Ognuno dei nove numeri viene moltiplicato per la luminosità che ha sotto. Si chiamano pesi, perché dicono quanto conta un pixel.",
+        "sum": "I nove prodotti si sommano e si dividono. È la risposta per quel solo pixel; poi la griglia avanza.",
+        "tone": "Nove numeri uguali divisi per nove danno la media: l’immagine diventa morbida. Nella griglia «Nitido» il centro conta cinque volte e si sottraggono quattro vicini: le differenze crescono. In entrambi i casi i pesi danno uno e le superfici mantengono la loro luminosità.",
+        "nought": "Se i pesi danno zero, una superficie uniforme risponde con zero, chiara o scura che sia. È questo a fare della griglia un cercatore di bordi.",
+        "difference": "All’estremità sinistra del muro ci sono pixel da 150 a sinistra e da 205 a destra. La griglia sottrae la sinistra dalla destra. Resta la differenza: 55.",
+        "upright": "La griglia per i bordi verticali, presentata da Irwin Sobel e Gary Feldman nel 1968. La riga centrale conta doppio; divisa per 4, la risposta è esattamente il salto di luminosità dove due superfici uniformi si toccano lungo un bordo verticale. Un bordo morbido risponde più debolmente.",
+        "turned": "Questa griglia non vede un bordo orizzontale: lì la luminosità è uguale a sinistra e a destra. Per questo c’è la stessa griglia ruotata di un quarto di giro.",
+        "both": "Le due risposte insieme, come due lati di un angolo retto, danno la forza del bordo. La direzione conta ormai poco: un bordo inclinato di 45 gradi risponde solo il 6 % in più di uno diritto.",
+        "grain": "Una foto ha del rumore: ogni pixel sbaglia di poco. Anche queste sono differenze, e la griglia le prende per bordi.",
+        "gain": "Tanto rumore passa nella risposta, se ogni pixel sbaglia indipendentemente dagli altri.",
+        "compare": "La griglia «Contorni» risponde a un bordo diritto tra superfici uniformi con il triplo del salto, ma al rumore con 8,49 volte. Per «Bordi verticali» sono una volta e 0,87 volte. Rispetto al rumore, lì un bordo verticale risalta 3,3 volte di più. Alzate il rumore e confrontate."
+      },
+      "computed": {
+        "pictures": "Le immagini di questa pagina sono disegnate con dei numeri. La casa ha 48 × 36 pixel. Il bordo netto e quello sfumato sono due righe dell’articolo di Wikipedia sul riconoscimento dei contorni.",
+        "drawn": "Se i pesi danno zero, la pagina disegna la grandezza della risposta senza segno, altrimenti la risposta stessa. Al margine dell’immagine i pixel più esterni sostituiscono i vicini mancanti.",
+        "turn": "In matematica il procedimento si chiama convoluzione. Lì la griglia viene prima ruotata di mezzo giro. Qui sta come la vedete; per le due griglie dei bordi questo cambia solo il segno.",
+        "left_out": "Sono tralasciati i colori, le griglie più grandi e tutto ciò che viene dopo: decidere da quale valore una risposta conta come bordo, assottigliare i bordi spessi, unire i pezzi in linee."
+      },
+      "sweet": {
+        "answer": "Il computer non vede una linea, calcola una differenza. Se i nove numeri danno zero, le superfici uniformi spariscono, e dove la luminosità cambia resta qualcosa. Per bordi in ogni direzione l’esempio qui sotto usa due griglie.",
+        "caption": "La griglia dei bordi verticali lascia il disco aperto in alto e in basso, quella dei bordi orizzontali a sinistra e a destra. Insieme chiudono il cerchio.",
+        "limits": "Ma un bordo nell’immagine non è ancora il confine di una cosa. Anche un’ombra o un motivo cambia la luminosità. E non tutti i bordi sono chiari: quello netto risponde al massimo con 146, quello sfumato al massimo con 107. Dove mettere il limite, qualcuno deve deciderlo.",
+        "network": "Le reti neurali per le immagini lavorano con griglie di questo tipo, ma nessuno ne inserisce i numeri a mano. Una rete nota del 2012 aveva nel primo strato 96 griglie di 11 × 11 numeri per ciascuno dei tre colori. Imparò da 1,2 milioni di immagini. Dopo, molte di queste griglie rispondevano a strisce di una certa direzione, altre a macchie di colore.",
+        "perceptron_link": "Come una macchina impara i suoi pesi dagli errori:",
+        "cat": "David Hubel e Torsten Wiesel trovarono qualcosa di simile nel cervello dei gatti. Certe cellule nervose della corteccia visiva sono eccitate dalla luce su una striscia e frenate dalla luce subito accanto. Un bordo o un tratto nella direzione giusta le fa scattare. Una luce uniforme le lascia mute: eccitazione e inibizione si annullano, come con nove numeri che danno zero.",
+        "machbands_link": "E che cosa fa il nostro occhio di un passaggio di luminosità:"
+      },
+      "symbols": {
+        "g": "risposta nel pixel, in livelli di luminosità",
+        "xy": "colonna e riga del pixel",
+        "ij": "passi dal centro della griglia verso destra e verso il basso: −1, 0 o 1",
+        "w": "peso: il numero della griglia in quel punto, senza unità",
+        "f": "luminosità nell’immagine, da 0 a 255 livelli",
+        "d": "divisore, senza unità",
+        "Gx": "risposta della griglia dei bordi verticali, in livelli di luminosità",
+        "Gy": "risposta della griglia dei bordi orizzontali, in livelli di luminosità",
+        "G": "forza del bordo, in livelli di luminosità",
+        "r": "rumore nella risposta diviso per il rumore nell’immagine, senza unità"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "edgedetect_g": "risposta nel pixel, in livelli di luminosità",
+        "edgedetect_Gx": "risposta della griglia dei bordi verticali, in livelli di luminosità",
+        "edgedetect_G": "forza del bordo, in livelli di luminosità",
+        "edgedetect_r": "rumore nella risposta diviso per il rumore nell’immagine, senza unità",
+        "edgedetect_n": "posto del bordo, contando i pixel da 1",
+        "edgedetect_mean_g": "risposta media su tutta l’immagine, in livelli di luminosità",
+        "edgedetect_mean_f": "luminosità media dell’immagine, in livelli",
+        "edgedetect_h": "salto di luminosità al bordo, in livelli"
+      },
+      "cases": {
+        "edgedetect": {
+          "place": {
+            "title": "Dove sta il bordo",
+            "setting": "Il bordo netto: 5, 7, 6, 4, 152, 148, 149. Griglia dei bordi verticali.",
+            "reads": "Il punto medio tra i due pixel con le risposte più forti.",
+            "why": "Confronta la griglia con ciò che si vede: il bordo sta tra il 4° e il 5° pixel, cioè a 4,5."
+          },
+          "even": {
+            "title": "Il cielo vuoto",
+            "setting": "La casa, un pixel del cielo. La griglia di Prewitt, senza il centro doppio.",
+            "reads": "La risposta della griglia.",
+            "why": "Verifica che una superficie uniforme risponda con 0."
+          },
+          "average": {
+            "title": "Morbido, ma altrettanto chiaro",
+            "setting": "La casa, griglia «Morbido»: nove uno, divisi per 9.",
+            "reads": "La luminosità media di tutte le 1728 risposte.",
+            "why": "Verifica che pesi che danno uno lascino l’immagine altrettanto chiara in media: 138,9."
+          },
+          "step": {
+            "title": "Il muro della casa",
+            "setting": "La casa, estremità sinistra del muro. Griglia dei bordi verticali.",
+            "reads": "La risposta della griglia.",
+            "why": "Verifica che un bordo diritto risponda con il suo salto: 55.",
+            "step": "La fonte descrive la griglia come la differenza tra destra e sinistra, mediata su tre righe con i pesi 1, 2 e 1. In ogni riga la differenza è 205 meno 150. Quattro volte 55, diviso 4, dà 55."
+          },
+          "slant": {
+            "title": "Il tetto inclinato",
+            "setting": "La casa, bordo sinistro del tetto, 45 gradi.",
+            "reads": "Il bordo in ogni direzione, con entrambe le griglie.",
+            "why": "Verifica con quanta forza risponde un bordo inclinato: 95,5 per un salto di 90.",
+            "step": "La fonte unisce le due risposte secondo Pitagora. A un bordo di 45 gradi solo i pesi 1 e 2 di ogni griglia hanno di fronte un pixel diverso: entrambe rispondono con 3 per 90, diviso 4, cioè 67,5. Insieme fanno 95,5."
+          },
+          "noise": {
+            "title": "La media di nove pixel",
+            "setting": "La casa, griglia «Morbido».",
+            "reads": "Volte il rumore.",
+            "why": "Verifica che la media di nove pixel riduca il rumore a un terzo: 0,333.",
+            "step": "La fonte lo dice per ogni media: la sua dispersione è quella di un singolo valore divisa per la radice quadrata del loro numero. Con nove pixel è un terzo."
+          }
+        }
+      }
+    }
+  }
+}

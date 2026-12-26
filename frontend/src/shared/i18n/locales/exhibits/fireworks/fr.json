@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "fireworks": {
+      "at": {
+        "shell": "Une bombe d’artifice est une boule de papier ou de carton. À l’intérieur, de petites pastilles, les étoiles, entourent une charge. Tout en haut, elle éclate : la charge allume les étoiles et les projette de tous côtés.",
+        "you": "Ici, vous faites éclater une telle bombe. Vous choisissez sa taille, la vitesse des étoiles et si elles partent toutes aussi vite. Et vous pouvez enlever l’air."
+      },
+      "view_scene": "Le feu d’artifice vu de côté : les étoiles avec leurs traînées, le contour de la boule, le lieu de l’éclatement et le centre qui descend",
+      "view_chart": "La largeur de la boule au fil du temps, avec et sans air",
+      "view_trick": "La même bombe sans et avec air, cinq contours chacune à intervalles égaux",
+      "scene": {
+        "after": "{{s}} s après l’éclatement",
+        "burnt": "éteintes après {{s}} s",
+        "metres": "{{m}} m"
+      },
+      "chart": {
+        "axis": "Largeur de la boule en mètres",
+        "foot": "Secondes après l’éclatement",
+        "air": "avec air",
+        "free": "sans air",
+        "caption": "Le point avance avec le temps sur la ligne du feu montré. La ligne pointillée est la largeur qu’une association professionnelle donne pour cette bombe."
+      },
+      "trick": {
+        "free": "sans air",
+        "air": "avec air",
+        "wide": "{{m}} m de large",
+        "caption": "La bombe de 14 cm à 97 m/s, deux fois à la même échelle. 0,38 s séparent deux contours. Les points sont les centres."
+      },
+      "play": {
+        "title": "Faire éclater une bombe",
+        "hint": "Enlevez l’air : cela reste-t-il rond ? Puis faites partir les étoiles à des vitesses inégales.",
+        "caption": "Les trajectoires sont à l’échelle, les étoiles dessinées bien plus grandes. La croix est le lieu de l’éclatement, le petit cercle le centre de la boule. En tirets, le contour pour des étoiles parties exactement à la même vitesse. L’échelle s’adapte au feu.",
+        "shell": "Diamètre de la bombe",
+        "colour": "Couleur des étoiles",
+        "metals": {
+          "strontium": "Rouge : strontium",
+          "sodium": "Jaune : sodium",
+          "barium": "Vert : baryum",
+          "copper": "Bleu : cuivre",
+          "aluminium": "Blanc : aluminium"
+        },
+        "air": "Avec air",
+        "air_hint": "Désactivé, plus rien ne freine. La pesanteur reste.",
+        "speed": "Vitesse des étoiles",
+        "speed_hint": "C’est à cette vitesse qu’elles quittent la bombe à l’instant de l’éclatement.",
+        "take_fit": "Adaptée à la bombe : {{v}} m/s",
+        "scatter": "Inégalité, jusqu’à ±",
+        "scatter_hint": "C’est l’écart maximal des étoiles par rapport à la vitesse choisie.",
+        "drift": "Vitesse propre de la bombe",
+        "drift_hint": "C’est la vitesse qu’elle a encore de côté quand elle éclate. À 0, elle éclate au sommet d’un tir vertical.",
+        "status": {
+          "round": "Pour ainsi dire ronde : en s’éteignant, la boule est large de {{wide}} m et haute de {{high}} m, et son centre est tombé de {{fall}} m.",
+          "free": "Exactement ronde : en s’éteignant, la boule est large de {{wide}} m et haute de {{high}} m, et son centre est tombé de {{fall}} m.",
+          "dented": "Plus tout à fait ronde : en s’éteignant, la figure est large de {{wide}} m et haute de {{high}} m, et son centre est tombé de {{fall}} m.",
+          "scattered_air": "Étoiles de vitesse inégale : en s’éteignant, elles sont entre {{near}} et {{far}} m du centre. Sans air, ce serait entre {{free_near}} et {{free_far}} m.",
+          "scattered_free": "Étoiles de vitesse inégale sans air : en s’éteignant, elles sont entre {{near}} et {{far}} m du centre."
+        },
+        "width": "Largeur de la boule",
+        "height": "Hauteur de la boule",
+        "outline_note": "contour en tirets, à la fin",
+        "free": "Largeur sans air",
+        "table": "Largeur habituelle",
+        "table_note": "chiffre de l’association, valeur médiane",
+        "near": "Étoile la plus proche",
+        "far": "Étoile la plus éloignée",
+        "centre_note": "du centre, à la fin",
+        "fall": "Chute du centre",
+        "aside": "Déplacement latéral du centre",
+        "end": "Vitesse finale",
+        "end_note": "une étoile partie de côté",
+        "burn": "Durée de combustion",
+        "up": "Hauteur de l’éclatement"
+      },
+      "model": {
+        "intro": "Dans le modèle, la charge projette chaque étoile à la même vitesse, mais dans une autre direction. Après une seconde, toutes sont donc allées aussi loin, après deux aussi. Tous les points à égale distance d’un lieu forment une sphère.",
+        "free": "Sans air, une étoile a deux chemins derrière elle : le chemin droit dans sa direction, et la chute. Le premier a la même longueur pour toutes, la seconde est la même pour toutes. La chute déplace la boule, elle ne la déforme pas.",
+        "flying": "Si la bombe vole encore en éclatant, toutes les étoiles ont cette vitesse en plus. Sans air, la boule se déplace alors d’un bloc et reste ronde.",
+        "air": "L’air freine avec le carré de la vitesse. Des chercheurs ont trouvé en 2006 le coefficient 0,5 sur une étoile en feu, tirée à la verticale et filmée. Comme l’air freine autant dans toutes les directions, la boule reste presque ronde, mais bien plus petite.",
+        "colour": "La couleur vient d’un métal dans l’étoile : le strontium brûle rouge, le sodium jaune, le baryum vert, le cuivre bleu, l’aluminium blanc. Dans ce modèle, elle ne change que l’image. En réalité, des mélanges différents brûlent aussi plus ou moins vite ; les durées utilisées ici ont été mesurées sur des étoiles argentées.",
+        "to_flamecolour": "D’où un métal tire sa couleur, on le voit ici :",
+        "to_thunder": "On entend la détonation après avoir vu la lumière : à 300 m, environ 0,9 s plus tard. Ce que le son fait encore en route se voit ici :"
+      },
+      "computed": {
+        "steps": "Chacune des 160 étoiles est calculée séparément, en soixante pas, de son départ à son extinction. Leurs directions sont réparties régulièrement sur la sphère. Le contour en tirets vient de 72 autres, parties dans le plan de l’image exactement à la vitesse choisie. Votre navigateur fait tout ; rien n’est enregistré ni envoyé.",
+        "shells": "La masse, le diamètre et la durée de combustion des étoiles viennent de mesures de 2006, pour quatre tailles de bombes japonaises. La hauteur à laquelle elles éclatent et leur largeur figurent dans un tableau de l’association pyrotechnique japonaise. Nous prenons le milieu de ses fourchettes.",
+        "speed": "Aucune des sources ne dit à quelle vitesse partent les étoiles de ces bombes. Nous l’avons calculée : c’est la vitesse à laquelle une étoile atteint le bord de la boule habituelle pendant qu’elle brûle. La pesanteur est ici laissée de côté.",
+        "compared": "Pour les quatre bombes, on obtient 28, 60, 97 et 101 m/s. En 1957, T. Shimizu a calculé 50 à 130 m/s d’après des photographies de bombes qui éclatent ; les siennes avaient à peu près la taille des deux du milieu ici. Son air freine un cinquième plus fort que le nôtre.",
+        "left_out": "On laisse de côté qu’une étoile devient plus petite et plus légère en brûlant. L’air la freine alors de plus en plus : si elle se consumait régulièrement jusqu’à disparaître, la boule resterait plus petite d’environ un sixième pour le même départ. Pour les boules du tableau, les étoiles devraient alors partir 28 à 48 % plus vite ; pour la bombe de 14 cm, à environ 141 m/s, au-dessus de la fourchette de Shimizu. Manquent aussi le vent, la rotation de la bombe et une enveloppe qui cède d’abord d’un côté. Le curseur des vitesses inégales en tient lieu."
+      },
+      "sweet": {
+        "equal": "Le feu d’artifice est rond parce qu’aucune direction n’est favorisée : toutes les étoiles partent aussi vite, donc toutes sont toujours aussi loin.",
+        "fall": "La pesanteur n’y change rien, car elle accélère toutes les étoiles de la même façon. Sans air, le centre descend de 17,7 m en 1,9 s, avec air de 8,5 m.",
+        "evens": "L’air aide même la boule : ce qui part plus vite est freiné plus fort. Si au départ les étoiles s’écartent jusqu’à 30 % de la vitesse choisie, à la fin leurs distances ne s’écartent plus que de −19 à +14 %. Et il freine tôt : la moitié de la largeur est atteinte après 0,6 s sur 1,9 s."
+      },
+      "symbols": {
+        "r": "position d’une étoile depuis l’éclatement",
+        "v": "vitesse des étoiles au départ",
+        "vt": "vitesse d’une étoile, avec sa direction",
+        "t": "temps depuis l’éclatement",
+        "n": "direction de l’étoile, de longueur 1",
+        "g": "accélération de la pesanteur, 9,8 m/s² vers le bas",
+        "k": "freinage par l’air par mètre parcouru",
+        "rho": "masse volumique de l’air, 1,205 kg/m³",
+        "CD": "coefficient de traînée d’une étoile, 0,5",
+        "A": "section de l’étoile",
+        "m": "masse de l’étoile",
+        "B": "largeur de la boule à l’extinction",
+        "T": "durée de combustion d’une étoile"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fireworks_v": "vitesse des étoiles au départ",
+        "fireworks_k": "freinage par l’air par mètre parcouru",
+        "fireworks_T": "durée de combustion d’une étoile",
+        "fireworks_B": "largeur de la boule à l’extinction",
+        "fireworks_rho": "masse volumique de l’air, 1,205 kg/m³",
+        "fireworks_CD": "coefficient de traînée d’une étoile, 0,5",
+        "fireworks_g": "accélération de la pesanteur, 9,8 m/s²",
+        "fireworks_pull": "force de l’air par mètre carré de section, divisée par le carré de la vitesse",
+        "fireworks_h": "hauteur maximale de l’étoile",
+        "fireworks_s": "chute du centre",
+        "fireworks_d": "déplacement latéral du centre",
+        "fireworks_u": "vitesse de la bombe à l’éclatement"
+      },
+      "cases": {
+        "fireworks": {
+          "speed": {
+            "title": "La vitesse de départ des étoiles",
+            "setting": "Bombe de 14 cm, boule habituelle large de 155 m, combustion de 1,9 s.",
+            "reads": "La vitesse de départ qui découle de la largeur de la boule. On la compare au milieu des 50 à 130 m/s que Shimizu a calculés d’après des photographies.",
+            "why": "Notre valeur tombe dans la fourchette de Shimizu, tant que l’étoile ne rétrécit pas en brûlant. Pour de nombreuses charges, la source ne donne que cette large fourchette, d’où la grande tolérance : elle va juste jusqu’à ses extrémités."
+          },
+          "pull": {
+            "title": "À quel point l’air freine",
+            "setting": "Air de 1,205 kg/m³, coefficient 0,5.",
+            "reads": "Le nombre par lequel on multiplie le carré de la vitesse, 0,366 chez Shimizu.",
+            "why": "Deux mesures sur des étoiles différentes, à un demi-siècle d’écart. La sienne est plus haute d’un cinquième."
+          },
+          "shot": {
+            "title": "Une étoile tirée à la verticale",
+            "setting": "Une étoile de 22 mm et 8,48 g à 91 m/s. Elle est plus grande que celles de cette page ; seule sa vitesse est réglée.",
+            "reads": "Jusqu’où elle monte. La hauteur filmée, environ 90 m, est lue sur le diagramme de l’article.",
+            "why": "Vérifie ensemble l’air et la pesanteur. Le coefficient vient du même essai : la hauteur n’est donc pas une preuve indépendante, mais elle en est une contre les erreurs de calcul."
+          },
+          "width": {
+            "title": "369 m de large sans air",
+            "setting": "Bombe de 14 cm, 97 m/s, sans air.",
+            "reads": "La largeur de la boule quand les étoiles s’éteignent.",
+            "why": "Le cœur de la page : la pesanteur n’apparaît pas dans la largeur.",
+            "step": "L’étoile de droite va à 97 m/s · 1,9 s = 184,3 m, celle de gauche aussi. Ensemble, cela fait 368,6 m."
+          },
+          "fall": {
+            "title": "Le centre tombe comme une pierre",
+            "setting": "Bombe de 14 cm, 97 m/s, sans air.",
+            "reads": "De combien le centre de la boule est descendu quand les étoiles s’éteignent.",
+            "why": "Montre que la pesanteur ne fait que déplacer la boule.",
+            "step": "L’étoile vers le haut et celle vers le bas sont toutes deux ½ · 9,8 m/s² · (1,9 s)² = 17,69 m plus bas que sans pesanteur. Le milieu entre elles aussi, donc."
+          },
+          "drift": {
+            "title": "La bombe volait encore",
+            "setting": "Bombe de 14 cm, 97 m/s, vitesse propre 30 m/s, sans air.",
+            "reads": "De combien le centre de la boule s’est déplacé de côté.",
+            "why": "La boule est aussi large que sans cette vitesse, elle est seulement ailleurs.",
+            "step": "Chaque étoile a en plus 30 m/s de côté. En 1,9 s, cela fait 57 m pour toutes."
+          }
+        }
+      }
+    }
+  }
+}

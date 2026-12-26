@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "headon": {
+      "at": {
+        "road": "Sur une route, deux voitures roulent droit l’une vers l’autre. En dessous, une voiture pareille à la vôtre roule contre un mur rigide. Tout suit la même horloge.",
+        "you": "Vous réglez la masse et la vitesse des deux, et la vitesse de la voiture contre le mur. Quel choc est le plus dur pour votre voiture ?"
+      },
+      "view_crash": "En haut, deux voitures qui se heurtent ; en bas, votre voiture contre un mur",
+      "view_line": "Les vitesses des deux voitures et de l’épave sur une ligne",
+      "view_bars": "Ce qu’absorbe l’avant d’une voiture lors de trois chocs",
+      "scene": {
+        "wall": "mur rigide"
+      },
+      "bars": {
+        "each": "À {{speed}} chacune, de face : un avant",
+        "single": "Contre le mur à {{speed}} km/h",
+        "twice": "Contre le mur à {{twice}} km/h",
+        "caption": "Deux voitures égales se heurtent : chaque avant absorbe autant d’énergie que contre le mur à la même vitesse. À vitesse double, c’est quatre fois plus."
+      },
+      "line": {
+        "axis": "Vitesse en km/h, positive vers la droite",
+        "own": "votre voiture : de {{change}} km/h",
+        "other": "l’autre : de {{change}} km/h",
+        "caption": "Points : les deux voitures avant le choc. Le trait vertical, visible après le choc, est l’épave. Une voiture repoussée change de vitesse de plus que ce qu’elle roulait."
+      },
+      "play": {
+        "title": "Laissez-les se heurter",
+        "hint": "Laissez d’abord le choc se produire avec les valeurs de la page. Cherchez ensuite la vitesse contre le mur qui est aussi dure. Puis alourdissez l’autre voiture.",
+        "match": "Mur aussi dur",
+        "caption": "Ralenti 25 fois, tout à la même échelle. En haut à gauche votre voiture, en bas la même contre le mur. Le dessin ne plie aucun avant de plus de 1 m ; les chiffres, eux, continuent.",
+        "own_kg": "Masse de votre voiture",
+        "own_kmh": "Vitesse de votre voiture",
+        "other_kg": "Masse de l’autre",
+        "other_kg_hint": "Au-delà de 3500 kg, elle est dessinée en camion.",
+        "other_kmh": "Vitesse de l’autre",
+        "other_kmh_hint": "0 veut dire : elle est garée, sans frein.",
+        "wall_kmh": "Vitesse contre le mur",
+        "wall_kmh_hint": "Le mur ne cède pas.",
+        "tiles": "Après le choc",
+        "own_change": "Changement de vitesse de votre voiture",
+        "own_kj": "Énergie dans votre avant",
+        "own_crush": "Votre avant raccourcit de",
+        "other_change": "Changement de vitesse de l’autre",
+        "other_kj": "Énergie dans l’autre avant",
+        "other_crush": "L’autre avant raccourcit de",
+        "wall_kj": "Contre le mur : énergie dans l’avant",
+        "wall_crush": "Contre le mur : l’avant raccourcit de",
+        "status": {
+          "ready": "Les trois voitures sont prêtes.",
+          "runs": "Elles roulent, et les avants vont se plier.",
+          "changes": "La vitesse de votre voiture change de {{own}} km/h, celle de l’autre de {{other}} km/h.",
+          "stands": "L’épave reste pratiquement là où les deux se sont rencontrées.",
+          "onward": "L’épave continue à {{drift}} km/h dans votre sens.",
+          "back": "L’épave part à {{drift}} km/h contre votre sens.",
+          "same": "Contre le mur à {{wall}} km/h, le choc est aussi dur pour votre voiture dans ce modèle.",
+          "nearly": "Contre le mur à {{wall}} km/h, le choc est presque aussi dur pour votre voiture.",
+          "harder": "Contre le mur à {{wall}} km/h, votre avant doit absorber {{times}} fois cette énergie.",
+          "gentler": "Contre le mur à {{wall}} km/h, c’est plus doux pour votre voiture : dans le choc avec l’autre, votre avant absorbe {{times}} fois cette énergie."
+        }
+      },
+      "model": {
+        "intro": "Dans ce modèle, les deux voitures s’accrochent et forment ensuite une seule épave. La quantité de mouvement (masse fois vitesse) est conservée. Ce qui vient de gauche compte en positif, ce qui vient de droite en négatif.",
+        "wreck": "La somme des deux quantités de mouvement, divisée par la masse totale, donne la vitesse de l’épave. À masses et vitesses égales, elles s’annulent et l’épave est à l’arrêt.",
+        "changes": "Voilà de combien change la vitesse de chaque voiture. Pour votre propre changement, c’est la masse de l’autre qui compte : plus elle est lourde, plus il est grand.",
+        "numbers": "Deux voitures de 1400 kg à 50 km/h chacune : chacune change de vitesse de 50 km/h, de 50 à 0. Contre le mur à 50 km/h, c’est pareil. Qui heurte à 100 km/h une voiture égale garée ne change aussi que de 50 km/h, car l’autre glisse avec elle.",
+        "lighter": "Si une voiture est plus légère, le choc est plus dur pour elle. Avec 1000 kg contre 2000 kg à 50 km/h chacune, ce sont 66,7 km/h pour la légère et 33,3 km/h pour la lourde. Contre un camion de 12 t, ce sont 87,0 km/h pour une voiture de 1800 kg et 13,0 km/h pour le camion.",
+        "energy": "Voilà l’énergie de mouvement perdue dans le choc. Dans ce modèle, les deux avants l’absorbent en entier.",
+        "share": "À 50 km/h chacune et 1400 kg, cela fait 270 kJ, répartis sur deux avants : 135 kJ pour chacun. Contre le mur à 100 km/h, un seul avant doit absorber 540 kJ, quatre fois plus.",
+        "to_airbag": "Comment la zone de déformation et la ceinture freinent la personne, un autre objet le montre :"
+      },
+      "computed": {
+        "intro": "Pour les vitesses, la quantité de mouvement suffit. Pour que le film sache de combien un avant se plie, il faut supposer quelque chose sur sa raideur.",
+        "front": "La supposition : un avant repousse d’autant plus fort qu’il est plié, comme un ressort qui ne rebondit pas. Le pliage se déroule alors comme un quart d’oscillation.",
+        "stiff": "La raideur vient d’un seul essai de l’agence américaine NHTSA : après un choc contre un mur à 56,66 km/h, une voiture était plus courte de 44,7 cm. On suppose aussi qu’à vitesse égale, toutes les voitures cèdent autant contre le mur ; une lourde a donc l’avant plus raide. Cela fait 39 cm à 50 km/h et 79 cm à 100 km/h, et le pliage dure toujours 45 ms.",
+        "each": "Avec ces suppositions, chaque avant absorbe exactement autant que si sa voiture heurtait un mur à la vitesse dont elle change. Pour deux voitures égales, elles sont inutiles : il suffit qu’elles soient égales.",
+        "source": "Les formules et les exemples du camion viennent de Leonard Evans, « Traffic Safety » (2004). Lui aussi dit que deux voitures égales qui se heurtent ressemblent presque à une seule qui fonce dans un miroir devant un mur.",
+        "left_out": "Sont laissés de côté : le rebond, le freinage, le frottement de la route après le choc, les chocs obliques ou décalés, les avants qui passent l’un sur l’autre et la fin de la zone de déformation. Les vraies voitures s’enfoncent l’une dans l’autre et partent en tournant, ce n’est donc jamais exactement comme contre le mur. Cette page ne dit pas ce qu’une personne supporte."
+      },
+      "sweet": {
+        "mirror": "Imaginez une mince cloison entre deux voitures égales. Les deux côtés poussent aussi fort, donc elle ne bouge pas. Vous pouvez l’enlever ou la faire en béton : pour chaque voiture, c’est la même chose qu’un mur à sa propre vitesse.",
+        "hundred": "Alors d’où viennent les 100 ? C’est la vitesse à laquelle les deux se rapprochent. Mais il y a aussi deux avants qui se plient. Le mur n’aide pas : là, un seul avant doit tout absorber.",
+        "unequal": "Si les masses diffèrent, la cloison imaginée voyage avec l’épave. Vue d’elle, chaque voiture heurte un mur immobile à la vitesse dont elle change, la légère donc plus vite. Ce n’est que contre quelque chose de bien plus lourd qu’on approche de 100 en roulant à 50 chacun."
+      },
+      "symbols": {
+        "V": "vitesse de l’épave",
+        "m1": "masse de votre voiture",
+        "m2": "masse de l’autre voiture",
+        "v1": "vitesse de votre voiture avant le choc",
+        "v2": "vitesse de l’autre, en sens inverse",
+        "dv1": "changement de vitesse de votre voiture",
+        "dv2": "changement de vitesse de l’autre voiture",
+        "E": "énergie de mouvement perdue",
+        "mu": "masse réduite, calculée avec les deux masses",
+        "F": "force avec laquelle l’avant repousse",
+        "k": "raideur de l’avant",
+        "x": "de combien l’avant est plié",
+        "omega": "mesure de la rapidité du pliage",
+        "m": "masse d’une voiture",
+        "dv": "changement de vitesse de cette voiture",
+        "t": "temps depuis le contact",
+        "E1": "énergie dans votre avant",
+        "E2": "énergie dans l’autre avant"
+      }
+    },
+    "checks": {
+      "cases": {
+        "headon": {
+          "forty": {
+            "setting": "Deux voitures égales à 40 km/h chacune.",
+            "title": "Voitures égales : 40 km/h",
+            "reads": "De combien change la vitesse de votre voiture.",
+            "why": "Vérifie le cœur de la page : le changement est la vitesse propre, pas la somme."
+          },
+          "truck": {
+            "setting": "1800 kg contre un camion de 12 t, à 50 km/h chacun.",
+            "title": "Contre le camion : 87,0 km/h",
+            "reads": "De combien change la vitesse de la voiture.",
+            "why": "Vérifie des masses inégales sur l’exemple du livre. Le calcul donne 86,96."
+          },
+          "small": {
+            "setting": "900 kg contre un camion de 12 t, à 50 km/h chacun.",
+            "title": "La voiture deux fois plus légère : 93,0 km/h",
+            "reads": "De combien change la vitesse de la voiture.",
+            "why": "Vérifie que la voiture plus légère s’en sort moins bien. Le calcul donne 93,02."
+          },
+          "double": {
+            "setting": "1000 kg contre 2000 kg, à 40 miles par heure chacune (64,4 km/h).",
+            "title": "Deux fois plus légère : 53 miles par heure",
+            "reads": "De combien change la vitesse de la voiture légère.",
+            "why": "Vérifie le rapport de deux à un sur une seconde source. Elle arrondit au mile ; le calcul donne 53,3."
+          },
+          "parked": {
+            "setting": "À 100 km/h dans une voiture égale garée.",
+            "title": "La voiture garée : 50 km/h",
+            "reads": "De combien change la vitesse de votre voiture.",
+            "why": "Vérifie que seule compte la vitesse à laquelle les deux se rapprochent.",
+            "step": "La source dit que ce choc équivaut à celui de deux voitures à 50 chacune. Là, chaque voiture s’arrête, sa vitesse change donc de 50 km/h."
+          },
+          "energy": {
+            "setting": "Deux voitures de 1400 kg à 50 km/h chacune.",
+            "title": "Dans les deux avants : 270 kJ",
+            "reads": "Combien d’énergie les deux avants absorbent ensemble.",
+            "why": "Vérifie que les parts des deux avants font ensemble l’énergie de mouvement perdue.",
+            "step": "La masse réduite est 1400 · 1400/2800 = 700 kg. Les deux se rapprochent à 100 km/h, soit 27,78 m/s. Cela donne 270,1 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "headon_m1": "masse de votre voiture",
+        "headon_m2": "masse de l’autre voiture",
+        "headon_v1": "vitesse de votre voiture avant le choc",
+        "headon_v2": "vitesse de l’autre, en sens inverse",
+        "headon_dv1": "changement de vitesse de votre voiture",
+        "headon_E": "énergie de mouvement perdue",
+        "headon_mu": "masse réduite, calculée avec les deux masses"
+      }
+    }
+  }
+}

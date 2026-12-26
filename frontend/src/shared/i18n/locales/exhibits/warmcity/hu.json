@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "warmcity": {
+      "at": {
+        "night": "Tiszta nyári éjszaka. A város előtti réten hűvös van, a házak között még meleg. A svájci városokban a MeteoSwiss szerint éjjel akár 5–7 °C-kal melegebb van, mint a környéken.",
+        "page": "Itt Ön építi meg az utcát: milyen magasak a házak, miből vannak, mennyi víz párolog. Balra a város, jobbra a rét, és mindkettőnek ugyanaz a derült napja van. Minden hőmérséklet számított, nem mért."
+      },
+      "view_scene": "Balra utca két ház között, jobbra rét, fölöttük a levegő hőmérséklete, alattuk nyilak a talaj hőjéhez",
+      "view_day": "A levegő hőmérséklete a városban, a rét fölött és a tetők fölött a nap folyamán",
+      "view_causes": "Sávok: mennyivel melegíti éjfélkor a levegőt minden ok egyedül, és mind együtt",
+      "scene": {
+        "town": "Város",
+        "meadow": "Rét",
+        "surface": "Felszín {{celsius}}",
+        "takes": "felvesz: {{watts}}",
+        "gives": "lead: {{watts}}"
+      },
+      "chart": {
+        "town": "Levegő a városban, °C",
+        "meadow": "Levegő a rét fölött",
+        "above": "Levegő a tetők fölött",
+        "hour": "A nap órája"
+      },
+      "causes": {
+        "stone": "Csak a kő a rét talaja helyett",
+        "dry": "Csak a hiányzó párolgás",
+        "walls": "Csak a házak kétoldalt",
+        "dark": "Csak a sötétebb szín",
+        "together": "Minden együtt: az Ön városa"
+      },
+      "play": {
+        "title": "Építse meg a várost",
+        "hint": "Éjfél van. Hagyja lefutni a napot, és nézze meg, mikor vesz fel hőt a kő, és mikor adja le. Aztán próbálja a városi éjszakát olyan hűvössé tenni, mint a rétit.",
+        "caption": "Fent a levegő, lent a talaj hője, a városnál a falakkal együtt, az alapterület minden négyzetméterére. A nyíl mutatja, merre áramlik. A felszínek színe kéktől (5 °C) pirosig (45 °C) tart.",
+        "chart_caption": "Minden nap olyan, mint az előző. A tetők fölötti levegő a városnál és a rétnél ugyanaz, és itt adott.",
+        "walls": "A házak magassága utcaszélességben",
+        "walls_hint": "Az 1 azt jelenti: olyan magasak, amilyen széles az utca. 0-nál a város üres kőtér.",
+        "stone": "Mennyi hőt tárol a kő",
+        "stone_hint": "A hőelnyelési tényező J/(m²·K·√s)-ban. A tégláé 1000–1600, a tömör betoné 2000, a gránité 2000–3000. A rét talajáé itt 700.",
+        "green": "Párolgás a városban",
+        "green_hint": "Az elnyelt napenergia mekkora része párologtat vizet, ahelyett hogy a várost melegítené. A réten ez itt 60 %.",
+        "wind_m_s": "Szél",
+        "wind_m_s_hint": "A szél gyorsabban viszi el a hőt, a városban és a réten is. 8 m/s-nál a kiinduló város éjfélkor már csak 2,3 fokkal melegebb.",
+        "sun_w_m2": "Napsütés délben",
+        "sun_w_m2_hint": "Ennyi esik délben a nyílt talaj minden négyzetméterére. 6 és 18 órakor itt nulla.",
+        "hour": "Időpont",
+        "hour_hint": "A 0 és a 24 éjfél, a 12 dél.",
+        "midnight": "Város a réthez képest éjfélkor",
+        "widest": "Legnagyobb különbség",
+        "widest_at": "{{clock}}-kor",
+        "stored": "A városban tárolt hő naponta",
+        "town_share": "Város: a sugárzás kőbe jutó része",
+        "town_share_air": "egy része a levegőből jön",
+        "meadow_share": "Rét: a talajba jutó rész",
+        "sky": "A talaj és a falak által látott ég",
+        "status": {
+          "warmer": "{{clock}}: a városban a levegő {{gap}} fokkal melegebb, mint a rét fölött.",
+          "cooler": "{{clock}}: a városban a levegő {{gap}} fokkal hűvösebb, mint a rét fölött.",
+          "same": "{{clock}}: a városban a levegő ugyanolyan meleg, mint a rét fölött.",
+          "takes": "A talaj és a falak hőt vesznek fel: {{watts}} W az alapterület minden négyzetméterére.",
+          "gives": "A talaj és a falak hőt adnak le: {{watts}} W az alapterület minden négyzetméterére.",
+          "still": "A talaj és a falak éppen se nem vesznek fel, se nem adnak le hőt."
+        }
+      },
+      "model": {
+        "intro": "A város és a rét ugyanazt a mérleget követi. A felszín minden négyzetmétere napot nyel el, az ég felé sugároz, melegíti vagy hűti a levegőt, a maradék pedig a talajba vagy a falba megy.",
+        "balance": "Ami a napsütésből a visszaverődés és a párolgás után marad, levonva az égnek, a levegőnek és a többletsugárzásra jutó részt, a talajba folyik. Éjjel B negatív: a hő visszajön.",
+        "numbers": "Éjfélkor a kiinduló város talaja és falai 194 W-ot adnak le az alapterület minden négyzetméterén. Ebből 114 az ég felé sugárzik, 80 a levegővel felfelé megy. A rét talaja 37 W-ot ad le.",
+        "sky": "Ennyit lát az égből átlagosan a talaj és a fal: a fenti nyílás, elosztva az összes felülettel, amely osztozik rajta. A nap is csak ezen át jön be.",
+        "street": "Ha a házak olyan magasak, amilyen széles az utca, átlagosan az ég harmada marad. Cserébe az alapterület minden négyzetméterére három négyzetméter kő jut, amely nappal hőt vesz fel, éjjel pedig a levegőt melegíti.",
+        "air": "A házak közti levegő a felületek és a tetők fölötti levegő hőmérséklete közé esik. Minél nagyobb felület melegíti, annál közelebb kerül a kőhöz.",
+        "mixing": "Hogy a levegő milyen könnyen adja tovább fölfelé a hőjét, választott érték: m éjjel 2, és a nappal délig 8-ra nő. Ebből k = h·m/(A + m), és h a széllel nő: 1 m/s-nál 10,8 W/(m²·K).",
+        "swing": "Ennyit ingadozik egy felszín föl és le, ha a beleáramló hő a nap ütemében q-val ingadozik. Ami többet tárol, kevésbé ingadozik.",
+        "late": "100 W/m²-nél ez 5,9 fok a tömör betonnál és 16,8 fok a rét talajánál. A felszín csak 3 órával azután a legmelegebb, hogy a legtöbb hő áramlik bele."
+      },
+      "computed": {
+        "solve": "A nap 96 negyedórára oszlik, és ismétlődik. Hogy éppen mennyi hő áramlik a kőbe, az összes megelőző negyedóra hőmérsékletétől függ; K mondja meg, mennyire. Így 96 egyenlet adódik, amelyeket együtt oldunk meg, egyszer a városra, egyszer a rétre.",
+        "system": "Minden i negyedórára: ami a talajba megy, és ami a levegőnek és az égnek jut, együtt annyi, amennyi érkezik.",
+        "chosen": "Választott, nem mért: a rét által elnyelt napenergia 60 %-a vizet párologtat. A talaja olyan keveset tárol, hogy nappal a nettó sugárzás 11 %-a megy bele; a FAO sűrű fű alatt 10 %-kal számol. A város a fény 15 %-át veri vissza, a rét 23 %-át. A tetők fölötti levegő 16 és 24 °C között ingadozik.",
+        "measured": "A MeteoSwiss a svájci városokra éjjel akár 5–7 °C különbséget ad meg, a modell 4,9 fokról indul. Ez nem bizonyíték: hogy a levegő éjjel milyen könnyen adja fölfelé a hőt, úgy van megválasztva, hogy a nagyságrend stimmeljen.",
+        "compared": "T. R. Oke egyik képlete szerint a legnagyobb különbség a házakkal nő: 4,70, 7,45 és 10,20 °C, ha fele, ugyanakkora és kétszer akkora a magasságuk, mint az utca szélessége. Szél nélkül a modell 5,1, 5,9 és 7,0 fokot ad. Az irány jó, a növekedés túl gyenge.",
+        "left_out": "Kimaradtak a felhők, a fűtés, a forgalom és a légkondicionálók hulladékhője, a tetők, az egyik fal árnyéka a másikon, a harmat és a városból a rétre húzódó levegő. A falak végtelenül vastagnak számítanak."
+      },
+      "sweet": {
+        "answer": "Mert a város nappal sok hőt tesz a talajba és a falakba, és éjjel visszaadja. Három dolog hat együtt: a kő többet tárol, mint a fű alatti talaj, alig párolog víz, és a házak sok meleg felületet visznek a levegőhöz, amely keveset lát az égből.",
+        "caption": "Ennyivel melegebb a levegő éjfélkor, ha a rét csak egyetlen tulajdonságot kap az Ön városától, végül pedig mindet.",
+        "together": "A kiinduló városban minden ok egyedül egy foknál kevesebbet hoz, összeadva 2,6 fokot. Ha mind egyszerre hat, 4,9 fok lesz. Erősítik egymást: ami nem párolog el, azt a kő tárolhatja, és a több fal éjjel továbbadja a levegőnek.",
+        "day": "Délben kisebb a különbség, induláskor 12 órakor 1,6 fok: ilyenkor a kő hőt vesz fel, nem lead, és a nap erősebben keveri a levegőt. Hogy mennyivel erősebben, a modellben választott.",
+        "green": "Ha a városban annyi párolog, mint a réten, az éjféli különbség a modellben 4,9-ről 2,3 fokra csökken. Teljesen nem tűnik el, mert a kő és a falak maradnak.",
+        "cellar": "Hogyan vándorol egy egész év hője a talajba:",
+        "coolroof": "És mennyit veszíthet egy felület a nyílt ég felé:"
+      },
+      "symbols": {
+        "psi": "az égnek az a része, amelyet egy felület átlagosan lát",
+        "mu": "a hőelnyelési tényező: milyen jól tárol hőt az anyag",
+        "omega": "a nap üteme, 2π osztva 86 400 s-mal",
+        "H": "a házak magassága",
+        "b": "az utca szélessége",
+        "B": "a talajba vagy a falba áramló hő",
+        "dT": "mennyit ingadozik föl és le a felszín hőmérséklete",
+        "q": "mennyit ingadozik a felszínbe áramló hő",
+        "a": "a visszavert fény aránya",
+        "e": "a maradék vizet párologtató része",
+        "S": "a napsütés nyílt talajon",
+        "L": "amit egy a levegővel egyforma meleg felület a teljes derült égnek veszít; itt 80",
+        "k": "a levegőn át fokonként fölfelé jutó hő",
+        "r": "a fokonkénti többlet-hősugárzás, 5,4",
+        "T": "a felszín hőmérséklete",
+        "T0": "a tetők fölötti levegő hőmérséklete",
+        "A": "a talaj és a falak felülete az alapterület minden négyzetméterére",
+        "TL": "a házak közti vagy a fű fölötti levegő hőmérséklete",
+        "m": "milyen könnyen adja a levegő fölfelé a hőt, egy négyzetméter felület hőcseréjéhez képest",
+        "K": "a j negyedórai felmelegedés mennyire változtatja meg az i negyedóra hőáramát, μ = 1 mellett",
+        "theta": "mennyivel melegebb a felszín 20 °C-nál",
+        "G": "ami bejönne, ha a felszín 20 °C-os volna"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "warmcity_psi": "az égnek az a része, amelyet egy felület átlagosan lát",
+        "warmcity_mu": "a hőelnyelési tényező: milyen jól tárol hőt az anyag",
+        "warmcity_omega": "a nap üteme, 2π osztva 86 400 s-mal",
+        "warmcity_H": "a házak magassága",
+        "warmcity_b": "az utca szélessége",
+        "warmcity_B": "a talajba vagy a falba áramló hő",
+        "warmcity_dT": "mennyit ingadozik föl és le a felszín hőmérséklete",
+        "warmcity_q": "mennyit ingadozik a felszínbe áramló hő",
+        "warmcity_Q": "a nettó sugárzás: elnyelt napfény mínusz elvesztett hősugárzás",
+        "warmcity_g": "ennek a talajba jutó része",
+        "warmcity_dTmax": "a legnagyobb különbség város és vidék között",
+        "warmcity_t": "mennyivel később a legmelegebb a felszín",
+        "warmcity_P": "egy nap hossza, 24 h",
+        "warmcity_psib": "az ég utca által látott része",
+        "warmcity_psiH": "az ég egy fal által látott része"
+      },
+      "cases": {
+        "warmcity": {
+          "grass_day": {
+            "title": "Fű alatt nappal: 10 %",
+            "setting": "A rét a kiinduló napon: délben 850 W/m² napsütés, 1 m/s szél.",
+            "reads": "A nettó sugárzás mekkora része megy a talajba napkeltétől napnyugtáig.",
+            "why": "Azt ellenőrzi, hogy a rét talaja jól van-e megválasztva: a FAO e hüvelykujjszabályához igazodik."
+          },
+          "grass_night": {
+            "title": "Fű alatt éjjel: 50 %",
+            "setting": "A rét a kiinduló napon: délben 850 W/m² napsütés, 1 m/s szél.",
+            "reads": "Az éjjel kisugárzott hő mekkora része jön a talajból.",
+            "why": "A rét éjszakáját ellenőrzi, amelyhez semmi sem lett igazítva. A modell 56 %-kal kissé a szabály fölött van."
+          },
+          "oke": {
+            "title": "Oke képlete: 7,45 °C",
+            "setting": "A kiinduló város szél nélkül, a házak olyan magasak, amilyen széles az utca.",
+            "reads": "A legnagyobb különbség város és rét között a nap folyamán.",
+            "why": "A nagyságrendet ellenőrzi egy valódi városokra való képlettel. A modell 5,9 °C-kal alatta marad; hiányzik belőle például a hulladékhő."
+          },
+          "swing": {
+            "title": "Beton 100 W/m²-nél: 5,9 fok föl és le",
+            "setting": "A kiinduló város: a házak olyan magasak, amilyen széles az utca, tömör beton, 1 m/s szél, 850 W/m² napsütés.",
+            "reads": "A felszíni hőmérséklet naponta egyszer ingadozó része, minden 100 W/m²-re, amely a kőbe ki-be ingadozik.",
+            "why": "Azt ellenőrzi, hogy a 96 egyenlet helyesen tároltatja-e a követ: a képlet végtelenül vastag testre érvényes."
+          },
+          "lag": {
+            "title": "Három óra késés",
+            "setting": "A kiinduló város: a házak olyan magasak, amilyen széles az utca, tömör beton, 1 m/s szél, 850 W/m² napsütés.",
+            "reads": "Mennyivel a legerősebb beáramlás után a legmelegebb a felszín, a naponta egyszer ingadozó részben.",
+            "why": "Azt a késést ellenőrzi, amely minden vastag kőnek van, akár jól tárol, akár rosszul: a nap nyolcada."
+          },
+          "sky": {
+            "title": "Az ég harmada: 33,3 %",
+            "setting": "A kiinduló város: a házak olyan magasak, amilyen széles az utca, tömör beton, 1 m/s szél, 850 W/m² napsütés.",
+            "reads": "Az égnek az a része, amelyet az utca és a két fal átlagosan lát.",
+            "why": "Más úton ellenőrzi a rövid 1/(1 + 2H/b) képletet: helyről helyre, az ég felé nyitott szög szerint.",
+            "step": "A forrás az utca közepéről adja meg a kilátást. Itt 20 000 hely átlaga szerepel: az utca 41,4 %-ot lát, minden fal 29,3 %-ot. Az utca és a két fal egyforma nagy, tehát (41,4 + 2 · 29,3) / 3 = 33,3 %."
+          }
+        }
+      }
+    }
+  }
+}

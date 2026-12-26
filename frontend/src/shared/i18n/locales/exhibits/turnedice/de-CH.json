@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "turnedice": {
+      "view_scene": "Ein Eisblock im Wasser, vom Ende her gesehen. Eine dicke Linie zeigt die Seite, die am Anfang oben war",
+      "view_hill": "Eine Kurve: wie hoch die Mitte des Blocks über der Mitte seines Teils unter Wasser liegt, für jede Neigung. Eine Kugel zeigt die Neigung jetzt",
+      "view_trick": "Eine Karte: welche Blöcke stehen, liegen oder schräg schwimmen, je nach Form und Anteil unter Wasser",
+      "at": {
+        "block": "Ein langer Block Eis, 10 cm hoch und halb so breit, wird aufrecht ins Wasser gestellt. Er kippt von selbst um und schwimmt liegend weiter. Sie sehen ihn von seinem Ende her.",
+        "you": "Machen Sie ihn breiter, bis er stehen bleibt. Dann drehen Sie ihn von Hand und lassen ihn los: Kommt er zurück, oder geht er weiter?"
+      },
+      "scene": {
+        "tilt": "Neigung: {{deg}}°"
+      },
+      "chart": {
+        "axis": "Höhe von G über B in mm",
+        "foot": "Neigung des Blocks",
+        "caption": "Der Block verhält sich wie eine Kugel auf dieser Kurve: Er sucht die nächste Mulde. Die Ringe zeigen, wo er zur Ruhe kommen kann. 0° ist stehend, 90° liegend."
+      },
+      "trick": {
+        "axis": "Breite ÷ Höhe",
+        "foot": "Anteil unter Wasser",
+        "ice": "Eis",
+        "stands": "steht",
+        "leans": "schwimmt schräg",
+        "lies": "legt sich hin",
+        "both": "beides",
+        "caption": "Über der oberen Linie bleibt ein Block nur stehend in Ruhe, unter der unteren nur liegend. Getönt ist, was dazwischen liegt: links und rechts hält beides, in der Mitte keine flache Seite. Dicht an den Linien kann ein Block auch leicht schräg schwimmen."
+      },
+      "play": {
+        "title": "Den Block ins Wasser stellen",
+        "hint": "Lassen Sie den schmalen Block kippen. Suchen Sie dann die Breite, bei der er gerade stehen bleibt, und stellen Sie ihn danach ins Meer.",
+        "caption": "Die dicke Linie war am Anfang oben. G ist die Mitte des Blocks, B die Mitte des Teils unter Wasser. Bei Eis liegen beide nur Millimeter auseinander. Den Block kann man mit dem Finger, der Maus oder den Pfeiltasten drehen.",
+        "upright": "Aufrecht loslassen",
+        "kind": {
+          "fresh": "Eis im Süsswasser",
+          "sea": "Eis im Meer",
+          "half": "Halb so dicht wie Wasser"
+        },
+        "turn": "Den Block drehen",
+        "width": "Breite des Blocks",
+        "width_hint": "Die Höhe bleibt 10 cm. Nur das Verhältnis der beiden entscheidet, was der Block tut.",
+        "under": "Anteil unter Wasser",
+        "under_hint": "Er ist gleich der Dichte des Blocks geteilt durch die Dichte des Wassers: 91.7 % für Eis im Süsswasser, 89.5 % im Meer.",
+        "tilt": "Neigung jetzt",
+        "lift": "Höhe von G über B jetzt",
+        "arm": "Hebelarm jetzt (über null: dreht zurück)",
+        "needed": "Zum Stehen nötige Breite",
+        "gm": "Metazentrische Höhe",
+        "tip": "Kippt nach einem Stoss über",
+        "turn_time": "Zeit von 1° bis 45°",
+        "sunk": "In Ruhe: Mitte des Blocks unter dem Wasserspiegel",
+        "status": {
+          "stands": "Der Block bleibt stehen. Nur wer ihn um mehr als {{tip}}° neigt, bringt ihn zum Kippen.",
+          "wide": "Der Block bleibt stehen. Er dreht sich auf diese Seite zurück, solange er um weniger als 90° geneigt ist.",
+          "leans": "Der Block steht nicht: Er dreht sich um {{rest}}° und schwimmt schräg. Aufrecht bliebe er erst ab {{width}} cm Breite.",
+          "lies": "Der Block kippt von selbst um und bleibt auf der breiteren Seite liegen. Aufrecht bliebe er erst ab {{width}} cm Breite."
+        }
+      },
+      "sweet": {
+        "hill": "Im Süsswasser schwimmt ein Eisblock so weiter, wie man ihn hineinstellt, wenn er mindestens rund zwei Drittel so breit wie hoch ist. Ist er schmaler, legt er sich hin. Es zählt, wie hoch seine Mitte über der Mitte des Teils unter Wasser liegt. Beim Block vom Anfang sind das stehend 4.15 mm und liegend halb so viel. Für diese 2 mm dreht er sich um 90 Grad.",
+        "wide": "Bei jedem Eisblock, der höher als breit ist, liegt die Mulde für das Liegen tiefer. Trotzdem bleibt einer von 9 cm Breite stehen, denn dazwischen ist ein Berg: Erst jenseits von 38 Grad geht es hinunter. Ein Eiswürfel hält auf jeder Seite, bis man ihn um 45 Grad dreht.",
+        "light": "Die Form allein genügt nicht, auch die Dichte zählt. Ein Balken mit quadratischem Ende, halb so dicht wie Wasser, schwimmt auf keiner flachen Seite: Eine Kante zeigt nach oben. Keine flache Seite hält im Modell bei Quadraten, die zu 22 bis 78 % unter Wasser sind. Genau nach oben zeigt die Kante zwischen 29 und 71 %, sonst schwimmen sie schief.",
+        "melting": "Im Meer liegt die Grenze für Eis bei drei Vierteln der Höhe, denn Salzwasser trägt den Block etwas weiter heraus. Ein Eisblock von 7 cm Breite steht im Süsswasser und kippt im Meer. Eisberge werden im Meer vor allem durch Wellen schmaler, bis sie sich umlegen."
+      },
+      "model": {
+        "intro": "Im Modell ist der Block ein langer Quader aus einem einzigen Stoff. Er dreht sich nur um seine lange Achse und schwimmt in jedem Moment so tief, wie es sein Gewicht verlangt.",
+        "energy": "Die Energie von Block und Wasser zusammen hängt an einer einzigen Länge: wie hoch die Mitte G des Blocks über der Mitte B seines Teils unter Wasser liegt. Wo diese Höhe ringsum am kleinsten ist, kommt der Block zur Ruhe. Wie viel von ihm unter Wasser ist, sagt das Verhältnis der Dichten, in jeder Lage gleich.",
+        "flat": "Die Höhe im Stehen und im Liegen. Ist der Block halb so breit wie hoch, so ist sie im Liegen halb so gross. Dabei steigt der Block vom Anfang sogar: Seine Mitte liegt stehend 4.2 cm unter dem Wasserspiegel und liegend 2.1 cm. Die Energie kommt vom Wasser, das an seinen Platz sinkt.",
+        "gm": "So stark richtet sich ein leicht geneigter Block auf: Der Hebelarm ist diese Länge mal der Winkel. Im Schiffbau heisst sie metazentrische Höhe. Breite hilft im Quadrat. Ist die Länge kleiner als null, dreht sich der Block weiter statt zurück.",
+        "critical": "Aus der Bedingung, dass die metazentrische Höhe über null liegt, folgt die nötige Breite. Für 10 cm Höhe sind es bei Eis 6.76 cm im Süsswasser und 7.51 cm im Meer. Ein Eisberg mit viel Schnee ist leichter: Mit 850 kg/m³ braucht er 0.92 seiner Höhe.",
+        "leans": "Knapp unter der Grenze legt sich der Block noch nicht hin. Mit 6.7 cm Breite neigt sich das Eis im Süsswasser um 10.5 Grad und bleibt so. So nah an der Grenze geht das sehr langsam: Nach einer halben Minute sind es erst 7 Grad. Justin Burton und andere sahen das 2012 an Kunststoffblöcken in einem Wasserbecken, mit Neigungen bis etwa 15 Grad.",
+        "real": "In denselben Versuchen kippten alle Blöcke, die klar schmaler als die Grenze waren, von selbst. Die breiteren musste man mit einem Faden über den Berg ziehen. Das passt zum Modell.",
+        "to_ship": "Wie ein Schiff sich mit einem tiefen Gewicht aufrichtet:",
+        "to_iceberg": "Wie viel vom Eisberg oben herausschaut, und was das mit Bergen zu tun hat:"
+      },
+      "computed": {
+        "pieces": "Der Wasserspiegel schneidet vom Ende des Blocks ein Dreieck oder ein Viereck ab. Die Mitte des kleineren Stücks gibt die Mitte B, ganz ohne Näherung. Die Höhe z wird für 360 Neigungen gerechnet; wo ihre Steigung das Vorzeichen wechselt, liegt eine Mulde oder ein Gipfel.",
+        "turn": "So dreht sich der Block. Der erste Teil ist der Hebelarm, also die Steigung der Kurve, der zweite die Bremsung durch das Wasser. Gerechnet wird in Schritten von 5 Millisekunden, losgelassen wird 1 Grad neben der Senkrechten.",
+        "drag": "Die Zahl c = 0.8 ist angepasst: Ein Kunststoffblock, halb so breit wie hoch, soll beim Kippen höchstens 15 % der frei werdenden Energie als Bewegung haben. So viel massen Burton und andere; der Rest geht gleich ins Wasser. Die Zeiten hier sind deshalb nur ungefähr.",
+        "left_out": "Weggelassen sind das Wasser, das sich mitdreht, das Auf und Ab, das Abtreiben und die Wellen. Auch das Schmelzen fehlt, dazu runde Kanten, Schnee oben auf dem Eisberg und das Kippen um die kurze Achse."
+      },
+      "symbols": {
+        "E": "Energie von Block und Wasser",
+        "m": "Masse des Blocks",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "z": "Höhe von G über B",
+        "theta": "Neigung des Blocks",
+        "alpha": "Anteil unter Wasser",
+        "rho": "Dichte des Blocks",
+        "rhow": "Dichte des Wassers",
+        "z0": "Höhe von G über B, stehend",
+        "z90": "Höhe von G über B, liegend",
+        "H": "Höhe des Blocks",
+        "W": "Breite des Blocks",
+        "GM": "metazentrische Höhe",
+        "arm": "Hebelarm: Steigung der Höhe z über der Neigung",
+        "c": "Bremsung durch das Wasser, 0.8"
+      }
+    },
+    "checks": {
+      "cases": {
+        "turnedice": {
+          "critical": {
+            "title": "Der Eisberg mit Schnee",
+            "setting": "9 cm breit, 83 % unter Wasser, aufrecht.",
+            "reads": "Wie breit ein Block im Verhältnis zu seiner Höhe sein muss, damit er steht.",
+            "why": "Prüft die Grenze an der Zahl aus einer Arbeit über Eisberge. Sie nimmt 850 kg/m³ für das Eis und 1025 kg/m³ für das Meer und kommt auf 0.92."
+          },
+          "arm": {
+            "title": "Der Hebelarm bei 10 Grad",
+            "setting": "4 cm breit, 83 % unter Wasser, um 10° geneigt.",
+            "reads": "Wie weit die Mitte des Teils unter Wasser neben der Mitte des Blocks liegt.",
+            "why": "Prüft die Geometrie an einer Formel, die anders hergeleitet ist. Der Wert ist negativ: Der Block dreht sich weiter."
+          },
+          "beam": {
+            "title": "Der quadratische Balken",
+            "setting": "10 cm breit und hoch, 21.1 % unter Wasser.",
+            "reads": "Die nötige Breite, geteilt durch die Höhe, an der Grenze.",
+            "why": "Prüft die Grenze an einer Übungsaufgabe aus der Hydraulik. Ein quadratischer Balken bleibt danach bis 0.211 auf der flachen Seite, dort muss das Verhältnis also 1 sein."
+          },
+          "corner": {
+            "title": "Die Kante nach oben",
+            "setting": "10 cm breit und hoch, 48.56 % unter Wasser, um 45° geneigt.",
+            "reads": "Bei welcher Neigung der Block zur Ruhe kommt.",
+            "why": "Prüft das Ergebnis der Suche nach Mulden. Forschende haben solche Körper mit dem 3D-Drucker hergestellt und schwimmen lassen: Die Kante zeigte nach oben."
+          },
+          "fall": {
+            "title": "Zwei Millimeter tiefer",
+            "setting": "5 cm breit, 91.7 % unter Wasser, liegend.",
+            "reads": "Um wie viel die Höhe von G über B beim Umlegen abnimmt.",
+            "why": "Prüft die Höhe im Stehen und im Liegen an der Energie, die ein kippender Eisberg freigibt.",
+            "step": "Die Quelle gibt die Energie. Geteilt durch das Gewicht des Blocks, also durch Dichte, Fallbeschleunigung, Länge, Breite und Höhe, bleibt die Länge übrig."
+          },
+          "leans": {
+            "title": "Der Block, der sich nur neigt",
+            "setting": "6.5 cm breit, 92.3 % unter Wasser, um 8.6° geneigt.",
+            "reads": "Bei welcher Neigung ein etwas zu schmaler Kunststoffblock zur Ruhe kommt.",
+            "why": "Prüft die schiefe Ruhelage knapp unter der Grenze. In den Versuchen gab es sie bei Neigungen bis 15°.",
+            "step": "Der Hebelarm aus der ersten Quelle wird null gesetzt und durch den Sinus geteilt. Es bleibt eine Gleichung für den Kosinus, und daraus folgt der Tangens."
+          }
+        }
+      },
+      "symbols": {
+        "turnedice_epsilon": "Breite durch Höhe",
+        "turnedice_epsilonc": "Breite durch Höhe, von der an der Block steht",
+        "turnedice_alpha": "Anteil unter Wasser",
+        "turnedice_theta": "Neigung des Blocks",
+        "turnedice_H": "Höhe des Blocks, 100 mm",
+        "turnedice_dx": "Hebelarm: wie weit B seitlich von G liegt",
+        "turnedice_z": "Höhe von G über B, stehend und liegend"
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "crust": {
+      "at": {
+        "dough": "Ugyanaz a tészta, kétféleképpen hevítve: a sütőben barna kérgű kenyér lesz belőle, forrásban lévő vízben sápadt gombóc. A kenyér belül szintén világos maradt.",
+        "page": "Vágja fel gondolatban a kenyeret, és figyelje, hogyan forrósodik, szárad és barnul a felszínétől befelé. Utána tegye ugyanazt a tésztát vízbe."
+      },
+      "view_oven": "Fél kenyér metszete a sütőben: fent a hőmérséklet a felszíntől a közepéig, lent a tészta színe",
+      "view_pot": "Ugyanannak a tésztának a metszete forrásban lévő vízben: fent a hőmérséklet a felszíntől a közepéig, lent a szín",
+      "view_pace": "Diagram: hányszor olyan gyorsan barnul a kéreg, mint 100 °C-on, a hőmérséklet szerint; a görbe egyre meredekebb",
+      "play": {
+        "title": "Sütni vagy főzni",
+        "hint": "Kezdje a sütővel, és figyelje a 100 °C-os vonalat. Utána váltson a vízre.",
+        "way": "Hová kerüljön a tészta?",
+        "ways": {
+          "oven": "A sütőbe",
+          "pot": "Forrásban lévő vízbe"
+        },
+        "oven_c": "A sütő hőmérséklete",
+        "minutes": "Időtartam",
+        "water": "Víz 100 g szárazanyagra",
+        "water_hint": "58 g volt abban a toastkenyértésztában, amelynek értékeivel itt számolunk; a lisztben eleve meglévő nedvesség is beleszámít. 10 g már majdnem kétszersült.",
+        "caption": "Balra a felszín, jobbra a kenyér közepe. Kék cseppek: ott a tészta még nedves. A barnulás mértéke számított, a színárnyalatok szabadon választottak.",
+        "status": {
+          "oven_ready": "A tészta 24 °C-os, és {{minutes}} min időre a {{oven}} °C-os sütőbe kerül. Hol barnul meg?",
+          "oven_wet": "A felszín még nedves, ezért legfeljebb 100 °C-os. Előbb el kell onnan párolognia a víznek.",
+          "oven_crust": "Kívül a tészta száraz, és 100 °C fölé melegszik: ott barnul. Belül a víz legfeljebb 100 °C-on tartja.",
+          "oven_through": "A tészta teljesen kiszáradt. Most már a közepe is 100 °C fölé melegszik.",
+          "oven_done": "{{minutes}} min után: a felszín {{surface}} °C-os, a barnulás {{brown}} %-os, {{dry}} mm száraz. A közepe {{middle}} °C-os.",
+          "pot_ready": "A tészta 24 °C-os, és {{minutes}} min időre forrásban lévő vízbe kerül. Megbarnul?",
+          "pot_running": "A víz 100 °C-os. A tészta ennél forróbb nem lehet benne, és ki sem szárad.",
+          "pot_done": "{{minutes}} min után: a felszín {{surface}} °C-os és nedves. A képlet szerint {{brown}} %-os volna a barnulás; nedves tésztára ezt nem mérték. A közepe {{middle}} °C-os."
+        },
+        "tiles": {
+          "surface": "Felszín",
+          "brown": "A felszín barnulása",
+          "dry": "Száraz réteg",
+          "times": "Barnulás a 100 °C-oshoz képest",
+          "middle": "Közép"
+        }
+      },
+      "scene": {
+        "axis_y": "Hőmérséklet, °C",
+        "axis_x": "Mélység a felszín alatt, mm",
+        "oven": "Sütő: {{celsius}} °C",
+        "boils": "A víz forr: 100 °C",
+        "pot": "Forrásban lévő víz: 100 °C",
+        "dry": "Száraz: {{depth}} mm",
+        "wet": "nedves"
+      },
+      "pace": {
+        "axis_y": "Hányszorosa a 100 °C-os sebességnek",
+        "axis_x": "Hőmérséklet, °C",
+        "wet": "nedves tészta",
+        "dry": "száraz kéreg",
+        "caption": "Milyen gyorsan barnul az őrölt kenyérhéj. 140 és 250 °C között mérték; az alatt a görbét csak ugyanaz a képlet folytatja."
+      },
+      "model": {
+        "intro": "Három dolog kapcsolódik össze: hő hatol be, víz párolog el, és ami száraz és forró, az megbarnul.",
+        "heat": "A sütő forró levegővel és hősugárzással melegíti a felszínt. Minél forróbb már, annál kevesebb hő jut be.",
+        "front": "Ahol a tészta eléri a 100 °C-ot, elpárolog a vize. Ez a határ befelé halad: annál gyorsabban, minél több hő érkezik oda és nem áramlik tovább befelé, és annál lassabban, minél nedvesebb a tészta.",
+        "water": "A víz megfogja a hőmérsékletet, mert az elpárologtatása sok hőbe kerül: grammonként 2330 J, hétszer annyi, mint a 318 J, amely 24-ről 100 °C-ra melegíti. Amíg egy hely nedves, a hő ott a gőzbe megy, és nem teszi forróbbá.",
+        "pot": "Forrásban lévő vízben a hő sokkal gyorsabban érkezik, de olyasmiből, ami maga is csak 100 °C-os. A felszín nedves marad, kéreg nem képződik.",
+        "maillard": "A barna szín nagyrészt a Maillard-reakcióból ered: cukrok és aminosavak, a fehérjék építőkövei, barna színanyagokká és sokféle illatanyaggá egyesülnek. Lúgos közegben ez gyorsabban megy; ezért lesz olyan sötét a lúgos perec.",
+        "meat": "A hús is így kap kérget. Forró légsugárba tett marhahússal végzett kísérletekben a barna réteg 20 min után 124 °C-on csak 0,2 mm vastag volt, 210 °C-on több mint 1 mm.",
+        "link_apple": "Az alma hidegen is megbarnul, egészen más úton. Ezt mutatja:",
+        "link_steam": "Hogy mennyi hő rejlik a gőzben, azt ez mutatja:"
+      },
+      "computed": {
+        "layers": "Lapos kenyérrel számolunk, amely mindkét oldalról egyformán melegszik, ezért elég a fele: 3 cm a felszíntől a közepéig, 30 darab 1 mm-es rétegben, lépésenként 0,5 s-onként.",
+        "conduct": "A rétegek között a hő a melegebbtől a hidegebb felé áramlik. Egy réteg akkor melegszik, ha több hő jut be, mint ki.",
+        "brown": "Abból, ami még világos, másodpercenként ugyanaz a k hányad barnul meg. 0 % a tészta színe, 100 % a legsötétebb, amelyet ez a képlet ismer.",
+        "numbers": "A modellben 40 min után 220 °C-on a felszín 172 °C-os, a barnulás 75 %-os, 8,9 mm száraz, a közepe 79 °C-os. Forrásban lévő vízben kívül 100 °C és 10 %, középen 70 °C.",
+        "measured": "A tészta adatai egy toastkenyérről szóló tanulmányból származnak. 40 min után, 190–230 °C-os sütőkben 128,5–190,2 °C-os kérget ad meg; a modell 144–182 °C-ot ad, a leghűvösebb sütőnél tehát 12 %-kal többet, a legforróbbnál 4 %-kal kevesebbet. A tanulmány ugyanazon bekezdésének százalékai nem illenek ehhez: 154–203 °C adódna belőlük. A kenyere ráadásul vastagabb volt, és forró alumíniumlapon feküdt. A száraz réteg vastagságát semmilyen méréssel nem vetettük össze.",
+        "fit": "A barnulás képletét 1995-ben őrölt, tehát száraz kenyérhéjon határozták meg 140 és 250 °C között. Kenyérmintákon 200 és 250 °C-os sütőben próbálták ki; egy áttekintő tanulmány szerint 250 °C-on volt alkalmazható. Hűvösebb sütőnél a százalékok ezért csak tájékoztató jellegűek. Nedves tésztára 100 °C-on a képletet csak folytatjuk; a vízben kapott 10 % nem mért érték.",
+        "left_out": "Nem számoljuk: a befelé húzódó és ott lecsapódó gőzt (ez egy igazi kenyér belsejét gyorsabban melegíti), a kelést és a zsugorodást, a tészta által a fazékban felvett vizet, a sütőformát, az égést, azt, hogy a száraz kéreg másképp vezeti a hőt, mint a nedves tészta (mindenütt 0,18 W/(m·K) értékkel számolunk), és azt, hogyan változtatja meg a víz és a savasság magát a barnulást. A kenyér vastagsága és a vízbeli hőátadás, 1000 W/(m²·K), feltevés."
+      },
+      "sweet": {
+        "trick": "Az barnul meg, ami száraz, mert csak a száraz rész melegszik 100 °C fölé. És a hőmérséklet nagyon számít: minden további fok gyorsítja a barnulást.",
+        "arrhenius": "Így függ a sebesség a hőmérséklettől (Arrhenius-egyenlet). E mondja meg, mennyire: minél nagyobb E, annál jobban gyorsítja a hő a reakciót.",
+        "numbers": "E képlet szerint a kéreg 160 °C-on 18-szor, 200 °C-on 79-szer olyan gyorsan barnul, mint 100 °C-on. A félig barna állapotig 100 °C-on 4,4 h, 160 °C-on 15 min, 200 °C-on 3,3 min telik el. Egy elterjedt ökölszabály szerint 10 °C-onként akár két-háromszoros a gyorsulás; ez a kenyéren végzett mérés kevesebbet ad: 150-ről 160 °C-ra 1,5-szeröst.",
+        "dry": "Ezért barnul hamarabb a szárazabb tészta. A modellben 100 g szárazanyagra csak 10 g vízzel a felszín a 220 °C-os sütőben 20 min után 185 °C-os, a barnulás 71 %-os; 58 g vízzel csak 153 °C és 26 %."
+      },
+      "symbols": {
+        "q": "A felszínen beáramló hő",
+        "h": "A levegő hőátadása, 10",
+        "TO": "A sütő hőmérséklete",
+        "TS": "A felszín hőmérséklete",
+        "eps": "Emissziós tényező, 0,9: mennyire nyeli el a felszín a sugárzást",
+        "sigma": "Stefan–Boltzmann-állandó, 5,67·10⁻⁸",
+        "s": "A száraz réteg vastagsága",
+        "t": "Idő",
+        "q1": "A határhoz érkező hő",
+        "q2": "A befelé továbbáramló hő",
+        "w": "Víz egy köbméter tésztában",
+        "L": "A víz párolgáshője, 2,33·10⁶",
+        "rho": "A tészta sűrűsége, kezdetben 402",
+        "c": "A tészta hőkapacitása, kezdetben 2489",
+        "T": "Hőmérséklet",
+        "lambda": "Hővezetési tényező, 0,18",
+        "x": "Mélység a felszín alatt",
+        "B": "Barnulás, 0-tól 1-ig",
+        "k": "A barnulás sebessége",
+        "k0": "Szorzótényező, 42 000",
+        "E": "Aktiválási energia, 64 151",
+        "R": "Gázállandó, 8,314"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "crust_q": "A felszínen beáramló hő",
+        "crust_h": "A levegő hőátadása, 10",
+        "crust_TO": "A sütő hőmérséklete",
+        "crust_TS": "A felszín hőmérséklete",
+        "crust_eps": "Emissziós tényező, 0,9: mennyire nyeli el a felszín a sugárzást",
+        "crust_sigma": "Stefan–Boltzmann-állandó, 5,67·10⁻⁸",
+        "crust_t": "Idő",
+        "crust_k": "A barnulás sebessége",
+        "crust_k0": "Szorzótényező, 42 000",
+        "crust_E": "Aktiválási energia, 64 151",
+        "crust_R": "Gázállandó, 8,314",
+        "crust_T": "Hőmérséklet",
+        "crust_T1": "Az alacsonyabb hőmérséklet, 100 °C",
+        "crust_T2": "A magasabb hőmérséklet, 200 °C",
+        "crust_thalf": "A félig barna állapotig eltelt idő",
+        "crust_B": "Barnulás, 0-tól 1-ig",
+        "crust_TM": "Hőmérséklet középen",
+        "crust_T0": "Kezdeti hőmérséklet, 24",
+        "crust_A": "Az első tag tényezője, 1,27",
+        "crust_alpha": "Hőmérséklet-vezetési tényező, 1,80·10⁻⁷",
+        "crust_d": "A felszíntől a közepéig, 0,03",
+        "crust_mu": "A μ·tan μ = 167 egyenletből adódó szám, 1,561"
+      },
+      "cases": {
+        "crust": {
+          "coolest": {
+            "title": "A tanulmány szerint: 128,5 °C-os kéreg 190 °C-os sütőben",
+            "setting": "190 °C-os sütő, 100 g szárazanyagra 58 g víz, 40 min.",
+            "reads": "A felszín hőmérséklete a végén.",
+            "why": "Az öt mért sütő közül a leghűvösebben próbálja ki a modellt. Itt illik a legrosszabbul: 12 %-kal magasabb, 15 % a megengedett."
+          },
+          "hottest": {
+            "title": "A tanulmány szerint: 190,2 °C-os kéreg 230 °C-os sütőben",
+            "setting": "230 °C-os sütő, 100 g szárazanyagra 58 g víz, 40 min.",
+            "reads": "A felszín hőmérséklete a végén.",
+            "why": "Az öt sütő közül a legforróbban próbálja ki a modellt. Itt 4 %-kal alacsonyabb: a mért kéreg erősebben követi a sütőt, mint a számított."
+          },
+          "pace": {
+            "title": "200 °C a 100 °C-kal szemben: 79-szeres sebesség",
+            "setting": "220 °C-os sütő, 100 g szárazanyagra 58 g víz, 40 min.",
+            "reads": "Hányszor olyan gyorsan barnul a kéreg 200 °C-on, mint 100 °C-on.",
+            "why": "A trükk görbéjét ellenőrzi. A sütő minden beállítására érvényes.",
+            "step": "64 151 / 8,314 · (1/373,15 − 1/473,15) = 4,370. e a 4,370-ediken = 79,1."
+          },
+          "half": {
+            "title": "Félig barna 160 °C-on: 15 min után",
+            "setting": "220 °C-os sütő, 100 g szárazanyagra 58 g víz, 40 min.",
+            "reads": "Mennyi idő alatt barnul meg félig a 160 °C-on tartott kéreg.",
+            "why": "A trükknél megadott félbarnulási időt ellenőrzi, kézzel kiszámolva.",
+            "step": "k = 42 000 · e^(−64 151 / (8,314 · 433,15)) = 7,71·10⁻⁴ 1/s. 0,693 / k = 899 s = 15,0 min."
+          },
+          "pot": {
+            "title": "Forrásban lévő vízben: 10 %-os barnulás",
+            "setting": "Forrásban lévő víz, 100 g szárazanyagra 58 g víz, 40 min.",
+            "reads": "Mennyire barnult meg a felszín a képlet szerint, 0-tól 1-ig.",
+            "why": "Azt ellenőrzi, milyen keveset ér el a 100 °C. Kézzel számolva a felszín kezdettől 100 °C-os; az oldalon előbb fel kell melegednie, ezért 4 %-kal kevesebb.",
+            "step": "k = 42 000 · e^(−64 151 / (8,314 · 373,15)) = 4,394·10⁻⁵ 1/s. Szorozva 2400 s-mal: 0,1055. 1 − e^(−0,1055) = 0,100."
+          },
+          "middle": {
+            "title": "A közepe a vízben: 70 °C 40 min után",
+            "setting": "Forrásban lévő víz, 100 g szárazanyagra 58 g víz, 40 min.",
+            "reads": "A hőmérséklet középen.",
+            "why": "A párolgás nélküli hővezetést ellenőrzi a lemezre ismert megoldással. Az oldal rétegenként számol, a megoldás nem; 2 ‰ a megengedett.",
+            "step": "1000 · 0,03 / 0,18 = 167; 1000 W/(m²·K) a forrásban lévő víz feltételezett hőátadása. μ·tan μ = 167, ebből μ = 1,561, A = 1,273. α = 0,18 / (402 · 2489) = 1,80·10⁻⁷ m²/s, α·t/d² = 0,480. 1,273 · e^(−2,438 · 0,480) = 0,395. 100 − 76 · 0,395 = 70,0 °C."
+          }
+        }
+      }
+    }
+  }
+}

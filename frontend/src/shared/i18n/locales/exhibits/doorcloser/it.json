@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "doorcloser": {
+      "at": {
+        "door": "In cima a molte porte pesanti c’è una scatola con un braccio: il chiudiporta. Aprendo, Lei carica la sua molla. Se lascia andare, la molla richiude la porta e l’olio frena il movimento.",
+        "you": "Regoli il freno a olio e lasci andare la porta. Trovi la regolazione con cui non sbatte più e si chiude comunque presto. Poi prenda una porta più pesante, o una porta a vento, che può passare oltre il centro."
+      },
+      "view_door": "Una porta vista dall’alto, con molla e freno a olio, e tratteggiata la stessa porta con il freno giusto",
+      "view_curve": "L’angolo della porta nel tempo, e tratteggiato lo stesso con il freno giusto",
+      "view_trick": "Due curve secondo la forza del freno: sopra la velocità al colpo, che scende a zero al freno giusto; sotto il tempo di chiusura, che poi cresce molto",
+      "chart": {
+        "angle": "Angolo",
+        "time": "Tempo, s",
+        "blow": "Bordo al colpo, cm/s",
+        "wait": "Tempo fino a 1°, s",
+        "ratio": "Freno, giusto = 1",
+        "framed": "con telaio",
+        "swing": "a vento"
+      },
+      "play": {
+        "title": "Lasci andare la porta",
+        "hint": "Una molla la chiude, l’olio la frena. Cerchi il freno più debole con cui la porta non urta più affatto il telaio.",
+        "few": "Troppo debole",
+        "fit": "Giusto",
+        "much": "Troppo forte",
+        "kind": "Porta",
+        "kinds": {
+          "frame": "con telaio",
+          "swing": "a vento"
+        },
+        "oil": "Forza del freno a olio",
+        "oil_hint": "Quanto l’olio trattiene la porta, tanto più quanto più in fretta gira. In una porta vera si regola con una valvola.",
+        "mass": "Massa della porta",
+        "mass_hint": "Qui la porta è sempre larga 0,9 m.",
+        "spring": "Forza della molla",
+        "spring_hint": "Quanta coppia guadagna la molla per ogni angolo di 57° (1 rad).",
+        "caption_door": "Vista dall’alto. Linea continua: la Sua porta. Tratteggio: la stessa con il freno giusto. Molla e freno sono solo accennati.",
+        "caption_frame": "Linea continua: la Sua porta. Tratteggio: il freno giusto. Il punto si muove con lei.",
+        "caption_swing": "Linea continua: la Sua porta. Tratteggio: il freno giusto. Se la porta oscilla molto a lungo, l’immagine finisce prima.",
+        "fit_tile": "Freno giusto",
+        "ratio_tile": "Il Suo freno",
+        "ratio_note": "di quello giusto",
+        "shut_tile": "A 1° dalla chiusura",
+        "rest_tile": "Resta entro 1°",
+        "shut_note": "freno giusto: {{critical}} s",
+        "never": "mai, in questo modello",
+        "blow_tile": "Bordo al colpo",
+        "no_blow": "nessun colpo",
+        "over_tile": "Oltre il centro",
+        "rule_tile": "Da 90° a 12°",
+        "rule_note": "norma USA per porte accessibili: almeno 5 s",
+        "quick_tile": "Ferma prima con",
+        "status": {
+          "frame": {
+            "slam": "Freno troppo debole: la porta sbatte dopo {{hit}} s, con il bordo a {{speed}} cm/s.",
+            "tap": "Più debole di quello giusto: dopo {{shut}} s la porta è a 1° dalla chiusura, dopo {{hit}} s il bordo tocca il telaio a {{speed}} cm/s.",
+            "barely": "Appena sotto il freno giusto: dopo {{shut}} s la porta è a 1° dalla chiusura. Tocca il telaio a meno di 1 mm/s.",
+            "fits": "Freno giusto: la porta si chiude senza colpo ed è a 1° dalla chiusura dopo {{shut}} s.",
+            "slow": "Freno troppo forte: nessun colpo, ma servono {{shut}} s perché la porta sia a 1° dalla chiusura. Con il freno giusto sarebbero {{critical}} s."
+          },
+          "swing": {
+            "endless": "Senza alcun freno, in questo modello la porta oscilla senza fine, ogni volta fino a 90°.",
+            "over": "La porta va prima {{over}}° oltre il centro. Da {{shut}} s in poi resta entro 1°.",
+            "barely": "Appena sotto il freno giusto: la porta va meno di 0,1° oltre il centro e resta entro 1° da {{shut}} s in poi.",
+            "fits": "Freno giusto: la porta non va oltre il centro e resta entro 1° da {{shut}} s in poi.",
+            "slow": "Freno troppo forte: la porta si trascina verso il centro ed è entro 1° solo dopo {{shut}} s. Con il freno giusto sarebbero {{critical}} s."
+          }
+        }
+      },
+      "sweet": {
+        "answer": "La molla la rende veloce, l’olio la rende dolce. Più l’olio frena, più piano arriva la porta, finché a una certa forza non resta più alcun colpo. Da lì in poi, frenare di più costa solo tempo. La porta si chiude dunque in fretta e dolcemente proprio dove il colpo scompare.",
+        "caption": "Entrambe le curve valgono per la porta con cui si apre la pagina, 60 kg. Linea verticale: il freno giusto. I gradini della porta a vento nascono perché, con un freno più debole, un’oscillazione in più supera 1°.",
+        "numbers": "In numeri, per questa porta: con il freno giusto è a 1° dalla chiusura dopo 7,6 s, frenata il doppio solo dopo 19,8 s. Con un decimo di freno in meno servono 5,9 s e il bordo arriva a 0,5 cm/s, appena un tocco. «Giusto» significa dunque: la porta più veloce senza alcun colpo. Chi accetta un tocco finisce ancora prima.",
+        "swing": "La porta a vento lo mostra ancora meglio. Resta entro 1° al più presto con solo l’82 % del freno giusto: dopo 4,8 s. Allora va esattamente 1° oltre il centro. Anche l’ago di uno strumento di misura viene frenato, perché si fermi presto e senza oscillare a lungo."
+      },
+      "model": {
+        "oil": "Sulla porta agiscono due coppie. La molla la chiude, tanto più forte quanto più è aperta. L’olio la trattiene, tanto più forte quanto più in fretta gira. La si lascia andare a 90°, da ferma.",
+        "motion": "Inerzia, freno e molla si equilibrano in ogni istante. I punti indicano la velocità e l’accelerazione della rotazione.",
+        "critical": "La porta gira come una lastra attorno al suo bordo. Da qui e dalla molla segue il freno giusto, che la fisica chiama smorzamento critico. ζ dice quanto ne ha la porta: sotto 1 sbatte, da 1 in poi non più.",
+        "slam": "Se ζ è minore di 1, la porta raggiunge il telaio dopo il tempo t₁ e il suo bordo ha ancora la velocità v. Senza freno, per la porta dell’inizio, sono 1,2 m/s dopo 1,8 s. Verso ζ = 1, v tende a zero.",
+        "over": "Nessun telaio ferma una porta a vento. La prima volta supera il centro di questo angolo, poi sempre meno.",
+        "heavy": "Una porta pesante il doppio richiede un freno 1,4 volte più forte. Se mantiene la regolazione di quella leggera, il suo bordo arriva a 8 cm/s.",
+        "real": "Alcune porte devono chiudersi più lentamente di proposito. Una norma USA per le porte accessibili chiede almeno 5 s da 90° a 12° dallo scrocco. La porta con il freno giusto qui impiega 4,1 s; andrebbe frenata circa un quinto di più. Alcuni chiudiporta hanno inoltre una valvola propria per gli ultimi 10–15°, perché lo scrocco scatti bene.",
+        "to_shockabsorber": "Molla e freno a olio in un’auto, dove conta la strada:",
+        "to_circuit": "La stessa equazione con una corrente al posto di una porta:"
+      },
+      "computed": {
+        "closed": "Il movimento è un’equazione del secondo ordine con numeri fissi e ha una soluzione esatta. Nulla è calcolato passo per passo. Solo gli istanti in cui la porta arriva a 1° o a 12° sono cercati dimezzando.",
+        "solution": "L’angolo in ogni momento, in tre casi: freno troppo debole, giusto e troppo forte. La lezione 2 del corso di base li ricava; lì ζ si chiama D.",
+        "creep": "Con un freno molto forte conta solo il rapporto tra freno e molla. La massa della porta non compare più. Con 100 N·m·s/rad e la molla dell’inizio si ottengono 37,5 s; il calcolo esatto dà 36,9 s.",
+        "near": "Dal freno giusto in poi, nel modello la porta non arriva mai del tutto al telaio, si avvicina soltanto. Perciò qui vale come chiusa a 1°. Questo limite è una nostra scelta, come dire che sbatte da 10 cm/s in su.",
+        "left_out": "Non è nel modello: che la molla vera tira ancora a porta chiusa, due valvole separate, il braccio la cui leva cambia, lo scrocco, le correnti d’aria, l’attrito nei cardini, l’olio che scaldandosi diventa più fluido e una porta che rimbalza sul telaio."
+      },
+      "symbols": {
+        "theta": "angolo della porta, 0 è chiusa",
+        "I": "momento d’inerzia della porta attorno ai cardini",
+        "c": "forza del freno a olio",
+        "k": "forza della molla",
+        "cc": "forza giusta (critica) del freno a olio",
+        "zeta": "freno a olio in rapporto a quello giusto",
+        "m": "massa della porta",
+        "b": "larghezza della porta",
+        "omega": "pulsazione con cui la porta oscillerebbe senza freno",
+        "t1": "tempo fino al colpo",
+        "v": "velocità del bordo al colpo",
+        "theta0": "angolo quando la si lascia andare",
+        "theta1": "angolo di cui supera il centro",
+        "s": "numero ausiliario ricavato da ζ",
+        "tau": "tempo da quando la si lascia andare, per ω₀",
+        "t": "tempo fino a 1° dalla chiusura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "doorcloser": {
+          "plate": {
+            "title": "Il momento d’inerzia della porta: 16,2 kg·m²",
+            "setting": "Porta con telaio, 60 kg, come all’inizio.",
+            "reads": "Un terzo della massa per il quadrato della larghezza.",
+            "why": "Verifica quanto è difficile far girare la porta. La sua altezza non conta."
+          },
+          "critical": {
+            "title": "Il freno giusto: 27,9 N·m·s/rad",
+            "setting": "60 kg, molla 12 N·m/rad, freno 27,9 N·m·s/rad.",
+            "reads": "Due volte la radice di molla per momento d’inerzia.",
+            "why": "Verifica il valore attorno a cui ruota la pagina. La fonte lo dà per una massa su una molla; per la porta, il momento d’inerzia prende il posto della massa."
+          },
+          "quarter": {
+            "title": "Senza freno sbatte dopo 1,8 s",
+            "setting": "60 kg, molla 12 N·m/rad, freno zero.",
+            "reads": "Un quarto del periodo.",
+            "why": "Verifica l’istante del colpo. Senza freno la porta oscillerebbe sulla sua molla: dall’estremo al centro passa un quarto di oscillazione."
+          },
+          "overshoot": {
+            "title": "La porta a vento va 14,5° troppo in là",
+            "setting": "Porta a vento, 60 kg, freno 14 N·m·s/rad.",
+            "reads": "90° per la parte che resta dopo mezza oscillazione.",
+            "why": "Verifica di quanto la porta a vento supera il centro. La formula viene dai controlli automatici."
+          },
+          "quickest": {
+            "title": "La porta a vento si ferma prima con 22,9 N·m·s/rad",
+            "setting": "Porta a vento, 60 kg, freno 22,87 N·m·s/rad.",
+            "reads": "La formula della sovraelongazione, letta al contrario.",
+            "why": "Verifica che, se si tollera 1°, il freno giusto non è il più rapido per una porta a vento.",
+            "step": "La porta si ferma prima quando il primo passaggio oltre il centro misura appena 1°: la fonte dà ζ per una sovraelongazione voluta, qui 1/90. La pagina invece prova 801 freni a passi di 0,01 e prende quello con il tempo più breve."
+          },
+          "creep": {
+            "title": "Frenata molto più del giusto: 36,9 s",
+            "setting": "Porta con telaio, 60 kg, freno 100 N·m·s/rad.",
+            "reads": "La più lenta delle due parti impiega tanto da 90° a 1°.",
+            "why": "Verifica il trascinarsi con un freno forte.",
+            "step": "La fonte dice che la soluzione è fatta di due parti che decadono. Quella rapida è scomparsa da tempo, quindi conta solo quella lenta. Il suo tasso viene dall’equazione di secondo grado; la pagina cerca lo stesso tempo dimezzando."
+          }
+        }
+      },
+      "symbols": {
+        "doorcloser_I": "momento d’inerzia della porta attorno ai cardini",
+        "doorcloser_m": "massa della porta",
+        "doorcloser_b": "larghezza della porta",
+        "doorcloser_cc": "forza giusta (critica) del freno a olio",
+        "doorcloser_k": "forza della molla",
+        "doorcloser_zeta": "freno a olio in rapporto a quello giusto",
+        "doorcloser_theta0": "angolo quando la si lascia andare",
+        "doorcloser_theta1": "angolo di cui supera il centro",
+        "doorcloser_t": "tempo fino a 1° dalla chiusura",
+        "doorcloser_c": "forza del freno a olio",
+        "doorcloser_T4": "tempo fino al colpo senza freno",
+        "doorcloser_L": "logaritmo dell’angolo iniziale diviso 1°",
+        "doorcloser_cq": "freno con cui la porta a vento si ferma prima",
+        "doorcloser_r1": "il più lento dei due tassi di decadimento",
+        "doorcloser_r2": "il più rapido dei due tassi di decadimento"
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "headon": {
+      "at": {
+        "road": "Auf einer Strasse fahren zwei Autos geradewegs aufeinander zu. Darunter fährt dasselbe Auto wie Ihres gegen eine starre Wand. Beides läuft mit derselben Uhr.",
+        "you": "Sie stellen ein, wie schwer und wie schnell die beiden sind und wie schnell das Auto gegen die Wand fährt. Welcher Aufprall ist für Ihr Auto der härtere?"
+      },
+      "view_crash": "Oben zwei Autos, die zusammenstossen, unten Ihr Auto an einer Wand",
+      "view_line": "Die Geschwindigkeiten der beiden Autos und des Wracks auf einer Linie",
+      "view_bars": "Was die Front eines Autos aufnimmt, bei drei Aufprällen",
+      "scene": {
+        "wall": "starre Wand"
+      },
+      "bars": {
+        "each": "Je {{speed}} gegeneinander: eine Front",
+        "single": "An der Wand mit {{speed}} km/h",
+        "twice": "An der Wand mit {{twice}} km/h",
+        "caption": "Zwei gleiche Autos stossen zusammen: Jede Front nimmt so viel Energie auf wie an der Wand beim selben Tempo. Beim doppelten Tempo ist es viermal so viel."
+      },
+      "line": {
+        "axis": "Tempo in km/h, nach rechts positiv",
+        "own": "Ihr Auto: um {{change}} km/h",
+        "other": "das andere: um {{change}} km/h",
+        "caption": "Punkte: die beiden Autos vor dem Aufprall. Der senkrechte Strich, sichtbar nach dem Aufprall, ist das Wrack. Wer zurückgeschoben wird, dessen Tempo ändert sich um mehr, als er fuhr."
+      },
+      "play": {
+        "title": "Zusammenstossen lassen",
+        "hint": "Lassen Sie es zuerst mit den Werten auf der Seite krachen. Suchen Sie danach das Tempo an der Wand, das gleich hart ist. Dann machen Sie das andere Auto schwerer.",
+        "match": "Wand gleich hart",
+        "caption": "25-mal verlangsamt, alles im selben Massstab. Oben links Ihr Auto, unten dasselbe an der Wand. Mehr als 1 m faltet die Zeichnung keine Front, die Zahlen gehen weiter.",
+        "own_kg": "Masse Ihres Autos",
+        "own_kmh": "Tempo Ihres Autos",
+        "other_kg": "Masse des anderen",
+        "other_kg_hint": "Über 3500 kg wird es als Lastwagen gezeichnet.",
+        "other_kmh": "Tempo des anderen",
+        "other_kmh_hint": "0 heisst: Es steht geparkt da, ungebremst.",
+        "wall_kmh": "Tempo an der Wand",
+        "wall_kmh_hint": "Die Wand gibt nicht nach.",
+        "tiles": "Nach dem Aufprall",
+        "own_change": "Tempoänderung Ihres Autos",
+        "own_kj": "Energie in Ihrer Front",
+        "own_crush": "Ihre Front wird kürzer um",
+        "other_change": "Tempoänderung des anderen",
+        "other_kj": "Energie in der anderen Front",
+        "other_crush": "Die andere Front wird kürzer um",
+        "wall_kj": "An der Wand: Energie in der Front",
+        "wall_crush": "An der Wand: Front kürzer um",
+        "status": {
+          "ready": "Alle drei Autos stehen bereit.",
+          "runs": "Sie fahren, und gleich falten sich die Fronten.",
+          "changes": "Das Tempo Ihres Autos ändert sich um {{own}} km/h, das des anderen um {{other}} km/h.",
+          "stands": "Das Wrack bleibt praktisch stehen, wo die beiden sich trafen.",
+          "onward": "Das Wrack fährt mit {{drift}} km/h in Ihrer Richtung weiter.",
+          "back": "Das Wrack fährt mit {{drift}} km/h gegen Ihre Richtung.",
+          "same": "An der Wand mit {{wall}} km/h trifft es Ihr Auto in diesem Modell gleich hart.",
+          "nearly": "An der Wand mit {{wall}} km/h trifft es Ihr Auto fast gleich hart.",
+          "harder": "An der Wand mit {{wall}} km/h muss Ihre Front {{times}}-mal so viel Energie aufnehmen.",
+          "gentler": "An der Wand mit {{wall}} km/h ist es für Ihr Auto milder: Beim Zusammenstoss nimmt Ihre Front {{times}}-mal so viel Energie auf."
+        }
+      },
+      "model": {
+        "intro": "In diesem Modell verhaken sich die beiden Autos und bewegen sich danach als ein Wrack. Der Schwung (Masse mal Geschwindigkeit) bleibt dabei erhalten. Was von links kommt, zählt positiv, was von rechts kommt, negativ.",
+        "wreck": "Die Summe beider Schwünge, geteilt durch die ganze Masse, gibt das Tempo des Wracks. Sind beide gleich schwer und gleich schnell, heben sie sich auf, und das Wrack steht.",
+        "changes": "So stark ändert sich das Tempo jedes Autos. Auf die eigene Änderung wirkt die Masse des anderen Autos: Je schwerer es ist, desto grösser ist die Änderung.",
+        "numbers": "Zwei Autos zu 1400 kg mit je 50 km/h: Jedes ändert sein Tempo um 50 km/h, von 50 auf 0. An der Wand mit 50 km/h ist es genauso. Auch wer mit 100 km/h in ein geparktes gleiches Auto fährt, ändert sein Tempo nur um 50 km/h, denn das andere rutscht mit.",
+        "lighter": "Ist ein Auto leichter, trifft es dieses härter. Bei 1000 kg gegen 2000 kg und je 50 km/h sind es 66.7 km/h für das leichte und 33.3 km/h für das schwere. Gegen einen Lastwagen von 12 t sind es für ein Auto von 1800 kg 87.0 km/h, für den Lastwagen 13.0 km/h.",
+        "energy": "So viel Bewegungsenergie geht beim Aufprall verloren. In diesem Modell nehmen die beiden Fronten alles auf.",
+        "share": "Bei je 50 km/h und 1400 kg sind das 270 kJ, verteilt auf zwei Fronten: 135 kJ für jede. An der Wand mit 100 km/h muss eine Front allein 540 kJ aufnehmen, viermal so viel.",
+        "to_airbag": "Wie Knautschzone und Gurt den Menschen im Auto bremsen, zeigt ein eigenes Exponat:"
+      },
+      "computed": {
+        "intro": "Für das Tempo genügt der Schwung. Damit der Film weiss, wie weit sich eine Front faltet, braucht es eine Annahme über ihre Härte.",
+        "front": "Angenommen ist: Eine Front drückt umso stärker zurück, je weiter sie gefaltet ist, wie eine Feder, die nicht zurückspringt. Dann verläuft das Falten wie ein Viertel einer Schwingung.",
+        "stiff": "Wie hart, stammt aus einem einzigen Test der US-Behörde NHTSA: Ein Auto war nach dem Aufprall auf eine Wand mit 56.66 km/h um 44.7 cm kürzer. Angenommen ist auch, dass jedes Auto an der Wand beim selben Tempo gleich weit nachgibt, ein schweres also die härtere Front hat. So sind es bei 50 km/h 39 cm und bei 100 km/h 79 cm, und das Falten dauert immer 45 ms.",
+        "each": "Unter diesen Annahmen nimmt jede Front genau so viel auf, wie wenn ihr Auto mit seiner Tempoänderung gegen eine Wand führe. Für zwei gleiche Autos braucht es die Annahmen nicht, da genügt, dass sie gleich sind.",
+        "source": "Die Formeln und die Lastwagen-Beispiele stehen bei Leonard Evans, «Traffic Safety» (2004). Auch er sagt: Zwei gleiche Autos, die zusammenstossen, sehen fast so aus wie eines, das in einen Spiegel vor einer Wand fährt.",
+        "left_out": "Weggelassen sind: das Zurückfedern, das Bremsen, die Reibung der Strasse nach dem Aufprall, schräge und versetzte Zusammenstösse, Fronten, die sich übereinander schieben, und das Ende der Knautschzone. Echte Autos dringen ineinander ein und drehen sich weg, darum ist es dort nie genau wie an der Wand. Was ein Mensch aushält, sagt diese Seite nicht."
+      },
+      "sweet": {
+        "mirror": "Denken Sie sich zwischen zwei gleiche Autos eine dünne Wand. Von beiden Seiten drückt es gleich stark auf sie, also bewegt sie sich nicht. Man kann sie weglassen oder aus Beton bauen: Für jedes Auto ist es dasselbe wie eine Wand bei seinem eigenen Tempo.",
+        "hundred": "Woher kommen dann die 100? So schnell nähern sich die beiden einander. Aber es gibt auch zwei Fronten, die sich falten. Die Wand hilft nicht mit, dort muss eine Front alles allein aufnehmen.",
+        "unequal": "Sind die beiden ungleich schwer, wandert die gedachte Wand mit dem Wrack. Von ihr aus gesehen fährt jedes Auto mit seiner Tempoänderung in eine stehende Wand, das leichte also schneller. Erst gegen etwas sehr viel Schwereres kommt man bei je 50 in die Nähe von 100."
+      },
+      "symbols": {
+        "V": "Tempo des Wracks",
+        "m1": "Masse Ihres Autos",
+        "m2": "Masse des anderen Autos",
+        "v1": "Tempo Ihres Autos vor dem Aufprall",
+        "v2": "Tempo des anderen, ihm entgegen",
+        "dv1": "Tempoänderung Ihres Autos",
+        "dv2": "Tempoänderung des anderen Autos",
+        "E": "verlorene Bewegungsenergie",
+        "mu": "reduzierte Masse, aus beiden Massen gerechnet",
+        "F": "Kraft, mit der die Front zurückdrückt",
+        "k": "Härte der Front",
+        "x": "wie weit die Front gefaltet ist",
+        "omega": "Mass für das Tempo des Faltens",
+        "m": "Masse eines Autos",
+        "dv": "Tempoänderung dieses Autos",
+        "t": "Zeit seit der Berührung",
+        "E1": "Energie in Ihrer Front",
+        "E2": "Energie in der anderen Front"
+      }
+    },
+    "checks": {
+      "cases": {
+        "headon": {
+          "forty": {
+            "setting": "Zwei gleiche Autos mit je 40 km/h.",
+            "title": "Gleiche Autos: 40 km/h",
+            "reads": "Um wie viel sich das Tempo Ihres Autos ändert.",
+            "why": "Prüft den Kern der Seite: Die Änderung ist das eigene Tempo, nicht die Summe."
+          },
+          "truck": {
+            "setting": "1800 kg gegen einen Lastwagen von 12 t, je 50 km/h.",
+            "title": "Gegen den Lastwagen: 87.0 km/h",
+            "reads": "Um wie viel sich das Tempo des Autos ändert.",
+            "why": "Prüft ungleiche Massen am Beispiel aus dem Buch. Gerechnet sind es 86.96."
+          },
+          "small": {
+            "setting": "900 kg gegen einen Lastwagen von 12 t, je 50 km/h.",
+            "title": "Das halb so schwere Auto: 93.0 km/h",
+            "reads": "Um wie viel sich das Tempo des Autos ändert.",
+            "why": "Prüft, dass das leichtere Auto schlechter wegkommt. Gerechnet sind es 93.02."
+          },
+          "double": {
+            "setting": "1000 kg gegen 2000 kg, je 40 Meilen pro Stunde (64.4 km/h).",
+            "title": "Halb so schwer: 53 Meilen pro Stunde",
+            "reads": "Um wie viel sich das Tempo des leichteren Autos ändert.",
+            "why": "Prüft das Verhältnis zwei zu eins an einer zweiten Quelle. Sie rundet auf ganze Meilen, gerechnet sind es 53.3."
+          },
+          "parked": {
+            "setting": "Mit 100 km/h in ein geparktes gleiches Auto.",
+            "title": "Das geparkte Auto: 50 km/h",
+            "reads": "Um wie viel sich das Tempo Ihres Autos ändert.",
+            "why": "Prüft, dass es nur darauf ankommt, wie schnell sich die beiden nähern.",
+            "step": "Die Quelle sagt, dieser Aufprall gleiche dem von zweien mit je 50. Dort kommt jedes Auto zum Stehen, sein Tempo ändert sich also um 50 km/h."
+          },
+          "energy": {
+            "setting": "Zwei Autos zu 1400 kg mit je 50 km/h.",
+            "title": "In beiden Fronten: 270 kJ",
+            "reads": "Wie viel Energie beide Fronten zusammen aufnehmen.",
+            "why": "Prüft, dass die Anteile beider Fronten zusammen die verlorene Bewegungsenergie ergeben.",
+            "step": "Die reduzierte Masse ist 1400 · 1400/2800 = 700 kg. Die beiden nähern sich mit 100 km/h, das sind 27.78 m/s. Das ergibt 270.1 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "headon_m1": "Masse Ihres Autos",
+        "headon_m2": "Masse des anderen Autos",
+        "headon_v1": "Tempo Ihres Autos vor dem Aufprall",
+        "headon_v2": "Tempo des anderen, ihm entgegen",
+        "headon_dv1": "Tempoänderung Ihres Autos",
+        "headon_E": "verlorene Bewegungsenergie",
+        "headon_mu": "reduzierte Masse, aus beiden Massen gerechnet"
+      }
+    }
+  }
+}

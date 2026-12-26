@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "riverstones": {
+      "at": {
+        "river": "A folyó a szurdokban meredeken esik, a völgyben enyhén, a tenger előtt már alig. A szurdokban tömbök hevernek, a völgyben kavics, a tengerbe homok és iszap jut.",
+        "do": "Tegyen egy szögletes követ a forráshoz, és indítsa útnak az árvízzel. Hol gömbölyödik le, és hol marad ott? Próbálja ki tömbbel, homokkal és iszappal is."
+      },
+      "river": {
+        "view": "A folyó oldalról, a forrástól a tengerig, a kővel a medrében és ugyanaz a kő nagyítva",
+        "gorge": "szurdok",
+        "valley": "völgy",
+        "sea": "tenger",
+        "width": "{{size}} mm széles",
+        "largest": "A legnagyobb itt még guruló kő, mm-ben",
+        "km": "kilométer a forrástól"
+      },
+      "play": {
+        "title": "Egy kő útja",
+        "hint": "Indításkor a kő a forrástól lefelé vándorol. Ha a követ, a kopást vagy az árvizet változtatja, rögtön látja, hol ér véget az útja.",
+        "caption": "Szaggatva: a kő a forrásnál, egy kocka. A magasság, a vízmélység és a kövek nem egy léptékben vannak, a kő fordulatai csak jelzésszerűek.",
+        "kind": "A forráshoz tenni",
+        "kinds": {
+          "boulder": "Tömb",
+          "cobble": "Kő",
+          "pebble": "Kavics",
+          "sand": "Homok",
+          "mud": "Iszap"
+        },
+        "km": "Hely a folyóban",
+        "km_hint": "A követ útjának egy pontjára tolja. A végénél tovább nem megy.",
+        "stone": "Szélesség a forrásnál",
+        "wear": "Kopás",
+        "wear_unit": "% km-enként",
+        "wear_hint": "Ennyivel lesz keskenyebb a kerek kő minden begurult kilométeren. A puha kőzet sokkal gyorsabban kopik, mint a kemény.",
+        "depth": "Az árvíz mélysége",
+        "depth_hint": "A modellben a víz a forrástól a tengerig egyforma mély."
+      },
+      "status": {
+        "start": "A forrásnál: szögletes, {{size}} mm széles. Az út kezdődik.",
+        "stuck": "A forrásnál marad: ez az árvíz még itt, a legmeredekebb helyen is csak legfeljebb {{largest}} mm-es követ görget.",
+        "floats": "{{km}}. kilométer: a vízben lebeg, {{size}} mm széles, mint az elején.",
+        "sand": "{{km}}. kilométer: a mederben gurul, {{size}} mm széles, mint az elején. A modellben ilyen kis szemcsék nem kopnak.",
+        "edges": "{{km}}. kilométer: a sarkok lekopnak. A súlyból {{left}} % van meg, a szélesség maradt: {{size}} mm.",
+        "round": "{{km}}. kilométer: kerek és {{size}} mm széles. A súlyból {{left}} % van meg.",
+        "rest": "{{km}}. kilométer: itt marad a kő, {{size}} mm széles, a súlyából {{left}} % van meg. Nagyobbat ez az árvíz itt már nem görget.",
+        "sea": "A tengerben, {{size}} mm szélesen, a súly {{left}} %-ával. Itt véget ér a lejtés, és amit a folyó még vitt, leülepszik."
+      },
+      "figures": {
+        "title": "A(z) {{km}}. kilométernél",
+        "weight": "Súly",
+        "left": "Megmaradt súly",
+        "largest": "Itt még gurul eddig",
+        "falls": "Süllyedés álló vízben",
+        "rolls": "Ettől a kilométertől gurul",
+        "round": "Utolsó sarok eltűnik"
+      },
+      "zones": {
+        "view": "A kövek szélessége az út mentén: fent ott maradnak, középen gurulnak, lent lebegnek; és öt kő útja",
+        "size": "Szélesség, mm",
+        "lies": "ott marad",
+        "rolls": "gurul",
+        "floats": "lebeg",
+        "caption": "Szaggatva öt kő, amely a forrásnál 500, 200, 30, 1 és 0,02 mm széles, 2 m mély árvízzel és km-enként 1 % kopással. A pont mutatja, hol ér véget az útja."
+      },
+      "model": {
+        "intro": "A folyóban két dolog történik egy kővel. A víz húzza, annál gyengébben, minél laposabb a folyó. És minden ütődés lecsíp belőle egy keveset.",
+        "largest": "Hogy a víz mennyire húzza a medret, azt a mélysége és a lejtés szorzata adja meg. A kő akkor gurul, amikor ez a húzás eléri a víz alatti súlyának egy rögzített részét. A szabályt Albert Shields találta meg; a 0,047-es értéket Meyer-Peter és Müller határozta meg. A kvarc a víz alatt 1,65-ször annyit nyom, mint a kiszorított víz.",
+        "floats": "Ilyen gyorsan süllyed egy szemcse álló vízben, Ferguson és Church szerint. Ha lassabban süllyed, mint a nehézségi gyorsulás, a mélység és a lejtés szorzatának gyöke, az örvények viszik, és lebeg. A valóságban az átmenet fokozatos: a határ közelében a szemcse hol a vízben, hol a mederfenéken van. Az oldal egyetlen éles vonalat húz.",
+        "wear": "Minden begurult kilométer a térfogat ugyanakkora hányadát veszi el. Sternberg így írta le a kövek méretét; a térfogatra Domokos Gábor és társai kísérletei szerint az első saroktól érvényes.",
+        "width": "Először csak a sarkok tűnnek el, a szélesség marad. Amikor már csak a kockába férő gömb van meg, a szélesség is csökken. Ennek a gömbnek még megvan a térfogat 52 %-a.",
+        "example": "2 m mélységnél és 3 % lejtésnél a forrásnál egy 774 mm-es tömb gurul. A 100. kilométernél már csak 44 mm-es, a tenger előtt 2,6 mm-es kő.",
+        "meander_link": "A lapos völgyben a folyó kanyarokat vet:"
+      },
+      "symbols": {
+        "Dmax": "a legnagyobb guruló kő szélessége, m",
+        "h": "a víz mélysége, m",
+        "S": "lejtés: méter magasság egy méter útra, puszta szám",
+        "w": "süllyedési sebesség álló vízben, m/s",
+        "D": "a szemcse szélessége, m",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "nu": "a víz viszkozitása, egymilliomod m²/s",
+        "V": "a kő térfogata, m³",
+        "V0": "térfogat a forrásnál, m³",
+        "alpha": "a szélesség kopása, az oldal kezdetén km-enként 0,01",
+        "x": "begurult út, km",
+        "b": "a kő szélessége, m",
+        "b0": "szélesség a forrásnál, m"
+      },
+      "computed": {
+        "river": "A folyó kitalált: 200 km hosszú, a forrásnál 3 % a lejtése, és ez 35 km-enként a 37 %-ára csökken. Így 1047 m-rel a tenger fölött ered. Az árvíz mindenhol egyforma mély.",
+        "way": "A böngésző minden kőnél három helyet keres: honnan nem lebeg már, hol tűnik el az utolsó sarok, és hol olyan széles, mint az ott még guruló legnagyobb kő. Ott marad. Erre képletek vannak, semmit sem kell lépésenként számolni.",
+        "shape": "A kocka és a gömb között egy köztes testet rajzolunk, amely ugyanolyan széles, és pontosan a megmaradt térfogata van. Hogy a kockából gömb lesz, egyszerűsítés: az igazi folyami kövek ritkán gömb alakúak.",
+        "left_out": "Sok minden kimarad: az idő, hiszen két árvíz között a kő sokáig mozdulatlan; az eltörő kövek; hogy a meredek szurdokban hevesebbek az ütődések; a nagyok mögé bújó kis kövek; és minden, amit a lejtők és a mellékpatakok útközben hozzáadnak. Hogy a 2 mm alatti szemcsék nem kopnak, a mi feltevésünk.",
+        "hjulstrom": "Régebbi ábrázolás Filip Hjulström 1935-ös görbéje, a mélység és a lejtés helyett a víz sebességével. Megmutat valamit, ami itt hiányzik: ha a finom iszap egyszer leülepedett, összetapad, és ismét gyorsabb víz kell a fellazításához."
+      },
+      "sweet": {
+        "answer": "A követ az út gömbölyíti le: a sarkok kiállnak, így az ütődések először őket érik. Mire az utolsó eltűnik, a kocka súlyának majdnem a felét elveszti, és még ugyanolyan széles. Hogy lefelé egyre kisebb kövek hevernek, azt az általunk választott folyónál és kopásnál főleg a lejtés okozza. Minél laposabb a folyó, annál gyengébben húz a víz, és a nagy kövek lemaradnak.",
+        "both": "A mi folyónkban a 200 mm-es kő mindkettőt megmutatja. Mire a 61. kilométernél megáll, az árvíz által görgethető méret 774-ről 135 mm-re csökken, kevesebb mint az ötödére. Maga a kő csak egyharmaddal lett keskenyebb, de súlyának 84 %-át elvesztette: 21 kg-ból 18 homokká és iszappá vált. Ezek a számok a mi választott folyónkra és kopásunkra érvényesek.",
+        "nature": "Hogy ebből mennyi a kopás és mennyi a szétválogatás, régóta vitatott, és a kőzettől meg a folyótól függ. Egy trópusi hegyi patakban a kövek nagyjából egy kilométer után kerekek voltak. A kövek mintegy tíz kilométeren mért alakjából és méretéből a kutatók egy kopásmodellel arra következtettek: az ütődések a tömegük több mint harmadát elvitték, de a szélességük főleg a szétválogatás miatt csökkent. Egy 21 m-es csatornában pedig, amely a kopáshoz túl rövid, lent finomabb kövek voltak, mint fent.",
+        "mud": "És az iszap? Egy 0,02 mm-es szemcse álló vízben 47 perc alatt süllyed egy métert. A folyóban az örvények újra meg újra felemelik. Csak a tengerben jut nyugalomra.",
+        "dunes_link": "A szél is viszi a homokot, és újra leteszi:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "riverstones": {
+          "largest": {
+            "title": "A forrásnál 774 mm-es tömb gurul",
+            "setting": "200 mm-es kő, km-enként 1 % kopás, 2 m mély árvíz, a forrásnál.",
+            "reads": "„Itt még gurul eddig”.",
+            "why": "Azt ellenőrzi, mit tud a folyó megmozdítani. Kézzel: 2 · 0,03 osztva 1,65 · 0,047-tel 0,774 m."
+          },
+          "fall": {
+            "title": "Egy homokszem másodpercenként 12,6 cm-t süllyed",
+            "setting": "1 mm-es homok, a forrásnál.",
+            "reads": "„Süllyedés álló vízben”.",
+            "why": "Azt ellenőrzi, mikor lebeg egy szemcse. A forrás 9,81 helyett 9,8 m/s²-tel számol, ezért 0,1 % megengedett."
+          },
+          "first_km": {
+            "title": "Az első kilométer nagyjából a tizedét viszi el",
+            "setting": "200 mm-es kő, km-enként 3 % kopás, 2 m mély árvíz, 1. kilométer.",
+            "reads": "100 % mínusz „Megmaradt súly”.",
+            "why": "A kopást Domokos és társai becslésén ellenőrzi. Az ő „nagyjából 1 km”-ük kerekített, pontosan 1,17 km lenne; ezért 15 % megengedett."
+          },
+          "ball": {
+            "title": "Sarkok nélkül 52 % marad",
+            "setting": "200 mm-es kő, km-enként 1 % kopás, 2 m mély árvíz, 21,6. kilométer.",
+            "reads": "„Megmaradt súly”, 200 mm szélességnél.",
+            "why": "Azt a helyet ellenőrzi, ahol a kockából gömb lett: a térfogat π/6-a. A hely 0,1 km-re kerekített, ezért 0,2 % megengedett."
+          },
+          "end": {
+            "title": "A kő a 61. kilométernél marad",
+            "setting": "200 mm-es kő, km-enként 1 % kopás, 2 m mély árvíz, útja végén.",
+            "reads": "A kép alatti mondat kilométere.",
+            "why": "Azt ellenőrzi, hogyan hat együtt a lejtés és a kopás. Kopás nélkül a kő már a 47. kilométernél megállna.",
+            "step": "Logaritmusban mindkét szélesség egyenesen csökken: a legnagyobb guruló kőé km-enként 1/35-del, a kerek kőé 0,01-dal, de csak a 21,57. kilométertől, ahol a sarkok eltűntek. Az egyenesek 61,23 km-nél metszik egymást."
+          },
+          "sand": {
+            "title": "A homok a 126. kilométerig lebeg",
+            "setting": "1 mm-es homok, 2 m mély árvíz, 100. kilométer.",
+            "reads": "„Ettől a kilométertől gurul”.",
+            "why": "A lebegés és a gurulás határát ellenőrzi. A forrás táblázata szerint a szemcse már 1,2-es Rouse-számtól csak félig lebeg, itt nagyjából a 75. kilométertől.",
+            "step": "A forrás szerint a szemcse akkor gurul, amikor Rouse-száma meghaladja a 2,5-et, vagyis w nagyobb, mint 2,5 · 0,4 = 1-szer √(g·h·S). w = 0,1263 m/s esetén ez 0,081 % lejtésnél van, amelyet a folyó 126,3 km-nél ér el."
+          }
+        }
+      },
+      "symbols": {
+        "riverstones_D": "A szemcse szélessége, 0,001 m",
+        "riverstones_Dmax": "A legnagyobb guruló kő szélessége, m",
+        "riverstones_w": "Süllyedési sebesség álló vízben, m/s",
+        "riverstones_left": "A térfogat megmaradt része, 0 és 1 között",
+        "riverstones_x": "A keresett hely, km a forrástól",
+        "riverstones_x1": "A hely, ahol az utolsó sarok eltűnt, km"
+      }
+    }
+  }
+}

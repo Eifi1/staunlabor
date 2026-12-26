@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "mandelbrot": {
+      "view_map": "Map of places: in black a figure made of a heart and discs, around it colours for the round in which a place flies off",
+      "view_plane": "The way of z as a bright line from dot to dot, beneath it in black the starts that stay, and a dashed circle",
+      "view_near": "Three curves run round after round along the same zigzag line and leave it one after the other",
+      "at": {
+        "rule": "Take a number, square it and add a fixed number c. Do the same with the result, and so on. The start is nought. With c = 1 you get 0, 1, 2, 5, 26: that flies off. With c = −1 you get 0, −1, 0, −1: that stays.",
+        "map": "Here c may lie anywhere on a plane, not only on the number line. The map asks the same question for every place c. Black is what stays: the Mandelbrot set. The colours tell in which round a place flies off.",
+        "history": "In 1978 Robert Brooks and Peter Matelski were the first to define and draw the set. In 1980 Benoit Mandelbrot made much finer pictures of it at IBM. It is named after him."
+      },
+      "play": {
+        "title": "Does it stay or fly off?",
+        "hint": "Tap or drag on the map. The second picture shows at once which way z takes at this place. Most changes near the black edge.",
+        "one": "One round",
+        "looks": "Places worth a look",
+        "look": {
+          "whole": "Whole set",
+          "valley": "Gap",
+          "spiral": "Spiral",
+          "copy": "Small copy",
+          "end": "End of the numbers"
+        },
+        "re": "c sideways",
+        "re_hint": "Reaches as far as the map does. Beyond 12 noughts of magnification the slider is too coarse; then only tapping the map helps.",
+        "im": "c upwards",
+        "im_hint": "Below nought lies the mirror image: the set is the same above and below.",
+        "zeros": "Noughts of magnification",
+        "zeros_hint": "3 means a thousandfold, 6 a millionfold. The chosen place stays where it is on the map.",
+        "limit": "Rounds for the map",
+        "limit_hint": "Whatever is still there by then is drawn black. With too few rounds the set looks too fat.",
+        "shown": "Rounds drawn",
+        "shown_hint": "The second picture shows so many steps of z, at most until z flies off.",
+        "distance_tile": "Distance of z from nought",
+        "flown_tile": "Round in which z flies off",
+        "grain_tile": "Numbers per picture point",
+        "blocks": "Several picture points fall on the same number here. The blocks do not belong to the set; they come from the computer.",
+        "caption_map": "The map of places c. The ring is your place. The same colour means the same round. After 42 rounds the colours begin again.",
+        "caption_whole": "The way of z, from nought to the orange dot. The dashed circle is 2 away from nought. Black: starts that are still there after 150 rounds.",
+        "caption_dust": "The way of z until it leaves the dashed circle, 2 away from nought. Black would be starts still there after 150 rounds. What stays for ever is only dust here.",
+        "status": {
+          "flies": "This place flies off: in round {{rounds}} z is further than 2 from nought for the first time.",
+          "sure": "This place stays, that is proved: it lies in the large heart or in the disc to its left.",
+          "sure_one": "This place stays, that is proved: z comes to rest on a single spot.",
+          "sure_many": "This place stays, that is proved: in the end z hops round {{places}} spots.",
+          "still_one": "After {{rounds}} rounds z is still there and stands still on a single spot.",
+          "still_many": "After {{rounds}} rounds z is still there and hops round {{places}} spots.",
+          "open": "After {{rounds}} rounds z is still there, and no repetition is to be seen. Whether it ever flies off, the calculation does not say."
+        }
+      },
+      "model": {
+        "plane": "z and c are places in a plane. Squaring there means: multiply the distance from nought by itself and double the angle. Then c shifts the result, and the next round begins.",
+        "rule": "This is the whole rule. The first place of z is nought.",
+        "numbers": "For the computer every place is two ordinary numbers: how far sideways, how far upwards.",
+        "parts": "This is how the old x and y become the new ones. a and b are the two numbers of c.",
+        "far": "Once z is further than 2 from nought, it does not come back.",
+        "escape": "This holds when z is at least as far out as c. Beyond 2 the bracket is greater than 1, and every round carries z further out.",
+        "stay": "So flying off can be proved in finitely many rounds. Staying cannot: it might be the very next round. Only for some regions are there formulas.",
+        "sure": "The first two lines describe the large heart, the third the disc to its left. Everywhere else black on the map only means: still there after the rounds set.",
+        "julia": "In the second picture c stays fixed, and every picture point is another start for z. The starts that never fly off form the filled Julia set of c. It hangs together exactly when c belongs to the Mandelbrot set. Otherwise it falls to dust."
+      },
+      "computed": {
+        "solved": "For each of the map’s 128,000 picture points (400 × 320) the page calculates round after round until z is further out than 2 or the rounds set are over. Your own place it follows for up to 100,000 rounds. Then it looks whether z is back at the same spot after at most 64 more rounds. In the large heart and in the disc beside it, it does not count: there the proof itself gives one spot or two.",
+        "honest": "In the computer a number has 53 binary digits. Between 0.5 and 1 two neighbours are 2⁻⁵³ apart, about a tenth of a quadrillionth. So at the spiral, from just under 14 noughts on, several picture points fall on the same number. Every round is rounded too: near the edge a place can therefore end differently than with exact numbers.",
+        "grain": "So many of the computer’s numbers there are to a picture point if the largest number on the map lies between 0.5 and 1. Below 1 there are not enough for all.",
+        "left_out": "Left out are numbers with more digits, with which programs go deeper still, and smooth colours between two rounds."
+      },
+      "sweet": {
+        "answer": "The rule is short, but it is applied to its own result again and again. Write out ten rounds as a single formula, and c already stands in it to the power of 512; after twenty rounds it is 524,288. The picture does not show the one line but what has become of it after hundreds of rounds.",
+        "degree": "The highest power of c after n rounds. Every round doubles it.",
+        "near": "Then there is the edge. The place 0 sideways and 1 upwards lies exactly on it, and its z hops between two spots for ever. A thousandth further right, z flies off in round 11, a millionth in round 19, a billionth in round 26. A thousand times closer costs only seven or eight more rounds here, and then even this tiny difference decides.",
+        "copies": "That is why the edge never ends: it is so convoluted that, like an area, it has dimension 2, as Mitsuhiro Shishikura proved. Within it are copies of the whole figure as small as you like, each a little different. The button “Small copy” leads to one. But only the set of mathematics is infinitely fine; the computer never shows more than a beginning of it.",
+        "pi": "Even the number pi is in there. In the gap between heart and disc, at −0.75 sideways and 0.0001 upwards, it takes 31,417 rounds. Times 0.0001 that makes 3.1417. The closer to the spot where heart and disc touch, the more exactly pi comes out.",
+        "chaos_link": "Here, too, next to nothing grows into a great difference:",
+        "kochisland_link": "Another edge that never ends, from a rule just as short:",
+        "chaosgame_link": "And a rule that has its pattern drawn by lot:"
+      },
+      "near": {
+        "far": "Distance of z from nought",
+        "round": "Round",
+        "caption": "Dashed, the place on the edge. In colour, three places to its right: a thousandth (10⁻³), a millionth (10⁻⁶) and a billionth (10⁻⁹). Until shortly before they fly off, their curves lie on top of each other."
+      },
+      "symbols": {
+        "z": "place of z after n rounds",
+        "next": "place of z one round later",
+        "c": "the place chosen on the map",
+        "x": "z sideways and upwards",
+        "new": "the same one round later",
+        "a": "c sideways and upwards",
+        "q": "distance of the place c from the notch of the heart, squared",
+        "G": "highest power of c",
+        "n": "number of rounds",
+        "g": "numbers per picture point",
+        "w": "width of the map, 400 picture points"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mandelbrot": {
+          "flight": {
+            "title": "Three rounds at c = 1",
+            "setting": "c = 1, three rounds.",
+            "reads": "Square and add 1, three times.",
+            "why": "Checks the rule itself: after three rounds z is at 5."
+          },
+          "two": {
+            "title": "To and fro at c = −1",
+            "setting": "c = −1.",
+            "reads": "The sequence repeats after two rounds.",
+            "why": "Checks the calculation round by round: z lands on only 2 spots."
+          },
+          "rabbit": {
+            "title": "Douady’s rabbit",
+            "setting": "c = −0.123 sideways, 0.745 upwards.",
+            "reads": "Number of spots between which z hops in the end.",
+            "why": "Checks a place outside the heart and the large disc: according to the literature its region has 3 spots."
+          },
+          "cusp": {
+            "title": "Close beside the notch",
+            "setting": "c = 0.2501, a ten-thousandth beside the notch of the heart.",
+            "reads": "Round in which z is further out than 2.",
+            "why": "Checks the counting of rounds: the literature gives 312."
+          },
+          "valley": {
+            "title": "Pi in the gap",
+            "setting": "c = −0.75 sideways, 0.0001 upwards.",
+            "reads": "Rounds times the distance from the middle of the gap.",
+            "why": "Checks 31,417 rounds in a row: the product is 3.1417 and, according to the literature, approaches pi as the distance shrinks."
+          },
+          "grain": {
+            "title": "Numbers per picture point",
+            "setting": "At the spiral, 13 noughts of magnification.",
+            "reads": "Width of a picture point divided by the distance between two numbers.",
+            "why": "Checks how close the end of the numbers is: 6.76 are left for each picture point.",
+            "step": "Unmagnified, the map is 3 wide, so here 3 · 10⁻¹³, divided into 400 picture points. The source gives the distance between two numbers from 2ⁿ to 2ⁿ⁺¹ as 2ⁿ⁻⁵². The largest number on the map is 0.7757, which lies between 2⁻¹ and 1. So the distance is 2⁻⁵³."
+          }
+        }
+      },
+      "symbols": {
+        "mandelbrot_z3": "distance of z from nought after three rounds",
+        "mandelbrot_p": "number of spots z hops round in the end",
+        "mandelbrot_N": "round in which z flies off",
+        "mandelbrot_e": "distance from the middle of the gap",
+        "mandelbrot_g": "numbers per picture point"
+      }
+    }
+  }
+}

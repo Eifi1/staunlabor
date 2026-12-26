@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "blockchain": {
+      "view_chain": "Öt blokk egymás alatt, mindegyik megnevezi az előző blokk ujjlenyomatát",
+      "view_race": "Milyen valószínűséggel éri még utol a hamisító a többieket, blokkjaik számától függően",
+      "at": {
+        "book": "Egy pénztárkönyv öt tétellel, mindegyik külön blokkban. A blokk teljes tartalmából egy hosszú számot számítunk ki, ez az ujjlenyomata. A következő blokk megnevezi ezt a számot. Így függ minden blokk az előzőn: ez a blokklánc.",
+        "here": "Hamisítson meg egy régi tételt: az összeg kap még egy nullát. Aztán hagyja, hogy a hamisító megfoltozza a láncot, és figyelje, merre vándorol a repedés."
+      },
+      "play": {
+        "title": "Hamisítás és foltozás",
+        "hint": "Válassza ki a meghamisított tételt. Ha elindul, a hamisító blokkról blokkra újat készít; a „Blokk foltozása” a következőt azonnal elkészíti. Az elölről kezdés visszavonja a hamisítást.",
+        "step": "Blokk foltozása",
+        "altered": "Meghamisított tétel",
+        "none": "egyik sem",
+        "caption": "Minden blokkban balra lent az az ujjlenyomat áll, amelyet az előző blokkról megnevez, jobbra lent a sajátja, mindig a 64 karakterből az első 8. Szaggatott, ami már nem illik össze.",
+        "bits": "Megkövetelt nullák",
+        "bits_hint": "Ennyi nulla bittel kell kezdődnie egy ujjlenyomatnak, különben a blokk nem érvényes. Minden további megduplázza a munkát.",
+        "share": "A hamisító számítási ereje",
+        "share_hint": "A része mindazok számítási erejéből, akik a láncon dolgoznak.",
+        "behind": "A többiek blokkjai",
+        "behind_hint": "Ennyi blokkot találtak a többiek, amióta ő saját láncba kezdett.",
+        "tries_mean": "próbálkozás blokkonként, átlagosan",
+        "to_remake": "blokk, amelyet újra kell készítenie",
+        "spent": "eddigi próbálkozásai",
+        "tries_forged": "próbálkozásai, míg minden összeillik",
+        "bits_turned": "átbillent a hamis blokkban, ennyiből: {{all}}",
+        "status": {
+          "whole": "Minden összeillik: mindegyik blokk az előző blokk ujjlenyomatát nevezi meg.",
+          "idle": "Blokk {{block}}: már nem illik a tartalmához, az új ujjlenyomat nem kezdődik elég nullával.",
+          "crack": "A repedés itt van: blokk {{old}} és {{block}} között. Az utóbbi még a régi ujjlenyomatot nevezi meg.",
+          "working": "A hamisító újat készít: blokk {{block}}, próbálkozás: {{tries}}.",
+          "forged": "Újra nincs repedés, a próbálkozások száma: {{tries}}. De a lánc másképp végződik, mint mindenki másnál.",
+          "last": "Nincs repedés: ha nem kérünk nullákat, az utolsó blokk hamisítása magán a láncon nem látszik. De a lánc másképp végződik, mint mindenki másnál."
+        },
+        "race": {
+          "level": "Amíg a többiek nem találtak blokkot, a hamisító velük egy szinten áll.",
+          "sure": "A számítási erő {{share}} %-ával a hamisító ebben a modellben előbb-utóbb minden előnyt behoz.",
+          "below": "Számítási erő: {{share}} %, a többiek blokkjai: {{blocks}}. A hamisító {{chance}} %-nál kisebb valószínűséggel éri még utol őket.",
+          "chance": "Számítási erő: {{share}} %, a többiek blokkjai: {{blocks}}. A hamisító {{chance}} % valószínűséggel éri még utol őket."
+        }
+      },
+      "scene": {
+        "nonce": "nonce",
+        "before": "előző",
+        "own": "saját",
+        "others": "A vége mindenki másnál"
+      },
+      "chart": {
+        "blocks": "a többiek blokkjai, amióta ő elkezdte",
+        "caption": "Milyen valószínűséggel éri utol valaha a hamisító a többieket. Minden lejjebb lévő vonal százszor kevesebb; a szaggatott egy ezrelék. Az alsó szélen álló háromszög még kevesebbet jelent."
+      },
+      "model": {
+        "intro": "Az ujjlenyomat, más néven hash, bármilyen szövegből rögzített hosszúságú számot csinál. Itt ez az SHA-256: 256 bit, 64 karakterrel leírva. Ugyanaz a szöveg mindig ugyanazt a számot adja. Ha egy karakter megváltozik, a bitek nagyjából fele átbillen; a második tételnél, az oldal kezdeti nulláival, 132.",
+        "print": "Egy blokk ujjlenyomata mindentől függ, ami benne van, az előző ujjlenyomattól is. Ezért hordozza az utolsó az egész láncot.",
+        "work_intro": "Egy ujjlenyomatot kiszámítani szinte ingyen van. Hogy a hamisítás kerüljön valamibe, a lánc nullákat követel az elején. Senki sem tudja, melyik nonce, vagyis próbaszám vezet oda; sorban ki kell próbálni őket. Hogy az eredmény helyes-e, azt bárki egyetlen számítással látja.",
+        "work": "Minden próbálkozás w valószínűséggel talál. 8 nullánál egy blokkhoz átlagosan 256 próbálkozás kell, 12-nél már 4096.",
+        "remake": "Aki a k. blokkot meghamisítja, annak azt és az összes utána következőt újra kell készítenie. Az öt közül a másodiknál ez 4 blokk, átlagosan 1024 próbálkozás; ezen az oldalon véletlenül 735.",
+        "race_intro": "Egy számítógép-hálózatban a többiek közben tovább dolgoznak, és az a lánc érvényes, amelyikben a legtöbb munka van. A hamisítónak ezt kell utolérnie. Satoshi Nakamoto ezt 2008-ban számolta ki a Bitcoinról szóló cikkben.",
+        "ruin": "Ekkora valószínűséggel hoz be valaha d blokknyi lemaradást, amíg a számítási erőnek kevesebb mint a fele az övé. Ez annak a játékosnak a számítása, aki elveszíti a pénzét.",
+        "energy": "Ez a biztonság áramba kerül, mert mindenki versenyt számol. A cambridge-i Alternatív Pénzügyek Központja 2025-ös jelentésében évi 138 TWh-ra becsülte a Bitcoin fogyasztását, a világ áramának nagyjából 0,5 %-ára. Más blokkláncok kisorsolják, ki készítse a következő blokkot, letétbe helyezett pénz és nem számítási munka szerint; ehhez sokkal kevesebb kell.",
+        "history": "A lánc régebbi a Bitcoinnál. Stuart Haber és W. Scott Stornetta 1991-ben írta le, hogyan lehet dokumentumokat úgy összefűzni, hogy senki se keltezhesse őket vissza. Cégük 1995-től hetente kinyomtatta az ujjlenyomatokat a New York Timesban: ez olyan másolat, amelyet senki sem vonhat vissza."
+      },
+      "computed": {
+        "steps": "Az ujjlenyomatok valódiak: a böngészője SHA-256-ot számol, és minden blokknál nullától felfelé számlálja a nonce-t, amíg elég nulla nem áll az elején. A hamisító itt másodpercenként 1000-szer próbálkozik, hogy nézni lehessen. A verseny esélye ki van számítva, nem sorsolva.",
+        "chance": "Annak a valószínűsége, hogy a hamisító valaha is egyenlít, miután a többiek z blokkot találtak. A fele annak az esélye, hogy neki magának lesz először z blokkja; a másik fele annak, hogy később éri utol őket.",
+        "numbers": "A számítási erő 10 %-ával és 6 blokknál ez 0,059 %, 30 %-kal már 15,6 %. Nakamoto feltette, hogy a többieknek pontosan az átlagos idő kell, és az első esetre 0,024 %-ot kapott, túl keveset. Cyril Grunspan és Ricardo Pérez-Marco 2017-ben pontosan kiszámolta; az ő képletük ugyanazt adja, mint ez.",
+        "left_out": "Kimaradtak az aláírások, amelyek szabályozzák, ki fizethet egyáltalán, a hálózat a késéseivel és az új blokkokért járó jutalom. A valódi blokkokban sok fizetés van. A Bitcoin folyamatosan igazítja a nehézséget, hogy átlagosan tízpercenként szülessen egy blokk."
+      },
+      "sweet": {
+        "answer": "A blokklánc olyan lista, amelyben minden tétel tartalmazza az előző ujjlenyomatát, és amelyből sokaknak van másolata. A hamisítást nem akadályozza meg. Láthatóvá és drágává teszi.",
+        "crack": "Egy hamisítás egyetlen repedést okoz. A foltozás megváltoztatja az ujjlenyomatot, és a repedés egy blokkal odébb kerül. A végén a lánc újra ép, csak másképp végződik. Aki ismeri az igazi lánc utolsó számát, azonnal észreveszi.",
+        "wait": "Az egyes blokkokban lévő munka teszi drágává. Minél több blokk van egy tétel fölött, annál rosszabb az esély, hogy még ki lehessen cserélni. Nullává sosem válik.",
+        "table": {
+          "caption": "Ennyi blokk kell, hogy a hamisító egy ezreléknél kisebb valószínűséggel érje utol a többieket",
+          "share": "számítási ereje",
+          "blocks": "blokk",
+          "never": "soha"
+        },
+        "limits": "A számítási erő felétől kezdve a várakozás már nem segít. És a lánc csak azt védi, ami benne van: ha egy tétel kezdettől hamis volt, ugyanolyan hűen megőrzi.",
+        "ruin_link": "Ugyanez a számítás a játékasztalnál:",
+        "padlock_link": "Hogyan lehet valamit bezárni, miközben mindenki nézi:"
+      },
+      "symbols": {
+        "h": "az i. blokk ujjlenyomata",
+        "before": "az előző blokk ujjlenyomata",
+        "H": "az ujjlenyomat számítási szabálya, SHA-256",
+        "i": "a blokk sorszáma",
+        "e": "a tétele",
+        "x": "a nonce, a kipróbált szám",
+        "w": "annak valószínűsége, hogy egy próbálkozás talál",
+        "b": "megkövetelt nullák az elején",
+        "N": "próbálkozások blokkonként, átlagosan",
+        "Nk": "próbálkozások átlagosan, ha a k. blokk hamis",
+        "n": "a blokkok száma",
+        "k": "a meghamisított blokk sorszáma",
+        "a": "d blokk valaha való behozásának valószínűsége",
+        "d": "lemaradás blokkokban",
+        "q": "a hamisító része a számítási erőből",
+        "p": "a többiek része",
+        "P": "annak valószínűsége, hogy valaha utoléri őket",
+        "z": "a többiek blokkjai, amióta ő elkezdte",
+        "j": "a többiek blokkjai, mire neki magának z van"
+      }
+    },
+    "checks": {
+      "cases": {
+        "blockchain": {
+          "abc": {
+            "title": "Az „abc” ujjlenyomata",
+            "setting": "Az „abc” szöveg, lánc nélkül.",
+            "reads": "A 64 karakterből az első 8, számként olvasva.",
+            "why": "A számítást a NIST, az amerikai szabványügyi hivatal példájával veti össze. Egyetlen hibás bit is egészen más számot adna."
+          },
+          "half": {
+            "title": "Eggyel több nulla, félig új bitek",
+            "setting": "8 nulla, 2. tétel meghamisítva.",
+            "reads": "Átbillent bitek az ujjlenyomatban.",
+            "why": "Ellenőrzi, hogy az ujjlenyomat olyan-e, mintha sorsolnák. 256 pénzfeldobás 8-cal szór a fele körül; ennek kétszerese megengedett."
+          },
+          "ten": {
+            "title": "A verseny egy tizeddel",
+            "setting": "A számítási erő 10 %-a, 6 blokk.",
+            "reads": "Annak valószínűsége, hogy valaha utoléri őket.",
+            "why": "Az összeget a közölt táblázattal veti össze: 0,0005914."
+          },
+          "thirty": {
+            "title": "A verseny három tizeddel",
+            "setting": "A számítási erő 30 %-a, 10 blokk.",
+            "reads": "Annak valószínűsége, hogy valaha utoléri őket.",
+            "why": "Az összeget a közölt táblázattal veti össze: 0,0651067."
+          },
+          "wait": {
+            "title": "Meddig kell várni?",
+            "setting": "A számítási erő 40 %-a.",
+            "reads": "Blokkok, míg az esély egy ezrelék alá kerül; a trükk táblázatában állnak.",
+            "why": "A küszöb alatti első blokk keresését a közölt táblázattal veti össze: 133."
+          },
+          "tries": {
+            "title": "Próbálkozások 8 nullához",
+            "setting": "8 megkövetelt nulla.",
+            "reads": "Próbálkozások blokkonként, átlagosan.",
+            "why": "A kettőhatványt a kiszámlált átlaggal veti össze: 256.",
+            "step": "Minden ujjlenyomat egyformán valószínű, ezért w valószínűséggel kezdődik 8 nullával. Pontosan j próbálkozás kell, ha j − 1 mellémegy és egy talál. Minden j szám szorozva a valószínűségével, mind összeadva, az átlag."
+          }
+        }
+      },
+      "symbols": {
+        "blockchain_H": "az ujjlenyomat számítási szabálya, SHA-256",
+        "blockchain_n": "átbillent bitek, átlagosan",
+        "blockchain_P": "annak valószínűsége, hogy valaha utoléri őket",
+        "blockchain_q": "a hamisító része a számítási erőből",
+        "blockchain_p": "a többiek része",
+        "blockchain_z": "a többiek blokkjai, amióta ő elkezdte",
+        "blockchain_k": "a hamisító blokkjai ez idő alatt",
+        "blockchain_N": "próbálkozások blokkonként, átlagosan",
+        "blockchain_j": "a próbálkozások száma",
+        "blockchain_w": "annak valószínűsége, hogy egy próbálkozás talál"
+      }
+    }
+  }
+}

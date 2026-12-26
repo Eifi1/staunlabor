@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "atommilk": {
+      "at": {
+        "clinic": "Para obtener imágenes del interior del cuerpo, una clínica necesita a menudo tecnecio-99m. Delata su posición con rayos gamma, pero a las seis horas la mitad ya se ha desintegrado. Nadie puede hacer acopio de él.",
+        "page": "Por eso hay allí una pequeña columna con molibdeno-99. De él nace sin cesar tecnecio nuevo, y agua salada lo arrastra. Los especialistas llaman vaca al aparato y ordeñar al lavado. Aquí ordeña usted, durante una semana."
+      },
+      "view_cow": "A la izquierda, la columna con cuatrocientos átomos; a la derecha, el matraz con la última porción",
+      "view_week": "Transcurso de la semana: las desintegraciones del molibdeno y del tecnecio en la columna, con una línea en la hora actual",
+      "view_growth": "Tras el ordeño: cuántos átomos de tecnecio-99m nacen y cuántos se desintegran; las líneas se cruzan donde la columna está más llena",
+      "chart": {
+        "column": "Columna",
+        "flask": "Matraz",
+        "mother": "Molibdeno-99",
+        "fresh": "Tecnecio-99m",
+        "spent": "gastado",
+        "in_column": "Tecnecio-99m en la columna",
+        "born": "nacen",
+        "die": "se desintegran"
+      },
+      "play": {
+        "title": "Ordeñe durante una semana",
+        "hint": "Deje correr el tiempo y mire cómo la columna se recupera. Ponga luego el reloj a 0 y ordeñe a mano: ¿cómo consigue la mayor porción individual y cómo lo máximo en total?",
+        "milk": "Ordeñar",
+        "every": "Ordeñar por reloj, cada",
+        "every_hint": "Con 0 solo ordeña usted. El ritmo vale para toda la semana, también para las horas ya pasadas.",
+        "hours": "Tiempo desde el inicio de la semana",
+        "hours_hint": "Una semana tiene 168 horas. Al reproducir pasan tres horas por segundo.",
+        "caption": "Cuatrocientos átomos, sorteados uno a uno, representan una cantidad inimaginable. «Gastado» es el tecnecio-99, que ya apenas irradia. El matraz muestra solo la última porción.",
+        "week_caption": "Desintegraciones en miles de millones por segundo (GBq). Pálido: lo que falta si el ritmo no cambia. Cada punto es una porción.",
+        "mother": "Molibdeno-99 en la columna",
+        "column": "Tecnecio-99m en la columna",
+        "portion": "Última porción, recién sacada",
+        "flask": "De ella queda ahora en el matraz",
+        "total": "Todas las porciones, cada una recién sacada",
+        "status": {
+          "start": "Recién lavada: todavía no hay tecnecio-99m en la columna.",
+          "milked": "Recién ordeñada: hay {{portion}} GBq en el matraz y la columna vuelve a empezar.",
+          "since_start": "Desde el inicio de la semana: {{hours}} h.",
+          "since_milking": "Desde el último ordeño: {{hours}} h.",
+          "growing": "La columna está llena al {{p}} %; estará en su máximo dentro de {{left}} h.",
+          "full": "Con un margen del 1 %, la columna no se llenará más en esta ronda. Buen momento para ordeñar.",
+          "past": "El mejor momento ya pasó: se desintegra más tecnecio-99m del que nace. Queda el {{p}} % del máximo de esta ronda."
+        }
+      },
+      "model": {
+        "kinds": "El molibdeno-99 tiene un semiperiodo de 66 horas; el tecnecio-99m, de seis. De cien átomos de molibdeno que se desintegran, unos 88 se convierten en tecnecio-99m y el resto pasa directamente a tecnecio-99. Ahí acaba también el tecnecio-99m. El tecnecio-99 se desintegra tan despacio que aquí cuenta como gastado.",
+        "chance": "Nadie sabe cuándo le toca a un átomo concreto. En el dibujo cada uno se sortea, por eso varía el número de puntos grandes. Las curvas y las cifras valen para el promedio de muchísimos átomos. Cómo el azar da una curva suave lo muestra:",
+        "mother": "El molibdeno se reduce a la mitad cada 66 horas. Tras un día queda el 78 %, tras tres días el 47 %, tras una semana el 17 %.",
+        "balance": "En el tecnecio-99m cuenta lo que nace menos lo que se desintegra. Nace la parte p de las desintegraciones del molibdeno. Y cuanto más hay ya, más se desintegra.",
+        "wash": "De separar se encarga la química: el molibdeno, en forma de molibdato, se adhiere al óxido de aluminio; el tecnecio, como pertecnetato, mucho menos. El agua salada solo se lleva el tecnecio.",
+        "often": "Quien ordeña más a menudo obtiene porciones más pequeñas, pero más en conjunto, porque se desintegra menos tecnecio-99m dentro de la columna. Dos porciones el primer día, con doce horas de diferencia, suman 1,66 veces la única tras 24 horas, cada una medida recién sacada.",
+        "chain": "En el uranio no hay dos estaciones seguidas, sino quince:"
+      },
+      "computed": {
+        "solution": "Las dos ecuaciones se resuelven de forma exacta. Tras el ordeño, el tecnecio-99m crece como diferencia de dos curvas: una baja despacio, como el molibdeno; la otra deprisa, como el tecnecio.",
+        "best": "La columna está más llena a las 22,8 horas. Cuánto molibdeno queda no aparece en la fórmula: el mejor momento es el mismo toda la semana.",
+        "atoms": "Para los cuatrocientos puntos, un generador aleatorio sortea cuándo se desintegra cada átomo y en qué se convierte. Al empezar de nuevo se vuelve a sortear.",
+        "data": "Los semiperiodos, 65,932 y 6,0066 horas, proceden de la colección NUBASE2020; la parte del 87,6 %, de las tablas del laboratorio francés LNHB, que la da con 1,9 puntos porcentuales de margen. Que la columna empiece con 100 GBq es un supuesto; con menos, todas las cifras serían menores en la misma proporción.",
+        "left_out": "Omitido: un ordeño real no lo saca todo. Un trabajo de 1976 calcula con un 95 %. Lo que queda cuenta para la ronda siguiente y adelanta un poco su mejor momento. Esta página es un modelo, no unas instrucciones."
+      },
+      "sweet": {
+        "answer": "La clínica no trae el tecnecio-99m, sino a su madre. Un frasco solo con tecnecio-99m conservaría un 6 % tras un día y un 0,02 % tras tres. El molibdeno dura once veces más y va reponiendo sin cesar.",
+        "balance": "¿Por qué la columna no sigue llenándose? Los átomos nuevos llegan casi por igual. Pero cuantos más hay, más se desintegran también. A las 22,8 horas se desintegran tantos como nacen. Después ambos bajan.",
+        "caption": "Átomos de tecnecio-99m, en miles de millones por segundo (GBq), en los tres días tras un ordeño. Gris: de 20 a 27 horas la columna conserva al menos el 99 % del máximo.",
+        "equal": "En el mejor momento el balance es cero: se desintegran tantos átomos de tecnecio como llegan nuevos del molibdeno.",
+        "flat": "La cima es plana, y esa es la suerte de las clínicas: un día encaja casi exactamente con el mejor momento. Quien ordeña cada mañana a la misma hora pierde menos de una milésima. A las cuatro horas y media la columna ya está otra vez medio llena.",
+        "week": "Aun así las porciones menguan, algo más de una quinta parte cada día, porque el propio molibdeno disminuye. En este modelo son 69 GBq la primera mañana y 15 la séptima. Por eso llega cada semana una columna nueva."
+      },
+      "symbols": {
+        "A1": "desintegraciones del molibdeno, en miles de millones por segundo",
+        "A0": "esas desintegraciones al inicio de la semana",
+        "t": "tiempo desde el inicio de la semana",
+        "T1": "semiperiodo del molibdeno-99",
+        "N2": "átomos de tecnecio-99m en la columna",
+        "p": "parte de las desintegraciones del molibdeno que dan tecnecio-99m",
+        "A2": "desintegraciones del tecnecio-99m en la columna, en miles de millones por segundo",
+        "lambda2": "parte del tecnecio-99m que se desintegra por segundo",
+        "seconds": "tiempo",
+        "lambdas": "parte que se desintegra por hora, del molibdeno-99 y del tecnecio-99m",
+        "Am": "desintegraciones del molibdeno en el último ordeño",
+        "q": "factor de las dos partes, 1,10",
+        "w": "tiempo desde el último ordeño",
+        "best": "espera tras la cual la columna está más llena"
+      }
+    },
+    "checks": {
+      "cases": {
+        "atommilk": {
+          "fullest": {
+            "title": "Más llena a las 22,83 horas",
+            "setting": "Nadie ordeña; 22,8 horas desde el lavado.",
+            "reads": "Una carta en el Journal of Nuclear Medicine Technology da 22,83 horas para el máximo del tecnecio-99m.",
+            "why": "Comprueba el mejor momento para ordeñar. Solo depende de los dos semiperiodos."
+          },
+          "balance": {
+            "title": "Mucho sin ordeñar: 0,963 de la madre",
+            "setting": "Nadie ordeña durante una semana.",
+            "reads": "Para después de 60 horas, el LNHB da una relación fija entre las desintegraciones del tecnecio-99m y del molibdeno-99: 0,963, con 0,021 de margen.",
+            "why": "Comprueba que al final el tecnecio-99m disminuye al mismo ritmo que el molibdeno."
+          },
+          "half_full": {
+            "title": "Medio llena a las 4,5 horas",
+            "setting": "Nadie ordeña; 4,5 horas desde el lavado.",
+            "reads": "Lamson, Hotte e Ice indican en 1976: a las 4,5 horas del ordeño se alcanza la mitad del máximo.",
+            "why": "Comprueba el comienzo empinado de la curva. La fuente calcula con semiperiodos algo más antiguos."
+          },
+          "three_more": {
+            "title": "Tres horas de paciencia: un 11 % más",
+            "setting": "Nadie ordeña; 13 horas desde el lavado, comparadas con 10.",
+            "reads": "El ejemplo del trabajo: tras un ordeño a las 21 h, ordeñar a las 10 h da un 11 % más que a las 7 h.",
+            "why": "Comprueba cómo la curva se aplana hacia la cima."
+          },
+          "a_day": {
+            "title": "Tras un día se ha desintegrado el 93,7 %",
+            "setting": "Ordeñada cada 48 horas; 72 horas desde el inicio de la semana, así que la porción tiene un día.",
+            "reads": "Wikipedia: en 24 horas se desintegra el 93,7 % del tecnecio-99m.",
+            "why": "Comprueba el matraz sin madre: lo que se ha extraído no se repone."
+          },
+          "twice": {
+            "title": "Dos veces al día: 1,66 veces lo de una",
+            "setting": "Ordeñada cada 12 horas, 24 horas desde el inicio de la semana, comparado con una vez a las 24 horas.",
+            "reads": "Dos porciones tras 12 horas cada una, divididas por la única tras 24. En la segunda el molibdeno ya es algo más débil.",
+            "why": "Comprueba la suma de varias porciones, cada una medida recién sacada.",
+            "step": "De los semiperiodos resulta g(12) = 0,631 y g(24) = 0,714. Tras 12 horas el molibdeno conserva 0,881 de sus desintegraciones. Así, 0,631 · 1,881 / 0,714 = 1,66."
+          }
+        }
+      },
+      "symbols": {
+        "atommilk_T1": "semiperiodo del molibdeno-99",
+        "atommilk_T2": "semiperiodo del tecnecio-99m",
+        "atommilk_A2": "desintegraciones del tecnecio-99m en la columna, w horas tras el ordeño",
+        "atommilk_w": "tiempo desde el último ordeño",
+        "atommilk_best": "espera tras la cual la columna está más llena",
+        "atommilk_pair": "desintegraciones del molibdeno-99 y del tecnecio-99m",
+        "atommilk_p": "parte de las desintegraciones del molibdeno que dan tecnecio-99m",
+        "atommilk_g": "lo que se repone en w horas, salvo un factor fijo"
+      }
+    }
+  }
+}

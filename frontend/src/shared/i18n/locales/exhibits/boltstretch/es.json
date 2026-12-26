@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "boltstretch": {
+      "at": {
+        "nut": "Dos placas, un tornillo, una tuerca. Usted aprieta la tuerca con una llave. Cuando ya está firme, dan ganas de meter un tubo en la llave y girar un poco más.",
+        "page": "Aquí puede hacerlo. Alargue la llave, tire con más o menos fuerza y cuelgue una carga de las placas. La página muestra cómo le sienta al tornillo."
+      },
+      "view_scene": "Un tornillo con su tuerca sujeta dos placas en corte, con una llave en la tuerca. Al lado, las fuerzas; debajo, una barra que muestra con qué par la unión se abre, aguanta, el tornillo se estira para siempre o se rompe",
+      "view_friction": "Seis barras: con cuánta fuerza aprieta las placas el mismo par cuando el coeficiente de rozamiento va de 0,08 a 0,30",
+      "scene": {
+        "hand": "{{newton}} N a {{cm}} cm",
+        "bolt": "El tornillo tira con",
+        "joint": "Las placas aún aprietan con",
+        "load": "La carga tira con",
+        "torque": "Par: {{nm}} N·m"
+      },
+      "zones": {
+        "opens": "la carga las separa",
+        "holds": "aguanta",
+        "gives": "queda estirado",
+        "snaps": "se rompe"
+      },
+      "rows": {
+        "title": "Fuerza de apriete con {{nm}} N·m",
+        "needed": "necesaria: {{kn}} kN",
+        "snapped": "se rompe"
+      },
+      "play": {
+        "title": "Apriete",
+        "hint": "Alargue la llave centímetro a centímetro.",
+        "size": "Tornillo",
+        "grade": "Clase de resistencia",
+        "caption": "La llave está dibujada a escala; por encima de 16 cm lleva un tubo. La cruz en el círculo es la mano, que tira hacia dentro del dibujo. Cuánto se separan las placas no está calculado. Si la aguja está en el extremo derecho, el par es ese o mayor.",
+        "spanner_cm": "Longitud de la llave",
+        "spanner_cm_hint": "Del centro de la tuerca a la mano.",
+        "hand_n": "Tirón de la mano",
+        "hand_n_hint": "150 N es lo que pesa una carga de 15 kg.",
+        "load_kn": "Carga sobre la unión",
+        "load_kn_hint": "Tira de las placas para separarlas una vez apretada la tuerca. 10 kN es más o menos el peso de una tonelada.",
+        "friction": "Coeficiente de rozamiento",
+        "friction_hint": "En la rosca y bajo la tuerca. Pequeño con aceite, grande en seco y áspero.",
+        "clamp_tile": "fuerza de apriete sin carga",
+        "open_tile": "carga con la que se separan las placas",
+        "stretch_tile": "alargamiento elástico del tornillo",
+        "used_tile": "esfuerzo del tornillo, 100 % es el límite elástico",
+        "share_tile": "parte del par que tensa el tornillo",
+        "least_tile": "mínimo necesario",
+        "give_tile": "queda estirado desde",
+        "snap_tile": "se rompe desde",
+        "snapped": "roto",
+        "status": {
+          "holds": "Aguanta. El tornillo aprieta las placas con {{clamp}} kN, el peso de {{tonnes}} toneladas. Con la carga de {{load}} kN quedan {{joint}} kN.",
+          "opens": "Demasiado flojo: la carga de {{load}} kN abre la unión. Harían falta al menos {{least}} N·m y usted tiene {{nm}} N·m.",
+          "gives": "Demasiado apretado: con {{nm}} N·m el tornillo queda estirado para siempre. Aquí eso empieza en {{give}} N·m, y en {{snap}} N·m se rompe.",
+          "snaps": "Roto. Aquí el tornillo soporta como máximo {{snap}} N·m y usted tiene {{nm}} N·m.",
+          "none": "Aquí ningún par sirve. Para que la carga de {{load}} kN no abra nada harían falta {{least}} N·m, pero el tornillo queda estirado ya desde {{give}} N·m.",
+          "weak": "Este tornillo es demasiado débil: la carga de {{load}} kN por sí sola lo estira para siempre o lo rompe, por mucho que apriete."
+        }
+      },
+      "model": {
+        "intro": "Un tornillo es un muelle muy rígido. La tuerca sube por la rosca y alarga el tornillo, 0,09 mm al comienzo de esta página. El tornillo quiere volver y aprieta las placas. Esa fuerza se llama fuerza de apriete o precarga.",
+        "clamp": "La fuerza de apriete: el par dividido por el diámetro y por un número en el que está sobre todo el rozamiento.",
+        "spring": "También las placas son muelles, solo que mucho más rígidos; la página las toma cinco veces más rígidas. Si una carga tira de la unión, el tornillo se alarga un poco y las placas se relajan un poco. Entre ambos se reparten la carga.",
+        "shared": "Lo que soporta el tornillo bajo carga mientras las placas se tocan. Su parte de la carga es aquí solo un sexto: de 10 kN nota 1,7 kN.",
+        "opens": "La carga con la que se separan las placas. Con los números del comienzo son 20,7 kN. A partir de ahí el tornillo lleva solo toda la carga.",
+        "stress": "Lo que tiene que aguantar el tornillo. Apretar no solo tira de él, también lo retuerce, y ambas cosas se suman.",
+        "grade": "En la cabeza pone cuánto aguanta, por ejemplo 8.8. El primer número por cien es la resistencia a la tracción, 800 MPa: ahí se rompe. El segundo dice en qué parte de ella queda estirado: a 0,8 de ella, es decir, 640 MPa. Hasta ahí vuelve como un muelle.",
+        "link_screwthread": "Por qué la tuerca no gira hacia atrás por sí sola:",
+        "link_straingauge": "Otro metal que se estira bajo una carga sin que se vea:"
+      },
+      "computed": {
+        "how": "La página calcula con fórmulas, sin pasos de tiempo. De la mano y la llave sale el par; del par, la fuerza de apriete y el esfuerzo. Los tres límites de la barra son las mismas fórmulas, despejado el par.",
+        "factor": "El número entre el par y la fuerza de apriete. La primera parte es la rosca como rampa con rozamiento; la segunda, el rozamiento bajo la tuerca.",
+        "twist": "Cuánto retuerce el apriete al tornillo, comparado con el tirón.",
+        "stretch": "Cuánto se alarga el tornillo mientras trabaja como muelle. Se cuenta con 40 mm de longitud tensada, con rosca en toda ella.",
+        "sources": "La fórmula del par y el factor cinco de la rigidez de las placas están en un manual de la NASA de 1990. Tirón y torsión se unen como en la directriz VDI 2230. Las tablas hechas según ella suelen usar el 90 % del límite elástico; la página coincide con una de esas tablas, para un M8 y un M12, con poco más de un uno por ciento de diferencia como mucho.",
+        "left_out": "No está incluido: que una rosca puede arrancarse, que las superficies se asientan y la fuerza de apriete baja, que las placas pueden ser blandas y que los tornillos se fatigan con una carga cambiante. La página no calcula cuánto se estira un tornillo para siempre; más allá del límite elástico deja sin más que la fuerza siga creciendo con el par. En el cálculo la torsión del apriete se queda entera en el tornillo; en realidad una parte se pierde. Para uniones reales valen los datos del fabricante, no esta página."
+      },
+      "sweet": {
+        "answer": "Un tornillo está bastante apretado cuando la carga no separa las placas, y no lo está demasiado mientras todavía vuelve como un muelle. Entre ambos hay una ventana. Para el tornillo del comienzo, con 10 kN de carga, va de 10,9 a 25,2 N·m.",
+        "lever": "Con una llave de 15 cm y 150 N en la mano está usted en 22,5 N·m, bien dentro de la ventana. El tornillo aprieta entonces 115 veces más de lo que tira la mano. En este modelo, con 10 kN de carga y un rozamiento de 0,12, con 17 cm queda estirado para siempre y con 22 cm se rompe. Por eso es tan peligroso el tubo: la mano no tira más que antes.",
+        "friction": "La segunda trampa no se ve. Del par, aquí solo el 15 % tensa el tornillo; el 85 % se lo come el rozamiento. Si este cambia un poco, la fuerza de apriete cambia mucho. Aquí ve su par en seis tornillos iguales, de bien aceitado a seco:",
+        "caption": "A la izquierda el coeficiente de rozamiento, a la derecha la fuerza de apriete. La línea discontinua es lo que la carga pide como mínimo. Los colores son los de la barra de arriba: azul se abre, verde aguanta, naranja queda estirado, rojo se rompe.",
+        "scatter": "Con los números del comienzo, el tornillo aceitado aprieta con 24,1 kN y queda estirado; el más seco, con 7,6 kN, y se abre. Es más del triple con el mismo par. Una llave dinamométrica no mide, pues, con cuánta fuerza aprieta el tornillo. Un informe de los laboratorios Sandia le da ±35 % en tornillos secos y ±25 % en lubricados.",
+        "why": "¿Y por qué apretar tanto? Mientras las placas se tocan, al tornillo solo le llega una pequeña parte de cualquier carga. Si la carga sube y baja, apenas lo nota y dura más. En una unión floja, el tornillo lleva entero cada cambio."
+      },
+      "symbols": {
+        "T": "par en la tuerca: tirón de la mano por longitud de la llave",
+        "F": "fuerza de apriete",
+        "K": "número para rosca y rozamiento, 0,16 al comienzo",
+        "d": "diámetro del tornillo",
+        "d2": "diámetro medio de la rosca",
+        "d0": "diámetro del área resistente",
+        "phi": "ángulo de la rosca desenrollada en rampa",
+        "rho": "ángulo de rozamiento en la rosca",
+        "A": "área resistente, la sección del tornillo que soporta",
+        "k": "torsión en proporción al tirón",
+        "L": "carga sobre la unión",
+        "C": "parte de la carga que lleva el tornillo, aquí un sexto",
+        "FS": "fuerza en el tornillo bajo carga",
+        "Lstar": "carga con la que se separan las placas",
+        "sigma": "esfuerzo del tornillo por tirón y torsión",
+        "mu": "coeficiente de rozamiento",
+        "dl": "alargamiento del tornillo",
+        "l": "longitud tensada, 40 mm",
+        "E": "módulo de elasticidad del acero, 210 GPa"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boltstretch": {
+          "table": {
+            "title": "21,6 N·m tensan un M8 con 19,1 kN",
+            "setting": "M8, clase 8.8, rozamiento 0,10, 135 N a 16 cm, sin carga.",
+            "reads": "«fuerza de apriete sin carga».",
+            "why": "Comprueba el camino del par a la fuerza de apriete con la tabla de un fabricante. La página obtiene 19,3 kN; cuenta con un anillo algo más pequeño bajo la tuerca."
+          },
+          "twelve": {
+            "title": "93 N·m tensan un M12 con 41,9 kN",
+            "setting": "M12, clase 8.8, rozamiento 0,14, 310 N a 30 cm, sin carga.",
+            "reads": "«fuerza de apriete sin carga».",
+            "why": "La misma tabla, un tornillo más grueso y más rozamiento."
+          },
+          "ninety": {
+            "title": "La tabla usa el 90 % del límite elástico",
+            "setting": "M8, clase 8.8, rozamiento 0,10, 135 N a 16 cm, sin carga.",
+            "reads": "«esfuerzo del tornillo».",
+            "why": "Comprueba cómo se suman tirón y torsión. La tabla está hecha para el 90 %; la página halla el 91 %, porque también su fuerza de apriete es algo mayor."
+          },
+          "stretch": {
+            "title": "El tornillo se alarga 0,09 mm",
+            "setting": "Los números del comienzo.",
+            "reads": "«alargamiento elástico del tornillo».",
+            "why": "Comprueba el tornillo como muelle.",
+            "step": "Con la fórmula del manual de la NASA, 22,5 N·m dan 17,28 kN. En 36,6 mm² de acero y 40 mm de longitud, la ley de Hooke da 0,0899 mm."
+          },
+          "opens": {
+            "title": "Con 20,7 kN se separan las placas",
+            "setting": "Los números del comienzo.",
+            "reads": "«carga con la que se separan las placas».",
+            "why": "Comprueba cómo se reparten la carga el tornillo y las placas.",
+            "step": "Si las placas son cinco veces más rígidas, el tornillo lleva un sexto de la carga. Las placas quedan libres cuando cinco sextos de la carga igualan la fuerza de apriete: 17,28 kN por 1,2 son 20,73 kN."
+          },
+          "snaps": {
+            "title": "Sin carga, el M8 se rompe con 33,6 N·m",
+            "setting": "M8, clase 8.8, rozamiento 0,12, sin carga.",
+            "reads": "«se rompe desde».",
+            "why": "Comprueba el extremo superior de la ventana.",
+            "step": "En la fórmula de la directriz se pone, en lugar del límite elástico, la resistencia a la tracción, 800 MPa. Eso da la fuerza de apriete con la que se rompe el tornillo y, con la fórmula del par, 33,64 N·m."
+          }
+        }
+      },
+      "symbols": {
+        "boltstretch_T": "par en la tuerca: tirón de la mano por longitud de la llave",
+        "boltstretch_F": "fuerza de apriete",
+        "boltstretch_K": "número para rosca y rozamiento, 0,16 al comienzo",
+        "boltstretch_d": "diámetro del tornillo",
+        "boltstretch_A": "área resistente, la sección del tornillo que soporta",
+        "boltstretch_k": "torsión en proporción al tirón",
+        "boltstretch_dl": "alargamiento del tornillo",
+        "boltstretch_l": "longitud tensada, 40 mm",
+        "boltstretch_E": "módulo de elasticidad del acero, 210 GPa",
+        "boltstretch_Lstar": "carga con la que se separan las placas",
+        "boltstretch_C": "parte de la carga que lleva el tornillo, aquí un sexto",
+        "boltstretch_eta": "esfuerzo del tornillo como parte del límite elástico",
+        "boltstretch_Re": "límite elástico del tornillo",
+        "boltstretch_Tm": "par con el que se rompe el tornillo",
+        "boltstretch_Rm": "resistencia a la tracción del tornillo"
+      }
+    }
+  }
+}

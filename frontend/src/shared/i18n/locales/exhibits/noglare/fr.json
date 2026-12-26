@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "noglare": {
+      "at": {
+        "glasses": "Quelqu’un qui porte des lunettes regarde vers une fenêtre claire. La fenêtre se reflète dans les deux verres, et l’on voit mal les yeux derrière.",
+        "layer": "L’un des verres reçoit maintenant une couche transparente, bien plus mince qu’un cheveu. Vous la laissez croître et regardez le reflet pâlir. Ensuite, vous choisissez vous-même la matière et l’épaisseur."
+      },
+      "view_glasses": "Un visage avec des lunettes : dans le verre de gauche une fenêtre reflétée, dans celui de droite, avec la couche, la même fenêtre",
+      "view_waves": "Coupe à travers l’air, la couche et le verre ; dessous, l’onde de la face avant, l’onde de la couche et les deux ensemble",
+      "view_colours": "Diagramme : la part renvoyée pour chaque couleur de 400 à 700 nm, avec et sans la couche",
+      "view_thickness": "Diagramme : la part renvoyée pour des couches de zéro à trois quarts d’onde",
+      "scene": {
+        "bare": "sans couche",
+        "coated": "avec couche",
+        "air": "Air",
+        "layer": "Couche",
+        "glass": "Verre",
+        "front": "de la face avant",
+        "inside": "de la couche",
+        "both": "ensemble"
+      },
+      "chart": {
+        "coated": "avec couche",
+        "bare": "verre nu",
+        "fluoride": "fluorure de magnésium (1,38)",
+        "ideal": "matière idéale (1,23)"
+      },
+      "play": {
+        "title": "Une couche grandit",
+        "hint": "Déposez la couche et observez la fenêtre dans le verre de droite. Essayez ensuite une couche deux fois plus épaisse.",
+        "grow": "Déposer",
+        "quarter": "Quart d’onde",
+        "strip": "Enlever",
+        "stuff": "Matière de la couche, chacune d’un quart d’onde",
+        "fluoride": "Fluorure de magnésium",
+        "ideal": "Matière idéale",
+        "titania": "Dioxyde de titane",
+        "caption": "À gauche le verre nu, à droite le même verre avec la couche. Le chiffre dessous est la part de la lumière du jour que l’œil voit revenir. La fenêtre reflétée est dessinée dix fois trop claire ; à partir d’un dixième de la lumière du jour, le dessin ne s’éclaircit plus.",
+        "waves_caption": "En haut, la couche en coupe, très agrandie. En bas, un instantané des ondes renvoyées pour la couleur choisie, toutes trois à la même échelle. L’onde de la couche compte toute la lumière qui y a fait des allers et retours. À épaisseur nulle, les deux ensemble donnent le reflet du verre nu ; elles sont alors en phase si l’indice de réfraction de la couche est inférieur à celui du verre.",
+        "chart_caption": "Chaque couleur a sa longueur d’onde, du violet (400 nm) au rouge (700 nm). Le trait vertical en tirets marque la couleur pour laquelle les ondes sont dessinées plus haut.",
+        "thickness": "Épaisseur de la couche",
+        "thickness_hint": "Un nanomètre (nm) est un millionième de millimètre. Le repère marque un quart d’onde.",
+        "layer": "Indice de réfraction de la couche",
+        "layer_hint": "Combien de fois l’onde lumineuse est plus courte dans la matière que dans l’air. Les repères marquent la valeur idéale et celle du verre.",
+        "glass": "Indice de réfraction du verre",
+        "glass_hint": "Le verre crown a 1,52. Un verre plus réfringent reflète aussi davantage sans couche.",
+        "wave": "Couleur suivie",
+        "wave_hint": "Sa longueur d’onde dans l’air. 550 nm, c’est le vert, au milieu de la lumière visible.",
+        "share": "Retour à la couleur suivie",
+        "bare": "Retour du verre nu",
+        "visible": "Retour de la lumière du jour, pour l’œil",
+        "mean": "Moyenne de 400 à 700 nm",
+        "first": "Hauteur de l’onde de la face avant",
+        "second": "Hauteur de l’onde de la couche",
+        "behind": "Détour de la seconde onde, en longueurs d’onde",
+        "quarter_tile": "Un quart d’onde dans cette matière",
+        "ideal_tile": "Indice idéal pour ce verre",
+        "status": {
+          "growing": "La couche grandit.",
+          "bare": "Sans couche, le verre renvoie {{bare}} % de la lumière.",
+          "less": "À {{wave}} nm, il revient {{share}} % au lieu de {{bare}} %. De toute la lumière du jour, c’est {{visible}} % pour l’œil.",
+          "more": "À {{wave}} nm, il revient {{share}} %, plus que les {{bare}} % du verre nu : cette couche fait miroir. De toute la lumière du jour, c’est {{visible}} % pour l’œil.",
+          "same": "À {{wave}} nm, cette couche ne change rien : il revient {{bare}} %, comme du verre nu. De toute la lumière du jour, c’est {{visible}} % pour l’œil.",
+          "gone": "À {{wave}} nm, les deux ondes s’annulent : le reflet a disparu. Les autres couleurs restent en partie, pour l’œil {{visible}} % de toute la lumière du jour."
+        }
+      },
+      "model": {
+        "intro": "Là où la lumière passe d’une matière transparente à une autre, une partie fait demi-tour. Combien, cela dépend de l’écart entre leurs indices de réfraction. L’air a 1, le verre crown 1,52.",
+        "boundary": "L’onde qui revient a la part r de la hauteur de celle qui arrive ; avec un signe moins, elle revient à l’envers. Son énergie suit le carré : sur du verre de 1,52, c’est 4,26 %.",
+        "layer_intro": "Avec une couche, il y a deux limites, et de la lumière fait demi-tour à chacune. La seconde onde a fait plus de chemin, un aller et retour à travers la couche.",
+        "quarter": "Un détour d’une demi-onde, et la crête rencontre le creux. Comme le chemin compte double, un quart d’onde d’épaisseur suffit, mesuré dans la couche, où l’onde est n fois plus courte. Pour le vert et le fluorure de magnésium, cela fait 99,6 nm, un dix-millième de millimètre.",
+        "left": "Voilà ce qui reste avec un quart d’onde. Le fluorure de magnésium sur du verre de 1,52 laisse encore 1,26 %, car l’onde de la face avant est plus forte que celle de la couche.",
+        "ideal": "Les ondes ne s’annulent tout à fait que si elles sont de même hauteur. Pour cela, l’indice de la couche doit être la racine de celui du verre, ici 1,23. Il n’existe pas de matière dense et durable d’un indice aussi bas. Sur du verre de 1,90, en revanche, le fluorure de magnésium convient presque exactement.",
+        "dense": "La couche ne doit pas être optiquement plus dense que le verre. Sur le dioxyde de titane (2,4), l’onde avant revient à l’envers, l’onde arrière non. À un quart d’onde, elles se renforcent alors : 33,9 % reviennent, et l’antireflet devient un miroir.",
+        "colour": "L’épaisseur ne convient qu’à une couleur. Du quart d’onde de fluorure de magnésium réglé sur le vert, il revient encore 2,20 % à 400 nm, 1,60 % à 700 nm et 1,26 % à 550 nm. Le bleu et le rouge l’emportent donc un peu, et le reste a des reflets violets."
+      },
+      "computed": {
+        "intro": "Dans la couche, une partie de la lumière fait encore de nombreux allers et retours, et chaque fois un peu ressort à l’avant. Toutes ces ondes forment une série géométrique dont la somme s’écrit d’un trait.",
+        "sum": "La somme de toutes les ondes qui reviennent. a et b sont les parts aux deux limites, et le facteur avec δ tourne l’onde selon son détour. Le carré de r est la part de la lumière qui revient.",
+        "day": "La part pour toute la lumière du jour. Elle est calculée pour 81 longueurs d’onde de 380 à 780 nm, chacune pondérée par sa force dans la lumière du jour et par la clarté que l’œil lui trouve. Un corps incandescent à 5778 K tient lieu de lumière du jour. La couleur de la fenêtre reflétée vient des mêmes 81 valeurs.",
+        "left_out": "Sont laissés de côté : la lumière oblique (la couleur la moins reflétée se déplace alors vers des ondes plus courtes), le fait que les indices dépendent de la couleur, ce que la couche absorbe et la face arrière du verre."
+      },
+      "sweet": {
+        "answer": "La couche ajoute un second reflet qui agit contre le premier. Si elle a un quart d’onde d’épaisseur, la seconde onde revient une demi-onde plus tard : là où l’une a une crête, l’autre a un creux.",
+        "caption": "La part de lumière verte (550 nm) renvoyée par un verre de 1,52, selon l’épaisseur de la couche en longueurs d’onde. Elle est la plus faible à ¼ et ¾. À ½, les deux ondes sont de nouveau en phase, et la couche ne sert à rien.",
+        "energy": "Aucune lumière n’est perdue : ce qui ne revient pas passe. Avec un quart d’onde de fluorure de magnésium, c’est 98,7 % de la lumière du jour au lieu de 95,7 %, à une surface.",
+        "today": "Les verres d’aujourd’hui portent le plus souvent plusieurs couches, par exemple de silice et de zircone. Il reste ainsi moins de lumière dans toutes les couleurs, et ce reste est souvent légèrement vert ou bleu plutôt que violet. Contre l’éblouissement, cela n’aide que très peu. Surtout, on voit mieux les yeux.",
+        "history": "L’effet a été découvert sur du vieux verre. En 1886, Lord Rayleigh trouva que des morceaux ternis laissaient passer plus de lumière que des neufs, bien nets. Les couches qui travaillent avec l’onde furent mises au point en 1935 par Olexander Smakula chez Carl Zeiss. Elles restèrent plusieurs années un secret militaire allemand."
+      },
+      "links": {
+        "rings": "Les deux mêmes reflets, ici autour d’une lame d’air :",
+        "silence": "La même chose avec le son :",
+        "polarizer": "Ce qu’un filtre polarisant fait à la lumière :"
+      },
+      "symbols": {
+        "r": "la hauteur de l’onde renvoyée, en part de celle qui arrive",
+        "n1": "l’indice de réfraction de la matière d’où vient la lumière",
+        "n2": "l’indice de réfraction de la matière suivante",
+        "R": "la part de la lumière qui revient",
+        "n": "l’indice de réfraction de la couche",
+        "d": "l’épaisseur de la couche",
+        "lambda": "la longueur d’onde de la lumière dans l’air",
+        "Rq": "la part renvoyée pour un quart d’onde d’épaisseur",
+        "ng": "l’indice de réfraction du verre",
+        "nb": "l’indice de réfraction idéal de la couche",
+        "rall": "la hauteur de toutes les ondes qui reviennent ensemble, avec leur retard (un nombre complexe)",
+        "a": "r à la limite entre l’air et la couche",
+        "b": "r à la limite entre la couche et le verre",
+        "delta": "de combien l’onde tourne en une traversée de la couche",
+        "Rday": "la part de la lumière du jour que l’œil voit revenir",
+        "S": "la force de la lumière du jour à cette longueur d’onde, par rapport à 560 nm",
+        "ybar": "la clarté que l’œil trouve à cette longueur d’onde (observateur de référence de la CIE, 1931)"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "noglare_R": "la part de la lumière qui revient",
+        "noglare_Rq": "la part renvoyée pour un quart d’onde d’épaisseur",
+        "noglare_ng": "l’indice de réfraction du verre",
+        "noglare_n": "l’indice de réfraction de la couche",
+        "noglare_d": "l’épaisseur de la couche",
+        "noglare_lambda": "la longueur d’onde de la lumière dans l’air",
+        "noglare_Rmean": "la part moyenne sur la lumière visible",
+        "noglare_N": "le nombre de longueurs d’onde calculées, une tous les 5 nm : 61",
+        "noglare_Rl": "la part de la lumière d’une longueur d’onde qui revient"
+      },
+      "cases": {
+        "noglare": {
+          "bare": {
+            "title": "Verre nu : 4 %",
+            "setting": "Verre de 1,5, sans couche.",
+            "reads": "La part de la lumière verte (550 nm) qui revient.",
+            "why": "Vérifie le reflet à une seule limite, d’où part tout le reste."
+          },
+          "coated": {
+            "title": "Un quart d’onde de fluorure de magnésium",
+            "setting": "Couche de 1,38 et 99,6 nm sur du verre de 1,52.",
+            "reads": "La part de la lumière verte (550 nm) qui revient.",
+            "why": "Vérifie la somme de toutes les ondes avec la formule courte du quart d’onde. La source donne 1,25 %, avec un indice de réfraction d’environ 1,38."
+          },
+          "average": {
+            "title": "1,5 % en moyenne",
+            "setting": "Couche de 1,38 et 99,6 nm sur du verre de 1,52.",
+            "reads": "La part qui revient, en moyenne de 400 à 700 nm.",
+            "why": "Vérifie l’effet de la couche pour les autres couleurs avec le calcul d’une encyclopédie spécialisée. Elle donne environ 1,5 %, à deux chiffres, d’où la tolérance."
+          },
+          "ideal": {
+            "title": "La matière idéale",
+            "setting": "Couche de √1,52 = 1,2329 et 111,5 nm sur du verre de 1,52.",
+            "reads": "La part de la lumière verte (550 nm) qui revient.",
+            "why": "Vérifie que les ondes s’annulent tout à fait quand elles sont de même hauteur."
+          },
+          "half": {
+            "title": "Une demi-onde d’épaisseur : rien de gagné",
+            "setting": "Couche de 1,38 et 199,3 nm sur du verre de 1,52.",
+            "reads": "La part de la lumière verte (550 nm) qui revient.",
+            "why": "Vérifie que l’épaisseur compte : une couche deux fois plus épaisse n’aide en rien pour cette couleur.",
+            "step": "Le détour est d’une onde entière. La seconde onde est donc en phase avec la première comme si la couche n’existait pas, et il reste la part du verre nu : (0,52/2,52)² = 4,258 %."
+          },
+          "mirror": {
+            "title": "La couche devient miroir",
+            "setting": "Couche de 2,4 et 57,3 nm sur du verre de 1,52.",
+            "reads": "La part de la lumière verte (550 nm) qui revient.",
+            "why": "Vérifie le signe aux deux limites : une couche de dioxyde de titane, plus dense que le verre, reflète plus que le verre seul.",
+            "step": "La source donne la formule pour tout quart d’onde ; nous y mettons le dioxyde de titane : 2,4² = 5,76, donc ((1,52 − 5,76)/(1,52 + 5,76))² = 33,92 %."
+          }
+        }
+      }
+    }
+  }
+}

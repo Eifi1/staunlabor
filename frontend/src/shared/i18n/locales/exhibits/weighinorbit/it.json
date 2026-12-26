@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "weighinorbit": {
+      "names": {
+        "scale": "Bilancia",
+        "chair": "Sedia oscillante"
+      },
+      "view_scene": "La stessa persona due volte: su una bilancia e su una sedia che oscilla tra due molle",
+      "view_chart": "La durata di un’oscillazione in funzione della massa della persona sulla sedia",
+      "chart": {
+        "swing": "un’oscillazione in s",
+        "mass": "massa della persona in kg",
+        "caption": "La linea è la formula con cui la sedia dà la sua lettura. Gli anelli sono pesi che nel 1966 hanno oscillato su un prototipo per la NASA. Dopo la misura si aggiunge la persona, come punto; la linea tratteggiata porta alla lettura."
+      },
+      "at": {
+        "float": "In orbita la persona e la bilancia cadono insieme attorno alla Terra. Nessuna delle due preme sull’altra, e la bilancia segna zero. Eppure si vorrebbe sapere se qualcuno dimagrisce durante un lungo volo.",
+        "chair": "Accanto c’è una sedia tra due molle. La si sposta di lato, la si lascia andare, e oscilla avanti e indietro. Che cosa può rivelare sui chilogrammi?"
+      },
+      "play": {
+        "title": "Una persona, due strumenti",
+        "hint": "Legga prima la bilancia, poi avvii la sedia. Quindi ripeta tutto sulla Luna e sulla Terra: che cosa cambia, che cosa resta?",
+        "where": "Luogo",
+        "where_orbit": "Orbita",
+        "where_moon": "Luna",
+        "where_earth": "Terra",
+        "person": "Massa della persona",
+        "person_hint": "Più massa c’è, più lentamente la sedia va e viene.",
+        "swings": "Oscillazioni cronometrate",
+        "swings_hint": "Il cronometro corre per questo numero di oscillazioni, poi si divide. Il prototipo poteva contarne da 1 a 7; 3 si rivelarono le migliori.",
+        "loose": "Parte mobile del corpo",
+        "loose_hint": "Questa parte della persona non è ben ferma, per esempio organi o tessuto grasso. Quanta sia davvero non lo sappiamo: il valore è a scelta.",
+        "own": "Ritmo proprio della parte mobile",
+        "own_hint": "Quante volte al secondo la parte mobile oscillerebbe se il resto del corpo stesse fermo. Cinghie ben tese rendono il ritmo più rapido. Se non c’è nulla di mobile, questo cursore non ha effetto.",
+        "caption": "A sinistra la persona sta in piedi o fluttua presso la bilancia, a destra è seduta sulla sedia. Il cronometro corre da un passaggio all’altro per il centro. La parte mobile è disegnata come una macchia nel ventre, con il suo vantaggio sulla sedia ingrandito tre volte.",
+        "scale_tile": "La bilancia segna",
+        "chair_tile": "La sedia segna",
+        "swing_tile": "Un’oscillazione dura",
+        "late_tile": "Quanto in più se si ferma a mano 0,1 s in ritardo",
+        "sag_tile": "Quanto la sedia allungherebbe le molle se vi fosse appesa",
+        "status": {
+          "held": "La bilancia segna {{scale}} kg. La sedia è ancora trattenuta.",
+          "let_go": "Lasciata. Il cronometro parte al primo passaggio per il centro.",
+          "timed": "Il cronometro corre: oscillazione {{number}} di {{total}}.",
+          "done": "La sedia segna {{chair}} kg, la bilancia {{scale}} kg.",
+          "hardly": "La parte mobile del corpo falsa la sedia di meno di 0,1 kg.",
+          "too_much": "Per la sedia sono {{extra}} kg di troppo, perché una parte mobile del corpo oscilla con lei."
+        }
+      },
+      "sweet": {
+        "answer": "Non si chiede quanto forte preme la persona, ma quanto è difficile metterla in moto. Premere può solo dove qualcosa la spinge contro un appoggio. L’inerzia invece c’è ovunque: più massa c’è, più lentamente la sedia torna indietro. Perciò si misura il tempo e lo si converte in chilogrammi.",
+        "swing": "Un’altalena appesa a corde non serve. Sulla Terra tiene quasi lo stesso ritmo per un bambino e per i genitori, perché lì tira la gravità, e tira il doppio su una massa doppia. In orbita l’altalena non torna nemmeno indietro. Ci vuole una forza che non dipenda dalla massa: le molle.",
+        "why": "Perché tanta fatica? Il primo equipaggio della stazione spaziale Skylab perse nel 1973 da 3 a 6 libbre in un mese, circa 1,4 a 2,7 kg. Lo si misurò con una sedia di questo tipo. L’apparecchio della NASA sulla Stazione spaziale internazionale tira invece con forza costante e misura quanto in fretta la persona prende velocità. Anche questa è inerzia."
+      },
+      "model": {
+        "intro": "Due molle riportano la sedia verso il centro, e tirano tanto più forte quanto più è lontana. La gravità non compare in questo calcolo, perché la sedia scorre in orizzontale.",
+        "swing": "Tanto dura un’oscillazione. Con 75 kg sulla sedia sono 1,82 s. Se si muove il quadruplo della massa, dura il doppio. Quanto lontano arrivi la sedia non conta.",
+        "weigh": "La stessa formula, risolta per la massa: così la sedia dà la sua lettura.",
+        "loose": "Ma una persona non è un peso di metallo. Gli organi e il tessuto grasso scivolano un po’. In questo modello una parte del corpo è appesa a una molla propria e oscilla un po’ più in là della sedia.",
+        "too_much": "La parte mobile tira perciò sulla sedia più di quanto vorrebbe la sua massa, e la lettura risulta troppo grande. Con 10 kg a un ritmo proprio di 2 Hz la sedia segna 75,8 invece di 75 kg. A 4 Hz sono solo 0,2 kg di troppo. Per questo si viene legati ben stretti.",
+        "water": "Quanto possa andare male lo mostrò nel 1966 una prova con un recipiente in parte pieno d’acqua. Pesava 8,6 kg e la sedia lesse 10,9 kg. Nel modello i conti tornano se l’acqua nel recipiente sciaborda da sola a circa 1,8 Hz.",
+        "hang": "E se sulla Terra si appendesse semplicemente la sedia alle sue molle? Oscillerebbe con lo stesso ritmo. Ma già da ferma allungherebbe le molle.",
+        "sag": "Questo tratto dipende dalla gravità: con 75 kg sono 82 cm sulla Terra, 14 cm sulla Luna e zero in orbita. Così funziona una bilancia a molla, e perciò lassù fallisce. Il tempo resta lo stesso in tutti e tre i luoghi.",
+        "float_link": "Perché in orbita nulla preme, benché la gravità lì sia forte quasi come al suolo:"
+      },
+      "computed": {
+        "prototype": "I numeri della sedia vengono da un prototipo che la Lockheed costruì per la NASA nel 1966 e provò a terra. Portò pesi fino a 250 libbre, e tre oscillazioni venivano cronometrate al millesimo di secondo.",
+        "set": "Due misure regolano la sedia: vuota e con 113,4 kg. Ne risultano 1020 N/m per le due molle insieme e 10,2 kg per la sedia vuota. Provate da sole, le molle diedero 998 N/m, il 2 % in meno.",
+        "curve": "Tra questi due punti la formula legge fino a 0,6 kg di troppo. Il prototipo dunque non la segue del tutto. I suoi costruttori leggevano il peso da una tabella adattata alle loro misure.",
+        "two": "Con una parte mobile oscillano due cose legate tra loro. Questa equazione ha due soluzioni, un’oscillazione comune lenta e una rapida. La pagina usa solo quella lenta e trascura l’attrito.",
+        "late": "Tanto pesa un errore di cronometraggio. Con 75 kg e 3 oscillazioni, 0,1 s vale circa 3,2 kg, con una sola oscillazione quasi 10 kg. Gli 0,1 s a mano sono un’ipotesi.",
+        "skylab": "Su Skylab, secondo un testo di un sito della NASA, la misura era precisa allo 0,1 % se eseguita con cura. Per 75 kg sono 75 g. Con questa sedia bisognerebbe cronometrare tre oscillazioni con uno scarto di 2,4 millesimi di secondo.",
+        "left_out": "Sono tralasciati l’attrito, che a poco a poco ferma la sedia, il respiro, la massa delle molle e il rinculo sulla stazione spaziale. La persona sta ferma. Su Skylab gli astronauti trattenevano il respiro durante la misura."
+      },
+      "symbols": {
+        "T": "durata di un’oscillazione, andata e ritorno",
+        "M0": "massa della sedia vuota",
+        "m": "massa della persona",
+        "K": "rigidezza delle due molle insieme",
+        "mA": "massa che la sedia segna",
+        "mL": "massa della parte mobile",
+        "f": "oscillazioni della sedia al secondo",
+        "fL": "oscillazioni al secondo della parte mobile con il resto fermo",
+        "s": "allungamento delle molle a riposo",
+        "g": "gravità sul posto",
+        "m1": "massa del peso usato per la regolazione",
+        "T1": "durata di un’oscillazione con quel peso",
+        "T0": "durata di un’oscillazione a sedia vuota",
+        "M1": "massa di tutto ciò che è fermo insieme alla sedia, sedia compresa",
+        "omega": "pulsazione dell’oscillazione comune, 2π volte le oscillazioni al secondo",
+        "b": "abbreviazione per la seconda riga",
+        "omegaL": "pulsazione della parte mobile da sola",
+        "dm": "errore della massa",
+        "dt": "errore del tempo misurato",
+        "n": "numero di oscillazioni cronometrate"
+      }
+    },
+    "checks": {
+      "cases": {
+        "weighinorbit": {
+          "springs": {
+            "title": "Due molle provate da sole: 998 N/m",
+            "setting": "Il prototipo del 1966, regolato con la sedia vuota e con 250 libbre.",
+            "reads": "Due molle da 2,85 libbre-forza per pollice danno insieme 998 N/m. Dalle oscillazioni risultano 1020 N/m.",
+            "why": "Verifica la rigidezza usata dalla pagina: viene da tempi misurati, il valore di confronto da pesi. Si ammette il 2,5 %, perché il valore delle molle ha solo tre cifre.",
+            "step": "Il rapporto dà la rigidezza di una molla. Che le due si sommino e che una libbra-forza per pollice valga 175 N/m è un nostro passaggio."
+          },
+          "hundred": {
+            "title": "100 libbre, tre oscillazioni: 4,422 s",
+            "setting": "Un peso di 45,4 kg sulla sedia del prototipo.",
+            "reads": "Il rapporto ha misurato 4,422 s. La formula dà 4,402 s.",
+            "why": "Questa misura non è servita alla regolazione. La differenza dello 0,5 % supera la dispersione del cronometro: il prototipo non segue del tutto la formula."
+          },
+          "people": {
+            "title": "Due persone: 29,5 kg di differenza",
+            "setting": "Due soggetti di 130,4 e 195,4 libbre. Qui si imposta il più pesante, 88,6 kg.",
+            "reads": "Tre oscillazioni durarono 5,037 s e 5,980 s. Da qui la sedia legge una differenza di 29,8 kg.",
+            "why": "Verifica la lettura su persone anziché su pesi. Si ammette l’1,2 %.",
+            "step": "Entrambi portavano la stessa imbracatura, che oscillava con loro. Nella differenza delle due letture la sua massa scompare."
+          },
+          "blade": {
+            "title": "70 kg su una lama di sega: 18,7 s",
+            "setting": "Una domanda scolastica della NASA: con 50 g una lama di sega va e viene in 0,5 s. Quanto ci mette con 70 kg?",
+            "reads": "1400 volte la massa, quindi 37,4 volte il tempo.",
+            "why": "Verifica che il tempo cresca con la radice della massa. Il pulsante mette i 70 kg sulla sedia di questa pagina, le cui molle sono molto più rigide."
+          },
+          "loose": {
+            "title": "10 kg mobili: la sedia segna 75,8 kg",
+            "setting": "75 kg, di cui 10 kg mobili con un ritmo proprio di 2 Hz.",
+            "reads": "La parte mobile tira sulla sedia come 10,8 kg.",
+            "why": "Verifica per una seconda via la soluzione di due oscillazioni accoppiate.",
+            "step": "Il rapporto dice soltanto che ciò che è mobile allunga l’oscillazione. Di quanto, risulta dall’equazione del moto della parte mobile, applicata qui più volte finché nulla cambia."
+          },
+          "moon": {
+            "title": "Sulla Luna: un sesto",
+            "setting": "75 kg sulla bilancia, sulla Luna.",
+            "reads": "Una bilancia a molla vi segna un sesto, cioè 12,5 kg.",
+            "why": "Verifica la bilancia. La pagina usa 1,625 m/s² e ottiene 12,4 kg, perché la gravità lunare non arriva del tutto a un sesto di quella terrestre."
+          }
+        }
+      },
+      "symbols": {
+        "weighinorbit_K": "rigidezza delle due molle insieme",
+        "weighinorbit_k": "rigidezza di una molla",
+        "weighinorbit_m1": "massa del peso usato per la regolazione",
+        "weighinorbit_T1": "durata di un’oscillazione con quel peso",
+        "weighinorbit_T0": "durata di un’oscillazione a sedia vuota",
+        "weighinorbit_T": "durata di un’oscillazione",
+        "weighinorbit_M0": "massa della sedia vuota",
+        "weighinorbit_m": "massa della persona o del peso",
+        "weighinorbit_mab": "masse delle due persone",
+        "weighinorbit_Tab": "durata di un’oscillazione con l’una e con l’altra persona",
+        "weighinorbit_blade_T2": "durata di un’oscillazione con la persona",
+        "weighinorbit_blade_T1": "durata di un’oscillazione con la massa piccola",
+        "weighinorbit_blade_m2": "massa della persona",
+        "weighinorbit_blade_m1": "massa piccola",
+        "weighinorbit_mA": "massa che la sedia segna",
+        "weighinorbit_mL": "massa della parte mobile",
+        "weighinorbit_f": "oscillazioni della sedia al secondo",
+        "weighinorbit_fL": "oscillazioni al secondo della parte mobile con il resto fermo",
+        "weighinorbit_mW": "lettura della bilancia",
+        "weighinorbit_g": "gravità sul posto",
+        "weighinorbit_gE": "gravità sulla Terra"
+      }
+    }
+  }
+}

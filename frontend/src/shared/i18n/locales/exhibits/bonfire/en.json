@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "bonfire": {
+      "at": {
+        "fire": "A big wood fire burns on a cold night. Somebody stands before it and looks into the flames. The face grows hot, and the cold creeps in at the back.",
+        "page": "Move the person closer to the fire or further away, and see which side gains warmth and which loses it. Put a board in between, too."
+      },
+      "view_fire": "Above, a fire and a person before it from the side; below, the body from above with bars for gain and loss",
+      "view_distance": "What the front takes in and what the skin loses, over the distance from the fire",
+      "view_round": "What the skin takes in and loses all round the body, from front to back",
+      "view": {
+        "above": "The body from above",
+        "front": "front",
+        "back": "back",
+        "gains": "gains warmth",
+        "loses": "loses warmth"
+      },
+      "chart": {
+        "gain": "the skin takes in from the fire",
+        "loss": "the skin loses",
+        "way": "distance from the fire in m",
+        "round": "All round the body",
+        "side": "side",
+        "caption": "From one level line to the next it is ten times as much. Where the curves cross, the front only just stops gaining. The dot is you. The board is left out here.",
+        "round_caption": "All round the body, with your fire and your distance, without a board. The filled part is what the skin takes in beyond what it loses."
+      },
+      "play": {
+        "title": "At the big fire",
+        "hint": "Change the distance, the fire and the air. The numbers hold for a square metre of bare skin.",
+        "between": "Between fire and person",
+        "free": "nothing",
+        "board": "a board",
+        "go_even": "To where the front breaks even",
+        "distance": "Distance from the fire",
+        "distance_hint": "From the fire's edge to the skin.",
+        "width": "Width of the fire",
+        "width_hint": "We assume that every square metre of ground burns equally fiercely. So a wider fire gives more heat and has taller flames.",
+        "height": "Height of the spot on the body",
+        "height_hint": "0 m is the feet, 1.5 m the face. The pale dot in the picture shows the spot.",
+        "air": "Temperature of the air",
+        "air_hint": "The surroundings the skin radiates to are taken to be as cold as the air.",
+        "wind": "Wind",
+        "wind_hint": "A big fire draws in air by itself. We do not work out that draught, but you can set it here.",
+        "caption": "Above, fire and person to one scale; below, the body from above, looking left at the fire. The longest bar is always the same length.",
+        "arrives_tile": "Arrives at the front",
+        "loss_tile": "Each side loses",
+        "turning_tile": "If you keep turning",
+        "even_tile": "Front breaks even at",
+        "heat_tile": "Heat of the fire",
+        "flame_tile": "Height of the flames",
+        "view_tile": "The flames' share of the view",
+        "nowhere": "nowhere",
+        "status": {
+          "board": "The board stops the radiation. Now the front loses as much as the back: {{loss}} W/m².",
+          "even": "Here the front just breaks even: the fire makes up for about the {{loss}} W/m² that the skin loses. The back gets nothing and cools.",
+          "cold": "Not enough: the front takes in {{taken}} W/m² and loses {{loss}} W/m². Both sides cool, the back faster.",
+          "warm": "The front takes in {{taken}} W/m² and loses {{loss}} W/m². Up to {{angle}}° round to the side the skin gains warmth, beyond that it loses.",
+          "strong": "{{arrives}} W/m² arrive at the front, and each side loses {{loss}} W/m². For fires of liquids and gases the US housing department HUD takes 1400 W/m² as its guide for people.",
+          "burns": "{{arrives}} W/m² arrive at the front, and the back still loses {{loss}} W/m². A table of the US fire protection association NFPA names burns from 2500 W/m² if it goes on for long."
+        }
+      },
+      "sweet": {
+        "answer": "Because the warmth comes as radiation, and that travels in straight lines, like light. The back does not see the fire, so it gets nothing from it. Yet it loses as much as the face. In our model the skin in front, 5 m from a fire 1 m wide, takes in 1080 W/m² and loses 259. Behind, only the loss is left.",
+        "air": "The air hardly helps. In our model 35 % of the fire's heat leaves as radiation, and the other 65 % rises with the hot air. Around the person the air stays as cold as the night. That is why the front turns cold at once when the board is in between.",
+        "side": "From front to back it changes gradually: the more slanting the radiation, the more skin has to share it. In the example the skin gains up to 76° round to the side, and beyond that the loss wins. Right at the side it still takes in 24 W/m².",
+        "way": "A few steps change a lot. At twice the distance about a quarter arrives: 1102 W/m² at 5 m, 301 at 10 m. At 10.7 m the front only just breaks even. In a wind of 1 m/s you have to come as close as 7.9 m for that.",
+        "turn": "What helps? Turning round. In the example somebody who keeps turning gains 85 W/m², averaged over all sides. The back gets its share, and the face gets less hot.",
+        "link_hotspot": "Here, too, the hand feels radiation that comes through cool air:"
+      },
+      "model": {
+        "intro": "For each side of the body we work out two things: the radiation that arrives and what the skin gives off. We take the fire as an upright cylinder of flame that radiates equally strongly everywhere.",
+        "flame": "This is how tall the flame of a round fire gets, by the fire safety standard EN 1991-1-2. Part of the heat leaves it as radiation, spread evenly over the side and top of the cylinder.",
+        "flame_numbers": "In our model a square metre of ground gives 1270 kW. That is what a burning crib of wood gave in the laboratory of the US institute NIST at its fiercest moment. A fire 1 m wide then has about 1000 kW and flames 2.7 m tall, and every square metre of them radiates 38 kW. For the radiated share we take 35 %. NIST gives 30 to 40 % for fires up to about 4 m wide, but for burning liquids and gases, not for wood.",
+        "view": "What arrives on the skin depends on how much of its view the flames fill. Radiation that comes in at a slant counts for less.",
+        "view_numbers": "In the example, at 5 m, the fire fills 2.9 % of the face's view. Of the flame's 38 kW/m², 1102 W/m² are left. As the skin turns away the share falls, and at the back it is nought.",
+        "loss": "The skin loses warmth to the air that passes along it, and through its own invisible radiation.",
+        "loss_numbers": "At 5 °C and without wind it is 98 W/m² to the air and 161 W/m² by radiation, 259 together. A wind of only 1 m/s makes it 458.",
+        "balance": "The balance of each side: what it takes in, less what it loses. The angle says how far the spot is turned away from the fire.",
+        "balance_numbers": "In the example it is +821 W/m² in front and −259 W/m² behind.",
+        "real": "How well does this fit? NIST measured 477 W/m² at 5 m from the middle of the crib, averaged over two minutes around its fiercest burning. Our model gives 531, which is 11 % too much. Part of that lies in the comparison: we use the highest value, 396 kW, while the mean over the two minutes was 377. With that the model would give 504, which is 6 % too much. This is one single test, and its heat is already in the model: so only the flame, the radiated share and the distance are tested by it.",
+        "link_chill": "How wind takes warmth from the skin:",
+        "link_thermos": "How to stop the radiation as well:"
+      },
+      "computed": {
+        "how": "No time passes here, so there is no differential equation. For each direction to the side we work out exactly how far up and how far down the flame reaches. Then we add up over the flame's width in 64 steps.",
+        "sum": "The flame's share of the view as a sum over its width. For the height there is a ready formula.",
+        "sources": "The distance at which the front breaks even, and the angle, are found by halving again and again. For still air we take 3.4 W/(m²·K), for wind 10.3 times the speed to the power 0.6. Both were measured on a heated dummy. The skin is at 307 K, which is 34 °C.",
+        "left_out": "Left out: clothes, and the warmth the body supplies from inside; that the skin warms up; the embers on the ground; the flickering, and that wind tilts the flames; that one can see through thin flames; the sky, which often radiates more coldly than the air; the ground and other people, who radiate too. That a wider fire burns equally fiercely on each square metre is our assumption."
+      },
+      "symbols": {
+        "L": "height of the flame",
+        "D": "width of the fire",
+        "Q": "heat the fire gives per second",
+        "E": "radiation per square metre of flame",
+        "chi": "share of the heat that leaves as radiation, 0.35",
+        "q": "radiation that arrives on the skin",
+        "F": "the flames' share of the skin's view (view factor)",
+        "Omega": "solid angle the flames fill",
+        "omega": "small piece of the solid angle",
+        "beta": "angle between the ray and the upright on the skin",
+        "V": "loss of the skin",
+        "h": "heat transfer to the air",
+        "TH": "temperature of the skin, 307 K",
+        "TL": "temperature of the air",
+        "eps": "share the skin takes in and radiates, 0.98",
+        "sigma": "Stefan–Boltzmann constant, 5.670·10⁻⁸",
+        "B": "balance of the skin",
+        "phi": "angle by which the spot is turned away from the fire",
+        "qphi": "radiation that arrives there",
+        "psi": "direction to the side, from the fire's middle",
+        "thetao": "angle from the horizon up to the flame's upper edge",
+        "thetau": "angle from the horizon down to its foot",
+        "c": "contribution of the height"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bonfire": {
+          "crib": {
+            "title": "A burning crib of wood at NIST: 477 W/m²",
+            "setting": "Fire 0.63 m wide, 4.69 m from its edge, spot 1 m up.",
+            "reads": "NIST: a crib 22 inches square gave 396 kW at most. From the test data we read 0.477 kW/m² at 5 m from its middle, averaged over two minutes around the fiercest burning.",
+            "why": "Tests the model on a real wood fire. It gives 531 W/m², 11 % more. It uses the peak of 396 kW; with 377 kW, the mean of the two minutes, it would be 504, 6 % more. The heat per square metre comes from the same test, the radiated share does not."
+          },
+          "flame": {
+            "title": "The height of the flame: 2.69 m",
+            "setting": "Fire 1 m wide.",
+            "reads": "EN 1991-1-2, after Molkens: L = −1.02·D + 0.0148·Q^(2/5), with Q = 997 456 W.",
+            "why": "Tests the height of the flame, which decides how large the fire looks."
+          },
+          "wind": {
+            "title": "Wind of 2 m/s: 450 W/m² to the air",
+            "setting": "As at the start, but with 2 m/s of wind.",
+            "reads": "De Dear and others: h = 10.3·v^0.6. With 2 m/s and a difference of 28.85 K that makes 450.4 W/m².",
+            "why": "Tests how much the wind takes from the skin. h was measured on a heated dummy."
+          },
+          "far": {
+            "title": "A small fire 20 m away",
+            "setting": "Fire 0.3 m wide, 20 m away, spot at half the flame's height.",
+            "reads": "Wikipedia: the view factor of a small piece of area is cos θ₁·cos θ₂/(π·s²) times its area. Here both angles are nought.",
+            "why": "Tests the sum over the flame where it looks like a flat sheet. 1 % is allowed because the flame is really round.",
+            "step": "The area is the flame's width times its height. Times E and divided by π·d², with d = 20.15 m to the middle, that makes 7.35 W/m²."
+          },
+          "edge": {
+            "title": "How far round the skin gains: 76°",
+            "setting": "As at the start.",
+            "reads": "Wikipedia: radiation at a slant counts with the cosine of the angle. Gain and loss are equal when cos φ = V/(ε·q).",
+            "why": "Tests the angle that is searched for. The formula is exact as long as the skin still sees the whole flame.",
+            "step": "V/(ε·q) = 259.08/1080.13 = 0.2399, and the angle with this cosine is 76.12°."
+          },
+          "turning": {
+            "title": "If you keep turning: 85 W/m²",
+            "setting": "As at the start.",
+            "reads": "Wikipedia: radiation at a slant counts with the cosine of the angle, and nothing comes from behind.",
+            "why": "Tests the average over all sides. 1 % is allowed because part of a wide flame is still seen from a little beyond the side.",
+            "step": "The cosine, only where it is positive, averages 1/π over a full circle. So 1080.13/π − 259.08 = 84.7 W/m²."
+          }
+        }
+      },
+      "symbols": {
+        "bonfire_q": "radiation that arrives at the front",
+        "bonfire_E": "radiation per square metre of flame",
+        "bonfire_F": "the flames' share of the view",
+        "bonfire_D": "width of the fire",
+        "bonfire_L": "height of the flame",
+        "bonfire_Q": "heat the fire gives per second",
+        "bonfire_V": "loss of the skin",
+        "bonfire_eps": "share the skin takes in, 0.98",
+        "bonfire_chi": "share of the heat that is radiated, 0.35",
+        "bonfire_VL": "loss to the air",
+        "bonfire_v": "wind",
+        "bonfire_TH": "temperature of the skin, 307 K",
+        "bonfire_TL": "temperature of the air",
+        "bonfire_d": "distance from the fire's middle",
+        "bonfire_phi": "angle up to which the skin gains",
+        "bonfire_B": "balance averaged over all sides"
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "atommilk": {
+      "at": {
+        "clinic": "Für Bilder aus dem Körper braucht eine Klinik oft Technetium-99m. Es verrät seinen Ort durch Gammastrahlen, aber nach sechs Stunden ist die Hälfte schon zerfallen. Einen Vorrat davon kann niemand anlegen.",
+        "page": "Darum steht dort eine kleine Säule mit Molybdän-99. Daraus entsteht ständig neues Technetium, und Salzwasser spült es heraus. Fachleute nennen das Gerät eine Kuh und das Spülen Melken. Hier melken Sie, eine Woche lang."
+      },
+      "view_cow": "Links die Säule mit vierhundert Atomen, rechts der Kolben mit der letzten Portion",
+      "view_week": "Verlauf der Woche: die Zerfälle des Molybdäns und des Technetiums in der Säule, mit einem Strich beim jetzigen Zeitpunkt",
+      "view_growth": "Nach dem Melken: wie viele Atome Technetium-99m entstehen und wie viele zerfallen; die Linien kreuzen sich, wo die Säule am vollsten ist",
+      "chart": {
+        "column": "Säule",
+        "flask": "Kolben",
+        "mother": "Molybdän-99",
+        "fresh": "Technetium-99m",
+        "spent": "verbraucht",
+        "in_column": "Technetium-99m in der Säule",
+        "born": "entstehen",
+        "die": "zerfallen"
+      },
+      "play": {
+        "title": "Melken Sie eine Woche lang",
+        "hint": "Lassen Sie die Zeit laufen und schauen Sie der Säule beim Nachwachsen zu. Stellen Sie dann die Uhr auf 0 und melken Sie von Hand: Wie holen Sie die grösste einzelne Portion heraus, und wie am meisten insgesamt?",
+        "milk": "Melken",
+        "every": "Nach der Uhr melken, alle",
+        "every_hint": "Bei 0 melkt niemand ausser Ihnen. Der Takt gilt für die ganze Woche, auch für die Stunden, die schon vorbei sind.",
+        "hours": "Zeit seit Wochenbeginn",
+        "hours_hint": "Eine Woche hat 168 Stunden. Beim Abspielen vergehen drei Stunden pro Sekunde.",
+        "caption": "Vierhundert Atome, einzeln ausgelost, stehen für unvorstellbar viele. «Verbraucht» ist Technetium-99, das kaum noch strahlt. Der Kolben zeigt nur die letzte Portion.",
+        "week_caption": "Zerfälle in Milliarden pro Sekunde (GBq). Blass: was noch kommt, wenn der Takt so bleibt. Jeder Punkt ist eine Portion.",
+        "mother": "Molybdän-99 in der Säule",
+        "column": "Technetium-99m in der Säule",
+        "portion": "Letzte Portion, frisch",
+        "flask": "Davon jetzt noch im Kolben",
+        "total": "Alle Portionen zusammen, je frisch",
+        "status": {
+          "start": "Frisch gespült: Noch ist kein Technetium-99m in der Säule.",
+          "milked": "Eben gemolken: {{portion}} GBq sind im Kolben, die Säule fängt von vorn an.",
+          "since_start": "Seit dem Wochenbeginn: {{hours}} h.",
+          "since_milking": "Seit dem letzten Melken: {{hours}} h.",
+          "growing": "Die Säule ist zu {{p}} % gefüllt; am vollsten ist sie in {{left}} h.",
+          "full": "Voller als jetzt wird die Säule in dieser Runde nicht mehr, auf 1 % genau. Ein guter Moment zum Melken.",
+          "past": "Der beste Moment ist vorbei: Es zerfällt mehr Technetium-99m, als entsteht. Übrig sind {{p}} % vom Höchststand dieser Runde."
+        }
+      },
+      "model": {
+        "kinds": "Molybdän-99 hat eine Halbwertszeit von 66 Stunden, Technetium-99m eine von sechs. Von hundert zerfallenden Molybdänatomen werden rund 88 zu Technetium-99m, die übrigen gleich zu Technetium-99. Dorthin gelangt am Ende auch Technetium-99m. Technetium-99 zerfällt so langsam, dass es hier als verbraucht gilt.",
+        "chance": "Wann ein einzelnes Atom an der Reihe ist, weiss niemand. In der Zeichnung ist jedes ausgelost, darum schwankt die Zahl der grossen Punkte. Die Kurven und Zahlen gelten für den Durchschnitt sehr vieler Atome. Wie aus Zufall eine glatte Kurve wird, zeigt:",
+        "mother": "Das Molybdän wird alle 66 Stunden halb so viel. Nach einem Tag sind noch 78 % davon da, nach drei Tagen 47 %, nach einer Woche 17 %.",
+        "balance": "Beim Technetium-99m zählt, was entsteht, minus was zerfällt. Es entsteht der Anteil p der Molybdänzerfälle. Und es zerfällt umso mehr, je mehr schon da ist.",
+        "wash": "Das Trennen besorgt die Chemie: Molybdän haftet als Molybdat an Aluminiumoxid, Technetium als Pertechnetat viel schwächer. Salzwasser nimmt nur das Technetium mit.",
+        "often": "Wer öfter melkt, bekommt kleinere Portionen, aber zusammen mehr, weil weniger Technetium-99m schon in der Säule zerfällt. Zwei Portionen am ersten Tag, im Abstand von zwölf Stunden, ergeben zusammen das 1.66-Fache der einen nach 24 Stunden, jede frisch gemessen.",
+        "chain": "Beim Uran stehen nicht zwei, sondern fünfzehn Stationen hintereinander:"
+      },
+      "computed": {
+        "solution": "Die beiden Gleichungen lassen sich genau lösen. Nach dem Melken wächst das Technetium-99m als Differenz zweier Kurven: Die eine fällt langsam wie das Molybdän, die andere schnell wie das Technetium.",
+        "best": "Am vollsten ist die Säule nach 22.8 Stunden. Wie viel Molybdän noch da ist, kommt in der Formel nicht vor: Der beste Moment bleibt die ganze Woche gleich.",
+        "atoms": "Für die vierhundert Punkte lost ein Zufallsgenerator zu jedem Atom aus, wann es zerfällt und was daraus wird. Ein Neustart lost neu.",
+        "data": "Die Halbwertszeiten, 65.932 und 6.0066 Stunden, stammen aus der Sammlung NUBASE2020, der Anteil von 87.6 % aus den Tabellen des französischen Labors LNHB, das ihn auf 1.9 Prozentpunkte genau angibt. Dass die Säule mit 100 GBq beginnt, ist angenommen; mit weniger wären alle Zahlen im gleichen Verhältnis kleiner.",
+        "left_out": "Weggelassen: Ein echtes Melken holt nicht alles heraus. Eine Arbeit von 1976 rechnet mit 95 %. Was zurückbleibt, zählt zur nächsten Runde und verschiebt deren besten Moment etwas nach vorn. Diese Seite ist ein Modell und keine Anleitung."
+      },
+      "sweet": {
+        "answer": "Die Klinik holt nicht das Technetium-99m, sondern seine Mutter. Eine Flasche Technetium-99m allein hätte nach einem Tag noch 6 % und nach drei Tagen noch 0.02 %. Das Molybdän hält elfmal so lange und liefert ständig nach.",
+        "balance": "Warum wächst die Säule nicht immer weiter? Neue Atome kommen fast gleichmässig dazu. Aber je mehr da sind, desto mehr zerfallen auch. Nach 22.8 Stunden zerfallen gleich viele, wie entstehen. Danach sinkt beides.",
+        "caption": "Atome Technetium-99m, in Milliarden pro Sekunde (GBq), in den drei Tagen nach einem Melken. Grau: von 20 bis 27 Stunden hält die Säule mindestens 99 % des Höchststands.",
+        "equal": "Im besten Moment ist die Bilanz null: So viele Technetiumatome zerfallen, wie aus dem Molybdän neu dazukommen.",
+        "flat": "Der Gipfel ist flach, und das ist das Glück der Kliniken: Ein Tag passt fast genau zum besten Moment. Wer jeden Morgen zur gleichen Zeit melkt, verliert weniger als ein Tausendstel. Schon nach viereinhalb Stunden ist die Säule wieder halb voll.",
+        "week": "Kleiner werden die Portionen trotzdem, jeden Tag um gut ein Fünftel, weil das Molybdän selbst schwindet. In diesem Modell sind es am ersten Morgen 69 GBq, am siebten 15. Darum kommt jede Woche eine neue Säule."
+      },
+      "symbols": {
+        "A1": "Zerfälle des Molybdäns, in Milliarden pro Sekunde",
+        "A0": "diese Zerfälle am Wochenbeginn",
+        "t": "Zeit seit Wochenbeginn",
+        "T1": "Halbwertszeit des Molybdän-99",
+        "N2": "Atome Technetium-99m in der Säule",
+        "p": "Anteil der Molybdänzerfälle, die Technetium-99m ergeben",
+        "A2": "Zerfälle des Technetium-99m in der Säule, in Milliarden pro Sekunde",
+        "lambda2": "Anteil des Technetium-99m, der pro Sekunde zerfällt",
+        "seconds": "Zeit",
+        "lambdas": "Anteil, der pro Stunde zerfällt, beim Molybdän-99 und beim Technetium-99m",
+        "Am": "Zerfälle des Molybdäns beim letzten Melken",
+        "q": "Faktor aus den beiden Anteilen, 1.10",
+        "w": "Zeit seit dem letzten Melken",
+        "best": "Wartezeit, nach der die Säule am vollsten ist"
+      }
+    },
+    "checks": {
+      "cases": {
+        "atommilk": {
+          "fullest": {
+            "title": "Am vollsten nach 22.83 Stunden",
+            "setting": "Niemand melkt; 22.8 Stunden seit dem Spülen.",
+            "reads": "Ein Brief im Journal of Nuclear Medicine Technology nennt 22.83 Stunden für den Höchststand des Technetium-99m.",
+            "why": "Prüft den besten Moment zum Melken. Er hängt nur von den beiden Halbwertszeiten ab."
+          },
+          "balance": {
+            "title": "Lange nicht gemolken: 0.963 der Mutter",
+            "setting": "Niemand melkt, eine Woche lang.",
+            "reads": "Das LNHB nennt für die Zeit nach 60 Stunden ein festes Verhältnis der Zerfälle von Technetium-99m und Molybdän-99: 0.963, auf 0.021 genau.",
+            "why": "Prüft, dass das Technetium-99m am Ende im gleichen Takt schwindet wie das Molybdän."
+          },
+          "half_full": {
+            "title": "Halb voll nach 4.5 Stunden",
+            "setting": "Niemand melkt; 4.5 Stunden seit dem Spülen.",
+            "reads": "Lamson, Hotte und Ice geben 1976 an: 4.5 Stunden nach dem Melken ist die Hälfte des Höchststands erreicht.",
+            "why": "Prüft den steilen Anfang der Kurve. Die Quelle rechnet mit etwas älteren Halbwertszeiten."
+          },
+          "three_more": {
+            "title": "Drei Stunden Geduld: 11 % mehr",
+            "setting": "Niemand melkt; 13 Stunden seit dem Spülen, verglichen mit 10.",
+            "reads": "Das Beispiel der Arbeit: Zuletzt um 21 Uhr gemolken, bringt das Melken um 10 Uhr 11 % mehr als das um 7 Uhr.",
+            "why": "Prüft, wie die Kurve zum Gipfel hin flacher wird."
+          },
+          "a_day": {
+            "title": "Nach einem Tag sind 93.7 % zerfallen",
+            "setting": "Alle 48 Stunden gemolken; 72 Stunden seit Wochenbeginn, die Portion ist also einen Tag alt.",
+            "reads": "Wikipedia: Von Technetium-99m zerfallen in 24 Stunden 93.7 %.",
+            "why": "Prüft den Kolben ohne Mutter: Was herausgespült ist, wächst nicht nach."
+          },
+          "twice": {
+            "title": "Zweimal am Tag: das 1.66-Fache",
+            "setting": "Alle 12 Stunden gemolken, 24 Stunden seit Wochenbeginn, verglichen mit einmal nach 24 Stunden.",
+            "reads": "Zwei Portionen nach je 12 Stunden, geteilt durch die eine nach 24. Bei der zweiten ist das Molybdän schon etwas schwächer.",
+            "why": "Prüft die Summe über mehrere Portionen, jede frisch gemessen.",
+            "step": "Aus den Halbwertszeiten folgt g(12) = 0.631 und g(24) = 0.714. Nach 12 Stunden hat das Molybdän noch das 0.881-Fache. Also 0.631 · 1.881 / 0.714 = 1.66."
+          }
+        }
+      },
+      "symbols": {
+        "atommilk_T1": "Halbwertszeit des Molybdän-99",
+        "atommilk_T2": "Halbwertszeit des Technetium-99m",
+        "atommilk_A2": "Zerfälle des Technetium-99m in der Säule, w Stunden nach dem Melken",
+        "atommilk_w": "Zeit seit dem letzten Melken",
+        "atommilk_best": "Wartezeit, nach der die Säule am vollsten ist",
+        "atommilk_pair": "Zerfälle von Molybdän-99 und Technetium-99m",
+        "atommilk_p": "Anteil der Molybdänzerfälle, die Technetium-99m ergeben",
+        "atommilk_g": "Was in w Stunden nachwächst, bis auf einen festen Faktor"
+      }
+    }
+  }
+}

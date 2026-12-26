@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "weighinorbit": {
+      "names": {
+        "scale": "Báscula",
+        "chair": "Silla oscilante"
+      },
+      "view_scene": "La misma persona dos veces: en una báscula y en una silla que oscila entre dos muelles",
+      "view_chart": "La duración de una oscilación según la masa de la persona en la silla",
+      "chart": {
+        "swing": "una oscilación en s",
+        "mass": "masa de la persona en kg",
+        "caption": "La línea es la fórmula con la que la silla da su lectura. Los anillos son pesas que oscilaron en 1966 en un prototipo para la NASA. Tras la medición, la persona se añade como punto; la línea discontinua lleva a la lectura."
+      },
+      "at": {
+        "float": "En órbita, la persona y la báscula caen juntas alrededor de la Tierra. Ninguna presiona a la otra y la báscula marca cero. Aun así, se quiere saber si alguien adelgaza en un vuelo largo.",
+        "chair": "Al lado hay una silla entre dos muelles. Se aparta a un lado, se suelta y oscila de un lado a otro. ¿Qué puede revelar eso sobre los kilogramos?"
+      },
+      "play": {
+        "title": "Una persona, dos instrumentos",
+        "hint": "Lea primero la báscula y ponga después en marcha la silla. Repítalo luego en la Luna y en la Tierra: ¿qué cambia y qué se mantiene?",
+        "where": "Lugar",
+        "where_orbit": "Órbita",
+        "where_moon": "Luna",
+        "where_earth": "Tierra",
+        "person": "Masa de la persona",
+        "person_hint": "Cuanta más masa, con más lentitud va y viene la silla.",
+        "swings": "Oscilaciones medidas",
+        "swings_hint": "El reloj corre durante este número de oscilaciones y luego se divide. El prototipo podía contar de 1 a 7; con 3 funcionaba mejor.",
+        "loose": "Parte suelta del cuerpo",
+        "loose_hint": "Esta parte de la persona no está sujeta con firmeza, por ejemplo órganos o tejido graso. No sabemos cuánto es en realidad: el valor se elige libremente.",
+        "own": "Ritmo propio de la parte suelta",
+        "own_hint": "Cuántas veces por segundo oscilaría la parte suelta si el resto del cuerpo estuviera quieto. Unas correas tensas aceleran ese ritmo. Si no hay nada suelto, este control no tiene efecto.",
+        "caption": "A la izquierda la persona está de pie o flota junto a la báscula; a la derecha está sentada en la silla. El reloj corre entre pasos por el centro. Lo suelto se dibuja como una mancha en el vientre, con su ventaja sobre la silla ampliada tres veces.",
+        "scale_tile": "La báscula marca",
+        "chair_tile": "La silla marca",
+        "swing_tile": "Una oscilación dura",
+        "late_tile": "Cuánto más si se para a mano 0,1 s tarde",
+        "sag_tile": "Cuánto estiraría la silla sus muelles si colgara de ellos",
+        "status": {
+          "held": "La báscula marca {{scale}} kg. La silla sigue sujeta.",
+          "let_go": "Suelta. El reloj arranca en el primer paso por el centro.",
+          "timed": "El reloj corre: oscilación {{number}} de {{total}}.",
+          "done": "La silla marca {{chair}} kg y la báscula, {{scale}} kg.",
+          "hardly": "Lo que va suelto en el cuerpo desvía la silla menos de 0,1 kg.",
+          "too_much": "En la silla son {{extra}} kg de más, porque una parte suelta del cuerpo oscila con ella."
+        }
+      },
+      "sweet": {
+        "answer": "No se pregunta cuánto presiona la persona, sino cuánto cuesta moverla. Presionar solo puede donde algo la empuja contra un apoyo. La inercia está en todas partes: cuanta más masa, más despacio da la vuelta la silla. Por eso se mide el tiempo y se convierte en kilogramos.",
+        "swing": "Un columpio de cuerdas no sirve. En la Tierra lleva casi el mismo ritmo con un niño que con su padre, porque allí tira la gravedad, y tira el doble de una masa doble. En órbita, el columpio ni siquiera vuelve. Hace falta una fuerza que no dependa de la masa: los muelles.",
+        "why": "¿Para qué tanto esfuerzo? La primera tripulación de la estación espacial Skylab perdió en 1973 de 3 a 6 libras en un mes, unos 1,4 a 2,7 kg. Se midió con una silla como esta. El aparato de la NASA en la Estación Espacial Internacional tira en cambio con una fuerza constante y mide con qué rapidez la persona gana velocidad. También eso es inercia."
+      },
+      "model": {
+        "intro": "Dos muelles devuelven la silla al centro, y tiran con más fuerza cuanto más lejos está. La gravedad no aparece en este cálculo, porque la silla rueda en horizontal.",
+        "swing": "Esto dura una oscilación. Con 75 kg en la silla son 1,82 s. Si se mueve el cuádruple de masa, dura el doble. No importa hasta dónde llegue la silla.",
+        "weigh": "La misma fórmula, despejada la masa: así da la silla su lectura.",
+        "loose": "Pero una persona no es una pesa. Los órganos y el tejido graso se desplazan un poco. En este modelo, una parte del cuerpo cuelga de un muelle propio y oscila algo más lejos que la silla.",
+        "too_much": "Por eso la parte suelta tira de la silla más de lo que corresponde a su masa, y la lectura sale demasiado grande. Con 10 kg a un ritmo propio de 2 Hz la silla marca 75,8 en lugar de 75 kg. A 4 Hz solo son 0,2 kg de más. Por eso se sujeta a la persona con correas tensas.",
+        "water": "Hasta dónde puede llegar el error lo mostró en 1966 una prueba con un recipiente lleno de agua en parte. Pesaba 8,6 kg y la silla leyó 10,9 kg. En el modelo eso cuadra si el agua del recipiente se balancea por sí sola a unos 1,8 Hz.",
+        "hang": "¿Y si en la Tierra se colgara la silla de sus muelles sin más? Oscilaría al mismo ritmo. Pero ya en reposo estiraría los muelles.",
+        "sag": "Esta longitud depende de la gravedad: con 75 kg son 82 cm en la Tierra, 14 cm en la Luna y cero en órbita. Así funciona una báscula de muelle, y por eso falla allí. El tiempo es el mismo en los tres lugares.",
+        "float_link": "Por qué en órbita nada presiona, aunque la gravedad sea allí casi tan fuerte como en el suelo:"
+      },
+      "computed": {
+        "prototype": "Los datos de la silla proceden de un prototipo que Lockheed construyó para la NASA en 1966 y probó en tierra. Llevó pesas de hasta 250 libras, y tres oscilaciones se cronometraron a la milésima de segundo.",
+        "set": "Dos mediciones ajustan la silla: vacía y con 113,4 kg. De ellas salen 1020 N/m para los dos muelles juntos y 10,2 kg para la silla vacía. Probados por separado, los muelles dieron 998 N/m, un 2 % menos.",
+        "curve": "Entre esos dos puntos la fórmula lee hasta 0,6 kg de más. El prototipo, pues, no la sigue del todo. Sus constructores leían el peso en una tabla ajustada a sus mediciones.",
+        "two": "Con algo suelto oscilan dos cosas unidas. Esta ecuación tiene dos soluciones, una oscilación común lenta y otra rápida. La página usa solo la lenta y prescinde del rozamiento.",
+        "late": "Esto supone un error al cronometrar. Con 75 kg y 3 oscilaciones, 0,1 s son unos 3,2 kg; con una sola, casi 10 kg. Los 0,1 s a mano son un supuesto.",
+        "skylab": "En Skylab, según un texto de un sitio de la NASA, la medición tenía una exactitud del 0,1 % si se hacía con cuidado. Para 75 kg son 75 g. Con esta silla habría que cronometrar tres oscilaciones con 2,4 milésimas de segundo de margen.",
+        "left_out": "Se han dejado fuera el rozamiento, que poco a poco detiene la silla, la respiración, la masa de los muelles y el retroceso sobre la estación espacial. La persona se queda quieta. En Skylab los astronautas contenían el aliento durante la medición."
+      },
+      "symbols": {
+        "T": "duración de una oscilación, ida y vuelta",
+        "M0": "masa de la silla vacía",
+        "m": "masa de la persona",
+        "K": "rigidez de los dos muelles juntos",
+        "mA": "masa que marca la silla",
+        "mL": "masa de la parte suelta",
+        "f": "oscilaciones de la silla por segundo",
+        "fL": "oscilaciones por segundo de la parte suelta con el resto quieto",
+        "s": "alargamiento de los muelles en reposo",
+        "g": "gravedad en el lugar",
+        "m1": "masa de la pesa usada para el ajuste",
+        "T1": "duración de una oscilación con esa pesa",
+        "T0": "duración de una oscilación con la silla vacía",
+        "M1": "masa de todo lo que va firme, silla incluida",
+        "omega": "frecuencia angular de la oscilación común, 2π por las oscilaciones por segundo",
+        "b": "abreviatura de la segunda línea",
+        "omegaL": "frecuencia angular de la parte suelta sola",
+        "dm": "error de la masa",
+        "dt": "error del tiempo medido",
+        "n": "número de oscilaciones medidas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "weighinorbit": {
+          "springs": {
+            "title": "Dos muelles probados por separado: 998 N/m",
+            "setting": "El prototipo de 1966, ajustado con la silla vacía y con 250 libras.",
+            "reads": "Dos muelles de 2,85 libras de fuerza por pulgada dan juntos 998 N/m. De las oscilaciones salen 1020 N/m.",
+            "why": "Comprueba la rigidez que usa la página: procede de tiempos medidos, y el valor de comparación, de pesas. Se admite un 2,5 %, porque el valor de los muelles solo tiene tres cifras.",
+            "step": "El informe da la rigidez de un muelle. Que las dos se suman y que una libra de fuerza por pulgada son 175 N/m es un paso nuestro."
+          },
+          "hundred": {
+            "title": "100 libras, tres oscilaciones: 4,422 s",
+            "setting": "Una pesa de 45,4 kg en la silla del prototipo.",
+            "reads": "El informe midió 4,422 s. La fórmula da 4,402 s.",
+            "why": "Esta medición no se usó para el ajuste. La diferencia del 0,5 % es mayor que la dispersión del reloj: el prototipo no sigue del todo la fórmula."
+          },
+          "people": {
+            "title": "Dos personas: 29,5 kg de diferencia",
+            "setting": "Dos sujetos de prueba de 130,4 y 195,4 libras. Aquí se ajusta el más pesado, 88,6 kg.",
+            "reads": "Tres oscilaciones duraron 5,037 s y 5,980 s. De ahí la silla lee una diferencia de 29,8 kg.",
+            "why": "Comprueba la lectura con personas en lugar de pesas. Se admite un 1,2 %.",
+            "step": "Ambos llevaban el mismo arnés, que oscilaba con ellos. En la diferencia de las dos lecturas su masa desaparece."
+          },
+          "blade": {
+            "title": "70 kg en una hoja de sierra: 18,7 s",
+            "setting": "Una pregunta escolar de la NASA: con 50 g, una hoja de sierra va y viene en 0,5 s. ¿Cuánto tarda con 70 kg?",
+            "reads": "1400 veces la masa, es decir, 37,4 veces el tiempo.",
+            "why": "Comprueba que el tiempo crece con la raíz de la masa. El botón pone los 70 kg en la silla de esta página, cuyos muelles son mucho más rígidos."
+          },
+          "loose": {
+            "title": "10 kg sueltos: la silla marca 75,8 kg",
+            "setting": "75 kg, de ellos 10 kg sueltos con un ritmo propio de 2 Hz.",
+            "reads": "La parte suelta tira de la silla como 10,8 kg.",
+            "why": "Comprueba por un segundo camino la solución de dos oscilaciones acopladas.",
+            "step": "El informe solo dice que lo suelto alarga la oscilación. Cuánto, se deduce de la ecuación de movimiento de la parte suelta, que aquí se aplica una y otra vez hasta que nada cambia."
+          },
+          "moon": {
+            "title": "En la Luna: una sexta parte",
+            "setting": "75 kg en la báscula, en la Luna.",
+            "reads": "Una báscula de muelle marca allí una sexta parte, 12,5 kg.",
+            "why": "Comprueba la báscula. La página usa 1,625 m/s² y obtiene 12,4 kg, porque la gravedad lunar no llega del todo a un sexto de la terrestre."
+          }
+        }
+      },
+      "symbols": {
+        "weighinorbit_K": "rigidez de los dos muelles juntos",
+        "weighinorbit_k": "rigidez de un muelle",
+        "weighinorbit_m1": "masa de la pesa usada para el ajuste",
+        "weighinorbit_T1": "duración de una oscilación con esa pesa",
+        "weighinorbit_T0": "duración de una oscilación con la silla vacía",
+        "weighinorbit_T": "duración de una oscilación",
+        "weighinorbit_M0": "masa de la silla vacía",
+        "weighinorbit_m": "masa de la persona o de la pesa",
+        "weighinorbit_mab": "masas de las dos personas",
+        "weighinorbit_Tab": "duración de una oscilación con una y otra persona",
+        "weighinorbit_blade_T2": "duración de una oscilación con la persona",
+        "weighinorbit_blade_T1": "duración de una oscilación con la masa pequeña",
+        "weighinorbit_blade_m2": "masa de la persona",
+        "weighinorbit_blade_m1": "masa pequeña",
+        "weighinorbit_mA": "masa que marca la silla",
+        "weighinorbit_mL": "masa de la parte suelta",
+        "weighinorbit_f": "oscilaciones de la silla por segundo",
+        "weighinorbit_fL": "oscilaciones por segundo de la parte suelta con el resto quieto",
+        "weighinorbit_mW": "lectura de la báscula",
+        "weighinorbit_g": "gravedad en el lugar",
+        "weighinorbit_gE": "gravedad en la Tierra"
+      }
+    }
+  }
+}

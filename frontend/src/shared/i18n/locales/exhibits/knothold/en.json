@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "knothold": {
+      "at": {
+        "rope": "A rope lies round a post. A load hangs on one end, the other is loose. It is tied with a clove hitch: the middle strand runs slantwise over the two others.",
+        "play": "Pull harder, take a thicker post or a smoother rope. Compare it, too, with a rope that is only wound round the post twice."
+      },
+      "view_scene": {
+        "hitch": "A clove hitch on a horizontal post, the load below, the loose end above",
+        "turns": "A rope wound twice round a horizontal post, the load below, the loose end above"
+      },
+      "view_bars": "The tension in each strand of the rope, from the loose end to the load",
+      "view_chart": "From which friction coefficient the clove hitch holds by itself, by how thick the post is compared with the rope",
+      "scene": {
+        "holds": "Holds",
+        "slips": "Slips",
+        "post": "Post: {{size}}",
+        "rope": "Rope: {{size}}",
+        "free": "loose end: {{force}}"
+      },
+      "play": {
+        "title": "Does it hold by itself?",
+        "hint": "Pull harder. Then make the post thicker until the rope slips.",
+        "way": "Fastening",
+        "harder": "Pull harder",
+        "hold": "Hold the loose end",
+        "friction": "Friction coefficient μ",
+        "friction_hint": "Rope on post. Climbing rope on steel has about 0.25, polyester on wood about 0.4, very smooth Dyneema on aluminium about 0.085.",
+        "post": "Thickness of the post",
+        "post_hint": "The diameter. 1000 mm is a very thick tree trunk.",
+        "rope": "Thickness of the rope",
+        "load": "Pull of the load",
+        "load_hint": "1000 N is about the weight of 100 kg.",
+        "hand": "Hold on the loose end",
+        "hand_hint": "How hard someone holds the loose end. At 0 N it hangs free.",
+        "needed": "Needed at the loose end",
+        "gain": "Once round: ηε",
+        "press": "Press on each lower strand",
+        "threshold": "Holds by itself from μ",
+        "most": "Thickest post for that",
+        "caption": "The numbers follow the rope from the loose end (0) to the load (4). Very thin and very thick ropes are not drawn to scale. How fast the rope slips is not computed.",
+        "ways": {
+          "hitch": "Clove hitch",
+          "turns": "Only wound"
+        },
+        "status": {
+          "locks": "Holds by itself: nobody has to hold the loose end. If the load pulls harder, the rope presses itself down harder.",
+          "held_hitch": "Holds only because someone holds the loose end. Without that hand the rope would slip.",
+          "held_turns": "Holds only because someone holds the loose end. Only wound, the rope never holds entirely by itself.",
+          "slips_hitch": "Slips: with {{need}} N at the loose end it would hold. By itself it holds on this post, in the model, from μ = {{threshold}}.",
+          "slips_turns": "Slips: with {{need}} N at the loose end it would hold. There is no place where the rope pins itself down."
+        }
+      },
+      "bars": {
+        "caption": "The tension in each strand when friction holds back as much as it can. At 0 stands what the loose end needs at least."
+      },
+      "chart": {
+        "alone": "Clove hitch holds by itself",
+        "hand": "Loose end must be held",
+        "axis": "post, in rope thicknesses",
+        "caption": "The limit is for the clove hitch. The dot is your setting; with the rope only wound it is hollow."
+      },
+      "model": {
+        "intro": "A rope that lies taut round a post rubs wherever it touches. How well two surfaces grip each other is given by the friction coefficient μ (mu). Friction can take over part of the pull, and so the tension is not the same everywhere in the rope.",
+        "turn": "From one strand to the next, one turn further on, the tension can grow at most by the factor ε (epsilon). At μ = 0.25 that is 4.8.",
+        "turns": "But two turns alone are never quite enough. At μ = 0.25, of a load of 1000 N, 43 N are left at the loose end. If nobody holds there, the rope slips. More about this:",
+        "over": "In the clove hitch the middle strand (2) runs over the two others. It presses them on the post, and there they rub in addition.",
+        "pinch": "Under the crossing the tension can grow once more, by a share η (eta) of the tension in the strand above.",
+        "loop": "Now the rope helps itself: strand 1 leads round the post and becomes strand 2, and strand 2 presses again on the beginning of strand 1.",
+        "hold": "Once round, that makes the factor ηε. If it is at least 1, nothing is left for the loose end to hold.",
+        "numbers": "At the start the factor is 1.28, and the clove hitch holds. With a post three times as thick it is only 0.82, and 7.3 N are missing at the loose end.",
+        "scale": "How hard the load pulls does not appear in this condition. Twice the pull presses twice as hard: in this model the clove hitch holds either under any load or under none."
+      },
+      "computed": {
+        "sources": "The reckoning goes back to Benjamin Bayman (1977). His paper is not freely available. This page follows two accounts of it, by Ben Crowell and by Matt Krauel.",
+        "kink": "How hard the crossing presses follows here from the shape: the upper strand is taut and bends over the lower one. For thin ropes this is almost exactly Crowell’s approximation. If the rope is thicker compared with the post, it presses less here than with him.",
+        "needed": "This is what the loose end needs as long as ηε is less than 1. Otherwise it is zero. Without a crossing η is zero.",
+        "halving": "The condition ηε = 1 cannot simply be solved for μ. The computer halves the range in which the solution lies 60 times.",
+        "drawn": "In a rope at rest the forces alone do not settle how the tension is shared out. What is drawn is the case in which friction holds back as much as it can, starting from the load.",
+        "left_out": "Left out is the friction of rope on rope; it helps to hold. Also left out: beside a crossing the rope lies off the post for a little way, the crossings lie close together, and a rope is stiff or soft. Jolts and slow creep are missing too. According to Crowell, η can usually not be predicted accurately for real ropes, and the tension may grow much less from turn to turn than the formula says."
+      },
+      "sweet": {
+        "answer": "The clove hitch holds because the load itself presses the rope on the post. The upper strand presses on the lower one, and the harder the load pulls, the harder it presses.",
+        "thick": "On a thick post the upper strand bends less and so presses less. If the post is ten times as thick as the rope, μ = 0.23 is enough in the model; if it is a hundred times as thick, it takes 0.33. Crowell reports that a clove hitch of sewing thread round a finger always slips.",
+        "smooth": "With very smooth Dyneema on aluminium (μ about 0.085) the clove hitch holds, in the model, at no thickness that can be set here. Polyester on wood (about 0.4) holds in the model with 10 mm of rope even on a trunk one metre thick. But Crowell warns: whoever ties a clove hitch around a big tree trunk may be in for a nasty surprise.",
+        "extra": "Does one more turn help? The rolling hitch has one more than the clove hitch. By Krauel’s reckoning the condition is still the same: ηε must be at least 1. What counts is the loop that pins itself down.",
+        "reality": "Reality is more tangled. Tomohiko Sano and colleagues hung weights on clove hitches of very soft silicone rods (2022). Light weights held, heavy ones slipped, and the sooner, the thinner the rod was compared with the post. With their friction coefficient of 0.32 all of them ought to hold in the model, under any weight. This page does not say whether a knot carries a load safely.",
+        "to_knots": "Two cords that hold on to each other without a post:"
+      },
+      "symbols": {
+        "mu": "friction coefficient of rope on post",
+        "eps": "factor by which the tension grows at most in one turn",
+        "eta": "share of the upper tension by which the tension grows at most under the crossing",
+        "T0": "tension at the loose end",
+        "T1": "tension after the first crossing",
+        "T2": "tension in the upper, middle strand",
+        "T4": "pull of the load",
+        "q": "thickness of the rope divided by thickness of the post"
+      }
+    },
+    "checks": {
+      "cases": {
+        "knothold": {
+          "thin": {
+            "title": "A thin rope on a thick post",
+            "setting": "Clove hitch, rope 2 mm, post 1000 mm, μ = 0.25.",
+            "reads": "Crowell: for a thin rope the share is about 4μ times the square root of the ratio of the radii, here 0.0447.",
+            "why": "Tests how hard a crossing presses. The page uses the exact shape and comes out 0.4% lower."
+          },
+          "turns": {
+            "title": "Two turns without a crossing",
+            "setting": "Only wound, μ = 0.25, load 1000 N.",
+            "reads": "Krauel, inequality 3: over n turns the tension grows at most by the factor εⁿ.",
+            "why": "Tests the wound rope that the clove hitch is compared with.",
+            "step": "ε² is e to the power 4π · 0.25, that is e to the power π = 23.1. 1000 N divided by 23.1 is 43.2 N."
+          },
+          "walked": {
+            "title": "The clove hitch on too thick a post",
+            "setting": "Clove hitch, rope 10 mm, post 300 mm, μ = 0.25, load 1000 N.",
+            "reads": "Krauel, inequalities 5a to 5d: the tension from strand to strand.",
+            "why": "Follows the rope strand by strand instead of taking the finished formula.",
+            "step": "The middle of the upper rope is 155 mm from the axis, over the crossing 165 mm. That gives η = 0.171; ε is 4.81. With 1 N at the loose end, T₂ = 4.81/(1 − 0.825) = 27.4 N and T₄ = 4.98 · 27.4 = 137 N. So 1000 N needs 7.3 N."
+          },
+          "threshold": {
+            "title": "When the clove hitch holds by itself",
+            "setting": "Clove hitch, rope 10 mm, post 100 mm, μ = 0.23.",
+            "reads": "Crowell: if the product is at least 1, the knot cannot slip, even without tension at the loose end.",
+            "why": "Tests the limit by another way of solving it.",
+            "step": "At these thicknesses η = 1.066 μ. Put in μ = 0.2263: then ε = 4.146, and 1.066 · 0.2263 · 4.146 makes 1.000."
+          },
+          "other": {
+            "title": "Another model to compare",
+            "setting": "Clove hitch, rope 10 mm, post 100 mm, μ = 0.2.",
+            "reads": "Leuthäusser, table 1: the clove hitch holds from about 0.2.",
+            "why": "Leuthäusser also counts the friction of rope on rope and names no thickness of the post. This page has 0.226. That is why 15% is allowed; on another post the gap would be another."
+          },
+          "double": {
+            "title": "Twice the load",
+            "setting": "Clove hitch, rope 10 mm, post 300 mm, μ = 0.25, load 2000 N.",
+            "reads": "Sano and others on Maddocks and Keller’s model: when the knot slips, the tensions at the two ends are proportional to each other.",
+            "why": "Tests that twice the load needs exactly twice the hold at the loose end. Sano’s own experiments contradict this prediction."
+          }
+        }
+      },
+      "symbols": {
+        "knothold_mu": "friction coefficient of rope on post",
+        "knothold_eps": "factor by which the tension grows at most in one turn",
+        "knothold_eta": "share of the upper tension by which the tension grows at most under the crossing",
+        "knothold_T0": "tension at the loose end",
+        "knothold_T1": "tension after the first crossing",
+        "knothold_T2": "tension in the upper, middle strand",
+        "knothold_T4": "pull of the load",
+        "knothold_r": "radius of the rope",
+        "knothold_R": "radius of the post"
+      }
+    }
+  }
+}

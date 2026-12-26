@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "cablereel": {
+      "view_reel": "Metszet a kábeldobon át: a kábel rétegei a hőmérsékletük szerint színezve, mellette a készülék",
+      "view_chart": "Diagram: a kábel hőmérsékletei az idő folyamán",
+      "view_bars": "Oszlopok: amit a kábel nulla-hat réteggel a dobon tartósan elbír",
+      "view": {
+        "air": "Levegő: {{c}} °C",
+        "device": "Készülék",
+        "off": "letekerve: {{m}} m, {{c}}"
+      },
+      "chart": {
+        "hottest": "legmelegebb pont",
+        "outer": "legkülső réteg",
+        "off": "letekerve",
+        "temperature": "Hőmérséklet, °C",
+        "time": "Idő, min"
+      },
+      "bars": {
+        "layers": "Rétegek a dobon",
+        "device": "Készülék: {{watts}} W"
+      },
+      "at": {
+        "reel": "Egy kábeldob 50 m hosszabbító kábellel. Olyan készülék van rákötve, amelynek sok áram kell. A kábelt teljesen le lehet tekerni, vagy a maradékot egyszerűen a dobon hagyják.",
+        "page": "Itt a dobot kettévágva látja. Minden kör a kábel keresztmetszete, a színe a hőmérsékletet mutatja. Válassza ki, hány réteg marad a dobon, és kapcsolja be."
+      },
+      "play": {
+        "title": "A dob áram alatt",
+        "hint": "Kapcsolja be, és figyelje a középső rétegeket. Azután tekerje le a kábelt, és hasonlítsa össze.",
+        "caption": "Metszet a dob felső felén át: alul a nyitott mag, fölötte a rétegek. Egy másodperc alatt 12 perc telik el.",
+        "chart_caption": "A levegő hőmérsékletétől indul. Szaggatva: 60 °C, ennyi lehet tartósan ennek a kábelnek a vezetője. A függőleges vonal a fenti pillanat.",
+        "watts": "A készülék teljesítménye",
+        "watts_hint": "Az adattáblán áll. Az egy dobra kötött készülékek összeadódnak.",
+        "layers": "Rétegek a dobon",
+        "layers_hint": "Hat réteg a teljes 50 m. A 0 azt jelenti, hogy minden le van tekerve.",
+        "room_c": "A levegő hőmérséklete",
+        "room_c_hint": "Minél hűvösebb a levegő, annál többet bír a kábel. A dugó és az aljzat ennek ellenére határt szab.",
+        "bears": "A kábel tartósan elbír",
+        "rest": "Véghőmérséklet, ha 160 °C alatt van",
+        "lasting": "A 60 °C elérése",
+        "amps": "Áram",
+        "heat": "Hő az egész kábelben",
+        "lost": "A kábelben maradó feszültség"
+      },
+      "status": {
+        "start": "Még nem folyik áram. A kábel mindenütt {{room}} °C-os, mint a levegő.",
+        "warm": "{{min}} min után a legmelegebb pont hőmérséklete {{hot}}.",
+        "warm_hot": "{{min}} min után a legmelegebb pont hőmérséklete {{hot}}. Tartósan csak 60 °C lehetne.",
+        "rest": "{{min}} min után már alig melegszik. A legmelegebb pont hőmérséklete {{hot}}.",
+        "rest_hot": "{{min}} min után már alig melegszik. A legmelegebb pont hőmérséklete {{hot}}, több a megengedett 60 °C-nál.",
+        "short": "{{min}} min után eléri a 160 °C-ot. Itt a modell megáll."
+      },
+      "verdict": {
+        "wound": "Így feltekerve a kábel a modellben tartósan {{now}} W terhelést bír el, teljesen letekerve {{free}} W terhelést.",
+        "unrolled": "Teljesen letekerve a kábel a modellben tartósan {{free}} W terhelést bír el.",
+        "no_rest": "{{watts}} W mellett tovább melegszik, amíg el nem éri a 160 °C-ot."
+      },
+      "model": {
+        "intro": "Az áram minden kábelt melegít. Hogy mennyire, az attól függ, milyen jól szabadul meg a hőtől. A modell a dob minden rétegénél követi, mi jön be és mi megy ki.",
+        "heat": "Az a hő, amelyet az áram egy méter kábelben termel. Oda is és vissza is folyik, innen a 2. Kétszer akkora áram négyszer annyi hőt termel. A zárójel azt mondja, hogy a forró réz rosszabbul vezet.",
+        "balance": "Bal oldalon az áll, milyen gyorsan melegszik a k-adik réteg. Jobb oldalon az, amit az áram hoz, ami a levegőbe megy, és amit a két szomszédos réteg hoz vagy elvisz. A levegőnek csak a legbelső és a legkülső réteg ad le valamit. A többinél ez a rész nulla."
+      },
+      "computed": {
+        "cable": "A kábel H05VV-F típusú, három 1,5 mm²-es érrel, a Klaus Faber AG adatlapja szerint: 13,3 Ω kilométerenként és erenként, 8,2 mm vastag, 16 A 30 °C-os levegőben, legfeljebb 60 °C-os vezetővel. Ebből következik, mennyi hőt ad le letekerve. A PVC hővezetése 0,2 W/(K·m), az IEC 60287 szabvány táblázata szerint.",
+        "reel": "A dob feltételezett: 155 mm átmérőjű nyitott mag és 13 menet egymás mellett. Így az 50 m hat rétegben fér el.",
+        "volts": "A kábel letekerve is megtart magának egy kis feszültséget. 2000 W-nál 50 m-en a 230 V-ból körülbelül 12 V-ot. Ha a kábel forró, többet.",
+        "solved": "A számítógép az összes réteget együtt számolja 10 másodperces lépésekben, legfeljebb nyolc órán át. A véghőmérséklet közvetlenül egy egyenletrendszerből adódik. 160 °C-nál a számítás megáll: a PVC legfeljebb egy rövidzárlat idejére lehet ilyen forró.",
+        "left_out": "Nincs benne: a dob oldalfalai, a dugók és aljzatok, a nap vagy egy rátett takaró, a menetek közötti hézagok és a hőkapcsoló. A készülék a modellben mindig ugyanannyi áramot vesz fel, akkor is, ha hiányzik egy kis feszültség."
+      },
+      "sweet": {
+        "answer": "Mert a belső rétegek nem érnek levegőhöz. A kábel minden métere hőt termel, akár fel van tekerve, akár nem. Ha szabadon fekszik, körös-körül leadja. A dobon az összes réteg hőjének a legbelsőn és a legkülsőn át kell távoznia. 30 °C-os levegőben a letekert kábel a modellben tartósan 3680 W terhelést bír el, hat réteggel a dobon csak 1010 W terhelést.",
+        "bars_caption": "Ennyit bír el a kábel tartósan a modellben, a dobon lévő rétegek száma szerint. A szaggatott vonal a kezdeti készülék.",
+        "skin": "A kábel bőrén meg lehet számolni. Egy szabad kábel körül valamivel több mint 3 átmérőnyi. Ha egy rétegben önmaga mellett fekszik, a modell felül és alul már csak a sík szélességgel számol, ez együtt 2. Minden további réteg új hőt hoz, de új bőrt nem.",
+        "share": "A letekert kábel áramának ekkora része maradna, ha csak a bőr számítana: egy rétegnél 80 %, hatnál 33 %. A hőnek azonban át is kell jutnia a rétegeken. Ezért a modellben hat rétegnél 27 %.",
+        "table": "A villanyszerelők a DIN VDE 0298-4 szabvány egyik táblázatával számolnak. Egytől öt rétegig az áram 80, 61, 49, 42 és 38 %-át engedi meg. Ennek az oldalnak a modellje 80, 56, 43, 36 és 31 %-ra jut. Két rétegtől kezdve szigorúbb a szabványnál.",
+        "slow": "Alattomos, milyen lassan történik. 2000 W-nál a legmelegebb pont 10 perc után 46 °C-os, 20 perc után 60 °C fölött van, és 146 perc után 160 °C-os. A legkülső réteg, amelyet meg lehetne érinteni, ekkor még csak 121 °C-os.",
+        "runaway": "A forró réz rosszabbul vezet, ezért ugyanaz az áram jobban fűti a forró kábelt. A teli dob a modellben 1840 W fölött már nem áll meg 160 °C alatt. 3500 W-nál egyáltalán nem volna véghőmérséklet: a hő gyorsabban nő, mint ahogy kitalál.",
+        "coil": "Elektromágnesként működik a dob? Alig. Az áram ugyanabban a kábelben folyik oda és vissza, és a két mágneses tér majdnem kioltja egymást. A hő az oka.",
+        "real": "Sok kábeldobon két szám áll, például 1000 W feltekerve és 3500 W letekerve. Gyakran hőkapcsoló is van benne; a Brennenstuhl gyártóé körülbelül 65 °C-nál kapcsol le. A svájci Szövetségi Erősáramú Felügyelet (ESTI) az építkezéseken használt kábeldobokról azt írja, hogy nagy teljesítménynél a kábelt teljesen le kell tekerni, és követni kell a gyártónak az adattáblán lévő útmutatását. Ennek az oldalnak a kábele háztartásba és irodába való; építkezésre ugyanez a közlemény alkalmatlannak nevezi.",
+        "fuse": "Mi kapcsol le, ha maga az áram túl nagy:",
+        "downjacket": "Miért nem fűt egy burok, és mégis melegen tart:",
+        "powerline": "Miért kell a hosszú vezetékekhez nagy feszültség:"
+      },
+      "symbols": {
+        "P": "hő egy méter kábelben",
+        "R": "egy vezető ellenállása méterenként, 0,0133 20 °C-on",
+        "I": "áram",
+        "alpha": "az ellenállás növekedése fokonként, 0,00393",
+        "T": "a kábel hőmérséklete",
+        "Tk": "a k-adik réteg hőmérséklete, belülről számolva",
+        "t": "idő",
+        "C": "a hő, amely egy méter kábelnek egy fokhoz kell, 81",
+        "G": "amit a k-adik réteg egy métere fokonként a levegőnek ad: belül és kívül 0,084, máskülönben nulla",
+        "TL": "a levegő hőmérséklete",
+        "K": "ami méterenként és fokonként rétegről rétegre átmegy, 0,2",
+        "UV": "a kábelben maradó feszültség",
+        "L": "a kábel hossza, 50",
+        "f": "rész a letekert kábel áramából",
+        "n": "a rétegek száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cablereel": {
+          "one": {
+            "title": "Egy réteg: 80 %",
+            "setting": "Egy réteg a dobon, a levegő 30 °C-os.",
+            "reads": "Amit a kábel tartósan elbír, osztva a letekert kábel 3680 W-jával.",
+            "why": "A szabvány 0,80-at ad, a modell 0,798-ra jut. Mindkettő azt mondja: önmaga mellett fekve a kábel elveszíti bőrének egy részét."
+          },
+          "three": {
+            "title": "Három réteg: 49 %",
+            "setting": "Három réteg a dobon, a levegő 30 °C-os.",
+            "reads": "Amit a kábel tartósan elbír, osztva 3680 W-tal.",
+            "why": "A modell 0,433-mal 12 %-kal szigorúbb a szabványnál. Benne a középső réteg egyáltalán nem ér levegőhöz."
+          },
+          "five": {
+            "title": "Öt réteg: 38 %",
+            "setting": "Öt réteg a dobon, a levegő 30 °C-os.",
+            "reads": "Amit a kábel tartósan elbír, osztva 3680 W-tal.",
+            "why": "Itt a legnagyobb az eltérés a szabványtól: a modell 0,311-re jut, ez 18 %-kal kevesebb."
+          },
+          "coiled": {
+            "title": "A felirat: 1000 W feltekerve",
+            "setting": "Mind a hat réteg a dobon, a levegő 30 °C-os.",
+            "reads": "Amit a kábel tartósan elbír.",
+            "why": "A modell 1012 W-ra jut. A felirat egy 40 m gumikábeles dobról való, ugyanez a szám azonban olyan dobokon is áll, amelyeken csak 10 m kábel van. A jó egyezés tehát részben szerencse."
+          },
+          "unrolled": {
+            "title": "A felirat: 3500 W letekerve",
+            "setting": "Minden letekerve, a levegő 30 °C-os.",
+            "reads": "Amit a kábel tartósan elbír.",
+            "why": "A modell 3680 W-ra jut. Ez az adatlap 16 A-e szorozva 230 V-tal. A gyártó kicsivel alatta marad. A felirat egy 40 m gumikábeles dobról való."
+          },
+          "alone": {
+            "title": "Egy réteg tíz percig",
+            "setting": "Egy réteg a dobon, 2000 W, a levegő 30 °C-os.",
+            "reads": "A réteg hőmérséklete 10 perc után.",
+            "why": "A kis lépésekben végzett számítást egy képlettel is megoldható eseten ellenőrzi.",
+            "step": "Egyetlen rétegnek nincs szomszédja. A mérlegéből az áram hője és a levegő felé néző két oldal marad. A megoldás exponenciális függvény. 600 s után 39,1 °C."
+          }
+        }
+      },
+      "symbols": {
+        "cablereel_f": "rész a letekert kábel áramából",
+        "cablereel_TL": "a levegő hőmérséklete",
+        "cablereel_alpha": "az ellenállás növekedése fokonként, 0,00393",
+        "cablereel_C": "a hő, amely egy méter kábelnek egy fokhoz kell, 81",
+        "cablereel_Pn": "teljesítmény, amelyet a kábel n réteggel tartósan elbír",
+        "cablereel_P0": "teljesítmény, amelyet letekerve tartósan elbír",
+        "cablereel_P": "teljesítmény, amelyet a kábel tartósan elbír",
+        "cablereel_U": "hálózati feszültség, 230",
+        "cablereel_I6": "áram, amelynél hat réteg közül a legmelegebb eléri a 60 °C-ot",
+        "cablereel_I0": "áram, amelynél a letekert kábel eléri a 60 °C-ot",
+        "cablereel_T": "a réteg hőmérséklete",
+        "cablereel_a": "melegedés az első pillanatban",
+        "cablereel_b": "milyen gyorsan lankad a melegedés",
+        "cablereel_t": "a bekapcsolás óta eltelt idő, 600",
+        "cablereel_q": "hő a kábel egy méterében 20 °C-on, 2,01",
+        "cablereel_G": "amit egy letekert méter fokonként a levegőnek ad, 0,263"
+      }
+    }
+  }
+}

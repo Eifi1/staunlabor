@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "picketfence": {
+      "at": {
+        "clap": "À trois mètres du bout d’une longue clôture de lattes, vous frappez une fois dans vos mains. Ce qui revient n’est pas le claquement, mais un son bref qui glisse vite de très aigu vers le grave.",
+        "pickets": "Chaque latte renvoie un peu du claquement, toujours un peu plus tard que la précédente. Si serrés, les échos ne s’entendent pas un par un, mais comme un son musical.",
+        "oppel": "J. J. Oppel, professeur à Francfort, l’entendit en 1848 ou 1849 au garde-corps d’un pont de chemin de fer, quand des soldats tiraient devant. Cela lui rappelait tantôt une plainte, tantôt un « hm ! » moqueur."
+      },
+      "view_scene": "La clôture vue d’en haut, devant elle la personne qui frappe, le claquement en route et les échos des lattes",
+      "view_chart": "L’écho dans le temps : les réponses des lattes et leur son",
+      "view_trick": "Le son selon l’endroit de la clôture d’où il vient, à 1, 3 et 10 m",
+      "scene": {
+        "fence": "{{pickets}} lattes, tous les {{spacing}} cm, {{length}} m en tout"
+      },
+      "chart": {
+        "caption": "En haut, un trait pour l’écho de chaque latte ; en bas, le son de chaque paire d’échos voisins : un divisé par le temps qui les sépare. En tirets, la note la plus grave de la clôture. Les sons au-dessus de 20 000 Hz, inaudibles, ne sont pas dessinés ; pour les clôtures très longues, un trait ou un point vaut pour plusieurs lattes.",
+        "floor": "note la plus grave",
+        "axis_time": "temps après le premier écho, jusqu’à {{span}} ms",
+        "axis_hz": "son (Hz)"
+      },
+      "trick": {
+        "caption": "Le son selon l’endroit de la clôture d’où il vient, à 1, 3 ou 10 m devant la première latte. Toutes les courbes descendent vers la même note ; en tirets, le son dans l’alignement de la clôture.",
+        "line": "dans l’alignement",
+        "axis_along": "endroit de la clôture, de 0 à {{along}} m"
+      },
+      "play": {
+        "title": "Frapper et écouter",
+        "hint": "« Frapper » envoie le claquement vers la clôture ; au ralenti, les échos reviennent latte après latte. Avec « Son », on l’entend en temps réel.",
+        "clap": "Frapper",
+        "caption": "Vue d’en haut. Le grand cercle est le claquement en route, les petits sont des échos sur le retour (quelques-uns seulement pour les longues clôtures). En couleur, les lattes dont l’écho est déjà revenu ; la ligne montre la dernière d’entre elles.",
+        "sound_hint": "Le claquement et ses échos, aux temps de la page.",
+        "places": {
+          "front": "Devant la clôture",
+          "line": "Dans l’alignement"
+        },
+        "spacing_m": "De latte à latte",
+        "spacing_m_hint": "de milieu à milieu",
+        "pickets": "Lattes",
+        "pickets_hint": "Garde-corps d’Oppel : 1177 barreaux",
+        "distance_m": "Distance à la ligne de la clôture",
+        "distance_m_hint": "0 m : dans l’alignement de la clôture",
+        "beside_m": "Première latte décalée de",
+        "beside_m_hint": "le long de la ligne de la clôture ; la première latte n’est jamais à moins de 0,5 m",
+        "floor": "Note la plus grave, c/2d",
+        "middle": "Son du milieu de la clôture",
+        "last": "Son à la fin",
+        "first": "Premier écho après",
+        "span": "Le son dure",
+        "status": {
+          "ready": "Un claquement : le premier écho revient après {{first}} ms, le dernier, de la latte {{pickets}}, après {{last}} ms.",
+          "out": "Le claquement est en route vers la clôture.",
+          "first": "La première latte répond après {{t}} ms.",
+          "answer": "La latte {{k}} répond après {{t}} ms et forme avec la précédente un son de {{hz}} Hz.",
+          "answer_high": "La latte {{k}} répond après {{t}} ms et forme avec la précédente un son inaudible, trop aigu.",
+          "done_unheard": "Les {{pickets}} lattes ont répondu, mais chaque son dépasse 20 000 Hz : rien à entendre.",
+          "done_steady": "Les {{pickets}} lattes ont répondu : un son constant de {{to}} Hz.",
+          "done_high": "Les {{pickets}} lattes ont répondu : le son est descendu de l’inaudible à {{to}} Hz, en {{span}} ms.",
+          "done": "Les {{pickets}} lattes ont répondu : le son est descendu de {{from}} à {{to}} Hz, en {{span}} ms."
+        }
+      },
+      "model": {
+        "intro": "Dans le modèle, le claquement est un coup bref et chaque latte un point qui le renvoie, toutes avec la même force. C’est ainsi qu’Oppel calcula le garde-corps de son pont en 1855. Mains et oreille sont au même endroit.",
+        "path": "Le chemin jusqu’à la latte n, par Pythagore : a droit devant jusqu’à la ligne de la clôture, b + n·d le long de celle-ci.",
+        "pitch": "L’écho fait le chemin aller et retour. Deux échos voisins sont séparés par le double de la différence des chemins, divisé par la vitesse du son ; un divisé par ce temps donne la fréquence.",
+        "numbers": "À trois mètres devant cent lattes, le premier écho revient après 17,5 ms, le dernier après 88,3 ms. Le chemin jusqu’à la deuxième latte n’a que 3,75 mm de plus que jusqu’à la première, ce qui ferait un son bien au-delà de l’audible. Du milieu de la clôture viennent 1233 Hz, du bout 1167 Hz. Le tout dure 70,8 ms.",
+        "angle": "La même chose avec l’angle : de l’écart entre lattes, seule compte la part dans la ligne de visée, d·sin θ. Droit devant, elle est presque nulle et le son très aigu ; en oblique le long de la clôture, elle approche l’écart entier.",
+        "floor": "Plus que l’écart entier, c’est impossible. Chaque clôture a donc une note la plus grave : la vitesse du son divisée par le double de l’écart.",
+        "in_line": "Dans l’alignement de la clôture, toutes les lattes sont dans la même direction. Chaque chemin a alors exactement un écart de plus que le précédent et, dans le modèle, le son est dès le début sur la note la plus grave. À une vraie clôture, les lattes proches y cachent les lointaines et l’écho est bien plus faible.",
+        "oppel": "Le garde-corps d’Oppel avait 1177 barreaux espacés de 15,1 cm. Il remarqua le son en 1848 ou 1849 et revint avec un pistolet en octobre 1854. En moyenne, le son durait un peu moins d’une seconde ; le modèle donne 0,93 s à 19,9 m, le repère le plus proche de sa ligne de mesure. Il ne dit pas à quel repère le son durait autant. Il nomma ces sons « Reflexionstöne », sons de réflexion, et les entendit s’éteindre vite.",
+        "crawford": "En décembre 1968, F. S. Crawford courait à Stockholm le long du mur en tôle ondulée d’une usine ; il frappa dans ses mains et prit d’abord la réponse pour un moineau. Les ondulations étaient espacées d’environ 10 cm ; dans le modèle, le son n’y descendrait pas sous 1715 Hz."
+      },
+      "computed": {
+        "closed": "Pas de pas de temps : le chemin, le temps et le son de chaque latte ont une forme close. La différence de deux longs chemins est petite ; la page ne la calcule donc pas par soustraction, mais par l’angle, sans perdre de chiffres.",
+        "sight": "Le sinus de l’angle de visée entre deux lattes : la somme de leurs positions le long de la ligne de la clôture, divisée par la somme de leurs deux chemins. C’est exact, pas une approximation.",
+        "sound": "Avec « Son », la page joue un bref bruit pour le claquement et une copie plus faible pour chaque latte, au moment calculé. Aucun son musical n’est enregistré ; ce que vous entendez ne vient que de l’écart des copies.",
+        "left_out": "Laissé de côté : la force de chaque écho, car chaque latte diffuse autrement selon la hauteur du son et l’angle, et les proches cachent les lointaines ; leur largeur et les traverses ; le sol, le vent et la température (la page prend 343 m/s, air à 20 °C) ; le timbre du claquement ; comment l’oreille tire une hauteur de quelques échos inégalement espacés."
+      },
+      "sweet": {
+        "answer": "Une clôture répond par un son musical parce que d’un claquement elle en fait beaucoup, à intervalles réguliers. Avec des lattes espacées de 15 cm, l’écho de la suivante parcourt au plus 30 cm de plus, aller et retour. Le son y met 0,87 ms, soit 1143 Hz : la note la plus grave de cette clôture.",
+        "place": "L’écart décide jusqu’où le son descend, votre place à quelle vitesse. À 1 m, le son finit à 1146 Hz, à 3 m à 1167 Hz, à 10 m encore à 1381 Hz. Dans l’alignement de la clôture, dans le modèle, il ne descend pas du tout : toujours 1143 Hz.",
+        "stairs": "Un escalier répond selon la même règle, mais ses marches sont l’une derrière l’autre dès la première. Son écho ne commence donc pas au-delà de l’audible : à la pyramide de Chichén Itzá, il descend de 795 à 471 Hz, moins d’une octave."
+      },
+      "symbols": {
+        "r": "chemin de l’oreille à la latte n",
+        "a": "distance à la ligne de la clôture",
+        "b": "première latte, mesurée le long de la ligne de la clôture",
+        "d": "écart de latte à latte",
+        "n": "numéro de la latte, la première étant 0",
+        "f": "fréquence du son des lattes n et n + 1",
+        "c": "vitesse du son",
+        "theta": "angle entre droit devant et la ligne de visée vers les deux lattes",
+        "f0": "note la plus grave de la clôture",
+        "x": "position de la latte n le long de la ligne de la clôture"
+      }
+    },
+    "checks": {
+      "cases": {
+        "picketfence": {
+          "floor": {
+            "title": "La note la plus grave d’Oppel : 1056 Hz contre 1024",
+            "setting": "Des barreaux espacés d’un demi-pied de Paris, 16,24 cm.",
+            "reads": "Oppel : la longueur d’onde reste toujours plus petite que le double de l’écart des barreaux. En prenant cette longueur pour 1 pied de Paris, cela fait 1024 vibrations par seconde. Wikipédia : 1 pied de Paris fait 324,8 mm ; à 20 °C, le son va à environ 343 m/s.",
+            "why": "Vérifie la note la plus grave de la clôture avec le chiffre d’Oppel. Permis : 3,5 %, car il fait courir le son à 1024 pieds de Paris par seconde, 333 m/s, et la page à 343 m/s."
+          },
+          "ways": {
+            "title": "Deux chemins à la main : 0,3793 écart",
+            "setting": "À cinquante écarts devant la clôture, 7,5 m ; lattes 20 et 21.",
+            "reads": "Oppel : à cinquante écarts du garde-corps, le chemin jusqu’au barreau 21 est √2941 = 54,23098, jusqu’au barreau 20 √2900 = 53,85165, la différence 0,37933.",
+            "why": "Vérifie la différence des chemins de deux voisines avec le calcul d’Oppel. Permis : 3·10⁻⁵, car il donne cinq chiffres."
+          },
+          "octave": {
+            "title": "Deux fois plus loin : une octave plus haut",
+            "setting": "À 132 écarts devant la clôture, 19,8 m, puis deux fois plus loin ; c’est la place la plus proche qui est réglée.",
+            "reads": "Oppel : si l’auditeur reste près du tireur, la hauteur du son au début est proportionnelle à leur distance au garde-corps. Deux fois plus loin, le son est une octave plus haut.",
+            "why": "Vérifie le rapport des premiers sons à 39,6 m et à 19,8 m : 2. Permis : 2·10⁻⁵, car sa loi néglige des termes minuscules."
+          },
+          "lasted": {
+            "title": "Le son au pont : 0,93 s",
+            "setting": "Le garde-corps d’Oppel : 1177 barreaux espacés de 15,09 cm, à 19,9 m, 70 pieds de Francfort.",
+            "reads": "Oppel : le garde-corps a 1177 barreaux, espacés de 6,3636 pouces. Le son durait en moyenne un peu moins d’une seconde, et moins encore quand ils s’éloignaient. Wikipédia : 1 pied de Francfort fait 284,6 mm.",
+            "why": "Vérifie la durée du son avec les essais d’Oppel, lue comme 1 s. Permis : 10 %, car « un peu moins » n’est pas un nombre et il ne dit pas où il se tenait ; 19,9 m est le repère le plus proche de sa ligne de mesure."
+          },
+          "line": {
+            "title": "Dans l’alignement : une longueur d’onde de deux écarts",
+            "setting": "Dans l’alignement de la clôture, la première latte à 3 m.",
+            "reads": "Oppel : si le tireur et l’auditeur sont tous deux au début du garde-corps, la longueur d’onde entière est 2, mesurée en écarts de barreaux.",
+            "why": "Vérifie la longueur d’onde du dernier son dans l’alignement de la clôture, divisée par l’écart : 2. Permis : 10⁻⁹."
+          },
+          "last": {
+            "title": "Le dernier son de la page : 1166,66 Hz",
+            "setting": "La clôture de la page : cent lattes, tous les 15 cm, à 3 m.",
+            "reads": "Crawford : l’oreille reçoit une suite rapide de claquements réfléchis ; on entend une note de fréquence 1/T, T étant le temps entre deux successifs. Wikipédia : à 20 °C, le son va à environ 343 m/s.",
+            "why": "Vérifie le son des deux dernières lattes, que la page calcule par l’angle, avec les deux chemins à la main. Permis : 10⁻⁹.",
+            "step": "Les deux dernières lattes sont à 14,7 et 14,85 m le long de la clôture. Par Pythagore, les chemins sont √(3² + 14,7²) et √(3² + 14,85²). Leur différence, aller et retour et divisée par 343 m/s, est le T de Crawford ; un divisé par T est la fréquence."
+          }
+        }
+      },
+      "symbols": {
+        "picketfence_f": "fréquence du son de deux lattes voisines",
+        "picketfence_c": "vitesse du son",
+        "picketfence_d": "écart de latte à latte",
+        "picketfence_a": "distance à la clôture",
+        "picketfence_f0": "note la plus grave de la clôture",
+        "picketfence_dr": "différence des chemins jusqu’à deux lattes voisines",
+        "picketfence_dt": "durée du son",
+        "picketfence_L": "longueur du garde-corps",
+        "picketfence_lambda": "longueur d’onde du son"
+      }
+    }
+  }
+}

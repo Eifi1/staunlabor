@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "bankedcurve": {
+      "at": {
+        "road": "À la sortie d’une autoroute, sur un circuit ou sur une voie ferrée, le virage est souvent incliné : plus haut à l’extérieur qu’à l’intérieur. À une certaine vitesse, dans le modèle, on passerait même sans adhérence.",
+        "here": "Ici, la route est inclinée de 15°, bien plus que d’habitude, et presque aussi glissante que la glace. Cherchez la vitesse qui convient. Roulez ensuite plus vite, puis plus lentement, jusqu’à ce que la voiture glisse."
+      },
+      "view_road": "La route et la voiture vues de derrière, le centre du virage à gauche",
+      "view_bend": "Le virage vu d’en haut, la voiture sur la route",
+      "view_chart": "L’adhérence nécessaire selon la vitesse",
+      "view_trick": "Deux voitures ouvertes avec un fil à plomb, sur route plate et sur route inclinée",
+      "legend": {
+        "middle": "← vers le centre du virage",
+        "load": "charge : à {{deg}}° de la verticale",
+        "limit": "l’adhérence tient jusqu’à {{deg}}° d’écart",
+        "square": "perpendiculaire à la route : {{deg}}°"
+      },
+      "play": {
+        "title": "Prendre le virage",
+        "hint": "Réglez la vitesse, l’inclinaison, le rayon et l’adhérence. La charge est le poids et la traction vers l’extérieur réunis, comme on les sent dans la voiture.",
+        "fit": "Vitesse qui convient",
+        "flat": "Route plate",
+        "caption": "La flèche ne montre que la direction de la charge. Tant qu’elle reste dans l’éventail coloré, les pneus tiennent. Si la voiture glisse, elle s’arrête au bord de la route. Après chaque changement, elle repart du milieu.",
+        "bend_caption": "Vu d’en haut, à l’échelle et à la vitesse réglée : la voiture reste sur place, la route défile.",
+        "speed": "Vitesse",
+        "speed_hint": "Elle reste la même dans tout le virage.",
+        "bank": "Inclinaison de la route",
+        "bank_hint": "De combien la route descend vers le centre du virage. Les routes ordinaires dépassent à peine 5°, les vélodromes courts atteignent environ 45°.",
+        "radius": "Rayon du virage",
+        "radius_hint": "Petit veut dire serré. La courbe de chemin de fer de l’exemple plus bas a 1746 m.",
+        "grip": "Adhérence des pneus",
+        "grip_hint": "Le frottement qu’un pneu tire de sa pression sur la route. Un manuel donne 1,0 pour du caoutchouc sur béton sec, 0,7 sur béton mouillé et 0,1 pour des chaussures sur la glace.",
+        "neutral": "Vitesse idéale",
+        "needed": "Adhérence nécessaire",
+        "slowest": "Tient dès",
+        "fastest": "Tient jusqu’à",
+        "lean": "Charge par rapport à la verticale",
+        "felt": "Charge sur les occupants",
+        "felt_note": "1 g est son propre poids",
+        "status": {
+          "slips_out": "Trop vite : la voiture glisse vers l’extérieur et atteint le bord après {{edge}} s. Elle garderait sa ligne jusqu’à {{fastest}} km/h.",
+          "slips_in": "Trop lent pour cette pente : la voiture glisse vers l’intérieur et atteint le bord après {{edge}} s. Elle garderait sa ligne à partir de {{slowest}} km/h.",
+          "fits": "Ça convient : la charge appuie tout droit dans la route. Sur le côté, les pneus n’ont pratiquement besoin d’aucune adhérence.",
+          "flat": "La voiture tient, mais seulement grâce à ses pneus : la route plate n’aide pas. Il lui faut une adhérence de {{needed}}, elle en a {{grip}}.",
+          "faster": "La voiture tient. Elle roule plus vite que les {{neutral}} km/h qui conviennent, la charge tire donc vers l’extérieur. Il lui faut une adhérence de {{needed}}, elle en a {{grip}}.",
+          "slower": "La voiture tient. Elle roule moins vite que les {{neutral}} km/h qui conviennent, la charge tire donc vers l’intérieur. Il lui faut une adhérence de {{needed}}, elle en a {{grip}}."
+        }
+      },
+      "chart": {
+        "axis": "vitesse en km/h",
+        "needed": "adhérence nécessaire",
+        "there": "adhérence disponible : {{grip}}",
+        "caption": "Dans les zones grises, la voiture glisse. Là où la ligne touche zéro, la vitesse convient. Le point est votre trajet ; s’il demande une adhérence de plus de 1, il reste au bord supérieur."
+      },
+      "model": {
+        "answer": "Dans un virage, on est tiré vers l’extérieur, d’autant plus qu’on roule vite. Une route inclinée absorbe cette traction : elle pousse elle-même la voiture un peu vers le centre du virage. Les pneus ont ainsi moins à retenir.",
+        "load_intro": "Dans la voiture, on sent deux choses à la fois, le poids vers le bas et la traction vers l’extérieur. Ensemble, elles forment une charge oblique, vers le bas et vers l’extérieur.",
+        "load": "L’inclinaison de la charge ne dépend que de la vitesse et du rayon. Une vitesse double tire quatre fois plus fort vers l’extérieur.",
+        "neutral": "Si la route est exactement perpendiculaire à la charge, α est égal à θ. Tout appuie alors droit dans la chaussée et rien ne tire sur le côté. On en déduit la vitesse qui convient.",
+        "grip": "À toute autre vitesse, la charge, vue de la route, pointe un peu de côté. Les pneus doivent le compenser, et ils ne peuvent pas plus que leur adhérence.",
+        "limits": "L’adhérence permet à la charge un écart d’un angle φ dont la tangente est μ. On en déduit la vitesse la plus haute et la plus basse. Si φ dépasse l’inclinaison, une voiture arrêtée reste aussi en place.",
+        "numbers": "Avec un rayon de 100 m et une inclinaison de 15°, 58 km/h conviennent. Avec une adhérence de 0,1, la voiture garde sa ligne de 45,6 à 69,3 km/h. Sur route plate, la même adhérence ne suffirait que jusqu’à 35,6 km/h. À 80 km/h, elle glisse jusqu’au bord extérieur en 2,1 s ; à l’arrêt, jusqu’au bord intérieur en 1,8 s.",
+        "road": "Les routes ordinaires sont bien plus plates. En Allemagne, selon Wikipédia, l’inclinaison peut monter dans les virages jusqu’à 8 %, soit 4,6°. Dans un virage de 200 m, cela ne convient dans le modèle qu’à 45 km/h. À 80 km/h, les pneus ont besoin d’une adhérence de 0,17 au lieu de 0,25 sur route plate : l’inclinaison leur en enlève un tiers. En revanche, sur 8 %, une voiture arrêtée reste en place même avec une adhérence de 0,1 ; sur 15°, non.",
+        "rail": "Sur une voie ferrée, le rail extérieur est plus haut. Un exemple de Wikipédia : avec un rayon de 1746 m et 152 mm de différence de hauteur, 150 km/h conviennent. Pour 201 km/h, il manquerait 119 mm. Les trains plus rapides appuient davantage sur le rail extérieur, les plus lents sur le rail intérieur ; la hauteur est donc un compromis.",
+        "track": "Les vélodromes de 250 m ont des virages de 19 à 25 m de rayon, inclinés d’environ 45°. Dans le modèle, 49 à 56 km/h y conviennent. Une règle empirique donne 40 à 50 km/h comme vitesse à laquelle les coureurs sont perpendiculaires à la piste.",
+        "real": "Le manuel ne donne pas l’adhérence d’un pneu sur la glace, et nous n’avons trouvé aucune mesure d’une voiture dans un virage incliné. C’est un modèle, pas un conseil de conduite.",
+        "lean": "Sur deux roues, on se penche soi-même :",
+        "wall": "Là où la route est tout à fait dressée :"
+      },
+      "computed": {
+        "closed": "Tout ici est une formule fermée, sans pas de temps. Un mouvement ne s’ajoute que si l’adhérence ne suffit pas : le reste de la charge accélère la voiture sur le côté.",
+        "slip": "La première partie de la parenthèse tire sur le côté, la seconde est le frottement qui s’y oppose. L’accélération et 2,5 m de chemin donnent le temps jusqu’au bord.",
+        "assumed": "On suppose une route large de 7 m avec la voiture au milieu, et des pneus qui adhèrent aussi bien en glissant qu’en tenant. Pendant la glissade, vitesse, direction et rayon restent ce qu’ils étaient.",
+        "left_out": "Non calculés : le fait qu’un véhicule haut peut se renverser, la charge différente des roues, la suspension, l’adhérence que consomment le moteur et les freins, l’air, et le passage de la ligne droite au virage."
+      },
+      "sweet": {
+        "trick": "Imaginez un fil à plomb accroché dans la voiture. Il montre où tire la charge. Sur route plate, il pend de travers dans le virage, et les pneus doivent retenir cela. Sur la route inclinée, à la vitesse qui convient, il pend droit par rapport au plancher, comme si la voiture était arrêtée.",
+        "flat": "plate",
+        "tilted": "inclinée",
+        "needs": "adhérence requise : {{grip}}",
+        "caption": "Le même virage de 100 m, deux fois à 58 km/h. À gauche, la route est plate ; à droite, inclinée de 15°.",
+        "mass": "La masse ne joue aucun rôle. Une voiture lourde est tirée plus fort vers l’extérieur, mais elle est aussi pressée d’autant plus fort sur la route. Dans le modèle, une même inclinaison convient donc aussi bien à un camion qu’à une petite voiture, s’ils roulent à la même vitesse."
+      },
+      "symbols": {
+        "alpha": "angle entre la charge et la verticale",
+        "theta": "inclinaison de la route",
+        "v": "vitesse",
+        "r": "rayon du virage",
+        "g": "accélération de la pesanteur, 9,81",
+        "v0": "vitesse qui convient",
+        "mu0": "adhérence nécessaire",
+        "mu": "adhérence des pneus, le coefficient de frottement",
+        "vmax": "vitesse la plus haute qui tient",
+        "vmin": "vitesse la plus basse qui tient",
+        "phi": "angle que permet l’adhérence",
+        "a": "accélération sur le côté",
+        "n": "charge divisée par le poids"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bankedcurve": {
+          "highway": {
+            "title": "Le virage d’autoroute",
+            "setting": "105 km/h avec un rayon de 1200 m.",
+            "reads": "Le manuel donne 4,14°.",
+            "why": "Vérifie quelle inclinaison convient à la vitesse et au rayon. Le livre calcule avec g = 9,80."
+          },
+          "timid": {
+            "title": "Très lentement sur la pente",
+            "setting": "20 km/h avec un rayon de 100 m et une inclinaison de 15°.",
+            "reads": "Le manuel donne une adhérence d’au moins 0,234.",
+            "why": "Vérifie l’adhérence nécessaire à une voiture trop lente."
+          },
+          "train": {
+            "title": "La courbe du train",
+            "setting": "1746,4 m de rayon, 152,4 mm de hauteur sur 1511,3 mm de largeur.",
+            "reads": "La source donne 149,99 km/h.",
+            "why": "Vérifie la vitesse qui convient."
+          },
+          "deficiency": {
+            "title": "Le train plus rapide",
+            "setting": "201,17 km/h dans la même courbe.",
+            "reads": "La source donne 118,7 mm.",
+            "why": "Vérifie l’inclinaison de la charge : le rail extérieur devrait être plus haut d’autant pour que cela convienne."
+          },
+          "fastest": {
+            "title": "La vitesse la plus haute",
+            "setting": "100 m de rayon, 15° d’inclinaison, adhérence de 0,1.",
+            "reads": "Calculé à la main : 69,32 km/h.",
+            "why": "Vérifie la limite supérieure.",
+            "step": "La poussée de la route vient de ce que tout s’annule vers le haut et vers le bas, avec le frottement à sa limite. On resserre ensuite la vitesse par moitiés jusqu’à ce que poussée et frottement donnent exactement le cercle."
+          },
+          "slip": {
+            "title": "La glissade",
+            "setting": "80 km/h dans le même virage.",
+            "reads": "Calculé à la main : 2,08 s pour 2,5 m.",
+            "why": "Vérifie le temps que met la voiture pour atteindre le bord.",
+            "step": "La traction vers l’extérieur, le poids et le frottement le long de la route donnent l’accélération. On en additionne la vitesse et le chemin par pas d’un dix-millième de seconde, jusqu’à 2,5 m."
+          }
+        }
+      },
+      "symbols": {
+        "bankedcurve_theta": "inclinaison de la route ou de la voie",
+        "bankedcurve_alpha": "angle entre la charge et la verticale",
+        "bankedcurve_v": "vitesse",
+        "bankedcurve_r": "rayon du virage",
+        "bankedcurve_g": "accélération de la pesanteur, 9,81",
+        "bankedcurve_mu": "adhérence des pneus, le coefficient de frottement",
+        "bankedcurve_h": "différence de hauteur des deux rails",
+        "bankedcurve_w": "largeur sur laquelle on la mesure",
+        "bankedcurve_dh": "différence de hauteur manquante",
+        "bankedcurve_n": "poussée de la route par kilogramme",
+        "bankedcurve_q": "traction vers l’extérieur par kilogramme",
+        "bankedcurve_a": "accélération sur le côté",
+        "bankedcurve_s": "chemin sur le côté",
+        "bankedcurve_t": "temps"
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "papertowel": {
+      "at": {
+        "dish": "Un tube de verre très étroit et une bande de papier trempent dans une coupelle d’eau. Personne ne pompe, et pourtant l’eau monte dans les deux.",
+        "play": "Vous laissez courir le temps et voyez où l’eau va plus vite et où elle monte plus haut. Vous changez ensuite la largeur du tube, le séchage du papier et la façon dont l’eau mouille."
+      },
+      "view_scene": "Tube de verre et bande de papier dans une coupelle, l’eau à des hauteurs différentes, à côté une règle",
+      "view_height": "Hauteur de l’eau dans le papier au cours du temps, à côté de la loi en racine",
+      "view_width": "Hauteur de l’eau dans des tubes de verre après une seconde, une minute et une heure, selon leur largeur",
+      "play": {
+        "title": "Laissez monter l’eau",
+        "hint": "Repartez du début et comparez le verre et le papier. Rendez ensuite le tube plus étroit.",
+        "caption": "Les repères en tirets montrent où la montée s’arrête. Les hauteurs suivent la règle, pas les largeurs : le tube est dessiné bien trop large.",
+        "chart_caption": "Le point est le temps choisi. Seule la courbe en tirets monte toujours.",
+        "time": "Temps dans l’eau",
+        "time_hint": "Pendant la marche, 4 minutes passent à chaque seconde.",
+        "width": "Largeur intérieure du tube",
+        "width_hint": "Le tube est toujours dessiné de la même largeur.",
+        "drying": "Séchage par face",
+        "drying_hint": "C’est l’eau que perd chaque face du papier mouillé. 0 vaudrait dans un récipient fermé et humide. La valeur de départ est choisie, pas mesurée.",
+        "angle": "Angle de contact",
+        "angle_hint": "C’est l’angle sous lequel l’eau rencontre le verre et les fibres. À 0°, elle s’étale entièrement, comme sur du verre propre. À 90°, plus rien ne monte.",
+        "tube_end": "Hauteur finale dans le verre",
+        "tube_most": "Neuf dixièmes en",
+        "paper_end": "Hauteur finale dans le papier",
+        "paper_lift": "Papier sans séchage",
+        "speed": "Le papier monte à",
+        "best": "Le plus haut maintenant : tube de",
+        "best_note": "{{height}} cm de haut",
+        "status": {
+          "touch": "Le verre et le papier touchent l’eau. Laissez courir le temps.",
+          "never": "L’eau ne monte pas : à 90°, sa surface ne la tire pas vers le haut.",
+          "stands": "Après {{time}} min, l’eau est à {{tube}} cm dans le verre et à {{paper}} cm dans le papier.",
+          "climbs": "Dans le papier, elle monte encore de {{speed}} mm par minute.",
+          "stops": "Dans le papier, elle ne monte presque plus."
+        }
+      },
+      "scene": {
+        "time": "Après {{minutes}} min",
+        "tube": "Dans le verre : {{height}} cm",
+        "paper": "Dans le papier : {{height}} cm",
+        "glass": "Verre",
+        "strip": "Papier"
+      },
+      "chart": {
+        "paper": "Eau dans le papier (cm)",
+        "root": "Loi en racine, sans poids ni séchage",
+        "time": "Minutes dans l’eau",
+        "end": "Hauteur finale (cm)",
+        "hour": "après 1 heure",
+        "minute": "après 1 minute",
+        "second": "après 1 seconde",
+        "width": "Largeur intérieure du tube (mm)"
+      },
+      "model": {
+        "wets": "L’eau adhère au verre propre et aux fibres du papier. Au bord, elle y grimpe, et sa surface se tend en creux d’un côté à l’autre de l’interstice. Comme une peau tendue, elle tire l’eau d’en dessous, d’autant plus fort que l’interstice est étroit. Dans le tube, l’eau monte jusqu’à ce que son poids égale cette traction.",
+        "jurin": "C’est la loi de Jurin : deux fois moins large, deux fois plus haut. Dans un tube de 0,4 mm de large, l’eau monte de 7,4 cm, dans un tube de 0,1 mm, de 29,7 cm.",
+        "rubs": "À quelle vitesse elle monte, c’est une autre question. L’eau frotte contre la paroi, et plus elle est allée loin, plus le trajet où elle frotte est long. Si l’on néglige le poids et le séchage, on obtient l’équation de Washburn :",
+        "root": "La hauteur croît comme la racine du temps : pour un trajet double, il faut à l’eau quatre fois plus de temps. Et ici, c’est un tube large qui aide, pas un tube étroit.",
+        "both": "Dans le modèle, le papier est un faisceau de petits tubes de ce genre. Avec la traction, le poids et le séchage ensemble :",
+        "balance": "De la traction a, on retire le poids b·h et le séchage c·h². Plus l’eau est haute, moins il en reste. Dans le papier du début de la page, le premier centimètre prend 11 s ; pour atteindre 8 cm, il faut 18 min.",
+        "drying": "Le séchage compte au carré : une partie mouillée plus longue perd plus d’eau, et cette eau doit en plus traverser davantage de papier. La traction seule porterait ici l’eau à 23 cm. Si chaque face perd 50 g par mètre carré et par heure, comme choisi au départ, elle s’arrête à 12 cm."
+      },
+      "computed": {
+        "tube_intro": "Pour le tube de verre, les deux nombres découlent de son rayon et de l’eau. Le modèle n’y laisse rien sécher.",
+        "tube": "La traction a croît avec le rayon, la part b du poids avec son carré. a divisé par b est la hauteur de Jurin.",
+        "paper_intro": "Pour le papier, la traction et l’allure ne correspondent pas à un seul et même petit tube. Le modèle prend donc deux données : pour la traction, un rayon de 64 µm ; pour l’allure, 13 cm en 30 min.",
+        "paper": "Sans poids ni séchage, l’eau met dans le papier 248 fois plus de temps que dans un tube lisse de 64 µm de rayon. Les chemins y sont sinueux et par endroits étroits.",
+        "solved": "On peut ainsi calculer exactement le temps jusqu’à chaque hauteur ; h₁ est la hauteur finale. Sans séchage, il reste −(h₁·ln(1 − h/h₁) + h)/b. La page trouve la hauteur à un instant donné en coupant sans cesse en deux l’intervalle possible.",
+        "sources": "Le papier est ici un papier de laboratoire (Whatman, grade 1), pas un essuie-tout ; pour un papier de cuisine, nous n’avons pas trouvé de telles données. R. S. Chandra Murthy et N. Kumar ont déterminé le rayon d’après la montée d’éthanol dans du papier filtre de ce grade. L’allure est celle de l’eau dans du papier à chromatographie de même grade et de même épaisseur, 0,18 mm. Le modèle traite les deux comme un seul papier.",
+        "unsure": "Nous n’avons pas trouvé de mesure de cette montée précise. Supposer que le papier sèche partout également est grossier : dans une expérience antérieure que rapportent les mêmes auteurs, un tel modèle donnait une hauteur trop grande d’environ 35 %. Dans la leur, l’éthanol s’est arrêté à 15 mm ; la traction seule l’aurait porté à 88 mm.",
+        "left_out": "Sont laissés de côté : l’inertie de l’eau (selon notre estimation, elle dépasse la hauteur finale dans les tubes de plus de 0,95 mm de large, c’est pourquoi le curseur s’arrête à 0,9 mm), les interstices qui restent vides plus haut, le gonflement des fibres et les courants d’air. L’eau est à 20 °C."
+      },
+      "sweet": {
+        "answer": "Parce qu’il est plein d’interstices étroits et que l’eau adhère à ses fibres. Dans chaque interstice, l’eau se tend en creux d’une fibre à l’autre, et cette surface la tire plus loin. Le papier ne pompe pas. Il lui faut seulement des fibres que l’eau mouille.",
+        "trade": "Les interstices étroits tirent plus fort, mais freinent encore plus. Dans un tube large, l’eau est tout de suite au but, seulement le but est bas. Dans un tube étroit, il est haut, et l’eau reste longtemps en route. C’est pourquoi, à chaque instant, l’eau est au plus haut dans un tube différent.",
+        "caption": "Hauteur de l’eau dans des tubes de verre de différentes largeurs à trois moments. Chaque courbe a son sommet à une autre largeur.",
+        "best": "Après une seconde, dans le modèle, le tube de 0,34 mm de large est en tête, avec près de 6 cm. Après une minute, c’est un tube de 0,086 mm avec 22 cm, après une heure un tube de 0,022 mm avec 87 cm. En 60 fois plus de temps, l’eau ne monte donc même pas quatre fois plus haut, même dans le meilleur tube du moment.",
+        "paper": "Le papier est plus lent que tous ces tubes. Notre papier de laboratoire tire comme un tube de 0,13 mm de large, mais l’eau n’y avance que comme dans un tube lisse de 0,0005 mm. En échange, il a une foule de chemins côte à côte : un mètre carré contient 86 g d’eau.",
+        "home": "Vous pouvez le vérifier chez vous : suspendez une bande d’essuie-tout, l’extrémité inférieure dans l’eau, et marquez chaque minute le bord mouillé. Les traits se rapprochent de plus en plus. À quelle hauteur ils se trouvent dépend du papier.",
+        "tree": "Dans l’arbre aussi, l’eau est suspendue à des surfaces creuses, là-bas à plus de cent mètres de haut :",
+        "pen": "Ce que l’eau entraîne dans le papier se sépare en chemin :"
+      },
+      "symbols": {
+        "H": "la hauteur finale, limitée par le seul poids",
+        "gamma": "la tension superficielle de l’eau",
+        "theta": "l’angle de contact entre l’eau et la paroi",
+        "rho": "la masse volumique de l’eau",
+        "g": "l’accélération de la pesanteur",
+        "r": "le rayon intérieur du tube",
+        "h": "la hauteur où se trouve l’eau",
+        "eta": "la viscosité de l’eau",
+        "t": "le temps dans l’eau",
+        "a": "la traction de la surface, divisée par le frottement",
+        "b": "la part du poids",
+        "c": "la part du séchage",
+        "L": "jusqu’où va l’eau dans le temps indiqué, 0,13 m",
+        "T": "ce temps, 1800 s",
+        "R": "le rayon selon lequel le papier tire",
+        "e": "l’eau que perd une face du papier",
+        "phi": "la part des interstices dans le papier, 0,48",
+        "d": "l’épaisseur du papier",
+        "h1": "la hauteur finale avec poids et séchage",
+        "h2": "une seconde longueur issue de la même équation, sans signification propre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "papertowel": {
+          "jurin": {
+            "title": "Tube de 0,4 mm de large : 7,4 cm",
+            "setting": "Tube de verre de 0,4 mm de largeur intérieure, angle de contact 0°.",
+            "reads": "La hauteur finale dans le verre.",
+            "why": "Vérifie la loi de Jurin sur un tube que la source cite elle-même. Les 7,4 cm découlent de sa formule : 1,48·10⁻⁵ m² divisé par 0,2 mm. Dans son texte, elle arrondit davantage, à 70 mm. Le 1,48 est arrondi lui aussi, d’où un demi pour cent d’écart admis."
+          },
+          "quarter": {
+            "title": "Un quart du temps, la moitié du trajet : 6,5 cm",
+            "setting": "Papier après 7,5 min, sans poids ni séchage.",
+            "reads": "La courbe en tirets du diagramme.",
+            "why": "Vérifie la loi en racine dans le papier.",
+            "step": "En 30 min, l’eau parcourt 13 cm. Le trajet croît comme la racine du temps, un quart du temps en donne donc la moitié."
+          },
+          "most": {
+            "title": "Neuf dixièmes dans le verre : 2,27 min",
+            "setting": "Tube de verre de 0,1 mm de largeur intérieure, angle de contact 0°.",
+            "reads": "Quand l’eau atteint dans le verre neuf dixièmes de la hauteur finale.",
+            "why": "Vérifie l’allure dans le tube quand le poids compte.",
+            "step": "Avec le poids, le temps jusqu’à la fraction y de la hauteur finale devient 8ηH/(ρgr²) fois (−y − ln(1 − y)). Pour y = 0,9, la parenthèse vaut ln 10 − 0,9."
+          },
+          "lift": {
+            "title": "Papier sans séchage : 23,2 cm",
+            "setting": "Papier, séchage 0, angle de contact 0°.",
+            "reads": "La hauteur finale dans le papier.",
+            "why": "Vérifie jusqu’où porte la seule traction du papier.",
+            "step": "On met dans la loi de Jurin le rayon de 64 µm que la source indique pour un papier de ce grade."
+          },
+          "drying": {
+            "title": "Le séchage met fin à la montée : 11,9 cm",
+            "setting": "Papier qui perd par chaque face 50 g par heure et par mètre carré.",
+            "reads": "La hauteur finale dans le papier.",
+            "why": "Vérifie que le séchage met fin à la montée avant le poids.",
+            "step": "À la fin, plus rien ne monte, donc a = b·h + c·h². C’est une équation du second degré avec une solution positive."
+          },
+          "climb": {
+            "title": "Papier après dix minutes : 6,42 cm",
+            "setting": "Verre et papier du début de la page, après 10 min.",
+            "reads": "La hauteur de l’eau dans le papier.",
+            "why": "Vérifie tout le modèle du papier par un second calcul. Ce n’est pas une mesure.",
+            "step": "On découpe le trajet en petits morceaux et on additionne le temps de chacun. On cherche la hauteur à laquelle 600 s sont réunies."
+          }
+        }
+      },
+      "symbols": {
+        "papertowel_H": "la hauteur finale, limitée par le seul poids",
+        "papertowel_r": "le rayon intérieur du tube",
+        "papertowel_t": "le temps dans l’eau",
+        "papertowel_h": "la hauteur où se trouve l’eau",
+        "papertowel_gamma": "la tension superficielle de l’eau",
+        "papertowel_rho": "la masse volumique de l’eau",
+        "papertowel_g": "l’accélération de la pesanteur",
+        "papertowel_a": "la traction de la surface, divisée par le frottement",
+        "papertowel_b": "la part du poids",
+        "papertowel_c": "la part du séchage",
+        "papertowel_L": "le trajet de l’eau dans le temps indiqué",
+        "papertowel_T": "le temps indiqué",
+        "papertowel_eta": "la viscosité de l’eau",
+        "papertowel_R": "le rayon selon lequel le papier tire",
+        "papertowel_h1": "la hauteur finale avec poids et séchage",
+        "papertowel_x": "chaque hauteur sur le chemin vers le haut"
+      }
+    }
+  }
+}

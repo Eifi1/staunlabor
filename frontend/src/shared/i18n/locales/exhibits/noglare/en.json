@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "noglare": {
+      "at": {
+        "glasses": "Someone wearing glasses looks towards a bright window. The window is mirrored in both lenses, and the eyes behind them are hard to see.",
+        "layer": "One lens now gets a clear layer, much thinner than a hair. You let it grow and watch the reflection fade. After that you choose the material and the thickness yourself."
+      },
+      "view_glasses": "A face with glasses: in the left lens a bright mirrored window, in the right lens with the layer the same window",
+      "view_waves": "A cut through air, layer and glass, and under it the wave from the front, the wave from the layer and both together",
+      "view_colours": "Chart: the share thrown back for every colour from 400 to 700 nm, with and without the layer",
+      "view_thickness": "Chart: the share thrown back for layers from nought to three quarters of a wave",
+      "scene": {
+        "bare": "no layer",
+        "coated": "with the layer",
+        "air": "Air",
+        "layer": "Layer",
+        "glass": "Glass",
+        "front": "from the front",
+        "inside": "from the layer",
+        "both": "together"
+      },
+      "chart": {
+        "coated": "with the layer",
+        "bare": "bare glass",
+        "fluoride": "magnesium fluoride (1.38)",
+        "ideal": "ideal material (1.23)"
+      },
+      "play": {
+        "title": "A layer grows",
+        "hint": "Put the layer on and watch the window in the right lens. Then try a layer twice as thick.",
+        "grow": "Put it on",
+        "quarter": "Quarter wave",
+        "strip": "Take it off",
+        "stuff": "The layer’s material, each a quarter wave thick",
+        "fluoride": "Magnesium fluoride",
+        "ideal": "Ideal material",
+        "titania": "Titanium dioxide",
+        "caption": "On the left bare glass, on the right the same glass with the layer. The number below is the share of the daylight that the eye sees coming back. The mirrored window is drawn ten times too bright; from a tenth of the daylight on, the picture gets no brighter.",
+        "waves_caption": "At the top the layer cut through, magnified very much. Below, a snapshot of the waves thrown back at the chosen colour, all three to the same scale. The wave from the layer counts all the light that has gone to and fro inside it. At zero thickness the two together make the reflection of bare glass; they are then in step if the layer’s refractive index is below the glass’s.",
+        "chart_caption": "Every colour has its own wavelength, from violet (400 nm) to red (700 nm). The upright dashed line is the colour the waves above are drawn for.",
+        "thickness": "Thickness of the layer",
+        "thickness_hint": "A nanometre (nm) is a millionth of a millimetre. The mark stands at a quarter wave.",
+        "layer": "Refractive index of the layer",
+        "layer_hint": "How many times shorter the light’s wave is in the material than in air. The marks stand at the ideal value and at the glass’s own.",
+        "glass": "Refractive index of the glass",
+        "glass_hint": "Crown glass has 1.52. Glass that bends light more also mirrors more without a layer.",
+        "wave": "Colour followed",
+        "wave_hint": "Its wavelength in air. 550 nm is green, in the middle of the visible light.",
+        "share": "Back at the colour followed",
+        "bare": "Back from bare glass",
+        "visible": "Back of the daylight, for the eye",
+        "mean": "Mean from 400 to 700 nm",
+        "first": "Height of the wave from the front",
+        "second": "Height of the wave from the layer",
+        "behind": "Detour of the second wave, in wavelengths",
+        "quarter_tile": "A quarter wave in this material",
+        "ideal_tile": "Ideal index for this glass",
+        "status": {
+          "growing": "The layer is growing.",
+          "bare": "Without a layer the glass throws back {{bare}} % of the light.",
+          "less": "At {{wave}} nm {{share}} % comes back instead of {{bare}} %. Of the whole daylight it is {{visible}} % for the eye.",
+          "more": "At {{wave}} nm {{share}} % comes back, more than the {{bare}} % of bare glass: this layer mirrors. Of the whole daylight it is {{visible}} % for the eye.",
+          "same": "At {{wave}} nm this layer changes nothing: {{bare}} % comes back as from bare glass. Of the whole daylight it is {{visible}} % for the eye.",
+          "gone": "At {{wave}} nm the two waves cancel: the reflection is gone. The other colours are left in part, for the eye {{visible}} % of the whole daylight."
+        }
+      },
+      "model": {
+        "intro": "Where light passes from one clear material into another, part of it turns back. How much depends on how far apart their refractive indices are. Air has 1, crown glass 1.52.",
+        "boundary": "The wave that turns back has the share r of the arriving one’s height; with a minus it comes back upside down. Its energy goes with the square: at glass of 1.52 it is 4.26 %.",
+        "layer_intro": "With a layer there are two boundaries, and light turns back at both. The second wave has gone further, through the layer and back again.",
+        "quarter": "A detour of half a wave, and crest meets trough. As the way counts twice, a thickness of a quarter wave is enough, measured inside the layer, where the wave is n times shorter. For green and magnesium fluoride that is 99.6 nm, a ten-thousandth of a millimetre.",
+        "left": "This much is left at a quarter wave. Magnesium fluoride on glass of 1.52 leaves 1.26 %, because the wave from the front is stronger than the one from the layer.",
+        "ideal": "The waves cancel fully only if both are equally high. For that the layer’s index must be the square root of the glass’s, here 1.23. Dense, durable materials with so low an index are not available. On glass of 1.90, though, magnesium fluoride fits almost exactly.",
+        "dense": "The layer must not be optically denser than the glass. At titanium dioxide (2.4) the front wave comes back upside down and the back one does not. At a quarter wave they then strengthen each other: 33.9 % comes back, and the anti-reflection layer becomes a mirror.",
+        "colour": "The thickness suits one colour only. From the quarter wave of magnesium fluoride for green, 2.20 % still comes back at 400 nm, 1.60 % at 700 nm and 1.26 % at 550 nm. So blue and red outweigh green a little, and what is left shimmers violet."
+      },
+      "computed": {
+        "intro": "Inside the layer part of the light goes to and fro many more times, and each time a little leaves at the front. All these waves together form a geometric series whose sum can be written down.",
+        "sum": "The sum of all the waves that come back. a and b are the shares at the two boundaries, and the factor with δ turns the wave by its detour. The square of r is the share of the light that comes back.",
+        "day": "The share for the whole daylight. It is reckoned for 81 wavelengths from 380 to 780 nm, each weighted by how strong it is in daylight and how bright the eye sees it. A body glowing at 5778 K stands for the daylight. The colour of the mirrored window comes from the same 81 values.",
+        "left_out": "Left out are light at a slant (the colour with the least reflection then moves to shorter waves), that the indices depend on the colour, what the layer swallows, and the back of the lens."
+      },
+      "sweet": {
+        "answer": "The layer adds a second reflection that works against the first. If it is a quarter wave thick, the second wave comes back half a wave later: where one has a crest, the other has a trough.",
+        "caption": "The share of green light (550 nm) thrown back by glass of 1.52, over the layer’s thickness in wavelengths. At ¼ and ¾ it is least. At ½ the two waves are in step again, and the layer is of no use.",
+        "energy": "No light is lost in this: what does not come back goes through. With a quarter wave of magnesium fluoride that is 98.7 % of the daylight instead of 95.7 %, at one surface.",
+        "today": "Today’s spectacle lenses mostly carry several layers, for example of silica and zirconia. That leaves less over all the colours, and what is left often shimmers faintly green or blue instead of violet. It helps only very slightly against glare. Above all, one sees the eyes better.",
+        "history": "The effect was discovered on old glass. In 1886 Lord Rayleigh found that tarnished pieces let more light through than new, clean ones. Layers that work with the wave were developed in 1935 by Olexander Smakula at Carl Zeiss. They remained a German military secret for several years."
+      },
+      "links": {
+        "rings": "The same two reflections, here round an air gap:",
+        "silence": "The same with sound:",
+        "polarizer": "What a polarizing filter does to light:"
+      },
+      "symbols": {
+        "r": "the height of the wave thrown back, as a share of the arriving one",
+        "n1": "the refractive index of the material the light comes from",
+        "n2": "the refractive index of the material behind it",
+        "R": "the share of the light that comes back",
+        "n": "the refractive index of the layer",
+        "d": "the thickness of the layer",
+        "lambda": "the wavelength of the light in air",
+        "Rq": "the share thrown back at a thickness of a quarter wave",
+        "ng": "the refractive index of the glass",
+        "nb": "the ideal refractive index of the layer",
+        "rall": "the height of all the returning waves together, with their lag (a complex number)",
+        "a": "r at the boundary of air and layer",
+        "b": "r at the boundary of layer and glass",
+        "delta": "how far the wave turns on one way through the layer",
+        "Rday": "the share of the daylight the eye sees coming back",
+        "S": "the strength of the daylight at this wavelength, relative to 560 nm",
+        "ybar": "how bright the eye sees this wavelength (the CIE’s standard observer, 1931)"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "noglare_R": "the share of the light that comes back",
+        "noglare_Rq": "the share thrown back at a thickness of a quarter wave",
+        "noglare_ng": "the refractive index of the glass",
+        "noglare_n": "the refractive index of the layer",
+        "noglare_d": "the thickness of the layer",
+        "noglare_lambda": "the wavelength of the light in air",
+        "noglare_Rmean": "the mean share over the visible light",
+        "noglare_N": "the number of wavelengths reckoned, one every 5 nm: 61",
+        "noglare_Rl": "the share of the light of one wavelength that comes back"
+      },
+      "cases": {
+        "noglare": {
+          "bare": {
+            "title": "Bare glass: 4 %",
+            "setting": "Glass of 1.5, no layer.",
+            "reads": "The share of the green light (550 nm) that comes back.",
+            "why": "Checks the reflection at a single boundary, from which all the rest starts."
+          },
+          "coated": {
+            "title": "A quarter wave of magnesium fluoride",
+            "setting": "Layer of 1.38 and 99.6 nm on glass of 1.52.",
+            "reads": "The share of the green light (550 nm) that comes back.",
+            "why": "Checks the sum of all the waves against the short formula for the quarter wave. The source gives 1.25 %, with a refractive index of about 1.38."
+          },
+          "average": {
+            "title": "1.5 % on average",
+            "setting": "Layer of 1.38 and 99.6 nm on glass of 1.52.",
+            "reads": "The share that comes back, on average from 400 to 700 nm.",
+            "why": "Checks how the layer works at the other colours, against an encyclopedia’s own reckoning. It gives about 1.5 %, to two figures, hence the tolerance."
+          },
+          "ideal": {
+            "title": "The ideal material",
+            "setting": "Layer of √1.52 = 1.2329 and 111.5 nm on glass of 1.52.",
+            "reads": "The share of the green light (550 nm) that comes back.",
+            "why": "Checks that the waves cancel fully when both are equally high."
+          },
+          "half": {
+            "title": "Half a wave thick: nothing gained",
+            "setting": "Layer of 1.38 and 199.3 nm on glass of 1.52.",
+            "reads": "The share of the green light (550 nm) that comes back.",
+            "why": "Checks that the thickness matters: a layer twice as thick does not help at all at this colour.",
+            "step": "The detour is one whole wave. So the second wave is in step with the first as if the layer were not there, and the bare glass’s share is left: (0.52/2.52)² = 4.258 %."
+          },
+          "mirror": {
+            "title": "The layer turns into a mirror",
+            "setting": "Layer of 2.4 and 57.3 nm on glass of 1.52.",
+            "reads": "The share of the green light (550 nm) that comes back.",
+            "why": "Checks the sign at the two boundaries: a layer of titanium dioxide, denser than the glass, mirrors more than the glass alone.",
+            "step": "The source gives the formula for any quarter wave, and we put in titanium dioxide: 2.4² = 5.76, so ((1.52 − 5.76)/(1.52 + 5.76))² = 33.92 %."
+          }
+        }
+      }
+    }
+  }
+}

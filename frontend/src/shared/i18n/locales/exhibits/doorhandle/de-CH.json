@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "doorhandle": {
+      "at": {
+        "door": "Ein trockener Wintertag, ein paar Schritte über den Teppich, die Hand geht zur Türklinke, und es knackt. Manchmal sieht man sogar den Funken.",
+        "page": "Hier geht jemand über einen Teppich zur Tür. Mit jedem Schritt bleibt etwas Ladung auf dem Körper. Darunter sehen Sie Finger und Klinke vergrössert und die Spannung nach jedem Schritt.",
+        "model": "Es ist ein Rechenmodell. Wie viel Ladung ein Schritt wirklich bringt, hängt von Sohle, Boden und Luft ab. Unsere Werte dafür haben wir gewählt."
+      },
+      "view_scene": "Jemand geht über einen Teppich zu einer Tür und greift nach der Klinke",
+      "view_spark": "Fingerspitze und Türklinke, stark vergrössert, mit dem Abstand dazwischen",
+      "view_voltage": "Die Spannung des Körpers nach jedem Schritt",
+      "view_current": "Der Strom des Schlags während einer Mikrosekunde",
+      "view_ladder": "Vier Ladungen im Vergleich: spürbar, dieser Schlag, Weidezaun, Flimmern",
+      "scene": {
+        "step": "Schritt {{n}} von {{of}}",
+        "carpet": "Teppich",
+        "finger": "Fingerspitze",
+        "handle": "Türklinke",
+        "caption": "Die Punkte auf dem Körper sind Ladungen, die auf dem Teppich die Gegenladungen. Wer von beiden positiv wird, hängt vom Material ab. Links oben steht die Spannung des Körpers.",
+        "spark_caption": "Der Finger nähert sich, bis die Luft dazwischen nachgibt. Der Funke steht hier eine Viertelsekunde lang; in Wirklichkeit ist er millionenfach kürzer."
+      },
+      "chart": {
+        "voltage": "Spannung des Körpers, in Kilovolt",
+        "steps": "Schritte",
+        "current": "Strom durch den Finger, in Ampere",
+        "ns": "Nanosekunden",
+        "body": "Spannung des Körpers",
+        "felt": "ab hier wird ein Schlag spürbar",
+        "caption": "Die gestrichelte Linie ist die Tür, die dünne Kurve zeigt, wie es ohne sie weiterginge. Mit leitenden Sohlen bleibt die Kurve am Boden."
+      },
+      "ladder": {
+        "felt": "Kleinste spürbare Ladung",
+        "shock": "Dieser Schlag",
+        "fence": "Weidezaun, ein Puls",
+        "line": "Ab hier Flimmern im Modell"
+      },
+      "play": {
+        "title": "Zur Tür, bitte",
+        "hint": "Lassen Sie die Person gehen. Ziehen Sie dann den Widerstand der Sohlen nach unten: Ab wann spürt man nichts mehr?",
+        "steps": "Schritte bis zur Tür",
+        "steps_hint": "Ein Schritt dauert hier eine halbe Sekunde.",
+        "step_charge": "Ladung pro Schritt",
+        "step_charge_hint": "Hängt von Sohle und Boden ab. Der Wert ist von uns gewählt, nicht gemessen.",
+        "leak": "Widerstand von Sohlen und Boden",
+        "leak_hint": "Ganz links, bei 0.1 GΩ, liegt die obere Grenze für ESD-Schuhe, wie man sie bei der Arbeit mit Elektronik trägt. Trockene Luft und trockener Teppich gehören nach rechts.",
+        "body": "Kapazität des Körpers",
+        "body_hint": "Wie viel Ladung der Körper pro Volt aufnimmt. Prüfer von Elektronik rechnen mit 100 pF, andere Schätzungen reichen bis 300 pF und mehr.",
+        "voltage": "Spannung an der Tür",
+        "charge": "Ladung auf dem Körper",
+        "energy": "Energie des Schlags",
+        "gap": "Länge des Funkens",
+        "no_gap": "unter 0.67 kV nicht berechnet",
+        "peak": "Strom am Anfang",
+        "tau": "Abklingzeit des Schlags",
+        "leaks": "Abklingzeit im Stehen",
+        "status": {
+          "steps": "Schritte bis zur Tür: {{steps}}.",
+          "spark": "Der Körper kommt mit {{volts}} an, der Funke springt bei {{gap}} mm Abstand.",
+          "no_spark": "Der Körper kommt mit nur {{volts}} an, zu wenig für einen Funken, den wir berechnen könnten.",
+          "under": "Das liegt unter der kleinsten Ladung, die Versuchspersonen im Mittel spürten.",
+          "maybe": "Ob man es spürt, hängt davon ab, wie und wo es einen trifft.",
+          "felt": "Das ist zu spüren.",
+          "painful": "Das ist deutlich zu spüren. Es ist mindestens das 3.5-Fache der Schwelle; ab da nannten Versuchspersonen einen Schlag am Finger im Mittel schmerzhaft."
+        }
+      },
+      "model": {
+        "charging": "Wo sich die Sohle vom Teppich löst, bleiben Ladungen getrennt zurück: die einen am Schuh, die anderen am Teppich. Das heisst Reibungselektrizität, obwohl schon Berühren und Trennen genügt. Leitet die Sohle schlecht, sammelt sich die Ladung auf dem Körper. An der Klinke findet sie einen Weg hinaus.",
+        "intro": "Im Modell ist der Körper ein Kondensator, ein Speicher für Ladung, und Sohlen und Boden sind ein Widerstand, durch den sie langsam abfliesst.",
+        "voltage": "Die Spannung steigt erst rasch, dann langsamer, weil mit ihr auch der Abfluss wächst. Nach 15 Schritten sind es 10.0 kV; ginge man immer weiter, würden es in der Formel 32 kV.",
+        "stored": "Zehntausend Volt sind viel, aber der Speicher ist klein: Es sind nur 1.00 µC, ein Millionstel Coulomb, und 5.0 mJ. Damit könnte man ein Gramm um einen halben Meter heben.",
+        "current": "Springt der Funke, entlädt sich der Körper durch den Finger. Prüfer von Elektronik setzen dafür 1500 Ω an. Der Strom beginnt dann mit 6.7 A und fällt alle 150 ns auf 37 %.",
+        "felt": "Was spürt man davon? Bei so kurzen Stössen zählt für die Nerven nur die Ladung. Reilly und Larkin (1984) fanden im Mittel, je nach Versuch, 0.09 bis 0.26 µC als kleinste spürbare Ladung; die Menschen unterscheiden sich dabei stark. Das 3.5-Fache davon galt am Finger als schmerzhaft.",
+        "real": "Echte Schläge sind unordentlicher. Viheriäkoski und andere (2025) massen über 130 davon an elf Personen: Der Widerstand schwankte stark und lag im Mittel deutlich über dem der Prüfer, und oft waren es mehrere Entladungen hintereinander. Bei 2000 V spürten die meisten etwas, bei 8000 V war es fünf von elf unangenehm.",
+        "left_out": "Nicht gerechnet sind der gehobene Fuss, Ladung, die in die Luft entweicht, die Haut und die erste Nanosekunde, in der sich die Hand vor dem Körper entlädt."
+      },
+      "computed": {
+        "closed": "Für Spannung und Strom gibt es fertige Formeln, jede Stellung der Regler wird neu ausgerechnet. Nur die Länge des Funkens stammt aus einer Messung.",
+        "gap": "Friedrich Paschen mass 1889, bei welcher Spannung ein Funke zwischen zwei Kugeln springt. Zwischen seinen Messpunkten ziehen wir gerade Linien. 10.0 kV reichen so für 2.5 mm Luft.",
+        "hand": "Ein Finger ist keine Kugel, und der Funke zündet mit Verzögerung. Eine rasche Hand kommt darum näher heran, und ihr Funke ist kürzer als hier.",
+        "chosen": "Die Ladung pro Schritt, die halbe Sekunde und die 200 GΩ sind so gewählt, dass eine gewöhnliche Aufladung herauskommt. Wikipedia nennt für den Körper üblicherweise 1 bis 10 kV. Dass hier 10 kV stehen, beweist also nichts."
+      },
+      "sweet": {
+        "answer": "Weil Sie die Ladung unterwegs gesammelt haben und sie erst an der Klinke hinauskann. Teppich und Sohle trennen bei jedem Schritt Ladung, und trockene Sohlen halten sie fest. Dicht vor dem Metall hält die Luft die Spannung nicht mehr aus, und alles fliesst auf einmal durch einen Punkt am Finger.",
+        "little": "Und die zehntausend Volt? Sie sagen, wie stark die Ladung drängt, nicht wie viel davon da ist. Am Anfang fliessen im Modell 6.7 A, fast so viel wie beim Weidezaun. Nach einer Mikrosekunde sind noch 0.13 % davon übrig.",
+        "compare": "Für das Herz zählt bei kurzen Stössen die Ladung, und davon ist wenig da: Ein Puls des Weidezauns auf unserer eigenen Seite trägt rund 750-mal so viel. Im Modell von Panescu und anderen (2015) setzt Kammerflimmern bei einer Mikrosekunde ab 1 mC ein, bei rund 1000-mal so viel.",
+        "firm": "Der Trick steckt im Zugreifen: Reilly und Larkin schreiben, dass ein Teppichfunke weniger stört, wenn man fest zupackt statt zaghaft tippt. Der Druck überdeckt den Stich. Beim stärksten Antippen brauchte es etwa die doppelte Spannung wie beim leichtesten, bis jemand etwas spürte.",
+        "not_all": "Harmlos ist der Funke nicht für alles. Manche elektronischen Bauteile nehmen laut Wikipedia schon bei etwa 100 V Schaden, und für Dämpfe von Kohlenwasserstoffen genügen 0.2 bis 2 mJ zum Zünden. Darum tragen Leute, die mit so etwas arbeiten, leitende Schuhe. Mit ESD-Schuhen von höchstens 0.1 GΩ kommt man im Modell mit 16 V an.",
+        "fence": "Viele Volt und mehr Ladung:",
+        "balloon": "Was Reibungselektrizität sonst noch kann:",
+        "spark": "Wann die Luft nachgibt:"
+      },
+      "trick": {
+        "current": "Der Schlag vom Anfang: 10.0 kV, 100 pF, 1500 Ω. Die gefärbte Fläche ist die Ladung. Die ganze Breite ist eine Mikrosekunde.",
+        "ladder": "Die Skala geht in Zehnerpotenzen, von 0.01 bis 10 000 µC. Die unterste Marke stammt aus einem Modell und trennt nicht harmlos von tödlich."
+      },
+      "symbols": {
+        "U": "Spannung des Körpers",
+        "q": "Ladung, die ein Schritt bringt",
+        "T": "Dauer eines Schritts, 0.5 s",
+        "R": "Widerstand von Sohlen und Boden",
+        "C": "Kapazität des Körpers",
+        "Q": "Ladung auf dem Körper",
+        "E": "gespeicherte Energie",
+        "I": "Strom durch den Finger",
+        "RK": "Widerstand beim Schlag, 1500 Ω",
+        "tau": "Zeit, bis der Strom auf 37 % gefallen ist",
+        "d": "Länge des Funkens",
+        "d12": "Abstände der beiden Messpunkte daneben",
+        "U12": "Spannungen dieser beiden Messpunkte",
+        "t_walk": "Zeit seit dem ersten Schritt",
+        "t_shock": "Zeit seit dem Funken"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "doorhandle_Q": "Ladung auf dem Körper",
+        "doorhandle_C": "Kapazität des Körpers",
+        "doorhandle_U": "Spannung des Körpers",
+        "doorhandle_E": "gespeicherte Energie",
+        "doorhandle_d": "Länge des Funkens",
+        "doorhandle_d12": "Abstände der beiden Messpunkte daneben",
+        "doorhandle_U12": "Spannungen dieser beiden Messpunkte",
+        "doorhandle_RK": "Widerstand beim Schlag, 1500 Ω",
+        "doorhandle_I": "Strom durch den Finger",
+        "doorhandle_tau": "Zeit, bis der Strom auf 37 % gefallen ist",
+        "doorhandle_q": "Ladung, die ein Schritt bringt",
+        "doorhandle_T": "Dauer eines Schritts, 0.5 s",
+        "doorhandle_R": "Widerstand von Sohlen und Boden",
+        "doorhandle_t": "Zeit seit dem Funken",
+        "doorhandle_I0": "Strom am Anfang"
+      },
+      "cases": {
+        "doorhandle": {
+          "felt": {
+            "title": "2000 V auf 100 pF: 0.2 µC, schon spürbar",
+            "setting": "Ein Körper von 100 pF mit 2000 V. Der Gang steht wie am Anfang.",
+            "reads": "Ladung ist Kapazität mal Spannung.",
+            "why": "Verbindet zwei Versuche. Bei 2000 V spürten die meisten von elf Personen etwas (2025). Mit den 100 pF der Prüfer gerechnet sind das 0.2 µC; die Ladung selbst nennt die Quelle nicht. Der Wert fällt in die Spanne von 0.09 bis 0.26 µC, die Reilly und Larkin 1984 fanden. Verglichen wird mit der Mitte, erlaubt ist die ganze Spanne."
+          },
+          "energy": {
+            "title": "60 mJ im äussersten Fall",
+            "setting": "Ein Körper von 300 pF mit 20 000 V, mehr als die Regler hergeben. Der Gang steht wie am Anfang.",
+            "reads": "Die halbe Kapazität mal das Quadrat der Spannung.",
+            "why": "Prüft die Energie gegen eine Schätzung in der Wikipedia für den menschlichen Körper."
+          },
+          "gap": {
+            "title": "Bei 5 kV rund ein Millimeter",
+            "setting": "Ein Funke mit 5000 V. Der Gang steht wie am Anfang.",
+            "reads": "Die gerade Linie zwischen den zwei nächsten Messpunkten.",
+            "why": "Prüft Paschens Kugeln gegen einen Funken, wie er von einer Hand mit Metall springt: 0.85 mm. Die Seite kommt auf 0.99 mm. Dass die bewegte Hand näher herankommt, ist zu erwarten; erlaubt sind 20 %."
+          },
+          "peak": {
+            "title": "Bei 2000 V fliessen 1.33 A",
+            "setting": "Die Schaltung der Prüfer: 100 pF, 1500 Ω, 2000 V. Der Gang steht wie am Anfang.",
+            "reads": "Spannung geteilt durch Widerstand.",
+            "why": "Prüft den Strom im ersten Augenblick, bevor sich der Körper merklich entladen hat.",
+            "step": "Am Anfang liegt die ganze Spannung am Widerstand: 2000 V/1500 Ω = 1.333 A."
+          },
+          "gone": {
+            "title": "Nach einer Mikrosekunde ist fast alles vorbei",
+            "setting": "Der Gang vom Anfang, 1000 ns nach dem Funken.",
+            "reads": "Der Strom fällt in gleichen Zeiten auf gleiche Anteile.",
+            "why": "Prüft, wie kurz der Schlag ist: 0.127 % des Stroms sind noch da.",
+            "step": "1500 Ω mal 100 pF sind 150 ns. 1000 ns sind 6.67 davon, und e^(−6.67) ist 0.00127."
+          },
+          "shoes": {
+            "title": "Mit ESD-Schuhen nur 16 V",
+            "setting": "Der Gang vom Anfang, aber mit 0.1 GΩ nach unten: der höchste Wert für ESD-Schuhe.",
+            "reads": "Der Strom der Schritte mal den Widerstand.",
+            "why": "Prüft, wo die Spannung stehen bleibt, wenn die Ladung abfliessen kann.",
+            "step": "0.08 µC in 0.5 s sind 0.16 µA. Durch 100 MΩ getrieben ergibt das 16 V. Die Zeit zum Einpendeln, 0.01 s, ist gegen den Gang vernachlässigbar."
+          }
+        }
+      }
+    }
+  }
+}

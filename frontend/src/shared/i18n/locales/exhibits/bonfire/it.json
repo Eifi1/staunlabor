@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "bonfire": {
+      "at": {
+        "fire": "Un grande fuoco di legna arde in una notte fredda. Qualcuno gli sta davanti e guarda le fiamme. Il viso diventa caldissimo, e dalla schiena entra il freddo.",
+        "page": "Avvicini la persona al fuoco o la allontani, e guardi quale lato guadagna calore e quale ne perde. Metta anche un’asse in mezzo."
+      },
+      "view_fire": "In alto un fuoco e una persona davanti, visti di lato; in basso il corpo visto dall’alto con barre per guadagno e perdita",
+      "view_distance": "Quanto assorbe il davanti e quanto perde la pelle secondo la distanza dal fuoco",
+      "view_round": "Quanto la pelle assorbe e perde tutto intorno al corpo, dal davanti al dietro",
+      "view": {
+        "above": "Il corpo dall’alto",
+        "front": "davanti",
+        "back": "dietro",
+        "gains": "guadagna calore",
+        "loses": "perde calore"
+      },
+      "chart": {
+        "gain": "la pelle assorbe dal fuoco",
+        "loss": "la pelle perde",
+        "way": "distanza dal fuoco in m",
+        "round": "Tutto intorno al corpo",
+        "side": "lato",
+        "caption": "Da una linea orizzontale alla successiva è dieci volte tanto. Dove le curve si incrociano, il davanti smette appena di guadagnare. Il punto è Lei. L’asse qui non è contata.",
+        "round_caption": "Tutto intorno al corpo, con il Suo fuoco e la Sua distanza, senza asse. La parte colorata è quanto la pelle assorbe in più di quel che perde."
+      },
+      "play": {
+        "title": "Davanti al grande falò",
+        "hint": "Cambi la distanza, il fuoco e l’aria. I numeri valgono per un metro quadrato di pelle nuda.",
+        "between": "Tra il fuoco e la persona",
+        "free": "niente",
+        "board": "un’asse",
+        "go_even": "Fino al pareggio davanti",
+        "distance": "Distanza dal fuoco",
+        "distance_hint": "Dal bordo del fuoco alla pelle.",
+        "width": "Larghezza del fuoco",
+        "width_hint": "Supponiamo che ogni metro quadrato di terreno bruci con la stessa forza. Un fuoco più largo dà quindi più calore e ha fiamme più alte.",
+        "height": "Altezza del punto sul corpo",
+        "height_hint": "0 m sono i piedi, 1,5 m il viso. Il punto chiaro nel disegno mostra dov’è.",
+        "air": "Temperatura dell’aria",
+        "air_hint": "Anche l’ambiente verso cui la pelle irradia lo prendiamo freddo come l’aria.",
+        "wind": "Vento",
+        "wind_hint": "Un grande fuoco aspira aria da sé. Questa corrente non la calcoliamo, ma può impostarla qui.",
+        "caption": "In alto fuoco e persona nella stessa scala, in basso il corpo visto dall’alto, rivolto a sinistra verso il fuoco. La barra più lunga è sempre lunga uguale.",
+        "arrives_tile": "Arriva davanti",
+        "loss_tile": "Perde ogni lato",
+        "turning_tile": "Se ci si gira di continuo",
+        "even_tile": "Pareggio davanti a",
+        "heat_tile": "Calore del fuoco",
+        "flame_tile": "Altezza delle fiamme",
+        "view_tile": "Parte della vista occupata dalle fiamme",
+        "nowhere": "in nessun punto",
+        "status": {
+          "board": "L’asse ferma la radiazione. Ora il davanti perde quanto la schiena: {{loss}} W/m².",
+          "even": "Qui il davanti è appena in pareggio: il fuoco rimpiazza circa i {{loss}} W/m² che la pelle perde. La schiena non riceve nulla e si raffredda.",
+          "cold": "Non basta: davanti la pelle assorbe {{taken}} W/m² e perde {{loss}} W/m². Tutti e due i lati si raffreddano, la schiena più in fretta.",
+          "warm": "Davanti la pelle assorbe {{taken}} W/m² e perde {{loss}} W/m². Fino a {{angle}}° verso il lato guadagna calore, oltre ne perde.",
+          "strong": "Davanti arrivano {{arrives}} W/m², e ogni lato perde {{loss}} W/m². Per incendi di liquidi e gas il dipartimento della casa degli Stati Uniti, HUD, prende 1400 W/m² come valore guida per le persone.",
+          "burns": "Davanti arrivano {{arrives}} W/m², e la schiena perde comunque {{loss}} W/m². Una tabella dell’associazione antincendio statunitense NFPA indica ustioni da 2500 W/m² se dura a lungo."
+        }
+      },
+      "sweet": {
+        "answer": "Perché il calore arriva come radiazione, e questa va dritta come la luce. La schiena non vede il fuoco, quindi non ne riceve nulla. Ma perde quanto il viso. Nel nostro modello la pelle davanti, a 5 m da un fuoco largo 1 m, assorbe 1080 W/m² e ne perde 259. Dietro resta solo la perdita.",
+        "air": "L’aria aiuta poco. Nel nostro modello il 35 % del calore del fuoco se ne va come radiazione, l’altro 65 % sale con l’aria calda. Intorno alla persona l’aria resta fredda come la notte. Per questo, con l’asse in mezzo, fa subito freddo anche davanti.",
+        "side": "In mezzo il passaggio è graduale: più la radiazione arriva obliqua, più pelle se la divide. Nell’esempio la pelle guadagna fino a 76° verso il lato, poi vince la perdita. Proprio di lato assorbe ancora 24 W/m².",
+        "way": "Pochi passi cambiano molto. A distanza doppia arriva circa un quarto: 1102 W/m² a 5 m, 301 a 10 m. A 10,7 m il davanti è appena in pareggio. Con un vento di 1 m/s bisogna avvicinarsi fino a 7,9 m.",
+        "turn": "Che cosa aiuta? Girarsi. Nell’esempio chi si gira di continuo guadagna 85 W/m² in media su tutti i lati. La schiena riceve la sua parte, e in cambio il viso si scalda meno.",
+        "link_hotspot": "Anche qui la mano sente una radiazione che attraversa aria fresca:"
+      },
+      "model": {
+        "intro": "Per ogni lato del corpo calcoliamo due cose: la radiazione che arriva e quanto cede la pelle. Prendiamo il fuoco come un cilindro di fiamme in piedi che irradia ovunque con la stessa forza.",
+        "flame": "Così alta diventa la fiamma di un fuoco rotondo, secondo la norma antincendio EN 1991-1-2. Una parte del calore la lascia come radiazione, distribuita in modo uniforme sul fianco e sul coperchio del cilindro.",
+        "flame_numbers": "Nel nostro modello un metro quadrato di terreno dà 1270 kW. È quanto ha dato una catasta di legno in fiamme nel laboratorio dell’istituto statunitense NIST nel suo momento più intenso. Un fuoco largo 1 m ha allora circa 1000 kW e fiamme alte 2,7 m, e ogni loro metro quadrato irradia 38 kW. Come parte irradiata prendiamo il 35 %. Il NIST indica dal 30 al 40 % per fuochi larghi fino a circa 4 m, ma di liquidi e gas, non di legno.",
+        "view": "Quanto arriva sulla pelle dipende da quanta parte della sua vista è riempita dalle fiamme. La radiazione che arriva obliqua conta meno.",
+        "view_numbers": "Nell’esempio, a 5 m, il fuoco riempie il 2,9 % della vista del viso. Dei 38 kW/m² della fiamma restano 1102 W/m². Se la pelle si gira, questa parte cala, e dietro è zero.",
+        "loss": "La pelle perde calore verso l’aria che le scorre accanto e con la propria radiazione invisibile.",
+        "loss_numbers": "A 5 °C e senza vento sono 98 W/m² verso l’aria e 161 W/m² per radiazione, insieme 259. Basta un vento di 1 m/s per arrivare a 458.",
+        "balance": "Il bilancio di ogni lato: quanto assorbe meno quanto perde. L’angolo dice di quanto il punto è girato rispetto al fuoco.",
+        "balance_numbers": "Nell’esempio sono +821 W/m² davanti e −259 W/m² dietro.",
+        "real": "Quanto è giusto? Il NIST ha misurato 477 W/m² a 5 m dal centro della catasta, in media su due minuti intorno al momento più intenso. Il nostro modello dà 531, l’11 % di troppo. In parte dipende dal confronto: calcoliamo con il valore più alto, 396 kW, mentre la media dei due minuti era 377. Con quella il modello darebbe 504, il 6 % di troppo. È una sola prova, e il suo calore è già nel modello: mette alla prova solo la fiamma, la parte irradiata e la distanza.",
+        "link_chill": "Come il vento toglie calore alla pelle:",
+        "link_thermos": "Come fermare anche la radiazione:"
+      },
+      "computed": {
+        "how": "Qui il tempo non passa, quindi non c’è un’equazione differenziale. Per ogni direzione verso il lato calcoliamo esattamente fin dove la fiamma arriva in alto e in basso. Poi sommiamo lungo la larghezza della fiamma in 64 passi.",
+        "sum": "La parte della vista occupata dalla fiamma, come somma lungo la sua larghezza. Per l’altezza c’è una formula pronta.",
+        "sources": "La distanza del pareggio davanti e l’angolo si cercano dimezzando più volte. Per l’aria ferma prendiamo 3,4 W/(m²·K), per il vento 10,3 per la velocità elevata a 0,6. Entrambi sono stati misurati su un manichino riscaldato. La pelle è a 307 K, cioè 34 °C.",
+        "left_out": "Tralasciati: i vestiti e il calore che il corpo fornisce da dentro; il fatto che la pelle si scalda; le braci a terra; il guizzare, e il vento che inclina le fiamme; il fatto che attraverso le fiamme sottili si vede; il cielo, che spesso irradia più freddo dell’aria; il terreno e le altre persone, che irradiano anche loro. Che un fuoco più largo bruci con la stessa forza per metro quadrato è una nostra ipotesi."
+      },
+      "symbols": {
+        "L": "altezza della fiamma",
+        "D": "larghezza del fuoco",
+        "Q": "calore che il fuoco dà al secondo",
+        "E": "radiazione per metro quadrato di fiamma",
+        "chi": "parte del calore che va via come radiazione, 0,35",
+        "q": "radiazione che arriva sulla pelle",
+        "F": "parte della vista della pelle occupata dalle fiamme (fattore di vista)",
+        "Omega": "angolo solido riempito dalle fiamme",
+        "omega": "piccola parte dell’angolo solido",
+        "beta": "angolo tra il raggio e la perpendicolare alla pelle",
+        "V": "perdita della pelle",
+        "h": "scambio di calore con l’aria",
+        "TH": "temperatura della pelle, 307 K",
+        "TL": "temperatura dell’aria",
+        "eps": "parte che la pelle assorbe e irradia, 0,98",
+        "sigma": "costante di Stefan-Boltzmann, 5,670·10⁻⁸",
+        "B": "bilancio della pelle",
+        "phi": "angolo di cui il punto è girato rispetto al fuoco",
+        "qphi": "radiazione che vi arriva",
+        "psi": "direzione verso il lato, dal centro del fuoco",
+        "thetao": "angolo dall’orizzonte in su fino al bordo superiore della fiamma",
+        "thetau": "angolo dall’orizzonte in giù fino al suo piede",
+        "c": "contributo dell’altezza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bonfire": {
+          "crib": {
+            "title": "Una catasta di legno in fiamme al NIST: 477 W/m²",
+            "setting": "Fuoco largo 0,63 m, a 4,69 m dal bordo, punto a 1 m di altezza.",
+            "reads": "NIST: una catasta quadrata di 22 pollici ha dato al massimo 396 kW. Dai dati leggiamo 0,477 kW/m² a 5 m dal centro, in media su due minuti intorno al momento più intenso.",
+            "why": "Mette il modello alla prova di un vero fuoco di legna. Dà 531 W/m², l’11 % in più. Calcola con il massimo di 396 kW; con 377 kW, la media dei due minuti, sarebbero 504, il 6 % in più. Il calore per metro quadrato viene dalla stessa prova, la parte irradiata no."
+          },
+          "flame": {
+            "title": "L’altezza della fiamma: 2,69 m",
+            "setting": "Fuoco largo 1 m.",
+            "reads": "EN 1991-1-2, secondo Molkens: L = −1,02·D + 0,0148·Q^(2/5), con Q = 997 456 W.",
+            "why": "Verifica l’altezza della fiamma, da cui dipende quanto grande appare il fuoco."
+          },
+          "wind": {
+            "title": "Vento di 2 m/s: 450 W/m² verso l’aria",
+            "setting": "Come all’inizio, ma con 2 m/s di vento.",
+            "reads": "De Dear e altri: h = 10,3·v^0,6. Con 2 m/s e 28,85 K di differenza fa 450,4 W/m².",
+            "why": "Verifica quanto il vento toglie alla pelle. h è stato misurato su un manichino riscaldato."
+          },
+          "far": {
+            "title": "Un piccolo fuoco a 20 m",
+            "setting": "Fuoco largo 0,3 m, a 20 m, punto a metà altezza della fiamma.",
+            "reads": "Wikipedia: il fattore di vista di un piccolo pezzo di superficie è cos θ₁·cos θ₂/(π·s²) per la sua area. Qui i due angoli sono zero.",
+            "why": "Verifica la somma sulla fiamma dove sembra un foglio piatto. Si ammette l’1 % perché in realtà la fiamma è rotonda.",
+            "step": "L’area è la larghezza per l’altezza della fiamma. Per E e diviso π·d², con d = 20,15 m fino al centro, fa 7,35 W/m²."
+          },
+          "edge": {
+            "title": "Fin dove la pelle guadagna: 76°",
+            "setting": "Come all’inizio.",
+            "reads": "Wikipedia: la radiazione obliqua conta con il coseno dell’angolo. Guadagno e perdita sono uguali quando cos φ = V/(ε·q).",
+            "why": "Verifica l’angolo cercato. La formula è esatta finché la pelle vede ancora tutta la fiamma.",
+            "step": "V/(ε·q) = 259,08/1080,13 = 0,2399, e l’angolo con questo coseno è 76,12°."
+          },
+          "turning": {
+            "title": "Se ci si gira di continuo: 85 W/m²",
+            "setting": "Come all’inizio.",
+            "reads": "Wikipedia: la radiazione obliqua conta con il coseno dell’angolo, e da dietro non arriva nulla.",
+            "why": "Verifica la media su tutti i lati. Si ammette l’1 % perché una parte di una fiamma larga si vede ancora un po’ oltre il lato.",
+            "step": "Il coseno, solo dove è positivo, vale in media 1/π su un giro intero. Quindi 1080,13/π − 259,08 = 84,7 W/m²."
+          }
+        }
+      },
+      "symbols": {
+        "bonfire_q": "radiazione che arriva davanti",
+        "bonfire_E": "radiazione per metro quadrato di fiamma",
+        "bonfire_F": "parte della vista occupata dalle fiamme",
+        "bonfire_D": "larghezza del fuoco",
+        "bonfire_L": "altezza della fiamma",
+        "bonfire_Q": "calore che il fuoco dà al secondo",
+        "bonfire_V": "perdita della pelle",
+        "bonfire_eps": "parte che la pelle assorbe, 0,98",
+        "bonfire_chi": "parte irradiata del calore, 0,35",
+        "bonfire_VL": "perdita verso l’aria",
+        "bonfire_v": "vento",
+        "bonfire_TH": "temperatura della pelle, 307 K",
+        "bonfire_TL": "temperatura dell’aria",
+        "bonfire_d": "distanza dal centro del fuoco",
+        "bonfire_phi": "angolo fino al quale la pelle guadagna",
+        "bonfire_B": "bilancio medio di tutti i lati"
+      }
+    }
+  }
+}

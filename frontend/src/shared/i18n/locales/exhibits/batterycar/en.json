@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "batterycar": {
+      "view_lanes_car": "Two cars, one above the other, the upper on battery, the lower on petrol, beside each its store as a box to the same scale",
+      "view_lanes_plane": "Two planes, one above the other, the upper on battery, the lower on kerosene, beside each its store as a box to the same scale",
+      "view_chart": "Chart: the mass of battery and fuel over the range",
+      "view_kilo": "Bars: what a kilogram of petrol and a kilogram of battery hold, and what of it reaches the wheels",
+      "view": {
+        "electric_car": "Electric car",
+        "electric_plane": "Electric plane",
+        "burning_car": "Petrol car",
+        "burning_plane": "Kerosene plane",
+        "rest": "everything else: {{mass}}",
+        "charge": "charge: {{charge}} %",
+        "fuel_car": "petrol",
+        "fuel_plane": "kerosene",
+        "none": "No battery gets this far."
+      },
+      "chart": {
+        "battery": "Battery",
+        "fuel_car": "Petrol",
+        "fuel_plane": "Kerosene",
+        "rest": "Everything else",
+        "mass": "Mass in kg",
+        "range": "Range in km"
+      },
+      "kilo": {
+        "petrol": "1 kg of petrol holds {{energy}}",
+        "battery": "1 kg of battery holds {{energy}}",
+        "wheels": "of which reaches the wheels: {{energy}}"
+      },
+      "at": {
+        "stores": "Two identical cars are to go equally far. One has petrol in its tank, the other a battery in its floor. Both bring their energy along, and both have to carry it too.",
+        "page": "Here you choose the range and see how heavy the store has to be. Then you send both on their way. For comparison there is a small airliner as well."
+      },
+      "play": {
+        "title": "Equally far on petrol and on battery",
+        "hint": "Set the range and start the drive. Watch which of the two boxes gets smaller.",
+        "caption": "The area of the boxes shows the mass, to the same scale for both. The line on the ground only hints that something is moving.",
+        "chart_caption": "Battery, fuel and everything else, from 50 to 2000 km. The upright line marks the range set. Whatever is heavier than the top edge runs out of the picture.",
+        "vehicle": "Vehicle",
+        "vehicles": {
+          "car": "Car",
+          "plane": "Plane"
+        },
+        "range_km": "Range",
+        "range_km_hint": "A full store is to last this far, with no reserve.",
+        "battery_wh_kg": "Energy per kilogram of battery",
+        "battery_wh_kg_hint": "The battery of a VW ID.3 Pro S holds 77 kWh and weighs 495 kg with its case, which is 156 Wh per kilogram.",
+        "electric": "Efficiency of the electric drive",
+        "electric_hint": "This much of the energy in the battery reaches the wheels or the propeller.",
+        "engine": "Efficiency of the combustion engine",
+        "engine_hint": "This much of the energy in the fuel reaches the wheels or the propeller. The rest becomes heat. The car's 25 % are assumed.",
+        "speed_km_h": "Speed",
+        "speed_km_h_hint": "Steady, on a level road. Faster means more drag from the air.",
+        "glide": "Glide ratio",
+        "glide_hint": "With its engine off the plane glides this many metres while it sinks by one. The more, the less force it needs.",
+        "battery": "Battery",
+        "itself": "Of that, to carry itself",
+        "energy": "Energy in the battery",
+        "fuel_car": "Petrol",
+        "fuel_plane": "Kerosene",
+        "current": "Electricity for 100 km",
+        "petrol": "Petrol for 100 km",
+        "furthest": "No battery gets further than"
+      },
+      "status": {
+        "none_car": "{{km}} km cannot be done with this battery, not even with a huge one: even a car that is nothing but battery would get {{furthest}} km at most.",
+        "none_plane": "{{km}} km cannot be done with this battery, not even with a huge one: even a plane that is nothing but battery would get {{furthest}} km at most.",
+        "start_car": "For {{km}} km the car needs {{battery}} of battery or {{fuel}} of petrol.",
+        "start_plane": "For {{km}} km the plane needs {{battery}} of battery or {{fuel}} of kerosene.",
+        "under_way_car": "After {{km}} km: the battery still weighs {{battery}}. Of the petrol {{left}} are left.",
+        "under_way_plane": "After {{km}} km: the battery still weighs {{battery}}. Of the kerosene {{left}} are left.",
+        "done_car": "After {{km}} km both are empty. The battery still weighs {{battery}}, the petrol is gone.",
+        "done_plane": "After {{km}} km both are empty. The battery still weighs {{battery}}, the kerosene is gone."
+      },
+      "verdict": {
+        "ratio_car": "1 kg of petrol does as much here as {{ratio}} kg of battery.",
+        "ratio_plane": "1 kg of kerosene does as much here as {{ratio}} kg of battery.",
+        "people": "The battery is as heavy as {{people}} people of 75 kg each.",
+        "times": "The battery weighs {{times}} times as much as everything else together.",
+        "box_stops": "The battery's box would have to be larger still. There is no more room for it in the picture."
+      },
+      "model": {
+        "intro": "A store has to supply the work for the whole way. Work is force times distance. At a steady speed the air holds the car back, and the tyres need a small force for every kilogram, for every kilogram of battery too.",
+        "battery": "At the top stands the work for the vehicle without its battery. Below stands what a kilogram of battery supplies, minus what it needs for itself along the way. The longer the way, the less of it is left.",
+        "furthest": "At this distance every kilogram of battery needs all its energy for itself. There is no going further, however large the battery. For the car at the start this is 4723 km, for the plane 669 km.",
+        "fuel": "Fuel is gone as soon as it is burnt, so it need not be carried to the end. That is how the exponential function comes in. For the plane F is zero, since its drag is already in c."
+      },
+      "computed": {
+        "numbers": "Petrol holds 11.7 kWh per kilogram (lower heating value, after the Alternative Fuels Data Center of the USA), kerosene 11.8. Of the electricity in the battery 82.5 % reaches the car's wheels, of the petrol an assumed 25 %. For the plane it is 73 % and 39 %, after a study by the German Aerospace Center (DLR) of 2012.",
+        "air": "The force of the air on the car. It does not depend on the mass. At 90 km/h it is 245 N; the tyres of the car at the start, battery included, need 186 N.",
+        "vehicles": "Everything but the store weighs 1435 kg for the car. That is a VW ID.3 Pro S with its driver but without its battery. For the plane it is 11,600 kg: an empty Dornier 328 with 30 people of 90 kg, rounded. Both drives are reckoned with the same vehicle.",
+        "solved": "For the battery one equation is enough, since its mass stays the same. With fuel, what is burnt on each metre depends on how much is still in the tank. That is a differential equation of the first order; its solution stands above, in the background.",
+        "left_out": "Not reckoned: starting off, braking and what an electric car regains from it, hills, heating, cold, losses in charging, reserves and the climb. The tank is missing too, and so are the lighter electric motor and the stronger frame that a heavy battery needs. Cost and environment are another question."
+      },
+      "sweet": {
+        "answer": "Because a kilogram of battery holds little energy. A kilogram of petrol contains 11.7 kWh, a kilogram of battery 0.16 kWh, 75 times less. The electric drive makes up for part of that, since it uses its energy far better. At the wheels 1 kg of petrol still does as much in the model as 23 kg of battery, if the engine uses 25 % of it. For 500 km it takes 18 kg of petrol or 465 kg of battery. That is as heavy as a good six people.",
+        "kilo_caption": "A kilogram of each: pale, what it holds; full, what reaches the wheels. For the battery the two bars almost cover each other.",
+        "engine": "The 23 hangs on an assumption: the petrol engine here uses 25 % of the energy. The US Department of Energy gives about 30 % for petrol cars. That would make it 27 kg of battery.",
+        "itself": "A battery has to carry itself as well, and it gets no lighter on the way. For the car this matters little: of the 465 kg, 49 kg are there only for that. On tyres every kilogram needs just a hundredth of its weight as force. Even so, 1000 km take more than twice as much as 500, namely 1055 kg.",
+        "plane": "A plane has to hold every kilogram up in the air. In the model that costs a sixteenth of the weight, a good six times as much as on tyres. For 300 km the battery weighs 9440 kg, the kerosene 130 kg. For 500 km it would already be 34 t of battery, three times as much as the plane with its passengers. After 669 km there is no going on at all in the model. In 2012 the DLR's study held that at least five times the energy per kilogram of the batteries of that time was needed.",
+        "real": "And real cars? A car magazine gives 1257 kg for a VW Golf with a petrol engine and 1712 kg for an ID.3 with a battery of 52 kWh. That is 455 kg more. The battery alone would weigh 333 kg by this page's figures. So the two cars differ in more than the battery.",
+        "cruising": "Where the energy goes when driving:",
+        "recuperation": "What an electric car gets back when it brakes:",
+        "lithium": "What happens in the battery:",
+        "engine_link": "Why most of the petrol turns into nothing but heat:"
+      },
+      "symbols": {
+        "mA": "mass of the battery",
+        "mB": "mass of the fuel",
+        "s": "distance",
+        "F": "force of the air on the car, zero for the plane",
+        "c": "force per weight: 0.01 on tyres, in the air 1 divided by the glide ratio",
+        "g": "acceleration of free fall, 9.81",
+        "M": "mass of everything but the store",
+        "w": "energy in a kilogram of battery or fuel (1 kWh is 3,600,000 J)",
+        "eta": "share of the energy that reaches the wheels or the propeller",
+        "smax": "distance that no battery exceeds",
+        "rho": "density of air, 1.2041",
+        "A": "drag area of the car, 0.65",
+        "v": "speed"
+      }
+    },
+    "checks": {
+      "cases": {
+        "batterycar": {
+          "pros": {
+            "title": "The battery of the ID.3 Pro S: 495 kg",
+            "setting": "The car at the start with a range of 548 km.",
+            "reads": "The mass of the battery.",
+            "why": "This is how far the ID.3 Pro S gets by the standard test, and what its battery weighs. The model comes to 516 kg, 4 % more. It reckons with a steady 90 km/h, the standard with a drive that has stops. The energy per kilogram comes from this very battery, so what is tested is the way."
+          },
+          "current": {
+            "title": "13.4 kWh for 100 km",
+            "setting": "The car at the start with a range of 388 km. That is how far a smaller ID.3 goes on 52 kWh by the standard.",
+            "reads": "The electricity for 100 km.",
+            "why": "Tests what the car takes from the battery. The model lies a little above it with 14.1 kWh. It reckons with a steady 90 km/h, the standard with a drive with stops. The standard consumption of 15.4 kWh is higher, since it is measured at the socket, with the losses in charging.",
+            "step": "The magazine gives 52 kWh and 388 km. Divided, and times 100, that is 13.4 kWh for 100 km."
+          },
+          "golf": {
+            "title": "The Golf: 5 litres for 100 km",
+            "setting": "The car at the start, for 100 km.",
+            "reads": "The petrol for 100 km.",
+            "why": "Tests the assumption that 25 % of the energy reaches the wheels. It gives 4.8 litres. With 30 % it would be 4.0."
+          },
+          "flight": {
+            "title": "The range from the study",
+            "setting": "The plane at the start, for 300 km.",
+            "reads": "The range that belongs to the battery's mass.",
+            "why": "The formula of the DLR's study works the other way round: from the battery's share of the whole mass to the range. With this page's battery it must give 300 km again."
+          },
+          "series": {
+            "title": "A battery for the battery for the battery",
+            "setting": "The car at the start.",
+            "reads": "The mass of the battery.",
+            "why": "Tests the formula in another way, without solving an equation.",
+            "step": "First the battery that moves only the car: 416 kg. Then the battery that moves this battery: 44 kg. Then the one for those 44 kg, and so on. All together they are 465 kg."
+          },
+          "burnt": {
+            "title": "Kerosene, burnt piece by piece",
+            "setting": "The plane at the start, for 300 km.",
+            "reads": "The mass of the kerosene.",
+            "why": "Tests the exponential function by plain adding up.",
+            "step": "Backwards from the empty tank at the destination: 3000 pieces of 100 m. In each, as much kerosene is added as the plane burns there with its mass."
+          }
+        }
+      },
+      "symbols": {
+        "batterycar_mA": "mass of the battery",
+        "batterycar_mB": "mass of the fuel",
+        "batterycar_s": "distance",
+        "batterycar_F": "force of the air on the car, zero for the plane",
+        "batterycar_c": "force per weight: 0.01 on tyres, in the air 1 divided by the glide ratio",
+        "batterycar_g": "acceleration of free fall, 9.81",
+        "batterycar_M": "mass of everything but the store",
+        "batterycar_w": "energy in a kilogram of battery or fuel (1 kWh is 3,600,000 J)",
+        "batterycar_eta": "share of the energy that reaches the wheels or the propeller",
+        "batterycar_rho": "mass of one litre of petrol, 0.755",
+        "batterycar_E": "energy from the battery for 100 km",
+        "batterycar_V": "petrol for 100 km",
+        "batterycar_m1": "battery that moves only the vehicle",
+        "batterycar_q": "share that the battery needs for itself along the way",
+        "batterycar_ds": "a small piece of the distance"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "phonebooks": {
+      "at": {
+        "books": "Two phone books lie leafed into each other, sheet by sheet, with no glue and no staples. Now pull at both spines. They do not give. On a French television programme two such books carried a car.",
+        "page": "Here you see two books from the side. Choose how many sheets they have, and draw them apart. Then take every other sheet out of both."
+      },
+      "view_scene": "Two interleaved books from the side, pulled at both spines; above them a scale for the pull at which they slide",
+      "view_sheets": "The pull that parts the books against the number of their sheets: rising steeply with every sheet in, almost flat with every other one out",
+      "scene": {
+        "person": "a person, 75 kg",
+        "car": "a small car, 1000 kg",
+        "tanks": "two armoured vehicles, 2008",
+        "pull": "Slides at {{force}}",
+        "tears": "The paper tears before anything slides"
+      },
+      "chart": {
+        "whole": "every sheet in",
+        "thinned": "every other sheet taken out",
+        "tears": "from here the paper tears in this model",
+        "up": "Pull at which the books slide",
+        "sheets": "sheets in each book"
+      },
+      "play": {
+        "title": "Pulling at both spines",
+        "hint": "The start button draws the books apart. The pull grows smaller all the way.",
+        "books": "Sheets",
+        "books_whole": "all",
+        "books_thinned": "every other one out",
+        "pads": "Two notepads",
+        "phone": "Two phone books",
+        "caption": "Ten sheets are drawn for all of them. A pale sheet carries almost nothing, a thick red one comes near its breaking point, a dashed one has reached it. Heights are exaggerated to show the slant. On the scale each figure is a hundred times the one before; if the paper tears first, it stays empty.",
+        "sheets": "Sheets in each book",
+        "sheets_hint": "A sheet has two pages. A phone book of 800 pages has 400 sheets.",
+        "gap_mm": "Gap from the spine to the overlap",
+        "gap_mm_hint": "Over this distance the sheets fan out. The shorter it is, the steeper they run.",
+        "thickness_mm": "Thickness of a sheet",
+        "thickness_mm_hint": "Ordinary copy paper is about 0.1 mm thick.",
+        "friction": "Coefficient of friction",
+        "friction_hint": "Paper on paper. In the experiments 0.73 fitted books of 100 sheets.",
+        "weight_tile": "hangs from it before it slides",
+        "harder_tile": "as firm as with every other sheet out",
+        "inner_tile": "pull on the innermost sheet",
+        "strength_tile": "a sheet tears at",
+        "alpha_tile": "amplification number α",
+        "tilt_tile": "slant of the outermost sheet",
+        "sheets_tile": "the paper tears first from so many sheets",
+        "torn": "The paper tears before.",
+        "inner_full": "It bears no more.",
+        "alpha_beyond": "Measured up to about 9.",
+        "sheets_none": "never: no sheet runs at a slant.",
+        "status": {
+          "holds": "The books hold up to {{force}}, as much as {{weight}} weigh. Then they slide.",
+          "beyond": "The experiments did not go so far; this is only calculated.",
+          "thinned": "With every other sheet out {{force}} is enough, as much as {{weight}} weigh.",
+          "tears": "In this model the paper tears before the books slide: the innermost sheets would have to carry more than the {{strength}} they bear."
+        }
+      },
+      "sweet": {
+        "answer": "The force that presses the sheets together comes from the pulling itself. Between the sheets of one book lie those of the other, so in the overlap they need twice the room they have at the spine. They run apart at a slant, and whoever pulls at the spine pulls the outer ones against the inner ones. More pull means more pressure, and more pressure means more friction.",
+        "thinned": "The test of it: take every other sheet out of both books. Now each sheet of the other book has its room, nothing has to spread, and no sheet runs at a slant. Of the 485 N of the books at the top of the page half a newton is left in this model. That is not because half the sheets are gone: 50 sheets that have to spread hold 1.9 N.",
+        "caption": "The pull at which books with your paper and your gap slide. The ring is your book; there is none if its paper tears or it has more than 200 sheets. Each step of the scale is a hundred times the one below.",
+        "sheets": "The number of sheets matters most, for it counts squared. In this model 100 sheets hold as much as 49 kg weigh, 120 sheets about 1230 kg, a small car. That goes beyond the experiments, and from 121 sheets on the paper tears here. With a gap of 200 mm, 200 sheets hold 4600 times as much as 20.",
+        "middle": "From outside to inside the pull grows from sheet to sheet. Outside it is a hundredth of a newton, in the middle of the books at the top of the page 14.8 N.",
+        "apart": "Once the books slide, it gets easier and easier. The gap grows and the sheets lie flatter: at 50 mm it takes 485 N, at 100 mm only 18 N, at 200 mm 3.8 N.",
+        "tanks": "Phone books are not inseparable. On the American programme “MythBusters” in 2008, two books of 800 pages withstood two cars. A light tank and an armoured personnel carrier then pulled them apart with about 36 kN, though not every sheet from every other; so Wikipedia reports. The paper this page follows writes instead that even two tanks failed. Shared out evenly over 400 sheets, 36 kN would be 89 N a sheet. How such books give way in the end the model does not say."
+      },
+      "model": {
+        "intro": "Friction is greater the harder two surfaces are pressed together; by how much, the coefficient of friction μ says. One might think the weight of the paper does the pressing here. But the books hold upright as well as lying down. Something else must press.",
+        "step": "Counting the sheets from the middle outwards, the n-th is shifted by n sheet thicknesses. So its pull presses inwards with the share n·ε/d. Two sides and two books make that four times the friction: by so much harder than the next sheet outside this one may be pulled.",
+        "smooth": "So each sheet amplifies what comes from the sheet further out. With many sheets one may smooth the steps. The rule then becomes a first-order differential equation, and the pull of all sheets together can be written in one formula.",
+        "whole": "The pull at which both books slide. Everything hangs on the amplification number α: when it is almost zero, all sheets carry equally little; with it the pull grows almost exponentially.",
+        "measured": "Alarcón and his co-authors measured this in 2016 with books of 24 to 200 sheets. With a fitting coefficient of friction for each experiment the curves fell essentially on a single one; at very small forces they strayed from it. From 24 to 200 sheets the force rose to roughly ten thousand times as much. The authors call α the Hercules number.",
+        "link_capstan": "A rope too amplifies friction, from turn to turn:",
+        "link_knots": "And a knot pulls itself tight:"
+      },
+      "computed": {
+        "how": "The page calculates with formulas, without time steps. While the books are drawn apart only the gap grows, evenly by 30 mm a second; the pace is chosen and changes nothing about the pull. The width of 12 cm, the thickness of 0.10 mm, the coefficient of friction 0.73 and the hundredth of a newton on the outermost sheet are values from the paper.",
+        "tears": "From so many sheets on, the innermost sheet tears before the books slide. Derived: the pull in the middle is set equal to the force a sheet bears.",
+        "paper": "A sheet 0.10 mm thick and 12 cm wide bears 417 N here, as much as a good 42 kg weigh. That is the least the American government’s printing office asks of 74 g/m² web paper along the grain. For thinner and thicker sheets the page scales it in proportion. The phone books have 400 sheets of 0.05 mm; that thickness is assumed.",
+        "smooth": "Smoothing has its price where the sheets run steeply. Added up sheet by sheet, the books at the top of the page come to 925 N instead of 485. With a gap of 200 mm the difference is less than half a percent. The coefficient 0.73 was fitted to the smoothed formula and so belongs to it.",
+        "left_out": "Left out: that paper rubs harder under a small load, the jerking while it slides, that in thick books the outer sheets overlap less than the inner ones, and what happens once the first sheet has torn. The authors first put the hundredth of a newton outside down to the stiffness of the paper; a later paper by the same group rejects that and suggests that the two outermost sheets cling together."
+      },
+      "symbols": {
+        "Tn": "pull on the n-th sheet",
+        "mu": "coefficient of friction, paper on paper",
+        "n": "number of the sheet, from the middle outwards",
+        "eps": "thickness of a sheet",
+        "d": "gap from the spine to the overlap",
+        "F": "pull at which the books slide",
+        "M": "half the number of sheets in a book",
+        "Tstar": "pull on the outermost sheet, 0.01",
+        "alpha": "amplification number",
+        "erf": "error function, here between 0 and 1",
+        "NR": "sheets in each book from which the paper tears",
+        "S": "force at which a sheet tears",
+        "T1": "pull on the innermost sheet"
+      }
+    },
+    "checks": {
+      "cases": {
+        "phonebooks": {
+          "number": {
+            "title": "The amplification number is 7.3",
+            "setting": "100 sheets of 0.10 mm, gap 50 mm, coefficient of friction 0.73.",
+            "reads": "“amplification number α”.",
+            "why": "Checks that half the number of sheets enters squared."
+          },
+          "whole": {
+            "title": "The whole pull is 485 N",
+            "setting": "The same books.",
+            "reads": "“Slides at” in the drawing.",
+            "why": "Checks the closed formula against the sum over 20,000 narrow strips."
+          },
+          "summed": {
+            "title": "Counted sheet by sheet it comes out the same",
+            "setting": "The same books, gap 200 mm.",
+            "reads": "“Slides at” in the drawing, 3.8 N.",
+            "why": "Checks the smoothing against the rule from sheet to sheet. Half a percent is allowed, for 50 steps are no smooth curve."
+          },
+          "thinned": {
+            "title": "With every other sheet out half a newton is left",
+            "setting": "The same books, every other sheet out.",
+            "reads": "“Slides at” in the drawing.",
+            "why": "Checks that without a slant nothing is amplified: 50 sheets at 0.01 N each."
+          },
+          "middle": {
+            "title": "The innermost sheet carries 14.8 N",
+            "setting": "100 sheets of 0.10 mm, gap 50 mm, coefficient of friction 0.73.",
+            "reads": "“pull on the innermost sheet”.",
+            "why": "Checks how the pull is shared among the sheets.",
+            "step": "In the middle z = 0, and T* · exp(α(1 − z²)) becomes T* · exp(α), so 0.01 N · exp(7.3) = 14.8 N."
+          },
+          "tears": {
+            "title": "From 121 sheets on the paper tears first",
+            "setting": "Sheets of 0.10 mm, gap 50 mm, coefficient of friction 0.73.",
+            "reads": "“the paper tears first from so many sheets”.",
+            "why": "Checks the limit at which the innermost sheet reaches its tearing force.",
+            "step": "9.0 kg an inch are 417 N over a width of 12 cm. T* · exp(α) reaches that at α = ln(41,700) = 10.64. From α = 2 · 0.73 · 0.1 · M²/50 follows M = 60.4, so 120.7 sheets."
+          }
+        }
+      },
+      "symbols": {
+        "phonebooks_alpha": "amplification number",
+        "phonebooks_mu": "coefficient of friction, paper on paper",
+        "phonebooks_eps": "thickness of a sheet",
+        "phonebooks_M": "half the number of sheets in a book",
+        "phonebooks_d": "gap from the spine to the overlap",
+        "phonebooks_Tstar": "pull on the outermost sheet, 0.01",
+        "phonebooks_F": "pull at which the books slide",
+        "phonebooks_z": "place of the sheet, 0 in the middle, 1 outside",
+        "phonebooks_Tn": "pull on the n-th sheet",
+        "phonebooks_n": "number of the sheet, from the middle outwards",
+        "phonebooks_T1": "pull on the innermost sheet",
+        "phonebooks_NR": "sheets in each book from which the paper tears",
+        "phonebooks_S": "force at which a sheet tears"
+      }
+    }
+  }
+}

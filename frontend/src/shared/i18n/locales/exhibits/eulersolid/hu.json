@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "eulersolid": {
+      "view_solid": "A test a térben, a vágásaival és a tetőivel",
+      "view_ring": "Szögletes gyűrű, közepén lyukkal, a vágásaival és a tetőivel",
+      "view_tally": "Két sáv: felül a csúcsok és a lapok egymás mellett, alatta az élek",
+      "view_shares": "Egy lap része: háromszög egyketted, négyszög egyharmad, ötszög egyhatod, hatszög nulla, hétszög mínusz egyhatod",
+      "at": {
+        "count": "Egy kockának 8 csúcsa, 12 éle és 6 lapja van. 8 mínusz 12 plusz 6 az 2. A tetraédernél, a négy háromszögből álló gúlánál 4 mínusz 6 plusz 4: megint 2.",
+        "here": "Itt csúcsokat vághat le, és lapos tetőket tehet fel. Csúcsból, élből és lapból egyre több lesz. Próbálja megváltoztatni a 2-t. A gyűrűnél mást fog találni."
+      },
+      "play": {
+        "title": "Vágjon és építsen",
+        "hint": "Válasszon egy testet, vágjon le csúcsokat, és tegyen fel tetőket. A „Focilabda” gomb az ikozaéder mind a tizenkét csúcsát levágja.",
+        "start": "Forgatás",
+        "football": "Focilabda",
+        "solid": "Test",
+        "solids": {
+          "tetrahedron": "Tetraéder",
+          "cube": "Kocka",
+          "octahedron": "Oktaéder",
+          "dodecahedron": "Dodekaéder",
+          "icosahedron": "Ikozaéder",
+          "ring": "Gyűrű"
+        },
+        "cuts": "Levágott csúcsok",
+        "cuts_hint": "Fentről lefelé. A gyűrűnél csak a nyolc külső csúcs vehető le egy sík vágással.",
+        "roofs": "Feltett tetők",
+        "roofs_hint": "Minden tető egy lapos gúla. Az eredeti lapok egyikén áll.",
+        "yaw": "Körbejárás",
+        "yaw_hint": "Csak a nézőpontot forgatja.",
+        "tilt": "Felülről vagy alulról",
+        "tilt_hint": "Nulla alatt alulról látja a testet.",
+        "caption_solid": "Az eredeti lapoknak, a vágásoknak és a tetőknek saját színük van.",
+        "caption_ring": "A gyűrűnek felül és alul négy-négy lapja van. A lyukat körülvevő egyetlen lap maga is lyukas lenne, és akkor a számolás nem érvényes.",
+        "caption_tally": "Felül a csúcsok és a lapok egymás mellett, alatta az élek. Szaggatott vonal jelöli, ami az éleknél hiányzik.",
+        "corners_tile": "Csúcsok",
+        "edges_tile": "Élek",
+        "faces_tile": "Lapok",
+        "status": {
+          "sum": "{{v}} csúcs − {{e}} él + {{f}} lap = {{x}}.",
+          "solid": "A 2 megmarad, akárhány csúcsot vág le, és akárhány tetőt tesz fel.",
+          "ring": "A gyűrűn lyuk megy át. Ezért itt 2 helyett 0 marad, vágásokkal és tetőkkel is.",
+          "ball": "Csak ötszögek és hatszögek, minden csúcsnál három lap. Ötszögek: {{five}}, hatszögek: {{six}}.",
+          "dome": "Csupa háromszög. Csúcsok öt háromszöggel: {{five}}, csúcsok hattal: {{six}}."
+        }
+      },
+      "tally": {
+        "corners": "Csúcsok",
+        "edges": "Élek",
+        "faces": "Lapok",
+        "balance": "Marad"
+      },
+      "shares": {
+        "caption": "Ha minden csúcsnál három lap találkozik: felül az áll, mennyit ad egy lap az összeghez, alatta, hogy hány ilyen lap ad 2-t. Csak hatszögekkel ez sosem sikerül."
+      },
+      "model": {
+        "count": "Egy sík lapokkal határolt testnek csúcsai, közöttük élei és lapjai vannak. Mindhármat megszámoljuk. A szabály olyan testekre érvényes, amelyekben nincs lyuk és belső üreg, és amelyeknek a lapjai sem lyukasak.",
+        "balance": "A csúcsok mínusz élek plusz lapok értéke 2.",
+        "moves": "Egy vágás mindhárom számot megváltoztatja, de mindig összehangoltan. Ha a levágott csúcsban három él találkozott, két csúcs, három él és egy lap jön hozzá.",
+        "cut": "Vágás egy olyan csúcsnál, ahol q él találkozik: egy csúcs helyett q lesz, és hozzájön q él és egy lap. Az összeg nem változik.",
+        "roof": "Tető egy n csúcsú lapon: eggyel több csúcs, n-nel több él, és egy lap helyett n. Ez is kiegyenlíti egymást.",
+        "why": "Hogy minden ilyen testnél 2 jön ki, azt Cauchy 1811-es bizonyítása mutatja meg. Vegyen el gondolatban egy lapot, és terítse ki síkba a többit. Ossza fel az összes lapot háromszögekre, és vegye el ezeket kívülről befelé. Egyik lépés sem változtat az összegen. A végén egy háromszög marad: 3 mínusz 3 plusz 1 az 1. Az elvett lappal együtt 2.",
+        "hole": "A gyűrűt nem lehet így kiteríteni, mert lyuk megy át rajta. Nála 0 jön ki. Minden további ilyen lyuk újabb 2-t vesz el.",
+        "ring": "Ha g lyuk megy át a testen, 2 mínusz 2g marad. Lyuk nélkül ez 2, a gyűrűnél 0.",
+        "pattern": "Az öt- és hatszögekből álló focilabdán minden csúcsnál három, minden élnél két lap találkozik. Igazságosan elosztva minden lapé a saját csúcsainak egy-egy harmada és a saját éleinek a fele.",
+        "share": "Ennyit ad egy n csúcsú lap az összeghez: egy ötszög egyhatodot, egy hatszög semmit.",
+        "pentagons": "Az összegnek 2-nek kell lennie, és csak az ötszögek járulnak hozzá. Tehát tizenkettő van.",
+        "regular": "Ugyanez a szabály korlátozza a szabályos testeket. Ezeknél minden lapnak ugyanannyi csúcsa van, és minden csúcsban ugyanannyi él találkozik.",
+        "five": "A bal oldalnak egyketted fölött kell lennie. Legalább 3 csúccsal és legalább 3 éllel ez csak ötféleképpen lehetséges: tetraéder, kocka, oktaéder, dodekaéder és ikozaéder."
+      },
+      "computed": {
+        "counted": "Az oldal nem a képlettel számol. Csúcsokból és lapokból felépíti a testet, vág és ráépít, majd újra megszámol minden csúcsot, élt és lapot.",
+        "shape": "Minden vágás a legrövidebb él harmadánál megy át. Így lesz az ikozaéderből csupa szabályos lapú focilabda. A számolásnál mindegy a mélység, amíg két vágás nem ér össze.",
+        "left_out": "Kimaradtak a belül üreges testek, a több lyukúak, és azok, amelyeknek a lapjai áthatolnak egymáson. Az igazi focilabda ráadásul felfújt és gömbölyű. Ott a varratokat számoljuk."
+      },
+      "sweet": {
+        "answer": "Azért kell tizenkét ötszög, mert mindegyik csak egyhatodot ad az összeghez, és 2-nek kell kijönnie. A hatszögek semmit sem adnak. Ez mindig így van, ha minden lap ötszög vagy hatszög, és minden csúcsnál három találkozik.",
+        "hexagons": "Hogy hány hatszög jön hozzá, az szinte szabad: bármennyi, csak pontosan egy nem. Hatszög nélkül ez a dodekaéder, 20 hatszöggel a klasszikus focilabda. A természet is épít így. A C60 molekulában 60 szénatom ül egy ilyen focilabda csúcsain.",
+        "dome": "Ha a csúcsokat és a lapokat felcseréljük, a háromszögekből épült kupolákhoz jutunk. Tegyen tetőt a dodekaéder mind a tizenkét lapjára: 12 csúcsnál öt háromszög találkozik, 20-nál hat. A finomabb, háromszögekből álló gömböknél is többnyire mindenütt hat van, és csak tizenkét csúcsnál öt.",
+        "balls": "Nem minden focilabdát varrnak így. A Telstar 12 fekete ötszögével és 20 fehér hatszögével az 1970-es világbajnokság labdája volt; ma már egészen más darabokból álló labdák is vannak. Az ő mintájában az ötszögek csak hatszögekkel határosak, és minden hatszög körül ötszögek és hatszögek váltakoznak. Ha minden csúcsnál három darab találkozik, csak ez az egy ilyen minta létezik; ha több is találkozhatna, végtelen sok volna.",
+        "history": "A szabályos testekre Francesco Maurolico már 1537-ben leírta a szabályt egy kiadatlan kéziratban. Leonhard Euler 1758-ban általánosabban tette közzé; szigorúan bizonyítani nem tudta. A szabály mégis az ő nevét viseli.",
+        "honeycomb_link": "Csupa hatszögből nem lesz gömb, de sík lép igen:",
+        "spacefill_link": "E testek közül melyek illeszkednek hézag nélkül:"
+      },
+      "symbols": {
+        "V": "A csúcsok száma",
+        "E": "Az élek száma",
+        "F": "A lapok száma",
+        "q": "Az egy csúcsban találkozó élek száma",
+        "n": "Egy lap csúcsainak száma",
+        "P": "Az ötszögek száma",
+        "g": "A testen átmenő lyukak száma"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "eulersolid_V": "A csúcsok száma",
+        "eulersolid_E": "Az élek száma",
+        "eulersolid_F": "A lapok száma",
+        "eulersolid_q": "Az egy csúcsban találkozó élek száma",
+        "eulersolid_n": "Egy lap csúcsainak száma",
+        "eulersolid_P": "Az ötszögek száma",
+        "eulersolid_H": "A hatszögek száma",
+        "eulersolid_V5": "Az öt háromszöges csúcsok száma"
+      },
+      "cases": {
+        "eulersolid": {
+          "convex": {
+            "title": "Megvágva és ráépítve",
+            "setting": "Dodekaéder, 7 csúcsa levágva, 5 tető feltéve.",
+            "reads": "Csúcsok mínusz élek plusz lapok.",
+            "why": "A megváltoztatott test számolását Euler szabályához méri: 2."
+          },
+          "ring": {
+            "title": "A gyűrű",
+            "setting": "A szögletes gyűrű, egészben.",
+            "reads": "Csúcsok mínusz élek plusz lapok.",
+            "why": "Ellenőrzi, hogy egy lyukú testnél 0 jön ki."
+          },
+          "corners": {
+            "title": "A focilabda csúcsai",
+            "setting": "Ikozaéder, mind a tizenkét csúcsa levágva.",
+            "reads": "A csúcsok száma.",
+            "why": "A megvágott testet a szakirodalomhoz méri: 60 csúcs."
+          },
+          "pentagons": {
+            "title": "A focilabda ötszögei",
+            "setting": "Ikozaéder, mind a tizenkét csúcsa levágva.",
+            "reads": "Az öt csúcsú lapok száma.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi: 12."
+          },
+          "dome": {
+            "title": "A háromszögekből álló gömb",
+            "setting": "Dodekaéder, mind a tizenkét lapján tetővel.",
+            "reads": "Azoknak a csúcsoknak a száma, ahol öt háromszög találkozik.",
+            "why": "A kupolák különleges csúcsait a szakirodalomhoz méri: 12."
+          },
+          "regular": {
+            "title": "Az ikozaéder élei",
+            "setting": "Ikozaéder, egészben.",
+            "reads": "Az élek száma.",
+            "why": "A megszámolt testet a képlethez méri: 30 él.",
+            "step": "A forrás a szabályos testekre vonatkozó egyenletet adja meg. Itt a lapoknak 3 csúcsuk van, és minden csúcsban 5 él találkozik; az élek számára megoldva ez 30."
+          }
+        }
+      }
+    }
+  }
+}

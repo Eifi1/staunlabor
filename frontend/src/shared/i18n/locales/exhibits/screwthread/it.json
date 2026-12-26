@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "screwthread": {
+      "at": {
+        "screw": "Una vite serra due piastre. Due dita la stringono. Ora le piastre spingono indietro con tutta la loro forza, eppure la vite non torna a uscire.",
+        "page": "Qui vede la vite in sezione e, accanto, un giro della sua filettatura, srotolato. Renda la rampa più ripida o più liscia finché la vite non tiene più."
+      },
+      "view_scene": "A sinistra una vite in due piastre, a destra un giro della sua filettatura srotolato come rampa, con un carico sopra e una linea tratteggiata per la rampa più ripida che l’attrito trattiene",
+      "view_budget": "Tre barre: dove va la coppia quando si stringe, che cosa trattiene poi la vite e che cosa la fa girare indietro",
+      "scene": {
+        "starts": "filetti: {{n}}",
+        "ramp": "Rampa: {{deg}}°",
+        "friction": "L’attrito trattiene fino a {{deg}}°",
+        "round": "un giro: {{mm}} mm",
+        "lead": "altezza per giro: {{mm}} mm"
+      },
+      "budget": {
+        "ramp": "rampa",
+        "thread": "attrito nella filettatura",
+        "head": "attrito sotto la testa",
+        "tighten": "Stringere: {{nm}} N·m",
+        "holds": "Che cosa trattiene: {{nm}} N·m",
+        "back": "Che cosa gira indietro: {{nm}} N·m"
+      },
+      "play": {
+        "title": "Tiene?",
+        "hint": "Sposti il cursore «Filetti» e faccia girare la testa su sfere.",
+        "size": "Misura",
+        "head": "Sotto la testa",
+        "head_rubs": "attrito",
+        "head_rolls": "cuscinetto",
+        "joint": "Le piastre",
+        "joint_still": "ferme",
+        "joint_slides": "scivolano",
+        "caption": "In arancione la rampa, in blu tratteggiato la più ripida che l’attrito nella filettatura trattiene. La rampa è disegnata lunga uguale per ogni misura; il suo angolo è quello vero. Di quanto la vite giri indietro non è calcolato.",
+        "torque_nm": "Coppia delle dita",
+        "torque_nm_hint": "Forza per braccio di leva quando si stringe. Con un piccolo cacciavite tra le dita, 60 dentisti hanno raggiunto in media 0,34 N·m.",
+        "starts": "Filetti",
+        "starts_hint": "Tanti filetti si avvolgono fianco a fianco intorno alla vite. Ognuno in più rende la rampa più ripida. Le viti comuni ne hanno uno.",
+        "friction": "Coefficiente di attrito",
+        "friction_hint": "Nella filettatura e sotto la testa. 0 sarebbe del tutto senza attrito; 0,15 è un valore usuale nei calcoli per le viti.",
+        "clamp_tile": "forza di serraggio",
+        "kg_tile": "pesante come",
+        "loosen_tile": "coppia per allentare",
+        "loosen_none": "Gira indietro da sola.",
+        "ramp_tile": "angolo della rampa",
+        "share_tile": "parte che sale la rampa",
+        "least_tile": "la filettatura da sola tiene da un attrito di",
+        "status": {
+          "holds": "La vite tiene. Preme con {{newton}} N, come un peso di {{kg}} kg. Per allentarla servono {{nm}} N·m.",
+          "head": "La filettatura da sola non terrebbe: la rampa ha {{ramp}}° e lì l’attrito trattiene solo fino a {{rough}}°. L’attrito sotto la testa trattiene comunque la vite. Per allentarla servono {{nm}} N·m.",
+          "even": "Al limite: ciò che trattiene e ciò che gira indietro sono quasi uguali.",
+          "turns": "La vite gira indietro da sola. La rampa ha {{ramp}}° e nella filettatura l’attrito trattiene solo fino a {{rough}}°. Mancano {{nm}} N·m.",
+          "slides": "La vite premeva con {{newton}} N. Ora le piastre scivolano avanti e indietro, l’attrito non la trattiene più e la rampa la fa girare indietro con {{nm}} N·m."
+        }
+      },
+      "model": {
+        "intro": "Tagli col pensiero un giro della filettatura e lo srotoli. Ne esce una rampa: lunga quanto un giro intorno alla vite, alta quanto la vite avanza a ogni giro. Nella vite M6 dell’inizio sale di 1 mm su 16,8 mm, cioè 3,4°.",
+        "slope": "Quanto è ripida la rampa: l’avanzamento per giro diviso per la circonferenza a metà della filettatura.",
+        "tighten": "La coppia per stringere. La prima parte spinge il carico su per la rampa, contro l’attrito. La seconda gira la testa, che sfrega sulla piastra.",
+        "head": "0,625 volte il diametro è il braccio di leva dell’attrito sotto la testa: si calcola con un anello largo in media 1,25 volte la vite.",
+        "loosen": "La coppia per allentare. Ora si scende la rampa e l’attrito frena nell’altro verso. Se il risultato è minore di zero, la vite gira indietro da sola.",
+        "lower": "Per questo allentare è più facile che stringere: stringendo si lavora contro la rampa e l’attrito, allentando la rampa aiuta. Qui serve il 28 % in meno. Una tesi di dottorato indica come tipico dal 15 al 20 %; quanto maggiore è l’attrito, tanto minore è la differenza.",
+        "link_avalanche": "Un pendio che tiene fino a un certo angolo:",
+        "link_capstan": "Un altro aiuto fatto di solo attrito:"
+      },
+      "computed": {
+        "how": "La pagina calcola con formule, senza passi di tempo. Dalla coppia segue la forza di serraggio, e da questa la coppia per allentare. Nella filettatura e sotto la testa vale lo stesso coefficiente di attrito.",
+        "flank": "L’angolo più ripido che l’attrito nella filettatura trattiene. I fianchi della filettatura sono inclinati di 30° e perciò premono l’uno sull’altro più forte di quanto tiri la vite. L’attrito diventa così un po’ più efficace.",
+        "middle": "Il diametro medio della filettatura, come lo fissa la norma ISO per le filettature metriche.",
+        "sources": "La formula della coppia si trova in un manuale della NASA sulle viti, del 1990. I passi sono quelli della filettatura metrica normale. Più filetti con questi passi sono qui solo un mezzo per rendere la rampa più ripida. In realtà l’attrito varia molto: il manuale indica coefficienti da 0,04 a 1,10, secondo il materiale e la lubrificazione. Perciò dalla coppia si ricava solo all’incirca la forza di serraggio di una vite vera.",
+        "left_out": "Non ci sono: il fatto che l’attrito da fermo è di solito maggiore che in movimento, quanto cedono la vite e le piastre, e se la filettatura regge la forza. Per piastre che scivolano la pagina mette l’attrito a zero. Uno studio indica al massimo 0,02; anche così la rampa fa ancora girare indietro una vite a un filetto, ma di poco."
+      },
+      "sweet": {
+        "answer": "Una vite resta stretta perché la sua rampa è più dolce della più ripida che l’attrito può trattenere. Le piastre premono sì sulla rampa, ma il carico non scivola giù, come una cassa resta ferma su un’asse poco inclinata. Premere più forte non cambia nulla, perché con la forza cresce anche l’attrito.",
+        "condition": "La filettatura da sola tiene finché la rampa è meno ripida dell’angolo di attrito. Si chiama autobloccaggio.",
+        "price": "L’attrito ha il suo prezzo. Nella vite dell’inizio solo il 13 % della coppia sale la rampa; l’attrito ne inghiotte l’87 %. Senza attrito le stesse dita premerebbero con 2199 N invece di 294 N. Ma appena mollassero, la vite girerebbe indietro.",
+        "caption": "La Sua vite. Tutte le barre hanno la stessa scala. Se quella di mezzo è più lunga di quella in basso, la vite tiene.",
+        "steep": "Con più filetti la rampa diventa più ripida. Se la testa gira su sfere, in una M6 con coefficiente di attrito 0,15 tengono due filetti, tre non più. Se la testa sfrega, in questo modello ne tengono perfino sei.",
+        "shake": "E allora perché le viti si allentano lo stesso? Il pericolo maggiore sono le piastre che scivolano avanti e indietro, di traverso alla vite. Gerhard Junker lo mostrò nel 1969. Ciò che già scivola in una direzione si lascia spingere facilmente in ogni altra. Allora l’attrito non trattiene più dal girare, e la rampa ha via libera.",
+        "back": "Con questa intensità la rampa da sola fa girare indietro la vite. Una filettatura più fine avanza meno a ogni giro e perciò gira indietro con meno forza.",
+        "link_phonebooks": "Due libri tenuti insieme dal solo attrito:"
+      },
+      "symbols": {
+        "phi": "angolo della rampa",
+        "rho": "angolo di attrito, la rampa più ripida che l’attrito nella filettatura trattiene",
+        "l": "avanzamento della vite per giro: passo per numero di filetti",
+        "d2": "diametro medio della filettatura",
+        "d": "diametro della vite",
+        "F": "forza di serraggio",
+        "mu": "coefficiente di attrito",
+        "T": "coppia per stringere",
+        "Tback": "coppia per allentare",
+        "P": "passo, la distanza da un filetto al successivo",
+        "TR": "coppia con cui la rampa fa girare indietro"
+      }
+    },
+    "checks": {
+      "cases": {
+        "screwthread": {
+          "slope": {
+            "title": "La filettatura di una M8 sale di circa 3°",
+            "setting": "M8, un filetto.",
+            "reads": "«angolo della rampa».",
+            "why": "Verifica la filettatura srotolata con una tesi di dottorato sulle viti. La tesi dà gradi interi, la pagina calcola 3,17°; da qui lo scarto."
+          },
+          "smooth": {
+            "title": "Senza attrito la vite preme con 2199 N",
+            "setting": "M6, un filetto, attrito 0, 0,35 N·m.",
+            "reads": "«forza di serraggio».",
+            "why": "Verifica la rampa da sola: senza attrito tutto il lavoro delle dita deve andare nella forza di serraggio."
+          },
+          "rule": {
+            "title": "1 N·m su una M8 dà circa 625 N",
+            "setting": "M8, un filetto, attrito 0,15, 1 N·m.",
+            "reads": "«forza di serraggio».",
+            "why": "Verifica tutta la formula con la regola pratica dal fattore 0,20. La regola lo arrotonda per tutte le misure; qui è 0,197. Il manuale della NASA avverte di non usarlo alla cieca."
+          },
+          "tenth": {
+            "title": "Resta un decimo della fatica",
+            "setting": "M8, un filetto, attrito 0,20.",
+            "reads": "«parte che sale la rampa».",
+            "why": "Verifica come si divide la coppia. La fonte indica il 10 % per le viti in generale; qui è il 9,7 %."
+          },
+          "three": {
+            "title": "Tre filetti richiedono un attrito di 0,155",
+            "setting": "M6, tre filetti, testa su sfere.",
+            "reads": "«la filettatura da sola tiene da un attrito di».",
+            "why": "Verifica il limite dell’autobloccaggio.",
+            "step": "Una filettatura tiene se l’angolo di attrito è maggiore dell’angolo della rampa. La rampa sale di 3 su 16,81; per i fianchi inclinati si aggiunge cos 30°. Ne risulta 0,1546."
+          },
+          "loosen": {
+            "title": "Per allentare servono 0,254 N·m",
+            "setting": "M6, un filetto, attrito 0,15, 0,35 N·m.",
+            "reads": "«coppia per allentare».",
+            "why": "Verifica la via del ritorno, giù per la rampa.",
+            "step": "Nella formula del manuale, allentando la rampa cambia segno, mentre l’attrito agisce ancora contro il moto. Da 0,35 N·m seguono 293,7 N, e da questi 0,2537 N·m."
+          }
+        }
+      },
+      "symbols": {
+        "screwthread_l": "avanzamento della vite per giro: passo per numero di filetti",
+        "screwthread_d2": "diametro medio della filettatura",
+        "screwthread_T": "coppia per stringere",
+        "screwthread_F": "forza di serraggio",
+        "screwthread_d": "diametro della vite",
+        "screwthread_phi": "angolo della rampa",
+        "screwthread_mu": "coefficiente di attrito",
+        "screwthread_Tback": "coppia per allentare",
+        "screwthread_rho": "angolo di attrito, la rampa più ripida che l’attrito nella filettatura trattiene",
+        "screwthread_eta": "parte della coppia che sale la rampa",
+        "screwthread_mustar": "minimo coefficiente di attrito con cui la filettatura da sola tiene"
+      }
+    }
+  }
+}

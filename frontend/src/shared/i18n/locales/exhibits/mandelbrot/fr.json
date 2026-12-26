@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "mandelbrot": {
+      "view_map": "Carte des lieux : en noir, une figure faite d’un cœur et de disques ; autour, des couleurs selon le tour où un lieu s’envole",
+      "view_plane": "Le chemin de z en ligne claire de point en point ; dessous, en noir, les départs qui restent, et un cercle en tirets",
+      "view_near": "Trois courbes suivent tour après tour la même ligne en zigzag et la quittent l’une après l’autre",
+      "at": {
+        "rule": "Prenez un nombre, mettez-le au carré et ajoutez un nombre fixe c. Faites de même avec le résultat, et ainsi de suite. On part de zéro. Avec c = 1 viennent 0, 1, 2, 5, 26 : cela s’envole. Avec c = −1 viennent 0, −1, 0, −1 : cela reste.",
+        "map": "Ici, c peut se trouver sur tout un plan, pas seulement sur la droite des nombres. Pour chaque lieu c, la carte pose la même question. Le noir est ce qui reste : l’ensemble de Mandelbrot. Les couleurs disent à quel tour un lieu s’envole.",
+        "history": "En 1978, Robert Brooks et Peter Matelski ont été les premiers à définir et à dessiner cet ensemble. En 1980, Benoît Mandelbrot en a fait chez IBM des images bien plus fines. Il porte son nom."
+      },
+      "play": {
+        "title": "Reste-t-il ou s’envole-t-il ?",
+        "hint": "Touchez la carte ou glissez dessus. La seconde image montre aussitôt le chemin que prend z en ce lieu. C’est près du bord noir que tout change le plus.",
+        "one": "Un tour",
+        "looks": "Lieux à voir",
+        "look": {
+          "whole": "Ensemble entier",
+          "valley": "Fente",
+          "spiral": "Spirale",
+          "copy": "Petite copie",
+          "end": "Fin des nombres"
+        },
+        "re": "c de côté",
+        "re_hint": "Va aussi loin que la carte. Au-delà de 12 zéros d’agrandissement, le curseur est trop grossier ; il ne reste qu’à toucher la carte.",
+        "im": "c vers le haut",
+        "im_hint": "Au-dessous de zéro se trouve l’image en miroir : l’ensemble est le même en haut et en bas.",
+        "zeros": "Zéros d’agrandissement",
+        "zeros_hint": "3 veut dire mille fois, 6 un million de fois. On agrandit autour du lieu choisi.",
+        "limit": "Tours pour la carte",
+        "limit_hint": "Ce qui est encore là devient noir. Avec trop peu de tours, l’ensemble paraît trop épais.",
+        "shown": "Tours dessinés",
+        "shown_hint": "La seconde image montre ce nombre de pas de z, au plus jusqu’à ce que z s’envole.",
+        "distance_tile": "Distance de z à zéro",
+        "flown_tile": "Tour où z s’envole",
+        "grain_tile": "Nombres par point d’image",
+        "blocks": "Ici, plusieurs points de l’image tombent sur le même nombre. Les blocs ne font pas partie de l’ensemble, ils viennent de l’ordinateur.",
+        "caption_map": "La carte des lieux c. L’anneau est votre lieu. Même couleur, même tour. Après 42 tours, les couleurs recommencent.",
+        "caption_whole": "Le chemin de z, de zéro au point orange. Le cercle en tirets est à 2 de zéro. En noir : les départs encore là après 150 tours.",
+        "caption_dust": "Le chemin de z jusqu’à ce qu’il quitte le cercle en tirets, à 2 de zéro. En noir seraient les départs encore là après 150 tours. Ce qui reste pour toujours n’est ici que poussière.",
+        "status": {
+          "flies": "Ce lieu s’envole : au tour {{rounds}}, z est pour la première fois à plus de 2 de zéro.",
+          "sure": "Ce lieu reste, c’est prouvé : il se trouve dans le grand cœur ou dans le disque à sa gauche.",
+          "sure_one": "Ce lieu reste, c’est prouvé : z finit par se poser en un seul point.",
+          "sure_many": "Ce lieu reste, c’est prouvé : à la fin, z saute à tour de rôle sur {{places}} points.",
+          "still_one": "Après {{rounds}} tours, z est encore là, immobile en un seul point.",
+          "still_many": "Après {{rounds}} tours, z est encore là et saute à tour de rôle sur {{places}} points.",
+          "open": "Après {{rounds}} tours, z est encore là, et aucune répétition n’est visible. Le calcul ne dit pas s’il s’envolera un jour."
+        }
+      },
+      "model": {
+        "plane": "z et c sont des lieux d’un plan. Mettre au carré veut dire ici : multiplier la distance à zéro par elle-même et doubler l’angle. Puis c décale le résultat, et le tour suivant commence.",
+        "rule": "Voilà toute la règle. Le premier lieu de z est zéro.",
+        "numbers": "Pour l’ordinateur, chaque lieu se compose de deux nombres ordinaires : combien de côté, combien vers le haut.",
+        "parts": "Ainsi, les anciens x et y donnent les nouveaux. a et b sont les deux nombres de c.",
+        "far": "Dès que z est à plus de 2 de zéro, il ne revient plus.",
+        "escape": "Cela vaut quand z est au moins aussi loin que c. Au-delà de 2, la parenthèse dépasse 1, et chaque tour emporte z plus loin.",
+        "stay": "L’envol se prouve donc en un nombre fini de tours. Rester, non : ce pourrait être le tour suivant. Il n’y a de formules que pour certaines régions.",
+        "sure": "Les deux premières lignes décrivent le grand cœur, la troisième le disque à sa gauche. Partout ailleurs, le noir de la carte veut seulement dire : encore là après les tours réglés.",
+        "julia": "Dans la seconde image, c reste fixe, et chaque point est un autre départ pour z. Les départs qui ne s’envolent jamais forment l’ensemble de Julia rempli de c. Il est d’un seul tenant exactement quand c appartient à l’ensemble de Mandelbrot. Sinon, il tombe en poussière."
+      },
+      "computed": {
+        "solved": "Pour chacun des 128 000 points de la carte (400 × 320), la page calcule tour après tour, jusqu’à ce que z dépasse 2 ou que les tours réglés soient finis. Votre propre lieu, elle le suit jusqu’à 100 000 tours. Puis elle regarde si z revient au même point en 64 tours de plus au maximum. Dans le grand cœur et le disque voisin, elle ne compte pas : la preuve elle-même y donne un point ou deux.",
+        "honest": "Dans l’ordinateur, un nombre a 53 chiffres binaires. Entre 0,5 et 1, deux voisins sont à 2⁻⁵³ l’un de l’autre, environ un dixième de billiardième. À la spirale, dès un peu moins de 14 zéros, plusieurs points de l’image tombent donc sur le même nombre. Chaque tour est arrondi lui aussi : près du bord, un lieu peut finir autrement qu’avec des nombres exacts.",
+        "grain": "C’est le nombre de nombres de l’ordinateur par point d’image, si le plus grand nombre de la carte est entre 0,5 et 1. Au-dessous de 1, il n’y en a plus pour tous.",
+        "left_out": "Sont laissés de côté les nombres à plus de chiffres, avec lesquels des programmes vont plus loin encore, et les couleurs fondues entre deux tours."
+      },
+      "sweet": {
+        "answer": "La règle est courte, mais elle s’applique sans cesse à son propre résultat. Écrivez dix tours en une seule formule : c y figure déjà à la puissance 512, et après vingt tours à la puissance 524 288. L’image ne montre pas cette seule ligne, mais ce qu’elle est devenue après des centaines de tours.",
+        "degree": "La plus haute puissance de c après n tours. Chaque tour la double.",
+        "near": "À cela s’ajoute le bord. Le lieu 0 de côté et 1 vers le haut s’y trouve exactement, et son z saute sans fin entre deux points. Un millième plus à droite, z s’envole au tour 11, un millionième au tour 19, un milliardième au tour 26. Mille fois plus près ne coûte ici que sept ou huit tours de plus, et cette différence infime décide elle aussi.",
+        "copies": "C’est pourquoi le bord ne finit jamais : il est si tortueux qu’il a la dimension 2, comme une surface, ce qu’a prouvé Mitsuhiro Shishikura. Il contient des copies de toute la figure aussi petites qu’on veut, chacune un peu différente. Le bouton « Petite copie » mène à l’une d’elles. Mais seul l’ensemble des mathématiques est infiniment fin ; l’ordinateur n’en montre jamais qu’un début.",
+        "pi": "Même le nombre pi s’y cache. Dans la fente entre le cœur et le disque, à −0,75 de côté et 0,0001 vers le haut, il faut 31 417 tours. Fois 0,0001, cela fait 3,1417. Plus on est près du point où le cœur et le disque se touchent, plus pi sort exactement.",
+        "chaos_link": "Là aussi, presque rien devient une grande différence :",
+        "kochisland_link": "Un autre bord sans fin, né d’une règle tout aussi courte :",
+        "chaosgame_link": "Et une règle qui tire son motif au sort :"
+      },
+      "near": {
+        "far": "Distance de z à zéro",
+        "round": "Tour",
+        "caption": "En tirets, le lieu sur le bord. En couleur, trois lieux à sa droite : à un millième (10⁻³), un millionième (10⁻⁶) et un milliardième (10⁻⁹). Jusque peu avant l’envol, leurs courbes se superposent."
+      },
+      "symbols": {
+        "z": "lieu de z après n tours",
+        "next": "lieu de z un tour plus tard",
+        "c": "le lieu choisi sur la carte",
+        "x": "z de côté et vers le haut",
+        "new": "les mêmes un tour plus tard",
+        "a": "c de côté et vers le haut",
+        "q": "distance du lieu c au creux du cœur, au carré",
+        "G": "plus haute puissance de c",
+        "n": "nombre de tours",
+        "g": "nombres par point d’image",
+        "w": "largeur de la carte, 400 points"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mandelbrot": {
+          "flight": {
+            "title": "Trois tours avec c = 1",
+            "setting": "c = 1, trois tours.",
+            "reads": "Mettre au carré et ajouter 1, trois fois.",
+            "why": "Vérifie la règle elle-même : après trois tours, z est à 5."
+          },
+          "two": {
+            "title": "Va-et-vient avec c = −1",
+            "setting": "c = −1.",
+            "reads": "La suite se répète après deux tours.",
+            "why": "Vérifie le calcul tour après tour : z ne passe que par 2 points."
+          },
+          "rabbit": {
+            "title": "Le lapin de Douady",
+            "setting": "c = −0,123 de côté, 0,745 vers le haut.",
+            "reads": "Nombre de points entre lesquels z saute à la fin.",
+            "why": "Vérifie un lieu hors du cœur et du grand disque : d’après la littérature, sa région a 3 points."
+          },
+          "cusp": {
+            "title": "Tout près du creux",
+            "setting": "c = 0,2501, à un dix-millième du creux du cœur.",
+            "reads": "Tour où z dépasse 2.",
+            "why": "Vérifie le compte des tours : la littérature donne 312."
+          },
+          "valley": {
+            "title": "Pi dans la fente",
+            "setting": "c = −0,75 de côté, 0,0001 vers le haut.",
+            "reads": "Tours fois la distance au milieu de la fente.",
+            "why": "Vérifie 31 417 tours d’affilée : le produit est 3,1417 et, d’après la littérature, tend vers pi quand la distance diminue."
+          },
+          "grain": {
+            "title": "Nombres par point d’image",
+            "setting": "À la spirale, 13 zéros d’agrandissement.",
+            "reads": "Largeur d’un point d’image divisée par l’écart entre deux nombres.",
+            "why": "Vérifie à quel point la fin des nombres est proche : il en reste 6,76 par point.",
+            "step": "Non agrandie, la carte a une largeur de 3, donc ici 3 · 10⁻¹³, partagée en 400 points. La source donne l’écart entre deux nombres de 2ⁿ à 2ⁿ⁺¹ : 2ⁿ⁻⁵². Le plus grand nombre de la carte est 0,7757, entre 2⁻¹ et 1. L’écart est donc 2⁻⁵³."
+          }
+        }
+      },
+      "symbols": {
+        "mandelbrot_z3": "distance de z à zéro après trois tours",
+        "mandelbrot_p": "nombre de points où z saute à la fin",
+        "mandelbrot_N": "tour où z s’envole",
+        "mandelbrot_e": "distance au milieu de la fente",
+        "mandelbrot_g": "nombres par point d’image"
+      }
+    }
+  }
+}

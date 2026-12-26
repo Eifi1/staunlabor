@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "hundredflood": {
+      "at": {
+        "houses": "Cent maisons se dressent au bord de cent rivières, chacune au bord de la sienne. Toutes sont si haut que seule une crue centennale les atteint. On appelle ainsi un débit qui est atteint ou dépassé chaque année avec une chance de 1 %.",
+        "do": "Laissez passer trente ans et comptez les maisons qui ont eu les pieds dans l’eau. La crue attend-elle la centième année ? Et comment sait-on quelle est la taille d’une crue centennale ?"
+      },
+      "street": {
+        "view": "Cent petites maisons en dix rangées ; celles qui ont déjà été dans l’eau sont pleines",
+        "year": "Année {{year}} sur {{years}}"
+      },
+      "play": {
+        "title": "Cent maisons, cent rivières",
+        "hint": "Au départ, les années passent une à une. Si vous bougez un curseur, vous voyez aussitôt le résultat après toutes les années.",
+        "caption": "Pleine : cette maison a déjà été dans l’eau. Un nombre à côté dit combien de fois, s’il y en a eu plus d’une. La bande d’eau montre qui est touché cette année.",
+        "next": "D’autres rivières",
+        "years": "Temps au bord de l’eau",
+        "years_unit": "ans",
+        "period": "Maisons à l’abri jusqu’à la crue de",
+        "period_hint": "100 ans veut dire : ce débit est atteint en moyenne une fois en cent ans, donc chaque année avec une chance de 1 sur 100.",
+        "drift": "La rivière monte",
+        "drift_unit": "m³/s par an",
+        "drift_hint": "Toutes les crues se décalent d’autant à chaque année. Les maisons restent où elles sont. À 0, la rivière reste comme elle était."
+      },
+      "status": {
+        "before": "Aucune année n’est encore passée. Temps au bord de l’eau, en années : {{years}}. Ensuite, on attend en moyenne {{expected}} maisons sur 100 qui ont été dans l’eau.",
+        "after": "Année {{year}} : sur 100 maisons, {{wet}} ont déjà été dans l’eau, plusieurs fois : {{again}}. En moyenne, on en attend {{expected}}."
+      },
+      "figures": {
+        "house_title": "Une maison pendant ce temps",
+        "never": "Aucune crue",
+        "once": "Exactement une",
+        "more": "Deux ou plus",
+        "level": "La maison est au-dessus d’un débit de",
+        "last": "La dernière année, ce débit vient tous les",
+        "years": "ans",
+        "record_title": "La crue de {{period}} ans",
+        "estimate": "Estimé d’après les mesures",
+        "truth": "Vrai, dans le modèle",
+        "period": "Le débit estimé vient en vérité tous les",
+        "rarer": "Le débit estimé vient moins souvent que tous les",
+        "mean": "Moyenne des mesures",
+        "spread": "Dispersion des mesures"
+      },
+      "record": {
+        "view": "Barres pour le plus grand débit de chaque année mesurée, avec le débit qu’on en estime et le vrai",
+        "title": "D’où vient le nombre",
+        "hint": "De chaque année, on garde le plus grand débit. On en estime une crue que, le plus souvent, personne n’a encore mesurée. Sa rareté se règle plus haut, près des maisons.",
+        "caption": "La bande claire : sur 100 séries de {{measured}} ans, 95 donnent une estimation entre {{low}} et {{high}} m³/s. La rivière est ici toujours la même et ne monte pas.",
+        "next": "D’autres années mesurées",
+        "flow": "Débit, m³/s",
+        "years": "{{measured}} années mesurées",
+        "measured": "plus grand débit de l’année",
+        "estimate": "estimé",
+        "truth": "vrai",
+        "slider": "On a mesuré pendant",
+        "slider_hint": "Quelqu’un a mesuré la rivière pendant autant d’années."
+      },
+      "century": {
+        "view": "Courbe de la chance d’au moins une crue centennale sur cent ans, avec une droite jusqu’à 100 %",
+        "chance": "Chance, en %",
+        "years": "Années au bord de l’eau",
+        "percent": "{{value}} %",
+        "truth": "au moins une crue centennale",
+        "calendar": "si elle suivait le calendrier",
+        "caption": "Après 30 ans, c’est 26 %, après 69 ans la moitié, après 100 ans 63 %. Elle ne devient jamais certaine."
+      },
+      "model": {
+        "intro": "Chaque année est comme un billet tiré parmi cent, dont un est la crue. Ensuite, le billet retourne dans l’urne. La rivière ne se rappelle pas quand la dernière a eu lieu.",
+        "chance": "La chance d’au moins une crue en n années. La parenthèse contient la chance qu’une année reste sèche ; on la multiplie par elle-même, une fois par année. Ce qui manque pour faire 1 est la chance cherchée.",
+        "example": "Pour T = 100 et n = 30, la maison reste au sec avec la chance 0,99³⁰ = 0,74. Dans 26 cas sur 100, elle est donc au moins une fois dans l’eau.",
+        "river": "La taille de la crue vient de la distribution des plus grands débits de chaque année. Nous prenons les trois nombres que l’Office fédéral suisse de l’environnement (OFEV) a trouvés pour le Rhin à Bâle d’après les années 1870 à 2015 : 2583 m³/s, 587 m³/s et −0,0525. Pour 100 ans, cela donne 4982 m³/s.",
+        "drift": "Si la rivière monte, chaque année a sa propre chance. On multiplie les années sèches une à une.",
+        "reading": "Voici comment on estime à partir de quelques années : on cherche la distribution qui porte le nom d’Emil Julius Gumbel et qui a la même moyenne et la même dispersion que les mesures, puis on y lit la crue rare. Pour 100 ans, c’est la moyenne plus 3,14 dispersions.",
+        "bus_link": "Que le hasard n’a pas de mémoire se remarque aussi à l’arrêt de bus :"
+      },
+      "symbols": {
+        "P": "chance d’au moins une crue, de 0 à 1",
+        "T": "période de retour : la crue vient en moyenne tous les T ans",
+        "n": "nombre d’années",
+        "q": "débit qu’atteint la crue de T ans, en m³/s",
+        "L": "grandeur auxiliaire, presque 1/T quand T est grand",
+        "mu": "position de la distribution, en m³/s",
+        "sigma": "largeur de la distribution, en m³/s",
+        "xi": "forme de la distribution, un nombre pur ; au-dessous de 0, il y a une limite supérieure",
+        "p": "chance d’une crue la première, la deuxième, … la n-ième année",
+        "estimate": "débit estimé de la crue de T ans, en m³/s",
+        "m": "moyenne des années mesurées, en m³/s",
+        "s": "dispersion des années mesurées (écart type), en m³/s",
+        "gamma": "constante d’Euler, 0,5772"
+      },
+      "computed": {
+        "houses": "Pour chaque maison et chaque année, le navigateur tire un nombre au hasard. S’il est au-dessous de la chance de cette année, la maison est dans l’eau. Si la rivière monte, toute la distribution se décale chaque année d’autant vers le haut, et la chance augmente.",
+        "record": "La série de mesures est tirée de la même distribution que les crues. Pour la bande claire, on tire 1000 séries de ce genre, on fait une estimation avec chacune et on en écarte 25 à chaque bout.",
+        "bias": "La distribution de Gumbel n’a pas de nombre pour la forme, la rivière du modèle en a un. Les estimations sont donc en moyenne trop hautes d’environ 2 %, même après de longues mesures.",
+        "left_out": "Bien des choses manquent : les maisons d’une même rivière sont touchées ensemble, les années humides et sèches ne se suivent pas toujours indépendamment, et les barrages, les lacs et les travaux changent une rivière. Que les cent rivières soient toutes comme le Rhin à Bâle est notre choix."
+      },
+      "sweet": {
+        "answer": "Une fois en cent ans en moyenne, mais pas selon un horaire. Chaque année a la même chance de 1 %, même celle qui suit une crue. Qui additionne les chances trouve 30 % pour trente ans. Or c’est 26 % : certaines maisons sont touchées deux fois, d’autres sont épargnées en échange.",
+        "century": "En cent ans exactement, il n’y a aucune crue centennale avec une chance de 37 %, une seule avec 37 %, deux ou plus avec 26 %.",
+        "passau": "À quel point c’est irrégulier en réalité, les repères de crue de Passau, au bord du Danube, le montrent. Entre des crues de la taille d’une centennale, il s’y est écoulé depuis 1501 une fois 37 ans et une fois 192 ans, pour autant qu’elles aient été notées.",
+        "few_years": "La taille elle-même est incertaine. Pour le Rhin à Bâle, l’OFEV a estimé 4982 m³/s d’après 146 ans, avec un intervalle de confiance de 4474 à 5489. D’après les seules 21 années de 1995 à 2015, c’est devenu 5439, avec 3725 à 7154. Dans notre modèle, pour 95 séries de mesures sur 100 couvrant 21 ans, le débit estimé vient en fait tous les 19 ans à tous les 1700 ans ; la bande claire va jusque-là.",
+        "drift": "Et le calcul suppose que l’avenir ressemble au passé. Dans une variante avec tendance, l’OFEV a trouvé pour 1870 à 2015 une hausse de 3,57 m³/s par an. Mais la première correction des eaux du Jura (jusqu’en 1891), qui a modifié le fleuve, tombe aussi dans ces années. Si la hausse continuait cent ans, la crue jusqu’à laquelle notre maison est à l’abri viendrait à la fin tous les 47 ans. C’est un exemple de calcul et non une prévision : ce que le climat fait à une rivière change d’un lieu à l’autre.",
+        "poll_link": "Combien on apprend de peu d’échantillons, voyez aussi :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hundredflood": {
+          "thirty": {
+            "title": "Trente ans : 26 %",
+            "setting": "Maisons à l’abri jusqu’à la crue de 100 ans, 30 ans au bord de l’eau, pas de hausse.",
+            "reads": "100 % moins « Aucune crue ».",
+            "why": "Vérifie la formule de base. À la main : 0,99³⁰ = 0,7397, donc 26,03 %."
+          },
+          "twice": {
+            "title": "Cent ans : 26 % pour deux ou plus",
+            "setting": "Maisons à l’abri jusqu’à la crue de 100 ans, 100 ans au bord de l’eau, pas de hausse.",
+            "reads": "« Deux ou plus ».",
+            "why": "Vérifie comment les crues se répartissent entre aucune, une et plusieurs. À la main : 100 − 36,60 − 36,97 = 26,42 %."
+          },
+          "basel_100": {
+            "title": "Le Rhin à Bâle : 4982 m³/s",
+            "setting": "Maisons à l’abri jusqu’à la crue de 100 ans.",
+            "reads": "Le débit au-dessus duquel est la maison.",
+            "why": "Vérifie la rivière avec le tableau de l’Office fédéral suisse de l’environnement. Il arrondit au m³/s entier, d’où les 0,02 % admis."
+          },
+          "basel_300": {
+            "title": "Tous les 300 ans : 5475 m³/s",
+            "setting": "Maisons à l’abri jusqu’à la crue de 300 ans.",
+            "reads": "Le débit au-dessus duquel est la maison.",
+            "why": "Vérifie la forme de la distribution très loin : trois fois plus rare n’est qu’un dixième plus grand. Le tableau arrondit, d’où les 0,02 % admis."
+          },
+          "drift": {
+            "title": "La rivière monte : tous les 47 ans",
+            "setting": "Maisons à l’abri jusqu’à la crue de 100 ans, 100 ans au bord de l’eau, hausse de 3,57 m³/s par an.",
+            "reads": "Tous les combien d’ans vient ce débit la dernière année.",
+            "why": "Vérifie qu’une petite hausse rend une crue rare bien plus fréquente.",
+            "step": "L’OFEV donne une distribution sans tendance et, dans une seconde variante, la hausse. La page applique cette hausse à la distribution sans tendance ; avec les seuls nombres de la seconde variante, ce serait 50 ans. La centième année, 99 années de hausse ont passé, 353 m³/s. Vue de la rivière, la maison est d’autant plus bas ; sa hauteur mise dans la distribution donne la chance de la dernière année, et 1 divisé par elle les années."
+          },
+          "reading": {
+            "title": "Lu sur 21 ans",
+            "setting": "21 ans mesurés, les années du début de la page, crue de 100 ans.",
+            "reads": "« Estimé d’après les mesures ».",
+            "why": "Vérifie l’estimation avec la moyenne et la dispersion affichées à côté.",
+            "step": "La source donne la largeur, 0,78 fois la dispersion, et le débit pour chaque chance. Ensemble : la moyenne plus 3,137 dispersions, 2743,2 + 3,137 · 667,9 = 4838 m³/s."
+          }
+        }
+      },
+      "symbols": {
+        "hundredflood_P": "Chance cherchée",
+        "hundredflood_q": "Débit de la crue, en m³/s",
+        "hundredflood_L": "Grandeur auxiliaire",
+        "hundredflood_T": "Nombre moyen d’années entre deux crues pareilles, la centième année",
+        "hundredflood_h": "Débit au-dessus duquel est la maison, 4981,66 m³/s",
+        "hundredflood_h100": "Le même débit vu de la rivière montée, en m³/s",
+        "hundredflood_z": "Grandeur auxiliaire",
+        "hundredflood_m": "Moyenne des mesures, en m³/s",
+        "hundredflood_s": "Dispersion des mesures, en m³/s",
+        "hundredflood_estimate": "Débit estimé, en m³/s",
+        "hundredflood_k": "Autant de dispersions au-dessus de la moyenne"
+      }
+    }
+  }
+}

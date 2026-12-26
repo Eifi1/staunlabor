@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "eulersolid": {
+      "view_solid": "Le solide dans l’espace, avec ses coupes et ses toits",
+      "view_ring": "Un anneau carré percé d’un trou au milieu, avec ses coupes et ses toits",
+      "view_tally": "Deux barres : en haut, sommets et faces bout à bout, en dessous, les arêtes",
+      "view_shares": "Part d’une face : triangle un demi, carré un tiers, pentagone un sixième, hexagone zéro, heptagone moins un sixième",
+      "at": {
+        "count": "Un cube a 8 sommets, 12 arêtes et 6 faces. 8 moins 12 plus 6 donne 2. Pour le tétraèdre, une pyramide de quatre triangles, c’est 4 moins 6 plus 4 : encore 2.",
+        "here": "Ici, vous coupez des sommets et posez des toits plats. Sommets, arêtes et faces se multiplient. Essayez de changer le 2. Avec l’anneau, vous trouverez autre chose."
+      },
+      "play": {
+        "title": "Coupez et construisez",
+        "hint": "Choisissez un solide, coupez des sommets et posez des toits. Le bouton « Ballon » coupe les douze sommets de l’icosaèdre.",
+        "start": "Tourner",
+        "football": "Ballon",
+        "solid": "Solide",
+        "solids": {
+          "tetrahedron": "Tétraèdre",
+          "cube": "Cube",
+          "octahedron": "Octaèdre",
+          "dodecahedron": "Dodécaèdre",
+          "icosahedron": "Icosaèdre",
+          "ring": "Anneau"
+        },
+        "cuts": "Sommets coupés",
+        "cuts_hint": "De haut en bas. Sur l’anneau, seuls les huit sommets extérieurs s’enlèvent d’une coupe plane.",
+        "roofs": "Toits posés",
+        "roofs_hint": "Chaque toit est une pyramide plate. Il repose sur l’une des faces d’origine.",
+        "yaw": "En faire le tour",
+        "yaw_hint": "Ne tourne que votre regard.",
+        "tilt": "D’en haut ou d’en bas",
+        "tilt_hint": "En dessous de zéro, vous voyez le solide d’en bas.",
+        "caption_solid": "Faces d’origine, coupes et toits ont chacun leur couleur.",
+        "caption_ring": "En haut et en bas, l’anneau a quatre faces. Une face unique autour du trou serait elle-même trouée, et le compte ne serait plus valable.",
+        "caption_tally": "En haut, sommets et faces bout à bout, en dessous, les arêtes. En pointillé, ce qui manque aux arêtes.",
+        "corners_tile": "Sommets",
+        "edges_tile": "Arêtes",
+        "faces_tile": "Faces",
+        "status": {
+          "sum": "{{v}} sommets − {{e}} arêtes + {{f}} faces = {{x}}.",
+          "solid": "Le 2 reste, quel que soit le nombre de sommets coupés et de toits posés.",
+          "ring": "Un trou traverse l’anneau. C’est pourquoi il reste ici 0 au lieu de 2, même avec des coupes et des toits.",
+          "ball": "Rien que des pentagones et des hexagones, trois faces à chaque sommet. Pentagones : {{five}}, hexagones : {{six}}.",
+          "dome": "Rien que des triangles. Sommets à cinq triangles : {{five}}, sommets à six : {{six}}."
+        }
+      },
+      "tally": {
+        "corners": "Sommets",
+        "edges": "Arêtes",
+        "faces": "Faces",
+        "balance": "Il reste"
+      },
+      "shares": {
+        "caption": "Si trois faces se rencontrent à chaque sommet : en haut, ce qu’une face apporte à la somme, en dessous, combien il en faut pour faire 2. Avec les seuls hexagones, on n’y arrive jamais."
+      },
+      "model": {
+        "count": "Un solide à faces planes a des sommets, des arêtes entre eux, et des faces. On compte les trois. La règle vaut pour les solides sans trou et sans cavité à l’intérieur, dont les faces n’ont pas de trou non plus.",
+        "balance": "Sommets moins arêtes plus faces donne 2.",
+        "moves": "Une coupe change les trois nombres, mais toujours de façon assortie. Si trois arêtes se rejoignaient au sommet coupé, il s’ajoute deux sommets, trois arêtes et une face.",
+        "cut": "Une coupe à un sommet de q arêtes : au lieu d’un sommet il y en a q, et il s’ajoute q arêtes et une face. La somme ne change pas.",
+        "roof": "Un toit sur une face à n sommets : un sommet de plus, n arêtes de plus, et n faces au lieu d’une. Cela aussi s’annule.",
+        "why": "Que ce soit 2 pour tout solide de ce genre, une preuve de Cauchy de 1811 le montre. Enlevez en pensée une face et étalez le reste à plat. Divisez toutes les faces en triangles et enlevez ceux-ci en partant du bord. Aucune étape ne change la somme. À la fin, il reste un triangle : 3 moins 3 plus 1 donne 1. Avec la face enlevée, cela fait 2.",
+        "hole": "L’anneau ne s’étale pas ainsi, car un trou le traverse. Son compte donne 0. Chaque trou supplémentaire de ce genre enlève encore 2.",
+        "ring": "Avec g trous qui traversent le solide, il reste 2 moins 2g. Sans trou, cela fait 2, pour l’anneau 0.",
+        "pattern": "Sur le ballon de pentagones et d’hexagones, trois faces se rencontrent à chaque sommet et deux à chaque arête. En partageant équitablement, chaque face possède un tiers de chacun de ses sommets et la moitié de chacune de ses arêtes.",
+        "share": "Voici ce qu’une face à n sommets apporte à la somme : un pentagone un sixième, un hexagone rien.",
+        "pentagons": "La somme doit être 2, et seuls les pentagones apportent quelque chose. Il y en a donc douze.",
+        "regular": "La même règle limite les solides réguliers. Toutes leurs faces ont le même nombre de sommets, et à chaque sommet se rejoignent autant d’arêtes.",
+        "five": "Le côté gauche doit dépasser un demi. Avec au moins 3 sommets et au moins 3 arêtes, cela n’est possible que de cinq façons : tétraèdre, cube, octaèdre, dodécaèdre et icosaèdre."
+      },
+      "computed": {
+        "counted": "La page ne se sert pas de la formule. Elle construit le solide à partir de sommets et de faces, coupe et ajoute, puis recompte chaque sommet, chaque arête et chaque face.",
+        "shape": "Chaque coupe passe au tiers de l’arête la plus courte. L’icosaèdre devient ainsi un ballon aux faces toutes régulières. Pour le compte, la profondeur est sans importance, tant que deux coupes ne se touchent pas.",
+        "left_out": "Sont laissés de côté les solides avec une cavité à l’intérieur, ceux à plusieurs trous et ceux dont les faces se traversent. Un vrai ballon est de plus gonflé et rond. On compte alors ses coutures."
+      },
+      "sweet": {
+        "answer": "Il faut douze pentagones parce que chacun n’apporte qu’un sixième à la somme et que le résultat doit être 2. Les hexagones n’apportent rien. Cela vaut dès que toutes les faces sont des pentagones ou des hexagones et que trois se rencontrent à chaque sommet.",
+        "hexagons": "Le nombre d’hexagones est presque libre : n’importe lequel, sauf exactement un. Sans hexagone, c’est le dodécaèdre, avec 20, le ballon classique. La nature construit aussi ainsi. Dans la molécule C60, 60 atomes de carbone occupent les sommets d’un tel ballon.",
+        "dome": "Échangez sommets et faces, et vous arrivez aux dômes faits de triangles. Posez un toit sur les douze faces du dodécaèdre : à 12 sommets se rencontrent cinq triangles, à 20 autres six. Des boules plus fines faites de triangles en ont elles aussi le plus souvent six partout, et cinq à douze sommets seulement.",
+        "balls": "Tous les ballons ne sont pas cousus ainsi. Le Telstar, avec 12 pentagones noirs et 20 hexagones blancs, était le ballon de la Coupe du monde de 1970 ; aujourd’hui, il existe des ballons aux pièces tout autres. Dans son motif, les pentagones ne touchent que des hexagones, et autour de chaque hexagone, pentagones et hexagones alternent. Si trois pièces se rencontrent à chaque sommet, il n’existe que ce seul motif de ce genre ; s’il pouvait y en avoir plus, il y en aurait une infinité.",
+        "history": "Pour les solides réguliers, Francesco Maurolico a noté la règle dès 1537, dans un manuscrit resté inédit. Leonhard Euler l’a publiée sous une forme plus générale en 1758 ; il n’a pas pu la démontrer rigoureusement. Elle porte pourtant son nom.",
+        "honeycomb_link": "Les hexagones seuls ne font pas une boule, mais un rayon de miel plat :",
+        "spacefill_link": "Lesquels de ces solides s’assemblent sans laisser de vide :"
+      },
+      "symbols": {
+        "V": "Nombre de sommets",
+        "E": "Nombre d’arêtes",
+        "F": "Nombre de faces",
+        "q": "Nombre d’arêtes à un sommet",
+        "n": "Nombre de sommets d’une face",
+        "P": "Nombre de pentagones",
+        "g": "Nombre de trous qui traversent le solide"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "eulersolid_V": "Nombre de sommets",
+        "eulersolid_E": "Nombre d’arêtes",
+        "eulersolid_F": "Nombre de faces",
+        "eulersolid_q": "Nombre d’arêtes à un sommet",
+        "eulersolid_n": "Nombre de sommets d’une face",
+        "eulersolid_P": "Nombre de pentagones",
+        "eulersolid_H": "Nombre d’hexagones",
+        "eulersolid_V5": "Nombre de sommets à cinq triangles"
+      },
+      "cases": {
+        "eulersolid": {
+          "convex": {
+            "title": "Coupé et surmonté",
+            "setting": "Un dodécaèdre, 7 sommets coupés, 5 toits posés.",
+            "reads": "Sommets moins arêtes plus faces.",
+            "why": "Vérifie le compte sur le solide modifié avec la règle d’Euler : 2."
+          },
+          "ring": {
+            "title": "L’anneau",
+            "setting": "L’anneau carré, entier.",
+            "reads": "Sommets moins arêtes plus faces.",
+            "why": "Vérifie qu’un solide percé d’un trou donne 0."
+          },
+          "corners": {
+            "title": "Les sommets du ballon",
+            "setting": "Un icosaèdre, les douze sommets coupés.",
+            "reads": "Le nombre de sommets.",
+            "why": "Vérifie le solide coupé avec la littérature : 60 sommets."
+          },
+          "pentagons": {
+            "title": "Les pentagones du ballon",
+            "setting": "Un icosaèdre, les douze sommets coupés.",
+            "reads": "Le nombre de faces à cinq sommets.",
+            "why": "Vérifie la réponse à la question de la page : 12."
+          },
+          "dome": {
+            "title": "La boule de triangles",
+            "setting": "Un dodécaèdre, un toit sur chacune de ses douze faces.",
+            "reads": "Le nombre de sommets où se rencontrent cinq triangles.",
+            "why": "Vérifie les sommets particuliers des dômes avec la littérature : 12."
+          },
+          "regular": {
+            "title": "Les arêtes de l’icosaèdre",
+            "setting": "Un icosaèdre entier.",
+            "reads": "Le nombre d’arêtes.",
+            "why": "Vérifie le solide compté avec la formule : 30 arêtes.",
+            "step": "La source donne l’équation pour les solides réguliers. Ici, les faces ont 3 sommets et 5 arêtes se rejoignent à chaque sommet ; résolue pour le nombre d’arêtes, elle donne 30."
+          }
+        }
+      }
+    }
+  }
+}

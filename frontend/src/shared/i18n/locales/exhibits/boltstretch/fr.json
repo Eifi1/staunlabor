@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "boltstretch": {
+      "at": {
+        "nut": "Deux plaques, un boulon, un écrou. Vous serrez l’écrou avec une clé. Une fois qu’il tient bien, on aimerait glisser un tube sur la clé et tourner encore un peu.",
+        "page": "Ici, vous pouvez. Allongez la clé, tirez plus ou moins fort et accrochez une charge aux plaques. La page montre ce qu’en pense le boulon."
+      },
+      "view_scene": "Un boulon et son écrou tiennent deux plaques vues en coupe, une clé sur l’écrou. À côté, les forces ; dessous, une barre qui montre à quel couple l’assemblage s’ouvre, tient, le boulon s’allonge pour de bon ou casse",
+      "view_friction": "Six barres : la force avec laquelle le même couple serre les plaques quand le coefficient de frottement va de 0,08 à 0,30",
+      "scene": {
+        "hand": "{{newton}} N à {{cm}} cm",
+        "bolt": "Le boulon tire avec",
+        "joint": "Les plaques pressent avec",
+        "load": "La charge tire avec",
+        "torque": "Couple : {{nm}} N·m"
+      },
+      "zones": {
+        "opens": "la charge les écarte",
+        "holds": "tient",
+        "gives": "reste allongé",
+        "snaps": "casse"
+      },
+      "rows": {
+        "title": "Force de serrage à {{nm}} N·m",
+        "needed": "il faut : {{kn}} kN",
+        "snapped": "casse"
+      },
+      "play": {
+        "title": "Serrez",
+        "hint": "Allongez la clé centimètre par centimètre.",
+        "size": "Boulon",
+        "grade": "Classe de qualité",
+        "caption": "La clé est dessinée à l’échelle ; au-delà de 16 cm, un tube est glissé dessus. La croix dans le cercle est la main, qui tire vers le fond de l’image. L’écart entre les plaques n’est pas calculé. Si le repère est tout à droite, le couple a cette valeur ou davantage.",
+        "spanner_cm": "Longueur de la clé",
+        "spanner_cm_hint": "Du centre de l’écrou à la main.",
+        "hand_n": "Traction de la main",
+        "hand_n_hint": "150 N, c’est ce que pèse une charge de 15 kg.",
+        "load_kn": "Charge sur l’assemblage",
+        "load_kn_hint": "Écarte les plaques une fois l’écrou serré. 10 kN, c’est à peu près le poids d’une tonne.",
+        "friction": "Coefficient de frottement",
+        "friction_hint": "Dans le filet et sous l’écrou. Petit si c’est huilé, grand si c’est sec et rugueux.",
+        "clamp_tile": "force de serrage sans charge",
+        "open_tile": "charge qui écarte les plaques",
+        "stretch_tile": "allongement élastique du boulon",
+        "used_tile": "contrainte, 100 % est la limite élastique",
+        "share_tile": "part du couple qui tend le boulon",
+        "least_tile": "minimum nécessaire",
+        "give_tile": "reste allongé dès",
+        "snap_tile": "casse dès",
+        "snapped": "cassé",
+        "status": {
+          "holds": "Il tient. Le boulon serre les plaques avec {{clamp}} kN, le poids de {{tonnes}} tonnes. Sous la charge de {{load}} kN, il en reste {{joint}} kN.",
+          "opens": "Trop lâche : la charge de {{load}} kN ouvre l’assemblage. Il faudrait au moins {{least}} N·m, vous avez {{nm}} N·m.",
+          "gives": "Trop serré : avec {{nm}} N·m, le boulon s’allonge pour de bon. Ici, cela commence à {{give}} N·m, et à {{snap}} N·m il casse.",
+          "snaps": "Cassé. Ici, le boulon supporte au plus {{snap}} N·m, vous avez {{nm}} N·m.",
+          "none": "Ici, aucun couple ne convient. Pour que la charge de {{load}} kN n’ouvre rien, il faudrait {{least}} N·m, mais le boulon s’allonge pour de bon dès {{give}} N·m.",
+          "weak": "Ce boulon est trop faible : la charge de {{load}} kN à elle seule l’allonge pour de bon ou le casse, quel que soit le serrage."
+        }
+      },
+      "model": {
+        "intro": "Un boulon est un ressort très raide. L’écrou grimpe le long du filet et allonge le boulon, de 0,09 mm au début de cette page. Le boulon veut revenir et presse les plaques l’une contre l’autre. Cette force s’appelle force de serrage ou précharge.",
+        "clamp": "La force de serrage : le couple, divisé par le diamètre et par un nombre qui contient surtout le frottement.",
+        "spring": "Les plaques aussi font ressort, mais en bien plus raide ; la page les prend cinq fois plus raides. Quand une charge tire sur l’assemblage, le boulon s’allonge un peu et les plaques se détendent un peu. Ils se partagent la charge.",
+        "shared": "Ce que porte le boulon sous la charge tant que les plaques se touchent. Sa part n’est ici que d’un sixième : de 10 kN, il ressent 1,7 kN.",
+        "opens": "La charge qui écarte les plaques. Avec les nombres du début, c’est 20,7 kN. Au-delà, le boulon porte seul toute la charge.",
+        "stress": "Ce que le boulon doit supporter. Le serrage ne fait pas que le tirer, il le tord aussi, et les deux s’ajoutent.",
+        "grade": "Sur la tête est inscrit ce qu’il supporte, par exemple 8.8. Le premier nombre multiplié par cent est la résistance à la traction, 800 MPa : là, il casse. Le second dit à quelle part de celle-ci il s’allonge pour de bon : à 0,8, soit 640 MPa. Jusque-là, il revient comme un ressort.",
+        "link_screwthread": "Pourquoi l’écrou ne revient pas tout seul :",
+        "link_straingauge": "Un autre métal qui s’allonge sous une charge sans qu’on le voie :"
+      },
+      "computed": {
+        "how": "La page calcule avec des formules, sans pas de temps. La main et la clé donnent le couple, et celui-ci la force de serrage et la contrainte. Les trois limites de la barre sont les mêmes formules, résolues pour le couple.",
+        "factor": "Le nombre entre le couple et la force de serrage. La première partie est le filet vu comme une rampe avec frottement, la seconde le frottement sous l’écrou.",
+        "twist": "À quel point le serrage tord le boulon, comparé à la traction.",
+        "stretch": "L’allongement du boulon tant qu’il fait ressort. On compte 40 mm de longueur tendue, filetée partout.",
+        "sources": "La formule du couple et le facteur cinq pour la raideur des plaques figurent dans un manuel de la NASA de 1990. Traction et torsion sont réunies comme dans la directive VDI 2230. Les tables établies selon elle utilisent le plus souvent 90 % de la limite élastique ; la page rejoint une telle table, pour un M8 et un M12, à un peu plus d’un pour cent près au maximum.",
+        "left_out": "Non pris en compte : qu’un filet peut s’arracher, que les surfaces se tassent et que la force de serrage baisse, que les plaques peuvent être tendres et que les boulons se fatiguent sous une charge qui varie. La page ne calcule pas de combien un boulon s’allonge pour de bon ; au-delà de la limite élastique, elle laisse simplement la force croître avec le couple. Dans ce calcul, la torsion du serrage reste entière dans le boulon ; en réalité, une partie disparaît. Pour de vrais assemblages, ce sont les indications du fabricant qui comptent, pas cette page."
+      },
+      "sweet": {
+        "answer": "Un boulon est assez serré quand la charge n’écarte pas les plaques, et pas trop tant qu’il revient encore comme un ressort. Entre les deux se trouve une fenêtre. Pour le boulon du début, sous 10 kN de charge, elle va de 10,9 à 25,2 N·m.",
+        "lever": "Avec une clé de 15 cm et 150 N à la main, vous êtes à 22,5 N·m, bien dans la fenêtre. Le boulon presse alors 115 fois plus fort que votre main ne tire. Dans ce modèle, sous 10 kN de charge et avec un frottement de 0,12, il s’allonge pour de bon avec 17 cm et casse avec 22 cm. Voilà pourquoi le tube est si dangereux : la main ne tire pas plus fort qu’avant.",
+        "friction": "Le second piège ne se voit pas. Ici, 15 % seulement du couple tendent le boulon ; le frottement en mange 85 %. S’il change un peu, la force de serrage change beaucoup. Voici votre couple sur six boulons pareils, de bien huilé à sec :",
+        "caption": "À gauche le coefficient de frottement, à droite la force de serrage. La ligne en tirets est le minimum que demande la charge. Les couleurs sont celles de la barre du haut : bleu s’ouvre, vert tient, orange reste allongé, rouge casse.",
+        "scatter": "Avec les nombres du début, le boulon huilé presse avec 24,1 kN et s’allonge pour de bon ; le plus sec, avec 7,6 kN, et s’ouvre. C’est plus du triple, pour le même couple. Une clé dynamométrique ne mesure donc pas la force avec laquelle le boulon presse. Un rapport des laboratoires Sandia lui donne ±35 % sur des boulons secs et ±25 % sur des boulons lubrifiés.",
+        "why": "Et pourquoi serrer si fort ? Tant que les plaques se touchent, le boulon ne reçoit qu’une petite part de chaque charge. Si la charge varie, il le sent à peine et dure plus longtemps. Dans un assemblage lâche, le boulon porte chaque variation en entier."
+      },
+      "symbols": {
+        "T": "couple sur l’écrou : traction de la main fois longueur de la clé",
+        "F": "force de serrage",
+        "K": "nombre pour le filet et le frottement, 0,16 au début",
+        "d": "diamètre du boulon",
+        "d2": "diamètre moyen du filet",
+        "d0": "diamètre de la section résistante",
+        "phi": "angle du filet déroulé en rampe",
+        "rho": "angle de frottement dans le filet",
+        "A": "section résistante, la surface du boulon qui porte",
+        "k": "torsion rapportée à la traction",
+        "L": "charge sur l’assemblage",
+        "C": "part de la charge que porte le boulon, ici un sixième",
+        "FS": "force dans le boulon sous la charge",
+        "Lstar": "charge qui écarte les plaques",
+        "sigma": "contrainte due à la traction et à la torsion",
+        "mu": "coefficient de frottement",
+        "dl": "allongement du boulon",
+        "l": "longueur tendue, 40 mm",
+        "E": "module d’élasticité de l’acier, 210 GPa"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boltstretch": {
+          "table": {
+            "title": "21,6 N·m tendent un M8 à 19,1 kN",
+            "setting": "M8, classe 8.8, frottement 0,10, 135 N à 16 cm, sans charge.",
+            "reads": "« force de serrage sans charge ».",
+            "why": "Vérifie le passage du couple à la force de serrage sur la table d’un fabricant. La page trouve 19,3 kN ; elle compte un anneau un peu plus petit sous l’écrou."
+          },
+          "twelve": {
+            "title": "93 N·m tendent un M12 à 41,9 kN",
+            "setting": "M12, classe 8.8, frottement 0,14, 310 N à 30 cm, sans charge.",
+            "reads": "« force de serrage sans charge ».",
+            "why": "La même table, un boulon plus épais et plus de frottement."
+          },
+          "ninety": {
+            "title": "La table utilise 90 % de la limite élastique",
+            "setting": "M8, classe 8.8, frottement 0,10, 135 N à 16 cm, sans charge.",
+            "reads": "« contrainte ».",
+            "why": "Vérifie comment traction et torsion s’ajoutent. La table est faite pour 90 %, la page trouve 91 %, car sa force de serrage est aussi un peu plus élevée."
+          },
+          "stretch": {
+            "title": "Le boulon s’allonge de 0,09 mm",
+            "setting": "Les nombres du début.",
+            "reads": "« allongement élastique du boulon ».",
+            "why": "Vérifie le boulon comme ressort.",
+            "step": "Selon la formule du manuel de la NASA, 22,5 N·m donnent 17,28 kN. Sur 36,6 mm² d’acier et 40 mm de longueur, la loi de Hooke donne 0,0899 mm."
+          },
+          "opens": {
+            "title": "À 20,7 kN, les plaques s’écartent",
+            "setting": "Les nombres du début.",
+            "reads": "« charge qui écarte les plaques ».",
+            "why": "Vérifie comment le boulon et les plaques se partagent la charge.",
+            "step": "Si les plaques sont cinq fois plus raides, le boulon porte un sixième de la charge. Les plaques sont libérées quand cinq sixièmes de la charge égalent la force de serrage : 17,28 kN fois 1,2 font 20,73 kN."
+          },
+          "snaps": {
+            "title": "Sans charge, le M8 casse à 33,6 N·m",
+            "setting": "M8, classe 8.8, frottement 0,12, sans charge.",
+            "reads": "« casse dès ».",
+            "why": "Vérifie le haut de la fenêtre.",
+            "step": "Dans la formule de la directive, la résistance à la traction, 800 MPa, remplace la limite élastique. Cela donne la force de serrage à laquelle le boulon casse et, avec la formule du couple, 33,64 N·m."
+          }
+        }
+      },
+      "symbols": {
+        "boltstretch_T": "couple sur l’écrou : traction de la main fois longueur de la clé",
+        "boltstretch_F": "force de serrage",
+        "boltstretch_K": "nombre pour le filet et le frottement, 0,16 au début",
+        "boltstretch_d": "diamètre du boulon",
+        "boltstretch_A": "section résistante, la surface du boulon qui porte",
+        "boltstretch_k": "torsion rapportée à la traction",
+        "boltstretch_dl": "allongement du boulon",
+        "boltstretch_l": "longueur tendue, 40 mm",
+        "boltstretch_E": "module d’élasticité de l’acier, 210 GPa",
+        "boltstretch_Lstar": "charge qui écarte les plaques",
+        "boltstretch_C": "part de la charge que porte le boulon, ici un sixième",
+        "boltstretch_eta": "contrainte rapportée à la limite élastique",
+        "boltstretch_Re": "limite élastique du boulon",
+        "boltstretch_Tm": "couple auquel le boulon casse",
+        "boltstretch_Rm": "résistance à la traction du boulon"
+      }
+    }
+  }
+}

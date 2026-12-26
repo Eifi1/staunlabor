@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "fireworks": {
+      "at": {
+        "shell": "Una bomba pirotecnica è una sfera di carta o cartone. Dentro, piccole pastiglie, le stelle, circondano una carica. In alto scoppia: la carica accende le stelle e le scaglia da ogni parte.",
+        "you": "Qui si fa scoppiare una di queste bombe. Si scelgono la grandezza, la velocità delle stelle e se partono tutte ugualmente veloci. E si può togliere l’aria."
+      },
+      "view_scene": "Il fuoco d’artificio di lato: le stelle con le loro scie, il contorno della sfera, il punto dello scoppio e il centro che scende",
+      "view_chart": "La larghezza della sfera nel tempo, con e senza aria",
+      "view_trick": "La stessa bomba senza e con aria, cinque contorni ciascuna a intervalli uguali",
+      "scene": {
+        "after": "{{s}} s dopo lo scoppio",
+        "burnt": "spente dopo {{s}} s",
+        "metres": "{{m}} m"
+      },
+      "chart": {
+        "axis": "Larghezza della sfera in metri",
+        "foot": "Secondi dopo lo scoppio",
+        "air": "con aria",
+        "free": "senza aria",
+        "caption": "Il punto avanza con il tempo sulla linea del fuoco mostrato. La linea punteggiata è la larghezza che un’associazione di categoria indica per questa bomba."
+      },
+      "trick": {
+        "free": "senza aria",
+        "air": "con aria",
+        "wide": "larga {{m}} m",
+        "caption": "La bomba da 14 cm a 97 m/s, due volte nella stessa scala. Tra due contorni passano 0,38 s. I punti sono i centri."
+      },
+      "play": {
+        "title": "Far scoppiare una bomba",
+        "hint": "Togliere l’aria: resta rotondo? Poi far partire le stelle a velocità diverse.",
+        "caption": "I percorsi sono in scala, le stelle disegnate molto più grandi. La croce è il punto dello scoppio, il cerchietto il centro della sfera. Tratteggiato: il contorno per stelle partite esattamente alla stessa velocità. La scala si adatta al fuoco.",
+        "shell": "Diametro della bomba",
+        "colour": "Colore delle stelle",
+        "metals": {
+          "strontium": "Rosso: stronzio",
+          "sodium": "Giallo: sodio",
+          "barium": "Verde: bario",
+          "copper": "Blu: rame",
+          "aluminium": "Bianco: alluminio"
+        },
+        "air": "Con aria",
+        "air_hint": "Se è spento, nulla frena più. La gravità resta.",
+        "speed": "Velocità delle stelle",
+        "speed_hint": "A questa velocità lasciano la bomba nell’istante dello scoppio.",
+        "take_fit": "Adatta alla bomba: {{v}} m/s",
+        "scatter": "Differenza, fino a ±",
+        "scatter_hint": "È lo scarto massimo delle stelle dalla velocità scelta.",
+        "drift": "Velocità propria della bomba",
+        "drift_hint": "È la velocità laterale che ha ancora quando scoppia. A 0 scoppia nel punto più alto di un tiro verticale.",
+        "status": {
+          "round": "Praticamente rotonda: quando si spegne, la sfera è larga {{wide}} m e alta {{high}} m, e il suo centro è caduto di {{fall}} m.",
+          "free": "Esattamente rotonda: quando si spegne, la sfera è larga {{wide}} m e alta {{high}} m, e il suo centro è caduto di {{fall}} m.",
+          "dented": "Non più del tutto rotonda: quando si spegne, la figura è larga {{wide}} m e alta {{high}} m, e il suo centro è caduto di {{fall}} m.",
+          "scattered_air": "Stelle di velocità diversa: quando si spengono sono tra {{near}} e {{far}} m dal centro. Senza aria sarebbero tra {{free_near}} e {{free_far}} m.",
+          "scattered_free": "Stelle di velocità diversa senza aria: quando si spengono sono tra {{near}} e {{far}} m dal centro."
+        },
+        "width": "Larghezza della sfera",
+        "height": "Altezza della sfera",
+        "outline_note": "contorno tratteggiato, alla fine",
+        "free": "Larghezza senza aria",
+        "table": "Larghezza abituale",
+        "table_note": "dato dell’associazione, valore medio",
+        "near": "Stella più vicina",
+        "far": "Stella più lontana",
+        "centre_note": "dal centro, alla fine",
+        "fall": "Caduta del centro",
+        "aside": "Spostamento laterale del centro",
+        "end": "Velocità finale",
+        "end_note": "una stella partita di lato",
+        "burn": "Durata della combustione",
+        "up": "Altezza dello scoppio"
+      },
+      "model": {
+        "intro": "Nel modello la carica scaglia ogni stella alla stessa velocità, solo in un’altra direzione. Dopo un secondo sono quindi arrivate tutte ugualmente lontano, e così dopo due. Tutti i punti ugualmente lontani da un luogo formano una sfera.",
+        "free": "Senza aria una stella ha compiuto due percorsi: quello diritto nella sua direzione e la caduta. Il primo è lungo uguale per tutte, la seconda è la stessa per tutte. La caduta sposta la sfera, non la deforma.",
+        "flying": "Se la bomba vola ancora quando scoppia, tutte le stelle hanno in più quella velocità. Senza aria la sfera si sposta allora tutta insieme e resta rotonda.",
+        "air": "L’aria frena con il quadrato della velocità. Nel 2006 alcuni ricercatori hanno trovato il coefficiente 0,5 su una stella accesa, sparata in verticale e filmata. Poiché l’aria frena ugualmente in ogni direzione, la sfera resta quasi rotonda, solo molto più piccola.",
+        "colour": "Il colore lo dà un metallo nella stella: lo stronzio brucia rosso, il sodio giallo, il bario verde, il rame blu, l’alluminio bianco. In questo modello cambia solo l’immagine. In realtà miscele diverse bruciano anche a ritmi diversi; le durate usate qui sono misurate su stelle argentate.",
+        "to_flamecolour": "Da dove un metallo prende il suo colore lo mostra:",
+        "to_thunder": "Il botto si sente dopo aver visto la luce: da 300 m, circa 0,9 s più tardi. Che cos’altro fa il suono lungo la via lo mostra:"
+      },
+      "computed": {
+        "steps": "Ognuna delle 160 stelle è calcolata per sé, in sessanta passi dalla partenza allo spegnimento. Le loro direzioni sono distribuite uniformemente sulla sfera. Il contorno tratteggiato viene da altre 72, partite nel piano dell’immagine esattamente alla velocità scelta. Calcola tutto il browser; nulla viene salvato o inviato.",
+        "shells": "Massa, diametro e durata della combustione delle stelle vengono da misure del 2006, per quattro grandezze di bombe giapponesi. A che altezza scoppiano e quanto si aprono sta in una tabella dell’associazione pirotecnica giapponese. Usiamo il centro dei suoi intervalli.",
+        "speed": "Nessuna delle fonti dice a che velocità partono le stelle di queste bombe. L’abbiamo calcolata: è la velocità con cui una stella raggiunge il bordo della sfera abituale mentre brucia. Qui la gravità è tralasciata.",
+        "compared": "Per le quattro bombe risultano 28, 60, 97 e 101 m/s. Nel 1957 T. Shimizu calcolò da fotografie di bombe in scoppio da 50 a 130 m/s; le sue erano grandi all’incirca come le due di mezzo qui. La sua aria frena un quinto più della nostra.",
+        "left_out": "È tralasciato che una stella, bruciando, diventa più piccola e leggera. L’aria allora la frena sempre di più: se si consumasse uniformemente fino a sparire, la sfera resterebbe più piccola di circa un sesto a parità di partenza. Per le sfere della tabella le stelle dovrebbero allora partire dal 28 al 48 % più veloci; per la bomba di 14 cm a circa 141 m/s, oltre l’intervallo di Shimizu. Mancano anche il vento, la rotazione della bomba e un involucro che cede prima da un lato. Al loro posto c’è il cursore delle velocità diverse."
+      },
+      "sweet": {
+        "equal": "Il fuoco d’artificio è rotondo perché nessuna direzione è favorita: tutte le stelle partono ugualmente veloci, quindi sono sempre tutte ugualmente lontane.",
+        "fall": "La gravità non cambia nulla, perché accelera tutte le stelle allo stesso modo. Senza aria il centro scende di 17,7 m in 1,9 s, con l’aria di 8,5 m.",
+        "evens": "L’aria aiuta perfino la sfera: ciò che parte più veloce è frenato di più. Se alla partenza le stelle si scostano fino al 30 % dalla velocità scelta, alla fine le loro distanze si scostano solo da −19 a +14 %. E frena presto: metà della larghezza è raggiunta già dopo 0,6 di 1,9 s."
+      },
+      "symbols": {
+        "r": "posizione di una stella dallo scoppio",
+        "v": "velocità delle stelle alla partenza",
+        "vt": "velocità di una stella, con la direzione",
+        "t": "tempo dallo scoppio",
+        "n": "direzione della stella, di lunghezza 1",
+        "g": "accelerazione di gravità, 9,8 m/s² verso il basso",
+        "k": "frenata dell’aria per metro di percorso",
+        "rho": "densità dell’aria, 1,205 kg/m³",
+        "CD": "coefficiente di resistenza di una stella, 0,5",
+        "A": "sezione della stella",
+        "m": "massa della stella",
+        "B": "larghezza della sfera allo spegnimento",
+        "T": "durata della combustione di una stella"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fireworks_v": "velocità delle stelle alla partenza",
+        "fireworks_k": "frenata dell’aria per metro di percorso",
+        "fireworks_T": "durata della combustione di una stella",
+        "fireworks_B": "larghezza della sfera allo spegnimento",
+        "fireworks_rho": "densità dell’aria, 1,205 kg/m³",
+        "fireworks_CD": "coefficiente di resistenza di una stella, 0,5",
+        "fireworks_g": "accelerazione di gravità, 9,8 m/s²",
+        "fireworks_pull": "forza dell’aria per metro quadrato di sezione, divisa per il quadrato della velocità",
+        "fireworks_h": "altezza massima della stella",
+        "fireworks_s": "caduta del centro",
+        "fireworks_d": "spostamento laterale del centro",
+        "fireworks_u": "velocità della bomba allo scoppio"
+      },
+      "cases": {
+        "fireworks": {
+          "speed": {
+            "title": "La velocità di partenza delle stelle",
+            "setting": "Bomba da 14 cm, sfera abituale larga 155 m, combustione di 1,9 s.",
+            "reads": "La velocità di partenza che segue dalla larghezza della sfera. Si confronta con il centro dei 50–130 m/s che Shimizu calcolò da fotografie.",
+            "why": "Il nostro valore cade nell’intervallo di Shimizu, finché la stella non si rimpicciolisce bruciando. Per molte cariche la fonte dà solo questo intervallo ampio, perciò la tolleranza è grande: arriva giusto ai suoi estremi."
+          },
+          "pull": {
+            "title": "Quanto frena l’aria",
+            "setting": "Aria di 1,205 kg/m³, coefficiente 0,5.",
+            "reads": "Il numero per cui si moltiplica il quadrato della velocità, 0,366 per Shimizu.",
+            "why": "Due misure su stelle diverse, a mezzo secolo di distanza. La sua è più alta di un quinto."
+          },
+          "shot": {
+            "title": "Una stella sparata in verticale",
+            "setting": "Una stella di 22 mm e 8,48 g a 91 m/s. È più grande di quelle di questa pagina; si imposta solo la velocità.",
+            "reads": "Quanto sale. L’altezza filmata, circa 90 m, è letta dal diagramma dell’articolo.",
+            "why": "Verifica insieme aria e gravità. Il coefficiente viene dalla stessa prova, quindi l’altezza non è una conferma indipendente, ma lo è contro gli errori di calcolo."
+          },
+          "width": {
+            "title": "Larga 369 m senza aria",
+            "setting": "Bomba da 14 cm, 97 m/s, senza aria.",
+            "reads": "Quanto è larga la sfera quando le stelle si spengono.",
+            "why": "Il cuore della pagina: la gravità non compare nella larghezza.",
+            "step": "La stella verso destra arriva a 97 m/s · 1,9 s = 184,3 m, quella verso sinistra pure. Insieme sono 368,6 m."
+          },
+          "fall": {
+            "title": "Il centro cade come un sasso",
+            "setting": "Bomba da 14 cm, 97 m/s, senza aria.",
+            "reads": "Di quanto è sceso il centro della sfera quando le stelle si spengono.",
+            "why": "Mostra che la gravità si limita a spostare la sfera.",
+            "step": "La stella verso l’alto e quella verso il basso sono entrambe ½ · 9,8 m/s² · (1,9 s)² = 17,69 m più in basso che senza gravità. Quindi anche il punto di mezzo."
+          },
+          "drift": {
+            "title": "La bomba volava ancora",
+            "setting": "Bomba da 14 cm, 97 m/s, velocità propria 30 m/s, senza aria.",
+            "reads": "Di quanto si è spostato di lato il centro della sfera.",
+            "why": "La sfera è larga come senza quella velocità; si trova solo in un altro posto.",
+            "step": "Ogni stella ha in più 30 m/s di lato. In 1,9 s sono 57 m per tutte."
+          }
+        }
+      }
+    }
+  }
+}

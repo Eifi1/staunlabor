@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "warmrock": {
+      "at": {
+        "tunnel": "Un tunnel passe à plat sous une montagne, de vallée en vallée. Au-dessus de son milieu se trouvent 2450 m de roche, autant qu’au-dessus du tunnel de base du Gothard. Au sommet, il fait froid. Et en bas ?",
+        "page": "Faites passer le thermomètre dans le tunnel. Modifiez ensuite la montagne : creusez davantage les vallées, ou comblez-les. Sous le sommet, la température change, alors qu’il y a autant de roche au-dessus."
+      },
+      "view_scene": "Une montagne entre deux vallées, vue en coupe : la roche est plus chaude vers le bas, les lignes d’égale température se bombent sous le sommet, et un thermomètre se trouve dans le tunnel",
+      "view_tunnel": "Température le long du tunnel : avec les valeurs du début, la règle approchée est bien au-dessus de la montagne",
+      "view_depth": "Température selon la profondeur sous le sommet, d’après la règle approchée, sous un terrain plat et dans cette montagne",
+      "scene": {
+        "open": "à l’air libre"
+      },
+      "chart": {
+        "rule": "règle approchée : 3 °C tous les 100 m",
+        "flat": "terrain plat, aussi haut, avec autant de roche",
+        "rock": "cette montagne",
+        "along": "chemin dans le tunnel, km",
+        "depth": "profondeur sous le sommet, km",
+        "caption": "La température dans le tunnel, de vallée en vallée. Le point est le thermomètre. Là où le tunnel est à l’air libre, les lignes manquent."
+      },
+      "play": {
+        "title": "À travers la montagne avec le thermomètre",
+        "hint": "Comblez les vallées et voyez la température monter sous le sommet.",
+        "fill": "Combler les vallées",
+        "place": "Endroit dans le tunnel",
+        "place_hint": "Mesuré depuis l’une des vallées. Le sommet est au milieu.",
+        "depth": "Profondeur sous le sommet",
+        "depth_hint": "Au tunnel de base du Gothard, c’est 2450 m au plus.",
+        "relief": "Sommet au-dessus de la vallée",
+        "relief_hint": "Le sommet reste à 3000 m, la vallée descend. À 0, tout est plat.",
+        "width": "De vallée en vallée",
+        "width_hint": "Plus les vallées sont proches, plus elles refroidissent la montagne.",
+        "flow": "Chaleur venue d’en bas",
+        "flow_hint": "La moyenne des continents est de 65 à 71, selon la source.",
+        "conducts": "Conductivité de la roche",
+        "conducts_hint": "Si la roche conduit bien, une petite différence suffit à faire monter la chaleur.",
+        "caption": "Plus la roche est rouge, plus elle est chaude. Les lignes fines relient les endroits de même température, avec leurs degrés au bord. La montagne est dessinée {{times}} fois plus raide qu’elle n’est, et le tunnel beaucoup trop épais.",
+        "tiles": "À cet endroit",
+        "rock_tile": "roche dans le tunnel",
+        "per_tile": "de plus par 100 m de roche",
+        "cover_tile": "roche au-dessus",
+        "top_tile": "au sol, là-haut",
+        "air_tile": "air au tunnel",
+        "gradient_tile": "de plus par 100 m, loin en bas",
+        "tunnel_tile": "tunnel au-dessus de la mer",
+        "hectare_tile": "chaleur à travers un hectare",
+        "status": {
+          "here": "Sous {{cover}} m de roche, il fait ici {{rock}} °C. La règle approchée donnerait {{rule}} °C.",
+          "cooler": "Sous un terrain plat, aussi haut et avec autant de roche, il ferait {{flat}} °C : la montagne se refroidit par ses vallées.",
+          "warmer": "Sous un terrain plat, aussi haut et avec autant de roche, il ferait {{flat}} °C : la montagne voisine garde cet endroit au chaud.",
+          "same": "Sous un terrain plat, aussi haut et avec autant de roche, il ferait aussi chaud.",
+          "open": "Ici, le tunnel est à l’air libre, car la vallée est creusée plus bas. L’air a {{air}} °C en moyenne sur l’année."
+        }
+      },
+      "sweet": {
+        "answer": "Loin sous un haut sommet, il fait chaud, mais moins que ne le dit la règle approchée. Sous 2450 m de roche, elle donnerait 69,0 °C. Dans ce modèle, il fait 37,3 °C, soit seulement 1,7 °C par 100 m. Il y a deux raisons.",
+        "caption": "Tout droit vers le bas sous le sommet. La ligne pointillée est la profondeur de votre tunnel.",
+        "rock": "La première est la roche. La règle approchée est une moyenne. Ici, on calcule avec 60 mW par mètre carré venus d’en bas et une roche qui conduit bien. Cela donne, loin en bas, 2 °C par 100 m, et sous un terrain plat il ferait 44,5 °C. Si la roche ne conduisait que les deux tiers, le terrain plat suivrait exactement la règle approchée.",
+        "shape": "La seconde est la forme. La chaleur cherche la sortie, et une montagne est froide aussi sur ses flancs. Il manque donc encore 7,2 °C sous le sommet. Sous le fond de la vallée, c’est l’inverse : avec 850 m de roche, il fait 24,8 °C au lieu de 22,9 °C. Plus les vallées sont serrées et profondes, plus l’effet est fort. Avec 10 km de vallée en vallée et 2000 m de hauteur, il reste 28,0 °C sous le sommet.",
+        "energy": "Si chaude que soit la roche, peu de chaleur la suit. À travers tout un hectare montent ici 600 W, ce que consomment six ampoules de 100 W.",
+        "link_permafrost": "Là où la même chaleur venue d’en bas décide jusqu’où le sol est gelé :"
+      },
+      "model": {
+        "intro": "De la chaleur monte sans cesse de l’intérieur de la Terre, très peu, mais partout. Elle ne traverse la roche que s’il fait plus chaud en bas qu’en haut. De combien, cela dépend de la roche.",
+        "flow": "De combien la température monte à chaque mètre : la chaleur venue d’en bas, divisée par la conductivité de la roche. 0,06 W par mètre carré et 3,0 W/(m·K) donnent 0,02 °C par mètre, soit 2 °C par 100 m.",
+        "flat": "Sous un terrain plat, cela s’ajoute à la température du sol. Avec 0,03 °C par mètre, c’est la règle approchée.",
+        "sides": "Sous une montagne, cela ne suffit pas. Sa surface est courbe, et plus froide en haut qu’en bas : dans l’atmosphère standard, l’air perd 6,5 °C à chaque kilomètre de hauteur. À 3000 m, il a −4,5 °C. Ici, le sol a partout la température de cet air.",
+        "laplace": "Dans chaque morceau de roche, il entre autant de chaleur qu’il en sort. Si la température se courbe vers le haut dans une direction, elle doit se courber vers le bas dans l’autre.",
+        "wave": "Une solution. La première partie est le terrain plat. La seconde est l’onde que la montagne y imprime. Elle s’éteint avec la profondeur : sur chaque tronçon de 1/k, soit 3,2 km pour des vallées à 20 km l’une de l’autre, il en reste un bon tiers.",
+        "numbers": "Loin sous la montagne et sous la vallée, il fait donc presque aussi chaud. Au niveau de ce tunnel, pas encore : 37,3 °C sous le sommet, 24,8 °C sous la vallée.",
+        "real": "Les vraies montagnes s’en écartent. Pour le tunnel de base du Gothard, le géophysicien Ladislaus Rybach a d’abord calculé comme ici : à sec, dans une coupe, avec les mêmes valeurs pour la chaleur et la roche, mais avec les vraies hauteurs et des températures du sol tirées de mesures. Cela donnait environ 38 °C au plus. Son modèle complet prévoyait 43 °C, avec une erreur moyenne d’environ 4 °C. Wikipédia indique jusqu’à 46 °C. Au tunnel du Simplon, on attendait 42 °C au plus et on a mesuré jusqu’à 56 °C. Au tunnel du Mont-Blanc, on a mesuré 29,8 °C et, un bon kilomètre et demi plus loin, là où beaucoup d’eau entrait, seulement 11,5 °C.",
+        "left_out": "C’est l’eau qui change le plus le tableau. Là où elle s’infiltre par des fissures, elle emporte de la chaleur. Pour une zone humide du Gothard, Rybach prévoyait une chute de 43 à environ 26 °C. Il manque aussi ici la chaleur que la roche produit elle-même, le soulèvement et l’usure des Alpes, qui font monter de la roche chaude, le froid des glaciations, les changements de roche et les vallées devant et derrière la coupe.",
+        "link_cellar": "Comment l’été et l’hiver pénètrent dans le sol :",
+        "link_core": "Ce qui se trouve bien plus bas encore :"
+      },
+      "computed": {
+        "how": "Tout est en formules, sans pas de temps. Les manuels posent l’onde de sorte qu’elle soit juste pour des collines basses. Ici, c’est l’inverse : la montagne est exactement la ligne où la solution a la température de l’air. Elle est alors juste aussi pour de hautes montagnes.",
+        "mountain": "La montagne qui en résulte : un sommet plus pointu que la vallée. Sa hauteur ne dépend pas de la chaleur. Seule la hauteur du sol au-dessus d’un endroit est cherchée, par dichotomie.",
+        "sources": "L’onde se trouve dans le manuel de Turcotte et Schubert, ici d’après un travail de R. A. Ketcham de 2025. Les valeurs pour la chaleur et la roche sont celles de Rybach. Sont choisis le sommet à 3000 m, les 1600 m de hauteur au-dessus de la vallée et les 20 km de vallée en vallée. Que l’onde s’éteigne ainsi avec la profondeur découle d’une équation du second ordre."
+      },
+      "symbols": {
+        "G": "de combien la température monte avec la profondeur",
+        "q": "chaleur qui vient d’en bas",
+        "K": "conductivité thermique de la roche",
+        "T": "température de la roche",
+        "TB": "température au sol, au-dessus",
+        "D": "roche au-dessus",
+        "x": "chemin à travers la montagne, depuis le sommet",
+        "z": "hauteur au-dessus du niveau moyen de l’onde",
+        "T0": "température de l’air à ce niveau",
+        "beta": "de combien l’air se refroidit avec la hauteur",
+        "C": "hauteur de l’onde",
+        "k": "nombre d’onde : 2π sur la distance des vallées",
+        "u": "hauteur du sommet au-dessus du niveau moyen",
+        "H": "hauteur du sommet au-dessus de la vallée"
+      }
+    },
+    "checks": {
+      "cases": {
+        "warmrock": {
+          "flow": {
+            "title": "60 mW à travers une bonne roche : 2 °C par 100 m",
+            "setting": "Terrain plat, 60 mW par mètre carré venus d’en bas, roche de 3,0 W/(m·K).",
+            "reads": "« de plus par 100 m, loin en bas », fois dix pour un kilomètre.",
+            "why": "Vérifie que la hausse est la chaleur venue d’en bas divisée par la conductivité. Les deux valeurs figurent dans le travail sur le Gothard."
+          },
+          "rule": {
+            "title": "La règle approchée : 3 °C par 100 m",
+            "setting": "Terrain plat, 1000 m de profondeur, 90 mW par mètre carré, roche de 3,0 W/(m·K).",
+            "reads": "« de plus par 100 m de roche ».",
+            "why": "Vérifie avec quelle chaleur venue d’en bas cette roche donne la règle approchée."
+          },
+          "summit": {
+            "title": "À 3000 m, il fait −4,5 °C",
+            "setting": "La montagne du début, sous le sommet.",
+            "reads": "« au sol, là-haut ».",
+            "why": "Compare l’air du sommet à l’atmosphère standard : 15 °C au niveau de la mer, 6,5 °C de moins à chaque kilomètre."
+          },
+          "hills": {
+            "title": "Des collines douces selon le manuel",
+            "setting": "Sommet à 400 m au-dessus de la vallée, 40 km de vallée en vallée, tunnel 2450 m sous le sommet.",
+            "reads": "« roche dans le tunnel ».",
+            "why": "Compare l’onde à la formule de Turcotte et Schubert. Elle vaut pour des collines basses ; un écart de 0,3 % au plus est admis."
+          },
+          "gotthard": {
+            "title": "Une coupe sèche au Gothard : 38 °C",
+            "setting": "La montagne du début, sous le sommet.",
+            "reads": "« roche dans le tunnel ».",
+            "why": "Compare au point le plus haut d’une courbe imprimée, lu à un demi-degré près. Elle vaut pour les vraies hauteurs et des températures du sol tirées de mesures ; ici se dresse une seule onde, de hauteur et de largeur choisies. 3 % sont admis."
+          },
+          "valley": {
+            "title": "Sous le fond de la vallée : 24,8 °C",
+            "setting": "La montagne du début, le thermomètre à l’entrée du tunnel.",
+            "reads": "« roche dans le tunnel ».",
+            "why": "Vérifie la forme de la montagne et l’onde de l’autre côté.",
+            "step": "Le sommet et la vallée sont sur la même ligne z = C·e^(kz)·cos kx. En haut cos kx = 1, en bas −1. Avec H comme somme des deux hauteurs, on obtient pour la vallée w = H / (e^(kH) + 1). Cela donne C, et C donne la température à la profondeur d."
+          }
+        }
+      },
+      "symbols": {
+        "warmrock_G": "de combien la température monte avec la profondeur",
+        "warmrock_q": "chaleur qui vient d’en bas",
+        "warmrock_K": "conductivité thermique de la roche",
+        "warmrock_T": "température à cet endroit",
+        "warmrock_T0": "température de l’air au niveau moyen de l’onde",
+        "warmrock_beta": "de combien l’air se refroidit avec la hauteur",
+        "warmrock_d": "profondeur du tunnel sous ce niveau",
+        "warmrock_dT": "de combien la température monte sur 100 m",
+        "warmrock_h": "hauteur au-dessus de la mer",
+        "warmrock_h0": "hauteur des collines au-dessus du niveau moyen",
+        "warmrock_lambda": "distance de vallée en vallée",
+        "warmrock_C": "hauteur de l’onde",
+        "warmrock_w": "profondeur du fond de la vallée sous le niveau moyen",
+        "warmrock_H": "hauteur du sommet au-dessus de la vallée"
+      }
+    }
+  }
+}

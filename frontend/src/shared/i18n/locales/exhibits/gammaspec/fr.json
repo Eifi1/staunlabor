@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "gammaspec": {
+      "at": {
+        "crystal": "Devant un cristal se trouve un échantillon : une banane, un morceau de granit, un champignon. Des noyaux atomiques s’y désintègrent, et beaucoup émettent alors un quantum gamma, une seule portion de lumière très énergétique. S’il touche le cristal, il y a une impulsion. Plus il y reste d’énergie, plus elle est haute.",
+        "page": "Ici, un compteur trie les impulsions selon leur énergie. Choisissez un échantillon, posez le repère sur un pic et lisez quel noyau y a sa raie."
+      },
+      "view_spectrum": "Le spectre de l’échantillon : combien d’impulsions sont comptées à quelle énergie",
+      "view_close": "Le spectre sur 100 keV à gauche et à droite du repère et, dessous, les raies du tableau",
+      "view_twin": "Granit entre 540 et 652 keV : une large bosse dans l’iodure de sodium, deux raies séparées dans le germanium",
+      "nuclei": {
+        "K-40": "potassium 40",
+        "Cs-137": "césium 137",
+        "Am-241": "américium 241",
+        "Co-60": "cobalt 60",
+        "Ra-226": "radium 226",
+        "Pb-214": "plomb 214",
+        "Bi-214": "bismuth 214",
+        "Ac-228": "actinium 228",
+        "Pb-212": "plomb 212",
+        "Bi-212": "bismuth 212",
+        "Tl-208": "thallium 208"
+      },
+      "play": {
+        "title": "Qui émet ici ?",
+        "hint": "Amenez le repère sur un pic. Si plusieurs noyaux conviennent, changez de cristal.",
+        "next": "Raie suivante",
+        "sample": "Devant le cristal",
+        "banana": "Banane",
+        "granite": "Granit",
+        "bolete": "Champignon",
+        "smoke": "Détecteur de fumée",
+        "cobalt": "Cobalt",
+        "crystal": "Cristal",
+        "nai": "Iodure de sodium",
+        "germanium": "Germanium",
+        "mark": "Repère",
+        "mark_hint": "L’énergie que vous cherchez dans le tableau.",
+        "blur": "Flou",
+        "blur_hint": "Largeur d’un pic à mi-hauteur, en pour cent de son énergie, donnée à 661,7 keV. Chaque cristal apporte sa valeur habituelle.",
+        "counts": "Impulsions comptées",
+        "counts_hint": "Avec peu d’impulsions, on ne distingue encore aucun pic.",
+        "caption": "Toutes les impulsions triées par énergie. Pour que les parties plates se voient aussi, la hauteur croît avec la racine : quatre fois plus d’impulsions, deux fois plus haut. La bande orange est aussi large que le flou. Le trait en pointillé est le bord de la raie repérée.",
+        "close_caption": "La portion autour du repère, ici à sa vraie hauteur. Dessous, les raies de tous les noyaux du tableau ; en gras, ce qui convient au repère.",
+        "width_tile": "Flou au repère",
+        "line_tile": "La raie la plus forte de l’échantillon à cet endroit",
+        "whole_tile": "Dont toute l’énergie est restée dans le cristal",
+        "edge_tile": "Bord de cette raie",
+        "caught_tile": "Capturés parmi les quanta qui arrivent",
+        "time_tile": "Le temps que cela prendrait vraiment",
+        "time_note": "l’échantillon comme un point, à 10 cm du cristal",
+        "day": "j",
+        "status": {
+          "empty": "Aucune impulsion n’est encore comptée.",
+          "none": "À {{kev}} keV, aucun noyau du tableau n’a de raie. Les impulsions à cet endroit viennent de quanta qui n’ont laissé qu’une partie de leur énergie dans le cristal, ou du flanc d’un pic.",
+          "one": "À {{kev}} keV, un seul noyau du tableau convient : {{names}}.",
+          "many": "À {{kev}} keV, plusieurs noyaux conviennent : {{names}}. Avec un tel flou, on ne peut pas trancher à cet endroit.",
+          "absent": "À {{kev}} keV, le tableau a cette entrée : {{names}}. Mais cet échantillon n’y émet rien : aucun pic n’a ici son milieu."
+        }
+      },
+      "guess": {
+        "title": "Qu’y a-t-il devant le cristal ?",
+        "hint": "Comparez avec les spectres ci-dessus. C’est l’un des cinq échantillons, mesuré avec l’iodure de sodium.",
+        "other": "Autre échantillon",
+        "view": "Le spectre d’un échantillon inconnu, 4000 impulsions",
+        "ask": "Qu’est-ce que c’est ?",
+        "wrong": "Cela ne convient pas. Comparez les énergies auxquelles se trouvent les pics.",
+        "because": {
+          "banana": "Exact, une banane. Le seul pic est à 1461 keV, celui du potassium 40. La partie plate à sa gauche appartient à la même raie.",
+          "granite": "Exact, du granit. Beaucoup de pics côte à côte : le potassium 40 et, avec lui, les noyaux qui viennent après le radium et le thorium, jusqu’à 2615 keV.",
+          "bolete": "Exact, le champignon. Le potassium 40 à 1461 keV comme dans la banane et, en plus, le césium 137 à 662 keV.",
+          "smoke": "Exact, le détecteur de fumée. Tout se trouve à 60 keV, la raie de l’américium 241.",
+          "cobalt": "Exact, du cobalt. Deux pics presque aussi hauts à 1173 et 1332 keV appartiennent au cobalt 60."
+        }
+      },
+      "model": {
+        "intro": "Après une désintégration, un noyau atomique a souvent encore trop d’énergie. Il la cède sous forme de quantum gamma. Combien, cela ne dépend pas du hasard mais des niveaux qu’un noyau peut avoir, et ils diffèrent d’une sorte de noyau à l’autre.",
+        "line": "Un noyau tombe d’un niveau à un niveau plus bas. Le quantum gamma emporte la différence.",
+        "line_numbers": "Cette énergie s’appelle une raie. Le potassium 40 en a une à 1460,8 keV, le césium 137 une à 661,7 keV. Pour le granit, cette page compte avec 31 raies de huit sortes de noyaux ; elle laisse de côté les faibles et quelques autres. L’émetteur est le plus souvent le noyau que la désintégration laisse. La raie porte pourtant le nom de celui qui s’est désintégré.",
+        "edge": "Souvent, le quantum ne rebondit qu’une fois sur un électron du cristal et s’envole. Voici alors le plus d’énergie qu’il peut laisser : quand il repart droit d’où il est venu.",
+        "edge_numbers": "C’est pourquoi chaque raie a, à gauche de son pic, une partie plate avec un bord. Pour le potassium 40, il est à 1243 keV, pour le césium 137 à 477 keV. Cette partie plate n’est pas un autre noyau.",
+        "blur": "La même énergie ne donne pas toujours des impulsions de même hauteur. Un pic est donc large, et sa largeur croît avec la racine de l’énergie.",
+        "blur_numbers": "L’iodure de sodium donne à la raie du césium environ 50 keV de large, le germanium 1,4 keV. Deux raies plus proches que leur propre largeur se fondent en une.",
+        "samples": "Le champignon est un bolet bai du nord-est de la Pologne. Son potassium est naturel. Son césium 137 est né de la fission nucléaire ; les chercheurs l’attribuent surtout à l’accident de Tchernobyl. Le granit est du Vånga rouge de Suède.",
+        "real": "Une vraie mesure est plus laborieuse. Les murs, le sol et la personne près de l’appareil émettent aussi des quanta gamma ; le cristal est donc placé dans une enveloppe de plomb. Dans ce modèle, une banane demanderait onze jours pour 20 000 impulsions, un détecteur de fumée 46 secondes. Et un noyau qui n’émet pas de quanta gamma ne se trahit pas ici.",
+        "to_compton": "Ce qui se passe lors d’un rebond :",
+        "to_banana": "Ce que le potassium de la banane signifie pour l’être humain :",
+        "to_starspectrum": "Les étoiles aussi se trahissent par des raies :"
+      },
+      "symbols": {
+        "E": "énergie de la raie, celle qu’apporte le quantum gamma",
+        "Ea": "énergie du noyau avant",
+        "Eb": "énergie du noyau après",
+        "EK": "énergie du bord",
+        "mc2": "énergie au repos de l’électron, 511 keV",
+        "B": "largeur du pic à mi-hauteur",
+        "b": "flou à la raie du césium, en fraction",
+        "E0": "énergie de la raie du césium, 661,7 keV",
+        "x": "chemin jusqu’au prochain événement",
+        "u": "nombre au hasard entre 0 et 1",
+        "rho": "masse volumique du cristal",
+        "mu": "force avec laquelle un gramme de cristal arrête les quanta",
+        "w": "fréquence des rebonds dans cette direction",
+        "theta": "angle du rebond",
+        "k": "part de l’énergie qu’il garde"
+      },
+      "computed": {
+        "system": "La page suit chaque quantum gamma un par un. Le hasard décide de sa raie et de sa direction, mais de la même façon à chaque visite : le même échantillon donne les mêmes 20 000 impulsions.",
+        "way": "Voici jusqu’où vole un quantum dans le cristal avant qu’il lui arrive quelque chose. S’il en sort avant, il est perdu.",
+        "bounce": "Ensuite il est absorbé, ou il rebondit, ou il se change en un électron et un positon. S’il rebondit, certaines directions reviennent plus souvent que d’autres, selon la formule de Klein et Nishina.",
+        "source": "La fréquence de chaque événement vient des tables du NIST, les raies de celles du Laboratoire National Henri Becquerel. Les deux cristaux ont ici la même taille, 7,6 cm de large et de long.",
+        "measured": "Rien de tout cela n’est ajusté pour que le résultat convienne. Dans ce modèle, 58 % des impulsions du césium gardent toute l’énergie ; R. L. Heath a mesuré 53,6 %. Pour le cobalt, c’est 39 % contre 35,7 %. Le modèle est donc un peu trop haut.",
+        "left_out": "Ne sont pas calculés le rayonnement de la pièce, ce que renvoient les murs et le plomb, ce qu’absorbe l’échantillon lui-même, les électrons et les rayons X qui s’échappent au bord du cristal, les rayons X qu’émettent les atomes de l’échantillon, deux quanta au même moment, ni les raies qui sortent moins de trois fois pour 100 désintégrations. Au granit manquent aussi le radium 224 à 241,0 keV et le plomb 210 à 46,5 keV, bien que tous deux sortent environ quatre fois pour 100 désintégrations, et toutes les raies de l’uranium. L’uranium 235 émet à 185,7 keV, si près du radium 226 à 186,2 keV qu’en réalité les deux partagent un même pic."
+      },
+      "sweet": {
+        "trick": "L’astuce : on ne mesure pas combien cela rayonne, mais avec quelle énergie. Chaque sorte de noyau n’émet que ses propres énergies. S’il y a un pic à 1460,8 keV dans le spectre, c’était du potassium 40. La certitude dépend du flou.",
+        "numbers": "Dans le granit, le thallium 208 est à 583,2 keV et le bismuth 214 à 609,3 keV, à 26 keV seulement. L’iodure de sodium y étale sur 47 keV et montre une bosse. Le germanium n’étale que sur 1,3 keV et les sépare. En échange, il faut le refroidir fortement.",
+        "caption": "Les mêmes 112 keV du spectre du granit dans les deux cristaux, chacun étiré jusqu’à sa plus haute valeur."
+      },
+      "view": {
+        "axis": "Énergie en keV"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gammaspec": {
+          "potassium": {
+            "title": "Potassium dans le champignon : 1460,8 keV",
+            "setting": "Champignon devant l’iodure de sodium, repère à 1461 keV.",
+            "reads": "L’énergie de la raie est la différence entre deux niveaux du noyau.",
+            "why": "Vérifie que la raie est là où un laboratoire la lit dans ses champignons."
+          },
+          "caesium_whole": {
+            "title": "Impulsions entières du césium : 53,6 %",
+            "setting": "Champignon devant l’iodure de sodium, repère à 661,7 keV.",
+            "reads": "La part des impulsions dans le pic parmi toutes celles de cette raie.",
+            "why": "Vérifie le suivi des quanta avec une mesure. La page donne 57,7 %, sans doute parce qu’elle laisse de côté les pertes au bord du cristal et la diffusion des alentours. Un écart de 9 % est admis."
+          },
+          "cobalt_whole": {
+            "title": "Impulsions entières du cobalt : 35,7 %",
+            "setting": "Cobalt devant l’iodure de sodium, repère à 1332,5 keV.",
+            "reads": "La même part à une énergie double : plus de quanta n’en laissent qu’une partie.",
+            "why": "Vérifie la même chose à haute énergie. La page donne 39,2 % ; un écart de 12 % est admis. Le tableau imprime 1,382 MeV ; la raie du cobalt est à 1,332."
+          },
+          "germanium": {
+            "title": "Flou du germanium : 2,0 keV",
+            "setting": "Cobalt devant le germanium, flou 0,21 %, repère à 1332,5 keV.",
+            "reads": "La largeur croît avec la racine de l’énergie.",
+            "why": "Vérifie la valeur de départ du germanium avec un vrai appareil. La page donne 1,97 keV. Ailleurs, l’article donne 1,72 keV pour son appareil ; un écart de 15 % est donc admis."
+          },
+          "edge": {
+            "title": "Le bord du potassium : 1243,4 keV",
+            "setting": "Banane devant l’iodure de sodium, repère à 1460,8 keV.",
+            "reads": "Le plus qu’un seul rebond laisse dans le cristal.",
+            "why": "Vérifie où finit la partie plate du spectre.",
+            "step": "1460,822 − 1460,822/(1 + 2 · 1460,822/510,999) = 1243,4 keV."
+          },
+          "caught": {
+            "title": "Quanta capturés : 49,2 %",
+            "setting": "Banane devant l’iodure de sodium, repère à 1460,8 keV.",
+            "reads": "La part des quanta qui ne traversent pas le cristal tout droit, en moyenne sur toutes les directions.",
+            "why": "Vérifie les tirages au sort avec un calcul sans hasard. La page donne 48,6 %.",
+            "step": "Les valeurs du NIST pour le sodium et l’iode donnent 0,0476 cm²/g à 1460,8 keV ; avec la masse volumique de 3,67 g/cm³, cela fait 0,175 par cm. Le chemin dans le cristal mesure jusqu’à 7,8 cm selon la direction. En moyenne sur les directions, il reste 49,2 %."
+          }
+        }
+      },
+      "symbols": {
+        "gammaspec_P": "part des impulsions entières",
+        "gammaspec_Np": "impulsions dans le pic",
+        "gammaspec_N": "toutes les impulsions de cette raie",
+        "gammaspec_E": "énergie de la raie",
+        "gammaspec_Ea": "énergie du noyau avant",
+        "gammaspec_Eb": "énergie du noyau après",
+        "gammaspec_B": "largeur du pic à mi-hauteur",
+        "gammaspec_b": "flou à la raie du césium, en fraction",
+        "gammaspec_E0": "énergie de la raie du césium, 661,7 keV",
+        "gammaspec_EK": "énergie du bord",
+        "gammaspec_mc2": "énergie au repos de l’électron, 511 keV",
+        "gammaspec_eta": "part des quanta capturés ; les crochets indiquent la moyenne sur toutes les directions",
+        "gammaspec_rho": "masse volumique du cristal",
+        "gammaspec_mu": "force avec laquelle un gramme de cristal arrête les quanta",
+        "gammaspec_s": "chemin tout droit dans le cristal"
+      }
+    }
+  }
+}

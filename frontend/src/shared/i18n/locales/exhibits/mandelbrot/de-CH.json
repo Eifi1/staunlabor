@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "mandelbrot": {
+      "view_map": "Karte der Orte: schwarz eine Figur aus Herz und Scheiben, darum herum Farben für die Runde, in der ein Ort davonfliegt",
+      "view_plane": "Der Weg von z als helle Linie von Punkt zu Punkt, darunter schwarz die Anfänge, die bleiben, und ein gestrichelter Kreis",
+      "view_near": "Drei Kurven laufen Runde um Runde auf derselben Zickzacklinie und verlassen sie nacheinander",
+      "at": {
+        "rule": "Nehmen Sie eine Zahl, quadrieren Sie sie, und zählen Sie eine feste Zahl c dazu. Mit dem Ergebnis machen Sie dasselbe, und so weiter. Der Anfang ist null. Bei c = 1 kommen 0, 1, 2, 5, 26: Das fliegt davon. Bei c = −1 kommen 0, −1, 0, −1: Das bleibt.",
+        "map": "Hier darf c auf einer ganzen Ebene liegen, nicht nur auf der Zahlengeraden. Für jeden Ort c stellt die Karte dieselbe Frage. Schwarz ist, was bleibt: die Mandelbrot-Menge. Die Farben sagen, in welcher Runde ein Ort davonfliegt.",
+        "history": "1978 beschrieben und zeichneten Robert Brooks und Peter Matelski die Menge als Erste. 1980 machte Benoît Mandelbrot bei IBM viel feinere Bilder davon. Nach ihm ist sie benannt."
+      },
+      "play": {
+        "title": "Bleibt es, oder fliegt es davon?",
+        "hint": "Tippen oder ziehen Sie auf der Karte. Das zweite Bild zeigt sofort, welchen Weg z an diesem Ort nimmt. Nahe am schwarzen Rand ändert sich am meisten.",
+        "one": "Eine Runde",
+        "looks": "Sehenswerte Orte",
+        "look": {
+          "whole": "Ganze Menge",
+          "valley": "Spalt",
+          "spiral": "Spirale",
+          "copy": "Kleine Kopie",
+          "end": "Ende der Zahlen"
+        },
+        "re": "c seitwärts",
+        "re_hint": "Reicht so weit wie die Karte. Ab 12 Nullen Vergrösserung ist der Regler zu grob; dann hilft nur Tippen auf der Karte.",
+        "im": "c nach oben",
+        "im_hint": "Unter null liegt das Spiegelbild: Oben und unten ist die Menge gleich.",
+        "zeros": "Nullen der Vergrösserung",
+        "zeros_hint": "3 heisst tausendfach, 6 millionenfach. Vergrössert wird um den gewählten Ort.",
+        "limit": "Runden für die Karte",
+        "limit_hint": "Was dann noch da ist, wird schwarz. Bei zu wenigen Runden sieht die Menge zu dick aus.",
+        "shown": "Gezeichnete Runden",
+        "shown_hint": "So viele Schritte von z zeigt das zweite Bild, höchstens bis z davonfliegt.",
+        "distance_tile": "Abstand von z zur Null",
+        "flown_tile": "Runde, in der z davonfliegt",
+        "grain_tile": "Zahlen pro Bildpunkt",
+        "blocks": "Mehrere Bildpunkte fallen hier auf dieselbe Zahl. Die Blöcke gehören nicht zur Menge, sie kommen vom Computer.",
+        "caption_map": "Die Karte der Orte c. Der Ring ist Ihr Ort. Gleiche Farbe heisst: gleiche Runde. Nach 42 Runden beginnen die Farben von vorn.",
+        "caption_whole": "Der Weg von z, von der Null bis zum orangen Punkt. Der gestrichelte Kreis liegt 2 von der Null entfernt. Schwarz: Anfänge, die nach 150 Runden noch da sind.",
+        "caption_dust": "Der Weg von z, bis es den gestrichelten Kreis verlässt, 2 von der Null entfernt. Schwarz wären Anfänge, die nach 150 Runden noch da sind. Was für immer bleibt, ist hier nur Staub.",
+        "status": {
+          "flies": "Dieser Ort fliegt davon: In Runde {{rounds}} ist z zum ersten Mal weiter als 2 von der Null entfernt.",
+          "sure": "Dieser Ort bleibt, das ist bewiesen: Er liegt im grossen Herz oder in der Scheibe links daneben.",
+          "sure_one": "Dieser Ort bleibt, das ist bewiesen: z kommt auf einem einzigen Platz zur Ruhe.",
+          "sure_many": "Dieser Ort bleibt, das ist bewiesen: z springt zuletzt reihum auf {{places}} Plätze.",
+          "still_one": "Nach {{rounds}} Runden ist z noch da und steht auf einem einzigen Platz still.",
+          "still_many": "Nach {{rounds}} Runden ist z noch da und springt reihum auf {{places}} Plätze.",
+          "open": "Nach {{rounds}} Runden ist z noch da, und eine Wiederholung ist nicht zu sehen. Ob es je davonfliegt, sagt die Rechnung nicht."
+        }
+      },
+      "model": {
+        "plane": "z und c sind Orte in einer Ebene. Quadrieren heisst dort: den Abstand von der Null mit sich selbst malnehmen und den Winkel verdoppeln. Dann verschiebt c das Ergebnis, und die nächste Runde beginnt.",
+        "rule": "Das ist die ganze Regel. Der erste Ort von z ist die Null.",
+        "numbers": "Für den Computer besteht jeder Ort aus zwei gewöhnlichen Zahlen: wie weit seitwärts, wie weit nach oben.",
+        "parts": "Aus den alten x und y werden so die neuen. a und b sind die beiden Zahlen von c.",
+        "far": "Ist z einmal weiter als 2 von der Null entfernt, kommt es nicht zurück.",
+        "escape": "Das gilt, wenn z mindestens so weit draussen ist wie c. Über 2 ist die Klammer grösser als 1, und jede Runde trägt z noch weiter hinaus.",
+        "stay": "Das Davonfliegen lässt sich also mit endlich vielen Runden beweisen. Das Bleiben nicht: Es könnte ja die nächste Runde sein. Nur für manche Gebiete gibt es Formeln.",
+        "sure": "Die ersten beiden Zeilen beschreiben das grosse Herz, die dritte die Scheibe links daneben. Überall sonst heisst Schwarz auf der Karte nur: nach den eingestellten Runden noch da.",
+        "julia": "Im zweiten Bild bleibt c fest, und jeder Bildpunkt ist ein anderer Anfang für z. Die Anfänge, die nie davonfliegen, bilden die ausgefüllte Julia-Menge von c. Sie hängt genau dann zusammen, wenn c zur Mandelbrot-Menge gehört. Sonst zerfällt sie in Staub."
+      },
+      "computed": {
+        "solved": "Für jeden der 128 000 Bildpunkte der Karte (400 × 320) rechnet die Seite Runde um Runde, bis z weiter als 2 draussen ist oder die eingestellten Runden um sind. Ihren eigenen Ort verfolgt sie bis zu 100 000 Runden weit. Dann schaut sie, ob z nach höchstens 64 weiteren Runden wieder am selben Platz ist. Im grossen Herz und in der Scheibe daneben zählt sie nicht: Dort folgt aus dem Beweis, dass es ein Platz ist oder zwei.",
+        "honest": "Eine Zahl hat im Computer 53 Binärstellen. Zwischen 0.5 und 1 sind zwei Nachbarn 2⁻⁵³ auseinander, rund ein Zehntel eines Billiardstels. Bei der Spirale fallen darum von knapp 14 Nullen an mehrere Bildpunkte auf dieselbe Zahl. Auch jede Runde wird gerundet: Nahe am Rand kann ein Ort deshalb anders enden als mit genauen Zahlen.",
+        "grain": "So viele Zahlen des Computers kommen auf einen Bildpunkt, wenn die grösste Zahl der Karte zwischen 0.5 und 1 liegt. Unter 1 reichen sie nicht mehr für alle.",
+        "left_out": "Weggelassen sind Zahlen mit mehr Stellen, mit denen Programme noch tiefer gehen, und weiche Farben zwischen zwei Runden."
+      },
+      "sweet": {
+        "answer": "Die Regel ist kurz, aber sie wird immer wieder auf ihr eigenes Ergebnis angewendet. Wer zehn Runden als eine einzige Formel ausschreibt, hat c darin schon in der 512. Potenz, nach zwanzig Runden in der 524 288. Das Bild zeigt nicht die eine Zeile, sondern was nach Hunderten von Runden aus ihr geworden ist.",
+        "degree": "Die höchste Potenz von c nach n Runden. Jede Runde verdoppelt sie.",
+        "near": "Dazu kommt der Rand. Der Ort mit 0 seitwärts und 1 nach oben liegt genau darauf, und sein z springt ewig zwischen zwei Plätzen. Ein Tausendstel weiter rechts fliegt z in Runde 11 davon, ein Millionstel in Runde 19, ein Milliardstel in Runde 26. Tausendmal näher kostet hier nur sieben oder acht Runden mehr, dann entscheidet auch dieser winzige Unterschied.",
+        "copies": "Der Rand hört darum nie auf: Er ist so verschlungen, dass er wie eine Fläche die Dimension 2 hat, wie Mitsuhiro Shishikura bewies. In ihm stecken beliebig kleine Kopien der ganzen Figur, jede ein wenig anders. Der Knopf «Kleine Kopie» führt zu einer. Unendlich fein ist aber nur die Menge der Mathematik; der Computer zeigt immer nur einen Anfang davon.",
+        "pi": "Sogar die Zahl Pi steckt darin. Im Spalt zwischen Herz und Scheibe, bei −0.75 seitwärts und 0.0001 nach oben, dauert es 31 417 Runden. Mal 0.0001 gibt das 3.1417. Je näher an der Stelle, wo sich Herz und Scheibe berühren, desto genauer kommt Pi heraus.",
+        "chaos_link": "Auch hier wird aus fast nichts ein grosser Unterschied:",
+        "kochisland_link": "Ein anderer Rand, der nie endet, aus einer ebenso kurzen Regel:",
+        "chaosgame_link": "Und eine Regel, die ihr Muster auslosen lässt:"
+      },
+      "near": {
+        "far": "Abstand von z zur Null",
+        "round": "Runde",
+        "caption": "Gestrichelt der Ort auf dem Rand. Farbig drei Orte rechts daneben: ein Tausendstel (10⁻³), ein Millionstel (10⁻⁶) und ein Milliardstel (10⁻⁹). Bis kurz vor dem Davonfliegen liegen ihre Kurven übereinander."
+      },
+      "symbols": {
+        "z": "Ort von z nach n Runden",
+        "next": "Ort von z eine Runde später",
+        "c": "der gewählte Ort auf der Karte",
+        "x": "z seitwärts und nach oben",
+        "new": "dieselben eine Runde später",
+        "a": "c seitwärts und nach oben",
+        "q": "Abstand des Orts c von der Kerbe des Herzens, quadriert",
+        "G": "höchste Potenz von c",
+        "n": "Zahl der Runden",
+        "g": "Zahlen pro Bildpunkt",
+        "w": "Breite der Karte, 400 Bildpunkte"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mandelbrot": {
+          "flight": {
+            "title": "Drei Runden bei c = 1",
+            "setting": "c = 1, drei Runden.",
+            "reads": "Quadrieren und 1 dazuzählen, dreimal.",
+            "why": "Prüft die Regel selbst: Nach drei Runden ist z bei 5."
+          },
+          "two": {
+            "title": "Hin und her bei c = −1",
+            "setting": "c = −1.",
+            "reads": "Die Folge wiederholt sich nach zwei Runden.",
+            "why": "Prüft die Rechnung Runde um Runde: z kommt nur auf 2 Plätze."
+          },
+          "rabbit": {
+            "title": "Douadys Kaninchen",
+            "setting": "c = −0.123 seitwärts, 0.745 nach oben.",
+            "reads": "Zahl der Plätze, zwischen denen z zuletzt springt.",
+            "why": "Prüft einen Ort ausserhalb von Herz und grosser Scheibe: Sein Gebiet hat laut Literatur 3 Plätze."
+          },
+          "cusp": {
+            "title": "Dicht neben der Kerbe",
+            "setting": "c = 0.2501, ein Zehntausendstel neben der Kerbe des Herzens.",
+            "reads": "Runde, in der z weiter als 2 draussen ist.",
+            "why": "Prüft das Zählen der Runden: Die Literatur nennt 312."
+          },
+          "valley": {
+            "title": "Pi im Spalt",
+            "setting": "c = −0.75 seitwärts, 0.0001 nach oben.",
+            "reads": "Runden mal Abstand von der Mitte des Spalts.",
+            "why": "Prüft 31 417 Runden am Stück: Das Produkt ist 3.1417 und nähert sich laut Literatur Pi, je kleiner der Abstand wird."
+          },
+          "grain": {
+            "title": "Zahlen pro Bildpunkt",
+            "setting": "An der Spirale, 13 Nullen Vergrösserung.",
+            "reads": "Breite eines Bildpunkts, geteilt durch den Abstand zweier Zahlen.",
+            "why": "Prüft, wie nah das Ende der Zahlen ist: Es bleiben 6.76 für jeden Bildpunkt.",
+            "step": "Die Karte ist unvergrössert 3 breit, hier also 3 · 10⁻¹³, geteilt in 400 Bildpunkte. Die Quelle gibt den Abstand zweier Zahlen zwischen 2ⁿ und 2ⁿ⁺¹ als 2ⁿ⁻⁵². Die grösste Zahl der Karte ist 0.7757, sie liegt zwischen 2⁻¹ und 1. Der Abstand ist also 2⁻⁵³."
+          }
+        }
+      },
+      "symbols": {
+        "mandelbrot_z3": "Abstand von z zur Null nach drei Runden",
+        "mandelbrot_p": "Zahl der Plätze, auf die z zuletzt springt",
+        "mandelbrot_N": "Runde, in der z davonfliegt",
+        "mandelbrot_e": "Abstand von der Mitte des Spalts",
+        "mandelbrot_g": "Zahlen pro Bildpunkt"
+      }
+    }
+  }
+}

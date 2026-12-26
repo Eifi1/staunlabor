@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "riverstones": {
+      "at": {
+        "river": "Une rivière tombe raide dans la gorge, doucement dans la vallée et presque plus avant la mer. Dans la gorge gisent des blocs, dans la vallée du gravier, et le sable et la boue arrivent à la mer.",
+        "do": "Posez une pierre anguleuse à la source et laissez la crue l’emporter. Où s’arrondit-elle, où s’arrête-t-elle ? Essayez aussi un bloc, du sable et de la boue."
+      },
+      "river": {
+        "view": "La rivière de profil, de la source à la mer, avec la pierre sur son lit et la même pierre agrandie",
+        "gorge": "gorge",
+        "valley": "vallée",
+        "sea": "mer",
+        "width": "{{size}} mm de large",
+        "largest": "Plus grosse pierre qui roule encore ici, en mm",
+        "km": "kilomètres depuis la source"
+      },
+      "play": {
+        "title": "Une pierre en voyage",
+        "hint": "Au départ, la pierre descend depuis la source. Changez la pierre, l’usure ou la crue, et vous voyez aussitôt où elle finit.",
+        "caption": "En pointillé : la pierre à la source, un cube. Altitude, profondeur et pierres ne sont pas à la même échelle, et les tours de la pierre ne sont qu’esquissés.",
+        "kind": "Poser à la source",
+        "kinds": {
+          "boulder": "Bloc",
+          "cobble": "Pierre",
+          "pebble": "Caillou",
+          "sand": "Sable",
+          "mud": "Boue"
+        },
+        "km": "Endroit de la rivière",
+        "km_hint": "Place la pierre en un point de son chemin. Elle ne va pas plus loin que son arrêt.",
+        "stone": "Largeur à la source",
+        "wear": "Usure",
+        "wear_unit": "% par km",
+        "wear_hint": "De tant une pierre ronde rétrécit à chaque kilomètre roulé. Une roche tendre s’use bien plus vite qu’une dure.",
+        "depth": "Profondeur de la crue",
+        "depth_hint": "Dans le modèle, l’eau a la même profondeur de la source à la mer."
+      },
+      "status": {
+        "start": "À la source : anguleux, {{size}} mm de large. Le chemin commence.",
+        "stuck": "Reste à la source : même ici, où la pente est la plus forte, cette crue ne roule que des pierres jusqu’à {{largest}} mm.",
+        "floats": "Kilomètre {{km}} : flotte dans l’eau, {{size}} mm de large comme au départ.",
+        "sand": "Kilomètre {{km}} : roule sur le fond, {{size}} mm de large comme au départ. Dans le modèle, des grains si petits ne s’usent pas.",
+        "edges": "Kilomètre {{km}} : les coins s’usent. Il reste {{left}} % du poids, la largeur n’a pas changé : {{size}} mm.",
+        "round": "Kilomètre {{km}} : ronde et large de {{size}} mm. Il reste {{left}} % du poids.",
+        "rest": "Kilomètre {{km}} : la pierre s’arrête ici, large de {{size}} mm, avec {{left}} % de son poids. Cette crue n’en roule plus de plus grosses ici.",
+        "sea": "Dans la mer, {{size}} mm de large, avec {{left}} % du poids. Ici la pente finit, et ce que la rivière portait encore coule au fond."
+      },
+      "figures": {
+        "title": "Au kilomètre {{km}}",
+        "weight": "Poids",
+        "left": "Poids restant",
+        "largest": "Roule ici jusqu’à",
+        "falls": "Coule en eau calme",
+        "rolls": "Roule dès le kilomètre",
+        "round": "Dernier coin usé à"
+      },
+      "zones": {
+        "view": "Largeur des pierres selon le chemin : en haut elles restent, au milieu elles roulent, en bas elles flottent ; avec les chemins de cinq pierres",
+        "size": "Largeur, en mm",
+        "lies": "reste",
+        "rolls": "roule",
+        "floats": "flotte",
+        "caption": "En pointillé, cinq pierres larges de 500, 200, 30, 1 et 0,02 mm à la source, avec une crue de 2 m et 1 % d’usure par km. Le point montre où chacune finit."
+      },
+      "model": {
+        "intro": "Deux choses arrivent à une pierre dans une rivière. L’eau la tire, d’autant moins que la rivière est plate. Et chaque choc lui enlève un peu de matière.",
+        "largest": "La force avec laquelle l’eau tire sur le fond est donnée par sa profondeur fois la pente. Une pierre roule dès que cette traction atteint une part fixe de son poids sous l’eau. Albert Shields a trouvé cette règle ; Meyer-Peter et Müller ont déterminé la valeur 0,047. Sous l’eau, le quartz pèse 1,65 fois l’eau qu’il déplace.",
+        "floats": "Voilà à quelle vitesse un grain coule en eau calme, d’après Ferguson et Church. S’il coule plus lentement que la racine de la pesanteur, de la profondeur et de la pente, les tourbillons le portent et il flotte. En réalité, le passage est progressif : près de la limite, un grain est tantôt dans l’eau, tantôt au fond. La page trace une ligne nette.",
+        "wear": "Chaque kilomètre roulé enlève à la pierre la même fraction de son volume. Sternberg décrivait ainsi la taille des pierres ; pour le volume, d’après des essais de Gábor Domokos et d’autres, cela vaut dès le premier coin.",
+        "width": "D’abord, seuls les coins disparaissent et la largeur reste. Quand il ne reste que la boule qui tient dans le cube, la largeur diminue aussi. Cette boule a encore 52 % du volume.",
+        "example": "Avec 2 m de profondeur et 3 % de pente, un bloc de 774 mm roule à la source. Au kilomètre 100, ce n’est plus que 44 mm, avant la mer 2,6 mm.",
+        "meander_link": "Dans la vallée plate, la rivière se met en boucles :"
+      },
+      "symbols": {
+        "Dmax": "largeur de la plus grosse pierre qui roule, en m",
+        "h": "profondeur de l’eau, en m",
+        "S": "pente : mètres de hauteur par mètre de chemin, un nombre sans unité",
+        "w": "vitesse de chute en eau calme, en m/s",
+        "D": "largeur du grain, en m",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "nu": "viscosité de l’eau, un millionième de m²/s",
+        "V": "volume de la pierre, en m³",
+        "V0": "volume à la source, en m³",
+        "alpha": "usure de la largeur, 0,01 par km à l’ouverture de la page",
+        "x": "chemin roulé, en km",
+        "b": "largeur de la pierre, en m",
+        "b0": "largeur à la source, en m"
+      },
+      "computed": {
+        "river": "La rivière est inventée : 200 km de long, 3 % de pente à la source, et tous les 35 km la pente tombe à 37 %. Elle naît donc à 1047 m au-dessus de la mer. La crue a partout la même profondeur.",
+        "way": "Pour chaque pierre, le navigateur cherche trois endroits : à partir d’où elle ne flotte plus, où le dernier coin a disparu, et où elle est aussi large que la plus grosse pierre qui y roule encore. C’est là qu’elle s’arrête. Des formules le donnent ; rien n’est calculé pas à pas.",
+        "shape": "Entre le cube et la boule, nous dessinons un corps intermédiaire, de même largeur et avec exactement le volume restant. Que le cube devienne une boule est une simplification : les vrais galets sont rarement sphériques.",
+        "left_out": "Beaucoup est laissé de côté : le temps, car une pierre reste longtemps immobile entre deux crues ; les pierres qui se brisent ; les chocs plus violents dans la gorge ; les petites pierres cachées derrière les grosses ; et tout ce que versants et affluents ajoutent en route. Que les grains de moins de 2 mm ne s’usent pas est notre hypothèse.",
+        "hjulstrom": "Une représentation plus ancienne est la courbe de Filip Hjulström de 1935, avec la vitesse de l’eau au lieu de la profondeur et de la pente. Elle montre ce qui manque ici : une fois au fond, la boue fine colle, et il faut de nouveau une eau plus rapide pour la détacher."
+      },
+      "sweet": {
+        "answer": "C’est le chemin qui arrondit une pierre : les coins dépassent, donc les chocs les touchent d’abord. Quand le dernier a disparu, un cube a perdu presque la moitié de son poids et reste aussi large. Si les pierres sont de plus en plus petites vers l’aval, c’est surtout à cause de la pente, pour la rivière et l’usure que nous avons choisies. Plus la rivière est plate, moins l’eau tire, et les grosses restent en arrière.",
+        "both": "Dans notre rivière, la pierre de 200 mm montre les deux. Quand elle s’arrête au kilomètre 61, ce que la crue peut rouler est tombé de 774 à 135 mm, à moins d’un cinquième. La pierre elle-même n’a rétréci que d’un tiers, mais elle a perdu 84 % de son poids : 18 kg sur 21 sont devenus sable et boue. Ces chiffres valent pour notre choix de rivière et d’usure.",
+        "nature": "La part de l’usure et celle du tri sont discutées depuis longtemps et dépendent de la roche et de la rivière. Dans un torrent tropical, les pierres étaient rondes après environ un kilomètre. De la forme et de la taille des pierres sur une dizaine de kilomètres, les chercheurs ont déduit avec un modèle d’usure : les chocs leur ont pris plus d’un tiers de leur masse, mais leur largeur a diminué surtout par le tri. Et dans un canal de 21 m, trop court pour l’usure, les pierres étaient plus fines en bas qu’en haut.",
+        "mud": "Et la boue ? En eau calme, un grain de 0,02 mm met 47 minutes à descendre d’un mètre. Dans la rivière, les tourbillons le relèvent sans cesse. Ce n’est que dans la mer qu’il se pose.",
+        "dunes_link": "Le vent aussi porte du sable et le repose :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "riverstones": {
+          "largest": {
+            "title": "À la source roule un bloc de 774 mm",
+            "setting": "Pierre de 200 mm, usure 1 % par km, crue de 2 m, à la source.",
+            "reads": "« Roule ici jusqu’à ».",
+            "why": "Vérifie ce que la rivière peut bouger. À la main : 2 · 0,03 divisé par 1,65 · 0,047 donne 0,774 m."
+          },
+          "fall": {
+            "title": "Un grain de sable coule de 12,6 cm par seconde",
+            "setting": "Sable de 1 mm, à la source.",
+            "reads": "« Coule en eau calme ».",
+            "why": "Vérifie quand un grain flotte. La source compte avec 9,8 au lieu de 9,81 m/s², d’où 0,1 % admis."
+          },
+          "first_km": {
+            "title": "Le premier kilomètre prend environ un dixième",
+            "setting": "Pierre de 200 mm, usure 3 % par km, crue de 2 m, kilomètre 1.",
+            "reads": "100 % moins « Poids restant ».",
+            "why": "Vérifie l’usure avec l’estimation de Domokos et d’autres. Leur « environ 1 km » est arrondi, ce serait 1,17 km exactement ; d’où 15 % admis."
+          },
+          "ball": {
+            "title": "Sans les coins, il reste 52 %",
+            "setting": "Pierre de 200 mm, usure 1 % par km, crue de 2 m, kilomètre 21,6.",
+            "reads": "« Poids restant », à 200 mm de large.",
+            "why": "Vérifie l’endroit où le cube est devenu une boule : elle a π/6 du volume. L’endroit est arrondi à 0,1 km, d’où 0,2 % admis."
+          },
+          "end": {
+            "title": "La pierre s’arrête au kilomètre 61",
+            "setting": "Pierre de 200 mm, usure 1 % par km, crue de 2 m, au bout de son chemin.",
+            "reads": "Le kilomètre dans la phrase sous l’image.",
+            "why": "Vérifie comment pente et usure agissent ensemble. Sans usure, la pierre s’arrêterait déjà au kilomètre 47.",
+            "step": "Les deux largeurs baissent en ligne droite dans le logarithme : celle de la plus grosse pierre qui roule de 1/35 par km, celle de la pierre ronde de 0,01 par km, mais seulement dès le kilomètre 21,57, où les coins ont disparu. Les droites se coupent à 61,23 km."
+          },
+          "sand": {
+            "title": "Le sable flotte jusqu’au kilomètre 126",
+            "setting": "Sable de 1 mm, crue de 2 m, kilomètre 100.",
+            "reads": "« Roule dès le kilomètre ».",
+            "why": "Vérifie la limite entre flotter et rouler. Le tableau de la source ne dit un grain qu’à moitié en suspension dès un nombre de Rouse de 1,2, ici à partir du kilomètre 75 environ.",
+            "step": "D’après la source, un grain roule dès que son nombre de Rouse dépasse 2,5, donc quand w dépasse 2,5 · 0,4 = 1 fois √(g·h·S). Avec w = 0,1263 m/s, c’est pour une pente de 0,081 %, que la rivière atteint à 126,3 km."
+          }
+        }
+      },
+      "symbols": {
+        "riverstones_D": "Largeur du grain, 0,001 m",
+        "riverstones_Dmax": "Largeur de la plus grosse pierre qui roule, en m",
+        "riverstones_w": "Vitesse de chute en eau calme, en m/s",
+        "riverstones_left": "Part du volume qui reste, de 0 à 1",
+        "riverstones_x": "Endroit cherché, en km depuis la source",
+        "riverstones_x1": "Endroit où le dernier coin a disparu, en km"
+      }
+    }
+  }
+}

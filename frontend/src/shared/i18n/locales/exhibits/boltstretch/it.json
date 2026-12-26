@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "boltstretch": {
+      "at": {
+        "nut": "Due piastre, un bullone, un dado. Lei stringe il dado con una chiave. Quando è ben fermo, viene voglia di infilare un tubo sulla chiave e girare ancora un po’.",
+        "page": "Qui può farlo. Allunghi la chiave, tiri più o meno forte e appenda un carico alle piastre. La pagina mostra come la prende il bullone."
+      },
+      "view_scene": "Un bullone con il suo dado tiene insieme due piastre in sezione, con una chiave sul dado. Accanto le forze, sotto una barra che mostra a quale coppia il giunto si apre, tiene, il bullone resta allungato o si spezza",
+      "view_friction": "Sei barre: con quanta forza la stessa coppia preme le piastre quando il coefficiente d’attrito va da 0,08 a 0,30",
+      "scene": {
+        "hand": "{{newton}} N a {{cm}} cm",
+        "bolt": "Il bullone tira con",
+        "joint": "Le piastre premono ancora con",
+        "load": "Il carico tira con",
+        "torque": "Coppia: {{nm}} N·m"
+      },
+      "zones": {
+        "opens": "il carico le separa",
+        "holds": "tiene",
+        "gives": "resta allungato",
+        "snaps": "si spezza"
+      },
+      "rows": {
+        "title": "Forza di serraggio a {{nm}} N·m",
+        "needed": "serve: {{kn}} kN",
+        "snapped": "si spezza"
+      },
+      "play": {
+        "title": "Stringa",
+        "hint": "Allunghi la chiave un centimetro alla volta.",
+        "size": "Bullone",
+        "grade": "Classe di resistenza",
+        "caption": "La chiave è disegnata in scala; oltre i 16 cm porta un tubo. La croce nel cerchio è la mano, che tira verso il fondo dell’immagine. Quanto si aprono le piastre non è calcolato. Se l’indice è all’estrema destra, la coppia è quella o maggiore.",
+        "spanner_cm": "Lunghezza della chiave",
+        "spanner_cm_hint": "Dal centro del dado alla mano.",
+        "hand_n": "Tiro della mano",
+        "hand_n_hint": "150 N è quanto pesa un carico di 15 kg.",
+        "load_kn": "Carico sul giunto",
+        "load_kn_hint": "Tira le piastre per separarle, a dado stretto. 10 kN è circa il peso di una tonnellata.",
+        "friction": "Coefficiente d’attrito",
+        "friction_hint": "Nella filettatura e sotto il dado. Piccolo se c’è olio, grande se è secco e ruvido.",
+        "clamp_tile": "forza di serraggio senza carico",
+        "open_tile": "carico a cui le piastre si separano",
+        "stretch_tile": "allungamento elastico del bullone",
+        "used_tile": "sollecitazione, 100 % è lo snervamento",
+        "share_tile": "parte della coppia che tende il bullone",
+        "least_tile": "minimo necessario",
+        "give_tile": "resta allungato da",
+        "snap_tile": "si spezza da",
+        "snapped": "spezzato",
+        "status": {
+          "holds": "Tiene. Il bullone preme le piastre con {{clamp}} kN, il peso di {{tonnes}} tonnellate. Sotto il carico di {{load}} kN ne restano {{joint}} kN.",
+          "opens": "Troppo lento: il carico di {{load}} kN apre il giunto. Servirebbero almeno {{least}} N·m, Lei ne ha {{nm}} N·m.",
+          "gives": "Troppo stretto: con {{nm}} N·m il bullone resta allungato per sempre. Qui comincia a {{give}} N·m, e a {{snap}} N·m si spezza.",
+          "snaps": "Spezzato. Qui il bullone regge al massimo {{snap}} N·m, Lei ne ha {{nm}} N·m.",
+          "none": "Qui nessuna coppia va bene. Perché il carico di {{load}} kN non apra nulla servirebbero {{least}} N·m, ma il bullone resta allungato già da {{give}} N·m.",
+          "weak": "Questo bullone è troppo debole: il carico di {{load}} kN da solo lo allunga per sempre o lo spezza, per quanto Lei stringa."
+        }
+      },
+      "model": {
+        "intro": "Un bullone è una molla molto rigida. Il dado sale lungo la filettatura e allunga il bullone, di 0,09 mm all’inizio di questa pagina. Il bullone vuole tornare e preme le piastre l’una contro l’altra. Questa forza si chiama forza di serraggio o precarico.",
+        "clamp": "La forza di serraggio: la coppia, divisa per il diametro e per un numero che contiene soprattutto l’attrito.",
+        "spring": "Anche le piastre fanno da molla, ma molto più rigida; la pagina le prende cinque volte più rigide. Se un carico tira il giunto, il bullone si allunga un poco e le piastre si rilassano un poco. Insieme si dividono il carico.",
+        "shared": "Quello che porta il bullone sotto carico finché le piastre si toccano. La sua parte del carico qui è solo un sesto: di 10 kN ne sente 1,7 kN.",
+        "opens": "Il carico a cui le piastre si separano. Con i numeri dell’inizio sono 20,7 kN. Da lì in poi il bullone porta da solo tutto il carico.",
+        "stress": "Quello che il bullone deve reggere. Stringere non solo lo tira, lo torce anche, e le due cose si sommano.",
+        "grade": "Sulla testa c’è scritto quanto regge, per esempio 8.8. Il primo numero per cento è la resistenza a trazione, 800 MPa: lì si spezza. Il secondo dice a quale parte di essa resta allungato: a 0,8, cioè 640 MPa. Fin lì torna indietro come una molla.",
+        "link_screwthread": "Perché il dado non gira indietro da solo:",
+        "link_straingauge": "Un altro metallo che si allunga sotto un carico senza che si veda:"
+      },
+      "computed": {
+        "how": "La pagina calcola con formule, senza passi di tempo. Da mano e chiave viene la coppia, da questa la forza di serraggio e la sollecitazione. I tre limiti della barra sono le stesse formule, risolte per la coppia.",
+        "factor": "Il numero tra coppia e forza di serraggio. La prima parte è la filettatura come rampa con attrito, la seconda l’attrito sotto il dado.",
+        "twist": "Quanto il serraggio torce il bullone, rispetto al tiro.",
+        "stretch": "Quanto si allunga il bullone finché fa da molla. Si conta una lunghezza tesa di 40 mm, filettata per intero.",
+        "sources": "La formula della coppia e il fattore cinque per la rigidezza delle piastre stanno in un manuale della NASA del 1990. Tiro e torsione sono uniti come nella direttiva VDI 2230. Le tabelle fatte secondo questa direttiva usano di solito il 90 % dello snervamento; la pagina coincide con una di esse, per un M8 e un M12, con una differenza al massimo di poco più dell’uno per cento.",
+        "left_out": "Non è compreso: che una filettatura può strapparsi, che le superfici si assestano e la forza di serraggio cala, che le piastre possono essere tenere e che i bulloni si affaticano sotto un carico che cambia. La pagina non calcola di quanto un bullone resta allungato; oltre lo snervamento lascia semplicemente crescere la forza con la coppia. Nel calcolo la torsione del serraggio resta tutta nel bullone; in realtà una parte si perde. Per i giunti veri valgono i dati del fabbricante, non questa pagina."
+      },
+      "sweet": {
+        "answer": "Un bullone è abbastanza stretto quando il carico non separa le piastre, e non lo è troppo finché torna ancora indietro come una molla. In mezzo c’è una finestra. Per il bullone dell’inizio, con 10 kN di carico, va da 10,9 a 25,2 N·m.",
+        "lever": "Con una chiave di 15 cm e 150 N alla mano Lei è a 22,5 N·m, ben dentro la finestra. Il bullone preme allora 115 volte più forte di quanto tira la mano. In questo modello, con 10 kN di carico e un attrito di 0,12, con 17 cm resta allungato per sempre e con 22 cm si spezza. Per questo il tubo è così pericoloso: la mano non tira più di prima.",
+        "friction": "Il secondo tranello non si vede. Qui solo il 15 % della coppia tende il bullone, l’85 % se lo mangia l’attrito. Se questo cambia un poco, la forza di serraggio cambia molto. Ecco la Sua coppia su sei bulloni uguali, da ben oliato a secco:",
+        "caption": "A sinistra il coefficiente d’attrito, a destra la forza di serraggio. La linea tratteggiata è quanto il carico chiede come minimo. I colori sono quelli della barra in alto: blu si apre, verde tiene, arancione resta allungato, rosso si spezza.",
+        "scatter": "Con i numeri dell’inizio il bullone oliato preme con 24,1 kN e resta allungato, il più secco con 7,6 kN e si apre. È più del triplo, a parità di coppia. Una chiave dinamometrica dunque non misura quanto preme il bullone. Un rapporto dei laboratori Sandia le attribuisce ±35 % su bulloni secchi e ±25 % su bulloni lubrificati.",
+        "why": "E perché stringere così forte? Finché le piastre si toccano, al bullone arriva solo una piccola parte di ogni carico. Se il carico sale e scende, lo sente appena e dura di più. In un giunto lento il bullone porta per intero ogni variazione."
+      },
+      "symbols": {
+        "T": "coppia sul dado: tiro della mano per lunghezza della chiave",
+        "F": "forza di serraggio",
+        "K": "numero per filettatura e attrito, 0,16 all’inizio",
+        "d": "diametro del bullone",
+        "d2": "diametro medio della filettatura",
+        "d0": "diametro della sezione resistente",
+        "phi": "angolo della filettatura srotolata in rampa",
+        "rho": "angolo d’attrito nella filettatura",
+        "A": "sezione resistente, l’area del bullone che porta",
+        "k": "torsione in rapporto al tiro",
+        "L": "carico sul giunto",
+        "C": "parte del carico che porta il bullone, qui un sesto",
+        "FS": "forza nel bullone sotto carico",
+        "Lstar": "carico a cui le piastre si separano",
+        "sigma": "sollecitazione da tiro e torsione",
+        "mu": "coefficiente d’attrito",
+        "dl": "allungamento del bullone",
+        "l": "lunghezza tesa, 40 mm",
+        "E": "modulo di elasticità dell’acciaio, 210 GPa"
+      }
+    },
+    "checks": {
+      "cases": {
+        "boltstretch": {
+          "table": {
+            "title": "21,6 N·m tendono un M8 a 19,1 kN",
+            "setting": "M8, classe 8.8, attrito 0,10, 135 N a 16 cm, senza carico.",
+            "reads": "«forza di serraggio senza carico».",
+            "why": "Verifica la via dalla coppia alla forza di serraggio sulla tabella di un fabbricante. La pagina ottiene 19,3 kN; conta un anello un po’ più piccolo sotto il dado."
+          },
+          "twelve": {
+            "title": "93 N·m tendono un M12 a 41,9 kN",
+            "setting": "M12, classe 8.8, attrito 0,14, 310 N a 30 cm, senza carico.",
+            "reads": "«forza di serraggio senza carico».",
+            "why": "La stessa tabella, un bullone più grosso e più attrito."
+          },
+          "ninety": {
+            "title": "La tabella usa il 90 % dello snervamento",
+            "setting": "M8, classe 8.8, attrito 0,10, 135 N a 16 cm, senza carico.",
+            "reads": "«sollecitazione».",
+            "why": "Verifica come si sommano tiro e torsione. La tabella è fatta per il 90 %, la pagina trova il 91 %, perché anche la sua forza di serraggio è un po’ più alta."
+          },
+          "stretch": {
+            "title": "Il bullone si allunga di 0,09 mm",
+            "setting": "I numeri dell’inizio.",
+            "reads": "«allungamento elastico del bullone».",
+            "why": "Verifica il bullone come molla.",
+            "step": "Con la formula del manuale della NASA 22,5 N·m danno 17,28 kN. Su 36,6 mm² di acciaio e 40 mm di lunghezza la legge di Hooke dà 0,0899 mm."
+          },
+          "opens": {
+            "title": "A 20,7 kN le piastre si separano",
+            "setting": "I numeri dell’inizio.",
+            "reads": "«carico a cui le piastre si separano».",
+            "why": "Verifica come bullone e piastre si dividono il carico.",
+            "step": "Se le piastre sono cinque volte più rigide, il bullone porta un sesto del carico. Le piastre sono libere quando cinque sesti del carico uguagliano la forza di serraggio: 17,28 kN per 1,2 fanno 20,73 kN."
+          },
+          "snaps": {
+            "title": "Senza carico l’M8 si spezza a 33,6 N·m",
+            "setting": "M8, classe 8.8, attrito 0,12, senza carico.",
+            "reads": "«si spezza da».",
+            "why": "Verifica l’estremo superiore della finestra.",
+            "step": "Nella formula della direttiva al posto dello snervamento va la resistenza a trazione, 800 MPa. Ne viene la forza di serraggio a cui il bullone si spezza e, con la formula della coppia, 33,64 N·m."
+          }
+        }
+      },
+      "symbols": {
+        "boltstretch_T": "coppia sul dado: tiro della mano per lunghezza della chiave",
+        "boltstretch_F": "forza di serraggio",
+        "boltstretch_K": "numero per filettatura e attrito, 0,16 all’inizio",
+        "boltstretch_d": "diametro del bullone",
+        "boltstretch_A": "sezione resistente, l’area del bullone che porta",
+        "boltstretch_k": "torsione in rapporto al tiro",
+        "boltstretch_dl": "allungamento del bullone",
+        "boltstretch_l": "lunghezza tesa, 40 mm",
+        "boltstretch_E": "modulo di elasticità dell’acciaio, 210 GPa",
+        "boltstretch_Lstar": "carico a cui le piastre si separano",
+        "boltstretch_C": "parte del carico che porta il bullone, qui un sesto",
+        "boltstretch_eta": "sollecitazione come parte dello snervamento",
+        "boltstretch_Re": "carico di snervamento del bullone",
+        "boltstretch_Tm": "coppia a cui il bullone si spezza",
+        "boltstretch_Rm": "resistenza a trazione del bullone"
+      }
+    }
+  }
+}

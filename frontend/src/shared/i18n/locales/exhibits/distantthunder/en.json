@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "distantthunder": {
+      "view_lanes": "Eight tones run from the flash to the ear. The waves of the high ones flatten on the way, those of the low ones hardly do.",
+      "view_bands": "Bars for eight octaves: what the air leaves of each on the way.",
+      "view_reach": "Curve over the pitch: after how many kilometres a tenth of the pressure is left.",
+      "at": {
+        "thunder": "When lightning strikes close by, the thunder is brief, sharp and violent. From afar it is a dull rumble. That it turns dull is mostly due to the way: the air swallows high tones far more than low ones.",
+        "page": "Here eight tones run from the flash to your ear. Move the flash further away and see which tones arrive. Switch the sound on and you hear it too."
+      },
+      "play": {
+        "title": "From the flash to the ear",
+        "hint": "Start at 100 m and slowly move the flash away. The highest tones vanish first; the bass is left at the end.",
+        "caption": "Each tone runs from the flash on the left to the ear on the right. Its wave grows flatter the more of its pressure the air has swallowed. The waves’ length and speed are not to scale. That sound spreads out, which weakens all tones alike, is not drawn.",
+        "place": "{{distance}} away",
+        "distance": "Distance of the flash",
+        "distance_hint": "The World Meteorological Organization writes that thunder is usually not heard from more than 20 km away.",
+        "celsius": "Temperature",
+        "celsius_hint": "The same all the way. In reality the air higher up is colder.",
+        "humidity": "Relative humidity",
+        "humidity_hint": "At 20 °C dry air swallows many high tones more strongly than moist air.",
+        "delay": "From flash to thunder",
+        "spread": "Spreading out, alike for all tones",
+        "reach_125": "A tenth is left at 125 Hz after",
+        "reach_1000": "A tenth is left at 1000 Hz after",
+        "reach_8000": "A tenth is left at 8000 Hz after",
+        "sound_hint": "A hiss, not thunder: eight octaves, equally strong at first, each weakened by what the air takes. That far things are quieter as a whole is not to be heard here. Small loudspeakers hardly give the bass.",
+        "status": {
+          "cut": "The thunder comes {{delay}} s after the flash. Above {{hz}} Hz the air lets less than a tenth of the pressure through, at 63 Hz {{bass}} %.",
+          "all": "The thunder comes {{delay}} s after the flash. Of every tone up to 10,000 Hz the air lets more than a tenth of the pressure through."
+        }
+      },
+      "chart": {
+        "arrives": "pressure at the ear",
+        "level": "what the air leaves, dB",
+        "pitch": "pitch, Hz",
+        "caption": "Outline: what each octave starts with here, all equally strong. Filled: what the air leaves of it; 20 dB less is a tenth of the pressure. Below −60 dB no bar is drawn, the figure on top still holds.",
+        "reach": "a tenth is left after … km",
+        "foghorn": "foghorn",
+        "reach_caption": "Upwards in steps of ten. Dashed: the distance of your flash. Filled dots: tones of which at least a tenth of the pressure still arrives there. Many foghorns blew at about 250 Hz."
+      },
+      "model": {
+        "intro": "Every kilometre of air takes the same share of a tone. In decibels that becomes a simple multiplication: twice the way, twice the decibels.",
+        "law": "The loss is the loss per kilometre times the way. 20 dB less means that a tenth of the pressure is left; 40 dB less, a hundredth.",
+        "numbers": "At 20 °C and 70 % humidity one kilometre takes 0.1 dB from a tone of 63 Hz, 5.0 dB from one of 1000 Hz and 78 dB from one of 8000 Hz. After 5 km 95 % of the pressure still arrives at 63 Hz, 20 % at 500 Hz, 6 % at 1000 Hz and 0.5 % at 2000 Hz. For thunder below 100 Hz the lightning researcher A. A. Few calls the loss insignificant.",
+        "reach": "This is how far a tone comes until the air has taken nine tenths of its pressure: 60 km at 125 Hz, 4.0 km at 1000 Hz, 260 m at 8000 Hz. It is a mark for comparing, not the limit of hearing.",
+        "why": "Sound squeezes the air and lets it go again. This sets molecules of oxygen and nitrogen vibrating, which takes energy from the wave. If they give it back too late, it becomes heat instead of sound. In the slow beat of a low tone far less is lost per kilometre than in the fast beat of a high one. Friction and heat conduction add to it. How quickly the molecules give their energy back depends strongly on water vapour: at 20 °C and only 10 % humidity a tone of 2000 Hz loses five times as much as at 70 %.",
+        "spread": "Sound also weakens because it spreads over an ever larger area. For a point source that is 34 dB from 100 m to 5 km. But it strikes all tones alike and makes the thunder quieter, not duller. A flash is kilometres long; near it the difference is smaller.",
+        "source": "What the thunder sounds like where it begins, the model does not know. It lets all eight octaves start equally strong; that is an assumption. In 1975 H. E. Bass and R. E. Losely took out of the recordings of six thunders what the air had taken. After that their spectra agreed within 5 dB between 50 and 500 Hz. They had not measured the state of the air.",
+        "left_out": "The model leaves out: the ground, the wind and the layers of warmer and colder air, which bend sound so that some thunder is not heard from far less than 20 km; eddies and cloud droplets, which wear down the high tones further; the enormous pressure close to the flash; and the ear, which is less sensitive to low tones.",
+        "rolls": "Why thunder lasts so long is another story:"
+      },
+      "computed": {
+        "intro": "The page reckons the air by the standard ISO 9613-1, for still air near sea level.",
+        "absorption": "The first part is friction and heat conduction, then come oxygen and nitrogen. In front of it all stands the square of the pitch; as long as the tone is low against f_O and f_N, twice the pitch brings four times the loss.",
+        "relaxation": "These two pitches say how quickly the molecules give their energy back. More water vapour moves both of them up.",
+        "humidity": "The relative humidity and the temperature give how many water molecules there are in the air.",
+        "solved": "All of it is closed formulas, without steps in time. Only the pitch of which just a tenth arrives is searched for: the range it can lie in is halved 50 times.",
+        "lesson": "That every kilometre takes the same share is a first-order differential equation: the pressure falls in proportion to what is still there. Its solution is the exponential function."
+      },
+      "sweet": {
+        "answer": "Every kilometre leaves the same share of a tone, and shares multiply. Of 63 Hz a kilometre leaves 99 % of the pressure, of 2000 Hz 35 %. After five kilometres it is 95 % and 0.5 %. That is why almost only the bass arrives from far away: it loses least per kilometre.",
+        "numbers": "So every pitch has its own reach, and it falls from octave to octave. Move the flash further away above, and the dashed line climbs while the dots below it turn hollow.",
+        "foghorn": "The foghorn lives on this too. Robert Foulis, who invented the first automatic one driven by steam, is said to have heard his daughter playing the piano in the distance on a foggy night and to have noticed that the low notes were easier to hear than the high ones. Widely used foghorns later blew at about 250 Hz. In saturated air at 10 °C a third of the pressure of such a tone still arrives after 10 km; a tone of 2000 Hz is down to a tenth after only 2.6 km. The fog’s droplets, which swallow some more, are not counted.",
+        "elephants": "Animals too call in the bass over kilometres:"
+      },
+      "symbols": {
+        "A": "what the air takes from the tone on the whole way",
+        "a": "what it takes on one kilometre",
+        "d": "way from the flash to the ear",
+        "p": "pressure of the sound wave at the ear",
+        "p0": "pressure without the loss in the air",
+        "d10": "way after which a tenth of the pressure is left",
+        "AS": "what spreading out takes from every tone",
+        "d0": "way from which it is counted: 0.1 km",
+        "a_m": "what the air takes from the tone on one metre",
+        "f": "pitch",
+        "T": "temperature of the air",
+        "theta": "temperature divided by 293.15 K",
+        "z": "shares of oxygen and nitrogen",
+        "fO": "pitch at which oxygen swallows most, measured by the wavelength",
+        "fN": "the same pitch for nitrogen",
+        "h": "share of water molecules in the air",
+        "hr": "relative humidity",
+        "u": "a step on the way to the vapour pressure"
+      }
+    },
+    "checks": {
+      "cases": {
+        "distantthunder": {
+          "bass": {
+            "title": "125 Hz over 10 km: 4.5 dB",
+            "setting": "The flash 10 km away, 20 °C, 50 % humidity.",
+            "reads": "What the air takes from a tone of 125 Hz on the whole way.",
+            "why": "Checks a low tone against a handbook’s table. It is rounded to three digits and lies a good one per cent above the formula; hence the tolerance."
+          },
+          "hiss": {
+            "title": "4000 Hz over 1 km: 29.4 dB",
+            "setting": "The flash 1 km away, the same air.",
+            "reads": "What the air takes from a tone of 4000 Hz on one kilometre.",
+            "why": "Checks a high tone against the same table: on a tenth of the way more than six times the decibels of 125 Hz."
+          },
+          "dry": {
+            "title": "Dry air: 45.3 dB",
+            "setting": "The flash 1 km away, 20 °C, 10 % humidity.",
+            "reads": "What very dry air takes from a tone of 2000 Hz on one kilometre.",
+            "why": "Checks how strongly the loss depends on water vapour. At 70 % the table gives only 9.02 dB."
+          },
+          "foghorn": {
+            "title": "A foghorn over 10 km: 9.6 dB",
+            "setting": "A way of 10 km, 10 °C, saturated air.",
+            "reads": "What the air takes from a tone of 250 Hz, by the standard’s formula worked step by step.",
+            "why": "Checks the formula where the table has no row. The fog’s droplets are not counted."
+          },
+          "spread": {
+            "title": "From 100 m to 20 km: 46 dB",
+            "setting": "The flash 20 km away.",
+            "reads": "What spreading over an ever larger area takes, from every tone alike.",
+            "why": "Checks the part that makes the thunder quieter but not duller: 6 dB for every doubling of the way."
+          },
+          "tenth": {
+            "title": "A tenth of 1000 Hz: 4.02 km",
+            "setting": "20 °C and 70 % humidity.",
+            "reads": "After what way a tenth of the pressure is left of a tone of 1000 Hz.",
+            "why": "Checks the reach this page is about. The table is rounded; hence the tolerance.",
+            "step": "A tenth of the pressure is 20 dB less. For this air the table gives 4.98 dB on every kilometre; 20 divided by 4.98 is 4.016 km."
+          }
+        }
+      },
+      "symbols": {
+        "distantthunder_A": "what the air takes from the tone on the whole way",
+        "distantthunder_a": "what it takes on one kilometre",
+        "distantthunder_d": "way from the flash to the ear",
+        "distantthunder_d_m": "way from the flash to the ear, in metres",
+        "distantthunder_f": "pitch",
+        "distantthunder_theta": "temperature divided by 293.15 K",
+        "distantthunder_z": "shares of oxygen and nitrogen",
+        "distantthunder_AS": "what spreading out takes from every tone",
+        "distantthunder_d0": "way from which it is counted: 0.1 km",
+        "distantthunder_d10": "way after which a tenth of the pressure is left"
+      }
+    }
+  }
+}

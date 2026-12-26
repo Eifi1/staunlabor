@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "edgedetect": {
+      "view_grid": "On the left a picture with the grid on it, on the right the answer, below them the sum for one pixel",
+      "view_disc": "A light disc and its edges: upright only, level only, every direction",
+      "labels": {
+        "picture": "Picture",
+        "answer": "Answer",
+        "disc": "Disc",
+        "across": "Upright edges",
+        "down": "Level edges",
+        "strength": "Both together"
+      },
+      "at": {
+        "pixels": "To a computer a grey picture is a table of numbers. Each number is the brightness of one pixel: 0 is black, 255 is white. Nowhere in that table is there a line around the house.",
+        "grid": "Slide a grid of nine numbers over the picture. At every place nine pixels are reckoned up with the nine numbers, and one new number comes out. Nine other numbers make quite another picture of the same one."
+      },
+      "kernels": {
+        "copy": "Copy",
+        "blur": "Soft",
+        "sharpen": "Sharp",
+        "outline": "Outlines",
+        "upright": "Upright edges",
+        "level": "Level edges",
+        "own": "Own numbers"
+      },
+      "pictures": {
+        "house": "House",
+        "disc": "Disc",
+        "sharp": "Hard edge",
+        "soft": "Soft edge"
+      },
+      "play": {
+        "title": "Nine numbers over the picture",
+        "hint": "Choose a grid and tap a pixel. The sum for it stands under the pictures. Let the grid run and it moves on, pixel by pixel.",
+        "kernel": "Grid",
+        "picture": "Picture",
+        "noise": "Noise",
+        "noise_hint": "Random errors on every pixel, as in a photo taken in the dark. The number is their usual size in steps of brightness.",
+        "column": "Column",
+        "row": "Row",
+        "own_grid": "Your nine numbers",
+        "cell": "Row {{row}}, column {{column}}: {{weight}}",
+        "weight": "Chosen number",
+        "weight_hint": "Choose one of the nine fields above and set its number here. If all nine add up to nought, only differences are left.",
+        "divisor": "Divisor",
+        "caption_change": "On the right it is light where the answer is large; whether it is above or below nought does not show. Black means nought. Below: nine pixels times nine numbers, added up and divided.",
+        "caption_tone": "On the right the answer stands as a new brightness; below 0 it stays black, above 255 white. Below: nine pixels times nine numbers, added up and divided."
+      },
+      "status": {
+        "change": "The numbers add up to nought, yet here something is left: {{answer}}. The brightness changes.",
+        "cancel": "The numbers add up to nought, and here everything cancels out: the answer is {{answer}}.",
+        "copy": "Only the pixel in the middle counts: {{from}} becomes {{to}}. The picture stays as it is.",
+        "keep": "An even area stays as bright as it was. Here {{from}} becomes {{to}}.",
+        "alter": "After dividing, the numbers add up to {{sum}}: even areas change their brightness too. Here {{from}} becomes {{to}}."
+      },
+      "figures": {
+        "answer": "Answer here",
+        "strength": "Edge here, any direction",
+        "balance": "Sum of the nine numbers, divided",
+        "gain": "Times the noise"
+      },
+      "model": {
+        "intro": "The grid lies with its middle on one pixel and covers its eight neighbours too. Each of the nine numbers is multiplied by the brightness under it. They are called weights, since they say how much a pixel counts.",
+        "sum": "The nine products are added up and divided. That is the answer for this one pixel; then the grid moves on.",
+        "tone": "Nine equal numbers divided by nine give the average: the picture turns soft. In the grid “Sharp” the middle counts five times and four neighbours are taken away: differences grow. In both cases the weights add up to one, and even areas keep their brightness.",
+        "nought": "If the weights add up to nought, an even area answers with nought, be it light or dark. That is what makes the grid a finder of edges.",
+        "difference": "At the left end of the house wall there are pixels of 150 on the left and of 205 on the right. The grid takes left from right. What remains is the difference: 55.",
+        "upright": "The grid for upright edges, presented by Irwin Sobel and Gary Feldman in 1968. The middle row counts double; divided by 4, the answer is exactly the step in brightness where two even areas meet at an upright edge. A soft edge answers more weakly.",
+        "turned": "This grid misses a level edge: there it is equally bright on the left and on the right. For that there is the same grid given a quarter turn.",
+        "both": "Both answers together, like two sides of a right angle, give the strength of the edge. Its direction now matters little: an edge slanting at 45 degrees answers only 6 % more strongly than a straight one.",
+        "grain": "A photo is noisy: every pixel is a little off. Those are differences too, and the grid takes them for edges.",
+        "gain": "This much of the noise is in the answer, if every pixel is off independently of the others.",
+        "compare": "The grid “Outlines” answers a straight edge between even areas with three times the step, but noise with 8.49 times. For “Upright edges” it is once and 0.87 times. Measured against the noise, an upright edge stands out 3.3 times as clearly there. Turn up the noise and compare."
+      },
+      "computed": {
+        "pictures": "The pictures are drawn from numbers on this page. The house has 48 × 36 pixels. The hard and the soft edge are two rows from Wikipedia’s article on edge detection.",
+        "drawn": "If the weights add up to nought, the page draws the size of the answer without its sign, otherwise the answer itself. At the picture’s border the outermost pixels stand in for the missing neighbours.",
+        "turn": "In mathematics the method is called convolution. There the grid is first given half a turn. Here it lies as you see it; for the two edge grids that only changes the sign.",
+        "left_out": "Left out are colours, larger grids and all that comes afterwards: deciding from what size on an answer counts as an edge, thinning thick edges, joining pieces into lines."
+      },
+      "sweet": {
+        "answer": "The computer sees no line, it works out a difference. If the nine numbers add up to nought, even areas vanish, and where the brightness changes something is left. For edges in every direction the example below takes two grids.",
+        "caption": "The grid for upright edges leaves the disc open at the top and bottom, the one for level edges at the left and right. Together they close the circle.",
+        "limits": "But an edge in the picture is not yet the border of a thing. A shadow or a pattern changes the brightness too. And not every edge is clear: the hard edge answers with 146 at most, the soft one with 107 at most. Where to draw the limit, someone has to decide.",
+        "network": "Neural networks for pictures work with such grids, but nobody puts in their numbers by hand. A well-known network of 2012 had 96 grids in its first layer, 11 × 11 numbers for each of the three colours. It learnt from 1.2 million pictures. Afterwards many of these grids responded to stripes of a certain direction, others to blobs of colour.",
+        "perceptron_link": "How a machine learns its weights from mistakes:",
+        "cat": "David Hubel and Torsten Wiesel found something similar in the brains of cats. Certain nerve cells of the visual cortex are excited by light on one strip and held back by light right beside it. An edge or a line in the right direction makes them fire. Even light leaves them silent: excitation and inhibition cancel out, as with nine numbers that add up to nought.",
+        "machbands_link": "And what our eye makes of a change in brightness:"
+      },
+      "symbols": {
+        "g": "answer at the pixel, in steps of brightness",
+        "xy": "column and row of the pixel",
+        "ij": "steps from the grid’s middle to the right and down: −1, 0 or 1",
+        "w": "weight: the grid’s number at that place, no unit",
+        "f": "brightness in the picture, 0 to 255 steps",
+        "d": "divisor, no unit",
+        "Gx": "answer of the grid for upright edges, in steps of brightness",
+        "Gy": "answer of the grid for level edges, in steps of brightness",
+        "G": "strength of the edge, in steps of brightness",
+        "r": "noise in the answer divided by the noise in the picture, no unit"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "edgedetect_g": "answer at the pixel, in steps of brightness",
+        "edgedetect_Gx": "answer of the grid for upright edges, in steps of brightness",
+        "edgedetect_G": "strength of the edge, in steps of brightness",
+        "edgedetect_r": "noise in the answer divided by the noise in the picture, no unit",
+        "edgedetect_n": "place of the edge, the pixels counted from 1",
+        "edgedetect_mean_g": "average answer over the whole picture, in steps of brightness",
+        "edgedetect_mean_f": "average brightness of the picture, in steps",
+        "edgedetect_h": "step in brightness at the edge, in steps"
+      },
+      "cases": {
+        "edgedetect": {
+          "place": {
+            "title": "Where the edge lies",
+            "setting": "The hard edge: 5, 7, 6, 4, 152, 148, 149. Grid for upright edges.",
+            "reads": "The middle between the two pixels with the strongest answers.",
+            "why": "Checks the grid against what one sees: the edge lies between the 4th and the 5th pixel, at 4.5."
+          },
+          "even": {
+            "title": "The empty sky",
+            "setting": "The house, a pixel in the sky. Prewitt’s grid, which does without the doubled middle.",
+            "reads": "The grid’s answer.",
+            "why": "Checks that an even area answers with 0."
+          },
+          "average": {
+            "title": "Soft, but as bright",
+            "setting": "The house, grid “Soft”: nine ones, divided by 9.",
+            "reads": "The average brightness of all 1728 answers.",
+            "why": "Checks that weights adding up to one leave the picture as bright on average: 138.9."
+          },
+          "step": {
+            "title": "The house wall",
+            "setting": "The house, left end of the wall. Grid for upright edges.",
+            "reads": "The grid’s answer.",
+            "why": "Checks that a straight edge answers with its step: 55.",
+            "step": "The source describes the grid as the difference between right and left, smoothed over three rows with the weights 1, 2 and 1. In every row the difference is 205 minus 150. Four times 55, divided by 4, gives 55."
+          },
+          "slant": {
+            "title": "The slanting roof",
+            "setting": "The house, left edge of the roof, 45 degrees.",
+            "reads": "The edge in any direction, from both grids.",
+            "why": "Checks how strongly a slanting edge answers: 95.5 for a step of 90.",
+            "step": "The source joins both answers by Pythagoras. At an edge of 45 degrees only the weights 1 and 2 of each grid have a different pixel opposite: both answer with 3 times 90, divided by 4, that is 67.5. Together that makes 95.5."
+          },
+          "noise": {
+            "title": "Averaging nine pixels",
+            "setting": "The house, grid “Soft”.",
+            "reads": "Times the noise.",
+            "why": "Checks that the average of nine pixels lowers the noise to a third: 0.333.",
+            "step": "The source says it for any average: its spread is that of a single value divided by the square root of their number. With nine pixels that is a third."
+          }
+        }
+      }
+    }
+  }
+}

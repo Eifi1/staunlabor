@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "gammaspec": {
+      "at": {
+        "crystal": "Vor einem Kristall liegt eine Probe: eine Banane, ein Stück Granit, ein Pilz. In ihr zerfallen Atomkerne, und viele davon senden dabei ein Gammaquant aus, eine einzelne Portion sehr energiereichen Lichts. Trifft es den Kristall, gibt es einen Puls. Je mehr Energie darin bleibt, desto höher ist er.",
+        "page": "Hier sortiert ein Zähler die Pulse nach ihrer Energie. Wählen Sie eine Probe, setzen Sie die Marke auf einen Gipfel und lesen Sie ab, welcher Kern dort seine Linie hat."
+      },
+      "view_spectrum": "Das Spektrum der Probe: wie viele Pulse bei welcher Energie gezählt sind",
+      "view_close": "Das Spektrum 100 keV links und rechts der Marke, darunter die Linien der Tabelle",
+      "view_twin": "Granit zwischen 540 und 652 keV: in Natriumiodid ein breiter Buckel, in Germanium zwei getrennte Linien",
+      "nuclei": {
+        "K-40": "Kalium-40",
+        "Cs-137": "Cäsium-137",
+        "Am-241": "Americium-241",
+        "Co-60": "Kobalt-60",
+        "Ra-226": "Radium-226",
+        "Pb-214": "Blei-214",
+        "Bi-214": "Bismut-214",
+        "Ac-228": "Actinium-228",
+        "Pb-212": "Blei-212",
+        "Bi-212": "Bismut-212",
+        "Tl-208": "Thallium-208"
+      },
+      "play": {
+        "title": "Wer sendet hier?",
+        "hint": "Schieben Sie die Marke auf einen Gipfel. Passen mehrere Kerne, wechseln Sie den Kristall.",
+        "next": "Nächste Linie",
+        "sample": "Vor dem Kristall",
+        "banana": "Banane",
+        "granite": "Granit",
+        "bolete": "Pilz",
+        "smoke": "Rauchmelder",
+        "cobalt": "Kobalt",
+        "crystal": "Kristall",
+        "nai": "Natriumiodid",
+        "germanium": "Germanium",
+        "mark": "Marke",
+        "mark_hint": "Die Energie, bei der Sie in der Tabelle nachschlagen.",
+        "blur": "Unschärfe",
+        "blur_hint": "Breite eines Gipfels auf halber Höhe, in Prozent seiner Energie, angegeben bei 661.7 keV. Der Kristall bringt seinen üblichen Wert mit.",
+        "counts": "Gezählte Pulse",
+        "counts_hint": "Mit wenigen Pulsen ist noch kein Gipfel zu erkennen.",
+        "caption": "Alle Pulse nach Energie sortiert. Damit auch Flaches zu sehen ist, wächst die Höhe mit der Wurzel: viermal so viele Pulse, doppelt so hoch. Das orange Band ist so breit wie die Unschärfe. Gestrichelt ist die Kante der markierten Linie.",
+        "close_caption": "Der Ausschnitt um die Marke, hier mit der wahren Höhe. Darunter die Linien aller Kerne der Tabelle; fett, was zur Marke passt.",
+        "width_tile": "Unschärfe bei der Marke",
+        "line_tile": "Stärkste Linie der Probe dort",
+        "whole_tile": "Davon mit ganzer Energie im Kristall",
+        "edge_tile": "Kante dieser Linie",
+        "caught_tile": "Gefangen von den auftreffenden Quanten",
+        "time_tile": "So lange dauerte das wirklich",
+        "time_note": "Probe als Punkt, 10 cm vor dem Kristall",
+        "day": "d",
+        "status": {
+          "empty": "Noch ist kein Puls gezählt.",
+          "none": "Bei {{kev}} keV hat kein Kern der Tabelle eine Linie. Pulse an dieser Stelle stammen von Quanten, die nur einen Teil ihrer Energie im Kristall gelassen haben, oder vom Rand eines Gipfels.",
+          "one": "Bei {{kev}} keV passt ein einziger Kern der Tabelle: {{names}}.",
+          "many": "Bei {{kev}} keV passen mehrere Kerne: {{names}}. So unscharf, wie hier gemessen wird, lässt sich das an dieser Stelle nicht entscheiden.",
+          "absent": "Bei {{kev}} keV steht in der Tabelle: {{names}}. Diese Probe sendet dort aber nichts: Kein Gipfel hat hier seine Mitte."
+        }
+      },
+      "guess": {
+        "title": "Was liegt vor dem Kristall?",
+        "hint": "Vergleichen Sie mit den Spektren oben. Es ist eine der fünf Proben, gemessen mit Natriumiodid.",
+        "other": "Andere Probe",
+        "view": "Das Spektrum einer unbekannten Probe, 4000 Pulse",
+        "ask": "Was ist es?",
+        "wrong": "Das passt nicht. Vergleichen Sie, bei welchen Energien die Gipfel stehen.",
+        "because": {
+          "banana": "Richtig, eine Banane. Der einzige Gipfel steht bei 1461 keV, bei Kalium-40. Der flache Teil links davon gehört zur selben Linie.",
+          "granite": "Richtig, Granit. Viele Gipfel nebeneinander: Kalium-40 und dazu die Kerne, die nach Radium und Thorium kommen, bis hinauf zu 2615 keV.",
+          "bolete": "Richtig, der Pilz. Kalium-40 bei 1461 keV wie in der Banane, und dazu Cäsium-137 bei 662 keV.",
+          "smoke": "Richtig, der Rauchmelder. Alles liegt bei 60 keV, bei Americium-241.",
+          "cobalt": "Richtig, Kobalt. Zwei fast gleich hohe Gipfel bei 1173 und 1332 keV gehören zu Kobalt-60."
+        }
+      },
+      "model": {
+        "intro": "Nach einem Zerfall hat ein Atomkern oft noch zu viel Energie. Er gibt sie als Gammaquant ab. Wie viel das ist, liegt nicht am Zufall, sondern an den Stufen, die ein Kern haben kann, und die sind bei jeder Kernart andere.",
+        "line": "Ein Kern fällt von einer Stufe auf eine tiefere. Das Gammaquant trägt den Unterschied davon.",
+        "line_numbers": "Diese Energie heisst Linie. Kalium-40 hat eine bei 1460.8 keV, Cäsium-137 eine bei 661.7 keV. Für den Granit rechnet diese Seite mit 31 Linien von acht Kernarten; schwache und einige andere lässt sie weg. Gesendet wird meist vom Kern, der beim Zerfall entsteht. Genannt wird er trotzdem nach dem, der zerfallen ist.",
+        "edge": "Oft prallt das Quant im Kristall nur einmal an einem Elektron ab und fliegt hinaus. Dann bleibt höchstens so viel Energie zurück: beim Rückprall in die Richtung, aus der es kam.",
+        "edge_numbers": "Darum hat jede Linie links von ihrem Gipfel einen flachen Teil mit einer Kante. Bei Kalium-40 liegt sie bei 1243 keV, bei Cäsium-137 bei 477 keV. Dieser flache Teil ist kein weiterer Kern.",
+        "blur": "Gleiche Energie gibt nicht immer gleich hohe Pulse. Der Gipfel ist deshalb breit, und seine Breite wächst mit der Wurzel der Energie.",
+        "blur_numbers": "Natriumiodid macht Cäsiums Linie rund 50 keV breit, Germanium 1.4 keV. Liegen zwei Linien näher beieinander, als sie breit sind, wachsen sie zusammen.",
+        "samples": "Der Pilz ist ein Maronenröhrling aus dem Nordosten Polens. Sein Kalium ist natürlich. Sein Cäsium-137 entstand bei Kernspaltung; die Forschenden führen es vor allem auf den Unfall von Tschernobyl zurück. Der Granit ist roter Vånga aus Schweden.",
+        "real": "Eine wirkliche Messung ist mühsamer. Auch Wände, Boden und der Mensch am Gerät senden Gammaquanten, darum steht der Kristall in einem Mantel aus Blei. Für eine Banane bräuchte man in diesem Modell elf Tage, bis 20 000 Pulse gezählt sind, für einen Rauchmelder 46 Sekunden. Und wer keine Gammaquanten sendet, verrät sich hier nicht.",
+        "to_compton": "Was beim Abprallen geschieht:",
+        "to_banana": "Was das Kalium in der Banane für den Menschen bedeutet:",
+        "to_starspectrum": "Auch Sterne verraten sich durch Linien:"
+      },
+      "symbols": {
+        "E": "Energie der Linie, die das Gammaquant mitbringt",
+        "Ea": "Energie des Kerns vorher",
+        "Eb": "Energie des Kerns nachher",
+        "EK": "Energie der Kante",
+        "mc2": "Ruheenergie des Elektrons, 511 keV",
+        "B": "Breite des Gipfels auf halber Höhe",
+        "b": "Unschärfe bei Cäsiums Linie, als Anteil",
+        "E0": "Energie von Cäsiums Linie, 661.7 keV",
+        "x": "Weg bis zum nächsten Ereignis",
+        "u": "Zufallszahl zwischen 0 und 1",
+        "rho": "Dichte des Kristalls",
+        "mu": "wie stark ein Gramm davon die Quanten aufhält",
+        "w": "wie oft ein Quant in diese Richtung prallt",
+        "theta": "Winkel, um den es abprallt",
+        "k": "Anteil der Energie, den es behält"
+      },
+      "computed": {
+        "system": "Die Seite verfolgt jedes Gammaquant einzeln. Der Zufall bestimmt, welche Linie es hat und wohin es fliegt, aber bei jedem Aufruf gleich: Dieselbe Probe gibt dieselben 20 000 Pulse.",
+        "way": "So weit fliegt ein Quant im Kristall, bis ihm etwas geschieht. Verlässt es ihn vorher, ist es weg.",
+        "bounce": "Dann wird es verschluckt, oder es prallt ab, oder aus ihm werden ein Elektron und ein Positron. Prallt es ab, fallen die Richtungen verschieden oft, nach der Formel von Klein und Nishina.",
+        "source": "Wie oft was geschieht, stammt aus den Tabellen des NIST, die Linien aus denen des Laboratoire National Henri Becquerel. Beide Kristalle sind hier gleich gross, 7.6 cm breit und lang.",
+        "measured": "An nichts davon ist gedreht, damit das Ergebnis passt. In diesem Modell behalten 58 % der Pulse von Cäsium die ganze Energie; R. L. Heath hat 53.6 % gemessen. Bei Kobalt sind es 39 % gegen 35.7 %. Das Modell liegt also etwas zu hoch.",
+        "left_out": "Nicht gerechnet sind die Strahlung des Raums, was von Wänden und Blei zurückprallt, was die Probe selbst verschluckt, Elektronen und Röntgenlicht, die am Rand des Kristalls entkommen, das Röntgenlicht, das die Atome der Probe selbst senden, zwei Quanten im selben Moment und Linien, die auf 100 Zerfälle weniger als dreimal kommen. Dem Granit fehlen zudem Radium-224 bei 241.0 keV und Blei-210 bei 46.5 keV, obwohl beide rund viermal auf 100 Zerfälle kommen, und alle Linien des Urans. Uran-235 sendet bei 185.7 keV, so nah bei Radium-226 mit 186.2 keV, dass sich beide in Wirklichkeit einen Gipfel teilen."
+      },
+      "sweet": {
+        "trick": "Der Trick: Man misst nicht, wie viel strahlt, sondern mit welcher Energie. Jede Kernart sendet nur ihre eigenen Energien. Steht im Spektrum ein Gipfel bei 1460.8 keV, war es Kalium-40. Wie sicher das ist, hängt an der Unschärfe.",
+        "numbers": "Im Granit liegen Thallium-208 bei 583.2 keV und Bismut-214 bei 609.3 keV, nur 26 keV auseinander. Natriumiodid verwischt dort über 47 keV und zeigt einen Buckel. Germanium verwischt nur über 1.3 keV und trennt sie. Dafür muss es stark gekühlt werden.",
+        "caption": "Dieselben 112 keV aus dem Spektrum von Granit in beiden Kristallen, jeweils auf den höchsten Wert gestreckt."
+      },
+      "view": {
+        "axis": "Energie in keV"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gammaspec": {
+          "potassium": {
+            "title": "Kalium im Pilz: 1460.8 keV",
+            "setting": "Pilz vor Natriumiodid, Marke bei 1461 keV.",
+            "reads": "Die Energie der Linie ist der Unterschied zweier Stufen des Kerns.",
+            "why": "Prüft, dass die Linie dort steht, wo ein Labor sie in seinen Pilzen abliest."
+          },
+          "caesium_whole": {
+            "title": "Ganze Pulse bei Cäsium: 53.6 %",
+            "setting": "Pilz vor Natriumiodid, Marke bei 661.7 keV.",
+            "reads": "Der Anteil der Pulse im Gipfel an allen Pulsen dieser Linie.",
+            "why": "Prüft das Verfolgen der Quanten an einer Messung. Die Seite kommt auf 57.7 %, wohl weil sie Verluste am Rand des Kristalls und Streuung aus der Umgebung weglässt. Zugelassen sind 9 % Abweichung."
+          },
+          "cobalt_whole": {
+            "title": "Ganze Pulse bei Kobalt: 35.7 %",
+            "setting": "Kobalt vor Natriumiodid, Marke bei 1332.5 keV.",
+            "reads": "Derselbe Anteil bei doppelter Energie: Mehr Quanten lassen nur einen Teil zurück.",
+            "why": "Prüft dasselbe bei hoher Energie. Die Seite kommt auf 39.2 %, zugelassen sind 12 % Abweichung. Die Tabelle druckt 1.382 MeV; Kobalts Linie liegt bei 1.332."
+          },
+          "germanium": {
+            "title": "Unschärfe von Germanium: 2.0 keV",
+            "setting": "Kobalt vor Germanium, Unschärfe 0.21 %, Marke bei 1332.5 keV.",
+            "reads": "Die Breite wächst mit der Wurzel der Energie.",
+            "why": "Prüft den Startwert für Germanium an einem wirklichen Gerät. Die Seite kommt auf 1.97 keV. Der Artikel nennt für sein Gerät an anderer Stelle 1.72 keV; darum sind 15 % Abweichung zugelassen."
+          },
+          "edge": {
+            "title": "Kaliums Kante: 1243.4 keV",
+            "setting": "Banane vor Natriumiodid, Marke bei 1460.8 keV.",
+            "reads": "Das meiste, was ein einziger Abprall im Kristall lässt.",
+            "why": "Prüft, wo der flache Teil des Spektrums endet.",
+            "step": "1460.822 − 1460.822/(1 + 2 · 1460.822/510.999) = 1243.4 keV."
+          },
+          "caught": {
+            "title": "Gefangene Quanten: 49.2 %",
+            "setting": "Banane vor Natriumiodid, Marke bei 1460.8 keV.",
+            "reads": "Der Anteil der Quanten, die nicht gerade durch den Kristall fliegen, gemittelt über alle Richtungen.",
+            "why": "Prüft das Würfeln an einer Rechnung ohne Zufall. Die Seite kommt auf 48.6 %.",
+            "step": "Aus den Werten des NIST für Natrium und Iod folgen bei 1460.8 keV 0.0476 cm²/g, mit der Dichte 3.67 g/cm³ also 0.175 pro cm. Der Weg durch den Kristall misst je nach Richtung bis zu 7.8 cm. Gemittelt über die Richtungen bleiben 49.2 %."
+          }
+        }
+      },
+      "symbols": {
+        "gammaspec_P": "Anteil der ganzen Pulse",
+        "gammaspec_Np": "Pulse im Gipfel",
+        "gammaspec_N": "alle Pulse dieser Linie",
+        "gammaspec_E": "Energie der Linie",
+        "gammaspec_Ea": "Energie des Kerns vorher",
+        "gammaspec_Eb": "Energie des Kerns nachher",
+        "gammaspec_B": "Breite des Gipfels auf halber Höhe",
+        "gammaspec_b": "Unschärfe bei Cäsiums Linie, als Anteil",
+        "gammaspec_E0": "Energie von Cäsiums Linie, 661.7 keV",
+        "gammaspec_EK": "Energie der Kante",
+        "gammaspec_mc2": "Ruheenergie des Elektrons, 511 keV",
+        "gammaspec_eta": "Anteil der gefangenen Quanten; die Klammern bedeuten den Durchschnitt über alle Richtungen",
+        "gammaspec_rho": "Dichte des Kristalls",
+        "gammaspec_mu": "wie stark ein Gramm davon die Quanten aufhält",
+        "gammaspec_s": "Weg geradeaus durch den Kristall"
+      }
+    }
+  }
+}

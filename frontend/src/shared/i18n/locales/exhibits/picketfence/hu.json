@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "picketfence": {
+      "at": {
+        "clap": "Egy hosszú léckerítés vége előtt három méterrel egyet tapsol. Nem a taps jön vissza, hanem egy rövid hang, amely nagyon magasról gyorsan lefelé csúszik.",
+        "pickets": "Minden léc visszaver egy keveset a tapsból, mindig kicsit később, mint az előző. Ilyen sűrűn a visszhangokat nem egyenként halljuk, hanem egyetlen hangként.",
+        "oppel": "J. J. Oppel frankfurti tanár 1848-ban vagy 1849-ben hallotta ezt egy vasúti híd korlátjánál, amikor katonák lőttek előtte. Hol panaszos hangnak, hol gúnyos „hm!”-nek hallotta."
+      },
+      "view_scene": "A kerítés felülről, előtte a tapsoló személy, az úton lévő taps és a lécek visszhangjai",
+      "view_chart": "A visszhang az időben: a lécek válaszai és a hangjuk",
+      "view_trick": "A hang aszerint, hogy a kerítés melyik helyéről jön, 1, 3 és 10 m távolságból",
+      "scene": {
+        "fence": "{{pickets}} léc, {{spacing}} cm-enként, összesen {{length}} m"
+      },
+      "chart": {
+        "caption": "Fent egy-egy vonás minden léc visszhangjáért, lent két-két szomszédos visszhang hangja: egy osztva a köztük eltelt idővel. Szaggatottan a kerítés legmélyebb hangja. A 20 000 Hz fölötti, nem hallható hangok nincsenek berajzolva; nagyon hosszú kerítésnél egy vonás vagy pont több lécet jelöl.",
+        "floor": "legmélyebb hang",
+        "axis_time": "idő az első visszhang után, {{span}} ms-ig",
+        "axis_hz": "hang (Hz)"
+      },
+      "trick": {
+        "caption": "A hang aszerint, hogy a kerítés melyik helyéről jön, ha 1, 3 vagy 10 m-rel az első léc előtt áll. Minden görbe ugyanafelé a hang felé esik; szaggatottan a hang a kerítés vonalában.",
+        "line": "a kerítés vonalában",
+        "axis_along": "hely a kerítés mentén, 0–{{along}} m"
+      },
+      "play": {
+        "title": "Tapsoljon és hallgassa",
+        "hint": "A „Taps” elküldi a csattanást a kerítéshez; lassítva a visszhangok lécről lécre érkeznek vissza. A „Hang” kapcsolóval valós időben is hallható.",
+        "clap": "Taps",
+        "caption": "Felülnézet. A nagy kör az úton lévő taps, a kis körök visszaúton lévő visszhangok (hosszú kerítésnél csak néhány). Színesek azok a lécek, amelyek visszhangja már visszaért; a vonal az utolsóra mutat közülük.",
+        "sound_hint": "A taps és visszhangjai, az oldal idejei szerint.",
+        "places": {
+          "front": "A kerítés elé",
+          "line": "A vonalába"
+        },
+        "spacing_m": "Távolság léctől lécig",
+        "spacing_m_hint": "középtől középig",
+        "pickets": "Lécek",
+        "pickets_hint": "Oppel hídkorlátja: 1177 rúd",
+        "distance_m": "Távolság a kerítés vonalától",
+        "distance_m_hint": "0 m: a kerítés vonalában",
+        "beside_m": "Az első léc oldalt ennyire",
+        "beside_m_hint": "a kerítés vonala mentén; az első léc soha nincs 0,5 m-nél közelebb",
+        "floor": "Legmélyebb hang, c/2d",
+        "middle": "Hang a kerítés közepéről",
+        "last": "Hang a végén",
+        "first": "Az első visszhang ideje",
+        "span": "A hang tart",
+        "status": {
+          "ready": "Egy taps: az első visszhang {{first}} ms után jön, az utolsó, a(z) {{pickets}}. lécről, {{last}} ms után.",
+          "out": "A taps úton van a kerítés felé.",
+          "first": "Az első léc {{t}} ms után felel.",
+          "answer": "A(z) {{k}}. léc {{t}} ms után felel, az előzővel együtt {{hz}} Hz-es hang.",
+          "answer_high": "A(z) {{k}}. léc {{t}} ms után felel, az előzővel együtt nem hallható, túl magas hang.",
+          "done_unheard": "Mind a(z) {{pickets}} léc felelt, de minden hang 20 000 Hz fölött van: nem hallható semmi.",
+          "done_steady": "Mind a(z) {{pickets}} léc felelt: egyenletes, {{to}} Hz-es hang.",
+          "done_high": "Mind a(z) {{pickets}} léc felelt: a hang a hallható tartomány fölül {{to}} Hz-re ereszkedett, {{span}} ms alatt.",
+          "done": "Mind a(z) {{pickets}} léc felelt: a hang {{from}} Hz-ről {{to}} Hz-re ereszkedett, {{span}} ms alatt."
+        }
+      },
+      "model": {
+        "intro": "A modellben a taps rövid csattanás, minden léc egy pont, amely visszaveri, mind egyforma erősen. Így számolta ki Oppel 1855-ben a hídja korlátját. A kéz és a fül ugyanott van.",
+        "path": "Az út az n. lécig, Pitagorasz szerint: a egyenesen a kerítés vonaláig, b + n·d a vonal mentén.",
+        "pitch": "A visszhang oda-vissza megteszi az utat. Két szomszédos visszhang között az utak különbségének kétszerese telik el, osztva a hangsebességgel; egy osztva ezzel az idővel a hang frekvenciája.",
+        "numbers": "Száz léc előtt három méterrel az első visszhang 17,5 ms, az utolsó 88,3 ms után jön. A második lécig az út csak 3,75 mm-rel hosszabb, mint az elsőig, ez messze a hallható fölötti hangot adna. A kerítés közepéről 1233 Hz jön, a végéről 1167 Hz. Az egész 70,8 ms-ig tart.",
+        "angle": "Ugyanez a szöggel: a lécek távolságából csak a látóirányba eső rész számít, d·sin θ. Egyenesen előre ez majdnem semmi, a hang nagyon magas; ferdén a kerítés mentén megközelíti a teljes távolságot.",
+        "floor": "A teljes távolságnál több nem lehet. Ezért minden kerítésnek van legmélyebb hangja: a hangsebesség osztva a léctávolság kétszeresével.",
+        "in_line": "Aki a kerítés vonalában áll, annak minden léc ugyanabban az irányban van. Ekkor minden út pontosan egy léctávolsággal hosszabb az előzőnél, és a modellben a hang kezdettől a legmélyebb hangon áll. Valódi kerítésnél ott a közeli lécek eltakarják a távoliakat, a visszhang sokkal gyengébb.",
+        "oppel": "Oppel korlátján 1177 rúd volt, 15,1 cm-re egymástól. A hangra 1848-ban vagy 1849-ben figyelt fel, 1854 októberében pisztollyal ment vissza. A hang átlagosan valamivel kevesebb mint egy másodpercig tartott; a modell 0,93 s-ot ad 19,9 m-ről, a mérővonalának legközelebbi jelétől. Hogy melyik jelnél tartott a hang ennyi ideig, nem írja. Az ilyen hangokat „Reflexionstöne”, visszaverődési hangoknak nevezte, és gyorsan elhalkulni hallotta őket.",
+        "crawford": "F. S. Crawford 1968 decemberében Stockholmban egy gyár hullámlemez fala mellett kocogott, tapsolt egyet, és a választ először verébnek vélte. A hullámok körülbelül 10 cm-re voltak egymástól; a modellben a hang ott nem menne 1715 Hz alá."
+      },
+      "computed": {
+        "closed": "Nincs időlépés: minden léc útja, ideje és hangja zárt alakban adott. Két hosszú út különbsége kicsi, ezért az oldal nem kivonással számolja, hanem a szögön át, így nem vész el számjegy.",
+        "sight": "A két léc közti látószög szinusza: a kerítés vonala mentén mért helyeik összege osztva a két útjuk összegével. Ez pontos, nem közelítés.",
+        "sound": "A „Hang” bekapcsolásával az oldal rövid zajt játszik a tapsnak, és minden lécnek egy gyengébb másolatát, a kiszámolt időben. Nincs eltárolt zenei hang; amit hall, azt csak a másolatok távolsága adja.",
+        "left_out": "Kimarad: milyen hangos az egyes visszhang, mert minden léc a hangmagasságtól és a szögtől függően másképp szór, és a közeliek eltakarják a távoliakat; a lécek szélessége és a keresztlécek; talaj, szél és hőmérséklet (a számítás 343 m/s-mal, 20 °C-os levegővel megy); a taps hangszíne; hogyan lesz a fülben hangmagasság néhány egyenlőtlen távolságú visszhangból."
+      },
+      "sweet": {
+        "answer": "A kerítés azért felel zenei hanggal, mert egy tapsból sokat csinál, szabályos egymásutánban. Ha a lécek 15 cm-re vannak, a következő visszhangja legfeljebb 30 cm-rel tesz meg többet, oda-vissza. Ehhez a hangnak 0,87 ms kell, ez 1143 Hz: ennek a kerítésnek a legmélyebb hangja.",
+        "place": "A léctávolság dönti el, hová esik a hang, az Ön helye pedig, hogy milyen gyorsan. 1 m-ről a hang 1146 Hz-en végződik, 3 m-ről 1167 Hz-en, 10 m-ről még 1381 Hz-en. A kerítés vonalában a modellben egyáltalán nem esik: mindig 1143 Hz.",
+        "stairs": "A lépcső ugyanezen szabály szerint felel, de fokai már az elsőtől kezdve egymás mögött vannak. A hangja ezért nem a hallható fölött kezdődik: a Chichén Itzá-i piramisnál 795 Hz-ről 471 Hz-re esik, ami kevesebb egy oktávnál."
+      },
+      "symbols": {
+        "r": "út a fültől az n. lécig",
+        "a": "távolság a kerítés vonalától",
+        "b": "az első léc helye a kerítés vonala mentén",
+        "d": "távolság léctől lécig",
+        "n": "a léc sorszáma, az első a 0",
+        "f": "az n. és az n + 1. léc hangjának frekvenciája",
+        "c": "hangsebesség",
+        "theta": "szög az egyenes irány és a két léc felé mutató látóirány között",
+        "f0": "a kerítés legmélyebb hangja",
+        "x": "az n. léc helye a kerítés vonala mentén"
+      }
+    },
+    "checks": {
+      "cases": {
+        "picketfence": {
+          "floor": {
+            "title": "Oppel legmélyebb hangja: 1056 Hz az 1024 ellenében",
+            "setting": "Fél párizsi lábnyira álló rudak, 16,24 cm.",
+            "reads": "Oppel: a hullámhossz mindig kisebb a rudak távolságának kétszeresénél. Ha ezt a hosszt 1 párizsi lábnak vesszük, ez másodpercenként 1024 rezgés. Wikipedia: 1 párizsi láb 324,8 mm; 20 °C-on a hang mintegy 343 m/s-mal terjed.",
+            "why": "A kerítés legmélyebb hangját ellenőrzi Oppel számával. Megengedett 3,5 %, mert nála a hang másodpercenként 1024 párizsi lábat fut, 333 m/s-ot, az oldalon 343 m/s-ot."
+          },
+          "ways": {
+            "title": "Két út kézzel: 0,3793 léctávolság",
+            "setting": "Ötven léctávolságra a kerítéstől, 7,5 m; a 20. és a 21. léc.",
+            "reads": "Oppel: ötven távolságra a korláttól az út a 21. rúdig √2941 = 54,23098, a 20. rúdig √2900 = 53,85165, a különbség 0,37933.",
+            "why": "Két szomszéd útjának különbségét ellenőrzi Oppel számításával. Megengedett 3·10⁻⁵, mert öt számjegyet ad meg."
+          },
+          "octave": {
+            "title": "Kétszer olyan messze: egy oktávval magasabb",
+            "setting": "132 léctávolságra a kerítéstől, 19,8 m, majd kétszer olyan messze; a közelebbi hely áll be.",
+            "reads": "Oppel: ha a hallgató a lövő mellett marad, a hang magassága az elején arányos kettejük távolságával a korláttól. Kétszer olyan messze a hang egy oktávval magasabb.",
+            "why": "Az első hangok arányát ellenőrzi 39,6 m-ről és 19,8 m-ről: 2. Megengedett 2·10⁻⁵, mert törvénye apró tagokat elhagy."
+          },
+          "lasted": {
+            "title": "A hang a hídnál: 0,93 s",
+            "setting": "Oppel hídkorlátja: 1177 rúd 15,09 cm-re, 19,9 m-ről, ami 70 frankfurti láb.",
+            "reads": "Oppel: a korláton 1177 rúd van, 6,3636 hüvelykre egymástól. A hang átlagosan valamivel kevesebb mint egy másodpercig tartott, és annál rövidebb ideig, minél messzebb mentek. Wikipedia: 1 frankfurti láb 284,6 mm.",
+            "why": "A hang hosszát ellenőrzi Oppel kísérleteivel, 1 s-nak olvasva. Megengedett 10 %, mert a „valamivel kevesebb” nem szám, és nem írja, hol állt; a 19,9 m a mérővonalának legközelebbi jele."
+          },
+          "line": {
+            "title": "A vonalban: két léctávolságnyi hullámhossz",
+            "setting": "A kerítés vonalában, az első léc 3 m-re.",
+            "reads": "Oppel: ha a lövő és a hallgató is a korlát elején áll, a teljes hullámhossz 2, a rudak távolságában mérve.",
+            "why": "Az utolsó hang hullámhosszát ellenőrzi a kerítés vonalában, osztva a léctávolsággal: 2. Megengedett 10⁻⁹."
+          },
+          "last": {
+            "title": "Az oldal utolsó hangja: 1166,66 Hz",
+            "setting": "Az oldal kerítése: száz léc, 15 cm-enként, 3 m-ről.",
+            "reads": "Crawford: a fül visszavert tapsok gyors sorozatát kapja; 1/T frekvenciájú hangot hallunk, T a két egymást követő közti idő. Wikipedia: 20 °C-on a hang mintegy 343 m/s-mal terjed.",
+            "why": "Az utolsó két léc hangját ellenőrzi, amelyet az oldal a szögön át számol, a két úttal, kézzel. Megengedett 10⁻⁹.",
+            "step": "Az utolsó két léc 14,7 és 14,85 m-re áll a kerítés mentén. Pitagorasz szerint az utak √(3² + 14,7²) és √(3² + 14,85²). A különbségük oda-vissza, osztva 343 m/s-mal, Crawford T-je; egy osztva T-vel a hang frekvenciája."
+          }
+        }
+      },
+      "symbols": {
+        "picketfence_f": "két szomszédos léc hangjának frekvenciája",
+        "picketfence_c": "hangsebesség",
+        "picketfence_d": "távolság léctől lécig",
+        "picketfence_a": "távolság a kerítéstől",
+        "picketfence_f0": "a kerítés legmélyebb hangja",
+        "picketfence_dr": "két szomszédos lécig vezető utak különbsége",
+        "picketfence_dt": "a hang időtartama",
+        "picketfence_L": "a korlát hossza",
+        "picketfence_lambda": "a hang hullámhossza"
+      }
+    }
+  }
+}

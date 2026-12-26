@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "screwthread": {
+      "at": {
+        "screw": "Eine Schraube klemmt zwei Platten zusammen. Zwei Finger drehen sie fest. Nun drücken die Platten mit aller Kraft zurück, und doch dreht sich die Schraube nicht wieder heraus.",
+        "page": "Hier sehen Sie die Schraube im Schnitt und daneben eine Umdrehung ihres Gewindes, abgerollt. Machen Sie die Rampe steiler oder glatter, bis die Schraube nicht mehr hält."
+      },
+      "view_scene": "Links eine Schraube in zwei Platten, rechts eine Umdrehung ihres Gewindes, zur Rampe abgerollt, mit einer Last darauf und einer gestrichelten Linie für die steilste Rampe, die Reibung hält",
+      "view_budget": "Drei Balken: wofür das Drehmoment beim Festziehen draufgeht, was die Schraube danach hält und was sie zurückdreht",
+      "scene": {
+        "starts": "Gänge: {{n}}",
+        "ramp": "Rampe: {{deg}}°",
+        "friction": "Reibung hält bis {{deg}}°",
+        "round": "einmal herum: {{mm}} mm",
+        "lead": "Höhe je Umdrehung: {{mm}} mm"
+      },
+      "budget": {
+        "ramp": "Rampe",
+        "thread": "Reibung im Gewinde",
+        "head": "Reibung unter dem Kopf",
+        "tighten": "Festziehen: {{nm}} N·m",
+        "holds": "Was hält: {{nm}} N·m",
+        "back": "Was zurückdreht: {{nm}} N·m"
+      },
+      "play": {
+        "title": "Hält sie?",
+        "hint": "Verschieben Sie «Gänge», und lassen Sie den Kopf auf Kugeln laufen.",
+        "size": "Grösse",
+        "head": "Unter dem Kopf",
+        "head_rubs": "Reibung",
+        "head_rolls": "Kugellager",
+        "joint": "Die Platten",
+        "joint_still": "ruhen",
+        "joint_slides": "rutschen",
+        "caption": "Orange ist die Rampe, blau gestrichelt die steilste, die Reibung im Gewinde hält. Die Rampe ist für jede Grösse gleich lang gezeichnet, ihr Winkel stimmt. Wie weit sich die Schraube zurückdreht, ist nicht berechnet.",
+        "torque_nm": "Drehmoment der Finger",
+        "torque_nm_hint": "Kraft mal Hebelarm beim Festziehen. Mit einem kleinen Schraubendreher zwischen den Fingern kamen 60 Zahnärzte und Zahnärztinnen im Mittel auf 0.34 N·m.",
+        "starts": "Gänge",
+        "starts_hint": "So viele Gewinde winden sich nebeneinander um die Schraube. Jedes weitere macht die Rampe steiler. Gewöhnliche Schrauben haben einen Gang.",
+        "friction": "Reibungszahl",
+        "friction_hint": "Im Gewinde und unter dem Kopf. 0 wäre ganz ohne Reibung; 0.15 ist ein üblicher Rechenwert für Schrauben.",
+        "clamp_tile": "Klemmkraft",
+        "kg_tile": "so schwer wie",
+        "loosen_tile": "Drehmoment zum Lösen",
+        "loosen_none": "Sie dreht sich von selbst zurück.",
+        "ramp_tile": "Winkel der Rampe",
+        "share_tile": "Anteil, der die Rampe hinaufgeht",
+        "least_tile": "Gewinde allein hält ab Reibungszahl",
+        "status": {
+          "holds": "Die Schraube hält. Sie drückt mit {{newton}} N, wie ein Gewicht von {{kg}} kg. Zum Lösen braucht es {{nm}} N·m.",
+          "head": "Das Gewinde allein hielte nicht: Die Rampe hat {{ramp}}°, Reibung hält dort nur bis {{rough}}°. Die Reibung unter dem Kopf hält die Schraube trotzdem. Zum Lösen braucht es {{nm}} N·m.",
+          "even": "Auf der Kippe: Was hält und was zurückdreht, ist fast gleich gross.",
+          "turns": "Die Schraube dreht sich von selbst zurück. Die Rampe hat {{ramp}}°, Reibung hält im Gewinde nur bis {{rough}}°. Es fehlen {{nm}} N·m.",
+          "slides": "Die Schraube drückte mit {{newton}} N. Nun rutschen die Platten hin und her, die Reibung hält sie nicht mehr, und die Rampe dreht sie mit {{nm}} N·m zurück."
+        }
+      },
+      "model": {
+        "intro": "Schneiden Sie in Gedanken eine Umdrehung des Gewindes auf und rollen Sie sie ab. Es entsteht eine Rampe: so lang wie einmal um die Schraube, so hoch wie der Weg, den die Schraube je Umdrehung macht. Bei der M6-Schraube vom Anfang geht es auf 16.8 mm um 1 mm hinauf, das sind 3.4°.",
+        "slope": "Wie steil die Rampe ist: der Weg je Umdrehung durch den Umfang in der Mitte des Gewindes.",
+        "tighten": "Das Drehmoment zum Festziehen. Der erste Teil schiebt die Last die Rampe hinauf, gegen die Reibung. Der zweite dreht den Kopf, der auf der Platte reibt.",
+        "head": "0.625 mal der Durchmesser ist der Hebelarm der Reibung unter dem Kopf: Man rechnet mit einem Ring, der im Mittel 1.25-mal so weit ist wie die Schraube.",
+        "loosen": "Das Drehmoment zum Lösen. Jetzt geht es die Rampe hinunter, und die Reibung bremst in die andere Richtung. Ist das Ergebnis kleiner als null, dreht sich die Schraube von selbst zurück.",
+        "lower": "Darum geht Lösen leichter als Festziehen: Beim Festziehen arbeitet man gegen Rampe und Reibung, beim Lösen hilft die Rampe mit. Hier braucht es 28 % weniger. Eine Doktorarbeit nennt 15 bis 20 % als typisch; je grösser die Reibung, desto kleiner der Unterschied.",
+        "link_avalanche": "Ein Hang, der bis zu einem bestimmten Winkel hält:",
+        "link_capstan": "Noch ein Helfer aus lauter Reibung:"
+      },
+      "computed": {
+        "how": "Die Seite rechnet mit Formeln, ohne Zeitschritte. Aus dem Drehmoment folgt die Klemmkraft, aus ihr das Drehmoment zum Lösen. Im Gewinde und unter dem Kopf gilt dieselbe Reibungszahl.",
+        "flank": "Der steilste Winkel, den Reibung im Gewinde hält. Die Flanken des Gewindes sind um 30° geneigt und pressen dadurch stärker aufeinander, als die Schraube zieht. Das macht die Reibung etwas wirksamer.",
+        "middle": "Der mittlere Durchmesser des Gewindes, wie ihn die ISO-Norm für metrische Gewinde festlegt.",
+        "sources": "Die Formel für das Drehmoment steht in einem Handbuch der NASA für Schrauben von 1990. Die Steigungen sind die des metrischen Regelgewindes. Mehrere Gänge auf diesen Steigungen sind hier nur ein Mittel, die Rampe steiler zu machen. In Wirklichkeit streut die Reibungszahl stark: Das Handbuch nennt 0.04 bis 1.10, je nach Stoff und Schmierung. Die Klemmkraft einer echten Schraube kennt man darum aus dem Drehmoment nur ungefähr.",
+        "left_out": "Nicht dabei: dass Haftreibung meist grösser ist als Gleitreibung, wie sehr Schraube und Platten nachgeben, und ob das Gewinde die Kraft aushält. Für rutschende Platten setzt die Seite die Reibung auf null. In einer Untersuchung waren es höchstens 0.02; auch damit dreht die Rampe eine eingängige Schraube noch zurück, aber nur knapp."
+      },
+      "sweet": {
+        "answer": "Eine Schraube bleibt fest, weil ihre Rampe flacher ist, als Reibung halten kann. Die Platten drücken zwar auf die Rampe, aber die Last rutscht nicht hinunter, so wie eine Kiste auf einem flachen Brett liegen bleibt. Fester drücken ändert daran nichts, denn mit der Kraft wächst auch die Reibung.",
+        "condition": "Das Gewinde allein hält, solange die Rampe weniger steil ist als der Reibungswinkel. Das nennt man Selbsthemmung.",
+        "price": "Die Reibung hat ihren Preis. Von Ihrem Drehmoment gehen an der Schraube vom Anfang nur 13 % die Rampe hinauf, 87 % verschluckt die Reibung. Ganz ohne sie drückten dieselben Finger mit 2199 N statt 294 N. Doch sobald sie losliessen, drehte sich die Schraube zurück.",
+        "caption": "Ihre Schraube. Alle Balken haben denselben Massstab. Ist der mittlere länger als der untere, hält die Schraube.",
+        "steep": "Mit mehr Gängen wird die Rampe steiler. Läuft der Kopf auf Kugeln, halten bei M6 und Reibungszahl 0.15 zwei Gänge, drei nicht mehr. Reibt der Kopf, halten in diesem Modell sogar sechs.",
+        "shake": "Und warum lösen sich Schrauben trotzdem? Gefährlich ist vor allem, wenn die Platten quer zur Schraube hin und her rutschen. Gerhard Junker zeigte das 1969. Was schon in eine Richtung rutscht, lässt sich auch in jede andere leicht schieben. Die Reibung hält dann nicht mehr gegen das Drehen, und die Rampe hat freie Bahn.",
+        "back": "So stark dreht die Rampe allein zurück. Ein feineres Gewinde hat eine kleinere Steigung und wird darum schwächer zurückgedreht.",
+        "link_phonebooks": "Zwei Bücher, die nur Reibung zusammenhält:"
+      },
+      "symbols": {
+        "phi": "Winkel der Rampe",
+        "rho": "Reibungswinkel, die steilste Rampe, die Reibung im Gewinde hält",
+        "l": "Weg der Schraube je Umdrehung: Steigung mal Zahl der Gänge",
+        "d2": "mittlerer Durchmesser des Gewindes",
+        "d": "Durchmesser der Schraube",
+        "F": "Klemmkraft",
+        "mu": "Reibungszahl",
+        "T": "Drehmoment zum Festziehen",
+        "Tback": "Drehmoment zum Lösen",
+        "P": "Steigung, der Abstand von einem Gewindegang zum nächsten",
+        "TR": "Drehmoment, mit dem die Rampe zurückdreht"
+      }
+    },
+    "checks": {
+      "cases": {
+        "screwthread": {
+          "slope": {
+            "title": "Das Gewinde einer M8 steigt mit rund 3°",
+            "setting": "M8, ein Gang.",
+            "reads": "«Winkel der Rampe».",
+            "why": "Prüft das abgerollte Gewinde an einer Doktorarbeit über Schrauben. Sie nennt ganze Grad, die Seite rechnet 3.17°; daher die Abweichung."
+          },
+          "smooth": {
+            "title": "Ohne Reibung drückt die Schraube mit 2199 N",
+            "setting": "M6, ein Gang, Reibungszahl 0, 0.35 N·m.",
+            "reads": "«Klemmkraft».",
+            "why": "Prüft die Rampe allein: Ohne Reibung muss alle Arbeit der Finger in die Klemmkraft gehen."
+          },
+          "rule": {
+            "title": "1 N·m an einer M8 gibt etwa 625 N",
+            "setting": "M8, ein Gang, Reibungszahl 0.15, 1 N·m.",
+            "reads": "«Klemmkraft».",
+            "why": "Prüft die ganze Formel an der Faustregel mit dem Faktor 0.20. Die Regel rundet ihn für alle Grössen; hier sind es 0.197. Das NASA-Handbuch warnt, ihn blind zu verwenden."
+          },
+          "tenth": {
+            "title": "Ein Zehntel der Mühe bleibt übrig",
+            "setting": "M8, ein Gang, Reibungszahl 0.20.",
+            "reads": "«Anteil, der die Rampe hinaufgeht».",
+            "why": "Prüft die Aufteilung des Drehmoments. Die Quelle nennt für Schrauben allgemein 10 %, hier sind es 9.7 %."
+          },
+          "three": {
+            "title": "Drei Gänge brauchen Reibungszahl 0.155",
+            "setting": "M6, drei Gänge, Kopf auf Kugeln.",
+            "reads": "«Gewinde allein hält ab Reibungszahl».",
+            "why": "Prüft die Grenze der Selbsthemmung.",
+            "step": "Ein Gewinde hält, wenn der Reibungswinkel grösser ist als der Winkel der Rampe. Die Rampe steigt um 3 durch 16.81; wegen der geneigten Flanken kommt cos 30° dazu. Das gibt 0.1546."
+          },
+          "loosen": {
+            "title": "Lösen braucht 0.254 N·m",
+            "setting": "M6, ein Gang, Reibungszahl 0.15, 0.35 N·m.",
+            "reads": "«Drehmoment zum Lösen».",
+            "why": "Prüft den Rückweg, die Rampe hinunter.",
+            "step": "In der Formel des Handbuchs wechselt beim Lösen die Rampe das Vorzeichen, die Reibung wirkt weiter dagegen. Aus 0.35 N·m folgen 293.7 N, und damit 0.2537 N·m."
+          }
+        }
+      },
+      "symbols": {
+        "screwthread_l": "Weg der Schraube je Umdrehung: Steigung mal Zahl der Gänge",
+        "screwthread_d2": "mittlerer Durchmesser des Gewindes",
+        "screwthread_T": "Drehmoment zum Festziehen",
+        "screwthread_F": "Klemmkraft",
+        "screwthread_d": "Durchmesser der Schraube",
+        "screwthread_phi": "Winkel der Rampe",
+        "screwthread_mu": "Reibungszahl",
+        "screwthread_Tback": "Drehmoment zum Lösen",
+        "screwthread_rho": "Reibungswinkel, die steilste Rampe, die Reibung im Gewinde hält",
+        "screwthread_eta": "Anteil des Drehmoments, der die Rampe hinaufgeht",
+        "screwthread_mustar": "kleinste Reibungszahl, mit der das Gewinde allein hält"
+      }
+    }
+  }
+}

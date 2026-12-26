@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "headon": {
+      "at": {
+        "road": "Egy úton két autó egyenesen egymás felé tart. Alatta egy ugyanolyan autó, mint az Öné, merev falnak hajt. Mindkettő ugyanazon óra szerint fut.",
+        "you": "Ön állítja be, milyen nehéz és milyen gyors a kettő, és milyen gyorsan hajt az autó a falnak. Melyik ütközés keményebb az Ön autójának?"
+      },
+      "view_crash": "Fent két összeütköző autó, lent az Ön autója a falnál",
+      "view_line": "A két autó és a roncs sebessége egy vonalon",
+      "view_bars": "Mennyit nyel el egy autó eleje három ütközésben",
+      "scene": {
+        "wall": "merev fal"
+      },
+      "bars": {
+        "each": "Egyenként {{speed}}, szemből: egy orr",
+        "single": "A falnál {{speed}} km/h-val",
+        "twice": "A falnál {{twice}} km/h-val",
+        "caption": "Két egyforma autó ütközik: mindkét orr annyi energiát nyel el, mint a falnál ugyanakkora sebességgel. Kétszeres sebességnél négyszer annyit."
+      },
+      "line": {
+        "axis": "Sebesség km/h-ban, jobbra pozitív",
+        "own": "az Ön autója: {{change}} km/h",
+        "other": "a másik: {{change}} km/h",
+        "caption": "Pontok: a két autó az ütközés előtt. A függőleges vonal, amely az ütközés után látszik, a roncs. Amelyik autót visszatolják, annak a sebessége többel változik, mint amennyivel ment."
+      },
+      "play": {
+        "title": "Ütköztesse őket",
+        "hint": "Először hagyja ütközni őket az oldal értékeivel. Aztán keresse meg a falnál azt a sebességet, amely ugyanolyan kemény. Végül tegye nehezebbé a másik autót.",
+        "match": "Ugyanolyan kemény fal",
+        "caption": "25-szörösen lassítva, minden azonos méretarányban. Bal fent az Ön autója, lent ugyanaz a falnál. A rajz egyetlen orrot sem gyűr össze 1 m-nél jobban, a számok mennek tovább.",
+        "own_kg": "Az Ön autójának tömege",
+        "own_kmh": "Az Ön autójának sebessége",
+        "other_kg": "A másik tömege",
+        "other_kg_hint": "3500 kg fölött teherautónak rajzoljuk.",
+        "other_kmh": "A másik sebessége",
+        "other_kmh_hint": "A 0 azt jelenti: parkol, befékezetlenül.",
+        "wall_kmh": "Sebesség a falnál",
+        "wall_kmh_hint": "A fal nem enged.",
+        "tiles": "Az ütközés után",
+        "own_change": "Az Ön autójának sebességváltozása",
+        "own_kj": "Energia az Ön autójának orrában",
+        "own_crush": "Az Ön autójának orra ennyivel rövidebb",
+        "other_change": "A másik sebességváltozása",
+        "other_kj": "Energia a másik orrában",
+        "other_crush": "A másik orra ennyivel rövidebb",
+        "wall_kj": "A falnál: energia az orrban",
+        "wall_crush": "A falnál: az orr ennyivel rövidebb",
+        "status": {
+          "ready": "Mindhárom autó készen áll.",
+          "runs": "Haladnak, és mindjárt összegyűrődik az orruk.",
+          "changes": "Az Ön autójának sebességváltozása {{own}} km/h, a másiké {{other}} km/h.",
+          "stands": "A roncs gyakorlatilag ott marad, ahol a kettő találkozott.",
+          "onward": "A roncs {{drift}} km/h-val megy tovább az Ön irányában.",
+          "back": "A roncs {{drift}} km/h-val az Ön irányával szemben megy.",
+          "same": "A falnál {{wall}} km/h-val ebben a modellben ugyanolyan kemény az ütés az Ön autójának.",
+          "nearly": "A falnál {{wall}} km/h-val majdnem ugyanolyan kemény az ütés az Ön autójának.",
+          "harder": "A falnál {{wall}} km/h-val az autó orrának {{times}}-szor annyi energiát kell elnyelnie.",
+          "gentler": "A falnál {{wall}} km/h-val enyhébb az Ön autójának: a másikkal ütközve az orra {{times}}-szor annyi energiát nyel el."
+        }
+      },
+      "model": {
+        "intro": "Ebben a modellben a két autó egymásba akad, és utána egyetlen roncsként mozog. A lendület (tömeg szorozva sebességgel) megmarad. Ami balról jön, pozitív, ami jobbról jön, negatív.",
+        "wreck": "A két lendület összege osztva a teljes tömeggel megadja a roncs sebességét. Ha a kettő egyforma nehéz és egyforma gyors, a lendületek kioltják egymást, és a roncs áll.",
+        "changes": "Ennyivel változik az egyes autók sebessége. A saját változásban a másik tömege számít: minél nehezebb, annál nagyobb a változás.",
+        "numbers": "Két 1400 kg-os autó egyenként 50 km/h-val: mindkettő sebessége 50 km/h-val változik, 50-ről 0-ra. A falnál 50 km/h-val ugyanez történik. Aki 100 km/h-val hajt egy parkoló, egyforma autóba, annak a sebessége is csak 50 km/h-val változik, mert a másik vele csúszik.",
+        "lighter": "Ha az egyik autó könnyebb, azt keményebben éri az ütés. 1000 kg 2000 kg ellen, egyenként 50 km/h-val: a könnyűnél 66,7 km/h, a nehéznél 33,3 km/h. Egy 12 t-s teherautó ellen egy 1800 kg-os autónál 87,0 km/h, a teherautónál 13,0 km/h.",
+        "energy": "Ennyi mozgási energia vész el az ütközésben. Ebben a modellben mindet a két orr nyeli el.",
+        "share": "Egyenként 50 km/h-val és 1400 kg-mal ez 270 kJ, két orr között elosztva: mindkettőre 135 kJ jut. A falnál 100 km/h-val egyetlen orrnak kell 540 kJ-t elnyelnie, négyszer annyit.",
+        "to_airbag": "Hogy a gyűrődési zóna és az öv hogyan fékezi az embert, azt külön kísérlet mutatja:"
+      },
+      "computed": {
+        "intro": "A sebességekhez elég a lendület. Ahhoz, hogy a film tudja, mennyire gyűrődik össze egy orr, fel kell tennünk valamit a merevségéről.",
+        "front": "A feltevés: az orr annál erősebben nyom vissza, minél jobban összegyűrődött, mint egy rugó, amely nem ugrik vissza. A gyűrődés így egy rezgés negyedeként zajlik.",
+        "stiff": "A merevség az amerikai NHTSA hivatal egyetlen tesztjéből való: egy autó 56,66 km/h-val falnak ütközve 44,7 cm-rel lett rövidebb. Azt is feltesszük, hogy azonos sebességnél minden autó ugyanannyit enged a falnál, tehát a nehéznek merevebb az orra. Így 50 km/h-nál 39 cm, 100 km/h-nál 79 cm adódik, és a gyűrődés mindig 45 ms-ig tart.",
+        "each": "E feltevések mellett minden orr pontosan annyit nyel el, mintha az autója a saját sebességváltozásával hajtana falnak. Két egyforma autóhoz nem kellenek a feltevések, elég, hogy egyformák.",
+        "source": "A képletek és a teherautós példák Leonard Evans „Traffic Safety” (2004) című könyvéből valók. Ő is azt mondja: két egyforma autó ütközése szinte úgy fest, mint amikor egyetlen autó egy fal előtti tükörnek hajt.",
+        "left_out": "Kimarad: a visszarugózás, a fékezés, az út súrlódása az ütközés után, a ferde és az eltolt ütközés, az egymásra csúszó orrok és a gyűrődési zóna vége. A valódi autók egymásba hatolnak és elpördülnek, ezért ott sosem pontosan olyan, mint a falnál. Hogy egy ember mit bír ki, azt ez az oldal nem mondja meg."
+      },
+      "sweet": {
+        "mirror": "Képzeljen két egyforma autó közé egy vékony falat. Mindkét oldalról egyformán nyomják, ezért nem mozdul. Elhagyhatja, vagy betonból is megépítheti: mindkét autónak ugyanaz, mint egy fal a saját sebességénél.",
+        "hundred": "Akkor honnan jön a 100? Ilyen gyorsan közelednek egymáshoz. De két orr is van, amely gyűrődik. A fal nem segít, ott egyetlen orrnak kell mindent elnyelnie.",
+        "unequal": "Ha a két tömeg különböző, a képzelt fal a roncscsal együtt halad. Onnan nézve minden autó a saját sebességváltozásával hajt egy álló falnak, a könnyű tehát gyorsabban. Egyenként 50-nel csak valami sokkal nehezebb ellen lehet 100 közelébe jutni."
+      },
+      "symbols": {
+        "V": "a roncs sebessége",
+        "m1": "az Ön autójának tömege",
+        "m2": "a másik autó tömege",
+        "v1": "az Ön autójának sebessége az ütközés előtt",
+        "v2": "a másik sebessége, vele szemben",
+        "dv1": "az Ön autójának sebességváltozása",
+        "dv2": "a másik autó sebességváltozása",
+        "E": "elveszett mozgási energia",
+        "mu": "redukált tömeg, a két tömegből számolva",
+        "F": "az erő, amellyel az orr visszanyom",
+        "k": "az orr merevsége",
+        "x": "mennyire gyűrődött össze az orr",
+        "omega": "a gyűrődés gyorsaságának mértéke",
+        "m": "egy autó tömege",
+        "dv": "ennek az autónak a sebességváltozása",
+        "t": "az érintkezés óta eltelt idő",
+        "E1": "energia az Ön autójának orrában",
+        "E2": "energia a másik orrában"
+      }
+    },
+    "checks": {
+      "cases": {
+        "headon": {
+          "forty": {
+            "setting": "Két egyforma autó egyenként 40 km/h-val.",
+            "title": "Egyforma autók: 40 km/h",
+            "reads": "Mennyivel változik az Ön autójának sebessége.",
+            "why": "Az oldal lényegét ellenőrzi: a változás a saját sebesség, nem az összeg."
+          },
+          "truck": {
+            "setting": "1800 kg egy 12 t-s teherautó ellen, egyenként 50 km/h-val.",
+            "title": "A teherautó ellen: 87,0 km/h",
+            "reads": "Mennyivel változik az autó sebessége.",
+            "why": "Különböző tömegeket ellenőriz a könyv példáján. Kiszámolva 86,96."
+          },
+          "small": {
+            "setting": "900 kg egy 12 t-s teherautó ellen, egyenként 50 km/h-val.",
+            "title": "A feleakkora tömegű autó: 93,0 km/h",
+            "reads": "Mennyivel változik az autó sebessége.",
+            "why": "Azt ellenőrzi, hogy a könnyebb autó jár rosszabbul. Kiszámolva 93,02."
+          },
+          "double": {
+            "setting": "1000 kg 2000 kg ellen, egyenként óránként 40 mérfölddel (64,4 km/h).",
+            "title": "Feleakkora tömeg: óránként 53 mérföld",
+            "reads": "Mennyivel változik a könnyebb autó sebessége.",
+            "why": "A kettő az egyhez arányt ellenőrzi egy második forráson. Az egész mérföldre kerekít, kiszámolva 53,3."
+          },
+          "parked": {
+            "setting": "100 km/h-val egy parkoló, egyforma autóba.",
+            "title": "A parkoló autó: 50 km/h",
+            "reads": "Mennyivel változik az Ön autójának sebessége.",
+            "why": "Azt ellenőrzi, hogy csak a közeledés sebessége számít.",
+            "step": "A forrás szerint ez az ütközés egyenértékű két, egyenként 50-nel haladó autóéval. Ott mindkét autó megáll, tehát a sebessége 50 km/h-val változik."
+          },
+          "energy": {
+            "setting": "Két 1400 kg-os autó egyenként 50 km/h-val.",
+            "title": "A két orrban: 270 kJ",
+            "reads": "Mennyi energiát nyel el együtt a két orr.",
+            "why": "Azt ellenőrzi, hogy a két orr része együtt kiadja az elveszett mozgási energiát.",
+            "step": "A redukált tömeg 1400 · 1400/2800 = 700 kg. A kettő 100 km/h-val közeledik, ez 27,78 m/s. Ebből 270,1 kJ adódik."
+          }
+        }
+      },
+      "symbols": {
+        "headon_m1": "az Ön autójának tömege",
+        "headon_m2": "a másik autó tömege",
+        "headon_v1": "az Ön autójának sebessége az ütközés előtt",
+        "headon_v2": "a másik sebessége, vele szemben",
+        "headon_dv1": "az Ön autójának sebességváltozása",
+        "headon_E": "elveszett mozgási energia",
+        "headon_mu": "redukált tömeg, a két tömegből számolva"
+      }
+    }
+  }
+}

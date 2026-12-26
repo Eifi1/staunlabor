@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "hundredflood": {
+      "at": {
+        "houses": "A hundred houses stand on a hundred rivers, each on its own. All stand so high that only a hundred-year flood reaches them. That is the name for a flow that is reached or exceeded in any one year with a chance of 1%.",
+        "do": "Let thirty years pass and count how many houses have stood in water. Does the flood wait for the hundredth year? And how does anyone know how big a hundred-year flood is?"
+      },
+      "street": {
+        "view": "A hundred small houses in ten rows; those that have stood in water are filled in",
+        "year": "Year {{year}} of {{years}}"
+      },
+      "play": {
+        "title": "A hundred houses, a hundred rivers",
+        "hint": "Once started, year after year passes. Move a slider and you see the result after all the years at once.",
+        "caption": "Filled in: this house has stood in water. A number beside it says how often, if more than once. The bar of water shows who is hit this year.",
+        "next": "Other rivers",
+        "years": "Time by the river",
+        "years_unit": "years",
+        "period": "Houses safe up to the flood of",
+        "period_hint": "100 years means: this flow is reached once in a hundred years on average, so every year with a chance of 1 in 100.",
+        "drift": "River rises",
+        "drift_unit": "m³/s per year",
+        "drift_hint": "All floods shift by this much with every year. The houses stay where they are. At 0 the river stays as it was."
+      },
+      "status": {
+        "before": "No year has passed yet. Time by the river, in years: {{years}}. After that, {{expected}} of 100 houses can be expected to have stood in water, on average.",
+        "after": "Year {{year}}: of 100 houses, {{wet}} have stood in water so far, more than once: {{again}}. To be expected on average: {{expected}}."
+      },
+      "figures": {
+        "house_title": "One house in this time",
+        "never": "No flood",
+        "once": "Exactly one",
+        "more": "Two or more",
+        "level": "The house stands above a flow of",
+        "last": "In the last year this flow comes every",
+        "years": "years",
+        "record_title": "The flood of {{period}} years",
+        "estimate": "Estimated from the measurements",
+        "truth": "True, in the model",
+        "period": "The estimated flow really comes every",
+        "rarer": "The estimated flow comes less often than every",
+        "mean": "Mean of the measurements",
+        "spread": "Spread of the measurements"
+      },
+      "record": {
+        "view": "Bars for the largest flow of every measured year, with the flow estimated from them and the true one",
+        "title": "Where the number comes from",
+        "hint": "Of every year the largest flow counts. From these one estimates a flood that mostly nobody has measured yet. How rare it is to be, you set above, at the houses.",
+        "caption": "The pale band: of 100 records of {{measured}} years, 95 give an estimate between {{low}} and {{high}} m³/s. The river is always the same here and does not rise.",
+        "next": "Other measured years",
+        "flow": "Flow, m³/s",
+        "years": "{{measured}} measured years",
+        "measured": "largest flow of the year",
+        "estimate": "estimated",
+        "truth": "true",
+        "slider": "Measured for",
+        "slider_hint": "For so many years someone has measured the river."
+      },
+      "century": {
+        "view": "Curve of the chance of at least one hundred-year flood over a hundred years, with a straight line up to 100%",
+        "chance": "Chance, in %",
+        "years": "Years by the river",
+        "percent": "{{value}}%",
+        "truth": "at least one hundred-year flood",
+        "calendar": "if it came by the calendar",
+        "caption": "After 30 years it is 26%, after 69 years one half, after 100 years 63%. It never becomes certain."
+      },
+      "model": {
+        "intro": "Every year is like a ticket drawn from a hundred, one of which is the flood. Then the ticket goes back into the pot. The river does not remember when the last one was.",
+        "chance": "The chance of at least one flood in n years. The bracket holds the chance that a year stays dry; it is multiplied by itself, once for every year. What is missing from 1 is the chance we want.",
+        "example": "For T = 100 and n = 30 the house stays dry with the chance 0.99³⁰ = 0.74. In 26 of 100 cases it therefore stands in water at least once.",
+        "river": "How big the flood is follows from the distribution of every year’s largest flow. We take the three numbers that the Swiss Federal Office for the Environment (FOEN) found for the Rhine at Basel from the years 1870 to 2015: 2583 m³/s, 587 m³/s and −0.0525. For 100 years they give 4982 m³/s.",
+        "drift": "If the river rises, every year has a chance of its own. The dry years are multiplied one by one.",
+        "reading": "This is how one estimates from a few years: find the distribution named after Emil Julius Gumbel that has the same mean and the same spread as the measurements, and read the rare flood off it. For 100 years it is the mean plus 3.14 spreads.",
+        "bus_link": "That chance has no memory can also be felt at the bus stop:"
+      },
+      "symbols": {
+        "P": "chance of at least one flood, from 0 to 1",
+        "T": "return period: the flood comes every T years on average",
+        "n": "number of years",
+        "q": "flow that the flood of T years reaches, in m³/s",
+        "L": "auxiliary quantity, almost 1/T for large T",
+        "mu": "place of the distribution, in m³/s",
+        "sigma": "width of the distribution, in m³/s",
+        "xi": "shape of the distribution, a plain number; below 0 there is an upper limit",
+        "p": "chance of a flood in the first, second, … n-th year",
+        "estimate": "estimated flow of the flood of T years, in m³/s",
+        "m": "mean of the measured years, in m³/s",
+        "s": "spread of the measured years (standard deviation), in m³/s",
+        "gamma": "Euler’s constant, 0.5772"
+      },
+      "computed": {
+        "houses": "For every house and every year the browser draws a random number. If it lies below that year’s chance, the house stands in water. If the river rises, the whole distribution moves up by the same amount every year, and the chance grows.",
+        "record": "The record is drawn from the same distribution as the floods. For the pale band, 1000 such records are drawn, an estimate is made from each, and 25 are left out at either end.",
+        "bias": "Gumbel’s distribution has no number for the shape, the river in the model has one. The estimates therefore lie about 2% too high on average even after long measuring.",
+        "left_out": "Much is left out: houses on the same river are hit together, wet and dry years do not always follow one another independently, and dams, lakes and rebuilding change a river. That all hundred rivers are like the Rhine at Basel is our choice."
+      },
+      "sweet": {
+        "answer": "Once in a hundred years on average, but not on a timetable. Every year has the same chance of 1%, even the year after a flood. Adding up the chances gives 30% for thirty years. Yet it is 26%: some houses are hit twice, and others are spared in return.",
+        "century": "In exactly a hundred years there is no hundred-year flood with a chance of 37%, one with 37%, and two or more with 26%.",
+        "passau": "How irregular this is in reality can be seen from the flood marks in Passau on the Danube. Between floods the size of a hundred-year flood, 37 years passed there in one case and 192 in another since 1501, as far as they were recorded.",
+        "few_years": "The size itself is uncertain too. For the Rhine at Basel the FOEN estimated 4982 m³/s from 146 years, with a confidence range from 4474 to 5489. From the 21 years from 1995 to 2015 alone it became 5439, with 3725 to 7154. In our model, for 95 of 100 records over 21 years, the estimated flow in fact comes every 19 to every 1700 years; that is how far the pale band reaches.",
+        "drift": "And the sum takes for granted that the future is like the past. In a variant with a trend, the FOEN found a rise of 3.57 m³/s per year for 1870 to 2015. But the first Jura water correction (up to 1891), which altered the river, falls into these years too. If the rise went on like that for a hundred years, the flood up to which our house is safe would come every 47 years in the end. This is a worked example and not a forecast: what the climate does to a river differs from place to place.",
+        "poll_link": "How much one learns from few samples is also shown by:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hundredflood": {
+          "thirty": {
+            "title": "Thirty years: 26%",
+            "setting": "Houses safe up to the flood of 100 years, 30 years by the river, no rise.",
+            "reads": "100% less “No flood”.",
+            "why": "Checks the basic formula. By hand: 0.99³⁰ = 0.7397, so 26.03%."
+          },
+          "twice": {
+            "title": "A hundred years: 26% for two or more",
+            "setting": "Houses safe up to the flood of 100 years, 100 years by the river, no rise.",
+            "reads": "“Two or more”.",
+            "why": "Checks how the floods are shared out among none, one and several. By hand: 100 − 36.60 − 36.97 = 26.42%."
+          },
+          "basel_100": {
+            "title": "The Rhine at Basel: 4982 m³/s",
+            "setting": "Houses safe up to the flood of 100 years.",
+            "reads": "The flow above which the house stands.",
+            "why": "Checks the river against the table of the Swiss Federal Office for the Environment. It rounds to whole m³/s, so 0.02% is allowed."
+          },
+          "basel_300": {
+            "title": "Every 300 years: 5475 m³/s",
+            "setting": "Houses safe up to the flood of 300 years.",
+            "reads": "The flow above which the house stands.",
+            "why": "Checks the shape of the distribution far out: three times as rare is only a tenth larger. The table rounds, so 0.02% is allowed."
+          },
+          "drift": {
+            "title": "The river rises: every 47 years",
+            "setting": "Houses safe up to the flood of 100 years, 100 years by the river, a rise of 3.57 m³/s per year.",
+            "reads": "Every how many years this flow comes in the last year.",
+            "why": "Checks that a small rise makes a rare flood much more frequent.",
+            "step": "The FOEN gives a distribution without a trend and, in a second variant, the rise. The page lays this rise on the distribution without a trend; with the second variant’s numbers throughout it would be 50 years. By the hundredth year there have been 99 years of rise, 353 m³/s. Seen from the river, the house stands that much lower; its height put into the distribution gives the chance of the last year, and 1 divided by it the years."
+          },
+          "reading": {
+            "title": "Read off 21 years",
+            "setting": "21 years measured, the years the page starts with, the flood of 100 years.",
+            "reads": "“Estimated from the measurements”.",
+            "why": "Checks the estimate against the mean and the spread beside it.",
+            "step": "The source gives the width from the spread, 0.78 times as large, and the flow for every chance. Together: the mean plus 3.137 spreads, 2743.2 + 3.137 · 667.9 = 4838 m³/s."
+          }
+        }
+      },
+      "symbols": {
+        "hundredflood_P": "The chance we want",
+        "hundredflood_q": "Flow of the flood, in m³/s",
+        "hundredflood_L": "Auxiliary quantity",
+        "hundredflood_T": "Mean number of years between two such floods, in the hundredth year",
+        "hundredflood_h": "Flow above which the house stands, 4981.66 m³/s",
+        "hundredflood_h100": "The same flow as seen from the risen river, in m³/s",
+        "hundredflood_z": "Auxiliary quantity",
+        "hundredflood_m": "Mean of the measurements, in m³/s",
+        "hundredflood_s": "Spread of the measurements, in m³/s",
+        "hundredflood_estimate": "Estimated flow, in m³/s",
+        "hundredflood_k": "So many spreads above the mean"
+      }
+    }
+  }
+}

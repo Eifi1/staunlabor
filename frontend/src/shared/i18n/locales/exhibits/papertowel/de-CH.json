@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "papertowel": {
+      "at": {
+        "dish": "In einer Schale mit Wasser stehen ein sehr enges Glasrohr und ein Papierstreifen. Niemand pumpt, und doch steigt das Wasser in beiden.",
+        "play": "Sie lassen die Zeit laufen und sehen, wo das Wasser schneller ist und wo es höher kommt. Danach ändern Sie die Weite des Rohrs, das Trocknen des Papiers und wie gut das Wasser benetzt."
+      },
+      "view_scene": "Glasrohr und Papierstreifen in einer Schale, das Wasser in beiden verschieden hoch, daneben ein Massstab",
+      "view_height": "Höhe des Wassers im Papier über der Zeit, daneben das Wurzelgesetz",
+      "view_width": "Höhe des Wassers in Glasrohren nach einer Sekunde, einer Minute und einer Stunde, über der Weite",
+      "play": {
+        "title": "Lassen Sie das Wasser steigen",
+        "hint": "Beginnen Sie von vorn und vergleichen Sie Glas und Papier. Machen Sie dann das Rohr enger.",
+        "caption": "Die gestrichelten Marken zeigen, wo der Aufstieg endet. Die Höhen stimmen mit dem Massstab überein, die Breiten nicht: Das Rohr ist viel zu weit gezeichnet.",
+        "chart_caption": "Der Punkt ist die gewählte Zeit. Nur die gestrichelte Kurve steigt immer weiter.",
+        "time": "Zeit im Wasser",
+        "time_hint": "Im Lauf vergehen 4 Minuten in jeder Sekunde.",
+        "width": "Innere Weite des Rohrs",
+        "width_hint": "Gezeichnet ist das Rohr immer gleich breit.",
+        "drying": "Trocknen je Seite",
+        "drying_hint": "So viel Wasser gibt jede Seite des nassen Papiers ab. 0 gälte in einem geschlossenen, feuchten Gefäss. Der Wert am Anfang ist gewählt, nicht gemessen.",
+        "angle": "Kontaktwinkel",
+        "angle_hint": "In diesem Winkel trifft das Wasser auf Glas und Fasern. Bei 0° breitet es sich ganz aus, wie auf sauberem Glas. Bei 90° steigt nichts mehr.",
+        "tube_end": "Endhöhe im Glas",
+        "tube_most": "Neun Zehntel davon nach",
+        "paper_end": "Endhöhe im Papier",
+        "paper_lift": "Papier ohne Trocknen",
+        "speed": "Papier steigt jetzt",
+        "best": "Höchster Stand jetzt: Rohr von",
+        "best_note": "{{height}} cm hoch",
+        "status": {
+          "touch": "Glas und Papier berühren das Wasser. Lassen Sie die Zeit laufen.",
+          "never": "Das Wasser steigt nicht: Bei 90° zieht seine Oberfläche es nicht nach oben.",
+          "stands": "Nach {{time}} min steht das Wasser im Glas {{tube}} cm hoch, im Papier {{paper}} cm.",
+          "climbs": "Im Papier steigt es noch um {{speed}} mm je Minute.",
+          "stops": "Im Papier steigt es kaum noch."
+        }
+      },
+      "scene": {
+        "time": "Nach {{minutes}} min",
+        "tube": "Im Glas: {{height}} cm",
+        "paper": "Im Papier: {{height}} cm",
+        "glass": "Glas",
+        "strip": "Papier"
+      },
+      "chart": {
+        "paper": "Wasser im Papier (cm)",
+        "root": "Wurzelgesetz, ohne Gewicht und Trocknen",
+        "time": "Minuten im Wasser",
+        "end": "Endhöhe (cm)",
+        "hour": "nach 1 Stunde",
+        "minute": "nach 1 Minute",
+        "second": "nach 1 Sekunde",
+        "width": "Innere Weite des Rohrs (mm)"
+      },
+      "model": {
+        "wets": "Wasser haftet an sauberem Glas und an den Fasern des Papiers. Am Rand zieht es sich daran hoch, und seine Oberfläche spannt sich hohl über die Lücke. Wie eine gespannte Haut zieht sie das Wasser darunter nach, umso stärker, je enger die Lücke ist. Im Rohr steigt das Wasser, bis sein Gewicht diesem Zug gleichkommt.",
+        "jurin": "Das ist das Gesetz von Jurin: halb so weit, doppelt so hoch. In einem Rohr von 0.4 mm Weite steigt Wasser 7.4 cm hoch, in einem von 0.1 mm 29.7 cm.",
+        "rubs": "Wie schnell es steigt, ist eine andere Frage. Das Wasser reibt an der Wand, und je weiter es gekommen ist, desto länger wird die Strecke, auf der es reibt. Lässt man Gewicht und Trocknen weg, folgt daraus die Washburn-Gleichung:",
+        "root": "Die Höhe wächst mit der Wurzel der Zeit: Für den doppelten Weg braucht das Wasser die vierfache Zeit. Und hier hilft ein weites Rohr, kein enges.",
+        "both": "Papier ist im Modell ein Bündel solcher Röhrchen. Mit Zug, Gewicht und Trocknen zusammen gilt:",
+        "balance": "Vom Zug a gehen das Gewicht b·h und das Trocknen c·h² ab. Je höher das Wasser steht, desto weniger bleibt übrig. Im Papier vom Anfang der Seite dauert der erste Zentimeter 11 s; bis 8 cm dauert es 18 min.",
+        "drying": "Das Trocknen zählt im Quadrat: Eine längere nasse Fläche gibt mehr Wasser ab, und dieses Wasser muss auch noch durch mehr Papier heraufkommen. Der Zug allein trüge das Wasser hier 23 cm hoch. Gibt jede Seite 50 g je Quadratmeter und Stunde ab, wie am Anfang gewählt, endet es bei 12 cm."
+      },
+      "computed": {
+        "tube_intro": "Beim Glasrohr folgen beide Zahlen aus seinem Radius und dem Wasser. Trocknen lässt das Modell dort nichts.",
+        "tube": "Der Zug a wächst mit dem Radius, der Anteil b des Gewichts mit seinem Quadrat. a geteilt durch b ist die Höhe nach Jurin.",
+        "paper_intro": "Beim Papier passen Zug und Tempo nicht zu ein und demselben Röhrchen. Darum nimmt das Modell zwei Angaben: für den Zug einen Radius von 64 µm, für das Tempo 13 cm in 30 min.",
+        "paper": "Ohne Gewicht und Trocknen braucht das Wasser im Papier 248-mal so lang wie in einem glatten Rohr von 64 µm Radius. Die Wege darin sind gewunden und stellenweise eng.",
+        "solved": "Die Zeit bis zu jeder Höhe lässt sich so genau ausrechnen; h₁ ist die Endhöhe. Ohne Trocknen wird daraus −(h₁·ln(1 − h/h₁) + h)/b. Die Höhe zu einer Zeit findet die Seite, indem sie den möglichen Bereich immer wieder halbiert.",
+        "sources": "Das Papier hier ist ein Laborpapier (Whatman, Grad 1), kein Küchenpapier; für eines aus der Küche haben wir keine solchen Angaben gefunden. Den Radius haben R. S. Chandra Murthy und N. Kumar aus dem Aufstieg von Ethanol in Filterpapier dieses Grades bestimmt. Das Tempo gilt für Wasser in Chromatographiepapier desselben Grades und derselben Dicke von 0.18 mm. Das Modell behandelt beide als dasselbe Papier.",
+        "unsure": "Eine Messung zu genau diesem Aufstieg haben wir nicht gefunden. Dass das Papier überall gleich stark trocknet, ist grob: In einem früheren Versuch, von dem dieselben Autoren berichten, gab ein solches Modell die Höhe um etwa 35 % zu gross an. In ihrem eigenen blieb das Ethanol bei 15 mm stehen; der Zug allein hätte es auf 88 mm gebracht.",
+        "left_out": "Weggelassen sind: die Trägheit des Wassers (nach unserer Abschätzung schiesst es in Rohren über 0.95 mm Weite über die Endhöhe hinaus, darum endet der Regler bei 0.9 mm), Lücken, die weiter oben leer bleiben, das Quellen der Fasern und Luftzug. Gerechnet ist mit Wasser von 20 °C."
+      },
+      "sweet": {
+        "answer": "Weil es voller enger Lücken ist und Wasser an seinen Fasern haftet. In jeder Lücke spannt sich das Wasser hohl von Faser zu Faser, und diese Oberfläche zieht es weiter. Das Papier pumpt nicht. Es braucht nur Fasern, die das Wasser benetzt.",
+        "trade": "Enge Lücken ziehen stärker, bremsen aber noch mehr. In einem weiten Rohr ist das Wasser sofort am Ziel, nur liegt das Ziel tief. In einem engen liegt es hoch, und das Wasser ist noch lange unterwegs. Darum steht es zu jeder Zeit in einem anderen Rohr am höchsten.",
+        "caption": "Höhe des Wassers in Glasrohren verschiedener Weite zu drei Zeiten. Jede Kurve hat ihren Gipfel bei einer anderen Weite.",
+        "best": "Nach einer Sekunde liegt im Modell das Rohr von 0.34 mm Weite vorn, mit knapp 6 cm. Nach einer Minute ist es eines von 0.086 mm mit 22 cm, nach einer Stunde eines von 0.022 mm mit 87 cm. In 60-mal so viel Zeit kommt das Wasser also selbst im jeweils besten Rohr nur knapp viermal so hoch.",
+        "paper": "Papier ist langsamer als jedes dieser Rohre. Unser Laborpapier zieht wie ein Rohr von 0.13 mm Weite, doch das Wasser kommt darin nur so langsam voran wie in einem glatten von 0.0005 mm. Dafür hat es sehr viele Wege nebeneinander: Ein Quadratmeter fasst 86 g Wasser.",
+        "home": "Das können Sie zu Hause prüfen: Hängen Sie einen Streifen Küchenpapier mit dem unteren Ende ins Wasser und markieren Sie jede Minute den nassen Rand. Die Striche rücken immer näher zusammen. Wie hoch sie liegen, hängt vom Papier ab.",
+        "tree": "Auch im Baum hängt das Wasser an hohlen Oberflächen, dort über hundert Meter hoch:",
+        "pen": "Was kriechendes Wasser im Papier mitnimmt, trennt sich unterwegs:"
+      },
+      "symbols": {
+        "H": "die Endhöhe, allein vom Gewicht begrenzt",
+        "gamma": "die Oberflächenspannung des Wassers",
+        "theta": "der Kontaktwinkel zwischen Wasser und Wand",
+        "rho": "die Dichte des Wassers",
+        "g": "die Fallbeschleunigung",
+        "r": "der innere Radius des Rohrs",
+        "h": "wie hoch das Wasser steht",
+        "eta": "die Zähigkeit des Wassers",
+        "t": "die Zeit im Wasser",
+        "a": "der Zug der Oberfläche, geteilt durch die Reibung",
+        "b": "der Anteil des Gewichts",
+        "c": "der Anteil des Trocknens",
+        "L": "wie weit das Wasser in der angegebenen Zeit kommt, 0.13 m",
+        "T": "diese Zeit, 1800 s",
+        "R": "der Radius, nach dem das Papier zieht",
+        "e": "was eine Seite des Papiers an Wasser abgibt",
+        "phi": "der Anteil der Lücken am Papier, 0.48",
+        "d": "die Dicke des Papiers",
+        "h1": "die Endhöhe mit Gewicht und Trocknen",
+        "h2": "eine zweite Länge aus derselben Gleichung, ohne eigene Bedeutung"
+      }
+    },
+    "checks": {
+      "cases": {
+        "papertowel": {
+          "jurin": {
+            "title": "Rohr von 0.4 mm Weite: 7.4 cm",
+            "setting": "Glasrohr von 0.4 mm innerer Weite, Kontaktwinkel 0°.",
+            "reads": "Die Endhöhe im Glas.",
+            "why": "Prüft das Gesetz von Jurin an einem Rohr, das die Quelle selbst nennt. Die 7.4 cm folgen aus ihrer Formel: 1.48·10⁻⁵ m² geteilt durch 0.2 mm. In ihrem Text rundet sie das weiter, auf 70 mm. Auch die 1.48 ist gerundet, darum ist ein halbes Prozent Abweichung erlaubt."
+          },
+          "quarter": {
+            "title": "Ein Viertel der Zeit, halber Weg: 6.5 cm",
+            "setting": "Papier nach 7.5 min, ohne Gewicht und Trocknen.",
+            "reads": "Die gestrichelte Kurve im Diagramm.",
+            "why": "Prüft das Wurzelgesetz im Papier.",
+            "step": "In 30 min kommt das Wasser 13 cm weit. Der Weg wächst mit der Wurzel der Zeit, ein Viertel der Zeit gibt also die Hälfte."
+          },
+          "most": {
+            "title": "Neun Zehntel im Glas: 2.27 min",
+            "setting": "Glasrohr von 0.1 mm innerer Weite, Kontaktwinkel 0°.",
+            "reads": "Wann das Wasser im Glas neun Zehntel der Endhöhe erreicht.",
+            "why": "Prüft das Tempo im Rohr, wenn das Gewicht mitzählt.",
+            "step": "Mit dem Gewicht wird die Zeit bis zum Anteil y der Endhöhe 8ηH/(ρgr²) mal (−y − ln(1 − y)). Für y = 0.9 ist die Klammer ln 10 − 0.9."
+          },
+          "lift": {
+            "title": "Papier ohne Trocknen: 23.2 cm",
+            "setting": "Papier, Trocknen 0, Kontaktwinkel 0°.",
+            "reads": "Die Endhöhe im Papier.",
+            "why": "Prüft, wie hoch der Zug des Papiers allein reicht.",
+            "step": "In das Gesetz von Jurin wird der Radius von 64 µm eingesetzt, den die Quelle für Papier dieses Grades angibt."
+          },
+          "drying": {
+            "title": "Trocknen beendet den Aufstieg: 11.9 cm",
+            "setting": "Papier, das je Seite 50 g in der Stunde und auf den Quadratmeter abgibt.",
+            "reads": "Die Endhöhe im Papier.",
+            "why": "Prüft, dass das Trocknen den Aufstieg früher beendet als das Gewicht.",
+            "step": "Am Ende steigt nichts mehr, also ist a = b·h + c·h². Das ist eine quadratische Gleichung mit einer positiven Lösung."
+          },
+          "climb": {
+            "title": "Papier nach zehn Minuten: 6.42 cm",
+            "setting": "Glas und Papier vom Anfang der Seite, nach 10 min.",
+            "reads": "Die Höhe des Wassers im Papier.",
+            "why": "Prüft das ganze Modell des Papiers auf einem zweiten Rechenweg. Eine Messung ist das nicht.",
+            "step": "Der Weg wird in kurze Stücke zerlegt und die Zeit für jedes zusammengezählt. Gesucht ist die Höhe, bei der 600 s beisammen sind."
+          }
+        }
+      },
+      "symbols": {
+        "papertowel_H": "die Endhöhe, allein vom Gewicht begrenzt",
+        "papertowel_r": "der innere Radius des Rohrs",
+        "papertowel_t": "die Zeit im Wasser",
+        "papertowel_h": "wie hoch das Wasser steht",
+        "papertowel_gamma": "die Oberflächenspannung des Wassers",
+        "papertowel_rho": "die Dichte des Wassers",
+        "papertowel_g": "die Fallbeschleunigung",
+        "papertowel_a": "der Zug der Oberfläche, geteilt durch die Reibung",
+        "papertowel_b": "der Anteil des Gewichts",
+        "papertowel_c": "der Anteil des Trocknens",
+        "papertowel_L": "der Weg des Wassers in der angegebenen Zeit",
+        "papertowel_T": "die angegebene Zeit",
+        "papertowel_eta": "die Zähigkeit des Wassers",
+        "papertowel_R": "der Radius, nach dem das Papier zieht",
+        "papertowel_h1": "die Endhöhe mit Gewicht und Trocknen",
+        "papertowel_x": "jede Höhe auf dem Weg nach oben"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "ballbearing": {
+      "view_bearing": "Ball bearing from the side: two rings, balls between them, three counters beside it",
+      "view_coast": "Bars: how long the wheel coasts on balls, on oiled steel and on dry steel",
+      "view_trick": "A ball between two rails: still at the bottom, half as fast in the middle as at the top",
+      "at": {
+        "bearing": "A ball bearing has two rings and a row of balls between them. A cage keeps the balls apart. When the inner ring turns with the shaft, the balls roll along instead of steel rubbing on steel.",
+        "you": "Let the inner or the outer ring turn and read on the counters how far the balls get. Below it stands how long a heavy wheel coasts on this bearing."
+      },
+      "play": {
+        "title": "The bearing",
+        "hint": "Count along: one turn of the ring, and how far does the outlined ball get?",
+        "caption": "The more strongly a ball is filled, the more load it carries. The picture runs more slowly than the real bearing.",
+        "driven": "What turns",
+        "inner": "Shaft (inside)",
+        "outer": "Hub (outside)",
+        "ball_size": "Thickness of the balls",
+        "ball_size_hint": "The circle they run on stays 39.0 mm across. Of thick balls fewer fit in.",
+        "balls": "Number of balls",
+        "mass": "Mass of the wheel",
+        "mass_hint": "It changes the load on the balls, but not how long the wheel coasts.",
+        "turns": "Speed of turning",
+        "turns_hint": "Holds for the figures and the coasting, not for the pace of the picture.",
+        "one_turn": "One turn",
+        "cage_tile": "Cage",
+        "cage_note": "so often the balls go round",
+        "ball_tile": "Own turning",
+        "ball_note": "of each ball, counted from the cage",
+        "passes_tile": "Passes",
+        "passes_note": "So often a ball rolls over the same spot of the ring that stands. Damage there knocks at this beat.",
+        "heaviest_tile": "Largest load",
+        "heaviest_note": "on the ball exactly in line with the load, of {{weight}} N of weight",
+        "carrying_tile": "Balls carrying",
+        "carrying_note": "of {{balls}}, while one is exactly in line with the load",
+        "moment_tile": "Friction in the bearing",
+        "moment_note": "braking torque; on oiled steel it would be 20 times as large",
+        "status": {
+          "inner": "One turn of the shaft takes the balls {{cage}} of a turn round: less than half.",
+          "outer": "One turn of the hub takes the balls {{cage}} of a turn round: more than half."
+        }
+      },
+      "scene": {
+        "inner": "Shaft",
+        "outer": "Hub",
+        "cage": "Balls in the cage",
+        "ball": "Ball about itself",
+        "load": "Weight of the wheel",
+        "carries": "carries the most",
+        "full": "Shaft: full speed",
+        "half": "Ball’s centre: half speed",
+        "still": "Outer ring: stands still"
+      },
+      "chart": {
+        "rolling": "On balls",
+        "oiled": "Steel on oiled steel",
+        "dry": "Steel on dry steel",
+        "caption": "So long a wheel 40 cm across would coast if only this friction braked it. Air and seals stop a real wheel sooner."
+      },
+      "model": {
+        "intro": "The model assumes that the balls roll on both rings without slipping. All the rest about their speed then follows from the geometry.",
+        "middle": "At the outer ring, which stands, the ball is still where they touch; at the inner ring it goes as fast as the ring’s edge. Its centre lies between and has half the speed.",
+        "cage": "The circle of the balls’ centres is wider than the inner ring. So less than half of the turns are left: 0.398 for this bearing. If the outer ring turns instead, it is more than half, 0.602. The two add up to exactly one.",
+        "spin": "Meanwhile each ball turns about itself, 2.36 times for each turn of the shaft, counted from the cage. Small balls turn more often.",
+        "load": "Under the weight the shaft sinks a little and presses the balls below it. The further a ball is from the direction of the load, the less it carries; from 90° on it carries nothing. With nine balls and a weight of 981 N the lowest carries up to 478 N, almost half. If the hub turns, the wheel hangs on the outer ring, and the topmost balls carry.",
+        "moment": "A little friction remains in rolling too. As with sliding it is given as a fraction of the load, referred to the edge of the shaft: 0.0015 for balls, 0.03 for oiled and 0.3 for dry steel.",
+        "coast": "This torque uses up the wheel’s angular momentum evenly. A heavy wheel has more angular momentum, but more friction in the same measure: the mass cancels. At 300 turns a minute that makes 57 min on balls, 171 s on oiled and 17 s on dry steel.",
+        "kin": "The same reckoning with teeth instead of balls, and a wheel that is meant to run long:"
+      },
+      "computed": {
+        "bearing": "The bearing is a common model, the 6205: a bore of 25 mm, nine balls of 7.94 mm on a circle of 39.0 mm. The measures come from the list of a test rig at Case Western Reserve University.",
+        "direct": "Nothing is solved step by step here: every figure follows straight from a formula. Only the load is shared out among the balls anew for each picture. The source reckons with one ball exactly in line with the load; the page uses the same rule in between too and leaves out the small rest across the load.",
+        "friction": "The 0.0015 come from A. Palmgren. B. J. Hamrock and W. J. Anderson of NASA call them rough but useful; depending on the lubrication the friction can differ by a factor of 5. The values for steel on steel are a textbook’s. If the shaft in a sleeve bearing floats entirely on oil, it rubs far less than stands here.",
+        "left_out": "Not reckoned are air, seals and stiff grease, the play between balls and rings, the slight slipping in the grooves and the balls’ centrifugal force. The slider only checks whether the balls have room side by side; into a real bearing one would often get fewer."
+      },
+      "sweet": {
+        "answer": "Not quite half a time. A rolling ball is like a lever that rests at its foot on the ring that stands: at the top the shaft pushes at full speed, and the middle gets ahead half as fast.",
+        "caption": "A ball between the two rings, drawn straight. The arrows show the speed.",
+        "circle": "In the round bearing the balls also have a longer way round than the edge of the inner ring. So the half becomes only 0.398 here. The smaller the balls, the closer one gets to 0.5.",
+        "sliding": "Because the balls roll, hardly anything has to slide. With this page’s values a ball bearing has 20 times less friction than oiled steel surfaces and 200 times less than dry ones."
+      },
+      "symbols": {
+        "vM": "speed of the ball’s centre",
+        "v": "speed at the edge of the inner ring",
+        "n": "turns of the ring a second",
+        "D": "diameter of the circle of the balls’ centres",
+        "d": "diameter of a ball",
+        "nK": "turns of the cage while the inner ring turns",
+        "nKo": "turns of the cage while the outer ring turns",
+        "nB": "turns of a ball about itself, seen from the cage",
+        "Q": "load on a ball",
+        "Q0": "load on the ball exactly in line with the load",
+        "psi": "angle of a ball from the direction of the load, under 90",
+        "F": "weight resting on the bearing",
+        "M": "braking torque",
+        "mu": "coefficient of friction",
+        "r": "radius of the shaft, 0.0125",
+        "t": "time until it stands still",
+        "m": "mass of the wheel",
+        "R": "radius of the wheel, 0.2",
+        "g": "acceleration of gravity, 9.81"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ballbearing_d": "diameter of a ball",
+        "ballbearing_D": "diameter of the circle of the balls’ centres",
+        "ballbearing_n": "turns of the ring a second",
+        "ballbearing_Q0": "load on the ball exactly in line with the load",
+        "ballbearing_F": "weight resting on the bearing",
+        "ballbearing_psi": "angle of a ball from the direction of the load, under 90",
+        "ballbearing_t": "time until it stands still",
+        "ballbearing_R": "radius of the wheel, 0.2",
+        "ballbearing_mu": "coefficient of friction",
+        "ballbearing_g": "acceleration of gravity, 9.81",
+        "ballbearing_r": "radius of the shaft, 0.0125",
+        "ballbearing_k": "turns of the cage for each turn of the ring",
+        "ballbearing_b": "turns of a ball for each turn of the ring, seen from the cage",
+        "ballbearing_f": "balls that roll over a spot of the standing ring each second",
+        "ballbearing_z": "number of balls"
+      },
+      "cases": {
+        "ballbearing": {
+          "cage": {
+            "title": "The cage: 0.39828",
+            "setting": "This page’s start: nine balls of 7.94 mm, the shaft turns.",
+            "reads": "The test rig’s list gives 0.39828 times the shaft’s speed for the cage of the 6205.",
+            "why": "Checks the answer to the page’s question on a real bearing. The list too is probably calculated, not measured."
+          },
+          "spin": {
+            "title": "The ball on both rings: 4.7135",
+            "setting": "This page’s start: nine balls of 7.94 mm, the shaft turns.",
+            "reads": "For a spot on a ball the list gives 4.7135 times the shaft’s speed.",
+            "why": "Checks the balls’ own turning. In each turn of its own the spot meets the inner ring once and the outer ring once; hence the double."
+          },
+          "passes": {
+            "title": "Passes: 35.848 a second",
+            "setting": "The same bearing at 600 turns a minute, that is ten a second.",
+            "reads": "For the outer ring the list gives 3.5848 times the shaft’s speed, times ten.",
+            "why": "Checks the number of balls: only with nine is the figure right. By such frequencies damage in a bearing is recognised."
+          },
+          "hub": {
+            "title": "When the hub turns: 0.628",
+            "setting": "The outer ring turns, the nine balls are 10 mm thick.",
+            "reads": "Hamrock and Anderson give the formula for both rings at once. Here the inner one stands still.",
+            "why": "Checks the sign: now it is more than half, and thicker balls make it more still."
+          },
+          "heaviest": {
+            "title": "The ball in line with the load: 956 N",
+            "setting": "Nine balls and a wheel of 200 kg, that is a weight of 1962 N.",
+            "reads": "The table of Oswald, Zaretsky and Poplawski gives the sum 2.052 for nine balls. So many times the largest load goes into the weight.",
+            "why": "Checks how the weight is shared out. If all nine carried the same, it would be only 218 N."
+          },
+          "coast": {
+            "title": "Coasting from 600 turns: 6832 s",
+            "setting": "A wheel of 100 kg, 40 cm across, at 600 turns a minute, on balls.",
+            "reads": "The coefficient of friction 0.0015 refers to the bearing’s bore. From it follows the braking torque.",
+            "why": "Checks the reckoning with angular momentum. A real wheel is also slowed by air and seals, and the coefficient of friction is only a rough value.",
+            "step": "The angular momentum is ½·100·0.2²·2π·10 = 125.7 kg·m²/s, the torque 0.0015·981·0.0125 = 0.0184 N·m. Divided, that gives 6832 s."
+          }
+        }
+      }
+    }
+  }
+}

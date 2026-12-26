@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "turnedice": {
+      "view_scene": "Un bloc de glace dans l’eau, vu par son extrémité. Un trait épais marque le côté qui était en haut au début",
+      "view_hill": "Une courbe : la hauteur du centre du bloc au-dessus du centre de sa partie immergée, pour chaque inclinaison. Une boule montre l’inclinaison actuelle",
+      "view_trick": "Une carte : quels blocs flottent debout, couchés ou de travers, selon leur forme et leur part immergée",
+      "at": {
+        "block": "Un long bloc de glace, haut de 10 cm et deux fois moins large, est posé debout dans l’eau. Il bascule tout seul et continue de flotter couché. Vous le voyez par son extrémité.",
+        "you": "Élargissez-le jusqu’à ce qu’il reste debout. Puis tournez-le à la main et lâchez-le : revient-il ou continue-t-il ?"
+      },
+      "scene": {
+        "tilt": "Inclinaison : {{deg}}°"
+      },
+      "chart": {
+        "axis": "Hauteur de G au-dessus de B en mm",
+        "foot": "Inclinaison du bloc",
+        "caption": "Le bloc se comporte comme une boule sur cette courbe : il cherche le creux le plus proche. Les anneaux montrent où il peut s’arrêter. 0° veut dire debout, 90° couché."
+      },
+      "trick": {
+        "axis": "Largeur ÷ hauteur",
+        "foot": "Part immergée",
+        "ice": "glace",
+        "stands": "debout",
+        "leans": "flotte de travers",
+        "lies": "se couche",
+        "both": "les 2",
+        "caption": "Au-dessus de la ligne du haut, un bloc ne repose que debout, sous celle du bas, que couché. Ce qui est entre les deux est teinté : à gauche et à droite, les deux positions tiennent, au milieu, aucune face plate. Tout près des lignes, un bloc peut aussi flotter un peu de travers."
+      },
+      "play": {
+        "title": "Poser le bloc dans l’eau",
+        "hint": "Laissez basculer le bloc étroit. Cherchez ensuite la largeur à laquelle il reste tout juste debout, puis mettez-le dans la mer.",
+        "caption": "Le trait épais était en haut au début. G est le centre du bloc, B le centre de la partie immergée. Pour la glace, ils ne sont séparés que de quelques millimètres. On peut tourner le bloc au doigt, à la souris ou avec les flèches du clavier.",
+        "upright": "Lâcher debout",
+        "kind": {
+          "fresh": "Glace dans l’eau douce",
+          "sea": "Glace dans la mer",
+          "half": "Deux fois moins dense que l’eau"
+        },
+        "turn": "Tourner le bloc",
+        "width": "Largeur du bloc",
+        "width_hint": "La hauteur reste de 10 cm. Seul le rapport des deux décide de ce que fait le bloc.",
+        "under": "Part immergée",
+        "under_hint": "Elle est égale à la densité du bloc divisée par celle de l’eau : 91,7 % pour la glace dans l’eau douce, 89,5 % dans la mer.",
+        "tilt": "Inclinaison maintenant",
+        "lift": "Hauteur de G au-dessus de B maintenant",
+        "arm": "Bras de levier maintenant (positif : revient)",
+        "needed": "Largeur nécessaire pour tenir debout",
+        "gm": "Hauteur métacentrique",
+        "tip": "Bascule si on le penche de plus de",
+        "turn_time": "Temps de 1° à 45°",
+        "sunk": "Au repos : centre du bloc sous la surface",
+        "status": {
+          "stands": "Le bloc reste debout. Il ne bascule que si on le penche de plus de {{tip}}°.",
+          "wide": "Le bloc reste debout. Il revient sur cette face tant qu’il est penché de moins de 90°.",
+          "leans": "Le bloc ne tient pas debout : il tourne de {{rest}}° et flotte de travers. Il ne resterait debout qu’à partir de {{width}} cm de largeur.",
+          "lies": "Le bloc bascule tout seul et reste couché sur sa face la plus large. Il ne resterait debout qu’à partir de {{width}} cm de largeur."
+        }
+      },
+      "sweet": {
+        "hill": "Dans l’eau douce, un bloc de glace continue de flotter comme on l’a posé si sa largeur vaut au moins environ deux tiers de sa hauteur. Plus étroit, il se couche. Ce qui compte, c’est la hauteur de son centre au-dessus du centre de la partie immergée. Pour le bloc du début, c’est 4,15 mm debout et la moitié couché. Pour ces 2 mm, il tourne de 90 degrés.",
+        "wide": "Pour tout bloc de glace plus haut que large, le creux de la position couchée est le plus profond. Pourtant, un bloc large de 9 cm reste debout, car il y a une colline entre les deux : la descente ne commence qu’au-delà de 38 degrés. Un glaçon cubique tient sur chaque face jusqu’à ce qu’on le tourne de 45 degrés.",
+        "light": "La forme seule ne suffit pas, la densité compte aussi. Une poutre à bout carré, deux fois moins dense que l’eau, ne flotte sur aucune de ses faces plates : une arête pointe vers le haut. Dans le modèle, aucune face plate ne tient pour les carrés immergés de 22 à 78 %. L’arête pointe droit vers le haut entre 29 et 71 % ; sinon, ils flottent de biais.",
+        "melting": "Dans la mer, la limite pour la glace est aux trois quarts de la hauteur, car l’eau salée soulève le bloc un peu plus. Un bloc de glace large de 7 cm tient debout dans l’eau douce et bascule dans la mer. En mer, ce sont surtout les vagues qui rendent les icebergs plus étroits, jusqu’à ce qu’ils se retournent."
+      },
+      "model": {
+        "intro": "Dans le modèle, le bloc est un long pavé d’une seule matière. Il ne tourne qu’autour de son grand axe et flotte à chaque instant aussi profondément que son poids l’exige.",
+        "energy": "L’énergie du bloc et de l’eau ensemble dépend d’une seule longueur : la hauteur du centre G du bloc au-dessus du centre B de sa partie immergée. Là où cette hauteur est la plus petite des environs, le bloc s’arrête. La part immergée est le rapport des densités, le même dans toutes les positions.",
+        "flat": "La hauteur debout et couché. Si le bloc est deux fois moins large que haut, elle est deux fois plus petite couché. En basculant, le bloc du début monte même : son centre est à 4,2 cm sous la surface debout et à 2,1 cm couché. L’énergie vient de l’eau qui descend prendre sa place.",
+        "gm": "Voici avec quelle force un bloc un peu penché se redresse : le bras de levier est cette longueur multipliée par l’angle. En construction navale, on l’appelle hauteur métacentrique. La largeur aide au carré. Si la longueur est négative, le bloc continue de tourner au lieu de revenir.",
+        "critical": "La largeur nécessaire découle de la condition que la hauteur métacentrique soit positive. Pour 10 cm de hauteur, il faut à la glace 6,76 cm dans l’eau douce et 7,51 cm dans la mer. Un iceberg avec beaucoup de neige est plus léger : à 850 kg/m³, il lui faut 0,92 de sa hauteur.",
+        "leans": "Juste sous la limite, le bloc ne se couche pas encore. Large de 6,7 cm, la glace dans l’eau douce se penche de 10,5 degrés et reste ainsi. Si près de la limite, c’est très lent : après une demi-minute, il n’en est qu’à 7 degrés. Justin Burton et d’autres l’ont vu en 2012 avec des blocs de plastique dans un bassin, pour des inclinaisons allant jusqu’à environ 15 degrés.",
+        "real": "Dans les mêmes expériences, tous les blocs nettement plus étroits que la limite ont basculé tout seuls. Les plus larges, il a fallu les tirer par-dessus la colline avec un fil. Cela s’accorde avec le modèle.",
+        "to_ship": "Comment un bateau se redresse grâce à un poids placé bas :",
+        "to_iceberg": "Quelle part d’un iceberg dépasse, et quel rapport avec les montagnes :"
+      },
+      "computed": {
+        "pieces": "La surface de l’eau coupe au bout du bloc un triangle ou un quadrilatère. Le centre du plus petit morceau donne le centre B, sans aucune approximation. La hauteur z est calculée pour 360 inclinaisons ; là où sa pente change de signe se trouve un creux ou un sommet.",
+        "turn": "Voici comment le bloc tourne. La première partie est le bras de levier, c’est-à-dire la pente de la courbe, la seconde le freinage par l’eau. Le calcul se fait par pas de 5 millisecondes, et le bloc est lâché à 1 degré de la verticale.",
+        "drag": "Le nombre c = 0,8 est ajusté : un bloc de plastique deux fois moins large que haut doit avoir en basculant au plus 15 % de l’énergie libérée sous forme de mouvement. C’est ce qu’ont mesuré Burton et d’autres ; le reste passe aussitôt dans l’eau. Les temps donnés ici ne sont donc qu’approximatifs.",
+        "left_out": "Sont laissés de côté l’eau qui tourne avec le bloc, le va-et-vient vertical, la dérive et les vagues. Il manque aussi la fonte, les bords arrondis, la neige sur l’iceberg et le basculement autour du petit axe."
+      },
+      "symbols": {
+        "E": "énergie du bloc et de l’eau",
+        "m": "masse du bloc",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "z": "hauteur de G au-dessus de B",
+        "theta": "inclinaison du bloc",
+        "alpha": "part immergée",
+        "rho": "masse volumique du bloc",
+        "rhow": "masse volumique de l’eau",
+        "z0": "hauteur de G au-dessus de B, debout",
+        "z90": "hauteur de G au-dessus de B, couché",
+        "H": "hauteur du bloc",
+        "W": "largeur du bloc",
+        "GM": "hauteur métacentrique",
+        "arm": "bras de levier : pente de la hauteur z selon l’inclinaison",
+        "c": "freinage par l’eau, 0,8"
+      }
+    },
+    "checks": {
+      "cases": {
+        "turnedice": {
+          "critical": {
+            "title": "L’iceberg avec de la neige",
+            "setting": "9 cm de large, 83 % immergé, debout.",
+            "reads": "Quelle largeur un bloc doit avoir, par rapport à sa hauteur, pour tenir debout.",
+            "why": "Vérifie la limite avec le nombre d’un article sur les icebergs. Il prend 850 kg/m³ pour la glace et 1025 kg/m³ pour la mer et trouve 0,92."
+          },
+          "arm": {
+            "title": "Le bras de levier à 10 degrés",
+            "setting": "4 cm de large, 83 % immergé, incliné de 10°.",
+            "reads": "De combien le centre de la partie immergée est à côté du centre du bloc.",
+            "why": "Vérifie la géométrie avec une formule établie autrement. La valeur est négative : le bloc continue de tourner."
+          },
+          "beam": {
+            "title": "La poutre carrée",
+            "setting": "10 cm de large et de haut, 21,1 % immergé.",
+            "reads": "La largeur nécessaire, divisée par la hauteur, à la limite.",
+            "why": "Vérifie la limite avec un exercice d’hydraulique. D’après lui, une poutre carrée reste sur sa face plate jusqu’à 0,211 ; le rapport doit donc y valoir 1."
+          },
+          "corner": {
+            "title": "L’arête en haut",
+            "setting": "10 cm de large et de haut, 48,56 % immergé, incliné de 45°.",
+            "reads": "À quelle inclinaison le bloc s’arrête.",
+            "why": "Vérifie ce que trouve la recherche des creux. Des chercheurs ont fabriqué de tels corps avec une imprimante 3D et les ont fait flotter : l’arête pointait vers le haut."
+          },
+          "fall": {
+            "title": "Deux millimètres plus bas",
+            "setting": "5 cm de large, 91,7 % immergé, couché.",
+            "reads": "De combien diminue la hauteur de G au-dessus de B quand le bloc se retourne.",
+            "why": "Vérifie la hauteur debout et couché avec l’énergie que libère un iceberg qui bascule.",
+            "step": "La source donne l’énergie. Divisée par le poids du bloc, c’est-à-dire par la masse volumique, la pesanteur, la longueur, la largeur et la hauteur, il reste la longueur cherchée."
+          },
+          "leans": {
+            "title": "Le bloc qui ne fait que se pencher",
+            "setting": "6,5 cm de large, 92,3 % immergé, incliné de 8,6°.",
+            "reads": "À quelle inclinaison s’arrête un bloc de plastique un peu trop étroit.",
+            "why": "Vérifie la position de repos penchée juste sous la limite. Dans les expériences, elle est apparue pour des inclinaisons allant jusqu’à 15°.",
+            "step": "Le bras de levier de la première source est mis à zéro et divisé par le sinus. Il reste une équation pour le cosinus, et la tangente en découle."
+          }
+        }
+      },
+      "symbols": {
+        "turnedice_epsilon": "largeur divisée par hauteur",
+        "turnedice_epsilonc": "largeur divisée par hauteur à partir de laquelle le bloc tient debout",
+        "turnedice_alpha": "part immergée",
+        "turnedice_theta": "inclinaison du bloc",
+        "turnedice_H": "hauteur du bloc, 100 mm",
+        "turnedice_dx": "bras de levier : distance de côté entre B et G",
+        "turnedice_z": "hauteur de G au-dessus de B, debout et couché"
+      }
+    }
+  }
+}

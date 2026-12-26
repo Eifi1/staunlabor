@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "kochisland": {
+      "view_island": "A la izquierda, un sello con la isla de picos dentro de un círculo discontinuo; a la derecha, su punta superior bajo la lupa",
+      "view_growth": "Dos curvas a lo largo de diez pasos: la orilla crece cada vez más deprisa, el área casi no se mueve",
+      "view_plant": "Una planta ramificada hecha de trazos de la misma longitud",
+      "scene": {
+        "lens": "Lupa: {{width}}",
+        "step": "Paso {{n}}",
+        "shore": "Orilla"
+      },
+      "growth": {
+        "shore": "Orilla",
+        "area": "Área",
+        "times": "Veces lo que medía al principio",
+        "steps": "Pasos",
+        "caption": "Tras diez pasos, la orilla es 17,8 veces más larga que al principio; el área, 1,6 veces mayor."
+      },
+      "plant": {
+        "caption": "La planta tras cinco rondas: 1488 trazos iguales, dibujados con dos reglas."
+      },
+      "at": {
+        "rule": "Dibuje un triángulo de lados iguales. Es la isla, y la línea es su orilla. Quite de cada lado el tercio central y ponga allí un pico cuyos dos lados midan lo mismo que ese tercio. Después haga lo mismo con cada trozo nuevo.",
+        "here": "Aquí dibuja el ordenador. El triángulo tiene lados de 20 mm y el sello mide 28 por 33 mm. Usted decide cuántos pasos se dan y lo empinados que son los picos."
+      },
+      "play": {
+        "title": "Haga crecer la orilla",
+        "hint": "Dé primero pasos sueltos y luego déjelo correr. Fíjese en la longitud de la orilla y en el círculo.",
+        "one": "Un paso",
+        "steps": "Pasos",
+        "steps_hint": "Tantas veces se han puesto picos. En la marca, un trozo de orilla ya no es más largo que el ancho de un átomo.",
+        "bend": "Inclinación de los picos",
+        "bend_hint": "Con 60° es la regla de Koch. Con 0° todo queda plano. Los picos más empinados alargan más la orilla, y cada trozo nuevo mide entonces más de un tercio del anterior.",
+        "zoom": "Lupa más profunda",
+        "zoom_hint": "Cada nivel amplía la punta superior hasta que el siguiente trozo más pequeño llena la lupa.",
+        "caption": "El círculo discontinuo contiene la isla después de cada paso. La lupa muestra lo que hay en el marco; su cifra es el ancho del marco. No se dibujan más de cinco pasos de profundidad. Si la lupa muestra una esquina lisa aunque los picos sean empinados, los pasos no llegan tan hondo.",
+        "edge_tile": "Longitud de la orilla",
+        "area_tile": "Área de la isla",
+        "area_end_tile": "Área tras infinitos pasos",
+        "piece_tile": "Un trozo recto",
+        "dimension_tile": "Dimensión de la orilla",
+        "status": {
+          "start": "La isla es todavía un triángulo. Su orilla mide {{edge}}.",
+          "flat": "Los picos están planos. La orilla se queda en {{edge}}, por muchos pasos que dé.",
+          "drawn": "Paso {{n}}: la orilla mide {{edge}}. Cada paso la alarga un {{growth}} %.",
+          "fine": "Paso {{n}}: {{edge}} de orilla en trozos de {{piece}}. Es demasiado fino para el dibujo, pero no para la lupa.",
+          "atom": "Paso {{n}}: {{edge}} de orilla. Un trozo mide ya {{piece}} y no es más largo que el ancho de un átomo. Algo tan fino solo existe en el pensamiento."
+        }
+      },
+      "model": {
+        "rule": "Cada paso hace lo mismo con cada trozo recto: el principio y el final se quedan, y entre ellos entran dos trozos de igual longitud en forma de pico. De un trozo salen cuatro.",
+        "shrink": "Tantas veces más pequeños son los trozos nuevos, según lo empinado que sea el pico. Con 60° son exactamente tres veces.",
+        "more": "Cuatro trozos, cada uno un tercio de largo: juntos miden un tercio más que antes. Y eso se repite en cada paso.",
+        "shore": "La orilla tras n pasos. Como 4 entre k es mayor que 1 en cuanto los picos no están planos, crece más allá de cualquier límite.",
+        "numbers": "Tras cinco pasos, los 60 mm se han convertido en 253 mm, hechos de 3072 trozos. Tras diez pasos es más de un metro.",
+        "less": "El área se comporta de otro modo. Cada paso añade cuatro veces más picos, pero cada uno tiene solo un noveno del área. Juntos aportan cuatro novenos de lo que aportó el paso anterior. Esas aportaciones tienen una suma finita aunque no acaben nunca.",
+        "area": "Con picos de 60°, la isla acaba midiendo ocho quintos del triángulo: 277,1 en vez de 173,2 mm².",
+        "between": "Una orilla sin fin es más que una línea corriente y, sin embargo, no es una superficie. La dimensión dice cuánto más. Una línea lisa tiene 1; una superficie, 2.",
+        "dimension": "Cada uno de los tres lados de la orilla consta al final de cuatro copias de sí mismo, cada una k veces más pequeña. Con 60° resulta 1,262.",
+        "history": "El matemático sueco Helge von Koch describió la regla en 1904. Buscaba una línea que no tuviera tangente en ningún punto, y partió de un segmento, no de un triángulo. El copo cerrado no aparece en ninguno de sus trabajos. Lo dieron a conocer Edward Kasner y James Newman en un libro de 1940, y ya ellos escribieron que cabe en un sello. En el año 2000, el correo sueco lo imprimió de verdad en sellos."
+      },
+      "computed": {
+        "solved": "La página calcula la longitud y el área con las fórmulas, también para 80 pasos. Se dibujan cinco como máximo: los trozos miden entonces 0,08 mm.",
+        "area": "El área tras infinitos pasos con cualquier inclinación. La fracción es la suma de todos los picos.",
+        "lens": "La lupa no muestra un dibujo ampliado. En la punta, la orilla se repite: ampliada k veces, se ve como antes, solo que con un paso menos. Por eso basta con volver a dibujar la punta con los pasos que quedan.",
+        "left_out": "No se incluyen picos hacia dentro, picos al azar ni otras figuras iniciales. Con más de 60°, los picos sobresalen del círculo que pasa por los vértices del triángulo. La página dibuja entonces un círculo mayor."
+      },
+      "sweet": {
+        "answer": "Sí, en el pensamiento cabe. Alargarse y ocupar sitio son dos cosas distintas. Cada paso alarga la orilla en la misma proporción, y por eso crece sin fin. Pero los picos nuevos se hacen tan pequeños tan deprisa que necesitan cada vez menos sitio. Ninguno sale nunca del círculo.",
+        "real": "En la realidad se acaba antes. Tras 18 pasos, un trozo ya no es más largo que el ancho de un átomo, y la orilla mide 10,6 m. Solo es infinita en las matemáticas. Allí mediría 44 500 km tras 71 pasos, más que el ecuador.",
+        "word": "Toda la forma cabe en una regla corta. Se puede escribir como un texto en el que cada signo es una orden para el lápiz.",
+        "koch_rule": "Cada trazo se sustituye por cuatro trazos con giros entre ellos. En la isla de Koch, cada signo gira 60°.",
+        "plant": "En 1968, el biólogo Aristid Lindenmayer describió con reglas así cómo crecen organismos sencillos. Con dos reglas y un ángulo de 25° surge una planta. Su forma no ocupa más sitio que esta línea.",
+        "plant_rule": "X no dibuja nada, es la yema: de ella sale un brote con cuatro yemas nuevas. En cada ronda, cada trazo se convierte en dos iguales, uno tras otro.",
+        "coastline_link": "Lo que ocurre al medir una costa de verdad:",
+        "chaosgame_link": "También aquí una regla corta crea un gran dibujo:"
+      },
+      "symbols": {
+        "k": "tantas veces más pequeños son los trozos nuevos",
+        "alpha": "inclinación de los picos",
+        "U": "longitud de la orilla tras n pasos",
+        "s": "lado del triángulo, aquí 20 mm",
+        "n": "número de pasos",
+        "A0": "área del triángulo",
+        "Aend": "área tras infinitos pasos",
+        "D": "dimensión de la orilla",
+        "F": "dibujar un trazo",
+        "X": "yema, no dibuja nada",
+        "turn": "girar a la izquierda, girar a la derecha",
+        "keep": "recordar el lugar, volver a él"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kochisland": {
+          "edge": {
+            "title": "Orilla tras cinco pasos",
+            "setting": "Picos de 60°, cinco pasos.",
+            "reads": "Cada paso alarga la orilla un tercio.",
+            "why": "Comprueba la línea dibujada, sumada trozo a trozo, con la bibliografía: 252,8 mm."
+          },
+          "area": {
+            "title": "Área tras cinco pasos",
+            "setting": "Picos de 60°, cinco pasos.",
+            "reads": "El área tras n pasos, a partir de la del triángulo.",
+            "why": "Comprueba el área dibujada con la bibliografía: 275,3 mm²."
+          },
+          "limit": {
+            "title": "Área tras infinitos pasos",
+            "setting": "Picos de 60°, 80 pasos.",
+            "reads": "Ocho quintos del área del triángulo.",
+            "why": "Comprueba que el área se estabiliza: 277,1 mm². Tras 80 pasos ya no se ve ninguna diferencia."
+          },
+          "dimension": {
+            "title": "Dimensión de la orilla",
+            "setting": "Picos de 60°.",
+            "reads": "Cuatro copias, cada una tres veces más pequeña.",
+            "why": "Comprueba la dimensión con la bibliografía: 1,262."
+          },
+          "bend": {
+            "title": "Picos más planos",
+            "setting": "Picos de 45°, es decir, 90° en la punta.",
+            "reads": "El mismo cálculo con el ángulo de la punta.",
+            "why": "Comprueba la dimensión con otro ángulo y una fórmula de la bibliografía: 1,129."
+          },
+          "atom": {
+            "title": "Orilla de trozos como átomos",
+            "setting": "Picos de 60°, 18 pasos.",
+            "reads": "Primero el número de pasos, redondeado hacia arriba; luego, la orilla.",
+            "why": "Comprueba cuánto mide la orilla cuando un trozo ya no es más largo que el ancho de un átomo: 10 643 mm.",
+            "step": "Las fuentes dan un tercio por paso y 0,1 nm para un átomo. 20 mm son 200 millones de átomos. Hay que dividir entre tres hasta que quede uno como mucho: 17,4 veces, o sea, 18 pasos. Eso se pone en la fórmula de la orilla."
+          }
+        }
+      },
+      "symbols": {
+        "kochisland_U": "longitud de la orilla tras n pasos",
+        "kochisland_s": "lado del triángulo",
+        "kochisland_n": "número de pasos",
+        "kochisland_A": "área tras n pasos",
+        "kochisland_Ainf": "área tras infinitos pasos",
+        "kochisland_D": "dimensión de la orilla",
+        "kochisland_a": "ángulo en la punta del pico",
+        "kochisland_d": "ancho de un átomo"
+      }
+    }
+  }
+}

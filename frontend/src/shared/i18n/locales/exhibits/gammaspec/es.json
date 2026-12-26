@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "gammaspec": {
+      "at": {
+        "crystal": "Delante de un cristal hay una muestra: un plátano, un trozo de granito, una seta. En ella se desintegran núcleos atómicos, y muchos emiten al hacerlo un cuanto gamma, una sola porción de luz muy energética. Si da en el cristal, hay un pulso. Cuanta más energía se queda dentro, más alto es.",
+        "page": "Aquí un contador ordena los pulsos por su energía. Elija una muestra, ponga la marca sobre un pico y lea qué núcleo tiene allí su línea."
+      },
+      "view_spectrum": "El espectro de la muestra: cuántos pulsos se han contado a cada energía",
+      "view_close": "El espectro 100 keV a izquierda y derecha de la marca y, debajo, las líneas de la tabla",
+      "view_twin": "Granito entre 540 y 652 keV: en yoduro de sodio una joroba ancha, en germanio dos líneas separadas",
+      "nuclei": {
+        "K-40": "potasio 40",
+        "Cs-137": "cesio 137",
+        "Am-241": "americio 241",
+        "Co-60": "cobalto 60",
+        "Ra-226": "radio 226",
+        "Pb-214": "plomo 214",
+        "Bi-214": "bismuto 214",
+        "Ac-228": "actinio 228",
+        "Pb-212": "plomo 212",
+        "Bi-212": "bismuto 212",
+        "Tl-208": "talio 208"
+      },
+      "play": {
+        "title": "¿Quién emite aquí?",
+        "hint": "Lleve la marca a un pico. Si encajan varios núcleos, cambie de cristal.",
+        "next": "Línea siguiente",
+        "sample": "Delante del cristal",
+        "banana": "Plátano",
+        "granite": "Granito",
+        "bolete": "Seta",
+        "smoke": "Detector de humo",
+        "cobalt": "Cobalto",
+        "crystal": "Cristal",
+        "nai": "Yoduro de sodio",
+        "germanium": "Germanio",
+        "mark": "Marca",
+        "mark_hint": "La energía que usted busca en la tabla.",
+        "blur": "Borrosidad",
+        "blur_hint": "Ancho de un pico a media altura, en porcentaje de su energía, dado a 661,7 keV. Cada cristal trae su valor habitual.",
+        "counts": "Pulsos contados",
+        "counts_hint": "Con pocos pulsos todavía no se distingue ningún pico.",
+        "caption": "Todos los pulsos ordenados por energía. Para que también se vea lo plano, la altura crece con la raíz: cuatro veces más pulsos, el doble de alto. La banda naranja es tan ancha como la borrosidad. El trazo discontinuo es el borde de la línea marcada.",
+        "close_caption": "El tramo alrededor de la marca, aquí con su altura verdadera. Debajo, las líneas de todos los núcleos de la tabla; en negrita, lo que encaja con la marca.",
+        "width_tile": "Borrosidad en la marca",
+        "line_tile": "La línea más fuerte de la muestra allí",
+        "whole_tile": "De ellos, con toda la energía en el cristal",
+        "edge_tile": "Borde de esta línea",
+        "caught_tile": "Atrapados de los cuantos que llegan",
+        "time_tile": "Lo que tardaría de verdad",
+        "time_note": "la muestra como un punto, a 10 cm del cristal",
+        "day": "d",
+        "status": {
+          "empty": "Todavía no se ha contado ningún pulso.",
+          "none": "A {{kev}} keV ningún núcleo de la tabla tiene una línea. Los pulsos de este lugar vienen de cuantos que dejaron solo una parte de su energía en el cristal, o del flanco de un pico.",
+          "one": "A {{kev}} keV encaja un solo núcleo de la tabla: {{names}}.",
+          "many": "A {{kev}} keV encajan varios núcleos: {{names}}. Con tanta borrosidad no se puede decidir en este lugar.",
+          "absent": "A {{kev}} keV la tabla tiene esta entrada: {{names}}. Pero esta muestra no emite nada ahí: ningún pico tiene aquí su centro."
+        }
+      },
+      "guess": {
+        "title": "¿Qué hay delante del cristal?",
+        "hint": "Compare con los espectros de arriba. Es una de las cinco muestras, medida con yoduro de sodio.",
+        "other": "Otra muestra",
+        "view": "El espectro de una muestra desconocida, 4000 pulsos",
+        "ask": "¿Qué es?",
+        "wrong": "No encaja. Compare a qué energías están los picos.",
+        "because": {
+          "banana": "Correcto, un plátano. El único pico está a 1461 keV, el del potasio 40. La parte plana a su izquierda es de la misma línea.",
+          "granite": "Correcto, granito. Muchos picos juntos: el potasio 40 y además los núcleos que vienen después del radio y del torio, hasta los 2615 keV.",
+          "bolete": "Correcto, la seta. Potasio 40 a 1461 keV como en el plátano y además cesio 137 a 662 keV.",
+          "smoke": "Correcto, el detector de humo. Todo está a 60 keV, la línea del americio 241.",
+          "cobalt": "Correcto, cobalto. Dos picos casi igual de altos a 1173 y 1332 keV son del cobalto 60."
+        }
+      },
+      "model": {
+        "intro": "Tras una desintegración, a un núcleo atómico le sobra a menudo energía. La suelta como cuanto gamma. Cuánta es no depende del azar, sino de los niveles que puede tener un núcleo, y esos son distintos en cada clase de núcleo.",
+        "line": "Un núcleo cae de un nivel a otro más bajo. El cuanto gamma se lleva la diferencia.",
+        "line_numbers": "Esa energía se llama línea. El potasio 40 tiene una a 1460,8 keV, el cesio 137 una a 661,7 keV. Para el granito, esta página cuenta con 31 líneas de ocho clases de núcleos; omite las débiles y algunas otras. Quien emite suele ser el núcleo que queda tras la desintegración. Aun así, la línea lleva el nombre del que se desintegró.",
+        "edge": "A menudo el cuanto rebota una sola vez en un electrón del cristal y sale volando. Entonces esto es lo máximo que puede dejar: cuando rebota justo hacia donde vino.",
+        "edge_numbers": "Por eso cada línea tiene a la izquierda de su pico una parte plana con un borde. En el potasio 40 está a 1243 keV, en el cesio 137 a 477 keV. Esa parte plana no es otro núcleo.",
+        "blur": "La misma energía no siempre da pulsos igual de altos. Por eso un pico es ancho, y su ancho crece con la raíz de la energía.",
+        "blur_numbers": "El yoduro de sodio da a la línea del cesio unos 50 keV de ancho, el germanio 1,4 keV. Dos líneas más próximas que su propio ancho se funden en una.",
+        "samples": "La seta es un boleto bayo del nordeste de Polonia. Su potasio es natural. Su cesio 137 nació de la fisión nuclear; los investigadores lo atribuyen sobre todo al accidente de Chernóbil. El granito es Vånga rojo, de Suecia.",
+        "real": "Una medición de verdad es más trabajosa. También las paredes, el suelo y la persona junto al aparato emiten cuantos gamma, y por eso el cristal está dentro de una envoltura de plomo. En este modelo, un plátano necesitaría once días para llegar a 20 000 pulsos, un detector de humo 46 segundos. Y un núcleo que no emite cuantos gamma no se delata aquí.",
+        "to_compton": "Lo que pasa en un rebote:",
+        "to_banana": "Lo que el potasio del plátano significa para las personas:",
+        "to_starspectrum": "También las estrellas se delatan por líneas:"
+      },
+      "symbols": {
+        "E": "energía de la línea, la que trae el cuanto gamma",
+        "Ea": "energía del núcleo antes",
+        "Eb": "energía del núcleo después",
+        "EK": "energía del borde",
+        "mc2": "energía en reposo del electrón, 511 keV",
+        "B": "ancho del pico a media altura",
+        "b": "borrosidad en la línea del cesio, como fracción",
+        "E0": "energía de la línea del cesio, 661,7 keV",
+        "x": "camino hasta el próximo suceso",
+        "u": "número al azar entre 0 y 1",
+        "rho": "densidad del cristal",
+        "mu": "con qué fuerza frena los cuantos un gramo de él",
+        "w": "con qué frecuencia rebota un cuanto en esa dirección",
+        "theta": "ángulo con el que rebota",
+        "k": "fracción de la energía que conserva"
+      },
+      "computed": {
+        "system": "La página sigue cada cuanto gamma por separado. El azar decide qué línea tiene y adónde vuela, pero igual en cada visita: la misma muestra da los mismos 20 000 pulsos.",
+        "way": "Hasta aquí vuela un cuanto en el cristal antes de que le pase algo. Si sale antes, se ha perdido.",
+        "bounce": "Entonces es absorbido, o rebota, o se convierte en un electrón y un positrón. Si rebota, unas direcciones salen más que otras, según la fórmula de Klein y Nishina.",
+        "source": "Con qué frecuencia ocurre cada cosa viene de las tablas del NIST; las líneas, de las del Laboratoire National Henri Becquerel. Los dos cristales tienen aquí el mismo tamaño, 7,6 cm de ancho y de largo.",
+        "measured": "Nada de esto está ajustado para que salga bien. En este modelo, el 58 % de los pulsos del cesio conserva toda la energía; R. L. Heath midió un 53,6 %. En el cobalto es un 39 % frente a un 35,7 %. El modelo queda, pues, algo por encima.",
+        "left_out": "No se calculan la radiación de la sala, lo que rebota en paredes y plomo, lo que absorbe la propia muestra, los electrones y rayos X que escapan por el borde del cristal, los rayos X que emiten los propios átomos de la muestra, dos cuantos en el mismo momento ni las líneas que salen menos de tres veces en 100 desintegraciones. Al granito le faltan además el radio 224 a 241,0 keV y el plomo 210 a 46,5 keV, aunque ambos salen unas cuatro veces en 100 desintegraciones, y todas las líneas del uranio. El uranio 235 emite a 185,7 keV, tan cerca del radio 226, a 186,2 keV, que en realidad los dos comparten un pico."
+      },
+      "sweet": {
+        "trick": "El truco: no se mide cuánto radia, sino con qué energía. Cada clase de núcleo emite solo sus propias energías. Si en el espectro hay un pico a 1460,8 keV, fue potasio 40. Lo seguro que sea depende de la borrosidad.",
+        "numbers": "En el granito, el talio 208 está a 583,2 keV y el bismuto 214 a 609,3 keV, a solo 26 keV. El yoduro de sodio emborrona ahí 47 keV y muestra una joroba. El germanio emborrona solo 1,3 keV y los separa. A cambio hay que enfriarlo mucho.",
+        "caption": "Los mismos 112 keV del espectro del granito en los dos cristales, cada uno estirado hasta su valor más alto."
+      },
+      "view": {
+        "axis": "Energía en keV"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gammaspec": {
+          "potassium": {
+            "title": "Potasio en la seta: 1460,8 keV",
+            "setting": "Seta delante de yoduro de sodio, marca a 1461 keV.",
+            "reads": "La energía de la línea es la diferencia entre dos niveles del núcleo.",
+            "why": "Comprueba que la línea está donde un laboratorio la lee en sus setas."
+          },
+          "caesium_whole": {
+            "title": "Pulsos enteros del cesio: 53,6 %",
+            "setting": "Seta delante de yoduro de sodio, marca a 661,7 keV.",
+            "reads": "La parte de los pulsos en el pico entre todos los pulsos de esta línea.",
+            "why": "Comprueba el seguimiento de los cuantos con una medición. La página da 57,7 %, probablemente porque deja fuera las pérdidas en el borde del cristal y la dispersión del entorno. Se admite una desviación del 9 %."
+          },
+          "cobalt_whole": {
+            "title": "Pulsos enteros del cobalto: 35,7 %",
+            "setting": "Cobalto delante de yoduro de sodio, marca a 1332,5 keV.",
+            "reads": "La misma parte al doble de energía: más cuantos dejan solo un trozo.",
+            "why": "Comprueba lo mismo a energía alta. La página da 39,2 %; se admite una desviación del 12 %. La tabla imprime 1,382 MeV; la línea del cobalto está a 1,332."
+          },
+          "germanium": {
+            "title": "Borrosidad del germanio: 2,0 keV",
+            "setting": "Cobalto delante de germanio, borrosidad 0,21 %, marca a 1332,5 keV.",
+            "reads": "El ancho crece con la raíz de la energía.",
+            "why": "Comprueba el valor inicial del germanio con un aparato real. La página da 1,97 keV. En otro lugar, el artículo da 1,72 keV para su aparato; por eso se admite una desviación del 15 %."
+          },
+          "edge": {
+            "title": "El borde del potasio: 1243,4 keV",
+            "setting": "Plátano delante de yoduro de sodio, marca a 1460,8 keV.",
+            "reads": "Lo máximo que un solo rebote deja en el cristal.",
+            "why": "Comprueba dónde acaba la parte plana del espectro.",
+            "step": "1460,822 − 1460,822/(1 + 2 · 1460,822/510,999) = 1243,4 keV."
+          },
+          "caught": {
+            "title": "Cuantos atrapados: 49,2 %",
+            "setting": "Plátano delante de yoduro de sodio, marca a 1460,8 keV.",
+            "reads": "La parte de los cuantos que no atraviesan el cristal en línea recta, promediada sobre todas las direcciones.",
+            "why": "Comprueba los dados con un cálculo sin azar. La página da 48,6 %.",
+            "step": "Los valores del NIST para sodio y yodo dan 0,0476 cm²/g a 1460,8 keV; con la densidad 3,67 g/cm³ son 0,175 por cm. El camino por el cristal mide hasta 7,8 cm según la dirección. Promediado sobre las direcciones queda un 49,2 %."
+          }
+        }
+      },
+      "symbols": {
+        "gammaspec_P": "parte de los pulsos enteros",
+        "gammaspec_Np": "pulsos en el pico",
+        "gammaspec_N": "todos los pulsos de esta línea",
+        "gammaspec_E": "energía de la línea",
+        "gammaspec_Ea": "energía del núcleo antes",
+        "gammaspec_Eb": "energía del núcleo después",
+        "gammaspec_B": "ancho del pico a media altura",
+        "gammaspec_b": "borrosidad en la línea del cesio, como fracción",
+        "gammaspec_E0": "energía de la línea del cesio, 661,7 keV",
+        "gammaspec_EK": "energía del borde",
+        "gammaspec_mc2": "energía en reposo del electrón, 511 keV",
+        "gammaspec_eta": "parte de los cuantos atrapados; los paréntesis indican el promedio sobre todas las direcciones",
+        "gammaspec_rho": "densidad del cristal",
+        "gammaspec_mu": "con qué fuerza frena los cuantos un gramo de él",
+        "gammaspec_s": "camino recto por el cristal"
+      }
+    }
+  }
+}

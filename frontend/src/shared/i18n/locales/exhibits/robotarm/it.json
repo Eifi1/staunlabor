@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "robotarm": {
+      "at": {
+        "arm": "Un braccio robotico si stende sopra un tavolo e lo guardiamo dall’alto. Ha due giunti, spalla e gomito, e due segmenti rigidi. All’estremità c’è una forcella che può afferrare una tazza.",
+        "you": "Prima giri lei i giunti: porti la forcella alla tazza con i due angoli. Poi lasci calcolare il braccio e trascini la tazza sul tavolo. La segue finché sta nell’anello grigio."
+      },
+      "view_table": "Un tavolo visto dall’alto con un braccio di due segmenti, l’anello che raggiunge e una tazza",
+      "view_trick": "L’angolo del gomito secondo la distanza della tazza: due curve speculari che si incontrano a 0° sul bordo esterno, dove sono molto ripide",
+      "chart": {
+        "angle": "Angolo al gomito",
+        "distance": "Distanza della tazza dalla spalla, cm",
+        "right": "gomito a destra",
+        "left": "gomito a sinistra"
+      },
+      "play": {
+        "title": "Porti la mano alla tazza",
+        "hint": "Giri lei spalla e gomito, oppure lasci calcolare il braccio. La tazza si può trascinare.",
+        "who": "Chi imposta gli angoli?",
+        "whos": {
+          "you": "gira lei",
+          "arm": "il braccio calcola"
+        },
+        "side": "Dove sta il gomito?",
+        "sides": {
+          "left": "a sinistra",
+          "right": "a destra"
+        },
+        "shoulder": "Spalla",
+        "elbow": "Gomito",
+        "shoulder_hint": "Direzione del braccio superiore. 0° punta a destra, si gira in senso antiorario.",
+        "elbow_hint": "Quanto l’avambraccio piega rispetto alla direzione del braccio superiore. A 0° il braccio è disteso.",
+        "x": "Tazza verso destra",
+        "x_hint": "Misurato dalla spalla. Negativo significa alla sua sinistra.",
+        "y": "Tazza verso l’alto",
+        "y_hint": "Verso l’alto nel disegno, dalla spalla. Negativo significa sotto di essa.",
+        "upper": "Lunghezza del braccio superiore",
+        "fore": "Lunghezza dell’avambraccio",
+        "before": "A 1 cm dal bordo",
+        "rim": "Sul bordo",
+        "beyond": "Troppo lontano",
+        "caption_you": "Visto dall’alto. In grigio: l’anello che la forcella raggiunge. La tazza si può trascinare.",
+        "caption_arm": "Visto dall’alto. Linea continua: il braccio. Tratteggiata: la seconda risposta, se c’è. Punteggiata: la via dalla spalla alla tazza.",
+        "miss_tile": "Dalla forcella alla tazza",
+        "hand_tile": "Forcella, verso destra",
+        "hand_note": "e verso l’alto: {{y}} cm",
+        "distance_tile": "Dalla spalla alla tazza",
+        "distance_note": "raggiungibile: da {{inner}} a {{outer}} cm",
+        "turn_tile": "Gomito per ogni cm più lontano",
+        "turn_note": "quanto gira nel punto della tazza",
+        "turn_rim": "sul bordo: nessun valore fisso",
+        "turn_outside": "solo dentro l’anello",
+        "status": {
+          "you": {
+            "miss": "Mancano ancora {{miss}} cm. Quali due angoli portano alla tazza?",
+            "hit": "Centrato: la forcella è a {{miss}} cm dal centro della tazza e può afferrarla.",
+            "far": "Qui girare non serve: la tazza è {{gap}} cm troppo lontana.",
+            "near": "Qui girare non serve: la tazza è {{gap}} cm troppo vicina alla spalla."
+          },
+          "arm": {
+            "inside": "Due risposte: spalla {{shoulder}}° e gomito {{elbow}}°, oppure {{other_shoulder}}° e {{other_elbow}}°. Entrambe portano esattamente alla tazza.",
+            "stretched": "Proprio sul bordo esterno: resta una sola risposta, il braccio disteso, spalla {{shoulder}}°. Più in là non arriva.",
+            "folded": "Proprio sul bordo interno: resta una sola risposta, il braccio tutto ripiegato, spalla {{shoulder}}°. Più vicino non arriva.",
+            "far": "Nessuna risposta: il braccio si distende del tutto, eppure mancano {{gap}} cm.",
+            "near": "Nessuna risposta: il braccio si ripiega del tutto, eppure la forcella resta a {{gap}} cm dalla tazza.",
+            "centre": "La tazza sta proprio sulla spalla: il braccio si ripiega del tutto e la spalla può puntare ovunque. Le risposte sono infinite."
+          }
+        }
+      },
+      "sweet": {
+        "answer": "Il braccio non va per tentativi, risolve un triangolo. I vertici sono spalla, gomito e tazza. Due lati sono i segmenti del braccio, il terzo è la distanza dalla tazza: li conosce quindi tutti e tre. Così sono fissati anche gli angoli. Resta aperto solo da che parte sta il gomito: per questo le risposte sono due, una l’immagine speculare dell’altra.",
+        "caption": "Per il braccio dell’inizio della pagina, lungo 40 e 30 cm. A tratto spesso: quanto gira il gomito quando la tazza passa da 50 a 51 cm e da 69 a 70 cm.",
+        "numbers": "Sul bordo esterno le due risposte si incontrano: lì il braccio è disteso. Poco prima il gomito ha molto da fare. In mezzo all’anello gira di 2,4° per 1 cm, per l’ultimo centimetro di 19,6°, poco più di otto volte tanto. Il solo ultimo millimetro costa 6,2°.",
+        "rim": "Se la mano deve muoversi verso l’esterno a velocità costante, nel modello il gomito dovrebbe girare infinitamente veloce sul bordo. Queste posizioni si chiamano singolarità. Nessun motore reale può farlo, perciò è meglio non pianificare percorsi fino al bordo."
+      },
+      "model": {
+        "arm": "Due segmenti rigidi ruotano in un piano attorno a due giunti. Così lavora il robot SCARA, che preleva e posa pezzi su un piano di lavoro: i suoi due assi di rotazione sono paralleli. In avanti il calcolo è semplice.",
+        "forward": "In avanti: il braccio superiore porta al gomito, l’avambraccio da lì alla mano. Si sommano i due tratti. A due angoli corrisponde esattamente un luogo.",
+        "triangle": "Ma il robot conosce il posto della tazza e cerca gli angoli. Si chiama cinematica inversa. Qui aiuta il triangolo di spalla, gomito e tazza.",
+        "elbow": "Prima la distanza dalla tazza con Pitagora, poi il gomito con il teorema del coseno. Più significa che il gomito sta a destra della via verso la tazza, meno a sinistra.",
+        "shoulder": "La spalla non punta alla tazza ma accanto, dell’angolo α del triangolo. Con la tazza dell’inizio e il gomito a sinistra risultano due angoli retti: spalla 90°, gomito −90°. L’altro modo ha 16,3° e 90°.",
+        "alpha": "angolo del triangolo alla spalla",
+        "atan2": "direzione verso un punto, prima la sua altezza, poi la sua larghezza",
+        "ring": "Un triangolo c’è solo se nessun lato è più lungo degli altri due insieme. Da qui l’anello: dentro ci sono due risposte, sul bordo una, fuori nessuna. Se i due segmenti sono lunghi uguali, il buco al centro sparisce.",
+        "rate": "Di tanto deve girare il gomito per ogni tratto verso l’esterno. Con il braccio disteso o ripiegato il seno è zero: nel primo istante una rotazione del gomito sposta allora la mano solo di lato, né in fuori né in dentro. Il risultato della formula è in radianti; per 57,3 dà i gradi per centimetro.",
+        "w": "rotazione del gomito per tratto verso l’esterno, senza segno",
+        "more": "Molti robot hanno sei giunti, per poter anche inclinare e girare la mano. Nel caso generale, secondo Wikipedia, fino a 16 posizioni portano allora allo stesso obiettivo. Il solo triangolo non basta più.",
+        "to_linkage": "Aste e giunti senza computer che tracciano da soli una retta:",
+        "to_forearm": "Che cosa regge intanto il gomito di una persona:"
+      },
+      "computed": {
+        "closed": "Qui entrambe le direzioni hanno una formula pronta. Nulla viene cercato o avvicinato passo per passo: a ogni movimento della tazza la pagina ricalcola i due angoli.",
+        "many": "Per bracci con più giunti non c’è sempre una formula. Allora aiuta un metodo a passi: si guarda dove una piccola rotazione di ogni giunto sposta la mano, si gira un po’ nella direzione giusta e si ricomincia, finché ciò che manca è abbastanza piccolo.",
+        "ours": "Scelte nostre: le lunghezze dell’inizio, che la forcella possa afferrare la tazza da 2 cm di distanza e che il braccio punti a una tazza irraggiungibile. Quando cambia posizione, i due giunti girano insieme e la mano percorre una curva.",
+        "left_out": "Non è nel modello: giunti con fine corsa, spessore e peso dei segmenti, motori che cedono, ostacoli sul tavolo. Anche come il robot sappia dove sta la tazza, per esempio da una telecamera, qui è dato per noto."
+      },
+      "symbols": {
+        "a": "lunghezza del braccio superiore",
+        "b": "lunghezza dell’avambraccio",
+        "r": "distanza della tazza dalla spalla",
+        "xy": "posto della mano o della tazza, dalla spalla verso destra e verso l’alto",
+        "theta1": "angolo della spalla",
+        "theta2": "angolo del gomito, 0 è disteso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "robotarm": {
+          "forward": {
+            "title": "In avanti: 52,6 cm verso destra",
+            "setting": "Gira lei: spalla 20°, gomito 40°, segmenti di 40 e 30 cm.",
+            "reads": "I due segmenti, ciascuno con il coseno della sua direzione.",
+            "why": "Verifica dov’è la mano per angoli dati. L’avambraccio punta lungo la somma dei due angoli, qui 60°."
+          },
+          "elbow": {
+            "title": "Un angolo retto al gomito: −90°",
+            "setting": "Il braccio calcola, gomito a sinistra, tazza 30 cm a destra e 40 cm sopra la spalla.",
+            "reads": "Il teorema del coseno nel triangolo di spalla, gomito e tazza.",
+            "why": "Verifica il gomito su un triangolo che si conosce a memoria: 30, 40 e 50 cm hanno un angolo retto."
+          },
+          "shoulder": {
+            "title": "L’esempio della lezione: spalla 45°",
+            "setting": "Entrambi i segmenti di 40 cm, gomito a destra, tazza 28,3 cm a destra e 68,3 cm sopra.",
+            "reads": "La direzione verso la tazza, meno l’angolo del triangolo alla spalla.",
+            "why": "Verifica la spalla su un esempio svolto della Columbia University. Lì i segmenti sono lunghi 1; qui tutto è moltiplicato per 40 cm e gli angoli restano uguali."
+          },
+          "ring": {
+            "title": "Troppo vicino: mancano 10 cm",
+            "setting": "Segmenti di 45 e 20 cm, tazza a 15 cm dalla spalla.",
+            "reads": "Il bordo interno dell’anello, meno la distanza della tazza.",
+            "why": "Verifica ciò che il braccio non raggiunge. Tutto ripiegato, la forcella si avvicina alla spalla solo fino a 25 cm."
+          },
+          "last": {
+            "title": "L’ultimo centimetro: 19,6°",
+            "setting": "Segmenti di 40 e 30 cm, gomito a destra, tazza a 69 cm dalla spalla.",
+            "reads": "La metà dell’angolo, dalle distanze ai due bordi dell’anello.",
+            "why": "Verifica quanto il gomito è ancora piegato poco prima che il braccio sia disteso.",
+            "step": "Il teorema del coseno della fonte dà il coseno di θ₂. Il quadrato della tangente dell’angolo metà è (1 − cos θ₂) / (1 + cos θ₂); sostituendo restano le due differenze sotto la radice. La pagina invece calcola con l’arcocoseno."
+          },
+          "rate": {
+            "title": "A 60 cm il gomito gira di 3,2° per centimetro",
+            "setting": "Segmenti di 40 e 30 cm, tazza 36 cm a destra e 48 cm sopra.",
+            "reads": "La distanza divisa per il doppio dell’area del triangolo, convertita da radianti in gradi.",
+            "why": "Verifica quanto gira il gomito per ogni centimetro verso l’esterno: la grandezza che sul bordo cresce oltre ogni limite.",
+            "step": "Derivando il teorema del coseno rispetto all’angolo, il gomito gira di r / (a·b·sin θ₂) per tratto. Al denominatore sta il determinante della prima fonte. Qui a·b·sin θ₂ viene dai tre lati: con q = a·b·cos θ₂ è la radice di a²b² − q²."
+          }
+        }
+      },
+      "symbols": {
+        "robotarm_a": "lunghezza del braccio superiore",
+        "robotarm_b": "lunghezza dell’avambraccio",
+        "robotarm_r": "distanza della tazza dalla spalla",
+        "robotarm_xy": "posto della mano o della tazza, dalla spalla verso destra e verso l’alto",
+        "robotarm_theta1": "angolo della spalla",
+        "robotarm_theta2": "angolo del gomito, 0 è disteso",
+        "robotarm_xh": "posto della mano, dalla spalla verso destra",
+        "robotarm_beta": "angolo del triangolo al gomito",
+        "robotarm_alpha": "angolo del triangolo alla spalla",
+        "robotarm_d": "quanto manca fino alla tazza",
+        "robotarm_w": "rotazione del gomito per tratto verso l’esterno, senza segno",
+        "robotarm_q": "numero ausiliario dai tre lati"
+      }
+    }
+  }
+}

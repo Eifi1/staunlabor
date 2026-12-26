@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "autopilot": {
+      "at": {
+        "car": "A car is driving on cruise control, set to 72 km/h. After five seconds a hill begins, and it does not end. The cruise control cannot see the hill. It knows only the speed, and all it can do is open or close the throttle.",
+        "you": "Three knobs decide how it does so: P, I and D. Turn them and let the car drive. Find a setting with which it hardly slows on the hill, is soon back at 72 km/h and does not swing."
+      },
+      "view_road": "The car on the road with its hill, above it its speed on a scale with a mark at 72 km/h",
+      "view_parts": "Bars: the throttle for the level, the shares of P, I and D and the throttle that comes of them",
+      "view_run": "Two curves over a minute: the speed above, the throttle below",
+      "view_trick": "Three curves on the same hill: with P alone the car stays too slow, with P and I it comes back and shoots a little over, with P, I and D it drops less",
+      "chart": {
+        "slope": "Hill: {{slope}}°",
+        "level": "For the level",
+        "gas_sum": "Throttle",
+        "speed": "Speed, km/h",
+        "gas": "Throttle, %",
+        "foot": "Hill",
+        "time": "Time, s",
+        "off": "Off from 72 km/h, km/h",
+        "one": "P alone",
+        "two": "P and I",
+        "three": "P, I and D"
+      },
+      "play": {
+        "title": "Hold 72 km/h",
+        "hint": "Set the three knobs and let the car drive up the hill.",
+        "timid": "Too timid",
+        "two": "P and I",
+        "eager": "Too eager",
+        "three": "All three",
+        "steep": "Steep hill",
+        "knob_p": "P: what is missing now",
+        "knob_p_hint": "How much throttle is added for every m/s, that is 3.6 km/h, by which the car is too slow right now.",
+        "knob_i": "I: what has been missing",
+        "knob_i_hint": "A memory: it collects every metre by which the car lags behind and adds this much throttle for each.",
+        "knob_d": "D: how fast it gets worse",
+        "knob_d_hint": "Throttle for the mere fact that the car is slowing, even if hardly anything is missing yet. If it speeds up, D takes throttle away.",
+        "slope": "Slope",
+        "slope_hint": "4° is a climb of 7 m in 100 m, 6° one of 11 m.",
+        "lag": "Lag of the engine",
+        "lag_hint": "How long the engine takes to carry out about two thirds of a change of the throttle.",
+        "capped": "When the throttle is at its end",
+        "capped_on": "I goes on collecting",
+        "capped_back": "I is brought back",
+        "caption_road": "Above, the speed on its scale; the triangle points to 72 km/h. The posts stand 50 m apart.",
+        "caption_run": "The whole minute, reckoned in advance; the dots move along. The upper scale adapts.",
+        "caption_parts": "What each part asks for at this moment; together they give the throttle, between 0 and 100%. Bars beyond −50 and 150% are cut off.",
+        "below_tile": "Furthest too slow",
+        "above_tile": "Furthest too fast",
+        "back_tile": "Within 1 km/h for the rest of the minute from",
+        "back_note": "from the foot of the hill",
+        "back_never": "not within this minute",
+        "regain_tile": "First back at 72 km/h",
+        "regain_never": "not in this minute",
+        "need_tile": "Throttle for this hill",
+        "need_note": "at 72 km/h; on the level {{level}}%",
+        "full_tile": "Full throttle or more asked for",
+        "edge_tile": "Swings grow from I =",
+        "edge_beyond": "further than the slider goes",
+        "status": {
+          "out": "Too little throttle: {{out}} s after the hill begins the car is below 40 km/h, and the cruise control switches off.",
+          "swings": "The speed does not settle: in the second half-minute it still goes between {{low}} and {{high}} km/h.",
+          "short": "Without I something is left over: at the end of the minute the car is {{end}} km/h too slow.",
+          "late_slow": "Too timid: at the end of the minute the car is still {{end}} km/h too slow.",
+          "late_fast": "Past the mark: at the end of the minute the car is still {{end}} km/h too fast.",
+          "held": "Well held: in this minute the speed is never more than 1 km/h off 72 km/h.",
+          "over": "First up to {{below}} km/h too slow, then up to {{above}} km/h too fast. {{back}} s after the hill begins the speed is right to 1 km/h.",
+          "clean": "The car gets up to {{below}} km/h too slow. {{back}} s after the hill begins the speed is right to 1 km/h, and it was never more than 1 km/h too fast."
+        }
+      },
+      "sweet": {
+        "answer": "The cruise control keeps comparing the speed with the one that was set, and it opens the throttle for three reasons. P looks at now: something is missing, so more throttle. I looks back: it has been missing for long, so still more. D looks ahead: it is getting worse, so throttle already now. It need not know the hill for that.",
+        "caption": "The same hill of 4° with one, two and three parts: P 50, then I 25 added, then D 50 added. Grey: at most 1 km/h off.",
+        "numbers": "With P alone the car stays 3.7 km/h too slow: without an error P would give no extra throttle, so an error has to remain. I makes it good, but here shoots 1.8 km/h past the mark. With D the speed drops by only 2.5 instead of 3.3 km/h, and it is right to 1 km/h again after 5.6 instead of 9.8 s.",
+        "eager": "Too much I is too eager: the engine follows late, and by the time the car is back at 72 km/h the memory has collected too much throttle. With P 20 and I 30 the speed goes back and forth between 62 and 81 km/h. More P or a little D calms it."
+      },
+      "model": {
+        "loop": "The cruise control measures the speed, compares it with the one that was set and moves the throttle. That changes the speed, and it measures anew: a control loop. On the level 17% throttle is enough at 72 km/h, on the hill of 4° it takes 69%. If the throttle stayed as it was, the car would be below 40 km/h there after 14 s.",
+        "controller": "The error e is what is missing from the speed. Three parts are added to the throttle for the level: one by the error now, one by its sum so far, one by its change. Here full throttle is 1; the knobs show the same in per cent.",
+        "three": "P answers at once, but only as long as something is missing. I is the part that carries the hill in the end: once the error is gone its sum stays, and on the hill of 4° adds just the 52% of throttle that is needed. D can never hold the speed alone. It only slows every change.",
+        "rest": "With P alone the car settles where the error brings just the throttle that the hill lacks. With P 20 that is about 9.3 km/h too little, with P 100 still 1.9 km/h. The rest never vanishes altogether.",
+        "car": "What speeds the car up: the engine’s pull, less the rolling of the wheels, the air and the hill. Mass, engine and drag are those of an example car in the textbook “Feedback Systems”, in fourth gear.",
+        "edge": "As long as this holds a small swing dies away, otherwise it grows. On the left stands what drives it: I, and the more so the longer the engine lags. On the right stand P and D, which hold against it. At P 50 and 1 s of lag the limit for I is 50, with D 50 only 84. In this model P alone never makes swings grow.",
+        "windup": "On the steep hill of 6° the car needs 94% throttle, nearly all there is. Catching up takes long, and I goes on collecting although there is no more throttle to give. For 43 s it asks for full throttle or more, even when the car is already too fast: it runs up to 4.7 km/h past the mark. If I is brought back as soon as the throttle is at its end, nothing overshoots, and the speed is right after 24 s instead of 52 s.",
+        "real": "A real car can do more: it changes down on the hill, and some also brake. But it has more delays than this model too, and then too much P makes swings grow as well. In practice D is often left out, because it amplifies every jitter of the measurement.",
+        "history": "The three parts come from ships. Nicolas Minorsky watched helmsmen and in 1922 described what they go by to keep a ship on course: the error now, the error so far, and how fast it changes.",
+        "to_governor": "A controller without any computer that knows only the now, so only P:",
+        "to_shower": "What happens when the answer comes not sluggishly but only after a wait:",
+        "to_cartpole": "Here control is a must, or everything falls over:"
+      },
+      "computed": {
+        "steps": "The car drives the minute once in advance: 3000 steps of 0.02 s by the method of Runge and Kutta. In each step speed and sum give the throttle, that gives the pull, and that the new speed. The hill reaches its full slope within a second.",
+        "lag": "Above: the pull f follows the throttle late, the more sluggishly the larger τ is. Below: the sum of I and how it is brought back. If the cruise control asks for more throttle than there is, the second term draws the sum down. When I goes on collecting, that term is missing.",
+        "roots": "For small deviations around 72 km/h this becomes an equation of the third degree. Its solutions λ say whether a swing dies away. The criterion of Routh and Hurwitz reads that from the coefficients without solving the equation: that is where the limit above comes from.",
+        "numbers": "Our own choices are the lag of 1 s at the start, a rather leisurely engine so that it shows, and that the cruise control switches off below 40 km/h. Many real ones cannot even be switched on below 40 to 50 km/h. With an engine that follows within 0.1 s the limit for I is ten times as high.",
+        "left_out": "Not in the model: changes of gear, brakes, a jittery speedometer, wind, other cars and the end of the hill."
+      },
+      "symbols": {
+        "e": "error: what the speed lacks to 20 m/s",
+        "v": "speed of the car",
+        "u": "throttle, between 0 and 1",
+        "u0": "throttle that is enough on the level",
+        "uh": "throttle the hill needs",
+        "kP": "knob P: throttle for each missing m/s",
+        "kI": "knob I: throttle for each metre behind",
+        "kD": "knob D: throttle for each m/s² of slowing",
+        "tau": "lag of the engine",
+        "a": "how fast a deviation would die away by itself",
+        "b": "acceleration by full throttle at 72 km/h",
+        "m": "mass of the car, 1600 kg",
+        "F": "the engine’s pull at full throttle",
+        "Cr": "rolling resistance of the wheels, 0.01",
+        "k": "drag for each speed squared, 0.50",
+        "theta": "slope of the hill",
+        "g": "acceleration of gravity, 9.8 m/s²",
+        "f": "the engine’s pull as a share of full throttle’s",
+        "rest": "what is left over with P alone",
+        "x": "share of I in the throttle",
+        "uw": "throttle the cruise control asks for, above 1 too",
+        "lambda": "rate at which a deviation grows or dies away"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "autopilot_e": "error: what the speed lacks to 20 m/s",
+        "autopilot_v": "speed of the car",
+        "autopilot_uh": "throttle the hill needs",
+        "autopilot_u0": "throttle that is enough on the level",
+        "autopilot_kP": "knob P: throttle for each missing m/s",
+        "autopilot_kI": "knob I: throttle for each metre behind",
+        "autopilot_kD": "knob D: throttle for each m/s² of slowing",
+        "autopilot_tau": "lag of the engine",
+        "autopilot_a": "how fast a deviation would die away by itself",
+        "autopilot_b": "acceleration by full throttle at 72 km/h",
+        "autopilot_m": "mass of the car, 1600 kg",
+        "autopilot_F": "the engine’s pull at full throttle",
+        "autopilot_Cr": "rolling resistance of the wheels, 0.01",
+        "autopilot_k": "drag for each speed squared, 0.50",
+        "autopilot_theta": "slope of the hill",
+        "autopilot_mg": "weight of the car",
+        "autopilot_t": "time from the foot of the hill until 72 km/h again"
+      },
+      "cases": {
+        "autopilot": {
+          "level": {
+            "title": "On the level 16.9% throttle is enough",
+            "setting": "P alone, 20%/(m/s), hill 4°.",
+            "reads": "Rolling and air, divided by the pull at full throttle.",
+            "why": "Checks the car itself, before the hill comes. The textbook gives the value for the same car to four places."
+          },
+          "gain": {
+            "title": "Full throttle gives 1.32 m/s²",
+            "setting": "P alone, 20%/(m/s), hill 4°.",
+            "reads": "The pull at full throttle, divided by the mass.",
+            "why": "Checks how strongly the throttle acts. This value decides where the swings begin to grow."
+          },
+          "hill": {
+            "title": "The hill of 4° takes 68.7% throttle",
+            "setting": "P 50%/(m/s), I 10%/m, hill 4°.",
+            "reads": "Rolling, hill and air, divided by the pull at full throttle.",
+            "why": "Checks the balance of forces on the hill at 72 km/h. This is the throttle the cruise control has to find without knowing the hill."
+          },
+          "windup": {
+            "title": "On the hill of 6° catching up takes about 20 s",
+            "setting": "P 50%/(m/s), I 10%/m, hill 6°, lag 0.1 s.",
+            "reads": "In the textbook the hill begins at 5 s, and the error is made good at 25 s.",
+            "why": "Checks the whole run at the throttle’s end against the textbook’s computation. Its engine follows without delay, so the lag here is at its smallest; the 25 s are a round value from a figure, and 6% is allowed."
+          },
+          "leftover": {
+            "title": "With P alone 9.27 km/h are left over",
+            "setting": "P alone, 20%/(m/s), hill 4°.",
+            "reads": "The error times P gives just the throttle that the hill needs beyond the level.",
+            "why": "Checks that P alone cannot quite hold the speed, and how much is missing.",
+            "step": "The sources give the forces and say that with P alone an error remains. The step: once the speed stands still, the throttle asked for equals the throttle needed. As that depends on the speed itself, the error is put in again and again until it no longer changes. The other way, driving the whole minute, gives the same."
+          },
+          "edge": {
+            "title": "Swings begin to grow at I = 50.4%/m",
+            "setting": "P 50%/(m/s), I 50%/m, hill 4°, lag 1 s.",
+            "reads": "There I on one side and P on the other balance.",
+            "why": "Checks the limit that tuning is about. The case stands just below it: small swings die away only very slowly.",
+            "step": "The source gives the condition for any equation of the third degree: a₂·a₁ greater than a₃·a₀. The step: put in the coefficients of this page’s equation and solve for I. Here a comes from the slope of the forces at 72 km/h, measured with a small change of the speed."
+          }
+        }
+      }
+    }
+  }
+}

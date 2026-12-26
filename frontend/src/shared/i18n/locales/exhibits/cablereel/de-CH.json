@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "cablereel": {
+      "view_reel": "Schnitt durch die Kabelrolle: die Lagen des Kabels, nach ihrer Temperatur gefärbt, und das Gerät daneben",
+      "view_chart": "Diagramm: die Temperaturen des Kabels über der Zeit",
+      "view_bars": "Balken: was das Kabel mit null bis sechs Lagen auf der Rolle dauernd trägt",
+      "view": {
+        "air": "Luft: {{c}} °C",
+        "device": "Gerät",
+        "off": "ausgerollt: {{m}} m, {{c}}"
+      },
+      "chart": {
+        "hottest": "wärmste Stelle",
+        "outer": "äusserste Lage",
+        "off": "ausgerollt",
+        "temperature": "Temperatur in °C",
+        "time": "Zeit in min"
+      },
+      "bars": {
+        "layers": "Lagen auf der Rolle",
+        "device": "Gerät: {{watts}} W"
+      },
+      "at": {
+        "reel": "Eine Kabelrolle, auch Kabeltrommel genannt, mit 50 m Verlängerungskabel. An ihr hängt ein Gerät, das viel Strom braucht. Das Kabel lässt sich ganz ausrollen, oder man lässt den Rest einfach auf der Rolle.",
+        "page": "Hier sehen Sie die Rolle aufgeschnitten. Jeder Kreis ist das Kabel im Querschnitt, seine Farbe zeigt die Temperatur. Wählen Sie, wie viele Lagen auf der Rolle bleiben, und schalten Sie ein."
+      },
+      "play": {
+        "title": "Die Rolle unter Strom",
+        "hint": "Schalten Sie ein und schauen Sie auf die mittleren Lagen. Rollen Sie dann das Kabel aus und vergleichen Sie.",
+        "caption": "Schnitt durch die obere Hälfte der Rolle: unten der offene Kern, darüber die Lagen. In einer Sekunde vergehen 12 Minuten.",
+        "chart_caption": "Von der Temperatur der Luft an. Gestrichelt: 60 °C, so warm darf der Leiter dieses Kabels dauernd sein. Der senkrechte Strich ist der Augenblick oben.",
+        "watts": "Leistung des Geräts",
+        "watts_hint": "Sie steht auf dem Typenschild. Mehrere Geräte an derselben Rolle zählen zusammen.",
+        "layers": "Lagen auf der Rolle",
+        "layers_hint": "Sechs Lagen sind die ganzen 50 m. Bei 0 ist alles ausgerollt.",
+        "room_c": "Temperatur der Luft",
+        "room_c_hint": "Je kühler die Luft, desto mehr trägt das Kabel. Stecker und Steckdose setzen trotzdem eine Grenze.",
+        "bears": "Trägt das Kabel dauernd",
+        "rest": "Endtemperatur, falls unter 160 °C",
+        "lasting": "60 °C erreicht nach",
+        "amps": "Strom",
+        "heat": "Wärme im ganzen Kabel",
+        "lost": "Spannung, die im Kabel bleibt"
+      },
+      "status": {
+        "start": "Noch fliesst kein Strom. Das Kabel hat überall {{room}} °C, wie die Luft.",
+        "warm": "Nach {{min}} min ist die wärmste Stelle {{hot}} warm.",
+        "warm_hot": "Nach {{min}} min ist die wärmste Stelle {{hot}} warm. Dauernd dürfte sie nur 60 °C haben.",
+        "rest": "Nach {{min}} min wird es kaum noch wärmer. Die wärmste Stelle hat {{hot}}.",
+        "rest_hot": "Nach {{min}} min wird es kaum noch wärmer. Die wärmste Stelle hat {{hot}}, mehr als die erlaubten 60 °C.",
+        "short": "Nach {{min}} min sind 160 °C erreicht. Hier hört das Modell auf."
+      },
+      "verdict": {
+        "wound": "So aufgerollt trägt das Kabel im Modell dauernd {{now}} W, ganz ausgerollt {{free}} W.",
+        "unrolled": "Ganz ausgerollt trägt das Kabel im Modell dauernd {{free}} W.",
+        "no_rest": "Mit {{watts}} W wird es weiter wärmer, bis 160 °C erreicht sind."
+      },
+      "model": {
+        "intro": "Strom macht jedes Kabel warm. Wie warm es wird, hängt davon ab, wie gut es die Wärme wieder loswird. Das Modell verfolgt für jede Lage auf der Rolle, was hineinkommt und was hinausgeht.",
+        "heat": "Die Wärme, die der Strom in einem Meter Kabel macht. Er fliesst hin und zurück, daher die 2. Doppelter Strom macht viermal so viel Wärme. Die Klammer sagt, dass heisses Kupfer schlechter leitet.",
+        "balance": "Links steht, wie schnell sich die Lage k erwärmt. Rechts steht, was der Strom bringt, was an die Luft geht und was die beiden Nachbarlagen bringen oder nehmen. An die Luft geben nur die innerste und die äusserste Lage etwas ab. Für alle anderen ist dieser Teil null."
+      },
+      "computed": {
+        "cable": "Das Kabel ist ein H05VV-F mit drei Adern zu 1.5 mm², nach dem Datenblatt der Klaus Faber AG: 13.3 Ω pro Kilometer und Ader, 8.2 mm dick, 16 A in Luft von 30 °C bei höchstens 60 °C am Leiter. Daraus folgt, wie viel Wärme es ausgerollt abgibt. PVC leitet Wärme mit 0.2 W/(K·m), nach der Tabelle der Norm IEC 60287.",
+        "reel": "Die Rolle ist angenommen: ein offener Kern von 155 mm Durchmesser und 13 Windungen nebeneinander. So liegen die 50 m in sechs Lagen.",
+        "volts": "Auch ausgerollt behält das Kabel etwas Spannung für sich. Bei 2000 W sind es auf 50 m rund 12 V von 230 V. Ist das Kabel heiss, sind es mehr.",
+        "solved": "Der Computer rechnet alle Lagen gemeinsam in Schritten von 10 Sekunden, bis zu acht Stunden lang. Die Endtemperatur folgt direkt aus einem Gleichungssystem. Bei 160 °C hört die Rechnung auf: So heiss darf PVC höchstens für einen Kurzschluss lang werden.",
+        "left_out": "Nicht gerechnet sind: die Seitenwände der Rolle, Stecker und Steckdosen, Sonne oder eine Decke darüber, Lücken zwischen den Windungen und der Thermoschalter. Das Gerät braucht im Modell immer denselben Strom, auch wenn etwas Spannung fehlt."
+      },
+      "sweet": {
+        "answer": "Weil die inneren Lagen keine Luft berühren. Jeder Meter Kabel macht Wärme, ob aufgerollt oder nicht. Liegt er frei, gibt er sie rundum ab. Auf der Rolle muss die Wärme aller Lagen durch die innerste und die äusserste hinaus. Bei 30 °C Luft trägt das Kabel im Modell ausgerollt dauernd 3680 W, mit sechs Lagen auf der Rolle nur 1010 W.",
+        "bars_caption": "So viel trägt das Kabel im Modell dauernd, je nach Zahl der Lagen auf der Rolle. Der gestrichelte Strich ist das Gerät vom Anfang.",
+        "skin": "Man kann es an der Haut des Kabels abzählen. Rund um ein freies Kabel misst sie gut 3 Durchmesser. Liegt es in einer Lage neben sich selbst, rechnet das Modell oben und unten nur noch mit der flachen Breite, zusammen 2. Jede weitere Lage bringt neue Wärme, aber keine neue Haut.",
+        "share": "So viel vom Strom des ausgerollten Kabels bliebe übrig, wenn nur die Haut zählte: 80 % bei einer Lage, 33 % bei sechs. Die Wärme muss aber auch noch durch die Lagen hindurch. Darum sind es im Modell bei sechs Lagen 27 %.",
+        "table": "Elektriker rechnen mit einer Tabelle der Norm DIN VDE 0298-4. Für eine bis fünf Lagen erlaubt sie 80, 61, 49, 42 und 38 % des Stroms. Das Modell dieser Seite kommt auf 80, 56, 43, 36 und 31 %. Es ist ab zwei Lagen strenger als die Norm.",
+        "slow": "Tückisch ist, wie langsam es geht. Mit 2000 W ist die wärmste Stelle nach 10 Minuten bei 46 °C, nach 20 Minuten über 60 °C und nach 146 Minuten bei 160 °C. Die äusserste Lage, die man anfassen könnte, hat dann erst 121 °C.",
+        "runaway": "Heisses Kupfer leitet schlechter, und so heizt derselbe Strom ein heisses Kabel stärker. Die volle Rolle kommt im Modell über 1840 W nicht mehr unter 160 °C zur Ruhe. Bei 3500 W gäbe es gar keine Endtemperatur: Die Wärme wächst schneller, als sie hinausfindet.",
+        "coil": "Wirkt die Rolle wie eine Magnetspule? Kaum. Der Strom fliesst im selben Kabel hin und zurück, und die beiden Magnetfelder heben sich fast auf. Es ist die Wärme.",
+        "real": "Auf vielen Kabelrollen stehen zwei Zahlen, zum Beispiel 1000 W aufgerollt und 3500 W abgerollt. Oft ist ein Thermoschalter eingebaut; der Hersteller Brennenstuhl lässt ihn bei etwa 65 °C trennen. Das Eidgenössische Starkstrominspektorat schreibt zu Kabelrollen auf Baustellen: «Bei grossen Leistungen sind Kabel von Kabelrollen vollständig abzurollen und dazu die entsprechenden Herstellerhinweise (Typenschild) zu beachten.» Das Kabel dieser Seite ist eines für Haushalt und Büro; für Baustellen nennt dieselbe Mitteilung es ungeeignet.",
+        "fuse": "Was abschaltet, wenn der Strom selbst zu gross ist:",
+        "downjacket": "Warum eine Hülle nicht heizt und doch warm hält:",
+        "powerline": "Warum lange Leitungen hohe Spannung brauchen:"
+      },
+      "symbols": {
+        "P": "Wärme in einem Meter Kabel",
+        "R": "Widerstand eines Leiters pro Meter, 0.0133 bei 20 °C",
+        "I": "Strom",
+        "alpha": "Zunahme des Widerstands pro Grad, 0.00393",
+        "T": "Temperatur des Kabels",
+        "Tk": "Temperatur der Lage k, von innen gezählt",
+        "t": "Zeit",
+        "C": "Wärme, die ein Meter Kabel für ein Grad braucht, 81",
+        "G": "was ein Meter der Lage k pro Grad an die Luft abgibt: 0.084 innen und aussen, sonst null",
+        "TL": "Temperatur der Luft",
+        "K": "was pro Meter und Grad von Lage zu Lage geht, 0.2",
+        "UV": "Spannung, die im Kabel bleibt",
+        "L": "Länge des Kabels, 50",
+        "f": "Anteil vom Strom des ausgerollten Kabels",
+        "n": "Zahl der Lagen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cablereel": {
+          "one": {
+            "title": "Eine Lage: 80 %",
+            "setting": "Eine Lage auf der Rolle, Luft 30 °C.",
+            "reads": "Was das Kabel dauernd trägt, geteilt durch die 3680 W des ausgerollten.",
+            "why": "Die Norm nennt 0.80, das Modell kommt auf 0.798. Beide sagen: Neben sich selbst liegend verliert das Kabel einen Teil seiner Haut."
+          },
+          "three": {
+            "title": "Drei Lagen: 49 %",
+            "setting": "Drei Lagen auf der Rolle, Luft 30 °C.",
+            "reads": "Was das Kabel dauernd trägt, geteilt durch 3680 W.",
+            "why": "Das Modell ist mit 0.433 um 12 % strenger als die Norm. In ihm berührt die mittlere Lage gar keine Luft."
+          },
+          "five": {
+            "title": "Fünf Lagen: 38 %",
+            "setting": "Fünf Lagen auf der Rolle, Luft 30 °C.",
+            "reads": "Was das Kabel dauernd trägt, geteilt durch 3680 W.",
+            "why": "Hier ist der Abstand zur Norm am grössten: Das Modell kommt auf 0.311, das sind 18 % weniger."
+          },
+          "coiled": {
+            "title": "Die Aufschrift: 1000 W aufgerollt",
+            "setting": "Alle sechs Lagen auf der Rolle, Luft 30 °C.",
+            "reads": "Was das Kabel dauernd trägt.",
+            "why": "Das Modell kommt auf 1012 W. Die Aufschrift stammt von einer Rolle mit 40 m Gummikabel, dieselbe Zahl steht aber auch auf Rollen mit nur 10 m. Die gute Übereinstimmung ist also zum Teil Glück."
+          },
+          "unrolled": {
+            "title": "Die Aufschrift: 3500 W abgerollt",
+            "setting": "Alles ausgerollt, Luft 30 °C.",
+            "reads": "Was das Kabel dauernd trägt.",
+            "why": "Das Modell kommt auf 3680 W. Das sind die 16 A aus dem Datenblatt mal 230 V. Der Hersteller bleibt etwas darunter. Seine Aufschrift stammt von einer Rolle mit 40 m Gummikabel."
+          },
+          "alone": {
+            "title": "Eine Lage, zehn Minuten lang",
+            "setting": "Eine Lage auf der Rolle, 2000 W, Luft 30 °C.",
+            "reads": "Die Temperatur der Lage nach 10 Minuten.",
+            "why": "Prüft die Rechnung in kleinen Schritten an einem Fall, den man mit einer Formel lösen kann.",
+            "step": "Eine einzige Lage hat keine Nachbarn. Von ihrer Bilanz bleiben die Wärme des Stroms und zwei Seiten zur Luft. Die Lösung ist eine Exponentialfunktion. Nach 600 s sind es 39.1 °C."
+          }
+        }
+      },
+      "symbols": {
+        "cablereel_f": "Anteil vom Strom des ausgerollten Kabels",
+        "cablereel_TL": "Temperatur der Luft",
+        "cablereel_alpha": "Zunahme des Widerstands pro Grad, 0.00393",
+        "cablereel_C": "Wärme, die ein Meter Kabel für ein Grad braucht, 81",
+        "cablereel_Pn": "Leistung, die das Kabel mit n Lagen dauernd trägt",
+        "cablereel_P0": "Leistung, die es ausgerollt dauernd trägt",
+        "cablereel_P": "Leistung, die das Kabel dauernd trägt",
+        "cablereel_U": "Netzspannung, 230",
+        "cablereel_I6": "Strom, bei dem die wärmste von sechs Lagen auf 60 °C kommt",
+        "cablereel_I0": "Strom, bei dem das ausgerollte Kabel auf 60 °C kommt",
+        "cablereel_T": "Temperatur der Lage",
+        "cablereel_a": "Erwärmung im ersten Augenblick",
+        "cablereel_b": "wie schnell die Erwärmung nachlässt",
+        "cablereel_t": "Zeit seit dem Einschalten, 600",
+        "cablereel_q": "Wärme pro Meter Kabel bei 20 °C, 2.01",
+        "cablereel_G": "was ein ausgerollter Meter pro Grad an die Luft abgibt, 0.263"
+      }
+    }
+  }
+}

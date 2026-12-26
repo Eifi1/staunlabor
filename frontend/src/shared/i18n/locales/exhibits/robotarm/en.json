@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "robotarm": {
+      "at": {
+        "arm": "A robot arm reaches out over a table, and we look down on it. It has two joints, shoulder and elbow, and two stiff links. At the end sits a fork that can hold a cup.",
+        "you": "First turn the joints yourself: bring the fork to the cup with the two angles. Then let the arm reckon and drag the cup across the table. It follows as long as the cup stands in the grey ring."
+      },
+      "view_table": "A table from above with an arm of two links, the ring it can reach, and a cup",
+      "view_trick": "The elbow's angle over the cup's distance: two mirrored curves that meet at 0° at the outer rim and are very steep there",
+      "chart": {
+        "angle": "Angle at the elbow",
+        "distance": "The cup's distance from the shoulder, cm",
+        "right": "elbow right",
+        "left": "elbow left"
+      },
+      "play": {
+        "title": "Bring the hand to the cup",
+        "hint": "Turn shoulder and elbow yourself, or let the arm reckon. The cup can be dragged.",
+        "who": "Who sets the angles?",
+        "whos": {
+          "you": "you turn",
+          "arm": "the arm reckons"
+        },
+        "side": "Where does the elbow lie?",
+        "sides": {
+          "left": "left",
+          "right": "right"
+        },
+        "shoulder": "Shoulder",
+        "elbow": "Elbow",
+        "shoulder_hint": "The upper arm's direction. 0° points to the right, and it turns anticlockwise.",
+        "elbow_hint": "How far the forearm bends away from the upper arm's direction. At 0° the arm is stretched out.",
+        "x": "Cup to the right",
+        "x_hint": "Measured from the shoulder. Negative means to its left.",
+        "y": "Cup upwards",
+        "y_hint": "Upwards in the picture, from the shoulder. Negative means below it.",
+        "upper": "Length of the upper arm",
+        "fore": "Length of the forearm",
+        "before": "1 cm inside the rim",
+        "rim": "At the rim",
+        "beyond": "Too far away",
+        "caption_you": "Seen from above. Grey: the ring the fork can reach. The cup can be dragged.",
+        "caption_arm": "Seen from above. Solid: the arm. Dashed: the second answer, if there is one. Dotted: the way from shoulder to cup.",
+        "miss_tile": "Fork to cup",
+        "hand_tile": "Fork, to the right",
+        "hand_note": "and upwards: {{y}} cm",
+        "distance_tile": "Shoulder to cup",
+        "distance_note": "within reach: {{inner}} to {{outer}} cm",
+        "turn_tile": "Elbow per cm further out",
+        "turn_note": "how much it turns where the cup stands",
+        "turn_rim": "at the rim: no fixed value",
+        "turn_outside": "only within the ring",
+        "status": {
+          "you": {
+            "miss": "Still {{miss}} cm off. Which two angles lead to the cup?",
+            "hit": "Got it: the fork is {{miss}} cm from the middle of the cup and can hold it.",
+            "far": "No turning helps here: the cup stands {{gap}} cm too far away.",
+            "near": "No turning helps here: the cup stands {{gap}} cm too close to the shoulder."
+          },
+          "arm": {
+            "inside": "Two answers: shoulder {{shoulder}}° and elbow {{elbow}}°, or {{other_shoulder}}° and {{other_elbow}}°. Both lead right to the cup.",
+            "stretched": "Right on the outer rim: only one answer is left, the arm stretched out, shoulder {{shoulder}}°. It goes no further out.",
+            "folded": "Right on the inner rim: only one answer is left, the arm folded up, shoulder {{shoulder}}°. It goes no closer.",
+            "far": "No answer: the arm stretches out fully, and still {{gap}} cm are missing.",
+            "near": "No answer: the arm folds up fully, and still the fork stays {{gap}} cm away from the cup.",
+            "centre": "The cup stands right on the shoulder: the arm folds up fully, and the shoulder may point any way. There are infinitely many answers."
+          }
+        }
+      },
+      "sweet": {
+        "answer": "The arm does not try things out, it solves a triangle. Its corners are shoulder, elbow and cup. Two sides are the arm's links, the third is the distance to the cup, so it knows all three. That fixes the angles too. Only the side on which the elbow lies stays open: hence two answers, one the mirror image of the other.",
+        "caption": "For the arm from the start of the page, 40 and 30 cm long. Drawn thick: how much the elbow turns as the cup moves from 50 to 51 cm and from 69 to 70 cm.",
+        "numbers": "At the outer rim the two answers meet: there the arm is stretched out. Just before it, the elbow has to work hard. In the middle of the ring it turns by 2.4° for 1 cm, for the last centimetre by 19.6°, a good eight times as much. The last millimetre alone costs 6.2°.",
+        "rim": "If the hand is to move outwards at a steady pace, the elbow would, in the model, have to turn infinitely fast at the rim. Such poses are called singularities. No real motor can do that, so paths are better not planned right up to the rim."
+      },
+      "model": {
+        "arm": "Two stiff links turn in one plane about two joints. This is how the SCARA robot works, which picks up and places parts on a worktop: its two axes of rotation are parallel. Forwards, the sum is easy.",
+        "forward": "Forwards: the upper arm leads to the elbow, the forearm from there to the hand. The two ways are added up. Two angles give exactly one place.",
+        "triangle": "But the robot knows where the cup is and looks for the angles. This is called inverse kinematics. Here the triangle of shoulder, elbow and cup helps.",
+        "elbow": "First the distance to the cup by Pythagoras, then the elbow by the law of cosines. Plus means the elbow lies to the right of the way to the cup, minus to the left.",
+        "shoulder": "The shoulder does not point at the cup but beside it, by the triangle's corner α. For the cup at the start, with the elbow on the left, that gives two right angles: shoulder 90°, elbow −90°. The other way has 16.3° and 90°.",
+        "alpha": "the triangle's corner at the shoulder",
+        "atan2": "direction to a point, first its height, then its width",
+        "ring": "There is a triangle only if no side is longer than the other two together. Hence the ring: two answers within it, one on its rim, none outside. If both links are of the same length, the hole in the middle vanishes.",
+        "rate": "This is how much the elbow must turn for each bit of way outwards. With the arm stretched or folded the sine is naught: at the first instant, turning the elbow then moves the hand only sideways, neither out nor in. The formula’s result is in radians; times 57.3 it gives degrees per centimetre.",
+        "w": "the elbow's turn per way outwards, without its sign",
+        "more": "Many robots have six joints so that they can also tilt and turn the hand. In the general case, says Wikipedia, up to 16 poses then lead to the same goal. The triangle alone is no longer enough.",
+        "to_linkage": "Rods and joints without a computer that draw a straight line by themselves:",
+        "to_forearm": "What a human elbow bears in doing so:"
+      },
+      "computed": {
+        "closed": "Here both directions have a ready formula. Nothing is searched for or approached step by step: whenever the cup moves, the page works out the two angles anew.",
+        "many": "For arms with more joints there is not always a formula. Then a method in steps helps: one looks where a small turn of each joint moves the hand, turns a little in the right direction and starts again, until what is left is small enough.",
+        "ours": "Our choice: the lengths at the start, that the fork can hold the cup from 2 cm away, and that the arm points at a cup it cannot reach. When it changes its pose, both joints turn at the same time, and the hand travels along a curve.",
+        "left_out": "Not in the model: joints that stop somewhere, the links' thickness and weight, motors that give, obstacles on the table. How the robot knows where the cup stands, from a camera for instance, is taken for granted here."
+      },
+      "symbols": {
+        "a": "length of the upper arm",
+        "b": "length of the forearm",
+        "r": "the cup's distance from the shoulder",
+        "xy": "place of the hand or the cup, from the shoulder to the right and upwards",
+        "theta1": "angle of the shoulder",
+        "theta2": "angle of the elbow, 0 is stretched out"
+      }
+    },
+    "checks": {
+      "cases": {
+        "robotarm": {
+          "forward": {
+            "title": "Forwards: 52.6 cm to the right",
+            "setting": "You turn: shoulder 20°, elbow 40°, links of 40 and 30 cm.",
+            "reads": "The two links, each with the cosine of its direction.",
+            "why": "Checks where the hand is for given angles. The forearm points along the sum of both angles, here 60°."
+          },
+          "elbow": {
+            "title": "A right angle at the elbow: −90°",
+            "setting": "The arm reckons, elbow left, the cup 30 cm to the right of the shoulder and 40 cm above it.",
+            "reads": "The law of cosines in the triangle of shoulder, elbow and cup.",
+            "why": "Checks the elbow on a triangle one knows by heart: 30, 40 and 50 cm have a right angle."
+          },
+          "shoulder": {
+            "title": "The lecture's example: shoulder 45°",
+            "setting": "Both links 40 cm, elbow right, the cup 28.3 cm to the right and 68.3 cm above.",
+            "reads": "The direction to the cup, less the triangle's corner at the shoulder.",
+            "why": "Checks the shoulder on an example worked out at Columbia University. There the links are 1 long; here everything is 40 cm times as large, and the angles stay the same."
+          },
+          "ring": {
+            "title": "Too close: 10 cm are missing",
+            "setting": "Links of 45 and 20 cm, the cup 15 cm beside the shoulder.",
+            "reads": "The ring's inner rim, less the cup's distance.",
+            "why": "Checks what the arm cannot reach. Folded up fully, the fork comes no closer to the shoulder than 25 cm."
+          },
+          "last": {
+            "title": "The last centimetre: 19.6°",
+            "setting": "Links of 40 and 30 cm, elbow right, the cup 69 cm from the shoulder.",
+            "reads": "Half the angle, from the distances to both rims of the ring.",
+            "why": "Checks how much the elbow is still bent just before the arm is stretched out.",
+            "step": "The source's law of cosines gives the cosine of θ₂. The square of the tangent of half the angle is (1 − cos θ₂) / (1 + cos θ₂); put in, the two differences under the root remain. The page works with the arccosine instead."
+          },
+          "rate": {
+            "title": "At 60 cm the elbow turns 3.2° per centimetre",
+            "setting": "Links of 40 and 30 cm, the cup 36 cm to the right and 48 cm above.",
+            "reads": "The distance divided by twice the triangle's area, turned from radians into degrees.",
+            "why": "Checks how much the elbow turns for each centimetre outwards: the quantity that grows beyond all bounds at the rim.",
+            "step": "Differentiate the law of cosines by the angle, and the elbow turns by r / (a·b·sin θ₂) per way. In the denominator stands the first source's determinant. Here a·b·sin θ₂ comes from the three sides: with q = a·b·cos θ₂ it is the root of a²b² − q²."
+          }
+        }
+      },
+      "symbols": {
+        "robotarm_a": "length of the upper arm",
+        "robotarm_b": "length of the forearm",
+        "robotarm_r": "the cup's distance from the shoulder",
+        "robotarm_xy": "place of the hand or the cup, from the shoulder to the right and upwards",
+        "robotarm_theta1": "angle of the shoulder",
+        "robotarm_theta2": "angle of the elbow, 0 is stretched out",
+        "robotarm_xh": "place of the hand, from the shoulder to the right",
+        "robotarm_beta": "the triangle's corner at the elbow",
+        "robotarm_alpha": "the triangle's corner at the shoulder",
+        "robotarm_d": "what is missing to the cup",
+        "robotarm_w": "the elbow's turn per way outwards, without its sign",
+        "robotarm_q": "auxiliary number from the three sides"
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "picketfence": {
+      "at": {
+        "clap": "Three metres in front of the end of a long picket fence, you clap your hands once. What comes back is not the clap but a short tone, sliding quickly down from very high.",
+        "pickets": "Every picket sends back a little of the clap, each one slightly later than the one before. So close together the echoes are not heard one by one, but as a tone.",
+        "oppel": "J. J. Oppel, a teacher in Frankfurt, heard it in 1848 or 1849 from the railing of a railway bridge, when soldiers fired in front of it. To him it sounded now like a lament, now like a mocking “hm!”."
+      },
+      "view_scene": "The fence from above, the person clapping in front of it, the clap on its way and the pickets' echoes",
+      "view_chart": "The echo over time: the pickets' answers and their tone",
+      "view_trick": "The tone over the place along the fence it comes from, from 1, 3 and 10 m away",
+      "scene": {
+        "fence": "{{pickets}} pickets, every {{spacing}} cm, {{length}} m in all"
+      },
+      "chart": {
+        "caption": "Above, a stroke for the echo of every picket; below, the tone of every two neighbouring echoes: one over the time between them. Dashed, the fence's lowest note. Tones above 20 000 Hz, beyond hearing, are not drawn; for very long fences one stroke or dot stands for several pickets.",
+        "floor": "lowest note",
+        "axis_time": "time after the first echo, up to {{span}} ms",
+        "axis_hz": "tone (Hz)"
+      },
+      "trick": {
+        "caption": "The tone by how far along the fence it comes from, standing 1, 3 or 10 m in front of the first picket. All the curves fall towards the same note; dashed, the tone in line with the fence.",
+        "line": "in line with the fence",
+        "axis_along": "place along the fence, 0 to {{along}} m"
+      },
+      "play": {
+        "title": "Clap and listen",
+        "hint": "“Clap” sends the bang to the fence; in slow motion the echoes come back picket by picket. With “Sound” on you hear it in real time.",
+        "clap": "Clap",
+        "caption": "Seen from above. The large circle is the clap on its way, the small circles are echoes on their way back (only some of them for long fences). Coloured are the pickets whose echo is already back; the line points to the last of them.",
+        "sound_hint": "The clap and its echoes, at the page's times.",
+        "places": {
+          "front": "In front of the fence",
+          "line": "In line with it"
+        },
+        "spacing_m": "From picket to picket",
+        "spacing_m_hint": "middle to middle",
+        "pickets": "Pickets",
+        "pickets_hint": "Oppel's bridge railing: 1177 bars",
+        "distance_m": "Distance from the fence's line",
+        "distance_m_hint": "0 m: in line with the fence",
+        "beside_m": "First picket off to the side by",
+        "beside_m_hint": "along the fence's line; the first picket is never nearer than 0.5 m",
+        "floor": "Lowest note, c/2d",
+        "middle": "Tone from the fence's middle",
+        "last": "Tone at the end",
+        "first": "First echo after",
+        "span": "The tone lasts",
+        "status": {
+          "ready": "Clap once: the first echo comes after {{first}} ms, the last, from picket {{pickets}}, after {{last}} ms.",
+          "out": "The clap is on its way to the fence.",
+          "first": "The first picket answers after {{t}} ms.",
+          "answer": "Picket {{k}} answers after {{t}} ms, making a tone of {{hz}} Hz with the one before it.",
+          "answer_high": "Picket {{k}} answers after {{t}} ms, making a tone beyond hearing with the one before it.",
+          "done_unheard": "All {{pickets}} pickets have answered, but every tone lies above 20 000 Hz: nothing to hear.",
+          "done_steady": "All {{pickets}} pickets have answered: a steady tone of {{to}} Hz.",
+          "done_high": "All {{pickets}} pickets have answered: the tone fell from beyond hearing to {{to}} Hz, in {{span}} ms.",
+          "done": "All {{pickets}} pickets have answered: the tone fell from {{from}} to {{to}} Hz, in {{span}} ms."
+        }
+      },
+      "model": {
+        "intro": "In the model the clap is a short bang and every picket a point that sends it back, all equally strongly. That is how Oppel worked out his bridge railing in 1855. Hands and ear are in the same place.",
+        "path": "The way to picket n, by Pythagoras: a straight ahead to the fence's line, b + n·d along it.",
+        "pitch": "The echo runs the way there and back. Two neighbouring echoes are apart by twice the difference of the ways, divided by the speed of sound; one over that time is the tone.",
+        "numbers": "Three metres in front of a hundred pickets the first echo comes after 17.5 ms, the last after 88.3 ms. The way to the second picket is only 3.75 mm longer than the way to the first, which would make a tone far beyond hearing. The fence's middle gives 1233 Hz, its end 1167 Hz. The whole lasts 70.8 ms.",
+        "angle": "The same with the angle: of the spacing only the part along the line of sight counts, d·sin θ. Straight ahead it is almost nothing and the tone very high; slantwise along the fence it nears the whole spacing.",
+        "floor": "It cannot be more than the whole spacing. So every fence has a lowest note: the speed of sound over twice the spacing.",
+        "in_line": "Standing in line with the fence, one has all the pickets in the same direction. Every way is then exactly one spacing longer than the one before, and in the model the tone stands on the lowest note from the start. At a real fence the near pickets hide the far ones there, and the echo is much weaker.",
+        "oppel": "Oppel's railing had 1177 bars 15.1 cm apart. He noticed the tone in 1848 or 1849, and in October 1854 he went back with a pistol. On average the tone lasted a little less than a second; the model gives 0.93 s from 19.9 m away, the nearest mark on his measuring line. He does not say at which mark the tone lasted that long. He called such tones “Reflexionstöne”, reflection tones, and heard them fade quickly.",
+        "crawford": "In December 1968 F. S. Crawford was jogging past a factory wall of corrugated metal in Stockholm, clapped, and at first took the answer for a sparrow. The corrugations were about 10 cm apart; in the model the tone there would not go below 1715 Hz."
+      },
+      "computed": {
+        "closed": "No time step: every picket's way, time and tone stand in closed form. The difference of two long ways is small, so the page does not work it out by subtracting them but by way of the angle, which loses no digits.",
+        "sight": "The sine of the angle of sight between two pickets: their places along the fence's line added up, over their two ways added up. This is exact, not an approximation.",
+        "sound": "With “Sound” on, the page plays a short burst of noise for the clap and a weaker copy of it for every picket, at the time worked out. No tone is stored; what you hear is made by the copies' spacing alone.",
+        "left_out": "Left out: how loud each echo is, since every picket scatters differently with pitch and angle, and near pickets hide far ones; their width and the rails; ground, wind and temperature (the page takes 343 m/s, air at 20 °C); the sound of the clap itself; how the ear makes a pitch out of a few echoes unevenly spaced."
+      },
+      "sweet": {
+        "answer": "A fence answers with a tone because it makes many claps out of one, in regular succession. With pickets 15 cm apart, the next one's echo runs at most 30 cm further, there and back. Sound takes 0.87 ms for that, which is 1143 Hz: this fence's lowest note.",
+        "place": "The spacing decides where the tone falls to, your place how fast. From 1 m away the tone ends at 1146 Hz, from 3 m at 1167 Hz, from 10 m only at 1381 Hz. In line with the fence it does not fall at all in the model: always 1143 Hz.",
+        "stairs": "A staircase answers by the same rule, but its steps lie one behind the other from the very first. So its tone does not start beyond hearing: at the pyramid of Chichén Itzá it falls from 795 to 471 Hz, less than an octave."
+      },
+      "symbols": {
+        "r": "way from the ear to picket n",
+        "a": "distance from the fence's line",
+        "b": "first picket, measured along the fence's line",
+        "d": "spacing from picket to picket",
+        "n": "number of the picket, the first being 0",
+        "f": "tone of pickets n and n + 1",
+        "c": "speed of sound",
+        "theta": "angle between straight ahead and the line of sight to the two pickets",
+        "f0": "the fence's lowest note",
+        "x": "place of picket n along the fence's line"
+      }
+    },
+    "checks": {
+      "cases": {
+        "picketfence": {
+          "floor": {
+            "title": "Oppel's lowest note: 1056 Hz against 1024",
+            "setting": "Bars half a Paris foot apart, 16.24 cm.",
+            "reads": "Oppel: the wavelength always stays shorter than twice the spacing of the bars. Taking that length as 1 Paris foot, this is 1024 vibrations a second. Wikipedia: 1 Paris foot is 324.8 mm; at 20 °C sound runs at about 343 m/s.",
+            "why": "Checks the fence's lowest note against Oppel's figure. Allowed: 3.5 %, since he has sound run 1024 Paris feet a second, 333 m/s, and the page 343 m/s."
+          },
+          "ways": {
+            "title": "Two ways by hand: 0.3793 spacings",
+            "setting": "Fifty spacings in front of the fence, 7.5 m; pickets 20 and 21.",
+            "reads": "Oppel: fifty spacings in front of the railing, the way to bar 21 is √2941 = 54.23098, to bar 20 √2900 = 53.85165, the difference 0.37933.",
+            "why": "Checks the difference of two neighbours' ways against Oppel's working. Allowed: 3·10⁻⁵, since he gives five digits."
+          },
+          "octave": {
+            "title": "Twice as far away: an octave higher",
+            "setting": "132 spacings in front of the fence, 19.8 m, and then twice as far; the nearer place is what is set up.",
+            "reads": "Oppel: if the listener stays with the shooter, the pitch at the start is proportional to their distance from the railing. Twice as far away the tone is an octave higher.",
+            "why": "Checks the ratio of the first tones from 39.6 m and from 19.8 m: 2. Allowed: 2·10⁻⁵, since his law leaves out tiny terms."
+          },
+          "lasted": {
+            "title": "The tone at the bridge: 0.93 s",
+            "setting": "Oppel's bridge railing: 1177 bars 15.09 cm apart, from 19.9 m away, 70 Frankfurt feet.",
+            "reads": "Oppel: the railing has 1177 bars, 6.3636 inches apart. The tone lasted a little less than a second on average, and less the farther off they went. Wikipedia: 1 Frankfurt foot is 284.6 mm.",
+            "why": "Checks how long the tone lasts against Oppel's trials, read as 1 s. Allowed: 10 %, since “a little less” is no number and he does not say where he stood; 19.9 m is the nearest mark on his measuring line."
+          },
+          "line": {
+            "title": "In line: a wavelength of two spacings",
+            "setting": "In line with the fence, the first picket 3 m away.",
+            "reads": "Oppel: if shooter and listener both stand at the start of the railing, the whole wavelength is 2, measured in spacings of the bars.",
+            "why": "Checks the wavelength of the last tone in line with the fence, divided by the spacing: 2. Allowed: 10⁻⁹."
+          },
+          "last": {
+            "title": "The page's last tone: 1166.66 Hz",
+            "setting": "The page's fence: a hundred pickets, every 15 cm, from 3 m away.",
+            "reads": "Crawford: the ear receives a rapid sequence of reflected claps; one hears a note of frequency 1/T, T being the time between two successive ones. Wikipedia: at 20 °C sound runs at about 343 m/s.",
+            "why": "Checks the tone of the last two pickets, which the page works out by way of the angle, against the two ways by hand. Allowed: 10⁻⁹.",
+            "step": "The last two pickets stand 14.7 and 14.85 m along the fence. By Pythagoras the ways are √(3² + 14.7²) and √(3² + 14.85²). Their difference, there and back and over 343 m/s, is Crawford's T; one over T is the tone."
+          }
+        }
+      },
+      "symbols": {
+        "picketfence_f": "tone of two neighbouring pickets",
+        "picketfence_c": "speed of sound",
+        "picketfence_d": "spacing from picket to picket",
+        "picketfence_a": "distance from the fence",
+        "picketfence_f0": "the fence's lowest note",
+        "picketfence_dr": "difference of the ways to two neighbouring pickets",
+        "picketfence_dt": "how long the tone lasts",
+        "picketfence_L": "length of the railing",
+        "picketfence_lambda": "wavelength of the tone"
+      }
+    }
+  }
+}

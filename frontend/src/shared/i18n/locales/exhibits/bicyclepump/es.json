@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "bicyclepump": {
+      "at": {
+        "pump": "Una bomba de bicicleta está junto a un neumático. Quien infla con fuerza nota al cabo de un rato que la bomba se calienta.",
+        "play": "Aquí la bomba está cortada. La misma embolada se repite una y otra vez, en un neumático con la presión que usted elija: rápida o muy lenta."
+      },
+      "view_pump": "Una bomba de bicicleta en sección, unida a un neumático por una manguera",
+      "view_force": "La fuerza de la mano según el recorrido del pistón, rápido y muy lento",
+      "view_heat": "La temperatura del aire al final de una embolada según la presión del neumático",
+      "play": {
+        "title": "Empuje el pistón hacia abajo",
+        "hint": "Suba la presión del neumático y lea la temperatura del aire. Después elija «muy despacio».",
+        "manner": "Cómo se infla",
+        "quick": "rápido",
+        "slow": "muy despacio",
+        "caption": "No está a escala. Cuanto más intenso el naranja, más caliente el aire. Los puntos representan el aire de una embolada. Aquí la presión del neumático no cambia de una embolada a otra.",
+        "bar": "Sobrepresión del neumático",
+        "bar_hint": "Lo que marca el manómetro: cuánto supera la presión del neumático a la del aire exterior.",
+        "tyre": "Volumen de aire del neumático",
+        "tyre_hint": "Un neumático de 28 mm de ancho en una llanta de 622 mm contiene unos 1,3 L; uno de 57 mm, unos 5,4 L.",
+        "bore": "Diámetro de la bomba",
+        "bore_hint": "Medido por dentro.",
+        "stroke": "Longitud de la embolada",
+        "hot_tile": "Aire al final de la embolada",
+        "force_tile": "Fuerza de la mano al final",
+        "air_tile": "Aire de una embolada",
+        "strokes_tile": "Emboladas, desde el neumático desinflado",
+        "total_tile": "Trabajo de todas esas emboladas",
+        "metal_tile": "Calentamiento de 100 g de metal por ello, como máximo",
+        "status": {
+          "quick": "Inflando rápido, el aire entra en el neumático a {{celsius}} °C. Esta embolada le cuesta a la mano {{work}}; muy despacio serían {{other}}.",
+          "slow": "Inflando muy despacio, el aire se queda a {{celsius}} °C. Esta embolada le cuesta a la mano {{work}}; rápido serían {{other}}."
+        }
+      },
+      "drawn": {
+        "air": "aire en la bomba: {{celsius}} °C",
+        "pressure": "sobrepresión en ella: {{bar}} bar",
+        "push": "la mano empuja con {{force}} N",
+        "shut": "válvula cerrada, se comprime",
+        "open": "válvula abierta, el aire pasa",
+        "draws": "pistón arriba, entra aire fresco",
+        "tyre": "neumático"
+      },
+      "chart": {
+        "way": "recorrido del pistón (cm)",
+        "force": "fuerza de la mano (N)",
+        "quick": "rápido: {{work}}",
+        "slow": "muy despacio: {{work}}",
+        "force_caption": "El área bajo la línea es el trabajo de la mano. Donde la línea se quiebra se abre la válvula; desde ahí la fuerza no cambia.",
+        "bar": "sobrepresión del neumático (bar)",
+        "celsius": "aire al final de la embolada (°C)",
+        "quick_line": "rápido, sin perder calor",
+        "slow_line": "muy despacio",
+        "heat_caption": "Cuánto se calienta el aire en el modelo según la presión del neumático. El punto es lo que usted ajustó arriba."
+      },
+      "model": {
+        "intro": "El pistón comprime el aire de la bomba. La mano realiza un trabajo y esa energía queda en el aire: se calienta. El modelo conoce dos casos límite. En el primero la embolada es tan rápida que el aire no puede ceder calor.",
+        "heat": "La temperatura del aire depende solo de por cuánto se multiplica la presión. Las temperaturas y presiones son absolutas. Con 6 bar de sobrepresión, la presión es 6,9 veces la exterior, y 20 °C pasan a 236 °C.",
+        "valve": "Cuando la presión de la bomba iguala la del neumático, se abre la válvula. En la embolada rápida del inicio, el pistón ya ha hecho entonces el 75 % de su recorrido. En el resto empuja el aire caliente al neumático.",
+        "quick": "El trabajo de la mano en una embolada rápida: comprimir y empujar al otro lado. El aire exterior ayuda, porque presiona el pistón desde arriba; su parte está descontada.",
+        "slow": "En el segundo caso límite la embolada es tan lenta que el aire sigue siempre tan fresco como la bomba. Entonces cuesta menos trabajo: 28,9 J en vez de 38,5 J con el ajuste inicial. Todo ese trabajo pasa a la bomba como calor.",
+        "between": "Una embolada real queda entre ambos. Parte del calor pasa con el aire al neumático y parte se queda en el metal. Cuánto es cada parte, este modelo no lo dice."
+      },
+      "computed": {
+        "intro": "Aquí el neumático tiene desde el principio todo su volumen, pero aún sin sobrepresión. El modelo supone que antes de cada embolada su aire ha vuelto a enfriarse a 20 °C.",
+        "strokes": "El número de emboladas. Cada una aporta la misma cantidad de aire: una bomba llena a la presión exterior. Con el ajuste inicial hacen falta 53.",
+        "total": "El trabajo de todas las emboladas juntas. Las primeras son fáciles y las últimas duras; la integral las suma todas. Inflado rápido, el neumático inicial cuesta 1225 J.",
+        "metal": "Esto se calentarían 100 g de aluminio si todo ese trabajo se quedara en él como calor. La compresión no puede calentar más la bomba en su conjunto. Los 100 g son un supuesto.",
+        "left_out": "Se omiten: el rozamiento del pistón, que también calienta la bomba, el aire que queda en el fondo del tubo y en la manguera, las válvulas que necesitan presión propia para abrirse y un neumático que se dilata."
+      },
+      "sweet": {
+        "answer": "Porque la mano comprime el aire. Su trabajo calienta el aire, y parte de ese calor pasa al metal de la bomba. A ello se suma el rozamiento del pistón, que aquí no se calcula.",
+        "metal": "¿Por qué la bomba solo se entibia si en el modelo el aire llega a 236 °C? Una embolada del inicio contiene apenas 0,18 g de aire. Por cada grado, 100 g de aluminio absorben unas 500 veces más calor. Si el trabajo de todo el inflado se quedara en el metal, se calentaría 14 °C. Abajo, donde el aire está más caliente, puede ser más.",
+        "alone": "El truco: cuánto se calienta el aire en una embolada rápida depende solo de la presión. El tamaño de la bomba y el del neumático no cambian nada. Una bomba estrecha se empuja con menos fuerza, pero necesita más emboladas, y en el modelo el trabajo final es el mismo.",
+        "later": "Inflando rápido entra aire caliente en el neumático. Al enfriarse, la presión baja. Si el aire de un neumático de 6 bar estuviera aún 10 °C más caliente que fuera, el manómetro marcaría 0,24 bar más que tras enfriarse.",
+        "kept": "El límite de esto: si el neumático conservara desde el principio todo el calor de las emboladas rápidas, esta sería su presión absoluta justo después de inflarlo.",
+        "limit": "Un neumático que ya frío marca {{bar}} bar marcaría entonces primero {{kept}} bar. Ningún neumático real llega a tanto: cede calor ya mientras se infla.",
+        "piston": "Cuánto hay que comprimir el aire para que el algodón prenda lo muestra:",
+        "tyre": "Qué tiene que ver la presión del neumático con su huella en la carretera lo muestra:"
+      },
+      "symbols": {
+        "T": "la temperatura absoluta del aire al final de la embolada",
+        "T0": "la temperatura absoluta exterior",
+        "p": "la presión absoluta en el neumático",
+        "p0": "la presión absoluta exterior",
+        "V0": "el volumen de una embolada",
+        "V": "el volumen de aire del neumático",
+        "N": "el número de emboladas",
+        "pmax": "la presión absoluta de un neumático que conservara todo el calor",
+        "W1": "el trabajo de la mano en una embolada rápida",
+        "W2": "el trabajo de la mano en una embolada muy lenta",
+        "WN": "el trabajo de la mano en todas las emboladas",
+        "Wp": "el trabajo de una embolada cuando el neumático tiene justo esa presión",
+        "pp": "la presión absoluta en el neumático mientras se infla",
+        "dT": "el calentamiento del metal",
+        "m": "la masa del metal",
+        "c": "la capacidad calorífica específica del aluminio"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "bicyclepump_T": "la temperatura absoluta del aire al final de la embolada",
+        "bicyclepump_T0": "la temperatura absoluta exterior",
+        "bicyclepump_p": "la presión absoluta en el neumático",
+        "bicyclepump_p0": "la presión absoluta exterior",
+        "bicyclepump_V0": "el volumen de una embolada",
+        "bicyclepump_V": "el volumen de aire del neumático",
+        "bicyclepump_N": "el número de emboladas",
+        "bicyclepump_pmax": "la presión absoluta de un neumático que conservara todo el calor",
+        "bicyclepump_W": "el trabajo de la mano en una embolada rápida",
+        "bicyclepump_F": "la fuerza de la mano al final de la embolada",
+        "bicyclepump_d": "el diámetro de la bomba"
+      },
+      "cases": {
+        "bicyclepump": {
+          "sixth": {
+            "title": "Comprimido a un sexto: 600 K",
+            "setting": "Embolada rápida a 11,4 bar de sobrepresión. Hasta ahí sube la presión cuando el aire se comprime a un sexto de su volumen sin perder calor.",
+            "reads": "La temperatura absoluta del aire al final de la embolada.",
+            "why": "Comprueba el calentamiento con un ejemplo resuelto de un libro de texto, el cilindro de un motor de coche. El libro parte de 293 K, la página de 293,15 K."
+          },
+          "strokes": {
+            "title": "Un neumático del tamaño de 100 bombas: 200 emboladas",
+            "setting": "Bomba de 15 mm de diámetro, embolada de 10 cm; el neumático contiene 1,77 L, cien veces más. Sobrepresión de 2,03 bar, es decir, 2 atm.",
+            "reads": "El número de emboladas, desde el neumático desinflado.",
+            "why": "Comprueba el recuento de emboladas. Dos atmósferas de sobrepresión son otros dos neumáticos llenos de aire, es decir, 200 bombas llenas."
+          },
+          "kept": {
+            "title": "Un neumático que conserva todo el calor: 4,65 atm",
+            "setting": "Emboladas rápidas hasta 2,03 bar de sobrepresión, es decir, 3 atm absolutas una vez frío.",
+            "reads": "La presión absoluta justo después de inflar, si el neumático conservara todo el calor.",
+            "why": "Comprueba el límite del neumático caliente con el ejemplo de la fuente. Sin redondear son 4,656 atm."
+          },
+          "work": {
+            "title": "Una embolada a 3 atm: 19,3 J",
+            "setting": "Bomba de 25 mm de diámetro, embolada de 30 cm, sobrepresión de 2,03 bar, inflando rápido.",
+            "reads": "El trabajo de la mano en esta embolada.",
+            "why": "Comprueba el trabajo, incluida la parte que asume el aire exterior.",
+            "step": "La fuente da el trabajo total sobre el aire: 2,29 veces p₀V₀. Una vez p₀V₀ lo hace el aire exterior, que presiona el pistón. A la mano le quedan 1,29 veces. Aquí p₀V₀ es 14,9 J, lo que da 19,3 J."
+          },
+          "push": {
+            "title": "La fuerza a 2,4 bar: 118 N",
+            "setting": "Bomba de 25 mm de diámetro, sobrepresión de 2,4 bar.",
+            "reads": "La fuerza de la mano al final de la embolada.",
+            "why": "Comprueba el área y las unidades con la bomba de un libro de texto.",
+            "step": "El pistón mide 4,91 cm². A 2,4 bar, el aire presiona cada centímetro cuadrado con 24 N más que el aire exterior. Eso da 118 N."
+          }
+        }
+      }
+    }
+  }
+}

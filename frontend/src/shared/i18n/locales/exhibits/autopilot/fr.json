@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "autopilot": {
+      "at": {
+        "car": "Une voiture roule avec un régulateur réglé sur 72 km/h. Au bout de cinq secondes commence une côte qui ne finit plus. Le régulateur ne voit pas la côte. Il ne connaît que la vitesse et ne peut que donner plus ou moins de gaz.",
+        "you": "Trois boutons décident de sa façon de faire : P, I et D. Tournez-les et laissez rouler la voiture. Trouvez un réglage avec lequel elle ralentit à peine dans la côte, revient vite à 72 km/h et n’oscille pas."
+      },
+      "view_road": "La voiture sur la route et sa côte, au-dessus sa vitesse sur une échelle avec un repère à 72 km/h",
+      "view_parts": "Barres : les gaz pour le plat, les parts de P, I et D et les gaz qui en résultent",
+      "view_run": "Deux courbes sur une minute : en haut la vitesse, en bas les gaz",
+      "view_trick": "Trois courbes dans la même côte : avec P seul la voiture reste trop lente, avec P et I elle revient et dépasse un peu, avec P, I et D elle chute moins",
+      "chart": {
+        "slope": "Côte : {{slope}}°",
+        "level": "Pour le plat",
+        "gas_sum": "Gaz",
+        "speed": "Vitesse, km/h",
+        "gas": "Gaz, %",
+        "foot": "Côte",
+        "time": "Temps, s",
+        "off": "Écart à 72 km/h, km/h",
+        "one": "P seul",
+        "two": "P et I",
+        "three": "P, I et D"
+      },
+      "play": {
+        "title": "Tenez 72 km/h",
+        "hint": "Réglez les trois boutons et laissez la voiture monter la côte.",
+        "timid": "Trop timide",
+        "two": "P et I",
+        "eager": "Trop zélé",
+        "three": "Les trois",
+        "steep": "Côte raide",
+        "knob_p": "P : ce qui manque maintenant",
+        "knob_p_hint": "Combien de gaz s’ajoutent pour chaque m/s, soit 3,6 km/h, qui manque en ce moment.",
+        "knob_i": "I : ce qui a manqué",
+        "knob_i_hint": "Une mémoire : il compte chaque mètre de retard de la voiture et ajoute autant de gaz pour chacun.",
+        "knob_d": "D : à quelle vitesse cela empire",
+        "knob_d_hint": "Des gaz dès que la voiture ralentit, même s’il ne manque encore presque rien. Si elle accélère, D en retire.",
+        "slope": "Pente",
+        "slope_hint": "4° font 7 m de montée sur 100 m, 6° en font 11 m.",
+        "lag": "Inertie du moteur",
+        "lag_hint": "Le temps que met le moteur à suivre environ deux tiers d’un changement des gaz.",
+        "capped": "Quand les gaz sont en butée",
+        "capped_on": "I continue de compter",
+        "capped_back": "I est ramené",
+        "caption_road": "En haut, la vitesse sur l’échelle ; le triangle montre 72 km/h. Les poteaux sont à 50 m les uns des autres.",
+        "caption_run": "La minute entière, calculée d’avance ; les points avancent. L’échelle du haut s’adapte.",
+        "caption_parts": "Ce que demande chaque part à cet instant ; ensemble elles donnent les gaz, entre 0 et 100 %. Les barres au-delà de −50 et 150 % sont coupées.",
+        "below_tile": "Le plus en dessous",
+        "above_tile": "Le plus au-dessus",
+        "back_tile": "À 1 km/h près pour le reste de la minute dès",
+        "back_note": "depuis le début de la côte",
+        "back_never": "pas dans cette minute",
+        "regain_tile": "De nouveau à 72 km/h",
+        "regain_never": "pas en cette minute",
+        "need_tile": "Gaz pour cette côte",
+        "need_note": "à 72 km/h ; sur le plat {{level}} %",
+        "full_tile": "Pleins gaz ou plus demandés",
+        "edge_tile": "Oscille de plus en plus dès I =",
+        "edge_beyond": "au-delà du curseur",
+        "status": {
+          "out": "Trop peu de gaz : {{out}} s après le début de la côte, la voiture passe sous 40 km/h et le régulateur se coupe.",
+          "swings": "La vitesse ne se calme pas : dans la seconde demi-minute, elle va encore de {{low}} à {{high}} km/h.",
+          "short": "Sans I, il reste un écart : à la fin de la minute, la voiture roule {{end}} km/h trop lentement.",
+          "late_slow": "Trop timide : à la fin de la minute, la voiture roule encore {{end}} km/h trop lentement.",
+          "late_fast": "But dépassé : à la fin de la minute, la voiture roule encore {{end}} km/h trop vite.",
+          "held": "Bien tenue : dans cette minute, la vitesse ne s’écarte jamais de plus de 1 km/h des 72 km/h.",
+          "over": "D’abord jusqu’à {{below}} km/h trop lente, puis jusqu’à {{above}} km/h trop rapide. {{back}} s après le début de la côte, la vitesse est juste à 1 km/h près.",
+          "clean": "La voiture ralentit jusqu’à {{below}} km/h de trop. {{back}} s après le début de la côte, la vitesse est juste à 1 km/h près, sans avoir jamais dépassé de plus de 1 km/h."
+        }
+      },
+      "sweet": {
+        "answer": "Le régulateur compare sans cesse la vitesse à celle qui est réglée et donne des gaz pour trois raisons. P regarde maintenant : il manque quelque chose, donc plus de gaz. I regarde en arrière : cela manque depuis longtemps, donc encore plus. D regarde en avant : cela empire, donc des gaz tout de suite. Pour cela, il n’a pas besoin de connaître la côte.",
+        "caption": "La même côte de 4° avec une, deux et trois parts : P 50, puis I 25 en plus, puis D 50 en plus. Gris : au plus 1 km/h d’écart.",
+        "numbers": "Avec P seul, la voiture reste 3,7 km/h trop lente : sans erreur, P ne donnerait pas de gaz en plus, il faut donc qu’une erreur demeure. I la rattrape, mais dépasse ici le but de 1,8 km/h. Avec D, la vitesse ne chute que de 2,5 au lieu de 3,3 km/h, et elle est de nouveau juste à 1 km/h près après 5,6 au lieu de 9,8 s.",
+        "eager": "Trop de I, c’est trop de zèle : le moteur suit en retard, et quand la voiture est revenue à 72 km/h, la mémoire a déjà accumulé trop de gaz. Avec P 20 et I 30, la vitesse va et vient entre 62 et 81 km/h. Plus de P ou un peu de D la calme."
+      },
+      "model": {
+        "loop": "Le régulateur mesure la vitesse, la compare à celle qui est réglée et agit sur les gaz. Cela change la vitesse, et il mesure à nouveau : une boucle de régulation. Sur le plat, 17 % des gaz suffisent à 72 km/h ; dans la côte de 4°, il en faut 69 %. Si les gaz restaient tels quels, la voiture y passerait sous 40 km/h après 14 s.",
+        "controller": "L’erreur e est ce qui manque à la vitesse. Aux gaz pour le plat s’ajoutent trois parts : l’une selon l’erreur actuelle, l’une selon sa somme jusqu’ici, l’une selon sa variation. Ici, pleins gaz vaut 1 ; les boutons indiquent la même chose en pour cent.",
+        "three": "P répond aussitôt, mais seulement tant qu’il manque quelque chose. I est la part qui finit par porter la côte : quand l’erreur a disparu, sa somme demeure et ajoute, dans la côte de 4°, exactement les 52 % de gaz nécessaires. D ne peut jamais tenir la vitesse à lui seul. Il ne fait que freiner chaque variation.",
+        "rest": "Avec P seul, la voiture se stabilise là où l’erreur apporte juste les gaz qui manquent dans la côte. Avec P 20, il manque environ 9,3 km/h, avec P 100 encore 1,9 km/h. Le reste ne disparaît jamais tout à fait.",
+        "car": "Ce qui accélère la voiture : la traction du moteur, moins le roulement, l’air et la côte. La masse, le moteur et la traînée sont ceux d’une voiture type du manuel « Feedback Systems », en quatrième.",
+        "edge": "Tant que cela est vrai, une petite oscillation s’éteint, sinon elle grandit. À gauche, ce qui pousse : I, et d’autant plus que le moteur est lent. À droite, P et D, qui la retiennent. Avec P 50 et 1 s d’inertie, la limite pour I est à 50, avec D 50 seulement à 84. Dans ce modèle, P seul ne fait jamais grandir l’oscillation.",
+        "windup": "Dans la côte raide de 6°, la voiture a besoin de 94 % des gaz, presque tout. Rattraper prend du temps, et I continue de compter alors qu’il n’y a plus de gaz à donner. Pendant 43 s, il demande pleins gaz ou plus, même quand la voiture va déjà trop vite : elle dépasse le but jusqu’à 4,7 km/h. Si l’on ramène I dès que les gaz sont en butée, rien ne dépasse, et la vitesse est juste après 24 s au lieu de 52 s.",
+        "real": "Une vraie voiture peut davantage : elle rétrograde dans la côte, et certaines freinent aussi. Mais elle a aussi plus de retards que ce modèle, et alors trop de P fait également grandir l’oscillation. Dans la pratique, D manque souvent, car il amplifie chaque tremblement de la mesure.",
+        "history": "Les trois parts viennent de la navigation. Nicolas Minorsky observa des timoniers et décrit en 1922 sur quoi ils se fondent pour tenir un navire à son cap : l’écart actuel, l’écart passé et la vitesse à laquelle il change.",
+        "to_governor": "Un régulateur sans ordinateur qui ne connaît que le présent, donc P seul :",
+        "to_shower": "Ce qui se passe quand la réponse ne vient pas mollement, mais seulement après une attente :",
+        "to_cartpole": "Ici, il faut réguler, sinon tout tombe :"
+      },
+      "computed": {
+        "steps": "La voiture parcourt la minute une fois d’avance : 3000 pas de 0,02 s par la méthode de Runge et Kutta. À chaque pas, la vitesse et la somme donnent les gaz, ceux-ci la traction, et celle-ci la nouvelle vitesse. La côte atteint sa pente en une seconde.",
+        "lag": "En haut : la traction f suit les gaz en retard, d’autant plus lentement que τ est grand. En bas : la somme de I et son rappel. Si le régulateur demande plus de gaz qu’il n’y en a, le second terme fait baisser la somme. Quand I continue de compter, ce terme manque.",
+        "roots": "Pour de petits écarts autour de 72 km/h, cela devient une équation du troisième degré. Ses solutions λ disent si une oscillation s’éteint. Le critère de Routh et Hurwitz le lit dans les coefficients, sans résoudre l’équation : c’est de là que vient la limite ci-dessus.",
+        "numbers": "Nous avons choisi nous-mêmes l’inertie de 1 s au départ, un moteur plutôt placide pour qu’elle se voie, et le fait que le régulateur se coupe sous 40 km/h. Beaucoup de vrais ne peuvent même pas être enclenchés sous 40 à 50 km/h. Avec un moteur qui suit en 0,1 s, la limite pour I est dix fois plus haute.",
+        "left_out": "Hors du modèle : les changements de vitesse, les freins, une mesure qui tremble, le vent, les autres voitures et la fin de la côte."
+      },
+      "symbols": {
+        "e": "erreur : ce qui manque à la vitesse jusqu’à 20 m/s",
+        "v": "vitesse de la voiture",
+        "u": "gaz, entre 0 et 1",
+        "u0": "gaz qui suffisent sur le plat",
+        "uh": "gaz que demande la côte",
+        "kP": "bouton P : gaz par m/s manquant",
+        "kI": "bouton I : gaz par mètre de retard",
+        "kD": "bouton D : gaz par m/s² de ralentissement",
+        "tau": "inertie du moteur",
+        "a": "à quelle vitesse un écart s’éteindrait de lui-même",
+        "b": "accélération à pleins gaz à 72 km/h",
+        "m": "masse de la voiture, 1600 kg",
+        "F": "traction du moteur à pleins gaz",
+        "Cr": "résistance au roulement, 0,01",
+        "k": "traînée par vitesse au carré, 0,50",
+        "theta": "pente de la côte",
+        "g": "accélération de la pesanteur, 9,8 m/s²",
+        "f": "traction du moteur en part des pleins gaz",
+        "rest": "ce qui reste avec P seul",
+        "x": "part de I dans les gaz",
+        "uw": "gaz que demande le régulateur, même au-delà de 1",
+        "lambda": "taux auquel un écart grandit ou s’éteint"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "autopilot_e": "erreur : ce qui manque à la vitesse jusqu’à 20 m/s",
+        "autopilot_v": "vitesse de la voiture",
+        "autopilot_uh": "gaz que demande la côte",
+        "autopilot_u0": "gaz qui suffisent sur le plat",
+        "autopilot_kP": "bouton P : gaz par m/s manquant",
+        "autopilot_kI": "bouton I : gaz par mètre de retard",
+        "autopilot_kD": "bouton D : gaz par m/s² de ralentissement",
+        "autopilot_tau": "inertie du moteur",
+        "autopilot_a": "à quelle vitesse un écart s’éteindrait de lui-même",
+        "autopilot_b": "accélération à pleins gaz à 72 km/h",
+        "autopilot_m": "masse de la voiture, 1600 kg",
+        "autopilot_F": "traction du moteur à pleins gaz",
+        "autopilot_Cr": "résistance au roulement, 0,01",
+        "autopilot_k": "traînée par vitesse au carré, 0,50",
+        "autopilot_theta": "pente de la côte",
+        "autopilot_mg": "poids de la voiture",
+        "autopilot_t": "temps du début de la côte au retour à 72 km/h"
+      },
+      "cases": {
+        "autopilot": {
+          "level": {
+            "title": "Sur le plat, 16,9 % des gaz suffisent",
+            "setting": "P seul, 20 %/(m/s), côte de 4°.",
+            "reads": "Roulement et air, divisés par la traction à pleins gaz.",
+            "why": "Vérifie la voiture elle-même, avant la côte. Le manuel donne la valeur pour la même voiture avec quatre décimales."
+          },
+          "gain": {
+            "title": "Pleins gaz donnent 1,32 m/s²",
+            "setting": "P seul, 20 %/(m/s), côte de 4°.",
+            "reads": "La traction à pleins gaz, divisée par la masse.",
+            "why": "Vérifie la force d’action des gaz. Cette valeur décide où l’oscillation commence à grandir."
+          },
+          "hill": {
+            "title": "La côte de 4° demande 68,7 % des gaz",
+            "setting": "P 50 %/(m/s), I 10 %/m, côte de 4°.",
+            "reads": "Roulement, côte et air, divisés par la traction à pleins gaz.",
+            "why": "Vérifie l’équilibre des forces dans la côte à 72 km/h. Ce sont les gaz que le régulateur doit trouver sans connaître la côte."
+          },
+          "windup": {
+            "title": "Dans la côte de 6°, le rattrapage dure environ 20 s",
+            "setting": "P 50 %/(m/s), I 10 %/m, côte de 6°, inertie 0,1 s.",
+            "reads": "Dans le manuel, la côte commence à 5 s et l’erreur est rattrapée à 25 s.",
+            "why": "Vérifie tout le parcours avec les gaz en butée face au calcul du manuel. Son moteur suit sans retard, l’inertie est donc ici à son minimum ; les 25 s sont une valeur ronde lue sur une figure, et 6 % sont admis."
+          },
+          "leftover": {
+            "title": "Avec P seul, il reste 9,27 km/h",
+            "setting": "P seul, 20 %/(m/s), côte de 4°.",
+            "reads": "L’erreur fois P donne juste les gaz que la côte demande en plus du plat.",
+            "why": "Vérifie que P seul ne peut pas tenir tout à fait la vitesse, et combien il manque.",
+            "step": "Les sources donnent les forces et disent qu’avec P seul une erreur demeure. L’étape : quand la vitesse ne change plus, les gaz demandés égalent les gaz nécessaires. Comme ceux-ci dépendent de la vitesse elle-même, on réintroduit l’erreur jusqu’à ce qu’elle ne change plus. L’autre chemin, rouler toute la minute, donne la même chose."
+          },
+          "edge": {
+            "title": "L’oscillation grandit dès I = 50,4 %/m",
+            "setting": "P 50 %/(m/s), I 50 %/m, côte de 4°, inertie 1 s.",
+            "reads": "Là, I d’un côté et P de l’autre s’équilibrent.",
+            "why": "Vérifie la limite dont il s’agit en réglant. Le cas est juste en dessous : les petites oscillations ne s’éteignent que très lentement.",
+            "step": "La source donne la condition pour toute équation du troisième degré : a₂·a₁ plus grand que a₃·a₀. L’étape : y mettre les coefficients de l’équation de cette page et résoudre pour I. Ici, a vient de la pente des forces à 72 km/h, mesurée avec un petit changement de vitesse."
+          }
+        }
+      }
+    }
+  }
+}

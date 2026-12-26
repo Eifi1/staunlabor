@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "starcolour": {
+      "at": {
+        "sky": "Egyes csillagok vörösesen fénylenek, mások fehéren vagy kékesen. Az Orionban a két szín egymás mellett áll: a Betelgeuse és a Rigel. A vízcsapon a piros a forrót, a kék a hideget jelöli. A csillagoknál fordítva van.",
+        "turn": "Ön felhevít vagy lehűt egy csillagot, naggyá vagy kicsivé teszi. Közben látja a színét, a fényét és a helyét tíz valódi csillag között."
+      },
+      "view_star": "Egy csillag a saját színében, mellette a fénye hullámhossz szerint a két szűrővel, B és V",
+      "view_map": "Tíz valódi csillag és az Öné, hőmérséklet és fényteljesítmény szerint elrendezve",
+      "view_trick": "Tíz csillag mért színindexe a hőmérséklet szerint, a képlet vonalával",
+      "view": {
+        "light": "Fényteljesítmény (Nap = 1)",
+        "index": "Színindex, B − V",
+        "hot": "forró",
+        "cool": "hűvös"
+      },
+      "stars": {
+        "sirius_b": "Szíriusz B",
+        "bellatrix": "Bellatrix",
+        "rigel": "Rigel",
+        "sirius": "Szíriusz",
+        "procyon": "Procyon",
+        "sun": "Nap",
+        "arcturus": "Arcturus",
+        "aldebaran": "Aldebaran",
+        "betelgeuse": "Betelgeuse",
+        "proxima": "Proxima",
+        "own": "Az Ön csillaga"
+      },
+      "words": {
+        "deep": "erősen kékesfehér",
+        "bluish": "kékesfehér",
+        "white": "fehér",
+        "yellowish": "sárgásfehér",
+        "orange": "halvány sárgásnarancs",
+        "red": "narancsvörös"
+      },
+      "play": {
+        "title": "Csillag hevítése és növesztése",
+        "hint": "Válasszon egy valódi csillagot, vagy állítson be egy sajátot. Hogyan lehet egy hűvös csillag fényesebb egy forrónál?",
+        "star": "Csillag",
+        "temperature": "A csillag hőmérséklete",
+        "temperature_hint": "A felszínen, kelvinben: Celsius-fok plusz 273.",
+        "radius": "A csillag sugara",
+        "radius_hint": "Napsugárban, R☉: 1-nél a csillag akkora, mint a Nap.",
+        "caption": "Balra a csillag színe a modellben, nem a mérete. Jobbra a látható fénye hullámhossz szerint, a legmagasabb pont mindig ugyanolyan magasan. B és V: a két szűrő közepes hullámhossza.",
+        "map_caption": "Pontok: tíz csillag, hőmérséklet és fényteljesítmény a Wikipédia szerint. Gyűrű: az Ön csillaga, számítva. Szaggatott: egyforma nagy csillagok 0,01, 1 és 100 napsugárral. A skála minden foka ezerszeres.",
+        "index_tile": "Színindex, B − V, számítva",
+        "blue_tile": "Kék a zöldessárgához képest, számítva, Nap = 1",
+        "surface_tile": "Egy négyzetméter fénye, Nap = 1",
+        "light_tile": "Az egész csillag fénye, Nap = 1",
+        "peak_tile": "A legerősebb fény itt",
+        "status": {
+          "star": "{{name}}: {{kelvin}} K, {{word}}.",
+          "sun": "Itt ez a mérce: minden mást ehhez hasonlítunk.",
+          "hotter": "Forróbb a Napnál, ezért több kék van a fényében.",
+          "cooler": "Hűvösebb a Napnál, ezért kevesebb kék van a fényében.",
+          "same": "Olyan forró, mint a Nap, ezért ugyanolyan színű.",
+          "large": "Az egész csillag fénye mégis a Napénak ennyiszerese: {{times}}. Elég nagy hozzá.",
+          "small": "Az egész csillag fénye mégis csak ennyiszerese a Napénak: {{times}}. Túl kicsi hozzá.",
+          "plain": "Az egész csillag fénye a Napénak ennyiszerese: {{times}}.",
+          "alike": "Az egész csillag nagyjából úgy fénylik, mint a Nap."
+        },
+        "index_measured": "mérve: {{index}}"
+      },
+      "model": {
+        "intro": "Ami izzik, egyszerre sokféle színű fényt bocsát ki. Minél forróbb, annál többet, és a kék gyorsabban nő, mint a vörös. A hűvös csillag ezért narancsvörösnek látszik, a 6000–7000 K hőmérsékletű fehérnek, a forró kékesnek. Tiszta kék sosem lesz: a vörös és a zöld mindig ott van mellette.",
+        "index_intro": "A színből szám lesz. A csillagot egy kék szűrőn, B, és egy zöldessárga szűrőn, V, át mérik. A fényességet magnitúdóban adják meg, és a kisebb magnitúdó fényesebbet jelent. A kettő különbsége a színindex.",
+        "index": "Minél több kék jut a zöldessárgára, annál kisebb az index. A C állandót úgy választották, hogy a Vega csillagé nagyjából 0 legyen.",
+        "thermometer_intro": "A modellben a csillag fekete test: csak azért fénylik, mert forró, és semmi sem vesz el a fényéből. Ekkor az index egymaga elárulja a hőmérsékletet.",
+        "thermometer": "Ballesteros képlete: a kis index forrót jelent. A Napra, 0,656-tal, 5757 K-t ad 5772 K helyett.",
+        "light_intro": "Hogy mennyi fényt bocsát ki egy csillag, a méretétől is függ. Kétszeres hőmérsékleten minden négyzetméter tizenhatszor annyit bocsát ki. Egy nagy csillagnak viszont sokkal több négyzetmétere van.",
+        "light": "Az egész csillag fénye a Naphoz képest. A Betelgeuse egy négyzetmétere csak 0,18-szor annyit bocsát ki. 640 napsugárral az egész csillag a modellben mégis mintegy 75 000 Napnak felel meg."
+      },
+      "computed": {
+        "intro": "A hőmérsékletből az oldal 81 hullámhosszon kiszámítja a fekete test fényét, súlyozza a szem érzékenységével, és ebből keveri ki a képernyő színét. Az indexet a fenti képlettel találja meg, c-re megoldva.",
+        "inverse": "Egy másodfokú egyenlet megoldása. 1,054 az 1,7 és a 0,62 szorzata, 2,32 az összegük, 1,16 pedig az összeg fele.",
+        "data": "A tíz csillag hőmérséklete, sugara, fényteljesítménye és színindexe az angol Wikipédia cikkeiből való, 2026. december 26-i állapot szerint. A Betelgeuse változik; itt a sugár és a fényteljesítmény alsó értékei állnak.",
+        "left_out": "A valódi csillagok nem fekete testek: sötét vonalak vesznek el a fényükből, és az útba eső por vörösebbé teszi. Hogy innen milyen fényesnek látszik egy csillag, az a távolságától is függ, ezt az oldal elhagyja. A képernyő pedig csak nagyjából mutatja a színeket."
+      },
+      "sweet": {
+        "answer": "Mert a felszínük nem egyformán forró. A vöröses izzás a leghűvösebb, amit látni lehet. Ahhoz, hogy sok kék is társuljon hozzá, sokkal nagyobb hőség kell. Ezért a kékes csillagok a forrók.",
+        "tap": "A vízcsapon a piros és a kék csak jel, hiszen a víz nem izzik. Egy csillagnál a szín maga a fény, és le lehet róla olvasni a hőmérsékletet, mint egy hőmérőről.",
+        "caption": "Vonal: fekete testek a képlet szerint. Pontok: mért csillagok. Feljebb vörösebbet, balra forróbbat jelent.",
+        "fit": "A Szíriusztól az Aldebaranig a képlet mind az öt csillag hőmérsékletét 3 %-on belül eltalálja. A két végén csődöt mond. A forró csillagoknál a szín már alig változik: az indexe szerint a Bellatrix 13 800 K-es volna, de 22 000 K-t mérnek. A Betelgeuse mintegy 450 K-nel túl hűvösnek adódna.",
+        "size": "A szín azonban nem mondja meg, mennyi fényt bocsát ki egy csillag. A Szíriusz B forróbb a Bellatrixnál, mégis csak a Nap fényének körülbelül negyvenedét adja: a sugara a Napénak századrésze sincs. A Proxima vöröses, mint a Betelgeuse, de kicsi, és szabad szemmel nem látszik."
+      },
+      "links": {
+        "glow": "Miért nem látszik soha zöldnek, ami izzik:",
+        "starspectrum": "Mit árulnak el a sötét vonalak egy csillag fényében:",
+        "starlife": "Miért nem élnek sokáig a forró csillagok:",
+        "parallax": "Hogyan mérik meg, milyen messze van egy csillag:"
+      },
+      "symbols": {
+        "c": "a színindex: kicsi a kékes, nagy a vöröses csillagoknál",
+        "BV": "a magnitúdó a kék és a zöldessárga szűrőn át",
+        "F": "a kék és a zöldessárga szűrőn átjutó fény",
+        "C": "állandó, amely a skála nulláját rögzíti",
+        "T": "a csillag felszínének hőmérséklete",
+        "L": "a fényteljesítmény: a csillag és a Nap összes fénye egy másodperc alatt",
+        "R": "a csillag és a Nap sugara",
+        "Tsun": "a Nap felszínének hőmérséklete, 5772 K",
+        "h": "rövidítés",
+        "u": "a hőmérséklet 4600 K-es egységekben"
+      }
+    },
+    "checks": {
+      "cases": {
+        "starcolour": {
+          "thermometer": {
+            "title": "A Nap a színe szerint: 5772 K",
+            "setting": "A Nap: 5772 K, 1 napsugár.",
+            "reads": "A hőmérséklet, amelyet a képlet a mért 0,656-os színindexből ad.",
+            "why": "Az oldal hőmérőjét a legjobban ismert csillagon ellenőrzi. A mért index 0,005 pontos, ez mintegy 18 K."
+          },
+          "index": {
+            "title": "A Procyon színindexe: 0,42",
+            "setting": "Procyon: 6582 K, 2,043 napsugár.",
+            "reads": "A színindex, amelyet a képlet a hőmérsékletből ad.",
+            "why": "Az indexre megoldott képletet ellenőrzi. Az oldal 0,46-ot kap: a Procyon nem fekete test, ezért 10 % a megengedett eltérés."
+          },
+          "sirius": {
+            "title": "A Szíriusz fénye 24,74 Nap",
+            "setting": "Szíriusz: 9845 K, 1,7144 napsugár.",
+            "reads": "Az egész csillag fényteljesítménye, Nap = 1.",
+            "why": "Az oldal számítását és mértékegységeit ellenőrzi, nem a természetet: egy csillag hőmérsékletét éppen ez a képlet határozza meg, ezért a forrás három számának össze kell illenie. A megengedett eltérés ezek bizonytalansága."
+          },
+          "dwarf": {
+            "title": "Szíriusz B: forró és mégis halvány",
+            "setting": "Szíriusz B: 25 369 K, 0,008098 napsugár.",
+            "reads": "Az egész csillag fényteljesítménye, Nap = 1.",
+            "why": "Ugyanez a számítás egy nagyon kicsi, nagyon forró csillagra. A három szám itt is eleve összeillik. A forrás bizonytalansága a megengedett eltérés."
+          },
+          "wien": {
+            "title": "A Betelgeuse legerősebb fénye: 767 nm",
+            "setting": "Betelgeuse: 3779 K, 640 napsugár.",
+            "reads": "Az a hullámhossz, ahol a fekete test a legerősebben fénylik.",
+            "why": "A görbét a Wien-törvénnyel ellenőrzi. A legerősebb fény a látható vörösön túl van."
+          },
+          "surface": {
+            "title": "A Betelgeuse egy négyzetmétere: a Napénak 0,18-szorosa",
+            "setting": "Betelgeuse: 3779 K, 640 napsugár.",
+            "reads": "Amit a csillag egy négyzetmétere kibocsát, Nap = 1.",
+            "why": "Azt ellenőrzi, hogy a hűvös csillag felületéhez képest kevés fényt ad.",
+            "step": "Az egész csillagra vonatkozó törvényből kiesik a felület, ha négyzetmétert négyzetméterrel hasonlítunk össze. A hőmérsékletek arányának negyedik hatványa marad."
+          }
+        }
+      },
+      "symbols": {
+        "starcolour_c": "a színindex: kicsi a kékes, nagy a vöröses csillagoknál",
+        "starcolour_T": "a csillag felszínének hőmérséklete",
+        "starcolour_L": "a fényteljesítmény: a csillag és a Nap összes fénye egy másodperc alatt",
+        "starcolour_R": "a csillag és a Nap sugara",
+        "starcolour_Tsun": "a Nap felszínének hőmérséklete, 5772 K",
+        "starcolour_lambda": "a legerősebb fény hullámhossza",
+        "starcolour_b": "Wien állandója, kerekítve",
+        "starcolour_M": "amit a csillag és a Nap egy négyzetmétere kibocsát"
+      }
+    }
+  }
+}

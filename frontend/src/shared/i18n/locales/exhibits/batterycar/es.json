@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "batterycar": {
+      "view_lanes_car": "Dos coches, uno encima del otro, el de arriba con batería, el de abajo con gasolina, y junto a cada uno su reserva como caja a la misma escala",
+      "view_lanes_plane": "Dos aviones, uno encima del otro, el de arriba con batería, el de abajo con queroseno, y junto a cada uno su reserva como caja a la misma escala",
+      "view_chart": "Gráfico: la masa de la batería y del combustible según la autonomía",
+      "view_kilo": "Barras: lo que contienen un kilogramo de gasolina y uno de batería, y lo que de ello llega a las ruedas",
+      "view": {
+        "electric_car": "Coche eléctrico",
+        "electric_plane": "Avión eléctrico",
+        "burning_car": "Coche de gasolina",
+        "burning_plane": "Avión de queroseno",
+        "rest": "todo lo demás: {{mass}}",
+        "charge": "carga: {{charge}} %",
+        "fuel_car": "gasolina",
+        "fuel_plane": "queroseno",
+        "none": "Ninguna batería llega."
+      },
+      "chart": {
+        "battery": "Batería",
+        "fuel_car": "Gasolina",
+        "fuel_plane": "Queroseno",
+        "rest": "Todo lo demás",
+        "mass": "Masa en kg",
+        "range": "Autonomía en km"
+      },
+      "kilo": {
+        "petrol": "1 kg de gasolina contiene {{energy}}",
+        "battery": "1 kg de batería contiene {{energy}}",
+        "wheels": "de ello llega a las ruedas: {{energy}}"
+      },
+      "at": {
+        "stores": "Dos coches iguales deben llegar igual de lejos. Uno lleva gasolina en el depósito, el otro una batería en el suelo. Ambos llevan consigo su energía, y ambos tienen que cargar también con ella.",
+        "page": "Aquí elige usted la autonomía y ve cuánto tiene que pesar la reserva. Después pone los dos en marcha. Para comparar hay también un pequeño avión de pasajeros."
+      },
+      "play": {
+        "title": "Igual de lejos con gasolina y con batería",
+        "hint": "Ajuste la autonomía e inicie el viaje. Fíjese en cuál de las dos cajas se hace más pequeña.",
+        "caption": "La superficie de las cajas muestra la masa, a la misma escala para ambas. La línea del suelo solo indica que algo se mueve.",
+        "chart_caption": "Batería, combustible y todo lo demás, de 50 a 2000 km. La línea vertical marca la autonomía elegida. Lo que pesa más que el borde superior se sale de la imagen.",
+        "vehicle": "Vehículo",
+        "vehicles": {
+          "car": "Coche",
+          "plane": "Avión"
+        },
+        "range_km": "Autonomía",
+        "range_km_hint": "Hasta aquí debe durar una reserva llena, sin margen.",
+        "battery_wh_kg": "Energía por kilogramo de batería",
+        "battery_wh_kg_hint": "La batería de un VW ID.3 Pro S guarda 77 kWh y pesa 495 kg con su carcasa, es decir, 156 Wh por kilogramo.",
+        "electric": "Rendimiento del motor eléctrico",
+        "electric_hint": "Esta parte de la energía de la batería llega a las ruedas o a la hélice.",
+        "engine": "Rendimiento del motor de combustión",
+        "engine_hint": "Esta parte de la energía del combustible llega a las ruedas o a la hélice. El resto se convierte en calor. El 25 % del coche es un supuesto.",
+        "speed_km_h": "Velocidad",
+        "speed_km_h_hint": "Constante, en carretera llana. Más rápido significa más resistencia del aire.",
+        "glide": "Coeficiente de planeo",
+        "glide_hint": "Con el motor parado, el avión planea tantos metros mientras baja uno. Cuantos más, menos fuerza necesita.",
+        "battery": "Batería",
+        "itself": "De ella, para llevarse a sí misma",
+        "energy": "Energía en la batería",
+        "fuel_car": "Gasolina",
+        "fuel_plane": "Queroseno",
+        "current": "Electricidad para 100 km",
+        "petrol": "Gasolina para 100 km",
+        "furthest": "Ninguna batería pasa de"
+      },
+      "status": {
+        "none_car": "{{km}} km no son posibles con esta batería, ni siquiera con una enorme: incluso un coche hecho solo de batería llegaría como mucho a {{furthest}} km.",
+        "none_plane": "{{km}} km no son posibles con esta batería, ni siquiera con una enorme: incluso un avión hecho solo de batería llegaría como mucho a {{furthest}} km.",
+        "start_car": "Para {{km}} km, el coche necesita {{battery}} de batería o {{fuel}} de gasolina.",
+        "start_plane": "Para {{km}} km, el avión necesita {{battery}} de batería o {{fuel}} de queroseno.",
+        "under_way_car": "Tras {{km}} km: la batería sigue pesando {{battery}}. De la gasolina quedan {{left}}.",
+        "under_way_plane": "Tras {{km}} km: la batería sigue pesando {{battery}}. Del queroseno quedan {{left}}.",
+        "done_car": "Tras {{km}} km, ambas reservas están vacías. La batería sigue pesando {{battery}}, la gasolina ya no está.",
+        "done_plane": "Tras {{km}} km, ambas reservas están vacías. La batería sigue pesando {{battery}}, el queroseno ya no está."
+      },
+      "verdict": {
+        "ratio_car": "1 kg de gasolina rinde aquí tanto como {{ratio}} kg de batería.",
+        "ratio_plane": "1 kg de queroseno rinde aquí tanto como {{ratio}} kg de batería.",
+        "people": "La batería pesa como {{people}} personas de 75 kg.",
+        "times": "La batería pesa {{times}} veces lo que todo lo demás junto.",
+        "box_stops": "La caja de la batería tendría que ser aún mayor. Ya no cabe en la imagen."
+      },
+      "model": {
+        "intro": "Una reserva tiene que aportar el trabajo para todo el camino. Trabajo es fuerza por distancia. A velocidad constante, el aire frena el coche, y los neumáticos necesitan una pequeña fuerza por cada kilogramo, también por cada kilogramo de batería.",
+        "battery": "Arriba está el trabajo para el vehículo sin batería. Abajo, lo que aporta un kilogramo de batería menos lo que necesita para sí mismo por el camino. Cuanto más largo es el camino, menos queda.",
+        "furthest": "A esta distancia, cada kilogramo de batería necesita toda su energía para sí mismo. Más lejos no se llega, por grande que sea la batería. Para el coche del principio son 4723 km, para el avión 669 km.",
+        "fuel": "El combustible desaparece en cuanto se quema, así que no hay que cargarlo hasta el final. De ahí viene la función exponencial. En el avión F es cero, porque su resistencia ya está en c."
+      },
+      "computed": {
+        "numbers": "La gasolina contiene 11,7 kWh por kilogramo (poder calorífico inferior, según el Alternative Fuels Data Center de EE. UU.), el queroseno 11,8. De la electricidad de la batería llega a las ruedas del coche el 82,5 %, de la gasolina un 25 % supuesto. En el avión son el 73 % y el 39 %, según un estudio del Centro Aeroespacial Alemán (DLR) de 2012.",
+        "air": "La fuerza del aire sobre el coche. No depende de la masa. A 90 km/h son 245 N; los neumáticos del coche del principio, batería incluida, necesitan 186 N.",
+        "vehicles": "Todo salvo la reserva pesa 1435 kg en el coche. Es un VW ID.3 Pro S con conductor, pero sin su batería. En el avión son 11 600 kg: un Dornier 328 vacío con 30 personas de 90 kg, redondeado. Ambas propulsiones se calculan con el mismo vehículo.",
+        "solved": "Para la batería basta una ecuación, porque su masa no cambia. Con el combustible, el consumo en cada metro depende de cuánto queda en el depósito. Es una ecuación diferencial de primer orden; su solución está arriba, en el trasfondo.",
+        "left_out": "No se cuentan: arrancar, frenar y lo que un coche eléctrico recupera al hacerlo, cuestas, calefacción, frío, pérdidas al cargar, reservas y el ascenso. Tampoco el depósito, el motor eléctrico más ligero ni el bastidor más fuerte que exige una batería pesada. El coste y el medio ambiente son otra cuestión."
+      },
+      "sweet": {
+        "answer": "Porque un kilogramo de batería guarda poca energía. Un kilogramo de gasolina contiene 11,7 kWh, uno de batería 0,16 kWh, 75 veces menos. El motor eléctrico compensa una parte, porque aprovecha mucho mejor su energía. En las ruedas, 1 kg de gasolina aún rinde en el modelo tanto como 23 kg de batería, si el motor aprovecha el 25 % de ella. Para 500 km hacen falta 18 kg de gasolina o 465 kg de batería. Es el peso de algo más de seis personas.",
+        "kilo_caption": "Un kilogramo de cada cosa: en pálido, lo que contiene; en intenso, lo que llega a las ruedas. En la batería, las dos barras casi se tapan.",
+        "engine": "El 23 depende de un supuesto: aquí el motor de gasolina aprovecha el 25 % de la energía. El Departamento de Energía de EE. UU. da alrededor del 30 % para los coches de gasolina. Entonces serían 27 kg de batería.",
+        "itself": "Una batería también tiene que llevarse a sí misma, y no se aligera por el camino. En el coche importa poco: de los 465 kg, 49 kg están solo para eso. Sobre neumáticos, cada kilogramo necesita como fuerza apenas una centésima de su peso. Aun así, 1000 km exigen más del doble que 500, a saber, 1055 kg.",
+        "plane": "Un avión tiene que sostener en el aire cada kilogramo. En el modelo eso cuesta una dieciseisava parte del peso, algo más de seis veces lo que cuesta sobre neumáticos. Para 300 km, la batería pesa 9440 kg, el queroseno 130 kg. Para 500 km ya serían 34 t de batería, el triple que el avión con sus pasajeros. Tras 669 km, en el modelo se acabó. En 2012, el estudio del DLR consideró necesaria al menos cinco veces la energía por kilogramo de las baterías de entonces.",
+        "real": "¿Y los coches de verdad? Una revista del motor indica 1257 kg para un VW Golf de gasolina y 1712 kg para un ID.3 con batería de 52 kWh. Son 455 kg más. La batería sola pesaría 333 kg según los números de esta página. Así que los dos coches no se diferencian solo en la batería.",
+        "cruising": "Adónde va la energía al conducir:",
+        "recuperation": "Lo que un coche eléctrico recupera al frenar:",
+        "lithium": "Lo que ocurre en la batería:",
+        "engine_link": "Por qué la mayor parte de la gasolina solo da calor:"
+      },
+      "symbols": {
+        "mA": "masa de la batería",
+        "mB": "masa del combustible",
+        "s": "distancia",
+        "F": "fuerza del aire sobre el coche, cero en el avión",
+        "c": "fuerza por peso: 0,01 sobre neumáticos, en el aire 1 dividido por el coeficiente de planeo",
+        "g": "aceleración de la gravedad, 9,81",
+        "M": "masa de todo salvo la reserva",
+        "w": "energía en un kilogramo de batería o combustible (1 kWh son 3 600 000 J)",
+        "eta": "parte de la energía que llega a las ruedas o a la hélice",
+        "smax": "distancia que ninguna batería supera",
+        "rho": "densidad del aire, 1,2041",
+        "A": "superficie de resistencia del coche, 0,65",
+        "v": "velocidad"
+      }
+    },
+    "checks": {
+      "cases": {
+        "batterycar": {
+          "pros": {
+            "title": "La batería del ID.3 Pro S: 495 kg",
+            "setting": "El coche del principio con 548 km de autonomía.",
+            "reads": "La masa de la batería.",
+            "why": "Hasta ahí llega el ID.3 Pro S según la norma, y eso pesa su batería. El modelo da 516 kg, un 4 % más. Calcula con 90 km/h constantes, la norma con un recorrido con paradas. La energía por kilogramo procede de esta misma batería; lo que se comprueba es, pues, el camino."
+          },
+          "current": {
+            "title": "13,4 kWh para 100 km",
+            "setting": "El coche del principio con 388 km de autonomía. Hasta ahí llega, según la norma, un ID.3 más pequeño con 52 kWh.",
+            "reads": "La electricidad para 100 km.",
+            "why": "Comprueba lo que el coche toma de la batería. El modelo queda algo por encima, con 14,1 kWh. Calcula con 90 km/h constantes; la norma, con un recorrido con paradas. El consumo de la norma, 15,4 kWh, es mayor porque se mide en el enchufe, con las pérdidas al cargar.",
+            "step": "La revista indica 52 kWh y 388 km. Divididos y por 100, son 13,4 kWh para 100 km."
+          },
+          "golf": {
+            "title": "El Golf: 5 litros para 100 km",
+            "setting": "El coche del principio, para 100 km.",
+            "reads": "La gasolina para 100 km.",
+            "why": "Comprueba el supuesto de que el 25 % de la energía llega a las ruedas. Resultan 4,8 litros. Con el 30 % serían 4,0."
+          },
+          "flight": {
+            "title": "La autonomía del estudio",
+            "setting": "El avión del principio, para 300 km.",
+            "reads": "La autonomía que corresponde a la masa de la batería.",
+            "why": "La fórmula del estudio del DLR va al revés: de la parte de la batería en la masa total a la autonomía. Con la batería de esta página debe dar otra vez 300 km."
+          },
+          "series": {
+            "title": "Una batería para la batería para la batería",
+            "setting": "El coche del principio.",
+            "reads": "La masa de la batería.",
+            "why": "Comprueba la fórmula por otro camino, sin resolver una ecuación.",
+            "step": "Primero la batería que mueve solo el coche: 416 kg. Luego la que mueve esa batería: 44 kg. Luego la de esos 44 kg, y así sucesivamente. Todas juntas son 465 kg."
+          },
+          "burnt": {
+            "title": "Queroseno quemado tramo a tramo",
+            "setting": "El avión del principio, para 300 km.",
+            "reads": "La masa del queroseno.",
+            "why": "Comprueba la función exponencial con simples sumas.",
+            "step": "Hacia atrás desde el depósito vacío en el destino: 3000 tramos de 100 m. En cada uno se añade tanto queroseno como quema allí el avión con su masa."
+          }
+        }
+      },
+      "symbols": {
+        "batterycar_mA": "masa de la batería",
+        "batterycar_mB": "masa del combustible",
+        "batterycar_s": "distancia",
+        "batterycar_F": "fuerza del aire sobre el coche, cero en el avión",
+        "batterycar_c": "fuerza por peso: 0,01 sobre neumáticos, en el aire 1 dividido por el coeficiente de planeo",
+        "batterycar_g": "aceleración de la gravedad, 9,81",
+        "batterycar_M": "masa de todo salvo la reserva",
+        "batterycar_w": "energía en un kilogramo de batería o combustible (1 kWh son 3 600 000 J)",
+        "batterycar_eta": "parte de la energía que llega a las ruedas o a la hélice",
+        "batterycar_rho": "masa de un litro de gasolina, 0,755",
+        "batterycar_E": "energía de la batería para 100 km",
+        "batterycar_V": "gasolina para 100 km",
+        "batterycar_m1": "batería que mueve solo el vehículo",
+        "batterycar_q": "parte que la batería necesita para sí misma por el camino",
+        "batterycar_ds": "un pequeño tramo de la distancia"
+      }
+    }
+  }
+}

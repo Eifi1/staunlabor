@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "tapbeads": {
+      "at": {
+        "tap": "Zárjon el egy vízcsapot majdnem teljesen. Fent sima, átlátszó fonál folyik. Egy arasszal lejjebb csillog és pattog: ott már különálló cseppek esnek. A szem túl lassú ahhoz, hogy lássa őket.",
+        "page": "Itt az idő ötvenszer lassabban telik, és egy nagyító mutatja a helyet, ahol a sugár elszakad. Ön állítja be a vastagságát, a sebességét és az esés magasságát, és meg is lökheti a csapnál."
+      },
+      "view_stream": "Balra a sugár a csaptól a medencéig, mérőléccel; jobbra nagyító azon a helyen, ahol cseppekre szakad",
+      "view_growth": "Görbe: milyen gyorsan nő egy hullám a sugár sugarában mért hossza szerint, annak a hullámnak az útjával, amelyik elszakítja a sugarat",
+      "view_neck": "Két hullámos sugár: a rövid hullámnál a víz visszafolyik a szűkületbe, a hosszúnál kifolyik belőle",
+      "chart": {
+        "short": "túl rövid",
+        "axis": "a hullám hossza sugárnyi egységekben",
+        "caption": "Minél magasabb a görbe, annál gyorsabban nő az ilyen hosszú hullám. A karika azt a hullámot jelöli a csapnál, amelyik elszakítja a sugarat, a pont ugyanezt a hullámot a szakadás helyén. A kettő között az esés nyújtotta meg."
+      },
+      "trick": {
+        "short": "4 sugárnyi: vissza a szűkületbe",
+        "long": "9 sugárnyi: ki a hasakba"
+      },
+      "play": {
+        "title": "Szakítsa cseppekre a sugarat",
+        "hint": "Nyissa meg jobban a csapot: tovább marad egyben a sugár? Azután lökje meg, és keresse meg azt a hullámot, amelyik a leghamarabb elszakítja.",
+        "to_break": "Nagyító a szakadáshoz",
+        "mode": "A sugár",
+        "mode_still": "magára hagyva",
+        "mode_push": "meglökve",
+        "diameter": "Vastagság a csapnál",
+        "speed": "Sebesség a csapnál",
+        "speed_hint": "Utána a víz szabadon esik, és gyorsul.",
+        "height": "Magasság a medence fölött",
+        "wave": "A hullám hossza sugárnyi egységekben",
+        "wave_hint": "A csapnál mérve. Az esés azután megnyújtja a hullámot.",
+        "ripple": "A hullám magassága a csapnál",
+        "ripple_hint": "Egy mikrométer a milliméter ezredrésze. A víz saját hullámai több mint húszezerszer alacsonyabbak.",
+        "look": "Nagyító, távolság a csaptól",
+        "caption": "Balra a teljes esés, a sugár túl vastagra rajzolva. Jobbra 3 cm belőle valódi arányokkal. A valóságban a cseppek egyenlőtlenek, és gyakran kicsik is esnek közöttük.",
+        "break": "Elszakad ennyi után",
+        "after": "Ennyi ideig tart",
+        "width": "A sugár vastagsága ott",
+        "drop": "A cseppek vastagsága",
+        "rate": "Csepp másodpercenként",
+        "wave_tile": "Hullám a csapnál",
+        "wave_note": "sugárnyi egységekben",
+        "saved": "Megtakarított felület",
+        "flow": "Vízhozam",
+        "status": {
+          "drips": "Ilyen kevés vízből valószínűleg nem lesz sugár, a csap csöpög. Halványan az látszik, amit a számítás egy sugárra adna.",
+          "whole": "A sugár {{height}} cm-t esik, és egyben ér a medencébe. Csak {{cm}} cm után szakadna el.",
+          "own": "A sugár {{cm}} cm után magától elszakad: másodpercenként {{drops}} csepp lesz belőle, mindegyik {{mm}} mm vastag.",
+          "pushed": "Az Ön lökése adja az ütemet: a sugár {{cm}} cm után elszakad, másodpercenként {{drops}} csepp lesz belőle, mindegyik {{mm}} mm vastag.",
+          "overtaken": "Az Ön lökése elkésik, a víz saját hullámai gyorsabbak: a sugár {{cm}} cm után elszakad, másodpercenként {{drops}} csepp lesz belőle, mindegyik {{mm}} mm vastag."
+        }
+      },
+      "model": {
+        "skin": "A víz a lehető legkisebbre húzza a felületét. A sugár ehhez rossz alak, a cseppek jobbak. Az út egy lapos hullámmal kezdődik a sugáron: hasak és szűkületek váltják egymást.",
+        "area": "Egy lapos hullám csak akkor csökkenti a felületet, ha x kisebb 1-nél, vagyis ha a hullám hosszabb a sugár kerületénél. Ez 6,28 sugárnyi. A rövidebb hullám növelné a felületet, ezért nem nő.",
+        "race": "A hosszú hullámok közül a leggyorsabb győz. Éppen a kerület fölött kevés a nyereség, a nagyon hosszúakban pedig messzire kell folynia a víznek. A legjobb hossz 9,01 sugárnyi.",
+        "rate": "Ez Rayleigh képlete a növekedési ütemre. Egy 2 mm vastag sugáron a legjobb hullám 10,8 ezredmásodpercenként 2,7-szer olyan magas lesz.",
+        "falling": "Esés közben a víz gyorsul, a sugár vékonyodik. Vele együtt minden hullám megnyúlik.",
+        "stretch": "Ezért ennek az oldalnak a csapjánál egy mindössze 2,7 sugárnyi hullám győz. Ott még túl rövid ahhoz, hogy nőjön. Az esés addig nyújtja, amíg a szakadás helyén 20 sugárnyi nem lesz.",
+        "start": "Honnan jön az első hullám? Lökések és zajok is elindíthatják. De a teljesen nyugodt víz is remeg, mert meleg. Kooij és társai 158 kísérletben mérték meg, meddig marad egyben a sugár: a hosszak összhangban vannak ezzel a remegéssel, bármilyen fúvókából jött is.",
+        "heat": "20 °C-on ez 0,45 ångström, valamivel kevesebb, mint a milliméter tízmilliomod részének a fele.",
+        "arcs": "Sima sugarak, amelyek sokáig egyben maradnak:"
+      },
+      "computed": {
+        "sum": "Az oldal kis időlépésekben követ egy hullámot. Minden lépésben annak a sugárnak és hullámhossznak a növekedési üteme érvényes, amely a vízsugáré abban a pillanatban. Így sok hullámot kipróbál, és azt veszi, amelyiknek a szűkülete elsőként zárul be.",
+        "breaks": "s a hullám magassága osztva a sugárral. Amikor s eléri az 1-et, a szűkület bezárult, és a vízsugár elszakadt.",
+        "drop": "Egy csepp egy hullámhossznyi vizet tartalmaz. Ebből következik a vastagsága.",
+        "inertia": "Egy dolog egyszerűsített, a hullám tehetetlensége: az oldal azonnal a pillanatnak megfelelő ütemben növeli. A tehetetlenséggel együtt számolva a sugár 17 helyett 19 cm után szakad el.",
+        "bottle": "A valódi sugarak gyakran hamarabb szakadnak el. 2023-ban Paisie és Sergiu egy palack kupakján fúrt lyukon engedte ki a vizet: egy 2,3 mm vastag sugár 14 cm-en át maradt egyben. A modell 52 cm-t ad neki, ha csak a hő zavarja. Egy és tíz mikrométer közötti lökéssel 19 és 12 cm közé esik.",
+        "left_out": "Kimaradt a víz viszkozitása, a levegő, a nagy cseppek közötti kicsik és az első hullámok véletlenje. Hogy egy csap mikor csöpög folyás helyett, azt az oldal egyetlen cső fényképeiről veszi át."
+      },
+      "sweet": {
+        "answer": "Mert a cseppeknek kisebb a felülete, mint egy sugárnak. A felületi feszültség kinyomja a vizet minden szűkületből, mihelyt a hullámok a sugáron elég hosszúak. Ettől a szűkület még szűkebb, benne a nyomás még nagyobb lesz, és végül elszakad.",
+        "caption": "A nyilak mutatják, merre folyik a víz. A hullámok a rajzon jóval túl magasak.",
+        "necks": "Egy szűkületnél két görbület dolgozik egymás ellen. Körben ott szorosabb a sugár, ez növeli a nyomást. Hosszában be van horpadva, ez csökkenti. Rövid hullámoknál a horpadás éles, és ez győz: a szűkület újra megtelik. Hosszú hullámoknál a szoros kerület győz.",
+        "hill": "Már cseppenként 4,5 sugárnyi hossztól kisebb lenne a kész cseppek felülete, mint a sugáré. Egy hullám mégis csak 6,28 sugárnyi hossztól nő: egy rövidebbnek előbb növelnie kellene a felületet. 9,01 sugárnyinál a cseppek 21 %-ot takarítanak meg.",
+        "late": "Fent simának látszik a sugár, pedig a hullám már úton van. A modellben a szakadásig 22 milliószorosára nő. A 17 cm-ből 14 után még csak a sugár huszadrésze a magassága. Minden, ami látszik, az utolsó centimétereken történik.",
+        "printer": "Egyes tintasugaras nyomtatók ezt használják ki: egy rezgő elem a megfelelő ütemben löki meg a tintasugarat, körülbelül kilenc sugárnyi hullámokkal. Így egyforma cseppek keletkeznek. Ennek az oldalnak az eső vizében egy rövidebb hullám hat a legjobban, a csapnál körülbelül hat sugárnyi, mert az esés még megnyújtja."
+      },
+      "symbols": {
+        "dA": "a felület változása, arányként",
+        "s": "a hullám magassága osztva a sugárral",
+        "x": "a vízsugár kerülete osztva a hullámhosszal",
+        "a": "a vízsugár sugara",
+        "lambda": "hullámhossz",
+        "omega": "a hullám növekedési üteme",
+        "sigma": "felületi feszültség",
+        "rho": "a víz sűrűsége",
+        "bessel": "módosított Bessel-függvények, a kerek sugárban folyó áramlásból",
+        "v": "a víz sebessége",
+        "g": "nehézségi gyorsulás",
+        "t": "a csap óta eltelt idő",
+        "zero": "sebesség, sugár és hullámhossz a csapnál",
+        "delta": "a hőtől származó hullámok magassága",
+        "k": "Boltzmann-állandó",
+        "T": "hőmérséklet",
+        "moment": "sugár és hullámhossz a t′ időpontban",
+        "d": "a csepp vastagsága",
+        "tap": "sugár és hullámhossz a csapnál"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tapbeads": {
+          "fastest": {
+            "title": "Kilenc sugárnyi nő a leggyorsabban",
+            "setting": "Meglökve, a hullám 9 sugárnyi.",
+            "reads": "A Wikipédia 9,02 sugárnyit ad meg, Eggers és Villermaux 9,01-et.",
+            "why": "A növekedési ütemet ellenőrzi: csak a helyes Bessel-függvényekkel van itt a csúcsa."
+          },
+          "shortest": {
+            "title": "A kerületnél rövidebb nem nő",
+            "setting": "Meglökve, a hullám 6,3 sugárnyi.",
+            "reads": "Plateau 1873-ban vízzel az átmérő 3,13- és 3,18-szorosa között talált határt. A közepe 6,31 sugárnyi.",
+            "why": "Az oldal határát, a 6,28 sugárnyit egy kísérlettel veti össze."
+          },
+          "efold": {
+            "title": "10,8 ms alatt e-szer olyan magas",
+            "setting": "Magára hagyva, 2 mm vastag.",
+            "reads": "Bush előadása megadja azt az időt, amely alatt a leggyorsabb hullám e-szeresére, 2,7-szeresére nő.",
+            "why": "Azt ellenőrzi, milyen gyors a növekedés, nem csak azt, melyik hullám győz."
+          },
+          "whole": {
+            "title": "Egy vékony, gyors sugár",
+            "setting": "Magára hagyva, 1 mm vastag, 2 m/s sebességű.",
+            "reads": "Kooij és társai törvénye, osztva a sebességgel: 60 ezredmásodperc a szakadásig.",
+            "why": "A kezdetet és a növekedést együtt ellenőrzi. 8 % megengedett, mert az oldal sugara esik és vékonyodik, a törvényé nem."
+          },
+          "drop": {
+            "title": "A sugárnál kétszer vastagabb cseppek",
+            "setting": "Meglökve, 2 mm vastag, a hullám 9 sugárnyi.",
+            "reads": "Martin, Hoath és Hutchings: kilenc sugárnyi hullámhossznál a cseppek sugara körülbelül kétszerese a vízsugárénak.",
+            "why": "Egy csepp vízmennyiségét ellenőrzi. Pontosabban 1,89-szeres; 6 % megengedett."
+          },
+          "stretched": {
+            "title": "A hullám tehetetlenségével",
+            "setting": "Az oldal sugara, magára hagyva.",
+            "reads": "A megnyújtott hullám mozgásegyenlete kis lépésekben megoldva: a sugár 19 cm után szakad el.",
+            "why": "Az oldal egyszerűsítését ellenőrzi, amely 17 cm-t ad. 10 % megengedett.",
+            "step": "Eggers és Villermaux két egyenletet ad egy megnyújtott sugárra, egyet a sugarára és egyet a sebességére. Összevonva, g/v másodpercenkénti nyúlással és vele nyúló hullámmal, ez az egyenlet adódik s-re."
+          }
+        }
+      },
+      "symbols": {
+        "tapbeads_lambda": "hullámhossz",
+        "tapbeads_a": "a vízsugár sugara",
+        "tapbeads_rho": "a víz sűrűsége",
+        "tapbeads_sigma": "felületi feszültség",
+        "tapbeads_t": "az idő, amely alatt a hullám e-szeresére nő",
+        "tapbeads_whole": "a sugár elszakadásáig eltelő idő",
+        "tapbeads_D": "a vízsugár átmérője",
+        "tapbeads_delta": "a hullámok magassága a kezdetén",
+        "tapbeads_Z": "Ohnesorge-szám, a viszkozitás mértéke, itt 0,004",
+        "tapbeads_d": "a csepp vastagsága",
+        "tapbeads_s": "a hullám magassága osztva a sugárral",
+        "tapbeads_g": "nehézségi gyorsulás",
+        "tapbeads_v": "a víz sebessége",
+        "tapbeads_omega": "a hullám növekedési üteme, mint az oldalon"
+      }
+    }
+  }
+}

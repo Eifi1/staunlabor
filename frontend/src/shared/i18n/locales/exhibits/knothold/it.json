@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "knothold": {
+      "at": {
+        "rope": "Una corda gira attorno a un palo. A un capo è appeso un carico, l’altro è libero. È legata con un nodo parlato: il tratto di mezzo passa di traverso sopra gli altri due.",
+        "play": "Tiri più forte, scelga un palo più grosso o una corda più liscia. Faccia anche il confronto con una corda che fa soltanto due giri attorno al palo."
+      },
+      "view_scene": {
+        "hitch": "Un nodo parlato su un palo orizzontale, sotto il carico, sopra il capo libero",
+        "turns": "Una corda avvolta due volte attorno a un palo orizzontale, sotto il carico, sopra il capo libero"
+      },
+      "view_bars": "La tensione in ogni tratto della corda, dal capo libero al carico",
+      "view_chart": "Da quale coefficiente di attrito il nodo parlato tiene da solo, a seconda di quanto è grosso il palo rispetto alla corda",
+      "scene": {
+        "holds": "Tiene",
+        "slips": "Scivola",
+        "post": "Palo: {{size}}",
+        "rope": "Corda: {{size}}",
+        "free": "capo libero: {{force}}"
+      },
+      "play": {
+        "title": "Tiene da solo?",
+        "hint": "Tiri più forte. Poi scelga un palo sempre più grosso, finché la corda scivola.",
+        "way": "Fissaggio",
+        "harder": "Tirare più forte",
+        "hold": "Trattenere il capo libero",
+        "friction": "Coefficiente di attrito μ",
+        "friction_hint": "Corda su palo. Una corda da arrampicata sull’acciaio ha circa 0,25, il poliestere sul legno circa 0,4, il Dyneema, molto liscio, sull’alluminio circa 0,085.",
+        "post": "Spessore del palo",
+        "post_hint": "Il diametro. 1000 mm è un tronco d’albero molto grosso.",
+        "rope": "Spessore della corda",
+        "load": "Tiro del carico",
+        "load_hint": "1000 N è circa il peso di 100 kg.",
+        "hand": "Presa sul capo libero",
+        "hand_hint": "La forza con cui qualcuno trattiene il capo libero. A 0 N pende libero.",
+        "needed": "Necessario al capo libero",
+        "gain": "Un giro completo: ηε",
+        "press": "Pressione su ogni tratto sottostante",
+        "threshold": "Tiene da solo da μ",
+        "most": "Palo più grosso per questo",
+        "caption": "I numeri seguono la corda dal capo libero (0) al carico (4). Le corde molto sottili e molto grosse non sono disegnate in scala. La velocità con cui la corda scivola non è calcolata.",
+        "ways": {
+          "hitch": "Nodo parlato",
+          "turns": "Solo avvolta"
+        },
+        "status": {
+          "locks": "Tiene da solo: nessuno deve trattenere il capo libero. Se il carico tira più forte, la corda si preme di più contro il palo.",
+          "held_hitch": "Tiene solo perché qualcuno trattiene il capo libero. Senza quella mano la corda scivolerebbe.",
+          "held_turns": "Tiene solo perché qualcuno trattiene il capo libero. Soltanto avvolta, la corda non tiene mai del tutto da sola.",
+          "slips_hitch": "Scivola: con {{need}} N al capo libero terrebbe. Da sola, su questo palo, nel modello la corda tiene da μ = {{threshold}}.",
+          "slips_turns": "Scivola: con {{need}} N al capo libero terrebbe. Non c’è nessun punto in cui la corda si blocchi da sola."
+        }
+      },
+      "bars": {
+        "caption": "La tensione in ogni tratto quando l’attrito trattiene tutto ciò che può. Allo 0 c’è quanto serve almeno al capo libero."
+      },
+      "chart": {
+        "alone": "Il nodo parlato tiene da solo",
+        "hand": "Il capo libero va trattenuto",
+        "axis": "palo, in spessori di corda",
+        "caption": "Il limite vale per il nodo parlato. Il punto è la Sua impostazione; con la corda solo avvolta è vuoto."
+      },
+      "model": {
+        "intro": "Una corda tesa attorno a un palo sfrega ovunque lo tocca. Quanto bene due superfici fanno presa l’una sull’altra lo dice il coefficiente di attrito μ (mi). L’attrito può farsi carico di una parte del tiro, e perciò la tensione non è uguale in tutta la corda.",
+        "turn": "Da un tratto al successivo, un giro più avanti, la tensione può crescere al massimo del fattore ε (epsilon). Con μ = 0,25 è 4,8.",
+        "turns": "Ma due giri da soli non bastano mai del tutto. Con μ = 0,25, di un carico di 1000 N restano 43 N al capo libero. Se lì nessuno trattiene, la corda scivola. Per saperne di più:",
+        "over": "Nel nodo parlato il tratto di mezzo (2) passa sopra gli altri due. Li preme contro il palo, e lì sfregano ancora di più.",
+        "pinch": "Sotto l’incrocio la tensione può crescere ancora una volta, di una parte η (eta) della tensione nel tratto di sopra.",
+        "loop": "Ora la corda si aiuta da sola: il tratto 1 gira attorno al palo e diventa il tratto 2, e il tratto 2 preme di nuovo sull’inizio del tratto 1.",
+        "hold": "In un giro completo ne risulta il fattore ηε. Se è almeno 1, al capo libero non resta nulla da trattenere.",
+        "numbers": "All’inizio il fattore è 1,28 e il nodo parlato tiene. Con un palo tre volte più grosso è solo 0,82, e al capo libero mancano 7,3 N.",
+        "scale": "Quanto forte tira il carico non compare in questa condizione. Un tiro doppio preme il doppio: in questo modello il nodo parlato tiene con qualsiasi carico o con nessuno."
+      },
+      "computed": {
+        "sources": "Il calcolo risale a Benjamin Bayman (1977). Il suo articolo non è ad accesso libero. Questa pagina segue due esposizioni, di Ben Crowell e di Matt Krauel.",
+        "kink": "Quanto preme l’incrocio segue qui dalla forma: il tratto di sopra è teso e si piega su quello di sotto. Per corde sottili si ottiene quasi esattamente l’approssimazione di Crowell. Se la corda è più grossa rispetto al palo, qui preme meno che da lui.",
+        "needed": "È quanto serve al capo libero finché ηε è minore di 1. Altrimenti è zero. Senza incrocio η è zero.",
+        "halving": "La condizione ηε = 1 non si può risolvere semplicemente per μ. Il computer dimezza 60 volte l’intervallo in cui si trova la soluzione.",
+        "drawn": "In una corda ferma le forze da sole non stabiliscono come si ripartisce la tensione. È disegnato il caso in cui l’attrito trattiene tutto ciò che può, a partire dal carico.",
+        "left_out": "È tralasciato l’attrito di corda su corda, che aiuta a tenere. È tralasciato anche che accanto a un incrocio la corda per un breve tratto non tocca il palo, che gli incroci sono vicinissimi e che una corda è rigida o morbida. Mancano anche gli strappi e lo scorrimento lento. Secondo Crowell, per le corde vere di solito η non si può prevedere con precisione, e la tensione può crescere da un giro all’altro molto meno di quanto dica la formula."
+      },
+      "sweet": {
+        "answer": "Il nodo parlato tiene perché è il carico stesso a premere la corda contro il palo. Il tratto di sopra preme su quello di sotto, e quanto più forte tira il carico, tanto più preme.",
+        "thick": "Su un palo grosso il tratto di sopra si piega meno e perciò preme meno. Se il palo è dieci volte più grosso della corda, nel modello basta μ = 0,23; se è cento volte più grosso, serve 0,33. Crowell riferisce che un nodo parlato di filo da cucito attorno a un dito scivola sempre.",
+        "smooth": "Con il Dyneema, molto liscio, sull’alluminio (μ circa 0,085) il nodo parlato nel modello non tiene con nessuno spessore che si possa impostare qui. Il poliestere sul legno (circa 0,4) nel modello tiene con 10 mm di corda perfino su un tronco di un metro. Ma Crowell avverte: chi fa un nodo parlato attorno a un grosso tronco può avere una brutta sorpresa.",
+        "extra": "Un giro in più aiuta? Il nodo che i marinai inglesi chiamano «rolling hitch» ne ha uno in più del nodo parlato. Secondo il calcolo di Krauel la condizione resta la stessa: ηε deve essere almeno 1. Conta il cappio che si blocca da solo.",
+        "reality": "La realtà è più ingarbugliata. Tomohiko Sano e colleghi hanno appeso pesi a nodi parlati fatti con barrette di silicone molto morbide (2022). I pesi leggeri tenevano, quelli pesanti scivolavano, e tanto prima quanto più sottile era la barretta rispetto al palo. Con il loro coefficiente di attrito di 0,32, nel modello dovrebbero tenere tutti, con qualsiasi peso. Questa pagina non dice se un nodo regge un carico in sicurezza.",
+        "to_knots": "Due cordicelle che si tengono senza palo:"
+      },
+      "symbols": {
+        "mu": "coefficiente di attrito della corda sul palo",
+        "eps": "fattore di cui cresce al massimo la tensione in un giro",
+        "eta": "parte della tensione di sopra di cui cresce al massimo la tensione sotto l’incrocio",
+        "T0": "tensione al capo libero",
+        "T1": "tensione dopo il primo incrocio",
+        "T2": "tensione nel tratto di mezzo, quello di sopra",
+        "T4": "tiro del carico",
+        "q": "spessore della corda diviso per quello del palo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "knothold": {
+          "thin": {
+            "title": "Una corda sottile su un palo grosso",
+            "setting": "Nodo parlato, corda da 2 mm, palo da 1000 mm, μ = 0,25.",
+            "reads": "Crowell: per una corda sottile la parte è circa 4μ per la radice del rapporto dei raggi, qui 0,0447.",
+            "why": "Verifica quanto preme un incrocio. La pagina usa la forma esatta e sta sotto dello 0,4 %."
+          },
+          "turns": {
+            "title": "Due giri senza incrocio",
+            "setting": "Solo avvolta, μ = 0,25, carico di 1000 N.",
+            "reads": "Krauel, disuguaglianza 3: in n giri la tensione cresce al massimo del fattore εⁿ.",
+            "why": "Verifica la corda avvolta con cui si confronta il nodo parlato.",
+            "step": "ε² è e elevato a 4π · 0,25, cioè e elevato a π = 23,1. 1000 N diviso 23,1 fa 43,2 N."
+          },
+          "walked": {
+            "title": "Il nodo parlato su un palo troppo grosso",
+            "setting": "Nodo parlato, corda da 10 mm, palo da 300 mm, μ = 0,25, carico di 1000 N.",
+            "reads": "Krauel, disuguaglianze da 5a a 5d: la tensione di tratto in tratto.",
+            "why": "Segue la corda tratto per tratto invece di prendere la formula finita.",
+            "step": "Il centro della corda di sopra è a 155 mm dall’asse, sopra l’incrocio a 165 mm. Ne segue η = 0,171; ε è 4,81. Con 1 N al capo libero, T₂ = 4,81/(1 − 0,825) = 27,4 N e T₄ = 4,98 · 27,4 = 137 N. Per 1000 N servono quindi 7,3 N."
+          },
+          "threshold": {
+            "title": "Da quando il nodo parlato tiene da solo",
+            "setting": "Nodo parlato, corda da 10 mm, palo da 100 mm, μ = 0,23.",
+            "reads": "Crowell: se il prodotto è almeno 1, il nodo non può scivolare, nemmeno senza tensione al capo libero.",
+            "why": "Verifica il limite per un’altra via.",
+            "step": "Con questi spessori η = 1,066 μ. Con μ = 0,2263, ε = 4,146, e 1,066 · 0,2263 · 4,146 fa 1,000."
+          },
+          "other": {
+            "title": "Un altro modello per confronto",
+            "setting": "Nodo parlato, corda da 10 mm, palo da 100 mm, μ = 0,2.",
+            "reads": "Leuthäusser, tabella 1: il nodo parlato tiene da circa 0,2.",
+            "why": "Leuthäusser conta anche l’attrito di corda su corda e non indica nessuno spessore del palo. Questa pagina ha 0,226. Perciò è ammesso il 15 %; su un altro palo la distanza sarebbe un’altra."
+          },
+          "double": {
+            "title": "Carico doppio",
+            "setting": "Nodo parlato, corda da 10 mm, palo da 300 mm, μ = 0,25, carico di 2000 N.",
+            "reads": "Sano e altri sul modello di Maddocks e Keller: quando il nodo scivola, le tensioni ai due capi sono proporzionali tra loro.",
+            "why": "Verifica che un carico doppio richieda esattamente il doppio della presa al capo libero. Gli esperimenti di Sano contraddicono questa previsione."
+          }
+        }
+      },
+      "symbols": {
+        "knothold_mu": "coefficiente di attrito della corda sul palo",
+        "knothold_eps": "fattore di cui cresce al massimo la tensione in un giro",
+        "knothold_eta": "parte della tensione di sopra di cui cresce al massimo la tensione sotto l’incrocio",
+        "knothold_T0": "tensione al capo libero",
+        "knothold_T1": "tensione dopo il primo incrocio",
+        "knothold_T2": "tensione nel tratto di mezzo, quello di sopra",
+        "knothold_T4": "tiro del carico",
+        "knothold_r": "raggio della corda",
+        "knothold_R": "raggio del palo"
+      }
+    }
+  }
+}

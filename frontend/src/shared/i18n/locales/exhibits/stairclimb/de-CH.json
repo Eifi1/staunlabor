@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "stairclimb": {
+      "at": {
+        "stairs": "Eine Treppe, eine Person und eine Tafel Schokolade. Jede Stufe hebt den ganzen Körper ein Stück höher, und die Energie dafür kommt aus dem Essen.",
+        "page": "Schicken Sie die Person hinauf: ein Stockwerk, ein Treppenhaus, den Eiffelturm oder so hoch wie der Everest. Schätzen Sie zuerst: Reicht ein Stück Schokolade, eine Reihe oder braucht es die ganze Tafel?"
+      },
+      "view_climb": "Links eine Tafel Schokolade und was aus ihrer Energie wurde, rechts eine Person auf Treppen neben dem Ziel mit einer Höhenskala",
+      "view_pace": "Zwei Diagramme über dem Tempo: Die Schokolade nimmt langsam ab, die Leistung steigt gerade an",
+      "goals": {
+        "storey": "Ein Stockwerk",
+        "stairwell": "Treppenhaus",
+        "eiffel": "Eiffelturm",
+        "everest": "Everest"
+      },
+      "scene": {
+        "bar": "100 g Milchschokolade",
+        "bar_of": "Tafel {{bar}} von {{bars}}",
+        "became": "Daraus wurde bisher",
+        "work": "Höhe",
+        "heat": "Muskelwärme",
+        "rest": "Körper in Ruhe"
+      },
+      "pace": {
+        "grams": "Schokolade in g",
+        "watts": "Leistung beim Steigen in W",
+        "muscles": "Muskeln",
+        "rest": "Körper in Ruhe",
+        "axis": "Stufen pro Minute",
+        "caption": "Der Eiffelturm für eine Person von 70 kg, bei einem Tempo von 20 bis 210 Stufen pro Minute. Markiert sind 60 und 120."
+      },
+      "play": {
+        "title": "Hinauf",
+        "hint": "Schätzen Sie zuerst, dann starten Sie. Verdoppeln Sie danach das Tempo und vergleichen Sie Schokolade und Leistung.",
+        "goal": "Wohin",
+        "pace_min": "Tempo",
+        "per_minute": "Stufen/min",
+        "pace_hint": "60 Stufen pro Minute sind eine pro Sekunde. Fitte Erwachsene bringen über eine Stunde harter Anstrengung im Mittel 50 bis 150 W auf.",
+        "person_kg": "Gewicht der Person",
+        "step_cm": "Höhe einer Stufe",
+        "efficiency": "Anteil, der hebt",
+        "efficiency_hint": "Von der Energie, die Muskeln brauchen, werden 18 bis 26 % zu Arbeit, über viele Minuten im Mittel 25 %. Der Rest wird Wärme.",
+        "caption": "Jedes Quadrat ist ein Vierundzwanzigstel einer Tafel, gut 4 g. Die Höhenskala passt sich dem Ziel an; Person und Treppen sind nicht massstäblich, und die gezeichnete Zeit ist nicht die wirkliche: Diese steht unter «Zeit ohne Pause».",
+        "status": {
+          "ready": "{{height}} m liegen vor Ihnen. Wie viel Schokolade braucht das?",
+          "going": "Es geht hinauf, und die Schokolade wird weniger.",
+          "done": "{{height}} m geschafft, in diesem Modell mit {{grams}} g Milchschokolade. Von deren {{food}} kJ wurden {{work}} kJ zu Höhe."
+        },
+        "tiles": {
+          "chocolate": "Milchschokolade",
+          "squares": "Stücke der Tafel",
+          "food": "Energie aus dem Essen",
+          "kcal": "In Kilokalorien",
+          "time": "Zeit ohne Pause",
+          "steps": "Stufen",
+          "work_w": "Leistung beim Steigen",
+          "food_w": "Verbrauch des ganzen Körpers",
+          "square_storeys": "Stockwerke (3 m) je Stück"
+        }
+      },
+      "model": {
+        "intro": "Wer steigt, hebt sich selbst. Wie viel Arbeit das ist, bestimmen nur das Gewicht und die Höhe, nicht der Weg und nicht das Tempo.",
+        "work": "Die Arbeit ist Masse mal Erdbeschleunigung mal Höhe.",
+        "work_numbers": "Die obere Plattform des Eiffelturms liegt 276 m hoch, 1665 Stufen über dem Boden. Meist kommt man dort nur mit dem Lift hin. Für 70 kg sind das 189 kJ.",
+        "food": "Muskeln brauchen mehr Energie, als sie an Arbeit abgeben, darum wird durch ihren Anteil geteilt. Dazu kommt, was der übrige Körper wie in Ruhe weiter verbraucht, solange der Aufstieg dauert.",
+        "food_numbers": "Muskeln machen über viele Minuten im Mittel ein Viertel ihrer Energie zu Arbeit. So werden aus 189 kJ schon 758. In Ruhe rechnet man mit 1 kcal pro Kilogramm und Stunde, das sind 1.16 W/kg; bei einer Stufe pro Sekunde kommen damit 135 kJ dazu. Zusammen sind es 893 kJ oder 213 kcal: 40 g Milchschokolade, knapp zehn von 24 Stücken einer Tafel.",
+        "food_link": "Woher die Zahl auf der Schokoladenpackung kommt, zeigt",
+        "measured": "Wie gut stimmt das? 103 Personen verbrauchten auf einer Treppe von 27 m im Mittel 19.7 kcal; das Modell gibt 17.4. Von acht Studien, die ein Fachartikel auflistet, nennen sieben die Stufenhöhe und lassen sich vergleichen: Sie liegen von 35 % unter bis 11 % über dem Modell. Die 40 g sind also ein grober Wert.",
+        "down": "Das Modell rechnet nur hinauf. Auf derselben Treppe brauchte auch der Weg hinunter Energie, 9.0 kcal, knapp halb so viel wie hinauf: Muskeln verbrauchen auch dann etwas, wenn sie nur bremsen."
+      },
+      "computed": {
+        "closed": "Jede Zahl folgt aus einer Formel, nichts wird Schritt für Schritt durch die Zeit gerechnet. Der Aufstieg ist nur gezeichnet.",
+        "time": "Die Zeit ist die Höhe, geteilt durch die Höhe einer Stufe und die Zahl der Stufen pro Sekunde.",
+        "time_numbers": "Stufen von 16.6 cm, eine pro Sekunde: Das ergibt 28 Minuten bis zur Plattform. Ein Stockwerk von 3 m braucht 0.4 g Schokolade, ein Zehntel eines Stücks. So hoch wie der Everest, vom Meer bis zum Gipfel und ohne Pause, wären es 15 Stunden und 1.3 kg.",
+        "left_out": "Nicht gerechnet sind die ebenen Absätze, die ersten Minuten, bis der Atem mitkommt, die Müdigkeit und die dünne Luft am Everest. Ein kurzer Sprint holt Energie auch aus Vorräten, die ohne Sauerstoff auskommen; dafür gilt der Anteil von einem Viertel nicht. Was man essen soll, sagt diese Seite nicht."
+      },
+      "sweet": {
+        "trick": "Wer doppelt so schnell steigt, strengt sich viel mehr an. Verbraucht er auch doppelt so viel? In diesem Modell nicht: Die Arbeit bleibt gleich, sie ist nur früher getan. Was sich verdoppelt, ist die Leistung.",
+        "power": "Leistung ist Arbeit geteilt durch Zeit. Halbe Zeit heisst doppelte Leistung.",
+        "numbers": "Mit 60 Stufen pro Minute sind es 114 W und 40 g, mit 120 Stufen 228 W und 37 g. Gespart sind 8 %, denn der übrige Körper zehrt nur halb so lange mit. Unter 34 g kommt man in diesem Modell bei 70 kg mit keinem Tempo: So viel brauchen allein die Muskeln, wenn sie ein Viertel zu Arbeit machen.",
+        "runner": "2019 brauchte der Sieger eines Rennens auf den Eiffelturm weniger als acht Minuten. Wer dabei 70 kg wiegt, steigt mit mehr als 395 W. Fitte Erwachsene bringen über eine Stunde harter Anstrengung im Mittel 50 bis 150 W auf.",
+        "two_steps": "Auch gemessen kostet Eile nicht unbedingt mehr: 14 Personen nahmen einmal jede Stufe und einmal zwei auf einmal, jeweils im eigenen Tempo. Mit zwei Stufen auf einmal ging es schneller, und für 15 m brauchten sie nach ihrem Puls geschätzt 12 % weniger Energie.",
+        "pedal_link": "Wie weit die Leistung der Beine auf einem Velo reicht, zeigt"
+      },
+      "symbols": {
+        "W": "Arbeit beim Steigen",
+        "m": "Masse der Person",
+        "g": "Erdbeschleunigung, 9.81",
+        "h": "Höhe",
+        "E": "Energie aus dem Essen",
+        "eta": "Anteil, den die Muskeln zu Arbeit machen",
+        "r": "Verbrauch in Ruhe pro Kilogramm, 1.16",
+        "t": "Dauer des Aufstiegs",
+        "P": "Leistung beim Steigen",
+        "s": "Höhe einer Stufe",
+        "n": "Stufen pro Sekunde"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "stairclimb_W": "Arbeit beim Steigen",
+        "stairclimb_m": "Masse der Person",
+        "stairclimb_g": "Erdbeschleunigung, 9.81",
+        "stairclimb_h": "Höhe",
+        "stairclimb_E": "Energie aus dem Essen",
+        "stairclimb_eta": "Anteil, den die Muskeln zu Arbeit machen",
+        "stairclimb_r": "Verbrauch in Ruhe pro Kilogramm, 1.16",
+        "stairclimb_t": "Dauer des Aufstiegs",
+        "stairclimb_P": "Leistung beim Steigen",
+        "stairclimb_PE": "Verbrauch des ganzen Körpers",
+        "stairclimb_v": "Höhe, die pro Sekunde gewonnen wird",
+        "stairclimb_mS": "Milchschokolade",
+        "stairclimb_q": "Energie pro Gramm Schokolade, 22 400"
+      },
+      "cases": {
+        "stairclimb": {
+          "stairwell": {
+            "title": "27 m Treppe: gemessen 19.7 kcal",
+            "setting": "Treppenhaus von 27 m, 61 kg, 95 Stufen pro Minute zu 15 cm.",
+            "reads": "Die Energie aus dem Essen in Kilokalorien.",
+            "why": "Prüft das ganze Modell an einer Messung. Es ist der Mittelwert von 103 Personen; das Modell liegt 12 % darunter, erlaubt sind 15 %."
+          },
+          "moving": {
+            "title": "Auf einer laufenden Rolltreppe: 704 W",
+            "setting": "67 kg, 70 Stufen pro Minute zu 20 cm.",
+            "reads": "Der Verbrauch des ganzen Körpers.",
+            "why": "Prüft den Verbrauch pro Sekunde. 18 Personen brauchten im Mittel 10.1 kcal pro Minute, das sind 704 W. So nah wie hier, auf 2 %, liegt das Modell nicht bei jeder Studie; erlaubt sind 5 %."
+          },
+          "work": {
+            "title": "Die Arbeit bis zur Plattform: 189.5 kJ",
+            "setting": "Eiffelturm, 70 kg.",
+            "reads": "Die Energie, die zu Höhe wurde.",
+            "why": "Prüft, dass nur Gewicht und Höhe zählen.",
+            "step": "70 kg · 9.80665 m/s² · 276 m = 189 464 J."
+          },
+          "chocolate": {
+            "title": "Der Eiffelturm in Schokolade: 39.9 g",
+            "setting": "Eiffelturm, 70 kg, 60 Stufen pro Minute zu 16.6 cm, ein Viertel hebt.",
+            "reads": "Die Milchschokolade in Gramm.",
+            "why": "Prüft die Zahl, von der diese Seite lebt.",
+            "step": "Muskeln: 4 · 189 464 J = 757 858 J. Dauer: 276 m durch 0.166 m sind 1662.7 Stufen, also 1662.7 s. In Ruhe: 70 kg · 4184 J/(kg·h) · 1662.7 s / 3600 s/h = 135 266 J. Zusammen 893 124 J, geteilt durch 22 400 J/g sind das 39.87 g."
+          },
+          "run": {
+            "title": "In acht Minuten hinauf: 395 W",
+            "setting": "Eiffelturm, 70 kg, 208 Stufen pro Minute zu 16.6 cm.",
+            "reads": "Die Leistung beim Steigen.",
+            "why": "Prüft Tempo und Leistung an einem Rennen. Der Sieger blieb unter acht Minuten; die 70 kg sind angenommen, nicht sein Gewicht.",
+            "step": "189 464 J geteilt durch 8 · 60 s sind 394.7 W. 208 Stufen pro Minute brauchen 7 Minuten und 59.6 Sekunden, darum weicht die Seite um weniger als ein Promille ab."
+          }
+        }
+      }
+    }
+  }
+}

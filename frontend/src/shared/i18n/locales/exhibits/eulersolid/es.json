@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "eulersolid": {
+      "view_solid": "El cuerpo en el espacio, con sus cortes y tejados",
+      "view_ring": "Un anillo cuadrado con un agujero en el centro, con sus cortes y tejados",
+      "view_tally": "Dos barras: arriba, vértices y caras uno tras otro; debajo, las aristas",
+      "view_shares": "Parte de cada cara: triángulo un medio, cuadrado un tercio, pentágono un sexto, hexágono cero, heptágono menos un sexto",
+      "at": {
+        "count": "Un cubo tiene 8 vértices, 12 aristas y 6 caras. 8 menos 12 más 6 da 2. En el tetraedro, una pirámide de cuatro triángulos, son 4 menos 6 más 4: otra vez 2.",
+        "here": "Aquí corta vértices y pone tejados planos. Vértices, aristas y caras son cada vez más. Intente cambiar el 2. En el anillo encontrará otra cosa."
+      },
+      "play": {
+        "title": "Corte y construya",
+        "hint": "Elija un cuerpo, corte vértices y ponga tejados. El botón «Balón» corta los doce vértices del icosaedro.",
+        "start": "Girar",
+        "football": "Balón",
+        "solid": "Cuerpo",
+        "solids": {
+          "tetrahedron": "Tetraedro",
+          "cube": "Cubo",
+          "octahedron": "Octaedro",
+          "dodecahedron": "Dodecaedro",
+          "icosahedron": "Icosaedro",
+          "ring": "Anillo"
+        },
+        "cuts": "Vértices cortados",
+        "cuts_hint": "De arriba abajo. En el anillo, solo los ocho vértices exteriores se pueden quitar con un corte plano.",
+        "roofs": "Tejados puestos",
+        "roofs_hint": "Cada tejado es una pirámide plana. Se apoya en una de las caras originales.",
+        "yaw": "Dar la vuelta",
+        "yaw_hint": "Solo gira su punto de vista.",
+        "tilt": "Desde arriba o desde abajo",
+        "tilt_hint": "Con valores bajo cero se ve el cuerpo desde abajo.",
+        "caption_solid": "Las caras originales, los cortes y los tejados tienen cada uno su color.",
+        "caption_ring": "Arriba y abajo, el anillo tiene cuatro caras. Una sola cara alrededor del agujero tendría ella misma un agujero, y entonces la cuenta no vale.",
+        "caption_tally": "Arriba, vértices y caras uno tras otro; debajo, las aristas. En línea discontinua, lo que les falta a las aristas.",
+        "corners_tile": "Vértices",
+        "edges_tile": "Aristas",
+        "faces_tile": "Caras",
+        "status": {
+          "sum": "{{v}} vértices − {{e}} aristas + {{f}} caras = {{x}}.",
+          "solid": "El 2 se mantiene, por muchos vértices que corte y muchos tejados que ponga.",
+          "ring": "Un agujero atraviesa el anillo. Por eso aquí queda 0 en vez de 2, también con cortes y tejados.",
+          "ball": "Solo pentágonos y hexágonos, tres caras en cada vértice. Pentágonos: {{five}}, hexágonos: {{six}}.",
+          "dome": "Todo triángulos. Vértices con cinco triángulos: {{five}}, vértices con seis: {{six}}."
+        }
+      },
+      "tally": {
+        "corners": "Vértices",
+        "edges": "Aristas",
+        "faces": "Caras",
+        "balance": "Quedan"
+      },
+      "shares": {
+        "caption": "Si en cada vértice se encuentran tres caras: arriba, lo que una cara aporta a la suma; debajo, cuántas hacen falta para llegar a 2. Solo con hexágonos no se consigue nunca."
+      },
+      "model": {
+        "count": "Un cuerpo de caras planas tiene vértices, aristas entre ellos y caras. Se cuentan los tres. La regla vale para cuerpos sin agujero y sin hueco en su interior, cuyas caras tampoco tienen agujeros.",
+        "balance": "Vértices menos aristas más caras da 2.",
+        "moves": "Un corte cambia los tres números, pero siempre de forma acorde. Si en el vértice cortado se unían tres aristas, se añaden dos vértices, tres aristas y una cara.",
+        "cut": "Un corte en un vértice con q aristas: en lugar de un vértice hay q, y se añaden q aristas y una cara. La suma no cambia.",
+        "roof": "Un tejado sobre una cara de n vértices: un vértice más, n aristas más y n caras en lugar de una. También se compensa.",
+        "why": "Que da 2 en todo cuerpo de este tipo lo muestra una demostración de Cauchy de 1811. Quite mentalmente una cara y extienda el resto en un plano. Divida todas las caras en triángulos y vaya quitándolos desde fuera. Ningún paso cambia la suma. Al final queda un triángulo: 3 menos 3 más 1 da 1. Con la cara retirada son 2.",
+        "hole": "El anillo no se puede extender así, porque lo atraviesa un agujero. Su cuenta da 0. Cada agujero más de este tipo quita otros 2.",
+        "ring": "Con g agujeros que atraviesan el cuerpo queda 2 menos 2g. Sin agujero es 2; en el anillo, 0.",
+        "pattern": "En el balón de pentágonos y hexágonos se encuentran tres caras en cada vértice y dos en cada arista. Con un reparto justo, a cada cara le toca un tercio de cada uno de sus vértices y la mitad de cada una de sus aristas.",
+        "share": "Esto aporta a la suma una cara de n vértices: un pentágono un sexto, un hexágono nada.",
+        "pentagons": "La suma tiene que ser 2, y solo los pentágonos aportan algo. Por tanto, son doce.",
+        "regular": "La misma regla limita los cuerpos regulares. En ellos todas las caras tienen el mismo número de vértices, y en cada vértice se une el mismo número de aristas.",
+        "five": "A la izquierda debe haber más de un medio. Con al menos 3 vértices y al menos 3 aristas, eso solo es posible de cinco maneras: tetraedro, cubo, octaedro, dodecaedro e icosaedro."
+      },
+      "computed": {
+        "counted": "La página no calcula con la fórmula. Construye el cuerpo a partir de vértices y caras, corta y añade, y después vuelve a contar cada vértice, arista y cara.",
+        "shape": "Cada corte pasa a un tercio de la arista más corta. Así, el icosaedro se convierte en un balón de caras todas regulares. Para la cuenta la profundidad da igual, mientras dos cortes no se toquen.",
+        "left_out": "No se tratan los cuerpos con un hueco interior, los de varios agujeros ni aquellos cuyas caras se atraviesan. Un balón de verdad, además, está inflado y es redondo. Entonces se cuentan sus costuras."
+      },
+      "sweet": {
+        "answer": "Hacen falta doce pentágonos porque cada uno aporta solo un sexto a la suma y tiene que salir 2. Los hexágonos no aportan nada. Esto vale siempre que todas las caras sean pentágonos o hexágonos y en cada vértice se encuentren tres.",
+        "hexagons": "Cuántos hexágonos se añaden es casi libre: cualquier número salvo exactamente uno. Sin hexágonos es el dodecaedro; con 20, el balón clásico. También la naturaleza construye así. En la molécula C60, 60 átomos de carbono ocupan los vértices de un balón como este.",
+        "dome": "Si se intercambian vértices y caras, se llega a las cúpulas de triángulos. Ponga un tejado en las doce caras del dodecaedro: en 12 vértices se encuentran cinco triángulos, en 20 seis. También las esferas más finas de triángulos suelen tener seis en todas partes y cinco solo en doce vértices.",
+        "balls": "No todos los balones están cosidos así. El Telstar, con 12 pentágonos negros y 20 hexágonos blancos, fue el balón del Mundial de 1970; hoy hay balones con piezas muy distintas. En su patrón los pentágonos solo lindan con hexágonos, y alrededor de cada hexágono se alternan pentágonos y hexágonos. Si en cada vértice se encuentran tres piezas, solo existe este patrón de ese tipo; si pudieran ser más, habría infinitos.",
+        "history": "Para los cuerpos regulares, Francesco Maurolico anotó la regla ya en 1537, en un manuscrito que no se imprimió. Leonhard Euler la publicó de forma más general en 1758; no logró demostrarla con rigor. Aun así, lleva su nombre.",
+        "honeycomb_link": "Solo con hexágonos no sale una esfera, pero sí un panal plano:",
+        "spacefill_link": "Cuáles de estos cuerpos encajan sin huecos:"
+      },
+      "symbols": {
+        "V": "Número de vértices",
+        "E": "Número de aristas",
+        "F": "Número de caras",
+        "q": "Número de aristas en un vértice",
+        "n": "Número de vértices de una cara",
+        "P": "Número de pentágonos",
+        "g": "Número de agujeros que atraviesan el cuerpo"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "eulersolid_V": "Número de vértices",
+        "eulersolid_E": "Número de aristas",
+        "eulersolid_F": "Número de caras",
+        "eulersolid_q": "Número de aristas en un vértice",
+        "eulersolid_n": "Número de vértices de una cara",
+        "eulersolid_P": "Número de pentágonos",
+        "eulersolid_H": "Número de hexágonos",
+        "eulersolid_V5": "Número de vértices con cinco triángulos"
+      },
+      "cases": {
+        "eulersolid": {
+          "convex": {
+            "title": "Cortado y ampliado",
+            "setting": "Un dodecaedro con 7 vértices cortados y 5 tejados puestos.",
+            "reads": "Vértices menos aristas más caras.",
+            "why": "Comprueba la cuenta en el cuerpo modificado con la regla de Euler: 2."
+          },
+          "ring": {
+            "title": "El anillo",
+            "setting": "El anillo cuadrado, entero.",
+            "reads": "Vértices menos aristas más caras.",
+            "why": "Comprueba que un cuerpo con un agujero da 0."
+          },
+          "corners": {
+            "title": "Los vértices del balón",
+            "setting": "Un icosaedro con los doce vértices cortados.",
+            "reads": "El número de vértices.",
+            "why": "Comprueba el cuerpo cortado con la bibliografía: 60 vértices."
+          },
+          "pentagons": {
+            "title": "Los pentágonos del balón",
+            "setting": "Un icosaedro con los doce vértices cortados.",
+            "reads": "El número de caras con cinco vértices.",
+            "why": "Comprueba la respuesta a la pregunta de la página: 12."
+          },
+          "dome": {
+            "title": "La esfera de triángulos",
+            "setting": "Un dodecaedro con un tejado en cada una de sus doce caras.",
+            "reads": "El número de vértices en los que se encuentran cinco triángulos.",
+            "why": "Comprueba los vértices especiales de las cúpulas con la bibliografía: 12."
+          },
+          "regular": {
+            "title": "Las aristas del icosaedro",
+            "setting": "Un icosaedro entero.",
+            "reads": "El número de aristas.",
+            "why": "Comprueba el cuerpo contado con la fórmula: 30 aristas.",
+            "step": "La fuente da la ecuación para los cuerpos regulares. Aquí las caras tienen 3 vértices y en cada vértice se unen 5 aristas; despejando el número de aristas resulta 30."
+          }
+        }
+      }
+    }
+  }
+}

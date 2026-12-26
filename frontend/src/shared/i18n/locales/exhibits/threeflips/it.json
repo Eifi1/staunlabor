@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "threeflips": {
+      "at": {
+        "game": "Nomini tre lanci di una moneta, per esempio TTC: testa, testa, croce. Poi la pagina ne nomina altri tre. Ora si lancia finché compare una delle due terne, tre lanci di fila. Vince chi l’ha nominata.",
+        "question": "Con tre soli lanci, tutte le terne sono ugualmente probabili. Eppure a lungo andare la pagina vince almeno due partite su tre, qualunque cosa Lei nomini. Qui non si gioca denaro."
+      },
+      "view": {
+        "game": "Le due terne, i lanci della partita e la quota di partite vinte dalla risposta",
+        "first": "I Suoi tre",
+        "second": "La risposta",
+        "tosses": "Partita {{game}}, lancio {{toss}}",
+        "share": "Vinte dalla risposta, in %",
+        "games": "partite giocate",
+        "circle": "Tutte le otto terne, ognuna con una freccia dalla terna che la batte meglio"
+      },
+      "legend": {
+        "won": "vinte dalla risposta",
+        "expected": "atteso a lungo andare"
+      },
+      "play": {
+        "title": "Nominare tre lanci e giocare",
+        "hint": "Scelga i Suoi tre. La pagina risponde secondo la sua regola, ma può scegliere anche Lei la risposta. Poi lanci una volta alla volta oppure faccia scorrere molte partite.",
+        "one": "Un lancio",
+        "other": "Altri lanci",
+        "caption": "In alto le due terne e, tra loro, il punteggio in partite. I tre lanci che decidono la partita hanno un bordo colorato. Nelle partite lunghe i primi lanci non si vedono.",
+        "first": "I Suoi tre",
+        "second": "La risposta",
+        "games": "Partite giocate",
+        "status": {
+          "running": "Le partite scorrono.",
+          "start": "Partita {{game}}: ancora nessun lancio.",
+          "open": "Partita {{game}}, lancio {{toss}}: nessuna delle due terne è ancora uscita.",
+          "first": "Partita {{game}}, lancio {{toss}}: è uscita {{row}}, vince Lei. Punteggio: Lei {{you}}, la risposta {{other}}.",
+          "second": "Partita {{game}}, lancio {{toss}}: è uscita {{row}}, vince la risposta. Punteggio: Lei {{you}}, la risposta {{other}}."
+        }
+      },
+      "figures": {
+        "won": "Vinte dalla risposta",
+        "chance": "Atteso a lungo andare",
+        "drawn": "Lanci per partita finora",
+        "length": "Lanci per partita, attesi",
+        "wait_first": "Lanci finché escono i Suoi tre da soli",
+        "wait_second": "Lanci finché esce la risposta da sola"
+      },
+      "sweet": {
+        "answer": "La regola: prenda il contrario della moneta di mezzo e metta dietro le prime due monete dell’altro. Così TTC diventa CTT. Questa terna esce per prima almeno il doppio delle volte, e contro tre monete uguali perfino sette volte tanto.",
+        "caption": "Ogni freccia va dalla risposta migliore alla terna che batte. Accanto c’è quante partite vince per ognuna che perde. Le due terne di sopra sono incorniciate a colori.",
+        "why": "Le ultime due monete della risposta sono le prime due della Sua terna. Con TTC Le servono prima due teste. Se prima è uscita anche una sola croce, davanti alle prime due teste c’è una croce, e CTT è già completa. Lei vince solo se i primissimi due lanci sono testa, cioè una partita su quattro.",
+        "opposite": "Davanti va il contrario della Sua moneta di mezzo. Così la fine della risposta non è mai anche il suo inizio, e le Sue ultime due monete non sono mai le prime due della risposta. L’una e l’altra cosa ridurrebbero le probabilità della risposta, come mostra la formula nello sfondo.",
+        "circle": "Perciò non esiste una terna migliore di tutte. TTC perde contro CTT, CTT contro CCT, CCT contro TCC, e TCC perde di nuovo contro TTC. Chi nomina per primo vince contro la risposta migliore al massimo una partita su tre."
+      },
+      "model": {
+        "intro": "In questo modello la moneta è equa e nessun lancio dipende dal precedente. Si lancia finché compare una delle due terne.",
+        "rule": "La risposta B alla terna A: il contrario della moneta di mezzo, poi le prime due. La terza moneta di A non conta per la regola.",
+        "series": "TTC vince contro CTT solo se prima della prima croce escono almeno due teste: TTC, TTTC, TTTTC e così via. In tutto fa un quarto.",
+        "leading": "Il numero di Conway misura fino a che punto la fine della terna X è l’inizio della terna Y. Se coincidono tutte e tre le monete conta 4, se ne coincidono due 2, se ne coincide una 1. Si somma tutto ciò che è vero.",
+        "odds": "Tante partite vince B a lungo andare per ognuna vinta da A. John Conway diede la formula senza dimostrazione; altri l’hanno dimostrata.",
+        "example": "Per A = {{first}} e B = {{second}} si ha AA = {{aa}}, AB = {{ab}}, BB = {{bb}} e BA = {{ba}}. La risposta è quindi data {{odds}}.",
+        "wait": "Tanti lanci servono in media finché una terna compare per la prima volta, se si aspetta solo quella: 14 per TTT e CCC, 10 per TCT e CTC, 8 per le altre quattro.",
+        "wait_misleads": "Ma l’attesa non decide chi vince. Da sole, TTC e CTT richiedono entrambe 8 lanci, eppure si sta 3 : 1 per CTT. Da sola, TCT richiede 10 lanci e CTT solo 8, ma l’una contro l’altra vincono ugualmente spesso.",
+        "history": "Walter Penney presentò il gioco nel 1969 sul Journal of Recreational Mathematics, in un testo di sole dieci righe. Martin Gardner lo descrisse più a fondo su Scientific American nel 1974.",
+        "dice_link": "Anche con questi quattro dadi vince chi sceglie per secondo:",
+        "runs_link": "Che cosa distingue i lanci veri da quelli inventati:"
+      },
+      "symbols": {
+        "A": "la terna nominata per prima",
+        "B": "la risposta a quella",
+        "abc": "le tre monete di A, ognuna testa o croce",
+        "opposite": "il contrario di b: croce per testa, testa per croce",
+        "PA": "probabilità che A esca per prima, senza unità",
+        "XY": "numero di Conway di X con Y, senza unità",
+        "x": "le tre monete di X",
+        "y": "le tre monete di Y",
+        "bracket": "1 se vale ciò che è tra parentesi, altrimenti 0",
+        "chances": "probabilità che A o B esca per prima, senza unità",
+        "numbers": "numeri di Conway di A e B con sé stesse e tra loro, senza unità",
+        "w": "lanci finché A da sola esce per la prima volta, in media",
+        "AA": "numero di Conway di A con sé stessa, senza unità",
+        "length": "lanci per partita, in media"
+      },
+      "computed": {
+        "exact": "I valori attesi non sono contati, ma seguono dai quattro numeri di Conway. Sono stati verificati per tutte le 56 coppie di terne con un secondo calcolo che segue i lanci uno per uno.",
+        "length": "Tanto dura in media una partita: da 5 a 7 lanci, secondo le due terne.",
+        "drawn": "I lanci giocati vengono da un generatore casuale con un valore iniziale fisso, propri di ogni partita. Se Lei nomina un’altra terna, gli stessi lanci vengono valutati di nuovo.",
+        "left_out": "Nel modello manca una moneta che favorisca un lato. Se cade quasi sempre su testa, perfino il primo può essere in vantaggio. Mancano anche le file più lunghe e la variante con carte rosse e nere."
+      },
+      "coin": {
+        "heads": "T",
+        "tails": "C"
+      }
+    },
+    "checks": {
+      "cases": {
+        "threeflips": {
+          "heads": {
+            "title": "CTT batte TTT nell’87,5 % delle partite",
+            "setting": "I Suoi tre: TTT. La risposta: CTT.",
+            "reads": "La probabilità della risposta dai quattro numeri di Conway 7, 0, 4 e 3.",
+            "why": "Verifica la probabilità contro tre teste. TTT vince solo se i primissimi tre lanci sono testa, cioè una partita su otto."
+          },
+          "pair": {
+            "title": "CTT batte TTC nel 75 % delle partite",
+            "setting": "I Suoi tre: TTC. La risposta: CTT.",
+            "reads": "La probabilità della risposta dai quattro numeri di Conway 4, 1, 4 e 3.",
+            "why": "Verifica la probabilità con due terne che da sole richiedono altrettanti lanci. A mano: 3/(3 + 1)."
+          },
+          "even": {
+            "title": "TCC e CTC sono alla pari",
+            "setting": "I Suoi tre: TCC. La risposta: CTC, non scelta secondo la regola.",
+            "reads": "La probabilità della risposta dai quattro numeri di Conway 4, 1, 5 e 2.",
+            "why": "Verifica una coppia in cui nessuna terna è in vantaggio. A mano: 3/(3 + 3)."
+          },
+          "wait": {
+            "title": "Tre teste richiedono in media 14 lanci",
+            "setting": "I Suoi tre: TTT.",
+            "reads": "Il doppio del numero di Conway della terna con sé stessa.",
+            "why": "Verifica l’attesa di una terna da sola. A mano: AA = 4 + 2 + 1 = 7, quindi 14 lanci."
+          },
+          "length": {
+            "title": "TTT contro CTT dura in media 7 lanci",
+            "setting": "I Suoi tre: TTT. La risposta: CTT.",
+            "reads": "I lanci per partita finché esce una delle due terne.",
+            "why": "Verifica la durata media di una partita. È più breve di entrambe le attese, 14 e 8 lanci, perché ciascuna delle due terne chiude la partita.",
+            "step": "La fonte calcola con pagamenti che sono il doppio dei numeri di Conway: 14, 0, 8 e 6. Risulta (14 · 8 − 0 · 6)/(14 + 8 − 6) = 112/16 = 7."
+          },
+          "drawn": {
+            "title": "In 4096 partite TTC ne vince circa due terzi",
+            "setting": "I Suoi tre: TCC. La risposta: TTC. 4096 partite con i lanci dall’inizio della pagina.",
+            "reads": "La quota contata delle partite vinte dalla risposta.",
+            "why": "Verifica i lanci estratti con il rapporto 2 : 1. Su 4096 partite la quota oscilla dell’1,1 % del suo valore. È ammesso il triplo."
+          }
+        }
+      },
+      "symbols": {
+        "threeflips_numbers": "numeri di Conway di A e B con sé stesse e tra loro, senza unità",
+        "threeflips_w": "lanci finché A da sola esce per la prima volta, in media",
+        "threeflips_AA": "numero di Conway di A con sé stessa, senza unità",
+        "threeflips_length": "lanci per partita, in media",
+        "threeflips_PB": "probabilità che B esca per prima, senza unità"
+      }
+    }
+  }
+}

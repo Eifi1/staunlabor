@@ -1,0 +1,174 @@
+{
+  "experiments": {
+    "papertowel": {
+      "at": {
+        "dish": "En un plato con agua hay un tubo de vidrio muy estrecho y una tira de papel. Nadie bombea y, sin embargo, el agua sube en ambos.",
+        "play": "Usted deja correr el tiempo y ve dónde es más rápida el agua y dónde llega más alto. Después cambia el ancho del tubo, el secado del papel y lo bien que moja el agua."
+      },
+      "view_scene": "Tubo de vidrio y tira de papel en un plato, con el agua a distinta altura en cada uno, y al lado una regla",
+      "view_height": "Altura del agua en el papel a lo largo del tiempo, junto a la ley de la raíz",
+      "view_width": "Altura del agua en tubos de vidrio tras un segundo, un minuto y una hora, según su ancho",
+      "play": {
+        "title": "Deje subir el agua",
+        "hint": "Empiece desde el principio y compare el vidrio con el papel. Después haga el tubo más estrecho.",
+        "caption": "Las marcas discontinuas indican dónde termina la subida. Las alturas corresponden a la regla, los anchos no: el tubo está dibujado demasiado ancho.",
+        "chart_caption": "El punto es el tiempo elegido. Solo la curva discontinua sigue subiendo siempre.",
+        "time": "Tiempo en el agua",
+        "time_hint": "Durante la marcha pasan 4 minutos en cada segundo.",
+        "width": "Ancho interior del tubo",
+        "width_hint": "El tubo se dibuja siempre igual de ancho.",
+        "drying": "Secado por cara",
+        "drying_hint": "Es el agua que pierde cada cara del papel mojado. 0 valdría en un recipiente cerrado y húmedo. El valor inicial está elegido, no medido.",
+        "angle": "Ángulo de contacto",
+        "angle_hint": "Es el ángulo con que el agua toca el vidrio y las fibras. Con 0° se extiende del todo, como sobre vidrio limpio. Con 90° ya no sube nada.",
+        "tube_end": "Altura final en el vidrio",
+        "tube_most": "Nueve décimos de ella tras",
+        "paper_end": "Altura final en el papel",
+        "paper_lift": "Papel sin secado",
+        "speed": "El papel sube ahora a",
+        "best": "El más alto ahora: tubo de",
+        "best_note": "{{height}} cm de altura",
+        "status": {
+          "touch": "El vidrio y el papel tocan el agua. Deje correr el tiempo.",
+          "never": "El agua no sube: con 90° su superficie no tira de ella hacia arriba.",
+          "stands": "Tras {{time}} min, el agua está a {{tube}} cm en el vidrio y a {{paper}} cm en el papel.",
+          "climbs": "En el papel sube todavía {{speed}} mm por minuto.",
+          "stops": "En el papel ya casi no sube."
+        }
+      },
+      "scene": {
+        "time": "Tras {{minutes}} min",
+        "tube": "En el vidrio: {{height}} cm",
+        "paper": "En el papel: {{height}} cm",
+        "glass": "Vidrio",
+        "strip": "Papel"
+      },
+      "chart": {
+        "paper": "Agua en el papel (cm)",
+        "root": "Ley de la raíz, sin peso ni secado",
+        "time": "Minutos en el agua",
+        "end": "Altura final (cm)",
+        "hour": "tras 1 hora",
+        "minute": "tras 1 minuto",
+        "second": "tras 1 segundo",
+        "width": "Ancho interior del tubo (mm)"
+      },
+      "model": {
+        "wets": "El agua se adhiere al vidrio limpio y a las fibras del papel. En el borde trepa por ellos, y su superficie se tensa, hundida, de un lado a otro del hueco. Como una piel tensa, tira del agua de abajo, con más fuerza cuanto más estrecho es el hueco. En el tubo, el agua sube hasta que su peso iguala ese tirón.",
+        "jurin": "Es la ley de Jurin: la mitad de ancho, el doble de alto. En un tubo de 0,4 mm de ancho el agua sube 7,4 cm; en uno de 0,1 mm, 29,7 cm.",
+        "rubs": "Lo rápido que sube es otra cuestión. El agua roza con la pared, y cuanto más lejos ha llegado, más largo es el tramo en que roza. Si se dejan de lado el peso y el secado, resulta la ecuación de Washburn:",
+        "root": "La altura crece con la raíz del tiempo: para el doble de camino, el agua necesita el cuádruple de tiempo. Y aquí ayuda un tubo ancho, no uno estrecho.",
+        "both": "En el modelo, el papel es un haz de tubitos así. Con el tirón, el peso y el secado juntos:",
+        "balance": "Al tirón a se le restan el peso b·h y el secado c·h². Cuanto más alta está el agua, menos queda. En el papel del comienzo de la página, el primer centímetro tarda 11 s; llegar a 8 cm tarda 18 min.",
+        "drying": "El secado cuenta al cuadrado: un tramo mojado más largo pierde más agua, y esa agua tiene que subir además por más papel. El tirón solo llevaría aquí el agua a 23 cm. Si cada cara pierde 50 g por metro cuadrado y hora, como se ha elegido al comienzo, se queda en 12 cm."
+      },
+      "computed": {
+        "tube_intro": "En el tubo de vidrio, los dos números salen de su radio y del agua. Allí el modelo no deja secar nada.",
+        "tube": "El tirón a crece con el radio; la parte del peso, b, con su cuadrado. a dividido entre b es la altura de Jurin.",
+        "paper_intro": "En el papel, el tirón y la rapidez no corresponden a un mismo tubito. Por eso el modelo toma dos datos: para el tirón, un radio de 64 µm; para la rapidez, 13 cm en 30 min.",
+        "paper": "Sin peso ni secado, el agua tarda en el papel 248 veces más que en un tubo liso de 64 µm de radio. Los caminos del papel son tortuosos y, a trechos, estrechos.",
+        "solved": "Así se puede calcular con exactitud el tiempo hasta cada altura; h₁ es la altura final. Sin secado queda −(h₁·ln(1 − h/h₁) + h)/b. La página halla la altura en un momento dado partiendo una y otra vez por la mitad el intervalo posible.",
+        "sources": "El papel de aquí es de laboratorio (Whatman, grado 1), no de cocina; para uno de cocina no hemos encontrado datos así. R. S. Chandra Murthy y N. Kumar determinaron el radio a partir de la subida de etanol en papel de filtro de este grado. La rapidez es la del agua en papel de cromatografía del mismo grado y del mismo grosor, 0,18 mm. El modelo trata ambos como el mismo papel.",
+        "unsure": "No hemos encontrado ninguna medición de esta misma subida. Suponer que el papel se seca igual en todas partes es tosco: en un experimento anterior del que informan los mismos autores, un modelo así dio una altura un 35 % demasiado grande, aproximadamente. En el suyo propio, el etanol se detuvo a 15 mm; el tirón solo lo habría llevado a 88 mm.",
+        "left_out": "Se han dejado fuera: la inercia del agua (según nuestra estimación, en tubos de más de 0,95 mm de ancho sobrepasa la altura final; por eso el control termina en 0,9 mm), los huecos que más arriba quedan vacíos, el hinchamiento de las fibras y las corrientes de aire. El agua está a 20 °C."
+      },
+      "sweet": {
+        "answer": "Porque está lleno de huecos estrechos y el agua se adhiere a sus fibras. En cada hueco, el agua se tensa, hundida, de fibra a fibra, y esa superficie tira de ella hacia delante. El papel no bombea. Solo necesita fibras que el agua moje.",
+        "trade": "Los huecos estrechos tiran más, pero frenan todavía más. En un tubo ancho el agua llega enseguida a la meta, solo que la meta está baja. En uno estrecho está alta, y el agua sigue mucho tiempo en camino. Por eso, en cada momento, el agua está más alta en un tubo distinto.",
+        "caption": "Altura del agua en tubos de vidrio de distinto ancho en tres momentos. Cada curva tiene su cima en un ancho distinto.",
+        "best": "Tras un segundo, en el modelo va en cabeza el tubo de 0,34 mm de ancho, con casi 6 cm. Tras un minuto es uno de 0,086 mm con 22 cm; tras una hora, uno de 0,022 mm con 87 cm. Así que en 60 veces más tiempo el agua no llega ni a cuatro veces más alto, incluso en el mejor tubo de cada momento.",
+        "paper": "El papel es más lento que cualquiera de estos tubos. Nuestro papel de laboratorio tira como un tubo de 0,13 mm de ancho, pero el agua avanza en él tan despacio como en uno liso de 0,0005 mm. A cambio tiene muchísimos caminos en paralelo: un metro cuadrado contiene 86 g de agua.",
+        "home": "Puede comprobarlo en casa: cuelgue una tira de papel de cocina con el extremo inferior en el agua y marque cada minuto el borde mojado. Las marcas quedan cada vez más juntas. A qué altura quedan depende del papel.",
+        "tree": "También en el árbol cuelga el agua de superficies hundidas, allí a más de cien metros de altura:",
+        "pen": "Lo que el agua arrastra por el papel se separa por el camino:"
+      },
+      "symbols": {
+        "H": "la altura final, limitada solo por el peso",
+        "gamma": "la tensión superficial del agua",
+        "theta": "el ángulo de contacto entre el agua y la pared",
+        "rho": "la densidad del agua",
+        "g": "la aceleración de la gravedad",
+        "r": "el radio interior del tubo",
+        "h": "la altura a la que está el agua",
+        "eta": "la viscosidad del agua",
+        "t": "el tiempo en el agua",
+        "a": "el tirón de la superficie, dividido entre el rozamiento",
+        "b": "la parte del peso",
+        "c": "la parte del secado",
+        "L": "hasta dónde llega el agua en el tiempo indicado, 0,13 m",
+        "T": "ese tiempo, 1800 s",
+        "R": "el radio según el cual tira el papel",
+        "e": "el agua que pierde una cara del papel",
+        "phi": "la proporción de huecos en el papel, 0,48",
+        "d": "el grosor del papel",
+        "h1": "la altura final con peso y secado",
+        "h2": "una segunda longitud de la misma ecuación, sin significado propio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "papertowel": {
+          "jurin": {
+            "title": "Tubo de 0,4 mm de ancho: 7,4 cm",
+            "setting": "Tubo de vidrio de 0,4 mm de ancho interior, ángulo de contacto 0°.",
+            "reads": "La altura final en el vidrio.",
+            "why": "Comprueba la ley de Jurin en un tubo que nombra la propia fuente. Los 7,4 cm salen de su fórmula: 1,48·10⁻⁵ m² entre 0,2 mm. En su texto los redondea aún más, a 70 mm. También el 1,48 está redondeado, por eso se admite medio por ciento de desviación."
+          },
+          "quarter": {
+            "title": "Un cuarto del tiempo, medio camino: 6,5 cm",
+            "setting": "Papel tras 7,5 min, sin peso ni secado.",
+            "reads": "La curva discontinua del gráfico.",
+            "why": "Comprueba la ley de la raíz en el papel.",
+            "step": "En 30 min el agua recorre 13 cm. El camino crece con la raíz del tiempo, así que un cuarto del tiempo da la mitad."
+          },
+          "most": {
+            "title": "Nueve décimos en el vidrio: 2,27 min",
+            "setting": "Tubo de vidrio de 0,1 mm de ancho interior, ángulo de contacto 0°.",
+            "reads": "Cuándo alcanza el agua en el vidrio nueve décimos de la altura final.",
+            "why": "Comprueba la rapidez en el tubo cuando cuenta el peso.",
+            "step": "Con el peso, el tiempo hasta la fracción y de la altura final es 8ηH/(ρgr²) por (−y − ln(1 − y)). Para y = 0,9 el paréntesis vale ln 10 − 0,9."
+          },
+          "lift": {
+            "title": "Papel sin secado: 23,2 cm",
+            "setting": "Papel, secado 0, ángulo de contacto 0°.",
+            "reads": "La altura final en el papel.",
+            "why": "Comprueba hasta dónde alcanza por sí solo el tirón del papel.",
+            "step": "En la ley de Jurin se pone el radio de 64 µm que la fuente da para papel de este grado."
+          },
+          "drying": {
+            "title": "El secado termina la subida: 11,9 cm",
+            "setting": "Papel que pierde por cada cara 50 g por hora y metro cuadrado.",
+            "reads": "La altura final en el papel.",
+            "why": "Comprueba que el secado termina la subida antes que el peso.",
+            "step": "Al final ya no sube nada, así que a = b·h + c·h². Es una ecuación de segundo grado con una solución positiva."
+          },
+          "climb": {
+            "title": "Papel tras diez minutos: 6,42 cm",
+            "setting": "Vidrio y papel del comienzo de la página, tras 10 min.",
+            "reads": "La altura del agua en el papel.",
+            "why": "Comprueba todo el modelo del papel por un segundo camino de cálculo. No es una medición.",
+            "step": "El camino se divide en trozos cortos y se suma el tiempo de cada uno. Se busca la altura en la que se han reunido 600 s."
+          }
+        }
+      },
+      "symbols": {
+        "papertowel_H": "la altura final, limitada solo por el peso",
+        "papertowel_r": "el radio interior del tubo",
+        "papertowel_t": "el tiempo en el agua",
+        "papertowel_h": "la altura a la que está el agua",
+        "papertowel_gamma": "la tensión superficial del agua",
+        "papertowel_rho": "la densidad del agua",
+        "papertowel_g": "la aceleración de la gravedad",
+        "papertowel_a": "el tirón de la superficie, dividido entre el rozamiento",
+        "papertowel_b": "la parte del peso",
+        "papertowel_c": "la parte del secado",
+        "papertowel_L": "el camino del agua en el tiempo indicado",
+        "papertowel_T": "el tiempo indicado",
+        "papertowel_eta": "la viscosidad del agua",
+        "papertowel_R": "el radio según el cual tira el papel",
+        "papertowel_h1": "la altura final con peso y secado",
+        "papertowel_x": "cada altura del camino hacia arriba"
+      }
+    }
+  }
+}

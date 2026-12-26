@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "bonfire": {
+      "at": {
+        "fire": "Un grand feu de bois brûle par une nuit froide. Quelqu’un se tient devant et regarde les flammes. Le visage devient brûlant, et le froid entre par le dos.",
+        "page": "Rapprochez la personne du feu ou éloignez-la, et voyez quel côté gagne de la chaleur et lequel en perd. Placez aussi une planche entre les deux."
+      },
+      "view_fire": "En haut, un feu et une personne devant, vus de côté ; en bas, le corps vu d’en haut avec des barres pour les gains et les pertes",
+      "view_distance": "Ce que l’avant absorbe et ce que la peau perd selon la distance au feu",
+      "view_round": "Ce que la peau absorbe et perd tout autour du corps, de l’avant vers l’arrière",
+      "view": {
+        "above": "Le corps vu d’en haut",
+        "front": "devant",
+        "back": "derrière",
+        "gains": "gagne de la chaleur",
+        "loses": "perd de la chaleur"
+      },
+      "chart": {
+        "gain": "la peau absorbe du feu",
+        "loss": "la peau perd",
+        "way": "distance au feu en m",
+        "round": "Tout autour du corps",
+        "side": "côté",
+        "caption": "D’une ligne horizontale à la suivante, c’est dix fois plus. Là où les courbes se croisent, l’avant cesse tout juste de gagner. Le point, c’est vous. La planche n’est pas comptée ici.",
+        "round_caption": "Tout autour du corps, avec votre feu et votre distance, sans planche. La partie colorée est ce que la peau absorbe de plus que ce qu’elle perd."
+      },
+      "play": {
+        "title": "Devant le grand feu",
+        "hint": "Changez la distance, le feu et l’air. Les chiffres valent pour un mètre carré de peau nue.",
+        "between": "Entre le feu et la personne",
+        "free": "rien",
+        "board": "une planche",
+        "go_even": "Jusqu’à l’équilibre devant",
+        "distance": "Distance au feu",
+        "distance_hint": "Du bord du feu jusqu’à la peau.",
+        "width": "Largeur du feu",
+        "width_hint": "Nous supposons que chaque mètre carré de sol brûle avec la même force. Un feu plus large donne donc plus de chaleur et a des flammes plus hautes.",
+        "height": "Hauteur du point sur le corps",
+        "height_hint": "0 m, ce sont les pieds, 1,5 m le visage. Le point clair du dessin montre l’endroit.",
+        "air": "Température de l’air",
+        "air_hint": "Les alentours vers lesquels la peau rayonne sont pris aussi froids que l’air.",
+        "wind": "Vent",
+        "wind_hint": "Un grand feu aspire lui-même de l’air. Nous ne calculons pas ce courant, mais vous pouvez le régler ici.",
+        "caption": "En haut, le feu et la personne à la même échelle ; en bas, le corps vu d’en haut, tourné à gauche vers le feu. La barre la plus longue a toujours la même longueur.",
+        "arrives_tile": "Arrive devant",
+        "loss_tile": "Perte de chaque côté",
+        "turning_tile": "Si l’on tourne sans cesse",
+        "even_tile": "Équilibre devant à",
+        "heat_tile": "Chaleur du feu",
+        "flame_tile": "Hauteur des flammes",
+        "view_tile": "Part de la vue prise par les flammes",
+        "nowhere": "nulle part",
+        "status": {
+          "board": "La planche arrête le rayonnement. L’avant perd maintenant autant que le dos : {{loss}} W/m².",
+          "even": "Ici, l’avant est tout juste à l’équilibre : le feu remplace à peu près les {{loss}} W/m² que perd la peau. Le dos ne reçoit rien et se refroidit.",
+          "cold": "Cela ne suffit pas : devant, la peau absorbe {{taken}} W/m² et perd {{loss}} W/m². Les deux côtés se refroidissent, le dos plus vite.",
+          "warm": "Devant, la peau absorbe {{taken}} W/m² et perd {{loss}} W/m². Jusqu’à {{angle}}° vers le côté elle gagne de la chaleur, au-delà elle en perd.",
+          "strong": "Devant arrivent {{arrives}} W/m², et chaque côté perd {{loss}} W/m². Pour les feux de liquides et de gaz, le ministère américain du logement HUD prend 1400 W/m² comme repère pour les personnes.",
+          "burns": "Devant arrivent {{arrives}} W/m², et le dos perd tout de même {{loss}} W/m². Un tableau de l’association américaine de protection incendie NFPA indique des brûlures à partir de 2500 W/m² si cela dure longtemps."
+        }
+      },
+      "sweet": {
+        "answer": "Parce que la chaleur arrive sous forme de rayonnement, et que celui-ci va tout droit, comme la lumière. Le dos ne voit pas le feu, il n’en reçoit donc rien. Mais il perd autant que le visage. Dans notre modèle, la peau de devant, à 5 m d’un feu large de 1 m, absorbe 1080 W/m² et en perd 259. Derrière, il ne reste que la perte.",
+        "air": "L’air n’aide guère. Dans notre modèle, 35 % de la chaleur du feu part en rayonnement, et les autres 65 % montent avec l’air chaud. Autour de la personne, l’air reste aussi froid que la nuit. C’est pourquoi, avec la planche entre les deux, il fait aussitôt froid devant aussi.",
+        "side": "Entre les deux, le passage est progressif : plus le rayonnement arrive de biais, plus il se répartit sur la peau. Dans l’exemple, la peau gagne jusqu’à 76° vers le côté, puis la perte l’emporte. Tout à fait de côté, elle absorbe encore 24 W/m².",
+        "way": "Quelques pas changent beaucoup. À une distance double, il arrive environ un quart : 1102 W/m² à 5 m, 301 à 10 m. À 10,7 m, l’avant est tout juste à l’équilibre. Par un vent de 1 m/s, il faut s’approcher à 7,9 m pour cela.",
+        "turn": "Que faire ? Tourner. Dans l’exemple, celui qui tourne sans cesse gagne 85 W/m² en moyenne sur tous les côtés. Le dos reçoit sa part, et le visage chauffe moins.",
+        "link_hotspot": "Ici aussi, la main sent un rayonnement qui traverse de l’air frais :"
+      },
+      "model": {
+        "intro": "Pour chaque côté du corps, nous calculons deux choses : le rayonnement qui arrive et ce que la peau cède. Nous prenons le feu comme un cylindre de flammes debout qui rayonne partout avec la même force.",
+        "flame": "Voici la hauteur de la flamme d’un feu rond, d’après la norme de sécurité incendie EN 1991-1-2. Une partie de la chaleur la quitte en rayonnement, répartie également sur le côté et le dessus du cylindre.",
+        "flame_numbers": "Dans notre modèle, un mètre carré de sol donne 1270 kW. C’est ce qu’a donné une pile de bois en feu dans le laboratoire de l’institut américain NIST à son moment le plus vif. Un feu large de 1 m a alors environ 1000 kW et des flammes de 2,7 m, dont chaque mètre carré rayonne 38 kW. Pour la part rayonnée, nous prenons 35 %. Le NIST donne 30 à 40 % pour des feux larges de 4 m au plus environ, mais pour des liquides et des gaz, pas pour du bois.",
+        "view": "Ce qui arrive sur la peau dépend de la part de sa vue que remplissent les flammes. Le rayonnement qui arrive de biais compte moins.",
+        "view_numbers": "Dans l’exemple, à 5 m, le feu remplit 2,9 % de la vue du visage. Des 38 kW/m² de la flamme, il reste 1102 W/m². Quand la peau se détourne, cette part baisse, et derrière elle est nulle.",
+        "loss": "La peau perd de la chaleur vers l’air qui passe le long d’elle, et par son propre rayonnement invisible.",
+        "loss_numbers": "À 5 °C et sans vent, ce sont 98 W/m² vers l’air et 161 W/m² par rayonnement, 259 en tout. Il suffit d’un vent de 1 m/s pour arriver à 458.",
+        "balance": "Le bilan de chaque côté : ce qu’il absorbe moins ce qu’il perd. L’angle dit de combien l’endroit est détourné du feu.",
+        "balance_numbers": "Dans l’exemple, c’est +821 W/m² devant et −259 W/m² derrière.",
+        "real": "Est-ce juste ? Le NIST a mesuré 477 W/m² à 5 m du milieu de la pile de bois, en moyenne sur deux minutes autour du moment le plus vif. Notre modèle donne 531, soit 11 % de trop. Cela tient en partie à la comparaison : nous calculons avec la valeur la plus haute, 396 kW, alors que la moyenne des deux minutes était de 377. Avec elle, le modèle donnerait 504, soit 6 % de trop. C’est un seul essai, et sa chaleur est déjà dans le modèle : il ne met à l’épreuve que la flamme, la part rayonnée et la distance.",
+        "link_chill": "Comment le vent prend la chaleur de la peau :",
+        "link_thermos": "Comment arrêter aussi le rayonnement :"
+      },
+      "computed": {
+        "how": "Ici, le temps ne passe pas, il n’y a donc pas d’équation différentielle. Pour chaque direction vers le côté, nous calculons exactement jusqu’où la flamme monte et descend. Puis nous additionnons sur la largeur de la flamme en 64 pas.",
+        "sum": "La part de la vue prise par la flamme, comme somme sur sa largeur. Pour la hauteur, il existe une formule toute faite.",
+        "sources": "La distance d’équilibre devant et l’angle sont cherchés en divisant sans cesse par deux. Pour l’air calme, nous prenons 3,4 W/(m²·K), pour le vent 10,3 fois la vitesse à la puissance 0,6. Les deux ont été mesurés sur un mannequin chauffé. La peau est à 307 K, soit 34 °C.",
+        "left_out": "Laissés de côté : les vêtements et la chaleur que le corps fournit de l’intérieur ; le fait que la peau se réchauffe ; les braises au sol ; le vacillement, et le vent qui incline les flammes ; le fait qu’on voit à travers des flammes minces ; le ciel, qui rayonne souvent plus froid que l’air ; le sol et les autres personnes, qui rayonnent aussi. Qu’un feu plus large brûle aussi fort par mètre carré est notre hypothèse."
+      },
+      "symbols": {
+        "L": "hauteur de la flamme",
+        "D": "largeur du feu",
+        "Q": "chaleur que le feu donne par seconde",
+        "E": "rayonnement par mètre carré de flamme",
+        "chi": "part de la chaleur qui part en rayonnement, 0,35",
+        "q": "rayonnement qui arrive sur la peau",
+        "F": "part de la vue de la peau prise par les flammes (facteur de forme)",
+        "Omega": "angle solide que remplissent les flammes",
+        "omega": "petite partie de l’angle solide",
+        "beta": "angle entre le rayon et la perpendiculaire à la peau",
+        "V": "perte de la peau",
+        "h": "transfert de chaleur vers l’air",
+        "TH": "température de la peau, 307 K",
+        "TL": "température de l’air",
+        "eps": "part que la peau absorbe et rayonne, 0,98",
+        "sigma": "constante de Stefan-Boltzmann, 5,670·10⁻⁸",
+        "B": "bilan de la peau",
+        "phi": "angle dont l’endroit est détourné du feu",
+        "qphi": "rayonnement qui y arrive",
+        "psi": "direction vers le côté, à partir du milieu du feu",
+        "thetao": "angle de l’horizon jusqu’au bord supérieur de la flamme",
+        "thetau": "angle de l’horizon vers le bas jusqu’à son pied",
+        "c": "contribution de la hauteur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bonfire": {
+          "crib": {
+            "title": "Une pile de bois en feu au NIST : 477 W/m²",
+            "setting": "Feu large de 0,63 m, à 4,69 m du bord, point à 1 m de haut.",
+            "reads": "NIST : une pile carrée de 22 pouces a donné au plus 396 kW. Dans les données, nous lisons 0,477 kW/m² à 5 m de son milieu, en moyenne sur deux minutes autour du moment le plus vif.",
+            "why": "Met le modèle à l’épreuve d’un vrai feu de bois. Il donne 531 W/m², 11 % de plus. Il calcule avec le maximum de 396 kW ; avec 377 kW, la moyenne des deux minutes, ce serait 504, 6 % de plus. La chaleur par mètre carré vient du même essai, la part rayonnée non."
+          },
+          "flame": {
+            "title": "La hauteur de la flamme : 2,69 m",
+            "setting": "Feu large de 1 m.",
+            "reads": "EN 1991-1-2, d’après Molkens : L = −1,02·D + 0,0148·Q^(2/5), avec Q = 997 456 W.",
+            "why": "Vérifie la hauteur de la flamme, dont dépend la taille apparente du feu."
+          },
+          "wind": {
+            "title": "Vent de 2 m/s : 450 W/m² vers l’air",
+            "setting": "Comme au début, mais avec 2 m/s de vent.",
+            "reads": "De Dear et d’autres : h = 10,3·v^0,6. Avec 2 m/s et 28,85 K d’écart, cela fait 450,4 W/m².",
+            "why": "Vérifie ce que le vent prend à la peau. h a été mesuré sur un mannequin chauffé."
+          },
+          "far": {
+            "title": "Un petit feu à 20 m",
+            "setting": "Feu large de 0,3 m, à 20 m, point à mi-hauteur de la flamme.",
+            "reads": "Wikipédia : le facteur de forme d’un petit morceau de surface est cos θ₁·cos θ₂/(π·s²) fois son aire. Ici, les deux angles sont nuls.",
+            "why": "Vérifie la somme sur la flamme là où elle paraît une feuille plate. On admet 1 %, car la flamme est en réalité ronde.",
+            "step": "L’aire est la largeur de la flamme fois sa hauteur. Fois E et divisée par π·d², avec d = 20,15 m jusqu’au milieu, cela donne 7,35 W/m²."
+          },
+          "edge": {
+            "title": "Jusqu’où la peau gagne : 76°",
+            "setting": "Comme au début.",
+            "reads": "Wikipédia : le rayonnement de biais compte avec le cosinus de l’angle. Gain et perte sont égaux quand cos φ = V/(ε·q).",
+            "why": "Vérifie l’angle cherché. La formule est exacte tant que la peau voit encore toute la flamme.",
+            "step": "V/(ε·q) = 259,08/1080,13 = 0,2399, et l’angle qui a ce cosinus est 76,12°."
+          },
+          "turning": {
+            "title": "Si l’on tourne sans cesse : 85 W/m²",
+            "setting": "Comme au début.",
+            "reads": "Wikipédia : le rayonnement de biais compte avec le cosinus de l’angle, et rien ne vient de derrière.",
+            "why": "Vérifie la moyenne de tous les côtés. On admet 1 %, car une partie d’une flamme large se voit encore un peu au-delà du côté.",
+            "step": "Le cosinus, seulement là où il est positif, vaut en moyenne 1/π sur un tour complet. Donc 1080,13/π − 259,08 = 84,7 W/m²."
+          }
+        }
+      },
+      "symbols": {
+        "bonfire_q": "rayonnement qui arrive devant",
+        "bonfire_E": "rayonnement par mètre carré de flamme",
+        "bonfire_F": "part de la vue prise par les flammes",
+        "bonfire_D": "largeur du feu",
+        "bonfire_L": "hauteur de la flamme",
+        "bonfire_Q": "chaleur que le feu donne par seconde",
+        "bonfire_V": "perte de la peau",
+        "bonfire_eps": "part que la peau absorbe, 0,98",
+        "bonfire_chi": "part rayonnée de la chaleur, 0,35",
+        "bonfire_VL": "perte vers l’air",
+        "bonfire_v": "vent",
+        "bonfire_TH": "température de la peau, 307 K",
+        "bonfire_TL": "température de l’air",
+        "bonfire_d": "distance au milieu du feu",
+        "bonfire_phi": "angle jusqu’où la peau gagne",
+        "bonfire_B": "bilan moyen de tous les côtés"
+      }
+    }
+  }
+}

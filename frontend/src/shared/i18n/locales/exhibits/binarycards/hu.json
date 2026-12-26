@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "binarycards": {
+      "at": {
+        "cards": "Valaki gondol egy számra 1 és 63 között. Hat kártya van előtte, mindegyiken 32 szám, és csak annyit mond meg, melyeken szerepel az övé. A bűvész máris kimondja.",
+        "here": "Itt a kártyák varázsolnak. Gondoljon egy számra, és érintse meg az összes kártyát, amelyen rajta van. Utána nézze meg a trükköt egy nyílt számmal, és jeleztessen rosszul egy kártyát."
+      },
+      "view_cards": "Számokkal teli kártyák egymás mellett",
+      "view_sum": "A jelzett kártyák első számai egymás után fektetve, alattuk minden kártyához egy egyes vagy egy nulla",
+      "view_pattern": "Hat kártya sorokként, a 0 és 63 közötti számok oszlopokként",
+      "view": {
+        "card": "Kártya {{first}}",
+        "yes": "igen",
+        "no": "nem",
+        "wrong_yes": "hibás: igen",
+        "wrong_no": "hibás: nem"
+      },
+      "play": {
+        "title": "Számok kitalálása",
+        "hint": "Minden kártyát az első száma nevez meg. Érintse meg az összes kártyát, amelyen a száma áll, majd mondassa ki.",
+        "mode": "Ki ismeri a számot?",
+        "modes": {
+          "mine": "Csak én",
+          "given": "Mindenki"
+        },
+        "cards": "Kártyák",
+        "cards_hint": "Minden további kártyával kétszer olyan messzire érnek a számok. Ha megváltoztatja a számukat, a választása elölről kezdődik.",
+        "number": "Szám",
+        "number_hint": "Ez a szám be van keretezve minden kártyán, amelyen rajta van.",
+        "slip": "Rosszul jelzett kártya",
+        "slip_none": "nincs",
+        "name": "A szám kimondása",
+        "draw": "Másik szám",
+        "cards_caption": "Színes: jelzett kártyák. A szám kap keretet, amint ismert. Szaggatott: rosszul jelzett kártya.",
+        "sum_caption": "A jelzett kártyák első számai egymás után fektetve. Alattuk 1 az igen, 0 a nem. A vonal a nyílt számot mutatja.",
+        "tiles": {
+          "largest": "legnagyobb szám",
+          "each": "számok kártyánként",
+          "found": "az első számok összege",
+          "off": "összeg mínusz szám",
+          "count": "kártyák a számmal",
+          "alike": "számok ugyanennyi kártyán"
+        },
+        "status": {
+          "think": "Gondoljon egy számra 1 és {{largest}} között, és érintse meg az összes kártyát, amelyen rajta van.",
+          "tapped": "Megérintett kártyák: {{told}}. Ez az összes? Akkor mondassa ki a számot.",
+          "named": "Az Ön száma: {{found}}, ha egyetlen kártyát sem felejtett ki, és feleslegeset sem érintett meg.",
+          "single": "Szám: {{number}}. Csak egy kártyán áll, és az a kártya vele kezdődik.",
+          "sum": "Szám: {{number}}. Kártyái: {{told}}. Összesen: {{found}}.",
+          "nothing": "Hiányzó kártya: {{slip}}. Így egyetlen kártya sincs jelezve. Csak ilyenkor tűnik fel a hiba: minden szám rajta van legalább egy kártyán.",
+          "wrong": "Rosszul jelzett kártya: {{slip}}. Az összeg {{found}}, a szám {{number}}, az eltérés pontosan {{slip}}."
+        }
+      },
+      "sweet": {
+        "answer": "1-től 63-ig minden szám pontosan egyféleképpen adható össze az 1, 2, 4, 8, 16 és 32 számokból, ha egyiket sem vesszük kétszer: a 37 például a 32, a 4 és az 1 összege. A 4-es kártyán pontosan azok a számok állnak, amelyekhez így kell a 4, és így van ez minden kártyával. Aki megnevezi a kártyáit, az összeadandókat nevezi meg. A bűvész már csak összeadja az első számokat.",
+        "caption": "Hat kártya sorokként, a 0 és 63 közötti számok oszlopokként. Ami kitöltött, ott a szám rajta van a kártyán. Nincs két egyforma oszlop. A bekeretezett a 37.",
+        "binary": "Olvassa a 37 oszlopát fentről lefelé, a kitöltöttet 1-nek, az üreset 0-nak: 100101. Így írják a 37-et kettesekkel tízesek helyett, és így tárolja a számítógép. Az igenek és nemek már maguk az egész szám.",
+        "more": "Hatszor igen vagy nem 64 mintát ad: az 1 és 63 közötti számokat és azt, hogy „egyik kártyán sem”. Minden további kártya megduplázza ezt. Tíz ujj, kinyújtva vagy behajlítva, így 1023-ig számol. Húsz kártyával egymillió fölé jutnánk, de mindegyiken több mint félmillió szám állna.",
+        "to_halving": "Itt is elég az igen és a nem, de minden kérdés az utolsó választól függ:"
+      },
+      "model": {
+        "intro": "Az első számok kártyáról kártyára megduplázódnak: 1, 2, 4, 8, 16, 32. Belőlük 63-ig minden szám összerakható, és mindegyik csak egyféleképpen, ha egyiket sem vesszük kétszer.",
+        "sum": "Minden szám első számok összege, mindegyiket legfeljebb egyszer véve. A 37-hez ezek a 32, a 4 és az 1.",
+        "digit": "Egy szám akkor áll egy kártyán, ha a kártya első száma páratlan sokszor fér bele egészben. A 4 kilencszer fér a 37-be, tehát a 37 rajta van a 4-es kártyán. A 8 négyszer, tehát a 8-ason nincs rajta.",
+        "largest": "Az összes első szám együtt eggyel kevesebb, mint a következő, amely még jönne. Hat kártyánál ez 63.",
+        "only": "Miért csak egyféleképpen? Az 1, a 2, a 4, a 8 és a 16 együtt 31. A 32-től kezdve tehát egy számnak kell a 32, egy kisebbnek pedig nincs helye számára. A maradékkal ugyanígy megy tovább a 16-nál, egészen az 1-ig.",
+        "slip": "Ha egy kártyát rosszul jeleznek, az első száma hiányzik az összegből, vagy fölöslegesen van benne. Ha valaki a 37-nél kifelejti a 4-es kártyát, 33 jön ki. A kártyák ezt nem veszik észre, hiszen a 33 is az ő számuk.",
+        "to_hamming": "Egy hetedik kártya, rajta minden számmal, amely a hatból egyen, hármon vagy ötön áll, elárulná, hogy egy kártyát rosszul jeleztek. Hogy melyiket, azt több ilyen próba találja meg:",
+        "leibniz": "Leibniz 1703-ban leírta, hogyan lehet csak 0-val és 1-gyel számolni. Ezzel magyarázta, miért elég az 1, 2, 4, 8 és így tovább számokból egy-egy a legnagyobb kétszeresénél kisebb összes számhoz. A fémvizsgálók így kevés súllyal is boldogultak. Táblázata oszlopaiban a kártyák mintáját is látta: 01, aztán 0011, aztán 00001111, mindig elölről.",
+        "to_adder": "Ugyanezekkel az egyesekkel és nullákkal számolnak a kapcsolók:"
+      },
+      "computed": {
+        "cards": "Az oldal végigmegy minden számon 1-től a legnagyobbig, és elosztja a kártya első számával, a maradékot elhagyva. Ha az eredmény páratlan, a szám a kártyára kerül. A bűvésznek ezt nem kell kiszámolnia, ő csak összead.",
+        "alike": "Ennyi szám áll pontosan m kártyán a K közül. A 37 a hatból hármon áll, ahogyan összesen 20 szám. Az tehát, hogy hány kártya, nem árulja el a számot. Az, hogy melyek, igen.",
+        "left_out": "Kimaradt, ami a mutatványhoz tartozik: a beszéd, a megkevert kártyák, az összevissza álló számok. Ha az első szám már nem elöl áll, akkor is megtalálható, mert a kártyáján ez a legkisebb."
+      },
+      "symbols": {
+        "n": "a gondolt szám",
+        "b": "1, ha a szám rajta van a kártyán, különben 0: b₀ az 1-es, b₅ a 32-es kártyához",
+        "bk": "1, ha a szám rajta van azon a kártyán, amelynek első száma 2ᵏ, különben 0",
+        "k": "a kártya sorszáma 0-tól számolva",
+        "floor": "lefelé kerekítve egész számra",
+        "mod": "a 2-vel való osztás maradéka: páratlan számnál 1, párosnál 0",
+        "K": "a kártyák száma",
+        "found": "a szám, amely kijön",
+        "k_wrong": "a rosszul jelzett kártya sorszáma 0-tól számolva",
+        "A": "hány szám áll ugyanennyi kártyán",
+        "m": "hány kártyán áll a szám",
+        "factorial": "faktoriális: 3! értéke 3 · 2 · 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "binarycards": {
+          "places": {
+            "title": "100101 az 37",
+            "setting": "Hat kártya, szám: 37, minden helyesen jelezve.",
+            "reads": "Az egyesekből és nullákból álló szám azoknak a kettőhatványoknak az összege, amelyeknél 1 áll.",
+            "why": "Az összeget a Wikipédia kidolgozott példáján ellenőrzi: 37."
+          },
+          "leibniz": {
+            "title": "Leibniz 13-asa: nyolc, négy és egy",
+            "setting": "Négy kártya, szám: 13, minden helyesen jelezve.",
+            "reads": "Leibniz, 1703: 1101, vagyis 13, a nyolc, a négy és az egy összege.",
+            "why": "Az összeget egy több mint háromszáz éves példán ellenőrzi: 13."
+          },
+          "largest": {
+            "title": "Öt kártya 31-ig ér",
+            "setting": "Öt kártya.",
+            "reads": "1, 2, 4, 8 és 16 együtt, eggyel kevesebb, mint a 16 kétszerese.",
+            "why": "A legnagyobb számot a közölt összeggel ellenőrzi: 31."
+          },
+          "half": {
+            "title": "Minden kártyán a számok fele áll",
+            "setting": "Hat kártya.",
+            "reads": "Minden kártyán pontosan 32 szám áll az 1 és 63 közöttiekből.",
+            "why": "Azt ellenőrzi, hogyan tölti meg az oldal a kártyákat. A 0-tól számított 64 számnak ez a fele: 32."
+          },
+          "slip": {
+            "title": "Egy kifelejtett kártya: 33 a 37 helyett",
+            "setting": "Hat kártya, szám: 37, a 4-es kártya rosszul jelezve.",
+            "reads": "Az összeg a 4 nélkül.",
+            "why": "Azt ellenőrzi, hogy egy hiba pontosan a kártya első számával változtatja meg az összeget: 33.",
+            "step": "A 100101-ben a 4 helyén álló 1-ből 0 lesz. Marad a 32 és az 1."
+          },
+          "alike": {
+            "title": "Húsz szám áll három kártyán",
+            "setting": "Hat kártya, szám: 37.",
+            "reads": "Ennyi olyan hatjegyű egyes-nulla sor van, amelyben pontosan három egyes áll.",
+            "why": "A binomiális együtthatót kézi számlálással ellenőrzi: 20.",
+            "step": "A forrás a binomiális együtthatót tíz jegyre és három egyesre adja meg. Hat jegyre: három kártyát egymás után 6 · 5 · 4 módon lehet kiválasztani, ezt osztjuk a 3 · 2 · 1 sorrenddel."
+          }
+        }
+      },
+      "symbols": {
+        "binarycards_n": "a gondolt szám",
+        "binarycards_found": "a szám, amely kijön",
+        "binarycards_N": "a kártyák legnagyobb száma",
+        "binarycards_E": "számok egy kártyán",
+        "binarycards_A": "számok ugyanennyi kártyán"
+      }
+    }
+  }
+}

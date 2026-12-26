@@ -2016,7 +2016,7 @@ topic. The rows were written from memory; the builders rewrite them after readin
 | 781 | The city gives its heat back at night (warmcity) | At midnight the town centre is degrees warmer than the field. | Wikipedia 'Urban heat island' | heat, earth | – |
 | 782 | The shadow with a halo (glory) | From the plane one sees one's shadow on the cloud, ringed in colour. | Wikipedia 'Glory (optical phenomenon)', 'Corona (optical phenomenon)' | light, earth | – |
 | 783 | The door that shuts gently (doorcloser) | Too little oil slams it, too much takes for ever. | Wikipedia 'Door closer', 'Damping' | oscillation, technique | – |
-| 784 | The fire that melts iron (thermite) | Aluminium takes the oxygen from rust, and white-hot iron runs out. | Wikipedia 'Thermite', 'Exothermic welding' | chemistry, heat, energy | – |
+| 784 | The brown crust (crust) | Boiled meat stays grey; at 140 degrees it turns brown and smells. | Wikipedia 'Maillard reaction', 'Arrhenius equation' | chemistry, heat | – |
 | 785 | The discus flies farther against the wind (discusthrow) | A headwind carries the discus some metres farther. | Wikipedia 'Discus throw', 'Lift (force)' | angular_momentum, flow | – |
 | 786 | Three degrees warmer every hundred metres (warmrock) | A kilometre down a tunnel, one works at 40 degrees. | Wikipedia 'Geothermal gradient', 'Gotthard Base Tunnel' | earth, heat, energy | – |
 | 787 | The island with an endless shore (kochisland) | Each step adds a third to the edge, and it still fits on a stamp. | Wikipedia 'Koch snowflake', 'Fractal dimension', 'L-system' | geometry, information | – |

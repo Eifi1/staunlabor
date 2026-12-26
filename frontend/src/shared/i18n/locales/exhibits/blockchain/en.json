@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "blockchain": {
+      "view_chain": "Five blocks one under another, each naming the fingerprint of the block before",
+      "view_race": "How likely the forger is still to catch up, by the number of the others’ blocks",
+      "at": {
+        "book": "A cash book with five entries, each in a block of its own. From everything in a block a long number is worked out, its fingerprint. The next block names that number. So every block hangs on the one before: that is a blockchain, a chain of blocks.",
+        "here": "Forge an old entry: its amount gets one naught more. Then let the forger mend the chain and watch where the crack goes."
+      },
+      "play": {
+        "title": "Forge and mend",
+        "hint": "Choose the entry to be forged. Once running, the forger makes block after block anew; “Mend a block” does the next one at once. Starting over takes the forgery back.",
+        "step": "Mend a block",
+        "altered": "Forged entry",
+        "none": "none",
+        "caption": "At the bottom left of each block is the fingerprint it names for the block before, at the bottom right its own, the first 8 of 64 characters each. What no longer fits is dashed.",
+        "bits": "Zeros asked for",
+        "bits_hint": "A fingerprint must begin with so many zero bits, or the block does not count. Each one more doubles the work.",
+        "share": "Forger’s computing power",
+        "share_hint": "His share of the computing power of all who work on the chain.",
+        "behind": "The others’ blocks",
+        "behind_hint": "So many blocks the others have found since he began a chain of his own.",
+        "tries_mean": "tries per block, on average",
+        "to_remake": "blocks he has to make anew",
+        "spent": "his tries so far",
+        "tries_forged": "his tries until everything fits",
+        "bits_turned": "turned over in the forged block, of {{all}}",
+        "status": {
+          "whole": "Everything fits: each block names the fingerprint of the block before.",
+          "idle": "Block {{block}} no longer fits its content: the new fingerprint does not begin with enough zeros.",
+          "crack": "The crack is before block {{block}}: it still names the old fingerprint of block {{old}}.",
+          "working": "The forger makes block {{block}} anew: try {{tries}}.",
+          "forged": "No crack any more, after {{tries}} tries. But the chain ends differently from everybody else’s.",
+          "last": "No crack: with no zeros asked for, a forgery in the last block does not show in the chain itself. But the chain ends differently from everybody else’s."
+        },
+        "race": {
+          "level": "While the others have not found a block, the forger is level with them.",
+          "sure": "With {{share}} % of the computing power the forger makes up any lead sooner or later, in this model.",
+          "below": "Computing power {{share}} %, the others’ blocks: {{blocks}}. The forger’s chance of still catching up is below {{chance}} %.",
+          "chance": "Computing power {{share}} %, the others’ blocks: {{blocks}}. The forger’s chance of still catching up is {{chance}} %."
+        }
+      },
+      "scene": {
+        "nonce": "nonce",
+        "before": "before",
+        "own": "own",
+        "others": "The end in all other copies"
+      },
+      "chart": {
+        "blocks": "the others’ blocks since he began",
+        "caption": "How likely the forger ever is to catch up with the others. Each line further down is a hundred times less; the dashed one is one in a thousand. A triangle at the lower edge means less still."
+      },
+      "model": {
+        "intro": "A fingerprint, also called a hash, turns any text into a number of fixed length. Here it is SHA-256: 256 bits, written as 64 characters. The same text always gives the same number. Change one character, and about half of the bits turn over; in the second entry, with the zeros the page starts with, it is 132.",
+        "print": "A block’s fingerprint depends on everything in it, the fingerprint before included. That is why the last one carries the whole chain.",
+        "work_intro": "Working out a fingerprint costs next to nothing. To make forging cost something, the chain asks for zeros at the beginning. Nobody knows which nonce, a number to try, leads there; they have to be tried in turn. Whether the result is right anyone can see with a single calculation.",
+        "work": "Each try hits with the chance w. With 8 zeros a block takes 256 tries on average, with 12 it is 4096.",
+        "remake": "Whoever forges block k has to make it and all after it anew. For the second of five that is 4 blocks, 1024 tries on average; on this page it happens to be 735.",
+        "race_intro": "In a network of computers the others go on working meanwhile, and the chain that counts is the one with the most work in it. The forger has to catch up with it. Satoshi Nakamoto worked this out in the paper on Bitcoin in 2008.",
+        "ruin": "So likely is he ever to make up a gap of d blocks, as long as he has less than half of the computing power. It is the sum of the gambler who loses his money.",
+        "energy": "This safety costs electricity, since everybody computes in a race. The Cambridge Centre for Alternative Finance put Bitcoin’s use at 138 TWh a year in its report of 2025, about 0.5 % of the world’s electricity. Other blockchains draw lots for who makes the next block, by money put down instead of by computing; that takes far less.",
+        "history": "The chain is older than Bitcoin. In 1991 Stuart Haber and W. Scott Stornetta described how to string documents together so that nobody can backdate them. From 1995 their company had the fingerprints printed in the New York Times every week: a copy nobody can call back."
+      },
+      "computed": {
+        "steps": "The fingerprints are real: your browser computes SHA-256 and counts the nonce of each block up from naught until there are zeros enough. The forger makes 1000 tries a second here, so that one can watch. The chance in the race is worked out, not drawn by lot.",
+        "chance": "The chance that the forger ever draws level once the others have found z blocks. Half of it is the chance that he is the first to have z blocks himself; the other half, that he catches up later.",
+        "numbers": "With 10 % of the computing power and 6 blocks it is 0.059 %, with 30 % already 15.6 %. Nakamoto assumed that the others take exactly the average time, and got 0.024 % for the first case, which is too little. Cyril Grunspan and Ricardo Pérez-Marco worked it out exactly in 2017; their formula gives the same as this one.",
+        "left_out": "Left out are the signatures that settle who may pay at all, the network with its delays, and the reward for new blocks. Real blocks hold many payments. Bitcoin keeps adjusting the difficulty so that a block turns up every ten minutes on average."
+      },
+      "sweet": {
+        "answer": "A blockchain is a list in which every entry contains the fingerprint of the one before, and of which many people hold a copy. It does not prevent forgery. It makes it visible and dear.",
+        "crack": "A forgery makes a single crack. Mending it changes the fingerprint, and the crack is one block further on. In the end the chain is whole again, only it ends differently. Whoever knows the last number of the true chain notices at once.",
+        "wait": "What makes it dear is the work in each block. The more blocks lie on top of an entry, the worse the chances of still replacing it. They never become naught.",
+        "table": {
+          "caption": "So many blocks it takes until the forger’s chance of catching up is below one in a thousand",
+          "share": "his computing power",
+          "blocks": "blocks",
+          "never": "never"
+        },
+        "limits": "From half of the computing power on, no waiting helps. And the chain only guards what is in it: if an entry was wrong from the start, it keeps that just as faithfully.",
+        "ruin_link": "The same sum at the gaming table:",
+        "padlock_link": "How to lock something while everybody watches:"
+      },
+      "symbols": {
+        "h": "fingerprint of block i",
+        "before": "fingerprint of the block before",
+        "H": "rule for the fingerprint, SHA-256",
+        "i": "number of the block",
+        "e": "its entry",
+        "x": "its nonce, the number tried",
+        "w": "chance that a try hits",
+        "b": "zeros asked for at the beginning",
+        "N": "tries per block on average",
+        "Nk": "tries on average if block k is forged",
+        "n": "number of blocks",
+        "k": "number of the forged block",
+        "a": "chance of ever making up d blocks",
+        "d": "gap in blocks",
+        "q": "the forger’s share of the computing power",
+        "p": "the others’ share",
+        "P": "chance of ever catching up",
+        "z": "the others’ blocks since he began",
+        "j": "the others’ blocks by the time he has z himself"
+      }
+    },
+    "checks": {
+      "cases": {
+        "blockchain": {
+          "abc": {
+            "title": "The fingerprint of “abc”",
+            "setting": "The text “abc”, without a chain.",
+            "reads": "The first 8 of the 64 characters, read as a number.",
+            "why": "Checks the calculation against the example of NIST, the American standards agency. A single wrong bit would give quite another number."
+          },
+          "half": {
+            "title": "One naught more, half the bits new",
+            "setting": "8 zeros, entry 2 forged.",
+            "reads": "Bits turned over in the fingerprint.",
+            "why": "Checks that the fingerprint is as if drawn by lot. 256 tosses of a coin scatter by 8 around the half; twice that is allowed."
+          },
+          "ten": {
+            "title": "The race with a tenth",
+            "setting": "10 % of the computing power, 6 blocks.",
+            "reads": "Chance of ever catching up.",
+            "why": "Checks the sum against the published table: 0.0005914."
+          },
+          "thirty": {
+            "title": "The race with three tenths",
+            "setting": "30 % of the computing power, 10 blocks.",
+            "reads": "Chance of ever catching up.",
+            "why": "Checks the sum against the published table: 0.0651067."
+          },
+          "wait": {
+            "title": "How long to wait?",
+            "setting": "40 % of the computing power.",
+            "reads": "Blocks until the chance is below one in a thousand; they are in the table of the trick.",
+            "why": "Checks the search for the first block below the threshold against the published table: 133."
+          },
+          "tries": {
+            "title": "Tries for 8 zeros",
+            "setting": "8 zeros asked for.",
+            "reads": "Tries per block on average.",
+            "why": "Checks the power of two against the mean counted out: 256.",
+            "step": "Every fingerprint is equally likely, so it begins with 8 zeros with the chance w. It takes exactly j tries if j − 1 miss and one hits. Each number j times its chance, all added up, is the mean."
+          }
+        }
+      },
+      "symbols": {
+        "blockchain_H": "rule for the fingerprint, SHA-256",
+        "blockchain_n": "bits turned over on average",
+        "blockchain_P": "chance of ever catching up",
+        "blockchain_q": "the forger’s share of the computing power",
+        "blockchain_p": "the others’ share",
+        "blockchain_z": "the others’ blocks since he began",
+        "blockchain_k": "the forger’s blocks in that time",
+        "blockchain_N": "tries per block on average",
+        "blockchain_j": "number of tries",
+        "blockchain_w": "chance that a try hits"
+      }
+    }
+  }
+}

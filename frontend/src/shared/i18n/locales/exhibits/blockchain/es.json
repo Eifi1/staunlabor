@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "blockchain": {
+      "view_chain": "Cinco bloques uno bajo otro; cada uno cita la huella del bloque anterior",
+      "view_race": "Probabilidad de que el falsificador aún alcance a los demás, según el número de bloques de estos",
+      "at": {
+        "book": "Un libro de caja con cinco apuntes, cada uno en su propio bloque. A partir de todo el contenido de un bloque se calcula un número largo, su huella. El bloque siguiente cita ese número. Así cada bloque cuelga del anterior: eso es una blockchain, una cadena de bloques.",
+        "here": "Falsifique un apunte antiguo: el importe recibe un cero más. Después deje que el falsificador repare la cadena y observe adónde va la grieta."
+      },
+      "play": {
+        "title": "Falsificar y reparar",
+        "hint": "Elija el apunte que se falsifica. En marcha, el falsificador rehace bloque tras bloque; «Reparar bloque» rehace el siguiente al instante. Volver al principio deshace la falsificación.",
+        "step": "Reparar bloque",
+        "altered": "Apunte falsificado",
+        "none": "ninguno",
+        "caption": "Abajo a la izquierda de cada bloque está la huella que cita del bloque anterior; abajo a la derecha, la suya: los 8 primeros de 64 caracteres. Con trazos, lo que ya no encaja.",
+        "bits": "Ceros exigidos",
+        "bits_hint": "Una huella debe empezar por tantos bits a cero; si no, el bloque no vale. Cada uno más duplica el trabajo.",
+        "share": "Potencia del falsificador",
+        "share_hint": "Su parte de la potencia de cálculo de todos los que trabajan en la cadena.",
+        "behind": "Bloques de los demás",
+        "behind_hint": "Los bloques que los demás han hallado desde que él empezó su propia cadena.",
+        "tries_mean": "intentos por bloque, de media",
+        "to_remake": "bloques que debe rehacer",
+        "spent": "sus intentos hasta ahora",
+        "tries_forged": "sus intentos hasta que todo encaja",
+        "bits_turned": "cambiados en el bloque falsificado, de {{all}}",
+        "status": {
+          "whole": "Todo encaja: cada bloque cita la huella del bloque anterior.",
+          "idle": "El bloque {{block}} ya no encaja con su contenido: la nueva huella no empieza por suficientes ceros.",
+          "crack": "La grieta está antes del bloque {{block}}: aún cita la huella antigua del bloque {{old}}.",
+          "working": "El falsificador rehace el bloque {{block}}: intento {{tries}}.",
+          "forged": "Otra vez sin grieta; intentos: {{tries}}. Pero la cadena termina de otro modo que la de todos los demás.",
+          "last": "Sin grieta: si no se exigen ceros, una falsificación en el último bloque no se nota en la propia cadena. Pero la cadena termina de otro modo que la de todos los demás."
+        },
+        "race": {
+          "level": "Mientras los demás no hayan hallado ningún bloque, el falsificador va igualado.",
+          "sure": "Con el {{share}} % de la potencia de cálculo, en este modelo el falsificador recupera tarde o temprano cualquier ventaja.",
+          "below": "Potencia: {{share}} %, bloques de los demás: {{blocks}}. El falsificador aún los alcanza con una probabilidad inferior al {{chance}} %.",
+          "chance": "Potencia: {{share}} %, bloques de los demás: {{blocks}}. El falsificador aún los alcanza con una probabilidad del {{chance}} %."
+        }
+      },
+      "scene": {
+        "nonce": "nonce",
+        "before": "anterior",
+        "own": "propia",
+        "others": "Final en las demás copias"
+      },
+      "chart": {
+        "blocks": "bloques de los demás desde que él empezó",
+        "caption": "Probabilidad de que el falsificador alcance alguna vez a los demás. Cada línea hacia abajo es cien veces menos; la de trazos es uno por mil. Un triángulo en el borde inferior significa todavía menos."
+      },
+      "model": {
+        "intro": "Una huella, también llamada hash, convierte cualquier texto en un número de longitud fija. Aquí es SHA-256: 256 bits, escritos como 64 caracteres. El mismo texto da siempre el mismo número. Si cambia un carácter, cambia más o menos la mitad de los bits; en el segundo apunte, con los ceros iniciales de la página, son 132.",
+        "print": "La huella de un bloque depende de todo lo que contiene, también de la huella anterior. Por eso la última lleva en sí toda la cadena.",
+        "work_intro": "Calcular una huella no cuesta casi nada. Para que falsificar cueste, la cadena exige ceros al principio. Nadie sabe qué nonce, un número de prueba, lleva a ellos; hay que probarlos uno tras otro. Si el resultado es correcto, cualquiera lo ve con un solo cálculo.",
+        "work": "Cada intento acierta con la probabilidad w. Con 8 ceros, un bloque necesita 256 intentos de media; con 12, ya 4096.",
+        "remake": "Quien falsifica el bloque k debe rehacerlo junto con todos los siguientes. Para el segundo de cinco son 4 bloques, 1024 intentos de media; en esta página resultan ser 735.",
+        "race_intro": "En una red de ordenadores los demás siguen trabajando mientras tanto, y vale la cadena que contiene más trabajo. El falsificador debe alcanzarla. Satoshi Nakamoto lo calculó en 2008 en el artículo sobre Bitcoin.",
+        "ruin": "Es la probabilidad de recuperar alguna vez un retraso de d bloques, mientras tenga menos de la mitad de la potencia de cálculo. Es el cálculo del jugador que pierde su dinero.",
+        "energy": "Esta seguridad cuesta electricidad, porque todos calculan compitiendo. El Centro de Finanzas Alternativas de Cambridge estimó en su informe de 2025 el consumo de Bitcoin en 138 TWh al año, cerca del 0,5 % de la electricidad mundial. Otras blockchains sortean quién hace el siguiente bloque según el dinero depositado y no según el cálculo; eso gasta mucho menos.",
+        "history": "La cadena es más antigua que Bitcoin. Stuart Haber y W. Scott Stornetta describieron en 1991 cómo enlazar documentos de modo que nadie pueda ponerles una fecha anterior. Desde 1995 su empresa hizo imprimir las huellas cada semana en el New York Times: una copia que nadie puede retirar."
+      },
+      "computed": {
+        "steps": "Las huellas son reales: su navegador calcula SHA-256 y cuenta el nonce de cada bloque desde cero hasta que hay ceros suficientes. El falsificador hace aquí 1000 intentos por segundo, para que se pueda mirar. La probabilidad en la carrera está calculada, no sorteada.",
+        "chance": "La probabilidad de que el falsificador llegue a igualar alguna vez, después de que los demás hayan hallado z bloques. La mitad es la probabilidad de que él mismo sea el primero en tener z bloques; la otra mitad, la de que los alcance más tarde.",
+        "numbers": "Con el 10 % de la potencia de cálculo y 6 bloques es el 0,059 %; con el 30 %, ya el 15,6 %. Nakamoto supuso que los demás tardan exactamente el tiempo medio y obtuvo para el primer caso el 0,024 %, demasiado poco. Cyril Grunspan y Ricardo Pérez-Marco lo calcularon con exactitud en 2017; su fórmula da lo mismo que esta.",
+        "left_out": "Faltan las firmas, que regulan quién puede pagar, la red con sus retrasos y la recompensa por los bloques nuevos. Los bloques reales contienen muchos pagos. Bitcoin ajusta la dificultad continuamente para que surja un bloque cada diez minutos de media."
+      },
+      "sweet": {
+        "answer": "Una blockchain es una lista en la que cada apunte contiene la huella del anterior y de la que muchos tienen una copia. No impide falsificar. Lo hace visible y caro.",
+        "crack": "Una falsificación abre una sola grieta. Repararla cambia la huella, y la grieta queda un bloque más allá. Al final la cadena vuelve a estar entera, solo que termina de otro modo. Quien conoce el último número de la cadena auténtica lo nota enseguida.",
+        "wait": "Lo que la encarece es el trabajo de cada bloque. Cuantos más bloques hay sobre un apunte, peores son las probabilidades de sustituirlo todavía. Nunca llegan a cero.",
+        "table": {
+          "caption": "Bloques necesarios para que el falsificador alcance con una probabilidad inferior a uno por mil",
+          "share": "su potencia",
+          "blocks": "bloques",
+          "never": "nunca"
+        },
+        "limits": "A partir de la mitad de la potencia de cálculo no sirve esperar. Y la cadena solo protege lo que contiene: si un apunte era falso desde el principio, lo conserva con la misma fidelidad.",
+        "ruin_link": "El mismo cálculo en la mesa de juego:",
+        "padlock_link": "Cómo cerrar algo mientras todos miran:"
+      },
+      "symbols": {
+        "h": "huella del bloque i",
+        "before": "huella del bloque anterior",
+        "H": "regla para la huella, SHA-256",
+        "i": "número del bloque",
+        "e": "su apunte",
+        "x": "su nonce, el número probado",
+        "w": "probabilidad de que un intento acierte",
+        "b": "ceros exigidos al principio",
+        "N": "intentos por bloque, de media",
+        "Nk": "intentos de media si se falsifica el bloque k",
+        "n": "cantidad de bloques",
+        "k": "número del bloque falsificado",
+        "a": "probabilidad de recuperar alguna vez d bloques",
+        "d": "retraso en bloques",
+        "q": "parte del falsificador en la potencia de cálculo",
+        "p": "parte de los demás",
+        "P": "probabilidad de alcanzar alguna vez",
+        "z": "bloques de los demás desde que él empezó",
+        "j": "bloques de los demás hasta que él mismo tiene z"
+      }
+    },
+    "checks": {
+      "cases": {
+        "blockchain": {
+          "abc": {
+            "title": "La huella de «abc»",
+            "setting": "El texto «abc», sin cadena.",
+            "reads": "Los 8 primeros de los 64 caracteres, leídos como número.",
+            "why": "Comprueba el cálculo con el ejemplo del NIST, la agencia estadounidense de normas. Un solo bit erróneo daría un número muy distinto."
+          },
+          "half": {
+            "title": "Un cero más, la mitad de los bits nuevos",
+            "setting": "8 ceros, apunte 2 falsificado.",
+            "reads": "Bits cambiados en la huella.",
+            "why": "Comprueba que la huella es como sorteada. 256 lanzamientos de moneda se dispersan en 8 en torno a la mitad; se admite el doble."
+          },
+          "ten": {
+            "title": "La carrera con una décima parte",
+            "setting": "10 % de la potencia de cálculo, 6 bloques.",
+            "reads": "Probabilidad de alcanzar alguna vez.",
+            "why": "Comprueba la suma con la tabla publicada: 0,0005914."
+          },
+          "thirty": {
+            "title": "La carrera con tres décimas partes",
+            "setting": "30 % de la potencia de cálculo, 10 bloques.",
+            "reads": "Probabilidad de alcanzar alguna vez.",
+            "why": "Comprueba la suma con la tabla publicada: 0,0651067."
+          },
+          "wait": {
+            "title": "¿Cuánto esperar?",
+            "setting": "40 % de la potencia de cálculo.",
+            "reads": "Bloques hasta que la probabilidad baja de uno por mil; están en la tabla del truco.",
+            "why": "Comprueba la búsqueda del primer bloque bajo el umbral con la tabla publicada: 133."
+          },
+          "tries": {
+            "title": "Intentos para 8 ceros",
+            "setting": "8 ceros exigidos.",
+            "reads": "Intentos por bloque, de media.",
+            "why": "Comprueba la potencia de dos con la media contada: 256.",
+            "step": "Todas las huellas son igual de probables, así que una empieza por 8 ceros con la probabilidad w. Hacen falta exactamente j intentos si j − 1 fallan y uno acierta. Cada número j por su probabilidad, todo sumado, es la media."
+          }
+        }
+      },
+      "symbols": {
+        "blockchain_H": "regla para la huella, SHA-256",
+        "blockchain_n": "bits cambiados, de media",
+        "blockchain_P": "probabilidad de alcanzar alguna vez",
+        "blockchain_q": "parte del falsificador en la potencia de cálculo",
+        "blockchain_p": "parte de los demás",
+        "blockchain_z": "bloques de los demás desde que él empezó",
+        "blockchain_k": "bloques del falsificador en ese tiempo",
+        "blockchain_N": "intentos por bloque, de media",
+        "blockchain_j": "número de intentos",
+        "blockchain_w": "probabilidad de que un intento acierte"
+      }
+    }
+  }
+}

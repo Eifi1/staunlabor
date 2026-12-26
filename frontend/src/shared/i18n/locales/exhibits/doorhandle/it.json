@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "doorhandle": {
+      "at": {
+        "door": "Una giornata secca d’inverno, qualche passo sulla moquette, la mano va alla maniglia e si sente uno schiocco. A volte si vede persino la scintilla.",
+        "page": "Qui qualcuno cammina su una moquette verso la porta. A ogni passo un po’ di carica resta sul corpo. Sotto si vedono il dito e la maniglia ingranditi e la tensione dopo ogni passo.",
+        "model": "È un modello di calcolo. Quanta carica porti davvero un passo dipende da suola, pavimento e aria. I nostri valori li abbiamo scelti noi."
+      },
+      "view_scene": "Qualcuno cammina su una moquette verso una porta e allunga la mano alla maniglia",
+      "view_spark": "Polpastrello e maniglia, molto ingranditi, con la distanza tra loro",
+      "view_voltage": "La tensione del corpo dopo ogni passo",
+      "view_current": "La corrente della scossa durante un microsecondo",
+      "view_ladder": "Quattro cariche a confronto: percettibile, questa scossa, recinto elettrico, fibrillazione",
+      "scene": {
+        "step": "passo {{n}} di {{of}}",
+        "carpet": "Moquette",
+        "finger": "Polpastrello",
+        "handle": "Maniglia",
+        "caption": "I punti sul corpo sono cariche, quelli sulla moquette le cariche opposte. Quale dei due diventi positivo dipende dai materiali. In alto a sinistra c’è la tensione del corpo.",
+        "spark_caption": "Il dito si avvicina finché l’aria in mezzo cede. Qui la scintilla dura un quarto di secondo; in realtà è un milione di volte più breve."
+      },
+      "chart": {
+        "voltage": "Tensione del corpo, in chilovolt",
+        "steps": "Passi",
+        "current": "Corrente nel dito, in ampere",
+        "ns": "Nanosecondi",
+        "body": "tensione del corpo",
+        "felt": "da qui si sente la scossa",
+        "caption": "La linea tratteggiata è la porta, la curva sottile mostra come andrebbe avanti senza. Con suole conduttive la curva resta a terra."
+      },
+      "ladder": {
+        "felt": "Minima carica percettibile",
+        "shock": "Questa scossa",
+        "fence": "Recinto elettrico, un impulso",
+        "line": "Da qui fibrillazione, in un modello"
+      },
+      "play": {
+        "title": "Alla porta, prego",
+        "hint": "Lasciate camminare la persona. Poi abbassate la resistenza delle suole: da dove in poi non si sente più nulla?",
+        "steps": "Passi fino alla porta",
+        "steps_hint": "Qui un passo dura mezzo secondo.",
+        "step_charge": "Carica per passo",
+        "step_charge_hint": "Dipende da suola e pavimento. Il valore è scelto da noi, non misurato.",
+        "leak": "Resistenza di suole e pavimento",
+        "leak_hint": "All’estrema sinistra, a 0,1 GΩ, sta il limite superiore delle scarpe ESD, quelle che si portano lavorando con l’elettronica. Aria secca e moquette secca stanno a destra.",
+        "body": "Capacità del corpo",
+        "body_hint": "Quanta carica prende il corpo per ogni volt. Chi collauda l’elettronica conta 100 pF, altre stime arrivano a 300 pF e oltre.",
+        "voltage": "Tensione alla porta",
+        "charge": "Carica sul corpo",
+        "energy": "Energia della scossa",
+        "gap": "Lunghezza della scintilla",
+        "no_gap": "non calcolata sotto 0,67 kV",
+        "peak": "Corrente all’inizio",
+        "tau": "Tempo di decadimento della scossa",
+        "leaks": "Tempo di decadimento da fermi",
+        "status": {
+          "steps": "Passi fino alla porta: {{steps}}.",
+          "spark": "Il corpo arriva con {{volts}}, la scintilla scocca a {{gap}} mm di distanza.",
+          "no_spark": "Il corpo arriva con soli {{volts}}, troppo poco per una scintilla che possiamo calcolare.",
+          "under": "È al di sotto della minima carica che i soggetti di prova hanno sentito in media.",
+          "maybe": "Se si senta dipende da come e dove colpisce.",
+          "felt": "Questo si sente.",
+          "painful": "Questo si sente bene. È almeno 3,5 volte la soglia; da lì in su i soggetti di prova hanno definito dolorosa, in media, una scossa al dito."
+        }
+      },
+      "model": {
+        "charging": "Dove la suola si stacca dalla moquette, le cariche restano separate: le une sulla scarpa, le altre sulla moquette. Si chiama triboelettricità, anche se basta toccare e staccare. Se la suola conduce male, la carica si accumula sul corpo. Alla maniglia trova una via d’uscita.",
+        "intro": "Nel modello il corpo è un condensatore, un serbatoio di carica, e suole e pavimento sono una resistenza attraverso cui defluisce lentamente.",
+        "voltage": "La tensione sale prima in fretta, poi più piano, perché con essa cresce anche la perdita. Dopo 15 passi è di 10,0 kV; camminando senza fine, la formula arriverebbe a 32 kV.",
+        "stored": "Diecimila volt sono tanti, ma il serbatoio è piccolo: solo 1,00 µC, un milionesimo di coulomb, e 5,0 mJ. Basterebbero a sollevare un grammo di mezzo metro.",
+        "current": "Quando la scintilla scocca, il corpo si scarica attraverso il dito. Chi collauda l’elettronica assume 1500 Ω. La corrente parte allora da 6,7 A e ogni 150 ns scende al 37 %.",
+        "felt": "Che cosa se ne sente? Con colpi così brevi, per i nervi conta solo la carica. Reilly e Larkin (1984) trovarono, secondo la prova, da 0,09 a 0,26 µC come minima carica percettibile in media; in questo le persone differiscono molto. Al dito, 3,5 volte tanto era detto doloroso.",
+        "real": "Le scosse vere sono più disordinate. Viheriäkoski e altri (2025) ne misurarono oltre 130 su undici persone: la resistenza variava molto ed era in media ben superiore a quella dei collaudi, e spesso erano più scariche di seguito. A 2000 V la maggior parte sentiva qualcosa, a 8000 V per cinque su undici era sgradevole.",
+        "left_out": "Non sono calcolati il piede alzato, la carica che sfugge nell’aria, la pelle e il primo nanosecondo, in cui la mano si scarica prima del corpo."
+      },
+      "computed": {
+        "closed": "Per tensione e corrente ci sono formule chiuse; ogni posizione dei cursori viene ricalcolata. Solo la lunghezza della scintilla viene da una misura.",
+        "gap": "Nel 1889 Friedrich Paschen misurò a quale tensione scocca una scintilla tra due sfere. Tra i suoi punti di misura tracciamo rette. Così 10,0 kV bastano per 2,5 mm d’aria.",
+        "hand": "Un dito non è una sfera, e la scintilla si innesca con ritardo. Una mano veloce arriva quindi più vicino, e la sua scintilla è più corta che qui.",
+        "chosen": "La carica per passo, il mezzo secondo e i 200 GΩ sono scelti in modo che ne esca una carica ordinaria. Wikipedia indica per il corpo di solito da 1 a 10 kV. Che qui compaiano 10 kV non dimostra dunque nulla."
+      },
+      "sweet": {
+        "answer": "Perché avete raccolto carica lungo la strada, e solo alla maniglia può uscire. Moquette e suola separano carica a ogni passo, e le suole secche la trattengono. Vicinissimo al metallo l’aria non regge più la tensione, e tutto scorre in un colpo solo attraverso un punto del dito.",
+        "little": "E i diecimila volt? Dicono quanto forte spinge la carica, non quanta ce n’è. All’inizio nel modello scorrono 6,7 A, quasi come nel recinto elettrico. Dopo un microsecondo ne resta lo 0,13 %.",
+        "compare": "Anche per il cuore nei colpi brevi conta la carica, e qui ce n’è poca: un impulso del recinto elettrico, sulla sua pagina qui, ne porta circa 750 volte tanto. Nel modello di Panescu e altri (2015) la fibrillazione ventricolare a un microsecondo comincia da 1 mC, circa 1000 volte tanto.",
+        "firm": "Il trucco sta nella presa: Reilly e Larkin scrivono che la scintilla da moquette dà meno fastidio con un tocco deciso che con uno esitante. La pressione copre la puntura. Con il colpo più forte serviva circa il doppio della tensione del colpo più leggero perché qualcuno sentisse qualcosa.",
+        "not_all": "La scintilla non è innocua per tutto. Secondo Wikipedia alcuni componenti elettronici si danneggiano già a circa 100 V, e per accendere vapori di idrocarburi bastano da 0,2 a 2 mJ. Per questo chi ci lavora porta scarpe conduttive. Con scarpe ESD di al massimo 0,1 GΩ si arriva, nel modello, con 16 V.",
+        "fence": "Molti volt e più carica:",
+        "balloon": "Che cos’altro può l’elettricità per strofinio:",
+        "spark": "Quando l’aria cede:"
+      },
+      "trick": {
+        "current": "La scossa dell’inizio: 10,0 kV, 100 pF, 1500 Ω. L’area colorata è la carica. Tutta la larghezza è un microsecondo.",
+        "ladder": "La scala va in potenze di dieci, da 0,01 a 10 000 µC. Il segno in basso viene da un modello e non separa l’innocuo dal mortale."
+      },
+      "symbols": {
+        "U": "tensione del corpo",
+        "q": "carica che porta un passo",
+        "T": "durata di un passo, 0,5 s",
+        "R": "resistenza di suole e pavimento",
+        "C": "capacità del corpo",
+        "Q": "carica sul corpo",
+        "E": "energia immagazzinata",
+        "I": "corrente nel dito",
+        "RK": "resistenza durante la scossa, 1500 Ω",
+        "tau": "tempo finché la corrente scende al 37 %",
+        "d": "lunghezza della scintilla",
+        "d12": "distanze dei due punti di misura vicini",
+        "U12": "tensioni di questi due punti",
+        "t_walk": "tempo dal primo passo",
+        "t_shock": "tempo dalla scintilla"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "doorhandle_Q": "carica sul corpo",
+        "doorhandle_C": "capacità del corpo",
+        "doorhandle_U": "tensione del corpo",
+        "doorhandle_E": "energia immagazzinata",
+        "doorhandle_d": "lunghezza della scintilla",
+        "doorhandle_d12": "distanze dei due punti di misura vicini",
+        "doorhandle_U12": "tensioni di questi due punti",
+        "doorhandle_RK": "resistenza durante la scossa, 1500 Ω",
+        "doorhandle_I": "corrente nel dito",
+        "doorhandle_tau": "tempo finché la corrente scende al 37 %",
+        "doorhandle_q": "carica che porta un passo",
+        "doorhandle_T": "durata di un passo, 0,5 s",
+        "doorhandle_R": "resistenza di suole e pavimento",
+        "doorhandle_t": "tempo dalla scintilla",
+        "doorhandle_I0": "corrente all’inizio"
+      },
+      "cases": {
+        "doorhandle": {
+          "felt": {
+            "title": "2000 V su 100 pF: 0,2 µC, già si sente",
+            "setting": "Un corpo di 100 pF a 2000 V. La camminata è come all’inizio.",
+            "reads": "La carica è capacità per tensione.",
+            "why": "Unisce due prove. A 2000 V la maggior parte di undici persone sentiva qualcosa (2025). Calcolata con i 100 pF del circuito di collaudo è 0,2 µC; la fonte non indica la carica stessa. Il valore cade nell’intervallo da 0,09 a 0,26 µC trovato da Reilly e Larkin nel 1984. Si confronta con il centro, è ammesso tutto l’intervallo."
+          },
+          "energy": {
+            "title": "60 mJ nel caso estremo",
+            "setting": "Un corpo di 300 pF a 20 000 V, più di quanto diano i cursori. La camminata è come all’inizio.",
+            "reads": "Metà della capacità per il quadrato della tensione.",
+            "why": "Controlla l’energia con una stima di Wikipedia per il corpo umano."
+          },
+          "gap": {
+            "title": "A 5 kV circa un millimetro",
+            "setting": "Una scintilla a 5000 V. La camminata è come all’inizio.",
+            "reads": "La retta tra i due punti di misura più vicini.",
+            "why": "Confronta le sfere di Paschen con una scintilla come quella di una mano che tiene del metallo: 0,85 mm. La pagina ottiene 0,99 mm. Che la mano in movimento arrivi più vicino è da aspettarsi; è ammesso il 20 %."
+          },
+          "peak": {
+            "title": "A 2000 V scorrono 1,33 A",
+            "setting": "Il circuito dei collaudi: 100 pF, 1500 Ω, 2000 V. La camminata è come all’inizio.",
+            "reads": "Tensione divisa per resistenza.",
+            "why": "Controlla la corrente nel primo istante, prima che il corpo si sia scaricato sensibilmente.",
+            "step": "All’inizio tutta la tensione è sulla resistenza: 2000 V/1500 Ω = 1,333 A."
+          },
+          "gone": {
+            "title": "Dopo un microsecondo è quasi tutto finito",
+            "setting": "La camminata dell’inizio, 1000 ns dopo la scintilla.",
+            "reads": "In tempi uguali la corrente scende alle stesse frazioni.",
+            "why": "Controlla quanto è breve la scossa: resta lo 0,127 % della corrente.",
+            "step": "1500 Ω per 100 pF fanno 150 ns. 1000 ns sono 6,67 di questi, ed e^(−6,67) è 0,00127."
+          },
+          "shoes": {
+            "title": "Con scarpe ESD solo 16 V",
+            "setting": "La camminata dell’inizio, ma con 0,1 GΩ verso terra: il valore massimo per scarpe ESD.",
+            "reads": "La corrente dei passi per la resistenza.",
+            "why": "Controlla dove si ferma la tensione quando la carica può defluire.",
+            "step": "0,08 µC in 0,5 s sono 0,16 µA. Attraverso 100 MΩ fanno 16 V. Il tempo di assestamento, 0,01 s, è trascurabile rispetto alla camminata."
+          }
+        }
+      }
+    }
+  }
+}

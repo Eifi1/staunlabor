@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "picketfence": {
+      "at": {
+        "clap": "Drei Meter vor dem Ende eines langen Lattenzauns klatschen Sie einmal in die Hände. Zurück kommt nicht das Klatschen, sondern ein kurzer Ton, der von sehr hoch rasch nach unten gleitet.",
+        "pickets": "Jede Latte wirft ein wenig vom Klatschen zurück, die nächste immer etwas später als die vorige. So dicht aufeinander hört man die Echos nicht einzeln, sondern als Ton.",
+        "oppel": "Der Frankfurter Lehrer J. J. Oppel hörte das 1848 oder 1849 am Gitter einer Eisenbahnbrücke, als Soldaten davor schossen. Es klang ihm bald wie ein Klagelaut, bald wie ein höhnisches «hm!»."
+      },
+      "view_scene": "Der Zaun von oben, davor die Person, die klatscht, das Klatschen unterwegs und die Echos der Latten",
+      "view_chart": "Das Echo über die Zeit: die Antworten der Latten und ihr Ton",
+      "view_trick": "Der Ton über dem Ort am Zaun, von dem er kommt, aus 1, 3 und 10 m Abstand",
+      "scene": {
+        "fence": "{{pickets}} Latten, alle {{spacing}} cm, zusammen {{length}} m"
+      },
+      "chart": {
+        "caption": "Oben ein Strich für das Echo jeder Latte, unten der Ton von je zwei benachbarten Echos: eins durch ihren zeitlichen Abstand. Gestrichelt die tiefste Note des Zauns. Töne über 20 000 Hz, jenseits des Gehörs, sind nicht gezeichnet; bei sehr langen Zäunen steht ein Strich oder Punkt für mehrere Latten.",
+        "floor": "tiefste Note",
+        "axis_time": "Zeit nach dem ersten Echo, bis {{span}} ms",
+        "axis_hz": "Ton (Hz)"
+      },
+      "trick": {
+        "caption": "Der Ton je nachdem, wie weit entlang des Zauns er herkommt, wenn man 1, 3 oder 10 m vor der ersten Latte steht. Alle Kurven fallen auf dieselbe Note zu; gestrichelt der Ton in der Flucht des Zauns.",
+        "line": "in der Flucht des Zauns",
+        "axis_along": "Ort am Zaun, 0 bis {{along}} m"
+      },
+      "play": {
+        "title": "Klatschen und zuhören",
+        "hint": "«Klatschen» schickt den Knall zum Zaun; in Zeitlupe kommen die Echos Latte für Latte zurück. Mit «Ton» hören Sie es in Echtzeit.",
+        "clap": "Klatschen",
+        "caption": "Von oben gesehen. Der grosse Kreis ist das Klatschen unterwegs, die kleinen Kreise sind Echos auf dem Rückweg (bei langen Zäunen nur einige). Farbig sind die Latten, deren Echo schon da ist; die Linie zeigt zur letzten davon.",
+        "sound_hint": "Das Klatschen und seine Echos, zu den Zeiten der Seite.",
+        "places": {
+          "front": "Vor den Zaun",
+          "line": "In die Flucht"
+        },
+        "spacing_m": "Abstand von Latte zu Latte",
+        "spacing_m_hint": "von Mitte zu Mitte",
+        "pickets": "Latten",
+        "pickets_hint": "Oppels Brückengitter: 1177 Stäbe",
+        "distance_m": "Abstand vor der Zaunlinie",
+        "distance_m_hint": "0 m: in der Flucht des Zauns",
+        "beside_m": "Erste Latte seitlich entfernt um",
+        "beside_m_hint": "entlang der Zaunlinie; die erste Latte ist nie näher als 0.5 m",
+        "floor": "Tiefste Note, c/2d",
+        "middle": "Ton aus der Zaunmitte",
+        "last": "Ton am Ende",
+        "first": "Erstes Echo nach",
+        "span": "Der Ton dauert",
+        "status": {
+          "ready": "Einmal klatschen: Das erste Echo kommt nach {{first}} ms, das letzte, von Latte {{pickets}}, nach {{last}} ms.",
+          "out": "Das Klatschen ist unterwegs zum Zaun.",
+          "first": "Die erste Latte antwortet nach {{t}} ms.",
+          "answer": "Latte {{k}} antwortet nach {{t}} ms, mit der Latte davor ein Ton von {{hz}} Hz.",
+          "answer_high": "Latte {{k}} antwortet nach {{t}} ms, mit der Latte davor ein Ton jenseits des Gehörs.",
+          "done_unheard": "Alle {{pickets}} Latten haben geantwortet, doch jeder Ton liegt über 20 000 Hz: nicht zu hören.",
+          "done_steady": "Alle {{pickets}} Latten haben geantwortet: ein gleichbleibender Ton von {{to}} Hz.",
+          "done_high": "Alle {{pickets}} Latten haben geantwortet: Der Ton fiel von jenseits des Gehörs auf {{to}} Hz, in {{span}} ms.",
+          "done": "Alle {{pickets}} Latten haben geantwortet: Der Ton fiel von {{from}} auf {{to}} Hz, in {{span}} ms."
+        }
+      },
+      "model": {
+        "intro": "Das Klatschen ist im Modell ein kurzer Knall, jede Latte ein Punkt, der ihn zurückwirft, jede gleich stark. So hat Oppel 1855 sein Brückengitter gerechnet. Hände und Ohr sind am selben Ort.",
+        "path": "Der Weg zur Latte n, nach Pythagoras: a geradeaus bis zur Zaunlinie, b + n·d an ihr entlang.",
+        "pitch": "Das Echo läuft den Weg hin und zurück. Zwei benachbarte Echos liegen um den doppelten Wegunterschied auseinander, geteilt durch die Schallgeschwindigkeit; eins durch diese Zeit ist der Ton.",
+        "numbers": "Drei Meter vor hundert Latten kommt das erste Echo nach 17.5 ms, das letzte nach 88.3 ms. Der Weg zur zweiten Latte ist nur 3.75 mm länger als der zur ersten, das gäbe einen Ton weit jenseits des Gehörs. Aus der Zaunmitte kommen 1233 Hz, vom Ende 1167 Hz. Das Ganze dauert 70.8 ms.",
+        "angle": "Dasselbe mit dem Winkel: Vom Lattenabstand zählt nur der Teil, der in Blickrichtung liegt, d·sin θ. Geradeaus ist er fast null, der Ton sehr hoch; schräg den Zaun entlang nähert er sich dem ganzen Abstand.",
+        "floor": "Mehr als der ganze Abstand geht nicht. Darum hat jeder Zaun eine tiefste Note: Schallgeschwindigkeit durch den doppelten Lattenabstand.",
+        "in_line": "Wer in der Flucht des Zauns steht, hat alle Latten in derselben Richtung. Dann ist jeder Weg um genau einen Abstand länger als der vorige, und im Modell steht der Ton von Anfang an auf der tiefsten Note. Am wirklichen Zaun verdecken dort die nahen Latten die fernen, das Echo wird viel schwächer.",
+        "oppel": "Oppels Gitter hatte 1177 Stäbe im Abstand von 15.1 cm. 1848 oder 1849 fiel ihm der Ton auf, im Oktober 1854 ging er mit einer Pistole wieder hin. Im Schnitt dauerte der Ton etwas weniger als eine Sekunde; das Modell gibt 0.93 s, wenn man 19.9 m davor steht, an der nächsten Marke seiner Messlinie. Von welcher Marke aus der Ton so lange dauerte, schreibt er nicht. Er nannte solche Töne Reflexionstöne und hörte sie rasch leiser werden.",
+        "crawford": "F. S. Crawford joggte im Dezember 1968 in Stockholm an einer Fabrikwand aus Wellblech vorbei, klatschte und hielt die Antwort zuerst für einen Spatz. Die Rillen lagen etwa 10 cm auseinander; tiefer als 1715 Hz käme der Ton dort im Modell nicht."
+      },
+      "computed": {
+        "closed": "Kein Zeitschritt: Weg, Zeit und Ton jeder Latte stehen in geschlossener Form. Der Unterschied zweier langer Wege ist klein; die Seite rechnet ihn deshalb nicht als Differenz, sondern über den Winkel, das verliert keine Stellen.",
+        "sight": "Der Sinus des Blickwinkels zwischen zwei Latten: ihre Orte entlang der Zaunlinie zusammengezählt, durch ihre beiden Wege zusammengezählt. Das ist genau, keine Näherung.",
+        "sound": "Mit «Ton» spielt die Seite ein kurzes Rauschen für das Klatschen und für jede Latte eine schwächere Kopie davon, zur gerechneten Zeit. Kein Ton ist hinterlegt; was Sie hören, macht allein der Abstand der Kopien.",
+        "left_out": "Weggelassen: wie laut jedes Echo ist, denn jede Latte streut je nach Tonhöhe und Winkel anders, und nahe Latten verdecken ferne; Breite und Querlatten; Boden, Wind und Temperatur (gerechnet ist mit 343 m/s, Luft von 20 °C); der Klang des Klatschens; wie das Ohr aus wenigen, ungleich dichten Echos eine Tonhöhe macht."
+      },
+      "sweet": {
+        "answer": "Ein Zaun antwortet mit einem Ton, weil er aus einem Klatschen viele macht, in regelmässiger Folge. Stehen die Latten 15 cm auseinander, läuft das Echo der nächsten höchstens 30 cm weiter, hin und zurück. Dafür braucht der Schall 0.87 ms, das sind 1143 Hz: die tiefste Note dieses Zauns.",
+        "place": "Der Lattenabstand bestimmt, wohin der Ton fällt, Ihr Platz, wie schnell. Aus 1 m Abstand endet der Ton bei 1146 Hz, aus 3 m bei 1167 Hz, aus 10 m erst bei 1381 Hz. In der Flucht des Zauns fällt er im Modell gar nicht: immer 1143 Hz.",
+        "stairs": "Eine Treppe antwortet nach derselben Regel, aber ihre Stufen liegen schon von der ersten an hintereinander. Ihr Ton beginnt darum nicht jenseits des Gehörs, sondern fällt an der Pyramide von Chichén Itzá von 795 auf 471 Hz, weniger als eine Oktave."
+      },
+      "symbols": {
+        "r": "Weg vom Ohr zur Latte n",
+        "a": "Abstand zur Zaunlinie",
+        "b": "erste Latte, entlang der Zaunlinie gemessen",
+        "d": "Abstand von Latte zu Latte",
+        "n": "Nummer der Latte, die erste ist 0",
+        "f": "Ton der Latten n und n + 1",
+        "c": "Schallgeschwindigkeit",
+        "theta": "Winkel zwischen geradeaus und der Blickrichtung zu den beiden Latten",
+        "f0": "tiefste Note des Zauns",
+        "x": "Ort der Latte n entlang der Zaunlinie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "picketfence": {
+          "floor": {
+            "title": "Oppels tiefste Note: 1056 Hz gegen 1024",
+            "setting": "Stäbe im Abstand eines halben Pariser Fusses, 16.24 cm.",
+            "reads": "Oppel: Die Wellenlänge bleibt stets kleiner als der doppelte Stababstand. Nimmt man diese Länge als 1 Pariser Fuss, sind das 1024 Schwingungen in der Sekunde. Wikipedia: 1 Pariser Fuss sind 324.8 mm; bei 20 °C läuft der Schall mit etwa 343 m/s.",
+            "why": "Prüft die tiefste Note des Zauns gegen Oppels Zahl. Erlaubt sind 3.5 %, denn er lässt den Schall 1024 Pariser Fuss in der Sekunde laufen, 333 m/s, die Seite 343 m/s."
+          },
+          "ways": {
+            "title": "Zwei Wege von Hand: 0.3793 Abstände",
+            "setting": "50 Lattenabstände vor dem Zaun, 7.5 m; die Latten 20 und 21.",
+            "reads": "Oppel: 50 Abstände vor dem Gitter ist der Weg zum Stab 21 gleich √2941 = 54.23098, zum Stab 20 gleich √2900 = 53.85165, der Unterschied 0.37933.",
+            "why": "Prüft den Wegunterschied zweier Nachbarn gegen Oppels Rechnung. Erlaubt sind 3·10⁻⁵, denn er gibt fünf Stellen an."
+          },
+          "octave": {
+            "title": "Doppelt so weit weg: eine Oktave höher",
+            "setting": "132 Lattenabstände vor dem Zaun, 19.8 m, und dann doppelt so weit; eingestellt wird der nähere Platz.",
+            "reads": "Oppel: Bleibt der Hörer beim Schützen, ist die Tonhöhe am Anfang proportional zur Entfernung beider vom Gitter. Doppelt so weit weg ist der Ton eine Oktave höher.",
+            "why": "Prüft das Verhältnis der ersten Töne aus 39.6 m und aus 19.8 m: 2. Erlaubt sind 2·10⁻⁵, denn sein Gesetz lässt winzige Glieder weg."
+          },
+          "lasted": {
+            "title": "Der Ton an der Brücke: 0.93 s",
+            "setting": "Oppels Brückengitter: 1177 Stäbe im Abstand von 15.09 cm, aus 19.9 m Abstand, 70 Frankfurter Fuss.",
+            "reads": "Oppel: Das Gitter hat 1177 Stäbe, je 6.3636 Zoll auseinander. Der Ton dauerte im Schnitt etwas weniger als eine Sekunde, und weniger, je weiter sie weggingen. Wikipedia: 1 Frankfurter Fuss sind 284.6 mm.",
+            "why": "Prüft die Dauer des Tons gegen Oppels Versuche, als 1 s gelesen. Erlaubt sind 10 %, denn «etwas weniger» ist keine Zahl und sein Standort steht nicht dabei; 19.9 m sind die nächste Marke seiner Messlinie."
+          },
+          "line": {
+            "title": "In der Flucht: Wellenlänge zwei Abstände",
+            "setting": "In der Flucht des Zauns, die erste Latte 3 m entfernt.",
+            "reads": "Oppel: Stehen Schütze und Hörer beide am Anfang des Gitters, ist die ganze Wellenlänge gleich 2, in Stababständen gemessen.",
+            "why": "Prüft die Wellenlänge des letzten Tons in der Flucht des Zauns, geteilt durch den Lattenabstand: 2. Erlaubt sind 10⁻⁹."
+          },
+          "last": {
+            "title": "Der letzte Ton der Seite: 1166.66 Hz",
+            "setting": "Der Zaun der Seite: hundert Latten, alle 15 cm, aus 3 m Abstand.",
+            "reads": "Crawford: Das Ohr empfängt eine rasche Folge zurückgeworfener Klatscher; man hört eine Note der Frequenz 1/T, T der zeitliche Abstand zweier aufeinanderfolgender. Wikipedia: Bei 20 °C läuft der Schall mit etwa 343 m/s.",
+            "why": "Prüft den Ton der letzten beiden Latten, den die Seite über den Winkel rechnet, gegen die beiden Wege von Hand. Erlaubt sind 10⁻⁹.",
+            "step": "Die letzten beiden Latten stehen 14.7 und 14.85 m weit am Zaun entlang. Nach Pythagoras sind die Wege √(3² + 14.7²) und √(3² + 14.85²). Ihr Unterschied, hin und zurück und durch 343 m/s, ist Crawfords T; eins durch T ist der Ton."
+          }
+        }
+      },
+      "symbols": {
+        "picketfence_f": "Ton zweier benachbarter Latten",
+        "picketfence_c": "Schallgeschwindigkeit",
+        "picketfence_d": "Abstand von Latte zu Latte",
+        "picketfence_a": "Abstand zum Zaun",
+        "picketfence_f0": "tiefste Note des Zauns",
+        "picketfence_dr": "Unterschied der Wege zu zwei benachbarten Latten",
+        "picketfence_dt": "Dauer des Tons",
+        "picketfence_L": "Länge des Gitters",
+        "picketfence_lambda": "Wellenlänge des Tons"
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "steamburn": {
+      "at": {
+        "steam": "Vapore e acqua bollente sono ugualmente caldi, entrambi a 100 °C. Eppure un grammo di vapore ha molto più calore da cedere.",
+        "page": "Lasci raffreddare un grammo di ciascuno e confronti. Poi scaldi due bricchi di latte, uno col vapore come alla macchina del caffè, l’altro con acqua bollente. Provi prima a indovinare quanta acqua finisce nel latte."
+      },
+      "view_gram": "Due colonne: il calore ceduto finora da un grammo di vapore e da un grammo d’acqua bollente",
+      "view_milk": "Due bricchi di latte con termometri: a sinistra entra vapore, a destra acqua bollente",
+      "view_heat": "Grafico: calore di un grammo di vapore e di un grammo d’acqua bollente secondo la temperatura finale; la distanza resta uguale",
+      "play": {
+        "title": "Vapore contro acqua bollente",
+        "hint": "Prima indovini, poi avvii. Dopo passi al latte.",
+        "scene": "Che cosa confronta",
+        "scenes": {
+          "gram": "Un grammo ciascuno",
+          "milk": "Due bricchi di latte"
+        },
+        "end_c": "Si raffredda fino a",
+        "end_hint": "0 °C è gelido. Per la pelle questa pagina assume 35 °C.",
+        "milk_g": "Latte nel bricco",
+        "start_c": "Latte all’inizio",
+        "goal_c": "Latte alla fine",
+        "dry": "Vapore senza goccioline",
+        "dry_hint": "Se il vapore trascina goccioline, quella parte è già acqua: porta solo il calore dell’acqua bollente.",
+        "caption_gram": "Le colonne tratteggiate mostrano quanto sarà alla fine. Qui entrambi cedono calore con la stessa rapidità; è solo il disegno, in realtà le velocità sono diverse.",
+        "caption_milk": "L’acqua aggiunta è disegnata come uno strato blu; in realtà si mescola al latte. La tacca sul termometro è l’obiettivo.",
+        "status": {
+          "gram_ready": "Un grammo ciascuno, entrambi a 100 °C. Quanto calore in più cede il vapore?",
+          "gram_both": "L’acqua si raffredda. Il vapore diventa prima acqua e resta a 100 °C.",
+          "gram_condensing": "L’acqua bollente ha ceduto tutto. Il vapore sta ancora diventando acqua.",
+          "gram_cooling": "Il vapore ora è acqua. Solo adesso si raffredda, come prima l’acqua bollente.",
+          "gram_done": "Fino a {{end}} °C il grammo di vapore ha ceduto {{steam}} J, quello d’acqua bollente {{water}} J. Il vapore ha portato {{times}} volte quel calore.",
+          "milk_ready": "Due volte {{milk}} g di latte a {{start}} °C. Quanto vapore e quanta acqua bollente servono per arrivare a {{goal}} °C?",
+          "milk_both": "Nei due bricchi entra la stessa massa: vapore a sinistra, acqua bollente a destra.",
+          "milk_pouring": "A sinistra i {{goal}} °C sono raggiunti. Con altrettanta acqua bollente, il latte a destra è arrivato solo a {{cold}} °C; ora scorre più in fretta.",
+          "milk_done": "I due bricchi sono a {{goal}} °C: a sinistra con {{steam}} g di vapore, a destra con {{water}} g d’acqua bollente."
+        },
+        "tiles": {
+          "steam_j": "1 g di vapore",
+          "water_j": "1 g d’acqua bollente",
+          "times": "Vapore contro acqua",
+          "latent_share": "Quota della condensazione",
+          "steam_g": "Vapore necessario",
+          "water_g": "Acqua bollente necessaria",
+          "steam_share": "Vapore rispetto al latte",
+          "water_share": "Acqua rispetto al latte",
+          "heat_kj": "Calore per il latte"
+        }
+      },
+      "scene": {
+        "axis": "Calore in J",
+        "condensing": "Condensazione",
+        "cooling": "Raffreddarsi",
+        "steam": "Vapore",
+        "water": "Acqua bollente",
+        "added": "+ {{grams}} g"
+      },
+      "heat": {
+        "axis_x": "Si raffredda fino a, in °C",
+        "axis_y": "Calore di un grammo in J",
+        "latent": "Condensazione: sempre 2257 J",
+        "caption": "A destra la temperatura finale si avvicina a 100 °C. Lì l’acqua non ha quasi più nulla da cedere, il vapore ancora molto. Le cifre dicono quante volte tanto porta il vapore."
+      },
+      "model": {
+        "intro": "Anche il vapore è acqua, solo allo stato di gas. Quando incontra qualcosa di più freddo cede il suo calore in due passi.",
+        "condense": "Prima diventa acqua: si condensa. Così cede il suo calore latente, cioè nascosto, senza raffreddarsi.",
+        "condense_numbers": "Per 1 g sono 2257 J. Esattamente quanto era servito prima per far evaporare quel grammo.",
+        "cool": "La nuova acqua è ancora a 100 °C. Solo ora si raffredda e cede in più quanto un grammo d’acqua bollente.",
+        "cool_numbers": "Fino a 0 °C sono 418 J. La sola condensazione porta quindi 5,4 volte quello che porta il raffreddamento, e insieme 6,4 volte: 2675 J.",
+        "skin": "E sulla pelle? Supponiamo che sia a 35 °C. Fino a lì un grammo di vapore cede 2529 J, uno d’acqua bollente 272 J. Il vapore porta 9,3 volte quel calore, benché arrivino ugualmente caldi.",
+        "burn": "Questa pagina non calcola quanto è grave un’ustione. Dipende anche da quanto vapore colpisce la pelle, per quanto tempo e quanto in profondità arriva. Secondo prove su pelle di maiale, il vapore può penetrare più a fondo e molto più in fretta di un calore secco paragonabile; lo studio non lo ha confrontato con l’acqua bollente.",
+        "white": "Il vapore è invisibile. La nuvola bianca sopra la pentola è fatta di goccioline: sono già acqua e hanno ceduto il loro calore nascosto. Ma in mezzo può esserci ancora vapore invisibile.",
+        "link": "Al contrario, l’acqua porta via questo calore quando evapora. Che cosa si può raffreddare così lo mostra"
+      },
+      "computed": {
+        "closed": "Ogni numero viene da una formula; nulla è calcolato passo per passo nel tempo. Lo svolgimento è solo disegnato.",
+        "milk": "Il latte assorbe tanto calore quanto ne cede il vapore. Da qui segue quanto vapore serve. Per l’acqua bollente x·L scompare.",
+        "milk_numbers": "Portare 200 g di latte da 5 a 60 °C richiede 41,5 kJ. Li forniscono 17,1 g di vapore, l’8,6 % del latte, oppure 248 g d’acqua bollente, più del latte stesso. Con soli 17,1 g d’acqua bollente arriverebbe a 13,2 °C.",
+        "measured": "Una scuola del caffè l’ha pesato: con un apparecchio a vapore 250 g di latte sono diventati 267 g, cioè 17 g in più. Il modello dà 20,2 g se il latte passa da 8 a 60 °C, il 19 % in più. Ma accanto alla pesata non ci sono temperature; queste vengono da un’altra misura della stessa prova.",
+        "wet": "Per le macchine comuni la stessa scuola indica dal 10 al 12 % d’acqua; il modello arriva all’8,1 %. Le goccioline nel vapore possono essere un motivo: se il 10 % del vapore fosse già acqua, ai 200 g di latte servirebbero 18,9 g invece di 17,1 g.",
+        "left_out": "Non sono calcolati il calore perso nel bricco e nell’aria, il vapore che sfugge, l’aria nella schiuma e la rapidità con cui la pelle assorbe calore. Il calore latente vale alla pressione normale dell’aria, le capacità termiche sono prese come costanti. Questa pagina non dà consigli sulle ustioni.",
+        "link": "Come caffè caldo e latte freddo arrivano a una stessa temperatura lo mostra"
+      },
+      "sweet": {
+        "trick": "Quasi tutto il calore del vapore sta nella condensazione. Qualunque cosa sotto i 100 °C riceve questa parte per intero. L’acqua bollente invece ha tanto meno da cedere quanto più caldo è già il bersaglio.",
+        "ratio": "Ecco quante volte il calore di un grammo d’acqua bollente porta un grammo di vapore.",
+        "numbers": "Fino a 0 °C è 6,4 volte tanto, e l’84 % viene dalla condensazione. Fino a 35 °C è 9,3 volte tanto, fino a 60 °C 14,5 volte.",
+        "milk": "Per questo il vapore va così bene per il latte caldo: lo scalda senza diluirlo molto. Con l’acqua bollente, per un latte da portare da 5 a 60 °C, alla fine più di metà del bricco sarebbe acqua del bollitore."
+      },
+      "symbols": {
+        "QK": "Calore della condensazione",
+        "m": "Massa",
+        "L": "Calore latente dell’acqua, 2257",
+        "QA": "Calore del raffreddamento",
+        "c": "Capacità termica dell’acqua, 4,184",
+        "TS": "Temperatura di ebollizione, 100",
+        "T": "Temperatura finale",
+        "QD": "Calore del vapore",
+        "QW": "Calore dell’acqua bollente",
+        "mD": "Vapore necessario",
+        "mM": "Latte",
+        "cM": "Capacità termica del latte intero, 3,77",
+        "TZ": "Latte alla fine",
+        "T0": "Latte all’inizio",
+        "x": "Quota del vapore senza goccioline"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "steamburn_QK": "Calore della condensazione",
+        "steamburn_m": "Massa",
+        "steamburn_L": "Calore latente dell’acqua, 2257",
+        "steamburn_c": "Capacità termica dell’acqua, 4,184",
+        "steamburn_TS": "Temperatura di ebollizione, 100",
+        "steamburn_T": "Temperatura finale",
+        "steamburn_QD": "Calore del vapore",
+        "steamburn_QW": "Calore dell’acqua bollente",
+        "steamburn_mD": "Vapore necessario",
+        "steamburn_mW": "Acqua bollente necessaria",
+        "steamburn_mM": "Latte",
+        "steamburn_cM": "Capacità termica del latte intero, 3,77",
+        "steamburn_TZ": "Latte alla fine",
+        "steamburn_T0": "Latte all’inizio",
+        "steamburn_x": "Quota del vapore senza goccioline",
+        "steamburn_QA": "Calore del raffreddamento"
+      },
+      "cases": {
+        "steamburn": {
+          "five": {
+            "title": "Condensazione contro raffreddamento: 5,4 volte",
+            "setting": "Un grammo ciascuno, raffreddato fino a 0 °C.",
+            "reads": "Quante volte il calore del raffreddamento da 100 a 0 °C porta la condensazione.",
+            "why": "Verifica l’affermazione principale di questa pagina. La fonte calcola per mole e con la capacità termica a 25 °C, perciò differisce di meno dell’uno per mille."
+          },
+          "table": {
+            "title": "Tabella del vapore: 2528 J fino a 35 °C",
+            "setting": "Un grammo ciascuno, raffreddato fino a 35 °C.",
+            "reads": "Il calore di un grammo di vapore.",
+            "why": "Verifica i due passi insieme su valori tabulati: la tabella dà il contenuto di energia del vapore a 100 °C e dell’acqua a 35 °C; la differenza viene liberata. Vale per 1 bar, un po’ meno della pressione normale."
+          },
+          "machine": {
+            "title": "Pesato: 17 g d’acqua in 250 g di latte",
+            "setting": "250 g di latte da 8 a 60 °C, vapore senza goccioline.",
+            "reads": "Il vapore che diventa acqua nel latte.",
+            "why": "Verifica il modello su una pesata. Sta il 19 % sopra; è ammesso il 25 %: è stato pesato un solo bricco, e le temperature non sono indicate lì, ma in un’altra misura della stessa prova."
+          },
+          "skin": {
+            "title": "Fino a 35 °C: 9,3 volte il calore",
+            "setting": "Un grammo ciascuno, raffreddato fino a 35 °C.",
+            "reads": "Quante volte il calore dell’acqua bollente porta il vapore.",
+            "why": "Verifica che il vantaggio del vapore cresce quando il bersaglio è più caldo. I 35 °C della pelle sono un’ipotesi.",
+            "step": "Raffreddamento: 4,184 J/(g·K) · 65 K = 272 J. Condensazione: 2257 J. (2257 + 272) / 272 = 9,30."
+          },
+          "jug": {
+            "title": "Un bricco di latte: 17,1 g di vapore",
+            "setting": "200 g di latte da 5 a 60 °C, vapore senza goccioline.",
+            "reads": "Il vapore necessario.",
+            "why": "Verifica che il latte assorbe esattamente il calore ceduto dal vapore.",
+            "step": "Latte: 200 g · 3,77 J/(g·K) · 55 K = 41 470 J. Fino a 60 °C un grammo di vapore cede 2257 J + 4,184 J/(g·K) · 40 K = 2424,4 J. 41 470 / 2424,4 = 17,1 g."
+          },
+          "pour": {
+            "title": "Lo stesso bricco: 248 g d’acqua bollente",
+            "setting": "200 g di latte da 5 a 60 °C, vapore senza goccioline.",
+            "reads": "L’acqua bollente necessaria.",
+            "why": "Verifica lo stesso calcolo senza la condensazione.",
+            "step": "Latte: 41 470 J come col vapore. Fino a 60 °C un grammo d’acqua bollente cede 4,184 J/(g·K) · 40 K = 167,4 J. 41 470 / 167,36 = 247,8 g."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "discusthrow": {
+      "at": {
+        "disc": "A discus is a flat disc with a heavy rim. Men throw 2 kg, 22 cm across. It leaves the hand fast and spinning, and the air does not only brake it, it carries it as well.",
+        "you": "Here you set the wind, the direction, the disc's tilt and the speed. Beside it flies the same throw in still air and with the wind turned round."
+      },
+      "view_scene": "The throw from the side: the discus on its path with lift and drag, beside it the paths in still air and with the wind turned round",
+      "view_chart": "The range over the wind: your throw and the best one for each wind",
+      "view_trick": "Lift and drag over the angle between disc and airstream",
+      "scene": {
+        "own": "your throw: {{m}} m",
+        "own_still": "your throw, still air: {{m}} m",
+        "still": "in still air: {{m}} m",
+        "turned": "wind turned round: {{m}} m",
+        "lift": "lift",
+        "drag": "drag",
+        "weight": "weight",
+        "ahead": "← headwind, {{v}} m/s",
+        "behind": "tailwind, {{v}} m/s →",
+        "calm": "still air"
+      },
+      "chart": {
+        "axis": "Range in metres",
+        "behind": "← tailwind",
+        "ahead": "headwind, m/s →",
+        "caption": "Solid: your throw, unchanged in every wind. Dashed: the best throw for each wind. The dot is your throw. The scale does not begin at nought."
+      },
+      "trick": {
+        "axis": "Coefficient (measured)",
+        "foot": "Angle between disc and airstream",
+        "lift": "lift",
+        "drag": "drag",
+        "caption": "Measured on a women's competition discus in a wind tunnel. At 10° the lift is almost four times the drag."
+      },
+      "play": {
+        "title": "Throw with the wind and against it",
+        "hint": "Turn the wind round. Then find a throw that a headwind harms.",
+        "caption": "The paths are to scale, the discus is drawn larger. The arrows at the disc are the air's forces. A force that carried the whole discus would be as long as the bar beside the weight.",
+        "take_best": "Best for this wind",
+        "take_still": "Best in still air",
+        "wind": "Wind",
+        "wind_hint": "Plus is a headwind, minus a tailwind. 5 m/s is 18 km/h.",
+        "release": "Direction at the release",
+        "release_hint": "How steeply the path begins. Nought is level.",
+        "tilt": "Tilt of the disc",
+        "tilt_hint": "How far the front edge stands above the level. In the model this tilt stays for the whole flight.",
+        "speed": "Speed at the release",
+        "speed_hint": "Measured over the ground. Two of the models compared here take 25 m/s.",
+        "range": "Range",
+        "gain": "More than in still air",
+        "turned": "With the wind turned round",
+        "best": "Best throw in this wind",
+        "best_note": "direction {{up}}°, tilt {{tilt}}°",
+        "vacuum": "Without any air",
+        "airspeed": "Airstream past the disc",
+        "at_start": "at the release",
+        "attack": "Disc to airstream",
+        "attack_note": "at the release; minus: air from above",
+        "lift": "Greatest lift",
+        "lift_note": "of the weight",
+        "time": "Time of flight",
+        "top": "Greatest height",
+        "status": {
+          "calm": "Still air: this throw flies {{m}} m. Let the wind blow from ahead.",
+          "same": "The wind hardly matters to this throw: {{m}} m, as in still air.",
+          "ahead_more": "Against the wind this throw flies {{m}} m, in still air {{still}} m.",
+          "ahead_less": "A headwind harms this throw: {{m}} m instead of {{still}} m in still air. The best throw for this wind would reach {{best}} m.",
+          "behind_less": "With the wind behind it this throw flies only {{m}} m, in still air {{still}} m.",
+          "behind_more": "A tailwind takes this throw farther: {{m}} m instead of {{still}} m in still air."
+        }
+      },
+      "sweet": {
+        "stream": "Lift comes from the airstream past the disc, not from its speed over the ground. In the page's first throw the discus sets off at 25 m/s. Against a wind of 5 m/s the air streams past it at 29.2 m/s. Its force grows as the square and is 37 % greater at the same angle. With the wind behind it the stream is only 21.1 m/s.",
+        "flat": "A headwind brakes the discus harder as well. But a disc that lies flat in the airstream offers it little area: at 10° the air carries almost four times as hard as it brakes. So a flat throw gains more than it loses.",
+        "steep": "Past 25° the lift breaks down, and the disc turns into a sail that the wind pushes back. In this model a throw at 60°, tilted by 60°, goes 46.9 m in still air, and only 22.0 m against a wind of 10 m/s. So the best throw gets flatter against the wind: direction 38° and tilt 26° in still air, 29° and 20° against 10 m/s.",
+        "behind": "A tailwind pushes, but it takes away the disc's lift. In this model, at 25 m/s, a tailwind of 7 to 8 m/s is worst, and only a stronger one helps a little again. For records there is no wind limit in the discus, unlike in sprints and jumps."
+      },
+      "model": {
+        "intro": "In the model the discus feels its weight and the air. It flies in one upright plane, and the wind blows level and the same everywhere.",
+        "stream": "The headwind is added to the speed ahead. Together with the speed upwards this makes the airstream past the disc.",
+        "forces": "Lift acts across the airstream, drag along it. Both grow as the square of the stream. The coefficients are read off the diagrams of a wind-tunnel measurement of 2011, at 30 m/s and three turns a second.",
+        "angle": "The angle between disc and airstream changes in flight, because the path bends and the disc does not. In the first throw the air meets the disc 4° from above at the start and 59° from below at the landing.",
+        "spin": "It is the spin that lets the disc keep its tilt. It does not quite manage: a real discus slowly rolls to the side in flight, more so in a headwind, sometimes until it stands almost upright, and then loses lift. The model leaves this roll out.",
+        "to_frisbee": "How the spin holds a disc, and why it slowly rolls to the side after all, is shown by:",
+        "to_sail": "A boat too gets ahead with the wind from the front, but in another way:"
+      },
+      "computed": {
+        "steps": "The flight is reckoned in steps of two hundredths of a second by Runge and Kutta's rule. Between the measured points, every 5° from 0° to 90°, lie straight lines.",
+        "motion": "This is how weight, lift and drag change the speed ahead and upwards. The fractions split the air's two forces into their parts.",
+        "best": "The program looks for the best throw in whole degrees: from a usual throw it changes direction and tilt as long as the range grows, first in large strides, then in small ones.",
+        "numbers": "The discus weighs 2 kg and is 22.1 cm across, the hand lets go 1.6 m above the ground, the air weighs 1.2 kg per cubic metre. The measurements were made on a women's discus of 1 kg. Its coefficients stand here for the men's as well.",
+        "compared": "How much the wind matters is uncertain. In 1981 Cliff Frohlich found a difference of 8.2 m between a headwind and a tailwind of 10 m/s; this model finds 13.4 m between the best throws. A model in three dimensions of 2009 finds 9.3 m between the best and the worst wind of 5 m/s. There the best comes at a slant from ahead and the right. Here it is 5.9 m between ahead and behind.",
+        "left_out": "Left out are the roll to the side, wind from the side, and that the wind grows with height."
+      },
+      "symbols": {
+        "u": "airstream past the disc",
+        "vx": "speed ahead",
+        "vy": "speed upwards",
+        "w": "wind, positive from ahead",
+        "L": "lift, across the airstream",
+        "D": "drag, along the airstream",
+        "rho": "density of the air",
+        "A": "area of the disc",
+        "CL": "lift coefficient",
+        "CD": "drag coefficient",
+        "alpha": "angle between disc and airstream",
+        "delta": "tilt of the disc",
+        "m": "mass of the discus",
+        "g": "acceleration of gravity, 9.81 m/s²",
+        "vxdot": "acceleration ahead",
+        "vydot": "acceleration upwards"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "discusthrow_u": "airstream past the disc",
+        "discusthrow_w": "wind, positive from ahead",
+        "discusthrow_g": "acceleration of gravity, 9.81 m/s²",
+        "discusthrow_delta": "tilt of the disc",
+        "discusthrow_R": "range",
+        "discusthrow_R0": "range without air",
+        "discusthrow_beta": "direction at the release",
+        "discusthrow_v": "speed at the release",
+        "discusthrow_vxy": "speed ahead and upwards at the release",
+        "discusthrow_h": "height of the hand"
+      },
+      "cases": {
+        "discusthrow": {
+          "tail": {
+            "title": "65 m with the wind behind",
+            "setting": "Tailwind of 5 m/s, 25 m/s at the release, best throw.",
+            "reads": "The range a model in three dimensions of 2009 gives for the worst wind.",
+            "why": "Another model with other coefficients. That the values lie so close is partly chance."
+          },
+          "still": {
+            "title": "69 m in still air",
+            "setting": "No wind, 25 m/s at the release, best throw.",
+            "reads": "The greatest range after Hubbard and Cheng (2007), as a review quotes it.",
+            "why": "Their disc leaves the hand tilted to the side and rolls level in flight. This model cannot do that; it falls 2.5 m short."
+          },
+          "worst": {
+            "title": "The worst tailwind",
+            "setting": "25 m/s at the release, the best throw for each wind.",
+            "reads": "The tailwind in which even the best throw goes least far.",
+            "why": "The page tries whole metres a second only. At 7 and 8 m/s the range is the same to a millimetre."
+          },
+          "tilt": {
+            "title": "A tilt of some 26°",
+            "setting": "No wind, 25 m/s at the release, best throw.",
+            "reads": "The tilt with which the disc flies farthest. The review gives 26° to 27°.",
+            "why": "Checks that lift and drag stand in the right proportion. The direction, 38°, lies a little above the source's 35° to 37°."
+          },
+          "stream": {
+            "title": "The airstream in the first throw",
+            "setting": "25 m/s at 35°, headwind of 5 m/s.",
+            "reads": "How fast the air streams past the disc at the release.",
+            "why": "The heart of the page: the wind counts along the ground only, not upwards.",
+            "step": "25 m/s at 35° is 20.48 m/s ahead and 14.34 m/s upwards. With the wind it is 25.48 m/s ahead, together 29.24 m/s."
+          },
+          "parabola": {
+            "title": "62 m without air",
+            "setting": "25 m/s at 35°, from 1.6 m up.",
+            "reads": "The range of the same throw when no air carries or brakes.",
+            "why": "The yardstick that shows what the air gives the discus.",
+            "step": "20.48 m/s ahead, 14.34 m/s upwards. From 1.6 m up the flight lasts 3.03 s, which makes 62.07 m."
+          }
+        }
+      }
+    }
+  }
+}

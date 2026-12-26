@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "horsecart": {
+      "view_scene": "Ein Pferd vor einem Wagen, von der Seite gesehen",
+      "view_pairs": "Wagen, Pferd und Boden getrennt gezeichnet, jeder mit den Kräften, die auf ihn wirken",
+      "view_chart": "Diagramm: was das Eis dem Pferd gibt, je nachdem, wie stark es drückt",
+      "view": {
+        "speed": "{{value}} km/h",
+        "way": "{{value}} m",
+        "cart": "Wagen",
+        "horse": "Pferd",
+        "ground": "Boden",
+        "together": "Pferd und Wagen zusammen",
+        "sum": "Summe:"
+      },
+      "chart": {
+        "gives": "so viel gibt der Boden dem Pferd (N)",
+        "needs": "so viel braucht der Wagen, damit er rollt (N)",
+        "push": "so stark will das Pferd drücken (N)"
+      },
+      "at": {
+        "cart": "Ein Pferd steht vor einem Wagen. Es zieht an ihm, und nach dem dritten Gesetz von Newton zieht der Wagen genauso stark am Pferd. Man könnte meinen, die beiden Kräfte heben sich auf und nichts geschieht. Trotzdem fahren sie los.",
+        "page": "Hier sehen Sie oben die beiden unterwegs. Darunter sind Wagen, Pferd und Boden auseinandergerückt, jeder nur mit den Kräften, die auf ihn selbst wirken. Wählen Sie den Boden und wie stark das Pferd drückt, und lassen Sie es losgehen."
+      },
+      "play": {
+        "title": "Losfahren",
+        "hint": "Zählen Sie bei jedem Körper nur seine eigenen Pfeile zusammen. Stellen Sie das Pferd danach aufs Eis.",
+        "scene_caption": "Die Kamera fährt mit. Zwischen zwei Pfosten liegen 4 m.",
+        "pairs_caption": "Gleiche Farbe heisst: ein Paar, gleich gross und entgegengesetzt, aber an zwei verschiedenen Körpern. Vorwärts zählt plus, rückwärts minus.",
+        "bodies": "Worauf schauen wir?",
+        "apart": "Jeder für sich",
+        "together": "Pferd und Wagen als eines",
+        "ground": "Boden",
+        "grounds": {
+          "firm": "fest",
+          "ice": "Eis",
+          "smooth": "ganz ohne Halt"
+        },
+        "push_n": "So stark will das Pferd drücken",
+        "push_n_hint": "Die Hufe drücken den Boden nach hinten, und genauso stark drückt der Boden das Pferd nach vorn. Rutschen die Hufe, sind beide Kräfte kleiner als hier eingestellt.",
+        "cart_kg": "Masse des Wagens",
+        "cart_kg_hint": "Je schwerer der Wagen, desto mehr halten ihn die Räder zurück und desto langsamer wird er schneller.",
+        "horse_kg": "Masse des Pferdes",
+        "horse_kg_hint": "Ein schweres Pferd hat mehr Halt, muss aber auch sich selbst in Bewegung bringen.",
+        "rolling": "Rollwiderstand der Räder",
+        "rolling_hint": "Der Anteil vom Gewicht des Wagens, mit dem der Boden die Räder zurückhält. Für eine Postkutsche auf einer Erdstrasse waren es etwa 0.04, bei weichem Schnee bis 0.07.",
+        "ground_n": "Boden schiebt das Pferd an",
+        "trace_n": "Zug am Wagen und am Pferd",
+        "wheels_n": "Boden hält die Räder zurück",
+        "grip_n": "Die Hufe rutschen ab",
+        "accel": "Beschleunigung beim Losfahren",
+        "walk_s": "7 km/h erreicht nach"
+      },
+      "status": {
+        "start": "Beide stehen still. Die Pfeile zeigen die Kräfte in dem Augenblick, in dem das Pferd zu drücken beginnt.",
+        "stuck": "Es geht nicht los. Der Boden schiebt das Pferd mit {{ground}} an und hält die Räder genauso stark zurück. Der Wagen rollt erst bei mehr als {{wheels}}.",
+        "stuck_slips": "Die Hufe rutschen. Das Pferd will mit {{push}} drücken, findet aber nur für {{ground}} Halt. Der Wagen rollt erst bei mehr als {{wheels}}.",
+        "smooth": "Die Hufe finden keinen Halt. Der Boden schiebt das Pferd nicht an, das Pferd kann nicht am Wagen ziehen, und alle Kräfte sind null.",
+        "gathers": "{{speed}} km/h. Der Boden schiebt das Pferd mit {{ground}} an und hält die Räder nur mit {{wheels}} zurück. Was übrig bleibt, macht beide schneller.",
+        "slips": "{{speed}} km/h, und die Hufe rutschen. Das Pferd will mit {{push}} drücken, findet aber nur für {{ground}} Halt. Die Räder hält der Boden mit {{wheels}} zurück, also geht es trotzdem voran.",
+        "walk": "7 km/h, ein gemütlicher Schritt. Das Pferd drückt nur noch so stark, wie der Boden die Räder zurückhält: {{wheels}}. Alle Summen sind null, und beide gehen gleich schnell weiter."
+      },
+      "model": {
+        "intro": "Newtons drittes Gesetz sagt: Kräfte kommen immer zu zweit, gleich gross und entgegengesetzt. Die beiden wirken aber auf zwei verschiedene Körper. Ob ein Körper schneller wird, sagt das zweite Gesetz, und dabei zählen nur die Kräfte, die auf ihn selbst wirken. Darum bekommt jeder Körper seine eigene Rechnung.",
+        "apart": "Oben das Pferd: Der Boden schiebt es an, der Wagen zieht es zurück. Unten der Wagen: Das Pferd zieht ihn, der Boden hält die Räder zurück. Beide werden gleich schnell schneller, denn sie hängen aneinander.",
+        "together": "Zählt man die zwei Zeilen zusammen, fällt der Zug T heraus. Für beide gemeinsam zählt nur noch, was der Boden tut: Er schiebt am Huf und bremst am Rad."
+      },
+      "computed": {
+        "trace": "Der Zug zwischen Pferd und Wagen. Er überwindet, was die Räder zurückhält, und macht den Wagen schneller. Beim Losfahren ist er kleiner als der Schub des Bodens, weil ein Teil davon das Pferd selbst in Bewegung bringt.",
+        "wheels": "So stark hält der Boden die rollenden Räder zurück. Steht der Wagen, halten sie genau so viel, wie gezogen wird, höchstens aber diesen Wert. Dass Anfahren nicht schwerer ist als Rollen, ist eine Vereinfachung.",
+        "grip": "Stärker können die Hufe nicht drücken, ohne zu rutschen. Rutschen sie, gilt die kleinere Zahl für das Rutschen, und zwar für beide Kräfte des Paars.",
+        "grounds": "Für Hufe haben wir keine gemessenen Zahlen gefunden. Die Seite nimmt darum die ungefähren Werte, die das Lehrbuch von OpenStax für Schuhe nennt: auf Holz 0.9, beim Rutschen 0.7, und auf Eis 0.1, beim Rutschen 0.05. Der Rollwiderstand ändert sich mit dem Boden hier nicht, damit man nur die Wirkung des Halts sieht.",
+        "walk": "Das Pferd drückt gleichmässig, bis beide 7 km/h schnell sind. So schnell geht ein Pferd im Schritt ungefähr. Danach drückt es nur noch so stark, wie die Räder zurückhalten.",
+        "left_out": "Nicht gerechnet sind: Steigungen, die Luft, das Rucken der einzelnen Schritte, Gewicht und Dehnung der Zugstränge und dass sie schräg ziehen. Wie lange ein Pferd so stark drücken kann, sagt das Modell nicht."
+      },
+      "sweet": {
+        "answer": "Weil die beiden Kräfte nicht am selben Körper ziehen. Der Zug nach vorn wirkt auf den Wagen, der Zug zurück auf das Pferd. Aufheben können sich nur Kräfte am selben Körper. Der Wagen fährt los, sobald das Pferd stärker an ihm zieht, als der Boden seine Räder zurückhält. Das Pferd geht los, sobald der Boden es stärker anschiebt, als der Wagen es zurückzieht.",
+        "numbers": "Mit den Zahlen vom Anfang: Das Pferd drückt den Boden mit 1000 N nach hinten, und der Boden schiebt es mit 1000 N nach vorn. Der Wagen zieht mit 750 N zurück, für das Pferd bleiben 250 N. Am Wagen ziehen dieselben 750 N nach vorn, die Räder halten 392 N zurück, für den Wagen bleiben 358 N.",
+        "together": "Betrachtet man Pferd und Wagen als eines, heben sich die 750 N wirklich auf, denn jetzt wirken beide Kräfte innerhalb desselben Ganzen. Übrig bleiben 1000 minus 392, also 608 N, und die kommen vom Boden.",
+        "steady": "Der Wagen zieht immer genauso stark zurück, auch unterwegs. Bei gleichmässigem Schritt bleibt auf keinem Körper etwas übrig: Pferd und Wagen ziehen mit je 392 N aneinander, und beide gehen einfach gleich schnell weiter. Eine übrige Kraft braucht es nur, um schneller zu werden.",
+        "ice": "Auf Eis zeigt sich, dass der Boden entscheidet. Mit den Zahlen dieser Seite tragen die Hufe dort bis 686 N. Drückt das Pferd mit 600 N, geht es los. Will es mit 1000 N drücken, rutschen die Hufe und finden nur noch für 343 N Halt. Der Wagen braucht aber mehr als 392 N und bleibt stehen. Weniger drücken hilft hier mehr.",
+        "chart_caption": "Das Pferd vom Anfang auf Eis. Los geht es nur, wo die ausgezogene Linie über der gestrichelten liegt.",
+        "earth": "Und der Boden? Auf ihn wirken 608 N nach hinten, und er gehört zur Erde. Sie wird dadurch ebenfalls bewegt, aber unmessbar wenig: Mit dem Schwung, den sie bekommt, bis die beiden 7 km/h schnell sind, käme sie in einer Milliarde Jahren keine zwei Hundertstelmillimeter weit. Halten die beiden an, geht auch dieser Schwung zurück.",
+        "newton": "Das Beispiel ist so alt wie das Gesetz. Newton schrieb, ein Pferd, das einen Stein an einem Seil zieht, werde gleich stark zum Stein zurückgezogen.",
+        "tugofwar": "Zwei ziehen an einem Seil, und auch dort entscheiden die Füsse:",
+        "fanboat": "Wann eine Kraft im eigenen Wagen bleibt und nichts bewirkt:"
+      },
+      "symbols": {
+        "m": "Masse des Pferdes",
+        "M": "Masse des Wagens",
+        "a": "Beschleunigung von beiden",
+        "F": "Schub des Bodens auf das Pferd",
+        "T": "Zug zwischen Pferd und Wagen",
+        "R": "Kraft, mit der der Boden die Räder zurückhält",
+        "g": "Fallbeschleunigung, 9.81",
+        "c": "Rollwiderstand, Anteil vom Gewicht des Wagens",
+        "Fmax": "stärkster Schub ohne Rutschen",
+        "mus": "Haftreibungszahl: wie gut der Boden hält"
+      }
+    },
+    "checks": {
+      "cases": {
+        "horsecart": {
+          "professor": {
+            "title": "Eine Professorin schiebt einen Wagen",
+            "setting": "Eine Professorin von 65 kg steht für das Pferd, ihr Wagen wiegt 19 kg. Sie drückt mit 150 N, zusammen 24 N halten zurück.",
+            "reads": "Die Beschleunigung von beiden.",
+            "why": "Dasselbe Rätsel mit kleineren Zahlen, aus einem Lehrbuch. Auf der Seite entsprechen die 24 N einem Rollwiderstand von 0.129."
+          },
+          "hands": {
+            "title": "Was davon beim Wagen ankommt",
+            "setting": "Dieselbe Professorin mit demselben Wagen.",
+            "reads": "Die Kraft zwischen ihr und dem Wagen.",
+            "why": "Das Buch rundet unterwegs und kommt auf 53 N, das Modell auf 52.5 N. Der Rest der 150 N bringt die Professorin selbst in Bewegung."
+          },
+          "tow": {
+            "title": "Ein Wagen in gleichmässiger Fahrt",
+            "setting": "Ein Wagen von 1000 Pfund, das sind 454 kg, mit dem Rollwiderstand 0.01.",
+            "reads": "Der Zug am Wagen bei gleichmässiger Fahrt.",
+            "why": "Die Quelle nennt 10 Pfund Kraft, das sind 44.5 N. So wenig braucht es, wenn nichts mehr schneller werden muss."
+          },
+          "slip": {
+            "title": "Wann die Hufe auf Eis rutschen",
+            "setting": "Das Pferd von 700 kg auf Eis, es drückt mit 680 N, knapp unter der Grenze.",
+            "reads": "Der stärkste Schub ohne Rutschen.",
+            "why": "Von dieser Grenze hängt ab, ob es auf Eis losgeht.",
+            "step": "Die Tabelle nennt für Schuhe auf Eis 0.1. Mal 700 kg, mal 9.81 m/s² ergibt das 686 N."
+          },
+          "walk": {
+            "title": "Wie lange es bis zum Schritt dauert",
+            "setting": "Die Zahlen vom Anfang: 1000 N, 700 kg und 1000 kg auf festem Boden.",
+            "reads": "Die Zeit, bis beide 7 km/h schnell sind.",
+            "why": "Prüft die Bewegung über den Schwung statt über die Beschleunigung.",
+            "step": "Übrig bleiben 608 N. Beide zusammen haben 1700 kg und brauchen für 1.94 m/s einen Schwung von 3306 kg·m/s. Geteilt durch 608 N ergibt das 5.4 s."
+          }
+        }
+      },
+      "symbols": {
+        "horsecart_F": "Schub des Bodens auf das Pferd, im Lehrbuch auf die Professorin",
+        "horsecart_m": "Masse des Pferdes, im Lehrbuch der Professorin",
+        "horsecart_M": "Masse des Wagens",
+        "horsecart_R": "Kraft, mit der der Boden die Räder zurückhält",
+        "horsecart_a": "Beschleunigung von beiden",
+        "horsecart_T": "Zug zwischen Pferd und Wagen",
+        "horsecart_g": "Fallbeschleunigung, 9.81",
+        "horsecart_c": "Rollwiderstand, Anteil vom Gewicht des Wagens",
+        "horsecart_Fmax": "stärkster Schub ohne Rutschen",
+        "horsecart_mus": "Haftreibungszahl, 0.1",
+        "horsecart_t": "Zeit bis zum Schritt",
+        "horsecart_v": "Geschwindigkeit im Schritt, 1.94"
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "experiments": {
+    "autopilot": {
+      "at": {
+        "car": "Un coche circula con control de crucero, ajustado a 72 km/h. A los cinco segundos empieza una cuesta que ya no termina. El control de crucero no ve la cuesta. Solo conoce la velocidad y solo puede dar más o menos gas.",
+        "you": "Tres mandos deciden cómo lo hace: P, I y D. Gírelos y deje que el coche avance. Busque un ajuste con el que apenas pierda velocidad en la cuesta, vuelva pronto a 72 km/h y no oscile."
+      },
+      "view_road": "El coche en la carretera con la cuesta; encima, su velocidad en una escala con la marca en 72 km/h",
+      "view_parts": "Barras: el gas para el llano, las partes de P, I y D y el gas que resulta",
+      "view_run": "Dos curvas a lo largo de un minuto: arriba la velocidad, abajo el gas",
+      "view_trick": "Tres curvas en la misma cuesta: solo con P el coche se queda lento, con P e I vuelve y se pasa un poco, con P, I y D cae menos",
+      "chart": {
+        "slope": "Cuesta: {{slope}}°",
+        "level": "Para el llano",
+        "gas_sum": "Gas",
+        "speed": "Velocidad, km/h",
+        "gas": "Gas, %",
+        "foot": "Cuesta",
+        "time": "Tiempo, s",
+        "off": "Desvío respecto a 72 km/h, km/h",
+        "one": "solo P",
+        "two": "P e I",
+        "three": "P, I y D"
+      },
+      "play": {
+        "title": "Mantenga 72 km/h",
+        "hint": "Ajuste los tres mandos y deje que el coche suba la cuesta.",
+        "timid": "Demasiado tímido",
+        "two": "P e I",
+        "eager": "Demasiado impaciente",
+        "three": "Los tres",
+        "steep": "Cuesta empinada",
+        "knob_p": "P: lo que falta ahora",
+        "knob_p_hint": "Cuánto gas se añade por cada m/s, es decir 3,6 km/h, que al coche le falta en este momento.",
+        "knob_i": "I: lo que ha faltado",
+        "knob_i_hint": "Una memoria: suma cada metro que el coche lleva de retraso y añade este gas por cada uno.",
+        "knob_d": "D: lo rápido que empeora",
+        "knob_d_hint": "Gas por el mero hecho de que el coche pierde velocidad, aunque aún falte muy poco. Si acelera, D quita gas.",
+        "slope": "Pendiente",
+        "slope_hint": "4° son 7 m de subida en 100 m, 6° son 11 m.",
+        "lag": "Retardo del motor",
+        "lag_hint": "Lo que tarda el motor en seguir unos dos tercios de un cambio del gas.",
+        "capped": "Cuando el gas está al tope",
+        "capped_on": "I sigue sumando",
+        "capped_back": "I se recoge",
+        "caption_road": "Arriba, la velocidad en la escala; el triángulo señala 72 km/h. Los postes están cada 50 m.",
+        "caption_run": "El minuto entero, calculado de antemano; los puntos avanzan. La escala de arriba se adapta.",
+        "caption_parts": "Lo que pide cada parte en este instante; juntas dan el gas, entre 0 y 100 %. Las barras más allá de −50 y 150 % están cortadas.",
+        "below_tile": "Máximo por debajo",
+        "above_tile": "Máximo por encima",
+        "back_tile": "A menos de 1 km/h el resto del minuto desde",
+        "back_note": "desde el inicio de la cuesta",
+        "back_never": "no en este minuto",
+        "regain_tile": "Primera vez de nuevo a 72 km/h",
+        "regain_never": "en este minuto no",
+        "need_tile": "Gas para esta cuesta",
+        "need_note": "a 72 km/h; en llano {{level}} %",
+        "full_tile": "Pide todo el gas o más",
+        "edge_tile": "Oscila cada vez más desde I =",
+        "edge_beyond": "más allá del deslizador",
+        "status": {
+          "out": "Muy poco gas: {{out}} s después de empezar la cuesta, el coche baja de 40 km/h y el control de crucero se desconecta.",
+          "swings": "La velocidad no se calma: en el segundo medio minuto aún va de {{low}} a {{high}} km/h.",
+          "short": "Sin I queda un resto: al final del minuto el coche va {{end}} km/h demasiado lento.",
+          "late_slow": "Demasiado tímido: al final del minuto el coche aún va {{end}} km/h demasiado lento.",
+          "late_fast": "Se ha pasado: al final del minuto el coche aún va {{end}} km/h demasiado rápido.",
+          "held": "Bien mantenida: en este minuto la velocidad nunca se aparta más de 1 km/h de los 72 km/h.",
+          "over": "Primero hasta {{below}} km/h demasiado lento, luego hasta {{above}} km/h demasiado rápido. A los {{back}} s de empezar la cuesta la velocidad es correcta con 1 km/h de margen.",
+          "clean": "El coche llega a ir {{below}} km/h demasiado lento. A los {{back}} s de empezar la cuesta la velocidad es correcta con 1 km/h de margen, sin haber ido nunca más de 1 km/h de más."
+        }
+      },
+      "sweet": {
+        "answer": "El control de crucero compara sin cesar la velocidad con la ajustada y da gas por tres motivos. P mira el ahora: falta algo, pues más gas. I mira atrás: lleva tiempo faltando, pues aún más. D mira adelante: está empeorando, pues gas ya. Para eso no necesita conocer la cuesta.",
+        "caption": "La misma cuesta de 4° con una, dos y tres partes: P 50, más I 25, más D 50. Gris: como mucho 1 km/h de desvío.",
+        "numbers": "Solo con P el coche se queda 3,7 km/h por debajo: sin error, P no daría gas adicional, así que tiene que quedar un error. I lo recupera, pero aquí se pasa 1,8 km/h. Con D la velocidad cae solo 2,5 en vez de 3,3 km/h, y vuelve a ser correcta con 1 km/h de margen a los 5,6 en vez de 9,8 s.",
+        "eager": "Demasiada I es demasiada impaciencia: el motor responde tarde, y cuando el coche vuelve a 72 km/h la memoria ya ha acumulado demasiado gas. Con P 20 e I 30 la velocidad va y viene entre 62 y 81 km/h. Más P o algo de D la calma."
+      },
+      "model": {
+        "loop": "El control de crucero mide la velocidad, la compara con la ajustada y mueve el gas. Eso cambia la velocidad, y vuelve a medir: un lazo de control. En llano basta un 17 % de gas a 72 km/h, en la cuesta de 4° hace falta un 69 %. Si el gas quedara como estaba, el coche bajaría allí de 40 km/h a los 14 s.",
+        "controller": "El error e es lo que le falta a la velocidad. Al gas para el llano se suman tres partes: una según el error de ahora, otra según su suma hasta ahora y otra según su cambio. Aquí todo el gas es 1; en los mandos figura lo mismo en tanto por ciento.",
+        "three": "P responde enseguida, pero solo mientras falte algo. I es la parte que al final sostiene la cuesta: cuando el error desaparece, su suma permanece y en la cuesta de 4° añade justo el 52 % de gas que hace falta. D nunca puede mantener sola la velocidad. Solo frena cada cambio.",
+        "rest": "Solo con P el coche se estabiliza donde el error aporta justo el gas que falta en la cuesta. Con P 20 son unos 9,3 km/h de menos, con P 100 todavía 1,9 km/h. El resto nunca desaparece del todo.",
+        "car": "Lo que acelera el coche: el tiro del motor menos la rodadura, el aire y la cuesta. La masa, el motor y la resistencia del aire son los de un coche de ejemplo del manual «Feedback Systems», en cuarta marcha.",
+        "edge": "Mientras esto se cumpla, una pequeña oscilación se apaga; si no, crece. A la izquierda está lo que empuja: I, y tanto más cuanto más tarda el motor. A la derecha están P y D, que la contienen. Con P 50 y 1 s de retardo, el límite para I está en 50; con D 50, solo en 84. En este modelo P sola nunca hace crecer la oscilación.",
+        "windup": "En la cuesta empinada de 6° el coche necesita un 94 % del gas, casi todo. Recuperarse lleva mucho tiempo, e I sigue sumando aunque ya no haya más gas. Durante 43 s pide todo el gas o más, incluso cuando el coche ya va demasiado rápido: se pasa hasta 4,7 km/h. Si I se recoge en cuanto el gas llega al tope, nada se pasa, y la velocidad es correcta a los 24 s en vez de a los 52 s.",
+        "real": "Un coche real puede más: reduce de marcha en la cuesta, y algunos también frenan. Pero también tiene más retardos que este modelo, y entonces demasiada P hace crecer asimismo la oscilación. En la práctica D falta a menudo, porque amplifica cada temblor de la medida.",
+        "history": "Las tres partes vienen de la navegación. Nicolas Minorsky observó a timoneles y describió en 1922 en qué se fijan para mantener un barco en su rumbo: la desviación de ahora, la acumulada y lo rápido que cambia.",
+        "to_governor": "Un regulador sin ordenador que solo conoce el ahora, es decir, solo P:",
+        "to_shower": "Qué pasa cuando la respuesta no llega despacio, sino solo tras una espera:",
+        "to_cartpole": "Aquí hay que regular, o todo se cae:"
+      },
+      "computed": {
+        "steps": "El coche recorre el minuto una vez de antemano: 3000 pasos de 0,02 s con el método de Runge y Kutta. En cada paso, de la velocidad y la suma sale el gas, de este el tiro y de este la nueva velocidad. La cuesta alcanza su pendiente en un segundo.",
+        "lag": "Arriba: el tiro f sigue al gas con retraso, tanto más lento cuanto mayor es τ. Abajo: la suma de I y cómo se recoge. Si el control de crucero pide más gas del que hay, el segundo término hace bajar la suma. Cuando I sigue sumando, ese término falta.",
+        "roots": "Para pequeñas desviaciones en torno a 72 km/h, esto se convierte en una ecuación de tercer grado. Sus soluciones λ dicen si una oscilación se apaga. El criterio de Routh y Hurwitz lo lee en los coeficientes, sin resolver la ecuación: de ahí sale el límite de arriba.",
+        "numbers": "Son elección nuestra el retardo inicial de 1 s, un motor más bien pausado para que se note, y que el control de crucero se desconecte por debajo de 40 km/h. Muchos reales ni siquiera se pueden conectar por debajo de 40 a 50 km/h. Con un motor que responde en 0,1 s, el límite para I es diez veces mayor.",
+        "left_out": "Fuera del modelo: cambios de marcha, frenos, un medidor que tiembla, viento, otros coches y el final de la cuesta."
+      },
+      "symbols": {
+        "e": "error: lo que le falta a la velocidad hasta 20 m/s",
+        "v": "velocidad del coche",
+        "u": "gas, entre 0 y 1",
+        "u0": "gas que basta en llano",
+        "uh": "gas que necesita la cuesta",
+        "kP": "mando P: gas por cada m/s que falta",
+        "kI": "mando I: gas por cada metro de retraso",
+        "kD": "mando D: gas por cada m/s² de frenado",
+        "tau": "retardo del motor",
+        "a": "lo rápido que se apagaría sola una desviación",
+        "b": "aceleración con todo el gas a 72 km/h",
+        "m": "masa del coche, 1600 kg",
+        "F": "tiro del motor a todo gas",
+        "Cr": "resistencia a la rodadura, 0,01",
+        "k": "resistencia del aire por velocidad al cuadrado, 0,50",
+        "theta": "pendiente de la cuesta",
+        "g": "aceleración de la gravedad, 9,8 m/s²",
+        "f": "tiro del motor como parte del máximo",
+        "rest": "lo que queda solo con P",
+        "x": "parte de I en el gas",
+        "uw": "gas que pide el control, también por encima de 1",
+        "lambda": "ritmo al que una desviación crece o se apaga"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "autopilot_e": "error: lo que le falta a la velocidad hasta 20 m/s",
+        "autopilot_v": "velocidad del coche",
+        "autopilot_uh": "gas que necesita la cuesta",
+        "autopilot_u0": "gas que basta en llano",
+        "autopilot_kP": "mando P: gas por cada m/s que falta",
+        "autopilot_kI": "mando I: gas por cada metro de retraso",
+        "autopilot_kD": "mando D: gas por cada m/s² de frenado",
+        "autopilot_tau": "retardo del motor",
+        "autopilot_a": "lo rápido que se apagaría sola una desviación",
+        "autopilot_b": "aceleración con todo el gas a 72 km/h",
+        "autopilot_m": "masa del coche, 1600 kg",
+        "autopilot_F": "tiro del motor a todo gas",
+        "autopilot_Cr": "resistencia a la rodadura, 0,01",
+        "autopilot_k": "resistencia del aire por velocidad al cuadrado, 0,50",
+        "autopilot_theta": "pendiente de la cuesta",
+        "autopilot_mg": "peso del coche",
+        "autopilot_t": "tiempo desde el inicio de la cuesta hasta volver a 72 km/h"
+      },
+      "cases": {
+        "autopilot": {
+          "level": {
+            "title": "En llano basta un 16,9 % de gas",
+            "setting": "Solo P, 20 %/(m/s), cuesta de 4°.",
+            "reads": "Rodadura y aire, divididos por el tiro a todo gas.",
+            "why": "Comprueba el coche mismo, antes de la cuesta. El manual da el valor para el mismo coche con cuatro cifras."
+          },
+          "gain": {
+            "title": "Todo el gas da 1,32 m/s²",
+            "setting": "Solo P, 20 %/(m/s), cuesta de 4°.",
+            "reads": "El tiro a todo gas, dividido por la masa.",
+            "why": "Comprueba con qué fuerza actúa el gas. Este valor decide dónde la oscilación empieza a crecer."
+          },
+          "hill": {
+            "title": "La cuesta de 4° exige un 68,7 % de gas",
+            "setting": "P 50 %/(m/s), I 10 %/m, cuesta de 4°.",
+            "reads": "Rodadura, cuesta y aire, divididos por el tiro a todo gas.",
+            "why": "Comprueba el equilibrio de fuerzas en la cuesta a 72 km/h. Ese gas debe encontrar el control de crucero sin conocer la cuesta."
+          },
+          "windup": {
+            "title": "En la cuesta de 6° la recuperación dura unos 20 s",
+            "setting": "P 50 %/(m/s), I 10 %/m, cuesta de 6°, retardo 0,1 s.",
+            "reads": "En el manual la cuesta empieza a los 5 s y el error se recupera a los 25 s.",
+            "why": "Comprueba todo el recorrido con el gas al tope frente al cálculo del manual. Su motor responde sin retardo, por eso aquí el retardo está en su mínimo; los 25 s son un valor redondo leído de una figura, y se admite un 6 %."
+          },
+          "leftover": {
+            "title": "Solo con P quedan 9,27 km/h",
+            "setting": "Solo P, 20 %/(m/s), cuesta de 4°.",
+            "reads": "El error por P da justo el gas que la cuesta necesita de más que el llano.",
+            "why": "Comprueba que P sola no puede mantener del todo la velocidad y cuánto falta.",
+            "step": "Las fuentes dan las fuerzas y dicen que solo con P queda un error. El paso: cuando la velocidad ya no cambia, el gas pedido es igual al necesario. Como este depende de la propia velocidad, se vuelve a introducir el error hasta que deja de cambiar. El otro camino, recorrer el minuto entero, da lo mismo."
+          },
+          "edge": {
+            "title": "La oscilación crece desde I = 50,4 %/m",
+            "setting": "P 50 %/(m/s), I 50 %/m, cuesta de 4°, retardo 1 s.",
+            "reads": "Allí se equilibran I por un lado y P por el otro.",
+            "why": "Comprueba el límite del que trata el ajuste. El caso está justo por debajo: las pequeñas oscilaciones se apagan muy despacio.",
+            "step": "La fuente da la condición para cualquier ecuación de tercer grado: a₂·a₁ mayor que a₃·a₀. El paso: poner los coeficientes de la ecuación de esta página y despejar I. Aquí a sale de la pendiente de las fuerzas a 72 km/h, medida con un pequeño cambio de la velocidad."
+          }
+        }
+      }
+    }
+  }
+}

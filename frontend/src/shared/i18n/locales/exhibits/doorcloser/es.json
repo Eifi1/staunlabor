@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "doorcloser": {
+      "at": {
+        "door": "En lo alto de muchas puertas pesadas hay una caja con un brazo: el cierrapuertas. Al abrir, usted tensa su muelle. Al soltar, el muelle vuelve a cerrar la puerta y el aceite frena el movimiento.",
+        "you": "Ajuste el freno de aceite y suelte la puerta. Busque el ajuste con el que ya no golpea y aun así se cierra pronto. Después tome una puerta más pesada o una puerta de vaivén, que puede pasar por el centro."
+      },
+      "view_door": "Una puerta vista desde arriba, con muelle y freno de aceite, y a trazos la misma puerta con el freno justo",
+      "view_curve": "El ángulo de la puerta a lo largo del tiempo, y a trazos el mismo con el freno justo",
+      "view_trick": "Dos curvas según la fuerza del freno: arriba la velocidad en el golpe, que baja a cero en el freno justo; abajo el tiempo hasta cerrarse, que después crece mucho",
+      "chart": {
+        "angle": "Ángulo",
+        "time": "Tiempo, s",
+        "blow": "Canto en el golpe, cm/s",
+        "wait": "Tiempo hasta 1°, s",
+        "ratio": "Freno, justo = 1",
+        "framed": "con marco",
+        "swing": "de vaivén"
+      },
+      "play": {
+        "title": "Suelte la puerta",
+        "hint": "Un muelle la cierra, el aceite la frena. Busque el freno más débil con el que la puerta ya no golpea el marco en absoluto.",
+        "few": "Muy débil",
+        "fit": "Justo",
+        "much": "Muy fuerte",
+        "kind": "Puerta",
+        "kinds": {
+          "frame": "con marco",
+          "swing": "de vaivén"
+        },
+        "oil": "Fuerza del freno de aceite",
+        "oil_hint": "Cuánto se opone el aceite, más cuanto más rápido gira la puerta. En una puerta real se ajusta con una válvula.",
+        "mass": "Masa de la puerta",
+        "mass_hint": "Aquí la puerta mide siempre 0,9 m de ancho.",
+        "spring": "Fuerza del muelle",
+        "spring_hint": "Cuánto par gana el muelle por cada 57° (1 rad) de ángulo.",
+        "caption_door": "Vista desde arriba. Línea continua: su puerta. A trazos: la misma con el freno justo. Muelle y freno solo están insinuados.",
+        "caption_frame": "Línea continua: su puerta. A trazos: el freno justo. El punto avanza con ella.",
+        "caption_swing": "Línea continua: su puerta. A trazos: el freno justo. Si la puerta oscila mucho tiempo, la imagen acaba antes.",
+        "fit_tile": "Freno justo",
+        "ratio_tile": "Su freno",
+        "ratio_note": "del justo",
+        "shut_tile": "A 1° del cierre",
+        "rest_tile": "Dentro de 1°",
+        "shut_note": "justo: {{critical}} s",
+        "never": "nunca, en este modelo",
+        "blow_tile": "Canto en el golpe",
+        "no_blow": "sin golpe",
+        "over_tile": "Más allá del centro",
+        "rule_tile": "De 90° a 12°",
+        "rule_note": "norma de EE. UU. para puertas accesibles: 5 s como mínimo",
+        "quick_tile": "Antes en reposo con",
+        "status": {
+          "frame": {
+            "slam": "Freno demasiado débil: la puerta da un portazo a los {{hit}} s, con el canto a {{speed}} cm/s.",
+            "tap": "Más débil que el justo: a los {{shut}} s la puerta está a 1° del cierre y a los {{hit}} s su canto toca el marco a {{speed}} cm/s.",
+            "barely": "Apenas por debajo del freno justo: a los {{shut}} s la puerta está a 1° del cierre. Toca el marco a menos de 1 mm/s.",
+            "fits": "Freno justo: la puerta cierra sin golpe y a los {{shut}} s está a 1° del cierre.",
+            "slow": "Freno demasiado fuerte: no hay golpe, pero la puerta tarda {{shut}} s en quedar a 1° del cierre. Con el freno justo serían {{critical}} s."
+          },
+          "swing": {
+            "endless": "Sin freno alguno, en este modelo la puerta oscila sin fin, cada vez hasta 90°.",
+            "over": "La puerta pasa primero {{over}}° más allá del centro. A partir de los {{shut}} s no se aleja más de 1°.",
+            "barely": "Apenas por debajo del freno justo: la puerta pasa menos de 0,1° del centro y a partir de los {{shut}} s no se aleja más de 1°.",
+            "fits": "Freno justo: la puerta no pasa del centro y a partir de los {{shut}} s no se aleja más de 1°.",
+            "slow": "Freno demasiado fuerte: la puerta se arrastra hacia el centro y solo a los {{shut}} s está a menos de 1°. Con el freno justo serían {{critical}} s."
+          }
+        }
+      },
+      "sweet": {
+        "answer": "El muelle la hace rápida, el aceite la hace suave. Cuanto más frena el aceite, con menos ruido llega la puerta, hasta que con cierta fuerza ya no queda golpe. A partir de ahí, más freno solo cuesta tiempo. La puerta cierra deprisa y con suavidad justo donde desaparece el golpe.",
+        "caption": "Ambas curvas valen para la puerta con la que empieza la página, de 60 kg. Línea vertical: el freno justo. Los escalones de la puerta de vaivén se deben a que, con un freno más débil, una oscilación más sobrepasa 1°.",
+        "numbers": "En números, para esta puerta: con el freno justo está a 1° del cierre a los 7,6 s; con el doble de freno, a los 19,8 s. Con una décima parte menos son 5,9 s, y el canto llega a 0,5 cm/s, apenas un toque. «Justo» significa, pues, la puerta más rápida sin golpe alguno. Quien acepta un toque termina aún antes.",
+        "swing": "En la puerta de vaivén se ve mejor. Cuando antes queda dentro de 1° es con solo el 82 % del freno justo: a los 4,8 s. Entonces pasa exactamente 1° más allá del centro. También se frena la aguja de un instrumento de medida, para que se detenga pronto y sin oscilar mucho rato."
+      },
+      "model": {
+        "oil": "Sobre la puerta actúan dos pares. El muelle la cierra, con más fuerza cuanto más abierta está. El aceite se opone, con más fuerza cuanto más rápido gira. Se suelta a 90°, desde el reposo.",
+        "motion": "Inercia, freno y muelle se equilibran en cada instante. Los puntos indican la velocidad y la aceleración del giro.",
+        "critical": "La puerta gira como una placa alrededor de su borde. De ahí y del muelle sale el freno justo, que en física se llama amortiguamiento crítico. ζ dice cuánto de él tiene la puerta: por debajo de 1 golpea, a partir de 1 ya no.",
+        "slam": "Si ζ es menor que 1, la puerta llega al marco tras el tiempo t₁, y su canto conserva la velocidad v. Sin freno, con la puerta del principio, son 1,2 m/s a los 1,8 s. Hacia ζ = 1, v tiende a cero.",
+        "over": "A una puerta de vaivén no la detiene ningún marco. La primera vez pasa este ángulo más allá del centro, después cada vez menos.",
+        "heavy": "Una puerta el doble de pesada necesita un freno 1,4 veces más fuerte. Si conserva el ajuste de la ligera, su canto llega a 8 cm/s.",
+        "real": "Algunas puertas deben cerrar más despacio a propósito. Una norma de EE. UU. para puertas accesibles pide al menos 5 s desde 90° hasta 12° del pestillo. Con el freno justo, la puerta de aquí tarda 4,1 s; habría que frenarla alrededor de una quinta parte más. Algunos cierrapuertas tienen además una válvula propia para los últimos 10 a 15°, para que el pestillo encaje bien.",
+        "to_shockabsorber": "Muelle y freno de aceite en un coche, donde lo que cuenta es la carretera:",
+        "to_circuit": "La misma ecuación con una corriente en lugar de una puerta:"
+      },
+      "computed": {
+        "closed": "El movimiento es una ecuación de segundo orden con números fijos y tiene solución exacta. Nada se calcula paso a paso. Solo los momentos en que la puerta llega a 1° o a 12° se buscan partiendo por la mitad.",
+        "solution": "El ángulo en cada momento, en tres casos: freno demasiado débil, justo y demasiado fuerte. La lección 2 del curso básico los deduce; allí ζ se llama D.",
+        "creep": "Con un freno muy fuerte solo cuenta la relación entre freno y muelle. La masa de la puerta ya no aparece. Con 100 N·m·s/rad y el muelle del principio salen 37,5 s; el cálculo exacto da 36,9 s.",
+        "near": "A partir del freno justo, en el modelo la puerta nunca llega del todo al marco, solo se acerca. Por eso aquí cuenta como cerrada a 1°. Ese límite lo elegimos nosotros, igual que llamar portazo a todo golpe desde 10 cm/s.",
+        "left_out": "No está en el modelo: que el muelle real sigue tirando con la puerta cerrada, dos válvulas separadas, el brazo cuya palanca cambia, el pestillo, las corrientes de aire, el roce en las bisagras, el aceite que se vuelve más fluido al calentarse y una puerta que rebota en el marco."
+      },
+      "symbols": {
+        "theta": "ángulo de la puerta, 0 es cerrada",
+        "I": "momento de inercia de la puerta respecto a las bisagras",
+        "c": "fuerza del freno de aceite",
+        "k": "fuerza del muelle",
+        "cc": "fuerza justa (crítica) del freno de aceite",
+        "zeta": "freno de aceite en relación con el justo",
+        "m": "masa de la puerta",
+        "b": "ancho de la puerta",
+        "omega": "frecuencia angular con la que oscilaría la puerta sin freno",
+        "t1": "tiempo hasta el golpe",
+        "v": "velocidad del canto en el golpe",
+        "theta0": "ángulo al soltarla",
+        "theta1": "ángulo que pasa más allá del centro",
+        "s": "número auxiliar a partir de ζ",
+        "tau": "tiempo desde que se suelta, por ω₀",
+        "t": "tiempo hasta quedar a 1° del cierre"
+      }
+    },
+    "checks": {
+      "cases": {
+        "doorcloser": {
+          "plate": {
+            "title": "Momento de inercia de la puerta: 16,2 kg·m²",
+            "setting": "Puerta con marco, 60 kg, como al principio.",
+            "reads": "Un tercio de la masa por el cuadrado del ancho.",
+            "why": "Comprueba cuánto cuesta hacer girar la puerta. Su altura no interviene."
+          },
+          "critical": {
+            "title": "El freno justo: 27,9 N·m·s/rad",
+            "setting": "60 kg, muelle 12 N·m/rad, freno 27,9 N·m·s/rad.",
+            "reads": "Dos veces la raíz del muelle por el momento de inercia.",
+            "why": "Comprueba el valor en torno al que gira la página. La fuente lo da para una masa en un muelle; en la puerta, el momento de inercia ocupa el lugar de la masa."
+          },
+          "quarter": {
+            "title": "Sin freno, el portazo llega a los 1,8 s",
+            "setting": "60 kg, muelle 12 N·m/rad, freno cero.",
+            "reads": "Un cuarto del período.",
+            "why": "Comprueba el momento del golpe. Sin freno, la puerta oscilaría en su muelle: del extremo al centro pasa un cuarto de oscilación."
+          },
+          "overshoot": {
+            "title": "La puerta de vaivén se pasa 14,5°",
+            "setting": "Puerta de vaivén, 60 kg, freno 14 N·m·s/rad.",
+            "reads": "90° por la parte que queda tras media oscilación.",
+            "why": "Comprueba cuánto pasa la puerta de vaivén más allá del centro. La fórmula viene de la ingeniería de control."
+          },
+          "quickest": {
+            "title": "La puerta de vaivén reposa antes con 22,9 N·m·s/rad",
+            "setting": "Puerta de vaivén, 60 kg, freno 22,87 N·m·s/rad.",
+            "reads": "La fórmula del sobrepaso, leída al revés.",
+            "why": "Comprueba que, si se tolera 1°, el freno justo no es el más rápido para una puerta de vaivén.",
+            "step": "La puerta reposa antes cuando su primer paso más allá del centro mide justo 1°: la fuente da ζ para un sobrepaso deseado, aquí 1/90. La página, en cambio, prueba 801 frenos en pasos de 0,01 y toma el de menor tiempo."
+          },
+          "creep": {
+            "title": "Freno muy excesivo: 36,9 s",
+            "setting": "Puerta con marco, 60 kg, freno 100 N·m·s/rad.",
+            "reads": "La más lenta de las dos partes tarda esto de 90° a 1°.",
+            "why": "Comprueba el arrastre con un freno fuerte.",
+            "step": "La fuente dice que la solución consta de dos partes que decaen. La rápida ha desaparecido hace mucho, así que solo cuenta la lenta. Su tasa sale de la ecuación cuadrática; la página busca el mismo tiempo partiendo por la mitad."
+          }
+        }
+      },
+      "symbols": {
+        "doorcloser_I": "momento de inercia de la puerta respecto a las bisagras",
+        "doorcloser_m": "masa de la puerta",
+        "doorcloser_b": "ancho de la puerta",
+        "doorcloser_cc": "fuerza justa (crítica) del freno de aceite",
+        "doorcloser_k": "fuerza del muelle",
+        "doorcloser_zeta": "freno de aceite en relación con el justo",
+        "doorcloser_theta0": "ángulo al soltarla",
+        "doorcloser_theta1": "ángulo que pasa más allá del centro",
+        "doorcloser_t": "tiempo hasta quedar a 1° del cierre",
+        "doorcloser_c": "fuerza del freno de aceite",
+        "doorcloser_T4": "tiempo hasta el golpe sin freno",
+        "doorcloser_L": "logaritmo del ángulo inicial entre 1°",
+        "doorcloser_cq": "freno con el que la puerta de vaivén reposa antes",
+        "doorcloser_r1": "la más lenta de las dos tasas de decaimiento",
+        "doorcloser_r2": "la más rápida de las dos tasas de decaimiento"
+      }
+    }
+  }
+}

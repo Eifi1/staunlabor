@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "escalator": {
+      "at": {
+        "crowd": "A crowd gathers at the foot of a long escalator. People stand on the right and leave the left free for those who walk. The right side backs up, and on the left there is often room to spare.",
+        "page": "Here two equal escalators run side by side, with the same crowd waiting before each. On the first the left stays free as a walking side, on the second everyone stands, left and right. Set how many want to walk, and see which crowd is gone first."
+      },
+      "view_race": "Two escalators from above, a waiting crowd before each: on one people stand on the right and walk on the left, on the other everyone stands",
+      "view_chart": "People a minute against the share that walks: the line with a walking side rises, is briefly above the line with everyone standing, and falls again",
+      "view_places": "Three bars: how many the right side carries, how many the walking side, and how many each side with everyone standing",
+      "scene": {
+        "keep": "with a walking side",
+        "all": "everyone stands",
+        "up": "up: {{n}}",
+        "waiting": "waiting: {{n}}"
+      },
+      "chart": {
+        "up": "People a minute",
+        "share": "Share that walks, %",
+        "caption": "Orange with a walking side, dashed blue with everyone standing. The ring is your share. In the pale band the walking side pays for the crowd."
+      },
+      "places": {
+        "right": "right, standing: {{used}} of {{room}}/min",
+        "left": "left, walking: {{used}} of {{room}}/min",
+        "all": "everyone stands, each side: {{used}} of {{room}}/min"
+      },
+      "play": {
+        "title": "Two escalators compared",
+        "hint": "Move the share that walks past 50 % and back again.",
+        "caption": "Orange are people who would like to walk, blue the others. The lowest 14 m of the escalators are drawn, and time runs ten times as fast.",
+        "queue": "The crowd below",
+        "queue_mixed": "mixed",
+        "queue_sorted": "two queues",
+        "time": "Time since they came",
+        "share": "Share that walks",
+        "share_hint": "So many walk if the left is free. Transport for London reckoned with 40 % at a height of 24 m.",
+        "people": "People in the crowd",
+        "people_hint": "They all arrive at once.",
+        "rise_m": "Height of the escalator",
+        "rise_m_hint": "Measured straight up. At 30° the escalator is twice as long.",
+        "stand_steps": "Steps per standing person",
+        "stand_steps_hint": "At 2 a step stays empty before each person. In a dense crowd it is fewer.",
+        "walk_m_s": "Speed of the walkers",
+        "walk_m_s_hint": "On the escalator, on top of its own speed.",
+        "belt_m_s": "Speed of the escalator",
+        "belt_m_s_hint": "At Holborn in London 0.75 m/s.",
+        "keep_tile": "with a walking side",
+        "all_tile": "everyone stands",
+        "stander_tile": "up after, standing",
+        "walker_tile": "up after, walking",
+        "standing_tile": "up after, if everyone stands",
+        "mean_from_tile": "people from which standing is faster on average",
+        "walkers_from_tile": "… and for the walkers too",
+        "own_tile": "a walker climbs this much himself",
+        "own_note": "up in {{walk}} instead of {{ride}} s",
+        "nobody": "there are none at this share",
+        "never": "never at this share",
+        "status": {
+          "all": "The crowd is gone sooner if everyone stands: after {{all}} s, with a walking side only after {{keep}} s.",
+          "keep": "The crowd is gone sooner with a walking side: after {{keep}} s, if everyone stands only after {{all}} s.",
+          "same": "Both crowds are gone equally soon, after {{all}} s.",
+          "mean": "On average one is up after {{mean}} s with a walking side, after {{standing}} s without.",
+          "mean_same": "On average one is up after {{mean}} s in both cases."
+        }
+      },
+      "sweet": {
+        "answer": "For the crowd as a whole, in this model mostly yes. A walking side is half the escalator. If fewer than half the people walk, there is room to spare on the left while the right backs up.",
+        "numbers": "In the model a side on which everyone stands carries 56.3 people a minute. A full walking side carries 62.5: a walker needs three steps instead of two, but is faster. If 40 % walk, only 37.5 a minute come on the left, 93.8 in all. If everyone stands it is 112.5, a fifth more.",
+        "caption": "The frame shows what a side could carry, the colour what it carries at your setting.",
+        "half": "Here the walking side pays for the crowd only if between 50 and 55.6 % walk. Even at best, at 52.6 %, it is 118.8 a minute, just under 6 % more than standing. If still more walk, the left backs up.",
+        "you": "For each person it looks different. Standing, the ride takes 64 s, walking 38.4 s. If only a few wait below, walking is faster. With 40 % walking and a mixed crowd, one is up sooner on average with everyone standing only from 192 people on, and those who wanted to walk only from 480. If the walkers have a queue of their own, at this share they always lose.",
+        "holborn": "Transport for London tried it at Holborn station in late 2015, on escalators 24 m high, and reported some 30 % more people. The escalator was not quite full at the time: the counting sheets give 16,220 people for four mornings, 68 a minute on average. In 2016 an escalator on which almost everyone stood carried at most 141 a minute, one with a walking side some 115. Up to 100 a minute no clear difference was seen. After the trial of 2015 people at once walked on the left again.",
+        "link_jam": "Here too one holds up the others:"
+      },
+      "model": {
+        "intro": "Stand beside the escalator, count how many steps come by in a minute, and divide by the steps one person needs.",
+        "stand": "So many people a side carries a minute if everyone stands. Two steps per person means that one stays empty before each.",
+        "walk": "So many a full walking side carries. A walker passes more steps, but keeps two free and so needs three.",
+        "crowd": "In a crowd some of the people walk and the rest stand. The crowd is gone only when both sides have taken their people. What counts is the side that takes longer.",
+        "clears": "So many people a minute the escalator with a walking side takes. The smaller of the two numbers holds. If everyone stands, it is twice the right side.",
+        "queues": "Below, two cases are possible. In a mixed crowd all get on in turn, and those who want to walk wait behind those who stand. With two queues, that of the walkers is often empty sooner. The whole crowd is gone equally soon in both cases.",
+        "time": "So long it takes on average for those who stand in a mixed crowd: the wait and the ride. A walker waits as long and has a shorter ride.",
+        "own": "So much of the height a walker climbs by his own strength: here 9.6 of 24 m. The motor lifts him the rest.",
+        "link_queue": "Why a queue forms even when there would be time enough:"
+      },
+      "computed": {
+        "how": "The page uses these formulas, no time steps. In the picture one person gets on each side at equal intervals.",
+        "window": "At these shares the crowd is gone sooner with a walking side. If the walking side carries no more than the other, there is no such share.",
+        "sources": "The formulas for the two sides are from Davis and Dutta (2002), the speed of 0.75 m/s, the 24 m and the 40 % from Transport for London’s report. The report reckons the walking side differently: 56.25 on the right and 40 % of 62.5 on the left, 81.25 in all. From there to 112.5 it is 38.5 %; the report says 27.8 %, because it divides by 112.5.",
+        "measured": "With a walking side Transport for London counted at most some 115 a minute in 2016, while 40 to 60 % walked; the model gives 94 to 119 there. With almost nobody walking it was at most 141, in the model 112.5. So people stood closer, on 1.6 steps each.",
+        "left_out": "Left out: people who change sides, stop on the left or have luggage, that one stands further apart on a fast escalator, that fewer walk the higher it is, and new crowds that follow. About safety the page says nothing."
+      },
+      "symbols": {
+        "Cs": "people a minute on a side where everyone stands",
+        "Cw": "people a minute on a full walking side",
+        "v": "speed of the escalator",
+        "u": "speed of the walkers on the escalator",
+        "D": "depth of a step, 0.4",
+        "ns": "steps per standing person",
+        "p": "share that walks, 0 to 1",
+        "Q": "people a minute with a walking side",
+        "h": "height of the escalator",
+        "T": "mean time until one is up",
+        "N": "people in the crowd",
+        "hw": "height one climbs oneself"
+      }
+    },
+    "checks": {
+      "cases": {
+        "escalator": {
+          "standing": {
+            "title": "A side carries 54 standing people a minute",
+            "setting": "Escalator 0.72 m/s, 2 steps per standing person.",
+            "reads": "“right, standing”, the frame in the trick’s picture.",
+            "why": "Checks the formula for the standing side against Davis and Dutta’s sum: 43.2 m a minute."
+          },
+          "walking": {
+            "title": "A walking side carries 66 a minute",
+            "setting": "Escalator 0.72 m/s, walkers 0.6 m/s on top.",
+            "reads": "“left, walking”, the frame in the trick’s picture.",
+            "why": "Checks the formula for the walking side against Davis and Dutta’s sum: 36 m a minute on foot, three steps per person."
+          },
+          "both": {
+            "title": "If everyone stands, it is 112.5 a minute",
+            "setting": "The escalator from the start of the page.",
+            "reads": "“everyone stands”, a minute.",
+            "why": "Checks the full escalator against Transport for London’s sum, 56.25 on each side."
+          },
+          "forty": {
+            "title": "If 40 % walk, it is 93.75 a minute",
+            "setting": "The crowd from the start of the page, 40 % walk.",
+            "reads": "“with a walking side”, a minute.",
+            "why": "Checks that the fuller side decides how soon the crowd is gone.",
+            "step": "Of 100 people 60 stand. At 56.25 a minute they need 1.067 minutes, the 40 walkers at 62.5 only 0.64. 100 divided by 1.067 is 93.75."
+          },
+          "ride": {
+            "title": "The ride up 24 m takes 64 s",
+            "setting": "Height 24 m, 0.75 m/s.",
+            "reads": "“up in … instead of … s”.",
+            "why": "Checks the escalator’s length and ride time.",
+            "step": "At 30° the escalator is twice as long as it is high: 48 m. Divided by 0.75 m/s that is 64 s."
+          },
+          "walkers": {
+            "title": "From 480 people on the walkers lose too",
+            "setting": "Mixed crowd, 40 % walk, height 24 m.",
+            "reads": "“… and for the walkers too”.",
+            "why": "Checks the crowd from which the longer wait eats up the walkers’ lead.",
+            "step": "Walking saves 64 − 38.4 = 25.6 s. Each person in the crowd costs 0.64 s with a walking side, otherwise 0.533 s, on average half of that. 25.6 divided by 0.0533 is 480."
+          }
+        }
+      },
+      "symbols": {
+        "escalator_Cs": "people a minute on a side where everyone stands",
+        "escalator_Cw": "people a minute on a full walking side",
+        "escalator_v": "speed of the escalator",
+        "escalator_u": "speed of the walkers on the escalator",
+        "escalator_D": "depth of a step, 0.4",
+        "escalator_ns": "steps per standing person",
+        "escalator_p": "share that walks, 0 to 1",
+        "escalator_Q": "people a minute with a walking side",
+        "escalator_h": "height of the escalator",
+        "escalator_t": "ride time standing",
+        "escalator_tw": "ride time walking",
+        "escalator_Nstar": "people from which the walkers too are faster standing"
+      }
+    }
+  }
+}

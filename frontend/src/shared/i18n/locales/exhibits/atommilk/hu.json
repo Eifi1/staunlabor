@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "atommilk": {
+      "at": {
+        "clinic": "A test belsejéről készülő képekhez a klinikának gyakran technécium-99m kell. Gammasugárzással árulja el, hol van, de hat óra alatt a fele már elbomlik. Készletet senki sem tarthat belőle.",
+        "page": "Ezért áll ott egy kis oszlop molibdén-99-cel. Folyton új technécium keletkezik belőle, és sós víz mossa ki. A szakemberek a készüléket tehénnek, a kimosást fejésnek hívják. Itt Ön fej, egy héten át."
+      },
+      "view_cow": "Balra az oszlop négyszáz atommal, jobbra a lombik az utolsó adaggal",
+      "view_week": "A hét menete: a molibdén és az oszlopban lévő technécium bomlásai, vonallal a jelen óránál",
+      "view_growth": "Fejés után: hány technécium-99m-atom születik és hány bomlik el; a vonalak ott metszik egymást, ahol az oszlop a legtelibb",
+      "chart": {
+        "column": "Oszlop",
+        "flask": "Lombik",
+        "mother": "Molibdén-99",
+        "fresh": "Technécium-99m",
+        "spent": "elhasznált",
+        "in_column": "Technécium-99m az oszlopban",
+        "born": "születik",
+        "die": "elbomlik"
+      },
+      "play": {
+        "title": "Fejjen egy héten át",
+        "hint": "Indítsa el az időt, és nézze, hogyan telik meg újra az oszlop. Azután állítsa az órát 0-ra, és fejjen kézzel: hogyan kapja a legnagyobb egyetlen adagot, és hogyan a legtöbbet összesen?",
+        "milk": "Fejés",
+        "every": "Fejés óra szerint, ennyi óránként",
+        "every_hint": "0-nál csak Ön fej. Az ütem az egész hétre érvényes, a már eltelt órákra is.",
+        "hours": "A hét kezdete óta eltelt idő",
+        "hours_hint": "Egy hét 168 óra. Lejátszás közben másodpercenként három óra telik el.",
+        "caption": "Négyszáz, egyenként kisorsolt atom elképzelhetetlenül sokat képvisel. „Elhasznált” a technécium-99, amely már alig sugároz. A lombik csak az utolsó adagot mutatja.",
+        "week_caption": "Bomlások, milliárd másodpercenként (GBq). Halványan: ami még jön, ha az ütem marad. Minden pont egy adag.",
+        "mother": "Molibdén-99 az oszlopban",
+        "column": "Technécium-99m az oszlopban",
+        "portion": "Utolsó adag, frissen",
+        "flask": "Ebből most a lombikban",
+        "total": "Az összes adag, mind frissen",
+        "status": {
+          "start": "Frissen kimosva: az oszlopban még nincs technécium-99m.",
+          "milked": "Épp megfejve: a lombikban {{portion}} GBq van, az oszlop elölről kezdi.",
+          "since_start": "A hét kezdete óta: {{hours}} h.",
+          "since_milking": "Az utolsó fejés óta: {{hours}} h.",
+          "growing": "Az oszlop {{p}}%-ig telt meg; a legtelibb ennyi idő múlva lesz: {{left}} h.",
+          "full": "1%-on belül az oszlop ebben a körben már nem lesz ennél telibb. Jó pillanat a fejésre.",
+          "past": "A legjobb pillanat elmúlt: több technécium-99m bomlik el, mint amennyi születik. A kör csúcsából ennyi maradt: {{p}}%."
+        }
+      },
+      "model": {
+        "kinds": "A molibdén-99 felezési ideje 66 óra, a technécium-99m-é hat. Száz elbomló molibdénatomból mintegy 88 technécium-99m lesz, a többi rögtön technécium-99. Végül a technécium-99m is oda jut. A technécium-99 olyan lassan bomlik, hogy itt elhasználtnak számít.",
+        "chance": "Senki sem tudja, mikor kerül sorra egy-egy atom. A rajzon mindegyiket sorsolás dönti el, ezért ingadozik a nagy pontok száma. A görbék és a számok nagyon sok atom átlagára érvényesek. Hogy lesz a véletlenből sima görbe, azt ez mutatja:",
+        "mother": "A molibdén 66 óránként feleződik. Egy nap után 78%-a van meg, három nap után 47%-a, egy hét után 17%-a.",
+        "balance": "A technécium-99m-nél az számít, ami születik, mínusz ami elbomlik. A molibdén bomlásainak p része születik meg. És minél több van már belőle, annál több bomlik el.",
+        "wash": "A szétválasztást a kémia végzi: a molibdén molibdátként az alumínium-oxidhoz tapad, a technécium pertechnetátként sokkal gyengébben. A sós víz csak a technéciumot viszi magával.",
+        "often": "Aki gyakrabban fej, kisebb adagokat kap, de összesen többet, mert kevesebb technécium-99m bomlik el még az oszlopban. Az első napon két adag, tizenkét óra különbséggel, együtt 1,66-szor annyi, mint az egyetlen 24 óra után, mindegyiket frissen mérve.",
+        "chain": "Az uránnál nem két, hanem tizenöt állomás követi egymást:"
+      },
+      "computed": {
+        "solution": "A két egyenlet pontosan megoldható. Fejés után a technécium-99m két görbe különbségeként nő: az egyik lassan csökken, mint a molibdén, a másik gyorsan, mint a technécium.",
+        "best": "Az oszlop 22,8 óra után a legtelibb. Hogy mennyi molibdén van még, az nem szerepel a képletben: a legjobb pillanat egész héten ugyanaz.",
+        "atoms": "A négyszáz ponthoz véletlengenerátor sorsolja ki, mikor bomlik el az atom, és mi lesz belőle. Újrakezdéskor új sorsolás jön.",
+        "data": "A felezési idők, 65,932 és 6,0066 óra, a NUBASE2020 gyűjteményből valók, a 87,6%-os arány a francia LNHB laboratórium táblázataiból, amely 1,9 százalékpont pontossággal adja meg. Hogy az oszlop 100 GBq-lel indul, feltevés; kevesebbel minden szám ugyanolyan arányban kisebb volna.",
+        "left_out": "Kihagyva: az igazi fejés nem hoz ki mindent. Egy 1976-os cikk 95%-kal számol. Ami bent marad, a következő körhöz számít, és kissé előbbre hozza annak legjobb pillanatát. Ez az oldal modell, nem útmutató."
+      },
+      "sweet": {
+        "answer": "A klinika nem a technécium-99m-et hozatja, hanem az anyját. Egy üveg magában álló technécium-99m-ből egy nap után 6%, három nap után 0,02% maradna. A molibdén tizenegyszer annyi ideig tart, és folyton utánpótlást ad.",
+        "balance": "Miért nem telik az oszlop egyre tovább? Az új atomok szinte egyenletesen érkeznek. De minél több van, annál több bomlik is el. 22,8 óra után ugyanannyi bomlik el, mint amennyi születik. Azután mindkettő csökken.",
+        "caption": "Technécium-99m-atomok, milliárd másodpercenként (GBq), a fejés utáni három napban. Szürkén: 20 és 27 óra között az oszlop a csúcs legalább 99%-át tartja.",
+        "equal": "A legjobb pillanatban a mérleg nulla: ugyanannyi technéciumatom bomlik el, mint amennyi a molibdénből újonnan érkezik.",
+        "flat": "A csúcs lapos, és ez a klinikák szerencséje: egy nap szinte pontosan illik a legjobb pillanathoz. Aki minden reggel ugyanakkor fej, kevesebb mint egy ezreléket veszít. Már négy és fél óra múlva félig tele van megint az oszlop.",
+        "week": "Az adagok mégis fogynak, naponta jó egyötöddel, mert maga a molibdén is fogy. Ebben a modellben az első reggelen 69 GBq, a hetediken 15. Ezért jön hetente új oszlop."
+      },
+      "symbols": {
+        "A1": "a molibdén bomlásai, milliárd másodpercenként",
+        "A0": "ezek a bomlások a hét kezdetén",
+        "t": "a hét kezdete óta eltelt idő",
+        "T1": "a molibdén-99 felezési ideje",
+        "N2": "technécium-99m-atomok az oszlopban",
+        "p": "a molibdén bomlásainak az a része, amelyből technécium-99m lesz",
+        "A2": "az oszlopban lévő technécium-99m bomlásai, milliárd másodpercenként",
+        "lambda2": "a technécium-99m másodpercenként elbomló része",
+        "seconds": "idő",
+        "lambdas": "az óránként elbomló rész, a molibdén-99-nél és a technécium-99m-nél",
+        "Am": "a molibdén bomlásai az utolsó fejéskor",
+        "q": "a két részből adódó tényező, 1,10",
+        "w": "az utolsó fejés óta eltelt idő",
+        "best": "várakozás, amely után az oszlop a legtelibb"
+      }
+    },
+    "checks": {
+      "cases": {
+        "atommilk": {
+          "fullest": {
+            "title": "A legtelibb 22,83 óra után",
+            "setting": "Senki sem fej; 22,8 óra a kimosás óta.",
+            "reads": "A Journal of Nuclear Medicine Technology egyik levele 22,83 órát ad meg a technécium-99m csúcsára.",
+            "why": "A fejés legjobb pillanatát ellenőrzi. Csak a két felezési időtől függ."
+          },
+          "balance": {
+            "title": "Régen nem fejve: az anya 0,963-szerese",
+            "setting": "Egy hétig senki sem fej.",
+            "reads": "A 60 óra utáni időre az LNHB állandó arányt ad meg a technécium-99m és a molibdén-99 bomlásai között: 0,963, 0,021 pontossággal.",
+            "why": "Azt ellenőrzi, hogy a technécium-99m végül a molibdénnel egy ütemben fogy."
+          },
+          "half_full": {
+            "title": "Félig tele 4,5 óra után",
+            "setting": "Senki sem fej; 4,5 óra a kimosás óta.",
+            "reads": "Lamson, Hotte és Ice 1976-ban ezt adja meg: 4,5 órával a fejés után a csúcs fele már megvan.",
+            "why": "A görbe meredek elejét ellenőrzi. A forrás kissé régebbi felezési időkkel számol."
+          },
+          "three_more": {
+            "title": "Három óra türelem: 11%-kal több",
+            "setting": "Senki sem fej; 13 óra a kimosás óta, 10-zel összevetve.",
+            "reads": "A cikk példája: este 9-kor fejték utoljára; délelőtt 10-kor 11%-kal többet ad, mint reggel 7-kor.",
+            "why": "Azt ellenőrzi, hogyan laposodik a görbe a csúcs felé."
+          },
+          "a_day": {
+            "title": "Egy nap után 93,7% elbomlott",
+            "setting": "48 óránként fejve; 72 óra a hét kezdete óta, tehát az adag egynapos.",
+            "reads": "Wikipédia: a technécium-99m 93,7%-a 24 óra alatt elbomlik.",
+            "why": "Az anya nélküli lombikot ellenőrzi: amit kimostak, az nem nő vissza."
+          },
+          "twice": {
+            "title": "Naponta kétszer: 1,66-szor annyi",
+            "setting": "12 óránként fejve, 24 óra a hét kezdete óta, összevetve a 24 óra utáni egyetlen fejéssel.",
+            "reads": "Két adag, 12-12 óra után, osztva a 24 óra utáni egyetlennel. A másodiknál a molibdén már kissé gyengébb.",
+            "why": "Több adag összegét ellenőrzi, mindegyiket frissen mérve.",
+            "step": "A felezési időkből g(12) = 0,631 és g(24) = 0,714. 12 óra után a molibdén bomlásainak még 0,881 része van meg. Tehát 0,631 · 1,881 / 0,714 = 1,66."
+          }
+        }
+      },
+      "symbols": {
+        "atommilk_T1": "a molibdén-99 felezési ideje",
+        "atommilk_T2": "a technécium-99m felezési ideje",
+        "atommilk_A2": "az oszlopban lévő technécium-99m bomlásai, w órával a fejés után",
+        "atommilk_w": "az utolsó fejés óta eltelt idő",
+        "atommilk_best": "várakozás, amely után az oszlop a legtelibb",
+        "atommilk_pair": "a molibdén-99 és a technécium-99m bomlásai",
+        "atommilk_p": "a molibdén bomlásainak az a része, amelyből technécium-99m lesz",
+        "atommilk_g": "ami w óra alatt visszanő, egy állandó tényezőtől eltekintve"
+      }
+    }
+  }
+}

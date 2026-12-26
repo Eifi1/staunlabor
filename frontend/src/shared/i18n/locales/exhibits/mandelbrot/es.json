@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "mandelbrot": {
+      "view_map": "Mapa de lugares: en negro, una figura de un corazón y discos; alrededor, colores según la ronda en que un lugar sale volando",
+      "view_plane": "El camino de z como una línea clara de punto a punto; debajo, en negro, los comienzos que se quedan, y un círculo discontinuo",
+      "view_near": "Tres curvas siguen ronda tras ronda la misma línea en zigzag y la abandonan una tras otra",
+      "at": {
+        "rule": "Tome un número, elévelo al cuadrado y súmele un número fijo c. Haga lo mismo con el resultado, y así sucesivamente. Se empieza en cero. Con c = 1 salen 0, 1, 2, 5, 26: eso sale volando. Con c = −1 salen 0, −1, 0, −1: eso se queda.",
+        "map": "Aquí c puede estar en todo un plano, no solo en la recta numérica. El mapa hace la misma pregunta en cada lugar c. Negro es lo que se queda: el conjunto de Mandelbrot. Los colores dicen en qué ronda sale volando un lugar.",
+        "history": "En 1978, Robert Brooks y Peter Matelski fueron los primeros en definir y dibujar el conjunto. En 1980, Benoît Mandelbrot hizo en IBM imágenes mucho más finas. Lleva su nombre."
+      },
+      "play": {
+        "title": "¿Se queda o sale volando?",
+        "hint": "Toque el mapa o arrastre sobre él. La segunda imagen muestra al instante qué camino toma z en ese lugar. Donde más cambia es cerca del borde negro.",
+        "one": "Una ronda",
+        "looks": "Lugares que merece la pena ver",
+        "look": {
+          "whole": "Todo el conjunto",
+          "valley": "Hendidura",
+          "spiral": "Espiral",
+          "copy": "Copia pequeña",
+          "end": "Fin de los números"
+        },
+        "re": "c a los lados",
+        "re_hint": "Llega hasta donde llega el mapa. A partir de 12 ceros de ampliación el control es demasiado basto; entonces solo queda tocar el mapa.",
+        "im": "c hacia arriba",
+        "im_hint": "Por debajo de cero está la imagen especular: el conjunto es igual arriba y abajo.",
+        "zeros": "Ceros de ampliación",
+        "zeros_hint": "3 significa mil veces, 6 un millón de veces. Se amplía alrededor del lugar elegido.",
+        "limit": "Rondas para el mapa",
+        "limit_hint": "Lo que aún está ahí se pinta de negro. Con muy pocas rondas, el conjunto parece demasiado grueso.",
+        "shown": "Rondas dibujadas",
+        "shown_hint": "La segunda imagen muestra ese número de pasos de z, como mucho hasta que z sale volando.",
+        "distance_tile": "Distancia de z al cero",
+        "flown_tile": "Ronda en que z sale volando",
+        "grain_tile": "Números por punto de imagen",
+        "blocks": "Aquí varios puntos de la imagen caen en el mismo número. Los bloques no son del conjunto: los pone el ordenador.",
+        "caption_map": "El mapa de los lugares c. El anillo es su lugar. El mismo color significa la misma ronda. Tras 42 rondas, los colores vuelven a empezar.",
+        "caption_whole": "El camino de z, del cero al punto naranja. El círculo discontinuo está a 2 del cero. Negro: comienzos que siguen ahí tras 150 rondas.",
+        "caption_dust": "El camino de z hasta que deja el círculo discontinuo, a 2 del cero. Negros serían los comienzos que siguen ahí tras 150 rondas. Lo que se queda para siempre es aquí solo polvo.",
+        "status": {
+          "flies": "Este lugar sale volando: en la ronda {{rounds}}, z está por primera vez a más de 2 del cero.",
+          "sure": "Este lugar se queda, está demostrado: está en el corazón grande o en el disco a su izquierda.",
+          "sure_one": "Este lugar se queda, está demostrado: z acaba quieto en un solo punto.",
+          "sure_many": "Este lugar se queda, está demostrado: al final, z salta por turnos entre {{places}} puntos.",
+          "still_one": "Tras {{rounds}} rondas, z sigue ahí, quieto en un solo punto.",
+          "still_many": "Tras {{rounds}} rondas, z sigue ahí y salta por turnos entre {{places}} puntos.",
+          "open": "Tras {{rounds}} rondas, z sigue ahí y no se ve ninguna repetición. El cálculo no dice si alguna vez saldrá volando."
+        }
+      },
+      "model": {
+        "plane": "z y c son lugares de un plano. Elevar al cuadrado significa allí multiplicar la distancia al cero por sí misma y duplicar el ángulo. Después c desplaza el resultado y empieza la siguiente ronda.",
+        "rule": "Esta es toda la regla. El primer lugar de z es el cero.",
+        "numbers": "Para el ordenador, cada lugar son dos números corrientes: cuánto a los lados y cuánto hacia arriba.",
+        "parts": "Así, de los antiguos x e y salen los nuevos. a y b son los dos números de c.",
+        "far": "Una vez que z está a más de 2 del cero, ya no vuelve.",
+        "escape": "Esto vale cuando z está al menos tan lejos como c. Por encima de 2, el paréntesis es mayor que 1, y cada ronda aleja más a z.",
+        "stay": "Así que salir volando se puede demostrar con un número finito de rondas. Quedarse, no: podría ser la ronda siguiente. Solo para algunas zonas hay fórmulas.",
+        "sure": "Las dos primeras líneas describen el corazón grande; la tercera, el disco a su izquierda. En todo lo demás, negro en el mapa solo significa: sigue ahí tras las rondas fijadas.",
+        "julia": "En la segunda imagen, c queda fijo y cada punto es otro comienzo para z. Los comienzos que nunca salen volando forman el conjunto de Julia relleno de c. Es de una sola pieza justo cuando c pertenece al conjunto de Mandelbrot. Si no, se deshace en polvo."
+      },
+      "computed": {
+        "solved": "Para cada uno de los 128 000 puntos del mapa (400 × 320), la página calcula ronda tras ronda hasta que z pasa de 2 o se acaban las rondas fijadas. Su propio lugar lo sigue hasta 100 000 rondas. Luego mira si z vuelve al mismo punto tras 64 rondas más como mucho. En el corazón grande y en el disco de al lado no cuenta: allí la demostración misma da un punto o dos.",
+        "honest": "En el ordenador, un número tiene 53 cifras binarias. Entre 0,5 y 1, dos vecinos distan 2⁻⁵³, más o menos una décima de milbillonésima. Por eso, en la espiral, a partir de casi 14 ceros varios puntos de la imagen caen en el mismo número. También se redondea cada ronda: cerca del borde, un lugar puede acabar de otro modo que con números exactos.",
+        "grain": "Tantos números del ordenador tocan a cada punto de la imagen si el mayor número del mapa está entre 0,5 y 1. Por debajo de 1 ya no alcanzan para todos.",
+        "left_out": "Se han dejado fuera los números con más cifras, con los que otros programas llegan aún más hondo, y los colores suaves entre dos rondas."
+      },
+      "sweet": {
+        "answer": "La regla es corta, pero se aplica una y otra vez a su propio resultado. Si se escriben diez rondas en una sola fórmula, c aparece ya elevado a 512; tras veinte rondas, a 524 288. La imagen no muestra esa única línea, sino lo que ha salido de ella tras cientos de rondas.",
+        "degree": "La mayor potencia de c tras n rondas. Cada ronda la duplica.",
+        "near": "A eso se suma el borde. El lugar con 0 a los lados y 1 hacia arriba está justo en él, y su z salta eternamente entre dos puntos. Una milésima más a la derecha, z sale volando en la ronda 11; una millonésima, en la ronda 19; una milmillonésima, en la 26. Estar mil veces más cerca cuesta aquí solo siete u ocho rondas más, y entonces también esa diferencia diminuta decide.",
+        "copies": "Por eso el borde no acaba nunca: es tan retorcido que tiene dimensión 2, como una superficie, según demostró Mitsuhiro Shishikura. En él hay copias de toda la figura tan pequeñas como se quiera, cada una algo distinta. El botón «Copia pequeña» lleva a una. Pero infinitamente fino es solo el conjunto de las matemáticas; el ordenador nunca muestra más que un comienzo.",
+        "pi": "Hasta el número pi está ahí. En la hendidura entre el corazón y el disco, a −0,75 a los lados y 0,0001 hacia arriba, hacen falta 31 417 rondas. Por 0,0001 da 3,1417. Cuanto más cerca del punto en que se tocan el corazón y el disco, más exacto sale pi.",
+        "chaos_link": "También aquí casi nada se convierte en una gran diferencia:",
+        "kochisland_link": "Otro borde que nunca acaba, de una regla igual de corta:",
+        "chaosgame_link": "Y una regla que saca su dibujo a suertes:"
+      },
+      "near": {
+        "far": "Distancia de z al cero",
+        "round": "Ronda",
+        "caption": "En línea discontinua, el lugar del borde. En color, tres lugares a su derecha: a una milésima (10⁻³), una millonésima (10⁻⁶) y una milmillonésima (10⁻⁹). Hasta poco antes de salir volando, sus curvas coinciden."
+      },
+      "symbols": {
+        "z": "lugar de z tras n rondas",
+        "next": "lugar de z una ronda después",
+        "c": "el lugar elegido en el mapa",
+        "x": "z a los lados y hacia arriba",
+        "new": "los mismos una ronda después",
+        "a": "c a los lados y hacia arriba",
+        "q": "distancia del lugar c a la muesca del corazón, al cuadrado",
+        "G": "mayor potencia de c",
+        "n": "número de rondas",
+        "g": "números por punto de imagen",
+        "w": "anchura del mapa, 400 puntos"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mandelbrot": {
+          "flight": {
+            "title": "Tres rondas con c = 1",
+            "setting": "c = 1, tres rondas.",
+            "reads": "Elevar al cuadrado y sumar 1, tres veces.",
+            "why": "Comprueba la regla misma: tras tres rondas, z está en 5."
+          },
+          "two": {
+            "title": "De un lado a otro con c = −1",
+            "setting": "c = −1.",
+            "reads": "La sucesión se repite tras dos rondas.",
+            "why": "Comprueba el cálculo ronda a ronda: z solo pasa por 2 puntos."
+          },
+          "rabbit": {
+            "title": "El conejo de Douady",
+            "setting": "c = −0,123 a los lados, 0,745 hacia arriba.",
+            "reads": "Número de puntos entre los que z salta al final.",
+            "why": "Comprueba un lugar fuera del corazón y del disco grande: según la literatura, su zona tiene 3 puntos."
+          },
+          "cusp": {
+            "title": "Muy cerca de la muesca",
+            "setting": "c = 0,2501, a una diezmilésima de la muesca del corazón.",
+            "reads": "Ronda en que z pasa de 2.",
+            "why": "Comprueba el recuento de rondas: la literatura da 312."
+          },
+          "valley": {
+            "title": "Pi en la hendidura",
+            "setting": "c = −0,75 a los lados, 0,0001 hacia arriba.",
+            "reads": "Rondas por la distancia al centro de la hendidura.",
+            "why": "Comprueba 31 417 rondas seguidas: el producto es 3,1417 y, según la literatura, se acerca a pi al reducir la distancia."
+          },
+          "grain": {
+            "title": "Números por punto de imagen",
+            "setting": "En la espiral, 13 ceros de ampliación.",
+            "reads": "Anchura de un punto de la imagen dividida por la distancia entre dos números.",
+            "why": "Comprueba lo cerca que está el fin de los números: quedan 6,76 para cada punto.",
+            "step": "Sin ampliar, el mapa mide 3 de ancho, así que aquí 3 · 10⁻¹³, dividido en 400 puntos. La fuente da la distancia entre dos números de 2ⁿ a 2ⁿ⁺¹ como 2ⁿ⁻⁵². El mayor número del mapa es 0,7757, entre 2⁻¹ y 1. La distancia es, pues, 2⁻⁵³."
+          }
+        }
+      },
+      "symbols": {
+        "mandelbrot_z3": "distancia de z al cero tras tres rondas",
+        "mandelbrot_p": "número de puntos por los que z salta al final",
+        "mandelbrot_N": "ronda en que z sale volando",
+        "mandelbrot_e": "distancia al centro de la hendidura",
+        "mandelbrot_g": "números por punto de imagen"
+      }
+    }
+  }
+}

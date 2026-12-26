@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "creakingdoor": {
+      "at": {
+        "door": "Open an old door slowly and it creaks. Push it open quickly and it often stays silent.",
+        "page": "Here you see the same game, large and slow: a belt carries a box along, a spring holds it back. You decide how fast the belt runs."
+      },
+      "view_scene": "A box on a running belt, tied to the wall on the left by a spring",
+      "view_pull": "The spring's pull over the last eight seconds, with a dashed line at the pull up to which the box sticks",
+      "view_map": "Map over speed and stiffness of the spring: on the left the box jerks, on the right it glides, in between either can happen",
+      "view_fault": "Four hundred quakes of a row of sixty boxes, each an upright line over the boxes that slid; most are tiny, a few reach over half the row",
+      "play": {
+        "title": "Let the belt run",
+        "hint": "The box jerks. Speed the belt up until it glides, then slow it down step by step: it still glides at speeds at which it jerked before.",
+        "hold": "Hold it briefly",
+        "pulls": "Pulled like this",
+        "pull_slow": "slowly",
+        "pull_fast": "fast",
+        "pull_stiff": "stiff spring",
+        "pull_oiled": "oiled",
+        "speed": "Speed of the belt",
+        "speed_hint": "For the door: how fast you open it.",
+        "spring": "Stiffness of the spring",
+        "spring_hint": "The force in newtons that would stretch it by a metre. For the door: how stiff the door and its hinge are.",
+        "grip": "Friction at rest",
+        "grip_hint": "The coefficient of friction when nothing moves. In sliding it tends to 0.3 here; with both at 0.3, nothing sticks better than it slides.",
+        "mass": "Mass of the box",
+        "mass_hint": "A heavier box presses harder on the belt and so sticks more firmly.",
+        "caption": "The box from the side. While it sticks to the belt it has another colour.",
+        "pull_caption": "The spring's pull: it rises while the box sticks and falls when it tears loose.",
+        "map_caption": "Speed of the belt and stiffness of the spring; the dot is you. In the middle field it depends on what the box did before.",
+        "rate": "Jerks per second",
+        "slide": "Slides per jerk",
+        "most": "Strongest pull",
+        "least": "Weakest pull",
+        "glide": "Pull while gliding",
+        "from": "Glides steadily from",
+        "until": "Jerks at most up to",
+        "status": {
+          "jerks": "It jerks, about {{rate}} times a second. It can glide evenly only from {{from}} cm/s on.",
+          "waking": "It is still gliding, but at this speed that will not last: it is building up, only slowly near {{from}} cm/s, until it jerks.",
+          "both_jerks": "It jerks, about {{rate}} times a second. At this speed it could also glide; above {{until}} cm/s the jerking is sure to end.",
+          "both_glides": "It glides. Hold it briefly and it will go on jerking at this speed; that is possible up to {{until}} cm/s.",
+          "glides": "It glides. Like this it can jerk only below {{until}} cm/s.",
+          "calming": "The jerking is dying away; in a moment it glides.",
+          "oiled": "It glides, and does so at any speed: it sticks no better than it slides."
+        }
+      },
+      "scene": {
+        "sticks": "sticks",
+        "slides": "slides"
+      },
+      "chart": {
+        "hold": "sticking holds up to here",
+        "now": "now"
+      },
+      "map": {
+        "jerks": "jerks",
+        "either": "depends",
+        "glides": "glides"
+      },
+      "fault": {
+        "blocks": "box",
+        "way": "way of the plate",
+        "caption": "400 quakes one after another. Each line spans the boxes that slid; the 16 over at least half the row stand out."
+      },
+      "model": {
+        "intro": "Things at rest stick better than sliding things slide. The belt carries the box along, the spring stretches until it pulls harder than sticking can hold. Then the box tears loose, friction drops at once, and the spring snatches it back. When the box is again as fast as the belt, it sticks anew.",
+        "motion": "Mass times acceleration is the friction of the belt minus the pull of the spring. While the box sticks, the two are equal.",
+        "friction": "Friction in sliding. Of the extra grip at rest only a part is left as the box tears loose, and it fades the faster the box slides over the belt. In return a small drag grows with the speed. Somewhere in between friction is least.",
+        "from": "At this speed friction is least, at the start at 7.8 cm/s. If the belt runs slower, more speed brakes the box less: every small disturbance grows until the box jerks. If it runs faster, the disturbance dies away. If the value under the root is less than 1, there is no such speed.",
+        "until": "A jerk already under way holds out longer: the box swings back on the spring and must become as fast as the belt again. Damping takes a little away in every swing. At the start it catches up with the belt up to 22 cm/s, with a stiff spring of 400 N/m up to 18 cm/s.",
+        "links": "The same sticking and tearing loose makes chalk squeak and a string sound:"
+      },
+      "computed": {
+        "box": "The box follows its forces in steps of a thousandth of a second. When it tears loose and when it sticks again comes out of that. The page finds the limit of the jerking by following one jerk at many speeds.",
+        "fault": "The row: each box hangs on the plate and on its two neighbours, and its friction falls with speed. The plate moves on until one box tears loose, and then stands still until all are at rest again. Lengths are counted in the stretch at which a box on its own tears loose.",
+        "assumed": "The numbers of the box are assumed: sliding friction 0.3, 30 % of the extra grip left over, fading over some 3 cm/s, and a drag of 1.5 kg/s. We measured nothing on a door hinge and found no measurement of one either. So the cm/s on this page hold for the box, not for your door.",
+        "left_out": "Left out: friction at rest that grows with waiting, and the creep before a jerk. In experiments with paper on paper this creep governed the motion at very low speed; here it is missing. Also missing are the sound of the door and, for the row, the depth, the rock and the aftershocks."
+      },
+      "sweet": {
+        "why": "In the hinge a pin turns in a sleeve. Open slowly, and the pin sticks for a moment while the door moves on: it is strained a little, like the spring. Then the pin tears loose, jumps after it and sticks again. Many small jerks in a row are what you hear as creaking. Open quickly, and the pin no longer catches up with the movement and cannot stick again: it glides. Oil helps in another way: it takes away the extra grip of sticking.",
+        "past": "The box shows one thing more: between 8 and 22 cm/s it is, at the start, not only the speed that decides but also what went before. If it jerks, it can go on jerking; if it glides, it goes on gliding. A knock or a sudden change of speed can throw it from one into the other.",
+        "fault": "Join sixty boxes into a row with springs and hang them all on a plate that moves on slowly, and you have the model with which R. Burridge and L. Knopoff imitated earthquakes in 1967. Every box obeys the same simple rule, and yet hardly one jerk is like another: of 400 quakes 250 moved a single box only, 16 at least half the row. The ten largest made up 41 % of all the movement.",
+        "quakes": "In the earth too the sides of a fault stick until they tear loose, and there too small quakes are far more frequent than large ones. In the row two large quakes once followed each other after 0.23 units of way, once only after 1.38. The model does not predict any real quake. How one finds the place of a quake:"
+      },
+      "symbols": {
+        "m": "mass of the box",
+        "a": "acceleration of the box",
+        "R": "friction of the belt on the box",
+        "k": "stiffness of the spring",
+        "x": "stretch of the spring",
+        "w": "speed at which the box slides over the belt",
+        "N": "weight of the box, mass times 9.81 m/s²",
+        "mus": "coefficient of friction at rest",
+        "muk": "coefficient of friction in fast sliding, here 0.3",
+        "s": "share of the extra grip that is left as the box tears loose, here 0.3",
+        "w0": "speed over which this rest falls to half, here 0.03 m/s",
+        "c": "drag that grows with the speed, here 1.5 kg/s",
+        "wstar": "speed of least friction",
+        "u": "way of box number i",
+        "udd": "its acceleration",
+        "D": "way of the plate",
+        "phi": "friction that falls with speed; at rest at most 1",
+        "l2": "stiffness of the springs between neighbours against that to the plate, here 4"
+      }
+    },
+    "checks": {
+      "cases": {
+        "creakingdoor": {
+          "limit": {
+            "title": "Above 23 cm/s the jerking ends",
+            "setting": "As at the start: 60 N/m, 1 kg, friction at rest 0.5.",
+            "reads": "F.-J. Elmer (University of Basel): above a critical velocity sticking and slipping disappears. The squeaking of a door can be avoided by moving it faster.",
+            "why": "Compares the upper limit of the map with Elmer's formula. That is an approximation for weak damping; worked out exactly, his friction would reach only 17.7 cm/s here. The page's friction drops less as the box tears loose, and that lifts the limit to 22.3. The closeness to 23.0 is therefore partly chance."
+          },
+          "hold": {
+            "title": "It tears loose at 4.9 N",
+            "setting": "The same box on a belt at only 2 cm/s.",
+            "reads": "Elmer: at vanishing speed the greatest stretch of the spring is the force of sticking divided by the stiffness.",
+            "why": "Tests that the box tears loose just when the spring pulls harder than sticking holds. It is carried on a little after that, hence 4.91 N."
+          },
+          "oiled": {
+            "title": "Without the extra grip, no jerk",
+            "setting": "Friction at rest 0.3, the same as in sliding; the belt runs at 5 cm/s.",
+            "reads": "Elmer: stick-slip motion requires that friction in sliding is less than at rest.",
+            "why": "Tests that the jerking comes from the difference and not from the calculation: in 1000 readings after it came loose the box never sticks."
+          },
+          "least": {
+            "title": "It glides steadily from 7.8 cm/s",
+            "setting": "As at the start: 1 kg, friction at rest 0.5.",
+            "reads": "Elmer: even sliding is stable only if friction increases with the speed.",
+            "why": "Tests the border between the left and the middle field of the map.",
+            "step": "Friction increases once the drag c grows faster than the rest of the extra grip fades. That fades with the slope s·N·(μs − μk)/(w₀·(1 + w/w₀)²). The two are equal at 0.0785 m/s, found here by halving."
+          },
+          "pace": {
+            "title": "The row keeps pace with the plate",
+            "setting": "The row of 60 boxes over 400 quakes.",
+            "reads": "Mori and Kawamura: every block hangs by a spring on the plate, which moves.",
+            "why": "Tests the bookkeeping over all quakes: if a jerk were lost or counted twice, plate and boxes would drift apart. Here it is 1.03; 5 % either way do not matter, since the boxes lag now more, now less.",
+            "step": "No spring to the plate stretches on for ever, for the box tears loose before that. So on average a box goes as far as the plate: a ratio of 1."
+          }
+        }
+      },
+      "symbols": {
+        "creakingdoor_mus": "coefficient of friction at rest",
+        "creakingdoor_muk": "coefficient of friction in fast sliding, here 0.3",
+        "creakingdoor_N": "weight of the box, mass times 9.81 m/s²",
+        "creakingdoor_c": "drag that grows with the speed, here 1.5 kg/s",
+        "creakingdoor_k": "stiffness of the spring",
+        "creakingdoor_m": "mass of the box",
+        "creakingdoor_wstar": "speed of least friction",
+        "creakingdoor_s": "share of the extra grip that is left as the box tears loose, here 0.3",
+        "creakingdoor_w0": "speed over which this rest falls to half, here 0.03 m/s",
+        "creakingdoor_D": "way of the plate",
+        "creakingdoor_vc": "speed above which the jerking ends",
+        "creakingdoor_F": "pull at which the box tears loose",
+        "creakingdoor_n": "readings that find the box sticking, of 1000",
+        "creakingdoor_ubar": "mean way of a box"
+      }
+    }
+  }
+}

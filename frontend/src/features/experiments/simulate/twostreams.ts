@@ -53,7 +53,7 @@ function checkTune(tune: Tune): void {
 }
 
 /** The temporal coherence boundary, semitones, as far as it was drawn. */
-function holdsSt(gapMs: number): number | null {
+export function holdsSt(gapMs: number): number | null {
   return gapMs <= DRAWN_MS ? Math.max(FLAT_ST, SLOPE_ST_MS * (gapMs - FOOT_MS)) : null;
 }
 

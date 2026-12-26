@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "tapbeads": {
+      "at": {
+        "tap": "Fermez presque un robinet. En haut coule un fil lisse et clair. Une main plus bas, il scintille et crépite : ce sont déjà des gouttes séparées. L’œil est trop lent pour les voir.",
+        "page": "Ici le temps est ralenti cinquante fois, et une loupe montre l’endroit où le jet se brise. Vous réglez son épaisseur, sa vitesse et sa hauteur de chute, et vous pouvez le pousser au robinet."
+      },
+      "view_stream": "À gauche, le jet du robinet au bassin avec une échelle ; à droite, une loupe sur l’endroit où il se brise en gouttes",
+      "view_growth": "Courbe : la vitesse de croissance d’une onde selon sa longueur en rayons du jet, avec le chemin de l’onde qui brise le jet",
+      "view_neck": "Deux jets ondulés : avec l’onde courte l’eau revient dans le col, avec l’onde longue elle en sort",
+      "chart": {
+        "short": "trop courte",
+        "axis": "longueur de l’onde en rayons du jet",
+        "caption": "Plus la courbe est haute, plus une onde de cette longueur croît vite. L’anneau marque l’onde qui brise le jet telle qu’elle est au robinet, le point la même onde là où le jet se brise. Entre les deux, la chute l’a étirée."
+      },
+      "trick": {
+        "short": "4 rayons : retour dans le col",
+        "long": "9 rayons : vers les ventres"
+      },
+      "play": {
+        "title": "Faites se briser le jet",
+        "hint": "Ouvrez davantage le robinet : le jet tient-il plus longtemps ? Poussez-le ensuite et cherchez l’onde qui le brise le plus tôt.",
+        "to_break": "Loupe à la rupture",
+        "mode": "Le jet",
+        "mode_still": "laissé tranquille",
+        "mode_push": "poussé",
+        "diameter": "Épaisseur au robinet",
+        "speed": "Vitesse au robinet",
+        "speed_hint": "Ensuite l’eau tombe librement et accélère.",
+        "height": "Hauteur au-dessus du bassin",
+        "wave": "Longueur de l’onde en rayons du jet",
+        "wave_hint": "Mesurée au robinet. La chute étire ensuite l’onde.",
+        "ripple": "Hauteur de l’onde au robinet",
+        "ripple_hint": "Un micromètre est un millième de millimètre. Les ondes propres de l’eau sont plus de vingt mille fois plus basses.",
+        "look": "Loupe, distance du robinet",
+        "caption": "À gauche, toute la chute, avec un jet dessiné trop épais. À droite, 3 cm dans leurs vraies proportions. En réalité les gouttes sont inégales, souvent avec de petites entre elles.",
+        "break": "Se brise après",
+        "after": "Cela dure",
+        "width": "Épaisseur du jet à cet endroit",
+        "drop": "Épaisseur des gouttes",
+        "rate": "Gouttes par seconde",
+        "wave_tile": "Onde au robinet",
+        "wave_note": "en rayons du jet",
+        "saved": "Surface économisée",
+        "flow": "Débit d’eau",
+        "status": {
+          "drips": "Si peu d’eau ne fait sans doute pas de jet, le robinet goutte. En pâle, ce que le calcul donnerait pour un jet.",
+          "whole": "Le jet tombe de {{height}} cm et arrive entier dans le bassin. Il se briserait après {{cm}} cm.",
+          "own": "Après {{cm}} cm, le jet se brise de lui-même, en {{drops}} gouttes par seconde, épaisses de {{mm}} mm chacune.",
+          "pushed": "Votre poussée donne la cadence : après {{cm}} cm, le jet se brise, en {{drops}} gouttes par seconde, épaisses de {{mm}} mm chacune.",
+          "overtaken": "Votre poussée arrive trop tard, les ondes propres de l’eau sont plus rapides : après {{cm}} cm, le jet se brise, en {{drops}} gouttes par seconde, épaisses de {{mm}} mm chacune."
+        }
+      },
+      "model": {
+        "skin": "L’eau garde sa surface aussi petite que possible. Un jet est une mauvaise forme pour cela, des gouttes valent mieux. Le chemin commence par une onde peu marquée sur le jet : ventres et cols alternent.",
+        "area": "Une onde peu marquée ne diminue la surface que si x est inférieur à 1, donc si l’onde est plus longue que la circonférence du jet. Cela fait 6,28 rayons. Une onde plus courte coûte de la surface et ne croît pas.",
+        "race": "Parmi les ondes longues, la plus rapide gagne. Juste au-dessus de la circonférence, il y a peu à gagner ; dans les très longues, l’eau doit aller loin. La meilleure longueur est de 9,01 rayons.",
+        "rate": "C’est la formule de Rayleigh pour le taux de croissance. Sur un jet de 2 mm d’épaisseur, la meilleure onde devient 2,7 fois plus haute toutes les 10,8 millisecondes.",
+        "falling": "En tombant, l’eau accélère et le jet s’amincit. Chaque onde s’allonge avec lui.",
+        "stretch": "C’est pourquoi, au robinet de cette page, une onde de 2,7 rayons seulement gagne. Là, elle est encore trop courte pour croître. La chute l’étire jusqu’à 20 rayons à l’endroit de la rupture.",
+        "start": "D’où vient la première onde ? Des chocs et des bruits peuvent la lancer. Mais même une eau très calme tremble, parce qu’elle est tiède. En 158 expériences, Kooij et d’autres ont mesuré jusqu’où un jet reste entier : les longueurs s’accordent avec ce tremblement, quelle que soit la buse.",
+        "heat": "À 20 °C, cela donne 0,45 ångström, un peu moins d’un demi-dix-millionième de millimètre.",
+        "arcs": "Des jets lisses qui restent longtemps entiers se voient ici :"
+      },
+      "computed": {
+        "sum": "La page suit une onde par petits pas de temps. À chaque pas, le taux de croissance est celui du rayon et de la longueur d’onde que le jet a à ce moment. Elle essaie ainsi beaucoup d’ondes et retient celle dont le col se ferme en premier.",
+        "breaks": "s est la hauteur de l’onde divisée par le rayon. Quand s atteint 1, le col est fermé et le jet est brisé.",
+        "drop": "Une goutte contient l’eau d’une longueur d’onde. Son épaisseur en découle.",
+        "inertia": "Une chose est simplifiée, l’inertie de l’onde : la page la fait croître aussitôt à la vitesse du moment. En comptant l’inertie, le jet se brise après 19 cm au lieu de 17.",
+        "bottle": "Les vrais jets se brisent souvent plus tôt. En 2023, Paisie et Sergiu ont laissé couler l’eau par un trou dans un bouchon de bouteille : un jet de 2,3 mm d’épaisseur est resté entier sur 14 cm. Le modèle lui donne 52 cm si seule la chaleur le trouble. Avec une poussée de un à dix micromètres, c’est 19 à 12 cm.",
+        "left_out": "Sont laissés de côté la viscosité de l’eau, l’air, les petites gouttes entre les grandes et le hasard des premières ondes. Quand un robinet goutte au lieu de couler, la page le reprend de photographies d’un seul tube."
+      },
+      "sweet": {
+        "answer": "Parce que des gouttes ont moins de surface qu’un jet. La tension superficielle chasse l’eau de chaque col dès que les ondes du jet sont assez longues. Le col devient alors encore plus étroit, la pression y monte encore, et à la fin il casse.",
+        "caption": "Les flèches montrent où va l’eau. Les ondes sont dessinées bien trop hautes.",
+        "necks": "Dans un col, deux courbures s’opposent. Autour, le jet y est plus serré, ce qui augmente la pression. En longueur, il y est creusé, ce qui la diminue. Avec des ondes courtes, le creux est marqué et l’emporte : le col se remplit à nouveau. Avec des ondes longues, c’est le tour serré qui l’emporte.",
+        "hill": "Dès 4,5 rayons par goutte, les gouttes finies auraient moins de surface que le jet. Pourtant une onde ne croît qu’à partir de 6,28 rayons : une plus courte devrait d’abord agrandir la surface. À 9,01 rayons, les gouttes économisent 21 %.",
+        "late": "En haut, le jet paraît lisse alors que l’onde est déjà en route. Dans le modèle, elle croît 22 millions de fois jusqu’à la rupture. Après 14 des 17 cm, elle n’atteint qu’un vingtième du rayon. Tout ce qui se voit se passe dans les derniers centimètres.",
+        "printer": "Certaines imprimantes à encre s’en servent : un élément vibrant pousse le jet d’encre à la bonne cadence, avec des ondes d’environ neuf rayons. Les gouttes sortent alors égales. Dans l’eau qui tombe sur cette page, une onde plus courte agit le mieux, environ six rayons au robinet, parce que la chute l’étire encore."
+      },
+      "symbols": {
+        "dA": "variation de la surface, en proportion",
+        "s": "hauteur de l’onde divisée par le rayon",
+        "x": "circonférence du jet divisée par la longueur d’onde",
+        "a": "rayon du jet",
+        "lambda": "longueur d’onde",
+        "omega": "taux de croissance de l’onde",
+        "sigma": "tension superficielle",
+        "rho": "masse volumique de l’eau",
+        "bessel": "fonctions de Bessel modifiées, issues de l’écoulement dans un jet rond",
+        "v": "vitesse de l’eau",
+        "g": "accélération de la pesanteur",
+        "t": "temps depuis le robinet",
+        "zero": "vitesse, rayon et longueur d’onde au robinet",
+        "delta": "hauteur des ondes dues à la chaleur",
+        "k": "constante de Boltzmann",
+        "T": "température",
+        "moment": "rayon et longueur d’onde à l’instant t′",
+        "d": "épaisseur de la goutte",
+        "tap": "rayon et longueur d’onde au robinet"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tapbeads": {
+          "fastest": {
+            "title": "Neuf rayons croissent le plus vite",
+            "setting": "Poussé, onde de 9 rayons.",
+            "reads": "Wikipédia donne 9,02 rayons, Eggers et Villermaux 9,01.",
+            "why": "Vérifie le taux de croissance : son sommet n’est là qu’avec les bonnes fonctions de Bessel."
+          },
+          "shortest": {
+            "title": "Rien de plus court que la circonférence ne croît",
+            "setting": "Poussé, onde de 6,3 rayons.",
+            "reads": "Avec de l’eau, Plateau a trouvé en 1873 une limite entre 3,13 et 3,18 fois le diamètre. Le milieu est à 6,31 rayons.",
+            "why": "Compare la limite de la page, 6,28 rayons, à une expérience."
+          },
+          "efold": {
+            "title": "e fois plus haute en 10,8 ms",
+            "setting": "Laissé tranquille, 2 mm d’épaisseur.",
+            "reads": "Le cours de Bush donne le temps dans lequel l’onde la plus rapide croît d’un facteur e, soit 2,7 fois.",
+            "why": "Vérifie la rapidité de la croissance, et pas seulement quelle onde gagne."
+          },
+          "whole": {
+            "title": "Un jet mince et rapide",
+            "setting": "Laissé tranquille, 1 mm d’épaisseur, à 2 m/s.",
+            "reads": "La loi de Kooij et d’autres, divisée par la vitesse : 60 millisecondes jusqu’à la rupture.",
+            "why": "Vérifie ensemble le départ et la croissance. 8 % sont admis, car le jet de la page tombe et s’amincit, pas celui de la loi."
+          },
+          "drop": {
+            "title": "Des gouttes deux fois plus épaisses que le jet",
+            "setting": "Poussé, 2 mm d’épaisseur, onde de 9 rayons.",
+            "reads": "Martin, Hoath et Hutchings : pour une longueur d’onde de neuf rayons, les gouttes ont environ le double du rayon du jet.",
+            "why": "Vérifie l’eau d’une goutte. Plus exactement, c’est 1,89 fois ; 6 % sont admis."
+          },
+          "stretched": {
+            "title": "Avec l’inertie de l’onde",
+            "setting": "Le jet de la page, laissé tranquille.",
+            "reads": "L’équation du mouvement de l’onde étirée, résolue par petits pas : le jet se brise après 19 cm.",
+            "why": "Vérifie la simplification de la page, qui donne 17 cm. 10 % sont admis.",
+            "step": "Eggers et Villermaux donnent deux équations pour un jet étiré, l’une pour le rayon, l’autre pour la vitesse. Réunies, avec g/v comme étirement par seconde et une onde qui s’étire avec lui, elles donnent cette équation pour s."
+          }
+        }
+      },
+      "symbols": {
+        "tapbeads_lambda": "longueur d’onde",
+        "tapbeads_a": "rayon du jet",
+        "tapbeads_rho": "masse volumique de l’eau",
+        "tapbeads_sigma": "tension superficielle",
+        "tapbeads_t": "temps dans lequel l’onde croît d’un facteur e",
+        "tapbeads_whole": "temps jusqu’à la rupture du jet",
+        "tapbeads_D": "diamètre du jet",
+        "tapbeads_delta": "hauteur des ondes au départ",
+        "tapbeads_Z": "nombre d’Ohnesorge, une mesure de la viscosité, ici 0,004",
+        "tapbeads_d": "épaisseur de la goutte",
+        "tapbeads_s": "hauteur de l’onde divisée par le rayon",
+        "tapbeads_g": "accélération de la pesanteur",
+        "tapbeads_v": "vitesse de l’eau",
+        "tapbeads_omega": "taux de croissance de l’onde, comme sur la page"
+      }
+    }
+  }
+}

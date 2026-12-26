@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "speedyvoice": {
+      "at": {
+        "player": "Oggi un messaggio vocale si può ascoltare a velocità doppia, e a parlare è sempre la stessa voce. Con il nastro era diverso: se correva più veloce, tutti squittivano come nei cartoni animati.",
+        "try": "Qui una voce calcolata pronuncia cinque vocali: a, i, o, u, e. La riproduca più in fretta in tre modi, e ascolti e guardi che cosa ne resta."
+      },
+      "view_phrase": "In alto la registrazione, in basso ciò che si riproduce, in mezzo da dove viene ogni pezzo",
+      "view_seam": "Un ventesimo di secondo da vicino: i pezzi e la loro somma",
+      "view_luck": "Quanto resta del suono più grave con giunte alla cieca, secondo la lunghezza dei pezzi",
+      "phrase": {
+        "recording": "Registrazione: {{time}} s, {{pitch}} Hz",
+        "played": "Riprodotto: {{time}} s, misurati {{pitch}} Hz"
+      },
+      "seam": {
+        "recording": "La registrazione",
+        "pieces": "I pezzi, in dissolvenza",
+        "played": "Ciò che si riproduce",
+        "period": "un periodo della voce: {{ms}} ms",
+        "caption": "Un ventesimo di secondo della prima vocale. Dove due pezzi si sovrappongono, si sommano. Cresta su cresta, l’onda prosegue liscia; cresta su valle, si cancella."
+      },
+      "play": {
+        "title": "Acceleri la voce",
+        "hint": "Scelga come accorciare la registrazione, e la velocità. Attivi il suono e confronti con la registrazione.",
+        "method": "Come si riproduce",
+        "methods": {
+          "tape": "Farla correre",
+          "blind": "Tagliare alla cieca",
+          "matched": "Tagliare dove combacia"
+        },
+        "speed": "Velocità",
+        "speed_hint": "1 è la velocità della registrazione. Sotto, si allunga: alcuni pezzi si usano allora due volte.",
+        "pitch": "Altezza della voce",
+        "pitch_hint": "Tante volte al secondo si ripete l’onda della registrazione.",
+        "piece": "Lunghezza di un pezzo",
+        "piece_hint": "Ogni pezzo si sovrappone per metà al successivo.",
+        "tolerance": "Spostare al massimo",
+        "tolerance_hint": "Ogni pezzo può essere preso di tanto prima o dopo. A 0 si taglia alla cieca.",
+        "status": {
+          "same": "Velocità normale: tutti e tre i modi restituiscono la registrazione com’è, a {{pitch}} Hz.",
+          "raised": "{{speed}} volte più veloce, e ogni suono {{speed}} volte più alto: {{pitch}} Hz diventano {{heard}} Hz. Tutta la voce suona più acuta.",
+          "lowered": "{{speed}} volte la velocità, quindi più lento, e ogni suono scende con lei: {{pitch}} Hz diventano {{heard}} Hz. Tutta la voce suona più grave.",
+          "torn": "Le giunte strappano la voce: ciò che si riproduce si ripete {{heard}} volte al secondo invece di {{pitch}}.",
+          "rough": "L’altezza misurata resta a {{heard}} Hz, ma ogni giunta salta o ripete {{periods}} periodi. Nel mezzo resta solo il {{seam}} % del suono più grave.",
+          "luck": "Fortuna: {{periods}} periodi per giunta sono quasi o esattamente un numero intero, e la voce resta a {{heard}} Hz. Un’altra voce vorrebbe altri pezzi.",
+          "kept": "{{time}} s invece di {{before}} s, e la voce resta a {{heard}} Hz: ogni pezzo si prende dove le onde combaciano.",
+          "short": "Non ogni pezzo trova il suo posto: dovrebbe potersi spostare fino a {{enough}} ms. Nel mezzo di una giunta resta in media il {{seam}} % del suono più grave."
+        },
+        "heard_tile": "Altezza misurata",
+        "time_tile": "Durata",
+        "syllables_tile": "Sillabe",
+        "cuts_tile": "Giunte",
+        "skipped_tile": "Saltato a ogni giunta",
+        "periods_tile": "Cioè in periodi",
+        "seam_tile": "Suono grave nella giunta",
+        "sound_hint": "La voce calcolata, ancora e ancora, con una pausa in mezzo.",
+        "heard": "Si sente",
+        "heard_recording": "la registrazione",
+        "heard_played": "il riprodotto",
+        "caption": "Le due righe hanno la stessa scala del tempo. Le linee portano dalla registrazione al punto in cui viene riprodotta: senza pezzi, l’inizio di ogni sillaba; altrimenti il centro dei pezzi, e se sono moltissimi solo alcuni."
+      },
+      "luck": {
+        "periods": "Periodi interi saltati a ogni giunta",
+        "axis": "Lunghezza di un pezzo, ms",
+        "caption": "Taglio alla cieca, velocità doppia, voce di 120 Hz: tanto resta del suono più grave a metà di una giunta. Il punto: pezzi di 25 ms."
+      },
+      "sweet": {
+        "trick": "Il trucco: una voce si ripete. Una vocale tenuta è quasi la stessa onda circa cento volte al secondo o più. Se si tolgono ripetizioni intere, manca solo del tempo, e ciò che resta vibra veloce come prima. Perciò per ogni pezzo il computer cerca il punto che meglio prosegue il precedente. Con mezze ripetizioni la cresta cade sulla valle.",
+        "luck": "Tagliare alla cieca riesce solo per caso. A velocità doppia ogni giunta salta mezzo pezzo. Per una voce di 120 Hz sono periodi interi con pezzi di 16,7, 33,3, 50,0 e 66,7 ms, e nulla va perso. Gli stessi 50 ms lasciano a una voce di 110 Hz solo il 71 % del suo suono più grave a metà della giunta.",
+        "heard": "A velocità doppia qui sono 8 sillabe al secondo. Quanto se ne capisca, questa pagina non lo calcola. In una prova d’ascolto con 14 giovani adulti, frasi di 2,5 sillabe al secondo furono accorciate con un metodo affine: a 6,6 sillabe ripetevano correttamente il 99,8 % delle parole chiave, a 15,6 ancora il 41,9 % (Gransier e altri, 2023).",
+        "helium": "Anche qui una voce suona stridula, ma la sua altezza resta:",
+        "pitchfinder": "Come un apparecchio trova l’altezza spostando l’onda:"
+      },
+      "model": {
+        "intro": "Una registrazione è una lunga fila di numeri, qui 16 000 al secondo. Se si leggono più in fretta, tutte le vibrazioni si stringono e i suoni salgono.",
+        "tape": "Ciò che suona all’istante t stava nella registrazione in r · t. Ogni frequenza si moltiplica per la velocità: al doppio, 120 Hz diventano 240 Hz.",
+        "pieces_intro": "I pezzi invece non si riproducono più in fretta. Ognuno suona come nella registrazione; si prendono solo a distanze maggiori di quelle a cui si posano.",
+        "pieces": "Ogni H si posa un pezzo lungo 2H. Lo si prende in m_k: a distanze r · H, più lo spostamento δ_k, che è 0 se si taglia alla cieca. Il peso w lo fa entrare e uscire in dissolvenza; due vicini danno sempre 1.",
+        "seam_intro": "Decisiva è la giunta. Nel suo mezzo entrambi i pezzi contano per metà.",
+        "seam": "Alla cieca, ogni giunta salta n periodi. Se n è intero, il suono più grave resta tutto; con mezzo periodo in più si cancella nel mezzo. Con pezzi di 25 ms, velocità doppia e 120 Hz, n = 1,5.",
+        "hum": "Le giunte alla cieca arrivano regolari, 1/H al secondo, e impongono il loro ritmo a una vocale tenuta: al posto della parziale h si sentono suoni distanti multipli di 1/H da quello alzato, i più forti vicino all’originale.",
+        "hum_numbers": "Con pezzi di 25 ms ci sono 80 giunte al secondo, e 240 Hz sono esattamente tre volte 80. Tutto ciò che resta sta su multipli di 80 Hz: si misurano 80 Hz invece di 120.",
+        "enough": "Se ogni pezzo può essere preso Δ prima o dopo, basta mezzo periodo: il punto adatto più vicino non è mai più lontano.",
+        "enough_numbers": "A 120 Hz sono 4,2 ms; a 90 Hz, l’estremo grave delle voci maschili abituali, 5,56 ms. Spesso basta meno, ma non è sicuro."
+      },
+      "computed": {
+        "voice": "La voce è calcolata, non registrata: cinque vocali, quattro al secondo, un ritmo comune nell’inglese parlato. Le sue parziali vengono dai tratti vocali misurati dei tubi parlanti; ogni vocale cresce e svanisce, l’altezza resta uguale.",
+        "search": "Per ogni pezzo il computer prova tutti gli spostamenti fino a Δ, a passi di 1/16 ms. Prende quello la cui prima metà si scosta meno da ciò che nella registrazione segue il precedente.",
+        "pitch": "L’altezza si misura su ciò che si riproduce: lo si sposta contro sé stesso finché combacia al meglio; la distanza più corta quasi buona come la migliore vale come periodo. Con voci strappate ciò dà il ritmo degli strappi, non per forza quello che un orecchio sente come nota.",
+        "private": "Tutto avviene nel suo browser. Nulla viene registrato, salvato o inviato.",
+        "left_out": "Tralasciati: le consonanti, i cui brevi scoppi possono raddoppiarsi quando si fanno combaciare i pezzi, così che balbetta; un’altezza che si muove parlando; più voci e la musica; i metodi che lavorano sullo spettro, come il vocoder di fase. Una registrazione vera è più difficile di questa voce. Quale metodo usi un dato apparecchio, la pagina non lo dice."
+      },
+      "symbols": {
+        "x": "la registrazione",
+        "y": "ciò che si riproduce",
+        "t": "tempo di riproduzione",
+        "r": "velocità, 1 come registrata",
+        "f": "frequenza di un suono",
+        "fp": "la stessa nel riprodotto",
+        "k": "numero del pezzo",
+        "H": "mezza lunghezza di un pezzo, anche la distanza delle giunte",
+        "m": "centro del pezzo k nella registrazione",
+        "delta": "spostamento del pezzo k",
+        "w": "peso della dissolvenza (finestra di Hann)",
+        "s": "tempo dal centro del pezzo",
+        "n": "periodi saltati per giunta",
+        "f0": "altezza della voce",
+        "A": "resto del suono più grave a metà giunta, da 0 a 1",
+        "h": "numero della parziale",
+        "j": "un numero intero",
+        "Delta": "massimo spostamento permesso",
+        "before": "centro del pezzo precedente nella registrazione",
+        "sample": "tempo, campione per campione"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "speedyvoice_fp": "la stessa nel riprodotto",
+        "speedyvoice_r": "velocità, 1 come registrata",
+        "speedyvoice_f0": "altezza della voce",
+        "speedyvoice_A": "resto del suono più grave a metà giunta, da 0 a 1",
+        "speedyvoice_n": "periodi saltati per giunta",
+        "speedyvoice_H": "mezza lunghezza di un pezzo, anche la distanza delle giunte",
+        "speedyvoice_f": "frequenza di un suono",
+        "speedyvoice_h": "numero della parziale",
+        "speedyvoice_j": "un numero intero",
+        "speedyvoice_Delta": "massimo spostamento permesso",
+        "speedyvoice_T": "durata della registrazione",
+        "speedyvoice_Tp": "durata alla riproduzione"
+      },
+      "cases": {
+        "speedyvoice": {
+          "tape": {
+            "title": "Veloce il doppio: 240 Hz",
+            "setting": "Farla correre, velocità 2, voce di 120 Hz.",
+            "reads": "Riproducendo più in fretta, tutte le frequenze cambiano nello stesso rapporto della velocità.",
+            "why": "Verifica che la pagina misuri bene l’altezza di ciò che si riproduce. La legge dai campioni e trova 240 Hz con un errore di un decimillesimo."
+          },
+          "quarter": {
+            "title": "Un quarto di tempo in meno: 0,94 s",
+            "setting": "Tagliare dove combacia, velocità 20/15, cioè 1,33.",
+            "reads": "Ciò che dura 20 s, presentato in 15 s, è compresso del 25 % del tempo.",
+            "why": "Verifica la differenza tra velocità e tempo risparmiato: un quarto di tempo in meno è un terzo di velocità in più. 1,25 s diventano 0,9375 s."
+          },
+          "kept": {
+            "title": "Tagliata dove combacia: restano 120 Hz",
+            "setting": "Tagliare dove combacia, velocità 2, 120 Hz, pezzi di 25 ms, spostati al massimo di 5 ms.",
+            "reads": "Saltando una parte delle vibrazioni, il parlato accelera senza che cambi l’altezza.",
+            "why": "Verifica il cuore della pagina sul suono finito. La stessa misura che dà 240 Hz con la corsa più veloce qui deve dare 120 Hz."
+          },
+          "seam": {
+            "title": "Una giunta alla cieca lascia l’81 %",
+            "setting": "Tagliare alla cieca, velocità 2, 120 Hz, pezzi di 30 ms.",
+            "reads": "I pezzi sommati senza modifiche di solito non concordano in fase; le vibrazioni regolari non si conservano.",
+            "why": "Verifica quanto costa una cattiva giunta, calcolato qui con due frecce invece che con il coseno.",
+            "step": "La giunta salta 15 ms, cioè n = 1,8 periodi. Nel mezzo entrambi i pezzi pesano ½: due frecce lunghe ½, ruotate di 1,8 giri l’una rispetto all’altra. Insieme sono lunghe |cos(1,8π)| = 0,809."
+          },
+          "hum": {
+            "title": "Le giunte alla cieca ronzano a 80 Hz",
+            "setting": "Tagliare alla cieca, velocità 2, 120 Hz, pezzi di 25 ms.",
+            "reads": "Sovrapponendo alla cieca, le vibrazioni regolari della registrazione non si conservano.",
+            "why": "Verifica sui campioni che cosa prende il posto della voce. La pagina misura 80,01 Hz; è ammesso un millesimo, perché le vocali crescono e svaniscono.",
+            "step": "Ogni H = 12,5 ms il procedimento si ripete, 80 volte al secondo. Da giunta a giunta la parziale h avanza di r · h · f₀ · H vibrazioni, qui 3h, un numero intero. Dunque tutto si ripete dopo 12,5 ms, e non prima: 80 Hz."
+          },
+          "enough": {
+            "title": "Di quanto un pezzo deve potersi spostare: 5,56 ms",
+            "setting": "Tagliare dove combacia, velocità 2, voce di 90 Hz, spostamento massimo 6 ms.",
+            "reads": "Le voci maschili stanno di solito tra 90 e 155 Hz. Ogni pezzo può essere spostato nella registrazione al massimo di Δ, così da combaciare il meglio possibile.",
+            "why": "Verifica quale margine basta di sicuro anche per la voce maschile abituale più grave.",
+            "step": "I punti adatti distano un periodo, 1/90 s = 11,11 ms. Il più vicino è quindi al massimo a mezzo periodo: 5,56 ms."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "eulersolid": {
+      "view_solid": "Il solido nello spazio, con i suoi tagli e i suoi tetti",
+      "view_ring": "Un anello quadrato con un foro al centro, con i suoi tagli e i suoi tetti",
+      "view_tally": "Due barre: sopra vertici e facce uno dopo l’altro, sotto gli spigoli",
+      "view_shares": "Quota di una faccia: triangolo un mezzo, quadrato un terzo, pentagono un sesto, esagono zero, ettagono meno un sesto",
+      "at": {
+        "count": "Un cubo ha 8 vertici, 12 spigoli e 6 facce. 8 meno 12 più 6 fa 2. Per il tetraedro, una piramide di quattro triangoli, è 4 meno 6 più 4: di nuovo 2.",
+        "here": "Qui tagliate i vertici e posate tetti piatti. Vertici, spigoli e facce aumentano sempre. Provate a cambiare il 2. Con l’anello troverete altro."
+      },
+      "play": {
+        "title": "Tagliate e costruite",
+        "hint": "Scegliete un solido, tagliate dei vertici e posate dei tetti. Il pulsante «Pallone» taglia tutti e dodici i vertici dell’icosaedro.",
+        "start": "Ruota",
+        "football": "Pallone",
+        "solid": "Solido",
+        "solids": {
+          "tetrahedron": "Tetraedro",
+          "cube": "Cubo",
+          "octahedron": "Ottaedro",
+          "dodecahedron": "Dodecaedro",
+          "icosahedron": "Icosaedro",
+          "ring": "Anello"
+        },
+        "cuts": "Vertici tagliati",
+        "cuts_hint": "Dall’alto in basso. Nell’anello solo gli otto vertici esterni si possono togliere con un taglio piano.",
+        "roofs": "Tetti posati",
+        "roofs_hint": "Ogni tetto è una piramide bassa. Poggia su una delle facce originali.",
+        "yaw": "Girarci intorno",
+        "yaw_hint": "Ruota solo il vostro sguardo.",
+        "tilt": "Dall’alto o dal basso",
+        "tilt_hint": "Sotto lo zero vedete il solido dal basso.",
+        "caption_solid": "Facce originali, tagli e tetti hanno ciascuno il proprio colore.",
+        "caption_ring": "Sopra e sotto l’anello ha quattro facce. Un’unica faccia intorno al foro sarebbe essa stessa forata, e allora il conto non vale.",
+        "caption_tally": "Sopra vertici e facce uno dopo l’altro, sotto gli spigoli. Tratteggiato è ciò che manca agli spigoli.",
+        "corners_tile": "Vertici",
+        "edges_tile": "Spigoli",
+        "faces_tile": "Facce",
+        "status": {
+          "sum": "{{v}} vertici − {{e}} spigoli + {{f}} facce = {{x}}.",
+          "solid": "Il 2 resta, per quanti vertici tagliate e quanti tetti posate.",
+          "ring": "L’anello è attraversato da un foro. Perciò qui resta 0 invece di 2, anche con tagli e tetti.",
+          "ball": "Solo pentagoni ed esagoni, tre facce a ogni vertice. Pentagoni: {{five}}, esagoni: {{six}}.",
+          "dome": "Solo triangoli. Vertici con cinque triangoli: {{five}}, vertici con sei: {{six}}."
+        }
+      },
+      "tally": {
+        "corners": "Vertici",
+        "edges": "Spigoli",
+        "faces": "Facce",
+        "balance": "Restano"
+      },
+      "shares": {
+        "caption": "Se a ogni vertice si incontrano tre facce: sopra, quanto una faccia aggiunge alla somma; sotto, quante ne servono per fare 2. Con i soli esagoni non si riesce mai."
+      },
+      "model": {
+        "count": "Un solido a facce piane ha vertici, spigoli che li uniscono e facce. Si contano tutti e tre. La regola vale per solidi senza fori e senza cavità all’interno, le cui facce non sono a loro volta forate.",
+        "balance": "Vertici meno spigoli più facce fa 2.",
+        "moves": "Un taglio cambia tutti e tre i numeri, ma sempre in accordo tra loro. Se nel vertice tagliato si incontravano tre spigoli, si aggiungono due vertici, tre spigoli e una faccia.",
+        "cut": "Un taglio in un vertice con q spigoli: al posto di un vertice ce ne sono q, e si aggiungono q spigoli e una faccia. La somma non cambia.",
+        "roof": "Un tetto su una faccia con n vertici: un vertice in più, n spigoli in più e n facce invece di una. Anche questo si compensa.",
+        "why": "Che sia 2 per ogni solido di questo tipo lo mostra una dimostrazione di Cauchy del 1811. Togliete col pensiero una faccia e stendete il resto in piano. Dividete tutte le facce in triangoli e toglieteli partendo dal bordo. Nessun passo cambia la somma. Alla fine resta un triangolo: 3 meno 3 più 1 fa 1. Con la faccia tolta fa 2.",
+        "hole": "L’anello non si può stendere così, perché è attraversato da un foro. Il suo conto dà 0. Ogni altro foro di questo tipo toglie ancora 2.",
+        "ring": "Con g fori che attraversano il solido resta 2 meno 2g. Senza fori è 2, per l’anello 0.",
+        "pattern": "Sul pallone di pentagoni ed esagoni si incontrano tre facce a ogni vertice e due a ogni spigolo. Dividendo equamente, a ogni faccia spetta un terzo di ciascuno dei suoi vertici e metà di ciascuno dei suoi spigoli.",
+        "share": "Ecco quanto una faccia con n vertici aggiunge alla somma: un pentagono un sesto, un esagono niente.",
+        "pentagons": "La somma deve essere 2 e solo i pentagoni danno un contributo. Quindi sono dodici.",
+        "regular": "La stessa regola limita i solidi regolari. In essi tutte le facce hanno lo stesso numero di vertici, e in ogni vertice si incontra lo stesso numero di spigoli.",
+        "five": "A sinistra deve esserci più di un mezzo. Con almeno 3 vertici e almeno 3 spigoli è possibile solo in cinque modi: tetraedro, cubo, ottaedro, dodecaedro e icosaedro."
+      },
+      "computed": {
+        "counted": "La pagina non usa la formula. Costruisce il solido da vertici e facce, taglia e aggiunge, e poi riconta ogni vertice, spigolo e faccia.",
+        "shape": "Ogni taglio passa a un terzo dello spigolo più corto. Così l’icosaedro diventa un pallone con tutte le facce regolari. Per il conto la profondità non importa, finché due tagli non si toccano.",
+        "left_out": "Sono tralasciati i solidi con una cavità interna, quelli con più fori e quelli le cui facce si attraversano. Un vero pallone, inoltre, è gonfio e rotondo. Allora si contano le sue cuciture."
+      },
+      "sweet": {
+        "answer": "Servono dodici pentagoni perché ciascuno aggiunge solo un sesto alla somma e il risultato deve essere 2. Gli esagoni non aggiungono niente. Vale ogni volta che tutte le facce sono pentagoni o esagoni e a ogni vertice se ne incontrano tre.",
+        "hexagons": "Il numero di esagoni è quasi libero: uno qualsiasi, tranne esattamente uno. Senza esagoni è il dodecaedro, con 20 il pallone classico. Anche la natura costruisce così. Nella molecola C60, 60 atomi di carbonio stanno ai vertici di un pallone come questo.",
+        "dome": "Scambiando vertici e facce si arriva alle cupole di triangoli. Posate un tetto su tutte e dodici le facce del dodecaedro: in 12 vertici si incontrano cinque triangoli, in 20 sei. Anche le sfere più fini fatte di triangoli ne hanno di solito sei dappertutto e cinque in soli dodici vertici.",
+        "balls": "Non tutti i palloni sono cuciti così. Il Telstar, con 12 pentagoni neri e 20 esagoni bianchi, fu il pallone dei Mondiali del 1970; oggi ci sono palloni con pezzi del tutto diversi. Nel suo motivo i pentagoni confinano solo con esagoni, e intorno a ogni esagono si alternano pentagoni ed esagoni. Se a ogni vertice si incontrano tre pezzi, esiste solo questo motivo del genere; se potessero essere di più, ce ne sarebbero infiniti.",
+        "history": "Per i solidi regolari Francesco Maurolico annotò la regola già nel 1537, in un manoscritto rimasto inedito. Leonhard Euler la pubblicò in forma più generale nel 1758; non riuscì a dimostrarla rigorosamente. Porta comunque il suo nome.",
+        "honeycomb_link": "Con i soli esagoni non si fa una sfera, ma un favo piano sì:",
+        "spacefill_link": "Quali di questi solidi si incastrano senza lasciare vuoti:"
+      },
+      "symbols": {
+        "V": "Numero di vertici",
+        "E": "Numero di spigoli",
+        "F": "Numero di facce",
+        "q": "Numero di spigoli in un vertice",
+        "n": "Numero di vertici di una faccia",
+        "P": "Numero di pentagoni",
+        "g": "Numero di fori che attraversano il solido"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "eulersolid_V": "Numero di vertici",
+        "eulersolid_E": "Numero di spigoli",
+        "eulersolid_F": "Numero di facce",
+        "eulersolid_q": "Numero di spigoli in un vertice",
+        "eulersolid_n": "Numero di vertici di una faccia",
+        "eulersolid_P": "Numero di pentagoni",
+        "eulersolid_H": "Numero di esagoni",
+        "eulersolid_V5": "Numero di vertici con cinque triangoli"
+      },
+      "cases": {
+        "eulersolid": {
+          "convex": {
+            "title": "Tagliato e ampliato",
+            "setting": "Un dodecaedro con 7 vertici tagliati e 5 tetti posati.",
+            "reads": "Vertici meno spigoli più facce.",
+            "why": "Verifica il conto sul solido modificato con la regola di Euler: 2."
+          },
+          "ring": {
+            "title": "L’anello",
+            "setting": "L’anello quadrato, intero.",
+            "reads": "Vertici meno spigoli più facce.",
+            "why": "Verifica che un solido con un foro dia 0."
+          },
+          "corners": {
+            "title": "I vertici del pallone",
+            "setting": "Un icosaedro con tutti e dodici i vertici tagliati.",
+            "reads": "Il numero di vertici.",
+            "why": "Verifica il solido tagliato con la letteratura: 60 vertici."
+          },
+          "pentagons": {
+            "title": "I pentagoni del pallone",
+            "setting": "Un icosaedro con tutti e dodici i vertici tagliati.",
+            "reads": "Il numero di facce con cinque vertici.",
+            "why": "Verifica la risposta alla domanda della pagina: 12."
+          },
+          "dome": {
+            "title": "La sfera di triangoli",
+            "setting": "Un dodecaedro con un tetto su ognuna delle dodici facce.",
+            "reads": "Il numero di vertici in cui si incontrano cinque triangoli.",
+            "why": "Verifica i vertici speciali delle cupole con la letteratura: 12."
+          },
+          "regular": {
+            "title": "Gli spigoli dell’icosaedro",
+            "setting": "Un icosaedro intero.",
+            "reads": "Il numero di spigoli.",
+            "why": "Verifica il solido contato con la formula: 30 spigoli.",
+            "step": "La fonte dà l’equazione per i solidi regolari. Qui le facce hanno 3 vertici e in ogni vertice si incontrano 5 spigoli; ricavando il numero di spigoli si ottiene 30."
+          }
+        }
+      }
+    }
+  }
+}

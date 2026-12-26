@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "robotarm": {
+      "at": {
+        "arm": "Un brazo robótico se extiende sobre una mesa y lo miramos desde arriba. Tiene dos articulaciones, hombro y codo, y dos segmentos rígidos. En el extremo hay una horquilla que puede sujetar una taza.",
+        "you": "Primero gire usted las articulaciones: lleve la horquilla hasta la taza con los dos ángulos. Luego deje que calcule el brazo y arrastre la taza por la mesa. La sigue mientras esté dentro del anillo gris."
+      },
+      "view_table": "Una mesa vista desde arriba con un brazo de dos segmentos, el anillo que alcanza y una taza",
+      "view_trick": "El ángulo del codo según la distancia de la taza: dos curvas simétricas que se encuentran a 0° en el borde exterior, donde son muy empinadas",
+      "chart": {
+        "angle": "Ángulo del codo",
+        "distance": "Distancia de la taza al hombro, cm",
+        "right": "codo a la derecha",
+        "left": "codo a la izquierda"
+      },
+      "play": {
+        "title": "Lleve la mano hasta la taza",
+        "hint": "Gire usted el hombro y el codo, o deje que calcule el brazo. La taza se puede arrastrar.",
+        "who": "¿Quién ajusta los ángulos?",
+        "whos": {
+          "you": "usted gira",
+          "arm": "el brazo calcula"
+        },
+        "side": "¿Dónde queda el codo?",
+        "sides": {
+          "left": "izquierda",
+          "right": "derecha"
+        },
+        "shoulder": "Hombro",
+        "elbow": "Codo",
+        "shoulder_hint": "Dirección del brazo superior. 0° apunta a la derecha y se gira en sentido antihorario.",
+        "elbow_hint": "Cuánto se dobla el antebrazo respecto a la dirección del brazo superior. A 0° el brazo está estirado.",
+        "x": "Taza hacia la derecha",
+        "x_hint": "Medido desde el hombro. Negativo significa a su izquierda.",
+        "y": "Taza hacia arriba",
+        "y_hint": "Hacia arriba en el dibujo, desde el hombro. Negativo significa por debajo.",
+        "upper": "Longitud del brazo superior",
+        "fore": "Longitud del antebrazo",
+        "before": "A 1 cm del borde",
+        "rim": "En el borde",
+        "beyond": "Demasiado lejos",
+        "caption_you": "Visto desde arriba. Gris: el anillo que alcanza la horquilla. La taza se puede arrastrar.",
+        "caption_arm": "Visto desde arriba. Línea continua: el brazo. A trazos: la segunda respuesta, si la hay. Punteada: el camino del hombro a la taza.",
+        "miss_tile": "De la horquilla a la taza",
+        "hand_tile": "Horquilla, a la derecha",
+        "hand_note": "y hacia arriba: {{y}} cm",
+        "distance_tile": "Del hombro a la taza",
+        "distance_note": "alcanzable: de {{inner}} a {{outer}} cm",
+        "turn_tile": "Codo por cada cm más lejos",
+        "turn_note": "cuánto gira donde está la taza",
+        "turn_rim": "en el borde: sin valor fijo",
+        "turn_outside": "solo dentro del anillo",
+        "status": {
+          "you": {
+            "miss": "Aún faltan {{miss}} cm. ¿Qué dos ángulos llevan a la taza?",
+            "hit": "Acertado: la horquilla está a {{miss}} cm del centro de la taza y puede sujetarla.",
+            "far": "Aquí no sirve girar: la taza está {{gap}} cm demasiado lejos.",
+            "near": "Aquí no sirve girar: la taza está {{gap}} cm demasiado cerca del hombro."
+          },
+          "arm": {
+            "inside": "Dos respuestas: hombro {{shoulder}}° y codo {{elbow}}°, o {{other_shoulder}}° y {{other_elbow}}°. Ambas llevan justo a la taza.",
+            "stretched": "Justo en el borde exterior: queda una sola respuesta, el brazo estirado, hombro {{shoulder}}°. Más allá no llega.",
+            "folded": "Justo en el borde interior: queda una sola respuesta, el brazo plegado del todo, hombro {{shoulder}}°. Más cerca no llega.",
+            "far": "Sin respuesta: el brazo se estira del todo y aun así faltan {{gap}} cm.",
+            "near": "Sin respuesta: el brazo se pliega del todo y aun así la horquilla queda a {{gap}} cm de la taza.",
+            "centre": "La taza está justo sobre el hombro: el brazo se pliega del todo y el hombro puede apuntar a cualquier lado. Hay infinitas respuestas."
+          }
+        }
+      },
+      "sweet": {
+        "answer": "El brazo no va probando: resuelve un triángulo. Sus vértices son el hombro, el codo y la taza. Dos lados son los segmentos del brazo y el tercero es la distancia a la taza, así que conoce los tres. Con eso también quedan fijados los ángulos. Solo queda abierto de qué lado está el codo: por eso hay dos respuestas, una reflejo de la otra.",
+        "caption": "Para el brazo del principio de la página, de 40 y 30 cm. En trazo grueso: cuánto gira el codo cuando la taza pasa de 50 a 51 cm y de 69 a 70 cm.",
+        "numbers": "En el borde exterior se encuentran las dos respuestas: allí el brazo está estirado. Justo antes, el codo tiene mucho trabajo. En medio del anillo gira 2,4° por 1 cm; en el último centímetro, 19,6°, algo más de ocho veces más. Solo el último milímetro cuesta 6,2°.",
+        "rim": "Si la mano debe moverse hacia fuera a velocidad constante, en el modelo el codo tendría que girar infinitamente rápido en el borde. Esas posturas se llaman singularidades. Ningún motor real puede hacerlo, por eso conviene no planear los recorridos hasta el mismo borde."
+      },
+      "model": {
+        "arm": "Dos segmentos rígidos giran en un plano alrededor de dos articulaciones. Así trabaja el robot SCARA, que coge y coloca piezas en una superficie de trabajo: sus dos ejes de giro son paralelos. Hacia delante, el cálculo es sencillo.",
+        "forward": "Hacia delante: el brazo superior lleva al codo y el antebrazo, de ahí a la mano. Se suman los dos tramos. A dos ángulos les corresponde exactamente un lugar.",
+        "triangle": "Pero el robot conoce el lugar de la taza y busca los ángulos. Eso se llama cinemática inversa. Aquí ayuda el triángulo de hombro, codo y taza.",
+        "elbow": "Primero, la distancia a la taza según Pitágoras; luego, el codo según el teorema del coseno. Más significa que el codo queda a la derecha del camino a la taza; menos, a la izquierda.",
+        "shoulder": "El hombro no apunta a la taza, sino a un lado, desviado en el ángulo α del triángulo. Con la taza del principio y el codo a la izquierda salen dos ángulos rectos: hombro 90°, codo −90°. La otra forma tiene 16,3° y 90°.",
+        "alpha": "ángulo del triángulo en el hombro",
+        "atan2": "dirección hacia un punto: primero su altura, luego su anchura",
+        "ring": "Solo hay triángulo si ningún lado es más largo que los otros dos juntos. De ahí el anillo: dentro hay dos respuestas, en el borde una, fuera ninguna. Si los dos segmentos miden lo mismo, desaparece el hueco del centro.",
+        "rate": "Esto es lo que debe girar el codo por cada tramo hacia fuera. Con el brazo estirado o plegado el seno es cero: en el primer instante, girar el codo mueve entonces la mano solo hacia un lado, ni hacia fuera ni hacia dentro. El resultado de la fórmula está en radianes; por 57,3 da grados por centímetro.",
+        "w": "giro del codo por tramo hacia fuera, sin signo",
+        "more": "Muchos robots tienen seis articulaciones para poder también inclinar y girar la mano. En el caso general, según Wikipedia, hasta 16 posturas llevan entonces al mismo objetivo. El triángulo solo ya no basta.",
+        "to_linkage": "Barras y articulaciones sin ordenador que trazan solas una recta:",
+        "to_forearm": "Lo que soporta al hacerlo el codo de una persona:"
+      },
+      "computed": {
+        "closed": "Aquí ambas direcciones tienen una fórmula lista. No se busca ni se aproxima nada paso a paso: con cada movimiento de la taza, la página vuelve a calcular los dos ángulos.",
+        "many": "Para brazos con más articulaciones no siempre hay fórmula. Entonces ayuda un método por pasos: se mira adónde mueve la mano un pequeño giro de cada articulación, se gira un poco en la dirección correcta y se empieza de nuevo, hasta que lo que falta es lo bastante pequeño.",
+        "ours": "Elección nuestra: las longitudes del principio, que la horquilla pueda sujetar la taza a partir de 2 cm de distancia y que el brazo apunte a una taza inalcanzable. Cuando cambia de postura, ambas articulaciones giran a la vez y la mano describe una curva.",
+        "left_out": "No está en el modelo: articulaciones con tope, grosor y peso de los segmentos, motores que ceden, obstáculos en la mesa. También se da por sabido cómo conoce el robot el lugar de la taza, por ejemplo por una cámara."
+      },
+      "symbols": {
+        "a": "longitud del brazo superior",
+        "b": "longitud del antebrazo",
+        "r": "distancia de la taza al hombro",
+        "xy": "lugar de la mano o de la taza, desde el hombro hacia la derecha y hacia arriba",
+        "theta1": "ángulo del hombro",
+        "theta2": "ángulo del codo, 0 es estirado"
+      }
+    },
+    "checks": {
+      "cases": {
+        "robotarm": {
+          "forward": {
+            "title": "Hacia delante: 52,6 cm a la derecha",
+            "setting": "Usted gira: hombro 20°, codo 40°, segmentos de 40 y 30 cm.",
+            "reads": "Los dos segmentos, cada uno con el coseno de su dirección.",
+            "why": "Comprueba dónde está la mano con unos ángulos dados. El antebrazo apunta en la suma de ambos ángulos, aquí 60°."
+          },
+          "elbow": {
+            "title": "Un ángulo recto en el codo: −90°",
+            "setting": "El brazo calcula, codo a la izquierda, taza 30 cm a la derecha y 40 cm por encima del hombro.",
+            "reads": "El teorema del coseno en el triángulo de hombro, codo y taza.",
+            "why": "Comprueba el codo con un triángulo que se sabe de memoria: 30, 40 y 50 cm tienen un ángulo recto."
+          },
+          "shoulder": {
+            "title": "El ejemplo de la clase: hombro 45°",
+            "setting": "Ambos segmentos de 40 cm, codo a la derecha, taza 28,3 cm a la derecha y 68,3 cm por encima.",
+            "reads": "La dirección hacia la taza menos el ángulo del triángulo en el hombro.",
+            "why": "Comprueba el hombro con un ejemplo resuelto de la Universidad de Columbia. Allí los segmentos miden 1; aquí todo es 40 cm por ese valor y los ángulos no cambian."
+          },
+          "ring": {
+            "title": "Demasiado cerca: faltan 10 cm",
+            "setting": "Segmentos de 45 y 20 cm, taza a 15 cm del hombro.",
+            "reads": "El borde interior del anillo menos la distancia de la taza.",
+            "why": "Comprueba lo que el brazo no alcanza. Plegado del todo, la horquilla solo se acerca al hombro hasta 25 cm."
+          },
+          "last": {
+            "title": "El último centímetro: 19,6°",
+            "setting": "Segmentos de 40 y 30 cm, codo a la derecha, taza a 69 cm del hombro.",
+            "reads": "La mitad del ángulo, a partir de las distancias a ambos bordes del anillo.",
+            "why": "Comprueba cuánto está aún doblado el codo justo antes de estirarse el brazo.",
+            "step": "El teorema del coseno de la fuente da el coseno de θ₂. El cuadrado de la tangente del ángulo mitad es (1 − cos θ₂) / (1 + cos θ₂); al sustituir quedan las dos diferencias bajo la raíz. La página, en cambio, usa el arcocoseno."
+          },
+          "rate": {
+            "title": "A 60 cm el codo gira 3,2° por centímetro",
+            "setting": "Segmentos de 40 y 30 cm, taza 36 cm a la derecha y 48 cm por encima.",
+            "reads": "La distancia dividida por el doble del área del triángulo, pasada de radianes a grados.",
+            "why": "Comprueba cuánto gira el codo por cada centímetro hacia fuera: la magnitud que en el borde crece sin límite.",
+            "step": "Si se deriva el teorema del coseno respecto al ángulo, el codo gira r / (a·b·sen θ₂) por tramo. En el denominador está el determinante de la primera fuente. Aquí a·b·sen θ₂ sale de los tres lados: con q = a·b·cos θ₂ es la raíz de a²b² − q²."
+          }
+        }
+      },
+      "symbols": {
+        "robotarm_a": "longitud del brazo superior",
+        "robotarm_b": "longitud del antebrazo",
+        "robotarm_r": "distancia de la taza al hombro",
+        "robotarm_xy": "lugar de la mano o de la taza, desde el hombro hacia la derecha y hacia arriba",
+        "robotarm_theta1": "ángulo del hombro",
+        "robotarm_theta2": "ángulo del codo, 0 es estirado",
+        "robotarm_xh": "lugar de la mano, desde el hombro hacia la derecha",
+        "robotarm_beta": "ángulo del triángulo en el codo",
+        "robotarm_alpha": "ángulo del triángulo en el hombro",
+        "robotarm_d": "lo que falta hasta la taza",
+        "robotarm_w": "giro del codo por tramo hacia fuera, sin signo",
+        "robotarm_q": "número auxiliar a partir de los tres lados"
+      }
+    }
+  }
+}

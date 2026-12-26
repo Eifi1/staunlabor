@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "ballbearing": {
+      "view_bearing": "Cuscinetto a sfere visto di lato: due anelli, le sfere in mezzo, tre contatori accanto",
+      "view_coast": "Barre: per quanto tempo la ruota continua a girare su sfere, su acciaio oliato e su acciaio secco",
+      "view_trick": "Una sfera tra due guide: ferma in basso, al centro veloce la metà che in alto",
+      "at": {
+        "bearing": "Un cuscinetto a sfere ha due anelli e una fila di sfere in mezzo. Una gabbia tiene distanti le sfere. Quando l’anello interno gira con l’albero, le sfere rotolano, invece che acciaio strisci su acciaio.",
+        "you": "Faccia girare l’anello interno o quello esterno e legga sui contatori fin dove arrivano le sfere. Sotto si vede per quanto tempo una ruota pesante continua a girare su questo cuscinetto."
+      },
+      "play": {
+        "title": "Il cuscinetto",
+        "hint": "Conti anche Lei: un giro dell’anello, e fin dove arriva la sfera bordata?",
+        "caption": "Più intenso è il colore di una sfera, più carico porta. L’immagine gira più lentamente del cuscinetto vero.",
+        "driven": "Che cosa gira",
+        "inner": "Albero (dentro)",
+        "outer": "Mozzo (fuori)",
+        "ball_size": "Diametro delle sfere",
+        "ball_size_hint": "Il cerchio su cui corrono resta largo 39,0 mm. Di sfere grosse ce ne stanno meno.",
+        "balls": "Numero di sfere",
+        "mass": "Massa della ruota",
+        "mass_hint": "Cambia il carico sulle sfere, ma non per quanto tempo la ruota continua a girare.",
+        "turns": "Velocità di rotazione",
+        "turns_hint": "Vale per le cifre e la rotazione libera, non per il ritmo dell’immagine.",
+        "one_turn": "Un giro",
+        "cage_tile": "Gabbia",
+        "cage_note": "tanti giri fanno le sfere",
+        "ball_tile": "Rotazione propria",
+        "ball_note": "di ogni sfera, contata dalla gabbia",
+        "passes_tile": "Passaggi",
+        "passes_note": "Tante volte una sfera passa sullo stesso punto dell’anello fermo. Un danno lì batte a questo ritmo.",
+        "heaviest_tile": "Carico maggiore",
+        "heaviest_note": "sulla sfera esattamente nella direzione del carico, su {{weight}} N di peso",
+        "carrying_tile": "Sfere che portano",
+        "carrying_note": "su {{balls}}, quando una è esattamente nella direzione del carico",
+        "moment_tile": "Attrito nel cuscinetto",
+        "moment_note": "momento frenante; su acciaio oliato sarebbe 20 volte maggiore",
+        "status": {
+          "inner": "Un giro dell’albero fa avanzare le sfere di {{cage}} giri: meno della metà.",
+          "outer": "Un giro del mozzo fa avanzare le sfere di {{cage}} giri: più della metà."
+        }
+      },
+      "scene": {
+        "inner": "Albero",
+        "outer": "Mozzo",
+        "cage": "Sfere nella gabbia",
+        "ball": "Sfera su sé stessa",
+        "load": "Peso della ruota",
+        "carries": "porta di più",
+        "full": "Albero: velocità piena",
+        "half": "Centro della sfera: metà",
+        "still": "Anello esterno: fermo"
+      },
+      "chart": {
+        "rolling": "Su sfere",
+        "oiled": "Acciaio su acciaio oliato",
+        "dry": "Acciaio su acciaio secco",
+        "caption": "Per tanto tempo continuerebbe a girare una ruota di 40 cm di diametro se la frenasse solo questo attrito. Aria e guarnizioni fermano prima una ruota vera."
+      },
+      "model": {
+        "intro": "Il modello suppone che le sfere rotolino su entrambi gli anelli senza slittare. Tutto il resto sulla loro velocità segue allora dalla geometria.",
+        "middle": "Sull’anello esterno, fermo, la sfera è immobile nel punto di contatto; su quello interno è veloce quanto il suo bordo. Il suo centro sta in mezzo e ha metà della velocità.",
+        "cage": "Il cerchio dei centri delle sfere è più largo dell’anello interno. Perciò resta meno della metà dei giri: 0,398 per questo cuscinetto. Se gira invece l’anello esterno, è più della metà, 0,602. Insieme fanno esattamente uno.",
+        "spin": "Intanto ogni sfera gira su sé stessa, 2,36 volte per ogni giro dell’albero, contate dalla gabbia. Le sfere piccole girano più spesso.",
+        "load": "Sotto il peso l’albero affonda un poco e preme le sfere che ha sotto. Più una sfera è lontana dalla direzione del carico, meno porta; da 90° in poi non porta nulla. Con nove sfere e un peso di 981 N la più bassa porta fino a 478 N, quasi la metà. Se gira il mozzo, la ruota pende dall’anello esterno e portano le sfere più in alto.",
+        "moment": "Un po’ di attrito resta anche rotolando. Come per lo strisciamento, si indica come frazione del carico, riferita al bordo dell’albero: 0,0015 per le sfere, 0,03 per l’acciaio oliato e 0,3 per quello secco.",
+        "coast": "Questo momento consuma in modo uniforme il momento angolare della ruota. Una ruota pesante ha più momento angolare, ma nella stessa misura più attrito: la massa si semplifica. A 300 giri al minuto sono 57 min su sfere, 171 s su acciaio oliato e 17 s su acciaio secco.",
+        "kin": "Lo stesso calcolo con denti invece di sfere, e una ruota che deve girare a lungo:"
+      },
+      "computed": {
+        "bearing": "Il cuscinetto è un modello comune, il 6205: foro di 25 mm, nove sfere di 7,94 mm su un cerchio di 39,0 mm. Le misure vengono dall’elenco di un banco di prova della Case Western Reserve University.",
+        "direct": "Qui nulla si risolve a passi: ogni cifra segue direttamente da una formula. Solo il carico viene ripartito di nuovo tra le sfere a ogni immagine. La fonte calcola con una sfera esattamente nella direzione del carico; la pagina usa la stessa regola anche nel mezzo e trascura il piccolo resto trasversale.",
+        "friction": "Il valore 0,0015 è di A. Palmgren. B. J. Hamrock e W. J. Anderson della NASA lo definiscono approssimativo ma utile; a seconda della lubrificazione l’attrito può variare di un fattore 5. I valori per acciaio su acciaio sono di un libro di testo. Se in un cuscinetto liscio l’albero galleggia del tutto sull’olio, l’attrito è molto minore di quanto indicato qui.",
+        "left_out": "Non sono calcolati l’aria, le guarnizioni e il grasso denso, il gioco tra sfere e anelli, il lieve slittamento nelle gole e la forza centrifuga delle sfere. Il cursore controlla solo se le sfere stanno una accanto all’altra; in un cuscinetto vero spesso ne entrerebbero meno."
+      },
+      "sweet": {
+        "answer": "Poco meno di mezzo giro. Una sfera che rotola è come una leva appoggiata in basso sull’anello fermo: in alto spinge l’albero a piena velocità, e il centro avanza alla metà.",
+        "caption": "Una sfera tra i due anelli, disegnati dritti. Le frecce mostrano la velocità.",
+        "circle": "Nel cuscinetto rotondo le sfere hanno inoltre un percorso più lungo del bordo dell’anello interno. Perciò la metà diventa qui solo 0,398. Più piccole sono le sfere, più ci si avvicina a 0,5.",
+        "sliding": "Poiché le sfere rotolano, quasi nulla deve strisciare. Con i valori di questa pagina, nel cuscinetto l’attrito è 20 volte minore che tra superfici d’acciaio oliate e 200 volte minore che tra superfici secche."
+      },
+      "symbols": {
+        "vM": "velocità del centro della sfera",
+        "v": "velocità al bordo dell’anello interno",
+        "n": "giri dell’anello al secondo",
+        "D": "diametro del cerchio dei centri delle sfere",
+        "d": "diametro di una sfera",
+        "nK": "giri della gabbia quando gira l’anello interno",
+        "nKo": "giri della gabbia quando gira l’anello esterno",
+        "nB": "giri di una sfera su sé stessa, visti dalla gabbia",
+        "Q": "carico su una sfera",
+        "Q0": "carico sulla sfera esattamente nella direzione del carico",
+        "psi": "angolo di una sfera dalla direzione del carico, sotto 90",
+        "F": "peso che grava sul cuscinetto",
+        "M": "momento frenante",
+        "mu": "coefficiente d’attrito",
+        "r": "raggio dell’albero, 0,0125",
+        "t": "tempo fino all’arresto",
+        "m": "massa della ruota",
+        "R": "raggio della ruota, 0,2",
+        "g": "accelerazione di gravità, 9,81"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "ballbearing_d": "diametro di una sfera",
+        "ballbearing_D": "diametro del cerchio dei centri delle sfere",
+        "ballbearing_n": "giri dell’anello al secondo",
+        "ballbearing_Q0": "carico sulla sfera esattamente nella direzione del carico",
+        "ballbearing_F": "peso che grava sul cuscinetto",
+        "ballbearing_psi": "angolo di una sfera dalla direzione del carico, sotto 90",
+        "ballbearing_t": "tempo fino all’arresto",
+        "ballbearing_R": "raggio della ruota, 0,2",
+        "ballbearing_mu": "coefficiente d’attrito",
+        "ballbearing_g": "accelerazione di gravità, 9,81",
+        "ballbearing_r": "raggio dell’albero, 0,0125",
+        "ballbearing_k": "giri della gabbia per giro dell’anello",
+        "ballbearing_b": "giri di una sfera per giro dell’anello, visti dalla gabbia",
+        "ballbearing_f": "sfere che passano ogni secondo su un punto dell’anello fermo",
+        "ballbearing_z": "numero di sfere"
+      },
+      "cases": {
+        "ballbearing": {
+          "cage": {
+            "title": "La gabbia: 0,39828",
+            "setting": "L’inizio di questa pagina: nove sfere di 7,94 mm, gira l’albero.",
+            "reads": "L’elenco del banco di prova dà per la gabbia del 6205 0,39828 volte la velocità dell’albero.",
+            "why": "Controlla la risposta alla domanda della pagina su un cuscinetto vero. Anche l’elenco è probabilmente calcolato, non misurato."
+          },
+          "spin": {
+            "title": "La sfera sui due anelli: 4,7135",
+            "setting": "L’inizio di questa pagina: nove sfere di 7,94 mm, gira l’albero.",
+            "reads": "Per un punto di una sfera l’elenco dà 4,7135 volte la velocità dell’albero.",
+            "why": "Controlla la rotazione propria delle sfere. A ogni giro su sé stessa il punto tocca una volta l’anello interno e una volta quello esterno; perciò vale il doppio."
+          },
+          "passes": {
+            "title": "Passaggi: 35,848 al secondo",
+            "setting": "Lo stesso cuscinetto a 600 giri al minuto, cioè dieci al secondo.",
+            "reads": "Per l’anello esterno l’elenco dà 3,5848 volte la velocità dell’albero, per dieci.",
+            "why": "Controlla il numero di sfere: solo con nove la cifra torna. Da queste frequenze si riconoscono i danni di un cuscinetto."
+          },
+          "hub": {
+            "title": "Quando gira il mozzo: 0,628",
+            "setting": "Gira l’anello esterno, le nove sfere misurano 10 mm.",
+            "reads": "Hamrock e Anderson danno la formula per i due anelli insieme. Qui quello interno è fermo.",
+            "why": "Controlla il segno: ora è più della metà, e con sfere più grosse ancora di più."
+          },
+          "heaviest": {
+            "title": "La sfera nella direzione del carico: 956 N",
+            "setting": "Nove sfere e una ruota di 200 kg, cioè un peso di 1962 N.",
+            "reads": "La tabella di Oswald, Zaretsky e Poplawski dà per nove sfere la somma 2,052. Tante volte il carico maggiore sta nel peso.",
+            "why": "Controlla come si ripartisce il peso. Se tutte e nove portassero lo stesso, sarebbero solo 218 N."
+          },
+          "coast": {
+            "title": "Rotazione libera da 600 giri: 6832 s",
+            "setting": "Una ruota di 100 kg e 40 cm di diametro a 600 giri al minuto, su sfere.",
+            "reads": "Il coefficiente d’attrito 0,0015 si riferisce al foro del cuscinetto. Ne segue il momento frenante.",
+            "why": "Controlla il calcolo con il momento angolare. Una ruota vera è frenata anche dall’aria e dalle guarnizioni, e il coefficiente di attrito è solo un valore approssimativo.",
+            "step": "Il momento angolare è ½·100·0,2²·2π·10 = 125,7 kg·m²/s, il momento frenante 0,0015·981·0,0125 = 0,0184 N·m. Dividendo si ottengono 6832 s."
+          }
+        }
+      }
+    }
+  }
+}

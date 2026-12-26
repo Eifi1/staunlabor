@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "starcolour": {
+      "at": {
+        "sky": "Certaines étoiles brillent d’une lueur rougeâtre, d’autres sont blanches ou bleutées. Dans Orion, les deux couleurs se côtoient : Bételgeuse et Rigel. Au robinet, le rouge indique le chaud et le bleu le froid. Pour les étoiles, c’est l’inverse.",
+        "turn": "Vous chauffez une étoile ou la refroidissez, vous la rendez grande ou petite. Vous voyez alors sa couleur, sa lumière et sa place parmi dix étoiles réelles."
+      },
+      "view_star": "Une étoile dans sa couleur et, à côté, sa lumière selon la longueur d’onde avec les deux filtres B et V",
+      "view_map": "Dix étoiles réelles et la vôtre, rangées selon la température et la luminosité",
+      "view_trick": "L’indice de couleur mesuré de dix étoiles selon la température, avec la ligne de la formule",
+      "view": {
+        "light": "Luminosité (Soleil = 1)",
+        "index": "Indice de couleur B − V",
+        "hot": "chaud",
+        "cool": "froid"
+      },
+      "stars": {
+        "sirius_b": "Sirius B",
+        "bellatrix": "Bellatrix",
+        "rigel": "Rigel",
+        "sirius": "Sirius",
+        "procyon": "Procyon",
+        "sun": "Soleil",
+        "arcturus": "Arcturus",
+        "aldebaran": "Aldébaran",
+        "betelgeuse": "Bételgeuse",
+        "proxima": "Proxima",
+        "own": "Votre étoile"
+      },
+      "words": {
+        "deep": "blanc nettement bleuté",
+        "bluish": "blanc bleuté",
+        "white": "blanc",
+        "yellowish": "blanc jaunâtre",
+        "orange": "orange jaunâtre pâle",
+        "red": "rouge orangé"
+      },
+      "play": {
+        "title": "Chauffer une étoile et la faire grandir",
+        "hint": "Choisissez une étoile réelle ou réglez la vôtre. Comment une étoile froide peut-elle briller plus qu’une chaude ?",
+        "star": "Étoile",
+        "temperature": "Température de l’étoile",
+        "temperature_hint": "À la surface, en kelvins : degrés Celsius plus 273.",
+        "radius": "Rayon de l’étoile",
+        "radius_hint": "En rayons solaires R☉ : à 1, l’étoile est aussi grande que le Soleil.",
+        "caption": "À gauche, la couleur de l’étoile dans le modèle, pas sa taille. À droite, sa lumière visible selon la longueur d’onde, le point le plus haut toujours dessiné à la même hauteur. B et V : les longueurs d’onde moyennes des deux filtres.",
+        "map_caption": "Points : dix étoiles, température et luminosité d’après Wikipédia. Anneau : votre étoile, calculée. En tirets : des étoiles de même taille, de 0,01, 1 et 100 rayons solaires. Chaque pas de l’échelle est un facteur mille.",
+        "index_tile": "Indice de couleur B − V, calculé",
+        "blue_tile": "Bleu par rapport au vert-jaune, calculé, Soleil = 1",
+        "surface_tile": "Lumière d’un mètre carré, Soleil = 1",
+        "light_tile": "Lumière de toute l’étoile, Soleil = 1",
+        "peak_tile": "Lumière la plus forte à",
+        "status": {
+          "star": "{{name}} : {{kelvin}} K, {{word}}.",
+          "sun": "C’est l’étalon ici : tout le reste lui est comparé.",
+          "hotter": "Plus chaude que le Soleil, donc avec plus de bleu dans sa lumière.",
+          "cooler": "Plus froide que le Soleil, donc avec moins de bleu dans sa lumière.",
+          "same": "Aussi chaude que le Soleil, donc de la même couleur.",
+          "large": "Pourtant, l’étoile entière brille {{times}} fois comme le Soleil : elle est assez grande.",
+          "small": "Pourtant, l’étoile entière ne brille que {{times}} fois comme le Soleil : elle est trop petite.",
+          "plain": "L’étoile entière brille {{times}} fois comme le Soleil.",
+          "alike": "L’étoile entière brille à peu près comme le Soleil."
+        },
+        "index_measured": "mesuré : {{index}}"
+      },
+      "model": {
+        "intro": "Ce qui est incandescent émet de la lumière de nombreuses couleurs à la fois. Plus il est chaud, plus il en émet, et le bleu augmente plus vite que le rouge. Une étoile froide paraît donc rouge orangé, une étoile de 6000 à 7000 K blanche, une étoile chaude bleutée. Ce n’est jamais un bleu pur : le rouge et le vert sont toujours là aussi.",
+        "index_intro": "La couleur devient un nombre. On mesure une étoile à travers un filtre bleu, B, et à travers un filtre vert-jaune, V. L’éclat se donne en magnitudes, et une magnitude plus petite veut dire plus brillant. La différence des deux est l’indice de couleur.",
+        "index": "Plus il y a de bleu par rapport au vert-jaune, plus l’indice est petit. La constante C est choisie de sorte que l’étoile Véga ait environ 0.",
+        "thermometer_intro": "Dans le modèle, l’étoile est un corps noir : elle brille seulement parce qu’elle est chaude, et rien ne lui prend de lumière. L’indice suffit alors à trahir la température.",
+        "thermometer": "La formule de Ballesteros : un petit indice veut dire chaud. Pour le Soleil, avec 0,656, elle donne 5757 K au lieu de 5772 K.",
+        "light_intro": "La quantité de lumière qu’émet une étoile dépend aussi de sa taille. À température double, chaque mètre carré émet seize fois plus. Mais une grande étoile a bien plus de mètres carrés.",
+        "light": "La lumière de l’étoile entière comparée au Soleil. Un mètre carré de Bételgeuse n’émet que 0,18 fois autant. Avec 640 rayons solaires, l’étoile entière atteint pourtant, dans le modèle, quelque 75 000 Soleils."
+      },
+      "computed": {
+        "intro": "À partir de la température, la page calcule la lumière du corps noir pour 81 longueurs d’onde, la pondère par la sensibilité de l’œil et en compose la couleur de l’écran. Elle trouve l’indice avec la formule ci-dessus, résolue pour c.",
+        "inverse": "La solution d’une équation du second degré. 1,054 est le produit de 1,7 et 0,62, 2,32 leur somme et 1,16 la moitié de la somme.",
+        "data": "La température, le rayon, la luminosité et l’indice de couleur des dix étoiles viennent de leurs articles dans la Wikipédia anglaise, lus le 26 décembre 2026. Bételgeuse varie ; ce sont ici les valeurs basses de son rayon et de sa luminosité.",
+        "left_out": "Les vraies étoiles ne sont pas des corps noirs : des raies sombres leur prennent de la lumière, et la poussière en chemin la rougit. L’éclat vu d’ici dépend en outre de la distance, que cette page laisse de côté. Et un écran ne montre les couleurs qu’à peu près."
+      },
+      "sweet": {
+        "answer": "Parce que leurs surfaces ne sont pas également chaudes. La lueur rougeâtre est la plus froide que l’on puisse voir. Pour que beaucoup de bleu s’y ajoute, il faut bien plus de chaleur. C’est pourquoi les étoiles bleutées sont les chaudes.",
+        "tap": "Au robinet, le rouge et le bleu ne sont que des signes, car l’eau n’est pas incandescente. Pour une étoile, la couleur est la lumière elle-même, et on peut y lire la température comme sur un thermomètre.",
+        "caption": "Ligne : des corps noirs selon la formule. Points : des étoiles mesurées. Plus haut veut dire plus rouge, plus à gauche plus chaud.",
+        "fit": "De Sirius à Aldébaran, la formule trouve la température des cinq étoiles à 3 % près. Aux extrémités, elle échoue. Dans les étoiles chaudes, la couleur ne change presque plus : d’après son indice, Bellatrix aurait 13 800 K, mais on en mesure 22 000 K. Bételgeuse sortirait environ 450 K trop froide.",
+        "size": "Mais la couleur ne dit pas combien de lumière une étoile émet. Sirius B est plus chaude que Bellatrix et n’émet pourtant qu’un quarantième environ de la lumière du Soleil : son rayon fait moins d’un centième du rayon solaire. Proxima est rougeâtre comme Bételgeuse, mais petite, et invisible à l’œil nu."
+      },
+      "links": {
+        "glow": "Pourquoi ce qui est incandescent ne paraît jamais vert :",
+        "starspectrum": "Ce que trahissent les raies sombres dans la lumière d’une étoile :",
+        "starlife": "Pourquoi les étoiles chaudes ne vivent pas longtemps :",
+        "parallax": "Comment on mesure la distance d’une étoile :"
+      },
+      "symbols": {
+        "c": "l’indice de couleur : petit pour les étoiles bleutées, grand pour les rougeâtres",
+        "BV": "les magnitudes à travers le filtre bleu et le filtre vert-jaune",
+        "F": "la lumière qui passe le filtre bleu et le filtre vert-jaune",
+        "C": "une constante qui fixe le zéro de l’échelle",
+        "T": "la température à la surface de l’étoile",
+        "L": "la luminosité : toute la lumière de l’étoile et du Soleil en une seconde",
+        "R": "le rayon de l’étoile et du Soleil",
+        "Tsun": "la température à la surface du Soleil, 5772 K",
+        "h": "une abréviation",
+        "u": "la température en unités de 4600 K"
+      }
+    },
+    "checks": {
+      "cases": {
+        "starcolour": {
+          "thermometer": {
+            "title": "Le Soleil d’après sa couleur : 5772 K",
+            "setting": "Le Soleil : 5772 K, 1 rayon solaire.",
+            "reads": "La température que la formule tire de l’indice de couleur mesuré, 0,656.",
+            "why": "Vérifie le thermomètre de la page sur l’étoile la mieux connue. L’indice mesuré est précis à 0,005, soit quelque 18 K."
+          },
+          "index": {
+            "title": "Indice de couleur de Procyon : 0,42",
+            "setting": "Procyon : 6582 K, 2,043 rayons solaires.",
+            "reads": "L’indice de couleur que la formule tire de la température.",
+            "why": "Vérifie la formule résolue pour l’indice. La page trouve 0,46 : Procyon n’est pas un corps noir, d’où les 10 % admis."
+          },
+          "sirius": {
+            "title": "Sirius brille comme 24,74 Soleils",
+            "setting": "Sirius : 9845 K, 1,7144 rayon solaire.",
+            "reads": "La luminosité de l’étoile entière, Soleil = 1.",
+            "why": "Vérifie les calculs et les unités de la page, pas la nature : la température d’une étoile est définie par cette formule même, les trois nombres de la source doivent donc s’accorder. Leur incertitude est admise."
+          },
+          "dwarf": {
+            "title": "Sirius B : chaude et pourtant faible",
+            "setting": "Sirius B : 25 369 K, 0,008098 rayon solaire.",
+            "reads": "La luminosité de l’étoile entière, Soleil = 1.",
+            "why": "Le même calcul pour une étoile très petite et très chaude. Ici aussi, les trois nombres s’accordent d’avance. L’incertitude de la source est admise."
+          },
+          "wien": {
+            "title": "Lumière la plus forte de Bételgeuse : 767 nm",
+            "setting": "Bételgeuse : 3779 K, 640 rayons solaires.",
+            "reads": "La longueur d’onde où le corps noir brille le plus.",
+            "why": "Vérifie la courbe avec la loi de Wien. La lumière la plus forte se trouve au-delà du rouge visible."
+          },
+          "surface": {
+            "title": "Un mètre carré de Bételgeuse : 0,18 du Soleil",
+            "setting": "Bételgeuse : 3779 K, 640 rayons solaires.",
+            "reads": "Ce qu’émet un mètre carré de l’étoile, Soleil = 1.",
+            "why": "Vérifie qu’une étoile froide donne peu de lumière pour sa surface.",
+            "step": "Dans la loi pour l’étoile entière, la surface disparaît quand on compare un mètre carré à un mètre carré. Il reste le rapport des températures à la puissance quatre."
+          }
+        }
+      },
+      "symbols": {
+        "starcolour_c": "l’indice de couleur : petit pour les étoiles bleutées, grand pour les rougeâtres",
+        "starcolour_T": "la température à la surface de l’étoile",
+        "starcolour_L": "la luminosité : toute la lumière de l’étoile et du Soleil en une seconde",
+        "starcolour_R": "le rayon de l’étoile et du Soleil",
+        "starcolour_Tsun": "la température à la surface du Soleil, 5772 K",
+        "starcolour_lambda": "la longueur d’onde de la lumière la plus forte",
+        "starcolour_b": "la constante de Wien, arrondie",
+        "starcolour_M": "ce qu’émet un mètre carré de l’étoile et du Soleil"
+      }
+    }
+  }
+}

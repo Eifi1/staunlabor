@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "doorhandle": {
+      "at": {
+        "door": "Száraz téli nap, néhány lépés a szőnyegen, a kéz a kilincs felé nyúl, és pattan egyet. Néha még a szikra is látszik.",
+        "page": "Itt valaki egy szőnyegen az ajtóhoz megy. Minden lépésnél marad egy kis töltés a testén. Alatta az ujj és a kilincs látszik felnagyítva, és a feszültség minden lépés után.",
+        "model": "Ez egy számított modell. Hogy egy lépés valójában mennyi töltést hoz, az a talptól, a padlótól és a levegőtől függ. A mi értékeinket mi választottuk."
+      },
+      "view_scene": "Valaki egy szőnyegen egy ajtóhoz megy, és a kilincs felé nyúl",
+      "view_spark": "Ujjbegy és kilincs, erősen felnagyítva, a köztük lévő távolsággal",
+      "view_voltage": "A test feszültsége minden lépés után",
+      "view_current": "Az ütés árama egy mikroszekundum alatt",
+      "view_ladder": "Négy töltés összevetve: érezhető, ez az ütés, villanypásztor, kamrafibrilláció",
+      "scene": {
+        "step": "{{n}}. lépés, összesen {{of}}",
+        "carpet": "Szőnyeg",
+        "finger": "Ujjbegy",
+        "handle": "Kilincs",
+        "caption": "A testen lévő pontok töltések, a szőnyegen lévők az ellentétes töltések. Hogy melyikük lesz pozitív, az az anyagoktól függ. Bal felül a test feszültsége áll.",
+        "spark_caption": "Az ujj addig közelít, míg a közte lévő levegő meg nem adja magát. A szikra itt negyed másodpercig áll; a valóságban milliószor rövidebb."
+      },
+      "chart": {
+        "voltage": "A test feszültsége, kilovoltban",
+        "steps": "Lépések",
+        "current": "Áram az ujjon át, amperben",
+        "ns": "Nanoszekundum",
+        "body": "a test feszültsége",
+        "felt": "innentől érezhető az ütés",
+        "caption": "A szaggatott vonal az ajtó, a vékony görbe azt mutatja, hogyan menne tovább nélküle. Vezető talppal a görbe a földön marad."
+      },
+      "ladder": {
+        "felt": "Legkisebb érezhető töltés",
+        "shock": "Ez az ütés",
+        "fence": "Villanypásztor, egy impulzus",
+        "line": "Innentől fibrilláció, egy modellben"
+      },
+      "play": {
+        "title": "Az ajtóhoz, kérem",
+        "hint": "Hagyja menni az alakot. Aztán húzza lefelé a talp ellenállását: honnantól nem érezni már semmit?",
+        "steps": "Lépések az ajtóig",
+        "steps_hint": "Egy lépés itt fél másodpercig tart.",
+        "step_charge": "Töltés lépésenként",
+        "step_charge_hint": "A talptól és a padlótól függ. Az értéket mi választottuk, nem mérés.",
+        "leak": "A talp és a padló ellenállása",
+        "leak_hint": "Bal szélen, 0,1 GΩ-nál van az ESD-cipők felső határa; ilyet viselnek az elektronikával dolgozók. A száraz levegő és a száraz szőnyeg jobbra tartozik.",
+        "body": "A test kapacitása",
+        "body_hint": "Mennyi töltést vesz fel a test voltonként. Az elektronika vizsgálói 100 pF-dal számolnak, más becslések 300 pF-ig és tovább mennek.",
+        "voltage": "Feszültség az ajtónál",
+        "charge": "Töltés a testen",
+        "energy": "Az ütés energiája",
+        "gap": "A szikra hossza",
+        "no_gap": "0,67 kV alatt nincs számítva",
+        "peak": "Áram az elején",
+        "tau": "Az ütés lecsengési ideje",
+        "leaks": "Lecsengési idő állva",
+        "status": {
+          "steps": "Lépések az ajtóig: {{steps}}.",
+          "spark": "A test feszültsége érkezéskor {{volts}}, a szikra {{gap}} mm távolságból ugrik át.",
+          "no_spark": "A test feszültsége érkezéskor csak {{volts}}, ez kevés egy általunk kiszámítható szikrához.",
+          "under": "Ez kevesebb a legkisebb töltésnél, amelyet a kísérleti személyek átlagosan éreztek.",
+          "maybe": "Hogy érezni-e, attól függ, hogyan és hol ér.",
+          "felt": "Ez érezhető.",
+          "painful": "Ez jól érezhető. Legalább a küszöb 3,5-szerese; a kísérleti személyek átlagosan innen mondták fájdalmasnak az ujjukat érő ütést."
+        }
+      },
+      "model": {
+        "charging": "Ahol a talp elválik a szőnyegtől, a töltések szétválva maradnak: egyik részük a cipőn, a másik a szőnyegen. Ezt dörzselektromosságnak hívják, pedig az érintés és a szétválás is elég. Ha a talp rosszul vezet, a töltés a testen gyűlik össze. A kilincsnél talál kiutat.",
+        "intro": "A modellben a test kondenzátor, vagyis töltéstároló, a talp és a padló pedig ellenállás, amelyen át a töltés lassan elfolyik.",
+        "voltage": "A feszültség először gyorsan nő, aztán lassabban, mert vele nő az elfolyás is. 15 lépés után 10,0 kV; ha örökké mennénk tovább, a képlet 32 kV-ig jutna.",
+        "stored": "Tízezer volt sok, de a tároló kicsi: csak 1,00 µC, a coulomb milliomod része, és 5,0 mJ. Ez egy grammot emelne fel fél méterre.",
+        "current": "Amikor a szikra átugrik, a test az ujjon át sül ki. Az elektronika vizsgálói erre 1500 Ω-ot vesznek. Az áram ekkor 6,7 A-rel indul, és 150 ns-onként 37 %-ára esik.",
+        "felt": "Mit érzünk ebből? Ilyen rövid lökéseknél az idegeknek csak a töltés számít. Reilly és Larkin (1984) a kísérlettől függően átlagosan 0,09–0,26 µC-ot talált a legkisebb érezhető töltésnek; az emberek ebben nagyon különböznek. Az ujjon ennek 3,5-szeresét mondták fájdalmasnak.",
+        "real": "Az igazi ütések rendezetlenebbek. Viheriäkoski és mások (2025) több mint 130-at mértek tizenegy emberen: az ellenállás erősen ingadozott, átlagosan jóval nagyobb volt a vizsgálókénál, és gyakran több kisülés követte egymást. 2000 V-nál a legtöbben éreztek valamit, 8000 V-nál tizenegyből ötnek volt kellemetlen.",
+        "left_out": "Nincs számítva a felemelt láb, a levegőbe szökő töltés, a bőr és az első nanoszekundum, amikor a kéz a test előtt sül ki."
+      },
+      "computed": {
+        "closed": "A feszültségre és az áramra kész képletek vannak, a csúszkák minden állását újraszámoljuk. Csak a szikra hossza származik mérésből.",
+        "gap": "Friedrich Paschen 1889-ben megmérte, mekkora feszültségnél ugrik át a szikra két golyó között. Mérési pontjai közé egyeneseket húzunk. Így 10,0 kV 2,5 mm levegőhöz elég.",
+        "hand": "Az ujj nem golyó, és a szikra késve gyullad. A gyors kéz ezért közelebb ér, és szikrája rövidebb, mint itt.",
+        "chosen": "A lépésenkénti töltést, a fél másodpercet és a 200 GΩ-ot úgy választottuk, hogy szokványos feltöltődés adódjon. A Wikipédia a testre általában 1–10 kV-ot ír. Az itteni 10 kV tehát semmit sem bizonyít."
+      },
+      "sweet": {
+        "answer": "Mert útközben töltést gyűjtött, és az csak a kilincsnél tud távozni. A szőnyeg és a talp minden lépésnél töltést választ szét, a száraz talp pedig megtartja. A fém közvetlen közelében a levegő már nem bírja a feszültséget, és minden egyszerre folyik át az ujj egyetlen pontján.",
+        "little": "És a tízezer volt? Azt mondja meg, milyen erősen nyomul a töltés, nem azt, hogy mennyi van belőle. A modellben eleinte 6,7 A folyik, majdnem annyi, mint a villanypásztornál. Egy mikroszekundum után ennek 0,13 %-a marad.",
+        "compare": "Rövid lökéseknél a szívnek is a töltés számít, és abból kevés van: a villanypásztor egy impulzusa a saját oldalunkon körülbelül 750-szer ennyit visz. Panescu és mások (2015) modelljében a kamrafibrilláció egy mikroszekundumnál 1 mC-tól lép fel, ez nagyjából 1000-szer ennyi.",
+        "firm": "A trükk a fogásban van: Reilly és Larkin azt írja, hogy a szőnyegszikra kevésbé zavaró határozott érintéssel, mint tétovával. A nyomás elfedi a csípést. A legerősebb koppintásnál nagyjából kétszer akkora feszültség kellett, mint a legenyhébbnél, hogy valaki érezzen valamit.",
+        "not_all": "A szikra nem mindenre ártalmatlan. A Wikipédia szerint egyes elektronikai alkatrészek már 100 V körül károsodnak, a szénhidrogéngőzök gyújtásához pedig 0,2–2 mJ is elég. Ezért hordanak vezető cipőt, akik ilyesmivel dolgoznak. Legfeljebb 0,1 GΩ-os ESD-cipővel a modellben 16 V-tal érkezünk.",
+        "fence": "Sok volt és több töltés:",
+        "balloon": "Mire képes még a dörzselektromosság:",
+        "spark": "Mikor adja meg magát a levegő:"
+      },
+      "trick": {
+        "current": "A kezdeti ütés: 10,0 kV, 100 pF, 1500 Ω. A színes terület a töltés. A teljes szélesség egy mikroszekundum.",
+        "ladder": "A skála tízhatványokban halad, 0,01-tól 10 000 µC-ig. A legalsó jel egy modellből származik, és nem választja el az ártalmatlant a halálostól."
+      },
+      "symbols": {
+        "U": "a test feszültsége",
+        "q": "egy lépés töltése",
+        "T": "egy lépés ideje, 0,5 s",
+        "R": "a talp és a padló ellenállása",
+        "C": "a test kapacitása",
+        "Q": "töltés a testen",
+        "E": "tárolt energia",
+        "I": "áram az ujjon át",
+        "RK": "ellenállás az ütéskor, 1500 Ω",
+        "tau": "idő, míg az áram 37 %-ra esik",
+        "d": "a szikra hossza",
+        "d12": "a két szomszédos mérési pont távolságai",
+        "U12": "e két mérési pont feszültségei",
+        "t_walk": "az első lépés óta eltelt idő",
+        "t_shock": "a szikra óta eltelt idő"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "doorhandle_Q": "töltés a testen",
+        "doorhandle_C": "a test kapacitása",
+        "doorhandle_U": "a test feszültsége",
+        "doorhandle_E": "tárolt energia",
+        "doorhandle_d": "a szikra hossza",
+        "doorhandle_d12": "a két szomszédos mérési pont távolságai",
+        "doorhandle_U12": "e két mérési pont feszültségei",
+        "doorhandle_RK": "ellenállás az ütéskor, 1500 Ω",
+        "doorhandle_I": "áram az ujjon át",
+        "doorhandle_tau": "idő, míg az áram 37 %-ra esik",
+        "doorhandle_q": "egy lépés töltése",
+        "doorhandle_T": "egy lépés ideje, 0,5 s",
+        "doorhandle_R": "a talp és a padló ellenállása",
+        "doorhandle_t": "a szikra óta eltelt idő",
+        "doorhandle_I0": "áram az elején"
+      },
+      "cases": {
+        "doorhandle": {
+          "felt": {
+            "title": "2000 V 100 pF-on: 0,2 µC, már érezhető",
+            "setting": "Egy 100 pF-os test 2000 V-on. A séta a kezdeti állásban van.",
+            "reads": "A töltés kapacitás szorozva feszültséggel.",
+            "why": "Két kísérletet köt össze. 2000 V-nál tizenegy ember többsége érzett valamit (2025). A vizsgálók 100 pF-jával számolva ez 0,2 µC; magát a töltést a forrás nem közli. Az érték a Reilly és Larkin által 1984-ben talált 0,09–0,26 µC-os tartományba esik. A közepével vetjük össze, a teljes tartomány megengedett."
+          },
+          "energy": {
+            "title": "60 mJ a legszélső esetben",
+            "setting": "Egy 300 pF-os test 20 000 V-on, több, mint amit a csúszkák adnak. A séta a kezdeti állásban van.",
+            "reads": "A kapacitás fele szorozva a feszültség négyzetével.",
+            "why": "Az energiát a Wikipédia emberi testre adott becslésével veti össze."
+          },
+          "gap": {
+            "title": "5 kV-nál körülbelül egy milliméter",
+            "setting": "Egy szikra 5000 V-on. A séta a kezdeti állásban van.",
+            "reads": "Az egyenes a két legközelebbi mérési pont között.",
+            "why": "Paschen golyóit egy fémet tartó kézből ugró szikrával veti össze: 0,85 mm. Az oldal 0,99 mm-t ad. Várható, hogy a mozgó kéz közelebb ér; 20 % megengedett."
+          },
+          "peak": {
+            "title": "2000 V-nál 1,33 A folyik",
+            "setting": "A vizsgálók kapcsolása: 100 pF, 1500 Ω, 2000 V. A séta a kezdeti állásban van.",
+            "reads": "Feszültség osztva ellenállással.",
+            "why": "Az áramot az első pillanatban ellenőrzi, mielőtt a test érezhetően kisült volna.",
+            "step": "Az elején a teljes feszültség az ellenálláson van: 2000 V/1500 Ω = 1,333 A."
+          },
+          "gone": {
+            "title": "Egy mikroszekundum után szinte mindennek vége",
+            "setting": "A kezdeti séta, 1000 ns-mal a szikra után.",
+            "reads": "Az áram egyenlő idők alatt egyenlő arányban csökken.",
+            "why": "Azt ellenőrzi, milyen rövid az ütés: az áram 0,127 %-a van még meg.",
+            "step": "1500 Ω szorozva 100 pF-dal 150 ns. 1000 ns ennek 6,67-szerese, és e^(−6,67) értéke 0,00127."
+          },
+          "shoes": {
+            "title": "ESD-cipővel csak 16 V",
+            "setting": "A kezdeti séta, de 0,1 GΩ-mal a föld felé: ez az ESD-cipők legnagyobb értéke.",
+            "reads": "A lépések árama szorozva az ellenállással.",
+            "why": "Azt ellenőrzi, hol áll meg a feszültség, ha a töltés el tud folyni.",
+            "step": "0,08 µC 0,5 s alatt 0,16 µA. 100 MΩ-on áthajtva ez 16 V. A beállás ideje, 0,01 s, a sétához képest elhanyagolható."
+          }
+        }
+      }
+    }
+  }
+}

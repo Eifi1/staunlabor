@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "picketfence": {
+      "at": {
+        "clap": "A tre metri dall’estremità di un lungo steccato battete le mani una volta. Ciò che torna non è il battito, ma un suono breve che scivola in fretta da molto acuto verso il grave.",
+        "pickets": "Ogni assicella rimanda un poco del battito, sempre un po’ più tardi della precedente. Così fitte, le eco non si sentono una per una, ma come un suono.",
+        "oppel": "J. J. Oppel, insegnante a Francoforte, lo sentì nel 1848 o 1849 dalla ringhiera di un ponte ferroviario, mentre dei soldati vi sparavano davanti. Gli pareva ora un lamento, ora un «hm!» di scherno."
+      },
+      "view_scene": "Lo steccato dall’alto, davanti la persona che batte le mani, il battito in viaggio e le eco delle assicelle",
+      "view_chart": "L’eco nel tempo: le risposte delle assicelle e il loro suono",
+      "view_trick": "Il suono secondo il punto dello steccato da cui viene, da 1, 3 e 10 m",
+      "scene": {
+        "fence": "{{pickets}} assicelle, ogni {{spacing}} cm, {{length}} m in tutto"
+      },
+      "chart": {
+        "caption": "Sopra, un tratto per l’eco di ogni assicella; sotto, il suono di ogni due eco vicine: uno diviso il tempo che le separa. Tratteggiata, la nota più grave dello steccato. I suoni sopra i 20 000 Hz, oltre l’udito, non sono disegnati; per steccati molto lunghi un tratto o un punto vale per più assicelle.",
+        "floor": "nota più grave",
+        "axis_time": "tempo dopo la prima eco, fino a {{span}} ms",
+        "axis_hz": "suono (Hz)"
+      },
+      "trick": {
+        "caption": "Il suono secondo il punto dello steccato da cui viene, stando a 1, 3 o 10 m davanti alla prima assicella. Tutte le curve scendono verso la stessa nota; tratteggiato, il suono in linea con lo steccato.",
+        "line": "in linea con lo steccato",
+        "axis_along": "punto dello steccato, da 0 a {{along}} m"
+      },
+      "play": {
+        "title": "Battere e ascoltare",
+        "hint": "«Batti» manda il colpo allo steccato; al rallentatore le eco tornano assicella dopo assicella. Con «Suono» lo si sente in tempo reale.",
+        "clap": "Batti",
+        "caption": "Visto dall’alto. Il cerchio grande è il battito in viaggio, i piccoli sono eco sulla via del ritorno (solo alcune per gli steccati lunghi). Colorate le assicelle la cui eco è già tornata; la linea indica l’ultima di esse.",
+        "sound_hint": "Il battito e le sue eco, con i tempi della pagina.",
+        "places": {
+          "front": "Davanti",
+          "line": "In linea"
+        },
+        "spacing_m": "Da assicella ad assicella",
+        "spacing_m_hint": "da centro a centro",
+        "pickets": "Assicelle",
+        "pickets_hint": "Ringhiera di Oppel: 1177 sbarre",
+        "distance_m": "Distanza dalla linea dello steccato",
+        "distance_m_hint": "0 m: in linea con lo steccato",
+        "beside_m": "Prima assicella spostata di",
+        "beside_m_hint": "lungo la linea dello steccato; la prima assicella non è mai a meno di 0,5 m",
+        "floor": "Nota più grave, c/2d",
+        "middle": "Suono dal centro dello steccato",
+        "last": "Suono alla fine",
+        "first": "Prima eco dopo",
+        "span": "Il suono dura",
+        "status": {
+          "ready": "Un battito: la prima eco torna dopo {{first}} ms, l’ultima, dall’assicella {{pickets}}, dopo {{last}} ms.",
+          "out": "Il battito è in viaggio verso lo steccato.",
+          "first": "La prima assicella risponde dopo {{t}} ms.",
+          "answer": "L’assicella {{k}} risponde dopo {{t}} ms e forma con la precedente un suono di {{hz}} Hz.",
+          "answer_high": "L’assicella {{k}} risponde dopo {{t}} ms e forma con la precedente un suono oltre l’udito.",
+          "done_unheard": "Tutte le {{pickets}} assicelle hanno risposto, ma ogni suono supera i 20 000 Hz: non si sente nulla.",
+          "done_steady": "Tutte le {{pickets}} assicelle hanno risposto: un suono costante di {{to}} Hz.",
+          "done_high": "Tutte le {{pickets}} assicelle hanno risposto: il suono è sceso da oltre l’udito a {{to}} Hz, in {{span}} ms.",
+          "done": "Tutte le {{pickets}} assicelle hanno risposto: il suono è sceso da {{from}} a {{to}} Hz, in {{span}} ms."
+        }
+      },
+      "model": {
+        "intro": "Nel modello il battito è un colpo breve e ogni assicella un punto che lo rimanda, tutte con la stessa forza. Così Oppel calcolò nel 1855 la ringhiera del suo ponte. Mani e orecchio sono nello stesso posto.",
+        "path": "Il percorso fino all’assicella n, con Pitagora: a dritto fino alla linea dello steccato, b + n·d lungo di essa.",
+        "pitch": "L’eco fa il percorso di andata e ritorno. Due eco vicine distano il doppio della differenza dei percorsi, diviso la velocità del suono; uno diviso questo tempo è la frequenza.",
+        "numbers": "A tre metri da cento assicelle la prima eco torna dopo 17,5 ms, l’ultima dopo 88,3 ms. Il percorso fino alla seconda assicella è solo 3,75 mm più lungo che fino alla prima, il che darebbe un suono ben oltre l’udito. Dal centro dello steccato vengono 1233 Hz, dalla fine 1167 Hz. Il tutto dura 70,8 ms.",
+        "angle": "Lo stesso con l’angolo: della distanza fra le assicelle conta solo la parte lungo la linea di vista, d·sen θ. Dritto davanti è quasi nulla e il suono molto acuto; di sbieco lungo lo steccato si avvicina alla distanza intera.",
+        "floor": "Più della distanza intera non può essere. Perciò ogni steccato ha una nota più grave: la velocità del suono divisa per il doppio della distanza.",
+        "in_line": "Chi sta in linea con lo steccato ha tutte le assicelle nella stessa direzione. Ogni percorso è allora più lungo del precedente di una distanza esatta, e nel modello il suono sta fin dall’inizio sulla nota più grave. In uno steccato vero, lì le assicelle vicine coprono le lontane e l’eco è molto più debole.",
+        "oppel": "La ringhiera di Oppel aveva 1177 sbarre a 15,1 cm l’una dall’altra. Notò il suono nel 1848 o 1849 e nell’ottobre 1854 tornò con una pistola. In media il suono durava un po’ meno di un secondo; il modello dà 0,93 s da 19,9 m, il segno più vicino della sua linea di misura. A quale segno il suono durasse tanto, non lo dice. Chiamò questi suoni «Reflexionstöne», suoni di riflessione, e li sentì spegnersi in fretta.",
+        "crawford": "Nel dicembre 1968 F. S. Crawford correva a Stoccolma lungo la parete in lamiera ondulata di una fabbrica, batté le mani e dapprima prese la risposta per un passero. Le ondulazioni distavano circa 10 cm; nel modello il suono lì non scenderebbe sotto i 1715 Hz."
+      },
+      "computed": {
+        "closed": "Nessun passo di tempo: percorso, tempo e suono di ogni assicella sono in forma chiusa. La differenza di due percorsi lunghi è piccola; perciò la pagina non la calcola sottraendo, ma tramite l’angolo, senza perdere cifre.",
+        "sight": "Il seno dell’angolo di vista fra due assicelle: la somma delle loro posizioni lungo la linea dello steccato, divisa per la somma dei loro due percorsi. È esatto, non un’approssimazione.",
+        "sound": "Con «Suono» la pagina riproduce un breve rumore per il battito e una copia più debole per ogni assicella, al momento calcolato. Nessuna nota è registrata; ciò che sentite lo fa solo la distanza fra le copie.",
+        "left_out": "Tralasciato: quanto è forte ogni eco, perché ogni assicella diffonde diversamente secondo l’altezza del suono e l’angolo, e le vicine coprono le lontane; la loro larghezza e i traversi; suolo, vento e temperatura (si calcola con 343 m/s, aria a 20 °C); il timbro del battito; come l’orecchio ricava un’altezza da poche eco a distanze disuguali."
+      },
+      "sweet": {
+        "answer": "Uno steccato risponde con una nota perché di un battito ne fa molti, in successione regolare. Con le assicelle a 15 cm, l’eco della successiva percorre al massimo 30 cm in più, andata e ritorno. Il suono ci mette 0,87 ms, cioè 1143 Hz: la nota più grave di questo steccato.",
+        "place": "La distanza fra le assicelle decide fin dove scende il suono, il vostro posto quanto in fretta. Da 1 m il suono finisce a 1146 Hz, da 3 m a 1167 Hz, da 10 m ancora a 1381 Hz. In linea con lo steccato, nel modello, non scende affatto: sempre 1143 Hz.",
+        "stairs": "Una scalinata risponde con la stessa regola, ma i suoi gradini stanno uno dietro l’altro già dal primo. Perciò il suo suono non comincia oltre l’udito: alla piramide di Chichén Itzá scende da 795 a 471 Hz, meno di un’ottava."
+      },
+      "symbols": {
+        "r": "percorso dall’orecchio all’assicella n",
+        "a": "distanza dalla linea dello steccato",
+        "b": "prima assicella, misurata lungo la linea dello steccato",
+        "d": "distanza da assicella ad assicella",
+        "n": "numero dell’assicella, la prima è 0",
+        "f": "frequenza del suono delle assicelle n e n + 1",
+        "c": "velocità del suono",
+        "theta": "angolo fra dritto davanti e la linea di vista verso le due assicelle",
+        "f0": "nota più grave dello steccato",
+        "x": "posizione dell’assicella n lungo la linea dello steccato"
+      }
+    },
+    "checks": {
+      "cases": {
+        "picketfence": {
+          "floor": {
+            "title": "La nota più grave di Oppel: 1056 Hz contro 1024",
+            "setting": "Sbarre a mezzo piede di Parigi, 16,24 cm.",
+            "reads": "Oppel: la lunghezza d’onda resta sempre minore del doppio della distanza fra le sbarre. Prendendo questa lunghezza come 1 piede di Parigi, sono 1024 vibrazioni al secondo. Wikipedia: 1 piede di Parigi è 324,8 mm; a 20 °C il suono va a circa 343 m/s.",
+            "why": "Controlla la nota più grave dello steccato con la cifra di Oppel. Ammesso il 3,5 %, perché egli fa correre il suono a 1024 piedi di Parigi al secondo, 333 m/s, la pagina a 343 m/s."
+          },
+          "ways": {
+            "title": "Due percorsi a mano: 0,3793 distanze",
+            "setting": "A cinquanta distanze dallo steccato, 7,5 m; assicelle 20 e 21.",
+            "reads": "Oppel: a cinquanta distanze dalla ringhiera il percorso fino alla sbarra 21 è √2941 = 54,23098, fino alla sbarra 20 √2900 = 53,85165, la differenza 0,37933.",
+            "why": "Controlla la differenza dei percorsi di due vicine con il calcolo di Oppel. Ammesso 3·10⁻⁵, perché dà cinque cifre."
+          },
+          "octave": {
+            "title": "Lontano il doppio: un’ottava più su",
+            "setting": "A 132 distanze dallo steccato, 19,8 m, e poi al doppio; viene impostato il posto più vicino.",
+            "reads": "Oppel: se l’ascoltatore sta accanto a chi spara, l’altezza del suono all’inizio è proporzionale alla loro distanza dalla ringhiera. Al doppio della distanza il suono è un’ottava più alto.",
+            "why": "Controlla il rapporto dei primi suoni da 39,6 m e da 19,8 m: 2. Ammesso 2·10⁻⁵, perché la sua legge trascura termini minuscoli."
+          },
+          "lasted": {
+            "title": "Il suono al ponte: 0,93 s",
+            "setting": "La ringhiera di Oppel: 1177 sbarre a 15,09 cm, da 19,9 m, 70 piedi di Francoforte.",
+            "reads": "Oppel: la ringhiera ha 1177 sbarre, a 6,3636 pollici. Il suono durava in media un po’ meno di un secondo, e meno quanto più si allontanavano. Wikipedia: 1 piede di Francoforte è 284,6 mm.",
+            "why": "Controlla la durata del suono con le prove di Oppel, letta come 1 s. Ammesso il 10 %, perché «un po’ meno» non è un numero e non dice dove stava; 19,9 m è il segno più vicino della sua linea di misura."
+          },
+          "line": {
+            "title": "In linea: lunghezza d’onda di due distanze",
+            "setting": "In linea con lo steccato, la prima assicella a 3 m.",
+            "reads": "Oppel: se chi spara e chi ascolta stanno entrambi all’inizio della ringhiera, l’intera lunghezza d’onda è 2, misurata in distanze fra le sbarre.",
+            "why": "Controlla la lunghezza d’onda dell’ultimo suono in linea con lo steccato, divisa per la distanza fra le assicelle: 2. Ammesso 10⁻⁹."
+          },
+          "last": {
+            "title": "L’ultimo suono della pagina: 1166,66 Hz",
+            "setting": "Lo steccato della pagina: cento assicelle, ogni 15 cm, da 3 m.",
+            "reads": "Crawford: l’orecchio riceve una rapida successione di battiti riflessi; si sente una nota di frequenza 1/T, con T il tempo fra due successivi. Wikipedia: a 20 °C il suono va a circa 343 m/s.",
+            "why": "Controlla il suono delle ultime due assicelle, che la pagina calcola tramite l’angolo, con i due percorsi a mano. Ammesso 10⁻⁹.",
+            "step": "Le ultime due assicelle stanno a 14,7 e 14,85 m lungo lo steccato. Con Pitagora i percorsi sono √(3² + 14,7²) e √(3² + 14,85²). La loro differenza, andata e ritorno e divisa per 343 m/s, è il T di Crawford; uno diviso T è la frequenza."
+          }
+        }
+      },
+      "symbols": {
+        "picketfence_f": "frequenza del suono di due assicelle vicine",
+        "picketfence_c": "velocità del suono",
+        "picketfence_d": "distanza da assicella ad assicella",
+        "picketfence_a": "distanza dallo steccato",
+        "picketfence_f0": "nota più grave dello steccato",
+        "picketfence_dr": "differenza dei percorsi fino a due assicelle vicine",
+        "picketfence_dt": "durata del suono",
+        "picketfence_L": "lunghezza della ringhiera",
+        "picketfence_lambda": "lunghezza d’onda del suono"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "edgedetect": {
+      "view_grid": "Links ein Bild mit dem Raster darauf, rechts die Antwort, darunter die Rechnung für einen Bildpunkt",
+      "view_disc": "Eine helle Scheibe und ihre Kanten: nur aufrechte, nur waagrechte, alle Richtungen",
+      "labels": {
+        "picture": "Bild",
+        "answer": "Antwort",
+        "disc": "Scheibe",
+        "across": "Aufrechte Kanten",
+        "down": "Waagrechte Kanten",
+        "strength": "Beide zusammen"
+      },
+      "at": {
+        "pixels": "Für einen Computer ist ein graues Bild eine Tabelle aus Zahlen. Jede Zahl gibt die Helligkeit eines Bildpunkts an: 0 ist Schwarz, 255 ist Weiss. Eine Linie um das Haus steht nirgends in dieser Tabelle.",
+        "grid": "Schieben Sie ein Raster aus neun Zahlen über das Bild. An jeder Stelle werden neun Bildpunkte mit den neun Zahlen verrechnet, und heraus kommt eine neue Zahl. Andere neun Zahlen ergeben aus demselben Bild ein ganz anderes."
+      },
+      "kernels": {
+        "copy": "Kopie",
+        "blur": "Weich",
+        "sharpen": "Scharf",
+        "outline": "Umrisse",
+        "upright": "Aufrechte Kanten",
+        "level": "Waagrechte Kanten",
+        "own": "Eigene Zahlen"
+      },
+      "pictures": {
+        "house": "Haus",
+        "disc": "Scheibe",
+        "sharp": "Harte Kante",
+        "soft": "Weiche Kante"
+      },
+      "play": {
+        "title": "Neun Zahlen über dem Bild",
+        "hint": "Wählen Sie ein Raster und tippen Sie auf einen Bildpunkt. Unter den Bildern steht die Rechnung dazu. Lassen Sie das Raster laufen, dann wandert es Punkt für Punkt weiter.",
+        "kernel": "Raster",
+        "picture": "Bild",
+        "noise": "Rauschen",
+        "noise_hint": "Zufällige Fehler auf jedem Bildpunkt, wie bei einem Foto aus dem Dunkeln. Die Zahl ist ihre übliche Grösse in Helligkeitsstufen.",
+        "column": "Spalte",
+        "row": "Zeile",
+        "own_grid": "Ihre neun Zahlen",
+        "cell": "Zeile {{row}}, Spalte {{column}}: {{weight}}",
+        "weight": "Gewählte Zahl",
+        "weight_hint": "Wählen Sie oben eines der neun Felder und stellen Sie hier seine Zahl ein. Ergeben alle neun zusammen null, bleiben nur Unterschiede übrig.",
+        "divisor": "Teiler",
+        "caption_change": "Rechts ist hell, wo die Antwort gross ist; ob sie über oder unter null liegt, ist nicht zu sehen. Schwarz heisst null. Unten: neun Bildpunkte mal neun Zahlen, zusammengezählt und geteilt.",
+        "caption_tone": "Rechts steht die Antwort als neue Helligkeit; unter 0 bleibt es schwarz, über 255 weiss. Unten: neun Bildpunkte mal neun Zahlen, zusammengezählt und geteilt."
+      },
+      "status": {
+        "change": "Die Zahlen ergeben zusammen null, doch hier bleibt etwas übrig: {{answer}}. Die Helligkeit ändert sich.",
+        "cancel": "Die Zahlen ergeben zusammen null, und hier hebt sich alles auf: Die Antwort ist {{answer}}.",
+        "copy": "Nur der mittlere Bildpunkt zählt: Aus {{from}} wird {{to}}. Das Bild bleibt, wie es ist.",
+        "keep": "Eine gleichmässige Fläche bleibt so hell, wie sie war. Hier wird aus {{from}} {{to}}.",
+        "alter": "Nach dem Teilen ergeben die Zahlen zusammen {{sum}}: Auch gleichmässige Flächen ändern ihre Helligkeit. Hier wird aus {{from}} {{to}}."
+      },
+      "figures": {
+        "answer": "Antwort hier",
+        "strength": "Kante hier, jede Richtung",
+        "balance": "Summe der neun Zahlen, geteilt",
+        "gain": "So viel Mal das Rauschen"
+      },
+      "model": {
+        "intro": "Das Raster liegt mit seiner Mitte auf einem Bildpunkt und deckt auch die acht Nachbarn zu. Jede der neun Zahlen wird mit der Helligkeit darunter malgenommen. Man nennt sie Gewichte, denn sie sagen, wie viel ein Bildpunkt zählt.",
+        "sum": "Die neun Produkte werden zusammengezählt und geteilt. Das ergibt die Antwort für diesen einen Bildpunkt; dann rückt das Raster weiter.",
+        "tone": "Neun gleiche Zahlen, durch neun geteilt, ergeben den Durchschnitt: Das Bild wird weich. Beim Raster «Scharf» zählt die Mitte fünffach, und vier Nachbarn werden abgezogen: Unterschiede werden grösser. In beiden Fällen ergeben die Gewichte zusammen eins, und Flächen bleiben gleich hell.",
+        "nought": "Ergeben die Gewichte zusammen null, antwortet eine gleichmässige Fläche mit null, ob sie hell ist oder dunkel. Das macht aus dem Raster einen Kantenfinder.",
+        "difference": "Am linken Rand der Hauswand liegen links Bildpunkte mit 150 und rechts solche mit 205. Das Raster zieht links von rechts ab. Übrig bleibt der Unterschied: 55.",
+        "upright": "Das Raster für aufrechte Kanten, 1968 von Irwin Sobel und Gary Feldman vorgestellt. Die mittlere Zeile zählt doppelt; geteilt durch 4 ist die Antwort genau der Sprung der Helligkeit, wo zwei gleichmässige Flächen an einer aufrechten Kante aneinanderstossen. Eine weiche Kante antwortet schwächer.",
+        "turned": "Eine waagrechte Kante übersieht dieses Raster: Links und rechts ist es dort gleich hell. Dafür gibt es dasselbe Raster um eine Vierteldrehung gedreht.",
+        "both": "Beide Antworten zusammen, wie zwei Seiten eines rechten Winkels, geben die Stärke der Kante. Die Richtung macht nun wenig aus: Eine Kante schräg unter 45 Grad antwortet nur 6 % stärker als eine gerade.",
+        "grain": "Ein Foto rauscht: Jeder Bildpunkt liegt etwas daneben. Auch das sind Unterschiede, und das Raster hält sie für Kanten.",
+        "gain": "So viel vom Rauschen steckt in der Antwort, wenn jeder Bildpunkt unabhängig von den anderen danebenliegt.",
+        "compare": "Das Raster «Umrisse» antwortet auf eine gerade Kante zwischen gleichmässigen Flächen mit dem Dreifachen des Sprungs, aber auf Rauschen mit dem 8.49-Fachen. Bei «Aufrechte Kanten» ist es das Einfache und das 0.87-Fache. Am Rauschen gemessen hebt sich eine aufrechte Kante dort 3.3-mal so deutlich ab. Drehen Sie das Rauschen auf und vergleichen Sie."
+      },
+      "computed": {
+        "pictures": "Die Bilder sind auf dieser Seite aus Zahlen gezeichnet. Das Haus hat 48 × 36 Bildpunkte. Die harte und die weiche Kante sind zwei Zeilen aus dem Wikipedia-Artikel über Kantenerkennung.",
+        "drawn": "Ergeben die Gewichte zusammen null, zeichnet die Seite die Grösse der Antwort ohne Vorzeichen, sonst die Antwort selbst. Am Bildrand gelten die äussersten Bildpunkte auch für die fehlenden Nachbarn.",
+        "turn": "In der Mathematik heisst das Verfahren Faltung. Dort wird das Raster zuerst um eine halbe Drehung gedreht. Hier liegt es so, wie Sie es sehen; bei den beiden Kantenrastern kehrt das nur das Vorzeichen um.",
+        "left_out": "Weggelassen sind Farben, grössere Raster und alles, was danach kommt: entscheiden, ab wann eine Antwort als Kante gilt, dicke Kanten verdünnen, Stücke zu Linien verbinden."
+      },
+      "sweet": {
+        "answer": "Der Computer sieht keine Linie, er rechnet einen Unterschied aus. Ergeben die neun Zahlen zusammen null, verschwinden gleichmässige Flächen, und wo sich die Helligkeit ändert, bleibt etwas übrig. Für Kanten in jeder Richtung braucht es im Beispiel unten zwei Raster.",
+        "caption": "Das Raster für aufrechte Kanten lässt die Scheibe oben und unten offen, das für waagrechte links und rechts. Zusammen schliessen sie den Kreis.",
+        "limits": "Eine Kante im Bild ist aber noch kein Rand eines Dings. Auch ein Schatten oder ein Muster ändert die Helligkeit. Und nicht jede Kante ist klar: Die harte Kante antwortet mit höchstens 146, die weiche mit höchstens 107. Wo die Grenze liegen soll, muss jemand festlegen.",
+        "network": "Neuronale Netze für Bilder arbeiten mit solchen Rastern, doch ihre Zahlen setzt niemand von Hand ein. Ein bekanntes Netz von 2012 hatte in der ersten Schicht 96 Raster zu 11 × 11 Zahlen für jede der drei Farben. Es lernte aus 1.2 Millionen Bildern. Danach sprachen viele dieser Raster auf Streifen einer bestimmten Richtung an, andere auf Farbflecke.",
+        "perceptron_link": "Wie eine Maschine ihre Gewichte aus Fehlern lernt:",
+        "cat": "Etwas Ähnliches fanden David Hubel und Torsten Wiesel im Gehirn von Katzen. Bestimmte Nervenzellen der Sehrinde werden von Licht auf einem Streifen erregt und von Licht gleich daneben gehemmt. Eine Kante oder ein Strich in der passenden Richtung lässt sie feuern. Gleichmässiges Licht lässt sie stumm: Erregung und Hemmung heben sich auf, wie bei neun Zahlen, die zusammen null ergeben.",
+        "machbands_link": "Und was unser Auge aus einem Helligkeitsübergang macht:"
+      },
+      "symbols": {
+        "g": "Antwort am Bildpunkt, in Helligkeitsstufen",
+        "xy": "Spalte und Zeile des Bildpunkts",
+        "ij": "Schritte von der Mitte des Rasters nach rechts und nach unten: −1, 0 oder 1",
+        "w": "Gewicht: die Zahl des Rasters an dieser Stelle, ohne Einheit",
+        "f": "Helligkeit im Bild, 0 bis 255 Stufen",
+        "d": "Teiler, ohne Einheit",
+        "Gx": "Antwort des Rasters für aufrechte Kanten, in Helligkeitsstufen",
+        "Gy": "Antwort des Rasters für waagrechte Kanten, in Helligkeitsstufen",
+        "G": "Stärke der Kante, in Helligkeitsstufen",
+        "r": "Rauschen in der Antwort, geteilt durch das Rauschen im Bild, ohne Einheit"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "edgedetect_g": "Antwort am Bildpunkt, in Helligkeitsstufen",
+        "edgedetect_Gx": "Antwort des Rasters für aufrechte Kanten, in Helligkeitsstufen",
+        "edgedetect_G": "Stärke der Kante, in Helligkeitsstufen",
+        "edgedetect_r": "Rauschen in der Antwort, geteilt durch das Rauschen im Bild, ohne Einheit",
+        "edgedetect_n": "Platz der Kante, die Bildpunkte von 1 an gezählt",
+        "edgedetect_mean_g": "durchschnittliche Antwort über das ganze Bild, in Helligkeitsstufen",
+        "edgedetect_mean_f": "durchschnittliche Helligkeit des Bildes, in Stufen",
+        "edgedetect_h": "Sprung der Helligkeit an der Kante, in Stufen"
+      },
+      "cases": {
+        "edgedetect": {
+          "place": {
+            "title": "Wo die Kante liegt",
+            "setting": "Die harte Kante: 5, 7, 6, 4, 152, 148, 149. Raster für aufrechte Kanten.",
+            "reads": "Die Mitte zwischen den zwei Bildpunkten mit den stärksten Antworten.",
+            "why": "Prüft das Raster gegen den Augenschein: Die Kante liegt zwischen dem 4. und dem 5. Bildpunkt, also bei 4.5."
+          },
+          "even": {
+            "title": "Der leere Himmel",
+            "setting": "Das Haus, ein Bildpunkt im Himmel. Prewitts Raster, das ohne die doppelte Mitte auskommt.",
+            "reads": "Die Antwort des Rasters.",
+            "why": "Prüft, dass eine gleichmässige Fläche mit 0 antwortet."
+          },
+          "average": {
+            "title": "Weich, aber gleich hell",
+            "setting": "Das Haus, Raster «Weich»: neun Einsen, geteilt durch 9.",
+            "reads": "Die durchschnittliche Helligkeit aller 1728 Antworten.",
+            "why": "Prüft, dass Gewichte, die zusammen eins ergeben, das Bild im Durchschnitt gleich hell lassen: 138.9."
+          },
+          "step": {
+            "title": "Die Hauswand",
+            "setting": "Das Haus, linker Rand der Wand. Raster für aufrechte Kanten.",
+            "reads": "Die Antwort des Rasters.",
+            "why": "Prüft, dass eine gerade Kante mit ihrem Sprung antwortet: 55.",
+            "step": "Die Quelle beschreibt das Raster als Unterschied zwischen rechts und links, über drei Zeilen mit den Gewichten 1, 2 und 1 gemittelt. In jeder Zeile ist der Unterschied 205 minus 150. Viermal 55, geteilt durch 4, ergibt 55."
+          },
+          "slant": {
+            "title": "Das schräge Dach",
+            "setting": "Das Haus, linke Dachkante, 45 Grad.",
+            "reads": "Die Kante in jeder Richtung, aus beiden Rastern.",
+            "why": "Prüft, wie stark eine schräge Kante antwortet: 95.5 bei einem Sprung von 90.",
+            "step": "Die Quelle verbindet beide Antworten nach Pythagoras. An einer Kante von 45 Grad haben in jedem Raster nur die Gewichte 1 und 2 einen anderen Bildpunkt gegenüber: Beide antworten mit 3 mal 90, geteilt durch 4, also 67.5. Zusammen sind das 95.5."
+          },
+          "noise": {
+            "title": "Neun Bildpunkte mitteln",
+            "setting": "Das Haus, Raster «Weich».",
+            "reads": "So viel Mal das Rauschen.",
+            "why": "Prüft, dass der Durchschnitt aus neun Bildpunkten das Rauschen auf ein Drittel senkt: 0.333.",
+            "step": "Die Quelle sagt es für jeden Durchschnitt: Seine Streuung ist die des einzelnen Werts, geteilt durch die Wurzel aus der Anzahl. Bei neun Bildpunkten ist das ein Drittel."
+          }
+        }
+      }
+    }
+  }
+}

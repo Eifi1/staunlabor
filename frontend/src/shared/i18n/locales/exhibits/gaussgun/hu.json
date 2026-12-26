@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "gaussgun": {
+      "at": {
+        "rail": "Egy sínhez erős mágnes van rögzítve, akkora, mint a mellette lévő acélgolyók. Az egyik oldalán három tapad hozzá egy sorban. A másik felől Ön lassan odagurít egy negyedik acélgolyót.",
+        "you": "Kattan egyet, és a szélső golyó kilő. Küldjön rögtön még egyet, anélkül hogy bármit visszarakna. Mi történik ekkor?"
+      },
+      "view_row": "A sor a sínen, alatta a golyók energiája a mágneses térben",
+      "view_stages": "Az utolsó golyó sebessége egy–tíz egymás utáni ágyú után",
+      "view_blow": "Mennyi jut az utolsó golyóhoz, és mennyibe kerül az elszakadás, két egymás utáni golyónál",
+      "scene": {
+        "energy": "A golyó energiája a mágneses térben"
+      },
+      "stages": {
+        "speed": "Sebesség (m/s) 1–10 ágyú után",
+        "caption": "Tíz egyforma ágyú egymás után, mindegyik az előző golyóját kapja. Ebben a számításban útközben semmi sem vész el."
+      },
+      "blow": {
+        "first": "Első golyó",
+        "second": "Második golyó, visszarakás nélkül",
+        "passed": "ennyi jut az utolsó golyóhoz",
+        "leave": "ennyi kell az elszakadáshoz",
+        "caption": "Az első golyónál jóval több érkezik, mint amennyibe az elszakadás kerül. A másodiknál nem elég."
+      },
+      "play": {
+        "title": "Engedjen el egy golyót",
+        "hint": "Küldjön először egy golyót, majd rögtön a következőt. Utána rakja vissza kézzel a sort, és próbálja újra.",
+        "send": "Golyó elengedése",
+        "next": "Következő golyó",
+        "reset": "Visszarakás kézzel",
+        "caption": "Tízszeres lassításban. Színes az érkező golyó, a mágnes és az utolsó golyó. Lent az első bal oldalon egy mélyedésbe esik, az utolsónak jobb oldalon ki kell másznia a magáéból. Egy lassú golyó a film végén még a képen van.",
+        "middle": "Középen",
+        "magnet": "Mágnes",
+        "steel": "Acélgolyó",
+        "behind": "Golyók a közép mögött",
+        "behind_hint": "Minél messzebb van az utolsó golyó a mágnestől, annál könnyebben elszakad. De minden golyó elnyel valamennyit az ütésből. Elöl és hátul összesen legfeljebb 9 lehet.",
+        "front": "Golyók a közép előtt",
+        "front_hint": "Ide érkezik az új golyó. Ha középen mágnes van, hozzátapad, és eggyel több lesz.",
+        "push": "Sebesség elengedéskor",
+        "push_hint": "Ilyen gyorsan gurul a golyó, amíg messze van a mágnestől.",
+        "tiles": "Ez a lövés",
+        "impact_tile": "Sebesség ütközéskor",
+        "exit_tile": "Az utolsó golyó sebessége",
+        "pull_tile": "A mágnes húzása ütközéskor",
+        "pulled_tile": "Energia a mágneses térből",
+        "share_tile": "Átjut a soron",
+        "lost_tile": "Elvész a sorban",
+        "leave_tile": "Az elszakadás ára",
+        "reset_tile": "A kéz munkája a visszarakáskor",
+        "reset_note": "nulla alatt: itt a mágnes többet segít, mint amennyibe kerül",
+        "settles_tile": "Nagyon sok ágyú után",
+        "status": {
+          "ready": "A golyó készen áll. Acélgolyók a közép előtt: {{front}}, mögötte: {{behind}}.",
+          "rolls": "A golyó közeledik, és a mágnes egyre erősebben húzza.",
+          "rolls_steel": "A golyó egyenletesen közeledik. Semmi sem húzza.",
+          "times": "Az utolsó golyó {{exit}} m/s sebességgel lő ki. Ez {{times}}-szerese annak, amellyel Ön az elsőt elengedte ({{push}} m/s).",
+          "faster": "Az utolsó golyó {{exit}} m/s sebességgel indul el, csak kicsit gyorsabban, mint az első az elengedéskor ({{push}} m/s).",
+          "same": "Az utolsó golyó {{exit}} m/s sebességgel indul el, gyakorlatilag ugyanolyan gyorsan, mint az első az elengedéskor.",
+          "slower": "Az utolsó golyó {{exit}} m/s sebességgel indul el, lassabban, mint az első az elengedéskor ({{push}} m/s).",
+          "held": "Egyik golyó sem repül el. Az utolsóhoz {{passed}} mJ jut, az elszakadás {{leave}} mJ-ba kerülne. Most már az új golyó is odatapadt.",
+          "full": "Több golyónak nincs hely. Rakja vissza kézzel a sort."
+        }
+      },
+      "model": {
+        "in_intro": "A mágnestől távol a golyó alig érez belőle valamit. Minél közelebb ér, annál erősebben húzza a mágnes. Ezen az úton a mágneses tér energiát ad neki, és a golyó felgyorsul.",
+        "in": "Az induló energiához hozzáadódik a mágneses térből jövő. Az összegből adódik a sebesség ütközéskor.",
+        "wells": "Egy lyoni csoport 28 g tömegű acélgolyókon mérte a húzóerőt, és ebből számolta az energiát: 72 mJ, ha a golyó magát a mágnest éri, 7,2 mJ, ha egy golyó van közte, 1,4 mJ, ha kettő. Minden további golyónál ez az oldal azt feltételezi, hogy az érték ismét ugyanolyan arányban csökken, mint a másodiknál. Így az első golyó 2,27 m/s sebességgel ütközik.",
+        "through_intro": "Az ütés nyomáshullámként fut golyóról golyóra. Közben az energia egy része elvész, jóval több, ha mágnes is van a sorban.",
+        "through": "Az energiának ez a része jut el az utolsó golyóhoz. A sor minden golyója 2,4 százalékpontba kerül. Mágnes nélkül 0,61 helyett 0,95 áll. Mágnessel és mögötte három golyóval 51 % jut át.",
+        "to_cradle": "Ugyanez az ütés, mágnes nélkül:",
+        "out": "Ami megérkezik, mínusz ami az utolsó golyónak kell, hogy eltávolodjon a mágnestől. Ha ez nem több nullánál, a golyó ott marad.",
+        "numbers": "Három golyóval a mágnes mögött és 0,10 m/s induló sebességgel: a mágneses tér 72,0 mJ-t ad, a sorban 35,1 mJ vész el, az elszakadás 1,4 mJ-ba kerül. Marad 35,7 mJ, vagyis 1,60 m/s, az induló sebesség 16-szorosa.",
+        "hand": "Ennyit dolgozik a kéz, amikor az elöl odatapadt golyót lehúzza, és hátul visszateszi. Itt 70,6 mJ. Ugyanennyi munkával a golyó 26 cm magasra emelhető.",
+        "momentum": "A lendület sem a semmiből jön. Miközben a mágnes húzza a golyót, a golyó ugyanolyan erősen húzza a mágnest. Csak azért nem csúszik el, mert a sínhez van rögzítve. Az ellentétes lendületet tehát a sín veszi fel."
+      },
+      "computed": {
+        "intro": "Az eredményhez elég az ütés előtti és utáni energia. Csak a filmhez kell tudni, mikor hol van a golyó.",
+        "way": "A mágneses térbeli energia a távolság hatodik hatványával csökken. Ez adja a sebességet minden helyen, a sebesség pedig az időt.",
+        "sum": "Az időt 2 mm-es lépésekben adjuk össze. Ha a golyó magát a mágnest éri, ez a lefutás illik a mért erőhöz. Ha már vannak közte golyók, az oldal ugyanilyen alakot feltételez. Az ütés olyan gyorsan átfut a soron, hogy egy pillanatként rajzoljuk.",
+        "stages": "Ha több egyforma ágyú áll egymás után, mindegyik az előző energiájával indul. Mindig ugyanakkora hányad vész el, és mindig ugyanannyi energia jön hozzá. Ezért a golyó egy határhoz közelít. Itt ez 2,29 m/s, és öt ágyú után a golyó ennek 98 %-át éri el.",
+        "source": "A modell és a mérések Arsène Chemintől és négy kutatótársától származnak (American Journal of Physics, 2017). Azt nem adják meg, milyen gyors az utolsó golyó egyetlen ekkora ágyú után. Itt az ő számaikból számoltuk ki. A mágneses veszteség egyetlen, hét golyóból álló sorból ered. Tíz egymás utáni ágyút kisebb golyókkal mértek: a sebesség a végén ott sem nőtt tovább.",
+        "left_out": "Kimaradt: a súrlódás, a levegő és a golyók gördülése, az utolsóval együtt elszakadó további golyók, és az, hogy a mágnes mégis elcsúszhat egy kicsit."
+      },
+      "sweet": {
+        "near_far": "A trükk a távolság. Az első golyó egészen a mágnesig esik, ahol az a legerősebben húz. Az utolsó két golyóval távolabbról indul, ahol már csak gyengén húz. A mágneses tér tehát sokat ad, és keveset vesz vissza.",
+        "second": "Ezután az első golyó a mágneshez tapad. A következő ennek ütközik, és már csak 7,2 mJ-t kap. Pontosan ennyit kellene most az utolsónak fizetnie, mert mindkét oldalon egy golyó van közte. Mivel az ütésben valamennyi elvész, lassú gurításnál ez nem elég.",
+        "hand": "Az energia tehát a mágneses térből jön, és a kéz tette oda. Aki lehúzza a golyót a mágnesről, és hátul visszateszi, újratölti az ágyút. Egyik lövés sincs ingyen."
+      },
+      "symbols": {
+        "K0": "a golyó energiája elengedéskor",
+        "K1": "energia ütközéskor",
+        "Un": "a mágneses térből jövő energia, ha n golyó van közte",
+        "Um": "az elszakadás energiája, ha m − 1 golyó van közte",
+        "n": "acélgolyók a közép előtt",
+        "m": "acélgolyók a közép mögött",
+        "v1": "sebesség ütközéskor",
+        "M": "egy golyó tömege",
+        "eta": "az energia soron átjutó hányada",
+        "K": "az utolsó golyónak maradó energia",
+        "W": "a kéz munkája",
+        "x": "a golyó közepének távolsága a mágnestől",
+        "x0": "ez a távolság, amikor a sorhoz ér",
+        "Ux": "a mágneses térből addig kapott energia",
+        "vx": "sebesség azon a helyen",
+        "t": "idő",
+        "Ki": "energia az i-edik ágyú után",
+        "Kinf": "energia nagyon sok ágyú után"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gaussgun_K0": "a golyó energiája elengedéskor",
+        "gaussgun_v1": "sebesség ütközéskor",
+        "gaussgun_M": "egy golyó tömege",
+        "gaussgun_eta": "az energia soron átjutó hányada",
+        "gaussgun_n": "acélgolyók a közép előtt",
+        "gaussgun_m": "acélgolyók a közép mögött",
+        "gaussgun_K": "az utolsó golyónak maradó energia",
+        "gaussgun_W": "a kéz munkája",
+        "gaussgun_Kinf": "energia nagyon sok ágyú után",
+        "gaussgun_U0": "a mágneses térből jövő energia, ha a golyó a mágneshez ér",
+        "gaussgun_U2": "az elszakadás energiája, ha két golyó van közte",
+        "gaussgun_F": "a mágnes húzása érintkezéskor",
+        "gaussgun_R": "egy golyó sugara",
+        "gaussgun_vinf": "sebesség nagyon sok ágyú után"
+      },
+      "cases": {
+        "gaussgun": {
+          "impact": {
+            "setting": "Mágnes, mögötte három golyó, elengedés 0,10 m/s sebességgel.",
+            "title": "Az ütközés: 2,27 m/s",
+            "reads": "Az első golyó sebessége, amikor a mágneshez ér.",
+            "why": "Ellenőrzi, hogy a mágneses tér teljes energiája mozgássá válik. A csoport ezt nagy sebességű kamerával igazolta."
+          },
+          "pull": {
+            "setting": "Mágnes, mögötte három golyó, elengedés 0,10 m/s sebességgel.",
+            "title": "A húzás érintkezéskor: kb. 25 N",
+            "reads": "Milyen erősen húzza a mágnes a hozzá érő golyót.",
+            "why": "Ellenőrzi, hogyan változik az energia a távolsággal. Az oldal 22,7 N-t ad, a forrás szerint „jellemzően 25 N”."
+          },
+          "out": {
+            "setting": "Mágnes, mögötte három golyó, elengedés 0,10 m/s sebességgel.",
+            "title": "Ami az utolsó golyónak marad: 35,7 mJ",
+            "reads": "Az utolsó golyó mozgási energiája a mágnestől távol.",
+            "why": "Egy lövés teljes számítását ellenőrzi. A forrás nem közöl hozzá mért értéket.",
+            "step": "Négy golyó a mágnessel együtt az energia 0,61 − 0,024 · 4 = 0,514 részét engedi át. 72,14 mJ-ból ez 37,1 mJ, és az elszakadás 1,4 mJ-ba kerül."
+          },
+          "many": {
+            "setting": "Mágnes, mögötte három golyó, elengedés 0,10 m/s sebességgel.",
+            "title": "Nagyon sok ágyú után: 2,29 m/s",
+            "reads": "A sebesség, amelyhez a golyó közelít.",
+            "why": "Ellenőrzi, hol szűnik meg gyorsítani az ágyúk sora.",
+            "step": "A határon minden ágyú annyit vesz el, amennyit ad. A K = 0,514 · (K + 72) − 1,4 egyenletből K = 73,3 mJ, ebből pedig a sebesség."
+          },
+          "hand": {
+            "setting": "Mágnes, mögötte három golyó, elengedés 0,10 m/s sebességgel.",
+            "title": "Visszarakás kézzel: 70,6 mJ",
+            "reads": "A munka, amellyel a sor olyan lesz, mint a lövés előtt.",
+            "why": "Ellenőrzi, honnan jön végül a lövés energiája.",
+            "step": "A golyót lehúzni a mágnesről 72 mJ-ba kerül. Amikor hátul visszatesszük, két golyóval közte, a mágneses tér 1,4 mJ-t visszaad."
+          },
+          "seven": {
+            "setting": "Mágnes, előtte két golyó, mögötte négy.",
+            "title": "Hét golyó mágnessel: 44 % jut át",
+            "reads": "Az energia utolsó golyóhoz eljutó hányada.",
+            "why": "Ellenőrzi a veszteség képletét az egyetlen mágnessel mért soron. Az oldal 44,2 %-ot ad."
+          }
+        }
+      }
+    }
+  }
+}

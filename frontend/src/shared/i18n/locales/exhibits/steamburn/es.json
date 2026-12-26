@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "steamburn": {
+      "at": {
+        "steam": "El vapor y el agua hirviendo están igual de calientes, ambos a 100 °C. Aun así, un gramo de vapor tiene mucho más calor que ceder.",
+        "page": "Deje enfriar un gramo de cada uno y compare. Después caliente dos jarras de leche, una con vapor, como en la cafetera, y otra con agua hirviendo. Calcule antes a ojo cuánta agua acaba en la leche."
+      },
+      "view_gram": "Dos columnas: el calor cedido hasta ahora por un gramo de vapor y por un gramo de agua hirviendo",
+      "view_milk": "Dos jarras de leche con termómetros: a la izquierda entra vapor, a la derecha agua hirviendo",
+      "view_heat": "Gráfico: calor de un gramo de vapor y de un gramo de agua hirviendo según la temperatura final; la distancia no cambia",
+      "play": {
+        "title": "Vapor frente a agua hirviendo",
+        "hint": "Adivine primero y luego ponga en marcha. Después pase a la leche.",
+        "scene": "Qué compara",
+        "scenes": {
+          "gram": "Un gramo de cada",
+          "milk": "Dos jarras de leche"
+        },
+        "end_c": "Se enfría hasta",
+        "end_hint": "0 °C es helado. Para la piel, esta página supone 35 °C.",
+        "milk_g": "Leche en la jarra",
+        "start_c": "Leche al principio",
+        "goal_c": "Leche al final",
+        "dry": "Vapor sin gotas",
+        "dry_hint": "Si el vapor arrastra gotas, esa parte ya es agua: solo aporta el calor del agua hirviendo.",
+        "caption_gram": "Las columnas de trazos muestran cuánto será al final. Aquí ambos ceden calor igual de rápido; solo está dibujado así, en realidad las velocidades difieren.",
+        "caption_milk": "El agua añadida se dibuja como una capa azul; en realidad se mezcla con la leche. La raya del termómetro es la meta.",
+        "status": {
+          "gram_ready": "Un gramo de cada, ambos a 100 °C. ¿Cuánto más calor cede el vapor?",
+          "gram_both": "El agua se enfría. El vapor se convierte primero en agua y sigue a 100 °C.",
+          "gram_condensing": "El agua hirviendo ya lo ha cedido todo. El vapor sigue convirtiéndose en agua.",
+          "gram_cooling": "El vapor ya es agua. Solo ahora se enfría, como antes el agua hirviendo.",
+          "gram_done": "Hasta {{end}} °C, el gramo de vapor cedió {{steam}} J y el de agua hirviendo {{water}} J. El vapor aportó {{times}} veces ese calor.",
+          "milk_ready": "Dos veces {{milk}} g de leche a {{start}} °C. ¿Cuánto vapor y cuánta agua hirviendo hacen falta para llegar a {{goal}} °C?",
+          "milk_both": "En ambas jarras entra la misma masa: vapor a la izquierda, agua hirviendo a la derecha.",
+          "milk_pouring": "La izquierda ya está a {{goal}} °C. Con la misma cantidad de agua hirviendo, la leche de la derecha solo llegó a {{cold}} °C; ahora entra más deprisa.",
+          "milk_done": "Ambas jarras están a {{goal}} °C: la izquierda con {{steam}} g de vapor, la derecha con {{water}} g de agua hirviendo."
+        },
+        "tiles": {
+          "steam_j": "1 g de vapor",
+          "water_j": "1 g de agua hirviendo",
+          "times": "Vapor frente a agua",
+          "latent_share": "Parte de la condensación",
+          "steam_g": "Vapor necesario",
+          "water_g": "Agua hirviendo necesaria",
+          "steam_share": "Vapor respecto a la leche",
+          "water_share": "Agua respecto a la leche",
+          "heat_kj": "Calor para la leche"
+        }
+      },
+      "scene": {
+        "axis": "Calor en J",
+        "condensing": "Condensar",
+        "cooling": "Enfriar",
+        "steam": "Vapor",
+        "water": "Agua hirviendo",
+        "added": "+ {{grams}} g"
+      },
+      "heat": {
+        "axis_x": "Se enfría hasta, en °C",
+        "axis_y": "Calor de un gramo en J",
+        "latent": "Condensar: siempre 2257 J",
+        "caption": "A la derecha, la temperatura final se acerca a 100 °C. Allí el agua ya casi no tiene nada que ceder; el vapor, todavía mucho. Las cifras dicen cuántas veces ese calor aporta el vapor."
+      },
+      "model": {
+        "intro": "El vapor también es agua, solo que en forma de gas. Al tocar algo más frío cede su calor en dos pasos.",
+        "condense": "Primero se convierte en agua: se condensa. Así cede su calor latente, es decir, oculto, sin enfriarse.",
+        "condense_numbers": "Para 1 g son 2257 J. Justo lo que hizo falta antes para evaporar ese gramo.",
+        "cool": "El agua nueva sigue a 100 °C. Solo ahora se enfría y cede además lo mismo que un gramo de agua hirviendo.",
+        "cool_numbers": "Hasta 0 °C son 418 J. La condensación sola aporta, pues, 5,4 veces lo que aporta el enfriamiento, y las dos juntas 6,4 veces: 2675 J.",
+        "skin": "¿Y en la piel? Supongamos que está a 35 °C. Hasta ahí, un gramo de vapor cede 2529 J y uno de agua hirviendo 272 J. El vapor aporta 9,3 veces ese calor, aunque ambos llegan igual de calientes.",
+        "burn": "Esta página no calcula lo grave que es una quemadura. Depende también de cuánto vapor llega a la piel, durante cuánto tiempo y a qué profundidad. Según ensayos con piel de cerdo, el vapor puede penetrar más hondo y mucho más rápido que un calor seco comparable; el estudio no lo comparó con agua hirviendo.",
+        "white": "El vapor es invisible. La nube blanca sobre la olla son gotitas: ya son agua y han cedido su calor oculto. Pero entre ellas aún puede haber vapor invisible.",
+        "link": "Al revés, el agua se lleva ese calor cuando se evapora. Lo que se puede enfriar así lo muestra"
+      },
+      "computed": {
+        "closed": "Cada cifra sale de una fórmula; nada se calcula paso a paso en el tiempo. El proceso solo está dibujado.",
+        "milk": "La leche absorbe tanto calor como cede el vapor. De ahí sale cuánto vapor hace falta. Con agua hirviendo desaparece x·L.",
+        "milk_numbers": "Llevar 200 g de leche de 5 a 60 °C exige 41,5 kJ. Eso lo aportan 17,1 g de vapor, un 8,6 % de la leche, o 248 g de agua hirviendo, más que la propia leche. Con solo 17,1 g de agua hirviendo llegaría a 13,2 °C.",
+        "measured": "Una escuela de café lo pesó: con un aparato de vapor, 250 g de leche pasaron a 267 g, es decir, 17 g más. El modelo da 20,2 g si la leche va de 8 a 60 °C, un 19 % más. Pero junto al pesaje no constan temperaturas; estas son de otra medición de la misma prueba.",
+        "wet": "Para máquinas corrientes, la misma escuela indica entre un 10 y un 12 % de agua; el modelo llega al 8,1 %. Las gotas en el vapor pueden ser una razón: si el 10 % del vapor ya fuera agua, los 200 g de leche necesitarían 18,9 g en vez de 17,1 g.",
+        "left_out": "No se calculan el calor que se va a la jarra y al aire, el vapor que se escapa, el aire de la espuma ni lo rápido que la piel absorbe calor. El calor latente vale para la presión normal del aire; las capacidades caloríficas se toman como constantes. Esta página no da consejos sobre quemaduras.",
+        "link": "Cómo el café caliente y la leche fría llegan a una misma temperatura lo muestra"
+      },
+      "sweet": {
+        "trick": "Casi todo el calor del vapor está en la condensación. Cualquier cosa por debajo de 100 °C recibe esa parte entera. El agua hirviendo, en cambio, tiene tanto menos que ceder cuanto más caliente está ya el objetivo.",
+        "ratio": "Tantas veces el calor de un gramo de agua hirviendo aporta un gramo de vapor.",
+        "numbers": "Hasta 0 °C aporta 6,4 veces ese calor, y el 84 % procede de la condensación. Hasta 35 °C son 9,3 veces; hasta 60 °C, 14,5 veces.",
+        "milk": "Por eso el vapor va tan bien para la leche caliente: la calienta sin aguarla mucho. Con agua hirviendo, si la leche ha de pasar de 5 a 60 °C, al final más de la mitad de la jarra sería agua del hervidor."
+      },
+      "symbols": {
+        "QK": "Calor de la condensación",
+        "m": "Masa",
+        "L": "Calor latente del agua, 2257",
+        "QA": "Calor del enfriamiento",
+        "c": "Capacidad calorífica del agua, 4,184",
+        "TS": "Temperatura de ebullición, 100",
+        "T": "Temperatura final",
+        "QD": "Calor del vapor",
+        "QW": "Calor del agua hirviendo",
+        "mD": "Vapor necesario",
+        "mM": "Leche",
+        "cM": "Capacidad calorífica de la leche entera, 3,77",
+        "TZ": "Leche al final",
+        "T0": "Leche al principio",
+        "x": "Parte del vapor sin gotas"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "steamburn_QK": "Calor de la condensación",
+        "steamburn_m": "Masa",
+        "steamburn_L": "Calor latente del agua, 2257",
+        "steamburn_c": "Capacidad calorífica del agua, 4,184",
+        "steamburn_TS": "Temperatura de ebullición, 100",
+        "steamburn_T": "Temperatura final",
+        "steamburn_QD": "Calor del vapor",
+        "steamburn_QW": "Calor del agua hirviendo",
+        "steamburn_mD": "Vapor necesario",
+        "steamburn_mW": "Agua hirviendo necesaria",
+        "steamburn_mM": "Leche",
+        "steamburn_cM": "Capacidad calorífica de la leche entera, 3,77",
+        "steamburn_TZ": "Leche al final",
+        "steamburn_T0": "Leche al principio",
+        "steamburn_x": "Parte del vapor sin gotas",
+        "steamburn_QA": "Calor del enfriamiento"
+      },
+      "cases": {
+        "steamburn": {
+          "five": {
+            "title": "Condensar frente a enfriar: 5,4 veces",
+            "setting": "Un gramo de cada, enfriado hasta 0 °C.",
+            "reads": "Cuántas veces el calor de enfriar de 100 a 0 °C aporta la condensación.",
+            "why": "Comprueba la afirmación principal de esta página. La fuente calcula por mol y con la capacidad calorífica a 25 °C; por eso difiere en menos de un uno por mil."
+          },
+          "table": {
+            "title": "Tabla de vapor: 2528 J hasta 35 °C",
+            "setting": "Un gramo de cada, enfriado hasta 35 °C.",
+            "reads": "El calor de un gramo de vapor.",
+            "why": "Comprueba los dos pasos juntos con valores tabulados: la tabla da el contenido de energía del vapor a 100 °C y del agua a 35 °C; la diferencia se libera. Vale para 1 bar, algo menos que la presión normal."
+          },
+          "machine": {
+            "title": "Pesado: 17 g de agua en 250 g de leche",
+            "setting": "250 g de leche de 8 a 60 °C, vapor sin gotas.",
+            "reads": "El vapor que se convierte en agua dentro de la leche.",
+            "why": "Comprueba el modelo con un pesaje. Queda un 19 % por encima; se admite un 25 %: se pesó una sola jarra, y las temperaturas no constan ahí, sino en otra medición de la misma prueba."
+          },
+          "skin": {
+            "title": "Hasta 35 °C: 9,3 veces el calor",
+            "setting": "Un gramo de cada, enfriado hasta 35 °C.",
+            "reads": "Cuántas veces el calor del agua hirviendo aporta el vapor.",
+            "why": "Comprueba que la ventaja del vapor crece cuando el objetivo está más caliente. Los 35 °C de la piel son un supuesto.",
+            "step": "Enfriar: 4,184 J/(g·K) · 65 K = 272 J. Condensar: 2257 J. (2257 + 272) / 272 = 9,30."
+          },
+          "jug": {
+            "title": "Una jarra de leche: 17,1 g de vapor",
+            "setting": "200 g de leche de 5 a 60 °C, vapor sin gotas.",
+            "reads": "El vapor necesario.",
+            "why": "Comprueba que la leche absorbe justo el calor que cede el vapor.",
+            "step": "Leche: 200 g · 3,77 J/(g·K) · 55 K = 41 470 J. Hasta 60 °C, un gramo de vapor cede 2257 J + 4,184 J/(g·K) · 40 K = 2424,4 J. 41 470 / 2424,4 = 17,1 g."
+          },
+          "pour": {
+            "title": "La misma jarra: 248 g de agua hirviendo",
+            "setting": "200 g de leche de 5 a 60 °C, vapor sin gotas.",
+            "reads": "El agua hirviendo necesaria.",
+            "why": "Comprueba la misma cuenta sin la condensación.",
+            "step": "Leche: 41 470 J, como con el vapor. Hasta 60 °C, un gramo de agua hirviendo cede 4,184 J/(g·K) · 40 K = 167,4 J. 41 470 / 167,36 = 247,8 g."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "eulersolid": {
+      "view_solid": "The solid in space with its cuts and roofs",
+      "view_ring": "A square ring with a hole in the middle, with its cuts and roofs",
+      "view_tally": "Two bars: above, corners and faces laid end to end, below them the edges",
+      "view_shares": "A face’s share: triangle one half, square one third, pentagon one sixth, hexagon nought, heptagon minus one sixth",
+      "at": {
+        "count": "A cube has 8 corners, 12 edges and 6 faces. 8 minus 12 plus 6 makes 2. A tetrahedron, a pyramid of four triangles, has 4 minus 6 plus 4: 2 again.",
+        "here": "Here you cut corners off and set flat roofs on. Corners, edges and faces grow in number. Try to change the 2. With the ring you will find something else."
+      },
+      "play": {
+        "title": "Cut and build",
+        "hint": "Choose a solid, cut corners off and set roofs on. The “Football” button cuts all twelve corners off the icosahedron.",
+        "start": "Turn",
+        "football": "Football",
+        "solid": "Solid",
+        "solids": {
+          "tetrahedron": "Tetrahedron",
+          "cube": "Cube",
+          "octahedron": "Octahedron",
+          "dodecahedron": "Dodecahedron",
+          "icosahedron": "Icosahedron",
+          "ring": "Ring"
+        },
+        "cuts": "Corners cut off",
+        "cuts_hint": "From the top down. On the ring only the eight outer corners can be taken off with one flat cut.",
+        "roofs": "Roofs set on",
+        "roofs_hint": "Each roof is a flat pyramid. It stands on one of the original faces.",
+        "yaw": "Walk round it",
+        "yaw_hint": "Turns only your view.",
+        "tilt": "From above or below",
+        "tilt_hint": "Below nought you see the solid from below.",
+        "caption_solid": "Original faces, cuts and roofs each have a colour of their own.",
+        "caption_ring": "Above and below the ring has four faces each. A single face all round the hole would have a hole itself, and then the count does not hold.",
+        "caption_tally": "Above, corners and faces lie end to end, below them the edges. Dashed is what the edges fall short by.",
+        "corners_tile": "Corners",
+        "edges_tile": "Edges",
+        "faces_tile": "Faces",
+        "status": {
+          "sum": "{{v}} corners − {{e}} edges + {{f}} faces = {{x}}.",
+          "solid": "The 2 stays, however many corners you cut off and however many roofs you set on.",
+          "ring": "A hole goes through the ring. So here 0 stays instead of 2, with cuts and roofs too.",
+          "ball": "Only pentagons and hexagons, three faces at every corner. Pentagons: {{five}}, hexagons: {{six}}.",
+          "dome": "All triangles. Corners with five triangles: {{five}}, corners with six: {{six}}."
+        }
+      },
+      "tally": {
+        "corners": "Corners",
+        "edges": "Edges",
+        "faces": "Faces",
+        "balance": "Left over"
+      },
+      "shares": {
+        "caption": "If three faces meet at every corner: above, what one face adds to the sum, below, how many of them make 2. With hexagons alone it never works."
+      },
+      "model": {
+        "count": "A solid with flat faces has corners, edges between them, and faces. All three are counted. The rule holds for solids without a hole and without a cavity inside, whose faces have no holes themselves.",
+        "balance": "Corners minus edges plus faces makes 2.",
+        "moves": "A cut changes all three numbers, but always in step. If three edges met at the corner cut off, two corners, three edges and one face are added.",
+        "cut": "A cut at a corner with q edges: instead of one corner there are q, and q edges and one face are added. The sum does not change.",
+        "roof": "A roof on a face with n corners: one corner more, n edges more, and n faces instead of one. That cancels too.",
+        "why": "That it is 2 for every solid of this kind is shown by a proof of Cauchy’s from 1811. In your mind take one face away and spread the rest out flat. Divide all faces into triangles and take these away from the outside. No step changes the sum. In the end one triangle is left: 3 minus 3 plus 1 makes 1. With the face taken away it is 2.",
+        "hole": "The ring cannot be spread out like this, because a hole goes through it. Its count makes 0. Every further hole of this kind takes away another 2.",
+        "ring": "With g holes that go through the solid, 2 minus 2g is left. Without a hole that is 2, for the ring 0.",
+        "pattern": "On the football of pentagons and hexagons three faces meet at every corner and two at every edge. Shared out fairly, each face owns a third of each of its corners and half of each of its edges.",
+        "share": "This much a face with n corners adds to the sum: a pentagon one sixth, a hexagon nothing.",
+        "pentagons": "The sum has to be 2, and only the pentagons add anything. So there are twelve.",
+        "regular": "The same rule limits the regular solids. All their faces have equally many corners, and equally many edges meet at every corner.",
+        "five": "The left side has to be more than a half. With at least 3 corners and at least 3 edges that works in five ways only: tetrahedron, cube, octahedron, dodecahedron and icosahedron."
+      },
+      "computed": {
+        "counted": "The page does not work with the formula. It builds the solid from corners and faces, cuts and sets on, and then counts every corner, edge and face anew.",
+        "shape": "Every cut goes through at a third of the shortest edge. This turns the icosahedron into a football with regular faces only. For the count the depth does not matter, as long as two cuts do not touch.",
+        "left_out": "Left out are solids with a cavity inside, those with several holes, and those whose faces pass through one another. A real football is also blown up and round. Then its seams are counted."
+      },
+      "sweet": {
+        "answer": "Twelve pentagons are needed because each adds only a sixth to the sum and 2 has to come out. The hexagons add nothing. That holds whenever all faces are pentagons or hexagons and three meet at every corner.",
+        "hexagons": "How many hexagons are added is almost free: any number except exactly one. Without a hexagon it is the dodecahedron, with 20 the classic football. Nature builds like this too. In the molecule C60, 60 carbon atoms sit at the corners of such a football.",
+        "dome": "Swap corners and faces and you come to the domes made of triangles. Set a roof on all twelve faces of the dodecahedron: at 12 corners five triangles meet, at 20 six. Finer balls made of triangles, too, usually have six everywhere and five at only twelve corners.",
+        "balls": "Not every football is sewn like this. The Telstar, with 12 black pentagons and 20 white hexagons, was the World Cup ball in 1970; today there are balls with quite different panels. In its pattern pentagons border only on hexagons, and round every hexagon pentagons and hexagons alternate. If three panels meet at every corner, there is only this one such pattern; if more were allowed, there would be infinitely many.",
+        "history": "For the regular solids Francesco Maurolico wrote the rule down as early as 1537, in a manuscript that was not printed. Leonhard Euler published it more generally in 1758; he could not prove it rigorously. It bears his name all the same.",
+        "honeycomb_link": "Hexagons alone make no ball, but a flat honeycomb:",
+        "spacefill_link": "Which of these solids fit together without gaps:"
+      },
+      "symbols": {
+        "V": "Number of corners",
+        "E": "Number of edges",
+        "F": "Number of faces",
+        "q": "Number of edges at a corner",
+        "n": "Number of corners of a face",
+        "P": "Number of pentagons",
+        "g": "Number of holes that go through the solid"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "eulersolid_V": "Number of corners",
+        "eulersolid_E": "Number of edges",
+        "eulersolid_F": "Number of faces",
+        "eulersolid_q": "Number of edges at a corner",
+        "eulersolid_n": "Number of corners of a face",
+        "eulersolid_P": "Number of pentagons",
+        "eulersolid_H": "Number of hexagons",
+        "eulersolid_V5": "Number of corners with five triangles"
+      },
+      "cases": {
+        "eulersolid": {
+          "convex": {
+            "title": "Cut and built upon",
+            "setting": "A dodecahedron, 7 corners cut off, 5 roofs set on.",
+            "reads": "Corners minus edges plus faces.",
+            "why": "Checks the count on the changed solid against Euler’s rule: 2."
+          },
+          "ring": {
+            "title": "The ring",
+            "setting": "The square ring, whole.",
+            "reads": "Corners minus edges plus faces.",
+            "why": "Checks that a solid with one hole comes to 0."
+          },
+          "corners": {
+            "title": "The football’s corners",
+            "setting": "An icosahedron, all twelve corners cut off.",
+            "reads": "The number of corners.",
+            "why": "Checks the cut solid against the literature: 60 corners."
+          },
+          "pentagons": {
+            "title": "The football’s pentagons",
+            "setting": "An icosahedron, all twelve corners cut off.",
+            "reads": "The number of faces with five corners.",
+            "why": "Checks the answer to the page’s question: 12."
+          },
+          "dome": {
+            "title": "The ball of triangles",
+            "setting": "A dodecahedron, a roof on each of its twelve faces.",
+            "reads": "The number of corners at which five triangles meet.",
+            "why": "Checks the domes’ special corners against the literature: 12."
+          },
+          "regular": {
+            "title": "The icosahedron’s edges",
+            "setting": "An icosahedron, whole.",
+            "reads": "The number of edges.",
+            "why": "Checks the counted solid against the formula: 30 edges.",
+            "step": "The source gives the equation for regular solids. Here the faces have 3 corners and 5 edges meet at every corner; solved for the number of edges that makes 30."
+          }
+        }
+      }
+    }
+  }
+}

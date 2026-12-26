@@ -1,0 +1,179 @@
+{
+  "experiments": {
+    "warmcity": {
+      "at": {
+        "night": "A clear summer night. On the meadow outside the city it is cool, between the houses still warm. In Swiss cities, says MeteoSwiss, nights are up to 5 to 7 °C warmer than in the country around.",
+        "page": "Here you build the street yourself: how high the houses are, what they are made of, how much water evaporates. The city is on the left, the meadow on the right, and both have the same clear day. All temperatures are computed, not measured."
+      },
+      "view_scene": "On the left a street between two houses, on the right a meadow, above them the air temperatures, below them arrows for the heat in the ground",
+      "view_day": "The air temperatures in the city, over the meadow and above the roofs through the day",
+      "view_causes": "Bars: how much each cause alone warms the air at midnight, and all together",
+      "scene": {
+        "town": "City",
+        "meadow": "Meadow",
+        "surface": "Surface {{celsius}}",
+        "takes": "takes up: {{watts}}",
+        "gives": "gives off: {{watts}}"
+      },
+      "chart": {
+        "town": "Air in the city, °C",
+        "meadow": "Air over the meadow",
+        "above": "Air above the roofs",
+        "hour": "Hour of the day"
+      },
+      "causes": {
+        "stone": "Only the stone instead of the meadow’s ground",
+        "dry": "Only the missing evaporation",
+        "walls": "Only the houses on either side",
+        "dark": "Only the darker colour",
+        "together": "All together: your city"
+      },
+      "play": {
+        "title": "Build the city",
+        "hint": "It is midnight. Let the day run and see when the stone takes heat up and when it gives it off. Then try to make the city’s night as cool as the meadow’s.",
+        "caption": "Above, the air; below, the heat in the ground, for the city with its walls, per square metre of ground area. The arrow shows where it flows. The surfaces are coloured from blue (5 °C) to red (45 °C).",
+        "chart_caption": "Every day is like the one before. The air above the roofs is the same for city and meadow and is given here.",
+        "walls": "Height of the houses, in street widths",
+        "walls_hint": "1 means as high as the street is wide. At 0 the city is an empty square of stone.",
+        "stone": "How well the stone stores heat",
+        "stone_hint": "The thermal effusivity in J/(m²·K·√s). Brick has 1000 to 1600, dense concrete 2000, granite 2000 to 3000. The meadow’s ground has 700 here.",
+        "green": "Evaporation in the city",
+        "green_hint": "How much of the solar energy taken up evaporates water instead of warming the city. On the meadow it is 60 % here.",
+        "wind_m_s": "Wind",
+        "wind_m_s_hint": "Wind carries the heat off faster, in the city as on the meadow. At 8 m/s the starting city is only 2.3 degrees warmer at midnight.",
+        "sun_w_m2": "Sun at noon",
+        "sun_w_m2_hint": "What falls on each square metre of open ground at noon. At 6 and at 18 o’clock it is zero here.",
+        "hour": "Time of day",
+        "hour_hint": "0 and 24 are midnight, 12 is noon.",
+        "midnight": "City against meadow at midnight",
+        "widest": "Widest gap",
+        "widest_at": "at {{clock}}",
+        "stored": "Stored in the city each day",
+        "town_share": "City: share of the radiation going into the stone",
+        "town_share_air": "some of it comes from the air",
+        "meadow_share": "Meadow: share going into the ground",
+        "sky": "Sky seen by ground and walls",
+        "status": {
+          "warmer": "{{clock}}: the city’s air is {{gap}} degrees warmer than the meadow’s.",
+          "cooler": "{{clock}}: the city’s air is {{gap}} degrees cooler than the meadow’s.",
+          "same": "{{clock}}: the city’s air is as warm as the meadow’s.",
+          "takes": "Ground and walls take heat up, {{watts}} W for each square metre of ground area.",
+          "gives": "Ground and walls give heat off, {{watts}} W for each square metre of ground area.",
+          "still": "Ground and walls are just now neither taking heat up nor giving it off."
+        }
+      },
+      "model": {
+        "intro": "City and meadow follow the same balance. Each square metre of surface takes up sun, radiates to the sky, warms or cools the air, and what is left goes into the ground or the wall.",
+        "balance": "What is left of the sun after reflection and evaporation, less what goes to the sky, to the air and as extra radiation, flows into the ground. At night B is negative: the heat comes back.",
+        "numbers": "At midnight the starting city’s ground and walls give off 194 W for each square metre of ground area. 114 of them radiate to the sky, 80 go up by way of the air. The meadow’s ground gives off 37 W.",
+        "sky": "This is how much of the sky ground and walls see on average: the opening at the top, divided by all the surfaces that share it. The sun, too, comes in only through it.",
+        "street": "If the houses are as high as the street is wide, a third of the sky is left on average. But over each square metre of ground area there are three square metres of stone, taking heat up by day and warming the air at night.",
+        "air": "The air between the houses lies between the temperature of the surfaces and that of the air above the roofs. The more surface warms it, the closer it comes to the stone.",
+        "mixing": "How easily the air hands its heat on upwards is chosen: m is 2 at night and rises with the sun to 8 at noon. From it follows k = h·m/(A + m), and h grows with the wind: 10.8 W/(m²·K) at 1 m/s.",
+        "swing": "This is how far a surface swings up and down when the heat flowing into it swings by q in the rhythm of the day. What stores more swings less.",
+        "late": "At 100 W/m² that is 5.9 degrees for dense concrete and 16.8 degrees for the meadow’s ground. The surface is warmest only 3 hours after the most heat flows in."
+      },
+      "computed": {
+        "solve": "The day is split into 96 quarters of an hour and repeats itself. How much heat flows into the stone right now depends on its temperatures in all the quarters before; K says how strongly. That makes 96 equations, solved together, once for the city and once for the meadow.",
+        "system": "For each quarter of an hour i: what goes into the ground and what goes to air and sky add up to what comes in.",
+        "chosen": "Chosen, not measured: 60 % of the solar energy the meadow takes up evaporates water. Its ground stores so little that by day 11 % of the net radiation goes into it; the FAO reckons with 10 % under dense grass. The city throws back 15 % of the light, the meadow 23 %. The air above the roofs swings between 16 and 24 °C.",
+        "measured": "MeteoSwiss gives up to 5 to 7 °C of difference at night for Swiss cities; the model starts at 4.9 degrees. That is no proof: how easily the air hands heat on upwards at night is chosen so that the size comes out about right.",
+        "compared": "By a formula of T. R. Oke’s the widest gap grows with the houses: 4.70, 7.45 and 10.20 °C when they are half, just and twice as high as the street is wide. Without wind the model gives 5.1, 5.9 and 7.0. The direction is right, the rise too weak.",
+        "left_out": "Left out are clouds, the waste heat of heating, traffic and air conditioning, the roofs, the shadow of one wall on the other, dew, and the air that drifts from city to meadow. Walls count as thick without end."
+      },
+      "sweet": {
+        "answer": "Because by day the city puts much heat into ground and walls and gives it back at night. Three things work together: stone stores more than the ground under the grass, hardly any water evaporates, and houses bring much warm surface to the air that sees only little of the sky.",
+        "caption": "This is how much warmer the air is at midnight when the meadow gets just one of your city’s properties, and at the end with all of them.",
+        "together": "In the starting city each cause by itself brings less than one degree, 2.6 degrees when added up. When all act at once it is 4.9. They strengthen each other: what does not evaporate the stone can store, and more walls pass it on to the air at night.",
+        "day": "At noon the gap is smaller, 1.6 degrees at 12 o’clock at the start: then the stone takes heat up instead of giving it off, and the sun stirs the air more strongly. How much more is chosen in the model.",
+        "green": "If as much evaporates in the city as on the meadow, the gap at midnight falls from 4.9 to 2.3 degrees in the model. It does not vanish, for stone and walls remain.",
+        "cellar": "How the heat of a whole year travels into the ground:",
+        "coolroof": "And how much a surface can lose to the open sky:"
+      },
+      "symbols": {
+        "psi": "the share of the sky a surface sees on average",
+        "mu": "the thermal effusivity: how well the material stores heat",
+        "omega": "the rhythm of the day, 2π over 86,400 s",
+        "H": "the height of the houses",
+        "b": "the width of the street",
+        "B": "the heat flowing into the ground or the wall",
+        "dT": "how far the surface’s temperature swings up and down",
+        "q": "how far the heat flowing into the surface swings",
+        "a": "the share of the light thrown back",
+        "e": "the share of the rest that evaporates water",
+        "S": "the sun on open ground",
+        "L": "what a surface as warm as the air loses to the whole clear sky; 80 here",
+        "k": "the heat that goes up through the air for each degree",
+        "r": "the extra heat radiation for each degree, 5.4",
+        "T": "the temperature of the surface",
+        "T0": "the temperature of the air above the roofs",
+        "A": "the surface of ground and walls over each square metre of ground area",
+        "TL": "the temperature of the air between the houses or over the grass",
+        "m": "how easily the air hands heat on upwards, against the exchange at one square metre of surface",
+        "K": "how strongly a warming in quarter j changes the flow of heat in quarter i, for μ = 1",
+        "theta": "how much warmer the surface is than 20 °C",
+        "G": "what would come in if the surface were at 20 °C"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "warmcity_psi": "the share of the sky a surface sees on average",
+        "warmcity_mu": "the thermal effusivity: how well the material stores heat",
+        "warmcity_omega": "the rhythm of the day, 2π over 86,400 s",
+        "warmcity_H": "the height of the houses",
+        "warmcity_b": "the width of the street",
+        "warmcity_B": "the heat flowing into the ground or the wall",
+        "warmcity_dT": "how far the surface’s temperature swings up and down",
+        "warmcity_q": "how far the heat flowing into the surface swings",
+        "warmcity_Q": "the net radiation: sun taken up less heat radiation lost",
+        "warmcity_g": "the share of it that goes into the ground",
+        "warmcity_dTmax": "the widest gap between city and country",
+        "warmcity_t": "how much later the surface is warmest",
+        "warmcity_P": "the length of a day, 24 h",
+        "warmcity_psib": "the share of the sky the street sees",
+        "warmcity_psiH": "the share of the sky a wall sees"
+      },
+      "cases": {
+        "warmcity": {
+          "grass_day": {
+            "title": "Under grass by day: 10 %",
+            "setting": "The meadow on the starting day: 850 W/m² of sun at noon, 1 m/s of wind.",
+            "reads": "How much of the net radiation goes into the ground from sunrise to sunset.",
+            "why": "Checks that the meadow’s ground is chosen well: it was fitted to this rule of thumb of the FAO’s."
+          },
+          "grass_night": {
+            "title": "Under grass at night: 50 %",
+            "setting": "The meadow on the starting day: 850 W/m² of sun at noon, 1 m/s of wind.",
+            "reads": "How much of the heat radiated away at night comes out of the ground.",
+            "why": "Checks the meadow’s night, for which nothing was fitted. At 56 % the model lies a little above the rule of thumb."
+          },
+          "oke": {
+            "title": "Oke’s formula: 7.45 °C",
+            "setting": "The starting city without wind, houses as high as the street is wide.",
+            "reads": "The widest gap between city and meadow in the course of the day.",
+            "why": "Checks the size against a formula for real cities. At 5.9 °C the model stays below it; it lacks waste heat, for one."
+          },
+          "swing": {
+            "title": "Concrete at 100 W/m²: 5.9 degrees up and down",
+            "setting": "The starting city: houses as high as the street is wide, dense concrete, 1 m/s of wind, 850 W/m² of sun.",
+            "reads": "The part of the surface temperature that swings once a day, for each 100 W/m² swinging into and out of the stone.",
+            "why": "Checks that the 96 equations let the stone store correctly: the formula holds for a body thick without end."
+          },
+          "lag": {
+            "title": "Three hours late",
+            "setting": "The starting city: houses as high as the street is wide, dense concrete, 1 m/s of wind, 850 W/m² of sun.",
+            "reads": "How long after the strongest inflow the surface is warmest, in the part that swings once a day.",
+            "why": "Checks the delay every thick stone has, whether it stores well or badly: an eighth of the day."
+          },
+          "sky": {
+            "title": "A third of the sky: 33.3 %",
+            "setting": "The starting city: houses as high as the street is wide, dense concrete, 1 m/s of wind, 850 W/m² of sun.",
+            "reads": "The share of the sky that the street and both walls see on average.",
+            "why": "Checks the short formula 1/(1 + 2H/b) in another way: place by place, by the angle open to the sky.",
+            "step": "The source gives the view from the middle of the street. Here 20,000 places are averaged: the street sees 41.4 %, each wall 29.3 %. Street and two walls are equal in size, so (41.4 + 2 · 29.3) / 3 = 33.3 %."
+          }
+        }
+      }
+    }
+  }
+}

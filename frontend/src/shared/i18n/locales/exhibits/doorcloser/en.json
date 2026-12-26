@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "doorcloser": {
+      "at": {
+        "door": "At the top of many heavy doors sits a box with an arm: the door closer. Opening the door, you load its spring. Let go, and it pulls the door shut again, while oil slows the movement.",
+        "you": "Set the oil brake and let the door go. Find the setting at which it no longer hits the frame and is still shut soon. Then take a heavier door, or a swing door that can go through the middle."
+      },
+      "view_door": "A door seen from above, with a spring and an oil brake, and dashed the same door with the fitting brake",
+      "view_curve": "The door's angle over time, and dashed the same with the fitting brake",
+      "view_trick": "Two curves over the strength of the brake: above, the speed at the blow, which falls to nothing at the fitting brake; below, the time to shut, which grows steeply after it",
+      "chart": {
+        "angle": "Angle",
+        "time": "Time, s",
+        "blow": "Edge at the blow, cm/s",
+        "wait": "Time to within 1°, s",
+        "ratio": "Brake, fitting = 1",
+        "framed": "in a frame",
+        "swing": "swing door"
+      },
+      "play": {
+        "title": "Let the door go",
+        "hint": "A spring pulls it shut, the oil slows it. Look for the weakest brake at which the door no longer hits the frame at all.",
+        "few": "Too weak",
+        "fit": "Fitting",
+        "much": "Too strong",
+        "kind": "Door",
+        "kinds": {
+          "frame": "in a frame",
+          "swing": "swing door"
+        },
+        "oil": "Strength of the oil brake",
+        "oil_hint": "How hard the oil holds back, the faster the door turns. On a real door this is set at a valve.",
+        "mass": "Mass of the door",
+        "mass_hint": "The door is always 0.9 m wide here.",
+        "spring": "Strength of the spring",
+        "spring_hint": "How much torque the spring gains for every 57° (1 rad) of angle.",
+        "caption_door": "Seen from above. Solid: your door. Dashed: the same door with the fitting brake. Spring and brake are only hinted at.",
+        "caption_frame": "Solid: your door. Dashed: the fitting brake. The dot moves along.",
+        "caption_swing": "Solid: your door. Dashed: the fitting brake. If the door swings for very long, the picture ends before it does.",
+        "fit_tile": "Fitting brake",
+        "ratio_tile": "Your brake",
+        "ratio_note": "of the fitting one",
+        "shut_tile": "Within 1° of shut",
+        "rest_tile": "Stays within 1°",
+        "shut_note": "fitting: {{critical}} s",
+        "never": "never, in this model",
+        "blow_tile": "Edge at the blow",
+        "no_blow": "no blow",
+        "over_tile": "Past the middle",
+        "rule_tile": "From 90° to 12°",
+        "rule_note": "US standard for accessible doors: at least 5 s",
+        "quick_tile": "At rest soonest with",
+        "status": {
+          "frame": {
+            "slam": "Braked too weakly: the door slams after {{hit}} s, its edge moving at {{speed}} cm/s.",
+            "tap": "Weaker than fitting: after {{shut}} s the door is within 1° of shut, and after {{hit}} s its edge meets the frame at {{speed}} cm/s.",
+            "barely": "Just under the fitting brake: after {{shut}} s the door is within 1° of shut. It meets the frame at less than 1 mm/s.",
+            "fits": "The fitting brake: the door shuts without a blow and is within 1° of shut after {{shut}} s.",
+            "slow": "Braked too strongly: no blow, but it takes {{shut}} s until the door is within 1° of shut. With the fitting brake it would be {{critical}} s."
+          },
+          "swing": {
+            "endless": "With no brake at all the door swings to and fro for ever in this model, to 90° every time.",
+            "over": "The door first swings {{over}}° past the middle. From {{shut}} s on it stays within 1°.",
+            "barely": "Just under the fitting brake: the door swings less than 0.1° past the middle and stays within 1° from {{shut}} s on.",
+            "fits": "The fitting brake: the door does not swing past the middle and stays within 1° from {{shut}} s on.",
+            "slow": "Braked too strongly: the door creeps towards the middle and is within 1° only after {{shut}} s. With the fitting brake it would be {{critical}} s."
+          }
+        }
+      },
+      "sweet": {
+        "answer": "The spring makes it fast, the oil makes it soft. The harder the oil brakes, the more quietly the door lands, until at a certain strength no blow is left at all. From there on, more brake only costs time. So the door shuts fast and softly just where the blow disappears.",
+        "caption": "Both curves are for the door this page starts with, 60 kg. Upright line: the fitting brake. The steps of the swing door come from one more swing reaching beyond 1° as the brake gets weaker.",
+        "numbers": "In numbers, for this door: with the fitting brake it is within 1° of shut after 7.6 s, braked twice as hard only after 19.8 s. With a tenth less brake it takes 5.9 s, and the edge lands at 0.5 cm/s, hardly a tap. So “fitting” means the fastest door with no blow at all. Whoever puts up with a tap is done even sooner.",
+        "swing": "The swing door shows this more clearly still. It stays within 1° soonest with only 82% of the fitting brake: after 4.8 s. It then swings exactly 1° past the middle. The needle of a measuring instrument is braked too, so that it settles quickly and without long swinging."
+      },
+      "model": {
+        "oil": "Two torques act on the door. The spring pulls it shut, the harder the wider it stands open. The oil holds back, the harder the faster it turns. It is let go at 90°, from rest.",
+        "motion": "Inertia, brake and spring balance at every moment. The dots stand for the speed and the acceleration of the turning.",
+        "critical": "The door turns like a plate about its edge. From that and the spring follows the fitting brake, which physics calls critical damping. ζ says how much of it the door has: below 1 it hits the frame, from 1 on it does not.",
+        "slam": "If ζ is smaller than 1, the door reaches the frame after the time t₁, and its edge still has the speed v. With no brake, for the door at the start, that is 1.2 m/s after 1.8 s. Towards ζ = 1, v goes to nothing.",
+        "over": "No frame stops a swing door. The first time it swings past the middle by this angle, after that less and less far.",
+        "heavy": "A door twice as heavy needs a brake 1.4 times as strong. If it keeps the lighter one's setting, its edge lands at 8 cm/s.",
+        "real": "Some doors have to shut more slowly on purpose. A US standard for accessible doors asks for at least 5 s from 90° to 12° from the latch. The door with the fitting brake here takes 4.1 s for that; it would have to be braked about a fifth harder. Some closers also have a valve of their own for the last 10 to 15°, so that the latch catches.",
+        "to_shockabsorber": "Spring and oil brake on a car, where the road is what matters:",
+        "to_circuit": "The same equation with a current in place of a door:"
+      },
+      "computed": {
+        "closed": "The movement is a second-order equation with fixed numbers, and it can be solved exactly. Nothing is computed step by step. Only the moments at which the door reaches 1° or 12° are searched for by halving.",
+        "solution": "The angle at any time, in three cases: braked too weakly, fittingly and too strongly. Lesson 2 of the basics derives them; ζ is called the damping ratio D there.",
+        "creep": "With a very strong brake only the ratio of brake to spring counts. The door's mass no longer appears. For 100 N·m·s/rad and the spring at the start this gives 37.5 s; computed exactly it is 36.9 s.",
+        "near": "From the fitting brake on, the door in the model never quite reaches the frame, it only comes nearer. So here it counts as shut at 1°. That limit is our choice, and so is calling it a slam from 10 cm/s on.",
+        "left_out": "Not in the model: that a real closer's spring still pulls when the door is shut, two separate valves, the arm whose leverage changes, the latch, draughts, friction in the hinges, oil that thins as it warms, and a door that bounces back off the frame."
+      },
+      "symbols": {
+        "theta": "angle of the door, 0 is shut",
+        "I": "moment of inertia of the door about its hinges",
+        "c": "strength of the oil brake",
+        "k": "strength of the spring",
+        "cc": "fitting (critical) strength of the oil brake",
+        "zeta": "oil brake as a share of the fitting one",
+        "m": "mass of the door",
+        "b": "width of the door",
+        "omega": "angular frequency at which the door would swing with no brake",
+        "t1": "time until the blow",
+        "v": "speed of the edge at the blow",
+        "theta0": "angle at which it is let go",
+        "theta1": "angle by which it swings past the middle",
+        "s": "auxiliary number from ζ",
+        "tau": "time since letting go, times ω₀",
+        "t": "time until the door is within 1° of shut"
+      }
+    },
+    "checks": {
+      "cases": {
+        "doorcloser": {
+          "plate": {
+            "title": "The door's moment of inertia: 16.2 kg·m²",
+            "setting": "Door in a frame, 60 kg, as at the start.",
+            "reads": "A third of the mass times the width squared.",
+            "why": "Checks how hard the door is to turn. Its height does not matter."
+          },
+          "critical": {
+            "title": "The fitting brake: 27.9 N·m·s/rad",
+            "setting": "60 kg, spring 12 N·m/rad, brake 27.9 N·m·s/rad.",
+            "reads": "Twice the root of spring times moment of inertia.",
+            "why": "Checks the value the whole page is about. The source gives it for a mass on a spring; for the door the moment of inertia takes the place of the mass."
+          },
+          "quarter": {
+            "title": "With no brake it slams after 1.8 s",
+            "setting": "60 kg, spring 12 N·m/rad, brake zero.",
+            "reads": "A quarter of the period.",
+            "why": "Checks the moment of the blow. Without a brake the door would swing on its spring: from the far end to the middle is a quarter of a swing."
+          },
+          "overshoot": {
+            "title": "The swing door goes 14.5° too far",
+            "setting": "Swing door, 60 kg, brake 14 N·m·s/rad.",
+            "reads": "90° times the share that is left after half a swing.",
+            "why": "Checks how far the swing door goes past the middle. The formula comes from control engineering."
+          },
+          "quickest": {
+            "title": "The swing door rests soonest with 22.9 N·m·s/rad",
+            "setting": "Swing door, 60 kg, brake 22.87 N·m·s/rad.",
+            "reads": "The formula for the overshoot, read backwards.",
+            "why": "Checks that for a swing door the fitting brake is not the fastest one if 1° is allowed.",
+            "step": "The door is at rest soonest when its first swing past the middle just measures 1°: the source gives ζ for a wanted overshoot, here 1/90. The page instead tries 801 brakes in steps of 0.01 and takes the one with the shortest time."
+          },
+          "creep": {
+            "title": "Braked much too strongly: 36.9 s",
+            "setting": "Door in a frame, 60 kg, brake 100 N·m·s/rad.",
+            "reads": "The slow one of the two parts takes this long from 90° to 1°.",
+            "why": "Checks the creeping with a strong brake.",
+            "step": "The source says that the solution is made of two decaying parts. The fast one is long gone, so only the slow one counts. Its rate comes from the quadratic equation; the page searches for the same time by halving."
+          }
+        }
+      },
+      "symbols": {
+        "doorcloser_I": "moment of inertia of the door about its hinges",
+        "doorcloser_m": "mass of the door",
+        "doorcloser_b": "width of the door",
+        "doorcloser_cc": "fitting (critical) strength of the oil brake",
+        "doorcloser_k": "strength of the spring",
+        "doorcloser_zeta": "oil brake as a share of the fitting one",
+        "doorcloser_theta0": "angle at which it is let go",
+        "doorcloser_theta1": "angle by which it swings past the middle",
+        "doorcloser_t": "time until the door is within 1° of shut",
+        "doorcloser_c": "strength of the oil brake",
+        "doorcloser_T4": "time until the blow with no brake",
+        "doorcloser_L": "logarithm of the first angle over 1°",
+        "doorcloser_cq": "brake at which the swing door rests soonest",
+        "doorcloser_r1": "slower of the two rates of decay",
+        "doorcloser_r2": "faster of the two rates of decay"
+      }
+    }
+  }
+}

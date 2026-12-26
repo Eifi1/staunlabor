@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "bankedcurve": {
+      "at": {
+        "road": "Auf der Ausfahrt einer Autobahn, auf einer Rennbahn oder auf einem Bahngleis liegt die Kurve oft schräg: Aussen ist sie höher als innen. Bei einem bestimmten Tempo ginge es im Modell sogar ohne Griff um die Kurve.",
+        "here": "Hier ist die Strasse 15° geneigt, viel steiler als üblich, und fast so glatt wie Eis. Suchen Sie das Tempo, das passt. Fahren Sie dann schneller und langsamer, bis das Auto rutscht."
+      },
+      "view_road": "Strasse und Auto von hinten, die Kurvenmitte links",
+      "view_bend": "Die Kurve von oben, das Auto auf der Strasse",
+      "view_chart": "Der nötige Griff über dem Tempo",
+      "view_trick": "Zwei aufgeschnittene Autos mit einem Lot, auf flacher und auf schräger Strasse",
+      "legend": {
+        "middle": "← zur Kurvenmitte",
+        "load": "Last: {{deg}}° neben der Senkrechten",
+        "limit": "Der Griff hält bis {{deg}}° daneben",
+        "square": "quer zur Strasse: {{deg}}°"
+      },
+      "play": {
+        "title": "Durch die Kurve fahren",
+        "hint": "Stellen Sie Tempo, Neigung, Radius und Griff ein. Die Last ist das Gewicht und der Zug nach aussen zusammen, so wie man sie im Auto spürt.",
+        "fit": "Passendes Tempo",
+        "flat": "Flache Strasse",
+        "caption": "Der Pfeil zeigt nur die Richtung der Last. Solange er im farbigen Fächer bleibt, halten die Reifen. Rutscht das Auto, bleibt es am Rand der Strasse. Nach jeder Änderung beginnt es wieder in der Mitte.",
+        "bend_caption": "Von oben, massstäblich und im eingestellten Tempo: Das Auto steht still, die Strasse läuft vorbei.",
+        "speed": "Tempo",
+        "speed_hint": "Es bleibt in der ganzen Kurve gleich.",
+        "bank": "Neigung der Strasse",
+        "bank_hint": "Um so viel fällt die Strasse zur Kurvenmitte hin ab. Übliche Strassen kommen kaum über 5°, kurze Radrennbahnen auf rund 45°.",
+        "radius": "Radius der Kurve",
+        "radius_hint": "Klein heisst eng. Der Bahnbogen aus dem Beispiel weiter unten hat 1746 m.",
+        "grip": "Griff der Reifen",
+        "grip_hint": "Wie viel Reibung ein Reifen aus dem Druck auf die Strasse macht. Ein Lehrbuch nennt 1.0 für Gummi auf trockenem Beton, 0.7 auf nassem und 0.1 für Schuhe auf Eis.",
+        "neutral": "Passend zur Kurve",
+        "needed": "Nötiger Griff",
+        "slowest": "Hält ab",
+        "fastest": "Hält bis",
+        "lean": "Last neben der Senkrechten",
+        "felt": "Last auf den Insassen",
+        "felt_note": "1 g ist das eigene Gewicht",
+        "status": {
+          "slips_out": "Zu schnell: Das Auto rutscht nach aussen und ist nach {{edge}} s am Rand. Es bliebe bis {{fastest}} km/h auf der Spur.",
+          "slips_in": "Zu langsam für diese Schräge: Das Auto rutscht nach innen hinunter und ist nach {{edge}} s am Rand. Es bliebe ab {{slowest}} km/h auf der Spur.",
+          "fits": "Es passt: Die Last drückt gerade in die Strasse. Zur Seite brauchen die Reifen praktisch keinen Griff.",
+          "flat": "Das Auto bleibt, aber nur dank der Reifen: Die flache Strasse hilft nicht mit. Nötig ist ein Griff von {{needed}}, vorhanden sind {{grip}}.",
+          "faster": "Das Auto bleibt. Es ist schneller als die passenden {{neutral}} km/h, darum zieht die Last nach aussen. Nötig ist ein Griff von {{needed}}, vorhanden sind {{grip}}.",
+          "slower": "Das Auto bleibt. Es ist langsamer als die passenden {{neutral}} km/h, darum zieht die Last nach innen. Nötig ist ein Griff von {{needed}}, vorhanden sind {{grip}}."
+        }
+      },
+      "chart": {
+        "axis": "Tempo in km/h",
+        "needed": "nötiger Griff",
+        "there": "vorhandener Griff: {{grip}}",
+        "caption": "In den grauen Bereichen rutscht das Auto. Wo die Linie null berührt, passt das Tempo. Der Punkt ist Ihre Fahrt; braucht sie mehr Griff als 1, steht er am oberen Rand."
+      },
+      "model": {
+        "answer": "In der Kurve zieht es nach aussen, und je schneller die Fahrt, desto mehr. Eine schräge Strasse fängt diesen Zug auf: Sie drückt das Auto selbst ein Stück zur Kurvenmitte. So müssen die Reifen weniger halten.",
+        "load_intro": "Im Auto spürt man zwei Dinge zugleich, das Gewicht nach unten und den Zug nach aussen. Zusammen ergeben sie eine Last, die schräg nach unten und aussen zeigt.",
+        "load": "Wie schräg die Last zeigt, hängt nur von Tempo und Radius ab. Doppeltes Tempo zieht viermal so stark nach aussen.",
+        "neutral": "Steht die Strasse genau quer zur Last, ist α gleich θ. Dann drückt alles gerade in den Belag, und nichts zieht zur Seite. Daraus folgt das passende Tempo.",
+        "grip": "Bei jedem anderen Tempo zeigt die Last an der Strasse gemessen etwas zur Seite. Das müssen die Reifen auffangen, und mehr als ihren Griff schaffen sie nicht.",
+        "limits": "Der Griff erlaubt der Last einen Winkel φ daneben, dessen Tangens μ ist. Daraus folgen das höchste und das tiefste Tempo. Ist φ grösser als die Neigung, bleibt auch ein stehendes Auto stehen.",
+        "numbers": "Bei 100 m Radius und 15° Neigung passen 58 km/h. Mit einem Griff von 0.1 bleibt das Auto von 45.6 bis 69.3 km/h auf der Spur. Auf flacher Strasse ginge es mit demselben Griff nur bis 35.6 km/h. Bei 80 km/h rutscht es in 2.1 s an den äusseren Rand, im Stand in 1.8 s an den inneren.",
+        "road": "Gewöhnliche Strassen sind viel flacher. In Deutschland kann die Querneigung laut Wikipedia in Kurven bis auf 8 % steigen, das sind 4.6°. In einer Kurve von 200 m passt das im Modell nur zu 45 km/h. Bei 80 km/h brauchen die Reifen einen Griff von 0.17 statt 0.25 auf flacher Strasse: Die Neigung nimmt ihnen ein Drittel ab. Dafür bleibt auf 8 % auch bei einem Griff von 0.1 ein stehendes Auto stehen, auf 15° nicht.",
+        "rail": "Bei der Bahn liegt die äussere Schiene höher. Ein Beispiel aus der Wikipedia: Mit 1746 m Radius und 152 mm Höhenunterschied passen 150 km/h. Für 201 km/h fehlten 119 mm. Schnellere Züge drücken stärker gegen die äussere Schiene, langsamere gegen die innere, darum ist die Höhe ein Kompromiss.",
+        "track": "Radrennbahnen von 250 m Länge haben Kurven mit 19 bis 25 m Radius und sind dort um 45° geneigt. Im Modell passen dazu 49 bis 56 km/h. Eine Faustformel nennt 40 bis 50 km/h, bei denen die Fahrer senkrecht zur Bahn stehen.",
+        "real": "Den Griff eines Reifens auf Eis nennt das Lehrbuch nicht, und eine Messung an einem Auto in einer schrägen Kurve fanden wir nicht. Das ist ein Modell, keine Fahranleitung.",
+        "lean": "Wer auf zwei Rädern fährt, neigt sich selbst:",
+        "wall": "Wo die Strasse ganz aufgerichtet ist:"
+      },
+      "computed": {
+        "closed": "Alles hier sind geschlossene Formeln, ohne Zeitschritte. Nur wenn der Griff nicht reicht, kommt eine Bewegung dazu: Der Rest der Last beschleunigt das Auto zur Seite.",
+        "slip": "Der erste Teil in der Klammer zieht zur Seite, der zweite ist die Reibung, die dagegenhält. Aus der Beschleunigung und 2.5 m Weg folgt die Zeit bis zum Rand.",
+        "assumed": "Angenommen sind eine 7 m breite Strasse mit dem Auto in der Mitte und Reifen, die rutschend gleich gut haften wie haltend. Beim Rutschen bleiben Tempo, Richtung und Radius, wie sie waren.",
+        "left_out": "Nicht gerechnet: dass ein hohes Fahrzeug kippen kann, die verschiedene Belastung der Räder, die Federung, der Griff, den Motor und Bremsen verbrauchen, die Luft und der Übergang von der Geraden in die Kurve."
+      },
+      "sweet": {
+        "trick": "Hängen Sie in Gedanken ein Lot ins Auto. Es zeigt, wohin die Last zieht. Auf flacher Strasse hängt es in der Kurve schief, und die Reifen müssen das halten. Auf der schrägen Strasse hängt es beim passenden Tempo gerade zum Boden des Autos, als stünde es still.",
+        "flat": "flach",
+        "tilted": "schräg",
+        "needs": "nötiger Griff: {{grip}}",
+        "caption": "Dieselbe Kurve von 100 m, zweimal 58 km/h. Links ist die Strasse flach, rechts um 15° geneigt.",
+        "mass": "Die Masse spielt keine Rolle. Ein schweres Auto wird stärker nach aussen gezogen, aber auch genau so viel stärker auf die Strasse gedrückt. Darum passt eine Neigung im Modell für Lastwagen und Kleinwagen gleich gut, solange sie gleich schnell fahren."
+      },
+      "symbols": {
+        "alpha": "Winkel zwischen Last und Senkrechter",
+        "theta": "Neigung der Strasse",
+        "v": "Tempo",
+        "r": "Radius der Kurve",
+        "g": "Erdbeschleunigung, 9.81",
+        "v0": "passendes Tempo",
+        "mu0": "nötiger Griff",
+        "mu": "Griff der Reifen, der Reibungskoeffizient",
+        "vmax": "höchstes Tempo, das hält",
+        "vmin": "tiefstes Tempo, das hält",
+        "phi": "Winkel, den der Griff erlaubt",
+        "a": "Beschleunigung zur Seite",
+        "n": "Last, geteilt durch das Gewicht"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bankedcurve": {
+          "highway": {
+            "title": "Die Autobahnkurve",
+            "setting": "105 km/h bei 1200 m Radius.",
+            "reads": "Das Lehrbuch nennt 4.14°.",
+            "why": "Prüft, welche Neigung zu Tempo und Radius passt. Das Buch rechnet mit g = 9.80."
+          },
+          "timid": {
+            "title": "Sehr langsam auf der Schräge",
+            "setting": "20 km/h bei 100 m Radius und 15° Neigung.",
+            "reads": "Das Lehrbuch nennt einen Griff von mindestens 0.234.",
+            "why": "Prüft den nötigen Griff eines Autos, das zu langsam ist."
+          },
+          "train": {
+            "title": "Der Bahnbogen",
+            "setting": "1746.4 m Radius, 152.4 mm Höhenunterschied auf 1511.3 mm Breite.",
+            "reads": "Die Quelle nennt 149.99 km/h.",
+            "why": "Prüft das passende Tempo."
+          },
+          "deficiency": {
+            "title": "Der schnellere Zug",
+            "setting": "201.17 km/h auf demselben Bogen.",
+            "reads": "Die Quelle nennt 118.7 mm.",
+            "why": "Prüft, wie schräg die Last zeigt: So viel höher müsste die äussere Schiene liegen, damit es passt."
+          },
+          "fastest": {
+            "title": "Das höchste Tempo",
+            "setting": "100 m Radius, 15° Neigung, Griff 0.1.",
+            "reads": "Von Hand ausgerechnet: 69.32 km/h.",
+            "why": "Prüft die obere Grenze.",
+            "step": "Der Druck der Strasse folgt daraus, dass sich nach oben und unten alles aufhebt, mit der Reibung am Anschlag. Dann wird das Tempo durch Halbieren eingegrenzt, bis Druck und Reibung zusammen genau die Kreisfahrt ergeben."
+          },
+          "slip": {
+            "title": "Das Rutschen",
+            "setting": "80 km/h in derselben Kurve.",
+            "reads": "Von Hand ausgerechnet: 2.08 s für 2.5 m.",
+            "why": "Prüft, wie lange das Auto bis zum Rand braucht.",
+            "step": "Zug nach aussen, Gewicht und Reibung entlang der Strasse geben die Beschleunigung. Daraus werden Tempo und Weg in Schritten von einer Zehntausendstelsekunde zusammengezählt, bis 2.5 m erreicht sind."
+          }
+        }
+      },
+      "symbols": {
+        "bankedcurve_theta": "Neigung der Strasse oder des Gleises",
+        "bankedcurve_alpha": "Winkel zwischen Last und Senkrechter",
+        "bankedcurve_v": "Tempo",
+        "bankedcurve_r": "Radius der Kurve",
+        "bankedcurve_g": "Erdbeschleunigung, 9.81",
+        "bankedcurve_mu": "Griff der Reifen, der Reibungskoeffizient",
+        "bankedcurve_h": "Höhenunterschied der beiden Schienen",
+        "bankedcurve_w": "Breite, über die er gemessen ist",
+        "bankedcurve_dh": "fehlender Höhenunterschied",
+        "bankedcurve_n": "Druck der Strasse je Kilogramm",
+        "bankedcurve_q": "Zug nach aussen je Kilogramm",
+        "bankedcurve_a": "Beschleunigung zur Seite",
+        "bankedcurve_s": "Weg zur Seite",
+        "bankedcurve_t": "Zeit"
+      }
+    }
+  }
+}

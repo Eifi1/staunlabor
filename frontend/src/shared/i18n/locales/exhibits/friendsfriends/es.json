@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "friendsfriends": {
+      "view": "{{people}} personas y {{links}} amistades, cada persona con su número de amigos",
+      "view_marketville": "Barras de 1 a 7 amigas: a la izquierda, la parte de las chicas de Marketville; a la derecha, la parte de los nombres de sus listas",
+      "marketville_axis": "Número de amigas",
+      "at": {
+        "class": "Ocho alumnas, unidas por líneas que son sus amistades. En cada signo se lee cuántas amigas tiene una chica. Cinco de las ocho tienen menos que sus amigas de media, solo dos tienen más.",
+        "do": "Cree y rompa amistades, o pase a una ciudad entera. ¿Consigue que la mayoría tenga más amigos que sus amigos?"
+      },
+      "nets": {
+        "eight": "Ocho chicas",
+        "star": "Estrella",
+        "six": "Seis personas",
+        "town": "Ciudad"
+      },
+      "play": {
+        "title": "¿Quién tiene más amigos?",
+        "hint": "Toque dos personas, una tras otra, y cambie su amistad. Al ponerlo en marcha se sortea una y otra vez una persona y, con ella, alguien de su círculo de amigos.",
+        "caption": "Signos redondos: menos amigos que sus propios amigos de media. Cuadrados: más. Borde discontinuo: los mismos o ninguno. El anillo señala a la persona elegida; el anillo discontinuo, a la otra.",
+        "net": "Quién con quién",
+        "uneven": "Desigualdad",
+        "uneven_hint": "Con 0 % todas las personas son igual de solicitadas. Cuanto más alto el valor, más amistades van a parar a unos pocos.",
+        "links": "Amistades",
+        "person": "Persona elegida",
+        "other": "Otra persona",
+        "make": "Crear amistad",
+        "end": "Romper amistad",
+        "undo": "Deshacer cambios",
+        "dice": "Otra ciudad"
+      },
+      "status": {
+        "chosen": "Amigos de la persona elegida: {{own}}; sus amigos tienen de media {{theirs}}.",
+        "nobody": "La persona elegida no tiene amigos.",
+        "crowd": "De {{people}} personas, con menos que sus amigos: {{fewer}}; con más: {{more}}; con los mismos: {{same}}.",
+        "equal": "Todos los que tienen amigos tienen el mismo número. Por eso nadie queda por debajo de sus amigos.",
+        "exception": "Una excepción: aquí hay más personas por encima de sus amigos que por debajo.",
+        "alone": "Sin amigos y sin contar: {{alone}}."
+      },
+      "figures": {
+        "title": "Amigos de media",
+        "mean": "por persona",
+        "listed": "por nombre en todas las listas",
+        "each": "entre los amigos de una persona",
+        "drawn_title": "Sorteo",
+        "drawn": "Sorteos",
+        "drawn_people": "Amigos de los sorteados",
+        "drawn_friends": "Amigos de sus amigos"
+      },
+      "model": {
+        "intro": "Las personas son signos, las amistades son líneas, y cada amistad vale para ambos. Solo cuentan quienes tienen al menos un amigo. El razonamiento es del sociólogo Scott Feld, de 1991, y se llama paradoja de la amistad.",
+        "mean": "Primero la media corriente: cada persona cuenta una vez.",
+        "listed": "Ahora cada persona anota a sus amigos. Quien tiene cinco amigos está en cinco listas y cuenta cinco veces con su cinco; de ahí el cuadrado. Por eso la media de todos los nombres es más alta, y tanto más cuanto más desigual es el reparto de las amistades. Solo si todos tienen el mismo número de amigos coinciden las dos medias.",
+        "eight": "Con las ocho chicas hay 20 nombres en las listas. Las nombradas suman 60 amigas, es decir, 3,0 por nombre. Por chica son solo 2,5.",
+        "each": "También se puede calcular primero la media de los amigos de cada persona y luego la media de todas las personas. Cada amistad aporta dos fracciones que juntas nunca dan menos de 2. Así que tampoco esta media queda nunca por debajo de la corriente. Con las ocho chicas es 2,99.",
+        "most": "Ambas son afirmaciones sobre medias. Que además la mayoría tenga menos amigos que sus amigos no se deduce forzosamente, pero es lo habitual. En la ciudad de 40 personas, tal como aparece al principio, les pasa a 34. Allí cada persona tiene 4,0 amigos y los amigos de una persona, 8,2 de media.",
+        "exception": "El propio Feld dio un contraejemplo: seis personas, cuatro de las cuales tienen más amigos que sus amigos de media. Consideraba que esos casos están cuidadosamente construidos y no son lo que cabe esperar en la vida.",
+        "buswait_link": "La misma trampa en la parada, donde uno se topa más a menudo con los intervalos largos que con los cortos:",
+        "smallworld_link": "Lo que también consiguen las amistades:"
+      },
+      "symbols": {
+        "mu": "amigos por persona, de media",
+        "x": "número de amigos de la persona i",
+        "n": "número de personas con al menos un amigo",
+        "F": "amigos por nombre en todas las listas, de media",
+        "sigma": "dispersión del número de amigos (desviación típica)",
+        "G": "media, sobre todas las personas, de lo que tienen sus amigos de media",
+        "ab": "número de amigos de las dos personas que une una amistad; se suma sobre todas las amistades"
+      },
+      "computed": {
+        "count": "El navegador hace la lista de amigos de cada persona y cuenta. Si alguien queda por debajo de la media de sus amigos se decide con números enteros, para que un empate no se pierda al redondear. No hay ninguna aproximación.",
+        "town": "La ciudad se sortea. Cada una de las 40 personas recibe un peso, que baja del primer puesto al último, y para empezar un amigo. Después se sortean parejas según el peso hasta repartir todas las amistades. Al ponerlo en marcha, el navegador saca una persona cualquiera y luego a uno de sus amigos, hasta 1000 veces.",
+        "left_out": "Se omite por qué la gente se hace amiga. Los amigos de una persona suelen conocerse entre sí, y a los populares les gusta tratar con populares. Eso cambia cuántas personas quedan por debajo de sus amigos. Tampoco hay amistades de un solo lado."
+      },
+      "sweet": {
+        "answer": "Porque quienes tienen muchos amigos aparecen en muchos círculos de amigos. Quien tiene 40 amigos está en 40 listas; quien tiene uno, en una. Por eso en su círculo los populares están sobrerrepresentados, y su media suele quedar por encima del número de usted.",
+        "you": "Eso no dice nada de usted. A la mayoría le pasaría lo mismo en su lugar. Pero no vale para cada persona: quien tiene muchísimos amigos queda por encima de ellos.",
+        "bars_people": "de las chicas",
+        "bars_names": "de los nombres de las listas",
+        "caption": "Marketville, en porcentaje. Se cuentan 146 chicas con al menos una amistad mutua, según Feld 1991.",
+        "marketville": "Feld tomó datos de un estudio sobre escuelas estadounidenses que James Coleman había publicado en 1961. El 26 % de las chicas de Marketville tenía cuatro amigas o más, pero suyos eran el 45 % de los nombres de las listas. Por chica eran 2,7 amigas; por nombre, 3,4. Menos que sus amigas de media tenían 80 chicas, más tenían 41 y las mismas, 25.",
+        "facebook": "En mayo de 2011 se hizo el recuento de Facebook, entonces con 721 millones de personas activas. El 92,7 % tenía menos amigos que sus amigos de media. No se debe solo a unos pocos gigantes: el 83,6 % tenía también menos que el amigo de en medio, si se ordenan los amigos por su número.",
+        "use": "La trampa se puede aprovechar. Quien busca personas bien conectadas sin conocer la red sortea a una persona cualquiera y le pide que nombre a alguien de su círculo de amigos. Reuven Cohen, Shlomo Havlin y Daniel ben-Avraham propusieron en 2003 elegir así a quién vacunar. En sus cálculos hacían falta entonces muchas menos vacunas que eligiendo al azar.",
+        "flu": "Nicholas Christakis y James Fowler observaron la gripe en 744 estudiantes de Harvard a finales de 2009. Entre quienes habían sido nombrados como amigos, los diagnósticos médicos llegaron, según la estimación, 14,7 días antes que entre los elegidos al azar. Con los síntomas comunicados por ellos mismos fueron solo 3,2 días.",
+        "epidemic_link": "Cómo viaja una gripe cuando cualquiera puede encontrarse con cualquiera:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "friendsfriends": {
+          "listed": {
+            "title": "Ocho chicas: 3,0 por nombre",
+            "setting": "Las ocho chicas de Marketville, sin cambios.",
+            "reads": "La media de todos los nombres de las listas.",
+            "why": "Comprueba el recuento de las listas. A mano: 20 nombres con 60 amigas en total, 60/20 = 3,0."
+          },
+          "each": {
+            "title": "Ocho chicas: 2,99 por círculo de amigas",
+            "setting": "Las ocho chicas de Marketville, sin cambios.",
+            "reads": "Para cada chica, la media de sus amigas; luego, la media de todo ello.",
+            "why": "Comprueba la segunda media. Feld redondea por el camino y da 2,99; exactamente son 2,9896. Se admite un 0,1 %."
+          },
+          "fewer": {
+            "title": "Cinco de ocho quedan por debajo",
+            "setting": "Las ocho chicas de Marketville, sin cambios.",
+            "reads": "Cuántas chicas tienen menos amigas que sus amigas de media.",
+            "why": "Comprueba la comparación persona por persona. Feld nombra a Betty, Jane, Pam, Dale y Tina: son 5."
+          },
+          "star": {
+            "title": "Uno conoce a todos: 8,2",
+            "setting": "La estrella: una persona con nueve amigos que solo la conocen a ella.",
+            "reads": "Para cada persona, la media de sus amigos; luego, la media de todo ello.",
+            "why": "Comprueba el caso extremo. A mano: nueve personas tienen un amigo con 9 y una tiene amigos con 1, así que (81 + 1)/10 = 8,2."
+          },
+          "exception": {
+            "title": "La excepción: cuatro de seis quedan por encima",
+            "setting": "Las seis personas, sin cambios.",
+            "reads": "Cuántas personas tienen más amigos que sus amigos de media.",
+            "why": "Comprueba que la regla sobre la mayoría admite una excepción. Cuatro tienen 3 amigos; sus amigos, 2,67 de media."
+          },
+          "marketville": {
+            "title": "146 chicas: 3,4 por nombre",
+            "setting": "Las chicas de Marketville según su número de amigas, tomado de la figura de Feld.",
+            "reads": "La media de todos los nombres de las listas.",
+            "why": "Comprueba la fórmula con datos reales. A mano: 1302/388 = 3,36, que Feld redondea a 3,4. Se admite un 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "friendsfriends_x": "número de amigos de la persona i",
+        "friendsfriends_y": "amigos de los amigos de la persona i, de media",
+        "friendsfriends_n": "número de personas",
+        "friendsfriends_F": "amigos por nombre en todas las listas, de media",
+        "friendsfriends_G": "media, sobre todas las personas, de lo que tienen sus amigos de media",
+        "friendsfriends_N": "personas con menos amigos que sus amigos de media",
+        "friendsfriends_M": "personas con más amigos que sus amigos de media",
+        "friendsfriends_k": "número de amigas",
+        "friendsfriends_Nk": "número de chicas con k amigas"
+      }
+    }
+  }
+}

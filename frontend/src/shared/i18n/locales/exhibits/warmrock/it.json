@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "warmrock": {
+      "at": {
+        "tunnel": "Una galleria passa in piano sotto una montagna, da valle a valle. Sopra il suo centro ci sono 2450 m di roccia, tanti quanti sopra la galleria di base del San Gottardo. Sulla vetta fa freddo. E laggiù?",
+        "page": "Faccia passare il termometro nella galleria. Poi cambi la montagna: scavi di più le valli, oppure le riempia. Sotto la vetta la temperatura cambia, benché sopra ci sia altrettanta roccia."
+      },
+      "view_scene": "Una montagna tra due valli, in sezione: verso il basso la roccia è più calda, le linee di uguale temperatura si inarcano sotto la vetta e nella galleria c’è un termometro",
+      "view_tunnel": "Temperatura lungo la galleria: con i valori iniziali la regola pratica sta molto sopra la montagna",
+      "view_depth": "Temperatura secondo la profondità sotto la vetta, con la regola pratica, sotto un terreno piano e in questa montagna",
+      "scene": {
+        "open": "all’aperto"
+      },
+      "chart": {
+        "rule": "regola pratica: 3 °C ogni 100 m",
+        "flat": "terreno piano, alto uguale, con pari roccia",
+        "rock": "questa montagna",
+        "along": "percorso in galleria, km",
+        "depth": "profondità sotto la vetta, km",
+        "caption": "La temperatura in galleria, da valle a valle. Il punto è il termometro. Dove la galleria è all’aperto le linee mancano."
+      },
+      "play": {
+        "title": "Attraverso la montagna con il termometro",
+        "hint": "Riempia le valli e guardi salire la temperatura sotto la vetta.",
+        "fill": "Riempire le valli",
+        "place": "Punto nella galleria",
+        "place_hint": "Misurato da una delle valli. La vetta è al centro.",
+        "depth": "Profondità sotto la vetta",
+        "depth_hint": "Nella galleria di base del San Gottardo sono al massimo 2450 m.",
+        "relief": "Vetta sopra la valle",
+        "relief_hint": "La vetta resta a 3000 m, la valle scende. Con 0 tutto è piano.",
+        "width": "Da valle a valle",
+        "width_hint": "Più le valli sono vicine, più raffreddano la montagna.",
+        "flow": "Calore dal basso",
+        "flow_hint": "La media dei continenti è da 65 a 71, secondo la fonte.",
+        "conducts": "Conducibilità della roccia",
+        "conducts_hint": "Se la roccia conduce bene, basta una piccola differenza per portare su il calore.",
+        "caption": "Più è rossa, più la roccia è calda. Le linee sottili uniscono i punti di uguale temperatura, con i loro gradi al bordo. La montagna è disegnata {{times}} volte più ripida di com’è, la galleria molto troppo spessa.",
+        "tiles": "In questo punto",
+        "rock_tile": "roccia in galleria",
+        "per_tile": "in più ogni 100 m di roccia",
+        "cover_tile": "roccia sopra",
+        "top_tile": "al suolo, in alto",
+        "air_tile": "aria alla galleria",
+        "gradient_tile": "in più ogni 100 m, molto in basso",
+        "tunnel_tile": "galleria sul mare",
+        "hectare_tile": "calore attraverso un ettaro",
+        "status": {
+          "here": "Sotto {{cover}} m di roccia qui ci sono {{rock}} °C. La regola pratica darebbe {{rule}} °C.",
+          "cooler": "Sotto un terreno piano, alto uguale e con altrettanta roccia, sarebbero {{flat}} °C: la montagna si raffredda attraverso le sue valli.",
+          "warmer": "Sotto un terreno piano, alto uguale e con altrettanta roccia, sarebbero {{flat}} °C: la montagna accanto tiene caldo questo punto.",
+          "same": "Sotto un terreno piano, alto uguale e con altrettanta roccia, farebbe altrettanto caldo.",
+          "open": "Qui la galleria è all’aperto, perché la valle è scavata più in basso. L’aria ha {{air}} °C in media annua."
+        }
+      },
+      "sweet": {
+        "answer": "Molto sotto una vetta alta fa caldo, ma meno di quanto dica la regola pratica. Sotto 2450 m di roccia darebbe 69,0 °C. In questo modello sono 37,3 °C, cioè solo 1,7 °C ogni 100 m. Le ragioni sono due.",
+        "caption": "In verticale sotto la vetta. La linea punteggiata è la profondità della Sua galleria.",
+        "rock": "La prima è la roccia. La regola pratica è una media. Qui si calcola con 60 mW per metro quadrato dal basso e una roccia che conduce bene. Molto in basso ne vengono 2 °C ogni 100 m, e sotto un terreno piano sarebbero 44,5 °C. Se la roccia conducesse solo due terzi, il terreno piano seguirebbe esattamente la regola pratica.",
+        "shape": "La seconda è la forma. Il calore cerca l’uscita, e una montagna è fredda anche ai fianchi. Perciò sotto la vetta mancano altri 7,2 °C. Sotto il fondovalle è il contrario: con 850 m di roccia sono 24,8 °C invece di 22,9 °C. Più le valli sono strette e profonde, più l’effetto è forte. Con 10 km da valle a valle e 2000 m di altezza restano sotto la vetta 28,0 °C.",
+        "energy": "Per quanto calda sia la roccia, di calore ne arriva poco. Attraverso un intero ettaro salgono qui 600 W, quanto consumano sei lampadine da 100 W.",
+        "link_permafrost": "Dove lo stesso calore dal basso decide fino a che profondità il suolo è gelato:"
+      },
+      "model": {
+        "intro": "Dall’interno della Terra sale di continuo calore, pochissimo, ma dappertutto. Attraversa la roccia solo se in basso fa più caldo che in alto. Quanto più caldo, dipende dalla roccia.",
+        "flow": "Di quanto sale la temperatura a ogni metro: il calore dal basso, diviso per la conducibilità della roccia. 0,06 W per metro quadrato e 3,0 W/(m·K) danno 0,02 °C al metro, cioè 2 °C ogni 100 m.",
+        "flat": "Sotto un terreno piano questo si aggiunge alla temperatura del suolo. Con 0,03 °C al metro è la regola pratica.",
+        "sides": "Sotto una montagna non basta. La sua superficie è curva, e in alto è più fredda che in basso: nell’atmosfera standard l’aria perde 6,5 °C a ogni chilometro di altezza. A 3000 m ha −4,5 °C. Qui il suolo ha dappertutto la temperatura di quest’aria.",
+        "laplace": "In ogni pezzo di roccia entra tanto calore quanto ne esce. Se la temperatura si incurva verso l’alto in una direzione, nell’altra deve incurvarsi verso il basso.",
+        "wave": "Una soluzione. La prima parte è il terreno piano. La seconda è l’onda che la montagna vi imprime. Si spegne con la profondità: su ogni tratto di 1/k, che è 3,2 km con le valli a 20 km, ne resta un buon terzo.",
+        "numbers": "Molto sotto la montagna e la valle fa perciò quasi lo stesso caldo. Al livello di questa galleria non ancora: 37,3 °C sotto la vetta, 24,8 °C sotto la valle.",
+        "real": "Le montagne vere se ne discostano. Per la galleria di base del San Gottardo il geofisico Ladislaus Rybach calcolò dapprima come qui: all’asciutto, in una sezione, con gli stessi valori per calore e roccia, ma con le altezze vere e con temperature del suolo ricavate da misure. Ne vennero al massimo circa 38 °C. Il suo modello completo prevedeva 43 °C, con un errore medio di circa 4 °C. Wikipedia indica fino a 46 °C. Nella galleria del Sempione se ne aspettavano al massimo 42 °C e se ne misurarono fino a 56 °C. Nel traforo del Monte Bianco si misurarono 29,8 °C e, un buon chilometro e mezzo più avanti, dove entrava molta acqua, solo 11,5 °C.",
+        "left_out": "È l’acqua a cambiare di più il quadro. Dove filtra attraverso le fessure porta via calore. Per una zona bagnata del San Gottardo Rybach prevedeva un calo da 43 a circa 26 °C. Mancano qui anche il calore che nasce nella roccia stessa, il sollevamento e l’erosione delle Alpi, che portano su roccia calda, il freddo delle glaciazioni, i cambi di roccia e le valli davanti e dietro la sezione.",
+        "link_cellar": "Come l’estate e l’inverno entrano nel suolo:",
+        "link_core": "Che cosa c’è molto più in basso:"
+      },
+      "computed": {
+        "how": "Sono tutte formule, senza passi nel tempo. I manuali impostano l’onda in modo che valga per colline basse. Qui è il contrario: la montagna è esattamente la linea su cui la soluzione è calda come l’aria. Allora vale anche per montagne alte.",
+        "mountain": "La montagna che ne viene: una vetta più aguzza della valle. La sua altezza non dipende dal calore. Solo l’altezza del suolo sopra un punto viene cercata, dimezzando.",
+        "sources": "L’onda si trova nel manuale di Turcotte e Schubert, qui secondo un lavoro di R. A. Ketcham del 2025. I valori per calore e roccia sono di Rybach. Scelti sono la vetta a 3000 m, i 1600 m di altezza sulla valle e i 20 km da valle a valle. Che l’onda si spenga così con la profondità segue da un’equazione del secondo ordine."
+      },
+      "symbols": {
+        "G": "di quanto sale la temperatura con la profondità",
+        "q": "calore che viene dal basso",
+        "K": "conducibilità termica della roccia",
+        "T": "temperatura della roccia",
+        "TB": "temperatura al suolo, sopra",
+        "D": "roccia sopra",
+        "x": "percorso attraverso la montagna, dalla vetta",
+        "z": "altezza sul livello medio dell’onda",
+        "T0": "temperatura dell’aria a quel livello",
+        "beta": "di quanto si raffredda l’aria con l’altezza",
+        "C": "altezza dell’onda",
+        "k": "numero d’onda: 2π diviso la distanza delle valli",
+        "u": "altezza della vetta sul livello medio",
+        "H": "altezza della vetta sulla valle"
+      }
+    },
+    "checks": {
+      "cases": {
+        "warmrock": {
+          "flow": {
+            "title": "60 mW in buona roccia: 2 °C ogni 100 m",
+            "setting": "Terreno piano, 60 mW per metro quadrato dal basso, roccia con 3,0 W/(m·K).",
+            "reads": "«in più ogni 100 m, molto in basso», per dieci per un chilometro.",
+            "why": "Verifica che l’aumento sia il calore dal basso diviso per la conducibilità. Entrambi i valori stanno nel lavoro sul San Gottardo."
+          },
+          "rule": {
+            "title": "La regola pratica: 3 °C ogni 100 m",
+            "setting": "Terreno piano, 1000 m di profondità, 90 mW per metro quadrato, roccia con 3,0 W/(m·K).",
+            "reads": "«in più ogni 100 m di roccia».",
+            "why": "Verifica con quale calore dal basso questa roccia dà la regola pratica."
+          },
+          "summit": {
+            "title": "A 3000 m ci sono −4,5 °C",
+            "setting": "La montagna iniziale, sotto la vetta.",
+            "reads": "«al suolo, in alto».",
+            "why": "Confronta l’aria sulla vetta con l’atmosfera standard: 15 °C al mare, 6,5 °C in meno a ogni chilometro."
+          },
+          "hills": {
+            "title": "Colline dolci secondo il manuale",
+            "setting": "Vetta 400 m sopra la valle, 40 km da valle a valle, galleria 2450 m sotto la vetta.",
+            "reads": "«roccia in galleria».",
+            "why": "Confronta l’onda con la formula di Turcotte e Schubert. Vale per colline basse; è ammesso uno scarto fino allo 0,3 %."
+          },
+          "gotthard": {
+            "title": "Una sezione asciutta al San Gottardo: 38 °C",
+            "setting": "La montagna iniziale, sotto la vetta.",
+            "reads": "«roccia in galleria».",
+            "why": "Confronta con il punto più alto di una curva stampata, letto a mezzo grado. Vale per le altezze vere e per temperature del suolo ricavate da misure; qui c’è una sola onda, di altezza e larghezza scelte. È ammesso il 3 %."
+          },
+          "valley": {
+            "title": "Sotto il fondovalle: 24,8 °C",
+            "setting": "La montagna iniziale, il termometro all’inizio della galleria.",
+            "reads": "«roccia in galleria».",
+            "why": "Verifica la forma della montagna e l’onda dall’altro lato.",
+            "step": "Vetta e valle stanno sulla stessa linea z = C·e^(kz)·cos kx. In alto cos kx = 1, in basso −1. Con H come somma delle due altezze segue per la valle w = H / (e^(kH) + 1). Questo dà C, e C dà la temperatura alla profondità d."
+          }
+        }
+      },
+      "symbols": {
+        "warmrock_G": "di quanto sale la temperatura con la profondità",
+        "warmrock_q": "calore che viene dal basso",
+        "warmrock_K": "conducibilità termica della roccia",
+        "warmrock_T": "temperatura in questo punto",
+        "warmrock_T0": "temperatura dell’aria al livello medio dell’onda",
+        "warmrock_beta": "di quanto si raffredda l’aria con l’altezza",
+        "warmrock_d": "profondità della galleria sotto quel livello",
+        "warmrock_dT": "di quanto sale la temperatura su 100 m",
+        "warmrock_h": "altezza sul mare",
+        "warmrock_h0": "altezza delle colline sul livello medio",
+        "warmrock_lambda": "distanza da valle a valle",
+        "warmrock_C": "altezza dell’onda",
+        "warmrock_w": "profondità del fondovalle sotto il livello medio",
+        "warmrock_H": "altezza della vetta sulla valle"
+      }
+    }
+  }
+}

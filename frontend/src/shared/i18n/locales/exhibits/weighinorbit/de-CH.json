@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "weighinorbit": {
+      "names": {
+        "scale": "Waage",
+        "chair": "Schwingstuhl"
+      },
+      "view_scene": "Dieselbe Person zweimal: auf einer Waage und in einem Stuhl, der zwischen zwei Federn schwingt",
+      "view_chart": "Die Dauer einer Schwingung über der Masse der Person im Stuhl",
+      "chart": {
+        "swing": "eine Schwingung in s",
+        "mass": "Masse der Person in kg",
+        "caption": "Die Linie ist die Formel, nach der der Stuhl abliest. Die Ringe sind Gewichte, die 1966 auf einem Prototyp für die NASA geschwungen haben. Nach der Messung kommt die Person als Punkt dazu; die gestrichelte Linie führt zur Anzeige."
+      },
+      "at": {
+        "float": "Auf einer Umlaufbahn fallen Person und Waage gemeinsam um die Erde. Keine drückt auf die andere, und die Waage zeigt null. Trotzdem will man wissen, ob jemand auf einem langen Flug abnimmt.",
+        "chair": "Daneben steht ein Stuhl zwischen zwei Federn. Er wird zur Seite gezogen, losgelassen und schwingt hin und her. Was kann das über die Kilogramm verraten?"
+      },
+      "play": {
+        "title": "Eine Person, zwei Messgeräte",
+        "hint": "Lesen Sie zuerst die Waage ab, und starten Sie dann den Stuhl. Danach wiederholen Sie es auf dem Mond und auf der Erde: Was ändert sich, was bleibt?",
+        "where": "Ort",
+        "where_orbit": "Umlaufbahn",
+        "where_moon": "Mond",
+        "where_earth": "Erde",
+        "person": "Masse der Person",
+        "person_hint": "Je mehr Masse, desto träger geht der Stuhl hin und her.",
+        "swings": "Gestoppte Schwingungen",
+        "swings_hint": "Die Uhr läuft über so viele Schwingungen, dann wird geteilt. Der Prototyp konnte 1 bis 7 zählen, am besten bewährten sich 3.",
+        "loose": "Loses im Körper",
+        "loose_hint": "So viel von der Person sitzt nicht fest, etwa Organe oder Fettgewebe. Wie viel es wirklich ist, wissen wir nicht: Der Wert ist frei wählbar.",
+        "own": "Eigener Takt des Losen",
+        "own_hint": "So oft pro Sekunde würde das Lose schwingen, wenn der Rest des Körpers stillhielte. Straffe Gurte machen den Takt schneller. Ist nichts lose, hat dieser Regler keine Wirkung.",
+        "caption": "Links steht oder schwebt die Person an der Waage, rechts sitzt sie im Stuhl. Die Uhr läuft von Durchgang zu Durchgang durch die Mitte. Loses ist als Fleck im Bauch gezeichnet, sein Vorsprung vor dem Stuhl dreifach vergrössert.",
+        "scale_tile": "Die Waage zeigt",
+        "chair_tile": "Der Stuhl zeigt",
+        "swing_tile": "Eine Schwingung dauert",
+        "late_tile": "So viel mehr, wenn man von Hand 0.1 s zu spät stoppt",
+        "sag_tile": "So weit zöge der Stuhl seine Federn, wenn er daran hinge",
+        "status": {
+          "held": "Die Waage zeigt {{scale}} kg. Der Stuhl wird noch festgehalten.",
+          "let_go": "Losgelassen. Die Uhr startet beim ersten Durchgang durch die Mitte.",
+          "timed": "Die Uhr läuft: Schwingung {{number}} von {{total}}.",
+          "done": "Der Stuhl zeigt {{chair}} kg, die Waage {{scale}} kg.",
+          "hardly": "Das Lose im Körper verfälscht den Stuhl um weniger als 0.1 kg.",
+          "too_much": "Das sind beim Stuhl {{extra}} kg zu viel, weil Loses im Körper mitschwingt."
+        }
+      },
+      "sweet": {
+        "answer": "Man fragt nicht, wie schwer die Person drückt, sondern wie träge sie ist. Drücken kann sie nur, wo etwas sie auf eine Unterlage presst. Träge ist sie überall: Je mehr Masse, desto langsamer kehrt der Stuhl um. Darum misst man die Zeit und rechnet sie in Kilogramm um.",
+        "swing": "Eine Schaukel an Seilen taugt dafür nicht. Auf der Erde schwingt sie für Kind und Eltern fast im gleichen Takt, denn dort zieht die Schwerkraft, und die zieht an doppelter Masse doppelt so stark. In der Umlaufbahn kehrt die Schaukel gar nicht zurück. Es braucht eine Kraft, die nicht nach der Masse fragt: die Federn.",
+        "why": "Wozu der Aufwand? Die erste Besatzung der Raumstation Skylab verlor 1973 in einem Monat 3 bis 6 Pfund, also rund 1.4 bis 2.7 kg. Gemessen wurde das mit einem solchen Stuhl. Das Gerät der NASA auf der Internationalen Raumstation zieht stattdessen mit gleichmässiger Kraft und misst, wie schnell die Person in Fahrt kommt. Auch das ist Trägheit."
+      },
+      "model": {
+        "intro": "Zwei Federn ziehen den Stuhl zur Mitte zurück, und zwar umso stärker, je weiter er weg ist. Die Schwerkraft kommt in dieser Rechnung nicht vor, denn der Stuhl rollt waagrecht.",
+        "swing": "So lange dauert eine Schwingung. Mit 75 kg auf dem Stuhl sind es 1.82 s. Bewegt sich viermal so viel Masse, dauert es doppelt so lange. Wie weit der Stuhl ausschwingt, spielt keine Rolle.",
+        "weigh": "Dieselbe Formel, nach der Masse aufgelöst: So liest der Stuhl ab.",
+        "loose": "Ein Mensch ist aber kein Gewichtsstein. Organe und Fettgewebe rutschen ein wenig nach. In diesem Modell hängt ein Teil des Körpers an einer eigenen Feder und schwingt etwas weiter aus als der Stuhl.",
+        "too_much": "Dadurch zieht das Lose stärker am Stuhl, als es zu seiner Masse passt, und die Anzeige wird zu gross. Mit 10 kg im eigenen Takt von 2 Hz zeigt der Stuhl 75.8 statt 75 kg. Bei 4 Hz sind es nur 0.2 kg zu viel. Darum wird man straff angegurtet.",
+        "water": "Wie arg es werden kann, zeigte 1966 ein Versuch mit einem Behälter, der teils mit Wasser gefüllt war. Er wog 8.6 kg, der Stuhl las 10.9 kg ab. Im Modell passt das, wenn das Wasser im Behälter von selbst mit rund 1.8 Hz schwappt.",
+        "hang": "Und wenn man den Stuhl auf der Erde einfach an seine Federn hängt? Er würde im selben Takt schwingen. Aber schon im Stillstand zöge er die Federn lang.",
+        "sag": "Diese Strecke hängt von der Schwerkraft ab: Mit 75 kg sind es auf der Erde 82 cm, auf dem Mond 14 cm und in der Umlaufbahn null. So arbeitet eine Federwaage, und darum versagt sie dort. Die Zeit bleibt an allen drei Orten gleich.",
+        "float_link": "Warum in der Umlaufbahn nichts drückt, obwohl die Schwerkraft dort fast so stark ist wie am Boden:"
+      },
+      "computed": {
+        "prototype": "Die Zahlen des Stuhls stammen von einem Prototyp, den Lockheed 1966 für die NASA gebaut und auf der Erde erprobt hat. Er trug Gewichte bis 250 Pfund, und drei Schwingungen wurden auf Tausendstelsekunden gestoppt.",
+        "set": "Zwei Messungen stellen den Stuhl ein: leer und mit 113.4 kg. Daraus folgen 1020 N/m für beide Federn zusammen und 10.2 kg für den leeren Stuhl. Einzeln geprüft ergaben die Federn 998 N/m, das sind 2 % weniger.",
+        "curve": "Zwischen diesen beiden Punkten liest die Formel bis zu 0.6 kg zu viel ab. Der Prototyp folgt ihr also nicht ganz. Seine Erbauer lasen das Gewicht aus einer Tabelle ab, die sie an ihre Messungen angepasst hatten.",
+        "two": "Mit Losem schwingen zwei Dinge aneinander. Diese Gleichung hat zwei Lösungen, eine langsame und eine schnelle gemeinsame Schwingung. Die Seite rechnet nur mit der langsamen und lässt die Reibung weg.",
+        "late": "So viel macht ein Fehler beim Stoppen aus. Mit 75 kg und 3 Schwingungen sind es für 0.1 s rund 3.2 kg, mit nur einer Schwingung fast 10 kg. Die 0.1 s von Hand sind angenommen.",
+        "skylab": "Auf Skylab war die Messung laut einer Darstellung auf einer Website der NASA bei sorgfältiger Ausführung auf 0.1 % genau. Bei 75 kg sind das 75 g. Dafür müsste man bei diesem Stuhl drei Schwingungen auf 2.4 Tausendstelsekunden genau stoppen.",
+        "left_out": "Weggelassen sind: die Reibung, durch die der Stuhl allmählich zur Ruhe kommt, das Atmen, die Masse der Federn und der Rückstoss auf die Raumstation. Die Person hält still. Auf Skylab hielten die Astronauten beim Messen den Atem an."
+      },
+      "symbols": {
+        "T": "Dauer einer Schwingung, hin und zurück",
+        "M0": "Masse des leeren Stuhls",
+        "m": "Masse der Person",
+        "K": "Steifigkeit beider Federn zusammen",
+        "mA": "Masse, die der Stuhl anzeigt",
+        "mL": "Masse des losen Teils",
+        "f": "Schwingungen des Stuhls pro Sekunde",
+        "fL": "Schwingungen des losen Teils pro Sekunde, wenn der Rest stillhält",
+        "s": "Dehnung der Federn im Stillstand",
+        "g": "Schwerkraft am Ort",
+        "m1": "Masse des Gewichts beim Einstellen",
+        "T1": "Dauer einer Schwingung mit diesem Gewicht",
+        "T0": "Dauer einer Schwingung mit leerem Stuhl",
+        "M1": "Masse von allem, was fest ist, samt Stuhl",
+        "omega": "Kreisfrequenz der gemeinsamen Schwingung, 2π mal die Schwingungen pro Sekunde",
+        "b": "Abkürzung für die zweite Zeile",
+        "omegaL": "Kreisfrequenz des losen Teils allein",
+        "dm": "Fehler der Masse",
+        "dt": "Fehler der gestoppten Zeit",
+        "n": "Zahl der gestoppten Schwingungen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "weighinorbit": {
+          "springs": {
+            "title": "Zwei Federn, einzeln geprüft: 998 N/m",
+            "setting": "Der Prototyp von 1966, eingestellt mit dem leeren Stuhl und mit 250 Pfund.",
+            "reads": "Zwei Federn zu 2.85 Pfund Kraft pro Zoll ergeben zusammen 998 N/m. Aus den Schwingungen folgen 1020 N/m.",
+            "why": "Prüft, ob die Steifigkeit stimmt, mit der die Seite rechnet: Sie stammt aus gestoppten Zeiten, der Vergleichswert aus angehängten Gewichten. Erlaubt sind 2.5 %, denn der Wert der Federn hat nur drei Stellen.",
+            "step": "Der Bericht nennt die Steifigkeit einer Feder. Dass sich beide addieren und dass ein Pfund Kraft pro Zoll 175 N/m sind, ist unser Schritt."
+          },
+          "hundred": {
+            "title": "100 Pfund, drei Schwingungen: 4.422 s",
+            "setting": "Ein Gewicht von 45.4 kg auf dem Stuhl des Prototyps.",
+            "reads": "Der Bericht hat 4.422 s gemessen. Die Formel gibt 4.402 s.",
+            "why": "Diese Messung wurde nicht zum Einstellen gebraucht. Der Unterschied von 0.5 % ist grösser als die Streuung der Uhr: Der Prototyp folgt der Formel nicht ganz."
+          },
+          "people": {
+            "title": "Zwei Menschen: 29.5 kg Unterschied",
+            "setting": "Zwei Versuchspersonen mit 130.4 und 195.4 Pfund. Eingestellt wird hier die schwerere, 88.6 kg.",
+            "reads": "Drei Schwingungen dauerten 5.037 s und 5.980 s. Der Stuhl liest daraus einen Unterschied von 29.8 kg ab.",
+            "why": "Prüft das Ablesen an Menschen statt an Gewichten. Erlaubt sind 1.2 %.",
+            "step": "Beide trugen dasselbe Gurtzeug, das mitschwang. Im Unterschied der beiden Anzeigen fällt seine Masse weg."
+          },
+          "blade": {
+            "title": "70 kg auf einem Sägeblatt: 18.7 s",
+            "setting": "Eine Unterrichtsaufgabe der NASA: Ein Sägeblatt schwingt mit 50 g in 0.5 s hin und her. Wie lange dauert es mit 70 kg?",
+            "reads": "1400-mal so viel Masse, also 37.4-mal so viel Zeit.",
+            "why": "Prüft, dass die Zeit mit der Wurzel der Masse wächst. «Einstellen» setzt die 70 kg in den Stuhl der Seite, dessen Federn viel steifer sind."
+          },
+          "loose": {
+            "title": "10 kg lose: Der Stuhl zeigt 75.8 kg",
+            "setting": "75 kg, davon 10 kg lose mit einem eigenen Takt von 2 Hz.",
+            "reads": "Das Lose zieht am Stuhl wie 10.8 kg.",
+            "why": "Prüft die Lösung für zwei verbundene Schwingungen auf einem zweiten Weg.",
+            "step": "Der Bericht sagt nur, dass Loses die Schwingung verlängert. Wie stark, folgt aus der Bewegungsgleichung des losen Teils. Sie wird hier so oft eingesetzt, bis sich nichts mehr ändert."
+          },
+          "moon": {
+            "title": "Auf dem Mond: ein Sechstel",
+            "setting": "75 kg auf der Waage, auf dem Mond.",
+            "reads": "Eine Federwaage zeigt dort ein Sechstel, also 12.5 kg.",
+            "why": "Prüft die Waage. Die Seite rechnet mit 1.625 m/s² und kommt auf 12.4 kg, denn die Mondschwere ist nicht ganz ein Sechstel der irdischen."
+          }
+        }
+      },
+      "symbols": {
+        "weighinorbit_K": "Steifigkeit beider Federn zusammen",
+        "weighinorbit_k": "Steifigkeit einer Feder",
+        "weighinorbit_m1": "Masse des Gewichts beim Einstellen",
+        "weighinorbit_T1": "Dauer einer Schwingung mit diesem Gewicht",
+        "weighinorbit_T0": "Dauer einer Schwingung mit leerem Stuhl",
+        "weighinorbit_T": "Dauer einer Schwingung",
+        "weighinorbit_M0": "Masse des leeren Stuhls",
+        "weighinorbit_m": "Masse der Person oder des Gewichts",
+        "weighinorbit_mab": "Massen der beiden Personen",
+        "weighinorbit_Tab": "Dauer einer Schwingung mit der einen und der anderen Person",
+        "weighinorbit_blade_T2": "Dauer einer Schwingung mit der Person",
+        "weighinorbit_blade_T1": "Dauer einer Schwingung mit der kleinen Masse",
+        "weighinorbit_blade_m2": "Masse der Person",
+        "weighinorbit_blade_m1": "kleine Masse",
+        "weighinorbit_mA": "Masse, die der Stuhl anzeigt",
+        "weighinorbit_mL": "Masse des losen Teils",
+        "weighinorbit_f": "Schwingungen des Stuhls pro Sekunde",
+        "weighinorbit_fL": "Schwingungen des losen Teils pro Sekunde, wenn der Rest stillhält",
+        "weighinorbit_mW": "Anzeige der Waage",
+        "weighinorbit_g": "Schwerkraft am Ort",
+        "weighinorbit_gE": "Schwerkraft auf der Erde"
+      }
+    }
+  }
+}

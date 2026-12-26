@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "cablereel": {
+      "view_reel": "Corte del carrete: las capas del cable, coloreadas según su temperatura, y el aparato al lado",
+      "view_chart": "Gráfico: las temperaturas del cable a lo largo del tiempo",
+      "view_bars": "Barras: lo que el cable soporta de forma permanente con cero a seis capas en el carrete",
+      "view": {
+        "air": "Aire: {{c}} °C",
+        "device": "Aparato",
+        "off": "desenrollado: {{m}} m, {{c}}"
+      },
+      "chart": {
+        "hottest": "punto más caliente",
+        "outer": "capa exterior",
+        "off": "desenrollado",
+        "temperature": "Temperatura en °C",
+        "time": "Tiempo en min"
+      },
+      "bars": {
+        "layers": "Capas en el carrete",
+        "device": "Aparato: {{watts}} W"
+      },
+      "at": {
+        "reel": "Un carrete con 50 m de cable alargador. En él está enchufado un aparato que necesita mucha corriente. El cable se puede desenrollar por completo, o se deja sin más el resto en el carrete.",
+        "page": "Aquí ve el carrete cortado. Cada círculo es el cable en sección, y su color muestra la temperatura. Elija cuántas capas quedan en el carrete y encienda."
+      },
+      "play": {
+        "title": "El carrete con corriente",
+        "hint": "Encienda y observe las capas del medio. Después desenrolle el cable y compare.",
+        "caption": "Corte por la mitad superior del carrete: abajo el núcleo abierto, encima las capas. En un segundo pasan 12 minutos.",
+        "chart_caption": "Desde la temperatura del aire. A trazos: 60 °C, la temperatura que el conductor de este cable puede tener de forma permanente. La línea vertical es el momento de arriba.",
+        "watts": "Potencia del aparato",
+        "watts_hint": "Figura en la placa de características. Varios aparatos en el mismo carrete se suman.",
+        "layers": "Capas en el carrete",
+        "layers_hint": "Seis capas son los 50 m enteros. Con 0 está todo desenrollado.",
+        "room_c": "Temperatura del aire",
+        "room_c_hint": "Cuanto más fresco el aire, más soporta el cable. Aun así, el enchufe y la toma ponen un límite.",
+        "bears": "El cable soporta de forma permanente",
+        "rest": "Temperatura final, si es inferior a 160 °C",
+        "lasting": "60 °C alcanzados tras",
+        "amps": "Corriente",
+        "heat": "Calor en todo el cable",
+        "lost": "Tensión que se queda en el cable"
+      },
+      "status": {
+        "start": "Aún no pasa corriente. El cable está en todas partes a {{room}} °C, como el aire.",
+        "warm": "Tras {{min}} min, el punto más caliente está a {{hot}}.",
+        "warm_hot": "Tras {{min}} min, el punto más caliente está a {{hot}}. De forma permanente solo podría estar a 60 °C.",
+        "rest": "Tras {{min}} min ya casi no se calienta más. El punto más caliente está a {{hot}}.",
+        "rest_hot": "Tras {{min}} min ya casi no se calienta más. El punto más caliente está a {{hot}}, más de los 60 °C permitidos.",
+        "short": "Tras {{min}} min se alcanzan los 160 °C. Aquí termina el modelo."
+      },
+      "verdict": {
+        "wound": "Así enrollado, el cable soporta en el modelo {{now}} W de forma permanente; desenrollado del todo, {{free}} W.",
+        "unrolled": "Desenrollado del todo, el cable soporta en el modelo {{free}} W de forma permanente.",
+        "no_rest": "Con {{watts}} W sigue calentándose hasta llegar a 160 °C."
+      },
+      "model": {
+        "intro": "La corriente calienta cualquier cable. Cuánto se calienta depende de lo bien que se libra del calor. El modelo sigue, en cada capa del carrete, lo que entra y lo que sale.",
+        "heat": "El calor que produce la corriente en un metro de cable. La corriente va y vuelve, de ahí el 2. Con el doble de corriente se produce cuatro veces más calor. El paréntesis dice que el cobre caliente conduce peor.",
+        "balance": "A la izquierda está la rapidez con que se calienta la capa k. A la derecha, lo que aporta la corriente, lo que pasa al aire y lo que aportan o quitan las dos capas vecinas. Solo la capa interior y la exterior ceden algo al aire. Para todas las demás esa parte es cero."
+      },
+      "computed": {
+        "cable": "El cable es un H05VV-F con tres conductores de 1,5 mm², según la hoja de datos de Klaus Faber AG: 13,3 Ω por kilómetro y conductor, 8,2 mm de grosor, 16 A en aire a 30 °C con 60 °C como máximo en el conductor. De ahí se deduce cuánto calor cede desenrollado. El PVC conduce el calor con 0,2 W/(K·m), según la tabla de la norma IEC 60287.",
+        "reel": "El carrete es un supuesto: un núcleo abierto de 155 mm de diámetro y 13 vueltas una al lado de otra. Así los 50 m ocupan seis capas.",
+        "volts": "También desenrollado, el cable se queda con algo de tensión. Con 2000 W son unos 12 V de 230 V en 50 m. Si el cable está caliente, son más.",
+        "solved": "El ordenador calcula todas las capas juntas en pasos de 10 segundos, hasta ocho horas. La temperatura final sale directamente de un sistema de ecuaciones. A 160 °C el cálculo se detiene: el PVC solo puede estar tan caliente lo que dura un cortocircuito.",
+        "left_out": "No se incluyen: las paredes laterales del carrete, los enchufes, el sol o una manta encima, los huecos entre las vueltas ni el interruptor térmico. En el modelo el aparato toma siempre la misma corriente, aunque falte algo de tensión."
+      },
+      "sweet": {
+        "answer": "Porque las capas interiores no tocan el aire. Cada metro de cable produce calor, enrollado o no. Si está libre, lo cede por todo su contorno. En el carrete, el calor de todas las capas tiene que salir por la interior y la exterior. Con aire a 30 °C, el cable desenrollado soporta en el modelo 3680 W de forma permanente; con seis capas en el carrete, solo 1010 W.",
+        "bars_caption": "Lo que soporta el cable en el modelo de forma permanente, según el número de capas en el carrete. La línea a trazos es el aparato del principio.",
+        "skin": "Se puede contar en la piel del cable. Alrededor de un cable libre mide algo más de 3 diámetros. Si está tendido junto a sí mismo en una capa, el modelo solo cuenta el ancho plano arriba y abajo, en total 2. Cada capa más trae calor nuevo, pero no piel nueva.",
+        "share": "La parte de la corriente del cable desenrollado que quedaría si solo contara la piel: el 80 % con una capa, el 33 % con seis. Pero el calor también tiene que atravesar las capas. Por eso en el modelo es el 27 % con seis capas.",
+        "table": "Los electricistas usan una tabla de la norma DIN VDE 0298-4. Para una a cinco capas permite el 80, 61, 49, 42 y 38 % de la corriente. El modelo de esta página llega al 80, 56, 43, 36 y 31 %. A partir de dos capas es más estricto que la norma.",
+        "slow": "Lo traicionero es lo despacio que ocurre. Con 2000 W, el punto más caliente está a 46 °C a los 10 minutos, por encima de 60 °C a los 20 minutos y a 160 °C a los 146 minutos. La capa exterior, la que se podría tocar, está entonces solo a 121 °C.",
+        "runaway": "El cobre caliente conduce peor, y por eso la misma corriente calienta más un cable caliente. Por encima de 1840 W, el carrete lleno ya no se estabiliza en el modelo por debajo de 160 °C. Con 3500 W no habría ninguna temperatura final: el calor crece más deprisa de lo que encuentra la salida.",
+        "coil": "¿Actúa el carrete como un electroimán? Apenas. La corriente va y vuelve por el mismo cable, y los dos campos magnéticos casi se anulan. Es el calor.",
+        "real": "Muchos carretes llevan dos cifras, por ejemplo 1000 W enrollado y 3500 W desenrollado. A menudo llevan un interruptor térmico; el del fabricante Brennenstuhl corta a unos 65 °C. La Inspección Federal suiza de Corriente de Alta Intensidad (ESTI) escribe sobre los carretes en las obras que, con potencias grandes, el cable debe desenrollarse por completo y que deben seguirse las indicaciones del fabricante en la placa de características. El cable de esta página es para el hogar y la oficina; para las obras, el mismo boletín lo considera inadecuado.",
+        "fuse": "Lo que corta cuando la propia corriente es demasiado grande:",
+        "downjacket": "Por qué una envoltura no calienta y aun así conserva el calor:",
+        "powerline": "Por qué las líneas largas necesitan alta tensión:"
+      },
+      "symbols": {
+        "P": "calor en un metro de cable",
+        "R": "resistencia de un conductor por metro, 0,0133 a 20 °C",
+        "I": "corriente",
+        "alpha": "aumento de la resistencia por grado, 0,00393",
+        "T": "temperatura del cable",
+        "Tk": "temperatura de la capa k, contada desde dentro",
+        "t": "tiempo",
+        "C": "calor que necesita un metro de cable para un grado, 81",
+        "G": "lo que un metro de la capa k cede al aire por grado: 0,084 dentro y fuera, si no, cero",
+        "TL": "temperatura del aire",
+        "K": "lo que pasa de capa a capa por metro y grado, 0,2",
+        "UV": "tensión que se queda en el cable",
+        "L": "longitud del cable, 50",
+        "f": "parte de la corriente del cable desenrollado",
+        "n": "número de capas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "cablereel": {
+          "one": {
+            "title": "Una capa: 80 %",
+            "setting": "Una capa en el carrete, aire a 30 °C.",
+            "reads": "Lo que el cable soporta de forma permanente, dividido entre los 3680 W del desenrollado.",
+            "why": "La norma da 0,80, el modelo llega a 0,798. Ambos dicen: tendido junto a sí mismo, el cable pierde parte de su piel."
+          },
+          "three": {
+            "title": "Tres capas: 49 %",
+            "setting": "Tres capas en el carrete, aire a 30 °C.",
+            "reads": "Lo que el cable soporta de forma permanente, dividido entre 3680 W.",
+            "why": "Con 0,433, el modelo es un 12 % más estricto que la norma. En él, la capa del medio no toca nada de aire."
+          },
+          "five": {
+            "title": "Cinco capas: 38 %",
+            "setting": "Cinco capas en el carrete, aire a 30 °C.",
+            "reads": "Lo que el cable soporta de forma permanente, dividido entre 3680 W.",
+            "why": "Aquí la distancia con la norma es la mayor: el modelo llega a 0,311, un 18 % menos."
+          },
+          "coiled": {
+            "title": "La etiqueta: 1000 W enrollado",
+            "setting": "Las seis capas en el carrete, aire a 30 °C.",
+            "reads": "Lo que el cable soporta de forma permanente.",
+            "why": "El modelo llega a 1012 W. La etiqueta es de un carrete con 40 m de cable de goma, pero la misma cifra figura también en carretes con solo 10 m. Así que la buena coincidencia es en parte suerte."
+          },
+          "unrolled": {
+            "title": "La etiqueta: 3500 W desenrollado",
+            "setting": "Todo desenrollado, aire a 30 °C.",
+            "reads": "Lo que el cable soporta de forma permanente.",
+            "why": "El modelo llega a 3680 W. Son los 16 A de la hoja de datos por 230 V. El fabricante se queda algo por debajo. La etiqueta es de un carrete con 40 m de cable de goma."
+          },
+          "alone": {
+            "title": "Una capa durante diez minutos",
+            "setting": "Una capa en el carrete, 2000 W, aire a 30 °C.",
+            "reads": "La temperatura de la capa tras 10 minutos.",
+            "why": "Comprueba el cálculo en pasos pequeños con un caso que se resuelve con una fórmula.",
+            "step": "Una sola capa no tiene vecinas. De su balance quedan el calor de la corriente y dos lados hacia el aire. La solución es una función exponencial. Tras 600 s son 39,1 °C."
+          }
+        }
+      },
+      "symbols": {
+        "cablereel_f": "parte de la corriente del cable desenrollado",
+        "cablereel_TL": "temperatura del aire",
+        "cablereel_alpha": "aumento de la resistencia por grado, 0,00393",
+        "cablereel_C": "calor que necesita un metro de cable para un grado, 81",
+        "cablereel_Pn": "potencia que el cable soporta de forma permanente con n capas",
+        "cablereel_P0": "potencia que soporta de forma permanente desenrollado",
+        "cablereel_P": "potencia que el cable soporta de forma permanente",
+        "cablereel_U": "tensión de la red, 230",
+        "cablereel_I6": "corriente con la que la más caliente de seis capas llega a 60 °C",
+        "cablereel_I0": "corriente con la que el cable desenrollado llega a 60 °C",
+        "cablereel_T": "temperatura de la capa",
+        "cablereel_a": "calentamiento en el primer instante",
+        "cablereel_b": "rapidez con que cede el calentamiento",
+        "cablereel_t": "tiempo desde el encendido, 600",
+        "cablereel_q": "calor por metro de cable a 20 °C, 2,01",
+        "cablereel_G": "lo que un metro desenrollado cede al aire por grado, 0,263"
+      }
+    }
+  }
+}

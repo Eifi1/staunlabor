@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "herdimmunity": {
+      "view": "{{people}} fős város, ebből védtelen: {{open}}; most beteg: {{ill}}, már volt beteg: {{had}}",
+      "view_hundred": "Oszlopok: száz járványból hány érte el a védtelenek mekkora részét",
+      "hundred_axis": "megbetegedett védtelenek, %",
+      "chart": {
+        "view": "Az immunisak szükséges aránya R₀-lal eleinte meredeken nő, majd lassan közelít a 100 %-hoz",
+        "axis_share": "szükséges immunis, %",
+        "axis_r0": "fertőzések emberenként, R₀",
+        "flu": "Influenza, további",
+        "measles": "Kanyaró"
+      },
+      "at": {
+        "town": "Egy 1600 fős város. A zöld négyzetek be vannak oltva, a kék pontok nincsenek. Egy védtelen ember elkapja a kanyarót, és megfertőz másokat, azok megint másokat.",
+        "do": "Indítsa el a járványt. Aztán emelje az oltottak arányát, amíg a láncok meg nem szakadnak. Végül lakjanak a védtelenek egymás közelében."
+      },
+      "play": {
+        "title": "Megszakad a lánc?",
+        "hint": "Indítás után a járvány körről körre halad. A kocka másik járványt sorsol ugyanabban a városban. A „Végére” gomb azonnal megmutatja a kimenetelt.",
+        "caption": "Zöld négyzetek: oltottak. Kék pontok: védtelenek. Piros: most beteg, vonallal attól, aki megfertőzte. Gyűrűk: volt beteg, és most immunis. Aki a szélen lakik, annak a szemközti szélen is vannak szomszédai.",
+        "dice": "Másik járvány",
+        "to_end": "Végére",
+        "measles": "Kanyaró",
+        "flu": "Influenza",
+        "r0": "Fertőzőképesség R₀",
+        "r0_hint": "Ennyi embert fertőz meg átlagosan egy beteg, amíg senki sem immunis. A jelek: 15 a kanyaró, 1,3 a szezonális influenza. Az 1,3-et akkor mérték, amikor sokan már immunisak voltak.",
+        "vaccinated": "Oltottak",
+        "vaccinated_hint": "A modellben az oltás teljesen véd. Aki nincs beoltva, védtelennek számít.",
+        "clustered": "Egymás közelében",
+        "clustered_hint": "A védtelenek ekkora része lakik négy csoportban. 0 %-nál mindenki véletlenszerűen szétszórva lakik.",
+        "meet": "Ki kivel találkozik?",
+        "neighbours": "főleg szomszédokkal",
+        "anyone": "bárkivel egyformán"
+      },
+      "status": {
+        "start": "A védtelenek száma {{all}}, egyikük beteg. Egy beteg fertőző érintkezései közül kezdetben átlagosan {{met}} jut védtelenre.",
+        "fades": "Ez kevesebb egynél: a legtöbb lánc hamar megszakad.",
+        "even": "Ez éppen egy: többnyire kicsi marad.",
+        "grows": "Ez több egynél: nagy járvány lehet belőle.",
+        "gap": "Az egyszerű képlet szerint elég az oltott, de a védtelenek egymás közelében laknak.",
+        "round": "{{round}}. kör: új beteg {{fresh}}, eddig összesen {{sofar}} a {{all}} védtelenből.",
+        "over": "Vége. A védtelenek száma {{all}}, közülük beteg volt {{ill}}, megúszta {{spared}}.",
+        "all": "Vége. Mind a {{all}} védtelen beteg volt."
+      },
+      "figures": {
+        "title": "Ugyanaz a város, száz járvány",
+        "threshold": "Szükséges immunis, 1 − 1/R₀",
+        "mean": "Beteg védtelenek, átlagosan",
+        "small": "Egytized alatti járványok",
+        "caption": "Száz járványból: balra a kicsik, jobbra azok, amelyek szinte minden védtelent elértek. Az Ön járványának oszlopa keretet kap, amint véget ért."
+      },
+      "model": {
+        "intro": "Egy betegnek valahány fertőző érintkezése van. Ha egy ilyen érintkezés védtelen embert ér, az megbetegszik. Ha oltottat vagy olyat, aki már átesett a betegségen, a lánc ott véget ér. Ezt a védelmet, amely az oltatlanokra is kiterjed, nyájimmunitásnak nevezik.",
+        "threshold": "Ha senki sem immunis, egy ember átlagosan R₀ másikat fertőz meg. Ha az emberek p része immunis, ebből R₀·(1 − p) marad. Ha ez 1 alatt van, a betegek körről körre fogynak. Feltesszük, hogy mindenki mindenkivel egyforma gyakran találkozik.",
+        "threshold_numbers": "Kanyarónál többnyire 12 és 18 közötti R₀-lal számolnak, ez 92–94 % immunist jelent. A szezonális influenzánál R₀ nem határozható meg, mert sokan korábbi influenzától vagy oltástól immunisak. Ezen immunitás ellenére egy ember átlagosan még 1,3 másikat fertőzött meg (megbízhatósági tartomány: 1,2 és 1,4 között). A még védtelenek közül tehát további 23 %-nak kellene immunissá válnia, 17 és 29 % között. R₀ a kanyarónál is függ attól, hogyan élnek az emberek, és más-más módszer másképp becsüli.",
+        "effect": "Ha egy oltás nem véd meg mindenkit, aki megkapja, több oltott kell, mint immunis. Ha E kisebb p_c-nél, az sem elég, ha mindenkit beoltanak.",
+        "effect_numbers": "Egy példa feltételezett számmal: ha 100 oltottból 95 válna immunissá, R₀ = 15 mellett valamivel több mint 98 %-ot kellene beoltani 93 % helyett. A fenti városban az oltás teljesen véd, tehát E = 1.",
+        "met": "Ha a védtelenek egymás közelében laknak, gyakrabban találkoznak más védtelenekkel. Ekkor nem a városon belüli arányuk számít, hanem az, hogy egy beteg érintkezéseiből mennyi jut rájuk.",
+        "met_numbers": "A 95 %-ban oltott városban, R₀ = 15 mellett egy betegnek 0,73 érintkezése van védtelenekkel, ha azok szétszórva laknak, és 4,53, ha négy csoportban. Az oltottak száma mindkét esetben ugyanannyi. A négy csoport szélsőséges eset, mi választottuk.",
+        "epidemic_link": "Hogyan nő és apad egy hullám, ha bárki bárkivel egyformán találkozik:"
+      },
+      "symbols": {
+        "r0": "egy beteg által okozott fertőzések, átlagosan, ha senki sem immunis",
+        "p": "az immunisak aránya",
+        "pc": "az immunisak szükséges aránya",
+        "vc": "az oltottak szükséges aránya",
+        "e": "az oltottak közül immunissá válók aránya",
+        "r": "egy beteg fertőző érintkezései védtelenekkel, átlagosan kezdetben",
+        "q": "az érintkezések közül a védtelenekre jutó rész",
+        "pk": "pontosan k fertőző érintkezés valószínűsége",
+        "k": "egy beteg fertőző érintkezéseinek száma",
+        "euler": "Euler-féle szám, 2,718"
+      },
+      "computed": {
+        "town": "A város 40-szer 40 helyből álló négyzet. Aki főleg szomszédokkal találkozik, annak 10 érintkezéséből 8 a környező 48 emberre jut, a többi bárkire. Ezeket a számokat és a négy csoportot mi választottuk, nem mérésből valók.",
+        "lot": "Hogy egy betegnek hány fertőző érintkezése van, azt sorsoljuk, R₀ átlaggal. Ezután minden érintkezéshez kisorsoljuk, kit ér.",
+        "hundred": "A böngésző minden várost százszor számol végig, mindig más első beteggel és más érintkezésekkel. A kocka ezen a száz járványon megy végig sorban.",
+        "mean": "A védtelenekkel való érintkezések száma az összes védtelen átlaga kezdetben. Egy csoport közepén több. Ráadásul ugyanazzal a szomszéddal kétszer is lehet találkozni, ezért valamivel kevesebben betegszenek meg, mint amennyit ez a szám sejtet.",
+        "left_out": "Sok minden kimarad: az oltások, amelyek védelme nem teljes vagy gyengül, a betegség hossza, a családok, az iskolák és az utazás. Az sem szerepel, hogy a betegek otthon maradnak, és hogy egyesek sokkal több emberrel találkoznak, mint mások."
+      },
+      "sweet": {
+        "answer": "A fertőzési láncok az oltottaknál véget érnek. Ha elég az oltott, egy beteg átlagosan egynél kevesebb védtelennel érintkezik. A lánc ekkor többnyire megszakad, mielőtt a többi védtelenhez érne.",
+        "town": "A fenti városban, kanyaróval és szétszórt védtelenekkel ez sokáig keveset segít: 80 % oltottnál száz járvány átlagában a védtelenek 83 %-a még megbetegszik. 90 %-nál 13 %, 95 %-nál már csak 3 %.",
+        "caption": "A görbe fölött elég az immunis, ha mindenki egyforma gyakran találkozik. Vastagon: az influenza és a kanyaró tartománya. Az influenzánál ez az arány a már meglévő immunitáshoz adódik hozzá. A zöld pont az Ön városa.",
+        "clusters": "De az arány önmagában nem elég. Ha ebben a modellben 95 % oltottnál minden védtelen a négy csoportban lakik, átlagosan 85 %-uk betegszik meg 3 % helyett. Ez szélsőséges eset, a csoportokat és az érintkezéseket mi választottuk: egy beteg ott mintegy 6-szor annyi védtelennel találkozik. Ha viszont mindenki egyforma gyakran találkozik, a csoportok alig változtatnak valamin.",
+        "truelove": "Shaun Truelove és munkatársai 2019-ben kiszámolták ezt a kanyaróra, R₀ = 15 és 95 % immunis mellett: az erős csoportosulás az emberenkénti fertőzéseket 0,75-ről 1,29-re, vagyis csak 1,7-szeresére, a szükséges immunitást 93-ról 96 %-ra emelte. Ohiót idézik fel, ahol 2014-ben egy amis közösségben 380 ember kapott kanyarót, noha az egész államban az óvodások több mint 92 %-a be volt oltva.",
+        "who": "Kanyaróra az Egészségügyi Világszervezet legalább 95 %-ot ad meg, két adag oltással. Arra is figyelmeztet, hogy a magas országos átlag elrejtheti az egyes közösségek hiányait.",
+        "friends_link": "Miért számítanak itt többet a sok kapcsolattal rendelkezők:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "herdimmunity": {
+          "measles": {
+            "title": "Kanyaró: 93 % immunis",
+            "setting": "R₀ = 15. A gomb hozzá 94 % oltottat állít be, épp fölötte.",
+            "reads": "Az immunisak aránya, amelytől egy beteg átlagosan egynél kevesebb embert fertőz meg.",
+            "why": "A küszöböt ellenőrzi. Kézzel: 14/15 = 0,9333, a forrás 93 %-ra kerekít. A megengedett eltérés 0,5 %."
+          },
+          "flu": {
+            "title": "Influenza: további 23 %",
+            "setting": "Emberenként 1,3 fertőzés, noha egy részük már immunis. A gomb hozzá 24 % oltottat állít be, épp fölötte; a város ekkor a még védteleneket jelenti.",
+            "reads": "A még védtelenek azon aránya, amelynek ezen felül immunissá kell válnia, hogy egy beteg átlagosan egynél kevesebb embert fertőzzön meg.",
+            "why": "Ugyanazt a képletet ellenőrzi kis fertőzőképességnél. Az 1,3 Chowelltől és munkatársaitól való. Kézzel: 0,3/1,3 = 0,2308, a Wikipédia táblázata 23 %-ra kerekít. A megengedett eltérés 0,5 %."
+          },
+          "met": {
+            "title": "95 % oltott: 0,75 érintkezés",
+            "setting": "R₀ = 15, 95 % oltott, szétszórva, és mindenki egyforma gyakran találkozik.",
+            "reads": "Egy beteg fertőző érintkezéseiből hány jut védtelenre, a városban megszámolva.",
+            "why": "A városbeli számolást ellenőrzi. Senki sem találkozik önmagával, ezért 1600-ból 80 helyett 1599-ből 79 a védtelen, vagyis 0,741. A megengedett eltérés 2 %."
+          },
+          "clusters": {
+            "title": "Egymás közelében: 93 helyett 96 %",
+            "setting": "R₀ = 15. A csoportosulás miatt egy beteg 1,72-szer annyi védtelennel találkozik, Truelove és munkatársai szerint.",
+            "reads": "Az immunisak szükséges aránya ilyen csoportosulásnál.",
+            "why": "Az egymás közelében lakó védtelenek küszöbét ellenőrzi. Kézzel: 1 − 1/25,8 = 0,961. A megengedett eltérés 0,5 %."
+          },
+          "wave": {
+            "title": "Oltás nélkül: 80 % betegszik meg",
+            "setting": "R₀ = 2, senki sincs beoltva, mindenki egyforma gyakran találkozik.",
+            "reads": "A megbetegedők aránya, a száz járvány közül az egytizednél többet elérők átlagában.",
+            "why": "A kisorsolt járványokat ellenőrzi a hullám végének képletével, amely szerint r = 0,797. A képlet nem ismer véletlenül korán megszakadó láncokat, ezért ezek nem számítanak bele. A megengedett eltérés 1 %."
+          },
+          "who": {
+            "title": "A WHO 95 %-a",
+            "setting": "R₀ = 18, a kanyaró tartományának felső vége, és 95 % oltott.",
+            "reads": "Az immunisak szükséges aránya a legnagyobb fertőzőképességnél.",
+            "why": "A küszöböt az Egészségügyi Világszervezet céljával veti össze. Kézzel: 17/18 = 0,944, épp a kerek 95 % alatt. A megengedett eltérés 1 %."
+          }
+        }
+      },
+      "symbols": {
+        "herdimmunity_R0": "egy beteg által okozott fertőzések, átlagosan, ha senki sem immunis",
+        "herdimmunity_pc": "az immunisak szükséges aránya",
+        "herdimmunity_v": "az oltottak aránya",
+        "herdimmunity_R": "egy beteg fertőző érintkezései védtelenekkel, átlagosan",
+        "herdimmunity_pcs": "az immunisak szükséges aránya, ha a védtelenek egymás közelében laknak",
+        "herdimmunity_phi": "hányszor gyakrabban jut egy érintkezés védtelenre, mint ha szétszórva laknának",
+        "herdimmunity_r": "azok aránya, akik a végén átestek a betegségen",
+        "herdimmunity_Rp": "egy beteg által okozott fertőzések kezdetben, átlagosan, ha egy rész már immunis",
+        "herdimmunity_extra": "a még védtelenek azon aránya, amelynek ezen felül immunissá kell válnia"
+      }
+    }
+  }
+}

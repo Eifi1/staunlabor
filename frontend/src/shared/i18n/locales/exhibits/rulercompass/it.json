@@ -1,0 +1,143 @@
+{
+  "experiments": {
+    "rulercompass": {
+      "view_halve": "Un angolo con le linee trovate dimezzando e, tratteggiata, la linea a un terzo",
+      "view_approach": "L’angolo trovato dopo ogni dimezzamento: ora sopra, ora sotto il terzo, sempre più vicino",
+      "view_ruler": "Una riga con due tacche posata su un cerchio e sulla retta prolungata",
+      "view_paper": "Un foglio quadrato con l’angolo in basso a sinistra ripiegato su una piega",
+      "view_dial": "Un quarto di cerchio con tutti i gradi interi; linee lunghe ai multipli di 9°",
+      "names": {
+        "angle": "Angolo",
+        "found": "Trovato",
+        "halvings": "Dimezzamenti"
+      },
+      "at": {
+        "tools": "Sul tavolo ci sono un compasso e una riga senza graduazione. Con questi si può dividere in due ogni angolo. In tre parti uguali, non tutti.",
+        "here": "Qui dimezza un angolo più e più volte e vede quanto si avvicina al terzo. Poi ricorre a un aiuto che l’antica regola non permette: due tacche sulla riga oppure un foglio di carta piegato. Così funziona."
+      },
+      "play": {
+        "title": "Cerchi il terzo",
+        "hint": "Scelga in alto con che cosa cercare. Sposti da sé, oppure lasci scorrere.",
+        "way": "Strumenti",
+        "ways": {
+          "halve": "Riga e compasso",
+          "ruler": "Riga con tacche",
+          "paper": "Carta"
+        },
+        "start_halve": "Continui a dimezzare",
+        "start_ruler": "Adatti la riga",
+        "start_paper": "Adatti il foglio",
+        "angle": "Angolo",
+        "angle_hint": "L’angolo da dividere in tre parti uguali.",
+        "steps": "Dimezzamenti",
+        "steps_hint": "Ognuno dimezza l’angolo fra le ultime due linee.",
+        "mark": "Posto della prima tacca",
+        "mark_hint": "Distanza dal vertice dell’angolo, sulla retta prolungata. La riga passa sempre per il punto in cui il lato superiore incontra il cerchio.",
+        "corner": "Posto dell’angolo del foglio",
+        "corner_hint": "Dove l’angolo del foglio cade sulla prima piega, misurato dal bordo sinistro.",
+        "caption_halve": "In grassetto l’angolo e l’ultima linea; due piccoli archi di compasso si incrociano su di essa. Tratteggiato è il vero terzo.",
+        "caption_approach": "L’angolo trovato dopo 1–8 dimezzamenti; tratteggiato, il terzo.",
+        "caption_ruler": "La prima tacca sta sulla retta. La seconda deve cadere proprio sull’anellino, dove la riga entra nel cerchio.",
+        "caption_paper": "L’angolo del foglio sta sulla prima piega. Il punto del bordo sinistro che era sulla seconda piega deve cadere sul lato dell’angolo.",
+        "status": {
+          "halve": "Dimezzamenti: {{steps}}. Si trovano {{found}}°; un terzo sarebbe {{third}}°. Su un cerchio di 5 cm di raggio la linea è fuori di {{off}} mm.",
+          "ruler_misses": "Dalla retta al cerchio la riga misura {{between}} cm; le sue tacche distano 5 cm. Non combacia ancora.",
+          "ruler_fits": "Le due tacche combaciano. La riga sta a {{found}}°, un terzo di {{angle}}°.",
+          "paper_misses": "L’angolo del foglio sta sulla prima piega, ma il secondo punto è ancora a {{off}} cm dal lato.",
+          "paper_fits": "I due punti stanno sulle loro linee. Dal vecchio angolo del foglio al nuovo la direzione è {{found}}°, un terzo di {{angle}}°.",
+          "can": "Per {{angle}}° esiste anche una via esatta con soli riga e compasso.",
+          "cannot": "Con soli riga e compasso non esiste alcuna via esatta per {{angle}}°."
+        }
+      },
+      "model": {
+        "halving": "Dimezzare si può sempre: due archi di compasso uguali, centrati su punti delle due linee ugualmente lontani dal vertice, si incrociano esattamente a metà. Qui si dimezza sempre l’angolo fra le ultime due linee.",
+        "series": "L’angolo dopo n dimezzamenti. Ciò che manca al terzo si dimezza ogni volta, ma non diventa mai zero.",
+        "steps": "Ogni passo con riga e compasso fa incrociare rette e cerchi. Per calcolare il punto d’incontro bastano le quattro operazioni e radici quadrate.",
+        "root": "Ecco com’è fatta una lunghezza nuova: p e q si ottengono dalle lunghezze già presenti con le quattro operazioni.",
+        "third": "Disegnare un angolo vuol dire disegnare il suo coseno come lunghezza. Il coseno di un angolo e quello del suo terzo sono legati fra loro.",
+        "triple": "c è il coseno del terzo. Compare alla terza potenza.",
+        "sixty": "Il coseno di 60° è un mezzo. Si cerca allora il coseno di 20°, circa 0,9397.",
+        "cubic": "L’equazione per il terzo di 60°. Nessuna frazione la soddisfa.",
+        "degree": "Una catena di radici quadrate porta a numeri la cui equazione più semplice ha grado 1, 2, 4, 8 e così via. L’equazione per 20° ha grado 3 e non si può semplificare, perché nessuna frazione la soddisfa. Il 3 in quella serie non c’è. Perciò nessuna costruzione porta al terzo di 60°.",
+        "ruler": "Con la riga a tacche, l’anellino sul cerchio è lontano dalla prima tacca quanto dal vertice. Nascono così due triangoli isosceli. Il primo ha l’angolo β alla tacca e al vertice, il secondo l’angolo 2β nei suoi due punti sul cerchio.",
+        "neusis": "L’angolo è esterno al triangolo grande formato da tacca, vertice e punto superiore del cerchio. È grande quanto i suoi angoli alla tacca e al cerchio messi insieme.",
+        "paper": "Con la carta, la piegatura combacia quando i due punti stanno sulle loro linee. Tre triangoli rettangoli uguali riempiono allora l’angolo, tutti con la punta nel vecchio angolo del foglio. Di fronte alla punta ognuno ha un lato lungo quanto la distanza fra le pieghe.",
+        "fold": "Il posto x in cui l’angolo del foglio deve cadere sulla prima piega e la distanza h fra le pieghe danno il terzo."
+      },
+      "computed": {
+        "closed": "Sono tutte formule dirette. Per la riga la pagina calcola quanto c’è lungo di essa dalla retta al cerchio, per la carta dove la piegatura porta il secondo punto. Se mancano meno di 0,005 cm, vale come combaciante. Il cerchio ha 5 cm di raggio, le pieghe distano 3 cm.",
+        "degrees": "Un teorema noto dice se un angolo si può dividere esattamente in tre con riga e compasso: 360°/N si può se, e solo se, N non è divisibile per 3. Per i gradi interi ne segue che si può con i multipli di 9° e con nessun altro. Da 1° a 90° sono 10 su 90.",
+        "left_out": "Qui le linee non hanno spessore e nulla scivola. Dopo l’ottavo dimezzamento, a 60° mancano sul cerchio solo 0,07 mm. In un disegno nessuno lo vede; è la matematica a chiedere la via esatta. Della sua dimostrazione qui si racconta solo l’idea."
+      },
+      "sweet": {
+        "answer": "Perché riga e compasso danno solo radici quadrate. Per dimezzare basta una radice quadrata. Il terzo richiede in generale la soluzione di un’equazione di terzo grado, e nessuna catena di radici quadrate, per quanto lunga, la dà. Non manca dunque l’abilità: una via per tutti gli angoli non esiste.",
+        "some": "Con alcuni angoli si può comunque. Un angolo retto si lascia dividere in tre, perché 30° si possono disegnare direttamente. Con 60° non si può. E chi dimezza abbastanza volte si avvicina al terzo quanto vuole, ma non lo centra mai esattamente.",
+        "caption": "I gradi interi da 1° a 90°. Linee lunghe: divisibili esattamente in tre con riga e compasso. Sono 10, i multipli di 9°.",
+        "more": "Due tacche sulla riga o un foglio di carta bastano invece per ogni angolo di questa pagina. Entrambi risolvono equazioni di terzo grado, perché due cose devono combaciare insieme: le due tacche o i due punti. Quella posizione si trova facendo scorrere. Proprio questo l’antica regola non lo permette: ammette solo rette per due punti e cerchi intorno a un punto.",
+        "history": "La via si cercava fin dall’antichità. Nel 1837 il francese Pierre Wantzel dimostrò che non esiste. La riga con le tacche si trova nel «Libro dei lemmi», attribuito ad Archimede; che sia suo è dubbio. La piegatura è di H. Abe e fu pubblicata nel 1980.",
+        "bridges_link": "Un’altra via di cui si può dimostrare che non esiste:",
+        "linkage_link": "Una linea retta senza alcuna riga:"
+      },
+      "symbols": {
+        "theta": "Angolo da dividere in tre",
+        "beta": "Angolo fra riga e retta",
+        "a": "Angolo dopo n dimezzamenti",
+        "n": "Numero dei dimezzamenti",
+        "p": "Numero ottenuto dalle lunghezze presenti",
+        "q": "Secondo numero di questo tipo, non negativo",
+        "s": "Lunghezza nuova",
+        "c": "Coseno del terzo",
+        "h": "Distanza fra le pieghe",
+        "x": "Posto dell’angolo del foglio sulla prima piega, dal bordo sinistro"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rulercompass_theta": "Angolo da dividere in tre",
+        "rulercompass_c": "Coseno di 20°",
+        "rulercompass_r": "Raggio del cerchio, anche distanza fra le due tacche",
+        "rulercompass_d": "Distanza della prima tacca dal vertice",
+        "rulercompass_g": "Lunghezza sulla riga dalla retta al cerchio",
+        "rulercompass_N": "Quante volte l’angolo sta nel cerchio intero",
+        "rulercompass_x": "Secondo punto dopo la piegatura, dal bordo sinistro",
+        "rulercompass_y": "Secondo punto dopo la piegatura, dal bordo inferiore"
+      },
+      "cases": {
+        "rulercompass": {
+          "ruler": {
+            "title": "Le due tacche combaciano",
+            "setting": "Riga con tacche, angolo 60°, prima tacca a 9,397 cm dal vertice.",
+            "reads": "Lunghezza sulla riga dalla retta al cerchio.",
+            "why": "Controlla che a un terzo di 60° la riga combaci davvero: lì misura 5 cm, quanto il raggio."
+          },
+          "paper": {
+            "title": "Il secondo punto della piegatura",
+            "setting": "Carta, angolo 75°. L’angolo del foglio cade a 6,434 cm dal bordo sinistro.",
+            "reads": "Angolo sotto cui si trova il secondo punto, visto dal vecchio angolo del foglio.",
+            "why": "Controlla che il secondo punto cada sul lato a 75° quando l’angolo del foglio sta a un terzo, 25°."
+          },
+          "series": {
+            "title": "Quattro dimezzamenti",
+            "setting": "Riga e compasso, angolo 60°, 4 dimezzamenti.",
+            "reads": "Angolo trovato dopo il quarto dimezzamento.",
+            "why": "Controlla i dimezzamenti con la serie che tende a un terzo: 18,75°."
+          },
+          "cubic": {
+            "title": "La tacca e l’equazione",
+            "setting": "Riga con tacche, angolo 60°, prima tacca al posto giusto.",
+            "reads": "Distanza della prima tacca dal vertice quando combaciano entrambe.",
+            "why": "Controlla che la riga risolva l’equazione di terzo grado: 9,397 cm.",
+            "step": "Tacca, punto del cerchio e vertice formano un triangolo con due lati di lunghezza r e due angoli di 20°. Il terzo lato è 2r per il coseno di 20°. Questo coseno è la soluzione dell’equazione fra 0,9 e 1."
+          },
+          "which": {
+            "title": "Quali gradi interi si possono",
+            "setting": "Riga e compasso, angolo 72°, 1 dimezzamento. Si contano tutti i gradi interi da 1° a 90°.",
+            "reads": "Numero degli angoli divisibili esattamente in tre con riga e compasso.",
+            "why": "Controlla la regola della pagina, multipli di 9°, con il teorema su 360°/N: sono 10.",
+            "step": "72° è un quinto del cerchio, e 5 non è divisibile per 3. Per altri gradi interi si riduce la frazione gradi su 360; decide il denominatore. Infatti da un angolo di p/q del cerchio si ottiene 1/q riportandolo più volte, e viceversa."
+          }
+        }
+      }
+    }
+  }
+}

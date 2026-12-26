@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "friendsfriends": {
+      "view": "{{people}} people and {{links}} friendships, each person with their number of friends",
+      "view_marketville": "Bars for 1 to 7 friends: on the left the share of Marketville’s girls, on the right the share of the names on their lists",
+      "marketville_axis": "Number of friends",
+      "at": {
+        "class": "Eight schoolgirls, with lines between them for their friendships. Each mark says how many friends a girl has. Five of the eight have fewer than their friends have on average, only two have more.",
+        "do": "Make and end friendships, or switch to a whole town. Can you get most people to have more friends than their friends?"
+      },
+      "nets": {
+        "eight": "Eight girls",
+        "star": "Star",
+        "six": "Six people",
+        "town": "Town"
+      },
+      "play": {
+        "title": "Who has more friends?",
+        "hint": "Tap two people one after the other and change their friendship. Once started, a person is drawn again and again, and with them somebody from their circle of friends.",
+        "caption": "Round marks: fewer friends than their own friends have on average. Square ones: more. Broken outline: as many, or none at all. The ring shows the chosen person, the broken ring the other one.",
+        "net": "Who with whom",
+        "uneven": "Unevenness",
+        "uneven_hint": "At 0% everybody is equally sought after. The higher the value, the more friendships go to a few.",
+        "links": "Friendships",
+        "person": "Chosen person",
+        "other": "Other person",
+        "make": "Make friends",
+        "end": "End friendship",
+        "undo": "Undo changes",
+        "dice": "Another town"
+      },
+      "status": {
+        "chosen": "Friends of the chosen person: {{own}}; their friends have {{theirs}} on average.",
+        "nobody": "The chosen person has no friends.",
+        "crowd": "Of {{people}} people, with fewer than their friends: {{fewer}}, with more: {{more}}, with as many: {{same}}.",
+        "equal": "Everyone who has friends has the same number. So nobody is below their friends.",
+        "exception": "An exception: here more people are above their friends than below.",
+        "alone": "Without friends and not counted: {{alone}}."
+      },
+      "figures": {
+        "title": "Friends on average",
+        "mean": "per person",
+        "listed": "per name on all lists",
+        "each": "among a person’s friends",
+        "drawn_title": "Drawn",
+        "drawn": "Draws",
+        "drawn_people": "Friends of those drawn",
+        "drawn_friends": "Friends of their friends"
+      },
+      "model": {
+        "intro": "People are marks, friendships are lines, and every friendship holds for both. Only those with at least one friend are counted. The reasoning is that of the sociologist Scott Feld, from 1991, and is called the friendship paradox.",
+        "mean": "First the ordinary average: everyone counts once.",
+        "listed": "Now each person writes down their friends. Whoever has five friends is on five lists and counts five times with their five, hence the square. So the average over all names is higher, and the more so the more unevenly friendships are spread. Only if everyone has the same number of friends are the two averages equal.",
+        "eight": "With the eight girls there are 20 names on the lists. Together those named have 60 friends, so 3.0 per name. Per girl it is only 2.5.",
+        "each": "One can also first take the average of each person’s friends and then average over all people. Each friendship adds two fractions to this, which together are never less than 2. So this average, too, is never below the ordinary one. For the eight girls it is 2.99.",
+        "most": "Both are statements about averages. That most people, too, have fewer friends than their friends does not follow from them by necessity, but it is the usual case. In the town of 40 people as it first appears, it is true of 34. There a person has 4.0 friends, and a person’s friends have 8.2 on average.",
+        "exception": "Feld himself gave a counterexample: six people, four of whom have more friends than their friends have on average. He held such cases to be carefully contrived, not what one should expect in life.",
+        "buswait_link": "The same trap at the bus stop, where one meets the long gaps more often than the short ones:",
+        "smallworld_link": "What else friendships can do:"
+      },
+      "symbols": {
+        "mu": "friends per person, on average",
+        "x": "number of friends of person i",
+        "n": "number of people with at least one friend",
+        "F": "friends per name on all lists, on average",
+        "sigma": "spread of the number of friends (standard deviation)",
+        "G": "average over all people of what their friends have on average",
+        "ab": "numbers of friends of the two people a friendship joins; the sum runs over all friendships"
+      },
+      "computed": {
+        "count": "The browser makes each person’s list of friends and counts. Whether somebody is below the average of their friends is decided in whole numbers, so that a tie is not lost to rounding. Nothing is approximated.",
+        "town": "The town is drawn by lot. Each of the 40 people gets a weight, which falls from the first rank to the last, and to begin with one friend. Then pairs are drawn by weight until all friendships are given out. Once started, the browser draws any one person and then one of their friends, up to 1000 times.",
+        "left_out": "Left out is why people become friends. A person’s friends often know each other, and the popular like to befriend the popular. That changes how many people are below their friends. One-sided friendships do not occur either."
+      },
+      "sweet": {
+        "answer": "Because people with many friends turn up in many circles of friends. Whoever has 40 friends is on 40 lists, whoever has one is on one. So the popular are over-represented in your circle of friends, and that usually puts its average above your own number.",
+        "you": "It says nothing about you. Most others in your place would find the same. But it does not hold for every single person: whoever has a great many friends is above their friends.",
+        "bars_people": "of the girls",
+        "bars_names": "of the names on the lists",
+        "caption": "Marketville, in per cent. Counted are 146 girls with at least one mutual friendship, after Feld 1991.",
+        "marketville": "Feld took data from a study of American schools that James Coleman had published in 1961. Four or more friends were had by 26% of Marketville’s girls, but 45% of the names on the lists were theirs. Per girl it was 2.7 friends, per name 3.4. Fewer than their friends on average had 80 girls, more had 41, as many had 25.",
+        "facebook": "In May 2011 Facebook was counted, then 721 million active people. Of them 92.7% had fewer friends than their friends had on average. That is not only due to a few giants: 83.6% also had fewer than the middle one of their friends, when these are put in order of size.",
+        "use": "The trap can be put to use. Whoever looks for well-connected people without knowing the network draws any one person and asks them for somebody from their circle of friends. Reuven Cohen, Shlomo Havlin and Daniel ben-Avraham proposed in 2003 to choose in this way who is vaccinated. In their calculations it then took far fewer vaccinations than with a random choice.",
+        "flu": "Nicholas Christakis and James Fowler watched the flu among 744 students at Harvard in late 2009. Among those who had been named as friends, the doctors’ diagnoses came an estimated 14.7 days earlier than among those chosen at random. For symptoms the students reported themselves it was only 3.2 days.",
+        "epidemic_link": "How a flu travels when anyone can meet anyone:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "friendsfriends": {
+          "listed": {
+            "title": "Eight girls: 3.0 per name",
+            "setting": "The eight girls from Marketville, nothing changed.",
+            "reads": "The average over all names on the lists.",
+            "why": "Tests the counting of the lists. By hand: 20 names with 60 friends between them, 60/20 = 3.0."
+          },
+          "each": {
+            "title": "Eight girls: 2.99 per circle of friends",
+            "setting": "The eight girls from Marketville, nothing changed.",
+            "reads": "For each girl the average of her friends, then the average of those.",
+            "why": "Tests the second average. Feld rounds on the way and gives 2.99, exactly it is 2.9896. 0.1% is allowed."
+          },
+          "fewer": {
+            "title": "Five of eight are below",
+            "setting": "The eight girls from Marketville, nothing changed.",
+            "reads": "How many girls have fewer friends than their friends have on average.",
+            "why": "Tests the comparison person by person. Feld names Betty, Jane, Pam, Dale and Tina, so 5."
+          },
+          "star": {
+            "title": "One knows everyone: 8.2",
+            "setting": "The star: one person with nine friends who know nobody else.",
+            "reads": "For each person the average of their friends, then the average of those.",
+            "why": "Tests the most extreme case. By hand: nine people have a friend with 9, one has friends with 1, so (81 + 1)/10 = 8.2."
+          },
+          "exception": {
+            "title": "The exception: four of six are above",
+            "setting": "The six people, nothing changed.",
+            "reads": "How many people have more friends than their friends have on average.",
+            "why": "Tests that the rule for most people allows an exception. Four have 3 friends, their friends 2.67 on average."
+          },
+          "marketville": {
+            "title": "146 girls: 3.4 per name",
+            "setting": "Marketville’s girls by their number of friends, from Feld’s figure.",
+            "reads": "The average over all names on the lists.",
+            "why": "Tests the formula on real data. By hand: 1302/388 = 3.36, which Feld rounds to 3.4. 2% is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "friendsfriends_x": "number of friends of person i",
+        "friendsfriends_y": "friends of person i’s friends, on average",
+        "friendsfriends_n": "number of people",
+        "friendsfriends_F": "friends per name on all lists, on average",
+        "friendsfriends_G": "average over all people of what their friends have on average",
+        "friendsfriends_N": "people with fewer friends than their friends have on average",
+        "friendsfriends_M": "people with more friends than their friends have on average",
+        "friendsfriends_k": "number of friends",
+        "friendsfriends_Nk": "number of girls with k friends"
+      }
+    }
+  }
+}

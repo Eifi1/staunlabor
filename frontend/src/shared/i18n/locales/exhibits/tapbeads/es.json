@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "tapbeads": {
+      "at": {
+        "tap": "Cierre un grifo casi del todo. Arriba sale un hilo liso y transparente. Un palmo más abajo brilla y repiquetea: allí ya son gotas sueltas. El ojo es demasiado lento para verlas.",
+        "page": "Aquí el tiempo va cincuenta veces más despacio, y una lupa muestra el lugar donde el chorro se rompe. Usted ajusta el grosor, la velocidad y la altura de caída, y puede dar un empujón al chorro en el grifo."
+      },
+      "view_stream": "A la izquierda, el chorro desde el grifo hasta la pila con una escala; a la derecha, una lupa sobre el lugar donde se rompe en gotas",
+      "view_growth": "Curva: con qué rapidez crece una onda según su longitud en radios del chorro, con el camino de la onda que rompe el chorro",
+      "view_neck": "Dos chorros ondulados: con la onda corta el agua vuelve al cuello, con la larga sale de él",
+      "chart": {
+        "short": "demasiado corta",
+        "axis": "longitud de la onda en radios del chorro",
+        "caption": "Cuanto más alta la curva, más rápido crece una onda de esa longitud. El anillo marca la onda que rompe el chorro tal como es en el grifo; el punto, la misma onda donde el chorro se rompe. Entre ambos, la caída la ha estirado."
+      },
+      "trick": {
+        "short": "4 radios: de vuelta al cuello",
+        "long": "9 radios: hacia los vientres"
+      },
+      "play": {
+        "title": "Haga que el chorro se rompa",
+        "hint": "Abra más el grifo: ¿aguanta más el chorro? Después empújelo y busque la onda que lo rompe antes.",
+        "to_break": "Lupa a la rotura",
+        "mode": "El chorro",
+        "mode_still": "tranquilo",
+        "mode_push": "empujado",
+        "diameter": "Grosor en el grifo",
+        "speed": "Velocidad en el grifo",
+        "speed_hint": "Después el agua cae libremente y se acelera.",
+        "height": "Altura sobre la pila",
+        "wave": "Longitud de la onda en radios del chorro",
+        "wave_hint": "Medida en el grifo. Después la caída estira la onda.",
+        "ripple": "Altura de la onda en el grifo",
+        "ripple_hint": "Un micrómetro es una milésima de milímetro. Las ondas propias del agua son más de veinte mil veces más bajas.",
+        "look": "Lupa, distancia al grifo",
+        "caption": "A la izquierda, toda la caída, con el chorro dibujado demasiado grueso. A la derecha, 3 cm en su proporción real. En la realidad las gotas salen desiguales, a menudo con otras pequeñas en medio.",
+        "break": "Se rompe a los",
+        "after": "Tarda",
+        "width": "Grosor del chorro allí",
+        "drop": "Grosor de las gotas",
+        "rate": "Gotas por segundo",
+        "wave_tile": "Onda en el grifo",
+        "wave_note": "en radios del chorro",
+        "saved": "Superficie ahorrada",
+        "flow": "Caudal",
+        "status": {
+          "drips": "Con tan poca agua probablemente no hay chorro: el grifo gotea. En tono pálido, lo que el cálculo daría para un chorro.",
+          "whole": "El chorro cae {{height}} cm y llega entero a la pila. Se rompería a los {{cm}} cm.",
+          "own": "A los {{cm}} cm el chorro se rompe por sí solo, en {{drops}} gotas por segundo, cada una de {{mm}} mm de grosor.",
+          "pushed": "Su empujón marca el ritmo: a los {{cm}} cm el chorro se rompe, en {{drops}} gotas por segundo, cada una de {{mm}} mm de grosor.",
+          "overtaken": "Su empujón llega tarde, las ondas propias del agua son más rápidas: a los {{cm}} cm el chorro se rompe, en {{drops}} gotas por segundo, cada una de {{mm}} mm de grosor."
+        }
+      },
+      "model": {
+        "skin": "El agua mantiene su superficie tan pequeña como puede. Un chorro es una mala forma para eso; las gotas son mejores. El camino empieza con una onda suave sobre el chorro: vientres y cuellos se alternan.",
+        "area": "Una onda suave solo reduce la superficie si x es menor que 1, es decir, si la onda es más larga que la circunferencia del chorro. Son 6,28 radios. Una onda más corta cuesta superficie y no crece.",
+        "race": "De las ondas largas gana la más rápida. Justo por encima de la circunferencia hay poco que ganar; en las muy largas el agua tiene que ir lejos. La mejor longitud son 9,01 radios.",
+        "rate": "Es la fórmula de Rayleigh para la tasa de crecimiento. En un chorro de 2 mm de grosor, la mejor onda se hace 2,7 veces más alta cada 10,8 milisegundos.",
+        "falling": "Al caer, el agua se acelera y el chorro se adelgaza. Cada onda se alarga con él.",
+        "stretch": "Por eso, en el grifo de esta página gana una onda de solo 2,7 radios. Allí todavía es demasiado corta para crecer. La caída la estira hasta que mide 20 radios donde el chorro se rompe.",
+        "start": "¿De dónde viene la primera onda? Los golpes y el ruido pueden provocarla. Pero incluso el agua muy tranquila tiembla, porque está templada. En 158 experimentos, Kooij y otros midieron hasta dónde aguanta entero un chorro: las longitudes concuerdan con ese temblor, viniera de la boquilla que viniera.",
+        "heat": "A 20 °C resultan 0,45 ångström, algo menos de media diezmillonésima de milímetro.",
+        "arcs": "Chorros lisos que se mantienen enteros mucho tiempo los muestra:"
+      },
+      "computed": {
+        "sum": "La página sigue una onda en pequeños pasos de tiempo. En cada paso, la tasa de crecimiento es la del radio y la longitud de onda que el chorro tiene en ese momento. Así prueba muchas ondas y toma aquella cuyo cuello se cierra primero.",
+        "breaks": "s es la altura de la onda dividida por el radio. Cuando s llega a 1, el cuello está cerrado y el chorro se ha roto.",
+        "drop": "Una gota contiene el agua de una longitud de onda. De ahí sale su grosor.",
+        "inertia": "Hay una simplificación, la inercia de la onda: la página la hace crecer al instante tan rápido como corresponde al momento. Si se cuenta la inercia, el chorro se rompe a los 19 cm en lugar de a los 17.",
+        "bottle": "Los chorros reales se rompen a menudo antes. En 2023 Paisie y Sergiu dejaron salir agua por un agujero en el tapón de una botella: un chorro de 2,3 mm de grosor se mantuvo entero 14 cm. El modelo le da 52 cm si solo lo perturba el calor. Con un empujón de uno a diez micrómetros son de 19 a 12 cm.",
+        "left_out": "Se dejan fuera la viscosidad del agua, el aire, las gotas pequeñas entre las grandes y el azar de las primeras ondas. Cuándo un grifo gotea en vez de manar, la página lo toma de fotografías de un solo tubo."
+      },
+      "sweet": {
+        "answer": "Porque las gotas tienen menos superficie que un chorro. La tensión superficial expulsa el agua de cada cuello en cuanto las ondas del chorro son lo bastante largas. Entonces el cuello se estrecha aún más, su presión sube aún más, y al final se rompe.",
+        "caption": "Las flechas muestran hacia dónde va el agua. Las ondas están dibujadas demasiado altas.",
+        "necks": "En un cuello, dos curvaturas trabajan una contra otra. Alrededor, el chorro es allí más estrecho, y eso sube la presión. A lo largo, está hundido, y eso la baja. Con ondas cortas el hundimiento es brusco y gana: el cuello se vuelve a llenar. Con ondas largas gana la estrechez.",
+        "hill": "Ya a partir de 4,5 radios por gota, las gotas terminadas tendrían menos superficie que el chorro. Sin embargo, una onda solo crece desde 6,28 radios: una más corta tendría que aumentar primero la superficie. Con 9,01 radios las gotas ahorran un 21 %.",
+        "late": "Arriba el chorro parece liso, aunque la onda ya está en camino. En el modelo crece 22 millones de veces hasta la rotura. Tras 14 de los 17 cm solo alcanza una vigésima parte del radio. Todo lo visible ocurre en los últimos centímetros.",
+        "printer": "Algunas impresoras de tinta lo aprovechan: un elemento vibrante empuja el chorro de tinta con el ritmo justo, con ondas de unos nueve radios. Así salen gotas iguales. En el agua que cae en esta página funciona mejor una onda más corta, de unos seis radios en el grifo, porque la caída aún la estira."
+      },
+      "symbols": {
+        "dA": "cambio de la superficie, como fracción",
+        "s": "altura de la onda dividida por el radio",
+        "x": "circunferencia del chorro dividida por la longitud de onda",
+        "a": "radio del chorro",
+        "lambda": "longitud de onda",
+        "omega": "tasa de crecimiento de la onda",
+        "sigma": "tensión superficial",
+        "rho": "densidad del agua",
+        "bessel": "funciones de Bessel modificadas, del flujo en un chorro redondo",
+        "v": "velocidad del agua",
+        "g": "aceleración de la caída libre",
+        "t": "tiempo desde el grifo",
+        "zero": "velocidad, radio y longitud de onda en el grifo",
+        "delta": "altura de las ondas que vienen del calor",
+        "k": "constante de Boltzmann",
+        "T": "temperatura",
+        "moment": "radio y longitud de onda en el instante t′",
+        "d": "grosor de la gota",
+        "tap": "radio y longitud de onda en el grifo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tapbeads": {
+          "fastest": {
+            "title": "Nueve radios crecen más rápido",
+            "setting": "Empujado, onda de 9 radios.",
+            "reads": "Wikipedia da 9,02 radios; Eggers y Villermaux, 9,01.",
+            "why": "Comprueba la tasa de crecimiento: solo con las funciones de Bessel correctas su máximo está aquí."
+          },
+          "shortest": {
+            "title": "Nada más corto que la circunferencia crece",
+            "setting": "Empujado, onda de 6,3 radios.",
+            "reads": "En 1873 Plateau halló con agua un límite entre 3,13 y 3,18 veces el diámetro. El centro son 6,31 radios.",
+            "why": "Compara el límite de la página, 6,28 radios, con un experimento."
+          },
+          "efold": {
+            "title": "e veces más alta en 10,8 ms",
+            "setting": "Tranquilo, 2 mm de grosor.",
+            "reads": "La lección de Bush da el tiempo en que la onda más rápida crece en un factor e, 2,7 veces.",
+            "why": "Comprueba lo rápido que es el crecimiento, no solo qué onda gana."
+          },
+          "whole": {
+            "title": "Un chorro fino y rápido",
+            "setting": "Tranquilo, 1 mm de grosor, a 2 m/s.",
+            "reads": "La ley de Kooij y otros, dividida por la velocidad: 60 milisegundos hasta la rotura.",
+            "why": "Comprueba a la vez el inicio y el crecimiento. Se admite un 8 %, porque el chorro de la página cae y se adelgaza, y el de la ley no."
+          },
+          "drop": {
+            "title": "Gotas el doble de gruesas que el chorro",
+            "setting": "Empujado, 2 mm de grosor, onda de 9 radios.",
+            "reads": "Martin, Hoath y Hutchings: con una longitud de onda de nueve radios, las gotas tienen aproximadamente el doble del radio del chorro.",
+            "why": "Comprueba el agua de una gota. Más exactamente son 1,89 veces; se admite un 6 %."
+          },
+          "stretched": {
+            "title": "Con la inercia de la onda",
+            "setting": "El chorro de la página, tranquilo.",
+            "reads": "La ecuación de movimiento de la onda estirada, resuelta en pasos pequeños: el chorro se rompe a los 19 cm.",
+            "why": "Comprueba la simplificación de la página, que da 17 cm. Se admite un 10 %.",
+            "step": "Eggers y Villermaux dan dos ecuaciones para un chorro estirado, una para el radio y otra para la velocidad. Juntas, con g/v como estiramiento por segundo y una onda que se estira con él, dan esta ecuación para s."
+          }
+        }
+      },
+      "symbols": {
+        "tapbeads_lambda": "longitud de onda",
+        "tapbeads_a": "radio del chorro",
+        "tapbeads_rho": "densidad del agua",
+        "tapbeads_sigma": "tensión superficial",
+        "tapbeads_t": "tiempo en que la onda crece en un factor e",
+        "tapbeads_whole": "tiempo hasta que el chorro se rompe",
+        "tapbeads_D": "diámetro del chorro",
+        "tapbeads_delta": "altura de las ondas al principio",
+        "tapbeads_Z": "número de Ohnesorge, una medida de la viscosidad, aquí 0,004",
+        "tapbeads_d": "grosor de la gota",
+        "tapbeads_s": "altura de la onda dividida por el radio",
+        "tapbeads_g": "aceleración de la caída libre",
+        "tapbeads_v": "velocidad del agua",
+        "tapbeads_omega": "tasa de crecimiento de la onda, como en la página"
+      }
+    }
+  }
+}

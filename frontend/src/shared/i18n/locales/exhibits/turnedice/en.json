@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "turnedice": {
+      "view_scene": "A block of ice in water, seen from its end. A thick line marks the side that was on top at first",
+      "view_hill": "A curve: how high the middle of the block lies above the middle of its part under water, for every tilt. A ball shows the tilt now",
+      "view_trick": "A map: which blocks stand, lie or float at a slant, by their shape and their share under water",
+      "at": {
+        "block": "A long block of ice, 10 cm tall and half as wide, is put into the water upright. It tips over by itself and goes on floating on its side. You see it from its end.",
+        "you": "Make it wider until it stays upright. Then turn it by hand and let go: does it come back, or does it go on?"
+      },
+      "scene": {
+        "tilt": "Tilt: {{deg}}°"
+      },
+      "chart": {
+        "axis": "Height of G above B in mm",
+        "foot": "Tilt of the block",
+        "caption": "The block behaves like a ball on this curve: it looks for the nearest hollow. The rings show where it can come to rest. 0° is upright, 90° lying down."
+      },
+      "trick": {
+        "axis": "Width ÷ height",
+        "foot": "Share under water",
+        "ice": "ice",
+        "stands": "stands",
+        "leans": "floats at a slant",
+        "lies": "lies down",
+        "both": "both",
+        "caption": "Above the upper line a block rests only upright, below the lower one only lying down. What lies between is tinted: on the left and the right both hold, in the middle no flat side does. Close to the lines a block can also float slightly slanted."
+      },
+      "play": {
+        "title": "Put the block into the water",
+        "hint": "Let the narrow block tip over. Then look for the width at which it just stays upright, and after that put it into the sea.",
+        "caption": "The thick line was on top at first. G is the middle of the block, B the middle of the part under water. With ice they are only millimetres apart. You can turn the block with a finger, the mouse or the arrow keys.",
+        "upright": "Let go upright",
+        "kind": {
+          "fresh": "Ice in fresh water",
+          "sea": "Ice in the sea",
+          "half": "Half as dense as water"
+        },
+        "turn": "Turn the block",
+        "width": "Width of the block",
+        "width_hint": "The height stays 10 cm. Only the ratio of the two decides what the block does.",
+        "under": "Share under water",
+        "under_hint": "It equals the density of the block divided by the density of the water: 91.7% for ice in fresh water, 89.5% in the sea.",
+        "tilt": "Tilt now",
+        "lift": "Height of G above B now",
+        "arm": "Lever arm now (above zero: turns back)",
+        "needed": "Width needed to stand",
+        "gm": "Metacentric height",
+        "tip": "Tips after a push beyond",
+        "turn_time": "Time from 1° to 45°",
+        "sunk": "At rest: middle of the block below the surface",
+        "status": {
+          "stands": "The block stays upright. Only a tilt of more than {{tip}}° makes it tip over.",
+          "wide": "The block stays upright. It turns back onto this side as long as it is tilted by less than 90°.",
+          "leans": "The block does not stand: it turns by {{rest}}° and floats at a slant. It would stay upright only from a width of {{width}} cm.",
+          "lies": "The block tips over by itself and stays lying on its wider side. It would stay upright only from a width of {{width}} cm."
+        }
+      },
+      "sweet": {
+        "hill": "In fresh water a block of ice goes on floating the way you put it in if it is at least about two thirds as wide as it is tall. If it is narrower, it lies down. What counts is how high its middle lies above the middle of the part under water. For the block at the start that is 4.15 mm upright and half as much lying down. For these 2 mm it turns by 90 degrees.",
+        "wide": "For every block of ice that is taller than it is wide, the hollow for lying down is the deeper one. Even so one 9 cm wide stays upright, because there is a hill in between: only beyond 38 degrees does it go down. An ice cube holds on any side until you turn it by 45 degrees.",
+        "light": "The shape alone is not enough, the density counts too. A beam with a square end, half as dense as water, floats on none of its flat sides: an edge points up. In the model no flat side holds for squares with 22 to 78% of them under water. The edge points straight up between 29 and 71%; otherwise they float at a slant.",
+        "melting": "In the sea the limit for ice is three quarters of the height, because salt water lifts the block a little further out. A block of ice 7 cm wide stands in fresh water and tips over in the sea. At sea it is mainly waves that make icebergs narrower, until they turn over."
+      },
+      "model": {
+        "intro": "In the model the block is a long box of a single material. It turns only about its long axis, and at every moment it floats as deep as its weight demands.",
+        "energy": "The energy of block and water together depends on a single length: how high the middle G of the block lies above the middle B of its part under water. Where this height is the smallest all around, the block comes to rest. How much of it is under water follows from the ratio of the densities, the same in every position.",
+        "flat": "The height upright and lying down. If the block is half as wide as it is tall, the height is half as large lying down. The block from the start even rises on the way: its middle lies 4.2 cm below the surface upright and 2.1 cm lying down. The energy comes from the water that sinks into its place.",
+        "gm": "This is how strongly a slightly tilted block rights itself: the lever arm is this length times the angle. Shipbuilders call it the metacentric height. Width helps as its square. If the length is below zero, the block turns further instead of back.",
+        "critical": "The width needed follows from the condition that the metacentric height is above zero. For a height of 10 cm, ice needs 6.76 cm in fresh water and 7.51 cm in the sea. An iceberg with a lot of snow is lighter: at 850 kg/m³ it needs 0.92 of its height.",
+        "leans": "Just below the limit the block does not lie down yet. With a width of 6.7 cm the ice in fresh water tilts by 10.5 degrees and stays so. This close to the limit that is very slow: after half a minute it has reached only 7 degrees. Justin Burton and others saw this in 2012 with plastic blocks in a water tank, at tilts of up to about 15 degrees.",
+        "real": "In the same experiments all blocks clearly narrower than the limit tipped over by themselves. The wider ones had to be pulled over the hill with a thread. That agrees with the model.",
+        "to_ship": "How a ship rights itself with a weight low down:",
+        "to_iceberg": "How much of an iceberg shows above the water, and what that has to do with mountains:"
+      },
+      "computed": {
+        "pieces": "The water’s surface cuts a triangle or a four-sided piece off the end of the block. The middle of the smaller piece gives the middle B, without any approximation. The height z is worked out for 360 tilts; where its slope changes sign there is a hollow or a summit.",
+        "turn": "This is how the block turns. The first part is the lever arm, that is the slope of the curve, the second the braking by the water. It is worked out in steps of 5 milliseconds, and the block is let go 1 degree off the vertical.",
+        "drag": "The number c = 0.8 is fitted: a plastic block half as wide as it is tall shall have at most 15% of the energy it sets free as motion while it tips. That is what Burton and others measured; the rest goes straight into the water. So the times here are only approximate.",
+        "left_out": "Left out are the water that turns along, the bobbing, the drifting and the waves. Melting is missing too, as are rounded edges, snow on top of the iceberg and tipping about the short axis."
+      },
+      "symbols": {
+        "E": "energy of block and water",
+        "m": "mass of the block",
+        "g": "acceleration of gravity, 9.81 m/s²",
+        "z": "height of G above B",
+        "theta": "tilt of the block",
+        "alpha": "share under water",
+        "rho": "density of the block",
+        "rhow": "density of the water",
+        "z0": "height of G above B, upright",
+        "z90": "height of G above B, lying down",
+        "H": "height of the block",
+        "W": "width of the block",
+        "GM": "metacentric height",
+        "arm": "lever arm: slope of the height z over the tilt",
+        "c": "braking by the water, 0.8"
+      }
+    },
+    "checks": {
+      "cases": {
+        "turnedice": {
+          "critical": {
+            "title": "The iceberg with snow",
+            "setting": "9 cm wide, 83% under water, upright.",
+            "reads": "How wide a block must be, compared with its height, to stand.",
+            "why": "Checks the limit against the number in a paper on icebergs. It takes 850 kg/m³ for the ice and 1025 kg/m³ for the sea and arrives at 0.92."
+          },
+          "arm": {
+            "title": "The lever arm at 10 degrees",
+            "setting": "4 cm wide, 83% under water, tilted by 10°.",
+            "reads": "How far the middle of the part under water lies beside the middle of the block.",
+            "why": "Checks the geometry against a formula derived in another way. The value is negative: the block turns further."
+          },
+          "beam": {
+            "title": "The square beam",
+            "setting": "10 cm wide and tall, 21.1% under water.",
+            "reads": "The width needed, divided by the height, at the limit.",
+            "why": "Checks the limit against an exercise in hydraulics. By it a square beam stays on its flat side up to 0.211, so there the ratio must be 1."
+          },
+          "corner": {
+            "title": "The edge on top",
+            "setting": "10 cm wide and tall, 48.56% under water, tilted by 45°.",
+            "reads": "At which tilt the block comes to rest.",
+            "why": "Checks what the search for hollows finds. Researchers made such bodies with a 3D printer and let them float: the edge pointed up."
+          },
+          "fall": {
+            "title": "Two millimetres lower",
+            "setting": "5 cm wide, 91.7% under water, lying down.",
+            "reads": "By how much the height of G above B shrinks as the block turns over.",
+            "why": "Checks the height upright and lying down against the energy a tipping iceberg sets free.",
+            "step": "The source gives the energy. Divided by the weight of the block, that is by density, gravity, length, width and height, the length is what remains."
+          },
+          "leans": {
+            "title": "The block that only tilts",
+            "setting": "6.5 cm wide, 92.3% under water, tilted by 8.6°.",
+            "reads": "At which tilt a slightly too narrow plastic block comes to rest.",
+            "why": "Checks the slanted position of rest just below the limit. In the experiments it occurred at tilts of up to 15°.",
+            "step": "The lever arm from the first source is set to zero and divided by the sine. An equation for the cosine remains, and the tangent follows from it."
+          }
+        }
+      },
+      "symbols": {
+        "turnedice_epsilon": "width divided by height",
+        "turnedice_epsilonc": "width divided by height from which on the block stands",
+        "turnedice_alpha": "share under water",
+        "turnedice_theta": "tilt of the block",
+        "turnedice_H": "height of the block, 100 mm",
+        "turnedice_dx": "lever arm: how far B lies to the side of G",
+        "turnedice_z": "height of G above B, upright and lying down"
+      }
+    }
+  }
+}

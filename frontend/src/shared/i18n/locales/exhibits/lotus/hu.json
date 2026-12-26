@@ -1,0 +1,193 @@
+{
+  "experiments": {
+    "lotus": {
+      "at": {
+        "leaf": "Egy poros lótuszlevél, kissé megdöntve, rajta egy vízcsepp. Úgy ül a levélen, mint egy gyöngy. Ha elengedi, legurul, és mögötte tiszta a levél.",
+        "you": "Döntse meg a levelet, változtassa a cseppet, és összehasonlításul tegye sima viaszra, vagy nyomja be a vizet a levél csúcsai közé. Mikor fut a csepp, és mi lesz a porral?"
+      },
+      "view_scene": "Megdöntött levél oldalról, egy vízcseppel és porszemekkel",
+      "view_contact": "Erősen nagyítva: ami a csepp alatt van",
+      "view_chart": "A dőlés, amelytől a csepp fut, az alatta lévő szilárd hányad szerint, három felületre",
+      "play": {
+        "title": "Mekkora dőlésnél fut a csepp?",
+        "hint": "Válasszon felületet és dőlést, majd indítsa el a cseppet. Csak akkor indítható, ha a dőlés elég.",
+        "surface": "Felület",
+        "surfaces": {
+          "air": "érdes, levegővel",
+          "wet": "érdes, átázott",
+          "smooth": "sima viasz"
+        },
+        "tilt": "A levél dőlése",
+        "tilt_hint": "0° vízszintes, 90° függőleges.",
+        "volume": "A csepp nagysága",
+        "volume_hint": "10 µL egy 2,7 mm átmérőjű gömböt ad.",
+        "share": "Szilárd hányad a csepp alatt",
+        "share_hint": "A felület ekkora része csúcs, a többi levegő. Csak az érdes, levegős levélen számít.",
+        "wax": "Érintkezési szög sima viaszon",
+        "wax_hint": "A szög, amellyel a víz a sima anyagon áll. 90°-ig behúzódik a mélyedésekbe, és a levegő elvész.",
+        "roughness": "Érdesség",
+        "roughness_hint": "Ennyiszer nagyobb a valódi felület az alapterületénél. Csak átázott levélnél számít.",
+        "dirty": "Por a levélen",
+        "dirty_hint": "50 µm átmérőjű szemek laza rétege.",
+        "status": {
+          "crept": "Ennél az érintkezési szögnél a víz behúzódik a csúcsok közé, a levél átázott.",
+          "sticks": "A csepp olyan erősen tapad, hogy még a függőleges levélen is ott marad.",
+          "holds": "A csepp nem mozdul. Csak {{roll}}°-tól fut, a dőlés {{tilt}}°.",
+          "runs": "A csepp {{roll}}°-tól fut, a dőlés {{tilt}}°.",
+          "washes": "A csepp {{roll}}°-tól fut, a dőlés {{tilt}}°. Az útjába eső szemeket felemeli és magával viszi.",
+          "smears": "A csepp {{roll}}°-tól fut, a dőlés {{tilt}}°. Közben megnedvesíti a levelet. Hogy a szemekkel mi lesz, azt a modell itt nem számolja.",
+          "leaves": "A csepp {{roll}}°-tól fut, a dőlés {{tilt}}°. A szemeket ebben a modellben ott hagyja: kissé erősebben tapadnak a viaszhoz, mint ahogy a víz húzni tud."
+        },
+        "tiles": "Számok",
+        "roll_tile": "Ettől fut",
+        "roll_never": "függőleges levélen is ott marad",
+        "angle_tile": "A csepp szöge",
+        "base_tile": "Szélesség az alján",
+        "weight_tile": "Súly",
+        "hold_tile": "A perem tartása",
+        "dirt_tile": "A szemek tartása",
+        "grip_tile": "Egy szem tapadása",
+        "grip_note": "a víz legerősebb húzásához képest",
+        "grains_tile": "Szemek az útjában",
+        "grains_note": "centiméterenként, laza rétegben",
+        "air_tile": "A levegő magától marad",
+        "air_note": "csak ettől az érdességtől",
+        "air_never": "ennél az érintkezési szögnél soha"
+      },
+      "scene": {
+        "tilt": "Dőlés {{tilt}}°",
+        "from": "{{roll}}°-tól fut",
+        "never": "függőlegesen is marad",
+        "caption": "A csepp nagysága és alakja számított, vízszintes levélre. A szemek hatszor nagyobbak a valódinál, és sokkal kevesebben vannak. A csepp sebességét nem számoljuk."
+      },
+      "contact": {
+        "water": "Víz",
+        "air": "Levegő",
+        "leaf": "Levél",
+        "wax": "Sima viasz",
+        "caption": "A csepp alatt, erősen nagyítva. Felülről nézve a csúcsok a beállított hányadot foglalják el, ezért ebben a metszetben szélesebbek annál. Magasságuk csak rajz."
+      },
+      "chart": {
+        "air": "Érdes, levegő a csepp alatt",
+        "wet": "Érdes, átázott",
+        "smooth": "Sima viasz",
+        "stays": "mindig ott marad",
+        "no_air": "nincs levegő",
+        "axis": "szilárd hányad a csepp alatt",
+        "caption": "A dőlés, amelytől ez a csepp fut. A görbe az érdes, levegős levélre vonatkozik, és ott ér véget, ahol a csepp függőlegesen is marad. A pont az Ön beállítása."
+      },
+      "model": {
+        "intro": "A csepp egy bizonyos szögben ér az alátétjéhez, a vízen át mérve. Minél nagyobb ez az érintkezési szög, annál inkább gömb a csepp. Sima anyagokon a víz nem jut körülbelül 120° fölé. A lótuszlevél igen, mert érdes: apró dudorai vannak, azokon pedig még finomabb viaszcsövecskék.",
+        "tops": "Ha a csepp csak a csúcsokon fekszik, azok adják a φ szilárd hányadot, a többi alatta levegő. 2 % és 105° mellett a szög 170°-ra nő. Ez Cassie és Baxter képlete.",
+        "soaked": "Ha a víz a mélyedéseket is kitölti, Wenzel képlete érvényes: az r érdesség csak felerősíti, amit a viasz amúgy is tesz. r = 2 mellett 105°-ból csupán 121° lesz.",
+        "which": "Azt, hogy melyik eset áll be, ezek a képletek magukban nem mondják meg. Magától a levegő itt csak 3,8-es érdességtől maradna meg. Ez alatt az átázott levél volna a kedvezőbb állapot, de a vizet előbb be kell nyomni. Addig a csepp levegőn fekszik.",
+        "edge": "A cseppet a pereme tartja. Elöl csak akkor nyomul előre, ha meredekebb az előrehaladó szögnél, hátul csak akkor enged el, ha laposabb a visszahúzódó szögnél. A tartás annál kisebb, minél keskenyebben áll a csepp, és minél közelebb van egymáshoz a két szög. A csúcsokon mindkettő teljesül.",
+        "roll": "A csepp akkor fut, amikor súlyának a levélen lefelé húzó része legyőzi a perem és a szemek tartását.",
+        "numbers": "A 10 µL-es csepp súlya 98 µN. A levélen csak 1,2 mm-en áll, sima viaszon 3,1 mm-en. A levélen 8,6°-tól fut, por nélkül már 3,9°-tól, sima viaszon csak 20,8°-tól. Ha a levél átázott, még 37,2° is kell: a levegő nélküli érdesség ront a helyzeten. A kis cseppeknek nehezebb: a poros levélen 1 µL csak 25°-tól fut, 50 µL már 4,2°-tól.",
+        "real": "A modell inkább túl nagy dőlést kér. Olyan oszlopocskákon, amelyek a felület tizenhatodát foglalják el, Geyer és szerzőtársai 6 µL-re 9° és 10° közötti értéket mértek, a modell 14°-ot ad. A lótuszlevélre körülbelül 3°-ot és 162° és 164° közötti szögeket közölnek. Az, hogy itt a tiszta csepp 3,9°-tól fut, nem bizonyíték: a 2 %-os hányadot ehhez választottuk. A valódi levélen a dudorok különböző magasak, és egymás után engedik el a vizet, ez kevésbé tart.",
+        "to_rainwindow": "Miért maradnak a kis cseppek az ablakon:",
+        "to_waterstrider": "Aki olyan lábakon áll, amelyeket a víz nem nedvesít:"
+      },
+      "computed": {
+        "intro": "Először a csepp alakja jön. Még 180° közeli szögnél sem egyetlen ponton áll, mert a súlya ellapítja. Oldalát a tetejétől a pereméig 120 lépésben követjük, és a tetőpont görbületét addig szűkítjük, amíg a térfogat helyes nem lesz.",
+        "shape": "Young és Laplace egyenlete: minél mélyebben vagyunk a tető alatt, annál nagyobb a nyomás, és annál erősebb a görbület.",
+        "spread": "A koszinuszok különbsége a csúcsokon Reyssat és Quéré szerint, akiknek mérései a = 3,8-et adtak. Munkájukat csak mások beszámolóiból ismerjük. A képlet körülbelül 40 %-os hányadig jó.",
+        "dirt": "A szemekre úgy számolunk, mint Geyer és szerzőtársai: a csepp bőre rugóként húz minden szemet, amíg az le nem válik, és ez a munka fékez. Az ő cseppjükre, amely 0,5 mm-en állt, ez az ő körülbelül 3 µN-jukat adja. A miénk 1,2 mm-en áll, és centiméterenként majdnem 2000 szemet vesz fel, ezért 7,9 µN.",
+        "assumed": "Feltevéseink: 105° a lótusz viaszára, ha sima volna; 2-es érdesség; sima viaszon a perem két szöge 6°-ra van a középsőtől, ahogy teflonon mérték; és a por úgy tapad a viaszhoz, mint Geyer bevonatához, 0,11 N/m-rel. A dudorok és a csövecskék együtt egyetlen hányadnak számítanak.",
+        "left_out": "Kimaradt: a csepp sebessége, ferdesége a lejtőn és az eső becsapódása. Hiányzik a szemekkel már teli csepp is: vastag piszokrétegen Geyer kísérleteiben elakadt, ilyenkor további cseppek kellenek. A csúcsok közti réseknél kisebb szemek bennük ragadhatnak."
+      },
+      "sweet": {
+        "flat": "A sima nem jelent tisztát. Sima viaszon a szem teljesen felfekszik, és a modellben a víz elfolyik mellette. A csúcsokon csak néhány helyen ér a levélhez. Ugyanott a csepp az egész bőrével húzza.",
+        "grain": "Balra a szem tapadása, jobbra a víz legerősebb húzása. Az R sugár kiesik: nem a szem nagysága számít, csak az, hogy felfekvésének kevesebb mint 88 %-a érintkezzen valóban. Az érdes levélen 20 %-kal számolunk. Ott a víz 4,4-szer olyan erősen húzhatna, mint ahogy a szem tapad, sima viaszon csak 0,88-szor. Ez szoros: a tapadási munka csak becslés. Ha kissé kisebb volna, a csepp ott is magával vinné a szemeket.",
+        "both": "Az érdesség tehát kétszer segít: a csepp alig tapad a levélhez, és lefut, a piszok pedig alig tapad a levélhez, és vele megy. Mindkettőhöz kell a levegő a csepp alatt.",
+        "history": "Eleinte sokan nem akarták elhinni, hogy az érdes marad tisztább. Wilhelm Barthlott botanikus meséli, hogy a Christoph Neinhuisszal írt cikkét többször elutasították; egy bíráló azt írta, a lótuszhatás csak a szerzők képzeletében létezik. A cikk 1997-ben jelent meg."
+      },
+      "symbols": {
+        "shown": "szög, amellyel a csepp áll",
+        "theta": "érintkezési szög sima viaszon",
+        "phi": "a felület szilárd hányada a csepp alatt",
+        "r": "érdesség: valódi felület osztva az alapterületével",
+        "FK": "a perem tartása",
+        "kF": "alaktényező, 24/π³ = 0,77",
+        "gamma": "a víz felületi feszültsége, 0,0728 N/m",
+        "w": "szélesség, amelyen a csepp áll",
+        "Delta": "a koszinuszok különbsége a peremen",
+        "advancing": "előrehaladó szög, az elülső peremen",
+        "receding": "visszahúzódó szög, a hátsó peremen",
+        "alpha": "dőlés, amelytől a csepp fut",
+        "FS": "a szemek tartása",
+        "rho": "a víz sűrűsége, 998 kg/m³",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "V": "a csepp térfogata",
+        "psi": "a csepp bőrének meredeksége ezen a helyen",
+        "along": "út a bőr mentén, a tetőtől",
+        "b": "görbületi sugár a tetőn",
+        "z": "mélység a tető alatt",
+        "x": "távolság a középtengelytől",
+        "a": "mért szám, 3,8",
+        "R": "egy szem sugara",
+        "sigma": "a szem felfekvésének valóban érintkező hányada",
+        "work": "tapadási munka a szem és a viasz között, 0,11 N/m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "lotus": {
+          "tops": {
+            "title": "A csúcsokon",
+            "setting": "Minden úgy, mint az oldal elején.",
+            "reads": "Ha a folyadék a csúcsokon fekszik, cos θ* = φ (cos θ + 1) − 1.",
+            "why": "A levegőn ülő csepp szögét ellenőrzi: 170,1°."
+          },
+          "soaked": {
+            "title": "Az átázott levél",
+            "setting": "Érdes és átázott, minden más úgy, mint az elején.",
+            "reads": "Ha a folyadék az egész érdes felületet érinti, cos θ* = r cos θ.",
+            "why": "A levegő nélküli csepp szögét ellenőrzi: 121,2°."
+          },
+          "air": {
+            "title": "Mikor marad magától a levegő",
+            "setting": "Minden úgy, mint az oldal elején.",
+            "reads": "A csepp alatti levegő kedvezőbb, amint az érdesség túllép egy határt.",
+            "why": "Ezt a határt ellenőrzi: 3,81."
+          },
+          "dust": {
+            "title": "A szemek tartása",
+            "setting": "1,95 µL-es csepp, minden más úgy, mint az elején. 0,5 mm-en áll, mint a forrásban.",
+            "reads": "0,5 mm szélesség és 25 µm sugarú szemek mellett a por körülbelül 3 µN erővel tartja vissza a cseppet.",
+            "why": "A szemek felemelésének erejét ellenőrzi: 3,25 µN. 1 % megengedett, mert a forrás kerekíti a számait."
+          },
+          "edge": {
+            "title": "A perem tartása",
+            "setting": "Minden úgy, mint az oldal elején.",
+            "reads": "A tartás: alaktényező szorozva a felületi feszültséggel, a szélességgel és a koszinuszok különbségével; csúcsokon ez utóbbi a szilárd hányadból következik.",
+            "why": "A tiszta csepp tartását ellenőrzi, és vele a szélességet, amelyen áll.",
+            "step": "A szélességet más úton is megkeressük, a csepp bőre mentén egyenlő hosszú lépésekkel egyenlő elfordulások helyett: 1,226 mm. Ezzel a képlet 6,64 µN-t ad."
+          },
+          "grain": {
+            "title": "Egy szem sima viaszon",
+            "setting": "Sima viasz, minden más úgy, mint az elején.",
+            "reads": "A szem tapadása: háromketted szorozva π-vel, a sugarával, a tapadási munkával és a valóban érintkező hányaddal.",
+            "why": "Azt ellenőrzi, el tudja-e vinni a csepp a szemet. 1 fölött nem tudja. Itt ez szoros.",
+            "step": "A víz legfeljebb a szem teljes kerülete szorozva a felületi feszültséggel erővel húz. A sugár kiesik, 1,13 marad."
+          }
+        }
+      },
+      "symbols": {
+        "lotus_theta": "érintkezési szög sima viaszon",
+        "lotus_shown": "szög, amellyel a csepp áll",
+        "lotus_phi": "a felület szilárd hányada a csepp alatt",
+        "lotus_r": "érdesség: valódi felület osztva az alapterületével",
+        "lotus_w": "szélesség, amelyen a csepp áll",
+        "lotus_gamma": "a víz felületi feszültsége",
+        "lotus_work": "tapadási munka a szem és a viasz között",
+        "lotus_sigma": "a szem felfekvésének valóban érintkező hányada",
+        "lotus_FS": "a szemek tartása",
+        "lotus_k": "a csepp bőrének rugóállandója egy szemnél",
+        "lotus_FK": "a perem tartása",
+        "lotus_a": "mért szám, 3,8",
+        "lotus_R": "egy szem sugara"
+      }
+    }
+  }
+}

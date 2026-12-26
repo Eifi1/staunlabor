@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "bicyclepump": {
+      "at": {
+        "pump": "Una pompa da bicicletta sta accanto a una gomma. Chi pompa con forza sente dopo un po’ che la pompa si scalda.",
+        "play": "Qui la pompa è in sezione. La stessa pompata si ripete di continuo, in una gomma alla pressione che Lei sceglie: rapida o molto lenta."
+      },
+      "view_pump": "Una pompa da bicicletta in sezione, collegata a una gomma da un tubo",
+      "view_force": "La forza della mano lungo la corsa del pistone, rapida e molto lenta",
+      "view_heat": "La temperatura dell’aria a fine pompata secondo la pressione della gomma",
+      "play": {
+        "title": "Spinga giù il pistone",
+        "hint": "Aumenti la pressione della gomma e legga la temperatura dell’aria. Poi scelga «molto lentamente».",
+        "manner": "Come si pompa",
+        "quick": "rapidamente",
+        "slow": "molto lentamente",
+        "caption": "Non in scala. Più intenso l’arancione, più calda l’aria. I punti rappresentano l’aria di una pompata. Qui la pressione della gomma resta uguale da una pompata all’altra.",
+        "bar": "Sovrappressione nella gomma",
+        "bar_hint": "Ciò che segna il manometro: di quanto la pressione nella gomma supera quella dell’aria esterna.",
+        "tyre": "Volume d’aria della gomma",
+        "tyre_hint": "Una gomma larga 28 mm su un cerchio da 622 mm contiene circa 1,3 L, una larga 57 mm circa 5,4 L.",
+        "bore": "Diametro della pompa",
+        "bore_hint": "Misurato all’interno.",
+        "stroke": "Lunghezza della corsa",
+        "hot_tile": "Aria a fine pompata",
+        "force_tile": "Forza della mano alla fine",
+        "air_tile": "Aria di una pompata",
+        "strokes_tile": "Pompate, dalla gomma a terra",
+        "total_tile": "Lavoro di tutte queste pompate",
+        "metal_tile": "Riscaldamento di 100 g di metallo per questo, al massimo",
+        "status": {
+          "quick": "Pompando rapidamente, l’aria entra nella gomma a {{celsius}} °C. Questa pompata costa alla mano {{work}}; molto lentamente sarebbero {{other}}.",
+          "slow": "Pompando molto lentamente, l’aria resta a {{celsius}} °C. Questa pompata costa alla mano {{work}}; rapidamente sarebbero {{other}}."
+        }
+      },
+      "drawn": {
+        "air": "aria nella pompa: {{celsius}} °C",
+        "pressure": "sovrappressione: {{bar}} bar",
+        "push": "la mano spinge con {{force}} N",
+        "shut": "valvola chiusa, aria compressa",
+        "open": "valvola aperta, l’aria passa",
+        "draws": "pistone su, entra aria fresca",
+        "tyre": "gomma"
+      },
+      "chart": {
+        "way": "corsa del pistone (cm)",
+        "force": "forza della mano (N)",
+        "quick": "rapidamente: {{work}}",
+        "slow": "molto lentamente: {{work}}",
+        "force_caption": "L’area sotto la linea è il lavoro della mano. Dove la linea si piega si apre la valvola; da lì in poi la forza resta uguale.",
+        "bar": "sovrappressione nella gomma (bar)",
+        "celsius": "aria a fine pompata (°C)",
+        "quick_line": "rapida, senza perdere calore",
+        "slow_line": "molto lenta",
+        "heat_caption": "Quanto si scalda l’aria nel modello, secondo la pressione della gomma. Il punto è la Sua impostazione qui sopra."
+      },
+      "model": {
+        "intro": "Il pistone comprime l’aria nella pompa. La mano compie un lavoro, e questa energia resta poi nell’aria: si scalda. Il modello conosce due casi limite. Nel primo la pompata è così rapida che l’aria non può cedere calore.",
+        "heat": "La temperatura dell’aria dipende solo da quante volte aumenta la pressione. Temperature e pressioni sono assolute. A 6 bar di sovrappressione la pressione è 6,9 volte quella esterna, e 20 °C diventano 236 °C.",
+        "valve": "Quando la pressione nella pompa raggiunge quella della gomma, la valvola si apre. Nella pompata rapida iniziale il pistone ha già percorso il 75 % della corsa. Nel resto spinge l’aria calda nella gomma.",
+        "quick": "Il lavoro della mano in una pompata rapida: comprimere e spingere di là. L’aria esterna aiuta, perché preme sul pistone dall’alto; la sua parte è tolta.",
+        "slow": "Nel secondo caso limite la pompata è così lenta che l’aria resta sempre fresca come la pompa. Allora costa meno lavoro: 28,9 J invece di 38,5 J con l’impostazione iniziale. Tutto questo lavoro passa alla pompa come calore.",
+        "between": "Una pompata vera sta nel mezzo. Una parte del calore va nella gomma con l’aria, una parte resta nel metallo. Quanto siano grandi le parti, questo modello non lo dice."
+      },
+      "computed": {
+        "intro": "Qui la gomma ha fin dall’inizio tutto il suo volume, ma ancora nessuna sovrappressione. Il modello suppone che prima di ogni pompata la sua aria sia tornata a 20 °C.",
+        "strokes": "Il numero di pompate. Ognuna porta la stessa quantità d’aria: una pompa piena alla pressione esterna. Con l’impostazione iniziale ne servono 53.",
+        "total": "Il lavoro di tutte le pompate insieme. Le prime sono facili, le ultime dure; l’integrale le somma tutte. Pompata rapidamente, la gomma iniziale costa 1225 J.",
+        "metal": "Di tanto si scalderebbero 100 g di alluminio se tutto questo lavoro vi restasse come calore. La compressione non può scaldare di più la pompa nel suo insieme. I 100 g sono un’ipotesi.",
+        "left_out": "Sono tralasciati: l’attrito del pistone, che scalda anch’esso una pompa, l’aria che resta in fondo al cilindro e nel tubo, le valvole che richiedono una pressione propria per aprirsi e una gomma che si dilata."
+      },
+      "sweet": {
+        "answer": "Perché la mano comprime l’aria. Il suo lavoro scalda l’aria, e una parte di questo calore passa nel metallo della pompa. Si aggiunge l’attrito del pistone, che qui non è calcolato.",
+        "metal": "Perché la pompa diventa solo tiepida se nel modello l’aria arriva a 236 °C? Una pompata iniziale contiene appena 0,18 g d’aria. Per ogni grado, 100 g di alluminio assorbono circa 500 volte più calore. Se il lavoro dell’intero gonfiaggio restasse nel metallo, questo si scalderebbe di 14 °C. In basso, dove l’aria è più calda, può essere di più.",
+        "alone": "Il trucco: quanto si scalda l’aria in una pompata rapida dipende solo dalla pressione. La grandezza della pompa e quella della gomma non cambiano nulla. Una pompa stretta si spinge più facilmente ma richiede più pompate, e nel modello il lavoro alla fine è lo stesso.",
+        "later": "Pompando rapidamente entra aria calda nella gomma. Quando si raffredda, la pressione scende. Se l’aria di una gomma a 6 bar fosse ancora 10 °C più calda che fuori, il manometro segnerebbe 0,24 bar in più che dopo il raffreddamento.",
+        "kept": "Il limite di questo effetto: se la gomma conservasse fin dall’inizio tutto il calore delle pompate rapide, questa sarebbe la sua pressione assoluta subito dopo il gonfiaggio.",
+        "limit": "Una gomma che raffreddata segna {{bar}} bar segnerebbe allora prima {{kept}} bar. Nessuna gomma vera ci arriva: cede calore già mentre la si gonfia.",
+        "piston": "Quanto bisogna comprimere l’aria perché il cotone prenda fuoco lo mostra:",
+        "tyre": "Che cosa c’entra la pressione della gomma con la sua impronta sulla strada lo mostra:"
+      },
+      "symbols": {
+        "T": "la temperatura assoluta dell’aria a fine pompata",
+        "T0": "la temperatura assoluta esterna",
+        "p": "la pressione assoluta nella gomma",
+        "p0": "la pressione assoluta esterna",
+        "V0": "il volume di una pompata",
+        "V": "il volume d’aria della gomma",
+        "N": "il numero di pompate",
+        "pmax": "la pressione assoluta di una gomma che conservasse tutto il calore",
+        "W1": "il lavoro della mano in una pompata rapida",
+        "W2": "il lavoro della mano in una pompata molto lenta",
+        "WN": "il lavoro della mano per tutte le pompate",
+        "Wp": "il lavoro di una pompata quando la gomma è proprio a questa pressione",
+        "pp": "la pressione assoluta nella gomma durante il gonfiaggio",
+        "dT": "il riscaldamento del metallo",
+        "m": "la massa del metallo",
+        "c": "la capacità termica specifica dell’alluminio"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "bicyclepump_T": "la temperatura assoluta dell’aria a fine pompata",
+        "bicyclepump_T0": "la temperatura assoluta esterna",
+        "bicyclepump_p": "la pressione assoluta nella gomma",
+        "bicyclepump_p0": "la pressione assoluta esterna",
+        "bicyclepump_V0": "il volume di una pompata",
+        "bicyclepump_V": "il volume d’aria della gomma",
+        "bicyclepump_N": "il numero di pompate",
+        "bicyclepump_pmax": "la pressione assoluta di una gomma che conservasse tutto il calore",
+        "bicyclepump_W": "il lavoro della mano in una pompata rapida",
+        "bicyclepump_F": "la forza della mano a fine pompata",
+        "bicyclepump_d": "il diametro della pompa"
+      },
+      "cases": {
+        "bicyclepump": {
+          "sixth": {
+            "title": "Compressa a un sesto: 600 K",
+            "setting": "Pompata rapida a 11,4 bar di sovrappressione. Tanto sale la pressione quando l’aria è compressa a un sesto del volume senza perdere calore.",
+            "reads": "La temperatura assoluta dell’aria a fine pompata.",
+            "why": "Verifica il riscaldamento su un esempio svolto di un manuale, il cilindro di un motore d’auto. Il libro parte da 293 K, la pagina da 293,15 K."
+          },
+          "strokes": {
+            "title": "Una gomma grande come 100 pompe: 200 pompate",
+            "setting": "Pompa di 15 mm di diametro, corsa di 10 cm; la gomma contiene 1,77 L, cento volte tanto. Sovrappressione di 2,03 bar, cioè 2 atm.",
+            "reads": "Il numero di pompate, dalla gomma a terra.",
+            "why": "Verifica il conteggio delle pompate. Due atmosfere di sovrappressione sono altre due gomme piene d’aria, quindi 200 pompe piene."
+          },
+          "kept": {
+            "title": "Una gomma che conserva tutto il calore: 4,65 atm",
+            "setting": "Pompate rapide fino a 2,03 bar di sovrappressione, cioè 3 atm assolute dopo il raffreddamento.",
+            "reads": "La pressione assoluta subito dopo il gonfiaggio, se la gomma conservasse tutto il calore.",
+            "why": "Verifica il limite della gomma calda sull’esempio della fonte. Senza arrotondare sono 4,656 atm."
+          },
+          "work": {
+            "title": "Una pompata a 3 atm: 19,3 J",
+            "setting": "Pompa di 25 mm di diametro, corsa di 30 cm, sovrappressione di 2,03 bar, pompando rapidamente.",
+            "reads": "Il lavoro della mano per questa pompata.",
+            "why": "Verifica il lavoro, compresa la parte svolta dall’aria esterna.",
+            "step": "La fonte dà il lavoro totale sull’aria: 2,29 volte p₀V₀. Una volta p₀V₀ la compie l’aria esterna, che preme sul pistone. Alla mano restano 1,29 volte. Qui p₀V₀ è 14,9 J, il che dà 19,3 J."
+          },
+          "push": {
+            "title": "La forza a 2,4 bar: 118 N",
+            "setting": "Pompa di 25 mm di diametro, sovrappressione di 2,4 bar.",
+            "reads": "La forza della mano a fine pompata.",
+            "why": "Verifica area e unità sulla pompa di un manuale.",
+            "step": "Il pistone misura 4,91 cm². A 2,4 bar l’aria preme su ogni centimetro quadrato con 24 N in più dell’aria esterna. Ne risultano 118 N."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "experiments": {
+    "twotasks": {
+      "at": {
+        "cards": "Una cifra recorre cuatro casillas. Hay dos preguntas fáciles sobre ella: ¿es menor o mayor que 5? ¿Es impar o par? Primero viene cada pregunta sola, luego se alternan y al final cada una vuelve a venir sola.",
+        "do": "Responda con los dos botones de la página o con las flechas del teclado: izquierda para menor y para impar, derecha para mayor y para par. Después verá sus tiempos en tres montones. Más abajo, un modelo muestra qué ocurre cuando dos tarjetas llegan casi a la vez.",
+        "private": "Cada tarjeta espera hasta que usted responda. Sus tiempos se quedan en esta página: no se guarda ni se envía nada. Una ronda es un experimento, no un examen de su persona."
+      },
+      "view_run": "Una cifra en una de cuatro casillas, con las preguntas arriba y abajo; al pie, los tiempos de respuesta en tres montones",
+      "view_stages": "El modelo: dos tarjetas en un eje de tiempo y entre ellas la única fila para decidir",
+      "view_wait": "Cuánto tarda la segunda respuesta según cuánto más tarde llega la segunda tarjeta",
+      "view_measured": "Medias medidas en tres barras: tarea sola 733 ms, misma tarea en serie mixta 800 ms, tarea nueva 836 ms",
+      "kinds": {
+        "alone": "pregunta sola",
+        "same": "misma pregunta",
+        "new": "otra pregunta"
+      },
+      "questions": {
+        "size": "¿Menor o mayor que 5?",
+        "parity": "¿Impar o par?"
+      },
+      "keys": {
+        "left_size": "menor",
+        "right_size": "mayor",
+        "left_parity": "impar",
+        "right_parity": "par"
+      },
+      "chart": {
+        "answer": "tiempo de respuesta, segundos",
+        "time": "tiempo desde la primera tarjeta, segundos",
+        "second": "segunda respuesta tras su tarjeta, segundos",
+        "delay": "retraso de la segunda tarjeta, segundos"
+      },
+      "stages": {
+        "first": "tarjeta 1",
+        "head": "decisión",
+        "second": "tarjeta 2",
+        "see": "ver",
+        "press": "pulsar",
+        "change": "cambiar de pregunta",
+        "wait": "esperar"
+      },
+      "trick": {
+        "alone": "una tarea sola",
+        "same": "serie mixta, misma tarea que antes",
+        "new": "serie mixta, tarea nueva"
+      },
+      "run": {
+        "title": "Dos preguntas que se alternan",
+        "hint": "Responda tan rápido como pueda, sin adivinar. La pregunta está siempre junto a la fila en que aparece la cifra: una arriba, otra abajo. La cifra gira en el sentido de las agujas del reloj, así que siempre sabe qué viene después.",
+        "start": "Empezar",
+        "stop": "Parar",
+        "go_on": "Empezar la ronda",
+        "answers": "Su respuesta",
+        "count": "Tarjetas",
+        "round": "Ronda {{n}} de {{all}}",
+        "warm_up": "Ronda {{n}} de {{all}}: esta tarjeta no cuenta",
+        "progress": "Tarjeta {{n}} de {{all}}",
+        "caption": "Cada punto es una respuesta, un anillo abierto una errónea, la raya el tiempo central de las correctas. Lo que duró más de 5 segundos queda en el extremo derecho.",
+        "alone_tile": "Pregunta sola",
+        "same_tile": "Alternando, misma pregunta",
+        "new_tile": "Alternando, otra pregunta",
+        "switching_tile": "Coste del cambio",
+        "mixing_tile": "Coste de la mezcla",
+        "wrong": "tiempo central; erróneas: {{wrong}} de {{all}}",
+        "span": "incierto entre {{low}} y {{high}} ms",
+        "status": {
+          "idle": "Así es una tarjeta: el 7 está en la fila de arriba, así que se pregunta si es menor o mayor que 5. Lo correcto sería la derecha.",
+          "ready_alone": "En esta ronda solo vale una pregunta: {{question}}",
+          "ready_mixed": "Ahora las preguntas se alternan: dos tarjetas la de arriba, dos tarjetas la de abajo.",
+          "running": "La prueba está en marcha. Cada tarjeta espera su respuesta.",
+          "few": "Muy pocas respuestas correctas para comparar. Hacen falta tres en cada montón.",
+          "switching_slower": "Tras un cambio de pregunta tardó {{ms}} ms más; es muy posible cualquier valor entre {{low}} y {{high}} ms.",
+          "switching_faster": "Tras un cambio de pregunta fue aquí {{ms}} ms más rápido; una segunda prueba mostrará si sigue así.",
+          "switching_unsure": "Esta prueba no dice con seguridad si el cambio de pregunta le costó tiempo: medido {{ms}} ms, muy posible entre {{low}} y {{high}} ms.",
+          "mixing_slower": "La mezcla por sí sola, con la misma pregunta, costó {{ms}} ms ({{low}} a {{high}}).",
+          "mixing_faster": "Con la misma pregunta fue incluso {{ms}} ms más rápido alternando que con ella sola (diferencia de {{low}} a {{high}} ms).",
+          "mixing_unsure": "Si la mezcla cuesta tiempo con la misma pregunta queda abierto: medido {{ms}} ms ({{low}} a {{high}})."
+        }
+      },
+      "play": {
+        "title": "Dos tarjetas, casi a la vez",
+        "hint": "Un modelo, no una imagen del cerebro. Cada tarjeta se ve, se decide y se responde pulsando. Ver y pulsar pueden solaparse; en la fila central solo cabe una decisión a la vez.",
+        "caption_stages": "Arriba la primera tarjeta, abajo la segunda. Mientras en la fila central se decide sobre la primera y luego se cambia de pregunta, la segunda espera (línea discontinua).",
+        "caption_wait": "Cuanto más tarde llega la segunda tarjeta, menos espera. Línea discontinua: lo que tarda una respuesta sola. El punto es su ajuste.",
+        "delay_ms": "Retraso de la segunda tarjeta",
+        "delay_ms_hint": "0 significa que ambas tarjetas aparecen en el mismo instante.",
+        "see_ms": "Ver",
+        "see_ms_hint": "Hasta que queda claro qué hay en la tarjeta. Puede hacerse con ambas tarjetas al mismo tiempo.",
+        "decide_ms": "Decidir",
+        "decide_ms_hint": "Qué tecla es la correcta. Decidir más tiempo hace que la segunda tarjeta también espere más.",
+        "switch_ms": "Cambiar de pregunta",
+        "switch_ms_hint": "0 significa que ambas tarjetas tienen la misma pregunta o que el cambio no cuesta nada.",
+        "press_ms": "Pulsar",
+        "press_ms_hint": "De la decisión a la pulsación. Aquí nada la espera: la siguiente decisión ya puede empezar.",
+        "first_tile": "Primera respuesta",
+        "first_note": "tanto como sola",
+        "second_tile": "Segunda respuesta",
+        "second_note": "desde su tarjeta; de ello, espera: {{wait}} ms",
+        "both_tile": "Ambas listas",
+        "both_note": "desde la primera tarjeta; estrictamente una tras otra: {{ms}} ms",
+        "free_tile": "Sin espera desde",
+        "free_note": "retraso de la segunda tarjeta",
+        "status": {
+          "waits": "En el modelo la segunda respuesta llega {{second}} ms después de su tarjeta en vez de {{alone}} ms: la diferencia, {{wait}} ms, es lo que espera su decisión.",
+          "free": "Aquí no espera ninguna decisión: cuando se ha visto la segunda tarjeta, ya se ha decidido sobre la primera y cambiado de pregunta. Cada respuesta tarda {{alone}} ms.",
+          "in_turn": "Una tras otra: la segunda tarjeta llega solo cuando la primera está respondida. Cada respuesta tarda {{alone}} ms."
+        }
+      },
+      "model": {
+        "intro": "El modelo divide una respuesta en tres partes: ver, decidir y pulsar. Así lo describen Mariano Sigman y Stanislas Dehaene (2005). Ver y pulsar transcurren junto a todo lo demás; decidir es un cuello de botella: dos decisiones no caben a la vez.",
+        "alone": "Una tarjeta sola: las tres partes se suceden. En el modelo, la primera de dos tarjetas tarda exactamente lo mismo.",
+        "begins": "La segunda decisión empieza en cuanto se cumplen ambas cosas: se ha decidido sobre la primera tarjeta y cambiado de pregunta, y se ha visto la segunda. Cuenta lo que ocurra más tarde.",
+        "second": "Desde el inicio de la segunda decisión faltan aún decidir y pulsar. Se cuenta desde el instante en que aparece la segunda tarjeta.",
+        "wait": "Esto es lo que espera la segunda tarjeta. Cada milisegundo que llega más tarde le ahorra un milisegundo de espera, hasta que ya no queda nada que esperar.",
+        "numbers": "Con los valores iniciales de la página, una respuesta sola tarda 700 ms. Si ambas tarjetas llegan a la vez, la segunda tarda 1080 ms: espera 300 ms a la primera decisión y 80 ms al cambio de pregunta. Aun así, ambas están listas a los 1080 ms; estrictamente una tras otra serían 1400 ms. En el modelo, pues, solaparlas no es inútil. A partir de un retraso de 380 ms ya nada espera.",
+        "assumed": "Los tiempos de los controles son números redondos supuestos, no medidas. Solo el cambio de pregunta se acerca a una medida: en 2018 Patricia Hirsch y otros hallaron que un cambio retrasaba de media 81 ms la segunda de dos tareas.",
+        "other": "El cuello de botella es una interpretación. Otra dice que ambas tareas comparten una reserva limitada de atención. Y donde el modelo deja intacta la primera respuesta, Sigman y Dehaene midieron otra cosa: también ella llegaba más despacio cuando seguía una segunda tarea."
+      },
+      "computed": {
+        "costs": "Para sus montones la página calcula dos diferencias. El cambio compara otra pregunta y la misma dentro de la ronda mixta. La mezcla compara la misma pregunta allí con la pregunta sola.",
+        "rounds": "En la ronda mixta se cuentan 16 o 32 tarjetas, la mitad con otra pregunta, y otras tantas con la pregunta sola. La primera tarjeta de cada ronda no cuenta. Las preguntas solas vienen antes y después de la ronda mixta: si la práctica le hace cada vez más rápido, eso afecta por igual a ambos lados.",
+        "sure": "Se compara el tiempo central de las respuestas correctas; una sola muy tardía apenas lo cambia. Para saber lo segura que es una diferencia, el ordenador vuelve a sacar mil veces de los propios tiempos de usted, con reposición, y calcula cada vez la diferencia. El 95 % central de ellas es el margen indicado. Con tan pocas tarjetas también él es solo una estimación.",
+        "left_out": "Sus tiempos contienen también la inercia de la pantalla y la tecla; está en los tres montones y desaparece en gran parte en las diferencias. Al modelo de las dos tarjetas le faltan el azar y los errores, la práctica y el coste de la mezcla. Además, cambia de pregunta del todo por adelantado si hay tiempo suficiente: con un retraso de 600 ms y los valores iniciales, el cambio ya no cuesta nada. Hirsch y otros hallaron ahí más o menos el mismo coste que con 100 ms."
+      },
+      "sweet": {
+        "trick": "¿Dos cosas a la vez? Ver y pulsar: sí. Decidir: en el modelo, no. Lo que parece simultáneo es allí una rápida sucesión, y quien entre medias cambia de pregunta paga además por ello.",
+        "numbers": "Hirsch y otros hicieron que 32 personas clasificaran cifras en pares e impares y letras en vocales y consonantes. Con una tarea sola tardaron 733 ms de media. En la serie mixta fueron 800 ms aunque la tarea fuera la misma, y 836 ms cuando era nueva. La mezcla costó, pues, 67 ms, y el cambio otros 36 ms.",
+        "caption": "Hirsch, Nolden, Declerck y Koch 2018: medias de 32 personas, corregidas por errores. Entre paréntesis, lo que se añade respecto a la barra de arriba.",
+        "together": "En 2006 Sigman y Dehaene mostraron un número y al mismo tiempo hicieron sonar un tono; cada uno pedía una tecla. Solo en el 0,8 % de los ensayos las dos respuestas distaron menos de 150 ms, aunque los participantes debían responder a ambos lo más rápido posible.",
+        "more": "La práctica ayuda: en varios estudios el coste del cambio se redujo a lo largo de varias sesiones. Por qué incluso una sola decisión requiere tiempo, y qué la perturba, lo muestran:"
+      },
+      "symbols": {
+        "T": "tiempo de una respuesta sola",
+        "S": "ver",
+        "E": "decidir",
+        "D": "pulsar",
+        "b": "inicio de la segunda decisión, desde la primera tarjeta",
+        "U": "cambio de pregunta",
+        "V": "retraso de la segunda tarjeta",
+        "T2": "tiempo de la segunda respuesta, desde su tarjeta",
+        "W": "espera de la segunda tarjeta",
+        "KU": "coste del cambio",
+        "KM": "coste de la mezcla",
+        "mn": "tiempo central en la ronda mixta, otra pregunta",
+        "mg": "tiempo central en la ronda mixta, misma pregunta",
+        "ma": "tiempo central de la pregunta sola"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "twotasks_T2": "tiempo de la segunda respuesta, desde su tarjeta",
+        "twotasks_U": "cambio de pregunta",
+        "twotasks_S": "ver",
+        "twotasks_E": "decidir",
+        "twotasks_D": "pulsar",
+        "twotasks_KM": "coste de la mezcla",
+        "twotasks_mg": "tiempo medio en la serie mixta, misma tarea",
+        "twotasks_ma": "tiempo medio de una tarea sola",
+        "twotasks_V1": "retraso menor de la segunda tarjeta",
+        "twotasks_V2": "retraso mayor de la segunda tarjeta",
+        "twotasks_V0": "menor retraso sin espera",
+        "twotasks_q": "proporción de tarjetas con otra pregunta",
+        "twotasks_nn": "tarjetas contadas con otra pregunta",
+        "twotasks_n": "tarjetas contadas de la ronda mixta"
+      },
+      "cases": {
+        "twotasks": {
+          "mixing": {
+            "title": "Mezclar cuesta 67 ms",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "La misma tarea en la serie mixta, comparada con la tarea sola.",
+            "why": "Comprueba que las barras del truco muestran los 67 ms medidos. No tiene nada que ver con el modelo."
+          },
+          "change": {
+            "title": "Un cambio retrasa 81 ms",
+            "setting": "Retraso 100 ms, cambio de pregunta 81 ms, el resto los valores iniciales.",
+            "reads": "Tanto más tarde llega la segunda respuesta si entre medias cambia la pregunta.",
+            "why": "Comprueba que el modelo transmite entero el recargo medido de 81 ms. Se midió como media de los retrasos de 100 y 600 ms; con 600 ms el modelo no transmitiría nada."
+          },
+          "slope": {
+            "title": "200 ms más tarde, 200 ms menos",
+            "setting": "Retraso 100 ms, el resto los valores iniciales; comparado con un retraso de 300 ms.",
+            "reads": "En la zona de espera, el tiempo de la segunda respuesta baja con pendiente −1.",
+            "why": "Comprueba la línea inclinada del gráfico: entre los dos retrasos hay 200 ms, y eso ahorra la segunda respuesta."
+          },
+          "second": {
+            "title": "Ambas a la vez: 1080 ms para la segunda",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "Ver, la decisión de la primera tarjeta, el cambio de pregunta, luego la propia decisión y la pulsación.",
+            "why": "Comprueba el núcleo de la página: la segunda respuesta tarda 1080 ms en vez de 700 ms.",
+            "step": "Ambas tarjetas se ven a la vez, 200 ms. Según una fuente, la segunda decisión empieza solo tras la primera (300 ms); según la otra, el cambio está en medio (80 ms). Luego siguen 300 y 200 ms."
+          },
+          "free": {
+            "title": "Sin espera desde 380 ms",
+            "setting": "Retraso 380 ms, el resto los valores iniciales.",
+            "reads": "El menor retraso con el que la segunda respuesta llega tan rápido como sola.",
+            "why": "Comprueba el quiebro de la línea en 380 ms. Para ello se recorre el modelo milisegundo a milisegundo.",
+            "step": "Nada espera si el retraso y ver juntos duran tanto como ver, la primera decisión y el cambio. Ver está en ambos lados y se elimina: 300 + 80 ms."
+          },
+          "runs": {
+            "title": "En la ronda mixta: 50 % de cambios",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "Cuántas de las tarjetas contadas en la ronda mixta traen otra pregunta.",
+            "why": "Comprueba las tarjetas de su prueba, aquí con 32 mixtas: 50 % de preguntas nuevas y 50 % iguales, para que ambos montones sean igual de grandes.",
+            "step": "En el patrón AABBAABB a cada cambio le sigue una repetición. La primera tarjeta de la ronda no cuenta; después ambos se alternan: 16 de 32."
+          }
+        }
+      }
+    }
+  }
+}

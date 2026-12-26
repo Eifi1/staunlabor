@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "butterflyeffect": {
+      "at": {
+        "air": "A layer of air, heated from below: warm air rises, cool air sinks and it all turns over, now clockwise, now anticlockwise. In 1963 the meteorologist Edward Lorenz described this with just three numbers. That is our toy weather.",
+        "two": "Let two such weathers run at the same time. At the start they differ only in a single digit after the decimal point. That is how Lorenz came upon it in 1961: he typed 0.506 instead of 0.506127 into another, larger model, and his computer worked out quite different weather."
+      },
+      "view_wings": "Two paths through the toy weather, each in its own colour, round two circles: a picture like a butterfly’s two wings",
+      "view_time": "How strongly both weathers turn over against time: first a single line, after the parting two",
+      "view_precision": "Time until the parting for differences in the first to the twelfth digit: dots that rise almost along a straight line",
+      "view_climate": "How often each strength of the overturning comes, for both weathers: two outlines that lie almost on top of each other",
+      "chart": {
+        "left": "anticlockwise",
+        "right": "clockwise",
+        "turning": "Overturning x",
+        "time": "units of time",
+        "until": "Units of time until the parting",
+        "digit": "Difference in this digit after the point",
+        "share": "Share of the time, %",
+        "first": "first weather",
+        "twin": "second weather"
+      },
+      "play": {
+        "title": "Two weathers, almost alike",
+        "hint": "First guess how long the two will stay alike. Then start them, and make the difference smaller.",
+        "air": "How strongly is it heated?",
+        "airs": {
+          "calm": "weakly: calm air",
+          "wild": "strongly: restless air"
+        },
+        "digit": "Difference in the digit after the point",
+        "digit_hint": "At 3 the second weather starts 0.001 to the side, at 6 it is 0.000001.",
+        "weather": "Weather at the start, number",
+        "weather_hint": "One of 100 situations from which both weathers start. Number 0 is the start in Lorenz’s paper.",
+        "time": "Time",
+        "time_hint": "In the model’s units of time. One round about a wing takes about 0.75 of them.",
+        "wings_caption": "To the right and left: how strongly the air turns over, and which way round. Upwards: how far the layers are from an even fall of temperature. Circles: steady turning. If the paths meet after the parting, that is chance.",
+        "time_caption": "The same two weathers against time. Above naught the air turns clockwise, below it anticlockwise. Grey: since the parting.",
+        "parted_tile": "Parted after",
+        "parted_not_yet": "not yet",
+        "parted_never": "never in calm air",
+        "reversals_tile": "Reversals, first weather",
+        "reversals_note": "second weather: {{twin}}",
+        "turning_tile": "Overturning x, first weather",
+        "turning_note": "second weather: {{twin}}",
+        "layers_tile": "Layers z, first weather",
+        "heat_tile": "Heating r",
+        "heat_note": "from {{limit}} on steady turning is unstable",
+        "status": {
+          "start": "Two weathers, only {{gap}} apart at the start. How long will they stay alike?",
+          "alike": "Time {{t}}: distance {{gap}}. In the picture the two weathers can hardly be told apart.",
+          "opening": "Time {{t}}: distance {{gap}}. Now the difference shows.",
+          "apart": "Parted since {{parted}}: each weather goes its own way. Time {{t}}, distance {{gap}}.",
+          "calm": "Calm air, time {{t}}: distance {{gap}}. Here the difference is lost, and in the end both weathers turn alike."
+        }
+      },
+      "sweet": {
+        "answer": "In this model yes, but not in the way it sounds. A breath of a difference at the beginning is enough, and after a while the air reverses at quite different times. That does not make the weather any wilder. And nobody could say what the one beat of a wing has brought about: it can prevent a storm just as well as set one off.",
+        "precision_caption": "When two weathers part, depending on the digit in which they differ at the start. Dot: mean of 25 situations. Bar: from the earliest to the latest. Dashed: the slope that follows from the growth rate.",
+        "precision": "Measuring better helps, but little. Each further digit gains only about 2.5 units of time on average. If the difference is in the 12th digit instead of the 3rd, it is a thousand million times smaller. The parting then comes after 32 units of time instead of 10: a little over three times as late.",
+        "climate_caption": "How much of its time each of the two weathers from the top of the page spends at which overturning, counted over 1000 units of time.",
+        "climate": "In the long run both weathers do the same things almost equally often. In 1000 units of time one reverses 568 times, the other 588 times, and both turn clockwise about half the time. That is what Lorenz proposed in 1972 in his talk with the butterfly: over the years tiny disturbances make tornados neither more nor less frequent. At most they change the order.",
+        "real": "And the real air? Whether a single butterfly is enough there, Lorenz left open. For the coarse patterns of the weather he estimated in 1972: halve the error of measurement and you see three days further. But errors in single clouds double within hours and spread to the large patterns. There, measuring better gains hardly anything."
+      },
+      "model": {
+        "intro": "Lorenz cut a larger model of a layer heated from below down to three numbers. x says how strongly it turns over, and which way round. y is the difference in temperature between the rising and the sinking part. z says how far the layers are from an even fall of temperature.",
+        "lorenz": "This is how the three numbers change from moment to moment. Nothing in it is chance: the same start always leads along the same path.",
+        "steady": "The two circles in the picture: here the air turns steadily, clockwise or anticlockwise. In the calm air with r = 13 both weathers run towards one of them and settle there.",
+        "limit": "Heat it more strongly than this value, and even the steady turning no longer holds: the smallest disturbance grows. With Lorenz’s numbers the limit is 24.7. He chose r = 28, slightly above it.",
+        "growth": "In the restless air a small distance grows on average like compound interest: it doubles about every three quarters of a unit of time. From place to place along the path it goes faster or slower.",
+        "horizon": "Solved for the time: this is roughly how long it takes for the distance at the start to become a large one. The distance at the start stands inside the logarithm. That is why each further digit adds only a fixed amount, however exact one already is.",
+        "name": "The name has nothing to do with the wings in the picture. Lorenz first spoke of the flap of a sea gull’s wings. The title “Does the flap of a butterfly’s wings in Brazil set off a tornado in Texas?” was given to his talk in 1972 by a colleague, Philip Merilees.",
+        "to_forecast": "What weather services make of it:",
+        "to_waterwheel": "Almost the same equations, built of water and cups:",
+        "to_chaos": "The same effect with two pendulums:"
+      },
+      "computed": {
+        "steps": "The page computes both weathers in steps of 0.01 units of time, as Lorenz did in 1963, but with a more exact rule (Runge and Kutta’s). Everything comes from the same three equations; no dice are thrown anywhere.",
+        "own": "Our own calculation has small errors too, and they grow as well. With steps half as large, the start of this page leads along another path after about 11 units of time. So later on the path drawn is no longer the true solution. The two weathers can still be compared, since both follow exactly the same rule of calculation.",
+        "chosen": "Our choice: r = 13 for the calm air, and that two weathers count as parted at a distance of 10. The circles in the picture of the restless air lie 24 apart. Which way round stands on the right of the picture is our choice too. The other numbers are Lorenz’s: σ = 10, b = 8/3, r = 28.",
+        "left_out": "Not in the model: almost everything that makes up the atmosphere. Three numbers know no places, no clouds, no seasons. Lorenz himself wrote that they do not describe strong overturning realistically. They only show that fixed rules are enough to make a long forecast impossible. That is also why a unit of time stands for no number of days."
+      },
+      "symbols": {
+        "x": "strength and direction of the overturning",
+        "y": "difference in temperature between rising and sinking air, as a pure number",
+        "z": "departure of the layers from an even fall",
+        "sigma": "viscosity compared with the conduction of heat (Prandtl number), here 10",
+        "b": "shape of the rolls, here 8/3",
+        "r": "strength of the heating",
+        "t": "time, in the model’s units",
+        "e": "distance between the two weathers at the time t",
+        "e0": "distance at the start",
+        "lambda": "growth rate of the distance (Lyapunov exponent), here about 0.91",
+        "T": "time until the parting",
+        "d": "distance from which they count as parted, here 10",
+        "x_steady": "overturning in steady turning, clockwise or anticlockwise",
+        "r_limit": "heating from which steady turning is unstable"
+      }
+    },
+    "checks": {
+      "cases": {
+        "butterflyeffect": {
+          "table": {
+            "title": "The table of 1963: z = 48.3",
+            "setting": "Restless air, situation 0, time 0.45.",
+            "reads": "The table says 0483: ten times z, cut off at the decimal point.",
+            "why": "Checks our calculation against the figures Lorenz’s computer printed. As they are cut off, the value lies between 48.3 and 48.4; that is the tolerance."
+          },
+          "steady": {
+            "title": "Calm air: steady turning at 5.66",
+            "setting": "Calm air (r = 13), time 50.",
+            "reads": "The square root of b times the heating less one.",
+            "why": "Checks where the weather ends in calm air. The size of x at the end of the run must meet the formula."
+          },
+          "limit": {
+            "title": "Steady turning unstable from r = 24.7",
+            "setting": "Restless air, the tile on the heating.",
+            "reads": "With σ = 10 and b = 8/3 the formula gives 470/19.",
+            "why": "Checks the limit from which even steady turning is unstable. Lorenz gives the same fraction."
+          },
+          "growth": {
+            "title": "How fast the distance grows: 0.906",
+            "setting": "Restless air, averaged over 2000 units of time.",
+            "reads": "The largest of the three Lyapunov exponents, as Sprott computed it.",
+            "why": "Checks the growth against a much longer calculation. Sprott averaged over more than a million units of time, we over 2000; that is why 1% is allowed."
+          },
+          "digit": {
+            "title": "One more digit gains 2.54 units of time",
+            "setting": "Restless air, 25 situations, difference in the 1st to the 12th digit.",
+            "reads": "The natural logarithm of 10, divided by the growth rate.",
+            "why": "Checks the heart of the page, measured on the dots in the trick’s chart. The 25 situations part at different speeds; that is why 5% is allowed.",
+            "step": "The distance grows like e to the power λ·t. A start ten times smaller must first grow by a factor of 10 to stand where the other began. That takes t = ln 10 / λ, with Sprott’s value 2.303 / 0.906. Measured is the mean gain between the 1st and the 12th digit."
+          }
+        }
+      },
+      "symbols": {
+        "butterflyeffect_x": "strength and direction of the overturning",
+        "butterflyeffect_z": "departure of the layers from an even fall",
+        "butterflyeffect_sigma": "viscosity compared with the conduction of heat (Prandtl number), here 10",
+        "butterflyeffect_b": "shape of the rolls, here 8/3",
+        "butterflyeffect_r": "strength of the heating",
+        "butterflyeffect_lambda": "growth rate of the distance (Lyapunov exponent), here about 0.91",
+        "butterflyeffect_x_steady": "overturning in steady turning, clockwise or anticlockwise",
+        "butterflyeffect_r_limit": "heating from which steady turning is unstable",
+        "butterflyeffect_gain": "time that one more digit gains",
+        "butterflyeffect_z45": "layers after 45 steps of 0.01"
+      }
+    }
+  }
+}

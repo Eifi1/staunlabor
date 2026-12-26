@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "kochisland": {
+      "view_island": "On the left a stamp with the spiky island inside a dashed circle, on the right its topmost tip under the lens",
+      "view_growth": "Two curves over ten steps: the shore grows faster and faster, the area almost stands still",
+      "view_plant": "A branching plant made of strokes that are all equally long",
+      "scene": {
+        "lens": "Lens: {{width}}",
+        "step": "Step {{n}}",
+        "shore": "Shore"
+      },
+      "growth": {
+        "shore": "Shore",
+        "area": "Area",
+        "times": "Times as large as at the start",
+        "steps": "Steps",
+        "caption": "After ten steps the shore is 17.8 times as long as at the start, the area 1.6 times as large."
+      },
+      "plant": {
+        "caption": "The plant after five rounds: 1488 strokes of equal length, drawn by two rules."
+      },
+      "at": {
+        "rule": "Draw a triangle with three equal sides. That is the island, and the line is its shore. Take the middle third out of every side and set a spike there whose two sides are as long as that third. Then do the same with every new piece.",
+        "here": "Here the computer draws. The triangle’s sides are 20 mm, the stamp measures 28 by 33 mm. You choose how many steps are done and how steep the spikes are."
+      },
+      "play": {
+        "title": "Let the shore grow",
+        "hint": "Take single steps first, then let it run. Watch the length of the shore, and the circle.",
+        "one": "One step",
+        "steps": "Steps",
+        "steps_hint": "This is how often spikes were set on. At the mark, a piece of shore is no longer than an atom is wide.",
+        "bend": "Steepness of the spikes",
+        "bend_hint": "At 60° it is Koch’s rule. At 0° everything lies flat. Steeper spikes lengthen the shore more, and each new piece is then more than a third as long as the old one.",
+        "zoom": "Lens deeper",
+        "zoom_hint": "Each stage enlarges the topmost tip so much that the next smaller piece fills the lens.",
+        "caption": "The dashed circle holds the island after every step. The lens shows what is in the frame; its figure is the frame’s width. Nothing is drawn more than five steps deep. If the lens shows a smooth corner although the spikes are steep, the steps do not reach that deep.",
+        "edge_tile": "Length of the shore",
+        "area_tile": "Area of the island",
+        "area_end_tile": "Area after endlessly many steps",
+        "piece_tile": "One straight piece",
+        "dimension_tile": "Dimension of the shore",
+        "status": {
+          "start": "The island is still a triangle. Its shore is {{edge}} long.",
+          "flat": "The spikes lie flat. The shore stays at {{edge}}, however many steps you take.",
+          "drawn": "Step {{n}}: the shore is {{edge}} long. Every step makes it {{growth}}% longer.",
+          "fine": "Step {{n}}: {{edge}} of shore made of pieces of {{piece}}. That is too fine for the drawing, but not for the lens.",
+          "atom": "Step {{n}}: {{edge}} of shore. A piece now measures {{piece}} and is no longer than an atom is wide. This fine, it exists only in thought."
+        }
+      },
+      "model": {
+        "rule": "Every step does the same to every straight piece: the beginning and the end stay, and between them come two pieces of the same length as a spike. One piece becomes four.",
+        "shrink": "So many times smaller are the new pieces, depending on how steep the spike is. At 60° it is exactly three times.",
+        "more": "Four pieces, each a third as long: together they are a third longer than before. That happens again at every step.",
+        "shore": "The shore after n steps. Since 4 over k is greater than 1 as soon as the spikes do not lie flat, it grows beyond every limit.",
+        "numbers": "After five steps, 60 mm have become 253 mm, made of 3072 pieces. After ten steps it is more than a metre.",
+        "less": "The area behaves differently. Every step adds four times as many spikes, but each has only a ninth of the area. Together they bring four ninths of what the step before brought. Such contributions have a finite sum even if they never end.",
+        "area": "With spikes of 60°, the island ends up eight fifths as large as the triangle: 277.1 instead of 173.2 mm².",
+        "between": "An endless shore is more than an ordinary line, and yet not an area. The dimension says how much more. A smooth line has 1, an area 2.",
+        "dimension": "Each of the shore’s three sides consists in the end of four copies of itself, each k times smaller. At 60° that gives 1.262.",
+        "history": "The Swedish mathematician Helge von Koch described the rule in 1904. He was after a line that has no tangent anywhere, and he began with a straight line instead of a triangle. The closed snowflake is in none of his works. Edward Kasner and James Newman made it widely known in a book in 1940, and they already wrote that it fits on a postage stamp. In 2000 the Swedish post really did print it on stamps."
+      },
+      "computed": {
+        "solved": "The page works out length and area with the formulas, for 80 steps too. At most five are drawn: the pieces are then 0.08 mm long.",
+        "area": "The area after endlessly many steps at any steepness. The fraction is the sum of all the spikes.",
+        "lens": "The lens does not show an enlarged drawing. At the tip the shore repeats itself: enlarged k times, it looks as before, only with one step fewer. So it is enough to draw the tip anew with the steps that are left.",
+        "left_out": "Left out are spikes pointing inwards, random spikes and other first figures. Steeper than 60°, the spikes reach beyond the circle through the triangle’s corners. The page then draws a larger circle."
+      },
+      "sweet": {
+        "answer": "Yes, in thought it can. Getting longer and needing room are two different things. Every step lengthens the shore in the same proportion, so it grows without end. But the new spikes shrink so fast that they need less and less room. None ever sticks out of the circle.",
+        "real": "In reality it ends sooner. After 18 steps a piece is no longer than an atom is wide, and the shore measures 10.6 m. It is endless only in mathematics. There it would be 44,500 km long after 71 steps, longer than the equator.",
+        "word": "The whole shape is held in one short rule. It can be written as a text in which every sign is a command to the pen.",
+        "koch_rule": "Every stroke is replaced by four strokes with turns between them. For Koch’s island, each sign turns by 60°.",
+        "plant": "In 1968 the biologist Aristid Lindenmayer used such rules to describe how simple organisms grow. Two rules and an angle of 25° make a plant. Its shape takes up no more room than this line.",
+        "plant_rule": "X draws nothing, it is the bud: it turns into a shoot with four new buds. In each round every stroke becomes two of the same length, one behind the other.",
+        "coastline_link": "What happens when a real coast is measured:",
+        "chaosgame_link": "Here too, a short rule makes a large pattern:"
+      },
+      "symbols": {
+        "k": "so many times smaller are the new pieces",
+        "alpha": "steepness of the spikes",
+        "U": "length of the shore after n steps",
+        "s": "side of the triangle, here 20 mm",
+        "n": "number of steps",
+        "A0": "area of the triangle",
+        "Aend": "area after endlessly many steps",
+        "D": "dimension of the shore",
+        "F": "draw a stroke",
+        "X": "bud, draws nothing",
+        "turn": "turn left, turn right",
+        "keep": "remember the place, go back to it"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kochisland": {
+          "edge": {
+            "title": "Shore after five steps",
+            "setting": "Spikes of 60°, five steps.",
+            "reads": "Every step lengthens the shore by a third.",
+            "why": "Checks the line as drawn, added up piece by piece, against the literature: 252.8 mm."
+          },
+          "area": {
+            "title": "Area after five steps",
+            "setting": "Spikes of 60°, five steps.",
+            "reads": "The area after n steps, from the triangle’s.",
+            "why": "Checks the area as drawn against the literature: 275.3 mm²."
+          },
+          "limit": {
+            "title": "Area after endlessly many steps",
+            "setting": "Spikes of 60°, 80 steps.",
+            "reads": "Eight fifths of the triangle’s area.",
+            "why": "Checks that the area comes to rest: 277.1 mm². After 80 steps no difference can be seen any more."
+          },
+          "dimension": {
+            "title": "Dimension of the shore",
+            "setting": "Spikes of 60°.",
+            "reads": "Four copies, each three times smaller.",
+            "why": "Checks the dimension against the literature: 1.262."
+          },
+          "bend": {
+            "title": "Flatter spikes",
+            "setting": "Spikes of 45°, so 90° at the top.",
+            "reads": "The same sum with the angle at the top.",
+            "why": "Checks the dimension at another angle against a formula from the literature: 1.129."
+          },
+          "atom": {
+            "title": "Shore made of pieces like atoms",
+            "setting": "Spikes of 60°, 18 steps.",
+            "reads": "First the number of steps, rounded up, then the shore.",
+            "why": "Checks how long the shore is once a piece is no longer than an atom is wide: 10,643 mm.",
+            "step": "The sources give a third per step and 0.1 nm for an atom. 20 mm are 200 million atoms. That has to be cut in three until at most one is left: 17.4 times, so 18 steps. This goes into the formula for the shore."
+          }
+        }
+      },
+      "symbols": {
+        "kochisland_U": "length of the shore after n steps",
+        "kochisland_s": "side of the triangle",
+        "kochisland_n": "number of steps",
+        "kochisland_A": "area after n steps",
+        "kochisland_Ainf": "area after endlessly many steps",
+        "kochisland_D": "dimension of the shore",
+        "kochisland_a": "angle at the top of the spike",
+        "kochisland_d": "width of an atom"
+      }
+    }
+  }
+}

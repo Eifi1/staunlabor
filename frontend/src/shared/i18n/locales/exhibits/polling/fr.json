@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "polling": {
+      "view": "Les seize derniers sondages l’un sous l’autre, chacun avec sa marge d’erreur, et une ligne verticale à la vraie part du pays",
+      "axes": {
+        "truth": "dans le pays : {{share}} %",
+        "yes": "oui, en % des personnes interrogées",
+        "million": "1 million",
+        "billion": "1 milliard"
+      },
+      "at": {
+        "country": "Un pays inventé de 8 millions de personnes doit dire oui ou non. 55 % sont pour le oui, mais personne ne le sait. Un sondage tire 1000 personnes au sort et les interroge. Ici, on peut répéter le sondage à volonté et le comparer à la vérité.",
+        "do": "Rendez le pays plus petit ou plus grand : qu’est-ce qui change aux marges d’erreur ? Laissez ensuite le camp du non répondre un peu plus volontiers que celui du oui, et interrogez plus de monde. Est-ce que cela aide ?"
+      },
+      "play": {
+        "title": "Sondage après sondage",
+        "hint": "Une fois lancé, les sondages s’ajoutent, d’abord un à un, puis à plus grands pas.",
+        "caption": "Chaque ligne est un sondage, le plus récent en haut : au milieu son résultat, de part et d’autre sa marge d’erreur. Point : l’intervalle contient la vraie part. Losange : il la manque.",
+        "next": "Un sondage de plus",
+        "people": "Habitants du pays",
+        "people_hint": "D’un village de 1000 personnes à un milliard. S’il n’y a pas assez de monde à interroger, tous sont interrogés.",
+        "asked": "Personnes interrogées",
+        "asked_hint": "Chaque sondage compte autant de réponses. Personne n’est interrogé deux fois.",
+        "eager": "Zèle du camp du non",
+        "eager_hint": "De combien ceux qui disent non répondent plus volontiers. À 1, tous répondent aussi volontiers : les personnes interrogées sont tirées au sort.",
+        "share": "Oui dans tout le pays",
+        "digest": "Le sondage de 1936",
+        "digest_note": "1936 : oui signifie Roosevelt, non Landon."
+      },
+      "status": {
+        "latest": "Dernier sondage : {{result}} % de oui, ± {{margin}}. Dans le pays : {{truth}} %.",
+        "hit": "C’est dans la marge d’erreur.",
+        "miss": "C’est hors de la marge d’erreur.",
+        "hits": "Réussis jusqu’ici : {{hits}} sur {{polls}}.",
+        "everyone": "Tout le pays est interrogé : {{result}} % de oui. Il ne reste rien au hasard."
+      },
+      "figures": {
+        "poll_title": "Ce que valent ces sondages",
+        "margin": "Marge d’erreur ±",
+        "points": "points",
+        "lean": "Biais moyen",
+        "worth": "Se trompe comme tant de tirés au sort",
+        "so_far_title": "Tous les sondages jusqu’ici",
+        "polls": "Sondages",
+        "hits": "Réussis"
+      },
+      "size": {
+        "view": "La marge d’erreur selon la taille du pays : les lignes pour 1000 et 4000 personnes interrogées montent d’abord, puis restent plates",
+        "axis": "habitants du pays",
+        "up": "marge d’erreur, ± points",
+        "asked": "{{asked}} interrogés",
+        "caption": "Avec 50 % de oui. Les deux points : une ville de 20 000 personnes et un pays de 8 millions."
+      },
+      "more": {
+        "view": "L’erreur moyenne selon le nombre de personnes interrogées : au sort, elle tend vers zéro ; avec un camp plus zélé, elle reste à plus de quatre points",
+        "axis": "personnes interrogées",
+        "up": "erreur moyenne, points",
+        "fair": "tirés au sort",
+        "lopsided": "camp du non 1,2 fois plus zélé",
+        "caption": "Dans le pays inventé de 8 millions de personnes avec 55 % de oui."
+      },
+      "model": {
+        "intro": "À côté de son résultat, chaque sondage donne une marge d’erreur. Elle est choisie assez large pour que, sur de très nombreux sondages tirés au sort, environ 95 sur 100 contiennent la vraie part. Cinq sur 100 la manquent donc, même si personne ne fait de faute.",
+        "margin": "La marge dépend du résultat et du nombre de personnes interrogées. La taille du pays n’y figure pas. 1,96 écart-type de chaque côté couvre 95 % d’une courbe en cloche.",
+        "root": "À cause de la racine, diviser l’erreur par deux demande quatre fois plus de monde : avec 50 % de oui, ± 3,1 points avec 1000 et ± 1,5 avec 4000. Pour ± 1, il en faut environ 10 000.",
+        "finite": "Ce n’est que lorsque les personnes interrogées forment une bonne part du pays que la marge se resserre. Si tous le sont, elle est nulle.",
+        "vanishes": "Dans une ville de 20 000 personnes déjà, avec 1000 personnes interrogées, cela n’enlève que 2,5 % à la marge.",
+        "lean": "Si un camp répond plus volontiers, la moyenne des sondages tombe sur une valeur fausse. La formule vaut tant qu’on n’interroge qu’une petite part du pays. Le nombre de personnes n’y figure pas : en interroger plus ne redresse rien.",
+        "worth": "Autant de personnes tirées au sort se trompent en moyenne d’autant que le sondage biaisé. Biais et hasard comptent tous deux, au carré. La formule vaut pour un grand pays."
+      },
+      "symbols": {
+        "M": "marge d’erreur de chaque côté, une part",
+        "MN": "marge d’erreur dans un pays de N personnes, une part",
+        "q": "part de oui dans le sondage",
+        "p": "part de oui dans tout le pays",
+        "n": "nombre de personnes interrogées",
+        "N": "nombre d’habitants du pays",
+        "mean": "part moyenne de oui sur beaucoup de tels sondages",
+        "r": "zèle du camp du non : combien de fois plus volontiers il répond",
+        "m": "nombre de tirés au sort avec la même erreur moyenne",
+        "s": "dispersion des sondages autour de leur moyenne, une part"
+      },
+      "computed": {
+        "lot": "Le nombre de oui d’un sondage est tiré selon la loi hypergéométrique, le calcul exact d’un tirage sans remise. Personne n’est donc interrogé deux fois, même dans un village. Un générateur aléatoire dans le navigateur choisit le nombre, la marge découle de la formule.",
+        "eager": "Si le camp du non est plus zélé, chacun décide pour soi de répondre ou non, et le sondage compte ce qui revient. Cela donne une loi apparentée, qui porte le nom de Ronald Fisher. À strictement parler, le zèle est un rapport de cotes ; tant que peu de gens répondent, c’est le rapport des chances de répondre.",
+        "left_out": "Beaucoup de ce qui rend les vrais sondages difficiles est laissé de côté : comment tirer au sort et joindre les gens, ceux qui ne savent pas ou ne le disent pas, plus de deux réponses, et les avis qui changent avant le jour du vote. Les vrais sondages redressent aussi en partie un échantillon biaisé par des pondérations ; pas ici."
+      },
+      "sweet": {
+        "answer": "1000 personnes peuvent parler pour un pays si le sort les désigne. Le hasard varie avec le nombre de gens interrogés, pas avec le nombre de ceux qui ne le sont pas. C’est comme goûter la soupe : bien remuée, une cuillerée suffit, de la casserole comme du chaudron.",
+        "numbers": "Avec 1000 personnes interrogées et 50 % de oui, la marge est de ± 3,10 points dans le pays de 8 millions et de ± 3,02 dans la ville de 20 000. Ce n’est que dans un bourg de 2000 personnes, où une sur deux est interrogée, qu’elle tombe à ± 2,19. En interroger quatre fois plus aide davantage : ± 1,55.",
+        "lopsided": "Le nombre ne guérit pas un échantillon biaisé. Si, dans le modèle, le camp du non répond 1,2 fois plus volontiers, les sondages donnent en moyenne 4,5 points de oui de moins. Avec 1000 personnes, 17 sur 100 réussissent encore. Avec 10 000, pratiquement aucun : la marge se resserre, l’erreur reste.",
+        "digest": "En 1936, le magazine américain Literary Digest envoya dix millions de bulletins ; près de 2,4 millions revinrent. Pour les deux grands candidats seuls, ils donnaient 42,9 % à Franklin Roosevelt et la victoire à Alfred Landon. Roosevelt fut élu, avec 62,5 %. Six personnes tirées au sort se trompent d’autant en moyenne.",
+        "why": "Les adresses venaient surtout d’annuaires téléphoniques et de registres d’automobiles, et 24 % seulement répondirent. Une étude de 2012 accuse avant tout les bulletins qui ne revinrent pas : surtout ceux des partisans de Roosevelt. Le curseur représente les deux à la fois ; pour 1936, il est réglé pour donner 42,9 %. George Gallup désigna le bon vainqueur avec 50 000 personnes interrogées, mais lui aussi se trompa de 6,8 points.",
+        "today": "Aujourd’hui encore, la marge indiquée ne dit que ce que fait le hasard. Dans 4221 sondages des trois dernières semaines avant 608 élections dans des États américains, de 1998 à 2014, l’erreur moyenne était d’environ 3,5 points, à peu près le double de ce que laissaient attendre la plupart des marges indiquées.",
+        "villages_link": "Ce qui arrive quand on met de grands et de petits groupes dans un même classement :",
+        "vote_link": "Même quand tout le monde vote, tout dépend encore du dépouillement :"
+      }
+    },
+    "checks": {
+      "cases": {
+        "polling": {
+          "thousand": {
+            "title": "1013 personnes : ± 3,1 points",
+            "setting": "8 millions de personnes, 50 % de oui, 1013 personnes tirées au sort.",
+            "reads": "La marge d’erreur de chaque côté.",
+            "why": "Vérifie la formule de la marge. À la main : 0,98/√1013 = 0,0308. La source calcule avec un pays infiniment grand, d’où 0,01 % admis."
+          },
+          "ten_thousand": {
+            "title": "Pour ± 1 point, il en faut 10 000",
+            "setting": "8 millions de personnes, 50 % de oui, 10 000 personnes tirées au sort.",
+            "reads": "La marge d’erreur de chaque côté.",
+            "why": "Vérifie la racine : un tiers de l’erreur, environ dix fois plus de monde. La source dit « environ 10 000 » et arrondit 1,96 à 2, d’où 3 % admis."
+          },
+          "quarter": {
+            "title": "Près d’une personne sur quatre : ± 0,32 point",
+            "setting": "300 000 personnes, 50 % de oui, 72 000 personnes tirées au sort.",
+            "reads": "La marge d’erreur de chaque côté.",
+            "why": "Vérifie la correction pour les petits pays. Sans elle, ce serait ± 0,37 point."
+          },
+          "town": {
+            "title": "La ville a 97,5 % de la marge du pays",
+            "setting": "1000 personnes interrogées avec 50 % de oui, une fois dans une ville de 20 000 personnes, une fois dans le pays de 8 millions.",
+            "reads": "Le rapport des deux marges d’erreur.",
+            "why": "Vérifie le cœur de la page : le pays est 400 fois plus grand, la marge à peine plus large.",
+            "step": "Les deux marges contiennent la même racine de 0,25/1000 ; elle se simplifie. Reste la correction de la ville, √(19 000/19 999) = 0,9747. Celle du pays ne s’écarte de 1 que de 0,006 %, d’où 0,01 % admis."
+          },
+          "cover": {
+            "title": "95 sondages sur 100 réussissent",
+            "setting": "8 millions de personnes, 55 % de oui, 1000 personnes tirées au sort, 10 000 sondages.",
+            "reads": "Part des sondages dont la marge contient la vraie part.",
+            "why": "Vérifie ensemble le tirage et la marge. C’est tiré au sort, et les gens se comptent en nombres entiers, d’où 1 % admis."
+          },
+          "digest": {
+            "title": "Deux millions de bulletins, autant que six personnes",
+            "setting": "1936, Roosevelt et Landon seuls : 44,4 millions de voix, dont 62,46 % pour Roosevelt ; 2 266 566 bulletins, l’autre camp 2,314 fois plus zélé.",
+            "reads": "« Se trompe comme tant de tirés au sort ».",
+            "why": "Vérifie ce que vaut un échantillon biaisé. Le zèle est choisi pour donner 42,9 % à Roosevelt ; il est arrondi, d’où 0,1 % admis.",
+            "step": "Des personnes tirées au sort se trompent en moyenne de √(p(1 − p)/m). En égalant cela à l’erreur de 1936, 62,46 − 42,92 points, et en résolvant pour m, il reste 0,2345/0,1953² = 6,15. Avec tant de bulletins, le hasard n’ajoute presque rien."
+          }
+        }
+      },
+      "symbols": {
+        "polling_M": "marge d’erreur de chaque côté",
+        "polling_MS": "marge d’erreur dans la ville",
+        "polling_ML": "marge d’erreur dans le pays",
+        "polling_n": "nombre de personnes interrogées",
+        "polling_P": "chance que ce qui est entre parenthèses soit vrai",
+        "polling_q": "part de oui dans le sondage",
+        "polling_p": "part de oui dans tout le pays",
+        "polling_m": "nombre de tirés au sort avec la même erreur moyenne"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "robotarm": {
+      "at": {
+        "arm": "Egy robotkar nyúlik az asztal fölé, felülről nézzük. Két ízülete van, a váll és a könyök, és két merev tagja. A végén egy villa ül, amely meg tud fogni egy csészét.",
+        "you": "Először forgassa Ön az ízületeket: vigye a villát a két szöggel a csészéhez. Aztán hagyja a kart számolni, és húzza a csészét az asztalon. Követi, amíg a csésze a szürke gyűrűben áll."
+      },
+      "view_table": "Asztal felülről, rajta kéttagú kar, a gyűrű, amelyet elér, és egy csésze",
+      "view_trick": "A könyök szöge a csésze távolsága szerint: két tükrözött görbe, amely a külső peremen 0°-nál találkozik, és ott nagyon meredek",
+      "chart": {
+        "angle": "A könyök szöge",
+        "distance": "A csésze távolsága a válltól, cm",
+        "right": "könyök jobbra",
+        "left": "könyök balra"
+      },
+      "play": {
+        "title": "Vigye a kezet a csészéhez",
+        "hint": "Forgassa Ön a vállat és a könyököt, vagy hagyja a kart számolni. A csésze húzható.",
+        "who": "Ki állítja be a szögeket?",
+        "whos": {
+          "you": "Ön forgat",
+          "arm": "a kar számol"
+        },
+        "side": "Hol legyen a könyök?",
+        "sides": {
+          "left": "balra",
+          "right": "jobbra"
+        },
+        "shoulder": "Váll",
+        "elbow": "Könyök",
+        "shoulder_hint": "A felkar iránya. A 0° jobbra mutat, a forgatás az óramutató járásával ellentétes.",
+        "elbow_hint": "Mennyire hajlik el az alkar a felkar irányától. 0°-nál a kar ki van nyújtva.",
+        "x": "Csésze jobbra",
+        "x_hint": "A válltól mérve. A negatív érték balra esik tőle.",
+        "y": "Csésze felfelé",
+        "y_hint": "A képen felfelé, a válltól. A negatív érték alatta van.",
+        "upper": "A felkar hossza",
+        "fore": "Az alkar hossza",
+        "before": "1 cm-rel a perem előtt",
+        "rim": "A peremen",
+        "beyond": "Túl messze",
+        "caption_you": "Felülnézet. Szürke: a gyűrű, amelyet a villa elér. A csésze húzható.",
+        "caption_arm": "Felülnézet. Folytonos: a kar. Szaggatott: a második válasz, ha van. Pontozott: az út a válltól a csészéig.",
+        "miss_tile": "A villától a csészéig",
+        "hand_tile": "Villa, jobbra",
+        "hand_note": "és felfelé: {{y}} cm",
+        "distance_tile": "A válltól a csészéig",
+        "distance_note": "elérhető: {{inner}}–{{outer}} cm",
+        "turn_tile": "Könyök, 1 cm-rel távolabb",
+        "turn_note": "ennyit fordul ott, ahol a csésze áll",
+        "turn_rim": "a peremen: nincs rögzített érték",
+        "turn_outside": "csak a gyűrűn belül",
+        "status": {
+          "you": {
+            "miss": "Még {{miss}} cm hiányzik. Melyik két szög vezet a csészéhez?",
+            "hit": "Talált: a villa {{miss}} cm-re van a csésze közepétől, meg tudja fogni.",
+            "far": "Itt nem segít a forgatás: a csésze {{gap}} cm-rel túl messze van.",
+            "near": "Itt nem segít a forgatás: a csésze {{gap}} cm-rel túl közel van a vállhoz."
+          },
+          "arm": {
+            "inside": "Két válasz: váll {{shoulder}}° és könyök {{elbow}}°, vagy {{other_shoulder}}° és {{other_elbow}}°. Mindkettő pontosan a csészéhez vezet.",
+            "stretched": "Pontosan a külső peremen: egyetlen válasz marad, a kinyújtott kar, váll {{shoulder}}°. Kijjebb nem megy.",
+            "folded": "Pontosan a belső peremen: egyetlen válasz marad, a teljesen behajtott kar, váll {{shoulder}}°. Közelebb nem megy.",
+            "far": "Nincs válasz: a kar teljesen kinyúlik, mégis hiányzik {{gap}} cm.",
+            "near": "Nincs válasz: a kar teljesen behajlik, a villa mégis {{gap}} cm-re marad a csészétől.",
+            "centre": "A csésze pontosan a vállon áll: a kar teljesen behajlik, és a váll bármerre mutathat. Végtelen sok válasz van."
+          }
+        }
+      },
+      "sweet": {
+        "answer": "A kar nem próbálgat, hanem megold egy háromszöget. A csúcsai a váll, a könyök és a csésze. Két oldala a kar két tagja, a harmadik a csésze távolsága, tehát mindhármat ismeri. Ezzel a szögek is adottak. Csak az marad nyitott, melyik oldalon van a könyök: ezért van két válasz, egymás tükörképei.",
+        "caption": "Az oldal eleji karra, amely 40 és 30 cm hosszú. Vastagon: mennyit fordul a könyök, amikor a csésze 50-ről 51 cm-re, illetve 69-ről 70 cm-re kerül.",
+        "numbers": "A külső peremen a két válasz találkozik: ott a kar ki van nyújtva. Közvetlenül előtte a könyöknek sok a dolga. A gyűrű közepén 1 cm-ért 2,4°-ot fordul, az utolsó centiméterért 19,6°-ot, valamivel több mint nyolcszor annyit. Egyedül az utolsó milliméter 6,2°-ba kerül.",
+        "rim": "Ha a kéznek egyenletes sebességgel kell kifelé mozognia, a modellben a könyöknek a peremen végtelen gyorsan kellene fordulnia. Az ilyen helyzeteket szingularitásnak hívják. Valódi motor erre nem képes, ezért jobb az utakat nem egészen a peremig tervezni."
+      },
+      "model": {
+        "arm": "Két merev tag forog egy síkban két ízület körül. Így dolgozik a SCARA robot, amely alkatrészeket rakosgat egy munkafelületen: két forgástengelye párhuzamos. Előrefelé egyszerű a számítás.",
+        "forward": "Előre: a felkar a könyökhöz vezet, az alkar onnan a kézhez. A két utat összeadjuk. Két szöghöz pontosan egy hely tartozik.",
+        "triangle": "A robot azonban a csésze helyét ismeri, és a szögeket keresi. Ezt inverz kinematikának hívják. Itt a váll, a könyök és a csésze háromszöge segít.",
+        "elbow": "Először a csésze távolsága Pitagorasz szerint, aztán a könyök a koszinusztétellel. A plusz azt jelenti, hogy a könyök a csészéhez vezető úttól jobbra van, a mínusz azt, hogy balra.",
+        "shoulder": "A váll nem a csészére mutat, hanem mellé, a háromszög α szögével. Az oldal eleji csészénél, bal oldali könyökkel ez két derékszöget ad: váll 90°, könyök −90°. A másik megoldás 16,3° és 90°.",
+        "alpha": "a háromszög szöge a vállnál",
+        "atan2": "egy pont iránya: előbb a magassága, aztán a szélessége",
+        "ring": "Háromszög csak akkor van, ha egyik oldal sem hosszabb a másik kettő összegénél. Ezért a gyűrű: belül két válasz van, a peremen egy, kívül egy sem. Ha a két tag egyforma hosszú, a középső lyuk eltűnik.",
+        "rate": "Ennyit kell a könyöknek fordulnia minden kifelé tett útdarabért. Kinyújtott vagy behajtott karnál a szinusz nulla: a könyök fordulása az első pillanatban csak oldalra mozdítja a kezet, se kifelé, se befelé. A képlet eredménye radiánban van; 57,3-mal szorozva fok per centimétert ad.",
+        "w": "a könyök fordulása kifelé tett utanként, előjel nélkül",
+        "more": "Sok robotnak hat ízülete van, hogy a kezet dönteni és forgatni is tudja. Általános esetben a Wikipédia szerint ekkor akár 16 testhelyzet is ugyanahhoz a célhoz vezet. Ehhez a háromszög már nem elég.",
+        "to_linkage": "Rudak és csuklók számítógép nélkül, amelyek maguktól egyenest húznak:",
+        "to_forearm": "Amit eközben az emberi könyök elbír:"
+      },
+      "computed": {
+        "closed": "Itt mindkét irányra van kész képlet. Semmit sem keresünk vagy közelítünk lépésenként: a csésze minden mozdulatára az oldal újraszámolja a két szöget.",
+        "many": "Több ízületű karokra nincs mindig képlet. Ilyenkor lépésenkénti eljárás segít: megnézzük, merre viszi a kezet az egyes ízületek kis elfordítása, fordítunk egy kicsit a jó irányba, és elölről kezdjük, amíg a maradék elég kicsi nem lesz.",
+        "ours": "A mi választásunk: a kezdeti hosszak, hogy a villa 2 cm távolságtól meg tudja fogni a csészét, és hogy a kar az elérhetetlen csészére mutat. Amikor helyzetet vált, a két ízület egyszerre fordul, és a kéz ívet ír le.",
+        "left_out": "Nincs a modellben: az ízületek ütközője, a tagok vastagsága és súlya, az engedő motorok, akadályok az asztalon. Azt is adottnak vesszük, honnan tudja a robot, hol áll a csésze, például egy kamerából."
+      },
+      "symbols": {
+        "a": "a felkar hossza",
+        "b": "az alkar hossza",
+        "r": "a csésze távolsága a válltól",
+        "xy": "a kéz vagy a csésze helye, a válltól jobbra és felfelé",
+        "theta1": "a váll szöge",
+        "theta2": "a könyök szöge, 0 a kinyújtott"
+      }
+    },
+    "checks": {
+      "cases": {
+        "robotarm": {
+          "forward": {
+            "title": "Előre: 52,6 cm jobbra",
+            "setting": "Ön forgat: váll 20°, könyök 40°, a tagok 40 és 30 cm-esek.",
+            "reads": "A két tag, mindegyik az irányának koszinuszával.",
+            "why": "Azt ellenőrzi, hol van a kéz adott szögeknél. Az alkar a két szög összegének irányába mutat, itt 60°."
+          },
+          "elbow": {
+            "title": "Derékszög a könyöknél: −90°",
+            "setting": "A kar számol, könyök balra, a csésze 30 cm-rel jobbra és 40 cm-rel a váll fölött.",
+            "reads": "A koszinusztétel a váll, a könyök és a csésze háromszögében.",
+            "why": "A könyököt egy fejből ismert háromszögön ellenőrzi: a 30, 40 és 50 cm-es oldalak derékszöget zárnak be."
+          },
+          "shoulder": {
+            "title": "Az előadás példája: váll 45°",
+            "setting": "Mindkét tag 40 cm, könyök jobbra, a csésze 28,3 cm-rel jobbra és 68,3 cm-rel feljebb.",
+            "reads": "A csésze iránya, mínusz a háromszög szöge a vállnál.",
+            "why": "A vállat a Columbia Egyetem egy kidolgozott példáján ellenőrzi. Ott a tagok hossza 1; itt minden 40 cm-szeres, a szögek ugyanazok maradnak."
+          },
+          "ring": {
+            "title": "Túl közel: 10 cm hiányzik",
+            "setting": "A tagok 45 és 20 cm-esek, a csésze 15 cm-re van a válltól.",
+            "reads": "A gyűrű belső pereme, mínusz a csésze távolsága.",
+            "why": "Azt ellenőrzi, amit a kar nem ér el. Teljesen behajtva a villa csak 25 cm-re jut a vállhoz."
+          },
+          "last": {
+            "title": "Az utolsó centiméter: 19,6°",
+            "setting": "A tagok 40 és 30 cm-esek, könyök jobbra, a csésze 69 cm-re a válltól.",
+            "reads": "A szög fele, a gyűrű két peremétől mért távolságból.",
+            "why": "Azt ellenőrzi, mennyire hajlik még a könyök közvetlenül a kinyújtott kar előtt.",
+            "step": "A forrás koszinusztétele θ₂ koszinuszát adja. A félszög tangensének négyzete (1 − cos θ₂) / (1 + cos θ₂); behelyettesítve a két különbség marad a gyök alatt. Az oldal ezzel szemben arkusz koszinusszal számol."
+          },
+          "rate": {
+            "title": "60 cm-nél a könyök centiméterenként 3,2°-ot fordul",
+            "setting": "A tagok 40 és 30 cm-esek, a csésze 36 cm-rel jobbra és 48 cm-rel feljebb.",
+            "reads": "A távolság osztva a háromszög területének kétszeresével, radiánból fokra váltva.",
+            "why": "Azt ellenőrzi, mennyit fordul a könyök minden kifelé tett centiméterért: ez a mennyiség a peremen minden határon túl nő.",
+            "step": "Ha a koszinusztételt a szög szerint deriváljuk, a könyök egységnyi úton r / (a·b·sin θ₂)-t fordul. A nevezőben az első forrás determinánsa áll. Itt a·b·sin θ₂ a három oldalból jön: q = a·b·cos θ₂ mellett ez a²b² − q² gyöke."
+          }
+        }
+      },
+      "symbols": {
+        "robotarm_a": "a felkar hossza",
+        "robotarm_b": "az alkar hossza",
+        "robotarm_r": "a csésze távolsága a válltól",
+        "robotarm_xy": "a kéz vagy a csésze helye, a válltól jobbra és felfelé",
+        "robotarm_theta1": "a váll szöge",
+        "robotarm_theta2": "a könyök szöge, 0 a kinyújtott",
+        "robotarm_xh": "a kéz helye, a válltól jobbra",
+        "robotarm_beta": "a háromszög szöge a könyöknél",
+        "robotarm_alpha": "a háromszög szöge a vállnál",
+        "robotarm_d": "ami a csészéig hiányzik",
+        "robotarm_w": "a könyök fordulása kifelé tett utanként, előjel nélkül",
+        "robotarm_q": "segédszám a három oldalból"
+      }
+    }
+  }
+}

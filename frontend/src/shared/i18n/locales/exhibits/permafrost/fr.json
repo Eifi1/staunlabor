@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "permafrost": {
+      "at": {
+        "meadow": "Une prairie du Grand Nord, vue en coupe. En hiver, la neige la recouvre et le sol est gelé dur. En été, l’herbe pousse et le sol dégèle par le haut, mais sur une faible épaisseur seulement.",
+        "you": "Vous laissez passer l’année et réglez le froid de l’air ainsi que la part du froid de l’hiver que la neige laisse passer. À droite, vous voyez le même sol jusqu’à un kilomètre de profondeur. Essayez de faire disparaître le pergélisol sans réchauffer l’air."
+      },
+      "view_ground": "Une prairie en coupe : à gauche les premiers mètres, à droite le premier kilomètre, brun dégelé et bleu gelé",
+      "view_year": "Jusqu’où le sol est dégelé et gelé, de janvier à décembre",
+      "view_snow": "Profondeur du pergélisol selon la part du froid de l’hiver que la neige laisse passer",
+      "scene": {
+        "air": "Air {{air}} °C",
+        "thawed": "dégelé",
+        "frozen": "gelé",
+        "for_good": "gelé toute l’année",
+        "never": "ne gèle jamais",
+        "frost_to": "gelé jusqu’à {{base}} m",
+        "no_frost": "pas de pergélisol"
+      },
+      "play": {
+        "title": "Une prairie au fil de l’année",
+        "hint": "L’année défile à 30 jours par seconde. Le pergélisol profond, à droite, passe tout de suite à l’état qui correspond à votre climat. En réalité, il lui faut de très nombreux millénaires.",
+        "caption": "À gauche les premiers mètres, à droite le premier kilomètre. La ligne pointillée montre jusqu’où le sol dégèle et regèle chaque année. Moins la neige laisse passer de froid, plus elle est dessinée épaisse ; ce n’est pas à l’échelle.",
+        "bare": "Sans neige",
+        "deep_snow": "Neige épaisse",
+        "soil": "Sol",
+        "soils": {
+          "peat": "Tourbe",
+          "silt": "Limon",
+          "gravel": "Gravier"
+        },
+        "snow": "Froid de l’hiver qui traverse la neige",
+        "snow_hint": "100 % signifie sol nu. Dans le nord du Canada, la médiane mesurée est de 29 %, et un quart des valeurs sont de 15 % ou moins. Le bouton « Neige épaisse » règle 15 %.",
+        "mean": "Air, moyenne de l’année",
+        "mean_hint": "La moyenne sur toute l’année, été et hiver ensemble.",
+        "swing": "Écart de l’été et de l’hiver à la moyenne",
+        "swing_hint": "À la mi-juillet, il fait plus chaud d’autant que la moyenne annuelle, et à la mi-janvier plus froid d’autant.",
+        "day": "Jour de l’année",
+        "day_hint": "Jours depuis le Nouvel An. Sur l’image : {{date}}. Dès que vous réglez quelque chose ici, l’année s’arrête.",
+        "status": {
+          "for_good": "Dans ce modèle, le sol dégèle en été sur {{layer}} m. Dessous, il reste gelé toute l’année, jusqu’à {{base}} m de profondeur.",
+          "always": "Dans ce modèle, le sol ne dégèle jamais. Il est gelé de la surface jusqu’à {{base}} m de profondeur.",
+          "winter": "Pas de pergélisol : dans ce modèle, l’hiver gèle le sol sur {{layer}} m, et l’été le dégèle entièrement.",
+          "edge": "Juste à la limite : {{layer}} m dégèlent et gèlent chaque année. Dessous, le sol de ce modèle est presque exactement à 0 °C.",
+          "never": "Dans ce modèle, le sol ne gèle jamais : même en hiver, il ne fait pas moins de 0 °C."
+        },
+        "tiles": "En chiffres",
+        "thawed_tile": "Dégelé ce jour-là, depuis le haut",
+        "frozen_tile": "Regelé ce jour-là, depuis le haut",
+        "layer_tile": "Dégèle et gèle chaque année",
+        "base_tile": "Le pergélisol descend jusqu’à",
+        "base_none": "pas de pergélisol",
+        "top_tile": "Moyenne annuelle sous cette couche",
+        "warmth_tile": "Chaleur de l’été",
+        "cold_tile": "Froid de l’hiver sous la neige",
+        "least_tile": "Pour un pergélisol, la neige doit laisser passer",
+        "least_none": "ici, il n’y en a pas, même sans neige"
+      },
+      "year": {
+        "depth": "Profondeur",
+        "caption": "La même chose sur toute l’année : brun dégelé, bleu gelé. En automne, le sol se referme par le haut, tandis que dessous il reste ouvert un certain temps. Le trait vertical est le jour de l’image du dessus."
+      },
+      "snow": {
+        "depth": "Profondeur",
+        "share": "Froid de l’hiver à travers la neige (%)",
+        "frozen": "reste gelé",
+        "thawed": "non gelé",
+        "caption": "Le pergélisol pour le climat et le sol du début de la page : à gauche beaucoup de neige, à droite un sol nu. Si moins de 24 % du froid de l’hiver passe, il n’y en a pas dans ce modèle."
+      },
+      "model": {
+        "what": "Le pergélisol est un sol qui reste au-dessous de 0 °C pendant au moins deux ans sans interruption. Le plus souvent, ce n’est pas de la glace pure, mais de la terre ou de la roche ordinaire dont l’eau est gelée.",
+        "warmth_intro": "Quelle chaleur un été apporte-t-il ? On additionne, jour après jour, les degrés au-dessus de zéro : dix jours à 8 °C font 80 degrés-jours. Le froid de l’hiver se compte de la même façon.",
+        "warmth": "Dans le modèle, l’air suit une courbe en cosinus, la plus chaude à la mi-juillet. Avec le climat du début de la page, on réunit 896 degrés-jours de chaleur et 3086 de froid.",
+        "thaw_intro": "Cette chaleur fait fondre la glace du sol de haut en bas. Son chemin traverse la couche déjà dégelée.",
+        "thaw": "La profondeur croît comme la racine carrée de la chaleur. Mieux le sol conduit et moins il contient d’eau, plus il dégèle profondément. Avec le climat du début, on obtient 0,76 m dans la tourbe, 1,26 m dans le limon et 1,96 m dans le gravier. Dans le calcul, un jour compte 86 400 secondes.",
+        "to_ice": "La glace d’un lac s’épaissit selon la même loi :",
+        "below_intro": "C’est l’hiver qui décide si le sol sous cette couche reste gelé. Il doit d’abord regeler ce que l’été a dégelé, et seul ce qui reste refroidit le sol en dessous.",
+        "below": "La température moyenne annuelle sous la couche. L’été compte moins que l’hiver, car un sol gelé conduit mieux qu’un sol dégelé, d’environ un cinquième dans le limon. Si le résultat dépasse 0 °C, il n’y a pas de pergélisol ; l’été dégèle alors toute la couche de l’hiver et la page calcule en inversant les rôles.",
+        "deep_intro": "Jusqu’où descend le pergélisol ? Un peu de chaleur monte sans cesse de l’intérieur de la Terre. Il fait donc plus chaud vers le bas, et quelque part on retrouve 0 °C.",
+        "deep": "Plus il fait froid sous la prairie et mieux le terrain conduit, plus le gel descend. Avec le climat du début, ce sont −2,2 °C et 135 m. Le terrain profond a toujours les valeurs de Prudhoe Bay, en Alaska, quel que soit le sol choisi en surface.",
+        "bay": "Prudhoe Bay se trouve au bord de l’océan Arctique. Les forages y ont trouvé du pergélisol jusqu’à environ 600 m de profondeur. Avec les valeurs mesurées sur place, la formule donne 666 m, un peu trop ; ses auteurs eux-mêmes la disent approximative. Le pergélisol y est exceptionnellement profond, car le terrain conduit très bien la chaleur. Ailleurs, pour un même froid, il descend souvent moins bas.",
+        "time": "Le haut et le bas ne vont pas au même rythme. La couche qui dégèle chaque année suit aussitôt un été plus chaud. Le gel profond demande des millénaires : selon un calcul, il lui a fallu plus d’un demi-million d’années à Prudhoe Bay pour descendre aussi bas. C’est donc un reste de temps plus anciens, et le chiffre de la page vaut pour un climat qui reste le même très longtemps.",
+        "to_cellar": "Comment l’été et l’hiver descendent dans le sol quand rien n’y gèle :",
+        "left_out": "Plusieurs choses manquent. La chaleur que le sol emmagasine freinerait un peu le dégel ; les profondeurs sont donc plutôt trop grandes. En été, la surface est supposée aussi chaude que l’air ; dans le nord du Canada, la médiane mesurée n’est que de 79 % de la chaleur, et le sol dégèle alors environ un dixième moins profondément. Manquent aussi les couches de sols différents, l’eau qui s’infiltre, les pentes, les lacs et le gel par le bas."
+      },
+      "computed": {
+        "front_intro": "À quelle vitesse descend la limite entre dégelé et gelé ? La chaleur qui arrive à travers la couche dégelée fait fondre la glace à son bord inférieur.",
+        "front": "À gauche, la chaleur que la fonte demande chaque seconde ; à droite, celle qui arrive. Deux fois plus épais signifie deux fois moins vite. En additionnant la chaleur jour après jour, on obtient la racine carrée de la partie mathématique. L’équation porte le nom de Josef Stefan.",
+        "solved": "En automne, tout recommence, avec du froid au lieu de chaleur et la conductivité du sol gelé. Une nouvelle limite de gel descend du haut jusqu’à rejoindre le pergélisol. En réalité, la couche gèle aussi par le bas.",
+        "numbers": "Tous les chiffres découlent directement de ces formules, sans pas de temps. La conductivité et la teneur en eau des trois sols viennent d’une étude du dégel et du gel sur des sites chinois, en partie mesurées sur place, en partie tirées de tables ; la tourbe y conduit 0,79 dégelée et 1,38 gelée, en W/(m·K)."
+      },
+      "sweet": {
+        "brake": "Parce que le dégel se freine lui-même. La chaleur doit traverser tout ce qui a déjà dégelé. Plus cette couche s’épaissit, plus la chaleur arrive lentement en bas : pour une profondeur double, il en faut quatre fois plus. Avec le climat du début, l’été du modèle s’achève après 1,26 m.",
+        "balance": "Mais pour que le dessous reste gelé, il faut qu’assez de froid entre en hiver pour regeler cette couche, et un peu plus. C’est là que la neige intervient.",
+        "snow": "La neige est une couverture : elle garde le sol au chaud en hiver, et en été elle a disparu. Avec le même air et le même sol, le gel descend à la longue dans le modèle jusqu’à 393 m sans neige. Si la neige laisse passer 29 % du froid, il reste 27 m. À 15 %, le sol ne gèle plus en hiver que sur 0,99 m et dégèle entièrement en été.",
+        "soil": "Le sol y contribue aussi. Gelée, la tourbe conduit la chaleur bien mieux que dégelée ; la chaleur sort donc plus facilement en hiver qu’elle n’entre en été. Sous une tourbe nue, le sol du modèle reste gelé même si la moyenne annuelle de l’air est de 0,5 °C (été et hiver à 15 K de celle-ci)."
+      },
+      "symbols": {
+        "It": "chaleur de l’été : degrés au-dessus de zéro, additionnés sur tous les jours",
+        "If": "froid de l’hiver : degrés au-dessous de zéro, additionnés sur tous les jours",
+        "P": "une année, 365 jours",
+        "A": "écart de l’été et de l’hiver à la moyenne annuelle",
+        "Tm": "moyenne annuelle de l’air",
+        "a": "un demi-été sous forme d’angle, l’année entière valant 2π",
+        "kt": "conductivité thermique du sol dégelé",
+        "kf": "conductivité thermique du sol gelé",
+        "xi": "profondeur jusqu’où le sol dégèle en été",
+        "L": "chaleur nécessaire pour faire fondre un kilogramme de glace",
+        "phi": "part de l’eau dans le volume du sol",
+        "rho": "masse volumique de l’eau",
+        "n": "part du froid de l’hiver que la neige laisse passer",
+        "Tu": "température moyenne annuelle sous la couche qui dégèle et gèle",
+        "z": "profondeur jusqu’où le sol reste gelé",
+        "K": "conductivité thermique du terrain gelé en profondeur, 3,37 W/(m·K)",
+        "q": "chaleur venant de l’intérieur de la Terre, 0,055 W/m²",
+        "x": "profondeur dégelée à cet instant",
+        "t": "temps",
+        "T": "température à la surface"
+      }
+    },
+    "checks": {
+      "cases": {
+        "permafrost": {
+          "warmth": {
+            "title": "La chaleur d’un été",
+            "setting": "Limon, moyenne annuelle de −3 °C, été et hiver à 15 K de celle-ci, sans neige.",
+            "reads": "Tous les degrés au-dessus de zéro, additionnés jour après jour. La source donne 1230 degrés-jours pour exactement cette courbe.",
+            "why": "Vérifie la chaleur que la page attribue à un été."
+          },
+          "depth": {
+            "title": "Jusqu’où cet été dégèle le sol",
+            "setting": "Limon, moyenne annuelle de −3 °C, été et hiver à 15 K de celle-ci, sans neige.",
+            "reads": "L’équation de Stefan avec 1230 degrés-jours et le limon de la page, avec 455 kg d’eau par mètre cube : 1,47 m.",
+            "why": "Vérifie la profondeur dont parle la page, y compris la conversion des jours en secondes."
+          },
+          "below": {
+            "title": "Plus froid qu’à la surface",
+            "setting": "Limon, moyenne annuelle de −3 °C, été et hiver à 15 K de celle-ci, sans neige.",
+            "reads": "À la surface, la moyenne annuelle est de −3 °C, sous la couche de −3,6 °C, car l’été ne compte que pour 1,55/1,87 = 0,829.",
+            "why": "Vérifie la température qui décide du pergélisol."
+          },
+          "prudhoe": {
+            "title": "Le gel profond à Prudhoe Bay",
+            "setting": "Moyenne annuelle de −10,9 °C, été et hiver à 10 K de celle-ci, sans neige. Ainsi rien ne dégèle, et la moyenne de la surface vaut aussi en dessous.",
+            "reads": "Avec les valeurs moyennes de la source, son approximation donne 666 m. Dans les forages, la glace s’arrêtait vers 600 m.",
+            "why": "Vérifie comment la page passe du froid à la profondeur du pergélisol, et montre combien c’est grossier."
+          },
+          "snow": {
+            "title": "Quand la neige est trop épaisse",
+            "setting": "Limon, moyenne annuelle de −6 °C, été et hiver à 16 K de celle-ci, la neige laisse passer 24 %.",
+            "reads": "Avec 24,07 % du froid de l’hiver, il y en a juste assez pour regeler ce que l’été a dégelé. Un quart des valeurs mesurées dans le nord du Canada sont de 15 % ou moins.",
+            "why": "Vérifie la limite où le pergélisol disparaît.",
+            "step": "La source dit que la part (k_t/k_f)·I_t de l’hiver est consommée par le regel. Si on l’égale à tout le froid n·I_f qui traverse la neige, il ne reste rien. En isolant n, on obtient la formule ci-dessus."
+          },
+          "peat": {
+            "title": "Gelé malgré un air doux",
+            "setting": "Tourbe, moyenne annuelle de 0,5 °C, été et hiver à 15 K de celle-ci, sans neige.",
+            "reads": "Sous la couche, il fait −1,6 °C, bien que la surface soit en moyenne au-dessus de zéro. La source dit que cela peut arriver.",
+            "why": "Vérifie à quel point le sol lui-même intervient.",
+            "step": "La formule est dans la source, le cas non. On y met la tourbe de la page avec 0,79/1,38 = 0,572, la chaleur de 1835 degrés-jours tirée du cosinus, et le froid, plus petit de 0,5 · 365."
+          }
+        }
+      },
+      "symbols": {
+        "permafrost_It": "chaleur de l’été : degrés au-dessus de zéro, additionnés sur tous les jours",
+        "permafrost_If": "froid de l’hiver : degrés au-dessous de zéro, additionnés sur tous les jours",
+        "permafrost_P": "une année, 365 jours",
+        "permafrost_A": "écart de l’été et de l’hiver à la moyenne annuelle",
+        "permafrost_Tm": "moyenne annuelle de l’air",
+        "permafrost_a": "un demi-été sous forme d’angle, l’année entière valant 2π",
+        "permafrost_kt": "conductivité thermique du sol dégelé",
+        "permafrost_kf": "conductivité thermique du sol gelé",
+        "permafrost_xi": "profondeur jusqu’où le sol dégèle en été",
+        "permafrost_L": "chaleur nécessaire pour faire fondre un kilogramme de glace",
+        "permafrost_phi": "part de l’eau dans le volume du sol",
+        "permafrost_rho": "masse volumique de l’eau",
+        "permafrost_n": "part du froid de l’hiver que la neige laisse passer",
+        "permafrost_Tu": "température moyenne annuelle sous la couche qui dégèle et gèle",
+        "permafrost_z": "profondeur jusqu’où le sol reste gelé",
+        "permafrost_K": "conductivité thermique du terrain gelé en profondeur, 3,37 W/(m·K)",
+        "permafrost_q": "chaleur venant de l’intérieur de la Terre, 0,055 W/m²"
+      }
+    }
+  }
+}

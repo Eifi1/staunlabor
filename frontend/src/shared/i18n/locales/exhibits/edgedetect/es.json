@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "edgedetect": {
+      "view_grid": "A la izquierda, una imagen con la cuadrícula encima; a la derecha, la respuesta; debajo, el cálculo para un píxel",
+      "view_disc": "Un disco claro y sus bordes: solo verticales, solo horizontales, todas las direcciones",
+      "labels": {
+        "picture": "Imagen",
+        "answer": "Respuesta",
+        "disc": "Disco",
+        "across": "Bordes verticales",
+        "down": "Bordes horizontales",
+        "strength": "Ambos juntos"
+      },
+      "at": {
+        "pixels": "Para un ordenador, una imagen gris es una tabla de números. Cada número es el brillo de un píxel: 0 es negro, 255 es blanco. En ningún lugar de esa tabla hay una línea alrededor de la casa.",
+        "grid": "Deslice una cuadrícula de nueve números sobre la imagen. En cada lugar se calculan nueve píxeles con los nueve números y sale un número nuevo. Con otros nueve números, la misma imagen se convierte en otra muy distinta."
+      },
+      "kernels": {
+        "copy": "Copia",
+        "blur": "Suave",
+        "sharpen": "Nítido",
+        "outline": "Contornos",
+        "upright": "Bordes verticales",
+        "level": "Bordes horizontales",
+        "own": "Números propios"
+      },
+      "pictures": {
+        "house": "Casa",
+        "disc": "Disco",
+        "sharp": "Borde duro",
+        "soft": "Borde suave"
+      },
+      "play": {
+        "title": "Nueve números sobre la imagen",
+        "hint": "Elija una cuadrícula y toque un píxel. Bajo las imágenes está su cálculo. Ponga en marcha la cuadrícula y avanzará píxel a píxel.",
+        "kernel": "Cuadrícula",
+        "picture": "Imagen",
+        "noise": "Ruido",
+        "noise_hint": "Errores al azar en cada píxel, como en una foto hecha a oscuras. El número es su tamaño habitual en niveles de brillo.",
+        "column": "Columna",
+        "row": "Fila",
+        "own_grid": "Sus nueve números",
+        "cell": "Fila {{row}}, columna {{column}}: {{weight}}",
+        "weight": "Número elegido",
+        "weight_hint": "Elija arriba una de las nueve casillas y ajuste aquí su número. Si las nueve suman cero, solo quedan diferencias.",
+        "divisor": "Divisor",
+        "caption_change": "A la derecha hay claridad donde la respuesta es grande; no se ve si está por encima o por debajo de cero. Negro significa cero. Abajo: nueve píxeles por nueve números, sumados y divididos.",
+        "caption_tone": "A la derecha, la respuesta es un nuevo brillo; por debajo de 0 queda en negro, por encima de 255 en blanco. Abajo: nueve píxeles por nueve números, sumados y divididos."
+      },
+      "status": {
+        "change": "Los números suman cero, pero aquí queda algo: {{answer}}. El brillo cambia.",
+        "cancel": "Los números suman cero y aquí todo se compensa: la respuesta es {{answer}}.",
+        "copy": "Solo cuenta el píxel del centro: {{from}} pasa a {{to}}. La imagen queda como está.",
+        "keep": "Una superficie uniforme conserva su brillo. Aquí {{from}} pasa a {{to}}.",
+        "alter": "Tras dividir, los números suman {{sum}}: también las superficies uniformes cambian de brillo. Aquí {{from}} pasa a {{to}}."
+      },
+      "figures": {
+        "answer": "Respuesta aquí",
+        "strength": "Borde aquí, cualquier dirección",
+        "balance": "Suma de los nueve números, dividida",
+        "gain": "Veces el ruido"
+      },
+      "model": {
+        "intro": "La cuadrícula se apoya con su centro en un píxel y cubre también a sus ocho vecinos. Cada uno de los nueve números se multiplica por el brillo que tiene debajo. Se llaman pesos, porque dicen cuánto cuenta un píxel.",
+        "sum": "Los nueve productos se suman y se dividen. Esa es la respuesta para ese píxel; luego la cuadrícula avanza.",
+        "tone": "Nueve números iguales divididos por nueve dan la media: la imagen se vuelve suave. En la cuadrícula «Nítido» el centro cuenta cinco veces y se restan cuatro vecinos: las diferencias crecen. En ambos casos los pesos suman uno y las superficies conservan su brillo.",
+        "nought": "Si los pesos suman cero, una superficie uniforme responde con cero, sea clara u oscura. Eso convierte la cuadrícula en un buscador de bordes.",
+        "difference": "En el extremo izquierdo de la pared hay píxeles de 150 a la izquierda y de 205 a la derecha. La cuadrícula resta la izquierda de la derecha. Queda la diferencia: 55.",
+        "upright": "La cuadrícula para bordes verticales, presentada por Irwin Sobel y Gary Feldman en 1968. La fila central cuenta el doble; dividida por 4, la respuesta es justo el salto de brillo donde dos superficies uniformes se tocan en un borde vertical. Un borde suave responde con menos fuerza.",
+        "turned": "Esta cuadrícula pasa por alto un borde horizontal: allí hay el mismo brillo a la izquierda y a la derecha. Para eso está la misma cuadrícula girada un cuarto de vuelta.",
+        "both": "Las dos respuestas juntas, como dos lados de un ángulo recto, dan la fuerza del borde. La dirección importa ya poco: un borde inclinado 45 grados responde solo un 6 % más que uno recto.",
+        "grain": "Una foto tiene ruido: cada píxel se desvía un poco. También eso son diferencias, y la cuadrícula las toma por bordes.",
+        "gain": "Esta parte del ruido llega a la respuesta, si cada píxel se desvía independientemente de los demás.",
+        "compare": "La cuadrícula «Contornos» responde a un borde recto entre superficies uniformes con el triple del salto, pero al ruido con 8,49 veces. En «Bordes verticales» son una vez y 0,87 veces. Medido frente al ruido, un borde vertical destaca allí con 3,3 veces más claridad. Suba el ruido y compare."
+      },
+      "computed": {
+        "pictures": "Las imágenes se dibujan en esta página a partir de números. La casa tiene 48 × 36 píxeles. El borde duro y el suave son dos filas del artículo de Wikipedia sobre detección de bordes.",
+        "drawn": "Si los pesos suman cero, la página dibuja el tamaño de la respuesta sin signo; si no, la respuesta misma. En el margen de la imagen, los píxeles exteriores sustituyen a los vecinos que faltan.",
+        "turn": "En matemáticas el método se llama convolución. Allí la cuadrícula se gira primero media vuelta. Aquí está tal como la ve; en las dos cuadrículas de bordes eso solo cambia el signo.",
+        "left_out": "Se han omitido los colores, las cuadrículas mayores y todo lo que viene después: decidir a partir de qué valor una respuesta cuenta como borde, adelgazar los bordes gruesos, unir trozos en líneas."
+      },
+      "sweet": {
+        "answer": "El ordenador no ve ninguna línea: calcula una diferencia. Si los nueve números suman cero, las superficies uniformes desaparecen, y donde cambia el brillo queda algo. Para bordes en todas las direcciones, el ejemplo de abajo usa dos cuadrículas.",
+        "caption": "La cuadrícula de bordes verticales deja el disco abierto arriba y abajo; la de bordes horizontales, a la izquierda y a la derecha. Juntas cierran el círculo.",
+        "limits": "Pero un borde en la imagen no es todavía el límite de una cosa. También una sombra o un dibujo cambian el brillo. Y no todos los bordes son claros: el borde duro responde con 146 como máximo, el suave con 107. Alguien tiene que decidir dónde poner el límite.",
+        "network": "Las redes neuronales para imágenes trabajan con cuadrículas así, pero nadie pone sus números a mano. Una red conocida de 2012 tenía en su primera capa 96 cuadrículas de 11 × 11 números para cada uno de los tres colores. Aprendió de 1,2 millones de imágenes. Después, muchas de esas cuadrículas respondían a franjas de cierta dirección, otras a manchas de color.",
+        "perceptron_link": "Cómo aprende una máquina sus pesos de los errores:",
+        "cat": "David Hubel y Torsten Wiesel encontraron algo parecido en el cerebro de los gatos. Ciertas neuronas de la corteza visual se excitan con luz en una franja y se frenan con luz justo al lado. Un borde o una raya en la dirección adecuada las hace disparar. La luz uniforme las deja calladas: excitación e inhibición se compensan, como con nueve números que suman cero.",
+        "machbands_link": "Y lo que nuestro ojo hace de una transición de brillo:"
+      },
+      "symbols": {
+        "g": "respuesta en el píxel, en niveles de brillo",
+        "xy": "columna y fila del píxel",
+        "ij": "pasos desde el centro de la cuadrícula a la derecha y hacia abajo: −1, 0 o 1",
+        "w": "peso: el número de la cuadrícula en ese lugar, sin unidad",
+        "f": "brillo en la imagen, de 0 a 255 niveles",
+        "d": "divisor, sin unidad",
+        "Gx": "respuesta de la cuadrícula de bordes verticales, en niveles de brillo",
+        "Gy": "respuesta de la cuadrícula de bordes horizontales, en niveles de brillo",
+        "G": "fuerza del borde, en niveles de brillo",
+        "r": "ruido en la respuesta dividido por el ruido en la imagen, sin unidad"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "edgedetect_g": "respuesta en el píxel, en niveles de brillo",
+        "edgedetect_Gx": "respuesta de la cuadrícula de bordes verticales, en niveles de brillo",
+        "edgedetect_G": "fuerza del borde, en niveles de brillo",
+        "edgedetect_r": "ruido en la respuesta dividido por el ruido en la imagen, sin unidad",
+        "edgedetect_n": "lugar del borde, contando los píxeles desde 1",
+        "edgedetect_mean_g": "respuesta media en toda la imagen, en niveles de brillo",
+        "edgedetect_mean_f": "brillo medio de la imagen, en niveles",
+        "edgedetect_h": "salto de brillo en el borde, en niveles"
+      },
+      "cases": {
+        "edgedetect": {
+          "place": {
+            "title": "Dónde está el borde",
+            "setting": "El borde duro: 5, 7, 6, 4, 152, 148, 149. Cuadrícula de bordes verticales.",
+            "reads": "El punto medio entre los dos píxeles con las respuestas más fuertes.",
+            "why": "Compara la cuadrícula con lo que se ve: el borde está entre el píxel 4 y el 5, en 4,5."
+          },
+          "even": {
+            "title": "El cielo vacío",
+            "setting": "La casa, un píxel del cielo. La cuadrícula de Prewitt, sin el centro doble.",
+            "reads": "La respuesta de la cuadrícula.",
+            "why": "Comprueba que una superficie uniforme responde con 0."
+          },
+          "average": {
+            "title": "Suave, pero igual de claro",
+            "setting": "La casa, cuadrícula «Suave»: nueve unos, dividido por 9.",
+            "reads": "El brillo medio de las 1728 respuestas.",
+            "why": "Comprueba que los pesos que suman uno dejan la imagen igual de clara en promedio: 138,9."
+          },
+          "step": {
+            "title": "La pared de la casa",
+            "setting": "La casa, extremo izquierdo de la pared. Cuadrícula de bordes verticales.",
+            "reads": "La respuesta de la cuadrícula.",
+            "why": "Comprueba que un borde recto responde con su salto: 55.",
+            "step": "La fuente describe la cuadrícula como la diferencia entre derecha e izquierda, promediada en tres filas con los pesos 1, 2 y 1. En cada fila la diferencia es 205 menos 150. Cuatro veces 55, dividido por 4, da 55."
+          },
+          "slant": {
+            "title": "El tejado inclinado",
+            "setting": "La casa, borde izquierdo del tejado, 45 grados.",
+            "reads": "El borde en cualquier dirección, con ambas cuadrículas.",
+            "why": "Comprueba con qué fuerza responde un borde inclinado: 95,5 para un salto de 90.",
+            "step": "La fuente une ambas respuestas según Pitágoras. En un borde de 45 grados, solo los pesos 1 y 2 de cada cuadrícula tienen enfrente un píxel distinto: ambas responden con 3 por 90, dividido por 4, es decir 67,5. Juntas dan 95,5."
+          },
+          "noise": {
+            "title": "Promediar nueve píxeles",
+            "setting": "La casa, cuadrícula «Suave».",
+            "reads": "Veces el ruido.",
+            "why": "Comprueba que la media de nueve píxeles reduce el ruido a un tercio: 0,333.",
+            "step": "La fuente lo dice para cualquier media: su dispersión es la de un solo valor dividida por la raíz cuadrada de cuántos hay. Con nueve píxeles es un tercio."
+          }
+        }
+      }
+    }
+  }
+}

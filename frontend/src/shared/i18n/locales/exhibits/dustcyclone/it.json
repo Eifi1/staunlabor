@@ -1,0 +1,169 @@
+{
+  "experiments": {
+    "dustcyclone": {
+      "at": {
+        "pot": "Un vaso trasparente che in basso si stringe a imbuto. L’aria polverosa entra di lato, vortica e lascia il vaso da un tubo al centro. Un vaso così si chiama ciclone.",
+        "play": "Rimpicciolisca i granelli finché molti escono con l’aria. Poi divida l’aria fra diversi cicloni piccoli. Che cosa cambia?"
+      },
+      "view_cyclone": "A sinistra un ciclone visto di lato: i granelli di polvere scendono girando, alcuni cadono nel contenitore, altri escono dal tubo al centro. A destra lo stesso ciclone visto dall’alto con il percorso di un granello",
+      "view_catch": "La parte dei granelli che resta nel ciclone secondo la loro grandezza: dei più piccoli quasi nessuno, dei più grandi quasi tutti",
+      "view_rows": "Tre curve secondo la grandezza dei granelli: quattro cicloni piccoli catturano più di uno grande, dodici ancora più piccoli più di tutti",
+      "drawn": {
+        "in": "Aria sporca",
+        "out": "Esce: {{share}} %",
+        "out_least": "Esce: meno dello 0,1 %",
+        "bin": "Contenitore",
+        "above": "Dall’alto: via di un granello",
+        "reaches": "alla parete dopo {{turns}} giri",
+        "at_once": "subito alla parete",
+        "misses": "non raggiunge la parete",
+        "no_model": "qui il modello non calcola",
+        "single": "1 ciclone largo {{wide}} cm",
+        "several": "{{number}} cicloni larghi {{wide}} cm"
+      },
+      "chart": {
+        "caught": "Resta nel ciclone, %",
+        "size": "Grandezza dei granelli, µm",
+        "catch_caption": "Il punto mostra i Suoi granelli. Dove la curva incrocia la linea tratteggiata resta esattamente la metà.",
+        "one": "1 ciclone, 10 cm",
+        "four": "4 cicloni, 5 cm",
+        "twelve": "12 cicloni, 3 cm",
+        "rows_caption": "Tutti e tre con 17 L d’aria al secondo e la stessa polvere."
+      },
+      "play": {
+        "title": "Faccia girare la polvere",
+        "hint": "Cominci dalla grandezza dei granelli.",
+        "caption": "È disegnato uno dei cicloni, sempre della stessa grandezza. Quanti granelli restano e quanto arriva in fuori in sei giri il granello visto dall’alto è calcolato. Il ritmo e la grandezza dei granelli e la loro uscita dal vortice sono solo disegnati.",
+        "grain": "Grandezza dei granelli",
+        "grain_hint": "1 µm è un millesimo di millimetro. Qui tutti i granelli sono uguali; la polvere vera è mista.",
+        "cyclones": "Numero di cicloni",
+        "cyclones_hint": "Stanno uno accanto all’altro e si dividono l’aria.",
+        "wide": "Larghezza di un ciclone",
+        "wide_hint": "Le altre misure crescono con essa: l’entrata è larga un quarto, l’intero ciclone è alto quattro volte la larghezza.",
+        "air": "Aria attraverso tutti insieme",
+        "air_hint": "17 L al secondo sono circa 1 m³ al minuto, come in una misura su cicloni per aspirapolvere.",
+        "dust": "Densità della polvere",
+        "dust_hint": "1500 kg/m³ è un’ipotesi. Per la polvere di legno una lezione universitaria usa 730.",
+        "cut_tile": "Di questi resta la metà",
+        "speed_tile": "Velocità dell’aria all’entrata",
+        "pull_tile": "Forza alla parete, Terra = 1",
+        "pressure_tile": "Pressione persa",
+        "power_tile": "Potenza necessaria",
+        "no_model": "solo dove vale il modello",
+        "status": {
+          "works": "In questo modello il {{caught}} % dei granelli resta nel ciclone e il {{escaped}} % esce con l’aria.",
+          "clean": "In questo modello esce con l’aria meno dello 0,1 % dei granelli.",
+          "least": "In questo modello resta nel ciclone meno dello 0,1 % dei granelli.",
+          "calm": "Troppo poco vortice: alla parete la forza verso l’esterno è più debole della gravità. Per questo caso il modello non vale.",
+          "gale": "Troppa aria per così poco spazio: dovrebbe entrare a {{speed}} m/s. Sopra i 100 m/s questo modello non vale."
+        }
+      },
+      "model": {
+        "intro": "Come fa un ciclone a catturare la polvere senza filtro? Fa correre l’aria in cerchio. L’aria prende facilmente la curva, un granello di polvere pesante no: va alla deriva verso l’esterno fino alla parete, scivola nell’imbuto e cade nel contenitore. In basso l’aria torna indietro ed esce dal tubo al centro. Ciò che fino ad allora non ha raggiunto la parete se ne va con lei.",
+        "to_spindryer": "Anche qui qualcosa viene scagliato contro una parete:",
+        "drift": "Così in fretta un granello va alla deriva verso l’esterno attraverso l’aria. In curva è tirato come da un peso, e l’aria lo frena. Con i valori iniziali la forza alla parete è circa 380 volte quella di gravità. La grandezza del granello conta al quadrato: grande la metà, quattro volte più lento.",
+        "to_centrifuge": "Lo stesso in una provetta:",
+        "cut": "In un ciclone di questa forma l’aria fa circa sei giri. Questa formula di C. E. Lapple dà la grandezza dei granelli di cui viene catturata appena la metà: in sei giri un granello così avanza verso l’esterno di mezza larghezza dell’entrata. Qui sono 2,3 µm.",
+        "share": "I granelli più grandi restano più spesso, i più piccoli meno. La curva è adattata a misure. In questo modello, con i valori iniziali, resta il 95 % dei granelli di 10 µm, ma solo il 16 % di quelli di 1 µm.",
+        "filter": "Con la polvere fine, dunque, non si può fare del tutto a meno di un filtro. L’agenzia statunitense per l’ambiente EPA indica i cicloni in generale per particelle sopra i 10 µm e spesso come prefiltri. Anche nell’aspirapolvere alleggeriscono un filtro, che si intasa meno in fretta.",
+        "to_smokefilter": "La polvere ancora più fine si toglie dall’aria in un altro modo:"
+      },
+      "computed": {
+        "speed": "L’aria si divide fra tutti i cicloni e attraversa ogni entrata alla stessa velocità. Quattro cicloni larghi la metà hanno insieme tanta entrata quanto uno grande.",
+        "way": "Il cammino verso l’esterno in sei giri. Il raggio si semplifica: più in fuori la forza è più debole, ma il giro dura di più. Se per strada non si mescolasse nulla, resterebbe ogni granello più di 1,4 volte più grande di d₅₀. La curva misurata sale meno ripida.",
+        "pressure": "Il vortice costa pressione. Il numero 6,8 segue da una formula adattata a 98 cicloni misurati. Su un ciclone quasi di questa forma è stato misurato 7,6. Su altri due con la stessa entrata, ma con il tubo molto più profondo, 5,7 e 6,5; per loro la formula darebbe 9,1. Per un singolo ciclone può quindi sbagliare parecchio. Si aggiungono le perdite del ventilatore.",
+        "newer": "Una formula più recente, adattata a misure, dà per il ciclone iniziale 1,8 invece di 2,3 µm: sarebbe quindi un po’ migliore di quanto dica questa pagina. La formula di Lapple sta qui perché mostra perché funziona.",
+        "limits": "Dove la forza alla parete è più debole della gravità, o l’aria è più veloce di 100 m/s, la pagina non calcola nulla. Questi limiti li abbiamo posti noi.",
+        "left_out": "Tralasciamo che l’aria scorre anche verso l’interno e gira più in fretta al centro, che i granelli si attaccano fra loro, rimbalzano o vengono risollevati, e che i granelli sotto 1 µm sgusciano più facilmente attraverso l’aria."
+      },
+      "sweet": {
+        "small": "Il trucco: tanti piccoli invece di uno grande. Supponiamo una polvere di 1500 kg/m³. Nel nostro modello un ciclone di 10 cm trattiene allora il 62 % dei granelli di 3 µm. Se quattro cicloni di 5 cm si dividono la stessa aria, è il 77 %, alla stessa velocità e con la stessa perdita di pressione. Con dodici cicloni di 3 cm è l’84 %.",
+        "why": "Perché? Con metà larghezza la curva è due volte più stretta e la forza doppia. Il cammino fino alla parete è lungo la metà, ma anche sei giri durano solo la metà: le due cose si compensano. Resta la forza doppia, e così arrivano in tempo anche granelli più piccoli. In questo modello la metà resta già a 1,6 invece che a 2,3 µm.",
+        "measured": "Che i cicloni più stretti catturino polvere più fine è stato misurato anche su cicloni per aspirapolvere. Se l’aria vi fosse ugualmente veloce, non abbiamo potuto leggerlo. Un doppio ciclone tratteneva la metà delle particelle di 1,5 µm con 1 m³ d’aria al minuto. Non sappiamo nemmeno quanto fosse largo, perciò non compare fra le verifiche.",
+        "sawmill": "Secondo Wikipedia, l’idea venne a James Dyson alla fine degli anni Settanta da una segheria, dove dei cicloni toglievano la polvere dall’aria. Dopo circa 5127 prototipi, il suo primo aspirapolvere di questo tipo uscì nel 1983."
+      },
+      "symbols": {
+        "w": "velocità del granello verso l’esterno",
+        "rhos": "densità della polvere",
+        "rho": "densità dell’aria",
+        "d": "diametro di un granello",
+        "eta": "viscosità dell’aria",
+        "v": "velocità dell’aria all’entrata e alla parete",
+        "r": "raggio della curva",
+        "d50": "grandezza dei granelli di cui resta la metà",
+        "b": "larghezza dell’entrata",
+        "N": "giri dell’aria, qui 6",
+        "A": "parte dei granelli che resta nel ciclone",
+        "Q": "aria che attraversa tutti i cicloni in un secondo",
+        "n": "numero di cicloni",
+        "h": "altezza dell’entrata",
+        "D": "larghezza di un ciclone",
+        "x": "cammino verso l’esterno in sei giri",
+        "dp": "pressione persa",
+        "P": "potenza per il vortice"
+      }
+    },
+    "checks": {
+      "cases": {
+        "dustcyclone": {
+          "cut": {
+            "title": "Di quali granelli resta la metà?",
+            "setting": "Polvere di legno da 730 kg/m³, un ciclone di 45 cm, 550 L d’aria al secondo.",
+            "reads": "J. M. Cimbala, Penn State, esempio di una lezione: 5,60 µm.",
+            "why": "Verifica la formula di Lapple su un esempio svolto."
+          },
+          "share": {
+            "title": "Quanto resta a 10 µm?",
+            "setting": "Lo stesso ciclone, granelli di 10 µm.",
+            "reads": "Lo stesso esempio: 76,1 %.",
+            "why": "Verifica la curva che dice quanti granelli restano."
+          },
+          "four": {
+            "title": "Quattro piccoli invece di uno grande",
+            "setting": "111 L al secondo attraverso quattro cicloni di 7,782 cm, confrontati con uno di 12,352 cm. Entrambi trattengono l’80 % dei granelli di 2,5 µm.",
+            "reads": "Lezione 29: 9,649 kW per i quattro, 24,3 kW per quello solo, cioè 0,397 volte tanto.",
+            "why": "Verifica che i cicloni piccoli richiedono meno potenza per lo stesso effetto. Si confronta solo il rapporto: la pressione stessa, la lezione la dà oltre dieci volte più alta delle misure."
+          },
+          "pressure": {
+            "title": "Quanta pressione costa il vortice?",
+            "setting": "Il ciclone iniziale. Si confronta la pressione persa, divisa per la pressione dinamica dell’aria all’entrata.",
+            "reads": "Ramachandran, Dirgo e Leith (1990), tabella 1: 7,6 su un ciclone quasi della stessa forma.",
+            "why": "Confronta la formula adattata con un ciclone misurato. Il modello dà 6,8; altri due con la stessa entrata hanno 5,7 e 6,5."
+          },
+          "walk": {
+            "title": "Il cammino verso la parete a piccoli passi",
+            "setting": "Il ciclone iniziale.",
+            "reads": "Wikipedia: il moto verso l’esterno da forza, resistenza dell’aria e spinta. Penn State: le misure del ciclone e circa sei giri.",
+            "why": "Verifica se la formula è giusta benché tralasci l’inerzia del granello.",
+            "step": "Un granello parte dal centro dell’entrata senza velocità verso l’esterno e fa sei giri in 6000 passi. Si cerca la grandezza con cui raggiunge appena la parete."
+          },
+          "newer": {
+            "title": "Una formula più recente",
+            "setting": "Il ciclone iniziale.",
+            "reads": "Iozia e Leith, nel rapporto del 1990: formula per la grandezza dei granelli di cui resta la metà, adattata a misure.",
+            "why": "Mostra quanto è grossolana la formula semplice: dà 2,33 µm, quella più recente 1,77 µm.",
+            "step": "La fonte dà le formule senza esempio. Sono inserite le misure del ciclone di questa pagina."
+          }
+        }
+      },
+      "symbols": {
+        "dustcyclone_d50": "grandezza dei granelli di cui resta la metà",
+        "dustcyclone_eta": "viscosità dell’aria",
+        "dustcyclone_D": "larghezza di un ciclone",
+        "dustcyclone_Q": "aria che passa in un secondo",
+        "dustcyclone_rhos": "densità della polvere",
+        "dustcyclone_rho": "densità dell’aria",
+        "dustcyclone_v": "velocità dell’aria all’entrata",
+        "dustcyclone_A": "parte dei granelli che resta nel ciclone",
+        "dustcyclone_d": "diametro di un granello",
+        "dustcyclone_P": "potenza con quattro cicloni e con uno",
+        "dustcyclone_D41": "larghezza dei quattro cicloni piccoli e di quello grande",
+        "dustcyclone_dp": "pressione persa",
+        "dustcyclone_r": "distanza del granello dal centro",
+        "dustcyclone_tau": "tempo in cui il granello si adatta all’aria",
+        "dustcyclone_z": "lunghezza del nucleo del vortice",
+        "dustcyclone_vm": "massima velocità nel vortice"
+      }
+    }
+  }
+}

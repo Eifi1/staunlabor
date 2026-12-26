@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "warmrock": {
+      "at": {
+        "tunnel": "Un túnel pasa horizontal por debajo de una montaña, de valle a valle. Sobre su centro hay 2450 m de roca, tanto como sobre el túnel de base de San Gotardo. En la cumbre hace frío. ¿Y abajo?",
+        "page": "Haga pasar el termómetro por el túnel. Cambie después la montaña: excave más los valles o rellénelos. Bajo la cumbre cambia la temperatura, aunque encima haya la misma roca."
+      },
+      "view_scene": "Una montaña entre dos valles, cortada: hacia abajo la roca está más caliente, las líneas de igual temperatura se arquean hacia arriba bajo la cumbre y en el túnel hay un termómetro",
+      "view_tunnel": "Temperatura a lo largo del túnel: con los valores del principio, la regla práctica queda muy por encima de la montaña",
+      "view_depth": "Temperatura según la profundidad bajo la cumbre, con la regla práctica, bajo terreno llano y en esta montaña",
+      "scene": {
+        "open": "al aire libre"
+      },
+      "chart": {
+        "rule": "regla práctica: 3 °C cada 100 m",
+        "flat": "terreno llano, igual de alto, con la misma roca",
+        "rock": "esta montaña",
+        "along": "camino por el túnel, km",
+        "depth": "profundidad bajo la cumbre, km",
+        "caption": "La temperatura en el túnel, de valle a valle. El punto es el termómetro. Donde el túnel está al aire libre faltan las líneas."
+      },
+      "play": {
+        "title": "Con el termómetro a través de la montaña",
+        "hint": "Rellene los valles y vea cómo sube la temperatura bajo la cumbre.",
+        "fill": "Rellenar los valles",
+        "place": "Lugar en el túnel",
+        "place_hint": "Medido desde uno de los valles. La cumbre está en el centro.",
+        "depth": "Profundidad bajo la cumbre",
+        "depth_hint": "En el túnel de base de San Gotardo son 2450 m como máximo.",
+        "relief": "Cumbre sobre el valle",
+        "relief_hint": "La cumbre se queda a 3000 m, el valle baja. Con 0 todo es llano.",
+        "width": "De valle a valle",
+        "width_hint": "Cuanto más cerca están los valles, más enfrían la montaña.",
+        "flow": "Calor desde abajo",
+        "flow_hint": "La media de los continentes es de 65 a 71, según la fuente.",
+        "conducts": "Conductividad de la roca",
+        "conducts_hint": "Si la roca conduce bien, basta una pequeña diferencia para subir el calor.",
+        "caption": "Cuanto más roja, más caliente está la roca. Las líneas finas unen lugares de igual temperatura, con sus grados en el borde. La montaña está dibujada {{times}} veces más empinada de lo que es, y el túnel demasiado grueso.",
+        "tiles": "En este lugar",
+        "rock_tile": "roca en el túnel",
+        "per_tile": "más por cada 100 m de roca",
+        "cover_tile": "roca encima",
+        "top_tile": "arriba, en el suelo",
+        "air_tile": "aire junto al túnel",
+        "gradient_tile": "más por cada 100 m, muy abajo",
+        "tunnel_tile": "túnel sobre el mar",
+        "hectare_tile": "calor por una hectárea",
+        "status": {
+          "here": "Bajo {{cover}} m de roca hay aquí {{rock}} °C. La regla práctica daría {{rule}} °C.",
+          "cooler": "Bajo terreno llano, igual de alto y con la misma roca, serían {{flat}} °C: la montaña se enfría por sus valles.",
+          "warmer": "Bajo terreno llano, igual de alto y con la misma roca, serían {{flat}} °C: la montaña de al lado mantiene caliente este lugar.",
+          "same": "Bajo terreno llano, igual de alto y con la misma roca, haría el mismo calor.",
+          "open": "Aquí el túnel está al aire libre, porque el valle es más hondo. El aire tiene {{air}} °C de media anual."
+        }
+      },
+      "sweet": {
+        "answer": "Muy por debajo de una cumbre alta hace calor, pero menos de lo que dice la regla práctica. Bajo 2450 m de roca daría 69,0 °C. En este modelo son 37,3 °C, solo 1,7 °C por cada 100 m. Hay dos razones.",
+        "caption": "En vertical bajo la cumbre. La línea de puntos es la profundidad de su túnel.",
+        "rock": "La primera es la roca. La regla práctica es un promedio. Aquí se calcula con 60 mW por metro cuadrado desde abajo y una roca que conduce bien. Eso da muy abajo 2 °C por cada 100 m, y bajo terreno llano serían 44,5 °C. Si la roca condujera solo dos tercios de bien, el terreno llano seguiría exactamente la regla práctica.",
+        "shape": "La segunda es la forma. El calor busca la salida, y una montaña también está fría por los lados. Por eso faltan bajo la cumbre otros 7,2 °C. Bajo el fondo del valle es al revés: con 850 m de roca son 24,8 °C en vez de 22,9 °C. Cuanto más estrechos y hondos los valles, más se nota. Con 10 km de valle a valle y 2000 m de altura quedan bajo la cumbre 28,0 °C.",
+        "energy": "Por caliente que esté la roca, llega poco calor nuevo. Por una hectárea entera suben aquí 600 W, lo que gastan seis bombillas de 100 W.",
+        "link_permafrost": "Donde el mismo calor desde abajo decide hasta qué profundidad está helado el suelo:"
+      },
+      "model": {
+        "intro": "Del interior de la Tierra sube calor sin parar, muy poco, pero en todas partes. Solo atraviesa la roca firme si abajo hace más calor que arriba. Cuánto más depende de la roca.",
+        "flow": "Cuánto sube la temperatura con cada metro: el calor desde abajo dividido por la conductividad de la roca. 0,06 W por metro cuadrado y 3,0 W/(m·K) dan 0,02 °C por metro, es decir, 2 °C por cada 100 m.",
+        "flat": "Bajo terreno llano, esto se suma a la temperatura del suelo. Con 0,03 °C por metro es la regla práctica.",
+        "sides": "Bajo una montaña eso no basta. Su superficie es curva y arriba está más fría que abajo: en la atmósfera estándar el aire pierde 6,5 °C con cada kilómetro de altura. A 3000 m tiene −4,5 °C. Aquí el suelo tiene en todas partes la temperatura de ese aire.",
+        "laplace": "En cada trozo de roca entra tanto calor como sale. Si la temperatura se curva hacia arriba en una dirección, debe curvarse hacia abajo en la otra.",
+        "wave": "Una solución. La primera parte es el terreno llano. La segunda es la onda que la montaña imprime en él. Se apaga con la profundidad: en cada tramo de 1/k, que son 3,2 km con los valles a 20 km, queda de ella algo más de un tercio.",
+        "numbers": "Por eso, muy abajo hace casi el mismo calor bajo la montaña y bajo el valle. Al nivel de este túnel todavía no: 37,3 °C bajo la cumbre, 24,8 °C bajo el valle.",
+        "real": "Las montañas reales se apartan de esto. Para el túnel de base de San Gotardo, el geofísico Ladislaus Rybach calculó primero como aquí: en seco, en un corte, con los mismos valores de calor y roca, pero con las alturas reales y con temperaturas del suelo tomadas de mediciones. Salieron unos 38 °C como máximo. Su modelo completo predijo 43 °C, con un error medio de unos 4 °C. Wikipedia da hasta 46 °C. En el túnel del Simplon se esperaban 42 °C como máximo y se midieron hasta 56 °C. En el túnel del Mont Blanc se midieron 29,8 °C y, algo más de un kilómetro y medio más allá, donde entraba mucha agua, solo 11,5 °C.",
+        "left_out": "Lo que más cambia el cuadro es el agua. Donde se filtra por las grietas, se lleva calor. Para una zona húmeda del San Gotardo, Rybach predijo una caída de 43 a unos 26 °C. También faltan aquí el calor que nace en la propia roca, el levantamiento y la erosión de los Alpes, que suben roca caliente, el frío de las glaciaciones, los cambios de roca y los valles delante y detrás del corte.",
+        "link_cellar": "Cómo entran el verano y el invierno en el suelo:",
+        "link_core": "Lo que hay mucho más abajo:"
+      },
+      "computed": {
+        "how": "Todo son fórmulas, sin pasos de tiempo. Los libros plantean la onda de modo que valga para colinas bajas. Aquí es al revés: la montaña es exactamente la línea en la que la solución está tan caliente como el aire. Así vale también para montañas altas.",
+        "mountain": "La montaña que resulta: una cumbre más aguda que el valle. Su altura no depende del calor. Solo la altura del suelo sobre un lugar se busca, dividiendo por la mitad.",
+        "sources": "La onda está en el libro de Turcotte y Schubert, aquí según un trabajo de R. A. Ketcham de 2025. Los valores de calor y roca son de Rybach. Elegidos son la cumbre a 3000 m, los 1600 m de altura sobre el valle y los 20 km de valle a valle. Que la onda se apague así con la profundidad se sigue de una ecuación de segundo orden."
+      },
+      "symbols": {
+        "G": "cuánto sube la temperatura con la profundidad",
+        "q": "calor que llega desde abajo",
+        "K": "conductividad térmica de la roca",
+        "T": "temperatura de la roca",
+        "TB": "temperatura en el suelo de arriba",
+        "D": "roca encima",
+        "x": "camino a través de la montaña, desde la cumbre",
+        "z": "altura sobre el nivel medio de la onda",
+        "T0": "temperatura del aire a ese nivel",
+        "beta": "cuánto se enfría el aire con la altura",
+        "C": "altura de la onda",
+        "k": "número de onda: 2π entre la distancia de los valles",
+        "u": "altura de la cumbre sobre el nivel medio",
+        "H": "altura de la cumbre sobre el valle"
+      }
+    },
+    "checks": {
+      "cases": {
+        "warmrock": {
+          "flow": {
+            "title": "60 mW por buena roca: 2 °C por cada 100 m",
+            "setting": "Terreno llano, 60 mW por metro cuadrado desde abajo, roca con 3,0 W/(m·K).",
+            "reads": "«más por cada 100 m, muy abajo», por diez para un kilómetro.",
+            "why": "Comprueba que el aumento es el calor desde abajo dividido por la conductividad. Ambos valores están en el trabajo sobre el San Gotardo."
+          },
+          "rule": {
+            "title": "La regla práctica: 3 °C por cada 100 m",
+            "setting": "Terreno llano, 1000 m de profundidad, 90 mW por metro cuadrado, roca con 3,0 W/(m·K).",
+            "reads": "«más por cada 100 m de roca».",
+            "why": "Comprueba con qué calor desde abajo esta roca da la regla práctica."
+          },
+          "summit": {
+            "title": "A 3000 m hay −4,5 °C",
+            "setting": "La montaña del principio, bajo la cumbre.",
+            "reads": "«arriba, en el suelo».",
+            "why": "Comprueba el aire en la cumbre con la atmósfera estándar: 15 °C al nivel del mar, 6,5 °C menos con cada kilómetro."
+          },
+          "hills": {
+            "title": "Colinas suaves según el libro",
+            "setting": "Cumbre 400 m sobre el valle, 40 km de valle a valle, túnel 2450 m bajo la cumbre.",
+            "reads": "«roca en el túnel».",
+            "why": "Comprueba la onda con la fórmula de Turcotte y Schubert. Vale para colinas bajas; se permite hasta un 0,3 % de diferencia."
+          },
+          "gotthard": {
+            "title": "Un corte seco en el San Gotardo: 38 °C",
+            "setting": "La montaña del principio, bajo la cumbre.",
+            "reads": "«roca en el túnel».",
+            "why": "Compara con el punto más alto de una curva impresa, leído a medio grado. Vale para las alturas reales y para temperaturas del suelo tomadas de mediciones; aquí hay una sola onda, de altura y anchura elegidas. Se permite un 3 %."
+          },
+          "valley": {
+            "title": "Bajo el fondo del valle: 24,8 °C",
+            "setting": "La montaña del principio, el termómetro al comienzo del túnel.",
+            "reads": "«roca en el túnel».",
+            "why": "Comprueba la forma de la montaña y la onda en el otro lado.",
+            "step": "Cumbre y valle están en la misma línea z = C·e^(kz)·cos kx. Arriba cos kx = 1, abajo −1. Con H como suma de ambas alturas resulta para el valle w = H / (e^(kH) + 1). Eso da C, y C da la temperatura a la profundidad d."
+          }
+        }
+      },
+      "symbols": {
+        "warmrock_G": "cuánto sube la temperatura con la profundidad",
+        "warmrock_q": "calor que llega desde abajo",
+        "warmrock_K": "conductividad térmica de la roca",
+        "warmrock_T": "temperatura en este lugar",
+        "warmrock_T0": "temperatura del aire al nivel medio de la onda",
+        "warmrock_beta": "cuánto se enfría el aire con la altura",
+        "warmrock_d": "profundidad del túnel bajo ese nivel",
+        "warmrock_dT": "cuánto sube la temperatura en 100 m",
+        "warmrock_h": "altura sobre el mar",
+        "warmrock_h0": "altura de las colinas sobre el nivel medio",
+        "warmrock_lambda": "distancia de valle a valle",
+        "warmrock_C": "altura de la onda",
+        "warmrock_w": "profundidad del fondo del valle bajo el nivel medio",
+        "warmrock_H": "altura de la cumbre sobre el valle"
+      }
+    }
+  }
+}

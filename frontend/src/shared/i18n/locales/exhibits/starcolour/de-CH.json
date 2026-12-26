@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "starcolour": {
+      "at": {
+        "sky": "Manche Sterne leuchten rötlich, andere weiss oder bläulich. Im Orion stehen beide Farben nebeneinander: Beteigeuze und Rigel. Am Wasserhahn steht Rot für heiss und Blau für kalt. Bei den Sternen ist es umgekehrt.",
+        "turn": "Sie heizen einen Stern auf oder kühlen ihn ab, machen ihn gross oder klein. Dabei sehen Sie seine Farbe, sein Licht und seinen Platz unter zehn echten Sternen."
+      },
+      "view_star": "Ein Stern in seiner Farbe, daneben sein Licht nach Wellenlänge mit den beiden Filtern B und V",
+      "view_map": "Zehn echte Sterne und Ihr Stern, nach Temperatur und Leuchtkraft geordnet",
+      "view_trick": "Der gemessene Farbindex von zehn Sternen über der Temperatur, dazu die Linie der Formel",
+      "view": {
+        "light": "Leuchtkraft (Sonne = 1)",
+        "index": "Farbindex B − V",
+        "hot": "heiss",
+        "cool": "kühl"
+      },
+      "stars": {
+        "sirius_b": "Sirius B",
+        "bellatrix": "Bellatrix",
+        "rigel": "Rigel",
+        "sirius": "Sirius",
+        "procyon": "Prokyon",
+        "sun": "Sonne",
+        "arcturus": "Arktur",
+        "aldebaran": "Aldebaran",
+        "betelgeuse": "Beteigeuze",
+        "proxima": "Proxima",
+        "own": "Ihr Stern"
+      },
+      "words": {
+        "deep": "kräftig bläulich weiss",
+        "bluish": "bläulich weiss",
+        "white": "weiss",
+        "yellowish": "gelblich weiss",
+        "orange": "blass gelborange",
+        "red": "orangerot"
+      },
+      "play": {
+        "title": "Einen Stern heizen und wachsen lassen",
+        "hint": "Wählen Sie einen echten Stern oder stellen Sie einen eigenen ein. Wie kann ein kühler Stern heller sein als ein heisser?",
+        "star": "Stern",
+        "temperature": "Temperatur des Sterns",
+        "temperature_hint": "An der Oberfläche, in Kelvin: Grad Celsius plus 273.",
+        "radius": "Radius des Sterns",
+        "radius_hint": "In Sonnenradien R☉: Bei 1 ist der Stern so gross wie die Sonne.",
+        "caption": "Links die Farbe des Sterns im Modell, nicht seine Grösse. Rechts sein sichtbares Licht nach Wellenlänge, der höchste Punkt immer gleich hoch gezeichnet. B und V: die mittleren Wellenlängen der beiden Filter.",
+        "map_caption": "Punkte: zehn Sterne, Temperatur und Leuchtkraft nach Wikipedia. Ring: Ihr Stern, gerechnet. Gestrichelt: gleich grosse Sterne mit 0.01, 1 und 100 Sonnenradien. Jede Stufe der Skala ist ein Faktor tausend.",
+        "index_tile": "Farbindex B − V, gerechnet",
+        "blue_tile": "Blau zu Grüngelb, gerechnet, Sonne = 1",
+        "surface_tile": "Licht eines Quadratmeters, Sonne = 1",
+        "light_tile": "Licht des ganzen Sterns, Sonne = 1",
+        "peak_tile": "Stärkstes Licht bei",
+        "status": {
+          "star": "{{name}}: {{kelvin}} K, {{word}}.",
+          "sun": "Sie ist hier der Massstab: Alles andere wird mit ihr verglichen.",
+          "hotter": "Heisser als die Sonne, darum mit mehr Blau im Licht.",
+          "cooler": "Kühler als die Sonne, darum mit weniger Blau im Licht.",
+          "same": "So heiss wie die Sonne, darum gleich gefärbt.",
+          "large": "Trotzdem leuchtet der ganze Stern {{times}}-mal so stark wie die Sonne: Er ist gross genug.",
+          "small": "Trotzdem leuchtet der ganze Stern nur {{times}}-mal so stark wie die Sonne: Er ist zu klein.",
+          "plain": "Der ganze Stern leuchtet {{times}}-mal so stark wie die Sonne.",
+          "alike": "Der ganze Stern leuchtet etwa so stark wie die Sonne."
+        },
+        "index_measured": "gemessen: {{index}}"
+      },
+      "model": {
+        "intro": "Was glüht, sendet Licht vieler Farben zugleich. Je heisser es ist, desto mehr sendet es, und Blau nimmt schneller zu als Rot. Ein kühler Stern sieht darum orangerot aus, einer mit 6000 bis 7000 K weiss, ein heisser bläulich. Ein reines Blau wird es nie: Rot und Grün sind immer dabei.",
+        "index_intro": "Aus der Farbe wird eine Zahl. Man misst einen Stern durch ein blaues Filter B und durch ein grüngelbes Filter V. Helligkeiten gibt man in Magnituden an, und eine kleinere Magnitude heisst heller. Der Unterschied der beiden ist der Farbindex.",
+        "index": "Je mehr Blau auf das Grüngelb kommt, desto kleiner ist der Index. Die Konstante C ist so gewählt, dass der Stern Wega etwa 0 hat.",
+        "thermometer_intro": "Im Modell ist der Stern ein schwarzer Körper: Er leuchtet nur, weil er heiss ist, und nichts nimmt seinem Licht etwas weg. Dann verrät der Index allein die Temperatur.",
+        "thermometer": "Die Formel von Ballesteros: Ein kleiner Index heisst heiss. Für die Sonne mit 0.656 gibt sie 5757 K statt 5772 K.",
+        "light_intro": "Wie viel Licht ein Stern sendet, hängt auch von seiner Grösse ab. Bei doppelter Temperatur sendet jeder Quadratmeter sechzehnmal so viel. Ein grosser Stern hat aber viel mehr Quadratmeter.",
+        "light": "Das Licht des ganzen Sterns im Vergleich zur Sonne. Ein Quadratmeter von Beteigeuze sendet nur das 0.18-Fache. Mit 640 Sonnenradien kommt der ganze Stern im Modell trotzdem auf rund 75 000 Sonnen."
+      },
+      "computed": {
+        "intro": "Aus der Temperatur rechnet die Seite das Licht des schwarzen Körpers für 81 Wellenlängen aus, gewichtet es mit der Empfindlichkeit des Auges und mischt daraus die Farbe des Bildschirms. Den Index findet sie mit der Formel von oben, nach c aufgelöst.",
+        "inverse": "Die Lösung einer quadratischen Gleichung. 1.054 ist das Produkt von 1.7 und 0.62, 2.32 ihre Summe und 1.16 die halbe Summe.",
+        "data": "Temperatur, Radius, Leuchtkraft und Farbindex der zehn Sterne stammen aus ihren Artikeln in der englischen Wikipedia, gelesen am 26. Dezember 2026. Beteigeuze schwankt; hier stehen die unteren Werte für Radius und Leuchtkraft.",
+        "left_out": "Echte Sterne sind keine schwarzen Körper: Dunkle Linien nehmen Licht weg, und Staub unterwegs macht es rötlicher. Wie hell ein Stern von hier aus wirkt, hängt zudem von seiner Entfernung ab. Sie kommt auf dieser Seite nicht vor. Und ein Bildschirm zeigt die Farben nur ungefähr."
+      },
+      "sweet": {
+        "answer": "Weil ihre Oberflächen verschieden heiss sind. Rötliches Glühen ist das kühlste, das man sieht. Damit viel Blau dazukommt, braucht es weit mehr Hitze. Darum sind die bläulichen Sterne die heissen.",
+        "tap": "Am Wasserhahn sind Rot und Blau nur Zeichen, denn Wasser glüht nicht. Bei einem Stern ist die Farbe das Licht selbst, und man kann an ihr die Temperatur ablesen wie an einem Thermometer.",
+        "caption": "Linie: schwarze Körper nach der Formel. Punkte: gemessene Sterne. Weiter oben heisst rötlicher, weiter links heisser.",
+        "fit": "Von Sirius bis Aldebaran trifft die Formel die Temperatur aller fünf Sterne auf 3 % genau. An den Enden versagt sie. Bei heissen Sternen ändert sich die Farbe kaum noch: Bellatrix hätte nach ihrem Index 13 800 K, gemessen sind es 22 000 K. Beteigeuze käme rund 450 K zu kühl heraus.",
+        "size": "Die Farbe sagt aber nicht, wie viel Licht ein Stern sendet. Sirius B ist heisser als Bellatrix und sendet doch nur etwa ein Vierzigstel des Sonnenlichts: Sein Radius ist kleiner als ein Hundertstel des Sonnenradius. Proxima ist rötlich wie Beteigeuze, aber klein, und von blossem Auge nicht zu sehen."
+      },
+      "links": {
+        "glow": "Warum Glühendes nie grün aussieht:",
+        "starspectrum": "Was die dunklen Linien im Licht eines Sterns verraten:",
+        "starlife": "Warum heisse Sterne nicht lange leben:",
+        "parallax": "Wie man misst, wie weit ein Stern entfernt ist:"
+      },
+      "symbols": {
+        "c": "der Farbindex: klein für bläuliche, gross für rötliche Sterne",
+        "BV": "die Magnituden durch das blaue und das grüngelbe Filter",
+        "F": "das Licht, das durch das blaue und das grüngelbe Filter kommt",
+        "C": "eine Konstante, die den Nullpunkt der Skala festlegt",
+        "T": "die Temperatur an der Oberfläche des Sterns",
+        "L": "die Leuchtkraft: alles Licht des Sterns und der Sonne in einer Sekunde",
+        "R": "der Radius des Sterns und der Sonne",
+        "Tsun": "die Temperatur an der Oberfläche der Sonne, 5772 K",
+        "h": "eine Abkürzung",
+        "u": "die Temperatur in Einheiten von 4600 K"
+      }
+    },
+    "checks": {
+      "cases": {
+        "starcolour": {
+          "thermometer": {
+            "title": "Die Sonne nach ihrer Farbe: 5772 K",
+            "setting": "Die Sonne: 5772 K, 1 Sonnenradius.",
+            "reads": "Die Temperatur, die die Formel aus dem gemessenen Farbindex 0.656 macht.",
+            "why": "Prüft das Thermometer der Seite an dem Stern, den man am besten kennt. Der gemessene Index ist auf 0.005 genau, das sind rund 18 K."
+          },
+          "index": {
+            "title": "Prokyons Farbindex: 0.42",
+            "setting": "Prokyon: 6582 K, 2.043 Sonnenradien.",
+            "reads": "Der Farbindex, den die Formel aus der Temperatur macht.",
+            "why": "Prüft die nach dem Index aufgelöste Formel. Die Seite findet 0.46: Prokyon ist kein schwarzer Körper, darum sind 10 % erlaubt."
+          },
+          "sirius": {
+            "title": "Sirius leuchtet wie 24.74 Sonnen",
+            "setting": "Sirius: 9845 K, 1.7144 Sonnenradien.",
+            "reads": "Die Leuchtkraft des ganzen Sterns, Sonne = 1.",
+            "why": "Prüft Rechnung und Einheiten der Seite, nicht die Natur: Die Temperatur eines Sterns ist durch eben diese Formel festgelegt, darum müssen die drei Zahlen der Quelle zusammenpassen. Erlaubt ist ihre Unsicherheit."
+          },
+          "dwarf": {
+            "title": "Sirius B: heiss und doch schwach",
+            "setting": "Sirius B: 25 369 K, 0.008098 Sonnenradien.",
+            "reads": "Die Leuchtkraft des ganzen Sterns, Sonne = 1.",
+            "why": "Dieselbe Rechnung an einem sehr kleinen, sehr heissen Stern. Auch hier passen die drei Zahlen von vornherein zusammen. Erlaubt ist die Unsicherheit der Quelle."
+          },
+          "wien": {
+            "title": "Beteigeuzes stärkstes Licht: 767 nm",
+            "setting": "Beteigeuze: 3779 K, 640 Sonnenradien.",
+            "reads": "Die Wellenlänge, bei der der schwarze Körper am stärksten leuchtet.",
+            "why": "Prüft die Kurve an Wiens Gesetz. Das stärkste Licht liegt jenseits des sichtbaren Rots."
+          },
+          "surface": {
+            "title": "Ein Quadratmeter von Beteigeuze: 0.18 der Sonne",
+            "setting": "Beteigeuze: 3779 K, 640 Sonnenradien.",
+            "reads": "Was ein Quadratmeter des Sterns sendet, Sonne = 1.",
+            "why": "Prüft, dass ein kühler Stern pro Fläche wenig Licht gibt.",
+            "step": "Im Gesetz für den ganzen Stern fällt die Fläche weg, wenn man einen Quadratmeter mit einem Quadratmeter vergleicht. Es bleibt das Verhältnis der Temperaturen hoch vier."
+          }
+        }
+      },
+      "symbols": {
+        "starcolour_c": "der Farbindex: klein für bläuliche, gross für rötliche Sterne",
+        "starcolour_T": "die Temperatur an der Oberfläche des Sterns",
+        "starcolour_L": "die Leuchtkraft: alles Licht des Sterns und der Sonne in einer Sekunde",
+        "starcolour_R": "der Radius des Sterns und der Sonne",
+        "starcolour_Tsun": "die Temperatur an der Oberfläche der Sonne, 5772 K",
+        "starcolour_lambda": "die Wellenlänge des stärksten Lichts",
+        "starcolour_b": "Wiens Konstante, gerundet",
+        "starcolour_M": "was ein Quadratmeter des Sterns und der Sonne sendet"
+      }
+    }
+  }
+}

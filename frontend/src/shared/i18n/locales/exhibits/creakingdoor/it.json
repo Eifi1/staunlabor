@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "creakingdoor": {
+      "at": {
+        "door": "Apra piano una vecchia porta e cigolerà. La spinga in fretta e spesso resterà muta.",
+        "page": "Qui vede lo stesso gioco in grande e al rallentatore: un nastro porta con sé una cassa, una molla la trattiene. È Lei a decidere quanto corre il nastro."
+      },
+      "view_scene": "Una cassa su un nastro in moto, legata con una molla alla parete di sinistra",
+      "view_pull": "Il tiro della molla negli ultimi otto secondi e, tratteggiato, il tiro fino al quale la cassa aderisce",
+      "view_map": "Mappa secondo la velocità e la rigidità della molla: a sinistra la cassa va a scatti, a destra scivola, in mezzo è possibile l’uno o l’altro",
+      "view_fault": "Quattrocento terremoti di una fila di sessanta casse, ognuno una linea verticale sulle casse che sono scivolate; quasi tutti sono minuscoli, pochi coprono più di mezza fila",
+      "play": {
+        "title": "Faccia correre il nastro",
+        "hint": "La cassa va a scatti. Acceleri il nastro finché scivola, poi lo rallenti passo per passo: scivola ancora a velocità alle quali prima andava a scatti.",
+        "hold": "Trattenere un attimo",
+        "pulls": "Tirata così",
+        "pull_slow": "piano",
+        "pull_fast": "veloce",
+        "pull_stiff": "molla rigida",
+        "pull_oiled": "oliata",
+        "speed": "Velocità del nastro",
+        "speed_hint": "Per la porta: quanto in fretta la apre.",
+        "spring": "Rigidità della molla",
+        "spring_hint": "La forza in newton che la allungherebbe di un metro. Per la porta: quanto sono rigidi il battente e il cardine.",
+        "grip": "Attrito a riposo",
+        "grip_hint": "Il coefficiente di attrito quando nulla si muove. Scivolando tende qui a 0,3; se valgono entrambi 0,3, nulla aderisce meglio di quanto scivoli.",
+        "mass": "Massa della cassa",
+        "mass_hint": "Una cassa più pesante preme di più sul nastro e perciò aderisce meglio.",
+        "caption": "La cassa vista di lato. Finché aderisce al nastro ha un altro colore.",
+        "pull_caption": "Il tiro della molla: sale finché la cassa aderisce e cala quando si stacca.",
+        "map_caption": "Velocità del nastro e rigidità della molla; il punto è Lei. Nel campo di mezzo dipende da che cosa faceva prima la cassa.",
+        "rate": "Scatti al secondo",
+        "slide": "Scivola per scatto",
+        "most": "Tiro più forte",
+        "least": "Tiro più debole",
+        "glide": "Tiro scivolando",
+        "from": "Scivola stabilmente da",
+        "until": "A scatti al massimo fino a",
+        "status": {
+          "jerks": "Va a scatti, circa {{rate}} volte al secondo. Può scivolare in modo uniforme solo da {{from}} cm/s in su.",
+          "waking": "Scivola ancora, ma a questa velocità non dura: l’oscillazione cresce, vicino a {{from}} cm/s solo lentamente, finché andrà a scatti.",
+          "both_jerks": "Va a scatti, circa {{rate}} volte al secondo. A questa velocità potrebbe anche scivolare; sopra {{until}} cm/s gli scatti cessano di sicuro.",
+          "both_glides": "Scivola. La trattenga un attimo e a questa velocità continuerà a scatti; è possibile fino a {{until}} cm/s.",
+          "glides": "Scivola. Così può andare a scatti solo sotto {{until}} cm/s.",
+          "calming": "Gli scatti si spengono; tra un attimo scivolerà.",
+          "oiled": "Scivola, e a qualunque velocità: non aderisce meglio di quanto scivoli."
+        }
+      },
+      "scene": {
+        "sticks": "aderisce",
+        "slides": "scivola"
+      },
+      "chart": {
+        "hold": "fin qui l’aderenza tiene",
+        "now": "adesso"
+      },
+      "map": {
+        "jerks": "a scatti",
+        "either": "dipende",
+        "glides": "scivola"
+      },
+      "fault": {
+        "blocks": "cassa",
+        "way": "avanzamento della placca",
+        "caption": "400 terremoti di seguito. Ogni linea copre le casse che sono scivolate; spiccano i 16 su almeno mezza fila."
+      },
+      "model": {
+        "intro": "Ciò che è fermo aderisce meglio di ciò che già scivola. Il nastro porta con sé la cassa, la molla si allunga finché tira più di quanto l’aderenza tenga. Allora la cassa si stacca, l’attrito cala di colpo e la molla la strappa indietro. Appena è di nuovo veloce come il nastro, aderisce ancora.",
+        "motion": "Massa per accelerazione è l’attrito del nastro meno il tiro della molla. Finché la cassa aderisce, i due sono uguali.",
+        "friction": "L’attrito quando scivola. Del vantaggio dell’aderenza resta solo una parte quando la cassa si stacca, e svanisce quanto più in fretta scivola sul nastro. In cambio una piccola resistenza cresce con la velocità. Da qualche parte in mezzo l’attrito è minimo.",
+        "from": "A questa velocità l’attrito è minimo; all’inizio, a 7,8 cm/s. Se il nastro è più lento, più velocità frena meno la cassa: ogni piccolo disturbo cresce finché la cassa va a scatti. Se è più veloce, il disturbo si spegne. Se il valore sotto la radice è minore di 1, questa velocità non esiste.",
+        "until": "Uno scatto già avviato resiste di più: la cassa torna con la molla e deve raggiungere di nuovo la velocità del nastro. Lo smorzamento le toglie qualcosa a ogni oscillazione. All’inizio raggiunge il nastro fino a 22 cm/s, con una molla rigida di 400 N/m fino a 18 cm/s.",
+        "links": "La stessa aderenza che cede fa stridere il gesso e suonare la corda:"
+      },
+      "computed": {
+        "box": "La cassa segue le sue forze a passi di un millesimo di secondo. Quando si stacca e quando aderisce di nuovo ne risulta da sé. La pagina trova il limite degli scatti seguendone uno a molte velocità.",
+        "fault": "La fila: ogni cassa è legata alla placca e alle due vicine, e il suo attrito cala con la velocità. La placca avanza finché una cassa si stacca, poi resta ferma finché tutte sono a riposo. Le lunghezze si contano in allungamenti ai quali una cassa da sola si stacca.",
+        "assumed": "I numeri della cassa sono supposti: attrito radente 0,3, un resto del vantaggio del 30 % che svanisce in circa 3 cm/s e una resistenza di 1,5 kg/s. Su un cardine non abbiamo misurato nulla, né trovato una misura. I cm/s di questa pagina valgono dunque per la cassa, non per la Sua porta.",
+        "left_out": "Tralasciati: l’attrito a riposo che cresce con l’attesa e lo scorrimento lento prima dello scatto. In esperimenti di carta su carta questo scorrimento governava il moto a velocità molto basse; qui manca. Mancano anche il suono della porta e, per la fila, la profondità, la roccia e le repliche."
+      },
+      "sweet": {
+        "why": "Nel cardine un perno gira in una boccola. Se apre piano, il perno aderisce un attimo mentre la porta avanza: si tende un poco, come la molla. Poi si stacca, le salta dietro e aderisce di nuovo. Tanti piccoli scatti in fila sono il cigolio che sente. Se apre in fretta, il perno non raggiunge più il movimento e non può aderire di nuovo: scivola. L’olio aiuta in altro modo: toglie all’aderenza il suo vantaggio.",
+        "past": "La cassa mostra ancora una cosa: tra 8 e 22 cm/s, all’inizio, non decide solo la velocità ma anche ciò che è accaduto prima. Se va a scatti, può continuare così; se scivola, continua a scivolare. Un urto o un cambio improvviso di velocità può gettarla dall’uno all’altro.",
+        "fault": "Unisca sessanta casse in fila con delle molle, le leghi tutte a una placca che avanza piano, e avrà il modello con cui R. Burridge e L. Knopoff imitarono i terremoti nel 1967. Ogni cassa segue la stessa semplice regola, eppure quasi nessuno scatto somiglia a un altro: di 400 terremoti 250 mossero una sola cassa, 16 almeno mezza fila. I dieci maggiori fecero il 41 % di tutto il movimento.",
+        "quakes": "Anche nella Terra i lati di una faglia aderiscono finché si staccano, e anche lì i terremoti piccoli sono molto più frequenti dei grandi. Nella fila due grandi si seguirono una volta dopo 0,23 unità di avanzamento, un’altra solo dopo 1,38. Il modello non prevede alcun terremoto reale. Come si trova il luogo di un terremoto:"
+      },
+      "symbols": {
+        "m": "massa della cassa",
+        "a": "accelerazione della cassa",
+        "R": "attrito del nastro sulla cassa",
+        "k": "rigidità della molla",
+        "x": "allungamento della molla",
+        "w": "velocità con cui la cassa scivola sul nastro",
+        "N": "peso della cassa, massa per 9,81 m/s²",
+        "mus": "coefficiente di attrito a riposo",
+        "muk": "coefficiente di attrito quando scivola in fretta, qui 0,3",
+        "s": "parte del vantaggio dell’aderenza che resta al distacco, qui 0,3",
+        "w0": "velocità su cui questo resto cala alla metà, qui 0,03 m/s",
+        "c": "resistenza che cresce con la velocità, qui 1,5 kg/s",
+        "wstar": "velocità dell’attrito minimo",
+        "u": "avanzamento della cassa numero i",
+        "udd": "la sua accelerazione",
+        "D": "avanzamento della placca",
+        "phi": "attrito che cala con la velocità; a riposo al massimo 1",
+        "l2": "rigidità delle molle tra vicine rispetto a quella verso la placca, qui 4"
+      }
+    },
+    "checks": {
+      "cases": {
+        "creakingdoor": {
+          "limit": {
+            "title": "Oltre 23 cm/s gli scatti cessano",
+            "setting": "Come all’inizio: 60 N/m, 1 kg, attrito a riposo 0,5.",
+            "reads": "F.-J. Elmer (Università di Basilea): oltre una velocità critica l’alternarsi di aderenza e scivolamento scompare. Il cigolio di una porta si evita muovendola più in fretta.",
+            "why": "Confronta il limite superiore della mappa con la formula di Elmer. È un’approssimazione per smorzamento debole; calcolato esattamente, il suo attrito qui arriverebbe solo a 17,7 cm/s. L’attrito della pagina cade meno quando la cassa si stacca, e ciò alza il limite a 22,3. La vicinanza a 23,0 è quindi in parte un caso."
+          },
+          "hold": {
+            "title": "Si stacca a 4,9 N",
+            "setting": "La stessa cassa su un nastro a soli 2 cm/s.",
+            "reads": "Elmer: quando la velocità tende a zero, il massimo allungamento della molla è la forza di aderenza divisa per la rigidità.",
+            "why": "Verifica che la cassa si stacchi proprio quando la molla tira più di quanto l’aderenza tenga. Dopo, il nastro la porta ancora un poco, da cui 4,91 N."
+          },
+          "oiled": {
+            "title": "Senza vantaggio dell’aderenza, nessuno scatto",
+            "setting": "Attrito a riposo 0,3, uguale a quello radente; il nastro va a 5 cm/s.",
+            "reads": "Elmer: l’alternarsi di aderenza e scivolamento richiede un attrito radente minore di quello a riposo.",
+            "why": "Verifica che gli scatti vengano dalla differenza e non dal calcolo: in 1000 letture dopo il distacco la cassa non aderisce mai."
+          },
+          "least": {
+            "title": "Scivola stabilmente da 7,8 cm/s",
+            "setting": "Come all’inizio: 1 kg, attrito a riposo 0,5.",
+            "reads": "Elmer: lo scivolamento uniforme è stabile solo se l’attrito aumenta con la velocità.",
+            "why": "Verifica il confine tra il campo di sinistra e quello di mezzo della mappa.",
+            "step": "L’attrito aumenta appena la resistenza c cresce più in fretta di quanto svanisca il resto del vantaggio. Questo svanisce con la pendenza s·N·(μs − μk)/(w₀·(1 + w/w₀)²). I due sono uguali a 0,0785 m/s, trovato qui per dimezzamenti."
+          },
+          "pace": {
+            "title": "La fila tiene il passo della placca",
+            "setting": "La fila di 60 casse per 400 terremoti.",
+            "reads": "Mori e Kawamura: ogni blocco è legato con una molla alla placca, che si muove.",
+            "why": "Verifica i conti di tutti i terremoti: se uno scatto andasse perso o contasse doppio, placca e casse si allontanerebbero. Qui risulta 1,03; un 5 % non importa, perché le casse sono ora più, ora meno in ritardo.",
+            "step": "Nessuna molla verso la placca si allunga all’infinito, perché prima la cassa si stacca. In media, dunque, una cassa avanza quanto la placca: un rapporto di 1."
+          }
+        }
+      },
+      "symbols": {
+        "creakingdoor_mus": "coefficiente di attrito a riposo",
+        "creakingdoor_muk": "coefficiente di attrito quando scivola in fretta, qui 0,3",
+        "creakingdoor_N": "peso della cassa, massa per 9,81 m/s²",
+        "creakingdoor_c": "resistenza che cresce con la velocità, qui 1,5 kg/s",
+        "creakingdoor_k": "rigidità della molla",
+        "creakingdoor_m": "massa della cassa",
+        "creakingdoor_wstar": "velocità dell’attrito minimo",
+        "creakingdoor_s": "parte del vantaggio dell’aderenza che resta al distacco, qui 0,3",
+        "creakingdoor_w0": "velocità su cui questo resto cala alla metà, qui 0,03 m/s",
+        "creakingdoor_D": "avanzamento della placca",
+        "creakingdoor_vc": "velocità oltre la quale gli scatti cessano",
+        "creakingdoor_F": "tiro al quale la cassa si stacca",
+        "creakingdoor_n": "letture in cui la cassa aderisce, su 1000",
+        "creakingdoor_ubar": "avanzamento medio di una cassa"
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "clingballoon": {
+      "at": {
+        "rub": "Se frota un globo en el pelo y se acerca a la pared. Se queda colgado, sin pegamento y sin cuerda.",
+        "play": "Usted elige la carga, el globo y la pared y luego deja correr el tiempo. Fíjese en lo que hace el globo antes de caer."
+      },
+      "view_scene": "Globo en la pared con la zona frotada y la carga contraria en la pared",
+      "view_angle": "Ángulo que ha rodado el globo, en función del tiempo",
+      "view_forces": "Peso y tirón sobre el globo con sus distancias al punto de contacto",
+      "view_gap": "Tirón de la pared según la distancia de la zona frotada, junto al peso",
+      "play": {
+        "title": "Deje colgado el globo",
+        "hint": "Deje correr el tiempo y siga la zona frotada. Pruebe después con otra pared o con menos carga.",
+        "caption": "El arco de color es la zona frotada con su carga (−). En la pared está la carga contraria que hace aparecer (+). Los signos indican dónde hay carga y palidecen cuando disminuye.",
+        "chart_caption": "Al principio el globo rueda despacio y luego cada vez más deprisa. En la línea discontinua cae. Si no se sostiene, no hay curva.",
+        "time": "Tiempo desde el frotado",
+        "time_hint": "La marcha está acelerada: hasta la caída siempre dura lo mismo.",
+        "density": "Carga por metro cuadrado",
+        "density_hint": "Lo que lleva la zona justo después de frotar. El valor inicial es supuesto; no encontramos ninguna medida para un globo frotado en el pelo.",
+        "spot": "Radio de la zona frotada",
+        "spot_hint": "Una zona mayor lleva más carga y hace girar mejor el globo hacia atrás.",
+        "mass": "Masa de la goma",
+        "mass_hint": "El peso del aire interior lo soporta casi por completo el aire de alrededor. Cuenta la goma.",
+        "friction": "Coeficiente de rozamiento",
+        "friction_hint": "Lo bien que agarra la goma en la pared: 0 sería del todo resbaladizo. Para goma seca sobre hormigón, Wikipedia da 1,0 mientras agarra.",
+        "half_life": "Semivida de la carga",
+        "half_life_hint": "Tras este tiempo queda la mitad de la carga. El aire húmedo la acorta. No sabemos cuánto dura para un globo en la pared.",
+        "wall": "Pared",
+        "walls": {
+          "metal": "Metal",
+          "concrete": "Hormigón",
+          "plastic": "Poliestireno",
+          "paper": "Pila de papel"
+        },
+        "pull": "Tirón de la pared",
+        "least": "Tirón mínimo necesario",
+        "weight": "Peso",
+        "lasts": "Cuelga en total",
+        "charge": "Carga en la zona",
+        "now": "Carga por m² ahora",
+        "too_little": "demasiado poco",
+        "spark_note": "chispas desde unos {{most}}",
+        "status": {
+          "never_rolls": "No se sostiene: la pared tira demasiado poco y el globo se va rodando enseguida.",
+          "never_slides": "No se sostiene: con este rozamiento la pared tira demasiado poco y el globo resbala enseguida.",
+          "fresh": "Cuelga, tras rodar {{angle}}°. En este modelo cae a los {{lasts}} min.",
+          "hangs": "A los {{time}} min ha rodado {{angle}}°. Cae a los {{lasts}} min.",
+          "brink": "Apenas se sostiene: a los {{lasts}} min cae.",
+          "fell_rolls": "A los {{lasts}} min se fue rodando y cayó. Aún quedaba el {{left}} % de la carga.",
+          "fell_slides": "A los {{lasts}} min resbaló y cayó. Aún quedaba el {{left}} % de la carga."
+        }
+      },
+      "scene": {
+        "time": "A los {{minutes}} min",
+        "pull": "Tirón: {{force}}",
+        "weight": "Peso: {{force}}",
+        "angle": "Ha rodado {{angle}}°",
+        "least": "Tirón necesario: {{force}}"
+      },
+      "chart": {
+        "angle": "Lo que ha rodado el globo",
+        "rolls": "Aquí se va rodando y cae",
+        "slides": "Aquí resbala y cae",
+        "time": "Minutos desde el frotado",
+        "pull": "Tirón de la pared (mN)",
+        "weight": "Peso del globo (mN)",
+        "gap": "Distancia a la pared (cm)"
+      },
+      "model": {
+        "wall": "Al frotar pasan electrones del pelo al globo, y la zona frotada queda con carga negativa. La pared en conjunto no tiene carga. Pero en cada una de sus moléculas las cargas se desplazan un poco, las positivas hacia el globo y las negativas en sentido contrario. En un metal los electrones incluso retroceden libremente. Así, frente a la zona aparece una carga contraria.",
+        "image": "Una pared gruesa y plana actúa como una imagen especular de la carga con el signo contrario, igual de lejos detrás de la superficie. Lleva la fracción K de la carga: toda en un metal, el 64 % en el hormigón, el 44 % en el poliestireno y el 17 % en el papel.",
+        "pull_intro": "La zona y su imagen se atraen. Muy juntas serían como dos grandes placas cargadas. En el borde y al crecer la distancia se pierde una parte.",
+        "pull": "A igual distancia, el tirón crece con el cuadrado de la carga: media carga, un cuarto del tirón. En el globo con que empieza la página, la pared tira con 124 mN justo después de frotar, algo más de seis veces su peso de 19,6 mN.",
+        "balance_intro": "Aun así, el globo no se queda quieto sin más. Toca la pared en un solo punto, y su peso actúa bastante por delante. Por eso rueda un poco hacia abajo. La zona queda entonces por encima del punto de contacto, y el tirón sobre ella hace girar el globo hacia atrás.",
+        "caption": "El punto es el lugar de contacto. El peso W actúa a la distancia R de él, y el tirón F, más arriba en Rθ.",
+        "balance": "Alrededor del punto de contacto, ambas fuerzas hacen girar por igual. El ángulo, en radianes, es entonces el peso dividido entre el tirón. Justo después de frotar son aquí 9°.",
+        "falls": "Al perderse carga, el tirón se debilita y el ángulo crece. Pero al rodar, la zona también se aleja de la pared, y eso debilita aún más el tirón. Hasta 26° puede hacer girar este globo hacia atrás, no más. Entonces el globo se va rodando.",
+        "friction": "El rozamiento soporta el peso mientras la pared tire lo bastante. También aquí cuenta el peso dividido entre el tirón. Si supera el coeficiente de rozamiento, el globo resbala antes de irse rodando. Con un coeficiente de 0,2 ocurre a los 4,1 min, a 11°."
+      },
+      "computed": {
+        "gap_intro": "El globo redondo solo toca en un punto. En promedio, la zona está a una distancia d de la pared:",
+        "gap": "Sin rodar serían 9 mm para una zona de 7 cm de radio. Justo antes de que el globo se vaya rodando son 23 mm.",
+        "share": "S suma todos los pares de cargas de dos discos iguales, la zona y su imagen. Justo después de frotar queda el 56 % de lo que darían unas placas grandes.",
+        "leak_intro": "Con el tiempo la carga se pierde. El modelo supone que en tiempos iguales desaparece siempre la misma fracción:",
+        "leak": "Tras cada semivida T queda la mitad. La página halla el ángulo en cada momento dividiendo por la mitad una y otra vez el intervalo posible.",
+        "unknown": "El modelo no dice cuánto dura la semivida; los 30 min iniciales son una elección. Un grupo en torno a Joshua Méndez Harper dejó flotar libremente en el aire granos cargados. En aire seco pasaron de 2 a 8 días hasta perder la mitad de la carga; en aire casi saturado, un día o menos. De trabajos anteriores con muestras sujetas o atadas cita de segundos a horas. Sospecha que allí también se fue carga a través del material.",
+        "assumed": "También se suponen el globo de 14 cm de radio, una zona redonda con carga uniforme y que su distancia media valga para todas sus partes. Ante el hormigón, la zona puede llevar como mucho unos 32 µC/m²; ante un metal, 27 µC/m². Por encima, el campo supera 3 MV/m y saltan chispas en el aire.",
+        "left_out": "No se consideran: el cuello y la forma de huevo del globo, la goma que se adhiere por sí misma a la pared y frena el rodar, las paredes que conducen un poco y actúan casi como un metal, la carga fuera de la zona y las corrientes de aire. Además, un globo real se aplasta un poco contra la pared, lo que también frena el rodar."
+      },
+      "sweet": {
+        "answer": "Porque hace que la pared lo atraiga. Su carga atrae hacia sí la carga contraria de la pared y aleja la del mismo signo. La contraria está más cerca, por eso gana la atracción. Así el globo queda apretado contra la pared, y solo entonces el rozamiento puede soportar su peso.",
+        "caption": "Tirón de la pared sobre su zona recién frotada, sostenida plana ante la pared, y el peso de su globo.",
+        "close": "Esto solo actúa de cerca. En el globo con que empieza la página, la pared tira con 127 mN a 1 cm, con 33 mN a 5 cm y solo con 12 mN a 10 cm, menos que su peso.",
+        "early": "Y termina antes de lo que se piensa. En el modelo, este globo cae a los 12 min, con el 75 % de la carga todavía encima. Porque el tirón también debe impedir que el globo se vaya rodando. Con esta zona hace falta al menos 2,2 veces el peso.",
+        "home": "Puede comprobarlo en casa: dibuje en el globo, donde toca la pared, una raya que se vea de lado y mírela cada pocos minutos. El modelo dice que la raya gira despacio. Si la goma se adhiere un poco por sí misma, la raya también puede quedarse quieta hasta que el globo caiga de repente.",
+        "water": "Lo cargado también atrae el agua, aunque sobre todo de otra manera:"
+      },
+      "symbols": {
+        "F": "el tirón de la pared sobre la zona",
+        "W": "el peso del globo",
+        "K": "la fracción de la carga que lleva la imagen",
+        "eps": "con qué facilidad se desplazan las cargas de la pared (permitividad relativa)",
+        "sigma": "la carga por metro cuadrado de la zona",
+        "eps0": "la constante eléctrica",
+        "a": "el radio de la zona",
+        "S": "lo que queda del tirón de unas placas grandes",
+        "R": "el radio del globo",
+        "theta": "el ángulo que ha rodado el globo",
+        "d": "la distancia media de la zona a la pared",
+        "h": "distancia de la zona a su imagen, en radios de la zona",
+        "s": "separación lateral de dos cargas, en radios de la zona",
+        "o": "la fracción de dos discos iguales que aún se solapa al desplazarlos s",
+        "sigma_t": "la carga por metro cuadrado en el tiempo t",
+        "sigma_0": "la carga por metro cuadrado justo después de frotar",
+        "t": "el tiempo desde el frotado",
+        "T": "la semivida de la carga"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "clingballoon_K": "la fracción de la carga que lleva la imagen",
+        "clingballoon_W": "el peso del globo",
+        "clingballoon_sigma": "la carga por metro cuadrado de la zona",
+        "clingballoon_eps0": "la constante eléctrica",
+        "clingballoon_eps": "con qué facilidad se desplazan las cargas de la pared (permitividad relativa)",
+        "clingballoon_a": "el radio de la zona",
+        "clingballoon_T": "la semivida de la carga",
+        "clingballoon_theta": "el ángulo que ha rodado el globo",
+        "clingballoon_F": "el tirón de la pared",
+        "clingballoon_mu": "el coeficiente de rozamiento",
+        "clingballoon_p": "el tirón sobre cada metro cuadrado de la zona",
+        "clingballoon_q": "la carga de toda la zona",
+        "clingballoon_d": "la distancia de la zona a la pared",
+        "clingballoon_E": "el campo con el que saltan chispas en el aire",
+        "clingballoon_t": "el tiempo desde el frotado hasta la caída"
+      },
+      "cases": {
+        "clingballoon": {
+          "image": {
+            "title": "Imagen en hormigón: 0,636",
+            "setting": "Pared de hormigón, permitividad relativa 4,5.",
+            "reads": "La fracción de la carga que lleva la imagen.",
+            "why": "Comprueba con qué fuerza responde una pared que no conduce. Sin esta fracción, cualquier pared sujetaría tan bien como un metal."
+          },
+          "pressure": {
+            "title": "Tirón sobre cada metro cuadrado: 22,6 Pa",
+            "setting": "Pared de metal, 20 µC/m².",
+            "reads": "El tirón por metro cuadrado junto a la pared.",
+            "why": "Comprueba la intensidad del tirón, de la que sale todo lo demás.",
+            "step": "Una superficie cargada extensa tiene el campo σ/(2ε₀). La imagen en el metal es una superficie así. Sobre cada metro cuadrado de la zona, con carga σ, actúa σ por ese campo."
+          },
+          "far": {
+            "title": "A un metro de distancia: 7,2 µN",
+            "setting": "Una zona de 3 cm de radio con 20 µC/m², a 1 m de una pared de metal. La página ajusta la zona y la pared, no la distancia.",
+            "reads": "El tirón de la pared sobre toda la zona.",
+            "why": "Comprueba cómo baja el tirón con la distancia. De lejos, la zona debe actuar como una carga puntual. No lo es del todo, por eso se admite una milésima de desviación.",
+            "step": "La zona lleva 56,5 nC. Su imagen está 1 m detrás de la pared, a 2 m de la zona. La ley de Coulomb da el tirón entre ambas."
+          },
+          "spark": {
+            "title": "El aire no admite más carga: 26,6 µC/m²",
+            "setting": "Pared de metal.",
+            "reads": "La carga por metro cuadrado con la que saltan chispas en el aire.",
+            "why": "Comprueba que los controles solo admiten cargas posibles ante cada una de estas paredes."
+          },
+          "slide": {
+            "title": "Pared resbaladiza: hacen falta 98 mN",
+            "setting": "Globo de 2 g, coeficiente de rozamiento 0,2.",
+            "reads": "El tirón más débil con el que el globo aún no resbala.",
+            "why": "Comprueba la otra forma de caer: aquí el globo resbala antes de irse rodando.",
+            "step": "El rozamiento soporta como mucho el coeficiente por el tirón. Para soportar el peso de 19,6 mN, la pared debe tirar cinco veces más."
+          },
+          "lasts": {
+            "title": "Hasta la caída: 12,2 min",
+            "setting": "El globo con que empieza la página, recién frotado.",
+            "reads": "Cuánto tiempo cuelga el globo.",
+            "why": "Comprueba todo el modelo con un segundo cálculo. No es una medida; también la semivida de 30 min es una elección. Se admite una milésima, porque el segundo cálculo también es aproximado.",
+            "step": "La zona y su imagen se cortan en anillos finos y se suman todos los pares con la ley de Coulomb. El globo se sostiene mientras tirón por ángulo alcance el peso en algún ángulo. El tirón baja con el cuadrado de la carga, de ahí la raíz."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "steamburn": {
+      "at": {
+        "steam": "Steam and boiling water are equally hot, both 100 °C. Yet a gram of steam has far more heat to give away.",
+        "page": "Let a gram of each cool down and compare. Then heat two jugs of milk, one with steam as on a coffee machine, the other with boiling water. Guess first how much water ends up in the milk."
+      },
+      "view_gram": "Two columns: the heat that a gram of steam and a gram of boiling water have given off so far",
+      "view_milk": "Two jugs of milk with thermometers: steam flows into the left one, boiling water into the right one",
+      "view_heat": "Chart: heat of a gram of steam and of a gram of boiling water by final temperature; the gap stays the same",
+      "play": {
+        "title": "Steam against boiling water",
+        "hint": "Guess first, then start. After that, switch to the milk.",
+        "scene": "What you compare",
+        "scenes": {
+          "gram": "A gram each",
+          "milk": "Two jugs of milk"
+        },
+        "end_c": "Cools down to",
+        "end_hint": "0 °C is ice-cold. For skin this page assumes 35 °C.",
+        "milk_g": "Milk in the jug",
+        "start_c": "Milk at the start",
+        "goal_c": "Milk at the end",
+        "dry": "Steam without droplets",
+        "dry_hint": "If the steam carries droplets along, that part is water already: it brings only the heat of boiling water.",
+        "caption_gram": "The dashed columns show how much it will be in the end. Both give off heat equally fast here; that is only how it is drawn, in reality the speeds differ.",
+        "caption_milk": "The added water is drawn as a blue layer; in reality it mixes with the milk. The line on the thermometer is the goal.",
+        "status": {
+          "gram_ready": "A gram each, both at 100 °C. How much more heat does the steam give off?",
+          "gram_both": "The water is cooling. The steam is first turning into water and stays at 100 °C.",
+          "gram_condensing": "The boiling water has given all it had. The steam is still turning into water.",
+          "gram_cooling": "The steam is water now. Only now does it cool, as the boiling water did before.",
+          "gram_done": "Down to {{end}} °C the gram of steam gave off {{steam}} J, the gram of boiling water {{water}} J. The steam brought {{times}} times as much.",
+          "milk_ready": "Twice {{milk}} g of milk at {{start}} °C. How much steam and how much boiling water does it take to reach {{goal}} °C?",
+          "milk_both": "Both jugs take in the same mass: steam on the left, boiling water on the right.",
+          "milk_pouring": "The left jug has reached {{goal}} °C. With as much boiling water, the milk on the right only got to {{cold}} °C; now it pours in faster.",
+          "milk_done": "Both jugs are at {{goal}} °C: the left with {{steam}} g of steam, the right with {{water}} g of boiling water."
+        },
+        "tiles": {
+          "steam_j": "1 g of steam",
+          "water_j": "1 g of boiling water",
+          "times": "Steam against water",
+          "latent_share": "Share from condensing",
+          "steam_g": "Steam needed",
+          "water_g": "Boiling water needed",
+          "steam_share": "Steam compared with the milk",
+          "water_share": "Water compared with the milk",
+          "heat_kj": "Heat for the milk"
+        }
+      },
+      "scene": {
+        "axis": "Heat in J",
+        "condensing": "Condensing",
+        "cooling": "Cooling",
+        "steam": "Steam",
+        "water": "Boiling water",
+        "added": "{{grams}} g added"
+      },
+      "heat": {
+        "axis_x": "Cools down to, in °C",
+        "axis_y": "Heat of a gram in J",
+        "latent": "Condensing: 2257 J throughout",
+        "caption": "To the right the final temperature is closer to 100 °C. There the water has hardly anything left to give, the steam still a lot. The figures say how many times as much the steam brings."
+      },
+      "model": {
+        "intro": "Steam is water too, only as a gas. When it meets something cooler it gives off its heat in two steps.",
+        "condense": "First it turns into water: it condenses. In doing so it gives off its latent, that is hidden, heat without getting any colder.",
+        "condense_numbers": "For 1 g that is 2257 J. Exactly as much was needed before to turn the gram into steam.",
+        "cool": "The new water is still at 100 °C. Only now does it cool, giving off as much again as a gram of boiling water does.",
+        "cool_numbers": "Down to 0 °C that is 418 J. So condensing alone brings 5.4 times as much as cooling, both together 6.4 times as much: 2675 J.",
+        "skin": "And on skin? Let us assume it is at 35 °C. Down to that, a gram of steam gives off 2529 J, a gram of boiling water 272 J. The steam brings 9.3 times as much heat, although both arrive equally hot.",
+        "burn": "This page does not work out how bad a burn gets. That also depends on how much steam meets the skin, for how long and how deep it goes. Experiments on pig skin suggest that steam can go deeper and much faster than comparable dry heat; the study did not compare it with boiling water.",
+        "white": "Steam is invisible. The white cloud above the pot is made of fine droplets: they are water already and have given off their hidden heat. But invisible steam may still be among them.",
+        "link": "The other way round, water takes this heat along when it evaporates. What can be cooled that way is shown by"
+      },
+      "computed": {
+        "closed": "Every number follows from a formula; nothing is computed step by step through time. The run is only drawn.",
+        "milk": "The milk takes up as much heat as the steam gives off. From that follows how much steam it takes. For boiling water, x·L drops out.",
+        "milk_numbers": "Bringing 200 g of milk from 5 to 60 °C takes 41.5 kJ. That is what 17.1 g of steam brings, 8.6 % of the milk, or 248 g of boiling water, more than the milk itself. With only 17.1 g of boiling water it would get to 13.2 °C.",
+        "measured": "A coffee school weighed it: with a steaming device 250 g of milk became 267 g, so 17 g were added. The model gives 20.2 g if the milk goes from 8 to 60 °C, 19 % more. But no temperatures are given with the weighing; these come from another measurement in the same test.",
+        "wet": "For ordinary machines the same school gives 10 to 12 % of water; the model comes to 8.1 %. Droplets in the steam may be one reason: if 10 % of the steam were water already, the 200 g of milk would need 18.9 g instead of 17.1 g.",
+        "left_out": "Not computed: the heat lost to the jug and the air, steam that escapes, the air in the foam, and how fast skin takes up heat. The latent heat is the one at normal air pressure, the heat capacities are taken as constant. This page gives no advice on burns.",
+        "link": "How hot coffee and cold milk settle on one temperature is shown by"
+      },
+      "sweet": {
+        "trick": "Almost all the heat of steam lies in the condensing. Anything below 100 °C gets that part in full. Boiling water, by contrast, has the less to give the warmer the target already is.",
+        "ratio": "This is how many times as much heat a gram of steam brings as a gram of boiling water.",
+        "numbers": "Down to 0 °C it is 6.4 times as much, and 84 % of that comes from condensing. Down to 35 °C it is 9.3 times as much, down to 60 °C 14.5 times.",
+        "milk": "That is why steam suits hot milk so well: it warms the milk without diluting it much. With boiling water, for milk going from 5 to 60 °C, more than half of what ends up in the jug would be water from the kettle."
+      },
+      "symbols": {
+        "QK": "Heat from condensing",
+        "m": "Mass",
+        "L": "Latent heat of water, 2257",
+        "QA": "Heat from cooling",
+        "c": "Heat capacity of water, 4.184",
+        "TS": "Boiling temperature, 100",
+        "T": "Final temperature",
+        "QD": "Heat from the steam",
+        "QW": "Heat from the boiling water",
+        "mD": "Steam needed",
+        "mM": "Milk",
+        "cM": "Heat capacity of whole milk, 3.77",
+        "TZ": "Milk at the end",
+        "T0": "Milk at the start",
+        "x": "Share of the steam that is not droplets"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "steamburn_QK": "Heat from condensing",
+        "steamburn_m": "Mass",
+        "steamburn_L": "Latent heat of water, 2257",
+        "steamburn_c": "Heat capacity of water, 4.184",
+        "steamburn_TS": "Boiling temperature, 100",
+        "steamburn_T": "Final temperature",
+        "steamburn_QD": "Heat from the steam",
+        "steamburn_QW": "Heat from the boiling water",
+        "steamburn_mD": "Steam needed",
+        "steamburn_mW": "Boiling water needed",
+        "steamburn_mM": "Milk",
+        "steamburn_cM": "Heat capacity of whole milk, 3.77",
+        "steamburn_TZ": "Milk at the end",
+        "steamburn_T0": "Milk at the start",
+        "steamburn_x": "Share of the steam that is not droplets",
+        "steamburn_QA": "Heat from cooling"
+      },
+      "cases": {
+        "steamburn": {
+          "five": {
+            "title": "Condensing against cooling: 5.4 times",
+            "setting": "A gram each, cooled to 0 °C.",
+            "reads": "How many times as much heat condensing brings as cooling from 100 to 0 °C.",
+            "why": "Checks the main claim of this page. The source works per mole and with the heat capacity at 25 °C, so it differs by less than one part in a thousand."
+          },
+          "table": {
+            "title": "Steam table: 2528 J down to 35 °C",
+            "setting": "A gram each, cooled to 35 °C.",
+            "reads": "The heat from a gram of steam.",
+            "why": "Checks both steps together against tabulated values: the table gives the energy content of steam at 100 °C and of water at 35 °C, and the difference is set free. It is for 1 bar, slightly below normal air pressure."
+          },
+          "machine": {
+            "title": "Weighed: 17 g of water in 250 g of milk",
+            "setting": "250 g of milk from 8 to 60 °C, steam without droplets.",
+            "reads": "The steam that turns into water in the milk.",
+            "why": "Checks the model against a weighing. It lies 19 % above, 25 % is allowed: a single jug was weighed, and the temperatures are not given with it but with another measurement of the same test."
+          },
+          "skin": {
+            "title": "Down to 35 °C: 9.3 times the heat",
+            "setting": "A gram each, cooled to 35 °C.",
+            "reads": "How many times as much heat the steam brings as boiling water.",
+            "why": "Checks that the steam's lead grows when the target is warmer. The 35 °C for skin are assumed.",
+            "step": "Cooling: 4.184 J/(g·K) · 65 K = 272 J. Condensing: 2257 J. (2257 + 272) / 272 = 9.30."
+          },
+          "jug": {
+            "title": "A jug of milk: 17.1 g of steam",
+            "setting": "200 g of milk from 5 to 60 °C, steam without droplets.",
+            "reads": "The steam needed.",
+            "why": "Checks that the milk takes up exactly the heat the steam gives off.",
+            "step": "Milk: 200 g · 3.77 J/(g·K) · 55 K = 41 470 J. Down to 60 °C a gram of steam gives off 2257 J + 4.184 J/(g·K) · 40 K = 2424.4 J. 41 470 / 2424.4 = 17.1 g."
+          },
+          "pour": {
+            "title": "The same jug: 248 g of boiling water",
+            "setting": "200 g of milk from 5 to 60 °C, steam without droplets.",
+            "reads": "The boiling water needed.",
+            "why": "Checks the same sum without the condensing.",
+            "step": "Milk: 41 470 J as with the steam. Down to 60 °C a gram of boiling water gives off 4.184 J/(g·K) · 40 K = 167.4 J. 41 470 / 167.36 = 247.8 g."
+          }
+        }
+      }
+    }
+  }
+}

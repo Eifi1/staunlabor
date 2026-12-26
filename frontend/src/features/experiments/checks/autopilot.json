@@ -1,0 +1,151 @@
+[
+ {
+  "key": "level",
+  "unit": "%",
+  "expected": 16.87,
+  "measured": 16.8748744107,
+  "deviation": 0.000288939578918,
+  "tolerance": 0.0005,
+  "derived": false,
+  "setting": {
+   "p": 0.2,
+   "i": 0.0,
+   "d": 0.0,
+   "slope_deg": 4.0,
+   "lag_s": 1.0,
+   "capped": 0
+  },
+  "sources": [
+   {
+    "cite": "K. J. Åström and R. M. Murray, 'Feedback Systems', 2nd edition (v3.1.5, 2020), Example 6.11",
+    "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf",
+    "quote": "For a car in fourth gear with v_e = 20 m/s, θ_e = 0, and the numerical values for the car from Section 4.1, the equilibrium value for the throttle is u_e = 0.1687 and the parameters are a = 0.01, b = 1.32, and b_g = 9.8."
+   }
+  ]
+ },
+ {
+  "key": "gain",
+  "unit": "m/s²",
+  "expected": 1.32,
+  "measured": 1.32030612245,
+  "deviation": 0.000231910946197,
+  "tolerance": 0.004,
+  "derived": false,
+  "setting": {
+   "p": 0.2,
+   "i": 0.0,
+   "d": 0.0,
+   "slope_deg": 4.0,
+   "lag_s": 1.0,
+   "capped": 0
+  },
+  "sources": [
+   {
+    "cite": "K. J. Åström and R. M. Murray, 'Feedback Systems', 2nd edition (v3.1.5, 2020), Example 6.11",
+    "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf",
+    "quote": "For a car in fourth gear with v_e = 20 m/s, θ_e = 0, and the numerical values for the car from Section 4.1, the equilibrium value for the throttle is u_e = 0.1687 and the parameters are a = 0.01, b = 1.32, and b_g = 9.8."
+   }
+  ]
+ },
+ {
+  "key": "hill",
+  "unit": "%",
+  "expected": 68.6517639569,
+  "measured": 68.6517639569,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "p": 0.5,
+   "i": 0.1,
+   "d": 0.0,
+   "slope_deg": 4.0,
+   "lag_s": 1.0,
+   "capped": 0
+  },
+  "sources": [
+   {
+    "cite": "K. J. Åström and R. M. Murray, 'Feedback Systems', 2nd edition (v3.1.5, 2020), §4.1, equation (4.3)",
+    "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf",
+    "quote": "Summarizing, we find that the car’s speed can be modeled by m dv/dt = α_n u T(α_n v) − mgC_r sgn(v) − ½ρC_d A|v|v − mg sin θ"
+   }
+  ]
+ },
+ {
+  "key": "windup",
+  "unit": "s",
+  "expected": 20.0,
+  "measured": 19.02,
+  "deviation": 0.049,
+  "tolerance": 0.06,
+  "derived": false,
+  "setting": {
+   "p": 0.5,
+   "i": 0.1,
+   "d": 0.0,
+   "slope_deg": 6.0,
+   "lag_s": 0.1,
+   "capped": 0
+  },
+  "sources": [
+   {
+    "cite": "K. J. Åström and R. M. Murray, 'Feedback Systems', 2nd edition (v3.1.5, 2020), Example 11.5",
+    "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf",
+    "quote": "When encountering the slope at time t = 5, the velocity decreases and the throttle increases to generate more torque. … The error is large and the integral continues to build up until the error reaches zero at time 25, but the controller output is still larger than the saturation limit and the actuator remains saturated."
+   }
+  ]
+ },
+ {
+  "key": "leftover",
+  "unit": "km/h",
+  "expected": 9.27387332677,
+  "measured": 9.27387332681,
+  "deviation": 4.39421596746e-12,
+  "tolerance": 1e-06,
+  "derived": true,
+  "setting": {
+   "p": 0.2,
+   "i": 0.0,
+   "d": 0.0,
+   "slope_deg": 4.0,
+   "lag_s": 1.0,
+   "capped": 0
+  },
+  "sources": [
+   {
+    "cite": "K. J. Åström and R. M. Murray, 'Feedback Systems', 2nd edition (v3.1.5, 2020), §4.1, equation (4.3)",
+    "url": "https://www.cds.caltech.edu/~murray/books/AM08/pdf/fbs-public_24Jul2020.pdf",
+    "quote": "Summarizing, we find that the car’s speed can be modeled by m dv/dt = α_n u T(α_n v) − mgC_r sgn(v) − ½ρC_d A|v|v − mg sin θ"
+   },
+   {
+    "cite": "Wikipedia, 'PID controller', section 'Steady-state error'",
+    "url": "https://en.wikipedia.org/wiki/PID_controller",
+    "quote": "Because a non-zero error is required to drive it, a proportional controller generally operates with a steady-state error."
+   }
+  ]
+ },
+ {
+  "key": "edge",
+  "unit": "%/m",
+  "expected": 50.3648759732,
+  "measured": 50.3648759732,
+  "deviation": 8.35187799914e-14,
+  "tolerance": 1e-06,
+  "derived": true,
+  "setting": {
+   "p": 0.5,
+   "i": 0.5,
+   "d": 0.0,
+   "slope_deg": 4.0,
+   "lag_s": 1.0,
+   "capped": 0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, 'Routh–Hurwitz stability criterion', section 'Cubic case'",
+    "url": "https://en.wikipedia.org/wiki/Routh%E2%80%93Hurwitz_stability_criterion",
+    "quote": "the necessary and sufficient condition for all roots to have negative real part is that all coefficients must have the same sign, and in addition, a₂a₁ − a₃a₀ > 0."
+   }
+  ]
+ }
+]

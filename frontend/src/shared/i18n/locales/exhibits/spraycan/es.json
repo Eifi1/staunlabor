@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "spraycan": {
+      "at": {
+        "can": "Un bote de gas a presión, abierto en corte, como los que se usan para soplar el polvo. Dentro no hay aire, sino un gas licuado: abajo líquido, encima su vapor. Al lado, un termómetro muestra la temperatura del bote.",
+        "play": "Pulse el botón y manténgalo apretado un minuto. Pruebe después con un bote casi vacío. Y, para comparar, deje salir líquido en lugar de gas. ¿Cuándo basta para que haya escarcha?"
+      },
+      "view_can": "Un aerosol en corte con líquido dentro y un chorro que sale de la boquilla; al lado, un termómetro",
+      "view_cooling": "La temperatura del bote durante 60 segundos de pulverización; debajo, a trazos, el punto de ebullición del gas",
+      "view_filling": "Dos curvas según el contenido: si sale gas, un bote casi vacío está mucho más frío a los diez segundos que uno lleno; si sale líquido, todos siguen casi tan calientes como la habitación",
+      "drawn": {
+        "clock": "a los {{value}} s",
+        "temperature": "{{value}} °C",
+        "pressure": "presión: {{value}} bar",
+        "out": "ha salido: {{value}} g",
+        "flow": "caudal: {{value}} g/s"
+      },
+      "chart": {
+        "time": "tiempo, s",
+        "temperature": "temperatura, °C",
+        "can": "bote",
+        "boiling": "punto de ebullición del gas",
+        "cooling_caption": "El punto marca el momento que ve arriba. La línea de puntos está a 0 °C.",
+        "filling": "contenido al principio, g",
+        "after_ten": "temperatura a los diez segundos, °C",
+        "vapour": "sale gas",
+        "liquid": "sale líquido",
+        "filling_caption": "Calculado para isobutano en una habitación a 20 °C, con una válvula que a esa temperatura deja pasar 1 g/s."
+      },
+      "play": {
+        "title": "Enfríe el bote pulverizando",
+        "hint": "Un segundo aquí son cuatro segundos de pulverización. En cuanto cambia algo, vuelve a empezar.",
+        "caption": "El termómetro muestra la temperatura de todo el bote; la marca, el punto de ebullición del gas. El chorro y la escarcha son solo indicativos; la escarcha aparece en cuanto el bote está a 0 °C.",
+        "tap": "Qué sale",
+        "vapour": "Gas",
+        "liquid": "Líquido",
+        "gas": "En el bote hay",
+        "butane": "Butano",
+        "isobutane": "Isobutano",
+        "r134a": "R-134a",
+        "fill": "Contenido al principio",
+        "fill_hint": "Líquido y vapor juntos. En el modelo, al bote le cabe medio litro.",
+        "flow": "Caudal por la válvula a 20 °C",
+        "flow_hint": "La ficha técnica de un aerosol de gas indica 0,5 g/s. Según un fabricante, los potentes lo son hasta tres veces más. Cuando el bote se enfría, el caudal disminuye.",
+        "room": "Temperatura de la habitación",
+        "room_hint": "Es también la temperatura del bote al principio.",
+        "evaporated_tile": "Evaporado en el bote",
+        "heat_tile": "Calor que ha hecho falta",
+        "latent_tile": "Calor por gramo, a la temperatura de la habitación",
+        "frost_tile": "Llega a 0 °C a los",
+        "never": "no en este minuto",
+        "boiling_tile": "Punto de ebullición del gas",
+        "half_tile": "Válvula cerrada: mitad recuperada en",
+        "warm": "aún no se ha enfriado",
+        "status": {
+          "shut": "El bote está a la misma temperatura que la habitación.",
+          "colder": "En el modelo el bote está a {{value}} °C, {{drop}} °C más frío que la habitación.",
+          "frost": "En el modelo el bote está a {{value}} °C. Si el aire es bastante húmedo, se forma escarcha.",
+          "floor": "Apenas se enfriará más: el bote está en el punto de ebullición, {{boiling}} °C, y ya no sale casi nada.",
+          "liquid": "Sale líquido. En el bote no se evapora casi nada: solo está {{drop}} °C más frío que la habitación.",
+          "dry": "A los {{at}} s ya no queda líquido, a {{value}} °C. Aquí termina el modelo."
+        }
+      },
+      "model": {
+        "intro": "¿Por qué se enfría el bote? El gas que sale tiene que formarse antes, dentro del bote, a partir del líquido. Evaporarse requiere calor, y el líquido lo toma de lo más cercano: de sí mismo y de la chapa.",
+        "balance": "El calor que requiere la evaporación le falta después al bote. En el isobutano a 20 °C son 334 J por cada gramo. Con ese calor se calentarían 80 g de agua en 1 °C.",
+        "capacity": "Cuánto baja la temperatura depende de cuánto queda en el bote. Lo que más cuenta es el líquido; la chapa, poco: con 100 g de isobutano supone el 15 %.",
+        "to_clay": "El mismo frío, con agua y arcilla:",
+        "pressure": "Con la temperatura baja también la presión. En el bote de isobutano hay 3,0 bar a 20 °C y todavía 1,6 bar a 0 °C. Por eso el chorro se debilita cuanto más se pulveriza. En el punto de ebullición la presión es la del aire de fuera, y ya nada empuja el gas hacia fuera.",
+        "to_pump": "Una máquina que vive de que un gas hierva en el frío a baja presión:",
+        "liquid": "De muchos botes, por ejemplo los de laca, sale líquido por un tubo interior. Entonces solo tiene que evaporarse dentro lo necesario para que el vapor llene el espacio que queda libre. En el isobutano son 0,014 g por cada gramo que sale.",
+        "outside": "El frío no ha desaparecido: el líquido se evapora ya fuera y enfría lo que toca. Según la ficha técnica de un aerosol de gas, el contacto con el líquido puede causar congelación.",
+        "frost": "La escarcha es agua del aire congelada. A 20 °C y con un 50 % de humedad, el bote se empaña en cuanto está por debajo de unos 9 °C. Por debajo de 0 °C puede convertirse en escarcha.",
+        "to_dew": "Cuándo suelta el aire su agua:"
+      },
+      "computed": {
+        "energy": "El modelo lleva la cuenta de la energía del bote veinte veces por segundo. El gas que sale se lleva energía y el aire de la habitación devuelve un poco. De la energía y la masa que quedan resulta la temperatura.",
+        "tables": "La presión, la densidad y el calor del líquido y del vapor proceden de las tablas del instituto estadounidense NIST, de −30 a 30 °C. Entre ellas se interpola.",
+        "nozzle": "El caudal sigue a la presión como a través de una tobera. Mientras la presión en el bote sea más de unas 1,7 veces la de fuera, el gas pasa por la boquilla a la velocidad del sonido.",
+        "half": "Con la válvula cerrada, el bote se calienta despacio. En este tiempo desaparece la mitad de su diferencia con la habitación. Tras un minuto pulverizando a 1 g/s con el bote lleno de isobutano son 15 minutos. Solo la bajada es rápida: al principio la evaporación requiere así 334 W, y el aire aporta solo 13 W incluso a −11,7 °C.",
+        "assumed": "Se supone un bote de medio litro con 85 g de chapa de acero, 0,04 m² de superficie y un intercambio de 10 W/(m²·K) con el aire, el extremo inferior de lo que da Wikipedia para el aire.",
+        "measured": "Una medición de Jerry Adams invita a la prudencia. Hizo funcionar tres minutos un cartucho de butano medio lleno bajo un hornillo de camping. Se evaporaron 7 g y se enfrió 4 °C. Calculado solo a partir de los gramos serían casi 9 °C. Él sospecha que llegó calor del aire y de la llama. El cartucho lleno se enfrió algo menos de 2 °C: también medido, cuanto más vacío, más frío.",
+        "left_out": "Se dejan fuera el calor de la mano y el del agua que se deposita en el bote, las mezclas de varios gases y todo lo que está disuelto en el propelente. Además, aquí todo el bote tiene una sola temperatura; uno real está más frío donde dentro hay líquido."
+      },
+      "sweet": {
+        "emptier": "El truco está en lo que queda dentro. Cuando se evapora 1 g de isobutano, en el modelo un bote con 100 g se enfría 1,2 °C y uno con 30 g, 2,9 °C. Hay menos que pueda ceder el calor. Por eso, con 1 g/s, el bote lleno (250 g) sigue a 15 °C a los diez segundos y tarda 47,5 s en llegar a 0 °C. El casi vacío (30 g) está casi ahí a los diez segundos; con 0,5 g/s, el valor de una ficha técnica, solo a los 21 s.",
+        "liquid": "Si sale líquido a 1 g/s, el bote lleno se queda a 19,9 °C en esos mismos diez segundos. No importa cuánto sale, sino cuánto de ello se evapora ya dentro del bote.",
+        "floor": "Y hay un límite, el punto de ebullición a la presión del aire: −11,7 °C en el isobutano, −26,1 °C en el R-134a. El butano puro hierve ya a −0,5 °C. Con él, en el modelo el bote apenas llega a estar más frío que el hielo que se funde."
+      },
+      "symbols": {
+        "L": "calor que requiere un gramo para evaporarse",
+        "dm": "masa que se evapora",
+        "C": "calor que ceden el bote y su contenido por grado",
+        "dT": "cuánto se enfría el bote",
+        "m": "masa del líquido en el bote",
+        "c": "calor que cede un gramo del líquido por grado",
+        "ms": "masa de la chapa de acero",
+        "cs": "calor que cede un gramo de acero por grado",
+        "dmv": "masa que se evapora en el bote",
+        "dm_liquid": "masa del líquido que sale",
+        "rho_v": "densidad del vapor en el bote",
+        "rho_l": "densidad del líquido",
+        "E": "energía del bote y su contenido",
+        "t": "tiempo",
+        "K": "calor que da el aire por segundo y grado de diferencia",
+        "Ta": "temperatura de la habitación",
+        "T": "temperatura del bote",
+        "flow": "masa que sale por segundo",
+        "h": "energía que se lleva un gramo de ella",
+        "half": "tiempo hasta que desaparece la mitad de la diferencia con la habitación"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spraycan": {
+          "boiling": {
+            "title": "El punto de ebullición del R-134a",
+            "setting": "R-134a, 30 g, al cabo de un minuto.",
+            "reads": "MG Chemicals, ficha técnica de un aerosol de R-134a puro: punto de ebullición −26,2 °C.",
+            "why": "Comprueba el límite por debajo del cual el gas que sale no puede enfriar el bote. Se compara la casilla «Punto de ebullición del gas», −26,1 °C; al cabo del minuto, el propio bote solo ha llegado a −23,4 °C."
+          },
+          "pressure": {
+            "title": "La presión en el bote",
+            "setting": "Isobutano, 21,1 °C, válvula aún cerrada.",
+            "reads": "NIOSH, guía de bolsillo de productos químicos: presión de vapor del isobutano 3,1 atm a 70 °F.",
+            "why": "Comprueba la presión que empuja el gas hacia fuera."
+          },
+          "latent": {
+            "title": "El calor para un gramo de butano",
+            "setting": "Butano, habitación a 5 °C.",
+            "reads": "Jerry Adams (2017): 386 J evaporan 1 g de butano.",
+            "why": "Comprueba el calor de evaporación. El valor de la fuente corresponde a 0 °C; a 5 °C hace falta algo menos."
+          },
+          "cooling": {
+            "title": "Diez segundos calculados a mano",
+            "setting": "Isobutano, 250 g, a los 10 s.",
+            "reads": "NIST: isobutano a 20 °C, 334,33 J/g para evaporarse, 2,3982 J/(g·K). Adams: 85 g de acero, 0,49 J/(g·K).",
+            "why": "Comprueba el enfriamiento del bote lleno con una sola división.",
+            "step": "Los 9,27 g que han salido a los 10 s se leen en la página. Se supone que se ha evaporado exactamente lo mismo, y el calor necesario se divide por lo que ceden el líquido y la chapa por grado. No se cuenta que el vapor del bote cambia al enfriarse; de ahí la pequeña diferencia."
+          },
+          "liquid": {
+            "title": "Vapor para el espacio vacío",
+            "setting": "Isobutano, 250 g, sale líquido, a los 10 s.",
+            "reads": "NIST: isobutano a 20 °C, líquido 556,86 kg/m³, vapor 7,9134 kg/m³.",
+            "why": "Comprueba lo poco que se evapora en el bote cuando sale líquido.",
+            "step": "Líquido y vapor llenan siempre todo el bote. El líquido que se va tiene que ser sustituido por vapor, y de ahí resulta la fracción. Los 9,99 g se leen en la página."
+          },
+          "warming": {
+            "title": "Mitad recuperada",
+            "setting": "Isobutano, 250 g, a los 60 s.",
+            "reads": "Wikipedia: de 10 a 100 W/(m²·K) entre una superficie y el aire. NIST: 2,3982 J/(g·K) a 20 °C.",
+            "why": "Comprueba lo despacio que se recupera el bote en la habitación.",
+            "step": "Quedan 209,6 g de isobutano y 85 g de chapa. Con 0,04 m² y 10 W/(m²·K), el aire da 0,4 W por grado. La diferencia disminuye entonces de forma exponencial. El líquido frío cede por grado algo menos que a 20 °C; de ahí la pequeña diferencia."
+          }
+        }
+      },
+      "symbols": {
+        "spraycan_L": "calor que requiere un gramo para evaporarse",
+        "spraycan_c": "calor que cede un gramo del líquido por grado",
+        "spraycan_steel": "calor que cede la chapa de acero por grado: 85 g por 0,49 J/(g·K)",
+        "spraycan_pT": "presión del vapor sobre el líquido a la temperatura T",
+        "spraycan_Tb": "punto de ebullición a la presión del aire",
+        "spraycan_p0": "presión del aire",
+        "spraycan_hv": "energía de un gramo de vapor",
+        "spraycan_hl": "energía de un gramo de líquido",
+        "spraycan_dT": "enfriamiento del bote",
+        "spraycan_dm": "masa que ha salido",
+        "spraycan_M": "contenido al principio",
+        "spraycan_dmv": "masa que se ha evaporado en el bote",
+        "spraycan_rhov": "densidad del vapor",
+        "spraycan_rhol": "densidad del líquido",
+        "spraycan_half": "tiempo hasta que desaparece la mitad de la diferencia con la habitación",
+        "spraycan_m": "masa que queda en el bote",
+        "spraycan_K": "calor que da el aire por segundo y grado de diferencia"
+      }
+    }
+  }
+}

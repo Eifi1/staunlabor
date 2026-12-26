@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "threeflips": {
+      "at": {
+        "game": "Name three flips of a coin, for example HHT: heads, heads, tails. Then the page names three others. Now the coin is tossed until one of the two rows is there, three tosses directly one after the other. Whoever named it wins.",
+        "question": "With just three tosses, every row is equally likely. Even so, in the long run the page wins at least two games in three, whatever you name. No money is involved here."
+      },
+      "view": {
+        "game": "The two rows, the tosses of the game and the share of games the answer has won",
+        "first": "Your three",
+        "second": "The answer",
+        "tosses": "Game {{game}}, toss {{toss}}",
+        "share": "Won by the answer, in %",
+        "games": "games played",
+        "circle": "All eight rows, each with an arrow from the row that beats it best"
+      },
+      "legend": {
+        "won": "won by the answer",
+        "expected": "expected in the long run"
+      },
+      "play": {
+        "title": "Name three and toss",
+        "hint": "Choose your three. The page answers by its rule, but you can also choose the answer yourself. Then toss one at a time, or let many games run.",
+        "one": "One toss",
+        "other": "Other tosses",
+        "caption": "At the top the two rows and between them the score in games. The three tosses that decide the game are ringed in colour. In long games the first tosses are not shown.",
+        "first": "Your three",
+        "second": "The answer",
+        "games": "Games played",
+        "status": {
+          "running": "The games are running.",
+          "start": "Game {{game}}: no toss yet.",
+          "open": "Game {{game}}, toss {{toss}}: neither row is there yet.",
+          "first": "Game {{game}}, toss {{toss}}: {{row}} is there, you win. Score: you {{you}}, the answer {{other}}.",
+          "second": "Game {{game}}, toss {{toss}}: {{row}} is there, the answer wins. Score: you {{you}}, the answer {{other}}."
+        }
+      },
+      "figures": {
+        "won": "Won by the answer",
+        "chance": "Expected in the long run",
+        "drawn": "Tosses a game so far",
+        "length": "Tosses a game, expected",
+        "wait_first": "Tosses until your three come alone",
+        "wait_second": "Tosses until the answer comes alone"
+      },
+      "sweet": {
+        "answer": "The rule: take the opposite of the middle coin and put the other player’s first two coins after it. So HHT becomes THH. This row comes first at least twice as often, and against three equal coins even seven times as often.",
+        "caption": "Each arrow goes from the best answer to the row it beats. Beside it stands how many games it wins for each one lost. The two rows from above are framed in colour.",
+        "why": "The last two coins of the answer are the first two of your row. With HHT you need two heads first. If even one tail has fallen before that, a tail stands before the first two heads, and THH is already complete. You win only if the very first two tosses are heads, so one game in four.",
+        "opposite": "In front stands the opposite of your middle coin. That way the end of the answer is never also its own beginning, and your last two coins are never the first two of the answer. Either would make its chances smaller, as the formula in the background shows.",
+        "circle": "So there is no best row. HHT loses to THH, THH to TTH, TTH to HTT, and HTT loses to HHT again. Whoever names first wins at most one game in three against the best answer."
+      },
+      "model": {
+        "intro": "In this model the coin is fair, and no toss depends on the one before. It is tossed until one of the two rows is there.",
+        "rule": "The answer B to the row A: the opposite of the middle coin, then the first two. The third coin of A plays no part in the rule.",
+        "series": "HHT wins against THH only if at least two heads come before the first tail: HHT, HHHT, HHHHT and so on. Together that is a quarter.",
+        "leading": "John Conway’s leading number measures how far the end of the row X is the beginning of the row Y. All three coins agreeing counts 4, two coins 2, one coin 1. Whatever holds is added up.",
+        "odds": "This is how many games B wins in the long run for each one that A wins. Conway gave the formula without a proof; others have proved it.",
+        "example": "For A = {{first}} and B = {{second}}, AA = {{aa}}, AB = {{ab}}, BB = {{bb}} and BA = {{ba}}. So the odds for the answer are {{odds}}.",
+        "wait": "This is how many tosses it takes on average until a row is there for the first time, if one waits for it alone: 14 for HHH and TTT, 10 for HTH and THT, 8 for the four others.",
+        "wait_misleads": "But the waiting time does not decide who wins. Alone, HHT and THH both take 8 tosses, and yet the odds are 3 : 1 for THH. Alone, HTH takes 10 tosses and THH only 8, but against each other they win equally often.",
+        "history": "Walter Penney presented the game in 1969 in the Journal of Recreational Mathematics, in a text of only ten lines. Martin Gardner described it in more detail in Scientific American in 1974.",
+        "dice_link": "With these four dice, too, whoever chooses second wins:",
+        "runs_link": "How real coin tosses differ from made-up ones:"
+      },
+      "symbols": {
+        "A": "the row named first",
+        "B": "the answer to it",
+        "abc": "the three coins of A, each heads or tails",
+        "opposite": "the opposite of b: tails for heads, heads for tails",
+        "PA": "chance that A comes first, no unit",
+        "XY": "leading number of X with Y, no unit",
+        "x": "the three coins of X",
+        "y": "the three coins of Y",
+        "bracket": "1 if the statement in the brackets holds, otherwise 0",
+        "chances": "chances that A or B comes first, no unit",
+        "numbers": "leading numbers of A and B with themselves and with each other, no unit",
+        "w": "tosses until A alone comes for the first time, on average",
+        "AA": "leading number of A with itself, no unit",
+        "length": "tosses a game, on average"
+      },
+      "computed": {
+        "exact": "The expected values are not counted but follow from the four leading numbers. They have been checked for all 56 pairs of rows against a second calculation that follows the tosses one by one.",
+        "length": "This is how long a game takes on average: 5 to 7 tosses, depending on the two rows.",
+        "drawn": "The tosses played come from a random generator with a fixed starting value, separate ones for each game. If you name another row, the same tosses are judged anew.",
+        "left_out": "A coin that favours one side is not in the model. If it nearly always falls on heads, even the first player can have the advantage. Longer rows and the variant with red and black cards are left out too."
+      },
+      "coin": {
+        "heads": "H",
+        "tails": "T"
+      }
+    },
+    "checks": {
+      "cases": {
+        "threeflips": {
+          "heads": {
+            "title": "THH beats HHH in 87.5 % of games",
+            "setting": "Your three: HHH. The answer: THH.",
+            "reads": "The chance of the answer from the four leading numbers 7, 0, 4 and 3.",
+            "why": "Checks the chance against three heads. HHH wins only if the very first three tosses are heads, which is one game in eight."
+          },
+          "pair": {
+            "title": "THH beats HHT in 75 % of games",
+            "setting": "Your three: HHT. The answer: THH.",
+            "reads": "The chance of the answer from the four leading numbers 4, 1, 4 and 3.",
+            "why": "Checks the chance for two rows that take equally long alone. By hand: 3/(3 + 1)."
+          },
+          "even": {
+            "title": "HTT and THT are even",
+            "setting": "Your three: HTT. The answer: THT, not chosen by the rule.",
+            "reads": "The chance of the answer from the four leading numbers 4, 1, 5 and 2.",
+            "why": "Checks a pair in which neither row has the advantage. By hand: 3/(3 + 3)."
+          },
+          "wait": {
+            "title": "Three heads take 14 tosses on average",
+            "setting": "Your three: HHH.",
+            "reads": "Twice the leading number of the row with itself.",
+            "why": "Checks the waiting time of a row alone. By hand: AA = 4 + 2 + 1 = 7, so 14 tosses."
+          },
+          "length": {
+            "title": "HHH against THH takes 7 tosses on average",
+            "setting": "Your three: HHH. The answer: THH.",
+            "reads": "The tosses a game until one of the two rows comes.",
+            "why": "Checks the average length of a game. It is shorter than both waiting times, 14 and 8 tosses, because either row ends the game.",
+            "step": "The source works with payments that are twice the leading numbers: 14, 0, 8 and 6. That gives (14 · 8 − 0 · 6)/(14 + 8 − 6) = 112/16 = 7."
+          },
+          "drawn": {
+            "title": "In 4096 games HHT wins about two thirds",
+            "setting": "Your three: HTT. The answer: HHT. 4096 games with the tosses from the start of the page.",
+            "reads": "The counted share of games the answer wins.",
+            "why": "Checks the drawn tosses against the odds of 2 : 1. In 4096 games the share strays by 1.1 % of its value. Three times that is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "threeflips_numbers": "leading numbers of A and B with themselves and with each other, no unit",
+        "threeflips_w": "tosses until A alone comes for the first time, on average",
+        "threeflips_AA": "leading number of A with itself, no unit",
+        "threeflips_length": "tosses a game, on average",
+        "threeflips_PB": "chance that B comes first, no unit"
+      }
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "friendsfriends": {
+      "view": "{{people}} persone e {{links}} amicizie, ogni persona con il numero dei suoi amici",
+      "view_marketville": "Barre da 1 a 7 amiche: a sinistra la quota delle ragazze di Marketville, a destra la quota dei nomi sulle loro liste",
+      "marketville_axis": "Numero di amiche",
+      "at": {
+        "class": "Otto allieve, unite da linee che sono le loro amicizie. In ogni segno si legge quante amiche ha una ragazza. Cinque su otto ne hanno meno delle loro amiche in media, solo due ne hanno di più.",
+        "do": "Stringa e sciolga amicizie, oppure passi a un’intera città. Riesce a fare in modo che la maggior parte abbia più amici dei propri amici?"
+      },
+      "nets": {
+        "eight": "Otto ragazze",
+        "star": "Stella",
+        "six": "Sei persone",
+        "town": "Città"
+      },
+      "play": {
+        "title": "Chi ha più amici?",
+        "hint": "Tocchi due persone una dopo l’altra e cambi la loro amicizia. Una volta avviato, il sorteggio estrae di continuo una persona e con lei qualcuno della sua cerchia di amici.",
+        "caption": "Segni rotondi: meno amici dei propri amici in media. Quadrati: di più. Bordo tratteggiato: altrettanti o nessuno. L’anello mostra la persona scelta, l’anello tratteggiato l’altra.",
+        "net": "Chi con chi",
+        "uneven": "Disuguaglianza",
+        "uneven_hint": "Con 0 % tutti sono ugualmente ricercati. Più alto è il valore, più amicizie vanno a pochi.",
+        "links": "Amicizie",
+        "person": "Persona scelta",
+        "other": "Altra persona",
+        "make": "Stringere amicizia",
+        "end": "Sciogliere l’amicizia",
+        "undo": "Annullare le modifiche",
+        "dice": "Altra città"
+      },
+      "status": {
+        "chosen": "Amici della persona scelta: {{own}}; i suoi amici ne hanno in media {{theirs}}.",
+        "nobody": "La persona scelta non ha amici.",
+        "crowd": "Su {{people}} persone, con meno amici dei propri amici: {{fewer}}, con più: {{more}}, con altrettanti: {{same}}.",
+        "equal": "Tutti quelli che hanno amici ne hanno lo stesso numero. Perciò nessuno sta sotto i propri amici.",
+        "exception": "Un’eccezione: qui più persone stanno sopra i propri amici che sotto.",
+        "alone": "Senza amici e non contati: {{alone}}."
+      },
+      "figures": {
+        "title": "Amici in media",
+        "mean": "per persona",
+        "listed": "per nome su tutte le liste",
+        "each": "tra gli amici di una persona",
+        "drawn_title": "Sorteggio",
+        "drawn": "Estrazioni",
+        "drawn_people": "Amici degli estratti",
+        "drawn_friends": "Amici dei loro amici"
+      },
+      "model": {
+        "intro": "Le persone sono segni, le amicizie linee, e ogni amicizia vale per entrambi. Si conta solo chi ha almeno un amico. Il ragionamento è del sociologo Scott Feld, del 1991, e si chiama paradosso dell’amicizia.",
+        "mean": "Prima la media ordinaria: ogni persona conta una volta.",
+        "listed": "Ora ognuno annota i propri amici. Chi ha cinque amici sta su cinque liste e conta cinque volte con il suo cinque, da qui il quadrato. La media su tutti i nomi è quindi più alta, e tanto più quanto più le amicizie sono distribuite in modo disuguale. Le due medie sono uguali solo se tutti hanno lo stesso numero di amici.",
+        "eight": "Con le otto ragazze ci sono 20 nomi sulle liste. Insieme le ragazze nominate hanno 60 amiche, cioè 3,0 per nome. Per ragazza sono solo 2,5.",
+        "each": "Si può anche fare prima la media degli amici di ogni persona e poi la media su tutte le persone. Ogni amicizia vi porta due frazioni che insieme non danno mai meno di 2. Neanche questa media sta quindi mai sotto quella ordinaria. Per le otto ragazze è 2,99.",
+        "most": "Sono entrambe affermazioni su medie. Che anche la maggior parte delle persone abbia meno amici dei propri amici non ne segue per forza, ma è il caso abituale. Nella città di 40 persone, così come appare all’inizio, vale per 34. Lì una persona ha 4,0 amici e gli amici di una persona ne hanno 8,2 in media.",
+        "exception": "Feld stesso diede un controesempio: sei persone, quattro delle quali hanno più amici dei propri amici in media. Riteneva questi casi costruiti con cura e non ciò che ci si deve aspettare nella vita.",
+        "buswait_link": "La stessa trappola alla fermata, dove si incontrano più spesso gli intervalli lunghi di quelli corti:",
+        "smallworld_link": "Che cos’altro sanno fare le amicizie:"
+      },
+      "symbols": {
+        "mu": "amici per persona, in media",
+        "x": "numero di amici della persona i",
+        "n": "numero di persone con almeno un amico",
+        "F": "amici per nome su tutte le liste, in media",
+        "sigma": "dispersione del numero di amici (deviazione standard)",
+        "G": "media, su tutte le persone, di quanti amici hanno in media i loro amici",
+        "ab": "numeri di amici delle due persone unite da un’amicizia; si somma su tutte le amicizie"
+      },
+      "computed": {
+        "count": "Il browser compila la lista degli amici di ogni persona e conta. Se qualcuno sta sotto la media dei propri amici si decide con numeri interi, perché una parità non si perda nell’arrotondamento. Non c’è nessuna approssimazione.",
+        "town": "La città è sorteggiata. Ognuna delle 40 persone riceve un peso, che cala dal primo posto all’ultimo, e per cominciare un amico. Poi si estraggono coppie secondo il peso, finché tutte le amicizie sono assegnate. Una volta avviato, il browser estrae una persona qualsiasi e poi uno dei suoi amici, fino a 1000 volte.",
+        "left_out": "Si tralascia perché le persone diventano amiche. Gli amici di una persona spesso si conoscono tra loro, e chi è popolare frequenta volentieri chi è popolare. Questo cambia quante persone stanno sotto i propri amici. Mancano anche le amicizie a senso unico."
+      },
+      "sweet": {
+        "answer": "Perché chi ha molti amici compare in molte cerchie di amici. Chi ha 40 amici sta su 40 liste, chi ne ha uno su una sola. Nella sua cerchia le persone popolari sono quindi sovrarappresentate, e la media di questa cerchia sta di solito sopra il numero dei suoi amici.",
+        "you": "Di lei questo non dice nulla. Al suo posto la maggior parte degli altri troverebbe lo stesso. Non vale però per ogni singola persona: chi ha moltissimi amici sta sopra di loro.",
+        "bars_people": "delle ragazze",
+        "bars_names": "dei nomi sulle liste",
+        "caption": "Marketville, in percentuale. Sono contate 146 ragazze con almeno un’amicizia reciproca, secondo Feld 1991.",
+        "marketville": "Feld prese i dati da uno studio sulle scuole americane che James Coleman aveva pubblicato nel 1961. Aveva quattro o più amiche il 26 % delle ragazze di Marketville, ma era loro il 45 % dei nomi sulle liste. Per ragazza erano 2,7 amiche, per nome 3,4. Meno delle loro amiche in media ne avevano 80 ragazze, di più 41, altrettante 25.",
+        "facebook": "Nel maggio 2011 fu fatto il conteggio di Facebook, allora 721 milioni di persone attive. Il 92,7 % aveva meno amici dei propri amici in media. Non dipende solo da pochi giganti: l’83,6 % ne aveva anche meno dell’amico di mezzo, se si ordinano gli amici secondo il loro numero.",
+        "use": "La trappola si può sfruttare. Chi cerca persone ben collegate senza conoscere la rete estrae una persona qualsiasi e le chiede di nominare qualcuno della sua cerchia di amici. Reuven Cohen, Shlomo Havlin e Daniel ben-Avraham proposero nel 2003 di scegliere così chi vaccinare. Nei loro calcoli servivano allora molte meno vaccinazioni che con una scelta a caso.",
+        "flu": "Nicholas Christakis e James Fowler osservarono l’influenza in 744 studenti di Harvard alla fine del 2009. Tra chi era stato nominato come amico, le diagnosi dei medici arrivarono, secondo la stima, 14,7 giorni prima che tra gli estratti a caso. Per i sintomi segnalati dagli studenti stessi furono solo 3,2 giorni.",
+        "epidemic_link": "Come viaggia un’influenza quando chiunque può incontrare chiunque:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "friendsfriends": {
+          "listed": {
+            "title": "Otto ragazze: 3,0 per nome",
+            "setting": "Le otto ragazze di Marketville, senza modifiche.",
+            "reads": "La media su tutti i nomi delle liste.",
+            "why": "Verifica il conteggio delle liste. A mano: 20 nomi con 60 amiche in tutto, 60/20 = 3,0."
+          },
+          "each": {
+            "title": "Otto ragazze: 2,99 per cerchia",
+            "setting": "Le otto ragazze di Marketville, senza modifiche.",
+            "reads": "Per ogni ragazza la media delle sue amiche, poi la media del tutto.",
+            "why": "Verifica la seconda media. Feld arrotonda lungo la strada e dà 2,99, il valore esatto è 2,9896. È ammesso lo 0,1 %."
+          },
+          "fewer": {
+            "title": "Cinque su otto stanno sotto",
+            "setting": "Le otto ragazze di Marketville, senza modifiche.",
+            "reads": "Quante ragazze hanno meno amiche delle loro amiche in media.",
+            "why": "Verifica il confronto persona per persona. Feld nomina Betty, Jane, Pam, Dale e Tina, quindi 5."
+          },
+          "star": {
+            "title": "Uno conosce tutti: 8,2",
+            "setting": "La stella: una persona con nove amici che conoscono solo lei.",
+            "reads": "Per ogni persona la media dei suoi amici, poi la media del tutto.",
+            "why": "Verifica il caso estremo. A mano: nove persone hanno un amico con 9, una ha amici con 1, quindi (81 + 1)/10 = 8,2."
+          },
+          "exception": {
+            "title": "L’eccezione: quattro su sei stanno sopra",
+            "setting": "Le sei persone, senza modifiche.",
+            "reads": "Quante persone hanno più amici dei propri amici in media.",
+            "why": "Verifica che la regola sulla maggioranza ammetta un’eccezione. Quattro hanno 3 amici, i loro amici 2,67 in media."
+          },
+          "marketville": {
+            "title": "146 ragazze: 3,4 per nome",
+            "setting": "Le ragazze di Marketville secondo il numero di amiche, dalla figura di Feld.",
+            "reads": "La media su tutti i nomi delle liste.",
+            "why": "Verifica la formula su dati reali. A mano: 1302/388 = 3,36, che Feld arrotonda a 3,4. È ammesso il 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "friendsfriends_x": "numero di amici della persona i",
+        "friendsfriends_y": "amici degli amici della persona i, in media",
+        "friendsfriends_n": "numero di persone",
+        "friendsfriends_F": "amici per nome su tutte le liste, in media",
+        "friendsfriends_G": "media, su tutte le persone, di quanti amici hanno in media i loro amici",
+        "friendsfriends_N": "persone con meno amici dei propri amici in media",
+        "friendsfriends_M": "persone con più amici dei propri amici in media",
+        "friendsfriends_k": "numero di amiche",
+        "friendsfriends_Nk": "numero di ragazze con k amiche"
+      }
+    }
+  }
+}

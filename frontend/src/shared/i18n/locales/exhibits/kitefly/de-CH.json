@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "kitefly": {
+      "at": {
+        "meadow": "Auf einer Wiese steigt ein Drachen an einer Schnur. Der Wind weht gleichmässig von links, die Hand hält die Schnur fest. Der Drachen steigt, wird langsamer und bleibt in der Luft stehen.",
+        "you": "Ziehen Sie die Schnur ein, oder lassen Sie sie hinauslaufen. Machen Sie den Wind stärker und den Drachen schwerer. Wann steigt er, und wann sinkt er?"
+      },
+      "view_sky": "Die Wiese von der Seite: die Hand, die Schnur, der Drachen und sein Weg",
+      "view_forces": "Die vier Kräfte am Drachen als Pfeile",
+      "view_chart": "Der Winkel der Schnur bei jedem Wind, für diesen Drachen",
+      "view_trick": "Der Winkel der Schnur bei jedem Wind, für einen flach und einen steil angebundenen Drachen",
+      "sky": {
+        "wind": "Wind: {{wind}}"
+      },
+      "forces": {
+        "lift": "Auftrieb",
+        "drag": "Luftwiderstand",
+        "weight": "Gewicht",
+        "pull": "Zug der Schnur",
+        "caption": "Die Kräfte in diesem Augenblick. Der längste Pfeil ist immer gleich lang gezeichnet, die Zahlen sagen, wie stark sie sind. Steht der Drachen still, heben sie sich auf."
+      },
+      "chart": {
+        "angle": "Winkel der Schnur",
+        "wind": "Wind in m/s",
+        "caption": "So steil steht die Schnur, wenn der Drachen zur Ruhe gekommen ist. Der Punkt gilt für Ihren Wind. Über die gestrichelte Linie kommt dieser Drachen in Ruhe bei keinem Wind."
+      },
+      "trick": {
+        "flat": "flach: {{deg}}°",
+        "steep": "steil: {{deg}}°",
+        "caption": "Derselbe Drachen, zweimal verschieden angebunden. Gestrichelt ist, wie steil die Schnur höchstens steht."
+      },
+      "play": {
+        "title": "Halten Sie die Schnur",
+        "hint": "Warten Sie, bis der Drachen steht. Dann ziehen Sie die Schnur ein, halten sie wieder fest und lassen sie hinaus. Probieren Sie dasselbe bei 2 m/s Wind.",
+        "again": "Drachen neu loslassen",
+        "caption": "Der Abstand der Linien ist 10 m. Der Drachen und die Person sind viel zu gross gezeichnet. Die Punkte zeigen den Weg des Drachens.",
+        "reel": "Die Hand",
+        "reel_in": "einziehen",
+        "reel_hold": "festhalten",
+        "reel_out": "hinauslassen",
+        "wind": "Wind",
+        "wind_hint": "Wie schnell die Luft über die Wiese weht, überall gleich.",
+        "tilt": "Neigung des Drachens zum Wind",
+        "tilt_hint": "Wie steil die Fläche im Wind steht. Bei einem echten Drachen stellt man das mit der Waage ein, den kurzen Schnüren zwischen Drachen und Leine.",
+        "mass": "Masse des Drachens",
+        "mass_hint": "Mit Gestell und Schwanz. Die Fläche bleibt immer 0.5 m².",
+        "pace": "Tempo der Hand",
+        "pace_hint": "So schnell wird die Schnur kürzer oder länger, zwischen 10 m und 60 m.",
+        "tiles": "Der Drachen jetzt",
+        "angle_tile": "Winkel zum Boden",
+        "height_tile": "Höhe über der Hand",
+        "line_tile": "Schnur draussen",
+        "felt_tile": "Wind, den der Drachen spürt",
+        "least_tile": "So viel Wind braucht er mindestens",
+        "limit_tile": "Steilster Winkel in Ruhe",
+        "status": {
+          "rests": "Der Drachen steht. Die Schnur steigt mit {{angle}}° an, er ist {{height}} m hoch und zieht mit {{pull}} N.",
+          "rises": "Der Drachen steigt.",
+          "rises_in": "Sie ziehen, der Drachen spürt mehr Wind und steigt.",
+          "rises_out": "Die Schnur läuft hinaus, und der Drachen steigt trotzdem.",
+          "sinks": "Der Drachen sinkt.",
+          "sinks_in": "Die Schnur wird so schnell kürzer, dass der Drachen an Höhe verliert.",
+          "sinks_out": "Der Drachen weicht mit dem Wind zurück, spürt weniger davon und sinkt.",
+          "level": "Der Drachen hält gerade seine Höhe.",
+          "lies": "Der Drachen liegt am Boden. Solange Sie nicht ziehen, trägt ihn erst ein Wind von mehr als {{least}} m/s.",
+          "lifts": "Der Drachen liegt am Boden. Dieser Wind könnte ihn tragen."
+        }
+      },
+      "model": {
+        "intro": "Ein Drachen ist schwerer als Luft. Oben hält ihn die Luft, die gegen seine schräge Fläche strömt: Sie wird nach unten abgelenkt und drückt den Drachen dafür nach oben. Diesen Teil nennt man Auftrieb. Zugleich schiebt sie ihn vom Wind weg, das ist der Luftwiderstand.",
+        "air": "Beide Kräfte wachsen mit dem Quadrat des Windes: doppelt so viel Wind, viermal so viel Kraft. Wie gross sie bei einer bestimmten Neigung sind, steckt in den beiden Beiwerten.",
+        "balance_intro": "Dazu kommen das Gewicht und der Zug der Schnur. Der Drachen steht still, wenn sich alle vier aufheben. Die Schnur kann nur in ihrer eigenen Richtung ziehen. Darum stellt sie sich genau so steil, dass sie den Rest der anderen drei auffängt.",
+        "balance": "Nach oben bleibt der Auftrieb ohne das Gewicht, nach hinten der Luftwiderstand. Aus beiden folgen der Winkel der Schnur und ihr Zug.",
+        "numbers": "Der Drachen dieser Seite hat 0.5 m² Fläche, wiegt 150 g und steht mit 15° Neigung im Wind. Bei 5 m/s beträgt der Auftrieb 5.2 N, der Luftwiderstand 3.4 N und das Gewicht 1.5 N. Die Schnur steigt mit 48° an und zieht mit 5.0 N. Bei 10 m/s sind es 55°, aber 23.6 N: viel mehr Zug, kaum mehr Höhe.",
+        "ends": "Es gibt zwei Grenzen. Unter dem ersten Wert ist der Auftrieb kleiner als das Gewicht, und der Drachen bleibt liegen. Hier sind das 2.7 m/s. Bei sehr viel Wind zählt das Gewicht fast nicht mehr, und der Winkel nähert sich dem zweiten Wert. Hier sind das 57°.",
+        "felt_intro": "Bis der Drachen steht, bewegt er sich selbst. Dann zählt nicht der Wind über der Wiese, sondern der Wind, den der Drachen spürt.",
+        "felt": "Vom Wind wird die eigene Bewegung des Drachens abgezogen. Wer ihn gegen den Wind zieht, gibt ihm mehr Wind. Wer ihn mit dem Wind treiben lässt, nimmt ihm welchen.",
+        "reel": "Ein Beispiel mit 30 m Schnur bei 5 m/s: Ziehen Sie sie mit 2 m/s ein, steht sie nach 5 s mit 69° statt 48°. Der Drachen gewinnt dabei aber nur 0.3 m, dann sinkt er, weil die Schnur kürzer wird. Lassen Sie sie von 30 m auf 40 m hinaus, sinkt er zuerst von 22 m auf 15 m. Erst danach steigt er auf 30 m. Bei nur 2 m/s Wind hebt schnelles Einziehen den Drachen vom Boden bis auf 18 m, wenn anfangs 40 m draussen sind. Danach kommt er wieder herunter.",
+        "to_wing": "Woher der Auftrieb kommt, zeigt eine andere Seite:"
+      },
+      "computed": {
+        "intro": "Der Drachen ist hier eine ebene Fläche, 1 m breit und 1 m lang, mit vier Ecken. Für solche Flächen gibt es Formeln.",
+        "plate": "Die erste Formel gibt den Auftrieb einer kurzen, breiten Fläche. Die zweite gibt den Luftwiderstand: ein Teil für die schräge Fläche, ein Teil für die Wirbel an ihren Rändern.",
+        "source": "Der Luftwiderstand und das Gleichgewicht stammen von Seiten der NASA über Drachen, der Auftrieb von Helmbold. Die NASA rechnet ihn anders und kommt bei 15° auf einen Beiwert von 1.30. Im Windkanal in Málaga waren es an einer glatten Platte etwa 0.63, Helmbolds Formel gibt 0.68. Beim Luftwiderstand hatte die Platte nur etwa 0.19, hier sind es 0.44. Der Unterschied steht für Gestell, Stoff und Schwanz, das ist eine Annahme. Mit den Werten der Platte stünde die Schnur bei viel Wind mit etwa 73° statt 57°.",
+        "motion": "Unterwegs gilt Newtons Gesetz: Die Summe der vier Kräfte ändert die Bewegung. Die Schnur ist eine steife Feder, die nur ziehen kann. Ist sie nicht straff, zieht sie gar nicht.",
+        "steps": "Gerechnet wird in Schritten von 5 ms, mit dem Verfahren von Runge und Kutta. Der Drachen behält dabei immer dieselbe Neigung zum Wind, den er spürt. Die NASA nimmt das für einen Drachen im Gleichgewicht ebenso an.",
+        "left_out": "Weggelassen sind: das Gewicht der Schnur und der Wind, der auf sie drückt (beides hält einen Drachen an langer Schnur tiefer), Böen, der stärkere Wind weiter oben, das Pendeln zur Seite und das Abreissen der Strömung. Wie Waage und Schwanz die Neigung einstellen, rechnet die Seite nicht, sie setzt sie voraus."
+      },
+      "sweet": {
+        "line": "Ausgerechnet die Schnur hält den Drachen oben. Ohne sie triebe er bald mit dem Wind davon, spürte kaum noch Luftzug und fiele herunter. Die Schnur hält ihn fest, damit die Luft an ihm vorbeiströmen muss.",
+        "ratio": "Warum steigt er dann nicht immer weiter? Mehr Wind macht den Auftrieb grösser, aber den Luftwiderstand im gleichen Mass. Ihr Verhältnis bleibt, und nur auf das kommt es am Ende an. Der stärkere Wind sorgt nur dafür, dass das Gewicht weniger zählt.",
+        "bridle": "Darum kommt es auf die Neigung an. Bei 4 m/s steht die Schnur des steil angebundenen Drachens mit 43°, die des flachen nur mit 17°. Bei 12 m/s ist es umgekehrt, 55° gegen 58°: Die flache Fläche bremst weniger.",
+        "hand": "Und mit der Hand können Sie selbst Wind machen. Einziehen gibt dem Drachen Wind, Hinauslassen nimmt ihm welchen. Mehr Höhe bleibt aber nur, wenn am Ende mehr Schnur draussen ist oder der Wind zunimmt."
+      },
+      "symbols": {
+        "L": "Auftrieb, quer zum Wind",
+        "D": "Luftwiderstand, in Windrichtung",
+        "rho": "Dichte der Luft",
+        "V": "Wind, den der Drachen spürt",
+        "A": "Fläche des Drachens",
+        "CL": "Beiwert des Auftriebs",
+        "CD": "Beiwert des Luftwiderstands",
+        "beta": "Winkel der Schnur zum Boden",
+        "W": "Gewicht des Drachens",
+        "T": "Zug der Schnur",
+        "V0": "kleinster Wind, der den Drachen trägt",
+        "betainf": "Winkel, dem sich die Schnur bei viel Wind nähert",
+        "Vvec": "Wind, den der Drachen spürt, mit Richtung",
+        "w": "Wind über der Wiese",
+        "v": "Geschwindigkeit des Drachens",
+        "alpha": "Neigung des Drachens zum Wind",
+        "Lambda": "Breite im Quadrat durch die Fläche, hier 2",
+        "m": "Masse des Drachens",
+        "t": "Zeit",
+        "r": "Abstand des Drachens von der Hand",
+        "s": "Länge der Schnur draussen",
+        "k": "Steifigkeit der Schnur",
+        "c": "Reibung in der Schnur"
+      }
+    },
+    "checks": {
+      "cases": {
+        "kitefly": {
+          "plate": {
+            "title": "Auftrieb einer Platte im Windkanal: etwa 0.43",
+            "setting": "5 m/s Wind, 10° Neigung.",
+            "reads": "Der Beiwert des Auftriebs, also der Auftrieb ohne Wind und Fläche.",
+            "why": "Prüft die Formel für den Auftrieb an einer Messung. Die Seite hat 0.45. Der Messwert ist von Auge aus einem Diagramm abgelesen."
+          },
+          "square": {
+            "title": "Doppelter Wind, vierfacher Auftrieb",
+            "setting": "10 m/s Wind, 15° Neigung.",
+            "reads": "Wievielmal so gross der Auftrieb ist wie bei 5 m/s.",
+            "why": "Prüft, dass die Kraft mit dem Quadrat des Windes wächst."
+          },
+          "pulled": {
+            "title": "Einziehen macht Wind: 3 m/s",
+            "setting": "2 m/s Wind, 15° Neigung. Der Drachen liegt am Boden, die Hand kann mit 1 m/s ziehen.",
+            "reads": "Der Wind, den der Drachen spürt, wenn er mit 1 m/s gegen den Wind gezogen wird.",
+            "why": "Prüft, dass die Bewegung des Drachens zum Wind dazukommt. Die Zahl gilt für den Moment, in dem er sich am Boden so schnell bewegt."
+          },
+          "angle": {
+            "title": "Der Winkel bei 5 m/s: 48°",
+            "setting": "5 m/s Wind, 15° Neigung, 150 g.",
+            "reads": "Wie steil die Schnur steht, wenn der Drachen ruht.",
+            "why": "Prüft das ganze Gleichgewicht. Ein gemessener Winkel für einen solchen Drachen liess sich nicht finden.",
+            "step": "Der Auftrieb ist 5.234 N, das Gewicht 1.471 N, der Luftwiderstand 3.355 N. Der Quotient ist 1.121, das ist der Tangens von 48.3°."
+          },
+          "least": {
+            "title": "Der kleinste Wind: 2.65 m/s",
+            "setting": "2.6 m/s Wind, knapp zu wenig, 15° Neigung, 150 g.",
+            "reads": "Der Wind, bei dem der Auftrieb gerade das Gewicht erreicht.",
+            "why": "Prüft, ab wann der Drachen abhebt.",
+            "step": "Auftrieb und Gewicht gleichgesetzt und nach dem Wind aufgelöst."
+          },
+          "limit": {
+            "title": "Die Grenze bei viel Wind: 57°",
+            "setting": "12 m/s Wind, 15° Neigung, 150 g.",
+            "reads": "Der Winkel, dem sich die Schnur nähert. Erreicht wird er nicht ganz.",
+            "why": "Prüft, dass mehr Wind den Drachen nicht beliebig hebt.",
+            "step": "Bei sehr viel Wind fällt das Gewicht aus der Gleichung. Es bleibt der Quotient der Beiwerte, 1.560, der Tangens von 57.3°."
+          }
+        }
+      },
+      "symbols": {
+        "kitefly_L": "Auftrieb, quer zum Wind",
+        "kitefly_D": "Luftwiderstand, in Windrichtung",
+        "kitefly_W": "Gewicht des Drachens",
+        "kitefly_CL": "Beiwert des Auftriebs",
+        "kitefly_CD": "Beiwert des Luftwiderstands",
+        "kitefly_V": "Wind, den der Drachen spürt",
+        "kitefly_rho": "Dichte der Luft",
+        "kitefly_A": "Fläche des Drachens",
+        "kitefly_alpha": "Neigung des Drachens zum Wind",
+        "kitefly_Lambda": "Breite im Quadrat durch die Fläche, hier 2",
+        "kitefly_L10": "Auftrieb bei 10 m/s",
+        "kitefly_L5": "Auftrieb bei 5 m/s",
+        "kitefly_w": "Wind über der Wiese",
+        "kitefly_u": "Tempo, mit dem die Schnur eingezogen wird",
+        "kitefly_beta": "Winkel der Schnur zum Boden",
+        "kitefly_V0": "kleinster Wind, der den Drachen trägt",
+        "kitefly_betainf": "Winkel, dem sich die Schnur bei viel Wind nähert"
+      }
+    }
+  }
+}

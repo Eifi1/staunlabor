@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "speedyvoice": {
+      "at": {
+        "player": "Eine Sprachnachricht lässt sich heute in doppeltem Tempo anhören, und es spricht noch immer dieselbe Stimme. Beim Tonband war das anders: Lief es schneller, piepsten alle wie Trickfilmfiguren.",
+        "try": "Hier spricht eine gerechnete Stimme fünf Vokale: a, i, o, u, e. Spielen Sie sie auf drei Arten schneller ab, und hören und sehen Sie, was aus ihr wird."
+      },
+      "view_phrase": "Oben die Aufnahme, unten das Gespielte, dazwischen, woher jedes Stück stammt",
+      "view_seam": "Eine Zwanzigstelsekunde aus der Nähe: die Stücke und ihre Summe",
+      "view_luck": "Wie viel blinde Nähte vom Grundton lassen, gegen die Länge der Stücke",
+      "phrase": {
+        "recording": "Aufnahme: {{time}} s, {{pitch}} Hz",
+        "played": "Gespielt: {{time}} s, gemessen {{pitch}} Hz"
+      },
+      "seam": {
+        "recording": "Die Aufnahme",
+        "pieces": "Die Stücke, ein- und ausgeblendet",
+        "played": "Gespielt wird",
+        "period": "eine Periode der Stimme: {{ms}} ms",
+        "caption": "Eine Zwanzigstelsekunde aus dem ersten Vokal. Wo sich zwei Stücke überlappen, zählen sie zusammen. Trifft Berg auf Berg, geht die Welle glatt weiter; trifft Berg auf Tal, löscht sie sich aus."
+      },
+      "play": {
+        "title": "Spielen Sie die Stimme schneller",
+        "hint": "Wählen Sie, wie die Aufnahme kürzer wird, und das Tempo. Schalten Sie den Ton ein und vergleichen Sie mit der Aufnahme.",
+        "method": "So wird gespielt",
+        "methods": {
+          "tape": "Schneller laufen lassen",
+          "blind": "Blind stückeln",
+          "matched": "Passend stückeln"
+        },
+        "speed": "Tempo",
+        "speed_hint": "1 ist das Tempo der Aufnahme. Darunter wird sie gedehnt: Stücke kommen dann doppelt vor.",
+        "pitch": "Tonhöhe der Stimme",
+        "pitch_hint": "So oft in der Sekunde wiederholt sich die Welle der Aufnahme.",
+        "piece": "Länge eines Stücks",
+        "piece_hint": "Jedes Stück überlappt das nächste zur Hälfte.",
+        "tolerance": "Verschieben höchstens",
+        "tolerance_hint": "So weit darf jedes Stück früher oder später genommen werden. Bei 0 wird blind geschnitten.",
+        "status": {
+          "same": "Einfaches Tempo: Alle drei Arten geben die Aufnahme zurück, wie sie ist, mit {{pitch}} Hz.",
+          "raised": "{{speed}}-mal so schnell, und jeder Ton klingt {{speed}}-mal so hoch: aus {{pitch}} Hz werden {{heard}} Hz. Die ganze Stimme klingt höher.",
+          "lowered": "{{speed}}-mal so schnell, also langsamer, und jeder Ton sinkt mit: aus {{pitch}} Hz werden {{heard}} Hz. Die ganze Stimme klingt tiefer.",
+          "torn": "Die Nähte zerreissen die Stimme: Was gespielt wird, wiederholt sich {{heard}}-mal in der Sekunde statt {{pitch}}-mal.",
+          "rough": "Gemessen bleibt die Tonhöhe bei {{heard}} Hz, doch jede Naht überspringt oder wiederholt {{periods}} Perioden. In ihrer Mitte bleiben nur {{seam}} % des Grundtons.",
+          "luck": "Glück gehabt: {{periods}} Perioden je Naht sind fast oder genau eine ganze Zahl, und die Stimme bleibt bei {{heard}} Hz. Eine andere Stimme bräuchte andere Stücke.",
+          "kept": "{{time}} s statt {{before}} s, und die Stimme bleibt bei {{heard}} Hz: Jedes Stück wird dort genommen, wo die Wellen zusammenpassen.",
+          "short": "Nicht jedes Stück findet seinen Platz: Es müsste bis zu {{enough}} ms weit rücken dürfen. In der Mitte einer Naht bleiben im Mittel {{seam}} % des Grundtons."
+        },
+        "heard_tile": "Gemessene Tonhöhe",
+        "time_tile": "Dauer",
+        "syllables_tile": "Silben",
+        "cuts_tile": "Nähte",
+        "skipped_tile": "Übersprungen je Naht",
+        "periods_tile": "Das sind Perioden",
+        "seam_tile": "Grundton in der Nahtmitte",
+        "sound_hint": "Die gerechnete Stimme, immer wieder, mit einer Pause dazwischen.",
+        "heard": "Zu hören",
+        "heard_recording": "die Aufnahme",
+        "heard_played": "das Gespielte",
+        "caption": "Beide Reihen haben denselben Zeitmassstab. Die Linien führen von der Aufnahme zu der Stelle, an der sie gespielt wird: ohne Stücke der Anfang jeder Silbe, sonst die Mitte der Stücke, bei sehr vielen nur einige davon."
+      },
+      "luck": {
+        "periods": "Ganze Perioden, die jede Naht überspringt",
+        "axis": "Länge eines Stücks, ms",
+        "caption": "Blind geschnitten, doppeltes Tempo, Stimme mit 120 Hz: So viel bleibt vom Grundton in der Mitte einer Naht. Der Punkt: Stücke von 25 ms."
+      },
+      "sweet": {
+        "trick": "Der Trick: Eine Stimme wiederholt sich. Ein gehaltener Vokal ist rund hundertmal in der Sekunde oder öfter fast dieselbe Welle. Lässt man ganze Wiederholungen weg, fehlt nur Zeit, und was bleibt, schwingt so schnell wie zuvor. Der Rechner sucht darum für jedes Stück die Stelle, an der es dem Vorigen am ähnlichsten weitergeht. Bei halben Wiederholungen trifft Berg auf Tal.",
+        "luck": "Blindes Schneiden gelingt nur zufällig. Bei doppeltem Tempo überspringt jede Naht ein halbes Stück. Für eine Stimme mit 120 Hz sind das bei Stücken von 16.7, 33.3, 50.0 und 66.7 ms ganze Perioden, und nichts geht verloren. Dieselben 50 ms lassen einer Stimme mit 110 Hz in der Nahtmitte nur 71 % des Grundtons.",
+        "heard": "Bei doppeltem Tempo sind es hier 8 Silben in der Sekunde. Wie viel man davon versteht, rechnet diese Seite nicht. In einem Hörversuch mit 14 jungen Erwachsenen wurden Sätze mit 2.5 Silben in der Sekunde nach einem verwandten Verfahren gerafft: Bei 6.6 Silben sprachen sie 99.8 % der Schlüsselwörter richtig nach, bei 15.6 noch 41.9 % (Gransier und andere, 2023).",
+        "helium": "Auch hier klingt eine Stimme piepsig, aber die Tonhöhe bleibt:",
+        "pitchfinder": "Wie ein Gerät die Tonhöhe durch Verschieben findet:"
+      },
+      "model": {
+        "intro": "Eine Aufnahme ist eine lange Reihe von Zahlen, hier 16 000 in der Sekunde. Wer sie schneller abspielt, drängt alle Schwingungen zusammen, und die Töne steigen.",
+        "tape": "Was zur Zeit t erklingt, stand in der Aufnahme bei r · t. Jede Frequenz wird mit dem Tempo malgenommen: Bei doppeltem Tempo werden aus 120 Hz 240 Hz.",
+        "pieces_intro": "Die Stücke dagegen werden nicht schneller abgespielt. Jedes klingt wie in der Aufnahme, nur holt man sie in grösseren Abständen, als man sie hinlegt.",
+        "pieces": "Alle H wird ein Stück hingelegt, 2H lang. Geholt wird es bei m_k: im Abstand r · H, dazu die Verschiebung δ_k, die beim blinden Schneiden 0 ist. Das Gewicht w blendet es ein und aus; zwei Nachbarn ergeben zusammen immer 1.",
+        "seam_intro": "Entscheidend ist die Naht. In ihrer Mitte zählen beide Stücke zur Hälfte.",
+        "seam": "Blind geschnitten, überspringt jede Naht n Perioden. Ist n ganz, bleibt der Grundton voll erhalten; bei einer halben Periode mehr löscht er sich in der Mitte aus. Mit 25 ms langen Stücken, doppeltem Tempo und 120 Hz ist n = 1.5.",
+        "hum": "Blinde Nähte kommen regelmässig, 1/H in der Sekunde, und setzen einem gehaltenen Vokal ihren Takt auf: Statt des Teiltons h erklingen Töne, die vom erhöhten Ton um Vielfache von 1/H entfernt liegen, am lautesten die nahe beim ursprünglichen.",
+        "hum_numbers": "Bei Stücken von 25 ms sind es 80 Nähte in der Sekunde, und 240 Hz sind genau dreimal 80. Alles, was übrig bleibt, liegt auf Vielfachen von 80 Hz: Gemessen werden 80 Hz statt 120.",
+        "enough": "Darf jedes Stück um Δ früher oder später genommen werden, so genügt eine halbe Periode: Weiter ist die nächste passende Stelle nie entfernt.",
+        "enough_numbers": "Bei 120 Hz sind das 4.2 ms, bei 90 Hz, am unteren Ende üblicher Männerstimmen, 5.56 ms. Oft reicht weniger, sicher ist es dann nicht."
+      },
+      "computed": {
+        "voice": "Die Stimme ist gerechnet, nicht aufgenommen: fünf Vokale, vier in der Sekunde, ein übliches Sprechtempo im Englischen. Ihre Teiltöne kommen aus den gemessenen Rachenformen der sprechenden Röhren, jeder Vokal schwillt an und ab, die Tonhöhe bleibt gleich.",
+        "search": "Für jedes Stück probiert der Rechner alle Verschiebungen bis Δ, in Schritten von 1/16 ms. Er nimmt jene, bei der die erste Hälfte des Stücks am wenigsten von dem abweicht, was in der Aufnahme auf das vorige folgt.",
+        "pitch": "Die Tonhöhe wird am Gespielten gemessen: Es wird gegen sich selbst verschoben, bis es sich am besten deckt; der kürzeste Abstand, der beinahe so gut ist wie der beste, gilt als Periode. Bei zerrissenen Stimmen gibt das den Takt der Risse an, nicht unbedingt, was ein Ohr als Ton hört.",
+        "private": "Alles geschieht in Ihrem Browser. Es wird nichts aufgenommen, gespeichert oder gesendet.",
+        "left_out": "Weggelassen: Konsonanten, deren kurze Knalle das passende Stückeln verdoppeln kann, sodass es stottert; eine Tonhöhe, die sich beim Sprechen bewegt; mehrere Stimmen und Musik; Verfahren, die im Spektrum arbeiten, wie der Phasenvocoder. Eine echte Aufnahme ist schwieriger als diese Stimme. Welches Verfahren ein bestimmtes Gerät benutzt, sagt die Seite nicht."
+      },
+      "symbols": {
+        "x": "die Aufnahme",
+        "y": "was gespielt wird",
+        "t": "Zeit beim Abspielen",
+        "r": "Tempo, 1 wie aufgenommen",
+        "f": "Frequenz eines Tons",
+        "fp": "dieselbe im Gespielten",
+        "k": "Nummer des Stücks",
+        "H": "halbe Länge eines Stücks, zugleich der Abstand der Nähte",
+        "m": "Mitte des Stücks k in der Aufnahme",
+        "delta": "Verschiebung des Stücks k",
+        "w": "Gewicht beim Ein- und Ausblenden (Hann-Fenster)",
+        "s": "Zeit ab der Mitte des Stücks",
+        "n": "übersprungene Perioden je Naht",
+        "f0": "Tonhöhe der Stimme",
+        "A": "Rest des Grundtons in der Nahtmitte, 0 bis 1",
+        "h": "Nummer des Teiltons",
+        "j": "eine ganze Zahl",
+        "Delta": "grösste erlaubte Verschiebung",
+        "before": "Mitte des vorigen Stücks in der Aufnahme",
+        "sample": "Zeit, Abtastwert um Abtastwert"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "speedyvoice_fp": "dieselbe im Gespielten",
+        "speedyvoice_r": "Tempo, 1 wie aufgenommen",
+        "speedyvoice_f0": "Tonhöhe der Stimme",
+        "speedyvoice_A": "Rest des Grundtons in der Nahtmitte, 0 bis 1",
+        "speedyvoice_n": "übersprungene Perioden je Naht",
+        "speedyvoice_H": "halbe Länge eines Stücks, zugleich der Abstand der Nähte",
+        "speedyvoice_f": "Frequenz eines Tons",
+        "speedyvoice_h": "Nummer des Teiltons",
+        "speedyvoice_j": "eine ganze Zahl",
+        "speedyvoice_Delta": "grösste erlaubte Verschiebung",
+        "speedyvoice_T": "Dauer der Aufnahme",
+        "speedyvoice_Tp": "Dauer beim Abspielen"
+      },
+      "cases": {
+        "speedyvoice": {
+          "tape": {
+            "title": "Doppelt so schnell: 240 Hz",
+            "setting": "Schneller laufen lassen, Tempo 2, Stimme mit 120 Hz.",
+            "reads": "Beim schnelleren Abspielen ändern sich alle Frequenzen im selben Verhältnis wie das Tempo.",
+            "why": "Prüft, ob die Seite die Tonhöhe des Gespielten richtig misst. Sie liest sie aus den Abtastwerten und trifft 240 Hz auf ein Zehntausendstel genau."
+          },
+          "quarter": {
+            "title": "Ein Viertel weniger Zeit: 0.94 s",
+            "setting": "Passend stückeln, Tempo 20/15, also 1.33.",
+            "reads": "Was 20 s dauert, in 15 s vorgetragen, ist um 25 % der Zeit gerafft.",
+            "why": "Prüft den Unterschied zwischen Tempo und eingesparter Zeit: Ein Viertel weniger Zeit ist ein Drittel mehr Tempo. Aus 1.25 s werden 0.9375 s."
+          },
+          "kept": {
+            "title": "Passend gestückelt: 120 Hz bleiben",
+            "setting": "Passend stückeln, Tempo 2, 120 Hz, Stücke von 25 ms, um höchstens 5 ms verschoben.",
+            "reads": "Überspringt man einen Teil der Schwingungen, wird die Sprache schneller, ohne dass sich die Tonhöhe ändert.",
+            "why": "Prüft das Kernstück der Seite am fertigen Klang. Dieselbe Messung, die beim schnelleren Lauf 240 Hz gibt, muss hier 120 Hz geben."
+          },
+          "seam": {
+            "title": "Eine blinde Naht lässt 81 %",
+            "setting": "Blind stückeln, Tempo 2, 120 Hz, Stücke von 30 ms.",
+            "reads": "Unverändert addierte Stücke passen in der Phase meist nicht zusammen; regelmässige Schwingungen bleiben nicht erhalten.",
+            "why": "Prüft, wie viel eine schlechte Naht kostet, hier mit zwei Pfeilen statt mit dem Kosinus gerechnet.",
+            "step": "Die Naht überspringt 15 ms, das sind n = 1.8 Perioden. In ihrer Mitte wiegen beide Stücke ½: zwei Pfeile der Länge ½, um 1.8 Umdrehungen gegeneinander gedreht. Zusammen sind sie |cos(1.8π)| = 0.809 lang."
+          },
+          "hum": {
+            "title": "Blinde Nähte brummen mit 80 Hz",
+            "setting": "Blind stückeln, Tempo 2, 120 Hz, Stücke von 25 ms.",
+            "reads": "Beim blinden Überlappen bleiben die regelmässigen Schwingungen der Aufnahme nicht erhalten.",
+            "why": "Prüft an den Abtastwerten, was an die Stelle der Stimme tritt. Die Seite misst 80.01 Hz; erlaubt ist ein Tausendstel, weil die Vokale an- und abschwellen.",
+            "step": "Alle H = 12.5 ms wiederholt sich das Verfahren, 80-mal in der Sekunde. Von Naht zu Naht rückt der Teilton h um r · h · f₀ · H Schwingungen vor, hier um 3h, eine ganze Zahl. Also wiederholt sich alles nach 12.5 ms, und kürzer geht es nicht: 80 Hz."
+          },
+          "enough": {
+            "title": "So weit muss ein Stück rücken dürfen: 5.56 ms",
+            "setting": "Passend stückeln, Tempo 2, Stimme mit 90 Hz, höchstens 6 ms verschoben.",
+            "reads": "Männerstimmen liegen üblicherweise zwischen 90 und 155 Hz. Jedes Stück darf in der Aufnahme um höchstens Δ verschoben werden, sodass es möglichst gut passt.",
+            "why": "Prüft, welcher Spielraum auch der tiefsten üblichen Männerstimme sicher genügt.",
+            "step": "Passende Stellen liegen eine Periode auseinander, 1/90 s = 11.11 ms. Die nächste ist darum höchstens eine halbe Periode entfernt: 5.56 ms."
+          }
+        }
+      }
+    }
+  }
+}

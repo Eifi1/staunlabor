@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "screwthread": {
+      "at": {
+        "screw": "Un tornillo une dos placas. Dos dedos lo aprietan. Ahora las placas empujan hacia atrás con toda su fuerza y, sin embargo, el tornillo no vuelve a salir.",
+        "page": "Aquí ve el tornillo en corte y, al lado, una vuelta de su rosca, desenrollada. Haga la rampa más empinada o más lisa hasta que el tornillo ya no aguante."
+      },
+      "view_scene": "A la izquierda, un tornillo en dos placas; a la derecha, una vuelta de su rosca desenrollada como rampa, con una carga encima y una línea discontinua para la rampa más empinada que sujeta el rozamiento",
+      "view_budget": "Tres barras: en qué se va el par al apretar, qué sujeta después el tornillo y qué lo hace girar hacia atrás",
+      "scene": {
+        "starts": "hilos: {{n}}",
+        "ramp": "Rampa: {{deg}}°",
+        "friction": "El rozamiento sujeta hasta {{deg}}°",
+        "round": "una vuelta: {{mm}} mm",
+        "lead": "altura por vuelta: {{mm}} mm"
+      },
+      "budget": {
+        "ramp": "rampa",
+        "thread": "rozamiento en la rosca",
+        "head": "rozamiento bajo la cabeza",
+        "tighten": "Apretar: {{nm}} N·m",
+        "holds": "Lo que sujeta: {{nm}} N·m",
+        "back": "Lo que hace retroceder: {{nm}} N·m"
+      },
+      "play": {
+        "title": "¿Aguanta?",
+        "hint": "Mueva el control «Hilos» y ponga la cabeza sobre bolas.",
+        "size": "Tamaño",
+        "head": "Bajo la cabeza",
+        "head_rubs": "rozamiento",
+        "head_rolls": "rodamiento",
+        "joint": "Las placas",
+        "joint_still": "quietas",
+        "joint_slides": "deslizan",
+        "caption": "En naranja, la rampa; en azul discontinuo, la más empinada que sujeta el rozamiento en la rosca. La rampa se dibuja igual de larga para todos los tamaños; su ángulo es el real. Cuánto retrocede el tornillo no se calcula.",
+        "torque_nm": "Par de los dedos",
+        "torque_nm_hint": "Fuerza por brazo de palanca al apretar. Con un pequeño destornillador entre los dedos, 60 dentistas alcanzaron 0,34 N·m de media.",
+        "starts": "Hilos",
+        "starts_hint": "Tantos hilos de rosca rodean el tornillo, uno junto a otro. Cada hilo más hace la rampa más empinada. Los tornillos corrientes tienen uno.",
+        "friction": "Coeficiente de rozamiento",
+        "friction_hint": "En la rosca y bajo la cabeza. 0 sería sin rozamiento alguno; 0,15 es un valor habitual en los cálculos de tornillos.",
+        "clamp_tile": "fuerza de apriete",
+        "kg_tile": "pesa como",
+        "loosen_tile": "par para aflojar",
+        "loosen_none": "Gira solo hacia atrás.",
+        "ramp_tile": "ángulo de la rampa",
+        "share_tile": "parte que sube la rampa",
+        "least_tile": "la rosca sola aguanta desde un rozamiento de",
+        "status": {
+          "holds": "El tornillo aguanta. Presiona con {{newton}} N, como un peso de {{kg}} kg. Para aflojarlo hacen falta {{nm}} N·m.",
+          "head": "La rosca sola no aguantaría: la rampa tiene {{ramp}}° y allí el rozamiento solo sujeta hasta {{rough}}°. Aun así, el rozamiento bajo la cabeza sujeta el tornillo. Para aflojarlo hacen falta {{nm}} N·m.",
+          "even": "En el límite: lo que sujeta y lo que hace retroceder son casi iguales.",
+          "turns": "El tornillo gira solo hacia atrás. La rampa tiene {{ramp}}° y en la rosca el rozamiento solo sujeta hasta {{rough}}°. Faltan {{nm}} N·m.",
+          "slides": "El tornillo presionaba con {{newton}} N. Ahora las placas deslizan de un lado a otro, el rozamiento ya no lo sujeta y la rampa lo hace retroceder con {{nm}} N·m."
+        }
+      },
+      "model": {
+        "intro": "Corte mentalmente una vuelta de la rosca y desenróllela. Sale una rampa: tan larga como una vuelta alrededor del tornillo, tan alta como lo que avanza el tornillo en cada vuelta. En el tornillo M6 del principio sube 1 mm en 16,8 mm, es decir, 3,4°.",
+        "slope": "Lo empinada que es la rampa: el avance por vuelta dividido por el perímetro en la mitad de la rosca.",
+        "tighten": "El par para apretar. La primera parte empuja la carga rampa arriba, contra el rozamiento. La segunda hace girar la cabeza, que roza en la placa.",
+        "head": "0,625 veces el diámetro es el brazo de palanca del rozamiento bajo la cabeza: se calcula con un anillo que en promedio es 1,25 veces más ancho que el tornillo.",
+        "loosen": "El par para aflojar. Ahora se va rampa abajo y el rozamiento frena en el otro sentido. Si el resultado es menor que cero, el tornillo gira solo hacia atrás.",
+        "lower": "Por eso aflojar cuesta menos que apretar: al apretar se trabaja contra la rampa y el rozamiento; al aflojar, la rampa ayuda. Aquí hace falta un 28 % menos. Una tesis doctoral da como típico entre un 15 y un 20 %; cuanto mayor es el rozamiento, menor es la diferencia.",
+        "link_avalanche": "Una pendiente que aguanta hasta cierto ángulo:",
+        "link_capstan": "Otra ayuda hecha solo de rozamiento:"
+      },
+      "computed": {
+        "how": "La página calcula con fórmulas, sin pasos de tiempo. Del par sale la fuerza de apriete, y de ella el par para aflojar. En la rosca y bajo la cabeza vale el mismo coeficiente de rozamiento.",
+        "flank": "El ángulo más empinado que sujeta el rozamiento en la rosca. Los flancos de la rosca están inclinados 30° y por eso se aprietan entre sí con más fuerza de la que tira el tornillo. Así el rozamiento resulta algo más eficaz.",
+        "middle": "El diámetro medio de la rosca, tal como lo fija la norma ISO para roscas métricas.",
+        "sources": "La fórmula del par está en un manual de la NASA sobre tornillos, de 1990. Los pasos son los de la rosca métrica normal. Varios hilos con esos pasos son aquí solo un medio para hacer la rampa más empinada. En realidad el rozamiento varía mucho: el manual da coeficientes de 0,04 a 1,10, según el material y la lubricación. Por eso, a partir del par, la fuerza de apriete de un tornillo real solo se conoce de forma aproximada.",
+        "left_out": "No se incluye que el rozamiento en reposo suele ser mayor que en movimiento, cuánto ceden el tornillo y las placas, ni si la rosca resiste la fuerza. Para placas que deslizan, la página pone el rozamiento a cero. Un estudio da como máximo 0,02; incluso así la rampa todavía hace retroceder un tornillo de un solo hilo, aunque por poco."
+      },
+      "sweet": {
+        "answer": "Un tornillo se queda apretado porque su rampa es más suave que la más empinada que puede sujetar el rozamiento. Las placas presionan sobre la rampa, pero la carga no resbala, igual que una caja se queda quieta en una tabla poco inclinada. Presionar más no cambia nada, porque con la fuerza crece también el rozamiento.",
+        "condition": "La rosca sola aguanta mientras la rampa sea menos empinada que el ángulo de rozamiento. A esto se le llama autobloqueo.",
+        "price": "El rozamiento tiene su precio. En el tornillo del principio, solo el 13 % del par sube la rampa; el rozamiento se traga el 87 %. Sin él, los mismos dedos presionarían con 2199 N en lugar de 294 N. Pero en cuanto soltaran, el tornillo giraría hacia atrás.",
+        "caption": "Su tornillo. Todas las barras tienen la misma escala. Si la del medio es más larga que la de abajo, el tornillo aguanta.",
+        "steep": "Con más hilos la rampa se vuelve más empinada. Si la cabeza rueda sobre bolas, en un M6 con coeficiente de rozamiento 0,15 aguantan dos hilos, pero no tres. Si la cabeza roza, en este modelo aguantan incluso seis.",
+        "shake": "¿Y por qué se aflojan los tornillos a pesar de todo? El mayor peligro es que las placas deslicen de un lado a otro, a través del tornillo. Gerhard Junker lo mostró en 1969. Lo que ya desliza en una dirección se deja empujar fácilmente en cualquier otra. Entonces el rozamiento ya no sujeta contra el giro y la rampa tiene vía libre.",
+        "back": "Con esta intensidad hace retroceder la rampa sola. Una rosca más fina avanza menos por vuelta y por eso retrocede con menos fuerza.",
+        "link_phonebooks": "Dos libros unidos solo por el rozamiento:"
+      },
+      "symbols": {
+        "phi": "ángulo de la rampa",
+        "rho": "ángulo de rozamiento, la rampa más empinada que sujeta el rozamiento en la rosca",
+        "l": "avance del tornillo por vuelta: paso por número de hilos",
+        "d2": "diámetro medio de la rosca",
+        "d": "diámetro del tornillo",
+        "F": "fuerza de apriete",
+        "mu": "coeficiente de rozamiento",
+        "T": "par para apretar",
+        "Tback": "par para aflojar",
+        "P": "paso, la distancia de un filete de la rosca al siguiente",
+        "TR": "par con el que la rampa hace retroceder"
+      }
+    },
+    "checks": {
+      "cases": {
+        "screwthread": {
+          "slope": {
+            "title": "La rosca de un M8 sube con unos 3°",
+            "setting": "M8, un hilo.",
+            "reads": "«ángulo de la rampa».",
+            "why": "Comprueba la rosca desenrollada con una tesis doctoral sobre tornillos. La tesis da grados enteros, la página calcula 3,17°; de ahí la desviación."
+          },
+          "smooth": {
+            "title": "Sin rozamiento el tornillo presiona con 2199 N",
+            "setting": "M6, un hilo, rozamiento 0, 0,35 N·m.",
+            "reads": "«fuerza de apriete».",
+            "why": "Comprueba la rampa sola: sin rozamiento, todo el trabajo de los dedos debe ir a la fuerza de apriete."
+          },
+          "rule": {
+            "title": "1 N·m en un M8 da unos 625 N",
+            "setting": "M8, un hilo, rozamiento 0,15, 1 N·m.",
+            "reads": "«fuerza de apriete».",
+            "why": "Comprueba toda la fórmula con la regla práctica del factor 0,20. La regla lo redondea para todos los tamaños; aquí es 0,197. El manual de la NASA advierte de no usarlo a ciegas."
+          },
+          "tenth": {
+            "title": "Queda una décima parte del esfuerzo",
+            "setting": "M8, un hilo, rozamiento 0,20.",
+            "reads": "«parte que sube la rampa».",
+            "why": "Comprueba cómo se reparte el par. La fuente da un 10 % para tornillos en general; aquí es un 9,7 %."
+          },
+          "three": {
+            "title": "Tres hilos necesitan un rozamiento de 0,155",
+            "setting": "M6, tres hilos, cabeza sobre bolas.",
+            "reads": "«la rosca sola aguanta desde un rozamiento de».",
+            "why": "Comprueba el límite del autobloqueo.",
+            "step": "Una rosca aguanta si el ángulo de rozamiento es mayor que el de la rampa. La rampa sube 3 en 16,81; por los flancos inclinados se añade cos 30°. Eso da 0,1546."
+          },
+          "loosen": {
+            "title": "Aflojar exige 0,254 N·m",
+            "setting": "M6, un hilo, rozamiento 0,15, 0,35 N·m.",
+            "reads": "«par para aflojar».",
+            "why": "Comprueba el camino de vuelta, rampa abajo.",
+            "step": "En la fórmula del manual, al aflojar la rampa cambia de signo, y el rozamiento sigue actuando en contra. De 0,35 N·m resultan 293,7 N, y de ahí 0,2537 N·m."
+          }
+        }
+      },
+      "symbols": {
+        "screwthread_l": "avance del tornillo por vuelta: paso por número de hilos",
+        "screwthread_d2": "diámetro medio de la rosca",
+        "screwthread_T": "par para apretar",
+        "screwthread_F": "fuerza de apriete",
+        "screwthread_d": "diámetro del tornillo",
+        "screwthread_phi": "ángulo de la rampa",
+        "screwthread_mu": "coeficiente de rozamiento",
+        "screwthread_Tback": "par para aflojar",
+        "screwthread_rho": "ángulo de rozamiento, la rampa más empinada que sujeta el rozamiento en la rosca",
+        "screwthread_eta": "parte del par que sube la rampa",
+        "screwthread_mustar": "coeficiente de rozamiento mínimo con el que aguanta la rosca sola"
+      }
+    }
+  }
+}

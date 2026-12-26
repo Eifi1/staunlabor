@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "speedyvoice": {
+      "at": {
+        "player": "A voice message can be heard at double speed today, and it is still the same voice that speaks. With tape it was different: run faster, everybody squeaked like a cartoon character.",
+        "try": "Here a computed voice speaks five vowels: a, i, o, u, e. Play it faster in three ways, and hear and see what becomes of it."
+      },
+      "view_phrase": "Above the recording, below what is played, between them where each piece comes from",
+      "view_seam": "A twentieth of a second from close by: the pieces and their sum",
+      "view_luck": "How much blind seams leave of the lowest tone, against the pieces’ length",
+      "phrase": {
+        "recording": "Recording: {{time}} s, {{pitch}} Hz",
+        "played": "Played: {{time}} s, measured {{pitch}} Hz"
+      },
+      "seam": {
+        "recording": "The recording",
+        "pieces": "The pieces, faded in and out",
+        "played": "What is played",
+        "period": "one period of the voice: {{ms}} ms",
+        "caption": "A twentieth of a second out of the first vowel. Where two pieces overlap, they add up. Where crest meets crest the wave runs on smoothly; where crest meets trough it is wiped out."
+      },
+      "play": {
+        "title": "Play the voice faster",
+        "hint": "Choose how the recording is made shorter, and the speed. Switch the sound on and compare with the recording.",
+        "method": "How it is played",
+        "methods": {
+          "tape": "Run it faster",
+          "blind": "Cut blindly",
+          "matched": "Cut where it fits"
+        },
+        "speed": "Speed",
+        "speed_hint": "1 is the recording’s own speed. Below it the recording is stretched: pieces are then used twice.",
+        "pitch": "Pitch of the voice",
+        "pitch_hint": "So many times a second the recording’s wave repeats itself.",
+        "piece": "Length of a piece",
+        "piece_hint": "Each piece overlaps the next by half.",
+        "tolerance": "Move by at most",
+        "tolerance_hint": "Each piece may be taken this much earlier or later. At 0 the cuts are blind.",
+        "status": {
+          "same": "Ordinary speed: all three ways give the recording back as it is, at {{pitch}} Hz.",
+          "raised": "{{speed}} times as fast, and every tone {{speed}} times as high: {{pitch}} Hz become {{heard}} Hz. The whole voice sounds higher.",
+          "lowered": "{{speed}} times as fast, so slower, and every tone sinks with it: {{pitch}} Hz become {{heard}} Hz. The whole voice sounds deeper.",
+          "torn": "The seams tear the voice: what is played repeats itself {{heard}} times a second instead of {{pitch}} times.",
+          "rough": "The measured pitch stays at {{heard}} Hz, but each seam skips or repeats {{periods}} periods. In its middle only {{seam}} % of the lowest tone are left.",
+          "luck": "Lucky: {{periods}} periods at each seam are nearly or exactly a whole number, and the voice stays at {{heard}} Hz. Another voice would need other pieces.",
+          "kept": "{{time}} s instead of {{before}} s, and the voice stays at {{heard}} Hz: each piece is taken where the waves fit together.",
+          "short": "Not every piece finds its place: it would have to be free to move by up to {{enough}} ms. In the middle of a seam {{seam}} % of the lowest tone are left on average."
+        },
+        "heard_tile": "Measured pitch",
+        "time_tile": "Duration",
+        "syllables_tile": "Syllables",
+        "cuts_tile": "Seams",
+        "skipped_tile": "Skipped at each seam",
+        "periods_tile": "That is in periods",
+        "seam_tile": "Lowest tone mid-seam",
+        "sound_hint": "The computed voice, again and again with a pause between.",
+        "heard": "To hear",
+        "heard_recording": "the recording",
+        "heard_played": "what is played",
+        "caption": "Both rows share one scale of time. The lines lead from the recording to where it is played: without pieces each syllable’s beginning, otherwise the pieces’ middles, of very many only some."
+      },
+      "luck": {
+        "periods": "Whole periods that each seam skips",
+        "axis": "Length of a piece, ms",
+        "caption": "Cut blindly, double speed, a voice of 120 Hz: so much is left of the lowest tone in the middle of a seam. The dot: pieces of 25 ms."
+      },
+      "sweet": {
+        "trick": "The trick: a voice repeats itself. A held vowel is nearly the same wave about a hundred times a second or more. Leave out whole repeats and only time is missing; what remains swings as fast as before. So for every piece the computer looks for the place that goes on most like the piece before. With half repeats, crest meets trough.",
+        "luck": "Blind cutting works only by chance. At double speed each seam skips half a piece. For a voice of 120 Hz these are whole periods with pieces of 16.7, 33.3, 50.0 and 66.7 ms, and nothing is lost. The same 50 ms leave a voice of 110 Hz only 71 % of its lowest tone in the middle of a seam.",
+        "heard": "At double speed there are 8 syllables a second here. How much of that one understands, this page does not compute. In a listening test with 14 young adults, sentences of 2.5 syllables a second were shortened by a related method: at 6.6 syllables they repeated 99.8 % of the keywords correctly, at 15.6 still 41.9 % (Gransier and others, 2023).",
+        "helium": "Here too a voice sounds squeaky, but its pitch stays:",
+        "pitchfinder": "How a device finds the pitch by shifting:"
+      },
+      "model": {
+        "intro": "A recording is a long row of numbers, here 16 000 a second. Play them faster and all vibrations are squeezed together, and the tones rise.",
+        "tape": "What sounds at time t stood in the recording at r · t. Every frequency is multiplied by the speed: at double speed 120 Hz become 240 Hz.",
+        "pieces_intro": "The pieces, however, are not played any faster. Each sounds as in the recording; they are only fetched further apart than they are laid down.",
+        "pieces": "Every H a piece is laid down, 2H long. It is fetched at m_k: r · H apart, plus the shift δ_k, which is 0 when cutting blindly. The weight w fades it in and out; two neighbours always add up to 1.",
+        "seam_intro": "What matters is the seam. In its middle both pieces count by half.",
+        "seam": "Cut blindly, each seam skips n periods. If n is whole, the lowest tone is kept in full; with half a period more it is wiped out in the middle. With pieces of 25 ms, double speed and 120 Hz, n = 1.5.",
+        "hum": "Blind seams come regularly, 1/H of them a second, and stamp their beat on a held vowel: instead of partial h there sound tones that lie multiples of 1/H away from the raised tone, loudest those near the original one.",
+        "hum_numbers": "With pieces of 25 ms there are 80 seams a second, and 240 Hz are exactly three times 80. All that is left lies on multiples of 80 Hz: measured are 80 Hz instead of 120.",
+        "enough": "If each piece may be taken earlier or later by Δ, half a period is enough: the nearest fitting place is never further away.",
+        "enough_numbers": "At 120 Hz that is 4.2 ms, at 90 Hz, the lower end of usual men’s voices, 5.56 ms. Less often does as well, but not for certain."
+      },
+      "computed": {
+        "voice": "The voice is computed, not recorded: five vowels, four a second, a usual speaking rate in English. Its partials come from the measured vocal tracts of the talking tubes; each vowel swells and fades, the pitch stays the same.",
+        "search": "For each piece the computer tries every shift up to Δ, in steps of 1/16 ms. It takes the one whose first half differs least from what follows the piece before in the recording.",
+        "pitch": "The pitch is measured on what is played: it is shifted against itself until it fits best; the shortest shift nearly as good as the best counts as the period. With torn voices this gives the beat of the tears, not necessarily what an ear hears as a tone.",
+        "private": "Everything happens in your browser. Nothing is recorded, stored or sent.",
+        "left_out": "Left out: consonants, whose short bursts the fitting pieces can double, so that it stutters; a pitch that moves in speaking; several voices and music; methods that work on the spectrum, such as the phase vocoder. A real recording is harder than this voice. Which method a given device uses, the page does not say."
+      },
+      "symbols": {
+        "x": "the recording",
+        "y": "what is played",
+        "t": "time in playing",
+        "r": "speed, 1 as recorded",
+        "f": "frequency of a tone",
+        "fp": "the same in what is played",
+        "k": "number of the piece",
+        "H": "half a piece’s length, also the seams’ distance",
+        "m": "middle of piece k in the recording",
+        "delta": "shift of piece k",
+        "w": "weight of the fading (Hann’s window)",
+        "s": "time from the piece’s middle",
+        "n": "periods skipped at each seam",
+        "f0": "pitch of the voice",
+        "A": "rest of the lowest tone mid-seam, 0 to 1",
+        "h": "number of the partial",
+        "j": "a whole number",
+        "Delta": "largest shift allowed",
+        "before": "middle of the piece before in the recording",
+        "sample": "time, sample by sample"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "speedyvoice_fp": "the same in what is played",
+        "speedyvoice_r": "speed, 1 as recorded",
+        "speedyvoice_f0": "pitch of the voice",
+        "speedyvoice_A": "rest of the lowest tone mid-seam, 0 to 1",
+        "speedyvoice_n": "periods skipped at each seam",
+        "speedyvoice_H": "half a piece’s length, also the seams’ distance",
+        "speedyvoice_f": "frequency of a tone",
+        "speedyvoice_h": "number of the partial",
+        "speedyvoice_j": "a whole number",
+        "speedyvoice_Delta": "largest shift allowed",
+        "speedyvoice_T": "duration of the recording",
+        "speedyvoice_Tp": "duration when played"
+      },
+      "cases": {
+        "speedyvoice": {
+          "tape": {
+            "title": "Twice as fast: 240 Hz",
+            "setting": "Run it faster, speed 2, a voice of 120 Hz.",
+            "reads": "When played faster, all frequencies change in the same ratio as the speed.",
+            "why": "Checks that the page measures the pitch of what is played correctly. It reads it off the samples and meets 240 Hz to about one part in ten thousand."
+          },
+          "quarter": {
+            "title": "A quarter less time: 0.94 s",
+            "setting": "Cut where it fits, speed 20/15, that is 1.33.",
+            "reads": "What takes 20 s, presented in 15 s, is compressed by 25 % of the time.",
+            "why": "Checks the difference between speed and time saved: a quarter less time is a third more speed. 1.25 s become 0.9375 s."
+          },
+          "kept": {
+            "title": "Cut where it fits: 120 Hz stay",
+            "setting": "Cut where it fits, speed 2, 120 Hz, pieces of 25 ms, moved by at most 5 ms.",
+            "reads": "Skip some of the vibrations and the speech becomes faster without a change of pitch.",
+            "why": "Checks the heart of the page on the finished sound. The same measurement that gives 240 Hz for the faster run must give 120 Hz here."
+          },
+          "seam": {
+            "title": "A blind seam leaves 81 %",
+            "setting": "Cut blindly, speed 2, 120 Hz, pieces of 30 ms.",
+            "reads": "Pieces added up unchanged usually do not agree in phase; regular vibrations are not preserved.",
+            "why": "Checks how much a bad seam costs, worked out here with two arrows instead of the cosine.",
+            "step": "The seam skips 15 ms, which is n = 1.8 periods. In its middle both pieces weigh ½: two arrows of length ½, turned by 1.8 turns against each other. Together they are |cos(1.8π)| = 0.809 long."
+          },
+          "hum": {
+            "title": "Blind seams hum at 80 Hz",
+            "setting": "Cut blindly, speed 2, 120 Hz, pieces of 25 ms.",
+            "reads": "With blind overlapping the recording’s regular vibrations are not preserved.",
+            "why": "Checks on the samples what takes the voice’s place. The page measures 80.01 Hz; one part in a thousand is allowed, since the vowels swell and fade.",
+            "step": "Every H = 12.5 ms the procedure repeats, 80 times a second. From seam to seam partial h moves on by r · h · f₀ · H vibrations, here 3h, a whole number. So everything repeats after 12.5 ms, and not sooner: 80 Hz."
+          },
+          "enough": {
+            "title": "How far a piece must be free to move: 5.56 ms",
+            "setting": "Cut where it fits, speed 2, a voice of 90 Hz, moved by at most 6 ms.",
+            "reads": "Men’s voices usually lie between 90 and 155 Hz. Each piece may be shifted in the recording by at most Δ, so that it fits as well as possible.",
+            "why": "Checks which leeway is surely enough even for the deepest usual man’s voice.",
+            "step": "Fitting places lie one period apart, 1/90 s = 11.11 ms. So the nearest is at most half a period away: 5.56 ms."
+          }
+        }
+      }
+    }
+  }
+}

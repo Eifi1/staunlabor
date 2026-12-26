@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "horsecart": {
+      "view_scene": "Un cavallo davanti a un carro, visti di lato",
+      "view_pairs": "Carro, cavallo e terreno disegnati separati, ognuno con le forze che agiscono su di lui",
+      "view_chart": "Grafico: quanto il ghiaccio dà al cavallo, a seconda di quanto forte spinge",
+      "view": {
+        "speed": "{{value}} km/h",
+        "way": "{{value}} m",
+        "cart": "Carro",
+        "horse": "Cavallo",
+        "ground": "Terreno",
+        "together": "Cavallo e carro insieme",
+        "sum": "Somma:"
+      },
+      "chart": {
+        "gives": "quanto il terreno dà al cavallo (N)",
+        "needs": "quanto serve perché il carro rotoli (N)",
+        "push": "quanto forte il cavallo vuole spingere (N)"
+      },
+      "at": {
+        "cart": "Un cavallo sta davanti a un carro. Lo tira e, per la terza legge di Newton, il carro tira il cavallo con la stessa forza. Si potrebbe pensare che le due forze si annullino e che non succeda nulla. Eppure partono.",
+        "page": "In alto vede i due in cammino. Sotto, carro, cavallo e terreno sono separati, ognuno con le sole forze che agiscono su di lui. Scelga il terreno e quanto forte spinge il cavallo, poi lo faccia partire."
+      },
+      "play": {
+        "title": "La partenza",
+        "hint": "Per ogni corpo sommi solo le sue frecce. Poi metta il cavallo sul ghiaccio.",
+        "scene_caption": "La camera li accompagna. Tra due paletti ci sono 4 m.",
+        "pairs_caption": "Lo stesso colore indica una coppia: uguali e opposte, ma su due corpi diversi. In avanti vale più, all’indietro meno.",
+        "bodies": "Che cosa guardiamo?",
+        "apart": "Ognuno per sé",
+        "together": "Cavallo e carro come uno",
+        "ground": "Terreno",
+        "grounds": {
+          "firm": "solido",
+          "ice": "ghiaccio",
+          "smooth": "senza alcuna presa"
+        },
+        "push_n": "Quanto forte il cavallo vuole spingere",
+        "push_n_hint": "Gli zoccoli spingono il terreno all’indietro, e il terreno spinge il cavallo in avanti con la stessa forza. Se gli zoccoli scivolano, entrambe le forze sono più piccole di quanto impostato qui.",
+        "cart_kg": "Massa del carro",
+        "cart_kg_hint": "Più il carro è pesante, più le ruote sono trattenute e più lentamente prende velocità.",
+        "horse_kg": "Massa del cavallo",
+        "horse_kg_hint": "Un cavallo pesante ha più presa, ma deve mettere in moto anche sé stesso.",
+        "rolling": "Resistenza al rotolamento",
+        "rolling_hint": "La parte del peso del carro con cui il terreno trattiene le ruote. Per una diligenza su una strada sterrata era circa 0,04, con neve soffice fino a 0,07.",
+        "ground_n": "Il terreno spinge il cavallo",
+        "trace_n": "Tiro sul carro e sul cavallo",
+        "wheels_n": "Il terreno trattiene le ruote",
+        "grip_n": "Gli zoccoli scivolano oltre",
+        "accel": "Accelerazione alla partenza",
+        "walk_s": "7 km/h raggiunti dopo"
+      },
+      "status": {
+        "start": "Entrambi sono fermi. Le frecce mostrano le forze nell’istante in cui il cavallo comincia a spingere.",
+        "stuck": "Non partono. Il terreno spinge il cavallo con {{ground}} e trattiene le ruote con la stessa forza. Il carro rotola solo oltre {{wheels}}.",
+        "stuck_slips": "Gli zoccoli scivolano. Il cavallo vuole spingere con {{push}}, ma trova presa solo per {{ground}}. Il carro rotola solo oltre {{wheels}}.",
+        "smooth": "Gli zoccoli non trovano presa. Il terreno non spinge il cavallo, il cavallo non può tirare il carro e tutte le forze sono zero.",
+        "gathers": "{{speed}} km/h. Il terreno spinge il cavallo con {{ground}} e trattiene le ruote solo con {{wheels}}. Quello che avanza fa accelerare entrambi.",
+        "slips": "{{speed}} km/h, e gli zoccoli scivolano. Il cavallo vuole spingere con {{push}}, ma trova presa solo per {{ground}}. Il terreno trattiene le ruote con {{wheels}}, quindi si va avanti lo stesso.",
+        "walk": "7 km/h, un passo tranquillo. Il cavallo spinge ormai solo con la forza che trattiene le ruote: {{wheels}}. Tutte le somme sono zero, ed entrambi proseguono alla stessa velocità."
+      },
+      "model": {
+        "intro": "La terza legge di Newton dice che le forze vanno sempre a due a due, uguali e opposte. Le due agiscono però su due corpi diversi. Se un corpo accelera lo dice la seconda legge, e lì contano solo le forze che agiscono su quel corpo. Perciò ogni corpo ha il suo conto.",
+        "apart": "Sopra il cavallo: il terreno lo spinge, il carro lo tira indietro. Sotto il carro: il cavallo lo tira, il terreno trattiene le ruote. Entrambi accelerano allo stesso modo, perché sono legati.",
+        "together": "Sommando le due righe, il tiro T sparisce. Per i due insieme conta solo quello che fa il terreno: spinge allo zoccolo e trattiene alla ruota."
+      },
+      "computed": {
+        "trace": "Il tiro tra cavallo e carro. Vince ciò che trattiene le ruote e fa accelerare il carro. Alla partenza è più piccolo della spinta del terreno, perché una parte di questa mette in moto il cavallo stesso.",
+        "wheels": "Con questa forza il terreno trattiene le ruote che rotolano. Se il carro è fermo, trattengono esattamente quanto si tira, ma al massimo questo valore. Che partire non sia più faticoso che rotolare è una semplificazione.",
+        "grip": "Gli zoccoli non possono spingere più forte senza scivolare. Se scivolano, vale il numero più piccolo dello scivolamento, e vale per entrambe le forze della coppia.",
+        "grounds": "Non abbiamo trovato valori misurati per gli zoccoli. La pagina prende quindi i valori approssimativi che il manuale di OpenStax dà per le scarpe: 0,9 sul legno, 0,7 scivolando, e 0,1 sul ghiaccio, 0,05 scivolando. Qui la resistenza al rotolamento non cambia con il terreno, così si vede solo l’effetto della presa.",
+        "walk": "Il cavallo spinge in modo uniforme finché entrambi vanno a 7 km/h, all’incirca la velocità di un cavallo al passo. Poi spinge solo con la forza che trattiene le ruote.",
+        "left_out": "Non sono calcolati: le salite, l’aria, gli strappi dei singoli passi, il peso e l’allungamento delle tirelle e il fatto che tirano in obliquo. Il modello non dice per quanto tempo un cavallo possa spingere così forte."
+      },
+      "sweet": {
+        "answer": "Perché le due forze non tirano lo stesso corpo. Il tiro in avanti agisce sul carro, quello all’indietro sul cavallo. Si possono annullare solo forze sullo stesso corpo. Il carro parte appena il cavallo lo tira più forte di quanto il terreno trattenga le sue ruote. Il cavallo parte appena il terreno lo spinge più forte di quanto il carro lo tiri indietro.",
+        "numbers": "Con i numeri dell’inizio: il cavallo spinge il terreno all’indietro con 1000 N, e il terreno lo spinge in avanti con 1000 N. Il carro tira indietro con 750 N, al cavallo restano 250 N. Gli stessi 750 N tirano il carro in avanti, le ruote trattengono 392 N, al carro restano 358 N.",
+        "together": "Se si guardano cavallo e carro come una cosa sola, i 750 N si annullano davvero, perché ora le due forze agiscono dentro lo stesso insieme. Restano 1000 meno 392, cioè 608 N, e vengono dal terreno.",
+        "steady": "Il carro tira sempre indietro con la stessa forza, anche in cammino. A passo uniforme su nessun corpo avanza qualcosa: cavallo e carro si tirano a vicenda con 392 N, ed entrambi proseguono semplicemente alla stessa velocità. Una forza che avanza serve solo per andare più veloci.",
+        "ice": "Sul ghiaccio si vede che decide il terreno. Con i numeri di questa pagina, lì gli zoccoli tengono fino a 686 N. Se il cavallo spinge con 600 N, si parte. Se vuole spingere con 1000 N, gli zoccoli scivolano e trovano presa solo per 343 N. Ma al carro servono più di 392 N, e resta fermo. Qui spingere meno aiuta di più.",
+        "chart_caption": "Il cavallo dell’inizio sul ghiaccio. Si parte solo dove la linea continua sta sopra quella tratteggiata.",
+        "earth": "E il terreno? Su di esso agiscono 608 N all’indietro, e fa parte della Terra. Anche lei si mette quindi in moto, ma così poco che non si può misurare: con lo slancio che riceve finché i due vanno a 7 km/h, in un miliardo di anni non farebbe nemmeno due centesimi di millimetro. Quando i due si fermano, anche questo slancio torna indietro.",
+        "newton": "L’esempio è vecchio quanto la legge. Newton scrisse che un cavallo che tira una pietra con una corda è tirato altrettanto verso la pietra.",
+        "tugofwar": "Due persone tirano una corda, e anche lì decidono i piedi:",
+        "fanboat": "Quando una forza resta dentro il proprio carrello e non ottiene nulla:"
+      },
+      "symbols": {
+        "m": "massa del cavallo",
+        "M": "massa del carro",
+        "a": "accelerazione di entrambi",
+        "F": "spinta del terreno sul cavallo",
+        "T": "tiro tra cavallo e carro",
+        "R": "forza con cui il terreno trattiene le ruote",
+        "g": "accelerazione di gravità, 9,81",
+        "c": "resistenza al rotolamento, parte del peso del carro",
+        "Fmax": "spinta più forte senza scivolare",
+        "mus": "coefficiente di attrito statico: quanto tiene il terreno"
+      }
+    },
+    "checks": {
+      "cases": {
+        "horsecart": {
+          "professor": {
+            "title": "Una professoressa spinge un carrello",
+            "setting": "Una professoressa di 65 kg fa da cavallo, il suo carrello è di 19 kg. Spinge con 150 N; in tutto la trattengono 24 N.",
+            "reads": "L’accelerazione di entrambi.",
+            "why": "Lo stesso enigma con numeri più piccoli, da un manuale. Sulla pagina i 24 N corrispondono a una resistenza al rotolamento di 0,129."
+          },
+          "hands": {
+            "title": "Quanto ne arriva al carrello",
+            "setting": "La stessa professoressa con lo stesso carrello.",
+            "reads": "La forza tra lei e il carrello.",
+            "why": "Il libro arrotonda strada facendo e ottiene 53 N, il modello 52,5 N. Il resto dei 150 N mette in moto la professoressa stessa."
+          },
+          "tow": {
+            "title": "Un carro a velocità uniforme",
+            "setting": "Un carro di 1000 libbre, cioè 454 kg, con resistenza al rotolamento 0,01.",
+            "reads": "Il tiro sul carro a velocità uniforme.",
+            "why": "La fonte dà 10 libbre di forza, cioè 44,5 N. Basta così poco quando nulla deve più accelerare."
+          },
+          "slip": {
+            "title": "Quando gli zoccoli scivolano sul ghiaccio",
+            "setting": "Il cavallo di 700 kg sul ghiaccio; spinge con 680 N, appena sotto il limite.",
+            "reads": "La spinta più forte senza scivolare.",
+            "why": "Da questo limite dipende se sul ghiaccio si parte.",
+            "step": "La tabella dà 0,1 per scarpe sul ghiaccio. Per 700 kg e per 9,81 m/s² fa 686 N."
+          },
+          "walk": {
+            "title": "Quanto ci vuole per arrivare al passo",
+            "setting": "I numeri dell’inizio: 1000 N, 700 kg e 1000 kg su terreno solido.",
+            "reads": "Il tempo finché entrambi vanno a 7 km/h.",
+            "why": "Verifica il moto con lo slancio invece che con l’accelerazione.",
+            "step": "Restano 608 N. I due insieme sono 1700 kg e, per andare a 1,94 m/s, hanno bisogno di uno slancio di 3306 kg·m/s. Diviso per 608 N fa 5,4 s."
+          }
+        }
+      },
+      "symbols": {
+        "horsecart_F": "spinta del terreno sul cavallo; nel manuale, sulla professoressa",
+        "horsecart_m": "massa del cavallo; nel manuale, della professoressa",
+        "horsecart_M": "massa del carro",
+        "horsecart_R": "forza con cui il terreno trattiene le ruote",
+        "horsecart_a": "accelerazione di entrambi",
+        "horsecart_T": "tiro tra cavallo e carro",
+        "horsecart_g": "accelerazione di gravità, 9,81",
+        "horsecart_c": "resistenza al rotolamento, parte del peso del carro",
+        "horsecart_Fmax": "spinta più forte senza scivolare",
+        "horsecart_mus": "coefficiente di attrito statico, 0,1",
+        "horsecart_t": "tempo per arrivare al passo",
+        "horsecart_v": "velocità al passo, 1,94"
+      }
+    }
+  }
+}

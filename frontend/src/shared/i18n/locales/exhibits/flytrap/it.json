@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "flytrap": {
+      "at": {
+        "plant": "La foglia della venere acchiappamosche ha due lobi con denti lungo il bordo. All’interno ogni lobo porta di solito tre peli sottili. Chi ne tocca uno una sola volta, brevemente, non vede succedere niente.",
+        "you": "Tocchi un pelo e aspetti un po’. Poi lo tocchi di nuovo. Quanto può aspettare perché la trappola si chiuda ancora? Dopo lasci toccare un orologio a ritmo regolare e cerchi il ritmo con cui resta aperta."
+      },
+      "view_trap": "La trappola in sezione: due lobi della foglia con peli, una mosca su quello destro, in alto a destra la carica e il tempo",
+      "view_charge": "La carica nella foglia nel tempo, con la soglia alla quale la trappola si chiude",
+      "view_shapes": "La curvatura di tre foglie mentre la pianta cerca di rovesciarle: una piatta, una tipica e una molto bombata",
+      "chart": {
+        "charge": "Carica (µC)",
+        "time": "Tempo (s)",
+        "threshold": "Soglia: la trappola si chiude",
+        "alone": "Al di sopra basta un tocco",
+        "bend": "Curvatura della foglia (aperta = 1)",
+        "natural": "Curvatura che la foglia vorrebbe avere",
+        "flat": "piatta, 7 1/m: scivola",
+        "typical": "tipica, 10 1/m: scatta",
+        "bulged": "molto bombata, 15 1/m: si blocca"
+      },
+      "play": {
+        "title": "Tocchi i peli",
+        "hint": "Ogni tocco porta carica nella foglia, e la carica svanisce a poco a poco. Se arriva alla soglia, la trappola si chiude.",
+        "touch": "Toccare un pelo",
+        "replay": "La chiusura al rallentatore",
+        "by": "Chi tocca?",
+        "touchers": {
+          "hand": "Lei",
+          "clock": "un orologio"
+        },
+        "gap": "Tempo tra un tocco e l’altro",
+        "gap_hint": "Quanto aspetta l’orologio tra un tocco e il successivo. Dopo otto si ferma.",
+        "bulge": "Bombatura della foglia aperta",
+        "bulge_hint": "10 1/m vuol dire curva come una palla di 10 cm di raggio. La foglia qui è grande 1 cm e spessa 1 mm.",
+        "caption_trap": "Sezione, con la bombatura molto esagerata. Il cerchio segna il pelo toccato. Quando i lobi sono vicini, il disegno cambia ancora solo la loro curvatura.",
+        "caption_charge": "La carica dell’ultimo minuto. Ogni segnale la alza di 6 µC, poi svanisce.",
+        "charge_tile": "Carica nella foglia",
+        "charge_note": "soglia: {{threshold}} µC",
+        "left_tile": "Un altro tocco basta ancora per",
+        "left_done": "già scattata",
+        "needed_tile": "Tocchi fino alla chiusura",
+        "needed_note": "a questo ritmo",
+        "needed_never": "non basta mai, in questo modello",
+        "quick_tile": "Parte centrale",
+        "quick_note": "per tre quinti del percorso",
+        "quick_stuck": "non scatta",
+        "alpha_tile": "Quanto costa stirarsi (α)",
+        "alpha_note": "scatta da circa {{critical}}",
+        "status": {
+          "idle": "La trappola è aperta. Niente ha ancora toccato un pelo.",
+          "ready": "La trappola è aperta. Avvii l’orologio: tocca un pelo ogni {{gap}} s.",
+          "soon": "Troppo presto dopo l’ultimo segnale: questo tocco non ne fa partire uno nuovo.",
+          "holds": "La trappola se ne ricorda. Finché la curva sta sopra la linea inferiore, basta un altro tocco.",
+          "faded": "È svanita troppa carica: un solo altro tocco non basta più.",
+          "never": "Ancora aperta dopo {{beats}} tocchi: ogni {{gap}} s è troppo di rado. In questo modello allora non basta nessun numero di tocchi.",
+          "moving": "La soglia è raggiunta, la foglia comincia a muoversi.",
+          "snap": "Chiusa, dopo {{signals}} segnali. Prima la foglia striscia, poi scatta: tre quinti del percorso in {{quick}} s.",
+          "smooth": "Chiusa, dopo {{signals}} segnali. Questa foglia è così piatta che scivola invece di scattare: tre quinti del percorso in {{quick}} s.",
+          "stuck": "Partita, dopo {{signals}} segnali, ma bloccata: questa foglia è così bombata che non scatta."
+        }
+      },
+      "model": {
+        "signal": "Un tocco rapido piega un pelo, e nella foglia corre un segnale elettrico. È sempre grande uguale. Nel modello lascia nella foglia una quantità fissa di carica, e questa carica è la memoria della trappola: svanisce lentamente, e un secondo segnale vi si aggiunge.",
+        "charge": "La carica nella foglia: ogni segnale porta 6 µC, e ciò che ha portato scende in 39,7 s a poco più di un terzo. A 10 µC la trappola si chiude.",
+        "window": "Due segnali insieme bastano solo se distano al massimo 16,1 s. Se i tocchi arrivano a ritmo regolare a più di 36,4 s l’uno dall’altro, in questo modello non ne bastano nemmeno infiniti.",
+        "reports": "La ricerca riporta tempi diversi: un lavoro da 15 a 20 s, diversi altri circa 30 s. Le cariche del modello non sono misure: sono state fissate e adattate perché il modello concordi con prove a uno e a due tocchi. Con gli altri numeri uguali, per 30 s la carica dovrebbe svanire quasi due volte più lentamente, con 74 s invece di 39,7 s.",
+        "leaf": "La chiusura è meccanica. Ogni lobo è curvo in due direzioni, come una ciotola poco profonda, verso l’esterno quando è aperto. La pianta cambia quanto il lobo vorrebbe essere curvo di traverso alla nervatura centrale. Ma una ciotola non si può rovesciare senza stirarla, e a questo la foglia si oppone.",
+        "energy": "Quanto costa alla foglia una forma: scostarsi dalla curvatura che vorrebbe avere, di traverso e per il lungo, e stirarsi. La foglia riposa dove il costo è minimo. Tutte le curvature sono misurate in unità della bombatura della foglia aperta.",
+        "alpha": "Quanto costa stirarsi rispetto a piegarsi. Le foglie grandi, molto bombate e sottili hanno un α grande. Per la foglia tipica, con 1 cm, 1 mm e 10 1/m, vale 1.",
+        "two_shapes": "Sotto α ≈ 0,8 la foglia scivola con continuità da aperta a chiusa. Sopra ci sono, per un certo tempo, due forme di riposo, una aperta e una chiusa. La foglia resta in quella aperta finché questa scompare, e poi salta nell’altra. Per la grandezza di foglia usata qui il limite sta a una bombatura di 8,9 1/m. Da 14,1 1/m in su la pianta del modello non piega abbastanza: la foglia si blocca. Anche in trappole vere si sono viste foglie che cominciavano e non scattavano; una pressione delle dita ha aiutato.",
+        "real_count": "La trappola vera sa fare di più. Se si piega un pelo lentamente, un solo tocco può far partire due segnali e chiudere la trappola. Il calore cambia il conteggio. E prove del 1916, con pause fino a 20 minuti, indicano una seconda memoria, molto più lenta: il «mai» vale solo nel modello.",
+        "real_leaf": "Che cosa cambi la curvatura dentro la foglia è stata a lungo una domanda aperta. Un lavoro del 2026 trova che le pareti cellulari della pelle esterna si ammorbidiscono in circa un secondo e liberano così tensione accumulata. L’acqua che scorre sarebbe troppo lenta per questo. Il modello qui non ne dice niente: dà il cambiamento per scontato.",
+        "to_nerve": "Come corre un segnale così, tutto o niente, lo mostra:",
+        "to_dose": "Un’altra cosa che si somma e svanisce:",
+        "to_buckling": "Un’altra cosa che regge a lungo e poi cede di colpo:"
+      },
+      "computed": {
+        "closed": "La carica ha una formula chiusa, e la pagina la ricalcola a ogni istante. I segnali si susseguono a non meno di 1,03 s, come nel modello della fonte. Quanto possano distare tre o più tocchi, la pagina lo cerca dimezzando.",
+        "motion": "La foglia si muove verso dove costa meno, tanto più in fretta quanto più ripida è la discesa del costo. L’acqua nel tessuto la frena. La pagina calcola questo movimento in 4000 piccoli passi su 2 s (Runge e Kutta).",
+        "fit": "I ricercatori hanno adattato i numeri 3 e 0,05 e il tempo di 1/94 s a una foglia filmata. Che la foglia tipica faccia qui tre quinti del percorso in 0,10 s, come quella filmata, non è quindi una previsione indipendente. Il primo quinto dura qui 0,22 s; filmato è stato circa un terzo di secondo. Calcoliamo il freno in modo più semplice della fonte, dove l’acqua che scorre ha una breve memoria.",
+        "left_out": "Non sono nel modello: il piegarsi lento di un pelo, l’influenza del calore, la seconda memoria più lenta, il tempo di viaggio del segnale, le differenze tra piante e tutto ciò che viene dopo la chiusura. Si suppone che ogni foglia venga piegata con la stessa forza di quella filmata."
+      },
+      "sweet": {
+        "answer": "Con una memoria breve e una foglia che scatta. Un tocco da solo non muove niente. Solo se presto ne segue un secondo, come con una mosca che va in giro, la carica basta, e la foglia salta nella sua seconda forma.",
+        "touches": "Tocchi",
+        "apart": "distanti al massimo",
+        "any": "quanti si vuole",
+        "why": "Ecco quanto possono distare in questo modello tocchi regolari. Un solo segnale, secondo i ricercatori, non è un motivo sufficiente per chiudere la trappola: potrebbe venire da qualsiasi cosa, e ogni trappola che si chiude a vuoto costa qualcosa alla pianta.",
+        "flip": "E la rapidità? La pianta piega solo lentamente. Poiché la foglia si oppone, vi si accumula tensione, e allo scatto si libera tutta in una volta.",
+        "caption": "Da sinistra a destra la pianta cerca di piegare la foglia sempre di più. Sono disegnate solo forme in cui può riposare. Nella foglia tipica il ramo superiore finisce: lì salta su quello inferiore. In quella molto bombata arriva fino al bordo.",
+        "on": "La trappola continua a contare. Se l’animale si dibatte e tocca i peli ancora più volte, si chiude più stretta, e dopo circa cinque segnali la pianta produce le sostanze per digerire. Se non si muove più niente, dopo qualche ora si riapre."
+      },
+      "symbols": {
+        "Q": "carica nella foglia",
+        "Qs": "carica portata da un segnale (6 µC)",
+        "Qc": "carica alla quale la trappola si chiude (10 µC)",
+        "t": "tempo",
+        "ti": "istante del segnale numero i",
+        "tau": "tempo in cui la carica scende al 37 % (39,71 s)",
+        "T2": "massima distanza alla quale bastano due segnali",
+        "Tinf": "distanza dalla quale non ne bastano nemmeno infiniti",
+        "U": "costo della forma (energia elastica, senza unità)",
+        "Kx": "curvatura di traverso alla nervatura centrale (aperta = 1)",
+        "Ky": "curvatura lungo la nervatura centrale (aperta = 1)",
+        "Kn": "curvatura di traverso che la foglia vorrebbe avere",
+        "alpha": "quanto costa stirarsi rispetto a piegarsi",
+        "L": "grandezza della foglia",
+        "kappa": "bombatura della foglia aperta",
+        "h": "spessore della foglia",
+        "Kdot": "rapidità con cui cambiano le due curvature",
+        "A": "numero di freno dell’acqua che scorre (2,01)",
+        "tP": "scala di tempo dell’acqua nel tessuto (1/94 s)",
+        "t_shut": "tempo da quando la soglia è raggiunta"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flytrap": {
+          "window": {
+            "title": "Due tocchi: al massimo a 16 s",
+            "setting": "Un orologio tocca ogni 16 s.",
+            "reads": "Due segnali bastano fino a questa distanza.",
+            "why": "Verifica la memoria della trappola su ciò che si osserva: un lavoro riporta da 15 a 20 s. Si confronta con il centro, ed è ammesso tutto l’intervallo. Altri lavori riportano circa 30 s, che questo modello non raggiunge."
+          },
+          "three": {
+            "title": "Tre tocchi: al massimo 31,1 s",
+            "setting": "Un orologio tocca ogni 31 s.",
+            "reads": "Ciò che resta di tre segnali dà insieme proprio la soglia.",
+            "why": "Verifica la somma di più di due segnali.",
+            "step": "Da un tocco al successivo resta la frazione r. Tre segnali danno un’equazione di secondo grado per r, e da r segue la distanza. I numeri 6, 10 e 39,71 stanno nella fonte; la pagina cerca la distanza dimezzando."
+          },
+          "never": {
+            "title": "Da 36,4 s nessun numero basta",
+            "setting": "Un orologio tocca ogni 36,5 s.",
+            "reads": "Infiniti segnali danno insieme proprio la soglia.",
+            "why": "Verifica il limite dal quale la trappola del modello resta aperta. Per trappole vere non è rigido: hanno una seconda memoria, più lenta.",
+            "step": "Infiniti segnali a ritmo regolare sono una serie geometrica di somma 1/(1 − r). Raggiunge la soglia solo se da un tocco al successivo resta almeno 0,4 della carica."
+          },
+          "typical": {
+            "title": "La foglia tipica: α = 1",
+            "setting": "Foglia grande 1 cm, spessa 1 mm, bombatura 10 1/m.",
+            "reads": "Grandezza alla quarta per bombatura al quadrato, diviso spessore al quadrato.",
+            "why": "Verifica il numero che decide tra scivolare e scattare, sull’esempio della fonte."
+          },
+          "critical": {
+            "title": "Scatta da α = 0,8",
+            "setting": "Bombatura 8,9 1/m, appena sotto.",
+            "reads": "Da qui in poi la foglia ha per un certo tempo due forme di riposo.",
+            "why": "Verifica il limite tra scivolare e scattare. La pagina cerca da quale α la curva delle forme di riposo torna indietro, e trova il valore della fonte."
+          },
+          "quick": {
+            "title": "Tre quinti del percorso in 0,1 s",
+            "setting": "La foglia tipica, un tocco ogni 5 s.",
+            "reads": "La parte rapida, a metà del movimento.",
+            "why": "Verifica il movimento sulla foglia filmata. I numeri del modello sono stati adattati a quella foglia; l’accordo mostra quindi che qui basta il calcolo più semplice."
+          }
+        }
+      },
+      "symbols": {
+        "flytrap_Qs": "carica portata da un segnale",
+        "flytrap_Qc": "carica alla quale la trappola si chiude",
+        "flytrap_tau": "tempo in cui la carica scende al 37 %",
+        "flytrap_T2": "massima distanza alla quale bastano due segnali",
+        "flytrap_T3": "massima distanza alla quale bastano tre segnali",
+        "flytrap_Tinf": "distanza dalla quale nessun numero basta",
+        "flytrap_r": "frazione della carica che resta fino al tocco successivo",
+        "flytrap_alpha": "quanto costa stirarsi rispetto a piegarsi",
+        "flytrap_alphac": "valore di α dal quale la foglia scatta",
+        "flytrap_L": "grandezza della foglia",
+        "flytrap_kappa": "bombatura della foglia aperta",
+        "flytrap_h": "spessore della foglia",
+        "flytrap_tq": "durata dei tre quinti centrali del percorso"
+      }
+    }
+  }
+}

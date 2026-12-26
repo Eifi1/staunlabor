@@ -1,0 +1,172 @@
+{
+  "experiments": {
+    "gaussgun": {
+      "at": {
+        "rail": "En un carril está sujeto un imán potente, tan grande como las bolas de acero que tiene al lado. A un lado se le pegan tres en fila. Desde el otro usted deja rodar despacio una cuarta bola de acero.",
+        "you": "Se oye un clic y la última bola sale disparada. Mande enseguida otra, sin volver a colocar nada. ¿Qué pasa entonces?"
+      },
+      "view_row": "La fila en el carril y, debajo, la energía de las bolas en el campo magnético",
+      "view_stages": "La velocidad de la última bola tras uno a diez cañones seguidos",
+      "view_blow": "Lo que llega a la última bola y lo que cuesta soltarse, para dos bolas seguidas",
+      "scene": {
+        "energy": "Energía de la bola en el campo magnético"
+      },
+      "stages": {
+        "speed": "Velocidad en m/s tras 1 a 10 cañones",
+        "caption": "Diez cañones iguales seguidos; cada uno recibe la bola del anterior. En este cálculo no se pierde nada por el camino."
+      },
+      "blow": {
+        "first": "Primera bola",
+        "second": "Segunda bola, sin recolocar nada",
+        "passed": "llega a la última bola",
+        "leave": "necesita para soltarse",
+        "caption": "Con la primera bola llega mucho más de lo que cuesta soltarse. Con la segunda no basta."
+      },
+      "play": {
+        "title": "Suelte una bola",
+        "hint": "Mande primero una bola y enseguida la siguiente. Después vuelva a colocar la fila a mano e inténtelo otra vez.",
+        "send": "Soltar la bola",
+        "next": "Otra bola",
+        "reset": "Recolocar a mano",
+        "caption": "Ralentizado diez veces. De color: la bola que llega, el imán y la última bola. Abajo, la primera cae en un hoyo a la izquierda y la última tiene que salir del suyo a la derecha. Una bola lenta sigue en la imagen cuando acaba la película.",
+        "middle": "En el centro",
+        "magnet": "Imán",
+        "steel": "Bola de acero",
+        "behind": "Bolas detrás del centro",
+        "behind_hint": "Cuanto más lejos está la última bola del imán, más fácil se suelta. Pero cada bola se traga parte del golpe. Delante y detrás suman como mucho 9.",
+        "front": "Bolas delante del centro",
+        "front_hint": "Aquí llega la bola nueva. Con un imán en el centro se queda pegada, y hay una más.",
+        "push": "Velocidad al soltarla",
+        "push_hint": "Así de rápido rueda la bola mientras está lejos del imán.",
+        "tiles": "Este disparo",
+        "impact_tile": "Velocidad al chocar",
+        "exit_tile": "Velocidad de la última bola",
+        "pull_tile": "Tirón del imán al chocar",
+        "pulled_tile": "Energía del campo magnético",
+        "share_tile": "Pasa por la fila",
+        "lost_tile": "Perdida en la fila",
+        "leave_tile": "Coste de soltarse",
+        "reset_tile": "Trabajo de la mano al recolocar",
+        "reset_note": "bajo cero: aquí el imán ayuda más de lo que cuesta",
+        "settles_tile": "Tras muchísimos cañones",
+        "status": {
+          "ready": "La bola está lista. Bolas de acero delante del centro: {{front}}, detrás: {{behind}}.",
+          "rolls": "La bola se acerca y el imán tira de ella cada vez más fuerte.",
+          "rolls_steel": "La bola se acerca a velocidad constante. Nada tira de ella.",
+          "times": "La última bola sale disparada a {{exit}} m/s: {{times}} veces la velocidad con que usted soltó la primera ({{push}} m/s).",
+          "faster": "La última bola sale a {{exit}} m/s, solo un poco más rápida que la primera cuando usted la soltó ({{push}} m/s).",
+          "same": "La última bola sale a {{exit}} m/s, prácticamente igual de rápida que la primera cuando usted la soltó.",
+          "slower": "La última bola sale a {{exit}} m/s, más lenta que la primera cuando usted la soltó ({{push}} m/s).",
+          "held": "No sale ninguna bola. A la última le llegan {{passed}} mJ, pero soltarse costaría {{leave}} mJ. La bola nueva también se queda pegada.",
+          "full": "No cabe otra bola. Vuelva a colocar la fila a mano."
+        }
+      },
+      "model": {
+        "in_intro": "Lejos del imán, la bola casi no lo nota. Cuanto más se acerca, más fuerte tira. En ese camino el campo magnético le da energía, y la bola se acelera.",
+        "in": "A la energía del principio se suma la del campo magnético. De la suma sale la velocidad al chocar.",
+        "wells": "Un grupo de Lyon midió el tirón sobre bolas de acero de 28 g y calculó con él la energía: 72 mJ si la bola choca con el propio imán, 7,2 mJ con una bola en medio, 1,4 mJ con dos. Para cada bola más, esta página supone que el valor vuelve a bajar en la misma proporción que con la segunda. Así, la primera bola choca a 2,27 m/s.",
+        "through_intro": "El golpe pasa de bola en bola como una onda de presión. Por el camino se pierde parte de la energía, bastante más con un imán en la fila que sin él.",
+        "through": "Esta parte de la energía llega a la última bola. Cada bola de la fila cuesta 2,4 puntos porcentuales. Sin imán pone 0,95 en vez de 0,61. Con el imán y tres bolas detrás pasa el 51 %.",
+        "to_cradle": "El mismo golpe, sin ningún imán:",
+        "out": "Lo que llega, menos lo que la última bola necesita para alejarse del imán. Si no es más que cero, se queda pegada.",
+        "numbers": "Con tres bolas detrás del imán y 0,10 m/s al soltarla: el campo magnético da 72,0 mJ, en la fila se pierden 35,1 mJ y soltarse cuesta 1,4 mJ. Quedan 35,7 mJ, es decir, 1,60 m/s, 16 veces la velocidad inicial.",
+        "hand": "Es el trabajo de la mano al arrancar la bola pegada delante y volver a ponerla detrás. Aquí son 70,6 mJ. Con el mismo trabajo se levanta la bola 26 cm.",
+        "momentum": "El impulso tampoco sale de la nada. Mientras el imán atrae a la bola, ella tira de él con la misma fuerza. No se desliza solo porque está sujeto al carril. Así, el carril recibe el impulso contrario."
+      },
+      "computed": {
+        "intro": "Para el resultado bastan las energías antes y después del golpe. Solo para la película hay que saber cuándo está la bola en cada sitio.",
+        "way": "La energía en el campo magnético disminuye con la sexta potencia de la distancia. Da la velocidad en cada punto, y la velocidad da el tiempo.",
+        "sum": "El tiempo se suma en pasos de 2 mm. Si la bola choca con el propio imán, esta curva encaja con la fuerza medida. Si ya hay bolas en medio, la página supone la misma forma. El golpe tarda tan poco en pasar por la fila que se dibuja como un instante.",
+        "stages": "Si hay varios cañones iguales seguidos, cada uno empieza con la energía del anterior. Siempre se pierde la misma parte y siempre se añade la misma energía. Por eso la bola se acerca a un límite. Aquí es de 2,29 m/s, y tras cinco cañones ya tiene el 98 %.",
+        "source": "El modelo y las medidas son de Arsène Chemin y otros cuatro investigadores (American Journal of Physics, 2017). No indican la velocidad de la última bola tras un solo cañón de este tamaño. Aquí está calculada con sus números. La pérdida con imán procede de una única fila de siete bolas. Midieron diez cañones seguidos con bolas más pequeñas: también allí la velocidad dejó de crecer al final.",
+        "left_out": "Se han dejado fuera: el rozamiento, el aire y la rodadura de las bolas, otras bolas que se suelten con la última y un imán que, pese a todo, se deslice un poco."
+      },
+      "sweet": {
+        "near_far": "El truco es la distancia. La primera bola cae hasta el imán, donde más fuerte tira. La última sale dos bolas más allá, donde ya tira poco. Así, el campo magnético da mucho y recupera poco.",
+        "second": "Después, la primera bola queda pegada al imán. La siguiente choca con ella y solo recibe 7,2 mJ. Justo eso tendría que pagar ahora la última, porque a cada lado hay una bola en medio. Como en el golpe se pierde algo, con un empujón suave no basta.",
+        "hand": "La energía viene, pues, del campo magnético, y fue la mano quien la puso allí. Quien arranca la bola del imán y la vuelve a poner detrás carga de nuevo el cañón. Ningún disparo es gratis."
+      },
+      "symbols": {
+        "K0": "energía de la bola al soltarla",
+        "K1": "energía al chocar",
+        "Un": "energía del campo magnético, con n bolas en medio",
+        "Um": "energía para soltarse, con m − 1 bolas en medio",
+        "n": "bolas de acero delante del centro",
+        "m": "bolas de acero detrás del centro",
+        "v1": "velocidad al chocar",
+        "M": "masa de una bola",
+        "eta": "parte de la energía que pasa por la fila",
+        "K": "energía que le queda a la última bola",
+        "W": "trabajo de la mano",
+        "x": "distancia del centro de la bola al imán",
+        "x0": "esa distancia al tocar la fila",
+        "Ux": "energía del campo magnético hasta ese punto",
+        "vx": "velocidad en ese punto",
+        "t": "tiempo",
+        "Ki": "energía tras el cañón número i",
+        "Kinf": "energía tras muchísimos cañones"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gaussgun_K0": "energía de la bola al soltarla",
+        "gaussgun_v1": "velocidad al chocar",
+        "gaussgun_M": "masa de una bola",
+        "gaussgun_eta": "parte de la energía que pasa por la fila",
+        "gaussgun_n": "bolas de acero delante del centro",
+        "gaussgun_m": "bolas de acero detrás del centro",
+        "gaussgun_K": "energía que le queda a la última bola",
+        "gaussgun_W": "trabajo de la mano",
+        "gaussgun_Kinf": "energía tras muchísimos cañones",
+        "gaussgun_U0": "energía del campo magnético cuando la bola toca el imán",
+        "gaussgun_U2": "energía para soltarse con dos bolas en medio",
+        "gaussgun_F": "tirón del imán en contacto",
+        "gaussgun_R": "radio de una bola",
+        "gaussgun_vinf": "velocidad tras muchísimos cañones"
+      },
+      "cases": {
+        "gaussgun": {
+          "impact": {
+            "setting": "Imán, tres bolas detrás, soltada a 0,10 m/s.",
+            "title": "El choque: 2,27 m/s",
+            "reads": "La velocidad de la primera bola al tocar el imán.",
+            "why": "Comprueba que toda la energía del campo magnético se convierte en movimiento. El grupo lo confirmó con una cámara rápida."
+          },
+          "pull": {
+            "setting": "Imán, tres bolas detrás, soltada a 0,10 m/s.",
+            "title": "El tirón en contacto: unos 25 N",
+            "reads": "Con qué fuerza tira el imán de la bola que lo toca.",
+            "why": "Comprueba cómo varía la energía con la distancia. La página da 22,7 N; la fuente dice «típicamente 25 N»."
+          },
+          "out": {
+            "setting": "Imán, tres bolas detrás, soltada a 0,10 m/s.",
+            "title": "Lo que le queda a la última bola: 35,7 mJ",
+            "reads": "La energía de movimiento de la última bola lejos del imán.",
+            "why": "Comprueba el cálculo completo de un disparo. La fuente no da un valor medido.",
+            "step": "Cuatro bolas con el imán dejan pasar 0,61 − 0,024 · 4 = 0,514 de la energía. De 72,14 mJ son 37,1 mJ, y soltarse cuesta 1,4 mJ."
+          },
+          "many": {
+            "setting": "Imán, tres bolas detrás, soltada a 0,10 m/s.",
+            "title": "Tras muchísimos cañones: 2,29 m/s",
+            "reads": "La velocidad a la que se acerca la bola.",
+            "why": "Comprueba dónde deja de acelerar la serie de cañones.",
+            "step": "En el límite, cada cañón quita tanto como da. De K = 0,514 · (K + 72) − 1,4 sale K = 73,3 mJ, y de ahí la velocidad."
+          },
+          "hand": {
+            "setting": "Imán, tres bolas detrás, soltada a 0,10 m/s.",
+            "title": "Recolocar a mano: 70,6 mJ",
+            "reads": "El trabajo de dejar la fila como estaba antes del disparo.",
+            "why": "Comprueba de dónde sale al final la energía del disparo.",
+            "step": "Arrancar la bola del imán cuesta 72 mJ. Al ponerla detrás, con dos bolas en medio, el campo magnético devuelve 1,4 mJ."
+          },
+          "seven": {
+            "setting": "Imán, dos bolas delante, cuatro detrás.",
+            "title": "Siete bolas con imán: pasa el 44 %",
+            "reads": "La parte de la energía que llega a la última bola.",
+            "why": "Comprueba la fórmula de la pérdida con la única fila medida con imán. La página da el 44,2 %."
+          }
+        }
+      }
+    }
+  }
+}

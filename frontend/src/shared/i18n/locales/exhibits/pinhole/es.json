@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "pinhole": {
+      "at": {
+        "tree": "El Sol brilla a través de la copa de un árbol. Los huecos entre las hojas son angulosos y torcidos, pero en el suelo solo hay manchas redondas.",
+        "card": "Aquí hay un solo hueco: un agujero en un cartón y, detrás, una pantalla que mira al Sol. Usted elige la forma del agujero y aleja la pantalla. Pruebe también a poner la Luna delante del Sol."
+      },
+      "view_spot": "A la izquierda, el Sol en el cielo y el agujero; a la derecha, la mancha de luz en la pantalla",
+      "view_widths": "Gráfico: anchura del agujero, de la imagen del Sol y de la dispersión de la luz a cada distancia",
+      "view_discs": "Un agujero triangular de cuyo borde salen soles redondos, a tres distancias",
+      "scene": {
+        "sun": "Sol",
+        "hole": "Agujero {{size}}",
+        "away": "Distancia"
+      },
+      "discs": {
+        "near": "cerca",
+        "even": "igual de anchos",
+        "far": "lejos"
+      },
+      "chart": {
+        "sun": "Imagen del Sol",
+        "hole": "Agujero",
+        "spread": "Dispersión de la luz"
+      },
+      "play": {
+        "title": "Del agujero al Sol",
+        "hint": "Aleje la pantalla y vea cómo el triángulo se convierte en círculo. Después ponga la Luna delante del Sol.",
+        "further": "Alejar",
+        "nearer": "Acercar",
+        "moon_on": "Poner Luna",
+        "moon_off": "Quitar Luna",
+        "best": "Más nítido",
+        "shape": "Forma del agujero",
+        "triangle": "Triángulo",
+        "square": "Cuadrado",
+        "round": "Redondo",
+        "caption": "Con trazos, a la misma escala: el agujero y la imagen de todo el Sol que da un solo punto del agujero. El encuadre crece con la mancha, y el punto más claro se dibuja siempre igual de claro.",
+        "chart_caption": "Ambas escalas en potencias de diez; con trazos, la distancia actual. Hasta {{even}} el agujero es más ancho que la imagen del Sol; después es al revés.",
+        "distance": "Distancia a la pantalla",
+        "distance_hint": "Del agujero a la pantalla. Bajo un árbol es el camino de la luz desde el hueco entre las hojas hasta el suelo.",
+        "hole": "Anchura del agujero",
+        "hole_hint": "El lado del triángulo o del cuadrado; en el agujero redondo, el diámetro.",
+        "covered": "Cubierto por la Luna",
+        "covered_hint": "Parte de la anchura del Sol. Aquí la Luna llega desde arriba; en el cielo puede llegar desde cualquier lado.",
+        "sun": "Imagen del Sol, anchura",
+        "blur": "Desenfoque",
+        "details": "Imagen del Sol, en desenfoques",
+        "spot": "Mancha de borde a borde",
+        "even": "Agujero y Sol iguales a",
+        "best_tile": "Agujero más nítido aquí",
+        "fainter": "Más débil que a pleno sol, factor",
+        "shining": "Sol aún descubierto",
+        "status": {
+          "moving": "La pantalla está en camino.",
+          "hole": "Con {{hole}}, el agujero es más ancho que la imagen del Sol ({{sun}}): la mancha tiene la forma del agujero, solo que con el borde suave.",
+          "mixed": "El agujero ({{hole}}) y la imagen del Sol ({{sun}}) se mezclan en la mancha. Ninguna de las dos formas se impone con claridad.",
+          "soft": "Tras el agujero fino, la luz se abre {{spread}}. La imagen del Sol ({{sun}}) queda muy borrosa.",
+          "washed": "El agujero es tan fino que la luz se abre detrás {{spread}}, más que la anchura de la imagen del Sol ({{sun}}). Solo queda una mancha difusa.",
+          "sun": "La mancha es una imagen del Sol: {{sun}} de ancho, con un desenfoque de {{blur}}.",
+          "eclipsed": "La mancha es una imagen del Sol con la Luna delante: {{sun}} de ancho, con un desenfoque de {{blur}}. En el cielo falta la parte de arriba, en la mancha la de abajo, porque la imagen está invertida.",
+          "faint": "La mancha es una imagen del Sol, de {{sun}} de ancho. Su parte más estrecha mide {{finest}}, no más que el desenfoque de {{blur}}: la Luna apenas se distingue."
+        }
+      },
+      "model": {
+        "sun_intro": "El Sol no es un punto. Ocupa 0,533° en el cielo, y en ese mismo ángulo se abre su luz detrás de cada punto del agujero.",
+        "sun": "La imagen del Sol es tan ancha como la distancia por el ángulo con que se ve el Sol. 0,533° son 0,0093 rad, así que cada metro de distancia añade algo más de 9 mm: a 0,5 m son 4,7 mm, a 10 m 93 mm.",
+        "hole_intro": "Cada punto del agujero da una imagen así, cada una un poco desplazada. Juntas forman la figura del agujero, emborronada con la del Sol.",
+        "edge": "De borde a borde, la mancha es tan ancha como la imagen del Sol y el agujero juntos.",
+        "even": "Ambos son igual de anchos a una distancia de unas 107 anchuras del agujero, es decir, a 1,07 m para un agujero de 10 mm. Más cerca gana la forma del agujero; mucho más lejos, la del Sol.",
+        "wave_intro": "Un agujero más pequeño da una imagen más nítida, pero no sin fin. La luz es una onda, y tras un agujero estrecho se abre.",
+        "spread": "El disco en que el agujero convierte un punto es más ancho cuanto más estrecho es el agujero. Se calcula con luz verde de 550 nm.",
+        "best": "La imagen es más nítida más o menos donde el agujero y la dispersión son igual de anchos. A 10 m es un agujero de 3,7 mm. Así lo calculó Young, con el factor √2,44 = 1,56; Petzval llegó a 1,41 y Rayleigh a 2.",
+        "limit": "En este modelo hay un límite que ninguna distancia remedia: por debajo de 0,14 mm, la luz siempre se abre más que la anchura de la imagen del Sol.",
+        "slant": "Aquí la pantalla mira al Sol. En un suelo llano, el círculo se vuelve elipse: con el Sol a 30° de altura es el doble de larga que de ancha. Y se desplaza: su propia anchura en algo más de dos minutos."
+      },
+      "computed": {
+        "intro": "La página calcula al revés, desde la pantalla. Desde cada punto de la pantalla se mira hacia atrás por el agujero y se ve una parte del Sol, o ninguna.",
+        "light": "Un punto es tan claro como la parte del disco solar que se ve desde él. A 0,5 m, el centro ve todo el Sol por el agujero triangular de 10 mm. A 10 m ya solo ve una parte de 157.",
+        "strips": "Esa parte se corta en 24 franjas horizontales, para cada uno de 80 por 80 puntos. De la franja del Sol se resta lo que tapa la Luna. Después, una curva de campana difumina la imagen tanto como se abre la luz.",
+        "blur": "El agujero y la dispersión dan juntos el desenfoque. Sumarlos como los lados de un triángulo rectángulo es una regla práctica. Aquí la mancha cuenta como imagen del Sol cuando esta es tres veces más ancha que su desenfoque.",
+        "left_out": "Se dejan fuera: el borde más oscuro del Sol, los colores, el grosor del cartón y otra luz en la pantalla. La dispersión se calcula para agujeros redondos y se usa aquí para las tres formas. Tras agujeros anchos, el borde tiene en realidad franjas finas, de unos 2,3 mm a 10 m."
+      },
+      "sweet": {
+        "answer": "Porque cada mancha es una imagen del Sol. Cada punto de un hueco proyecta en el suelo un Sol redondo. Todos esos soles quedan casi unos sobre otros, desplazados solo la anchura del hueco.",
+        "caption": "De cada punto dibujado en el borde de un triángulo sale un Sol redondo. Cerca del agujero, los soles pequeños repasan el triángulo. Lejos, los soles son grandes y el triángulo se pierde en ellos.",
+        "far": "Con la distancia crece la imagen del Sol, pero el hueco sigue igual. Un hueco de 1 cm da, tras 5 m de camino de la luz, un Sol de 4,7 cm. Que el hueco es anguloso solo se nota ya en el borde suave.",
+        "eclipse": "La Luna da la prueba. En un eclipse parcial de Sol, el suelo bajo los árboles se llena de hoces, aunque en los huecos no haya cambiado nada.",
+        "history": "La pregunta es antigua. Los «Problemas», transmitidos con el nombre de Aristóteles, ya preguntan por qué el Sol da manchas redondas a través de los huecos cuadrados del mimbre. Ibn al-Haytham estudió la imagen del Sol eclipsado a comienzos del siglo XI. En Europa lo aclararon Francesco Maurolico y Johannes Kepler. Kepler vio además por qué la Luna salía demasiado pequeña en esas imágenes: la pantalla estaba demasiado cerca del agujero.",
+        "eyes": "Para los ojos: mire la pantalla, nunca por el agujero. Según la NASA, no es seguro mirar directamente al Sol sin una protección ocular especial para observarlo."
+      },
+      "links": {
+        "camera": "Qué cambia una lente en el agujero:",
+        "eclipse": "Cuándo está la Luna delante del Sol:",
+        "eye": "El agujero del ojo:"
+      },
+      "symbols": {
+        "s": "la anchura de la imagen del Sol",
+        "theta": "el ángulo con que se ve el Sol",
+        "L": "la distancia del agujero a la pantalla",
+        "B": "la anchura de la mancha de borde a borde",
+        "d": "la anchura del agujero",
+        "Leven": "la distancia a la que el agujero y la imagen del Sol son igual de anchos",
+        "a": "cuánto se abre la luz detrás del agujero",
+        "db": "la anchura del agujero más nítido",
+        "E": "la claridad en un punto de la pantalla",
+        "E0": "la claridad a pleno sol",
+        "Aseen": "la parte del disco solar que se ve desde allí por el agujero",
+        "Asun": "todo el disco solar, a la misma escala",
+        "b": "el desenfoque",
+        "lambda": "la longitud de onda de la luz"
+      }
+    },
+    "checks": {
+      "cases": {
+        "pinhole": {
+          "image": {
+            "title": "Un Sol de 56 cm",
+            "setting": "Agujero redondo de 15 mm, pantalla 60 m detrás.",
+            "reads": "La anchura de la imagen del Sol, sin la del agujero.",
+            "why": "Comprueba la anchura de la imagen del Sol con el cálculo del artículo, que supone el mismo ángulo de 0,533°. Para este montaje da 0,558 m, redondeado al milímetro."
+          },
+          "edge": {
+            "title": "El mismo Sol de borde a borde",
+            "setting": "Agujero redondo de 15 mm, pantalla 60 m detrás.",
+            "reads": "La anchura de la mancha de borde a borde.",
+            "why": "Comprueba que la anchura del agujero se suma a la imagen del Sol. El artículo da 0,573 m, todavía sin la dispersión de la luz."
+          },
+          "ruler": {
+            "title": "Medido en la pantalla: 3,2 cm",
+            "setting": "Agujero redondo de 5 mm, pantalla 2,96 m detrás.",
+            "reads": "La anchura de la mancha de borde a borde.",
+            "why": "Comprueba el modelo con una medición real en un borde suave. La página calcula 3,25 cm; sin el agujero serían solo 2,75 cm."
+          },
+          "best": {
+            "title": "El mejor agujero de Young a 10 m",
+            "setting": "Pantalla 10 m detrás del agujero.",
+            "reads": "El agujero con el menor desenfoque.",
+            "why": "Comprueba la fórmula del mejor agujero con el factor de Young y luz verde de 550 nm."
+          },
+          "even": {
+            "title": "Agujero y Sol igual de anchos",
+            "setting": "Agujero triangular de 10 mm.",
+            "reads": "La distancia a la que la imagen del Sol es tan ancha como el agujero.",
+            "why": "Comprueba el límite en que la forma del agujero cede ante la del Sol.",
+            "step": "La imagen mide θ por L. Igualada a d resulta L = d/θ, es decir, con 0,533° = 0,009303 rad, 0,010 m entre 0,009303."
+          },
+          "middle": {
+            "title": "El centro de la mancha a 10 m",
+            "setting": "Agujero redondo de 10 mm, pantalla 10 m detrás.",
+            "reads": "La claridad del punto más claro, en tanto por ciento del pleno sol.",
+            "why": "Comprueba la propia imagen dibujada, sumada franja a franja.",
+            "step": "Desde el centro se ve el Sol por todo el agujero. El agujero y la imagen del Sol son círculos, así que la parte es el cuadrado de sus anchuras: 10 mm frente a 93,03 mm."
+          }
+        }
+      },
+      "symbols": {
+        "pinhole_s": "la anchura de la imagen del Sol",
+        "pinhole_d": "la anchura del agujero",
+        "pinhole_L": "la distancia del agujero a la pantalla",
+        "pinhole_theta": "el ángulo con que se ve el Sol",
+        "pinhole_B": "la anchura de la mancha de borde a borde",
+        "pinhole_db": "la anchura del agujero más nítido",
+        "pinhole_lambda": "la longitud de onda de la luz",
+        "pinhole_Leven": "la distancia a la que el agujero y la imagen del Sol son igual de anchos",
+        "pinhole_E": "la claridad en un punto de la pantalla",
+        "pinhole_E0": "la claridad a pleno sol"
+      }
+    }
+  }
+}

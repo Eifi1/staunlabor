@@ -1,0 +1,142 @@
+{
+  "experiments": {
+    "friendsfriends": {
+      "view": "{{people}} Leute und {{links}} Freundschaften, jede Person mit der Zahl ihrer Freunde",
+      "view_marketville": "Balken für 1 bis 7 Freundinnen: links der Anteil an den Mädchen von Marketville, rechts der Anteil an den Namen auf ihren Listen",
+      "marketville_axis": "Zahl der Freundinnen",
+      "at": {
+        "class": "Acht Schülerinnen, dazwischen Linien für ihre Freundschaften. In jedem Zeichen steht, wie viele Freundinnen ein Mädchen hat. Fünf von acht haben weniger als ihre Freundinnen im Mittel, nur zwei haben mehr.",
+        "do": "Knüpfen und lösen Sie Freundschaften, oder wechseln Sie zu einer ganzen Stadt. Gelingt es Ihnen, dass die meisten mehr Freunde haben als ihre Freunde?"
+      },
+      "nets": {
+        "eight": "Acht Mädchen",
+        "star": "Stern",
+        "six": "Sechs Leute",
+        "town": "Stadt"
+      },
+      "play": {
+        "title": "Wer hat mehr Freunde?",
+        "hint": "Tippen Sie nacheinander auf zwei Leute und ändern Sie ihre Freundschaft. Beim Start wird immer wieder eine Person gezogen und dazu jemand aus ihrem Freundeskreis.",
+        "caption": "Runde Zeichen: weniger Freunde als die eigenen Freunde im Mittel. Eckige: mehr. Gestrichelter Rand: gleich viele oder gar keine. Der Ring zeigt die gewählte Person, der gestrichelte Ring die andere.",
+        "net": "Wer mit wem",
+        "uneven": "Ungleichheit",
+        "uneven_hint": "Bei 0 % ist jede Person gleich begehrt. Je höher der Wert, desto mehr Freundschaften gehen an wenige.",
+        "links": "Freundschaften",
+        "person": "Gewählte Person",
+        "other": "Andere Person",
+        "make": "Freundschaft knüpfen",
+        "end": "Freundschaft lösen",
+        "undo": "Änderungen zurück",
+        "dice": "Andere Stadt"
+      },
+      "status": {
+        "chosen": "Freunde der gewählten Person: {{own}}, bei ihren Freunden im Mittel {{theirs}}.",
+        "nobody": "Die gewählte Person hat keine Freunde.",
+        "crowd": "Von {{people}} Leuten haben weniger als ihre Freunde: {{fewer}}, mehr: {{more}}, gleich viele: {{same}}.",
+        "equal": "Alle mit Freunden haben gleich viele. Darum liegt niemand unter seinen Freunden.",
+        "exception": "Eine Ausnahme: Hier liegen mehr Leute über ihren Freunden als darunter.",
+        "alone": "Ohne Freunde und nicht mitgezählt: {{alone}}."
+      },
+      "figures": {
+        "title": "Freunde im Mittel",
+        "mean": "pro Person",
+        "listed": "pro Name auf allen Listen",
+        "each": "bei den Freunden einer Person",
+        "drawn_title": "Gezogen",
+        "drawn": "Ziehungen",
+        "drawn_people": "Freunde der Gezogenen",
+        "drawn_friends": "Freunde ihrer Freunde"
+      },
+      "model": {
+        "intro": "Leute sind Zeichen, Freundschaften sind Linien, und jede Freundschaft gilt für beide. Gezählt wird nur, wer mindestens einen Freund hat. Die Überlegung stammt vom Soziologen Scott Feld aus dem Jahr 1991 und heisst Freundschaftsparadox.",
+        "mean": "Zuerst das gewöhnliche Mittel: Alle Leute kommen einmal vor.",
+        "listed": "Nun schreibt jede Person ihre Freunde auf. Wer fünf Freunde hat, steht auf fünf Listen und zählt mit seiner Fünf fünfmal, daher das Quadrat. Das Mittel über alle Namen liegt darum höher, und zwar umso mehr, je ungleicher die Freundschaften verteilt sind. Nur wenn alle gleich viele Freunde haben, sind beide Mittel gleich.",
+        "eight": "Bei den acht Mädchen stehen 20 Namen auf den Listen. Zusammen haben die Genannten 60 Freundinnen, also 3.0 pro Name. Pro Mädchen sind es nur 2.5.",
+        "each": "Man kann auch zuerst bei jeder Person das Mittel ihrer Freunde bilden und dann über alle Leute mitteln. Jede Freundschaft trägt dazu zwei Brüche bei, die zusammen nie weniger als 2 ergeben. Auch dieses Mittel liegt also nie unter dem gewöhnlichen. Bei den acht Mädchen ist es 2.99.",
+        "most": "Beides sind Aussagen über Mittelwerte. Dass auch die meisten Leute weniger Freunde haben als ihre Freunde, folgt daraus nicht zwingend, ist aber der übliche Fall. In der Stadt mit 40 Leuten, wie sie zuerst erscheint, trifft es auf 34 zu. Pro Person sind es dort 4.0 Freunde, bei den Freunden einer Person im Mittel 8.2.",
+        "exception": "Feld gab selbst ein Gegenbeispiel an: sechs Leute, von denen vier mehr Freunde haben als ihre Freunde im Mittel. Er hielt solche Fälle für sorgfältig konstruiert und nicht für das, was man im Leben erwarten sollte.",
+        "buswait_link": "Dieselbe Falle an der Haltestelle, wo man die langen Abstände öfter trifft als die kurzen:",
+        "smallworld_link": "Was Freundschaften sonst noch anrichten:"
+      },
+      "symbols": {
+        "mu": "Freunde pro Person, im Mittel",
+        "x": "Zahl der Freunde der Person i",
+        "n": "Zahl der Leute mit mindestens einem Freund",
+        "F": "Freunde pro Name auf allen Listen, im Mittel",
+        "sigma": "Streuung der Zahl der Freunde (Standardabweichung)",
+        "G": "Mittel über alle Leute von dem, was ihre Freunde im Mittel haben",
+        "ab": "Zahl der Freunde der beiden, die eine Freundschaft verbindet; summiert wird über alle Freundschaften"
+      },
+      "computed": {
+        "count": "Der Browser legt für jede Person die Liste ihrer Freunde an und zählt. Ob jemand unter dem Mittel seiner Freunde liegt, wird mit ganzen Zahlen entschieden, damit Gleichstand nicht am Runden scheitert. Es gibt keine Näherung.",
+        "town": "Die Stadt ist ausgelost. Jede der 40 Personen bekommt ein Gewicht, das vom ersten Rang zum letzten abnimmt, und zuerst einen Freund. Danach werden Paare nach Gewicht gezogen, bis alle Freundschaften vergeben sind. Beim Start zieht der Browser eine beliebige Person und dann einen ihrer Freunde, bis zu 1000-mal.",
+        "left_out": "Weggelassen ist, warum Leute sich anfreunden. Freunde einer Person kennen sich oft auch untereinander, und Beliebte sind gern mit Beliebten befreundet. Das verändert, wie viele Leute unter ihren Freunden liegen. Auch einseitige Freundschaften kommen nicht vor."
+      },
+      "sweet": {
+        "answer": "Weil Leute mit vielen Freunden in vielen Freundeskreisen vorkommen. Wer 40 Freunde hat, steht auf 40 Listen, wer einen hat, auf einer. In Ihrem Freundeskreis sind die Beliebten deshalb übervertreten, und damit liegt ihr Mittel meist über Ihrer eigenen Zahl.",
+        "you": "Über Sie sagt das nichts. Es ginge den meisten anderen an Ihrer Stelle gleich. Für jede einzelne Person gilt es aber nicht: Wer selbst sehr viele Freunde hat, liegt über seinen Freunden.",
+        "bars_people": "von den Mädchen",
+        "bars_names": "von den Namen auf den Listen",
+        "caption": "Marketville, in Prozent. Gezählt sind 146 Mädchen mit mindestens einer gegenseitigen Freundschaft, nach Feld 1991.",
+        "marketville": "Feld nahm Daten aus einer Studie über amerikanische Schulen, die James Coleman 1961 veröffentlicht hatte. Vier oder mehr Freundinnen hatten 26 % der Mädchen von Marketville, aber 45 % der Namen auf den Listen gehörten zu ihnen. Pro Mädchen waren es 2.7 Freundinnen, pro Name 3.4. Weniger als ihre Freundinnen im Mittel hatten 80 Mädchen, mehr hatten 41, gleich viele 25.",
+        "facebook": "Im Mai 2011 wurde Facebook ausgezählt, damals 721 Millionen aktive Leute. Weniger Freunde als ihre Freunde im Mittel hatten 92.7 %. Das liegt nicht nur an einzelnen Riesen: 83.6 % hatten auch weniger als der mittlere ihrer Freunde, wenn man diese der Grösse nach ordnet.",
+        "use": "Man kann die Falle nutzen. Wer gut vernetzte Leute sucht, ohne das Netz zu kennen, zieht eine beliebige Person und fragt sie nach jemandem aus ihrem Freundeskreis. Reuven Cohen, Shlomo Havlin und Daniel ben-Avraham schlugen 2003 vor, so auszuwählen, wer geimpft wird. In ihren Rechnungen brauchte es dann viel weniger Impfungen als bei zufälliger Auswahl.",
+        "flu": "Nicholas Christakis und James Fowler beobachteten Ende 2009 die Grippe an 744 Studierenden in Harvard. Bei denen, die als Freunde genannt worden waren, kamen die ärztlichen Diagnosen geschätzt 14.7 Tage früher als bei den zufällig Ausgewählten. Bei selbst gemeldeten Beschwerden waren es nur 3.2 Tage.",
+        "epidemic_link": "Wie eine Grippe wandert, wenn jeder jeden treffen kann:"
+      }
+    },
+    "checks": {
+      "cases": {
+        "friendsfriends": {
+          "listed": {
+            "title": "Acht Mädchen: 3.0 pro Name",
+            "setting": "Die acht Mädchen aus Marketville, nichts geändert.",
+            "reads": "Das Mittel über alle Namen auf den Listen.",
+            "why": "Prüft das Zählen der Listen. Von Hand: 20 Namen mit zusammen 60 Freundinnen, 60/20 = 3.0."
+          },
+          "each": {
+            "title": "Acht Mädchen: 2.99 pro Freundeskreis",
+            "setting": "Die acht Mädchen aus Marketville, nichts geändert.",
+            "reads": "Bei jedem Mädchen das Mittel seiner Freundinnen, dann das Mittel davon.",
+            "why": "Prüft das zweite Mittel. Feld rundet unterwegs und nennt 2.99, genau sind es 2.9896. Erlaubt ist 0.1 %."
+          },
+          "fewer": {
+            "title": "Fünf von acht liegen darunter",
+            "setting": "Die acht Mädchen aus Marketville, nichts geändert.",
+            "reads": "Wie viele Mädchen weniger Freundinnen haben als ihre Freundinnen im Mittel.",
+            "why": "Prüft den Vergleich Person für Person. Bei Feld sind es Betty, Jane, Pam, Dale und Tina, also 5."
+          },
+          "star": {
+            "title": "Einer kennt alle: 8.2",
+            "setting": "Der Stern: eine Person mit neun Freunden, die nur sie kennen.",
+            "reads": "Bei jeder Person das Mittel ihrer Freunde, dann das Mittel davon.",
+            "why": "Prüft den äussersten Fall. Von Hand: Neun Leute haben einen Freund mit 9, einer hat Freunde mit 1, also (81 + 1)/10 = 8.2."
+          },
+          "exception": {
+            "title": "Die Ausnahme: vier von sechs liegen darüber",
+            "setting": "Die sechs Leute, nichts geändert.",
+            "reads": "Wie viele Leute mehr Freunde haben als ihre Freunde im Mittel.",
+            "why": "Prüft, dass die Regel für die meisten eine Ausnahme zulässt. Vier haben 3 Freunde, ihre Freunde im Mittel 2.67."
+          },
+          "marketville": {
+            "title": "146 Mädchen: 3.4 pro Name",
+            "setting": "Die Mädchen von Marketville nach ihrer Zahl von Freundinnen, aus Felds Abbildung.",
+            "reads": "Das Mittel über alle Namen auf den Listen.",
+            "why": "Prüft die Formel an echten Daten. Von Hand: 1302/388 = 3.36, Feld rundet auf 3.4. Erlaubt sind 2 %."
+          }
+        }
+      },
+      "symbols": {
+        "friendsfriends_x": "Zahl der Freunde der Person i",
+        "friendsfriends_y": "Freunde der Freunde von Person i, im Mittel",
+        "friendsfriends_n": "Zahl der Leute",
+        "friendsfriends_F": "Freunde pro Name auf allen Listen, im Mittel",
+        "friendsfriends_G": "Mittel über alle Leute von dem, was ihre Freunde im Mittel haben",
+        "friendsfriends_N": "Leute mit weniger Freunden als ihre Freunde im Mittel",
+        "friendsfriends_M": "Leute mit mehr Freunden als ihre Freunde im Mittel",
+        "friendsfriends_k": "Zahl der Freundinnen",
+        "friendsfriends_Nk": "Zahl der Mädchen mit k Freundinnen"
+      }
+    }
+  }
+}

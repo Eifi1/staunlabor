@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "rectifier": {
+      "at": {
+        "socket": "La prise fournit du courant alternatif : cinquante fois par seconde, il pousse dans un sens puis tire dans l’autre. Un téléphone a besoin d’un courant qui va toujours dans le même sens. Le chargeur transforme l’un en l’autre.",
+        "page": "Voici un tel circuit à découvert, avec 12 V au lieu de la tension du secteur. Choisissez aucune diode, une ou quatre, et mettez ou retirez le condensateur. Au ralenti, vous voyez le chemin du courant et ce qui arrive à l’appareil."
+      },
+      "view_scene": "Le circuit : à gauche la source, au milieu les diodes, puis le condensateur et à droite l’appareil ; le chemin du courant est mis en évidence",
+      "view_wave": "La tension de la source et la tension à l’appareil sur deux oscillations",
+      "view_capacitor": "De combien la tension varie selon la taille du condensateur, à 50 et à 100 000 Hz",
+      "circuits": {
+        "old": "Comme avant : 50 Hz",
+        "new": "Comme aujourd’hui : 100 kHz"
+      },
+      "scene": {
+        "source": "source",
+        "diodes": "diodes",
+        "diode": "diode",
+        "capacitor": "condensateur",
+        "device": "appareil",
+        "forth": "courant : aller",
+        "back": "courant : retour",
+        "fed": "La source alimente l’appareil",
+        "stored": "Le condensateur alimente l’appareil",
+        "shut": "Diodes fermées : pas de courant",
+        "fills": "et remplit le condensateur"
+      },
+      "chart": {
+        "volts": "Tension, V",
+        "source": "source",
+        "fed": "à l’appareil, alimenté par la source",
+        "shut": "à l’appareil, diodes fermées",
+        "wave_caption": "Le trait vertical est l’instant que montre le dessin ci-dessus.",
+        "varies": "Variation, V",
+        "size": "Condensateur, µF",
+        "pace": "à {{hertz}} Hz",
+        "own": "comme réglé ci-dessus",
+        "capacitor_caption": "Les deux axes progressent par facteurs de dix, pour l’appareil réglé ci-dessus. Les deux courbes sont les mêmes, seulement décalées d’un facteur 2000. Sous 0,01 V, elles sont coupées."
+      },
+      "play": {
+        "title": "Du courant alternatif au courant continu",
+        "hint": "Commencez sans diode, prenez-en une, puis quatre, et ajoutez enfin le condensateur. Comparez ensuite 50 Hz et 100 kHz.",
+        "caption": "Au ralenti : une oscillation dure ici {{slow}} secondes, en réalité {{real}}. Les diodes ouvertes sont colorées. Le condensateur est rempli à la hauteur de sa tension.",
+        "diodes": "Diodes",
+        "none": "Aucune",
+        "one": "Une",
+        "four": "Quatre",
+        "smoothed": "Condensateur branché",
+        "smoothed_hint": "Il se remplit à la source et alimente l’appareil tant que les diodes sont fermées.",
+        "smoothed_bare": "Seulement avec une diode : sans elle, il n’y a pas de condensateur dans le circuit.",
+        "capacitor": "Taille du condensateur",
+        "capacitor_hint": "La charge qu’il prend par volt.",
+        "load": "Résistance de l’appareil",
+        "load_hint": "Plus elle est petite, plus l’appareil prend de courant.",
+        "hertz": "Fréquence de la source",
+        "hertz_hint": "Le réseau électrique en Europe a 50 Hz. Dans un chargeur actuel, le courant oscille des dizaines ou des centaines de milliers de fois par seconde.",
+        "drop": "Tension que garde une diode",
+        "drop_hint": "Les diodes ordinaires au silicium environ 0,7 V, les diodes Schottky environ 0,3 V. À 0 V, la diode serait parfaite.",
+        "mean_tile": "Tension moyenne à l’appareil",
+        "current_tile": "Courant moyen dans l’appareil",
+        "ripple_tile": "Variation de la tension",
+        "rule_tile": "Variation selon la règle approchée",
+        "rule_note": "ne vaut que pour de petites variations derrière un condensateur",
+        "feeding_tile": "Temps où la source alimente",
+        "status": {
+          "alternating": "Va-et-vient : la tension à l’appareil va de {{low}} à {{high}} V et revient, {{pulses}} fois par seconde. En moyenne, il ne reste rien.",
+          "pulsing": "Seulement vers l’avant, mais par à-coups : {{pulses}} fois par seconde, la tension monte à {{high}} V et retombe à zéro.",
+          "rippled": "Toujours vers l’avant : la tension à l’appareil varie entre {{low}} et {{high}} V, {{pulses}} fois par seconde.",
+          "steady": "Presque comme avec une pile : {{high}} V, et la tension varie de moins de {{least}} V."
+        }
+      },
+      "sweet": {
+        "answer": "Quatre valves et une réserve. Les valves s’appellent des diodes et ne laissent passer le courant que dans un sens. Quand la source pousse, deux d’entre elles s’ouvrent ; quand elle tire en arrière, les deux autres. Dans l’appareil, le courant passe les deux fois dans le même sens. Entre-temps, la tension tomberait à zéro. C’est pourquoi une réserve se trouve derrière, un condensateur : il se remplit près de chaque crête de l’onde et alimente l’appareil jusqu’à la suivante.",
+        "faster": "Plus les ondes arrivent vite, plus la réserve peut être petite. À 50 Hz, deux crêtes derrière le pont sont séparées de 10 ms, à 100 000 Hz de 5 µs seulement. À une fréquence 2000 fois plus élevée, la tension varie donc autant avec un condensateur de 1,1 µF qu’à 50 Hz avec 2200 µF.",
+        "charger": "C’est pourquoi un chargeur actuel redresse le plus souvent deux fois. D’abord le secteur : 230 V alternatifs, 325 V à la crête, deviennent une tension continue élevée. Un interrupteur électronique en refait du courant alternatif, cette fois à des dizaines ou des centaines de milliers d’oscillations par seconde. Un petit transformateur l’amène à la basse tension, puis il est redressé et lissé encore une fois. Cette page ne calcule qu’un seul de ces étages, à 12 V.",
+        "price": "Ce n’est pas gratuit. Un tel circuit demande bien plus de composants, et, à champ magnétique égal, plus la fréquence est élevée, plus il se perd d’énergie dans le noyau du transformateur. Pour les basses tensions, on prend souvent des diodes Schottky : elles commutent plus vite et gardent moins de tension.",
+        "history": "Le pont de quatre diodes porte souvent le nom de Leo Graetz, qui l’a publié en 1897. Mais Karol Pollak l’avait déjà breveté en Grande-Bretagne en décembre 1895.",
+        "link_mains": "D’où vient le va-et-vient du réseau :",
+        "link_lithium": "Ce que le courant continu fait ensuite dans le téléphone :"
+      },
+      "model": {
+        "valve": "Une diode est au courant ce qu’un clapet antiretour est à l’eau : dans un sens elle s’ouvre, dans l’autre elle reste fermée. Une diode ordinaire au silicium garde environ 0,7 V pour elle. Dans le modèle, cette valeur est fixe.",
+        "bridge": "Une seule diode ne laisse passer qu’une demi-onde sur deux ; pendant l’autre, rien ne circule. Quatre diodes retournent aussi celle-là. En échange, le courant en rencontre toujours deux, et cela coûte 1,4 V : des 17,0 V à la crête de la source, il reste 15,6 V.",
+        "turned": "La tension à l’appareil derrière quatre diodes, sans condensateur : l’onde de la source, une moitié sur deux retournée, moins deux diodes. Là où ce serait au-dessous de zéro, toutes les diodes sont fermées et l’appareil a 0 V. En moyenne, c’est 9,4 V, avec une seule diode 5,1 V.",
+        "store": "Le condensateur tient de la charge en réserve. Quand la source dépasse sa tension, les diodes s’ouvrent ; elle le remplit et alimente en même temps l’appareil. Quand elle redescend, les diodes se ferment et il alimente seul l’appareil. Pendant ce temps, sa tension baisse.",
+        "rule": "Voici à peu près de combien la tension varie : deux fois plus pour un courant double, deux fois moins pour un condensateur double ou une fréquence double. La règle fait comme si le condensateur alimentait seul l’appareil de crête en crête, et donne donc un peu trop : avec 2200 µF et 20 Ω, 3,3 V, là où le modèle donne 2,6 V. Plus la variation est petite, plus elle est juste. Derrière une seule diode, le 2 disparaît.",
+        "transformer": "Voici la tension alternative que donne un enroulement autour d’un noyau de fer. À une fréquence plus élevée, un noyau plus mince suffit pour la même tension, si les spires et le champ magnétique restent les mêmes. Dans les anciens adaptateurs, le transformateur pour 50 Hz représentait l’essentiel du poids et de la taille.",
+        "link_transformer": "Comment le courant traverse un transformateur sans fil :",
+        "link_led": "Il y a aussi des diodes qui éclairent :"
+      },
+      "computed": {
+        "how": "La page calcule avec des formules, sans pas de temps, et montre l’état longtemps après la mise en marche. Tant que des diodes sont ouvertes, la tension à l’appareil suit la source. Il reste à calculer quand les diodes se ferment et quand elles se rouvrent.",
+        "lets_go": "En ce point α de l’onde, passé la crête, les deux diodes ouvertes se ferment : à partir de là, la source baisserait plus vite que l’appareil ne vide le condensateur. Avec une seule diode, le 2 devant la tension de la diode disparaît.",
+        "falls": "Ensuite, l’appareil vide seul le condensateur, d’abord vite, puis plus lentement. Dans le temps R fois C, la tension descend à 37 %.",
+        "meets": "Là où cette courbe rencontre la demi-onde montante suivante, les diodes se rouvrent. La page cherche ce point en coupant soixante fois en deux l’intervalle possible.",
+        "left_out": "Laissé de côté : la source et les fils n’ont ici aucune résistance. Un vrai transformateur aplatit les crêtes, et le condensateur se remplit plus lentement et plus longtemps. Une vraie diode garde un peu plus de tension quand le courant est plus fort et met du temps à commuter. Le découpeur, le transformateur et la régulation d’un chargeur sont décrits, mais pas calculés.",
+        "sources": "Les formules des moyennes et les 0,7 V se trouvent dans Wikipedia sous « Rectifier », la règle approchée sous « Ripple (electrical) ». Les 12 V de la source, 2200 µF et 20 Ω sont des hypothèses de cette page."
+      },
+      "symbols": {
+        "U": "tension à l’appareil",
+        "crest": "tension de la source à la crête, 17,0",
+        "f": "fréquence",
+        "t": "temps",
+        "UD": "tension que garde une diode, 0,7",
+        "dU": "variation de la tension à l’appareil",
+        "I": "courant dans l’appareil",
+        "C": "capacité du condensateur",
+        "E": "tension alternative d’un enroulement",
+        "N": "nombre de spires",
+        "A": "section du noyau",
+        "B": "champ magnétique maximal dans le noyau",
+        "R": "résistance de l’appareil",
+        "alpha": "point de l’onde où les diodes se ferment",
+        "U0": "tension quand les diodes se ferment",
+        "waited": "temps depuis la fermeture des diodes"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rectifier_crest": "tension de la source à la crête, 17,0",
+        "rectifier_dU": "variation de la tension à l’appareil",
+        "rectifier_I": "courant dans l’appareil",
+        "rectifier_f": "fréquence",
+        "rectifier_C": "capacité du condensateur",
+        "rectifier_R": "résistance de l’appareil",
+        "rectifier_alpha": "point de l’onde où les diodes se ferment",
+        "rectifier_UD": "tension que garde une diode",
+        "rectifier_mean": "tension moyenne à l’appareil",
+        "rectifier_Um": "tension maximale à l’appareil",
+        "rectifier_US": "tension de la source telle qu’un appareil de mesure l’affiche, 12",
+        "rectifier_g": "part du temps sans courant",
+        "rectifier_q": "produit de la fréquence, de la résistance et de la capacité",
+        "rectifier_v": "part de la crête que gardent deux diodes",
+        "rectifier_beta": "point de la demi-onde suivante où les diodes s’ouvrent"
+      },
+      "cases": {
+        "rectifier": {
+          "four": {
+            "title": "Quatre diodes parfaites : 10,8 V en moyenne",
+            "setting": "Quatre diodes qui ne gardent aucune tension, sans condensateur.",
+            "reads": "La tension moyenne à l’appareil.",
+            "why": "Vérifie l’onde retournée avec la formule des manuels."
+          },
+          "one": {
+            "title": "Une diode parfaite : la moitié",
+            "setting": "Une diode qui ne garde aucune tension, sans condensateur.",
+            "reads": "La tension moyenne à l’appareil.",
+            "why": "Vérifie qu’une seule diode donne exactement la moitié de quatre diodes parfaites."
+          },
+          "rule": {
+            "title": "Un appareil qui prend peu de courant",
+            "setting": "Quatre diodes, 2200 µF, 50 Hz et un appareil de 200 Ω.",
+            "reads": "La variation de la tension à l’appareil.",
+            "why": "Vérifie la variation avec la règle approchée. La règle laisse le condensateur alimenter seul jusqu’à la crête suivante et donne donc un peu trop ; d’où la large tolérance."
+          },
+          "crest": {
+            "title": "Deux diodes sur le chemin : 15,6 V au plus",
+            "setting": "Quatre diodes de 0,7 V, sans condensateur, à la crête de l’onde.",
+            "reads": "La tension maximale à l’appareil.",
+            "why": "Vérifie ce que coûte le pont.",
+            "step": "La crête d’une onde sinusoïdale vaut racine de 2 fois la tension mesurée. On en retire, selon l’article cité, deux diodes de 0,7 V chacune."
+          },
+          "gaps": {
+            "title": "Des creux de 5,3 % du temps en tout",
+            "setting": "Quatre diodes de 0,7 V, sans condensateur, là où la source passe par zéro.",
+            "reads": "La part du temps où toutes les diodes sont fermées.",
+            "why": "Vérifie quand les diodes s’ouvrent et se ferment.",
+            "step": "Les diodes sont fermées tant que la source est sous 1,4 V. Au début et à la fin de chaque demi-onde, cela dure l’arc sinus de 1,4 sur 17,0."
+          },
+          "fast": {
+            "title": "À 100 kHz, 1,1 µF suffisent",
+            "setting": "Quatre diodes, 1,1 µF, 100 kHz et un appareil de 20 Ω.",
+            "reads": "La variation de la tension à l’appareil.",
+            "why": "Vérifie l’astuce de la page : la tension varie de 2,6 V, autant qu’à 50 Hz avec 2200 µF.",
+            "step": "Les diodes se ferment là où le condensateur fournit seul le courant de l’appareil. De là, la tension baisse jusqu’à ce que la demi-onde suivante la rencontre. Les deux points ont été calculés en réinjectant sans cesse le résultat, et non comme sur la page."
+          }
+        }
+      }
+    }
+  }
+}

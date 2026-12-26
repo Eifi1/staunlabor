@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "bonfire": {
+      "at": {
+        "fire": "Una gran hoguera de leña arde en una noche fría. Alguien está delante y mira las llamas. La cara se calienta mucho, y por la espalda entra el frío.",
+        "page": "Acerque la persona al fuego o aléjela, y vea qué lado gana calor y cuál lo pierde. Ponga también una tabla en medio."
+      },
+      "view_fire": "Arriba, un fuego y una persona delante, vistos de lado; abajo, el cuerpo visto desde arriba con barras de ganancia y pérdida",
+      "view_distance": "Lo que absorbe la parte delantera y lo que pierde la piel según la distancia al fuego",
+      "view_round": "Lo que la piel absorbe y pierde alrededor del cuerpo, de delante hacia atrás",
+      "view": {
+        "above": "El cuerpo desde arriba",
+        "front": "delante",
+        "back": "detrás",
+        "gains": "gana calor",
+        "loses": "pierde calor"
+      },
+      "chart": {
+        "gain": "la piel absorbe del fuego",
+        "loss": "la piel pierde",
+        "way": "distancia al fuego en m",
+        "round": "Alrededor del cuerpo",
+        "side": "lado",
+        "caption": "De una línea horizontal a la siguiente hay diez veces más. Donde se cruzan las curvas, la parte delantera deja justo de ganar. El punto es usted. La tabla no se cuenta aquí.",
+        "round_caption": "Alrededor del cuerpo, con su fuego y su distancia, sin tabla. La parte rellena es lo que la piel absorbe de más respecto a lo que pierde."
+      },
+      "play": {
+        "title": "Ante la gran hoguera",
+        "hint": "Cambie la distancia, el fuego y el aire. Los números valen para un metro cuadrado de piel desnuda.",
+        "between": "Entre el fuego y la persona",
+        "free": "nada",
+        "board": "una tabla",
+        "go_even": "Hasta el equilibrio delante",
+        "distance": "Distancia al fuego",
+        "distance_hint": "Desde el borde del fuego hasta la piel.",
+        "width": "Anchura del fuego",
+        "width_hint": "Suponemos que cada metro cuadrado de suelo arde con la misma fuerza. Un fuego más ancho da, pues, más calor y tiene llamas más altas.",
+        "height": "Altura del punto en el cuerpo",
+        "height_hint": "0 m son los pies, 1,5 m la cara. El punto claro del dibujo muestra el lugar.",
+        "air": "Temperatura del aire",
+        "air_hint": "También el entorno hacia el que irradia la piel lo tomamos tan frío como el aire.",
+        "wind": "Viento",
+        "wind_hint": "Un gran fuego aspira aire por sí mismo. No calculamos esa corriente, pero puede ajustarla aquí.",
+        "caption": "Arriba, fuego y persona a la misma escala; abajo, el cuerpo visto desde arriba, mirando a la izquierda hacia el fuego. La barra más larga mide siempre lo mismo.",
+        "arrives_tile": "Llega delante",
+        "loss_tile": "Pierde cada lado",
+        "turning_tile": "Si uno gira sin parar",
+        "even_tile": "Equilibrio delante a",
+        "heat_tile": "Calor del fuego",
+        "flame_tile": "Altura de las llamas",
+        "view_tile": "Parte de la vista que ocupan las llamas",
+        "nowhere": "en ningún sitio",
+        "status": {
+          "board": "La tabla detiene la radiación. Ahora la parte delantera pierde tanto como la espalda: {{loss}} W/m².",
+          "even": "Aquí hay justo equilibrio delante: el fuego repone más o menos los {{loss}} W/m² que pierde la piel. La espalda no recibe nada y se enfría.",
+          "cold": "No basta: delante la piel absorbe {{taken}} W/m² y pierde {{loss}} W/m². Los dos lados se enfrían, la espalda más deprisa.",
+          "warm": "Delante la piel absorbe {{taken}} W/m² y pierde {{loss}} W/m². Hasta {{angle}}° hacia el lado gana calor, más allá lo pierde.",
+          "strong": "Delante llegan {{arrives}} W/m² y cada lado pierde {{loss}} W/m². Para incendios de líquidos y gases, el departamento de vivienda de EE. UU., HUD, toma 1400 W/m² como valor guía para las personas.",
+          "burns": "Delante llegan {{arrives}} W/m², y la espalda pierde igualmente {{loss}} W/m². Una tabla de la asociación estadounidense contra incendios NFPA indica quemaduras a partir de 2500 W/m² si dura mucho."
+        }
+      },
+      "sweet": {
+        "answer": "Porque el calor llega como radiación, y esta viaja en línea recta, como la luz. La espalda no ve el fuego, así que no recibe nada de él. Pero pierde tanto como la cara. En nuestro modelo la piel de delante, a 5 m de un fuego de 1 m de ancho, absorbe 1080 W/m² y pierde 259. Detrás solo queda la pérdida.",
+        "air": "El aire apenas ayuda. En nuestro modelo el 35 % del calor del fuego sale como radiación, y el otro 65 % sube con el aire caliente. Alrededor de la persona el aire sigue tan frío como la noche. Por eso, con la tabla en medio, también delante hace frío enseguida.",
+        "side": "Entre medias el cambio es gradual: cuanto más oblicua llega la radiación, más piel se la reparte. En el ejemplo la piel gana hasta 76° hacia el lado, y después vence la pérdida. Justo de lado aún absorbe 24 W/m².",
+        "way": "Unos pasos cambian mucho. Al doble de distancia llega más o menos la cuarta parte: 1102 W/m² a 5 m, 301 a 10 m. A 10,7 m hay delante justo equilibrio. Con un viento de 1 m/s hay que acercarse a 7,9 m para eso.",
+        "turn": "¿Qué ayuda? Girar. En el ejemplo, quien gira sin parar gana 85 W/m² de media en todos los lados. La espalda recibe su parte, y a cambio la cara se calienta menos.",
+        "link_hotspot": "También aquí la mano siente radiación que llega a través de aire fresco:"
+      },
+      "model": {
+        "intro": "Para cada lado del cuerpo calculamos dos cosas: la radiación que llega y lo que cede la piel. Tomamos el fuego como un cilindro vertical de llamas que irradia igual en todas partes.",
+        "flame": "Esta es la altura de la llama de un fuego redondo, según la norma de seguridad contra incendios EN 1991-1-2. Una parte del calor sale de ella como radiación, repartida por igual entre el costado y la tapa del cilindro.",
+        "flame_numbers": "En nuestro modelo un metro cuadrado de suelo da 1270 kW. Es lo que dio una pila de madera en llamas en el laboratorio del instituto estadounidense NIST en su momento más intenso. Un fuego de 1 m de ancho tiene entonces unos 1000 kW y llamas de 2,7 m, y cada metro cuadrado de ellas irradia 38 kW. Como parte radiada tomamos el 35 %. NIST da del 30 al 40 % para fuegos de hasta unos 4 m de ancho, pero de líquidos y gases, no de madera.",
+        "view": "Lo que llega a la piel depende de qué parte de su vista llenan las llamas. La radiación que llega oblicua cuenta menos.",
+        "view_numbers": "En el ejemplo, a 5 m, el fuego llena el 2,9 % de la vista de la cara. De los 38 kW/m² de la llama quedan 1102 W/m². Al apartarse la piel esa parte baja, y detrás es cero.",
+        "loss": "La piel pierde calor hacia el aire que pasa a su lado y por su propia radiación invisible.",
+        "loss_numbers": "A 5 °C y sin viento son 98 W/m² hacia el aire y 161 W/m² por radiación, en total 259. Basta un viento de 1 m/s para llegar a 458.",
+        "balance": "El balance de cada lado: lo que absorbe menos lo que pierde. El ángulo dice cuánto está girado el punto respecto al fuego.",
+        "balance_numbers": "En el ejemplo son +821 W/m² delante y −259 W/m² detrás.",
+        "real": "¿Se ajusta bien? NIST midió 477 W/m² a 5 m del centro de la pila de madera, de media en dos minutos en torno al momento más intenso. Nuestro modelo da 531, un 11 % de más. En parte se debe a la comparación: calculamos con el valor más alto, 396 kW, y la media de los dos minutos fue de 377. Con ella el modelo daría 504, un 6 % de más. Es un solo ensayo, y su calor ya está en el modelo: solo pone a prueba la llama, la parte radiada y la distancia.",
+        "link_chill": "Cómo el viento le quita calor a la piel:",
+        "link_thermos": "Cómo detener también la radiación:"
+      },
+      "computed": {
+        "how": "Aquí no pasa el tiempo, así que no hay ecuación diferencial. Para cada dirección lateral calculamos exactamente hasta dónde llega la llama por arriba y por abajo. Después sumamos a lo ancho de la llama en 64 pasos.",
+        "sum": "La parte de la vista que ocupa la llama, como suma a lo ancho. Para la altura hay una fórmula hecha.",
+        "sources": "La distancia de equilibrio delante y el ángulo se buscan dividiendo por la mitad una y otra vez. Para el aire quieto tomamos 3,4 W/(m²·K); para el viento, 10,3 por la velocidad elevada a 0,6. Ambos se midieron en un maniquí calentado. La piel está a 307 K, es decir, a 34 °C.",
+        "left_out": "Se omite: la ropa y el calor que el cuerpo aporta desde dentro; que la piel se calienta; las brasas del suelo; el parpadeo, y que el viento inclina las llamas; que se ve a través de las llamas finas; el cielo, que a menudo irradia más frío que el aire; el suelo y otras personas, que también irradian. Que un fuego más ancho arda igual de fuerte por metro cuadrado es una suposición nuestra."
+      },
+      "symbols": {
+        "L": "altura de la llama",
+        "D": "anchura del fuego",
+        "Q": "calor que da el fuego por segundo",
+        "E": "radiación por metro cuadrado de llama",
+        "chi": "parte del calor que sale como radiación, 0,35",
+        "q": "radiación que llega a la piel",
+        "F": "parte de la vista de la piel que ocupan las llamas (factor de forma)",
+        "Omega": "ángulo sólido que llenan las llamas",
+        "omega": "pequeña parte del ángulo sólido",
+        "beta": "ángulo entre el rayo y la perpendicular a la piel",
+        "V": "pérdida de la piel",
+        "h": "transmisión de calor al aire",
+        "TH": "temperatura de la piel, 307 K",
+        "TL": "temperatura del aire",
+        "eps": "parte que la piel absorbe e irradia, 0,98",
+        "sigma": "constante de Stefan-Boltzmann, 5,670·10⁻⁸",
+        "B": "balance de la piel",
+        "phi": "ángulo que el punto está girado respecto al fuego",
+        "qphi": "radiación que llega allí",
+        "psi": "dirección lateral, desde el centro del fuego",
+        "thetao": "ángulo desde el horizonte hasta el borde superior de la llama",
+        "thetau": "ángulo desde el horizonte hacia abajo hasta su pie",
+        "c": "aportación de la altura"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bonfire": {
+          "crib": {
+            "title": "Una pila de madera en llamas en NIST: 477 W/m²",
+            "setting": "Fuego de 0,63 m de ancho, a 4,69 m del borde, punto a 1 m de altura.",
+            "reads": "NIST: una pila cuadrada de 22 pulgadas dio como máximo 396 kW. En los datos leemos 0,477 kW/m² a 5 m de su centro, de media en dos minutos en torno al momento más intenso.",
+            "why": "Pone a prueba el modelo con un fuego de leña real. Da 531 W/m², un 11 % más. Calcula con el máximo de 396 kW; con 377 kW, la media de los dos minutos, serían 504, un 6 % más. El calor por metro cuadrado procede del mismo ensayo, la parte radiada no."
+          },
+          "flame": {
+            "title": "La altura de la llama: 2,69 m",
+            "setting": "Fuego de 1 m de ancho.",
+            "reads": "EN 1991-1-2, según Molkens: L = −1,02·D + 0,0148·Q^(2/5), con Q = 997 456 W.",
+            "why": "Comprueba la altura de la llama, de la que depende lo grande que se ve el fuego."
+          },
+          "wind": {
+            "title": "Viento de 2 m/s: 450 W/m² hacia el aire",
+            "setting": "Como al principio, pero con 2 m/s de viento.",
+            "reads": "De Dear y otros: h = 10,3·v^0,6. Con 2 m/s y 28,85 K de diferencia resultan 450,4 W/m².",
+            "why": "Comprueba cuánto le quita el viento a la piel. h se midió en un maniquí calentado."
+          },
+          "far": {
+            "title": "Un fuego pequeño a 20 m",
+            "setting": "Fuego de 0,3 m de ancho, a 20 m, punto a media altura de la llama.",
+            "reads": "Wikipedia: el factor de forma de un trozo pequeño de superficie es cos θ₁·cos θ₂/(π·s²) por su área. Aquí los dos ángulos son cero.",
+            "why": "Comprueba la suma sobre la llama donde parece una hoja plana. Se admite el 1 % porque la llama en realidad es redonda.",
+            "step": "El área es la anchura por la altura de la llama. Por E y dividido entre π·d², con d = 20,15 m hasta el centro, da 7,35 W/m²."
+          },
+          "edge": {
+            "title": "Hasta dónde gana la piel: 76°",
+            "setting": "Como al principio.",
+            "reads": "Wikipedia: la radiación oblicua cuenta con el coseno del ángulo. Ganancia y pérdida son iguales cuando cos φ = V/(ε·q).",
+            "why": "Comprueba el ángulo buscado. La fórmula es exacta mientras la piel aún vea toda la llama.",
+            "step": "V/(ε·q) = 259,08/1080,13 = 0,2399, y el ángulo con ese coseno es 76,12°."
+          },
+          "turning": {
+            "title": "Si uno gira sin parar: 85 W/m²",
+            "setting": "Como al principio.",
+            "reads": "Wikipedia: la radiación oblicua cuenta con el coseno del ángulo, y de detrás no llega nada.",
+            "why": "Comprueba la media de todos los lados. Se admite el 1 % porque una parte de una llama ancha aún se ve desde un poco más allá del lado.",
+            "step": "El coseno, solo donde es positivo, tiene de media 1/π en una vuelta completa. Así, 1080,13/π − 259,08 = 84,7 W/m²."
+          }
+        }
+      },
+      "symbols": {
+        "bonfire_q": "radiación que llega delante",
+        "bonfire_E": "radiación por metro cuadrado de llama",
+        "bonfire_F": "parte de la vista que ocupan las llamas",
+        "bonfire_D": "anchura del fuego",
+        "bonfire_L": "altura de la llama",
+        "bonfire_Q": "calor que da el fuego por segundo",
+        "bonfire_V": "pérdida de la piel",
+        "bonfire_eps": "parte que absorbe la piel, 0,98",
+        "bonfire_chi": "parte radiada del calor, 0,35",
+        "bonfire_VL": "pérdida hacia el aire",
+        "bonfire_v": "viento",
+        "bonfire_TH": "temperatura de la piel, 307 K",
+        "bonfire_TL": "temperatura del aire",
+        "bonfire_d": "distancia al centro del fuego",
+        "bonfire_phi": "ángulo hasta el que gana la piel",
+        "bonfire_B": "balance medio de todos los lados"
+      }
+    }
+  }
+}

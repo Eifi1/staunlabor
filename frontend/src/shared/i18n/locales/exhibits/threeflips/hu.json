@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "threeflips": {
+      "at": {
+        "game": "Nevezze meg egy érme három dobását, például FFÍ: fej, fej, írás. Ezután az oldal három másikat mond. Most addig dobunk, amíg a két hármas egyike meg nem jelenik, három közvetlenül egymás utáni dobásban. Az nyer, aki megnevezte.",
+        "question": "Ha csak háromszor dobunk, minden hármas egyformán valószínű. Az oldal hosszú távon mégis legalább kettőt nyer minden három játékból, bármit is nevez meg Ön. Pénzről itt nincs szó."
+      },
+      "view": {
+        "game": "A két hármas, a játék dobásai és a válasz által nyert játékok aránya",
+        "first": "Az Ön hármasa",
+        "second": "A válasz",
+        "tosses": "{{game}}. játék, {{toss}} dobás",
+        "share": "A válasz által nyert játékok, %",
+        "games": "lejátszott játékok",
+        "circle": "Mind a nyolc hármas, mindegyikhez nyíl attól a hármastól, amely a legjobban veri"
+      },
+      "legend": {
+        "won": "a válasz nyerte",
+        "expected": "hosszú távon várható"
+      },
+      "play": {
+        "title": "Három megnevezése és dobás",
+        "hint": "Válassza ki a hármasát. Az oldal a szabálya szerint válaszol, de a választ Ön is megadhatja. Ezután dobjon egyesével, vagy futtasson le sok játékot.",
+        "one": "Egy dobás",
+        "other": "Más dobások",
+        "caption": "Fent a két hármas, közöttük az állás játékokban. A játékot eldöntő három dobás színes keretet kap. Hosszú játékoknál az első dobások nem látszanak.",
+        "first": "Az Ön hármasa",
+        "second": "A válasz",
+        "games": "Lejátszott játékok",
+        "status": {
+          "running": "Futnak a játékok.",
+          "start": "{{game}}. játék: még nem volt dobás.",
+          "open": "{{game}}. játék, {{toss}} dobás: még egyik hármas sem jelent meg.",
+          "first": "{{game}}. játék, {{toss}} dobás: megjelent {{row}}, Ön nyert. Állás: Ön {{you}}, a válasz {{other}}.",
+          "second": "{{game}}. játék, {{toss}} dobás: megjelent {{row}}, a válasz nyert. Állás: Ön {{you}}, a válasz {{other}}."
+        }
+      },
+      "figures": {
+        "won": "A válasz nyerte",
+        "chance": "Hosszú távon várható",
+        "drawn": "Dobás játékonként eddig",
+        "length": "Dobás játékonként, várható",
+        "wait_first": "Dobás, amíg az Ön hármasa egymagában kijön",
+        "wait_second": "Dobás, amíg a válasz egymagában kijön"
+      },
+      "sweet": {
+        "answer": "A szabály: vegye a középső érme ellentettjét, és tegye mögé a másik első két érméjét. Így lesz ebből: FFÍ, ez: ÍFF. Ez a hármas legalább kétszer olyan gyakran jön ki előbb, három egyforma érme ellen pedig hétszer olyan gyakran.",
+        "caption": "Minden nyíl a legjobb választól ahhoz a hármashoz vezet, amelyet megver. Mellette áll, hány játékot nyer minden elveszítettre. A két fenti hármas színes keretet kapott.",
+        "why": "A válasz utolsó két érméje az Ön hármasának első két érméje. A FFÍ hármashoz előbb két fej kell. Ha előtte akár egyszer is írás esett, az első két fej előtt írás áll, és a ÍFF már készen van. Ön csak akkor nyer, ha mindjárt az első két dobás fej, tehát négy játékból egyszer.",
+        "opposite": "Elöl az Ön középső érméjének ellentettje áll. Így a válasz vége sosem egyben a saját eleje, és az Ön utolsó két érméje sosem a válasz első két érméje. Mindkettő csökkentené a válasz esélyeit, ahogy a háttérben álló képlet mutatja.",
+        "circle": "Ezért nincs legjobb hármas. Vesztes és győztes sorban: FFÍ és ÍFF, ÍFF és ÍÍF, ÍÍF és FÍÍ, majd FÍÍ és megint FFÍ. Aki elsőként nevez meg hármast, a legjobb válasz ellen három játékból legfeljebb egyet nyer."
+      },
+      "model": {
+        "intro": "Ebben a modellben az érme szabályos, és egyik dobás sem függ az előzőtől. Addig dobunk, amíg a két hármas egyike meg nem jelenik.",
+        "rule": "A B válasz az A hármasra: a középső érme ellentettje, majd az első két érme. Az A harmadik érméje a szabályban nem játszik szerepet.",
+        "series": "A FFÍ csak akkor nyer a ÍFF ellen, ha az első írás előtt legalább két fej jön: FFÍ, FFFÍ, FFFFÍ és így tovább. Ez együtt egynegyed.",
+        "leading": "John Conway vezérszáma azt méri, mennyire eleje az Y hármasnak az X hármas vége. Ha mindhárom érme egyezik, az 4, ha kettő, az 2, ha egy, az 1. Ami teljesül, azt összeadjuk.",
+        "odds": "Hosszú távon ennyi játékot nyer B minden olyanra, amelyet A nyer. Conway bizonyítás nélkül adta meg a képletet, mások bebizonyították.",
+        "example": "Ha A = {{first}} és B = {{second}}, akkor AA = {{aa}}, AB = {{ab}}, BB = {{bb}} és BA = {{ba}}. A válasz esélye tehát {{odds}}.",
+        "wait": "Átlagosan ennyi dobás kell, amíg egy hármas először megjelenik, ha csak rá várunk: 14 a FFF és a ÍÍÍ, 10 a FÍF és a ÍFÍ, 8 a másik négy esetében.",
+        "wait_misleads": "A várakozás azonban nem dönti el, ki nyer. Egymagában a FFÍ és a ÍFF is 8 dobást kíván, és mégis 3 : 1 az esély a ÍFF javára. Egymagában a FÍF 10 dobást kíván, a ÍFF csak 8-at, egymás ellen mégis egyforma gyakran nyernek.",
+        "history": "Walter Penney 1969-ben mutatta be a játékot a Journal of Recreational Mathematics lapjain, mindössze tízsoros szövegben. Martin Gardner 1974-ben részletesebben írta le a Scientific Americanben.",
+        "dice_link": "Ennél a négy kockánál is az nyer, aki másodikként választ:",
+        "runs_link": "Miben különböznek a valódi dobások a kitaláltaktól:"
+      },
+      "symbols": {
+        "A": "az elsőként megnevezett hármas",
+        "B": "a rá adott válasz",
+        "abc": "az A három érméje, mindegyik fej vagy írás",
+        "opposite": "a b ellentettje: fej helyett írás, írás helyett fej",
+        "PA": "annak esélye, hogy A jön ki előbb, egység nélkül",
+        "XY": "az X vezérszáma az Y-nal, egység nélkül",
+        "x": "az X három érméje",
+        "y": "az Y három érméje",
+        "bracket": "1, ha a zárójelben álló állítás igaz, különben 0",
+        "chances": "annak esélye, hogy A vagy B jön ki előbb, egység nélkül",
+        "numbers": "az A és a B vezérszámai önmagukkal és egymással, egység nélkül",
+        "w": "dobások száma, amíg A egymagában először kijön, átlagosan",
+        "AA": "az A vezérszáma önmagával, egység nélkül",
+        "length": "dobások száma játékonként, átlagosan"
+      },
+      "computed": {
+        "exact": "A várható értékeket nem megszámoltuk, hanem a négy vezérszámból következnek. Mind az 56 hármaspárra ellenőrizte őket egy második számítás, amely a dobásokat egyenként követi.",
+        "length": "Átlagosan ennyi ideig tart egy játék: a két hármastól függően 5–7 dobás.",
+        "drawn": "A lejátszott dobások rögzített kezdőértékű véletlengenerátorból jönnek, minden játéknak sajátjai vannak. Ha Ön más hármast nevez meg, ugyanazokat a dobásokat értékeljük újra.",
+        "left_out": "A modellben nem szerepel olyan érme, amely az egyik oldalát részesíti előnyben. Ha szinte mindig fejre esik, akár az első játékos is előnyben lehet. Hiányoznak a hosszabb sorok és a piros és fekete kártyákkal játszott változat is."
+      },
+      "coin": {
+        "heads": "F",
+        "tails": "Í"
+      }
+    },
+    "checks": {
+      "cases": {
+        "threeflips": {
+          "heads": {
+            "title": "ÍFF a játékok 87,5 %-ában veri: FFF",
+            "setting": "Az Ön hármasa: FFF. A válasz: ÍFF.",
+            "reads": "A válasz esélye a négy vezérszámból: 7, 0, 4 és 3.",
+            "why": "A három fej elleni esélyt ellenőrzi. A FFF csak akkor nyer, ha mindjárt az első három dobás fej, ez nyolc játékból egy."
+          },
+          "pair": {
+            "title": "ÍFF a játékok 75 %-ában veri: FFÍ",
+            "setting": "Az Ön hármasa: FFÍ. A válasz: ÍFF.",
+            "reads": "A válasz esélye a négy vezérszámból: 4, 1, 4 és 3.",
+            "why": "Két olyan hármas esélyét ellenőrzi, amelyek egymagukban egyforma sokáig váratnak magukra. Kézzel: 3/(3 + 1)."
+          },
+          "even": {
+            "title": "FÍÍ és ÍFÍ egyenlő",
+            "setting": "Az Ön hármasa: FÍÍ. A válasz: ÍFÍ, nem a szabály szerint választva.",
+            "reads": "A válasz esélye a négy vezérszámból: 4, 1, 5 és 2.",
+            "why": "Olyan párt ellenőriz, amelyben egyik hármas sincs előnyben. Kézzel: 3/(3 + 3)."
+          },
+          "wait": {
+            "title": "Három fejhez átlagosan 14 dobás kell",
+            "setting": "Az Ön hármasa: FFF.",
+            "reads": "A hármas önmagával vett vezérszámának kétszerese.",
+            "why": "Egy magában álló hármas várakozását ellenőrzi. Kézzel: AA = 4 + 2 + 1 = 7, tehát 14 dobás."
+          },
+          "length": {
+            "title": "FFF és ÍFF játéka átlagosan 7 dobás",
+            "setting": "Az Ön hármasa: FFF. A válasz: ÍFF.",
+            "reads": "A dobások száma játékonként, amíg a két hármas egyike kijön.",
+            "why": "Egy játék átlagos hosszát ellenőrzi. Rövidebb mindkét várakozásnál, a 14 és a 8 dobásnál, mert bármelyik hármas befejezi a játékot.",
+            "step": "A forrás olyan kifizetésekkel számol, amelyek a vezérszámok kétszeresei: 14, 0, 8 és 6. Ebből (14 · 8 − 0 · 6)/(14 + 8 − 6) = 112/16 = 7."
+          },
+          "drawn": {
+            "title": "4096 játékból FFÍ nagyjából kétharmadot nyer",
+            "setting": "Az Ön hármasa: FÍÍ. A válasz: FFÍ. 4096 játék az oldal elejének dobásaival.",
+            "reads": "A válasz által nyert játékok megszámolt aránya.",
+            "why": "A sorsolt dobásokat a 2 : 1 arányhoz méri. 4096 játéknál az arány értékének 1,1 %-ával ingadozik. Ennek háromszorosa megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "threeflips_numbers": "az A és a B vezérszámai önmagukkal és egymással, egység nélkül",
+        "threeflips_w": "dobások száma, amíg A egymagában először kijön, átlagosan",
+        "threeflips_AA": "az A vezérszáma önmagával, egység nélkül",
+        "threeflips_length": "dobások száma játékonként, átlagosan",
+        "threeflips_PB": "annak esélye, hogy B jön ki előbb, egység nélkül"
+      }
+    }
+  }
+}

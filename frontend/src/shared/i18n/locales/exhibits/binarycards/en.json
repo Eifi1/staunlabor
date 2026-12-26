@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "binarycards": {
+      "at": {
+        "cards": "Someone thinks of a number from 1 to 63. In front of them lie six cards with 32 numbers each, and they only say on which ones theirs stands. At once the magician names it.",
+        "here": "Here the cards do the magic. Think of a number and tap every card it stands on. Then watch the trick with an open number, and have one card told wrongly."
+      },
+      "view_cards": "Cards with numbers, side by side",
+      "view_sum": "The first numbers of the cards told, laid end to end, and below them a one or a nought for every card",
+      "view_pattern": "Six cards as rows, the numbers 0 to 63 as columns",
+      "view": {
+        "card": "Card {{first}}",
+        "yes": "yes",
+        "no": "no",
+        "wrong_yes": "wrong: yes",
+        "wrong_no": "wrong: no"
+      },
+      "play": {
+        "title": "Guessing numbers",
+        "hint": "Each card is called by its first number. Tap all the cards your number stands on, then have it named.",
+        "mode": "Who knows the number?",
+        "modes": {
+          "mine": "Only me",
+          "given": "Everyone"
+        },
+        "cards": "Cards",
+        "cards_hint": "With every card more, the numbers reach twice as far. If you change how many there are, your choice starts afresh.",
+        "number": "Number",
+        "number_hint": "This number is framed on every card it stands on.",
+        "slip": "Card told wrongly",
+        "slip_none": "none",
+        "name": "Name the number",
+        "draw": "Another number",
+        "cards_caption": "Coloured: cards told. The number is framed as soon as it is known. Dashed: a card told wrongly.",
+        "sum_caption": "The first numbers of the cards told, laid end to end. Below, 1 for yes and 0 for no. The mark shows an open number.",
+        "tiles": {
+          "largest": "largest number",
+          "each": "numbers per card",
+          "found": "sum of the first numbers",
+          "off": "sum minus number",
+          "count": "cards with the number",
+          "alike": "numbers on as many cards"
+        },
+        "status": {
+          "think": "Think of a number from 1 to {{largest}} and tap every card it stands on.",
+          "tapped": "Cards tapped: {{told}}. Is that all? Then have the number named.",
+          "named": "Your number is {{found}}, provided you forgot no card and tapped none too many.",
+          "single": "{{number}} stands on one card only, and that card begins with it.",
+          "sum": "{{number}} stands on the cards {{told}}. Together that makes {{found}}.",
+          "nothing": "Card {{slip}} is missing, so no card is told at all. Only in this way does a mistake show: every number stands on at least one card.",
+          "wrong": "Card {{slip}} is told wrongly. The sum is {{found}} instead of {{number}}, off by exactly {{slip}}."
+        }
+      },
+      "sweet": {
+        "answer": "Every number from 1 to 63 can be added up from 1, 2, 4, 8, 16 and 32 in exactly one way, if none is taken twice: 37, for example, from 32, 4 and 1. Card 4 holds exactly the numbers that need the 4 for this, and so it is with every card. Whoever names their cards names the parts of the sum. The magician only adds up the first numbers.",
+        "caption": "Six cards as rows, the numbers 0 to 63 as columns. Filled means: the number stands on the card. No two columns are alike. The framed one is 37.",
+        "binary": "Read the column of 37 from top to bottom, filled as 1 and empty as 0: 100101. That is 37 written with twos instead of tens, and that is how a computer stores it. The yeses and noes already are the whole number.",
+        "more": "Six times yes or no makes 64 patterns: the numbers 1 to 63 and “on no card”. Every card more doubles that. Ten fingers, stretched or bent, count to 1023 in this way. Twenty cards would reach beyond a million, but each would hold more than half a million numbers.",
+        "to_halving": "Here too yes and no are enough, but each question depends on the last answer:"
+      },
+      "model": {
+        "intro": "The first numbers double from card to card: 1, 2, 4, 8, 16, 32. Every number up to 63 can be put together from them, and each in one way only, if none is taken twice.",
+        "sum": "Every number is a sum of first numbers, each taken once at most. For 37 they are 32, 4 and 1.",
+        "digit": "A number stands on a card if that card’s first number fits into it whole an odd number of times. 4 fits nine times into 37, so 37 stands on card 4. 8 fits four times, so it does not stand on card 8.",
+        "largest": "All first numbers together make one less than the next one that would follow. For six cards that is 63.",
+        "only": "Why in one way only? 1, 2, 4, 8 and 16 make 31 together. So a number from 32 on needs the 32, and a smaller one has no room for it. The rest goes on the same way with 16, all the way down to 1.",
+        "slip": "If one card is told wrongly, its first number is missing from the sum or is in it when it should not be. If someone with 37 forgets card 4, the answer is 33. The cards do not notice, for 33 is one of their numbers too.",
+        "to_hamming": "A seventh card with all the numbers that stand on one, three or five of the six would give away that one card is told wrongly. Which one it is, several such tests find out:",
+        "leibniz": "In 1703 Leibniz described how to reckon with 0 and 1 alone. With it he explained why one number each of 1, 2, 4, 8 and so on is enough for all numbers below the double of the largest. Assayers of metal got by with few weights in this way. In the columns of his table he also saw the pattern of the cards: 01, then 0011, then 00001111, over and over again.",
+        "to_adder": "Switches reckon with the same ones and noughts:"
+      },
+      "computed": {
+        "cards": "The page goes through all numbers from 1 to the largest and divides each by the card’s first number, leaving out the remainder. If the result is odd, the number goes on the card. The magician need not work this out and only adds up.",
+        "alike": "So many numbers stand on exactly m of K cards. 37 stands on three of the six, as 20 numbers do in all. So how many cards there are does not give a number away. Which ones they are does.",
+        "left_out": "Left out is what belongs to the show: the talk, shuffled cards, numbers in disorder. If the first number no longer stands in front, it can still be found, for it is the smallest on its card."
+      },
+      "symbols": {
+        "n": "number thought of",
+        "b": "1 if the number stands on the card, otherwise 0: b₀ for card 1, b₅ for card 32",
+        "bk": "1 if the number stands on the card whose first number is 2ᵏ, otherwise 0",
+        "k": "place of the card, counted from 0",
+        "floor": "rounded down to a whole number",
+        "mod": "remainder on dividing by 2: 1 for odd numbers, 0 for even ones",
+        "K": "number of cards",
+        "found": "number that comes out",
+        "k_wrong": "place of the card told wrongly, counted from 0",
+        "A": "how many numbers stand on as many cards",
+        "m": "number of cards the number stands on",
+        "factorial": "factorial: 3! is 3 · 2 · 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "binarycards": {
+          "places": {
+            "title": "100101 is 37",
+            "setting": "Six cards, number 37, everything told rightly.",
+            "reads": "A number made of ones and noughts is the sum of the powers of two at which a 1 stands.",
+            "why": "Tests the sum on the example Wikipedia works out: 37."
+          },
+          "leibniz": {
+            "title": "Leibniz’s 13 from eight, four and one",
+            "setting": "Four cards, number 13, everything told rightly.",
+            "reads": "Leibniz, 1703: 1101 or 13 is the sum of eight, four and one.",
+            "why": "Tests the sum on an example more than three hundred years old: 13."
+          },
+          "largest": {
+            "title": "Five cards reach to 31",
+            "setting": "Five cards.",
+            "reads": "1, 2, 4, 8 and 16 together, one less than the double of 16.",
+            "why": "Tests the largest number against the published sum: 31."
+          },
+          "half": {
+            "title": "Every card holds half of them",
+            "setting": "Six cards.",
+            "reads": "Every card carries exactly 32 of the numbers from 1 to 63.",
+            "why": "Tests how the page fills the cards. Of the 64 numbers from 0 on it is half: 32."
+          },
+          "slip": {
+            "title": "A card forgotten: 33 instead of 37",
+            "setting": "Six cards, number 37, card 4 told wrongly.",
+            "reads": "The sum without the 4.",
+            "why": "Tests that a mistake changes the sum by exactly the card’s first number: 33.",
+            "step": "In 100101 the 1 in the place of the 4 becomes a 0. That leaves 32 and 1."
+          },
+          "alike": {
+            "title": "Twenty numbers stand on three cards",
+            "setting": "Six cards, number 37.",
+            "reads": "So many numbers of six ones or noughts have exactly three ones.",
+            "why": "Tests the binomial coefficient against a count by hand: 20.",
+            "step": "The source gives the binomial coefficient for ten places with three ones. For six places: 6 · 5 · 4 ways to choose three cards one after another, divided by their 3 · 2 · 1 orders."
+          }
+        }
+      },
+      "symbols": {
+        "binarycards_n": "number thought of",
+        "binarycards_found": "number that comes out",
+        "binarycards_N": "largest number on the cards",
+        "binarycards_E": "numbers on one card",
+        "binarycards_A": "numbers on as many cards"
+      }
+    }
+  }
+}

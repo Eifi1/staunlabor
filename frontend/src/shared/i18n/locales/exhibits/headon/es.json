@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "headon": {
+      "at": {
+        "road": "En una carretera, dos coches van directos el uno contra el otro. Debajo, un coche igual al suyo va contra un muro rígido. Todo sigue el mismo reloj.",
+        "you": "Usted elige la masa y la velocidad de los dos, y la velocidad del coche contra el muro. ¿Qué impacto es más duro para su coche?"
+      },
+      "view_crash": "Arriba, dos coches que chocan; abajo, su coche contra un muro",
+      "view_line": "Las velocidades de los dos coches y del amasijo en una línea",
+      "view_bars": "Lo que absorbe el frontal de un coche en tres impactos",
+      "scene": {
+        "wall": "muro rígido"
+      },
+      "bars": {
+        "each": "A {{speed}} cada uno, de frente: un frontal",
+        "single": "Contra el muro a {{speed}} km/h",
+        "twice": "Contra el muro a {{twice}} km/h",
+        "caption": "Chocan dos coches iguales: cada frontal absorbe tanta energía como contra el muro a la misma velocidad. Al doble de velocidad es cuatro veces más."
+      },
+      "line": {
+        "axis": "Velocidad en km/h, positiva a la derecha",
+        "own": "su coche: en {{change}} km/h",
+        "other": "el otro: en {{change}} km/h",
+        "caption": "Puntos: los dos coches antes del impacto. La raya vertical, visible tras el impacto, son los dos coches unidos. Si a un coche lo empujan hacia atrás, su velocidad cambia en más de lo que llevaba."
+      },
+      "play": {
+        "title": "Hágalos chocar",
+        "hint": "Primero déjelos chocar con los valores de la página. Después busque la velocidad contra el muro que sea igual de dura. Luego haga más pesado el otro coche.",
+        "match": "Muro igual de duro",
+        "caption": "Ralentizado 25 veces, todo a la misma escala. Arriba a la izquierda está su coche; abajo, el mismo contra el muro. El dibujo no pliega ningún frontal más de 1 m; las cifras siguen.",
+        "own_kg": "Masa de su coche",
+        "own_kmh": "Velocidad de su coche",
+        "other_kg": "Masa del otro",
+        "other_kg_hint": "Por encima de 3500 kg se dibuja como camión.",
+        "other_kmh": "Velocidad del otro",
+        "other_kmh_hint": "0 significa que está aparcado, sin frenos.",
+        "wall_kmh": "Velocidad contra el muro",
+        "wall_kmh_hint": "El muro no cede.",
+        "tiles": "Después del impacto",
+        "own_change": "Cambio de velocidad de su coche",
+        "own_kj": "Energía en su frontal",
+        "own_crush": "Su frontal se acorta",
+        "other_change": "Cambio de velocidad del otro",
+        "other_kj": "Energía en el otro frontal",
+        "other_crush": "El otro frontal se acorta",
+        "wall_kj": "Contra el muro: energía en el frontal",
+        "wall_crush": "Contra el muro: el frontal se acorta",
+        "status": {
+          "ready": "Los tres coches están listos.",
+          "runs": "Están en marcha y los frontales van a plegarse.",
+          "changes": "La velocidad de su coche cambia en {{own}} km/h; la del otro, en {{other}} km/h.",
+          "stands": "Los coches unidos se quedan prácticamente donde se encontraron.",
+          "onward": "Los coches unidos siguen a {{drift}} km/h en la dirección de usted.",
+          "back": "Los coches unidos van a {{drift}} km/h contra la dirección de usted.",
+          "same": "Contra el muro a {{wall}} km/h, el golpe para su coche es igual de duro en este modelo.",
+          "nearly": "Contra el muro a {{wall}} km/h, el golpe para su coche es casi igual de duro.",
+          "harder": "Contra el muro a {{wall}} km/h, su frontal tiene que absorber {{times}} veces esa energía.",
+          "gentler": "Contra el muro a {{wall}} km/h es más suave para su coche: en el choque con el otro, su frontal absorbe {{times}} veces esa energía."
+        }
+      },
+      "model": {
+        "intro": "En este modelo los dos coches se enganchan y después se mueven como uno solo. La cantidad de movimiento (masa por velocidad) se conserva. Lo que viene de la izquierda cuenta como positivo; lo que viene de la derecha, como negativo.",
+        "wreck": "La suma de las dos cantidades de movimiento, dividida entre la masa total, da la velocidad de los coches unidos. Si pesan lo mismo y van igual de rápido, se anulan y todo queda parado.",
+        "changes": "Esto es lo que cambia la velocidad de cada coche. En el cambio propio cuenta la masa del otro: cuanto más pesado es, mayor es el cambio.",
+        "numbers": "Dos coches de 1400 kg a 50 km/h cada uno: cada uno cambia su velocidad en 50 km/h, de 50 a 0. Contra el muro a 50 km/h es igual. También quien va a 100 km/h contra un coche igual aparcado cambia solo en 50 km/h, porque el otro se desliza con él.",
+        "lighter": "Si un coche es más ligero, el golpe es más duro para él. Con 1000 kg contra 2000 kg a 50 km/h cada uno, son 66,7 km/h para el ligero y 33,3 km/h para el pesado. Contra un camión de 12 t son 87,0 km/h para un coche de 1800 kg y 13,0 km/h para el camión.",
+        "energy": "Esta es la energía de movimiento que se pierde en el impacto. En este modelo la absorben entera los dos frontales.",
+        "share": "A 50 km/h cada uno y con 1400 kg son 270 kJ, repartidos entre dos frontales: 135 kJ para cada uno. Contra el muro a 100 km/h un solo frontal tiene que absorber 540 kJ, cuatro veces más.",
+        "to_airbag": "Cómo frenan a la persona la zona de deformación y el cinturón lo muestra otra pieza:"
+      },
+      "computed": {
+        "intro": "Para las velocidades basta la cantidad de movimiento. Para que la película sepa cuánto se pliega un frontal hay que suponer algo sobre su rigidez.",
+        "front": "La suposición: un frontal empuja con más fuerza cuanto más plegado está, como un muelle que no rebota. Así el plegado transcurre como un cuarto de oscilación.",
+        "stiff": "La rigidez viene de un único ensayo de la agencia estadounidense NHTSA: tras dar contra un muro a 56,66 km/h, un coche era 44,7 cm más corto. También se supone que, a igual velocidad, todos los coches ceden lo mismo contra el muro, así que uno pesado tiene el frontal más rígido. Resultan 39 cm a 50 km/h y 79 cm a 100 km/h, y el plegado dura siempre 45 ms.",
+        "each": "Con estas suposiciones, cada frontal absorbe exactamente lo mismo que si su coche fuera contra un muro a la velocidad en que cambia. Para dos coches iguales no hacen falta: basta que sean iguales.",
+        "source": "Las fórmulas y los ejemplos del camión están en Leonard Evans, «Traffic Safety» (2004). También él dice que dos coches iguales que chocan se ven casi como uno solo que va contra un espejo delante de un muro.",
+        "left_out": "Se deja fuera: el rebote, la frenada, el rozamiento de la carretera tras el impacto, los choques oblicuos o descentrados, los frontales que se montan uno sobre otro y el final de la zona de deformación. Los coches reales penetran uno en otro y salen girando, por eso nunca es exactamente como contra el muro. Esta página no dice lo que aguanta una persona."
+      },
+      "sweet": {
+        "mirror": "Imagine una pared fina entre dos coches iguales. Los dos lados la empujan con la misma fuerza, así que no se mueve. Puede quitarla o hacerla de hormigón: para cada coche es lo mismo que un muro a su propia velocidad.",
+        "hundred": "Entonces, ¿de dónde salen los 100? A esa velocidad se acercan el uno al otro. Pero también hay dos frontales que se pliegan. El muro no ayuda: allí un solo frontal tiene que absorberlo todo.",
+        "unequal": "Si las masas son distintas, la pared imaginada viaja con los coches unidos. Vista desde ella, cada coche va contra un muro quieto a la velocidad en que cambia, así que el ligero va más rápido. Solo contra algo muchísimo más pesado se llega cerca de 100 yendo a 50 cada uno."
+      },
+      "symbols": {
+        "V": "velocidad de los coches unidos",
+        "m1": "masa de su coche",
+        "m2": "masa del otro coche",
+        "v1": "velocidad de su coche antes del impacto",
+        "v2": "velocidad del otro, en sentido contrario",
+        "dv1": "cambio de velocidad de su coche",
+        "dv2": "cambio de velocidad del otro coche",
+        "E": "energía de movimiento perdida",
+        "mu": "masa reducida, calculada con las dos masas",
+        "F": "fuerza con que empuja el frontal",
+        "k": "rigidez del frontal",
+        "x": "cuánto está plegado el frontal",
+        "omega": "medida de lo rápido que se pliega",
+        "m": "masa de un coche",
+        "dv": "cambio de velocidad de este coche",
+        "t": "tiempo desde el contacto",
+        "E1": "energía en su frontal",
+        "E2": "energía en el otro frontal"
+      }
+    },
+    "checks": {
+      "cases": {
+        "headon": {
+          "forty": {
+            "setting": "Dos coches iguales a 40 km/h cada uno.",
+            "title": "Coches iguales: 40 km/h",
+            "reads": "Cuánto cambia la velocidad de su coche.",
+            "why": "Comprueba lo esencial de la página: el cambio es la velocidad propia, no la suma."
+          },
+          "truck": {
+            "setting": "1800 kg contra un camión de 12 t, a 50 km/h cada uno.",
+            "title": "Contra el camión: 87,0 km/h",
+            "reads": "Cuánto cambia la velocidad del coche.",
+            "why": "Comprueba masas distintas con el ejemplo del libro. Calculado son 86,96."
+          },
+          "small": {
+            "setting": "900 kg contra un camión de 12 t, a 50 km/h cada uno.",
+            "title": "El coche de la mitad de masa: 93,0 km/h",
+            "reads": "Cuánto cambia la velocidad del coche.",
+            "why": "Comprueba que el coche más ligero sale peor parado. Calculado son 93,02."
+          },
+          "double": {
+            "setting": "1000 kg contra 2000 kg, a 40 millas por hora cada uno (64,4 km/h).",
+            "title": "La mitad de masa: 53 millas por hora",
+            "reads": "Cuánto cambia la velocidad del coche más ligero.",
+            "why": "Comprueba la relación de dos a uno con una segunda fuente. Redondea a millas enteras; calculado son 53,3."
+          },
+          "parked": {
+            "setting": "A 100 km/h contra un coche igual aparcado.",
+            "title": "El coche aparcado: 50 km/h",
+            "reads": "Cuánto cambia la velocidad de su coche.",
+            "why": "Comprueba que solo cuenta la velocidad con que se acercan.",
+            "step": "La fuente dice que este impacto equivale al de dos a 50 cada uno. Allí cada coche se detiene, así que su velocidad cambia en 50 km/h."
+          },
+          "energy": {
+            "setting": "Dos coches de 1400 kg a 50 km/h cada uno.",
+            "title": "En los dos frontales: 270 kJ",
+            "reads": "Cuánta energía absorben los dos frontales juntos.",
+            "why": "Comprueba que las partes de los dos frontales suman la energía de movimiento perdida.",
+            "step": "La masa reducida es 1400 · 1400/2800 = 700 kg. Los dos se acercan a 100 km/h, que son 27,78 m/s. Eso da 270,1 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "headon_m1": "masa de su coche",
+        "headon_m2": "masa del otro coche",
+        "headon_v1": "velocidad de su coche antes del impacto",
+        "headon_v2": "velocidad del otro, en sentido contrario",
+        "headon_dv1": "cambio de velocidad de su coche",
+        "headon_E": "energía de movimiento perdida",
+        "headon_mu": "masa reducida, calculada con las dos masas"
+      }
+    }
+  }
+}

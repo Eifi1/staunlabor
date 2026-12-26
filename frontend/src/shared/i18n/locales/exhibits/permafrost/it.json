@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "permafrost": {
+      "at": {
+        "meadow": "Un prato dell’estremo nord, in sezione. D’inverno è coperto di neve e il suolo è duro di gelo. D’estate cresce l’erba e il suolo si scioglie dall’alto, ma solo per un tratto.",
+        "you": "Lei fa scorrere l’anno e sceglie quanto è fredda l’aria e quanto freddo invernale lascia passare la neve. A destra vede lo stesso suolo fino a un chilometro di profondità. Provi a far sparire il permafrost senza scaldare l’aria."
+      },
+      "view_ground": "Un prato in sezione: a sinistra i primi metri, a destra il primo chilometro, marrone il suolo sciolto e azzurro quello gelato",
+      "view_year": "Fin dove il suolo è sciolto e gelato, da gennaio a dicembre",
+      "view_snow": "Profondità del permafrost secondo la parte di freddo invernale che la neve lascia passare",
+      "scene": {
+        "air": "Aria {{air}} °C",
+        "thawed": "sciolto",
+        "frozen": "gelato",
+        "for_good": "gelato tutto l’anno",
+        "never": "non gela mai",
+        "frost_to": "gelato fino a {{base}} m",
+        "no_frost": "niente permafrost"
+      },
+      "play": {
+        "title": "Un prato lungo l’anno",
+        "hint": "L’anno scorre a 30 giorni al secondo. Il permafrost profondo, a destra, salta subito allo stato adatto al Suo clima. In realtà gli servono moltissimi millenni.",
+        "caption": "A sinistra i primi metri, a destra il primo chilometro. La linea tratteggiata mostra fin dove il suolo si scioglie e rigela ogni anno. Meno freddo la neve lascia passare, più è disegnata spessa; non è in scala.",
+        "bare": "Senza neve",
+        "deep_snow": "Molta neve",
+        "soil": "Suolo",
+        "soils": {
+          "peat": "Torba",
+          "silt": "Limo",
+          "gravel": "Ghiaia"
+        },
+        "snow": "Freddo invernale che attraversa la neve",
+        "snow_hint": "100 % significa suolo nudo. Nel nord del Canada la mediana misurata è del 29 %, e un quarto dei valori è del 15 % o meno. Il pulsante «Molta neve» imposta il 15 %.",
+        "mean": "Aria, media dell’anno",
+        "mean_hint": "La media di tutto l’anno, estate e inverno insieme.",
+        "swing": "Distanza di estate e inverno dalla media",
+        "swing_hint": "A metà luglio fa di tanto più caldo della media annua, e a metà gennaio di tanto più freddo.",
+        "day": "Giorno dell’anno",
+        "day_hint": "Giorni da Capodanno. Nel disegno: {{date}}. Appena regola qualcosa qui, l’anno si ferma.",
+        "status": {
+          "for_good": "In questo modello il suolo d’estate si scioglie fino a {{layer}} m. Sotto resta gelato tutto l’anno, fino a {{base}} m di profondità.",
+          "always": "In questo modello il suolo non si scioglie mai. È gelato dalla superficie fino a {{base}} m di profondità.",
+          "winter": "Niente permafrost: in questo modello l’inverno gela il suolo fino a {{layer}} m, e l’estate lo scioglie di nuovo del tutto.",
+          "edge": "Proprio al limite: {{layer}} m si sciolgono e gelano ogni anno. Sotto, il suolo di questo modello è quasi esattamente a 0 °C.",
+          "never": "In questo modello il suolo non gela mai: nemmeno d’inverno si scende sotto 0 °C."
+        },
+        "tiles": "In cifre",
+        "thawed_tile": "Sciolto in questo giorno, dall’alto",
+        "frozen_tile": "Rigelato in questo giorno, dall’alto",
+        "layer_tile": "Si scioglie e gela ogni anno",
+        "base_tile": "Il permafrost arriva fino a",
+        "base_none": "niente permafrost",
+        "top_tile": "Media annua sotto questo strato",
+        "warmth_tile": "Calore dell’estate",
+        "cold_tile": "Freddo dell’inverno sotto la neve",
+        "least_tile": "Per il permafrost la neve deve lasciar passare",
+        "least_none": "qui non c’è nemmeno senza neve"
+      },
+      "year": {
+        "depth": "Profondità",
+        "caption": "Lo stesso lungo tutto l’anno: marrone sciolto, azzurro gelato. In autunno il suolo si richiude dall’alto, mentre sotto resta aperto ancora per un po’. La linea verticale è il giorno del disegno sopra."
+      },
+      "snow": {
+        "depth": "Profondità",
+        "share": "Freddo invernale attraverso la neve (%)",
+        "frozen": "resta gelato",
+        "thawed": "non gelato",
+        "caption": "Il permafrost con il clima e il suolo con cui la pagina inizia: a sinistra molta neve, a destra suolo nudo. Se passa meno del 24 % del freddo invernale, in questo modello non c’è."
+      },
+      "model": {
+        "what": "Il permafrost è suolo che resta sotto 0 °C per almeno due anni di seguito. Di solito non è ghiaccio puro, ma terra o roccia comune in cui l’acqua è gelata.",
+        "warmth_intro": "Quanto calore porta un’estate? Si sommano, giorno per giorno, i gradi sopra lo zero: dieci giorni a 8 °C fanno 80 gradi-giorno. Il freddo dell’inverno si conta allo stesso modo.",
+        "warmth": "Nel modello l’aria segue una curva a coseno, più calda a metà luglio. Con il clima iniziale della pagina si raccolgono 896 gradi-giorno di calore e 3086 di freddo.",
+        "thaw_intro": "Questo calore fonde il ghiaccio del suolo dall’alto in basso. La sua via attraversa lo strato già sciolto.",
+        "thaw": "La profondità cresce con la radice quadrata del calore. Meglio il suolo conduce e meno acqua contiene, più in profondità si scioglie. Con il clima iniziale risultano 0,76 m nella torba, 1,26 m nel limo e 1,96 m nella ghiaia. Nel calcolo un giorno vale 86 400 secondi.",
+        "to_ice": "Il ghiaccio di un lago si ispessisce secondo la stessa legge:",
+        "below_intro": "Se il suolo sotto questo strato resta gelato lo decide l’inverno. Deve prima rigelare ciò che l’estate ha sciolto, e solo quel che avanza raffredda il suolo sottostante.",
+        "below": "La temperatura media annua sotto lo strato. L’estate conta meno dell’inverno, perché il suolo gelato conduce meglio di quello sciolto, nel limo di circa un quinto. Se il risultato supera 0 °C, non c’è permafrost; allora l’estate scioglie tutto lo strato dell’inverno e la pagina calcola a ruoli scambiati.",
+        "deep_intro": "Fin dove arriva il permafrost? Dall’interno della Terra sale di continuo un po’ di calore. Perciò verso il basso fa più caldo, e a un certo punto si torna a 0 °C.",
+        "deep": "Più fa freddo sotto il prato e meglio il terreno conduce, più in basso arriva il gelo. Con il clima iniziale sono −2,2 °C e 135 m. Per il terreno profondo valgono sempre i dati di Prudhoe Bay, in Alaska, qualunque suolo scelga in superficie.",
+        "bay": "Prudhoe Bay si trova sull’Oceano Artico. Lì le perforazioni hanno trovato permafrost fino a circa 600 m di profondità. Con i valori misurati sul posto la formula dà 666 m, un po’ troppo; gli autori stessi la dicono approssimata. Lì il permafrost è insolitamente profondo perché il terreno conduce molto bene il calore. Altrove, a parità di freddo, spesso arriva meno in basso.",
+        "time": "In alto e in basso i tempi sono diversi. Lo strato che si scioglie ogni anno segue subito un’estate più calda. Il gelo profondo richiede millenni: secondo un calcolo, a Prudhoe Bay ci è voluto oltre mezzo milione di anni perché arrivasse così in basso. È quindi un resto di tempi più antichi, e la cifra della pagina vale per un clima che resta uguale molto a lungo.",
+        "to_cellar": "Come l’estate e l’inverno scendono nel suolo quando nulla vi gela:",
+        "left_out": "Mancano diverse cose. Il calore che il suolo stesso immagazzina frenerebbe un po’ il disgelo, quindi le profondità sono piuttosto eccessive. D’estate la superficie è considerata calda come l’aria; nel nord del Canada la mediana misurata è solo il 79 % del calore, e così il suolo si scioglie circa un decimo meno in profondità. Mancano anche gli strati di suoli diversi, l’acqua che si infiltra, i pendii, i laghi e il gelo dal basso."
+      },
+      "computed": {
+        "front_intro": "A che velocità scende il confine tra sciolto e gelato? Il calore che arriva attraverso lo strato sciolto fonde ghiaccio al suo bordo inferiore.",
+        "front": "A sinistra il calore che la fusione richiede ogni secondo, a destra quello che arriva. Spessore doppio significa velocità dimezzata. Sommando il calore giorno per giorno si ottiene la radice quadrata dello sfondo matematico. L’equazione prende il nome da Josef Stefan.",
+        "solved": "In autunno ricomincia tutto, con freddo invece di calore e la conducibilità del suolo gelato. Un nuovo confine di gelo scende dall’alto fino a raggiungere il permafrost. In realtà lo strato gela anche dal basso.",
+        "numbers": "Tutte le cifre seguono direttamente da queste formule, senza passi temporali. Conducibilità e contenuto d’acqua dei tre suoli vengono da uno studio su disgelo e gelo in luoghi della Cina, in parte misurati lì, in parte da tabelle; la torba vi conduce 0,79 sciolta e 1,38 gelata, in W/(m·K)."
+      },
+      "sweet": {
+        "brake": "Perché il disgelo si frena da solo. Il calore deve attraversare tutto ciò che è già sciolto. Più questo strato è spesso, più lentamente il calore arriva in basso: per una profondità doppia ne serve quattro volte tanto. Con il clima iniziale, nel modello l’estate finisce dopo 1,26 m.",
+        "balance": "Ma perché sotto resti gelato, d’inverno deve entrare abbastanza freddo da rigelare quello strato, e un po’ di più. È proprio qui che interviene la neve.",
+        "snow": "La neve è una coperta: d’inverno tiene caldo il suolo, e d’estate non c’è più. Con la stessa aria e lo stesso suolo, senza neve il gelo nel modello arriva alla lunga fino a 393 m. Se la neve lascia passare il 29 % del freddo, restano 27 m. Al 15 % il suolo d’inverno gela solo fino a 0,99 m e d’estate si scioglie di nuovo del tutto.",
+        "soil": "Anche il suolo fa la sua parte. Gelata, la torba conduce il calore molto meglio che sciolta, così d’inverno il calore esce più facilmente di quanto entri d’estate. Sotto torba nuda, nel modello il suolo resta gelato perfino con una media annua dell’aria di 0,5 °C (con estate e inverno a 15 K da essa)."
+      },
+      "symbols": {
+        "It": "calore dell’estate: gradi sopra zero, sommati su tutti i giorni",
+        "If": "freddo dell’inverno: gradi sotto zero, sommati su tutti i giorni",
+        "P": "un anno, 365 giorni",
+        "A": "distanza di estate e inverno dalla media annua",
+        "Tm": "media annua dell’aria",
+        "a": "mezza estate come angolo, l’anno intero è 2π",
+        "kt": "conducibilità termica del suolo sciolto",
+        "kf": "conducibilità termica del suolo gelato",
+        "xi": "profondità fino a cui il suolo si scioglie d’estate",
+        "L": "calore necessario per fondere un chilogrammo di ghiaccio",
+        "phi": "parte d’acqua nel volume del suolo",
+        "rho": "densità dell’acqua",
+        "n": "parte del freddo invernale che la neve lascia passare",
+        "Tu": "temperatura media annua sotto lo strato che si scioglie e gela",
+        "z": "profondità fino a cui il suolo resta gelato",
+        "K": "conducibilità termica del terreno gelato in profondità, 3,37 W/(m·K)",
+        "q": "calore dall’interno della Terra, 0,055 W/m²",
+        "x": "profondità sciolta in questo momento",
+        "t": "tempo",
+        "T": "temperatura in superficie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "permafrost": {
+          "warmth": {
+            "title": "Il calore di un’estate",
+            "setting": "Limo, media annua di −3 °C, estate e inverno a 15 K da essa, senza neve.",
+            "reads": "Tutti i gradi sopra zero, sommati giorno per giorno. La fonte dà 1230 gradi-giorno per esattamente questo andamento.",
+            "why": "Verifica quanto calore la pagina attribuisce a un’estate."
+          },
+          "depth": {
+            "title": "Fin dove scioglie quell’estate",
+            "setting": "Limo, media annua di −3 °C, estate e inverno a 15 K da essa, senza neve.",
+            "reads": "L’equazione di Stefan con 1230 gradi-giorno e il limo della pagina, con 455 kg d’acqua per metro cubo: 1,47 m.",
+            "why": "Verifica la profondità di cui tratta la pagina, compresa la conversione dei giorni in secondi."
+          },
+          "below": {
+            "title": "Più freddo che in superficie",
+            "setting": "Limo, media annua di −3 °C, estate e inverno a 15 K da essa, senza neve.",
+            "reads": "In superficie la media annua è −3 °C, sotto lo strato −3,6 °C, perché l’estate conta solo per 1,55/1,87 = 0,829.",
+            "why": "Verifica la temperatura che decide del permafrost."
+          },
+          "prudhoe": {
+            "title": "Il gelo profondo a Prudhoe Bay",
+            "setting": "Media annua di −10,9 °C, estate e inverno a 10 K da essa, senza neve. Così nulla si scioglie, e la media della superficie vale anche sotto.",
+            "reads": "Con i valori medi della fonte, la sua approssimazione dà 666 m. Nelle perforazioni il ghiaccio finiva a circa 600 m.",
+            "why": "Verifica come la pagina passa dal freddo alla profondità del permafrost, e mostra quanto è approssimativo."
+          },
+          "snow": {
+            "title": "Quando la neve è troppa",
+            "setting": "Limo, media annua di −6 °C, estate e inverno a 16 K da essa, la neve lascia passare il 24 %.",
+            "reads": "Con il 24,07 % del freddo invernale ce n’è appena abbastanza per rigelare ciò che l’estate ha sciolto. Un quarto dei valori misurati nel nord del Canada è del 15 % o meno.",
+            "why": "Verifica il limite in cui il permafrost scompare.",
+            "step": "La fonte dice che la parte (k_t/k_f)·I_t dell’inverno si consuma nel gelare. Se la si pone uguale a tutto il freddo n·I_f che attraversa la neve, non avanza nulla. Ricavando n si ottiene la formula sopra."
+          },
+          "peat": {
+            "title": "Gelato nonostante l’aria mite",
+            "setting": "Torba, media annua di 0,5 °C, estate e inverno a 15 K da essa, senza neve.",
+            "reads": "Sotto lo strato ci sono −1,6 °C, benché la superficie sia in media sopra zero. La fonte dice che può accadere.",
+            "why": "Verifica quanto conta il suolo stesso.",
+            "step": "La formula è nella fonte, il caso no. Vi si mettono la torba della pagina con 0,79/1,38 = 0,572, il calore di 1835 gradi-giorno dalla curva a coseno e il freddo, minore di 0,5 · 365."
+          }
+        }
+      },
+      "symbols": {
+        "permafrost_It": "calore dell’estate: gradi sopra zero, sommati su tutti i giorni",
+        "permafrost_If": "freddo dell’inverno: gradi sotto zero, sommati su tutti i giorni",
+        "permafrost_P": "un anno, 365 giorni",
+        "permafrost_A": "distanza di estate e inverno dalla media annua",
+        "permafrost_Tm": "media annua dell’aria",
+        "permafrost_a": "mezza estate come angolo, l’anno intero è 2π",
+        "permafrost_kt": "conducibilità termica del suolo sciolto",
+        "permafrost_kf": "conducibilità termica del suolo gelato",
+        "permafrost_xi": "profondità fino a cui il suolo si scioglie d’estate",
+        "permafrost_L": "calore necessario per fondere un chilogrammo di ghiaccio",
+        "permafrost_phi": "parte d’acqua nel volume del suolo",
+        "permafrost_rho": "densità dell’acqua",
+        "permafrost_n": "parte del freddo invernale che la neve lascia passare",
+        "permafrost_Tu": "temperatura media annua sotto lo strato che si scioglie e gela",
+        "permafrost_z": "profondità fino a cui il suolo resta gelato",
+        "permafrost_K": "conducibilità termica del terreno gelato in profondità, 3,37 W/(m·K)",
+        "permafrost_q": "calore dall’interno della Terra, 0,055 W/m²"
+      }
+    }
+  }
+}

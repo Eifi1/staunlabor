@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "turnedice": {
+      "view_scene": "Un bloque de hielo en el agua, visto por su extremo. Una línea gruesa marca el lado que al principio estaba arriba",
+      "view_hill": "Una curva: a qué altura está el centro del bloque sobre el centro de su parte sumergida, para cada inclinación. Una bola muestra la inclinación actual",
+      "view_trick": "Un mapa: qué bloques flotan de pie, tumbados o inclinados, según su forma y su parte sumergida",
+      "at": {
+        "block": "Un bloque largo de hielo, de 10 cm de alto y la mitad de ancho, se pone de pie en el agua. Vuelca solo y sigue flotando tumbado. Usted lo ve por su extremo.",
+        "you": "Hágalo más ancho hasta que se quede de pie. Luego gírelo con la mano y suéltelo: ¿vuelve o sigue girando?"
+      },
+      "scene": {
+        "tilt": "Inclinación: {{deg}}°"
+      },
+      "chart": {
+        "axis": "Altura de G sobre B en mm",
+        "foot": "Inclinación del bloque",
+        "caption": "El bloque se comporta como una bola sobre esta curva: busca el hoyo más cercano. Los anillos muestran dónde puede quedar en reposo. 0° es de pie, 90° tumbado."
+      },
+      "trick": {
+        "axis": "Ancho ÷ altura",
+        "foot": "Parte sumergida",
+        "ice": "hielo",
+        "stands": "de pie",
+        "leans": "flota inclinado",
+        "lies": "se tumba",
+        "both": "ambos",
+        "caption": "Por encima de la línea superior un bloque solo reposa de pie; por debajo de la inferior, solo tumbado. Lo que queda entre ambas está coloreado: a la izquierda y a la derecha valen las dos posiciones, en el centro ninguna cara plana. Muy cerca de las líneas un bloque también puede flotar algo inclinado."
+      },
+      "play": {
+        "title": "Poner el bloque en el agua",
+        "hint": "Deje volcar el bloque estrecho. Busque después el ancho con el que justo se queda de pie, y luego póngalo en el mar.",
+        "caption": "La línea gruesa estaba arriba al principio. G es el centro del bloque, B el centro de la parte sumergida. En el hielo están separados solo unos milímetros. El bloque se puede girar con el dedo, el ratón o las flechas del teclado.",
+        "upright": "Soltar de pie",
+        "kind": {
+          "fresh": "Hielo en agua dulce",
+          "sea": "Hielo en el mar",
+          "half": "La mitad de denso que el agua"
+        },
+        "turn": "Girar el bloque",
+        "width": "Ancho del bloque",
+        "width_hint": "La altura sigue siendo de 10 cm. Solo la proporción entre ambos decide qué hace el bloque.",
+        "under": "Parte sumergida",
+        "under_hint": "Es igual a la densidad del bloque dividida por la del agua: 91,7 % para el hielo en agua dulce, 89,5 % en el mar.",
+        "tilt": "Inclinación ahora",
+        "lift": "Altura de G sobre B ahora",
+        "arm": "Brazo de palanca ahora (sobre cero: vuelve)",
+        "needed": "Ancho necesario para quedar de pie",
+        "gm": "Altura metacéntrica",
+        "tip": "Vuelca tras un empujón de más de",
+        "turn_time": "Tiempo de 1° a 45°",
+        "sunk": "En reposo: centro del bloque bajo la superficie",
+        "status": {
+          "stands": "El bloque se queda de pie. Solo vuelca si se inclina más de {{tip}}°.",
+          "wide": "El bloque se queda de pie. Vuelve a esta cara mientras esté inclinado menos de 90°.",
+          "leans": "El bloque no se tiene de pie: gira {{rest}}° y flota inclinado. Solo quedaría de pie a partir de {{width}} cm de ancho.",
+          "lies": "El bloque vuelca solo y queda tumbado sobre su cara más ancha. Solo quedaría de pie a partir de {{width}} cm de ancho."
+        }
+      },
+      "sweet": {
+        "hill": "En agua dulce, un bloque de hielo sigue flotando tal como se pone si su ancho es al menos unos dos tercios de su altura. Si es más estrecho, se tumba. Lo que cuenta es a qué altura está su centro sobre el centro de la parte sumergida. En el bloque del principio son 4,15 mm de pie y la mitad tumbado. Por esos 2 mm gira 90 grados.",
+        "wide": "En todo bloque de hielo más alto que ancho, el hoyo de la posición tumbada es el más profundo. Aun así, uno de 9 cm de ancho se queda de pie, porque en medio hay una colina: solo más allá de 38 grados se baja. Un cubito de hielo aguanta sobre cualquier cara hasta que se gira 45 grados.",
+        "light": "La forma sola no basta, también cuenta la densidad. Una viga de extremo cuadrado, la mitad de densa que el agua, no flota sobre ninguna de sus caras planas: una arista apunta hacia arriba. En el modelo, ninguna cara plana aguanta en los cuadrados que tienen sumergido del 22 al 78 %. La arista apunta justo hacia arriba entre el 29 y el 71 %; si no, flotan inclinados.",
+        "melting": "En el mar, el límite para el hielo está en tres cuartos de la altura, porque el agua salada levanta el bloque un poco más. Un bloque de hielo de 7 cm de ancho se tiene de pie en agua dulce y vuelca en el mar. En el mar son sobre todo las olas las que estrechan los icebergs, hasta que se dan la vuelta."
+      },
+      "model": {
+        "intro": "En el modelo, el bloque es un prisma largo de un solo material. Solo gira sobre su eje largo y en cada momento flota tan hundido como lo exige su peso.",
+        "energy": "La energía del bloque y del agua juntos depende de una sola longitud: a qué altura está el centro G del bloque sobre el centro B de su parte sumergida. Donde esa altura es la menor de su entorno, el bloque queda en reposo. Cuánto de él está bajo el agua lo dice la proporción de las densidades, igual en toda posición.",
+        "flat": "La altura de pie y tumbado. Si el bloque es la mitad de ancho que de alto, tumbado es la mitad. Al volcar, el bloque del principio incluso sube: su centro está 4,2 cm bajo la superficie de pie y 2,1 cm tumbado. La energía viene del agua que baja a ocupar su lugar.",
+        "gm": "Con esta fuerza se endereza un bloque poco inclinado: el brazo de palanca es esta longitud por el ángulo. En construcción naval se llama altura metacéntrica. El ancho ayuda al cuadrado. Si la longitud es menor que cero, el bloque sigue girando en vez de volver.",
+        "critical": "De la condición de que la altura metacéntrica sea mayor que cero sale el ancho necesario. Para 10 cm de altura, el hielo necesita 6,76 cm en agua dulce y 7,51 cm en el mar. Un iceberg con mucha nieve es más ligero: con 850 kg/m³ necesita 0,92 de su altura.",
+        "leans": "Justo por debajo del límite el bloque todavía no se tumba. Con 6,7 cm de ancho, el hielo en agua dulce se inclina 10,5 grados y se queda así. Tan cerca del límite eso va muy despacio: al cabo de medio minuto son solo 7 grados. Justin Burton y otros lo vieron en 2012 con bloques de plástico en un tanque de agua, con inclinaciones de hasta unos 15 grados.",
+        "real": "En los mismos experimentos, todos los bloques claramente más estrechos que el límite volcaron solos. Los más anchos hubo que hacerlos pasar la colina tirando de un hilo. Eso concuerda con el modelo.",
+        "to_ship": "Cómo se endereza un barco con un peso abajo:",
+        "to_iceberg": "Cuánto de un iceberg asoma, y qué tiene que ver con las montañas:"
+      },
+      "computed": {
+        "pieces": "La superficie del agua corta del extremo del bloque un triángulo o un cuadrilátero. El centro del trozo menor da el centro B, sin ninguna aproximación. La altura z se calcula para 360 inclinaciones; donde su pendiente cambia de signo hay un hoyo o una cima.",
+        "turn": "Así gira el bloque. La primera parte es el brazo de palanca, es decir, la pendiente de la curva; la segunda, el frenado del agua. Se calcula en pasos de 5 milisegundos, y el bloque se suelta a 1 grado de la vertical.",
+        "drag": "El número c = 0,8 está ajustado: un bloque de plástico, la mitad de ancho que de alto, debe tener al volcar como máximo el 15 % de la energía liberada en forma de movimiento. Eso midieron Burton y otros; el resto pasa enseguida al agua. Por eso los tiempos de aquí son solo aproximados.",
+        "left_out": "No se tienen en cuenta el agua que gira con el bloque, el sube y baja, la deriva ni las olas. También faltan la fusión, los bordes redondeados, la nieve sobre el iceberg y el vuelco sobre el eje corto."
+      },
+      "symbols": {
+        "E": "energía del bloque y del agua",
+        "m": "masa del bloque",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "z": "altura de G sobre B",
+        "theta": "inclinación del bloque",
+        "alpha": "parte sumergida",
+        "rho": "densidad del bloque",
+        "rhow": "densidad del agua",
+        "z0": "altura de G sobre B, de pie",
+        "z90": "altura de G sobre B, tumbado",
+        "H": "altura del bloque",
+        "W": "ancho del bloque",
+        "GM": "altura metacéntrica",
+        "arm": "brazo de palanca: pendiente de la altura z según la inclinación",
+        "c": "frenado del agua, 0,8"
+      }
+    },
+    "checks": {
+      "cases": {
+        "turnedice": {
+          "critical": {
+            "title": "El iceberg con nieve",
+            "setting": "9 cm de ancho, 83 % sumergido, de pie.",
+            "reads": "Qué ancho debe tener un bloque, en proporción a su altura, para quedar de pie.",
+            "why": "Comprueba el límite con el número de un artículo sobre icebergs. Toma 850 kg/m³ para el hielo y 1025 kg/m³ para el mar y obtiene 0,92."
+          },
+          "arm": {
+            "title": "El brazo de palanca a 10 grados",
+            "setting": "4 cm de ancho, 83 % sumergido, inclinado 10°.",
+            "reads": "Cuánto se aparta el centro de la parte sumergida del centro del bloque.",
+            "why": "Comprueba la geometría con una fórmula deducida de otro modo. El valor es negativo: el bloque sigue girando."
+          },
+          "beam": {
+            "title": "La viga cuadrada",
+            "setting": "10 cm de ancho y de alto, 21,1 % sumergido.",
+            "reads": "El ancho necesario, dividido por la altura, en el límite.",
+            "why": "Comprueba el límite con un ejercicio de hidráulica. Según él, una viga cuadrada se queda sobre su cara plana hasta 0,211, así que ahí la proporción debe ser 1."
+          },
+          "corner": {
+            "title": "La arista hacia arriba",
+            "setting": "10 cm de ancho y de alto, 48,56 % sumergido, inclinado 45°.",
+            "reads": "Con qué inclinación queda el bloque en reposo.",
+            "why": "Comprueba lo que encuentra la búsqueda de hoyos. Unos investigadores hicieron tales cuerpos con una impresora 3D y los dejaron flotar: la arista apuntaba hacia arriba."
+          },
+          "fall": {
+            "title": "Dos milímetros más abajo",
+            "setting": "5 cm de ancho, 91,7 % sumergido, tumbado.",
+            "reads": "Cuánto disminuye la altura de G sobre B al volcar.",
+            "why": "Comprueba la altura de pie y tumbado con la energía que libera un iceberg al volcar.",
+            "step": "La fuente da la energía. Dividida por el peso del bloque, es decir, por densidad, gravedad, longitud, ancho y altura, queda la longitud buscada."
+          },
+          "leans": {
+            "title": "El bloque que solo se inclina",
+            "setting": "6,5 cm de ancho, 92,3 % sumergido, inclinado 8,6°.",
+            "reads": "Con qué inclinación queda en reposo un bloque de plástico algo demasiado estrecho.",
+            "why": "Comprueba la posición inclinada de reposo justo por debajo del límite. En los experimentos se dio con inclinaciones de hasta 15°.",
+            "step": "El brazo de palanca de la primera fuente se iguala a cero y se divide por el seno. Queda una ecuación para el coseno, y de ella sale la tangente."
+          }
+        }
+      },
+      "symbols": {
+        "turnedice_epsilon": "ancho dividido por altura",
+        "turnedice_epsilonc": "ancho dividido por altura a partir del cual el bloque se tiene de pie",
+        "turnedice_alpha": "parte sumergida",
+        "turnedice_theta": "inclinación del bloque",
+        "turnedice_H": "altura del bloque, 100 mm",
+        "turnedice_dx": "brazo de palanca: cuánto se aparta B de G hacia un lado",
+        "turnedice_z": "altura de G sobre B, de pie y tumbado"
+      }
+    }
+  }
+}
