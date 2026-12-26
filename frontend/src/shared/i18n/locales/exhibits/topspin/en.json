@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "topspin": {
+      "at": {
+        "hit": "You stand on the baseline of a tennis court and hit at 108 km/h. The ball has to clear the net and come down before the line on the other side, at most 23.77 m away.",
+        "spin": "Topspin is forward spin: the top of the ball runs in the direction of flight. That brings the ball down earlier than the same shot without spin.",
+        "you": "You choose the spin, the angle, the speed and the height you hit it at. The dashed line is the same shot without spin."
+      },
+      "view_court": "The tennis court from the side: the ball's way over the net and after the bounce, and dashed the same shot without spin",
+      "view_window": "Which angles land in, for each spin, and the shot set now",
+      "view_trick": "Sketch: behind a ball with topspin the air is turned upwards, and the ball is pushed down",
+      "play": {
+        "title": "Hit it",
+        "hint": "Every slider starts a new shot. How flat and how steep may you hit, with spin and without?",
+        "topspin": "Topspin",
+        "no_spin": "No spin",
+        "hard": "Harder, more topspin",
+        "spin": "Spin",
+        "spin_hint": "Turns per second. Above zero is topspin, below zero backspin, which tennis players call slice.",
+        "angle": "Angle",
+        "angle_hint": "How steeply the ball leaves the racket, measured from the horizontal.",
+        "speed": "Speed off the racket",
+        "height": "Height of the hit",
+        "court": "Surface",
+        "clay": "Clay",
+        "grass": "Grass",
+        "land_tile": "Comes down after",
+        "land_note": "The line is at 23.77 m.",
+        "land_net": "if the net were not there",
+        "net_tile": "Above the top of the net",
+        "net_note": "below zero: under it",
+        "net_none": "does not get as far as the net",
+        "window_tile": "Room for the angle",
+        "window_note": "{{low}}° to {{high}}°; without spin {{plain}}°",
+        "window_none": "No angle lands in. Without spin: {{plain}}°",
+        "force_tile": "Force from the spin",
+        "force_down": "downwards, at the hit; the ball weighs 0.56 N",
+        "force_up": "upwards, at the hit; the ball weighs 0.56 N",
+        "force_none": "Without spin there is none.",
+        "after_tile": "Speed after the bounce",
+        "after_note": "{{before}} before; for the same landing without spin {{plain}} km/h",
+        "kick_tile": "Then bounces up to",
+        "kick_note": "reckoned without air",
+        "out_note": "only for balls that land in",
+        "caption": "Half as fast as in reality. Heights are stretched and the ball is enlarged. The arrow is the force from the spin. A ball that flies farther leaves the picture.",
+        "status": {
+          "in": "In: the ball comes down {{m}} m before the baseline.",
+          "net": "Net: the ball does not get across.",
+          "long": "Out: the ball comes down {{m}} m beyond the baseline.",
+          "plain_in": "The same shot without spin: in, {{m}} m before the line.",
+          "plain_net": "The same shot without spin: into the net.",
+          "plain_long": "The same shot without spin: out, {{m}} m beyond the line.",
+          "still": "It does not turn, so no spin pushes it either."
+        }
+      },
+      "scene": {
+        "spun": "this shot",
+        "plain": "without spin",
+        "net": "net",
+        "line": "baseline",
+        "time": "{{t}} s",
+        "force": "force",
+        "air": "air"
+      },
+      "chart": {
+        "caption": "Grey: angles that land in at this speed and height. The dot is your shot.",
+        "spin": "Turns per second",
+        "flat": "too flat: net",
+        "steep": "too steep: out"
+      },
+      "sweet": {
+        "answer": "Because the ball throws the air upwards. Its top runs against the air streaming past, its underside runs along with it. So the air clings to the ball for longer below and is turned upwards behind it. Whatever throws air up is itself pushed down. This is called the Magnus effect. For this page's shot it is 0.33 N at the start, 59 % of the ball's weight, and the weight comes on top.",
+        "caption": "The ball from the side, flying to the right. The air is a sketch, not calculated.",
+        "window": "This helps because a shot can fail in two ways: too flat and it hits the net, too steep and it goes out. From a height of 1 m and at 108 km/h, only angles from 4.0° to 8.2° land in without spin in this model. With 40 turns per second it is 6.6° to 15.0°, about twice the room. At 144 km/h, 1.4° is left without spin and 4.7° with 50 turns.",
+        "kick": "The same spot can be hit without spin too, with a flatter shot at 5.1°. But it clears the net by only 23 cm instead of 71 cm. And it arrives flatter, at 13° instead of 20°. On clay it then bounces 0.8 m high, the ball with topspin 1.4 m."
+      },
+      "model": {
+        "intro": "On the flying ball act its weight and the air. The air slows it down, and if the ball is turning it also pushes it sideways to its flight.",
+        "forces": "Both forces of the air grow with the square of the speed. L is the Magnus force: downwards for topspin, upwards for backspin.",
+        "lift": "What counts is how fast the spin moves the ball's skin compared with the flight. The coefficient always stays below 0.5. For this page's shot the skin runs at 8.3 m/s and the coefficient is 0.18.",
+        "drag": "Spin slows the ball too: for this page's shot the drag coefficient rises from 0.55 to 0.69. Both formulas are given by the physicist Rod Cross, the second after measurements by A. Stepanek.",
+        "measured": "How well does this hold? Cross and C. Lindsey filmed tennis balls in flight. When the skin ran 0.14 to 0.53 times as fast as the ball flew, they found Magnus coefficients of 0.1 to 0.3, very different from shot to shot. The formula gives 0.11 to 0.26 there.",
+        "bounce": "At the bounce, what matters is the point that touches the ground. Without spin it slides at the ball's full speed, with topspin more slowly. If the ball grips, it loses the part in the second line. But friction cannot take more than the third line: then the ball slides through.",
+        "courts": "For this page's shot the speed on clay drops from 63 to 47 km/h. If the ball arrived in the same way but without spin, 33 km/h would be left. On grass it bounces less high, 0.9 m instead of 1.4 m. How a ball can even turn back when it bounces is shown by"
+      },
+      "computed": {
+        "motion": "The weight pulls down, the drag against the flight, the Magnus force square to it.",
+        "solved": "It is solved with the Runge–Kutta method in steps of 10 ms, once with the spin and once without. The ball weighs 57 g and has a radius of 3.3 cm. The net is 0.914 m high in the middle and stands 11.887 m from the baseline. The page finds the limiting angles by halving.",
+        "ground": "For clay the page uses e_y = 0.85 and μ = 0.9, for grass 0.675 and 0.55. For clay these are Cross's numbers, 0.9 being the most he gives; for grass they are the middle of his ranges. e_x = 0.2 is the middle of what he gives for most balls. The ball counts as a thin hollow sphere.",
+        "disagree": "The measurements disagree: in flight, Cross and Lindsey found a drag coefficient around 0.51 that did not grow with the spin. Calculated that way, 40 turns per second leave 6.8° of room instead of 8.4°, and no spin 4.0° instead of 4.2°. The gain gets smaller, but it stays.",
+        "left_out": "Left out: wind, sidespin, shots across the court, the ball's size at the net and on the line, and that the spin fades in flight. For slow balls with a great deal of topspin the page goes beyond what was measured. The same effect sideways instead of down is shown by"
+      },
+      "symbols": {
+        "L": "Magnus force, square to the flight",
+        "D": "drag, against the flight",
+        "rho": "density of the air, 1.21",
+        "CL": "coefficient of the Magnus force",
+        "CD": "drag coefficient",
+        "A": "cross-section of the ball",
+        "v": "speed of the ball",
+        "u": "speed of the skin from the spin",
+        "r": "radius of the ball, 0.033",
+        "omega": "rate of turning, the spin",
+        "s": "speed of the point that touches the ground",
+        "vx": "speed along the ground at the bounce",
+        "dv": "speed the ball loses along the ground",
+        "ex": "share with which the touching point springs back, 0.2",
+        "mu": "friction coefficient of the ground",
+        "ey": "share of the downward speed that comes back up",
+        "w": "downward speed at the bounce",
+        "m": "mass of the ball, 0.057",
+        "vec_v": "velocity as an arrow; with a dot, its change",
+        "g": "acceleration of gravity, downwards",
+        "vhat": "direction of flight, an arrow of length 1",
+        "nhat": "arrow of length 1 square to the flight, downwards for topspin"
+      }
+    },
+    "checks": {
+      "cases": {
+        "topspin": {
+          "level": {
+            "title": "Hit level: 10.85 m",
+            "setting": "108 km/h, 20 turns per second, from 1 m up, level. Imagine the net away.",
+            "reads": "Rod Cross works out 10.85 m to the bounce for this shot.",
+            "why": "Tests the flight and the Magnus force together. The page gets 10.79 m. Cross uses the same formulas: this tests the calculation, not nature."
+          },
+          "spun": {
+            "title": "The room with topspin: 6.4°",
+            "setting": "108 km/h, 20 turns per second, from 1 m up.",
+            "reads": "Cross: the ball must be hit at 5.5° at least and 11.9° at most.",
+            "why": "Tests the heart of the page. It gets 6.7°, from 5.5° to 12.2°."
+          },
+          "plain": {
+            "title": "The room without spin: 4.1°",
+            "setting": "The same shot without spin.",
+            "reads": "Cross: from 4.0° to 8.1°.",
+            "why": "The one to compare with. The page gets 4.2°, from 4.0° to 8.2°."
+          },
+          "lift": {
+            "title": "The coefficient of the Magnus force: 0.20",
+            "setting": "30 m/s and 300 rad/s, which is 48 turns per second.",
+            "reads": "Cross works this example out: the skin runs at 9.9 m/s, the coefficient is 0.20.",
+            "why": "Tests whether the formula was taken over correctly."
+          },
+          "drag": {
+            "title": "The drag at 30 m/s: 1.026 N",
+            "setting": "108 km/h without spin.",
+            "reads": "Cross: 0.00114 times the speed squared, 1.026 N at 30 m/s.",
+            "why": "Nearly twice the ball's weight. The page gets 1.025 N; Cross rounds on the way."
+          },
+          "bounce": {
+            "title": "After the bounce: 13.0 m/s",
+            "setting": "This page's shot, on clay.",
+            "reads": "From Cross's rule for balls that grip and the hollow sphere, solved by hand.",
+            "why": "Tests the calculation of the bounce, not nature: a wrong sign of the spin would show here.",
+            "step": "The touching point springs back with 0.2 of its speed. The angular momentum about it stays. That makes two equations for the speed and the spin afterwards."
+          }
+        }
+      },
+      "symbols": {
+        "topspin_L": "Magnus force, square to the flight",
+        "topspin_D": "drag, against the flight",
+        "topspin_rho": "density of the air, 1.21",
+        "topspin_CL": "coefficient of the Magnus force",
+        "topspin_CD": "drag coefficient",
+        "topspin_A": "cross-section of the ball",
+        "topspin_v": "speed of the ball",
+        "topspin_u": "speed of the skin from the spin",
+        "topspin_r": "radius of the ball, 0.033",
+        "topspin_omega": "rate of turning, the spin",
+        "topspin_m": "mass of the ball, 0.057",
+        "topspin_vecv": "velocity as an arrow; with a dot, its change",
+        "topspin_g": "acceleration of gravity, downwards",
+        "topspin_vhat": "direction of flight, an arrow of length 1",
+        "topspin_nhat": "arrow of length 1 square to the flight, downwards for topspin",
+        "topspin_ex": "share with which the touching point springs back, 0.2",
+        "topspin_vx": "speed along the ground at the bounce",
+        "topspin_alpha": "room for the angle",
+        "topspin_a2": "largest angle that still lands in",
+        "topspin_a1": "smallest angle that clears the net",
+        "topspin_v1": "speed along the ground afterwards",
+        "topspin_u1": "speed of the skin from the spin afterwards"
+      }
+    }
+  }
+}

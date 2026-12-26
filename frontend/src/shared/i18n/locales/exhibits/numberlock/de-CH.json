@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "numberlock": {
+      "view_lock": "Das Zahlenschloss: gekerbte Scheiben nebeneinander, darüber der Riegel mit seinen Zähnen",
+      "view_chart": "Wie wahrscheinlich die Zahl nach so vielen Versuchen gefunden ist, für beide Schlösser",
+      "at": {
+        "lock": "Auf der Achse des Schlosses sitzen Scheiben, jede mit einer Kerbe an einer anderen Stelle. Über ihnen liegt ein Riegel mit Zähnen. Erst wenn alle Kerben zugleich unter den Zähnen stehen, sinkt er ein, und das Schloss ist offen.",
+        "here": "Drehen Sie die Räder von Hand, oder lassen Sie eine Maschine alle Zahlen der Reihe nach versuchen. Danach nehmen Sie ein Schloss, das zu jedem Rad einzeln sagt, ob es richtig steht."
+      },
+      "play": {
+        "title": "Drehen und versuchen",
+        "hint": "Die Pfeile drehen je ein Rad. Starten Sie die Maschine, so versucht sie eine Zahl nach der anderen, im Zeitraffer. Der Würfel lost eine neue Zahl aus.",
+        "draw": "Neue Zahl",
+        "up": "Rad {{wheel}} vor",
+        "down": "Rad {{wheel}} zurück",
+        "way": "Das Schloss antwortet",
+        "ways": {
+          "whole": "für alle zugleich",
+          "wheels": "für jedes Rad"
+        },
+        "way_hint": {
+          "whole": "Es sagt nur «offen» oder «zu», wie ein ideales Zahlenschloss.",
+          "wheels": "Ein gedachtes Schloss: Ein Haken steht unter jedem Rad, das richtig steht."
+        },
+        "housing": "Gehäuse",
+        "housings": {
+          "glass": "durchsichtig",
+          "shut": "geschlossen"
+        },
+        "wheels": "Räder",
+        "wheels_hint": "Wie viele gekerbte Scheiben auf der Achse sitzen.",
+        "positions": "Stellungen pro Rad",
+        "positions_hint": "Bei Koffern und Velos meist zehn Ziffern. Die Marke bei 40: So wenige lassen sich an manchem Tresorschloss mit 100 Strichen noch unterscheiden.",
+        "try_s": "Zeit pro Versuch",
+        "try_hint": "Eine Annahme, keine Messung. Die Zeiten unten wachsen im gleichen Verhältnis.",
+        "settings": "mögliche Zahlen",
+        "bits": "Ja-Nein-Fragen in der Zahl",
+        "whole_mean": "Versuche im Mittel, alle zugleich",
+        "whole_time": "so lange dauert das",
+        "wheels_mean": "Versuche im Mittel, Rad für Rad",
+        "wheels_time": "so lange dauert das, Rad für Rad",
+        "safe_most": "Tresorschloss nach Blaze, höchstens",
+        "units": {
+          "s": "s",
+          "min": "min",
+          "h": "h",
+          "days": "Tage",
+          "years": "Jahre",
+          "million": "Mio."
+        },
+        "caption": "Die Scheiben sind nebeneinandergelegt, im Schloss sitzen sie hintereinander. Ein Strich steht für ein Rad zwischen zwei Zahlen, ein Punkt für eines, das zu schnell dreht.",
+        "caption_shut": "Von aussen sieht man nur die Zahlen und ob der Riegel eingesunken ist.",
+        "caption_wide": "Die Kerben sind breiter gezeichnet, als sie sind.",
+        "status": {
+          "no": "Zu. Mehr sagt dieses Schloss nicht.",
+          "told": "Zu. Das Schloss verrät: Richtig stehen {{right}} von {{all}} Rädern.",
+          "open": "Offen: Alle {{all}} Kerben stehen unter den Zähnen.",
+          "trying": "Versuch {{tries}} von höchstens {{most}}: zu.",
+          "found": "Offen beim Versuch {{tries}}. Im Mittel über alle Zahlen sind es {{mean}}, höchstens {{most}}."
+        }
+      },
+      "scene": {
+        "open": "offen",
+        "closed": "zu"
+      },
+      "chart": {
+        "tries": "Versuche",
+        "whole": "alle zugleich",
+        "wheels": "Rad für Rad",
+        "caption": "So wahrscheinlich ist eine ausgeloste Zahl nach so vielen Versuchen gefunden. Jeder Schritt nach rechts verzehnfacht die Versuche oder mehr; der Punkt ist die Maschine."
+      },
+      "model": {
+        "intro": "Das Schloss vergleicht keine Ziffern. Es prüft eine einzige Sache: ob in der Reihe der Scheiben überall eine Kerbe unter den Zähnen steht. Bei einem idealen Schloss kann, wer die Zahl nicht hat, nur alle versuchen.",
+        "settings": "Jedes weitere Rad vervielfacht die möglichen Zahlen: vier Räder mit zehn Ziffern haben 10 000.",
+        "mean": "Eine ausgeloste Zahl liegt an jeder Stelle der Reihe gleich oft. Im Mittel braucht es darum gut die Hälfte aller Versuche: 5000.5 von 10 000. Bei angenommenen 2 s pro Versuch sind das 2.8 h.",
+        "told_intro": "Nun das gedachte Schloss, das zu jedem Rad einzeln antwortet. Jetzt lässt sich ein Rad nach dem anderen fertig einstellen.",
+        "told": "Die Räder vervielfachen sich nicht mehr, sie zählen sich zusammen: höchstens 40 Versuche, im Mittel 22. Bei 2 s pro Versuch sind das 44 s.",
+        "bits": "So viele Ja-Nein-Fragen stecken in der Zahl, wenn jede Zahl gleich wahrscheinlich ist: 13.3 bei vier Ziffern. Ein Nein des ganzen Schlosses beantwortet davon fast nichts, denn es streicht nur eine von 10 000 Zahlen.",
+        "real": "Echte mechanische Schlösser liegen dazwischen. Matt Blaze beschreibt in seiner Arbeit über Tresorschlösser, warum: Keine Scheibe ist vollkommen rund, und jedes Teil hat etwas Spiel. So verrät das Schloss ein wenig über seine einzelnen Räder. Für ein übliches Tresorschloss gibt er eine Grenze an:",
+        "safe": "So viele Versuche genügen nach Blaze höchstens, wenn sich jedes Rad einzeln verrät und nur noch offen ist, welche Zahl zu welchem Rad gehört. Bei 3 Rädern mit 66 unterscheidbaren Stellungen sind es 203 statt 287 496.",
+        "history": "Zahlenschlösser sind alt: Das früheste bekannte lag in Athen im Grab einer Frau aus der römischen Kaiserzeit und hatte zwei Drehscheiben. Der Ingenieur al-Dschazari beschrieb 1206 eines in seinem Buch über Maschinen."
+      },
+      "computed": {
+        "steps": "Die Zahl wird Rad für Rad ausgelost, jede Ziffer gleich wahrscheinlich. Die Maschine zählt von null aufwärts oder stellt, beim Schloss, das jedes Rad verrät, eines nach dem anderen ein. Die Wahrscheinlichkeiten sind ausgezählt, nicht gewürfelt.",
+        "chance": "Die Wahrscheinlichkeit, nach k Versuchen fertig zu sein: oben für alle Räder zugleich, unten Rad für Rad. Dort zählt man die Zahlen, deren Versuche an den einzelnen Rädern zusammen höchstens k ergeben.",
+        "numbers": "Nach 40 Versuchen ist das Schloss, das jedes Rad verrät, sicher offen. Das andere ist es dann mit 0.4 % Wahrscheinlichkeit.",
+        "left_out": "Weggelassen ist das Spiel der Kerben: Ein echtes Rad steht auch knapp daneben noch richtig. Darum bleiben an einem Tresorschloss mit 100 Strichen und drei Rädern statt 1 000 000 Zahlen manchmal nur 64 000. Weggelassen ist auch, dass Menschen ihre Zahlen nicht auslosen, und wie sich ein echtes Schloss verrät."
+      },
+      "sweet": {
+        "answer": "Das Schloss kennt seine Zahl gar nicht. Sie steckt in der Lage der Kerben, und das Schloss prüft nur, ob alle zugleich unter dem Riegel stehen.",
+        "silence": "Seine Stärke ist, wie wenig es sagt. Drei richtige Räder von vier geben dieselbe Antwort wie keines. Darum vervielfachen sich die Räder. Sagt ein Schloss zu jedem Rad einzeln etwas, zählen sie sich nur noch zusammen: Ein fünftes Rad bringt dann nicht 90 000 Zahlen mehr, sondern 10 Versuche.",
+        "table": {
+          "caption": "Versuche, die höchstens nötig sind, bei zehn Ziffern pro Rad",
+          "wheels": "Räder",
+          "whole": "alle zugleich",
+          "each": "Rad für Rad"
+        },
+        "elsewhere": "Ganz schweigen kann ein mechanisches Schloss nicht: Kleine Ungenauigkeiten verraten immer etwas. Gute Schlösser verraten weniger.",
+        "lock_link": "Auch hier muss alles zugleich stimmen, nur prüft es ein Schlüssel:",
+        "zero_link": "Wie wenig eine Antwort verraten kann, zeigt:"
+      },
+      "symbols": {
+        "K": "Zahl der möglichen Zahlen",
+        "M": "Stellungen pro Rad",
+        "N": "Zahl der Räder",
+        "mean": "Versuche im Mittel, alle Räder zugleich",
+        "told": "Versuche im Mittel, Rad für Rad",
+        "most": "Versuche höchstens, Rad für Rad",
+        "H": "Ja-Nein-Fragen in der Zahl",
+        "safe": "Versuche höchstens am Tresorschloss, nach Blaze",
+        "P": "Wahrscheinlichkeit nach k Versuchen, alle zugleich",
+        "Pr": "Wahrscheinlichkeit nach k Versuchen, Rad für Rad",
+        "k": "Zahl der Versuche",
+        "A": "Zahl der Zahlen, die Rad für Rad genau s Versuche brauchen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "numberlock": {
+          "million": {
+            "title": "Ein Tresorschloss mit drei Zahlen",
+            "setting": "3 Räder, 100 Stellungen.",
+            "reads": "Zahl der möglichen Zahlen.",
+            "why": "Prüft das Vervielfachen gegen die veröffentlichte Zahl: 1 000 000."
+          },
+          "coarse": {
+            "title": "Dasselbe Schloss, grob gemacht",
+            "setting": "3 Räder, 40 unterscheidbare Stellungen.",
+            "reads": "Zahl der möglichen Zahlen.",
+            "why": "Prüft gegen die veröffentlichte Zahl für ein Schloss, bei dem auch Nachbarstriche öffnen: 64 000."
+          },
+          "told": {
+            "title": "Wenn sich jedes Rad verrät",
+            "setting": "3 Räder, 66 Stellungen.",
+            "reads": "Versuche höchstens am Tresorschloss.",
+            "why": "Prüft die Grenze gegen das Zahlenbeispiel von Blaze: 203."
+          },
+          "bits": {
+            "title": "Die Fragen in vier Ziffern",
+            "setting": "4 Räder, 10 Stellungen.",
+            "reads": "Ja-Nein-Fragen in der Zahl.",
+            "why": "Prüft den Logarithmus gegen die Formel für zufällige Passwörter: 13.29 bit."
+          },
+          "mean_whole": {
+            "title": "Alle zugleich, im Mittel",
+            "setting": "4 Räder, 10 Stellungen, eine Antwort für alle.",
+            "reads": "Mittlere Zahl der Versuche.",
+            "why": "Prüft die ausgezählten Wahrscheinlichkeiten gegen den Mittelwert der Gleichverteilung: 5000.5.",
+            "step": "Der richtige Versuch ist jeder von 1 bis 10 000 gleich oft. Die Quelle gibt für den Mittelwert (a + b)/2, hier also 10 001/2."
+          },
+          "mean_wheels": {
+            "title": "Rad für Rad, im Mittel",
+            "setting": "4 Räder, 10 Stellungen, eine Antwort für jedes.",
+            "reads": "Mittlere Zahl der Versuche.",
+            "why": "Prüft die ausgezählten Wahrscheinlichkeiten gegen vier Mittelwerte: 22.",
+            "step": "Jedes Rad braucht 1 bis 10 Versuche, alle gleich oft, nach der Formel der Quelle also 5.5 im Mittel. Vier Räder nacheinander brauchen viermal so viele."
+          }
+        }
+      },
+      "symbols": {
+        "numberlock_K": "Zahl der möglichen Zahlen",
+        "numberlock_M": "Stellungen pro Rad",
+        "numberlock_N": "Zahl der Räder",
+        "numberlock_a": "kleinste Zahl der Versuche",
+        "numberlock_b": "grösste Zahl der Versuche",
+        "numberlock_ns": "Versuche höchstens am Tresorschloss",
+        "numberlock_H": "Ja-Nein-Fragen in der Zahl",
+        "numberlock_mean": "Versuche im Mittel, alle zugleich",
+        "numberlock_told": "Versuche im Mittel, Rad für Rad"
+      }
+    }
+  }
+}

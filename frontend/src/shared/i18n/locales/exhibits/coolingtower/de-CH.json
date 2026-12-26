@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "coolingtower": {
+      "at": {
+        "station": "Der Reaktor eines Kernkraftwerks macht Dampf von 280 °C, und der Dampf dreht eine Turbine mit Generator. Danach muss er gekühlt werden, damit er wieder zu Wasser wird und von vorn beginnen kann.",
+        "set": "Das breite Band ist die Wärme. Stellen Sie ein, wie heiss der Dampf und wie kalt das Kühlwasser ist, und sehen Sie, wie viel davon zu Strom wird und wie viel in die Luft oder in den Fluss geht. Am Anfang stehen ungefähr die Zahlen des Kernkraftwerks Gösgen."
+      },
+      "view_flow": {
+        "tower": "Das Wärmeband teilt sich: oben der Strom, unten die Abwärme zum Kühlturm",
+        "river": "Das Wärmeband teilt sich: oben der Strom, unten die Abwärme in den Fluss"
+      },
+      "view_chart": "Carnots Grenze über der Temperatur des Dampfs, mit drei wirklichen Kraftwerken und Ihrer Einstellung",
+      "scene": {
+        "electricity": "Strom: {{power}} ({{percent}})",
+        "heat": "{{power}} Wärme, {{hot}}",
+        "limit": "höchstens {{percent}}",
+        "waste": "Abwärme: {{power}} ({{percent}})",
+        "evaporates": "Wasser, das verdunstet: {{litres}} Liter pro Sekunde",
+        "warms": "Der Fluss wird wärmer: {{warmer}}"
+      },
+      "chart": {
+        "up": "Strom, % der Wärme",
+        "along": "Dampf, °C",
+        "nuclear": "Gösgen",
+        "coal": "West Thurrock",
+        "geothermal": "Larderello"
+      },
+      "play": {
+        "title": "Wohin geht die Wärme?",
+        "hint": "Wählen Sie ein Kraftwerk oder stellen Sie Dampf und Kühlwasser selbst ein. Versuchen Sie dann eine perfekte Maschine.",
+        "perfect": "Perfekte Maschine",
+        "warmer": "Kühlwasser +10 °C",
+        "caption": "Links kommt die Wärme herein, oben geht der Strom weg, unten alles, was gekühlt werden muss. Gestrichelt: So viel könnte eine perfekte Maschine höchstens zu Strom machen. Turm und Fluss sind nicht massstäblich.",
+        "plant": "Kraftwerk",
+        "plant_nuclear": "Kernkraft",
+        "plant_coal": "Kohle",
+        "plant_geothermal": "Erdwärme",
+        "cooling": "Gekühlt wird mit",
+        "cooling_tower": "Kühlturm",
+        "cooling_river": "Fluss",
+        "hot": "Dampf",
+        "hot_hint": "So heiss kommt der Dampf zur Turbine: im Kernkraftwerk 280 °C, im Kohlekraftwerk 565 °C. Das Modell rechnet, als käme alle Wärme bei dieser Temperatur herein.",
+        "cold": "Kühlwasser",
+        "cold_hint": "So warm ist das Wasser, das den Dampf kühlt. Je wärmer es ist, desto weniger Strom gibt es.",
+        "share": "Güte der Maschine",
+        "share_hint": "Wie viel von Carnots Grenze die Maschine erreicht. 100 % hiesse: ohne Reibung und ohne jeden anderen Verlust. Die drei Kraftwerke hier erreichen 49 bis 72 %.",
+        "heat": "Wärme",
+        "river": "Wasser im Fluss",
+        "river_hint": "Die Aare bei Beznau führt im Mittel 565 m³/s und an 347 Tagen im Jahr mindestens 265. Gerechnet ist nach völliger Durchmischung. In der Schweiz darf Kühlwasser einen Fluss grundsätzlich um höchstens 3 °C erwärmen, in Forellengewässern um 1.5 °C.",
+        "efficiency": "Wirkungsgrad",
+        "limit": "Carnots Grenze",
+        "electric": "Strom",
+        "waste": "Abwärme",
+        "litres": "Wasser verdunstet",
+        "per_kwh": "Wasser je Kilowattstunde",
+        "warming": "Fluss wärmer um",
+        "status": {
+          "tower": "Aus {{heat}} Wärme werden {{power}} Strom, {{waste}} gehen über den Kühlturm in die Luft.",
+          "river": "Aus {{heat}} Wärme werden {{power}} Strom, {{waste}} gehen in den Fluss und wärmen ihn um {{warmer}}.",
+          "real": "Selbst eine perfekte Maschine müsste {{least}} weggeben.",
+          "perfect": "Weniger Abwärme ist bei diesen Temperaturen nicht möglich."
+        }
+      },
+      "model": {
+        "intro": "Eine Turbine lebt davon, dass Wärme von heiss nach kalt fliesst, so wie ein Mühlrad davon lebt, dass Wasser hinunterfliesst. 1824 fand Sadi Carnot, dass schon die beiden Temperaturen eine Grenze setzen, gleich wie die Maschine gebaut ist.",
+        "limit": "Höchstens dieser Teil der Wärme wird zu Strom. Die Temperaturen zählen vom absoluten Nullpunkt an, −273.15 °C. Für 280 und 22 °C sind es 47 %, und ohne Unterschied nichts.",
+        "why": "Der Grund ist die Entropie. Mit der Wärme strömt sie in die Maschine herein, und vernichten lässt sie sich nicht: Sie muss mit Wärme wieder hinaus. Je kälter es draussen ist, desto weniger Wärme genügt dafür, aber ganz ohne geht es nie. Von 280 auf 22 °C sind es noch 53 %.",
+        "power": "Eine wirkliche Maschine erreicht nur einen Teil der Grenze. Im Modell steht dafür eine einzige Zahl, die Güte: für Gösgen 72 %.",
+        "waste": "Energie geht keine verloren: Was nicht zu Strom wird, muss als Wärme weggekühlt werden.",
+        "combined": "Nicht überall ist es mehr als die Hälfte. Die besten Gaskraftwerke mit Gas- und Dampfturbine machen rund 64 % zu Strom: Ihr Gas ist viel heisser, und die Abwärme der ersten Turbine treibt die zweite. Strom aus Wasser, Wind und Solarzellen kommt nicht aus einer solchen Wärmemaschine."
+      },
+      "computed": {
+        "intro": "Gerechnet wird ein Kraftwerk, das gleichmässig läuft; nichts ändert sich mit der Zeit. Aus der Abwärme folgt, was sie mit dem Wasser macht.",
+        "tower": "Im Turm rieselt das warme Wasser durch die Luft, und ein kleiner Teil verdunstet. Die Seite nimmt an, dass 77 % der Abwärme so weggehen, nach einer Faustregel für Luft von 10 °C; der Rest wärmt die Luft. Das gibt am Anfang 628 Liter pro Sekunde. Für Gösgen werden 400 bis 700 genannt.",
+        "river": "Ohne Turm wärmt die ganze Abwärme das Flusswasser: am Anfang die mittlere Aare um 0.84 °C, bei Niedrigwasser von 265 m³/s um 1.8 °C.",
+        "plants": "Von Gösgen stammen 280 °C Dampf, 22 °C Kühlwasser und 1010 MW Strom aus 3002 MW Wärme. Das Kohlekraftwerk ist West Thurrock in England, das 36 % erreichte, das Erdwärmekraftwerk Larderello in Italien mit 16 %. Die Güte ist aus diesen Messwerten ausgerechnet; das Modell sagt sie nicht voraus.",
+        "left_out": "Weggelassen sind: dass der Dampf einen Teil der Wärme schon bei tieferen Temperaturen aufnimmt und etwas wärmer kondensiert als das Kühlwasser, die Wärme im Rauch eines Kohlekraftwerks, das Wetter, Tropfen und Wasser, die ein Turm ausserdem verliert, und dass ein Fluss seine Wärme wieder an die Luft abgibt."
+      },
+      "sweet": {
+        "answer": "Ein Wärmekraftwerk braucht Kühlung, weil seine Maschine nur mit einer kalten Seite läuft. Ein grosser Teil der Wärme muss dorthin abfliessen: Bei Dampf von 280 °C und Kühlwasser von 22 °C gäbe selbst eine perfekte Maschine 53 % weg. Erst mit Dampf von 317 °C käme sie auf die Hälfte. Der Kühlturm bringt diese Wärme in die Luft.",
+        "caption": "Linie: Carnots Grenze bei Ihrem Kühlwasser. Die Fläche darüber muss jede Maschine weggeben. Punkte: drei wirkliche Kraftwerke, das italienische mit einer kalten Seite von 80 °C. Ring: Ihre Einstellung.",
+        "tower": "Es ginge auch mit einem Fluss. Beznau hat keinen Kühlturm: Rund 40 000 Liter Aarewasser pro Sekunde kühlen die beiden Blöcke und fliessen 9 bis 10 °C wärmer zurück. 1971 verbot der Bundesrat diese Kühlung für neue Kernkraftwerke, darum bekamen Gösgen und Leibstadt einen Turm. Ein Turm braucht viel weniger Flusswasser, dafür verdunstet ein Teil davon.",
+        "houses": "Und wenn man mit der Abwärme heizte? In Gösgen kommt das Kühlwasser mit 36 °C aus der Anlage, das Wärmenetz von Beznau braucht 80 °C im Sommer und 125 °C im Winter. Wer die Wärme so heiss abzweigt, verzichtet auf Strom: im Modell mit den Zahlen vom Anfang auf {{summer}} bis {{winter}} Einheiten für je 100 Einheiten Wärme. Für Beznau werden weniger als 13 genannt.",
+        "price": "So viel Strom kostet jede Einheit Wärme, die man heisser abzweigt: Die Maschine hätte sie noch bis zum kalten Kühlwasser hinunter nutzen können.",
+        "links": "Eine Wärmemaschine zum Zuschauen und eine, die rückwärts läuft:"
+      },
+      "symbols": {
+        "limit": "Carnots Grenze: der grösste Teil der Wärme, der zu Strom werden kann",
+        "Tc": "die absolute Temperatur des Kühlwassers",
+        "Th": "die absolute Temperatur des Dampfs",
+        "P": "der Strom, den das Kraftwerk liefert",
+        "Q": "die Wärme, die der Reaktor oder das Feuer liefert",
+        "x": "der Teil der Abwärme, der Wasser verdunstet, 0.77",
+        "L": "die Wärme, die ein Kilogramm Wasser beim Verdunsten mitnimmt",
+        "dT": "um wie viel das Wasser wärmer wird",
+        "rhoc": "die Wärme, die einen Kubikmeter Wasser um ein Grad wärmt",
+        "V": "das Wasser, das pro Sekunde vorbeifliesst",
+        "g": "die Güte der Maschine: welchen Teil der Grenze sie erreicht",
+        "Qc": "die Abwärme, die weggekühlt werden muss",
+        "m": "das Wasser, das pro Sekunde verdunstet",
+        "v": "der Strom, auf den man je Einheit Wärme verzichtet",
+        "Ts": "die absolute Temperatur, bei der die Wärme abgezweigt wird"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolingtower_limit": "Carnots Grenze: der grösste Teil der Wärme, der zu Strom werden kann",
+        "coolingtower_Tc": "die absolute Temperatur des Kühlwassers",
+        "coolingtower_Th": "die absolute Temperatur des Dampfs",
+        "coolingtower_P": "der Strom, den das Kraftwerk liefert",
+        "coolingtower_Q": "die Wärme, die der Reaktor oder das Feuer liefert",
+        "coolingtower_x": "der Teil der Abwärme, der Wasser verdunstet, 0.77",
+        "coolingtower_L": "die Wärme, die ein Kilogramm Wasser beim Verdunsten mitnimmt",
+        "coolingtower_dT": "um wie viel das Wasser wärmer wird",
+        "coolingtower_rhoc": "die Wärme, die einen Kubikmeter Wasser um ein Grad wärmt",
+        "coolingtower_V": "das Wasser, das pro Sekunde vorbeifliesst",
+        "coolingtower_w": "das Wasser, das je Einheit Strom verdunstet"
+      },
+      "cases": {
+        "coolingtower": {
+          "coal": {
+            "title": "Carnots Grenze eines Kohlekraftwerks: 64 %",
+            "setting": "West Thurrock in England: Dampf 565 °C, Kühlwasser 25 °C.",
+            "reads": "Carnots Grenze.",
+            "why": "Prüft die Grenze an einer Tabelle, die auf ein Lehrbuch zurückgeht. Sie nennt zwei Stellen; die Seite rechnet 64.4 %."
+          },
+          "beznau": {
+            "title": "Das Kühlwasser von Beznau: 9 bis 10 °C wärmer",
+            "setting": "Zwei Blöcke mit zusammen 2260 MW Wärme und 730 MW Strom, gekühlt mit 40 m³ Aarewasser pro Sekunde.",
+            "reads": "Um wie viel das Wasser wärmer wird.",
+            "why": "Prüft die Abwärme an einem wirklichen Fluss. Der Bericht nennt 9 bis 10 °C, die Seite rechnet 9.15; die Wassermenge ist gerundet. Gemeint ist nur das Wasser, das durch die Anlage fliesst, nicht der ganze Fluss."
+          },
+          "loop": {
+            "title": "Das Wasser zum Kühlturm von Gösgen: 1849 MW",
+            "setting": "3002 MW Wärme und 1010 MW Strom, Kühlturm.",
+            "reads": "Die Abwärme.",
+            "why": "Vergleicht zwei Wege zur selben Wärme. Das Kühlwasser trägt 93 % dessen, was von der Wärme nach dem Strom übrig bleibt.",
+            "step": "Im Kreislauf fliessen 31.6 m³ pro Sekunde. Sie kommen mit 22 °C und gehen mit 36 °C, also 14 °C wärmer. Ein Kubikmeter braucht 4.18 MJ für jedes Grad: 31.6 · 14 · 4.18 = 1849 MW. Die Seite rechnet 3002 − 1010 = 1992 MW."
+          },
+          "water": {
+            "title": "Wasser für eine Kilowattstunde: 2.54 kg",
+            "setting": "Gösgen mit 3002 MW Wärme und 1010 MW Strom, Kühlturm.",
+            "reads": "Das verdunstete Wasser je Kilowattstunde Strom.",
+            "why": "Vergleicht mit dem Wasserverbrauch amerikanischer Kernkraftwerke mit Kühlturm: 672 Gallonen je Megawattstunde in der Mitte, die Schätzungen reichen von 2.2 bis 3.2 kg je Kilowattstunde. Die Seite kommt auf 2.24."
+          },
+          "half": {
+            "title": "Die Hälfte erst bei 317 °C",
+            "setting": "Dampf 317.15 °C, Kühlwasser 22 °C, perfekte Maschine.",
+            "reads": "Der Wirkungsgrad.",
+            "why": "Prüft die Grenze an einem Fall, den man im Kopf rechnen kann.",
+            "step": "22 °C sind 295.15 K über dem absoluten Nullpunkt. Das Doppelte ist 590.30 K oder 317.15 °C. Ist der Dampf doppelt so warm wie das Kühlwasser, vom absoluten Nullpunkt an gezählt, so bleibt 1 − 1/2 = 1/2."
+          }
+        }
+      }
+    }
+  }
+}

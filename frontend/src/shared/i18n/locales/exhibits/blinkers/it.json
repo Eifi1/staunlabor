@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "blinkers": {
+      "at": {
+        "cars": "Due auto aspettano affiancate al semaforo per svoltare a sinistra. Le loro frecce lampeggiano quasi alla stessa velocità.",
+        "you": "Prima si accendono insieme, poi si sfasano fino ad alternarsi, e infine si ritrovano. Lei decide a che ritmo lampeggia ciascuna.",
+        "flashing": "In questa pagina lampeggiano due piccole luci, ciascuna al massimo due volte al secondo, quindi fino a quattro volte in tutto quando si alternano. Cominciano solo quando Lei le avvia e si possono fermare in ogni momento."
+      },
+      "view_scene": "Due auto viste da dietro, la freccia sinistra accesa o spenta",
+      "view_chart": "Venti secondi: quando ciascuna freccia è accesa e di quanto sono sfasate",
+      "view_caliper": "Il regolo di un calibro e sotto il suo cursore con dieci tacche",
+      "scene": {
+        "first": "auto di sinistra",
+        "second": "auto di destra",
+        "apart": "sfasamento {{percent}} %"
+      },
+      "play": {
+        "title": "In attesa al semaforo",
+        "hint": "Il pulsante di avvio fa scorrere l’orologio per un minuto. Se a destra non si comincia dopo, all’inizio le due vanno a tempo.",
+        "next": "Prossimo incontro",
+        "caption": "Entrambe le auto svoltano a sinistra. In alto a destra lo sfasamento: 0 % significa insieme, 50 % esattamente alternate.",
+        "at": "Orologio",
+        "at_hint": "Scegliere un istante del minuto.",
+        "first": "A sinistra: un lampeggio dura",
+        "first_hint": "Una volta accesa e spenta. Più i due tempi sono vicini, più rari sono gli incontri: 0,76 s a sinistra e 0,80 s a destra ne danno uno ogni 15,2 s.",
+        "second": "A destra: un lampeggio dura",
+        "second_hint": "Il regolamento consente da 60 a 120 lampeggi al minuto, cioè da 1 s a 0,5 s.",
+        "late": "A destra comincia dopo",
+        "late_hint": "A destra un giro comincia di tanto più tardi che a sinistra. Questo sposta gli incontri, ma non il tempo tra l’uno e l’altro.",
+        "status": {
+          "together": "Ora le due lampeggiano praticamente insieme.",
+          "opposite": "Ora lampeggiano praticamente alternate.",
+          "parting": "Ora si stanno sfasando.",
+          "closing": "Ora si stanno riavvicinando.",
+          "shifted": "Lampeggiano sfasate.",
+          "equal": "Vanno alla stessa velocità: resta così.",
+          "every": "Sono esattamente a tempo ogni {{seconds}} s.",
+          "quick": "Passano in fretta dall’insieme all’alternanza."
+        },
+        "tiles": "I numeri",
+        "meet_tile": "Da un incontro all’altro",
+        "never_note": "entrambe alla stessa velocità",
+        "gain_tile": "Vantaggio per lampeggio",
+        "gain_note": "lo guadagna la più veloce",
+        "first_flashes_tile": "Lampeggi a sinistra",
+        "second_flashes_tile": "Lampeggi a destra",
+        "flashes_note": "da un incontro all’altro",
+        "first_rate_tile": "Ritmo a sinistra",
+        "second_rate_tile": "Ritmo a destra"
+      },
+      "chart": {
+        "first": "auto di sinistra, chiaro = accesa",
+        "second": "auto di destra",
+        "apart": "Sfasamento: in basso insieme, in alto alternate",
+        "time": "tempo (s)",
+        "caption": "Venti secondi dell’orologio. La linea verticale è adesso, ogni incontro è tratteggiato. Da un lampeggio all’altro i campi chiari si spostano sempre della stessa quantità, perciò lo sfasamento sale e scende in linee rette."
+      },
+      "caliper": {
+        "rule": "regolo (mm)",
+        "slide": "cursore",
+        "length": "Lunghezza misurata",
+        "length_hint": "Quanto è aperto il calibro. Lì sta lo zero del cursore.",
+        "caption": "La tacca spessa è quella che coincide meglio con una del regolo. Il suo numero dà i decimi; in alto a destra la lettura intera."
+      },
+      "sweet": {
+        "count": "Nessuna delle due si regola sull’altra. A ogni lampeggio la più veloce guadagna lo stesso pezzetto, 80 ms all’inizio della pagina. Così prima finiscono per alternarsi e, quando è guadagnato un giro intero, si accendono di nuovo insieme. Non serve un cronometro: se da un incontro all’altro una lampeggia dieci volte e l’altra nove, un lampeggio della prima dura nove decimi di uno della seconda.",
+        "ruler": "Proprio così un calibro legge i decimi di millimetro. Sul suo cursore dieci tacche coprono nove millimetri, ognuna è quindi a 0,9 mm dalla successiva. Basta spostarlo di 0,1 mm e la coincidenza salta di una tacca intera. Così una differenza minuscola diventa grande.",
+        "reading": "Ogni divisione del cursore è più corta di un millimetro di 0,1 mm. Se lo zero sta tre decimi oltre un millimetro intero, la terza tacca ha recuperato quei tre decimi e coincide esattamente.",
+        "eye": "L’occhio aiuta: la maggior parte delle persone vede particolarmente bene se due tratti combaciano esattamente. Il cursore prende il nome dal francese Pierre Vernier, che lo descrisse nel 1631, oppure, come nonio, dal portoghese Pedro Nunes.",
+        "to_moire": "Due griglie di passo quasi uguale fanno lo stesso su una superficie:"
+      },
+      "model": {
+        "intro": "Un giro è una volta accesa e una volta spenta. In un secondo ciascuna freccia compie una frazione di giro in più o in meno dell’altra. Appena la differenza è di un giro intero, sono di nuovo a tempo.",
+        "meet": "Il tempo da un incontro all’altro segue dalla differenza dei due ritmi. Con 0,72 s e 0,80 s sono 7,2 s, con 0,99 s e 1 s già 99 s: le frecce quasi uguali ci mettono di più.",
+        "counting": "Dividendo questo tempo per la durata di un lampeggio si ottiene quante volte ciascuna lampeggia nel frattempo.",
+        "flashes": "I due numeri differiscono sempre esattamente di uno. All’inizio della pagina sono 10 e 9.",
+        "rules": "In molti luoghi per le auto vale il regolamento ONU n. 48: una freccia lampeggia 90 ± 30 volte al minuto e tutte quelle su un lato del veicolo devono lampeggiare in fase. Questo vale per un veicolo, non per due affiancati.",
+        "elsewhere": "Lo stesso calcolo vale in cielo: la Terra impiega 365,256 giorni intorno al Sole, Giove 4332,589. Ogni 398,9 giorni la Terra lo supera.",
+        "real": "In questo modello ciascuna lampeggia in modo perfettamente regolare. Non abbiamo misurato frecce vere; se la loro durata varia un poco, anche gli incontri diventano irregolari, tanto più quanto più le due si somigliano.",
+        "to_beats": "Con due suoni invece di due luci lo si sente:",
+        "to_metronomes": "Questi invece si influenzano e perciò restano a tempo:"
+      },
+      "computed": {
+        "intro": "Per ogni istante la pagina conta quanti giri ha compiuto ciascuna. Della differenza conta solo ciò che eccede i giri interi. Sono formule chiuse, senza passi.",
+        "apart": "Sopra, il vantaggio della freccia di sinistra in giri; sotto, la distanza dal giro intero più vicino: 0 a tempo, al massimo ½ quando si alternano esattamente. Le parentesi quadre arrotondano ai giri interi per difetto e per eccesso. Moltiplicato per cento è lo sfasamento del disegno.",
+        "left_out": "Si suppone che ogni luce sia accesa nella prima metà del suo giro e che entrambe lampeggiassero già prima dell’inizio dell’orologio. Si trascura che un filamento si accende e si spegne lentamente. Ciò che qui chiamiamo «praticamente insieme», al massimo 10 % di sfasamento, è una nostra scelta e non un limite dell’occhio."
+      },
+      "symbols": {
+        "T": "tempo da un incontro al successivo",
+        "a": "durata di un lampeggio a sinistra",
+        "b": "durata di un lampeggio a destra",
+        "d": "sfasamento in giri, da 0 a ½",
+        "t": "tempo dell’orologio",
+        "s": "di quanto comincia dopo a destra",
+        "na": "lampeggi a sinistra da un incontro all’altro",
+        "nb": "lampeggi a destra da un incontro all’altro",
+        "phi": "vantaggio della freccia di sinistra in giri",
+        "n": "numero della tacca che coincide",
+        "L": "lunghezza misurata; tra parentesi quadre i suoi millimetri interi"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "blinkers_T": "tempo da un incontro al successivo",
+        "blinkers_a": "durata di un lampeggio a sinistra",
+        "blinkers_b": "durata di un lampeggio a destra",
+        "blinkers_d": "sfasamento in giri, da 0 a ½",
+        "blinkers_t": "tempo dell’orologio",
+        "blinkers_s": "di quanto comincia dopo a destra",
+        "blinkers_fa": "lampeggi al minuto a sinistra",
+        "blinkers_fb": "lampeggi al minuto a destra",
+        "blinkers_n": "lampeggi a sinistra fino all’incontro"
+      },
+      "cases": {
+        "blinkers": {
+          "beat": {
+            "title": "7,2 s fino al prossimo incontro",
+            "setting": "Tutto come all’inizio della pagina, l’orologio a 7,20 s.",
+            "reads": "Due suoni quasi uguali crescono e calano tante volte al secondo quanto differiscono le loro frequenze.",
+            "why": "Verifica il tempo tra gli incontri con la formula dei battimenti."
+          },
+          "ten": {
+            "title": "Dieci contro nove",
+            "setting": "Tutto come all’inizio della pagina.",
+            "reads": "Dieci divisioni sul cursore di un calibro sono lunghe quanto nove sul regolo.",
+            "why": "Verifica il numero di lampeggi a sinistra tra due incontri: 0,72 s sono nove decimi di 0,80 s."
+          },
+          "half": {
+            "title": "Alternate a metà strada",
+            "setting": "Tutto come all’inizio della pagina, l’orologio a 3,60 s.",
+            "reads": "Due onde si sfasano di mezzo ciclo; dopo un tempo uguale sono di nuovo in fase.",
+            "why": "Verifica lo sfasamento del disegno in un istante tra due incontri.",
+            "step": "I due tempi sono uguali, quindi il mezzo ciclo sta nel mezzo: 7,2 s diviso due fa 3,6 s."
+          },
+          "ends": {
+            "title": "La più veloce contro la più lenta",
+            "setting": "A sinistra 0,50 s, a destra 1,00 s.",
+            "reads": "Una freccia lampeggia 90 ± 30 volte al minuto.",
+            "why": "Verifica il calcolo agli estremi dei cursori.",
+            "step": "Da 120 lampeggi al minuto se ne tolgono 60: la più veloce guadagna 60 giri al minuto, uno al secondo."
+          },
+          "late": {
+            "title": "A destra si comincia dopo",
+            "setting": "A destra si comincia 0,16 s dopo, l’orologio a 5,76 s, il resto come all’inizio.",
+            "reads": "Spostando il cursore di due decimi non coincidono più gli zeri, ma le seconde tacche.",
+            "why": "Verifica dove un inizio ritardato sposta l’incontro.",
+            "step": "0,16 s sono due dei dieci passi da 80 ms. A sinistra c’è già questo vantaggio, ne mancano otto: otto volte 0,72 s fa 5,76 s."
+          }
+        }
+      }
+    }
+  }
+}

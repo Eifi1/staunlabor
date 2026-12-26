@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "tidalpower": {
+      "view_scene": "Uno sbarramento in sezione, a sinistra il mare, a destra il bacino; nello sbarramento una paratoia in alto e una turbina in basso",
+      "view_course": "Una marea da un’alta marea all’altra: i livelli del mare e del bacino e la potenza",
+      "view_waits": "L’elettricità di un riflusso secondo l’attesa, per due maree di altezza diversa",
+      "view": {
+        "since": "{{hours}} h dopo l’alta marea",
+        "sea": "Mare",
+        "basin": "Bacino"
+      },
+      "chart": {
+        "sea": "Mare (m)",
+        "basin": "Bacino (m)",
+        "power": "Potenza (MW)",
+        "hours": "Ore dopo l’alta marea",
+        "tide": "Escursione di marea {{range}} m",
+        "given": "Elettricità di un riflusso (MWh)",
+        "along": "Attesa dopo l’alta marea (h)"
+      },
+      "at": {
+        "dam": "Uno sbarramento chiude una baia. Il flusso la riempie attraverso paratoie aperte. Con l’alta marea le paratoie si chiudono e fuori il mare scende. Dentro l’acqua resta alta finché la si lascia uscire dalle turbine. Il modello reale sta dal 1966 sulla Rance, in Bretagna: 24 turbine, 240 MW in tutto.",
+        "page": "In questa pagina è Lei ad aprire le turbine. Qual è il momento migliore?"
+      },
+      "play": {
+        "title": "Aspettare il momento giusto",
+        "hint": "Cominci con l’alta marea. Quando tutto è chiuso può aprire le turbine a mano; altrimenti si aprono dopo l’attesa impostata.",
+        "caption": "Le altezze del mare e del bacino sono in scala, il resto è schematico. Una marea dura qui 24 secondi invece di 12 ore e 25 minuti.",
+        "course_caption": "Una marea con l’attesa impostata. Le altezze si contano dal punto medio tra alta e bassa marea; la linea verticale indica il momento dell’immagine sopra.",
+        "open": "Apri ora",
+        "wait": "Attesa dopo l’alta marea",
+        "wait_hint": "Per questo tempo le turbine restano chiuse.",
+        "range": "Escursione di marea",
+        "range_hint": "Quanto il mare è più alto con l’alta marea che con la bassa. Sulla Rance sono in media 8 m, al massimo 13,5 m.",
+        "area": "Superficie del bacino",
+        "area_hint": "Il bacino sulla Rance misura 22 km² quando è pieno e si restringe verso il basso. Un bacino a pareti verticali ne contiene altrettanta con 13,6 km².",
+        "turbines": "Turbine",
+        "turbines_hint": "Ognuna dà al massimo 10 MW. Con più turbine il bacino si svuota prima e conviene aspettare di più.",
+        "tide": "Elettricità di un riflusso",
+        "share": "Quota del possibile",
+        "best": "Attesa migliore",
+        "best_tide": "Elettricità con l’attesa migliore",
+        "opened": "Salto all’apertura",
+        "ran": "Turbine in funzione",
+        "mean": "Potenza media",
+        "year": "In un anno di maree così",
+        "status": {
+          "top": "È alta marea. Le paratoie restano aperte finché il mare scende sotto il bacino.",
+          "hold": "Tutto è chiuso e il mare scende. È {{head}} m più basso del bacino.",
+          "run": "L’acqua cade di {{head}} m attraverso le turbine: {{power}} MW.",
+          "fill": "Il flusso riempie il bacino. L’ultimo riflusso ha dato {{given}} MWh di elettricità."
+        }
+      },
+      "model": {
+        "intro": "L’acqua che sta in alto può compiere lavoro cadendo. Una centrale mareomotrice trattiene l’alta marea finché il mare accanto è abbastanza basso.",
+        "energy": "È l’energia di un bacino pieno che si svuotasse di colpo con la bassa marea. L’escursione conta due volte: stabilisce quanta acqua cade e da quale altezza. Svuotandosi il bacino, il salto si riduce, in media alla metà: da qui il fattore ½. Con i valori iniziali della pagina sono 1216 MWh.",
+        "power": "La potenza è l’acqua al secondo moltiplicata per il salto. Servono quindi entrambe le cose insieme: molta acqua e un dislivello. Nel modello un decimo va perso.",
+        "turbines": "Come da ogni apertura, con un salto maggiore passa più acqua. Da 4,0 m ogni turbina dà i suoi 10 MW. Se l’acqua è ancora più alta se ne lascia passare meno, e la potenza resta uguale.",
+        "basin": "Ciò che passa per le turbine manca al bacino: il suo livello scende. Più grande è il bacino, più lentamente."
+      },
+      "computed": {
+        "steps": "Il computer divide una marea in 720 passi di 62 s. A ogni passo confronta mare e bacino, lascia scorrere l’acqua e somma l’elettricità. Calcola tante maree quante ne servono perché ognuna sia uguale alla precedente.",
+        "sea": "Nel modello il mare sale e scende come un coseno, al ritmo della Luna: un’alta marea ogni 12 h 25 min.",
+        "filling": "Quando il mare è più alto, H è negativo e l’acqua entra dalle paratoie e dalle turbine aperte. Nel modello questo non dà elettricità.",
+        "rance": "Turbine, paratoie e contenuto del bacino sono quelli della Rance. Con 3 h di attesa il modello dà 539 GWh all’anno, l’impianto reale circa 500 GWh. Con l’attesa migliore nel modello, 3,7 h, sarebbero 608 GWh, decisamente troppi. Che sia così vicino è quindi in parte fortuna, perché il modello tralascia cose che danno più elettricità e altre che ne danno meno.",
+        "left_out": "Non sono calcolati: il funzionamento durante il flusso e il pompaggio, che sulla Rance esistono; le maree sizigiali e di quadratura; il fiume; i fermi per riparazione; il fatto che le turbine reali rendono meno con un salto piccolo e si fermano prima; e che lo sbarramento può cambiare la marea all’esterno."
+      },
+      "sweet": {
+        "answer": "Il segreto è la pazienza. Chi apre subito con l’alta marea lascia andare l’acqua con poco salto, nel modello mai più di 2,7 m: 454 MWh. Chi aspetta sei ore ha quasi 8 m di salto, ma il flusso torna prima che il bacino sia vuoto: 616 MWh. Il meglio sta in mezzo: in questo modello 3,7 h e 862 MWh.",
+        "caption": "Un bacino, due maree. Il punto indica l’attesa migliore.",
+        "square": "Con metà escursione nel bacino c’è solo un quarto dell’energia, 304 invece di 1216 MWh. Perciò sono adatte soprattutto le coste dove il mare sale e scende molto. Con 4 m conviene aspettare di più, 5,0 h: poca acqua esce in fretta, e ogni metro di salto conta.",
+        "clock": "Questa corrente è puntuale, ma non secondo il nostro orologio: arriva a ogni riflusso, due volte in poco più di un giorno, e ogni giorno circa 50 minuti più tardi. Nel frattempo un solo bacino non dà nulla.",
+        "real": "La centrale sulla Rance sa fare di più: funziona anche durante il flusso, e a volte pompa nel bacino acqua che poi cade più di quanto è stata sollevata. Questa corrente ha comunque un prezzo: dietro lo sbarramento si deposita fango, e cicerelli e platesse sono scomparsi, mentre spigole e seppie sono tornate.",
+        "tides": "Perché il mare sale due volte al giorno:",
+        "fundy": "Perché in certi luoghi sale così tanto:",
+        "reservoir": "Come conservare l’elettricità finché serve:"
+      },
+      "symbols": {
+        "W": "energia del bacino pieno",
+        "rho": "densità dell’acqua di mare, 1025 kg/m³",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "A": "superficie del bacino",
+        "R": "escursione di marea",
+        "H": "salto: bacino meno mare",
+        "t": "tempo dopo l’alta marea",
+        "T": "tempo da un’alta marea all’altra, 12,42 h",
+        "P": "potenza",
+        "eta": "quota che diventa elettricità, 0,9",
+        "Q": "acqua che esce al secondo",
+        "Q0": "portata massima di tutte le turbine, 275 m³/s ciascuna",
+        "H0": "salto dal quale le turbine lavorano a piena potenza, 4,0 m",
+        "z": "livello del bacino",
+        "zsea": "livello del mare sopra il punto medio della marea",
+        "k": "portata delle paratoie con 1 m di differenza, 4293 m³/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tidalpower": {
+          "basin": {
+            "title": "Bacino di 9 km²: 4,5 bilioni di joule",
+            "setting": "Escursione 10 m, bacino 9 km².",
+            "reads": "L’energia del bacino pieno, svuotato con la bassa marea.",
+            "why": "Verifica la formula su un esempio svolto. La fonte arrotonda a due cifre."
+          },
+          "pool": {
+            "title": "Bacino di marea: 1,8 watt per metro quadrato",
+            "setting": "Escursione 4 m, senza perdite, solo durante il riflusso.",
+            "reads": "L’energia del bacino pieno, distribuita sulla superficie e sulla durata di una marea.",
+            "why": "Una seconda derivazione, indipendente. Un fisico trova 3,6 W/m² per flusso e riflusso insieme, la metà per il solo riflusso. Calcola con acqua dolce e maree di 12 h."
+          },
+          "year": {
+            "title": "Un anno sulla Rance: 500 GWh",
+            "setting": "I valori iniziali della pagina.",
+            "reads": "L’elettricità di un anno di maree tutte uguali.",
+            "why": "Confronta l’intero modello con una centrale reale. Dà 539 GWh, l’8 % in più. Con l’attesa migliore nel modello, 3,7 h, sarebbero 608 GWh, il 22 % di troppo. La vicinanza è quindi in parte fortuna: il modello non pompa e funziona solo durante il riflusso, ma non si ferma nemmeno mai."
+          },
+          "ebb": {
+            "title": "Una baia in Australia: 61 % durante il riflusso",
+            "setting": "Escursione 6,71 m, 4 h di attesa, 24 turbine su 6,5 km².",
+            "reads": "L’elettricità come quota dell’energia del bacino pieno.",
+            "why": "Confronta con uno studio che calcola un anno intero di maree reali. Trova il 30,37 % dell’energia di flusso e riflusso insieme, cioè il 61 % di quella del solo riflusso. Il modello dà il 71 %: le sue turbine sono diverse e le sue maree sempre uguali."
+          },
+          "head": {
+            "title": "Dopo tre ore: 3,79 m di salto",
+            "setting": "Escursione 8 m, 3 h di attesa.",
+            "reads": "Il dislivello quando si aprono le turbine.",
+            "why": "Verifica da soli il mare e l’attesa. Nel modello le paratoie si chiudono 6 minuti dopo l’alta marea, qualche millimetro più in basso.",
+            "step": "La fonte dà la durata della marea. Se il mare scende come un coseno e il bacino resta al livello dell’alta marea, il salto è metà dell’escursione per uno meno il coseno."
+          }
+        }
+      },
+      "symbols": {
+        "tidalpower_W": "energia del bacino pieno",
+        "tidalpower_rho": "densità dell’acqua di mare, 1025 kg/m³",
+        "tidalpower_g": "accelerazione di gravità, 9,81 m/s²",
+        "tidalpower_A": "superficie del bacino",
+        "tidalpower_R": "escursione di marea",
+        "tidalpower_H": "salto: bacino meno mare",
+        "tidalpower_t": "tempo dopo l’alta marea",
+        "tidalpower_T": "tempo da un’alta marea all’altra, 12,42 h",
+        "tidalpower_p": "potenza media per metro quadrato di bacino",
+        "tidalpower_E": "elettricità di un riflusso",
+        "tidalpower_Ea": "elettricità di un anno",
+        "tidalpower_Ta": "un anno, 8766 h",
+        "tidalpower_s": "quota del possibile"
+      }
+    }
+  }
+}

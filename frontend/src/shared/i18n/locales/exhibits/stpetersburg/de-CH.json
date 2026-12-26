@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "stpetersburg": {
+      "at": {
+        "game": "Im Topf liegen 2 Franken. Sie werfen eine Münze. Bei Zahl verdoppelt sich der Topf, und Sie werfen weiter. Bei Kopf ist das Spiel aus, und der Topf gehört Ihnen.",
+        "question": "Für jedes Spiel zahlen Sie einen Einsatz. Überlegen Sie zuerst: Wie viel wäre Ihnen ein Spiel wert? Hier geht es nur um gerechnetes Geld, nicht um echtes."
+      },
+      "view": {
+        "game": "Die Würfe des letzten Spiels und darunter die mittlere Auszahlung aller Spiele bisher",
+        "number": "Spiel {{game}}",
+        "paid": "Auszahlung: {{paid}} Franken",
+        "mean": "Franken pro Spiel, im Mittel aller Spiele bisher",
+        "games": "gespielte Spiele",
+        "steps": "Was Spiele mit einem, zwei, drei und mehr Würfen zum Mittel beitragen",
+        "share": "Beitrag zum Mittel, Franken pro Spiel",
+        "tosses": "Würfe im Spiel",
+        "worth": "Der Wert eines Spiels je nach dem Geld der Bank und nach dem eigenen Vermögen",
+        "francs": "Franken pro Spiel",
+        "money": "Franken in der Bank oder eigenes Vermögen"
+      },
+      "legend": {
+        "mean": "mittlere Auszahlung",
+        "rule": "Fellers Faustregel",
+        "stake": "Ihr Einsatz"
+      },
+      "play": {
+        "title": "Einsatz nennen und spielen",
+        "hint": "Stellen Sie Ihren Einsatz ein. Spielen Sie dann ein paar Spiele einzeln und lassen Sie danach viele laufen, bis zu einer guten Million.",
+        "one": "Ein Spiel",
+        "other": "Andere Würfe",
+        "caption": "Oben das letzte Spiel: Ringe sind Zahl, die gefüllte Münze ist Kopf. Unten gehört zu jedem Strich der Achse das Hundertfache an Spielen.",
+        "stake": "Ihr Einsatz pro Spiel",
+        "francs": "Franken",
+        "games": "Gespielte Spiele",
+        "status": {
+          "running": "Die Spiele laufen.",
+          "won": "Nach Spiel {{games}}: im Mittel {{mean}} Franken pro Spiel. Bei {{stake}} Franken Einsatz sind Sie {{balance}} Franken im Plus.",
+          "lost": "Nach Spiel {{games}}: im Mittel {{mean}} Franken pro Spiel. Bei {{stake}} Franken Einsatz sind Sie {{balance}} Franken im Minus.",
+          "even": "Nach Spiel {{games}}: im Mittel {{mean}} Franken pro Spiel. Bei {{stake}} Franken Einsatz sind Sie weder im Plus noch im Minus."
+        }
+      },
+      "figures": {
+        "mean": "Franken pro Spiel, im Mittel",
+        "largest": "Grösste Auszahlung",
+        "balance": "Gewinn nach allen Einsätzen",
+        "covers": "Chance, dass ein Spiel den Einsatz deckt"
+      },
+      "worth": {
+        "title": "Was vom Unendlichen übrig bleibt",
+        "hint": "Keine Bank hat unendlich viel Geld, und wer schon viel besitzt, dem bedeutet ein Franken weniger. Beides macht den Wert des Spiels klein.",
+        "caption": "Ein Strich der Achse bedeutet jeweils tausendmal so viel Geld. Die beiden Linien liegen fast aufeinander.",
+        "by_bank": "Mittel, wenn die Bank so viel hat",
+        "by_wealth": "Preis nach Bernoulli, wenn man so viel besitzt",
+        "says_bank": "Mit dieser Bank zahlt ein Spiel im Mittel {{value}} Franken.",
+        "says_wealth": "Mit diesem Vermögen lohnt sich ein Spiel nach Bernoulli bis {{value}} Franken.",
+        "bank": "Geld der Bank",
+        "wealth": "Ihr Vermögen",
+        "francs": "Franken"
+      },
+      "sweet": {
+        "answer": "Den einen richtigen Preis gibt es nicht. Aber das Mittel führt hier in die Irre: Die Hälfte aller Spiele zahlt nur 2 Franken, und nur eines von 16 deckt einen Einsatz von 20 Franken. Wer ein einziges Mal spielt, bekommt fast sicher wenig.",
+        "caption": "Ihre bisherigen Spiele: {{games}}. Die Balken zeigen, wie viel die kurzen und die langen Spiele zum Mittel beitrugen, die mit einem Wurf {{first}} Franken. Gestrichelt: der eine Franken, den jede Länge auf Dauer beiträgt.",
+        "why": "Jeder weitere Wurf ist halb so wahrscheinlich, zahlt aber doppelt so viel. Darum trägt jede Länge gleich viel bei: einen Franken pro Spiel. Es gibt unendlich viele Längen, also hat die Summe kein Ende.",
+        "rare": "Diese Franken sieht aber nur, wer die langen Spiele auch erlebt. Ein Spiel mit 20 Würfen oder mehr kommt im Schnitt einmal in gut 500 000 Spielen vor. Bis dahin fehlen die Balken rechts.",
+        "many": "Darum wächst das Mittel mit der Zahl der Spiele, aber langsam: Jede Verdoppelung bringt etwa einen Franken. Nach Fellers Faustregel sind 10 Franken Einsatz für 1024 Spiele fair und 20 Franken erst für rund eine Million."
+      },
+      "model": {
+        "intro": "In diesem Modell ist die Münze fair, und das Spiel dauert so lange, bis Kopf fällt. Fällt Kopf beim ersten Wurf, gibt es 2 Franken, beim zweiten 4, beim dritten 8 und so weiter.",
+        "endless": "Jede Auszahlung mal ihre Wahrscheinlichkeit, alles zusammengezählt. Jeder Summand ist 1, und es sind unendlich viele. Der Erwartungswert ist grösser als jede Zahl.",
+        "feller": "So viel zahlen N Spiele im Mittel ungefähr. William Feller zeigte: Je mehr Spiele, desto unwahrscheinlicher ist es, dass das Verhältnis der beiden Seiten weit von 1 liegt. Das geht aber sehr langsam. Tausend Spiele zahlen meist etwas mehr als 10 Franken im Mittel, in acht von zehn Reihen zwischen 9 und 27. Und auch nach einer Million Spielen kann ein einziger grosser Gewinn das Mittel weit über die Faustregel heben.",
+        "bank": "Hat die Bank nur W Franken und zahlt höchstens alles aus, was sie hat, dann bricht die Summe ab. Mit einer Million Franken sind es 20.91 Franken pro Spiel, mit einer Milliarde 30.86. Hätte die Bank so viel, wie die ganze Welt 2020 erwirtschaftete, 83.8 Billionen Dollar, dann wären es {{world}}.",
+        "utility": "Daniel Bernoulli zählte nicht die Franken, sondern was sie einem bedeuten: Doppelt so viel Vermögen soll immer gleich viel zählen, ob man arm oder reich ist. Der Logarithmus tut das. Gesucht ist der Einsatz c, bei dem sich das Spiel im Mittel gerade noch lohnt. Wer 1000 Franken besitzt, sollte höchstens 10.95 Franken zahlen, wer eine Million besitzt, 20.87.",
+        "open": "Erledigt ist die Frage damit nicht. Karl Menger zeigte 1934: Wachsen die Auszahlungen noch schneller, so kehrt der Widerspruch auch mit Bernoullis Mass zurück.",
+        "people": "Menschen bieten noch weniger. In einem Versuch, 2009 veröffentlicht, boten zwanzig Personen für ein echtes Spiel im Median {{bid}} Dollar. Der Topf begann dort bei 1 Dollar. Die Forscher vermuten, dass man sich nach dem mittleren Spiel richtet und nicht nach dem Durchschnitt.",
+        "history": "Nikolaus Bernoulli stellte die Aufgabe 1713 in einem Brief, noch mit einem Würfel. Gabriel Cramer machte 1728 die Münze daraus. Den Namen hat sie von der Petersburger Akademie: In deren Zeitschrift schrieb Daniel Bernoulli 1738 darüber. Sein Topf begann bei einem Dukaten, und er meinte, jeder vernünftige Mensch würde seine Chance mit Vergnügen für zwanzig Dukaten verkaufen.",
+        "buffon": "Der Naturforscher Buffon liess ein Kind 2048 Spiele werfen. Sein Topf begann bei einem Écu, einer Silbermünze. Im Mittel zahlten die Spiele {{mean}} Écus. Mit 2 Franken im ersten Topf wären es 9.8 Franken.",
+        "ruin_link": "Was geschieht, wenn beim Spielen das Geld ausgeht:",
+        "runs_link": "Wie lange dieselbe Seite einer Münze hintereinander fällt:"
+      },
+      "buffon": {
+        "table": "Buffons 2048 Spiele nach ihrer Auszahlung",
+        "paid": "Écus",
+        "counted": "gezählt",
+        "expected": "im Mittel erwartet",
+        "more": "mehr"
+      },
+      "computed": {
+        "system": "Hier steckt keine Differentialgleichung, nur Zufall. Ein Zufallsgenerator mit festem Startwert liefert für jedes Spiel eine Folge von 32 Nullen und Einsen. Null steht für die Zahlseite der Münze, Eins für Kopf.",
+        "draw": "Die erste Eins beendet das Spiel nach n Würfen. Sind alle 32 Stellen null, zählt der 33. Wurf als Kopf. Das kommt einmal in gut vier Milliarden Spielen vor.",
+        "price": "Den Einsatz nach Bernoulli findet ein Einschachteln: Der Bereich, in dem er liegen muss, wird fünfzigmal halbiert. Von der unendlichen Summe reichen dafür 60 Glieder.",
+        "left_out": "Weggelassen sind: die Zeit, die lange Spiele brauchen, eine Bank, die nicht zahlt, geliehenes Geld und andere Regeln, nach denen man entscheiden kann. Der Preis nach Bernoulli rechnet mit einer Bank ohne Grenze."
+      },
+      "symbols": {
+        "n": "Zahl der Würfe in einem Spiel",
+        "E": "Erwartungswert der Auszahlung, in Franken",
+        "mean": "mittlere Auszahlung pro Spiel, in Franken",
+        "N": "Zahl der gespielten Spiele",
+        "EW": "Erwartungswert mit einer endlichen Bank, in Franken",
+        "W": "Geld der Bank, in Franken",
+        "L": "Zahl der Töpfe, welche die Bank ganz auszahlen kann",
+        "w": "eigenes Vermögen vor dem Spiel, in Franken",
+        "c": "höchster Einsatz, der sich noch lohnt, in Franken",
+        "x": "Auszahlung, in Franken"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stpetersburg": {
+          "thousand": {
+            "title": "Wer 1000 Franken besitzt, zahlt höchstens 10.95",
+            "setting": "Eigenes Vermögen: 1000 Franken.",
+            "reads": "Der Einsatz, bei dem der Logarithmus des Vermögens im Mittel gleich bleibt.",
+            "why": "Prüft den Preis nach Bernoulli an einem veröffentlichten Wert. Mit c = 10.95 ergibt die Summe fast genau null."
+          },
+          "million": {
+            "title": "Wer eine Million besitzt, zahlt höchstens 20.88",
+            "setting": "Eigenes Vermögen: eine Million Franken.",
+            "reads": "Tausendmal so viel Vermögen macht das Spiel nur um rund 10 Franken wertvoller.",
+            "why": "Prüft denselben Preis bei viel Vermögen. Die Quelle nennt 20.88, die Seite kommt auf 20.874. Erlaubt sind 0.05 %."
+          },
+          "bank": {
+            "title": "Eine Bank mit 2048 Franken zahlt im Mittel 12",
+            "setting": "Geld der Bank: 2048 Franken.",
+            "reads": "Elf Töpfe zu je einem Franken Beitrag und die ganze Bank für den Rest.",
+            "why": "Prüft das Spiel mit endlicher Bank. In der Quelle beginnt der Topf bei 1 Dollar und endet bei 1024, im Mittel sind es 6 Dollar. Hier ist alles doppelt so gross. Von Hand: 11 + 2048/2048 = 12.",
+            "step": "Jeder Topf von 2 bis 2048 Franken trägt einen Franken bei, das sind L = 11. Ein Spiel, das nach elf Würfen noch läuft, kommt einmal in 2048 Spielen vor und bekommt die ganze Bank."
+          },
+          "covered": {
+            "title": "Ein Viertel der Spiele deckt 5 Franken Einsatz",
+            "setting": "Einsatz: 5 Franken.",
+            "reads": "Alle Spiele ausser denen, die 2 oder 4 Franken zahlen.",
+            "why": "Prüft die Chance, dass ein Spiel seinen Einsatz deckt. Drei Viertel der Spiele zahlen höchstens 4 Franken, der Rest zahlt 8 oder mehr."
+          },
+          "first": {
+            "title": "Die kürzesten Spiele bringen einen Franken",
+            "setting": "4096 Spiele, die Würfe vom Anfang der Seite.",
+            "reads": "Was die Spiele mit einem Wurf zum Mittel beitragen.",
+            "why": "Prüft die gezogenen Spiele. Die Hälfte sollte nur 2 Franken zahlen, also einen Franken pro Spiel beitragen. Bei 4096 Spielen schwankt das um 1.6 %. Erlaubt ist das Dreifache."
+          },
+          "buffon": {
+            "title": "Buffons Spiele zahlten im Mittel 4.9 Écus",
+            "setting": "2048 Spiele, so viele wie bei Buffon, aber mit eigenen Würfen. Deren Mittel ist ein anderes, denn jede Reihe fällt anders aus. Die 4.9 stammen aus der Tabelle von Buffons Spielen.",
+            "reads": "Alle gezählten Auszahlungen, geteilt durch die Zahl der Spiele.",
+            "why": "Prüft Buffons Mittel an den einzelnen Zahlen, die Poisson überliefert. Von Hand: 10 057/2048 = 4.91."
+          }
+        }
+      },
+      "symbols": {
+        "stpetersburg_w": "eigenes Vermögen, in Franken",
+        "stpetersburg_c": "höchster Einsatz, in Franken",
+        "stpetersburg_n": "Zahl der Würfe in einem Spiel",
+        "stpetersburg_E": "mittlere Auszahlung mit dieser Bank, in Franken",
+        "stpetersburg_L": "Zahl der Töpfe, welche die Bank ganz auszahlen kann",
+        "stpetersburg_W": "Geld der Bank, in Franken",
+        "stpetersburg_P": "Chance, dass ein Spiel mindestens 5 Franken zahlt",
+        "stpetersburg_e1": "Beitrag der Spiele mit einem Wurf, in Franken pro Spiel",
+        "stpetersburg_mean": "mittlere Auszahlung, in Écus",
+        "stpetersburg_a": "Zahl der Spiele mit n Würfen"
+      }
+    }
+  }
+}

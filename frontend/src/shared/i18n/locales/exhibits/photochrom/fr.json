@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "photochrom": {
+      "view_glasses": "Des lunettes devant un paysage d’hiver. En dessous, les molécules du verre, ouvertes pleines, fermées vides, et combien s’ouvrent et se ferment par seconde.",
+      "view_time": "Quelle part de lumière le verre laisse passer au fil du temps",
+      "view_warmth": "Quelle part de lumière le verre laisse passer à la fin, selon sa température",
+      "view": {
+        "open": "ouvertes",
+        "closed": "fermées",
+        "opening": "s’ouvrent",
+        "closing": "se ferment"
+      },
+      "chart": {
+        "end": "valeur finale",
+        "light": "Lumière à travers le verre (%)",
+        "minutes": "Minutes depuis le dernier changement",
+        "full": "tout le soleil d’essai",
+        "quarter": "un quart de l’ultraviolet",
+        "measured": "onze verres, moyenne et étendue",
+        "temperature": "Température du verre (°C)"
+      },
+      "at": {
+        "glasses": "Des lunettes aux verres clairs sortent au soleil. Au bout d’une minute, ce sont des lunettes de soleil. De retour dans la pièce, elles s’éclaircissent, mais plus lentement. Pas d’interrupteur, pas de pile.",
+        "page": "Sur cette page, vous emmenez les lunettes au soleil, en voiture ou dans une pièce, et vous réglez la température du verre."
+      },
+      "play": {
+        "title": "Les lunettes au soleil et à l’ombre",
+        "hint": "Laissez filer le temps, un quart d’heure en une minute. Puis changez de lieu ou de température.",
+        "caption": "En haut, les lunettes, aussi foncées que le dit le calcul. En bas, 40 molécules pour toutes celles du verre. Les nombres disent combien sur 1000 s’ouvrent et se ferment en une seconde ; à partir de 24, la barre est pleine.",
+        "chart_caption": "La courbe repart après chaque changement, de la lumière qui passe à cet instant. Le point est le moment présent.",
+        "places": "Où vont les lunettes ?",
+        "sun": "Au soleil d’essai",
+        "side_window": "Derrière la vitre latérale",
+        "windscreen": "Derrière le pare-brise",
+        "indoors": "Dans la pièce",
+        "to_the_end": "Après 15 min",
+        "temperature": "Température du verre",
+        "temperature_hint": "La décoloration a été mesurée à 6 et 21 °C, l’assombrissement à 10 et 35 °C. Pour toutes les autres températures, la page utilise les mêmes formules.",
+        "uv": "Lumière ultraviolette",
+        "uv_hint": "100 %, c’est le soleil d’essai des mesures : 6,7 W/m² d’UV-A, en lux environ la moitié du plein soleil de midi. Les pare-brise de 34 voitures en laissaient passer 0,75 % en moyenne, les vitres du conducteur 11,22 %. Dans la pièce, la page compte 0.",
+        "light_now": "Lumière à travers le verre, maintenant",
+        "light_end": "Lumière à travers le verre, à la fin",
+        "open": "Molécules ouvertes",
+        "most_of_the_way": "Neuf dixièmes du chemin après",
+        "half_life": "Sans UV, à moitié éclairci après",
+        "quarter": "Aussi foncé avec un quart des UV à",
+        "status": {
+          "clear": "Le verre est clair : {{light}} % de la lumière passe. Sans ultraviolet, il le reste.",
+          "still": "Valeur finale atteinte : {{light}} % de la lumière passe.",
+          "darker": "En train de foncer : {{light}} % de la lumière passe maintenant, {{end}} % à la fin.",
+          "lighter": "En train de s’éclaircir : {{light}} % de la lumière passe maintenant, {{end}} % à la fin."
+        }
+      },
+      "model": {
+        "intro": "Le verre en plastique contient un colorant dont les molécules ont deux formes. Fermées, elles sont claires. Quand la lumière ultraviolette les frappe, un anneau s’ouvre, et sous cette forme ouverte elles absorbent la lumière visible. Pour se refermer, elles n’ont pas besoin de lumière, seulement de chaleur.",
+        "rates": "Les deux se passent sans arrêt. L’ultraviolet ouvre une part fixe des molécules fermées, la chaleur referme une part fixe des molécules ouvertes. La différence dit à quelle vitesse la part ouverte augmente.",
+        "balance": "Plus il y en a d’ouvertes, plus il s’en ferme. Un moment vient où il s’en ouvre autant qu’il s’en ferme. Alors le verre ne change plus, bien qu’aucune molécule ne se repose.",
+        "warmth": "La chaleur n’accélère que la fermeture, selon la loi d’Arrhenius. Sur douze verres, la couleur avait pâli de moitié au bout de 56 s en moyenne à 21 °C, et de 301 s à 6 °C. Dans le modèle, cela fait un facteur 3,1 entre 6 et 16 °C.",
+        "light": "Chaque molécule ouverte retient une part de la lumière. La part ouverte compte donc dans l’exposant : si toutes étaient ouvertes, il passerait environ un douzième de ce que laisse passer un verre clair.",
+        "dye": "Que seule la chaleur referme les molécules est une simplification. Un brevet des fabricants dit l’ouverture due surtout à la lumière, la fermeture surtout à la chaleur.",
+        "silver": "Les premiers verres de ce genre en vente, chez Corning en 1964, étaient en vrai verre avec de minuscules cristaux d’halogénure d’argent. Là, l’ultraviolet teinte le verre en libérant de l’argent. Cette page calcule avec des verres en plastique."
+      },
+      "computed": {
+        "numbers": "Le modèle a besoin de quatre nombres mesurés. Deux sont les demi-vies à 21 et 6 °C. Les deux autres viennent d’une demande de brevet : sous un soleil artificiel, onze verres du commerce ont gagné en moyenne 0,94 de densité optique à 10 °C, et 0,34 seulement à 35 °C. On en tire la vitesse à laquelle le soleil d’essai ouvre : 24 molécules fermées sur 1000 par seconde.",
+        "way": "Il n’y a pas de pas de temps : la part ouverte suit une courbe exponentielle jusqu’à sa valeur finale. À 21 °C sous le soleil d’essai, neuf dixièmes du chemin sont faits après 64 s. Après une minute, il passe encore 21 % de la lumière, à la fin 17 %.",
+        "quarter": "La valeur finale ne dépend que du rapport des deux vitesses. Un quart de l’ultraviolet donne donc la même teinte si les molécules se ferment aussi quatre fois plus lentement. Au lieu de 21 °C, c’est à 8,5 °C.",
+        "collections": "Les demi-vies et les densités viennent de verres différents, douze de magasins coréens et onze des essais d’un fabricant. On calcule donc un verre moyen que personne ne vend. À 21 °C, les verres ont pâli de moitié en 38 à 72 s, selon le verre.",
+        "left_out": "Ne sont pas calculés : que la face avant du verre arrête la plus grande part de l’ultraviolet, que certaines molécules restent dans une forme ouverte lente, que la nuance peut changer en pâlissant, et que le colorant vieillit. Certains verres récents se servent aussi d’un peu plus que l’ultraviolet. Et un verre met du temps à prendre la température de l’air ; ici, vous réglez celle du verre lui-même."
+      },
+      "sweet": {
+        "answer": "L’ultraviolet teinte, la chaleur efface, et les deux agissent en même temps. Au froid, la chaleur efface plus lentement, et davantage de molécules restent ouvertes. C’est pourquoi les lunettes foncent plus au froid qu’à la chaleur : sous le soleil d’essai, le modèle laisse passer 9 % de la lumière à 6 °C, 17 % à 21 °C et 40 % à 35 °C. Sous un soleil plus fort, le verre du modèle fonce davantage, et la température compte moins.",
+        "caption": "Voilà la lumière qui passe à la fin. Les points et les barres sont des mesures sur onze verres sous tout le soleil d’essai ; la courbe est ajustée à leurs moyennes. L’anneau est votre verre.",
+        "quarter": "Le froid peut même remplacer la lumière qui manque. Avec un quart seulement de l’ultraviolet, le verre laisse passer 15 % à 6 °C, plus foncé qu’à 21 °C avec la totalité. Le prix se paie à l’ombre : cinq minutes après le soleil, il laisse de nouveau passer 85 % à 21 °C, mais 28 % seulement à 6 °C.",
+        "car": "En voiture, les lunettes restent presque claires. Le pare-brise retient l’ultraviolet, 99,25 % en moyenne sur 34 voitures. Derrière lui, dans le modèle, le verre laisse passer 85 % à 21 °C, presque autant que les 88 % d’un verre clair. Derrière la vitre latérale, c’est 57 %.",
+        "warmth": "Que la chaleur accélère une réaction, deux bâtons lumineux le montrent aussi :",
+        "uv": "Ce que l’ultraviolet fait encore aux colorants :"
+      },
+      "symbols": {
+        "xdot": "variation de la part ouverte par seconde",
+        "x": "part des molécules ouvertes, de 0 à 1",
+        "xe": "part ouverte à la fin",
+        "x0": "part ouverte au dernier changement",
+        "kU": "part des molécules fermées que l’ultraviolet ouvre par seconde",
+        "kT": "part des molécules ouvertes que la chaleur referme par seconde",
+        "th": "demi-vie de la couleur à 21 °C, 56 s",
+        "theta": "énergie d’activation divisée par la constante des gaz, 9206 K",
+        "T0": "21 °C, absolue : 294,15 K",
+        "T": "température du verre, absolue",
+        "Tq": "température où un quart de l’ultraviolet fait autant, absolue",
+        "t": "temps depuis le dernier changement",
+        "L": "part de la lumière qui passe",
+        "L0": "la même pour un verre clair, 0,88",
+        "D": "densité optique si toutes les molécules étaient ouvertes, 1,08"
+      }
+    },
+    "checks": {
+      "cases": {
+        "photochrom": {
+          "cool_sun": {
+            "title": "Soleil d’essai à 10 °C : 10,6 %",
+            "setting": "Verre à 10 °C, tout le soleil d’essai, après 15 min.",
+            "reads": "Quelle part de lumière passe à la fin.",
+            "why": "Moyenne de onze verres du commerce, qui vont de 6 à 15,5 %. Le modèle donne 10,2 %. L’essai n’est pas indépendant : les densités des mêmes verres sont dans le modèle. La mesure a été faite après 30 minutes ; le modèle est à sa valeur finale dès 15."
+          },
+          "hot_sun": {
+            "title": "Soleil d’essai à 35 °C : 40,5 %",
+            "setting": "Verre à 35 °C, tout le soleil d’essai, après 15 min.",
+            "reads": "Quelle part de lumière passe à la fin.",
+            "why": "Les mêmes onze verres à la chaleur, entre 28 et 51 %. Le modèle donne 40,1 %. Cet essai aussi montre seulement que l’ajustement est juste."
+          },
+          "ten": {
+            "title": "Dix degrés de moins : la couleur dure trois fois plus longtemps",
+            "setting": "Verre à 16 °C, comparé à 6 °C.",
+            "reads": "Le rapport des deux demi-vies.",
+            "why": "Un essai indépendant, sur un colorant apparenté dans un solvant. « Trois fois » est un nombre rond ; le modèle donne 3,13."
+          },
+          "minute": {
+            "title": "Après une minute au soleil : 20,7 %",
+            "setting": "Verre clair à 21 °C, tout le soleil d’essai, après 60 s.",
+            "reads": "Quelle part de lumière passe après une minute.",
+            "why": "Vérifie la courbe exponentielle par un autre chemin.",
+            "step": "Les demi-vies et les densités mesurées donnent les deux vitesses. Puis la minute est parcourue en 6000 pas : à chacun, quelques molécules s’ouvrent et quelques-unes se ferment."
+          },
+          "windscreen": {
+            "title": "Derrière le pare-brise : 85,0 %",
+            "setting": "Verre clair à 21 °C, 0,75 % de l’ultraviolet, après 15 min.",
+            "reads": "Quelle part de lumière passe à la fin.",
+            "why": "Montre pourquoi les lunettes restent presque claires en voiture.",
+            "step": "La vitre retient en moyenne 99,25 % des UV-A, et il ne s’ouvre que 0,75 % des molécules qui s’ouvriraient au soleil. La part ouverte où il s’en ouvre autant qu’il s’en ferme est cherchée par dichotomie."
+          },
+          "quarter": {
+            "title": "Un quart de l’ultraviolet suffit à 8,5 °C",
+            "setting": "Verre à 21 °C, tout le soleil d’essai.",
+            "reads": "La température où un quart de l’ultraviolet rend le verre aussi foncé.",
+            "why": "Vérifie la formule au logarithme par un autre chemin.",
+            "step": "On cherche la température où les molécules se ferment quatre fois plus lentement qu’à 21 °C. Elle est encadrée entre −20 et 21 °C par dichotomie."
+          }
+        }
+      },
+      "symbols": {
+        "photochrom_L": "part de la lumière qui passe",
+        "photochrom_L0": "la même pour un verre clair, 0,88",
+        "photochrom_D": "densité optique si toutes les molécules étaient ouvertes, 1,08",
+        "photochrom_x": "part des molécules ouvertes, de 0 à 1",
+        "photochrom_xe": "part ouverte à la fin",
+        "photochrom_kU": "part des molécules fermées que l’ultraviolet ouvre par seconde",
+        "photochrom_kT": "part des molécules ouvertes que la chaleur referme par seconde",
+        "photochrom_theta": "énergie d’activation divisée par la constante des gaz, 9206 K",
+        "photochrom_T": "température du verre, absolue",
+        "photochrom_Tq": "température où un quart de l’ultraviolet fait autant, absolue",
+        "photochrom_t12": "demi-vies aux deux températures",
+        "photochrom_T12": "les deux températures, absolues, 279,15 et 289,15 K",
+        "photochrom_s": "part de l’ultraviolet que la vitre laisse passer, 0,0075"
+      }
+    }
+  }
+}

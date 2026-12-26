@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "firstgirl": {
+      "at": {
+        "village": "In an invented village every family hopes for a girl. If the first child is one, that is that. If not, another child comes, and another, until there is a girl. Then the family stops.",
+        "question": "Every column is a family, the eldest child at the foot. Think first: are there more girls in this village, more boys or as many of each? Then choose other rules."
+      },
+      "view": {
+        "village": "The last families, child by child, and under them the share of girls, counted in two ways",
+        "last": "The last families, up to family {{family}}",
+        "share": "share of girls",
+        "families": "number of families",
+        "births": "Girls and boys among the first, second, third and later children",
+        "births_share": "Of 100 families, so many have such a child",
+        "order": "which child of the family"
+      },
+      "legend": {
+        "by_child": "among all children",
+        "by_family": "average of the families"
+      },
+      "rules": {
+        "girl": "A girl",
+        "ahead": "More girls than boys",
+        "both": "A girl and a boy",
+        "two": "Two children"
+      },
+      "play": {
+        "title": "One rule for every family",
+        "hint": "Choose when a family stops. Add single families, then let many come, up to 100,000.",
+        "one": "One family",
+        "other": "Other families",
+        "rule": "A family stops as soon as it has:",
+        "caption": "Filled discs are girls, empty squares are boys. The dotted line is the chance of a girl you have set.",
+        "families": "Number of families",
+        "most": "At most so many children",
+        "girl": "Chance of a girl",
+        "status": {
+          "running": "More families are coming.",
+          "counted": "Families: {{families}}. Children: {{children}}, girls among them: {{girls}}. That is {{child}} % of all children, and {{family}} % as the average of the families."
+        }
+      },
+      "figures": {
+        "by_child": "Girls among all children",
+        "by_family": "Girls, average of the families",
+        "size": "Children per family",
+        "ahead": "Families with more girls than boys",
+        "girl_siblings": "Siblings of a girl, on average",
+        "boy_siblings": "Siblings of a boy, on average",
+        "expected": "in the long run {{value}}"
+      },
+      "sweet": {
+        "answer": "No. In this model the share of girls among all children stays, in the long run, the chance at a single birth, whatever rule the families choose. In a small village it strays a lot, but that is chance.",
+        "caption": "Your village with the rule you chose, families: {{families}}. Filled: girls, empty: boys. Towards the right there are never more children, often fewer, and the two bars stay about level if there are many families and the chances are even.",
+        "next": "A rule only decides who has another child. It does not decide what the child will be. With even chances half of all first children are girls, half of all second ones and half of all third ones. So half of all children are.",
+        "families": "Why is it so easy to get this wrong? Because one thinks of families. Under the first rule with even chances half of the families have a single child, a girl: their share is 100 %. The boys are in the few large families, and each of those counts only once in the average. That gives 69.3 %, although 50 % of all children are girls.",
+        "table": "In the long run, with at most {{most}} children per family and a chance of {{chance}} % for a girl. Shares in per cent. The rule changes the number of children and the average of the families, but not the last column."
+      },
+      "table": {
+        "name": "Four rules compared",
+        "rule": "Stop at",
+        "size": "Children per family",
+        "by_family": "Girls, average of the families",
+        "by_child": "Girls among all children"
+      },
+      "model": {
+        "intro": "In the model every child is a girl with the same chance p, whatever came before. A family sees only the children it has and then decides whether to stop. At the highest number you set, it stops in any case.",
+        "wald": "This is how many girls a family has on average: the chance p times its average number of children. It holds for every rule that does not look into the future, as long as the average number of children is finite. It is called Wald’s equation. Divide by the number of children and p is left.",
+        "geometric": "The chance that the n-th child is the first girl: n − 1 boys first, then a girl. With even chances half of the families have one child, a quarter two, an eighth three.",
+        "size": "This is how many children a family needs on average until the first girl. For p = 50 % it is two: a girl and, on average, one boy. Only one family in 4096 has twelve boys in a row.",
+        "own": "The average of the families with even chances. A family of n children has one girl, a share of 1/n. Times its chance and all added up, this gives the natural logarithm of 2, 69.3 %. A limit of 12 children changes next to nothing about it.",
+        "siblings": "The siblings, too, give the rule away. Under the first rule with even chances a girl has one sibling on average, a boy three. For the boys live in the large families.",
+        "ceiling": "Under the rule “More girls than boys” with at most 12 children, 77.4 % of the families end with more girls than boys. Even so, in the long run there are as many of each: the other families have 12 children, and some of them many more boys. With at most 20 children it is 82 % of the families, but with 6.2 children instead of 4.6. With no limit at all and even chances the average number of children would have no end, and the equation above would no longer hold.",
+        "natural": "In reality about 105 boys are born for every 100 girls. The chance of a girl is then 48.8 %, and a family would need 2.05 children on average until the first.",
+        "couples": "The model gives every couple the same chance. If it differed from couple to couple, stopping could shift the share a little after all. A worked example: if half of the couples have a chance of 40 % and the other half one of 60 %, then under the first rule 48 % of the children are girls instead of 50 %, because the first half have more children.",
+        "real": "In 2010 the economists Deepankar Basu and Robert de Jong studied families who wait for sons. With them, too, stopping alone does not change the ratio at birth. But the girls have more siblings than the boys. They found this in many countries of South Asia, Southeast Asia and North Africa.",
+        "game_link": "Another game that lasts until the first hit:",
+        "runs_link": "How long the same side of a coin comes up in a row:"
+      },
+      "computed": {
+        "drawn": "There is no differential equation here, only chance. A random generator with a fixed seed gives every child a number. If it lies below the chance of a girl, the child is one. When you change the rule, the families keep their numbers: the children that exist under both rules are the same.",
+        "exact": "The values “in the long run” are not drawn. Child by child, the chance of every possible family is carried on until the rule or the limit ends it. All the averages follow from that.",
+        "left_out": "Left out are twins, chances that depend on the couple or on the parents’ age, deaths, and any selection of a child’s sex."
+      },
+      "symbols": {
+        "p": "chance that a child is a girl",
+        "N": "average number of children in a family",
+        "M": "average number of girls in a family",
+        "P": "chance that the first girl is the n-th child",
+        "n": "number of the child within the family",
+        "a": "share of girls, average of the families"
+      }
+    },
+    "checks": {
+      "cases": {
+        "firstgirl": {
+          "children": {
+            "title": "It takes two children on average until the first girl",
+            "setting": "Rule: a girl. At most 20 children, chance 50 %.",
+            "reads": "One divided by the chance.",
+            "why": "Checks the average number of children. The source knows no limit, the page stops at 20 children. That makes one part in a million."
+          },
+          "own": {
+            "title": "As the average of the families, 69.3 % are girls",
+            "setting": "Rule: a girl. At most 20 children, chance 50 %.",
+            "reads": "The share 1/n of every family, times its chance.",
+            "why": "Checks the share counted by families instead of by children. By hand: ln 2 = 0.693.",
+            "step": "The chance of n children is 1/2ⁿ, and the share of girls is then 1/n. The sum of 1/(2ⁿ · n) is ln 2 by the second source."
+          },
+          "ahead": {
+            "title": "77.4 % of the families end with more girls",
+            "setting": "Rule: more girls than boys. At most 12 children, chance 50 %.",
+            "reads": "All families but those in which the girls never lead.",
+            "why": "Checks the families that stop with more girls than boys. By hand: 1 − 924/4096 = 77.44 %.",
+            "step": "Twelve children can follow one another in 4096 ways. In 924 of them there are never more girls than boys. Only those families never reach their aim."
+          },
+          "natural": {
+            "title": "With 105 boys to 100 girls: 2.05 children",
+            "setting": "Rule: a girl. At most 20 children, chance 48.8 %.",
+            "reads": "All births divided by the girls.",
+            "why": "Checks the average number of children with the ratio that holds about worldwide. By hand: 205/100 = 2.05.",
+            "step": "The chance of a girl is 100/205. One divided by this chance is 2.05. The limit of 20 children changes that by less than two parts in a million."
+          },
+          "siblings": {
+            "title": "A boy has three siblings on average",
+            "setting": "Rule: a girl. At most 20 children, chance 50 %.",
+            "reads": "Large families have more boys, so they count more often.",
+            "why": "Checks the siblings as the boys count them. By hand: (2 + 1)/1 = 3. The limit of 20 children changes that by 19 parts in a million.",
+            "step": "A family with b boys and one girl gives each of its boys b siblings. Averaged over all boys, that is the average of b² divided by the average of b. By the source b has the average 1 and the variance 2, so b² has the average 3."
+          },
+          "drawn": {
+            "title": "Among 200,000 children half are girls",
+            "setting": "100,000 families from the page’s start. Rule: a girl, at most 12 children, chance 50 %.",
+            "reads": "All girls of the village divided by all children.",
+            "why": "Checks the drawn families. With some 200,000 children the share strays by 0.11 percentage points. Three times that are allowed."
+          }
+        }
+      },
+      "symbols": {
+        "firstgirl_N": "average number of children in a family",
+        "firstgirl_p": "chance that a child is a girl",
+        "firstgirl_a": "share of girls, average of the families",
+        "firstgirl_n": "number of children in a family",
+        "firstgirl_P": "share of families with more girls than boys",
+        "firstgirl_g": "average number of a boy’s siblings",
+        "firstgirl_m": "average number of boys in a family",
+        "firstgirl_s": "variance of the number of boys in a family",
+        "firstgirl_share": "share of girls among all children",
+        "firstgirl_M": "number of girls",
+        "firstgirl_K": "number of children"
+      }
+    }
+  }
+}

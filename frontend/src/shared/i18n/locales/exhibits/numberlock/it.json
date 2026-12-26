@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "numberlock": {
+      "view_lock": "Il lucchetto a combinazione: dischi con una tacca, uno accanto all’altro, e sopra il chiavistello con i suoi denti",
+      "view_chart": "Probabilità di aver trovato il numero dopo tanti tentativi, per i due lucchetti",
+      "at": {
+        "lock": "Sull’asse del lucchetto ci sono dei dischi, ognuno con una tacca in un punto diverso. Sopra poggia un chiavistello con dei denti. Solo quando tutte le tacche sono insieme sotto i denti il chiavistello affonda e il lucchetto è aperto.",
+        "here": "Giri le rotelle a mano o lasci che una macchina provi tutti i numeri in ordine. Poi prenda un lucchetto che dice di ogni rotella se è al posto giusto."
+      },
+      "play": {
+        "title": "Girare e provare",
+        "hint": "Ogni coppia di frecce gira una rotella. Avvii la macchina: prova un numero dopo l’altro, a velocità accelerata. Il dado estrae un nuovo numero.",
+        "draw": "Nuovo numero",
+        "up": "Rotella {{wheel}} avanti",
+        "down": "Rotella {{wheel}} indietro",
+        "way": "Il lucchetto risponde",
+        "ways": {
+          "whole": "per tutte insieme",
+          "wheels": "per ogni rotella"
+        },
+        "way_hint": {
+          "whole": "Dice solo «aperto» o «chiuso», come un lucchetto ideale.",
+          "wheels": "Un lucchetto immaginario: sotto ogni rotella giusta compare un segno di spunta."
+        },
+        "housing": "Involucro",
+        "housings": {
+          "glass": "trasparente",
+          "shut": "chiuso"
+        },
+        "wheels": "Rotelle",
+        "wheels_hint": "Quanti dischi con la tacca ci sono sull’asse.",
+        "positions": "Posizioni per rotella",
+        "positions_hint": "Su valigie e biciclette di solito dieci cifre. Il segno a 40: solo tante se ne distinguono su certe serrature da cassaforte con 100 tacche.",
+        "try_s": "Tempo per tentativo",
+        "try_hint": "Un’ipotesi, non una misura. I tempi qui sotto crescono in proporzione.",
+        "settings": "numeri possibili",
+        "bits": "domande sì-no nel numero",
+        "whole_mean": "tentativi in media, tutte insieme",
+        "whole_time": "ci vogliono",
+        "wheels_mean": "tentativi in media, rotella per rotella",
+        "wheels_time": "ci vogliono, rotella per rotella",
+        "safe_most": "cassaforte secondo Blaze, al massimo",
+        "units": {
+          "s": "s",
+          "min": "min",
+          "h": "h",
+          "days": "giorni",
+          "years": "anni",
+          "million": "milioni"
+        },
+        "caption": "I dischi sono messi uno accanto all’altro; nel lucchetto stanno uno dietro l’altro. Un trattino indica una rotella tra due numeri, un punto una che gira troppo in fretta.",
+        "caption_shut": "Da fuori si vedono solo i numeri e se il chiavistello è affondato.",
+        "caption_wide": "Le tacche sono disegnate più larghe di quanto siano.",
+        "status": {
+          "no": "Chiuso. Questo lucchetto non dice altro.",
+          "told": "Chiuso. Il lucchetto rivela: rotelle giuste, {{right}} su {{all}}.",
+          "open": "Aperto: tutte le {{all}} tacche sono sotto i denti.",
+          "trying": "Tentativo {{tries}} su {{most}} al massimo: chiuso.",
+          "found": "Aperto al tentativo {{tries}}. La media su tutti i numeri è {{mean}}, il massimo {{most}}."
+        }
+      },
+      "scene": {
+        "open": "aperto",
+        "closed": "chiuso"
+      },
+      "chart": {
+        "tries": "tentativi",
+        "whole": "tutte insieme",
+        "wheels": "rotella per rotella",
+        "caption": "Probabilità di aver trovato un numero estratto a sorte dopo tanti tentativi. Ogni passo verso destra moltiplica i tentativi per dieci o più; il punto è la macchina."
+      },
+      "model": {
+        "intro": "Il lucchetto non confronta cifre. Controlla una cosa sola: se nella fila dei dischi c’è una tacca sotto ogni dente. Con un lucchetto ideale, chi non ha il numero può soltanto provarli tutti.",
+        "settings": "Ogni rotella in più moltiplica i numeri possibili: quattro rotelle con dieci cifre ne hanno 10 000.",
+        "mean": "Un numero estratto a sorte si trova con la stessa probabilità in ogni punto della sequenza. In media serve quindi poco più della metà dei tentativi: 5000,5 su 10 000. Supponendo 2 s per tentativo, sono 2,8 h.",
+        "told_intro": "Ora il lucchetto immaginario che risponde per ogni rotella. Si può sistemare una rotella dopo l’altra.",
+        "told": "Le rotelle non si moltiplicano più, si sommano: 40 tentativi al massimo, 22 in media. A 2 s per tentativo sono 44 s.",
+        "bits": "Tante domande sì-no contiene il numero se tutti sono ugualmente probabili: 13,3 con quattro cifre. Un «no» del lucchetto intero non risponde quasi a nessuna, perché cancella un solo numero su 10 000.",
+        "real": "Le serrature meccaniche reali stanno nel mezzo. Matt Blaze spiega perché nel suo lavoro sulle serrature da cassaforte: nessun disco è perfettamente rotondo e ogni pezzo ha un po’ di gioco. Così la serratura rivela qualcosa delle singole rotelle. Per una comune serratura da cassaforte dà un limite:",
+        "safe": "Secondo Blaze bastano al massimo questi tentativi quando ogni rotella si tradisce e resta solo da sapere quale numero appartiene a quale rotella. Con 3 rotelle da 66 posizioni distinguibili sono 203 invece di 287 496.",
+        "history": "Le serrature a combinazione sono antiche: la più antica conosciuta fu sepolta con una donna ad Atene in epoca imperiale romana e aveva due quadranti. L’ingegnere al-Jazari ne descrisse una nel suo libro sulle macchine nel 1206."
+      },
+      "computed": {
+        "steps": "Il numero è estratto rotella per rotella, con tutte le cifre ugualmente probabili. La macchina conta da zero in su oppure, nel lucchetto che tradisce ogni rotella, le sistema una dopo l’altra. Le probabilità sono contate, non simulate.",
+        "chance": "La probabilità di aver finito dopo k tentativi: sopra tutte le rotelle insieme, sotto rotella per rotella. Lì si contano i numeri i cui tentativi sulle singole rotelle danno in tutto al massimo k.",
+        "numbers": "Dopo 40 tentativi il lucchetto che tradisce ogni rotella è aperto con certezza. L’altro lo è allora con una probabilità dello 0,4 %.",
+        "left_out": "È tralasciato il gioco delle tacche: una rotella vera va bene anche appena accanto. Per questo una serratura da cassaforte con 100 tacche e tre rotelle a volte ha solo 64 000 numeri invece di 1 000 000. È tralasciato anche che le persone non estraggono a sorte i loro numeri, e come una serratura vera si tradisce."
+      },
+      "sweet": {
+        "answer": "Il lucchetto non conosce affatto il suo numero. Il numero sta nella posizione delle tacche, e il lucchetto controlla solo se sono tutte insieme sotto il chiavistello.",
+        "silence": "La sua forza è dire così poco. Tre rotelle giuste su quattro ricevono la stessa risposta di nessuna. Per questo le rotelle si moltiplicano. Se un lucchetto dice qualcosa di ogni rotella, si sommano soltanto: una quinta rotella non porta allora 90 000 numeri in più, ma 10 tentativi.",
+        "table": {
+          "caption": "Tentativi necessari al massimo, con dieci cifre per rotella",
+          "wheels": "rotelle",
+          "whole": "tutte insieme",
+          "each": "rotella per rotella"
+        },
+        "elsewhere": "Una serratura meccanica non può tacere del tutto: le piccole imprecisioni rivelano sempre qualcosa. Le buone serrature rivelano meno.",
+        "lock_link": "Anche qui tutto deve essere giusto insieme, ma a controllare è una chiave:",
+        "zero_link": "Quanto poco può rivelare una risposta si vede in:"
+      },
+      "symbols": {
+        "K": "quantità di numeri possibili",
+        "M": "posizioni per rotella",
+        "N": "quantità di rotelle",
+        "mean": "tentativi in media, tutte le rotelle insieme",
+        "told": "tentativi in media, rotella per rotella",
+        "most": "tentativi al massimo, rotella per rotella",
+        "H": "domande sì-no nel numero",
+        "safe": "tentativi al massimo su una cassaforte, secondo Blaze",
+        "P": "probabilità dopo k tentativi, tutte insieme",
+        "Pr": "probabilità dopo k tentativi, rotella per rotella",
+        "k": "quantità di tentativi",
+        "A": "quanti numeri richiedono esattamente s tentativi, rotella per rotella"
+      }
+    },
+    "checks": {
+      "cases": {
+        "numberlock": {
+          "million": {
+            "title": "Una serratura da cassaforte con tre numeri",
+            "setting": "3 rotelle, 100 posizioni.",
+            "reads": "Quantità di numeri possibili.",
+            "why": "Verifica la moltiplicazione con il valore pubblicato: 1 000 000."
+          },
+          "coarse": {
+            "title": "La stessa serratura, meno precisa",
+            "setting": "3 rotelle, 40 posizioni distinguibili.",
+            "reads": "Quantità di numeri possibili.",
+            "why": "Verifica con il valore pubblicato per una serratura che si apre anche con le tacche vicine: 64 000."
+          },
+          "told": {
+            "title": "Quando ogni rotella si tradisce",
+            "setting": "3 rotelle, 66 posizioni.",
+            "reads": "Tentativi al massimo su una cassaforte.",
+            "why": "Verifica il limite con l’esempio numerico di Blaze: 203."
+          },
+          "bits": {
+            "title": "Le domande in quattro cifre",
+            "setting": "4 rotelle, 10 posizioni.",
+            "reads": "Domande sì-no nel numero.",
+            "why": "Verifica il logaritmo con la formula per le password casuali: 13,29 bit."
+          },
+          "mean_whole": {
+            "title": "Tutte insieme, in media",
+            "setting": "4 rotelle, 10 posizioni, una risposta per tutte.",
+            "reads": "Numero medio di tentativi.",
+            "why": "Verifica le probabilità contate con la media della distribuzione uniforme: 5000,5.",
+            "step": "Il tentativo giusto è uno qualsiasi da 1 a 10 000, tutti con la stessa frequenza. La fonte dà come media (a + b)/2, qui 10 001/2."
+          },
+          "mean_wheels": {
+            "title": "Rotella per rotella, in media",
+            "setting": "4 rotelle, 10 posizioni, una risposta per ognuna.",
+            "reads": "Numero medio di tentativi.",
+            "why": "Verifica le probabilità contate con quattro medie: 22.",
+            "step": "Ogni rotella richiede da 1 a 10 tentativi, tutti con la stessa frequenza, quindi 5,5 in media secondo la formula della fonte. Quattro rotelle di seguito ne richiedono quattro volte tanti."
+          }
+        }
+      },
+      "symbols": {
+        "numberlock_K": "quantità di numeri possibili",
+        "numberlock_M": "posizioni per rotella",
+        "numberlock_N": "quantità di rotelle",
+        "numberlock_a": "numero minimo di tentativi",
+        "numberlock_b": "numero massimo di tentativi",
+        "numberlock_ns": "tentativi al massimo su una cassaforte",
+        "numberlock_H": "domande sì-no nel numero",
+        "numberlock_mean": "tentativi in media, tutte insieme",
+        "numberlock_told": "tentativi in media, rotella per rotella"
+      }
+    }
+  }
+}

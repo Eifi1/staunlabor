@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "electricfence": {
+      "at": {
+        "fence": "An electric fence ticks: about once a second its energizer puts a pulse of several thousand volts on the wire. Whoever touches the wire while standing on the ground closes the circuit and gets a jolt.",
+        "page": "Here a hand is on the wire, and you look into the millisecond in which it all happens. Below it stands how much electric charge flows through the body, compared with a mains socket.",
+        "model": "This is a calculated model and no statement on what is safe. At a real fence it depends on the energizer, the skin, the shoes, the ground and the person."
+      },
+      "view_scene": "An electric fence from the side: the energizer with its ground rod, the wire and a person beside it",
+      "view_current": "The current through the body during one pulse",
+      "view_charge": "The charge that has flowed from fence and socket, and the line from which fibrillation sets in in the model",
+      "view_trick": "The current of two pulses of equal energy, one at 5 and one at 10 kilovolts",
+      "scene": {
+        "device": "Energizer",
+        "volts": "in the pulse {{v}} kV",
+        "amps": "in the pulse {{v}} A through the body",
+        "none": "no current through the body",
+        "rod": "Ground rod",
+        "back": "back through the ground",
+        "caption": "In the energizer the capacitor fills for a second and the pulse empties it. The flash is stretched a great deal: here it lasts 0.2 s."
+      },
+      "chart": {
+        "current": "Current through the body, in amperes",
+        "socket_a": "Socket: {{v}} A",
+        "ms": "Milliseconds",
+        "current_caption": "This is how the current flows when someone touches the wire. The coloured area is the charge.",
+        "charge": "Charge that has flowed, in millicoulombs",
+        "since": "Time since the start",
+        "fence": "fence, one pulse",
+        "socket": "socket, 230 V through 1000 Ω",
+        "line": "fibrillation from here, in the model",
+        "charge_caption": "Both axes go in powers of ten. The fence’s curve turns flat once the capacitor is empty. The socket keeps delivering and reaches the line at the dot."
+      },
+      "play": {
+        "title": "A hand on the wire",
+        "hint": "Leave the energy as it is and double the voltage: what does the charge do? Then change the body’s resistance.",
+        "hand": "The hand",
+        "hand_on": "on the wire",
+        "hand_off": "off the wire",
+        "voltage": "Voltage on the untouched wire",
+        "voltage_hint": "The guide “Sichere Weidezäune” gives a maximum of 7 to 15 kV for 12-volt energizers, depending on the device.",
+        "energy": "Energy in the capacitor",
+        "energy_hint": "12-volt energizers store 1 to 8 J, by the same guide.",
+        "body": "Resistance of the body",
+        "body_hint": "From the hand into the ground. The standard tests with 500 Ω. Kroll and others reckon from 400 Ω for a barefoot child to 2000 Ω for an adult merely touching the fence.",
+        "peak": "Current at the start",
+        "touched": "Voltage on the touched wire",
+        "duration": "Duration of the pulse",
+        "charge": "Charge per pulse",
+        "given": "Energy into the body per pulse",
+        "nearest": "Highest share of the line",
+        "status": {
+          "away": "Nobody touches the wire: in the pulse it is at {{kv}} kV, but no current flows through the body.",
+          "under": "{{amps}} A at the start, almost over after {{ms}} ms: {{charge}} mC. In this model that is at most {{share}}% of the charge from which fibrillation sets in.",
+          "over": "{{amps}} A at the start, almost over after {{ms}} ms: {{charge}} mC. In this model the pulse gets to {{share}}% of the charge from which fibrillation sets in."
+        }
+      },
+      "model": {
+        "intro": "Seen from the fence, the energizer is a single charged capacitor here, a store of electric charge. In reality a transformer stands in between and raises the voltage first. For it, the wire and the ground rod stands a resistance of 500 Ω. That value is our choice: with a body of 500 Ω, 4 of the 8 kV then stay on the wire. The guide “Sichere Weidezäune” gives 3.5 to 5 kV for 12-volt energizers.",
+        "capacitor": "Energy and voltage settle how large the capacitor is, seen from the fence: 3 J at 8 kV make 94 nF.",
+        "current": "The current is strongest at the start, 8 A, and then falls. After the time τ, here 0.094 ms, 37% of it is left.",
+        "charge": "What was in the capacitor flows through once: 0.75 mC. The body’s resistance does not appear. It changes how strong the current is and how long it flows, not the charge.",
+        "body": "Body and energizer share the energy by their resistances, 1.5 J each here. The standard counts as a pulse’s duration the shortest time that holds 95% of its energy: 0.14 ms. Were the second stretched to a day, current would flow for 12 seconds.",
+        "rules": "A standard limits such devices, IEC 60335-2-76. We read India’s edition of 1999. It allows at most one pulse a second and, for energizers of medium power, at most 5 J in a test resistor of 500 Ω.",
+        "limits": "When does ventricular fibrillation set in? For short shocks the charge counts. Panescu and others (2015) joined animal experiments and further studies into one model: 1 mC at a microsecond, more for longer shocks. Others put the limit for short pulses higher: a patent names 2.5 mC as the rule in New Zealand, Kroll and others (2020) name 4 mC as a proposal. So the line does not part harmless from deadly. With 5 kV and 5 J the pulse here gets to 124% of the line and still stays under the standard’s 5 J.",
+        "left_out": "Not reckoned are skin and shoes by themselves, the path through the body, the moment in the heartbeat and the grass on the wire. Real pulses rise less abruptly."
+      },
+      "computed": {
+        "closed": "There are ready formulas for the pulse. Every setting of the sliders is worked out anew, without time steps. The line is made of three pieces.",
+        "line": "For short shocks the line starts at 1 mC and grows by 0.494 mC a millisecond. Then it stays at 100 mC, and for long shocks a current of 38 mA holds. For the socket’s alternating current the effective value times the time counts.",
+        "nearest": "When does the charge come nearest to the line? The left side only falls with x, so halving again and again finds the spot. For the pulse at the start it is after 0.30 ms, with 63%.",
+        "joined": "Of the paper we read only the abstract. The slope of 0.494 comes from slides by Maytum (2018). The abstract lets the 100 mC hold from 10 ms on; we extend the first piece until it meets them. This changes nothing in the comparison of fence and socket."
+      },
+      "sweet": {
+        "answer": "Because nothing more comes after an instant. The capacitor in the energizer is empty within a fraction of a millisecond. In the model 8 A flow at the start, 35 times as much as from the socket through 1000 Ω. After 0.14 ms the pulse is almost over, and 0.75 mC have flowed. So the current is not small, it is short. Only averaged over the whole second is it tiny: 0.75 mA.",
+        "time": "If it went on at full strength, the model’s line would be reached after 0.13 ms. The pulse gets to 63% of it at most. The socket does not stop: its charge reaches the line after 0.43 s. The pause helps too. Pulses more than 0.3 s apart count singly for the heart, writes Maytum on the standard IEC TS 60479-2.",
+        "volts": "And all those volts? The fence needs them so that a spark gets through the animal’s coat. They bring no more charge: at the same energy, twice the voltage means half the charge.",
+        "harm": "That does not make it harmless. Too high a pulse energy may harm people’s health, children and the sick in particular, says the guide “Sichere Weidezäune”. Deaths at farm fences are very rare, by Burke and others (2017), but they happen. And fences kept at high voltage all the time, like the one on the border between Belgium and the Netherlands in the First World War, have killed many people.",
+        "feel": "How little current one already feels:",
+        "defib": "A capacitor that ends the fibrillation:",
+        "rcd": "What is meant to cut off a socket in time:"
+      },
+      "trick": {
+        "low": "5 kV: 1.2 mC",
+        "high": "10 kV: 0.6 mC",
+        "caption": "Two pulses with 3 J each in the capacitor, through 500 Ω. The area under the curve is the charge."
+      },
+      "symbols": {
+        "E": "energy in the capacitor",
+        "C": "capacitance of the capacitor, seen from the fence",
+        "U0": "voltage on the untouched wire",
+        "I": "current through the body",
+        "t": "time since the start",
+        "Ri": "resistance of energizer, wire and ground rod, 500 Ω",
+        "R": "resistance of the body",
+        "tau": "time until the current has fallen to 37%",
+        "Q": "charge that flows in all",
+        "ER": "energy the body gets",
+        "T95": "duration of the pulse: it holds 95% of the energy",
+        "QF": "charge from which fibrillation sets in in the model",
+        "QW": "that charge for very short shocks, 1 mC",
+        "k": "added per millisecond, 0.494 mC",
+        "QP": "that charge for shocks of middling length, 100 mC",
+        "IL": "current from which fibrillation sets in for long shocks, 38 mA",
+        "x": "time, in multiples of τ",
+        "cc": "growth of the line in the time τ, divided by its start"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electricfence": {
+          "touched": {
+            "title": "4000 volts on the touched wire",
+            "setting": "The fence of the start: 8 kV, 3 J, 500 Ω.",
+            "reads": "The voltage is shared between energizer and body by their resistances.",
+            "why": "Checks how much voltage is left at a touch. The guide gives 3500 to 5000 volts at 500 Ω; the comparison is with the middle, and the whole range is allowed. The inner resistance is chosen so that the value lies in this range; what is checked is therefore only how the voltage is shared."
+          },
+          "charge": {
+            "title": "5 J at 10 kV: one millicoulomb",
+            "setting": "A full capacitor: 10 kV, 5 J, 500 Ω.",
+            "reads": "Twice the energy, divided by the voltage.",
+            "why": "Checks that the whole charge flows through the body once.",
+            "step": "From E = ½CU² follows C = 2E/U². The capacitor holds the charge CU, so 2E/U = 10 J/10,000 V = 1 mC."
+          },
+          "duration": {
+            "title": "The pulse lasts 0.14 ms",
+            "setting": "The fence of the start: 8 kV, 3 J, 500 Ω.",
+            "reads": "Half the decay time, times the logarithm of 20.",
+            "why": "Checks the duration as the standard counts it: the shortest time with 95% of the energy.",
+            "step": "The energy goes with the square of the current, so what is left falls as e^(−2t/τ). 5% are left when 2t/τ = ln 20. With τ = 0.09375 ms that gives 0.1404 ms."
+          },
+          "short": {
+            "title": "1 mC at a microsecond",
+            "setting": "The line at the left of the lower chart. The fence stands as at the start.",
+            "reads": "The line’s start and a little growth.",
+            "why": "Checks the left end of the line against the model of Panescu and others."
+          },
+          "long": {
+            "title": "10 coulombs in five minutes",
+            "setting": "The line at 300 s, far to the right of the drawing. The fence stands as at the start.",
+            "reads": "A current of 38 mA, times the time.",
+            "why": "Checks the other end of the line. The page gets 11.4 coulombs, for the 38 mA are an approximation in the source already."
+          },
+          "socket": {
+            "title": "The socket reaches the line after 435 ms",
+            "setting": "230 V through 1000 Ω. The fence stands as at the start.",
+            "reads": "The line’s charge, divided by the current.",
+            "why": "Checks the point where the two curves meet.",
+            "step": "230 V through 1000 Ω drive 0.23 A. Between 10 ms and 5 s the source’s line is at 100 mC. 100 mC divided by 0.23 A are 435 ms."
+          }
+        }
+      },
+      "symbols": {
+        "electricfence_UR": "voltage on the touched wire",
+        "electricfence_U0": "voltage on the untouched wire",
+        "electricfence_R": "resistance of the body",
+        "electricfence_Ri": "resistance of energizer, wire and ground rod, 500 Ω",
+        "electricfence_Q": "charge that flows in all",
+        "electricfence_E": "energy in the capacitor",
+        "electricfence_T95": "duration of the pulse: it holds 95% of the energy",
+        "electricfence_tau": "time until the current has fallen to 37%",
+        "electricfence_QF": "charge from which fibrillation sets in in the model",
+        "electricfence_QW": "that charge for very short shocks, 1 mC",
+        "electricfence_k": "added per millisecond, 0.494 mC",
+        "electricfence_t": "time since the start",
+        "electricfence_IL": "current from which fibrillation sets in for long shocks, 38 mA",
+        "electricfence_U": "voltage of the socket, 230 V"
+      }
+    }
+  }
+}

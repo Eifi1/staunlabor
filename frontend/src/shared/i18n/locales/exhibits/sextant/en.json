@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "sextant": {
+      "at": {
+        "ship": "Noon on the open sea, nothing but water all round. In your hand is a sextant: a telescope, two small mirrors and an arm on an arc of a circle.",
+        "arm": "You look straight ahead at the horizon and turn the arm. In the mirror the Sun sinks until it sits on the water. Then you read off the angle."
+      },
+      "view_sextant": "A sextant from the side, with the light's path over both mirrors and the view through the telescope",
+      "view_chart": "A sea chart with the ship in the middle and the place that follows from the reading",
+      "view_earth": "The earth from the side: the ship, the zenith and the direction of the Sun",
+      "place": {
+        "north": "{{angle}} N",
+        "south": "{{angle}} S",
+        "east": "{{angle}} E",
+        "west": "{{angle}} W"
+      },
+      "scene": {
+        "arm": "Arm turned: {{angle}}",
+        "gaze": "Mirrors look: {{angle}} up",
+        "horizon": "Horizon"
+      },
+      "chart": {
+        "north": "North",
+        "ring": "Ring: {{miles}} nautical miles round the ship",
+        "unread": "No useful reading yet"
+      },
+      "earth": {
+        "equator": "Equator",
+        "zenith": "Zenith",
+        "sun": "to the Sun"
+      },
+      "play": {
+        "title": "Bring the Sun down",
+        "hint": "Turn the arm until the Sun's lower edge touches the horizon. Then turn it one minute too far and look at the chart.",
+        "bring": "Sun to the horizon",
+        "minute": "1′ further",
+        "caption": "In the round field: what the eye sees in the telescope, 2° from top to bottom. An arrow shows where the Sun still is. Dashed: the direction both mirrors look in, and the light's path to the eye.",
+        "chart_caption": "Open circle: the ship. Coloured dot: the place from reading and clock. Only here can you see a single minute; in the telescope it would be a thirtieth of the Sun's width.",
+        "degrees": "Scale, whole degrees",
+        "degrees_hint": "The arm turns only half as far as the scale shows.",
+        "minutes": "Drum, minutes",
+        "minutes_hint": "A degree has 60 minutes, written 60′. The drum shows tenths of them.",
+        "latitude": "The ship's latitude",
+        "latitude_hint": "How far north of the equator the ship really is; south of it with a minus. On board you would not know this.",
+        "longitude": "The ship's longitude",
+        "longitude_hint": "How far east of Greenwich the ship really is; west of it with a minus.",
+        "declination": "Latitude under the Sun",
+        "declination_hint": "There the Sun stands straight overhead at noon. The sailors' almanac gives it for every day: 0° at the equinoxes, 23.4° in June, −23.4° in December.",
+        "clock": "The clock's error",
+        "clock_hint": "Plus means the clock is fast. It should show the time in Greenwich.",
+        "eye": "Eye above the water",
+        "eye_hint": "The higher you stand, the lower the horizon lies.",
+        "arm": "Arm turned by",
+        "off": "Off the ship, nautical miles",
+        "off_km": "Off the ship, kilometres",
+        "raw": "Error without the three corrections, nautical miles",
+        "status": {
+          "turning": "The arm is turning, and the Sun moves towards the horizon.",
+          "far_above": "In the telescope the Sun is still {{deg}}° above the horizon. Turn the arm further.",
+          "far_below": "In the telescope the Sun has slipped {{deg}}° below the horizon. Turn the arm back.",
+          "touch": "The Sun touches the horizon. The scale shows {{reading}}. From this and the clock follows the place: {{latitude}}, {{longitude}}.",
+          "above": "The Sun's lower edge is still {{min}}′ above the horizon. Whoever reads now ends up {{miles}} nautical miles {{side}}.",
+          "below": "The Sun's lower edge is {{min}}′ below the horizon. Whoever reads now ends up {{miles}} nautical miles {{side}}.",
+          "north": "too far north",
+          "south": "too far south",
+          "fast": "The clock is {{sec}} s fast: {{miles}} nautical miles too far west.",
+          "slow": "The clock is {{sec}} s slow: {{miles}} nautical miles too far east.",
+          "good": "Nearer than {{miles}} nautical miles: that is what most navigators manage at sea in fair conditions."
+        }
+      },
+      "reckoning": {
+        "title": "The sum on board",
+        "reading": "Reading",
+        "dip": "Horizon lies lower",
+        "refraction": "Air lifts the Sun",
+        "half_sun": "half the Sun",
+        "height": "Height of the Sun's middle",
+        "zenith_north": "90° minus height, north from the place under the Sun",
+        "zenith_south": "90° minus height, south from the place under the Sun",
+        "declination": "Latitude under the Sun",
+        "latitude": "The ship's latitude",
+        "clock": "Clock at the ship's noon",
+        "longitude": "The ship's longitude"
+      },
+      "model": {
+        "mirrors_intro": "The Sun's light first meets the mirror on the arm, then a fixed mirror, then the eye. Beside the fixed mirror you see the horizon directly.",
+        "mirrors": "Two mirrors turn the light by twice the angle between them. If the arm turns by 30°, you look 60° up over the mirrors. That is why the arc of 60° carries a scale up to 120°.",
+        "steady": "A rolling ship disturbs this little: in the telescope horizon and Sun sway together and stay on one another.",
+        "noon_intro": "At noon the Sun stands highest, exactly in the south or in the north. As much as it lacks to the zenith, so far is the ship from the place over which it stands overhead.",
+        "noon": "The ship's latitude is the latitude under the Sun, plus or minus what the Sun lacks to the zenith: plus if it stands in the south, minus in the north. At the start it is 60° high and overhead at 10° north, so 10° + 30° = 40° north.",
+        "clock_intro": "For the second number, the longitude, no angle is enough. The earth turns by 15° in an hour. Whoever knows what time it is in Greenwich at his own noon knows how far away from it he is.",
+        "clock": "The longitude is 15° for every hour by which one's own noon comes before that of Greenwich. At the start the clock shows 14:00: two hours later, so 30° west.",
+        "seconds": "Four seconds wrong are one nautical mile at the equator. Further north and south the meridians lie closer together; at 60° of latitude it is only half a mile."
+      },
+      "computed": {
+        "intro": "The sextant measures from the visible horizon to the Sun's lower edge. What is wanted is the height of its middle above the level. Three corrections lead there.",
+        "sum": "From the reading, the horizon's depth and the lift by the air are taken away, and half the Sun's width, 16′, is added.",
+        "dip": "The horizon lies lower than the eye because the earth is round. With the eye 3 m up it is 3.0′, at 30 m 9.6′.",
+        "refraction": "The air bends the light and makes the Sun appear higher. Bennett's formula gives it in minutes, with the height behind the cotangent in degrees. With the start's Sun brought to the horizon it is 0.6′.",
+        "forgotten": "Whoever brings the start's Sun to the horizon and forgets all three corrections is 12.4 nautical miles off, that is 23 km.",
+        "noon": "The page takes it that noon is known to the second. On board that is the hard part: at the start the Sun sinks by only 1′ in the first 4.5 minutes after noon. So one measures the same height before and after noon and takes the middle of the two times.",
+        "left_out": "Left out are: the ship's own way, a sextant out of adjustment, the earth's flattening, the Sun's changing size and its parallax (under 0.15′), hot and cold air that shifts the horizon. The clock here shows Greenwich's sundial time; the difference from an even clock is otherwise taken from the almanac."
+      },
+      "sweet": {
+        "answer": "They measured two things. The height of the noon Sun told them how far north or south they were. A clock with the time in Greenwich told them how far east or west. They also needed an almanac that works out the Sun's course ahead.",
+        "angle": "The trick: the Sun is so far away that its light arrives everywhere in the same direction. So the angle in the sky between Sun and zenith is the same as the angle at the earth's centre between the ship and the place under the Sun.",
+        "caption": "Up at the ship and at the earth's centre: twice the same angle. It follows the ship's latitude and the latitude under the Sun that you have set above.",
+        "mile": "That is why angle and nautical mile fit together: one minute on the globe is one nautical mile, 1852 m. Read one minute wrong, and on the chart the ship stands one nautical mile off. The scale can be read to 0.1′; on a moving ship most navigators manage about 1.5 nautical miles in fair conditions.",
+        "history": "Around 1730 John Hadley in England and Thomas Godfrey in Philadelphia each invented such an instrument with two mirrors on their own. Longitude remained harder, until clocks such as John Harrison's kept the time of Greenwich at sea as well. Without such a clock, sailors read that time off the course of the Moon.",
+        "eyes": "For your eyes: a sextant has dark filter glasses for the Sun. According to NASA, it is not safe to look directly at the Sun without specialized eye protection for solar viewing."
+      },
+      "links": {
+        "startrails": "At night the pole star shows the latitude:",
+        "eratosthenes": "The same angle, measured at two places, gives the size of the earth:",
+        "analemma": "Why the Sun does not go by the clock:",
+        "gps": "Four clocks instead of one:"
+      },
+      "symbols": {
+        "reading": "what the scale shows",
+        "alpha": "the angle between the two mirrors, by which the arm is turned",
+        "phi": "the ship's latitude, north positive",
+        "delta": "the latitude over which the Sun stands overhead (declination)",
+        "h": "the height of the Sun's middle above the level",
+        "lambda": "the ship's longitude, east positive",
+        "t": "the time in Greenwich at the ship's noon",
+        "k": "how far the horizon lies below the level",
+        "R": "how much the air lifts the Sun",
+        "H": "the height of the eye above the water, in metres",
+        "hs": "the height at which the Sun is seen, in degrees"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sextant": {
+          "mirrors": {
+            "title": "The arm turned by 60°: 120°",
+            "setting": "Scale at 120°, so the arm at the end of its arc.",
+            "reads": "By how much the image of the horizon has moved down.",
+            "why": "Checks the two reflections, which the page carries out one after the other. Together they turn the light by twice the arm's angle."
+          },
+          "noon": {
+            "title": "A noon from the textbook: 39° 42.2′ N",
+            "setting": "The noon of 16 May 1995 from Bowditch's table: scale 69° 16.0′, plus 2.1′ for the instrument's error, so 69° 18.1′; eye 48 feet (14.6 m) up; Sun over 19° 9.2′ N.",
+            "reads": "The latitude that follows from the reading.",
+            "why": "Checks the whole sum with all three corrections on an example for sailors, to 0.1′. For eye and Sun the book's text has other numbers than its table; only the table leads to its latitude."
+          },
+          "dip": {
+            "title": "The horizon from 18 feet: 4.1′ lower",
+            "setting": "Eye 18 feet above the water, that is 5.49 m.",
+            "reads": "How far the horizon lies below the level.",
+            "why": "Checks the root of the eye's height and the conversion to metres. The table is rounded to 0.1′."
+          },
+          "equinox": {
+            "title": "Equinox at 20° N: 70° high",
+            "setting": "Ship at 20° N, the Sun overhead at the equator.",
+            "reads": "The height of the Sun's middle at noon.",
+            "why": "Checks the page's principle without any correction: what the Sun lacks to the zenith is the latitude here."
+          },
+          "seconds": {
+            "title": "Four seconds at the equator: one nautical mile",
+            "setting": "Ship on the equator, the clock 4 s fast.",
+            "reads": "How far west of the ship the worked-out place lies.",
+            "why": "Checks how the page turns time into distance: 15° in an hour are 1′ in four seconds."
+          },
+          "sixty": {
+            "title": "Four seconds at 60° N: half a nautical mile",
+            "setting": "Ship at 60° N, the clock 4 s fast.",
+            "reads": "How far west of the ship the worked-out place lies.",
+            "why": "Checks that the meridians draw closer towards the pole.",
+            "step": "Four seconds are 1′ of longitude, one nautical mile at the equator. The circle of latitude at 60° is cos 60° = 0.5 times as long as the equator, and so is a minute on it."
+          }
+        }
+      },
+      "symbols": {
+        "sextant_h": "the height of the Sun's middle, or by how much the mirrors turn the image",
+        "sextant_alpha": "the angle between the two mirrors",
+        "sextant_phi": "the ship's latitude",
+        "sextant_delta": "the latitude over which the Sun stands overhead",
+        "sextant_k": "how far the horizon lies below the level",
+        "sextant_H": "the height of the eye above the water",
+        "sextant_x": "how far off the ship the worked-out place lies, in nautical miles",
+        "sextant_s": "the clock's error"
+      }
+    }
+  }
+}

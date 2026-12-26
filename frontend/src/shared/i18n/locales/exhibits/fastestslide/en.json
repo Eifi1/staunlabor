@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "fastestslide": {
+      "at": {
+        "slide": "A small block slides without friction from the start to the finish. The finish lies 1 m lower and 3 m further to the right. What the way between them looks like is up to you.",
+        "you": "Here you build the slide yourself: you pull five corners up or down. Then your block races a second one that runs on the fastest slide of all. That slide appears with your first start."
+      },
+      "view_slide": "Your slide with five corners between start and finish, the block on it, and, dashed, the fastest one when it is shown",
+      "view_price": "Bars: how much time a centimetre more sideways costs on each of the six pieces; dashed, the fastest slide’s value",
+      "view_strobe": "The straight and the fastest slide, their blocks caught every tenth of a second",
+      "scene": {
+        "start": "Start",
+        "finish": "Finish",
+        "own": "your slide",
+        "best": "the fastest",
+        "straight": "the straight one"
+      },
+      "play": {
+        "title": "Build your slide",
+        "hint": "Pull the numbered corners in the picture or with the sliders, then start the race. How close can you get to the fastest?",
+        "lay_line": "Straight",
+        "lay_arc": "Circular arc",
+        "lay_best": "Lay on the fastest",
+        "reveal": "Show the fastest slide",
+        "caption": "Four times slower than in reality. The blocks are enlarged.",
+        "corner": "Corner {{number}}",
+        "corner_hint": "How far the corner lies below the start. The finish lies 1 m below it.",
+        "run": "Finish to the right",
+        "run_hint": "From 1.6 m on, the fastest slide goes deeper than the finish and climbs again at the end.",
+        "clock": "Time since the start",
+        "time": "Your time",
+        "best_time": "Fastest time",
+        "line_time": "Time on the straight one",
+        "way": "Your way",
+        "best_way": "Way of the fastest",
+        "speed": "Speed at the finish",
+        "speed_note": "the same on every slide",
+        "status": {
+          "straight": "Your block takes {{time}} s, as long as on the straight slide. That is {{more}} % longer than on the fastest ({{best}} s).",
+          "worse": "Your block takes {{time}} s. Even the straight slide is faster with {{line}} s; the fastest does it in {{best}} s.",
+          "slower": "Your block takes {{time}} s, {{more}} % longer than on the fastest ({{best}} s).",
+          "near": "Your block takes {{time}} s, only {{more}} % longer than on the fastest ({{best}} s). Five corners do not get you much closer."
+        }
+      },
+      "chart": {
+        "best": "on the fastest",
+        "axis": "Piece of the slide, from start to finish",
+        "caption": "How many milliseconds a centimetre more sideways costs on each piece. If a bar is much taller than the next, pull the corner between them lower. That helps as long as the slide does not climb after that corner."
+      },
+      "sweet": {
+        "answer": "The fastest slide drops almost straight down at first and then bends towards the horizontal. That makes the way longer, for this finish 3.57 m instead of 3.16 m. Even so, the block is there after 1.02 s, on the straight one only after 1.43 s.",
+        "caption": "The blocks every tenth of a second. The large dot is the place after half a second.",
+        "early": "The reason is the early speed. After 0.3 s both blocks have hardly moved sideways: 16 cm on the fastest, 13 cm on the straight one. But the first is already 39 cm down and three times as fast. It lives on that lead for all the rest of the way. So on your slide the first corner helps most: pulling it from 5 to 20 cm down on the straight one already saves 0.16 s.",
+        "dip": "For this finish the fastest slide even dips 24 cm below the finish. The detour downwards makes the block faster on the way, and that saves more time than the longer way costs. On the climb at the end it gives that speed up again: at the finish all blocks are equally fast, 4.43 m/s, because only the difference in height counts there."
+      },
+      "model": {
+        "intro": "Neither friction nor air slows the block. Its speed then depends only on how far below the start it is, not on how it got there.",
+        "speed": "Speed at the depth h. The height the block loses turns into motion.",
+        "piece": "Time for one straight piece of the slide. On it the speed grows evenly, so what counts is the mean of the speeds at its start and its end.",
+        "trade": "So where should the slide lead sideways? The block has to go 3 m sideways in any case. The only question is at which depth it does so, because further down it is faster.",
+        "price": "The price: how much longer a piece takes if it reaches a little further sideways while its ends keep their depths. On the straight slide a centimetre costs 19.2 ms at the very top and 2.3 ms on the last piece. So it pays to save at the top and spend at the bottom. Only when the price is the same everywhere does no swap help any more. On the fastest it is 2.0 ms everywhere.",
+        "light": "The same for a curved track. An equal price everywhere means: the faster the block, the flatter the track. At the start it is still slow, so the track begins vertically. A ray of light bends in just this way when it enters ever thinner layers and gets faster there: it, too, takes the fastest way.",
+        "light_link": "How the air bends the sun’s rays is shown by",
+        "cycloid": "The track with the same price everywhere is a cycloid. That is the curve drawn by a point on the rim of a rolling wheel, here turned upside down.",
+        "history": "Galileo Galilei wrote in 1638 that the fastest way was the arc of a circle. That is close: on his quarter circle the block takes only 1.6 % longer than it has to. In June 1696 Johann Bernoulli set the problem to the mathematicians of his time. He himself solved it with the law of light. Newton, Leibniz, his brother Jakob, Tschirnhaus and de l’Hôpital sent solutions too. In his solution he calls the curve the brachistochrone, from the Greek for shortest time.",
+        "race_link": "How balls race on six fixed tracks, and why in a cycloid valley all of them reach the bottom at the same time, is shown by",
+        "pendulum_link": "A clock with the same curve stands at"
+      },
+      "computed": {
+        "own": "Your slide is made of six straight pieces. The time for each is known exactly, and the page adds up the six. Nothing has to be reckoned step by step.",
+        "best": "For the fastest slide the page looks for how far the wheel turns up to the finish. The upper line cannot be solved for it, so the page halves the range until the number fits. The time follows from it. The wheel turns evenly all the while.",
+        "corners": "The corners stand closer together at the front, because the block is slowest there. Laid on the fastest slide, the straight pieces make the block at most 1 % slower.",
+        "left_out": "Left out are friction, air and the size of the block. It hangs on the track like a bead and never lifts off. The corners are thought of as very slightly rounded; at a sharp one a real block would lose speed. A rolling ball takes longer everywhere by the same factor. With friction, another curve would be the fastest. The weight of the block does not matter."
+      },
+      "symbols": {
+        "v": "speed of the block",
+        "g": "acceleration of free fall, 9.81",
+        "h": "depth below the start",
+        "t": "time for the piece",
+        "L": "length of the piece",
+        "vbar": "mean speed on the piece",
+        "v12": "speed at the start and at the end of the piece",
+        "p": "price: time per way sideways; 1 s/m is 10 ms/cm",
+        "dx": "how far the piece reaches sideways",
+        "theta": "angle of the track to the vertical",
+        "vmax": "speed where the track runs level",
+        "x": "way sideways",
+        "r": "radius of the wheel",
+        "phi": "how far the wheel has turned",
+        "phiz": "how far the wheel turns up to the finish",
+        "D": "way sideways to the finish",
+        "H": "depth of the finish, 1",
+        "T": "time to the finish"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fastestslide": {
+          "level": {
+            "title": "Level into the finish: 0.709 s",
+            "setting": "Finish 1.571 m to the right, the corners on the fastest slide.",
+            "reads": "Huygens: the time is π/2 times that of a free fall through the wheel’s diameter, here 1 m.",
+            "why": "Checks the fastest slide’s time for a finish where it is simple. There the wheel makes exactly half a turn."
+          },
+          "midway": {
+            "title": "After half the time: 28.5 cm sideways",
+            "setting": "Finish 1.571 m to the right, after 0.355 s.",
+            "reads": "The wheel has made a quarter turn; its radius is 0.5 m.",
+            "why": "Checks where the block is on its way. In half the time it covers not even a fifth of the way sideways."
+          },
+          "way": {
+            "title": "The fastest slide’s way: 2 m",
+            "setting": "Finish 1.571 m to the right.",
+            "reads": "A whole arch of the cycloid is eight times as long as the wheel’s radius. Here it is half an arch.",
+            "why": "Checks the length given under the picture. The straight slide would be 1.86 m long."
+          },
+          "galileo": {
+            "title": "Galileo’s quarter circle: 0.592 s",
+            "setting": "Finish 1 m to the right, the corners on the circular arc.",
+            "reads": "On the quarter circle the block moves like a 1 m pendulum let go from the horizontal. K is 1.854 here.",
+            "why": "Checks the six straight pieces on a round way. They take 0.593 s: a little longer than the arc, as Galileo said of polygons."
+          },
+          "straight": {
+            "title": "The straight slide: 1.428 s",
+            "setting": "Finish 3 m to the right, all corners on the straight line.",
+            "reads": "The length divided by half the speed at the finish.",
+            "why": "Checks that six pieces in a row give the same as one.",
+            "step": "On the straight line the speed grows evenly from naught to √(2gH). Its mean is half of that. The way is √(D² + H²)."
+          },
+          "price": {
+            "title": "The same price everywhere: 2.03 ms a centimetre",
+            "setting": "Finish 3 m to the right, the corners on the fastest slide.",
+            "reads": "One divided by the greatest speed, which the block has 1.239 m below the start.",
+            "why": "Checks the heart of the page on the fourth piece. It comes to 2.04 ms, because a straight piece cuts off the bend.",
+            "step": "On a short piece Δx/L is the sine of the angle to the vertical, so the price is sin θ/v. By Bernoulli that is 1/v_max everywhere. Times 10, s/m becomes ms/cm."
+          }
+        }
+      },
+      "symbols": {
+        "fastestslide_T": "time to the finish",
+        "fastestslide_r": "radius of the wheel, 0.5",
+        "fastestslide_H": "depth of the finish, 1",
+        "fastestslide_x": "way sideways",
+        "fastestslide_phi": "how far the wheel has turned",
+        "fastestslide_t": "time since the start",
+        "fastestslide_S": "length of the track",
+        "fastestslide_K": "complete elliptic integral of the first kind",
+        "fastestslide_D": "way sideways to the finish",
+        "fastestslide_p": "price: time per way sideways",
+        "fastestslide_hmax": "deepest point of the fastest slide"
+      }
+    }
+  }
+}

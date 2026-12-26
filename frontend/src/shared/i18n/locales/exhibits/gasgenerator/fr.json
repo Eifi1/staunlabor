@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "gasgenerator": {
+      "at": {
+        "bag": "Un volant avec airbag, vu de côté. Dans la boîte derrière lui se trouvent des pastilles d’azoture de sodium. Après le choc, elles sont allumées et se décomposent, ce qui donne de l’azote, le constituant principal de l’air. Le conducteur est alors déjà parti vers l’avant.",
+        "play": "Laissez se dérouler le choc, ralenti cinquante fois. Doublez ensuite la taille des pastilles, ou prenez la substance que contiennent la plupart des airbags d’aujourd’hui. Le sac est-il encore plein à temps ?"
+      },
+      "view_bag": "Un volant de côté, à sa gauche une boîte de pastilles, à sa droite un sac gonflable et un conducteur qui avance",
+      "view_fill": "Le contenu du sac pendant 100 millisecondes : après l’allumage, il monte d’abord vite, puis plus lentement, jusqu’à ce que le sac soit plein",
+      "view_size": "Deux droites montantes : plus les pastilles sont grandes, plus le sac est plein tard, et plus tard encore avec le nitrate de guanidine qu’avec l’azoture de sodium",
+      "drawn": {
+        "clock": "{{ms}} ms après le choc",
+        "waits": "pas encore allumé",
+        "burnt": "pastilles brûlées : {{share}} %",
+        "tablets": "pastilles",
+        "bag": "sac : {{litres}} L",
+        "pressure": "pression : {{atm}} atm"
+      },
+      "chart": {
+        "time": "temps après le choc, ms",
+        "litres": "contenu, L",
+        "blown": "contenu du sac",
+        "full": "plein",
+        "lit": "allumage",
+        "driver": "conducteur au sac",
+        "fill_caption": "Le point montre l’instant que vous voyez en haut. L’horloge s’arrête à 100 ms.",
+        "size": "taille des pastilles, mm",
+        "full_at": "sac plein, ms après le choc",
+        "azide": "azoture de sodium",
+        "guanidine": "nitrate de guanidine",
+        "size_caption": "Calculé pour 60 L et 150 °C, avec 80 g d’azoture de sodium et avec 45 g de nitrate de guanidine. Sous la ligne tiretée, le sac est prêt avant le conducteur."
+      },
+      "play": {
+        "title": "Déclenchez l’airbag",
+        "hint": "Une seconde ici vaut 20 millisecondes du choc. Dès que vous changez quelque chose, il recommence.",
+        "caption": "Le volant et le sac sont à la même échelle, les pastilles sont agrandies. Le chemin du conducteur n’est qu’esquissé. Qu’il atteigne le sac après environ 50 ms, c’est le magazine Scientific American qui l’indique.",
+        "fuel": "Pastilles de",
+        "azide": "azoture de sodium (autrefois)",
+        "guanidine": "nitrate de guanidine (aujourd’hui)",
+        "tablet": "Taille des pastilles",
+        "tablet_hint": "Aussi hautes que larges. Dans le modèle, elles brûlent vers l’intérieur de tous les côtés.",
+        "grams": "Masse des pastilles",
+        "grams_hint": "Azoture de sodium ou nitrate de guanidine purs. Ce que contiennent en plus les vraies pastilles n’est pas compté.",
+        "bag": "Taille du sac",
+        "bag_hint": "Selon Wikipédia, les airbags du conducteur contenaient environ 35 à 65 litres ; côté passager, c’est 80 à 120.",
+        "temp": "Température du gaz",
+        "temp_hint": "Wikipédia donne environ 150 °C pour le gaz qui entre dans le sac. Avec le nitrate de guanidine, le curseur commence à 100 °C, car une partie de ce gaz est de la vapeur d’eau.",
+        "gas_tile": "Gaz à la pression de l’air",
+        "solid_tile": "Place à l’état solide",
+        "times_tile": "Fois plus grand",
+        "needed_tile": "Nécessaire pour ce sac",
+        "full_tile": "Plein après l’allumage en",
+        "end_tile": "Pression finale, sans évents",
+        "never": "ne se remplit pas",
+        "status": {
+          "early": "Dans ce modèle, le sac est plein {{at}} ms après le choc. Cela suffit : le conducteur arrive après environ 50 ms.",
+          "late": "Trop tard : dans ce modèle, le sac n’est plein que {{at}} ms après le choc. Le conducteur arrive après environ 50 ms.",
+          "never": "Il manque du gaz : dans ce modèle, le sac ne se remplit qu’à {{share}} %."
+        }
+      },
+      "model": {
+        "intro": "Comment un airbag se gonfle-t-il si vite ? Le gaz n’est pas pompé. Il ne naît qu’au moment du choc, à partir d’un solide, et celui-ci brûle en de nombreuses petites pastilles, de tous les côtés à la fois.",
+        "reaction": "Assez chauffé, l’azoture de sodium se décompose en sodium et en azote. Deux unités donnent trois molécules d’azote.",
+        "sodium": "Le sodium est très réactif et ne doit pas rester. Les pastilles contenaient donc d’autres substances qui le fixent, comme le nitrate de potassium et le dioxyde de silicium. Cela donne encore un quinzième d’azote en plus, que ce modèle laisse de côté.",
+        "volume": "La place qu’il faut à un gaz dépend du nombre de ses molécules et de la température, et non du gaz dont il s’agit. Une mole d’azoture de sodium pèse 65 g et donne 1,5 mole d’azote.",
+        "warm": "La chaleur aide. À 0 °C, il faudrait dans le modèle 116 g d’azoture de sodium pour 60 L ; à 150 °C, 75 g suffisent. Scientific American donne 130 g pour 67 L, ce qui est juste à 0 °C. Wikipédia donne 50 à 80 g pour l’airbag du conducteur, ce qui convient à un gaz chaud.",
+        "to_warm": "Pourquoi un gaz chaud prend plus de place :",
+        "burns": "Chaque pastille est aussi haute que large et rétrécit de tous les côtés, du même chemin à chaque seconde. Au début, sa surface est la plus grande : c’est donc là que vient le plus de gaz. La fraction atteint au plus 1 ; tout est alors brûlé.",
+        "pressure": "Le sac se déplie d’abord à la pression de l’air. Ce n’est qu’une fois plein que la pression monte, avec les valeurs du début de la page jusqu’à 1,07 atm. Un vrai airbag a des évents par lesquels le gaz ressort aussitôt. C’est ainsi qu’il cède quand le conducteur tombe dedans.",
+        "to_airbag": "Ce que la zone de déformation, la ceinture et l’airbag apportent au freinage :",
+        "later": "Aujourd’hui, la plupart des airbags contiennent du nitrate de guanidine. Chaque unité donne cinq molécules de gaz : trois de vapeur d’eau et deux d’azote. Il reste du carbone. C’est la réaction telle que la donne Wikipédia ; selon son édition allemande, les pastilles contiennent aussi un peu de nitrate de cuivre.",
+        "toxic": "L’azoture de sodium est très toxique. On a donc cherché d’autres substances dès le début des années 1990.",
+        "to_powder": "Du gaz à partir d’une poudre, mais sans hâte :"
+      },
+      "computed": {
+        "full": "En retournant la formule, on obtient le temps jusqu’à ce que le sac soit plein. Une pastille de 4,5 mm brûle 50 ms à 45 mm par seconde. Après 30 ms, 94 % ont disparu, et cela suffit pour 60 L.",
+        "clock": "S’y ajoutent 15 ms entre le choc et l’allumage, une indication de la Wikipédia allemande. Ici, le sac est donc plein après 45 ms ; la même source dit 50.",
+        "short": "Les temps du modèle sont plutôt trop courts. Pour 2 mm et 20 mm par seconde, le brevet d’où viennent les vitesses de combustion compte environ 100 ms, le modèle 50. Le modèle fait brûler toutes les pastilles dès le même instant et toujours aussi vite. Or les vitesses du brevet ne valent qu’à une pression donnée dans la boîte.",
+        "tank": "Un essai tiré d’un autre brevet : 80 g de pastilles à l’azoture remplissent un réservoir fermé de 60 L. Après 20 ms, 51 % de la pression finale était atteinte, après environ 85 ms la totalité. Une pastille qui brûle 85 ms dans le modèle a perdu 55 % après 20 ms. Mais les pastilles de l’essai étaient plus plates, 6,35 mm de large et 2,03 mm de haut. Aux 21,5 mm par seconde que le brevet donne pour elles, elles auraient déjà brûlé après 47 ms : ici aussi, les temps calculés sont trop courts.",
+        "left_out": "Sont laissés de côté les évents du sac, le refroidissement du gaz et ce que les pastilles contiennent en plus."
+      },
+      "sweet": {
+        "solid": "La première astuce : le gaz est emballé sous forme solide. 80 g d’azoture de sodium font 43 cm³, un peu moins de trois cuillères à soupe. À 150 °C, ils deviennent 64 litres d’azote, presque 1500 fois plus.",
+        "small": "La seconde astuce : beaucoup de petites pastilles. Elles ne brûlent qu’en surface, vers l’intérieur à environ 45 mm par seconde. Deux fois plus petites, elles disparaissent en deux fois moins de temps. Cette page a choisi les 4,5 mm du départ pour que le sac soit plein 30 ms après l’allumage. Scientific American donne 30 ms entre le moment où le capteur détecte le choc et le sac plein. Avec 9 mm, il faut 60 ms, et le conducteur est plus rapide.",
+        "today": "Le nitrate de guanidine donne plus de gaz par gramme : 45 g font autant que 80 g d’azoture de sodium. Mais ces pastilles brûlent plus lentement, à 20 mm par seconde dans un exemple du brevet. Pour les mêmes 30 ms, elles ne peuvent mesurer que 2 mm dans le modèle."
+      },
+      "symbols": {
+        "NaN3": "azoture de sodium",
+        "Na": "sodium",
+        "N2": "azote, un gaz",
+        "V": "volume du gaz à la pression de l’air",
+        "nu": "moles de gaz tirées d’une mole de solide : 1,5 pour l’azoture de sodium, 5 pour le nitrate de guanidine",
+        "m": "masse du solide",
+        "M": "masse d’une mole de ce solide",
+        "R": "constante des gaz",
+        "T": "température du gaz, comptée depuis −273,15 °C",
+        "p0": "pression de l’air",
+        "s": "part brûlée des pastilles",
+        "r": "chemin dont une surface brûle en une seconde",
+        "t": "temps depuis l’allumage",
+        "d": "taille d’une pastille au départ",
+        "guanidine": "nitrate de guanidine",
+        "H2O": "eau, ici sous forme de vapeur",
+        "C": "carbone",
+        "tv": "temps entre l’allumage et le sac plein",
+        "Vb": "taille du sac"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gasgenerator": {
+          "handful": {
+            "title": "Une poignée d’azoture de sodium",
+            "setting": "130 g, 0 °C, pression de l’air.",
+            "reads": "Scientific American (1999) : une poignée, 130 g, donne 67 litres d’azote.",
+            "why": "Vérifie combien de gaz donne le solide. La source n’indique pas de température ; son chiffre correspond à 0 °C."
+          },
+          "lab": {
+            "title": "Un exemple de travaux pratiques de chimie",
+            "setting": "173 g dans un sac de 75 L, 25 °C.",
+            "reads": "Florida State University, manuel de travaux pratiques : 75,0 L à 1,30 atm et 25,0 °C demandent environ 173 g d’azoture de sodium.",
+            "why": "Vérifie la pression dans le sac plein, à une autre température."
+          },
+          "hot": {
+            "title": "Les mêmes litres, mais chauds",
+            "setting": "67 L à 150 °C.",
+            "reads": "Scientific American : 130 g pour 67 L. Wikipédia (de) : le gaz entre dans le sac à environ 150 °C.",
+            "why": "Vérifie combien de solide en moins demande un gaz chaud. L’écart vient des litres arrondis de la source.",
+            "step": "À pression égale, le volume croît avec la température, comptée depuis −273,15 °C. Pour autant de litres, il faut donc 273,15/423,15 de la masse ; cela suppose que la source compte à 0 °C."
+          },
+          "today": {
+            "title": "La substance d’aujourd’hui",
+            "setting": "45 g de nitrate de guanidine, 150 °C.",
+            "reads": "Wikipédia : une unité donne trois molécules de vapeur d’eau et deux d’azote.",
+            "why": "Vérifie le gaz du nitrate de guanidine, vapeur comprise.",
+            "step": "D’après les masses atomiques, une mole pèse 122,084 g et donne cinq moles de gaz. Le volume découle de la loi des gaz."
+          },
+          "tank": {
+            "title": "Un essai en réservoir fermé",
+            "setting": "Pastilles de 7,65 mm, 35 ms après le choc, soit 20 ms après l’allumage.",
+            "reads": "Brevet US 4,836,255 : 12,9 N/cm² après 20 ms, 25,3 N/cm² à la fin, après environ 85 ms.",
+            "why": "Vérifie si le gaz vient aussi inégalement que mesuré : beaucoup d’abord, puis de moins en moins. Le modèle est 8 % plus haut.",
+            "step": "Les pastilles de l’essai étaient plates, 6,35 mm de large et 2,03 mm de haut, et le brevet donne pour elles 21,5 mm par seconde. Le modèle ne connaît que des pastilles aussi hautes que larges. Ce n’est donc pas la vraie qui figure ici, mais une pastille qui brûle 85 ms dans le modèle, à 45 mm par seconde ; seule la part présente après 20 ms est comparée. C’est pourquoi la tolérance est large."
+          },
+          "layers": {
+            "title": "Couche après couche",
+            "setting": "80 g, 60 L, 150 °C, pastilles de 4,5 mm.",
+            "reads": "Brevet US 6,406,060 : les pastilles à l’azoture brûlent à environ 45 à 50 mm par seconde.",
+            "why": "Vérifie la formule du temps de remplissage du sac par une somme.",
+            "step": "Une pastille est coupée en 5000 couches minces, chacune faite de deux couvercles et d’un tour. On additionne leurs volumes jusqu’à avoir assez de gaz pour 60 L."
+          }
+        }
+      },
+      "symbols": {
+        "gasgenerator_V": "volume du gaz à la pression de l’air",
+        "gasgenerator_m": "masse du solide",
+        "gasgenerator_M": "masse d’une mole de ce solide",
+        "gasgenerator_R": "constante des gaz",
+        "gasgenerator_T": "température du gaz, comptée depuis −273,15 °C",
+        "gasgenerator_p0": "pression de l’air",
+        "gasgenerator_p": "pression dans le sac",
+        "gasgenerator_Vb": "taille du sac",
+        "gasgenerator_m0": "masse nécessaire à 0 °C",
+        "gasgenerator_T0": "0 °C, comptés depuis −273,15 °C",
+        "gasgenerator_pt": "pression dans le réservoir au temps t après l’allumage",
+        "gasgenerator_k": "nombre de couches brûlées",
+        "gasgenerator_dk": "taille de la pastille à la couche k",
+        "gasgenerator_dx": "épaisseur d’une couche",
+        "gasgenerator_d": "taille de la pastille au départ",
+        "gasgenerator_tv": "temps jusqu’à ce que le sac soit plein",
+        "gasgenerator_r": "chemin dont une surface brûle en une seconde"
+      }
+    }
+  }
+}

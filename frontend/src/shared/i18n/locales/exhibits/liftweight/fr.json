@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "liftweight": {
+      "at": {
+        "lift": "On entre, on appuie sur un bouton et on monte. Au même moment, un lourd bloc de fer descend dans la gaine. Il pend à l’autre bout des mêmes câbles, et en haut les câbles passent sur une roue que le moteur fait tourner.",
+        "page": "Ici, la gaine est ouverte. Mettez du monde dans la cabine, rendez le contrepoids plus léger ou plus lourd, et faites rouler l’ascenseur. Le compteur montre combien d’électricité il prend ou rend."
+      },
+      "view_scene": "Gaine d’ascenseur ouverte : à gauche la cabine et ses passagers, à droite le contrepoids, en haut la roue et les câbles ; à côté, la puissance du moteur en barre et le compteur électrique",
+      "view_power": "Puissance du moteur en kilowatts selon la charge de la cabine : une ligne qui monte pour la montée, une ligne qui descend pour la descente, avec un point pour votre trajet",
+      "view_trick": "Puissance du trajet le plus dur selon la masse du contrepoids : la ligne descend jusqu’à 1400 kg, puis remonte ; un point montre votre contrepoids",
+      "scene": {
+        "car": "Cabine : {{kg}} kg",
+        "weight": "Contrepoids : {{kg}} kg",
+        "takes": "Le moteur prend {{kw}} kW",
+        "gives": "Le moteur rend {{kw}} kW",
+        "idle": "Moteur presque au repos",
+        "slips": "Le câble glisse",
+        "bar_gives": "rend",
+        "bar_takes": "prend",
+        "meter": "Compteur électrique"
+      },
+      "power": {
+        "upward": "montée",
+        "downward": "descente",
+        "up": "puissance, kW ; sous 0, du courant revient",
+        "along": "passagers dans la cabine, kg",
+        "caption": "Le point est votre trajet. Là où les lignes se croisent, les deux côtés pèsent autant. Là où elles manquent, le câble glisse."
+      },
+      "trick": {
+        "worst": "trajet le plus dur",
+        "holds": "Le câble tient avec toutes les charges",
+        "up": "puissance nécessaire, kW",
+        "along": "contrepoids, kg",
+        "caption": "Le trajet le plus dur est la cabine pleine en montée ou la cabine vide en descente. Le point est votre contrepoids. Hors de la bande verte, le câble glisse avec certaines charges ; là, la ligne vaut pour un ascenseur au câble fixé."
+      },
+      "play": {
+        "title": "Cabine contre contrepoids",
+        "hint": "Montez à vide, puis redescendez à vide, et regardez le compteur. Faites ensuite la même chose avec une cabine pleine. Pour finir, enlevez le contrepoids.",
+        "caption": "Une silhouette représente 80 kg. Après chaque trajet, l’ascenseur repart dans l’autre sens et le compteur continue. Un autre contrepoids le remet à zéro. Un signe moins veut dire que du courant revient. Le trajet est dessiné plus vite qu’il n’est calculé : le vrai dure 25 secondes.",
+        "empty": "Vide",
+        "level": "Même poids",
+        "full": "Pleine",
+        "load": "Passagers",
+        "load_hint": "Tous ensemble, en kilogrammes. Cet ascenseur ne peut pas porter plus de 800 kg. Au repère, la cabine pèse autant que le contrepoids habituel.",
+        "weight": "Contrepoids",
+        "weight_hint": "La cabine vide pèse 1000 kg. Le repère à 1360 kg correspond à la cabine et à 45 % de la charge permise. À 0, rien ne pend à l’autre bout.",
+        "way": "Trajet",
+        "up": "montée",
+        "down": "descente",
+        "ride_tile": "Ce trajet",
+        "round_tile": "Aller et retour",
+        "drum_tile": "Puissance sans contrepoids, sur un tambour",
+        "worst_tile": "Trajet le plus dur",
+        "grip_tile": "Adhérence du câble, utilisée",
+        "grip_note": "trop, il glisse",
+        "status": {
+          "none": "Sans contrepoids, rien ne tire à l’autre bout. La roue n’a pas d’adhérence et le câble glisse.",
+          "light": "Le contrepoids est trop léger : au démarrage, la cabine tire {{ratio}} fois aussi fort sur le câble, et il glisse. Avec cette charge, le modèle demande au moins {{kg}} kg.",
+          "heavy": "Le contrepoids est trop lourd : au démarrage, il tire {{ratio}} fois aussi fort sur le câble que la cabine, et le câble glisse. Avec cette charge, le modèle admet au plus {{kg}} kg.",
+          "idle": "Un côté pèse {{kg}} kg de plus. Cela couvre tout juste le frottement, et le moteur n’a presque rien à faire.",
+          "even": "Les deux côtés pèsent autant. Le moteur ne fait que vaincre le frottement et prend {{kw}} kW.",
+          "gives_up": "Le contrepoids pèse {{kg}} kg de plus et hisse la cabine. Le moteur freine et rend {{kw}} kW.",
+          "gives_down": "La cabine pèse {{kg}} kg de plus et descend. Le moteur freine et rend {{kw}} kW.",
+          "friction": "Le côté le plus lourd descend, mais {{kg}} kg de plus ne suffisent pas pour le frottement. Le moteur aide et prend {{kw}} kW.",
+          "takes_up": "La cabine pèse {{kg}} kg de plus que le contrepoids. Le moteur lève cette différence et prend {{kw}} kW.",
+          "takes_down": "Le contrepoids pèse {{kg}} kg de plus et doit monter. Le moteur le lève et prend {{kw}} kW."
+        }
+      },
+      "sweet": {
+        "answer": "Pour que le moteur n’ait pas à lever tout l’ascenseur, mais seulement la différence. Avec une cabine pleine, il prend 6,4 kW en montée dans le modèle. Si la même cabine pendait à un tambour sans contrepoids, ce serait 23,0 kW. Et le contrepoids tend le câble : sans cette traction, la roue n’aurait pas d’adhérence.",
+        "back": "Le contrepoids pèse autant que la cabine avec 360 kg de passagers. S’il y a moins de 280 kg dedans, il la hisse même malgré le frottement. Le moteur freine alors et devient un générateur ; à vide, il rend 2,2 kW. Ce n’est pas un cadeau : en descente, le moteur a dû hisser le contrepoids, avec 5,4 kW. De cette électricité, 41 % reviennent dans le modèle.",
+        "half": "Le trajet le plus dur demande le moins quand le contrepoids équilibre la cabine et la moitié de la charge permise. Ici, cela fait 1400 kg, et 5,9 kW suffisent pour tous les trajets. L’usage est la cabine et 40 à 50 % de la charge.",
+        "grip": "Le câble n’est pas fixé à la roue, il repose seulement dans une gorge en forme de coin. Si un côté tire beaucoup plus fort que l’autre, il glisse. Dans le modèle, il tient avec toutes les charges si le contrepoids pèse entre 1080 et 1670 kg environ. Les 1360 kg sont bien au milieu.",
+        "honest": "Le courant ne retourne dans l’immeuble que si l’entraînement est fait pour cela. Sinon, il devient de la chaleur dans une résistance. La lumière et la commande consomment aussi quand l’ascenseur est à l’arrêt ; la page ne le compte pas.",
+        "link_recuperation": "Une voiture aussi peut récupérer du courant en freinant :",
+        "link_crane": "La grue à tour aussi a un contrepoids prévu pour la moitié de la charge :"
+      },
+      "model": {
+        "intro": "La cabine pend d’un côté de la roue, le contrepoids de l’autre. Quand l’ascenseur roule, un côté monte aussi vite que l’autre descend.",
+        "power": "En haut, la force avec laquelle le moteur doit tirer sur le câble quand la cabine monte : la différence entre les deux côtés, et le frottement. En bas, l’électricité correspondante. Si F est inférieur à zéro, le moteur freine et rend du courant. En descente, la cabine et le contrepoids échangent leurs places dans la formule.",
+        "power_numbers": "L’ascenseur de la page : cabine 1000 kg, charge permise 800 kg, contrepoids 1360 kg, 1 m par seconde. À vide, il manque 360 kg à la cabine. En montée, le moteur rend 2,2 kW ; en descente, il prend 5,4 kW.",
+        "fitted": "Le frottement et le rendement n’ont pas été mesurés sur cet ascenseur. Ils sont choisis pour retrouver deux mesures faites sur un plus grand : à vide en descente, il prenait 23 kW ; à vide en montée, il rendait 9,0 kW. Un autre ascenseur a d’autres pertes.",
+        "grip": "Combien de fois plus fort un côté peut tirer sur le câble que l’autre avant qu’il glisse. La gorge coince le câble et fait du petit coefficient de frottement μ un plus grand, f.",
+        "start": "Au démarrage et à l’arrêt, la différence grandit : le côté le plus lourd tire plus fort que son poids, le plus léger moins fort.",
+        "grip_numbers": "La gorge tient 2,04 fois. À vide, à l’arrêt, le contrepoids tire 1,66 fois aussi fort que la cabine ; cela tient. Le coefficient de 0,1 est prudent à dessein, un vrai câble tiendrait sans doute plus longtemps.",
+        "link_capstan": "La même formule retient un bateau à une bitte :"
+      },
+      "computed": {
+        "how": "La page calcule avec des formules, sans pas de temps : l’ascenseur parcourt les 25 m entiers à la même vitesse, et sa puissance ne change pas.",
+        "energy": "L’électricité d’un trajet : la puissance fois la durée. 3600 joules font un wattheure.",
+        "sources": "La cabine, la charge, le contrepoids, la vitesse et la gorge viennent d’un exemple de calcul de 2019 pour ingénieurs en ascenseurs, les deux mesures d’un article sur l’énergie que consomment les ascenseurs.",
+        "left_out": "Laissés de côté : l’électricité du démarrage, qui revient en partie à l’arrêt ; le poids des câbles, ici 57 kg, qui passe d’un côté à l’autre pendant le trajet ; les portes, la lumière et la commande ; les ascenseurs hydrauliques. La page n’est pas un calcul pour un vrai ascenseur."
+      },
+      "symbols": {
+        "F": "force avec laquelle le moteur tire sur le câble",
+        "P": "masse de la cabine vide, 1000 kg",
+        "m": "masse des passagers",
+        "W": "masse du contrepoids",
+        "rho": "frottement, en part de la charge permise, 0,1",
+        "Q": "charge permise, 800 kg",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "N": "puissance électrique du moteur",
+        "v": "vitesse de l’ascenseur, 1 m/s",
+        "eta": "rendement du moteur et de l’électronique, 0,8",
+        "T1": "traction du câble du côté le plus lourd",
+        "T2": "traction du câble du côté le plus léger",
+        "f": "coefficient de frottement du câble dans la gorge, 0,29",
+        "alpha": "angle sur lequel le câble touche la roue, 2,44 rad ou 140°",
+        "mu": "coefficient de frottement du câble sur la roue, 0,1",
+        "gamma": "angle de la gorge en coin, 40°",
+        "M1": "masse du côté le plus lourd",
+        "M2": "masse du côté le plus léger",
+        "a": "accélération au démarrage, un dixième de g",
+        "E": "énergie d’un trajet",
+        "H": "hauteur du trajet, 25 m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "liftweight": {
+          "grip": {
+            "title": "La gorge tient 2,04 fois",
+            "setting": "Le contrepoids habituel, 1360 kg.",
+            "reads": "Combien de fois plus fort un côté peut tirer que l’autre.",
+            "why": "Vérifie la gorge, le coefficient de frottement et l’angle de contact sur l’exemple de calcul d’où vient l’ascenseur."
+          },
+          "stop": {
+            "title": "Pleine, en descente et arrêtée : 1,67",
+            "setting": "800 kg de passagers, contrepoids 1360 kg, en descente.",
+            "reads": "Combien de fois plus fort la cabine tire que le contrepoids.",
+            "why": "Vérifie ce qu’ajoute l’arrêt. La source calcule un arrêt d’urgence, pour lequel elle admet au plus 1,91. Elle compte les câbles et s’arrête un peu plus fort, avec 1 au lieu de 0,98 m/s² ; la page trouve 1,62."
+          },
+          "half": {
+            "title": "Le mieux, la cabine et la demi-charge : 1400 kg",
+            "setting": "800 kg de passagers, contrepoids 1400 kg, en montée.",
+            "reads": "Le contrepoids avec lequel le trajet le plus dur demande le moins, cherché par pas de 10 kg.",
+            "why": "Vérifie que la cabine pleine en montée et la vide en descente deviennent aussi dures l’une que l’autre quand le contrepoids est au milieu."
+          },
+          "up": {
+            "title": "Un ascenseur mesuré, à vide en montée : −9,0 kW",
+            "setting": "À vide, contrepoids 1336 kg, en montée : comme pour l’ascenseur mesuré, la cabine et 42 % de la charge.",
+            "reads": "La puissance de la page fois 4,5.",
+            "why": "Cette mesure et la suivante fixent le frottement et le rendement. Le cas montre donc que les deux s’accordent, et n’est pas une prédiction.",
+            "step": "L’ascenseur mesuré porte 1800 au lieu de 800 kg et roule à 2 au lieu de 1 m/s. À parts égales, la puissance croît avec les deux, en tout 4,5 fois."
+          },
+          "down": {
+            "title": "Le même ascenseur, à vide en descente : 23 kW",
+            "setting": "À vide, contrepoids 1336 kg, en descente.",
+            "reads": "La puissance de la page fois 4,5.",
+            "why": "La seconde mesure qui fixe le frottement et le rendement. Les deux mesures sont arrondies.",
+            "step": "De nouveau 4,5 fois, pour une charge permise plus grande et une vitesse double."
+          },
+          "even": {
+            "title": "Même poids : rien que le frottement, 981 W",
+            "setting": "360 kg de passagers, contrepoids 1360 kg.",
+            "reads": "Ce que prend le moteur.",
+            "why": "Vérifie que les deux côtés s’annulent et qu’il ne reste que le frottement, comme le décrit la source.",
+            "step": "Le frottement est le poids de 80 kg, 785 N. À 1 m/s, cela fait 785 W ; divisé par le rendement de 0,8, on obtient 981 W."
+          }
+        }
+      },
+      "symbols": {
+        "liftweight_P": "masse de la cabine vide, 1000 kg",
+        "liftweight_Q": "charge permise, 800 kg",
+        "liftweight_W": "masse du contrepoids",
+        "liftweight_rho": "frottement, en part de la charge permise, 0,1",
+        "liftweight_g": "accélération de la pesanteur, 9,81 m/s²",
+        "liftweight_v": "vitesse de l’ascenseur, 1 m/s",
+        "liftweight_eta": "rendement du moteur et de l’électronique, 0,8",
+        "liftweight_N": "puissance électrique du moteur",
+        "liftweight_f": "coefficient de frottement du câble dans la gorge, 0,29",
+        "liftweight_alpha": "angle sur lequel le câble touche la roue, 2,44 rad ou 140°",
+        "liftweight_mu": "coefficient de frottement du câble sur la roue, 0,1",
+        "liftweight_gamma": "angle de la gorge en coin, 40°",
+        "liftweight_T1": "traction du câble du côté le plus lourd",
+        "liftweight_T2": "traction du câble du côté le plus léger",
+        "liftweight_a": "accélération au démarrage, un dixième de g"
+      }
+    }
+  }
+}

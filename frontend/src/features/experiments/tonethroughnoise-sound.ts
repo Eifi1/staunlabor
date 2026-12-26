@@ -25,7 +25,7 @@ const FADE_S = 0.01;
 const sizeOf = (db: number) => LOUDEST * 10 ** ((db - NOISE_DB[1]) / 20);
 
 /** `length` samples of noise between the band's edges, its effective value 1. */
-function bandNoise(length: number, rate: number, [low, high]: [number, number]): Float32Array {
+export function bandNoise(length: number, rate: number, [low, high]: [number, number]): Float32Array {
   const out = new Float32Array(length);
   const size = Math.sqrt(2 / VOICES);
   for (let v = 0; v < VOICES; v += 1) {

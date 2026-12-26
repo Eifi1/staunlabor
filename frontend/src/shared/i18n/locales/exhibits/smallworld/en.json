@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "smallworld": {
+      "view": "{{people}} people in a ring with the links between them, {{moved}} of them moved, and one shortest way from you to the goal",
+      "view_letters": "How many of the 64 letters arrived through how many people in between, {{mean}} on average",
+      "you": "you",
+      "goal": "goal",
+      "letters_axis": "people in between",
+      "at": {
+        "ring": "A hundred people stand in a ring. Each knows only the nearest two on either side. To reach someone across the ring, you have to be passed around it: 25 handshakes.",
+        "move": "Now someone swaps a neighbour for an acquaintance anywhere in the ring. Move the slider to the right and watch what happens to the way."
+      },
+      "play": {
+        "title": "Move the links",
+        "hint": "Move links one at a time or let them run. Tap a dot to choose another goal.",
+        "dice": "Deal again",
+        "caption": "The stronger a dot, the fewer handshakes from you. The thick line is one shortest way to the goal, the thin coloured ones are moved links.",
+        "moved": "Moved links",
+        "moved_hint": "A moved link keeps one end. The other goes to someone drawn at random.",
+        "one_more": "One more",
+        "other": "Place of the goal",
+        "other_hint": "Counted clockwise from you.",
+        "people": "People in the ring",
+        "friends": "Acquaintances each",
+        "mean": "Handshakes on average",
+        "farthest": "Handshakes at most",
+        "clique": "Acquaintances who know each other",
+        "share": "Moved"
+      },
+      "status": {
+        "way": "It is {{steps}} handshakes to the goal.",
+        "known": "You know the goal yourself: one handshake.",
+        "none": "No way leads to the goal.",
+        "mean": "On average over all pairs: {{mean}}.",
+        "apart": "Pairs without a way, left out of the average: {{pairs}}."
+      },
+      "curve": {
+        "title": "The ways collapse, the circles stay",
+        "hint": "The same town, from one moved link to all of them.",
+        "mean": "handshakes on average",
+        "clique": "acquaintances who know each other",
+        "left": "in % of the ring",
+        "share": "moved links in %",
+        "caption": "Both lines show how much is left of the untouched ring's value. Dashed upright: your setting."
+      },
+      "sweet": {
+        "answer": "Nobody has measured it for the whole world. What there is points to about five or six handshakes on average, and more for some pairs. The model explains why it can be so few: a few acquaintances far away are enough.",
+        "one": "A single moved link can do a lot. In the first town the way to the person across falls from 25 to 17 handshakes with the first one, and to 11 with the second. The short cut serves not only its two ends but their neighbours too, and their neighbours' neighbours.",
+        "few": "In this town ten of the 200 links are enough to halve the average way, from 12.9 to 6.1. The circles hardly notice: instead of 50% of a person's acquaintances, 45% still know each other. Move every link and the way gets only a little shorter, 3.5, but of the circles 3% are left.",
+        "letters": "In 1969 Jeffrey Travers and Stanley Milgram published an experiment with letters. 296 people in Nebraska and Boston were asked to get a document to a stockbroker through people they knew personally. 217 sent it on, and 64 arrived. On average 5.2 people stood between start and goal, which makes 6.2 handshakes.",
+        "caption": "The 64 letters that arrived, read off the figure of 1969. Dashed: their average. How long the lost ones would have been is not known. Long chains are more likely to break, so the true average may be higher.",
+        "facebook": "In 2011 Facebook was analysed, 721 million people at the time. From one to another it was 4.74 steps on average. Not every friendship there is a handshake, and the world is larger than Facebook.",
+        "world": "A rough estimate shows how much hangs on the far links. Assume 8 billion people, each of whom knows 100 others. If everyone knows only neighbours, the way is immensely long. If acquaintances are spread at random, about five steps will do, because a hundredfold five times over makes 10 billion.",
+        "world_title": "The world, roughly",
+        "world_ring": "all with neighbours only",
+        "world_random": "all linked at random"
+      },
+      "model": {
+        "intro": "The model is by Duncan Watts and Steven Strogatz, from 1998. People are dots, acquaintances are lines. What is counted is the lines on the shortest way, called handshakes here.",
+        "ring": "In the untouched ring the average way grows with the number of people. The formula holds for large rings.",
+        "random": "If all links are random, each step multiplies the people reached by about the number of acquaintances. That is why the way grows only with the logarithm. The formula says how it grows, not the exact value.",
+        "size": "Enlarging the town shows the difference. With 500 people instead of 100, and four acquaintances each, the average way in the ring rises from 12.9 to 62.9. With every link moved, it rises only from 3.5 to 4.8 in the first town.",
+        "circle": "In the ring, many of a person's acquaintances know each other too. What share they make depends only on how many each person knows.",
+        "cubed": "Three people still all know each other if none of their three links was moved. Hence the third power. With few links moved, almost everything stays as it was.",
+        "why": "Why is a large circle of friends not enough? Because the acquaintances of my acquaintances are often the same people again. Only someone who knows a person far away brings new people within reach.",
+        "real": "Watts and Strogatz found the same pattern in real networks. Among 225,226 film actors, linked by films they shared, it was 3.65 steps on average, and the share of acquaintances who know each other was 79%. With as many links at random it would be 2.99 steps and 0.027%.",
+        "epidemic_link": "A disease travels fast along short ways too. This page assumes that everybody meets everybody:",
+        "pagerank_link": "Another network in which the links decide everything:"
+      },
+      "computed": {
+        "moves": "The browser shuffles all links of the ring and moves them one after the other. One end stays, the other goes to a random person not yet known. In the paper each link is moved with a fixed probability. Here it is a fixed number, so that each further link is added in the same town.",
+        "ways": "From every person the search spreads step by step: first the acquaintances, then theirs. That gives all shortest ways, and from them the average over all pairs.",
+        "left_out": "Much is left out. Some people know a great many others, most know few. Acquaintances come through work, family and home, not in a ring. And nobody sees the whole network, so a letter does not necessarily find the shortest way."
+      },
+      "symbols": {
+        "L": "handshakes on the shortest way, averaged over all pairs",
+        "n": "number of people",
+        "k": "acquaintances each",
+        "ln": "natural logarithm",
+        "C0": "share of acquaintances who know each other, in the untouched ring",
+        "C": "share of acquaintances who know each other",
+        "p": "share of moved links, from 0 to 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smallworld": {
+          "sketch": {
+            "title": "Twenty people, counted by hand",
+            "setting": "20 people, 4 acquaintances each, nothing moved.",
+            "reads": "The handshakes from one person to all 19 others, averaged.",
+            "why": "Tests the counting of the ways. By hand: 55/19 = 2.895.",
+            "step": "Nine people stand on each side. Two each are 1, 2, 3 and 4 handshakes away, the ninth 5. That makes 25 a side. Add the person across with 5, and it is 55."
+          },
+          "ring": {
+            "title": "A large ring: 25 handshakes",
+            "setting": "500 people, 10 acquaintances each, nothing moved.",
+            "reads": "The average way in the ring without a short cut.",
+            "why": "Tests the one limit. By hand: 500/(2 · 10) = 25, on the page 25.45, because only whole handshakes count. 2% is allowed."
+          },
+          "clique": {
+            "title": "Two thirds know each other",
+            "setting": "500 people, 10 acquaintances each, nothing moved.",
+            "reads": "The share of a person's acquaintances who also know each other.",
+            "why": "Tests the counting of the circles. By hand: 3 · 8/(4 · 9) = 0.667."
+          },
+          "cubed": {
+            "title": "A tenth moved, the circles hold",
+            "setting": "500 people, 10 acquaintances each, 250 of 2500 links moved.",
+            "reads": "The same share after every tenth link is moved.",
+            "why": "Tests the moving. By hand: 0.667 · 0.9³ = 0.486, on the page 0.491. 5% is allowed, because this is a single town drawn at random."
+          },
+          "random": {
+            "title": "All moved: not quite three",
+            "setting": "500 people, 10 acquaintances each, all 2500 links moved.",
+            "reads": "The average way when all links lie at random.",
+            "why": "Tests the other limit. By hand: ln 500/ln 10 = 2.70, on the page 2.94. The formula is an approximation, so 10% is allowed."
+          },
+          "letters": {
+            "title": "The letters of 1969: 5.2 in between",
+            "setting": "The 64 letters that arrived, read off the figure.",
+            "reads": "The average number of people between start and goal.",
+            "why": "Tests the reading of the figure. 330 people over 64 letters is 5.16; the paper gives 5.2, rounded. 1% is allowed."
+          }
+        }
+      },
+      "symbols": {
+        "smallworld_L": "handshakes on the shortest way, on average",
+        "smallworld_S": "sum of the handshakes to the nine people on one side",
+        "smallworld_n": "number of people",
+        "smallworld_k": "acquaintances each",
+        "smallworld_C0": "share of acquaintances who know each other, in the untouched ring",
+        "smallworld_C": "share of acquaintances who know each other",
+        "smallworld_p": "share of moved links",
+        "smallworld_Z": "people in between, on average",
+        "smallworld_z": "people between a letter's start and goal",
+        "smallworld_N": "number of letters with that many people in between"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "taxinumbers": {
+      "view": "Gesehene Taxis mit den Nummern {{numbers}}, darunter ihre Nummern auf einer Linie und die Schätzungen als Balken",
+      "view_towns": "Was vier Regeln in {{towns}} Städten mit je {{taxis}} Taxis schätzen",
+      "view_gaps": "Die Lücken zwischen den gesehenen Nummern und ihr Mittel",
+      "rules": {
+        "largest": "höchste Nummer allein",
+        "twice": "doppelter Mittelwert − 1",
+        "ends": "höchste + kleinste − 1",
+        "gap": "höchste + mittlere Lücke"
+      },
+      "bars": {
+        "largest": "Höchste Nummer: {{value}}",
+        "guess": "Ihre Schätzung: {{value}}",
+        "rule": "Höchste Nummer + mittlere Lücke: {{value}}",
+        "fleet": "Taxis in der Stadt: {{value}}"
+      },
+      "at": {
+        "town": "Sie kommen in eine fremde Stadt. Ihre Taxis sind durchnummeriert, von 1 an und ohne Lücke. Ein paar davon fahren an Ihnen vorbei, und Sie merken sich die Nummern.",
+        "question": "Mehr wissen Sie nicht. Wie viele Taxis hat die Stadt?"
+      },
+      "play": {
+        "title": "Taxis sehen und schätzen",
+        "hint": "Schätzen Sie zuerst selbst und lassen Sie sich dann die Antwort zeigen. In jeder Stadt gibt es 100 bis 999 Taxis.",
+        "more": "Noch ein Taxi",
+        "town": "Andere Stadt",
+        "caption": "Die Punkte auf der Linie sind die gesehenen Nummern. Die Balken haben denselben Massstab.",
+        "guess": "Ihre Schätzung",
+        "seen": "Gesehene Taxis",
+        "own": "Eigene Nummern",
+        "own_hint": "Nummern aus Ihrer Stadt, mit Komma getrennt. Leer lassen für die erfundene Stadt. Nichts davon wird gespeichert oder gesendet.",
+        "own_wrong": "Bitte höchstens {{most}} ganze Zahlen von 1 bis {{highest}}.",
+        "limit": "Gäbe es mehr als {{limit}} Taxis, so wäre die höchste gesehene Nummer nur in weniger als einem von 20 Fällen so klein.",
+        "status": {
+          "start": "Gesehene Taxis: {{seen}}. Höchste Nummer: {{largest}}. Wie viele gibt es?",
+          "low": "Ihre Schätzung ist zu klein: Taxi {{largest}} haben Sie schon gesehen.",
+          "shown": "Taxis in der Stadt: {{fleet}}. Ihre Schätzung liegt um {{yours}} daneben, die Regel um {{rule}}.",
+          "own": "Gesehene Taxis: {{seen}}. Höchste Nummer: {{largest}}. Die Regel schätzt {{estimate}}."
+        }
+      },
+      "figures": {
+        "largest": "Höchste Nummer",
+        "gap": "Mittlere Lücke",
+        "estimate": "Schätzung der Regel",
+        "fleet": "Taxis in der Stadt",
+        "limit": "Obere Grenze"
+      },
+      "towns": {
+        "title": "Tausend Städte auf einmal",
+        "hint": "Hier ist die Zahl der Taxis bekannt, in allen Städten dieselbe. So sieht man, welche Regel gut schätzt.",
+        "caption": "Je höher ein Balken, desto öfter kam diese Schätzung vor. Gestrichelt: die wahre Zahl. Ø ist das Mittel der Schätzungen, ± ihr typischer Fehler.",
+        "taxis": "Taxis in jeder Stadt",
+        "met": "Gesehen in jeder Stadt",
+        "miss": "Typischer Fehler der Lückenregel, gerechnet",
+        "impossible": "Doppelter Mittelwert kleiner als eine gesehene Nummer"
+      },
+      "sweet": {
+        "answer": "Nehmen Sie die höchste Nummer und zählen Sie die mittlere Lücke dazu. Von den vier Regeln auf dieser Seite hat diese ab zwei gesehenen Taxis über viele Städte den kleinsten typischen Fehler. In einer einzelnen Stadt kann eine andere näher liegen: Bei 500 Taxis und fünf gesehenen ist es in mehr als einem Drittel der Fälle die höchste Nummer allein.",
+        "gaps": "Jeder Balken zeigt, wie viele Nummern unter einem gesehenen Taxi fehlen. Die gestrichelte Linie ist ihr Mittel. Der letzte Balken ist die geschätzte Lücke über der höchsten Nummer.",
+        "why": "Die gesehenen Nummern zerschneiden die Reihe in Lücken. Welche gross wird und welche klein, ist Zufall, und keine ist bevorzugt. Darum ist auch die Lücke über der höchsten Nummer, die man nicht sieht, im Mittel so gross wie die anderen.",
+        "small": "Die kleineren Nummern spielen dabei keine Rolle. Alle Lücken zusammen sind immer die höchste Nummer minus die Zahl der gesehenen Taxis, wo auch immer die anderen liegen.",
+        "compare": "Der doppelte Mittelwert minus 1 stimmt im Mittel auch, streut aber stärker: Bei 500 Taxis und fünf gesehenen liegt er typischerweise um 129 daneben statt um 84. Und manchmal ist er unmöglich: In 226 der ersten 1000 Städte lag er unter einer Nummer, die man schon gesehen hatte. Die höchste Nummer allein ist nie zu gross, aber meist zu klein.",
+        "chart": "Der typische Fehler bei {{taxis}} Taxis, je nachdem, wie viele man gesehen hat. Schon das zweite und dritte Taxi helfen viel.",
+        "miss": "typischer Fehler",
+        "seen": "gesehene Taxis"
+      },
+      "model": {
+        "intro": "In diesem Modell tragen die Taxis die Nummern 1 bis N. Jedes ist gleich wahrscheinlich das nächste, das man sieht. Ein Taxi, das man schon kennt, zählt nicht noch einmal.",
+        "expected": "So gross ist die höchste gesehene Nummer im Mittel. Die gesehenen Nummern teilen die Reihe in k + 1 Lücken, und im Mittel sind alle gleich gross. Bei 500 Taxis und fünf gesehenen ergibt das 417.5.",
+        "rule": "Nach N aufgelöst: Zur höchsten Nummer kommt die mittlere Lücke darunter. In der ersten Stadt sind das nach fünf Taxis 514 + 102 = 616. Tatsächlich hat sie 556 Taxis. Über viele Städte gemittelt stimmt die Regel in diesem Modell genau.",
+        "spread": "So weit liegt die Regel typischerweise daneben. Bei 500 Taxis sind es nach fünf gesehenen 84, nach zehn noch 45.",
+        "limit": "Links steht die Wahrscheinlichkeit, dass in einer Stadt mit N Taxis alle gesehenen Nummern höchstens m sind. Das grösste N, bei dem sie noch mindestens 1/20 beträgt, ist die obere Grenze. In der ersten Stadt sind das nach fünf Taxis 934. Die wahre Zahl liegt höchstens in einer von zwanzig Städten darüber.",
+        "history": "Bekannt ist die Aufgabe als «German tank problem». Im Zweiten Weltkrieg schätzten die Alliierten aus Seriennummern, wie viele Panzer Deutschland im Monat baute. Nach dem Krieg konnte man das mit den deutschen Unterlagen vergleichen:",
+        "sober": "Genau trafen auch die Seriennummern nicht: Für Juni 1940 ergaben sie 47 Panzer zu viel. Die übliche Aufklärung nannte aber gut achtmal so viele, wie es waren. Und die echte Arbeit war mühsamer als hier: Getriebenummern liefen durch, Fahrgestellnummern aber hatten Lücken zwischen den Baureihen.",
+        "turing": "Mit Taxis besprachen Alan Turing und Andrew Gleason die Aufgabe 1942 in einem Restaurant in Washington. So berichtet es Cory Simon in einem Fachartikel von 2023.",
+        "real": "Echte Taxis halten sich nicht an das Modell. Wer immer am selben Standplatz steht, sieht oft dieselben Wagen. Und wo Nummern fehlen, weil Taxis aufgegeben wurden, schätzt die Regel eher die höchste vergebene Nummer als die Zahl der Taxis.",
+        "guess_link": "Wie gut viele Menschen zusammen schätzen:",
+        "album_link": "Auch hier geht es darum, was man noch nicht gesehen hat:"
+      },
+      "computed": {
+        "system": "Hier steckt keine Differentialgleichung, nur Zufall. Ein Zufallsgenerator mit festem Startwert zieht zuerst die Zahl der Taxis, von 100 bis 999 jede gleich wahrscheinlich, und dann ein Taxi nach dem anderen. Die Regel kennt diese Grenzen nicht.",
+        "draw": "Die Zufallszahl wählt einen Platz unter den Nummern, die noch nicht gesehen sind. So kommt kein Taxi zweimal vor.",
+        "towns": "Für den Vergleich werden 1000 Städte gezogen. Der typische Fehler ist die Wurzel aus dem mittleren Quadrat der Abweichungen von der wahren Zahl. Die Kurven beim Trick sind nicht gezogen, sondern über alle möglichen Stichproben gerechnet.",
+        "left_out": "Weggelassen sind: Nummern, die nicht bei 1 beginnen oder Lücken haben, Taxis, die man öfter sieht als andere, und alles, was man über die Stadt sonst schon weiss."
+      },
+      "history": {
+        "table": "Panzer im Monat, geschätzt und nach den Unterlagen",
+        "month": "Monat",
+        "numbers": "Seriennummern",
+        "agents": "übliche Aufklärung",
+        "records": "deutsche Unterlagen"
+      },
+      "symbols": {
+        "N": "Zahl der Taxis in der Stadt",
+        "k": "Zahl der gesehenen Taxis",
+        "m": "höchste gesehene Nummer",
+        "guess": "Schätzung für N",
+        "Em": "Mittel der höchsten Nummer über alle Stichproben",
+        "sigma": "typischer Fehler der Regel (Standardabweichung)",
+        "z": "Platz unter den noch nicht gesehenen Nummern",
+        "j": "Zahl der schon gesehenen Taxis",
+        "u": "Zufallszahl von 0 bis unter 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "taxinumbers": {
+          "four": {
+            "title": "Vier Nummern ergeben 74",
+            "setting": "Eigene Nummern: 19, 40, 42 und 60.",
+            "reads": "Die höchste Nummer plus die mittlere Lücke darunter.",
+            "why": "Prüft die Regel an einem veröffentlichten Beispiel. Von Hand: 60 + 60/4 − 1 = 74."
+          },
+          "column": {
+            "title": "Fünf Nummern ergeben rund 109",
+            "setting": "Eigene Nummern: 20, 31, 43, 78 und 92.",
+            "reads": "Der «Guardian» zieht die 1 vor dem Malnehmen ab, die Regel der Seite erst danach.",
+            "why": "Prüft die Regel an der Formel einer Zeitung. Von Hand: 91 · 6/5 = 109.2, auf der Seite 92 · 6/5 − 1 = 109.4. Erlaubt sind 0.3 %, weil die Formeln sich um 1/k unterscheiden."
+          },
+          "limit": {
+            "title": "Mehr als 165 Taxis sind unwahrscheinlich",
+            "setting": "Eigene Nummern: 20, 31, 43, 78 und 92.",
+            "reads": "Bei fünf Taxis liegt die Grenze beim 1.82-Fachen der höchsten Nummer.",
+            "why": "Prüft die obere Grenze. Von Hand: 92/0.05^(1/5) = 167.5. Die Quelle rechnet, als könnte man ein Taxi zweimal sehen, und kommt deshalb etwas höher. Erlaubt sind 2 %."
+          },
+          "largest": {
+            "title": "Die höchste Nummer ist im Mittel 417.5",
+            "setting": "Tausend Städte mit 500 Taxis, je fünf gesehen.",
+            "reads": "Im Mittel erreicht die höchste von k Nummern den Anteil k/(k + 1) der Reihe.",
+            "why": "Prüft, wie weit die höchste Nummer allein zu tief liegt. Von Hand: 5 · 501/6 = 417.5."
+          },
+          "spread": {
+            "title": "Die Regel liegt typischerweise um 84.2 daneben",
+            "setting": "Tausend Städte mit 500 Taxis, je fünf gesehen.",
+            "reads": "Die Standardabweichung der Schätzung, aus Johnsons Tabelle.",
+            "why": "Prüft den gerechneten Fehler der Lückenregel. Von Hand: √(495 · 501/35) = 84.2."
+          },
+          "thousand": {
+            "title": "Im Mittel über tausend Städte stimmt es",
+            "setting": "Tausend Städte mit 500 Taxis, je fünf gesehen.",
+            "reads": "Die Schätzung liegt mal zu hoch und mal zu tief, im Mittel aber richtig.",
+            "why": "Prüft die gezogenen Städte. Das Mittel von 1000 Schätzungen schwankt selbst um 84.2/√1000 = 2.7. Erlaubt ist das Dreifache, also 1.6 %."
+          }
+        }
+      },
+      "symbols": {
+        "taxinumbers_guess": "Schätzung für die Zahl der Taxis",
+        "taxinumbers_N": "Zahl der Taxis in der Stadt",
+        "taxinumbers_m": "höchste gesehene Nummer",
+        "taxinumbers_k": "Zahl der gesehenen Taxis",
+        "taxinumbers_column": "Schätzung nach der Formel der Zeitung",
+        "taxinumbers_limit": "obere Grenze für die Zahl der Taxis",
+        "taxinumbers_Em": "Mittel der höchsten Nummer",
+        "taxinumbers_sigma": "typischer Fehler der Regel",
+        "taxinumbers_Eguess": "Mittel der Schätzung über alle Stichproben"
+      }
+    }
+  }
+}

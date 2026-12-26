@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "fourdegrees": {
+      "at": {
+        "flask": "Ein Glaskolben ist bis in ein dünnes Steigrohr hinauf mit Wasser gefüllt. Wächst das Wasser auch nur um einen Tropfen, so steigt es im Rohr um Zentimeter.",
+        "cool": "Kühlen Sie den Kolben ab und behalten Sie den Stand im Auge. Er sinkt, kehrt um und steigt wieder, lange bevor das Wasser gefriert."
+      },
+      "view": {
+        "flask": "Ein Glaskolben mit Wasser und einem Steigrohr, daran der Wasserstand und der tiefste Stand",
+        "chart": "Der Wasserstand im Rohr über der Temperatur, für drei Gefässe",
+        "lattice": "Links ein weitmaschiges Netz aus Kugeln, rechts dieselben Kugeln dicht gepackt"
+      },
+      "play": {
+        "title": "Kühlen Sie das Wasser ab",
+        "hint": "Starten Sie und schauen Sie auf den Stand im Rohr. Sie können die Temperatur auch von Hand einstellen und das Gefäss wechseln.",
+        "caption": "250 mL Wasser; das Rohr ist 1.5 mm weit und hier viel zu breit gezeichnet. Das Eis wächst von der Wand her. Wirkliches Abkühlen und Gefrieren dauern viel länger.",
+        "vessel": "Der Kolben ist aus",
+        "vessels": {
+          "quartz": "Quarzglas",
+          "lab": "Laborglas",
+          "glass": "Gewöhnliches Glas"
+        },
+        "temperature": "Temperatur",
+        "frozen": "Schon gefroren",
+        "frozen_hint": "Der Anteil des Wassers, der Eis ist. Eis gibt es hier nur bei 0 °C: Der Regler stellt die Temperatur darauf ein.",
+        "density": "Dichte im Kolben",
+        "swollen": "Mehr Platz als beim kleinsten Volumen",
+        "above": "Über dem tiefsten Stand, als wäre das Rohr endlos",
+        "lowest": "Tiefster Stand in diesem Kolben bei",
+        "spilled": "Oben ausgelaufen",
+        "status": {
+          "contracts": "Noch {{above}} mm bis zum tiefsten Stand. Wird es kälter, so zieht sich das Wasser weiter zusammen.",
+          "lowest": "Tiefster Stand: In diesem Kolben kehrt das Wasser bei {{lowest}} °C um.",
+          "vessel": "Der Stand steigt schon wieder, {{above}} mm über dem tiefsten: Das Glas schrumpft jetzt schneller als das Wasser.",
+          "swells": "Kälter, und doch wächst das Wasser: Es steht {{above}} mm über dem tiefsten Stand.",
+          "freezing": "{{share}} % sind Eis, und das Wasser steht schon {{above}} mm über dem tiefsten Stand.",
+          "over": "{{share}} % sind Eis, und das Rohr läuft über.",
+          "solid": "Alles ist Eis. {{spilled}} mL hatten keinen Platz mehr; dafür müsste das Rohr {{metres}} m hoch sein. Ein wirklicher Kolben wäre längst gesprungen."
+        },
+        "reading": "Dasselbe, vom Hersteller gemessen",
+        "no_reading": "nur für Laborglas ab 0.5 °C und ohne Eis"
+      },
+      "scene": {
+        "lowest": "tiefster Stand bei",
+        "over": "läuft über",
+        "ice": "{{share}} % Eis"
+      },
+      "chart": {
+        "level": "Wasserstand im Rohr (mm)",
+        "temperature": "Temperatur (°C)",
+        "caption": "Dick: Ihr Kolben, dünn: die beiden anderen. Punkte beim Laborglas: Messwerte eines Herstellers, ihr tiefster auf den tiefsten der Kurve gelegt. Der Ring zeigt Ihr Wasser; ein Pfeil steht dort, wo es über den Rand des Bildes gestiegen ist."
+      },
+      "lattice": {
+        "ice": "Eis: 4 Nachbarn",
+        "tight": "dicht gepackt: 12",
+        "caption": "Jede Kugel ist ein Wassermolekül. Flach gezeichnet bleiben vom mittleren links 3 von 4 Nachbarn übrig, rechts 6 von 12. Rechts ist nur gedacht: So packt sich Wasser nicht."
+      },
+      "model": {
+        "intro": "Das Rohr zeigt nicht das Wasser allein. Auch der Kolben wächst und schrumpft mit der Temperatur, nur viel weniger. Zu sehen ist der Unterschied.",
+        "level": "Der Stand ist das, was das Wasser mehr wächst als der Kolben, geteilt durch den Querschnitt des Rohrs. Weil das Rohr so dünn ist, macht ein Milliliter darin 566 mm aus.",
+        "turn_intro": "Am tiefsten steht das Wasser darum nicht genau dort, wo es am dichtesten ist, bei 3.98 °C, sondern etwas darüber:",
+        "turn": "Umkehr ist dort, wo das Wasser gleich schnell wächst wie sein Gefäss. In diesem Modell ist das bei Quarzglas 4.1 °C, bei Laborglas 4.6 °C und bei gewöhnlichem Glas 5.6 °C.",
+        "freeze_intro": "Beim Gefrieren kommt ein viel grösserer Schritt dazu. Teils Eis, teils Wasser von 0 °C, das ergibt zusammen:",
+        "freeze": "Von 4 auf 0 °C wachsen die 250 mL um 0.033 mL. Gefrieren sie ganz, sind es 22.7 mL, fast 700-mal so viel. Beim Laborglas läuft das Rohr hier schon über, wenn 2.6 % gefroren sind.",
+        "bottle": "Daran platzen volle Flaschen und Wasserleitungen. Damit das Eis von Wasser bei 0 °C gerade noch hineinpasst, darf ein geschlossenes, starres Gefäss höchstens zu 91.7 % gefüllt sein."
+      },
+      "computed": {
+        "intro": "Die Dichte des Wassers kommt aus einer Formel, die an genaue Messungen zwischen 0 und 40 °C angepasst ist:",
+        "density": "Bei 3.98 °C ist das Wasser am dichtesten, mit 999.975 kg/m³. In beide Richtungen nimmt die Dichte ab, zuerst kaum, dann immer schneller. Den tiefsten Stand findet die Seite durch wiederholtes Halbieren.",
+        "readings": "Die Punkte im Diagramm hat ein Hersteller mit einem solchen Kolben gemessen. Sie fallen und steigen wie die Kurve, passen aber nicht genau: Bei 12 °C stand das Wasser 63.9 mm über dem tiefsten Stand, im Modell sind es 56.4 mm. Am tiefsten stand es bei 4.0 °C statt bei 4.6 °C. Woran das liegt, sagt die Quelle nicht.",
+        "lattice_intro": "Wie dicht Eis ist, folgt aus dem Abstand der Moleküle und aus ihrer Anordnung:",
+        "lattice": "Im Eis steht jedes Molekül in der Mitte von vier Nachbarn, 2.77 Å (Zehnmillionstel Millimeter) entfernt. Kugeln im selben Abstand, so dicht gepackt wie möglich, wögen 1996 statt 917 kg/m³.",
+        "left_out": "Weggelassen sind: dass auch das Wasser im Rohr selbst wächst, dass der Kolben dem Bad nachhinkt, gelöste Luft, der Druck, Wasser, das unter 0 °C flüssig bleibt, und wann das Glas bricht. Dass das Wasser bei 3.98 °C 40 mm hoch im Rohr steht, ist gewählt."
+      },
+      "sweet": {
+        "answer": "Eis schwimmt, weil es 8.3 % weniger dicht ist als Wasser von 0 °C. Seine Moleküle wiegen gleich viel, stehen aber weiter auseinander: Jedes hält sich an nur vier Nachbarn fest, und dazwischen bleibt viel leer.",
+        "four": "Auch in kaltem flüssigem Wasser halten sich viele Moleküle schon so. Wird es wärmer, brechen Bindungen, und andere Moleküle rücken in die Lücken: Das macht das Wasser dichter. Zugleich zittern alle stärker und brauchen mehr Platz. Unter 4 °C überwiegt das erste, darüber das zweite.",
+        "scale": "Die Umkehr bei 4 °C ist also ein leiser Vorbote. Was Flaschen sprengt und Eis schwimmen lässt, geschieht erst beim Gefrieren, wenn alle Moleküle in das weite Netz treten.",
+        "lakefreeze": "Was das für einen See im Winter heisst:",
+        "heavywater": "Eis, das doch untergeht:",
+        "supercooling": "Wasser, das unter null flüssig bleibt:"
+      },
+      "symbols": {
+        "h": "der Wasserstand über dem Fuss des Rohrs",
+        "h0": "der Stand bei 3.98 °C, hier 40 mm",
+        "V0": "das kleinste Volumen des Wassers, 250 mL",
+        "A": "der Querschnitt des Rohrs",
+        "rho": "die Dichte des Wassers bei der Temperatur T",
+        "rhom": "die grösste Dichte des Wassers",
+        "gamma": "um welchen Anteil der Kolben je Grad wächst",
+        "T": "die Temperatur",
+        "Tm": "die Temperatur der grössten Dichte, 3.98 °C",
+        "V": "der Platz, den Eis und Wasser zusammen brauchen",
+        "f": "der gefrorene Anteil der Masse",
+        "rhoi": "die Dichte von Eis bei 0 °C, 916.7 kg/m³",
+        "rhow": "die Dichte von Wasser bei 0 °C, 999.84 kg/m³",
+        "ac": "zwei angepasste Zahlen, 301.797 °C und 69.349 °C",
+        "b": "eine dritte angepasste Zahl, 522 528.9 K²",
+        "rhod": "die Dichte derselben Moleküle, so eng gepackt wie möglich",
+        "m": "die Masse eines Wassermoleküls",
+        "L": "der Abstand zweier Nachbarn"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fourdegrees_h": "der Wasserstand über dem Fuss des Rohrs",
+        "fourdegrees_rho": "die Dichte des Wassers bei der Temperatur T",
+        "fourdegrees_rhom": "die grösste Dichte des Wassers",
+        "fourdegrees_gamma": "um welchen Anteil der Kolben je Grad wächst",
+        "fourdegrees_T": "die Temperatur",
+        "fourdegrees_V0": "das kleinste Volumen des Wassers, 250 mL",
+        "fourdegrees_rhoi": "die Dichte von Eis bei 0 °C, 916.7 kg/m³",
+        "fourdegrees_rhow": "die Dichte von Wasser bei 0 °C, 999.84 kg/m³",
+        "fourdegrees_m": "die Masse eines Wassermoleküls",
+        "fourdegrees_L": "der Abstand zweier Nachbarn",
+        "fourdegrees_h12": "der abgelesene Stand bei 12 und bei 4 °C",
+        "fourdegrees_dV": "wie viel das Wasser wächst"
+      },
+      "cases": {
+        "fourdegrees": {
+          "quartz": {
+            "title": "Umkehr im Quarzkolben: rund 4 °C",
+            "setting": "Kolben aus Quarzglas, 4.1 °C.",
+            "reads": "Die Temperatur, bei der der Stand am tiefsten ist.",
+            "why": "Vergleicht das Modell mit einem Vorführversuch der Universität von Maryland. Dort ist «etwa 4 Grad» abgelesen; die Seite kommt auf 4.09 °C, weil auch Quarz ein wenig wächst."
+          },
+          "reading": {
+            "title": "Gemessen bei 12 °C: 63.9 mm",
+            "setting": "Kolben aus Laborglas, 12 °C.",
+            "reads": "Wie hoch das Wasser über dem tiefsten Stand steht.",
+            "why": "Zeigt, wie weit das Modell von einem wirklichen Kolben abweicht: Es gibt 56.4 mm, 12 % weniger. Volumen und Rohrweite sind die Angaben des Herstellers; dass die Kapillare das Steigrohr ist, nimmt die Seite an."
+          },
+          "glass": {
+            "title": "Umkehr in gewöhnlichem Glas: 5.62 °C",
+            "setting": "Kolben aus gewöhnlichem Glas, 5.6 °C.",
+            "reads": "Die Temperatur, bei der der Stand am tiefsten ist.",
+            "why": "Prüft, dass die Seite das Gefäss mitrechnet: Ohne das Glas läge die Umkehr bei 3.98 °C.",
+            "step": "Glas wächst je Grad um 25.5 Millionstel. Aus der Formel für die Dichte folgt, wie schnell das Wasser wächst: bei 3.98 °C gar nicht, dann je Grad immer mehr. Bei 5.62 °C sind es ebenfalls 25.5 Millionstel."
+          },
+          "swells": {
+            "title": "Von 4 auf 0 °C: 0.033 mL mehr",
+            "setting": "Kolben aus Laborglas, 0 °C, noch kein Eis.",
+            "reads": "Wie viel mehr Platz das Wasser braucht als beim kleinsten Volumen.",
+            "why": "Prüft das Wachsen unter 4 °C an zwei gemessenen Dichten.",
+            "step": "Dieselbe Masse braucht umso mehr Platz, je kleiner ihre Dichte ist. Aus 0.99997495 und 0.99984283 g/mL werden 132 Millionstel mehr Volumen; von 250 mL sind das 0.0330 mL."
+          },
+          "freezes": {
+            "title": "Wasser wird Eis: 9 % mehr Platz",
+            "setting": "0 °C, ganz gefroren.",
+            "reads": "Wie viel mehr Platz das Eis braucht als dasselbe Wasser bei 0 °C.",
+            "why": "Prüft die Dichte des Eises. Die Quelle rundet auf ganze Prozent; die Seite kommt auf 9.07 %."
+          },
+          "lattice": {
+            "title": "Abstand der Nachbarn im Eis: 2.767 Å",
+            "setting": "0 °C, ganz gefroren.",
+            "reads": "Der Abstand, der aus der Dichte des Eises und seinem Netz folgt.",
+            "why": "Prüft das Bild vom weiten Netz: vier Nachbarn, acht Würfel der Kantenlänge L/√3 je Molekül."
+          }
+        }
+      }
+    }
+  }
+}

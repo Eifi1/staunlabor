@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "coolingtower": {
+      "at": {
+        "station": "El reactor de una central nuclear produce vapor a 280 °C, y el vapor hace girar una turbina con un generador. Después hay que enfriarlo para que vuelva a ser agua y pueda empezar de nuevo.",
+        "set": "La banda ancha es el calor. Elija lo caliente que está el vapor y lo fría que está el agua de refrigeración, y vea cuánto se convierte en electricidad y cuánto va al aire o al río. La página empieza más o menos con los datos de la central nuclear suiza de Gösgen."
+      },
+      "view_flow": {
+        "tower": "La banda de calor se divide: arriba la electricidad, abajo el calor residual hacia la torre de refrigeración",
+        "river": "La banda de calor se divide: arriba la electricidad, abajo el calor residual hacia el río"
+      },
+      "view_chart": "El límite de Carnot según la temperatura del vapor, con tres centrales reales y su ajuste",
+      "scene": {
+        "electricity": "Electricidad: {{power}} ({{percent}})",
+        "heat": "{{power}} de calor, {{hot}}",
+        "limit": "como máximo {{percent}}",
+        "waste": "Calor residual: {{power}} ({{percent}})",
+        "evaporates": "Agua que se evapora: {{litres}} litros por segundo",
+        "warms": "El río se calienta: {{warmer}}"
+      },
+      "chart": {
+        "up": "Electricidad, % del calor",
+        "along": "Vapor, °C",
+        "nuclear": "Gösgen",
+        "coal": "West Thurrock",
+        "geothermal": "Larderello"
+      },
+      "play": {
+        "title": "¿Adónde va el calor?",
+        "hint": "Elija una central o ajuste usted el vapor y el agua de refrigeración. Pruebe después una máquina perfecta.",
+        "perfect": "Máquina perfecta",
+        "warmer": "Agua +10 °C",
+        "caption": "El calor entra por la izquierda; arriba sale la electricidad y abajo todo lo que hay que enfriar. A rayas: lo máximo que una máquina perfecta podría convertir en electricidad. La torre y el río no están a escala.",
+        "plant": "Central",
+        "plant_nuclear": "Nuclear",
+        "plant_coal": "Carbón",
+        "plant_geothermal": "Geotermia",
+        "cooling": "Se enfría con",
+        "cooling_tower": "Torre",
+        "cooling_river": "Río",
+        "hot": "Vapor",
+        "hot_hint": "Lo caliente que llega el vapor a la turbina: 280 °C en la central nuclear, 565 °C en la de carbón. El modelo calcula como si todo el calor entrara a esta temperatura.",
+        "cold": "Agua de refrigeración",
+        "cold_hint": "Lo caliente que está el agua que enfría el vapor. Cuanto más caliente, menos electricidad.",
+        "share": "Calidad de la máquina",
+        "share_hint": "Qué parte del límite de Carnot alcanza la máquina. 100 % significaría sin rozamiento ni ninguna otra pérdida. Las tres centrales de aquí alcanzan del 49 al 72 %.",
+        "heat": "Calor",
+        "river": "Caudal del río",
+        "river_hint": "El río Aar en Beznau lleva de media 565 m³/s y al menos 265 durante 347 días al año. Se calcula tras la mezcla completa. En Suiza, el agua de refrigeración puede calentar un río, en principio, como máximo 3 °C, y 1,5 °C en aguas de truchas.",
+        "efficiency": "Rendimiento",
+        "limit": "Límite de Carnot",
+        "electric": "Electricidad",
+        "waste": "Calor residual",
+        "litres": "Agua evaporada",
+        "per_kwh": "Agua por kilovatio hora",
+        "warming": "El río se calienta",
+        "status": {
+          "tower": "De {{heat}} de calor, {{power}} se convierten en electricidad y {{waste}} van al aire por la torre de refrigeración.",
+          "river": "De {{heat}} de calor, {{power}} se convierten en electricidad y {{waste}} van al río y lo calientan {{warmer}}.",
+          "real": "Incluso una máquina perfecta tendría que ceder {{least}}.",
+          "perfect": "Con estas temperaturas no es posible menos calor residual."
+        }
+      },
+      "model": {
+        "intro": "Una turbina vive de que el calor fluya de lo caliente a lo frío, como una rueda de molino vive de que el agua baje. En 1824, Sadi Carnot descubrió que las dos temperaturas por sí solas ponen un límite, sea cual sea la construcción de la máquina.",
+        "limit": "Como máximo esta parte del calor se convierte en electricidad. Las temperaturas se cuentan desde el cero absoluto, −273,15 °C. Para 280 y 22 °C es el 47 %, y sin diferencia, nada.",
+        "why": "La razón es la entropía. Entra en la máquina con el calor y no se puede destruir: tiene que salir otra vez con calor. Cuanto más frío está fuera, menos calor basta para ello, pero nunca ninguno. De 280 a 22 °C es todavía el 53 %.",
+        "power": "Una máquina real solo alcanza una parte del límite. En el modelo lo expresa un único número, la calidad: el 72 % en Gösgen.",
+        "waste": "No se pierde energía: lo que no se convierte en electricidad hay que evacuarlo como calor.",
+        "combined": "No en todas partes es más de la mitad. Las mejores centrales de gas, con turbina de gas y de vapor, convierten en electricidad alrededor del 64 %: su gas está mucho más caliente, y el calor residual de la primera turbina mueve la segunda. La electricidad del agua, del viento y de las células solares no sale de una máquina térmica así."
+      },
+      "computed": {
+        "intro": "Se calcula una central que funciona de manera uniforme; nada cambia con el tiempo. Del calor residual se deduce lo que hace con el agua.",
+        "tower": "En la torre, el agua caliente cae en gotas por el aire y una pequeña parte se evapora. La página supone que el 77 % del calor residual se va así, según una regla aproximada para aire a 10 °C; el resto calienta el aire. Al principio resultan 628 litros por segundo. Para Gösgen se citan de 400 a 700.",
+        "river": "Sin torre, todo el calor residual calienta el agua del río: al principio, el Aar medio en 0,84 °C; con un caudal bajo de 265 m³/s, en 1,8 °C.",
+        "plants": "De Gösgen proceden el vapor a 280 °C, el agua a 22 °C y 1010 MW de electricidad a partir de 3002 MW de calor. La central de carbón es West Thurrock, en Inglaterra, que alcanzó el 36 %; la geotérmica es Larderello, en Italia, con el 16 %. La calidad se calcula a partir de estos valores medidos; el modelo no la predice.",
+        "left_out": "Se omiten: que el vapor toma parte del calor ya a temperaturas más bajas y se condensa algo más caliente que el agua de refrigeración, el calor del humo de una central de carbón, el tiempo atmosférico, las gotas y el agua que una torre pierde además, y que un río devuelve su calor al aire."
+      },
+      "sweet": {
+        "answer": "Una central térmica necesita refrigeración porque su máquina solo funciona con un lado frío. Una gran parte del calor tiene que irse hacia él: con vapor a 280 °C y agua a 22 °C, incluso una máquina perfecta cedería el 53 %. Solo con vapor a 317 °C llegaría a la mitad. La torre de refrigeración lleva ese calor al aire.",
+        "caption": "Línea: el límite de Carnot con su agua de refrigeración. Toda máquina tiene que ceder la zona de encima. Puntos: tres centrales reales, la italiana con un lado frío de 80 °C. Anillo: su ajuste.",
+        "tower": "También serviría un río. Beznau no tiene torre: unos 40 000 litros de agua del Aar por segundo enfrían sus dos bloques y vuelven entre 9 y 10 °C más calientes. En 1971 el gobierno suizo prohibió este sistema para las nuevas centrales nucleares; por eso Gösgen y Leibstadt tienen torre. Una torre necesita mucha menos agua del río, pero una parte se evapora.",
+        "houses": "¿Y calentar casas con el calor residual? En Gösgen el agua de refrigeración sale a 36 °C; la red de calefacción de Beznau necesita 80 °C en verano y 125 °C en invierno. Quien desvía el calor tan caliente renuncia a electricidad: en el modelo, con los datos del principio, de {{summer}} a {{winter}} unidades por cada 100 de calor. Para Beznau se citan menos de 13.",
+        "price": "Esto cuesta en electricidad cada unidad de calor que se desvía más caliente: la máquina aún habría podido aprovecharla hasta la temperatura del agua fría.",
+        "links": "Una máquina térmica para mirar y otra que funciona al revés:"
+      },
+      "symbols": {
+        "limit": "el límite de Carnot: la mayor parte del calor que puede convertirse en electricidad",
+        "Tc": "la temperatura absoluta del agua de refrigeración",
+        "Th": "la temperatura absoluta del vapor",
+        "P": "la electricidad que entrega la central",
+        "Q": "el calor que entrega el reactor o el fuego",
+        "x": "la parte del calor residual que evapora agua, 0,77",
+        "L": "el calor que se lleva un kilogramo de agua al evaporarse",
+        "dT": "cuánto se calienta el agua",
+        "rhoc": "el calor que calienta un metro cúbico de agua un grado",
+        "V": "el agua que pasa cada segundo",
+        "g": "la calidad de la máquina: qué parte del límite alcanza",
+        "Qc": "el calor residual que hay que evacuar",
+        "m": "el agua que se evapora cada segundo",
+        "v": "la electricidad a la que se renuncia por unidad de calor",
+        "Ts": "la temperatura absoluta a la que se desvía el calor"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolingtower_limit": "el límite de Carnot: la mayor parte del calor que puede convertirse en electricidad",
+        "coolingtower_Tc": "la temperatura absoluta del agua de refrigeración",
+        "coolingtower_Th": "la temperatura absoluta del vapor",
+        "coolingtower_P": "la electricidad que entrega la central",
+        "coolingtower_Q": "el calor que entrega el reactor o el fuego",
+        "coolingtower_x": "la parte del calor residual que evapora agua, 0,77",
+        "coolingtower_L": "el calor que se lleva un kilogramo de agua al evaporarse",
+        "coolingtower_dT": "cuánto se calienta el agua",
+        "coolingtower_rhoc": "el calor que calienta un metro cúbico de agua un grado",
+        "coolingtower_V": "el agua que pasa cada segundo",
+        "coolingtower_w": "el agua evaporada por unidad de electricidad"
+      },
+      "cases": {
+        "coolingtower": {
+          "coal": {
+            "title": "El límite de Carnot de una central de carbón: 64 %",
+            "setting": "West Thurrock, en Inglaterra: vapor a 565 °C, agua a 25 °C.",
+            "reads": "El límite de Carnot.",
+            "why": "Comprueba el límite con una tabla que procede de un libro de texto. Da dos cifras; la página calcula 64,4 %."
+          },
+          "beznau": {
+            "title": "El agua de Beznau: de 9 a 10 °C más caliente",
+            "setting": "Dos bloques con 2260 MW de calor y 730 MW de electricidad en total, enfriados con 40 m³ de agua del Aar por segundo.",
+            "reads": "Cuánto se calienta el agua.",
+            "why": "Comprueba el calor residual en un río real. El informe da de 9 a 10 °C, la página calcula 9,15; la cantidad de agua está redondeada. Se trata solo del agua que pasa por la central, no de todo el río."
+          },
+          "loop": {
+            "title": "El agua hacia la torre de Gösgen: 1849 MW",
+            "setting": "3002 MW de calor y 1010 MW de electricidad, torre de refrigeración.",
+            "reads": "El calor residual.",
+            "why": "Compara dos caminos hacia el mismo calor. El agua de refrigeración lleva el 93 % de lo que queda del calor tras la electricidad.",
+            "step": "Por el circuito pasan 31,6 m³ por segundo. Llegan a 22 °C y salen a 36 °C, 14 °C más calientes. Un metro cúbico necesita 4,18 MJ por cada grado: 31,6 · 14 · 4,18 = 1849 MW. La página calcula 3002 − 1010 = 1992 MW."
+          },
+          "water": {
+            "title": "Agua para un kilovatio hora: 2,54 kg",
+            "setting": "Gösgen con 3002 MW de calor y 1010 MW de electricidad, torre de refrigeración.",
+            "reads": "El agua evaporada por kilovatio hora de electricidad.",
+            "why": "Compara con el consumo de agua de centrales nucleares estadounidenses con torre: 672 galones por megavatio hora en el centro; las estimaciones van de 2,2 a 3,2 kg por kilovatio hora. La página da 2,24."
+          },
+          "half": {
+            "title": "La mitad solo a 317 °C",
+            "setting": "Vapor a 317,15 °C, agua a 22 °C, máquina perfecta.",
+            "reads": "El rendimiento.",
+            "why": "Comprueba el límite en un caso que se puede calcular mentalmente.",
+            "step": "22 °C son 295,15 K sobre el cero absoluto. El doble es 590,30 K o 317,15 °C. Si el vapor está el doble de caliente que el agua, contado desde el cero absoluto, queda 1 − 1/2 = 1/2."
+          }
+        }
+      }
+    }
+  }
+}

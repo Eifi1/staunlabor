@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "fleajump": {
+      "names": {
+        "spring": "con la molla",
+        "muscle": "solo muscoli"
+      },
+      "view_flight": "Le traiettorie di due pulci, una con la molla, l’altra con i soli muscoli",
+      "view_push": "Due pulci che si danno la spinta, ingrandite, viste di lato",
+      "view_chart": "La velocità allo stacco secondo la lunghezza della spinta",
+      "chart": {
+        "speed": "Velocità allo stacco in m/s",
+        "push": "Lunghezza della spinta in mm"
+      },
+      "at": {
+        "two": "Due pulci con le stesse zampe e gli stessi muscoli fanno a gara di salto. Entrambe spingono sul terreno per meno di un millimetro, poi le zampe sono distese.",
+        "guess": "Una salta con la sola forza dei muscoli. L’altra lascia prima che i muscoli carichino con calma una molla e poi la fa scattare. Quale arriva più lontano, e di quanto?"
+      },
+      "play": {
+        "title": "Due pulci saltano",
+        "hint": "Provi prima a indovinare quale arriva più lontano, poi faccia partire il salto. In seguito allunghi la spinta finché la pulce senza molla tiene il passo.",
+        "caption": "Entrambi i salti nella stessa scala, al rallentatore. Le pulci sono disegnate molto più grandi del vero.",
+        "push_caption": "La spinta, ancora molto più rallentata e disegnata qui in verticale. Il punto dentro la pulce mostra quanto lavoro contiene la molla. Sotto si legge quanto è durata la spinta.",
+        "chart_caption": "In orizzontale: la velocità con la molla. In salita: il massimo dei soli muscoli. All’anello sono uguali. I punti mostrano la Sua impostazione.",
+        "push": "Lunghezza della spinta",
+        "push_hint": "Quanto si sposta il corpo finché i piedi toccano terra. 0,91 mm risultano da 1,3 m/s e 1,4 ms, misurati su pulci di riccio.",
+        "speed": "Velocità allo stacco con la molla",
+        "speed_hint": "Le pulci di riccio si staccano in media a 1,3 m/s; sono stati misurati valori da 0,9 a 1,85 m/s.",
+        "load": "Tempo per caricare la molla",
+        "load_hint": "Non abbiamo trovato quanto tempo impieghi una pulce. I 100 ms sono un’ipotesi.",
+        "muscle": "Potenza massima dei muscoli",
+        "muscle_hint": "Per chilogrammo di muscolo. I massimi misurati in animali diversi vanno da 100 a 500 W/kg.",
+        "share": "Quota dei muscoli del salto nel corpo",
+        "share_hint": "Il 15 % è una stima per le mantidi. Per le pulci non abbiamo trovato alcun valore.",
+        "angle": "Angolo dello stacco",
+        "angle_hint": "Misurato dal terreno. Nelle pulci di riccio è in media di 39°; a 90° il salto va dritto verso l’alto.",
+        "mass": "Massa della pulce",
+        "mass_hint": "Qui conta solo per l’aria, che frena di più una pulce leggera. Nel modello quelle più pesanti hanno la stessa forma.",
+        "air": "Con aria",
+        "air_hint": "Se è disattivata, entrambe volano come nel vuoto.",
+        "push_tile": "Durata della spinta con la molla",
+        "direct_tile": "Potenza muscolare necessaria senza molla per questa velocità",
+        "load_tile": "Potenza muscolare necessaria per caricare",
+        "alone_tile": "Velocità massima con i soli muscoli",
+        "range_tile": "Distanza con la molla",
+        "range_alone_tile": "Distanza con i soli muscoli",
+        "height_tile": "Altezza con la molla",
+        "height_alone_tile": "Altezza con i soli muscoli",
+        "lengths_note": "{{lengths}} volte la sua lunghezza",
+        "left_note": "{{share}} % dell’altezza senza aria",
+        "status": {
+          "before": "Stesse zampe, stessi muscoli, ma solo una ha la molla. Quale arriva più lontano?",
+          "load": "I muscoli caricano la molla, l’altra pulce aspetta.",
+          "push": "Entrambe spingono sul terreno.",
+          "flight": "Entrambe si sono staccate da terra.",
+          "with": "Con la molla {{spring}} m/s, con i soli muscoli al massimo {{muscle}} m/s: la spinta è troppo corta per i muscoli.",
+          "without": "Qui la molla non serve: i soli muscoli arrivano fino a {{muscle}} m/s, con la molla sono {{spring}} m/s.",
+          "short": "In {{load}} ms la molla non si carica abbastanza: servirebbero {{need}} W/kg, i muscoli ne danno al massimo {{most}} W/kg. Il salto con la molla mostrato qui così non riesce."
+        }
+      },
+      "sweet": {
+        "answer": "Si prende tempo prima di partire. La spinta dura solo 1,4 ms. Se i muscoli dovessero compiere tutto il lavoro in quel tempo, nel modello servirebbero circa 4000 W/kg, otto volte il loro massimo. Se prima caricano una molla per 100 ms, bastano 56 W/kg. La molla restituisce poi il lavoro circa settanta volte più in fretta.",
+        "energy": "Ai muscoli non manca il lavoro, solo il tempo. Uno studio del 1967 trovò nella pulce del coniglio: un salto richiede 0,225 µJ e i due muscoli del salto insieme possono fornire 0,39 µJ. La molla è un cuscinetto di resilina, una proteina gommosa, uno per lato. I due insieme potrebbero immagazzinare 0,8 µJ.",
+        "lengths": "Si dice spesso che le pulci saltino duecento volte la propria lunghezza. Per le pulci di riccio misurate il modello dà meno: 14,0 cm o 78 volte la lunghezza alla velocità media, 136 alla più alta, 1,85 m/s. Senza aria sarebbero allora 190.",
+        "bow": "Con arco e freccia le persone fanno lo stesso, tendere piano e lasciare in fretta:"
+      },
+      "model": {
+        "intro": "Chi salta acquista velocità solo finché spinge sul terreno. Poi gravità e aria lo frenano. Nella pulce questo tratto è più corto di un millimetro. Il modello suppone che la molla spinga con la stessa forza per tutto il tratto.",
+        "time": "Con una spinta uniforme la velocità media è la metà di quella finale. Con i valori iniziali la spinta dura 1,4 ms e la pulce accelera circa 95 volte più che in caduta libera.",
+        "power": "Il lavoro del salto, ripartito sui muscoli del salto e sul tempo che hanno a disposizione. Più il tempo è breve, maggiore è la potenza necessaria. In 1,4 ms sarebbero, con i valori iniziali, circa 4000 W/kg.",
+        "load": "La stessa formula vale per caricare la molla. Lì il tempo è molto più lungo e la potenza cala nella stessa proporzione. Che nel caricare e nel rilasciare non si perda nulla è un’ipotesi.",
+        "alone": "E senza molla? Il modello lascia che i muscoli diano la potenza massima fin dal primo istante. È generoso, perché da fermi servirebbe una forza senza limiti.",
+        "cube_root": "È il massimo che i soli muscoli raggiungono. Con i valori iniziali sono 0,59 m/s, il 45 % della velocità con la molla. La radice cubica rende tutto faticoso: per il doppio della velocità la spinta dev’essere otto volte più lunga.",
+        "enough": "Da questa lunghezza della spinta in poi i muscoli non hanno più bisogno della molla. Con i valori iniziali sono 9,8 mm. Zampe lunghe danno tempo ai muscoli.",
+        "real": "La potenza di un muscolo di pulce qui è ipotizzata, non misurata. Il risultato cambia poco: anche con 1200 W/kg, un valore massimo dei vertebrati, sarebbero solo 0,79 m/s. Nella pulce vera la molla non spinge in modo uniforme: l’accelerazione cresce e poi cala. La forza arriva ai piedi attraverso le zampe, che fanno da leve.",
+        "scaling_link": "Che la grandezza decida com’è fatto un corpo lo mostra anche questo exhibit:"
+      },
+      "computed": {
+        "push": "La spinta e il caricamento sono dati dalle formule della base matematica; non servono passi di tempo. Il volo è calcolato passo dopo passo, 200 passi per salto, con il metodo di Runge e Kutta.",
+        "flight": "Così cambia la velocità in volo: la gravità tira verso il basso e l’aria frena con il quadrato della velocità, sempre contro la direzione del volo.",
+        "drag": "Quanto freni l’aria viene da un esperimento del 1979 che lanciava pulci in verticale con un cannone a molla: a una velocità che senz’aria basterebbe per 1 m, una pulce di 0,4 mg saliva solo a circa 0,4 m. Con i valori iniziali l’aria toglie nel modello il 17 % della distanza e il 10 % dell’altezza.",
+        "sources": "Velocità, durata, angolo, massa e lunghezza iniziali sono medie di pulci di riccio, tratte da uno studio del 2011 e misurate su immagini ad alta velocità. Degli studi del 1967 e del 1979 abbiamo letto solo i riassunti.",
+        "left_out": "Sono tralasciati: il peso durante la spinta (per la pulce senza molla, con i valori iniziali, al massimo il 5 % del lavoro), le perdite nella molla e nelle zampe, le capriole in volo, il vento e l’atterraggio."
+      },
+      "symbols": {
+        "t": "durata della spinta",
+        "s": "lunghezza della spinta",
+        "v": "velocità allo stacco",
+        "p": "potenza necessaria per chilogrammo di muscolo del salto",
+        "phi": "quota dei muscoli del salto nella massa del corpo",
+        "vM": "velocità massima con i soli muscoli",
+        "P": "potenza massima per chilogrammo di muscolo",
+        "g": "accelerazione di gravità",
+        "k": "freno dell’aria, secondo massa e forma",
+        "t_any": "tempo disponibile: quello della spinta o del caricamento",
+        "s_enough": "lunghezza della spinta da cui non serve più la molla",
+        "u": "velocità in volo, con la sua direzione",
+        "t_flight": "tempo dallo stacco"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fleajump_t": "durata della spinta",
+        "fleajump_s": "lunghezza della spinta",
+        "fleajump_v": "velocità allo stacco",
+        "fleajump_p": "potenza necessaria per chilogrammo di muscolo del salto",
+        "fleajump_phi": "quota dei muscoli del salto nella massa del corpo",
+        "fleajump_vM": "velocità massima con i soli muscoli",
+        "fleajump_P": "potenza massima per chilogrammo di muscolo",
+        "fleajump_g": "accelerazione di gravità",
+        "fleajump_k": "freno dell’aria, secondo massa e forma",
+        "fleajump_R": "lunghezza del salto senza aria",
+        "fleajump_theta": "angolo dello stacco",
+        "fleajump_eta": "quota dell’altezza che l’aria lascia",
+        "fleajump_h": "altezza del salto nell’aria"
+      },
+      "cases": {
+        "fleajump": {
+          "push_time": {
+            "title": "La spinta della pulce del coniglio: 0,75 ms",
+            "setting": "La spinta è lunga 0,37 mm, la velocità alla fine è di 1 m/s.",
+            "reads": "Con una spinta uniforme la velocità media è la metà di quella finale.",
+            "why": "Verifica la durata della spinta. La fonte dà 0,5 mm in 1,0 ms, cioè 1 m/s, e 0,37 mm in 0,75 ms. A 1 m/s, 0,37 mm richiedono 0,74 ms: la fonte ha arrotondato."
+          },
+          "range": {
+            "title": "Il salto medio della pulce di riccio: 169 mm",
+            "setting": "1,3 m/s a 39°, senza aria.",
+            "reads": "La gittata di una parabola su terreno piano.",
+            "why": "Verifica il volo senza aria. Anche la fonte ha calcolato questa distanza, non l’ha misurata, e ha tralasciato l’aria. A mano: 1,3² · sin 78° / 9,81 = 0,169 m."
+          },
+          "air_left": {
+            "title": "L’aria lascia 0,8 dell’altezza",
+            "setting": "Dritto verso l’alto a 1,55 m/s, una pulce di 0,4 mg.",
+            "reads": "L’altezza nell’aria, divisa per l’altezza senza aria.",
+            "why": "Verifica la resistenza dell’aria per un salto di circa 0,1 m. È stata regolata su un’altra frase della stessa fonte, quella su 0,4 m invece di 1 m. Senza aria qui sarebbero 0,122 m; con l’aria ne resta 0,81."
+          },
+          "straight_up": {
+            "title": "Dritto verso l’alto: 0,0757 m",
+            "setting": "La pulce della pagina, 1,3 m/s, 90°, con aria.",
+            "reads": "Se il salto è esattamente verticale, c’è una formula chiusa per l’altezza.",
+            "why": "Verifica i 200 passi del volo. La pagina trova la stessa altezza senza usare la formula."
+          },
+          "mantis": {
+            "title": "Saltare senza molla: la mantide",
+            "setting": "68 W/kg, 15 % di muscoli del salto, una spinta di 9,1 mm: gli animali più giovani dello studio.",
+            "reads": "La radice cubica di tre volte quota di muscolo, potenza e percorso.",
+            "why": "Verifica che il nostro calcolo concordi con quello dello studio, su animali che saltano senza molla. Non conferma il modello: potenza e percorso sono a loro volta calcolati dai 0,66 m/s in 20,7 ms misurati, il percorso con il modello. Risultano 0,653 m/s, perché i valori sono medie su più animali."
+          },
+          "power": {
+            "title": "Che cosa chiederebbe la spinta ai muscoli: 4024 W/kg",
+            "setting": "L’inizio della pagina: 1,3 m/s dopo 1,4 ms, 15 % di muscoli del salto.",
+            "reads": "L’energia di movimento per chilogrammo di pulce, divisa per il tempo e per la quota dei muscoli.",
+            "why": "Verifica la cifra di cui parla la pagina. A mano: 0,845 J/kg in 1,4 ms, sul 15 % della massa, fanno 4024 W/kg. I muscoli danno al massimo da 100 a 500 W/kg.",
+            "step": "Velocità e durata sono misurate su pulci di riccio. La quota dei muscoli viene dalle mantidi. La potenza ne segue come lavoro diviso tempo."
+          }
+        }
+      }
+    }
+  }
+}

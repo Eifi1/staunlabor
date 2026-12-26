@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "retainingwall": {
+      "at": {
+        "wall": "Eine Mauer steht am Fuss eines Gartens und hält den Boden dahinter zurück. Jahrelang rührt sie sich nicht. Dann regnet es lange, und sie rutscht vor oder kippt. Der Boden ist derselbe geblieben. Was drückt jetzt?",
+        "page": "Hier steht eine Mauer aus Beton im Schnitt, links von ihr der Boden. Lassen Sie es regnen: Das Wasser füllt die Poren hinter der Mauer. Öffnen Sie dann die Löcher am Fuss, und versuchen Sie es noch einmal. Höhe, Fuss und Boden stellen Sie selbst ein.",
+        "no_guide": "Ob eine wirkliche Mauer hält, kann diese Seite nicht sagen: Sie rechnet eine sehr vereinfachte."
+      },
+      "view_scene": "Schnitt durch eine Mauer mit Boden und Wasser dahinter; darüber zwei Balken für den Schub und für den Halt am Fuss",
+      "view_factor": "Halt geteilt durch Schub über der Höhe des Wassers: Beide Kurven, gegen Rutschen und gegen Kippen, fallen; unter eins gibt die Mauer nach",
+      "view_push": "Drei Balken für den Schub auf die Mauer: ohne Wasser, mit nur schwererem Boden und mit Wasser bis oben",
+      "scene": {
+        "push": "Schub: {{kn}} kN",
+        "hold": "Halt am Fuss: {{kn}} kN",
+        "tip": "Halt gegen Kippen: {{factor}}-fach",
+        "level": "Wasser: {{level}} m",
+        "metre": "1 m"
+      },
+      "chart": {
+        "up": "Halt geteilt durch Schub",
+        "slide": "gegen Rutschen",
+        "tip": "gegen Kippen",
+        "even": "1: darunter gibt die Mauer nach",
+        "water": "Wasser hinter der Mauer, m",
+        "caption": "Der Punkt ist jetzt, auf der tieferen der beiden Kurven. Werte über 3 sind nicht gezeichnet.",
+        "drained": "ohne Wasser: {{kn}} kN",
+        "heavier": "wäre der Boden nur schwerer: {{kn}} kN",
+        "soaked": "Wasser bis oben: {{kn}} kN",
+        "by_soil": "von den Körnern",
+        "by_water": "vom Wasser"
+      },
+      "play": {
+        "title": "Regen hinter der Mauer",
+        "hint": "Lassen Sie es regnen, oder ziehen Sie am Regler «Wasser hinter der Mauer».",
+        "holes": "Löcher am Fuss",
+        "holes_closed": "zu",
+        "holes_open": "offen",
+        "enough": "Fuss breit genug",
+        "caption": "Mauer und Boden sind im gleichen Massstab gezeichnet, die Kräfte gelten für einen Meter Mauer. Orange drücken die Körner, blau das Wasser; je breiter die Fläche, desto stärker. Wie schnell das Wasser steigt und wie sich die Mauer dann bewegt, rechnet die Seite nicht.",
+        "water": "Wasser hinter der Mauer",
+        "water_hint": "So hoch stehen die Poren voll. Sind die Löcher offen, bleibt das Wasser auf ihrer Höhe, 0.1 m.",
+        "foot": "Breite des Fusses",
+        "foot_hint": "Oben ist die Mauer immer 0.4 m dick. Ein breiterer Fuss macht sie schwerer.",
+        "height": "Höhe der Mauer",
+        "height_hint": "Bis zur Oberfläche des Bodens dahinter.",
+        "friction": "Reibungswinkel des Bodens",
+        "friction_hint": "Je grösser, desto mehr hält sich der Boden selbst. Lockerer Sand hat etwa 30° bis 35°.",
+        "density": "Dichte des Bodens",
+        "density_hint": "Ohne das Wasser, das der Regen bringt. Voll Wasser sind es 0.2 t/m³ mehr.",
+        "grip": "Reibung am Fuss",
+        "grip_hint": "Wie viel Schub jede Einheit Gewicht am Boden festhält. Für Beton auf grobem Sand und Kies nennt ein Handbuch 0.55 bis 0.60.",
+        "dry_tile": "Schub ohne Wasser",
+        "full_tile": "Schub mit Wasser bis oben",
+        "ratio_tile": "so viel mal mehr",
+        "critical_tile": "gibt nach ab so viel Wasser",
+        "critical_none": "hält auch mit Wasser bis oben",
+        "foot_holes_tile": "nötiger Fuss mit Löchern",
+        "foot_full_tile": "nötiger Fuss ohne Löcher",
+        "foot_none": "breiter als 20 m",
+        "status": {
+          "holds": "Mit {{level}} m Wasser hält die Mauer: Der Halt ist {{factor}}-mal so gross wie nötig.",
+          "drained": "Was noch dazukommt, läuft durch die Löcher ab.",
+          "even_full": "Sie hielte auch mit Wasser bis oben.",
+          "gave_slide": "Bei {{level}} m Wasser ist die Mauer nach vorn gerutscht: Der Schub war so gross wie die Reibung am Fuss.",
+          "gave_tip": "Bei {{level}} m Wasser ist die Mauer über ihre vordere Kante gekippt.",
+          "weak_slide": "Diese Mauer rutscht schon ohne Wasser: Sie ist zu leicht.",
+          "weak_tip": "Diese Mauer kippt schon ohne Wasser: Ihr Fuss ist zu schmal."
+        }
+      },
+      "sweet": {
+        "answer": "Körner reiben aneinander. Darum hält sich der Boden zum grossen Teil selbst, und auf die Mauer drückt bei diesem Sand nur ein Drittel seines Gewichts. Wasser kennt keine Reibung: Es drückt zur Seite so stark wie nach unten, mit seinem ganzen Gewicht.",
+        "caption": "Ihre Mauer, dreimal. Die Längen sind im gleichen Massstab.",
+        "weight": "Ist der nasse Boden nicht einfach schwerer? Auch das, aber es macht wenig aus: 11 % mehr Schub an der Mauer vom Anfang der Seite. Die Körner drücken im Wasser sogar schwächer, weil es einen Teil von ihnen trägt: 6.5 statt 11.8 kN. Doch das Wasser selbst drückt mit 19.6 kN. Zusammen ist es das 2.2-Fache. Je nach Boden, den Sie hier einstellen, ist es das 1.8- bis 3.5-Fache.",
+        "half": "Ganz voll muss es dafür nicht werden. Diese Mauer hält ohne Wasser 1.54-mal so viel wie nötig und rutscht, sobald ihr das Wasser bis zur Hälfte steht, bei 1.01 m. Kippen würde sie erst später; mit schmalerem Fuss auf rauerem Grund kippt sie zuerst.",
+        "holes": "Zwei Wege helfen in diesem Modell: mehr Mauer oder weniger Wasser. Gegen Wasser bis oben müsste der Fuss 2.78 m breit sein, breiter als die Mauer hoch ist. Mit Löchern am Fuss genügen 0.59 m, wenn man keinen Spielraum lässt. Darum haben Stützmauern oft kleine Löcher oder Kies und ein Rohr dahinter.",
+        "honest": "Dass es wirklich oft am Wasser liegt, zeigt eine Sammlung von 320 schadhaften Mauern einer anderen Bauart, bei der Kunststoffbahnen den Boden halten: Bei 63 % war Wasser die Ursache. Fast alle waren falsch geplant oder gebaut.",
+        "link_sandpile": "Wie steil sich Sand ganz ohne Mauer hält:"
+      },
+      "model": {
+        "intro": "Auf einem Meter Mauer drückt, was dahinter liegt, und zwar umso stärker, je tiefer. Die Mauer hält nur durch ihr Gewicht: Es presst sie auf den Grund und gibt ihr dort Reibung.",
+        "share": "Der Anteil des Gewichts, mit dem der Boden zur Seite drückt, sobald die Mauer ein klein wenig nachgibt. Bei 30° ist es genau ein Drittel, bei 40° noch 0.22.",
+        "dry": "Der Schub ohne Wasser. Er wächst mit dem Quadrat der Höhe: Eine doppelt so hohe Mauer muss viermal so viel aushalten.",
+        "water": "Steht Wasser in den Poren, kommt sein Druck dazu. Zugleich trägt es einen Teil der Körner, und dieser Teil drückt nicht mehr.",
+        "wet": "Beides zusammen: der Schub wie ohne Wasser, und dazu der Schub einer Flüssigkeit, die etwas leichter ist als Wasser.",
+        "numbers": "An der Mauer vom Anfang der Seite sind es 11.8 kN ohne Wasser und 26.2 kN mit Wasser bis oben. Für jeden Meter, den es steigen soll, braucht es hier 200 mm Wasser. Fällt weniger Regen, muss der Rest vom Hang zufliessen.",
+        "slide": "Der Halt gegen Rutschen: die Reibung am Fuss, geteilt durch den Schub. Unter 1 rutscht die Mauer.",
+        "lift": "Das Wasser drückt auch unter den Fuss und hebt die Mauer ein wenig an; bis oben gestiegen, nimmt es ihr 9.8 von 33.0 kN. Das Handbuch verlangt für die Planung mindestens 1.5 gegen Rutschen. Die Mauer vom Anfang der Seite erfüllt das ohne Wasser und mit Löchern.",
+        "link_dam": "Eine Mauer, hinter der nur Wasser steht:",
+        "link_landslide": "Was das Wasser mit einem Hang ohne Mauer macht:"
+      },
+      "computed": {
+        "how": "Die Seite rechnet mit Formeln, ohne Zeitschritte. Den Wasserstand, bei dem die Mauer nachgibt, und den nötigen Fuss findet sie, indem sie den Bereich immer wieder halbiert.",
+        "tip": "Der Halt gegen Kippen: wie stark das Gewicht die Mauer um ihre vordere Kante zurückdreht, geteilt durch das, was sie umwirft. Unter 1 kippt sie.",
+        "sources": "Schub, Wasserdruck, Reibung am Fuss und das Gewicht des Betons stehen in einem Handbuch der amerikanischen Strassenbehörde FHWA, die Dichte von sandigem Boden in einer Liste der TU Bergakademie Freiberg. Gewählt für diese Seite sind die Masse der Mauer, die 0.2 t/m³ Wasser in den Poren und zwei Annahmen: Der Druck unter dem Fuss nimmt nach vorn gleichmässig auf null ab, und die Löcher schlucken alles, was kommt.",
+        "left_out": "Weggelassen: Lehmiger oder feuchter Boden klebt und hält sich noch besser. Boden reibt auch an der Mauer selbst und liegt vor ihrem Fuss. Ein ansteigender Garten, Frost, Lasten und Wurzeln drücken zusätzlich. Auf weichem Grund sinkt die vordere Kante ein, und die Mauer kippt früher. Verstopfte Löcher helfen nicht."
+      },
+      "symbols": {
+        "K": "Anteil des Gewichts, mit dem der Boden zur Seite drückt",
+        "phi": "Reibungswinkel des Bodens",
+        "F": "Schub auf einen Meter Mauer",
+        "gamma": "Gewicht des Bodens ohne Wasser, Dichte mal 9.81",
+        "H": "Höhe der Mauer",
+        "Gamma": "Gewicht der gedachten Flüssigkeit, hier 7.2 kN/m³",
+        "h": "Höhe des Wassers hinter der Mauer",
+        "gammaw": "Gewicht des Wassers, 9.81 kN/m³",
+        "s": "Dichte, die das Wasser in den Poren dazugibt, geteilt durch die von Wasser, 0.2",
+        "S": "Halt gegen Rutschen",
+        "mu": "Reibung am Fuss",
+        "W": "Gewicht von einem Meter Mauer",
+        "U": "Auftrieb unter dem Fuss",
+        "b": "Breite des Fusses",
+        "T": "Halt gegen Kippen",
+        "x": "Abstand des Schwerpunkts von der vorderen Kante",
+        "M": "was die Mauer um ihre vordere Kante dreht"
+      }
+    },
+    "checks": {
+      "cases": {
+        "retainingwall": {
+          "share": {
+            "title": "Ein Drittel des Gewichts drückt zur Seite",
+            "setting": "Reibungswinkel 30°.",
+            "reads": "Schub ohne Wasser: das Gewicht, mal diesen Anteil.",
+            "why": "Prüft den Anteil an der zweiten Form der Formel, die im Handbuch danebensteht."
+          },
+          "pressure": {
+            "title": "Unter zwölf Fuss Wasser drückt es mit 35.9 kPa",
+            "setting": "Mauer 3.66 m hoch, Wasser bis oben.",
+            "reads": "Druck des Wassers am Fuss.",
+            "why": "Prüft den Wasserdruck an einem Beispiel des Handbuchs, 748.8 Pfund auf den Quadratfuss. Die Abweichung kommt vom gerundeten Gewicht des Wassers."
+          },
+          "double": {
+            "title": "Mit Wasser drückt es 2.22-mal so stark",
+            "setting": "Reibungswinkel 30°, Dichte 1.8 t/m³, voll Wasser 2.0 t/m³.",
+            "reads": "«so viel mal mehr».",
+            "why": "Prüft, dass das Wasser die Körner trägt und zugleich selbst drückt.",
+            "step": "Voll Wasser drücken ein Drittel von 2.0 − 1.0 und dazu das ganze Wasser, 1.0; ohne Wasser ein Drittel von 1.8. Das gibt 1.333 geteilt durch 0.6."
+          },
+          "slides": {
+            "title": "Ohne Wasser hält die Mauer 1.54-mal",
+            "setting": "Mauer 2 m hoch, Fuss 1 m, Reibung am Fuss 0.55.",
+            "reads": "Halt gegen Rutschen, ohne Wasser.",
+            "why": "Prüft Gewicht, Reibung und Schub zusammen: 0.55 mal 33.0 kN gegen 11.8 kN."
+          },
+          "half": {
+            "title": "Bei 1.01 m Wasser rutscht sie",
+            "setting": "Mauer 2 m hoch, Fuss 1 m, Reibung am Fuss 0.55.",
+            "reads": "«gibt nach ab so viel Wasser».",
+            "why": "Prüft, wo Halt und Schub gleich gross sind, wenn das Wasser auch unter dem Fuss steht.",
+            "step": "Halt und Schub werden gleichgesetzt. Das ist eine quadratische Gleichung für die Höhe des Wassers: 0.3667 h² + 0.275 h = 0.648."
+          },
+          "tips": {
+            "title": "Eine schmale Mauer kippt bei 1.03 m",
+            "setting": "Mauer 2 m hoch, Fuss 0.7 m, Reibung am Fuss 0.7.",
+            "reads": "«gibt nach ab so viel Wasser».",
+            "why": "Prüft das Kippen an einer zweiten Rechnung, die den Druck Streifen für Streifen zusammenzählt.",
+            "step": "Die Mauer wird in dünne Streifen geteilt. Der Druck auf jeden, mal seine Höhe über dem Fuss, wird addiert, dazu der Auftrieb. Gesucht wird die Höhe des Wassers, bei der die Summe das Gewicht gerade aufwiegt."
+          }
+        }
+      },
+      "symbols": {
+        "retainingwall_K": "Anteil des Gewichts, mit dem der Boden zur Seite drückt",
+        "retainingwall_phi": "Reibungswinkel des Bodens",
+        "retainingwall_F": "Schub auf einen Meter Mauer",
+        "retainingwall_gamma": "Gewicht des Bodens ohne Wasser, Dichte mal 9.81",
+        "retainingwall_H": "Höhe der Mauer",
+        "retainingwall_Gamma": "Gewicht der gedachten Flüssigkeit, hier 7.2 kN/m³",
+        "retainingwall_h": "Höhe des Wassers hinter der Mauer",
+        "retainingwall_gammaw": "Gewicht des Wassers, 9.81 kN/m³",
+        "retainingwall_S": "Halt gegen Rutschen",
+        "retainingwall_mu": "Reibung am Fuss",
+        "retainingwall_W": "Gewicht von einem Meter Mauer",
+        "retainingwall_b": "Breite des Fusses",
+        "retainingwall_x": "Abstand des Schwerpunkts von der vorderen Kante",
+        "retainingwall_p": "Druck des Wassers am Fuss",
+        "retainingwall_F1": "Schub mit Wasser bis oben",
+        "retainingwall_F0": "Schub ohne Wasser",
+        "retainingwall_gamma1": "Gewicht des Bodens voll Wasser"
+      }
+    }
+  }
+}

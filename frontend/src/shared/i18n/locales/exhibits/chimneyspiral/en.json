@@ -1,0 +1,195 @@
+{
+  "experiments": {
+    "chimneyspiral": {
+      "at": {
+        "chimney": "Many slender steel chimneys have a strip of sheet metal winding round the top of the pipe. It carries nothing and guides no smoke. It is there for the wind.",
+        "you": "Here such a chimney, 18 m high and 50 cm thick, stands in the wind. Leave it for a minute and watch it begin to sway. Then give it a spiral."
+      },
+      "view_scene": "On the left the chimney from the front, swaying left and right; on the right its top from above with the vortices behind it",
+      "view_wind": "Curve: how far the top sways in each wind, with a steep hump in a narrow range",
+      "view_trace": "How far the top has swayed over the last two minutes",
+      "view_shares": "The chimney in ten pieces; beside it how much each piece adds to the push, much at the top, hardly anything at the foot",
+      "scene": {
+        "sways": "Top: ±{{mm}} mm",
+        "above": "The top from above",
+        "front": "seen along the wind",
+        "wind": "Wind {{v}} m/s"
+      },
+      "chart": {
+        "sway": "Sway to each side, mm",
+        "wind": "Wind, m/s",
+        "time": "Time, s; now is on the right",
+        "wind_caption": "How far the top sways in the end in a steady wind, by the approximate formula. Where two swings are possible, the wider one is drawn. Dashed, the same chimney without a spiral. The dot is the chimney at this moment.",
+        "time_caption": "The last two minutes: how far the top swings out."
+      },
+      "shares": {
+        "title": "Share of the push, by tenths of the height",
+        "foot": "Foot"
+      },
+      "play": {
+        "title": "The chimney in the wind",
+        "hint": "Leave the chimney in the wind for a minute. Then pull the spiral to 30 %, or change the wind a little.",
+        "minute": "+1 min",
+        "to_critical": "Wind in the chimney’s beat",
+        "caption": "The sway is drawn too large, against the pipe’s thickness some 16 times on the left and 8 times on the right, and on the left the pipe is too thick for its height. The arrows on the left show which way the vortices push just now; where the spiral sits, they do not push in the model. The vortices on the right are a sketch.",
+        "wind_m_s": "Wind",
+        "wind_m_s_hint": "A steady wind from the front. Even a tenth more or less changes a lot.",
+        "spiral_pct": "Spiral, from the top",
+        "spiral_pct_hint": "How much of the height wears the spiral. The standard for steel chimneys uses its formula only from 30 % on.",
+        "decrement": "Damping",
+        "decrement_hint": "The logarithmic decrement: at 0.02 each swing in the steel is some 2 % smaller than the one before. The standard gives 0.012 for a welded chimney without insulation and 0.02 for one with it.",
+        "height_m": "Height",
+        "height_m_hint": "A taller chimney swings more slowly. The wind that suits it is then weaker.",
+        "now": "Sways now by ±",
+        "steady": "Settled, about ±",
+        "own": "The chimney’s beat",
+        "vortex": "The vortices’ beat, if it stood still",
+        "band": "Range in which the vortices lock in",
+        "band_note": "from {{low}} to {{high}} m/s",
+        "push": "Push that is left",
+        "scruton": "Scruton number",
+        "scruton_low": "below 8: the standard does not allow its formula for spirals here",
+        "status": {
+          "locked": "The vortices follow the chimney: they leave in its beat, {{own}} times a second. Once settled, the top goes about {{sway}} mm to each side.",
+          "either": "At the edge of the range two swings are possible, one of about {{sway}} mm and one of a few millimetres. Which one comes depends on how it began.",
+          "left_over": "The chimney still sways from before, although by the formula the vortices no longer lock in here. Mostly this dies away; just above the range it can stay.",
+          "near": "The vortices leave almost in the chimney’s beat but do not follow it. Once settled, about {{sway}} mm to each side remain.",
+          "slow": "The vortices leave more slowly than the chimney swings: {{vortex}} times instead of {{own}} times a second. Once settled, about {{sway}} mm to each side remain.",
+          "fast": "The vortices leave faster than the chimney swings: {{vortex}} times instead of {{own}} times a second. Once settled, about {{sway}} mm to each side remain."
+        },
+        "band_none": "here they lock in at no wind any more"
+      },
+      "sweet": {
+        "answer": "So that the wind does not set them swinging. Behind a round pipe vortices break away, left and right by turns, and each pushes the pipe a little to the side. In one particular wind they do so in the chimney’s beat, and it swings itself up. The spiral makes the air break away at a different place at every height. Then the vortices no longer have a common beat.",
+        "why": "The tricky part: once the chimney swings, the vortices follow it. Even when the wind grows a little stronger or weaker, they keep to its beat. Engineers call this lock-in. And it takes no storm: for the page’s chimney 12 km/h are enough.",
+        "caption": "How much each tenth of the chimney adds to the push when the vortices are in step everywhere. The upper three are drawn with a spiral.",
+        "top": "Why does the spiral often sit only at the top? There the chimney moves the most, and a push on the moving end gives the most swing. In the model the upper three tenths give 66 % of the push, the lowest tenth 0.1 %.",
+        "price": "The spiral has its price: the wind presses harder on a chimney with a spiral than on a smooth one. The chimney has to be strong enough for that."
+      },
+      "model": {
+        "vortices": "Behind a round pipe in the wind two rows of vortices form. In a steady wind they break away in a fixed beat. It quickens with the wind and slows with the pipe’s thickness.",
+        "critical": "On the left the vortices’ beat, on the right the wind in which it is the chimney’s own.",
+        "numbers": "The page’s chimney swings 1.35 times a second. The wind that suits it is 3.39 m/s, which is 12 km/h.",
+        "lock": "Up to here this is ordinary resonance. But the chimney acts back: its swaying sets the vortices’ beat. The page’s model therefore describes both, the chimney and its vortices, as two oscillators that pull on each other.",
+        "coupled": "Above, the chimney: the vortices push it, steel and air brake it. Below, the vortices: they swing by themselves, and the chimney’s acceleration drags them along. A dot over a letter means change per second.",
+        "both_ways": "For the page’s chimney the vortices lock in between 3.19 and 3.62 m/s by the approximate formula. From rest, at 3.4 m/s, the top sways by 20 mm after 20 s, by 37 mm after a minute and in the end by 44 mm to each side. It goes no further, for then the braking takes away as much as the push brings.",
+        "spiral": "Where the spiral sits, the model allows no common push. What is left is the part below. It counts the less the lower it lies, because the chimney hardly moves there.",
+        "share": "The share of the push that is left. The same formula stands in the European standard for steel chimneys (EN 1993-3-2), for spirals of three strips.",
+        "share_numbers": "A spiral over the upper 30 % leaves 34 % of the push, one over the upper half 12.5 %. The sway at 3.4 m/s falls in the model from 44 to 12 and to 4 mm, more than the push does, because a calmer chimney also keeps the vortices less in step.",
+        "measured": "The spiral was developed by Christopher Scruton and Denis Walshe at the British National Physical Laboratory. Their patent gives a measurement in the wind tunnel: a model stack with very little damping swayed by 0.75 diameters without spirals and by 0.05 with three. Its lower third stayed smooth.",
+        "to_vortex": "The vortices behind a rod that does not move:",
+        "to_aeolian": "Thin wires are made to sing by their vortices:",
+        "to_damper": "Another remedy against swaying is a weight that swings the other way:"
+      },
+      "computed": {
+        "chimney": "The chimney is a steel pipe 50 cm thick with a wall of 5 mm. With its insulation it weighs 80 kg a metre; that weight is assumed. The page estimates its beat with the formula of the European wind standard (EN 1991-1-4).",
+        "own": "The chimney’s beat: taller means much slower, thicker means faster. The number 1000 holds for steel chimneys, with lengths in metres and the result in hertz.",
+        "loop": "The page works out the motion in steps of at most 5 thousandths of a second, after Runge and Kutta. For the swing in the end there is an approximate formula. It assumes that chimney and vortices swing in one single beat.",
+        "steady": "The first line gives the common beat, the last the sway in diameters. Where the first line has three solutions, two swings are possible.",
+        "near": "At 3.4 m/s the approximation meets the sway to within 1 %. At the edges of the range it is off: in the step-by-step motion they lie up to about 0.05 m/s higher for the page’s chimney.",
+        "standard": "The model is fitted to experiments with swinging cylinders and is no design rule. The wind standard estimates 60 mm for this chimney instead of 44. With 30 % of spiral it comes to 47 mm, with 50 % to 17 mm. There it assumes that the vortices are in step over the whole height, without a spiral only over a part of it.",
+        "left_out": "Not in the model: gusts, and that the wind grows with the height; that vortices keep step only over some diameters of height; what the spiral itself still pushes and how much harder the wind presses on it; the chimney’s faster swings; other chimneys nearby, behind which a spiral may help less."
+      },
+      "symbols": {
+        "f": "the vortices’ beat, pairs a second",
+        "St": "Strouhal number, 0.2",
+        "U": "wind",
+        "b": "thickness of the chimney, 0.5 m",
+        "Uc": "wind in the chimney’s beat",
+        "n": "the chimney’s beat",
+        "y": "sway of the top, in diameters",
+        "q": "sideways push of the vortices; 2 for a chimney at rest",
+        "omega": "the chimney’s beat times 2π",
+        "omegaf": "the vortices’ beat times 2π",
+        "zeta": "damping in the steel, the decrement over 2π",
+        "gamma": "braking by the air, 0.8",
+        "mu": "the chimney’s mass compared with the air’s",
+        "M": "strength of the push, the smaller the heavier the chimney",
+        "alpha": "share of the push the spiral leaves",
+        "eps": "how fast the vortices find their strength, 0.3",
+        "A": "how strongly the chimney drags the vortices along, 12",
+        "s": "part of the height with a spiral",
+        "x": "height, as a share of the whole chimney",
+        "h": "height of the chimney",
+        "Ws": "steel per metre, 61.7 kg",
+        "Wt": "everything per metre, 80 kg",
+        "W": "common beat over the vortices’ beat, squared",
+        "D": "short for the second line",
+        "delta": "the chimney’s beat over the vortices’ beat",
+        "lambda": "all the braking, 2ζδ + γ/μ",
+        "q0": "largest push of the vortices",
+        "y0": "largest sway, in diameters",
+        "above": "as in the model above",
+        "beta": "how much the chimney moves where the vortices push; 0.6 without a spiral"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chimneyspiral": {
+          "critical": {
+            "title": "The wind in step: 3.39 m/s",
+            "setting": "The page’s chimney, 18 m high, 50 cm thick.",
+            "reads": "The wind in which the vortices leave in the chimney’s beat.",
+            "why": "Tests the chimney’s beat and the vortices’ together."
+          },
+          "scruton": {
+            "title": "Scruton number 10.2",
+            "setting": "Damping 0.02, 80 kg a metre.",
+            "reads": "Damping and weight against the weight of the air.",
+            "why": "Tests mass and damping. Below 8 the standard does not allow its formula for spirals."
+          },
+          "spiral": {
+            "title": "30 % of spiral leave 34 %",
+            "setting": "Spiral over the upper 30 % of the height.",
+            "reads": "The standard’s factor for three strips.",
+            "why": "Tests that the spiral counts at the top: put at the foot, it would leave 97 %."
+          },
+          "upper_half": {
+            "title": "The upper half gives 87.5 %",
+            "setting": "Spiral over the upper half.",
+            "reads": "The share of the push that comes from the upper half.",
+            "why": "Tests the spiral’s factor on a second standard.",
+            "step": "The wind standard says how much push a piece at the top gives on which the vortices are in step. What the spiral takes away there must be the same: the whole less what the chimney standard leaves."
+          },
+          "standard": {
+            "title": "The standard estimates 60 mm",
+            "setting": "Smooth chimney, wind in its beat.",
+            "reads": "The largest displacement by the wind standard’s first method.",
+            "why": "Tests the order of magnitude, no more: the model gives 44 mm. So a deviation of 30 % is allowed."
+          },
+          "from_rest": {
+            "title": "From rest to 44 mm",
+            "setting": "Smooth chimney, wind in its beat, 300 s from standstill.",
+            "reads": "The sway when chimney and vortices swing in the same beat.",
+            "why": "Tests the step-by-step motion against the formula. It leaves out the vortices’ overtones; so 1 % is allowed.",
+            "step": "In the wind that suits it all three beats are equal. Put into the two equations, only push over braking is left of the sway, and the push is just as large as the vortices can keep up."
+          }
+        }
+      },
+      "symbols": {
+        "chimneyspiral_b": "thickness of the chimney, 0.5 m",
+        "chimneyspiral_n": "the chimney’s beat",
+        "chimneyspiral_h": "height of the chimney, 18 m",
+        "chimneyspiral_Ws": "steel per metre",
+        "chimneyspiral_Wt": "everything per metre, 80 kg",
+        "chimneyspiral_Uc": "wind in the chimney’s beat",
+        "chimneyspiral_St": "Strouhal number",
+        "chimneyspiral_Sc": "Scruton number",
+        "chimneyspiral_ds": "logarithmic decrement of the damping",
+        "chimneyspiral_m": "mass of the chimney per metre",
+        "chimneyspiral_rho": "density of the air, 1.25 kg/m³",
+        "chimneyspiral_alpha": "share of the push that is left",
+        "chimneyspiral_s": "part of the height with a spiral, from the top",
+        "chimneyspiral_KW": "share of the push from the piece on which the vortices are in step",
+        "chimneyspiral_K": "number for the shape of the bend",
+        "chimneyspiral_clat": "number for the push to the side",
+        "chimneyspiral_y": "sway of the top",
+        "chimneyspiral_M": "strength of the vortices’ push",
+        "chimneyspiral_lambda": "all the braking",
+        "chimneyspiral_A": "how strongly the chimney drags the vortices along",
+        "chimneyspiral_eps": "how fast the vortices find their strength",
+        "chimneyspiral_beta": "how much the chimney moves on average, compared with its top"
+      }
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "flush": {
+      "view_scene": "Un inodoro cortado: arriba la cisterna con válvula, flotador y grifo, abajo la taza y detrás un tubo que sube por encima de un borde y baja hasta el desagüe.",
+      "view_levels": "El nivel del agua en la taza durante los primeros seis segundos, con una descarga rápida y otra lenta",
+      "view": {
+        "full": "Tubo lleno hasta arriba",
+        "edge": "Borde dentro del tubo",
+        "mouth": "Por aquí entra aire",
+        "drain": "Desagüe"
+      },
+      "chart": {
+        "quick": "Válvula de 75 mm: rápido",
+        "slow": "Válvula de 40 mm: lento",
+        "level": "Nivel sobre el borde (mm)",
+        "seconds": "Segundos desde la apertura"
+      },
+      "at": {
+        "toilet": "Un inodoro cortado: arriba la cisterna, abajo la taza y detrás un tubo que primero sube y luego baja. Solo se abre una válvula. El agua se precipita en la taza, esta se vacía con un gorgoteo y la cisterna vuelve a llenarse. Después todo se detiene solo.",
+        "page": "En esta página usted ajusta cuánto se abre la válvula, qué ancho tiene el tubo y a qué altura está el agua en la cisterna.",
+        "here": "Así funcionan sobre todo los inodoros de Norteamérica. En Europa es más común el inodoro de arrastre: allí el agua empuja el contenido por encima del borde, sin que el tubo llegue a tirar."
+      },
+      "play": {
+        "title": "Una descarga",
+        "hint": "Descargue una vez deprisa y otra despacio. En la cisterna hay las dos veces la misma cantidad de agua.",
+        "caption": "La cisterna, la taza y el tubo están dibujados a la misma escala; el conducto entre ellos, el flotador y el grifo, no. Los tres primeros segundos y el vaciado van a la mitad de su velocidad real; todo lo demás, más rápido.",
+        "quick": "Rápido",
+        "slow": "Lento",
+        "valve": "Apertura de la válvula",
+        "valve_hint": "Más abierta, la misma agua sale más deprisa.",
+        "bore": "Ancho del tubo",
+        "bore_hint": "Un tubo estrecho se llena más fácilmente. En siete inodoros medidos eran de 49 a 57 mm.",
+        "level": "Nivel del agua en la cisterna",
+        "level_hint": "A este nivel el flotador cierra el grifo. 10 mm son 0,4 litros.",
+        "poured": "Sale de la cisterna al principio",
+        "rule": "Un fabricante exige",
+        "narrowest": "Válvula más estrecha que basta",
+        "top": "Nivel máximo sobre el borde",
+        "ran": "El tubo tira durante",
+        "least": "Mínimo de agua en la taza",
+        "tap": "Agua del grifo",
+        "shut": "Grifo cerrado tras",
+        "status": {
+          "ready": "La cisterna está llena y la válvula cerrada. La descarga puede empezar.",
+          "rising": "El agua está {{above}} mm por encima del borde. El tubo se llena a los {{bore}} mm.",
+          "siphon": "El tubo está lleno y vacía la taza, a {{drain}} l/s.",
+          "broken": "Ha entrado aire en el tubo y ya no tira. El grifo vuelve a llenar.",
+          "over": "El tubo no se llenó: el agua subió como mucho {{top}} mm sobre el borde y solo se va por encima de él. El grifo vuelve a llenar.",
+          "done_full": "Listo. El flotador ha cerrado el grifo y la taza vuelve a estar llena.",
+          "done_short": "Listo. El flotador ha cerrado el grifo. Al agua de la taza le faltan {{short}} mm hasta el borde.",
+          "done_over": "Listo, pero no se vació nada: el agua de la taza nunca bajó del borde."
+        }
+      },
+      "model": {
+        "intro": "Detrás de la taza, un tubo sube por encima de un borde y luego baja al desagüe. El agua de la taza llega hasta ese borde. Si entra más de la que se va por encima, sube más.",
+        "pour": "Cuanto más alta está el agua en la cisterna y más se abre la válvula, más agua sale (ley de Torricelli). Con los valores iniciales de la página son al principio 6,3 l/s.",
+        "balance": "El agua de la taza aumenta mientras entra más de la que sale. Entra desde la cisterna y, en parte, directamente del grifo.",
+        "spill": "Mientras hay aire en lo alto del tubo, el agua pasa por encima del borde como por un vertedero. El modelo lo toma tan ancho como el tubo. Con el agua casi hasta arriba del tubo son 0,95 l/s.",
+        "draw": "Cuando el agua llega arriba, el modelo da el tubo por lleno. Ahora es un sifón: todo el desnivel hasta la salida empuja el agua y pasan hasta 3,4 l/s, más del triple.",
+        "stop": "El sifón tira hasta que el nivel de la taza baja al canto superior de la boca del tubo. Entonces entra aire y se corta. De los 2,5 l de la taza quedan 0,4 l."
+      },
+      "computed": {
+        "steps": "El ordenador calcula la cisterna y la taza en pasos de 0,005 s. En cada paso entra y sale agua, y de ahí resultan los nuevos niveles.",
+        "bowl": "En el modelo, la taza es estrecha abajo y ancha arriba. Hasta el borde caben 2,5 l. En diecisiete inodoros de una patente son de 2,1 a 3,0 l.",
+        "float": "El flotador es un regulador. Si falta mucha agua en la cisterna, el grifo está abierto del todo. En los últimos 20 mm da tanto menos cuanto menos falta.",
+        "closing": "En esos últimos 20 mm, lo que falta se reduce a algo más de un tercio cada 10,3 s. Cuando solo faltan 0,5 mm, el grifo se da por cerrado. Ocurre a los 80 s, y han pasado 6,2 l.",
+        "measured": "Algunas cifras proceden de patentes de fabricantes. Siete inodoros evacuaron como máximo entre 3,1 y 4,0 l/s; a ellos se ha ajustado la pérdida en el tubo. Para un tubo de 55 mm, un fabricante toma una válvula de 70 a 75 mm; el modelo necesita 74,7 mm. En parte es suerte, porque la forma de la taza es supuesta.",
+        "left_out": "Según Wikipedia, una descarga real dura de 4 a 7 s; en el modelo la taza queda vaciada a los 2,7 s. No se calculan el aire que el agua debe barrer del tubo, el chorro de muchas tazas, los agujeros del borde, la inercia del agua, la que vuelve a caer del tubo ni todo lo que debe irse además del agua."
+      },
+      "sweet": {
+        "answer": "El inodoro no necesita bomba: el agua de la cisterna está más alta que la taza. Pero tiene que llegar deprisa. Por la válvula ancha está 50 mm sobre el borde a los 0,8 s, el tubo se llena y vacía la taza. Por la estrecha, la misma agua solo sube 42 mm y se escapa por encima del borde. En este modelo el límite está en 59 mm.",
+        "caption": "Dos veces la misma agua en la cisterna, una deprisa y otra despacio. Solo la curva rápida alcanza la línea de arriba, y entonces se desploma.",
+        "twice": "La descarga se corta sola dos veces. El sifón tira hasta vaciar tanto la taza que entra aire. Y el agua que sube en la cisterna levanta el flotador, que cierra el grifo. Las dos veces el agua termina lo que empezó.",
+        "maker": "Un fabricante exige más que este modelo: 0,24 l/s por cada cm² del tubo, aquí 4,7 l/s. El modelo empieza a tirar ya con 3,9 l/s, porque no cuenta el aire que el agua debe expulsar antes del tubo.",
+        "siphon": "Por qué el agua sube por encima de un borde en un tubo lleno:",
+        "governor": "Otro regulador que no necesita electricidad:"
+      },
+      "symbols": {
+        "q": "agua que sale de la cisterna por segundo",
+        "D": "apertura de la válvula",
+        "g": "aceleración de la caída libre, 9,81 m/s²",
+        "h": "nivel del agua en la cisterna",
+        "V": "agua en la taza",
+        "t": "tiempo desde la apertura",
+        "a": "agua que se va por segundo",
+        "s": "parte del agua del grifo que va a la taza, 0,35",
+        "w": "agua del grifo por segundo",
+        "w0": "agua del grifo abierto del todo por segundo, 0,00012 m³/s",
+        "d": "ancho del tubo",
+        "y": "nivel del agua en la taza sobre el borde",
+        "H": "altura del borde sobre la salida, 0,25 m",
+        "zeta": "pérdida en codos y boca, 2; sin pérdida sería 1",
+        "beta": "forma de la taza, 0,25 m",
+        "y0": "profundidad de la taza bajo el borde, 0,1 m",
+        "m": "lo que le falta a la cisterna hasta el nivel lleno",
+        "b": "tramo en el que se cierra el grifo, 0,02 m",
+        "t_last": "tiempo desde que faltan 20 mm",
+        "tau": "constante de tiempo, 10,3 s",
+        "A": "superficie del fondo de la cisterna, 0,04 m²"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flush": {
+          "valve": {
+            "title": "Qué válvula basta: 72,5 mm",
+            "setting": "Tubo de 55 mm, cisterna llena hasta 110 mm.",
+            "reads": "La válvula más estrecha con la que se llena el tubo.",
+            "why": "Para este tubo y esta cisterna un fabricante toma de 70 a 75 mm; se compara con el centro. El modelo necesita 74,7 mm. Como la forma de la taza es supuesta, también hay suerte."
+          },
+          "rule": {
+            "title": "La regla del fabricante: 181 litros por minuto",
+            "setting": "Tubo de 40 mm.",
+            "reads": "Lo que exige la regla para este tubo, en litros por minuto.",
+            "why": "Comprueba que la página lee bien la regla. La patente dice 0,24 litros por minuto por cada cm², pero quiere decir por segundo: solo así salen sus propios 181 litros."
+          },
+          "peak": {
+            "title": "Siete inodoros medidos: 3,54 l/s",
+            "setting": "Cisterna llena, válvula más ancha, siete tubos de 49 a 57 mm; se ajustan 50,8 mm.",
+            "reads": "Lo máximo que evacua el tubo lleno, en promedio de los siete.",
+            "why": "El modelo da 3,65 l/s. La prueba no es independiente, porque la pérdida en el tubo se ajustó a estas medidas. Algunos inodoros se apartan hasta un 13 %."
+          },
+          "spill": {
+            "title": "Un chorro fino llega a 28 mm",
+            "setting": "Tubo de 50 mm, entran 0,4 l/s constantes.",
+            "reads": "La altura sobre el borde a la que sale lo mismo.",
+            "why": "Muestra por qué no basta una descarga lenta: el agua encuentra una altura muy por debajo de 50 mm a la que se escapa por encima del borde.",
+            "step": "La fuente da el caudal a partir de la altura. Aquí la fórmula está despejada para la altura, con el ancho del tubo como ancho del vertedero. La página busca la misma altura por bisección."
+          },
+          "closing": {
+            "title": "El grifo se cierra en 37,8 s",
+            "setting": "Los valores iniciales de la página.",
+            "reads": "El tiempo en que lo que falta pasa de 20 a 0,5 mm.",
+            "why": "Comprueba los pasos de tiempo en un tramo que puede calcularse exactamente.",
+            "step": "La fuente llama al flotador regulador proporcional: el caudal es proporcional a lo que falta. Por eso lo que falta se reduce según una curva exponencial, y el logaritmo es su inversa."
+          }
+        }
+      },
+      "symbols": {
+        "flush_y": "nivel del agua en la taza sobre el borde",
+        "flush_t": "tiempo desde la apertura",
+        "flush_D": "apertura de la válvula",
+        "flush_d": "ancho del tubo",
+        "flush_a": "agua que se va por segundo",
+        "flush_g": "aceleración de la caída libre, 9,81 m/s²",
+        "flush_H": "altura del borde sobre la salida, 0,25 m",
+        "flush_zeta": "pérdida en codos y boca, 2; sin pérdida sería 1",
+        "flush_t_last": "tiempo desde que faltan 20 mm",
+        "flush_b": "tramo en el que se cierra el grifo, 0,02 m",
+        "flush_A": "superficie del fondo de la cisterna, 0,04 m²",
+        "flush_s": "parte del agua del grifo que va a la taza, 0,35",
+        "flush_w0": "agua del grifo abierto del todo por segundo, 0,00012 m³/s",
+        "flush_m": "lo que le falta a la cisterna hasta el nivel lleno",
+        "flush_qr": "lo que exige la regla para todo el tubo",
+        "flush_r": "lo que exige la regla para cada centímetro cuadrado, 0,24"
+      }
+    }
+  }
+}

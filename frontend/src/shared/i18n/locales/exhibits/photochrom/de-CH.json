@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "photochrom": {
+      "view_glasses": "Eine Brille vor einer Winterlandschaft. Darunter die Moleküle im Glas, offene ausgefüllt, geschlossene leer, und wie viele sich pro Sekunde öffnen und schliessen.",
+      "view_time": "Wie viel Licht das Glas mit der Zeit durchlässt",
+      "view_warmth": "Wie viel Licht das Glas am Ende durchlässt, je nach seiner Temperatur",
+      "view": {
+        "open": "offen",
+        "closed": "geschlossen",
+        "opening": "öffnen sich",
+        "closing": "schliessen sich"
+      },
+      "chart": {
+        "end": "Endwert",
+        "light": "Licht durch das Glas (%)",
+        "minutes": "Minuten seit der letzten Änderung",
+        "full": "volle Prüfsonne",
+        "quarter": "ein Viertel des UV-Lichts",
+        "measured": "elf Gläser, Mittelwert und Spanne",
+        "temperature": "Temperatur des Glases (°C)"
+      },
+      "at": {
+        "glasses": "Eine Brille mit klaren Gläsern kommt in die Sonne. Nach einer Minute ist sie eine Sonnenbrille. Zurück im Zimmer wird sie wieder klar, nur langsamer. Kein Schalter, keine Batterie.",
+        "page": "Auf dieser Seite tragen Sie die Brille in die Sonne, ins Auto oder ins Zimmer und stellen ein, wie warm das Glas ist."
+      },
+      "play": {
+        "title": "Die Brille in Sonne und Schatten",
+        "hint": "Lassen Sie die Zeit laufen, eine Viertelstunde in einer Minute. Dann wechseln Sie den Ort oder die Temperatur.",
+        "caption": "Oben die Brille, so dunkel wie gerechnet. Unten 40 Moleküle für alle im Glas. Die Zahlen sagen, wie viele von 1000 sich in einer Sekunde öffnen und schliessen; ab 24 ist der Balken voll.",
+        "chart_caption": "Die Kurve beginnt nach jeder Änderung neu, beim Licht, das gerade durchkommt. Der Punkt ist der jetzige Moment.",
+        "places": "Wohin mit der Brille?",
+        "sun": "In die Prüfsonne",
+        "side_window": "Hinters Seitenfenster",
+        "windscreen": "Hinter die Frontscheibe",
+        "indoors": "Ins Zimmer",
+        "to_the_end": "Nach 15 min",
+        "temperature": "Temperatur des Glases",
+        "temperature_hint": "Gemessen ist das Verblassen bei 6 und 21 °C, das Dunkelwerden bei 10 und 35 °C. Für alle anderen Temperaturen rechnet die Seite mit denselben Formeln.",
+        "uv": "UV-Licht",
+        "uv_hint": "100 % ist die Prüfsonne der Messungen: 6.7 W/m² UV-A, in Lux etwa halb so hell wie volle Mittagssonne. Durch die Frontscheiben von 34 Autos kamen im Mittel 0.75 %, durch die Fahrerfenster 11.22 %. Im Zimmer rechnet die Seite mit 0.",
+        "light_now": "Licht durch das Glas, jetzt",
+        "light_end": "Licht durch das Glas, am Ende",
+        "open": "Offene Moleküle",
+        "most_of_the_way": "Neun Zehntel des Wegs nach",
+        "half_life": "Ohne UV halb entfärbt nach",
+        "quarter": "Gleich dunkel mit einem Viertel des UV bei",
+        "status": {
+          "clear": "Das Glas ist klar: {{light}} % des Lichts kommen durch. Ohne UV-Licht bleibt es so.",
+          "still": "Endwert erreicht: {{light}} % des Lichts kommen durch.",
+          "darker": "Unterwegs ins Dunkle: Jetzt kommen {{light}} % des Lichts durch, am Ende {{end}} %.",
+          "lighter": "Unterwegs ins Helle: Jetzt kommen {{light}} % des Lichts durch, am Ende {{end}} %."
+        }
+      },
+      "model": {
+        "intro": "Im Kunststoffglas steckt ein Farbstoff, dessen Moleküle zwei Formen haben. Geschlossen sind sie klar. Trifft sie UV-Licht, geht ein Ring auf, und in dieser offenen Form schlucken sie sichtbares Licht. Zum Zurückklappen braucht es kein Licht, nur Wärme.",
+        "rates": "Beides geschieht dauernd. Das UV-Licht öffnet einen festen Teil der geschlossenen Moleküle, die Wärme schliesst einen festen Teil der offenen. Der Unterschied sagt, wie schnell der offene Anteil wächst.",
+        "balance": "Je mehr offen sind, desto mehr schliessen sich. Irgendwann gehen gleich viele auf wie zu. Dann ändert sich das Glas nicht mehr, obwohl kein Molekül zur Ruhe kommt.",
+        "warmth": "Wärme beschleunigt nur das Schliessen, nach der Arrhenius-Gleichung. An zwölf Gläsern war die Farbe bei 21 °C im Mittel nach 56 s halb verblasst, bei 6 °C erst nach 301 s. Im Modell macht das zwischen 6 und 16 °C einen Faktor 3.1.",
+        "light": "Jedes offene Molekül hält einen Teil des Lichts zurück. Darum zählt der offene Anteil im Exponenten: Wären alle offen, käme rund ein Zwölftel dessen durch, was ein klares Glas durchlässt.",
+        "dye": "Dass nur die Wärme die Moleküle schliesst, ist eine Vereinfachung. Eine Patentschrift der Hersteller nennt das Öffnen vor allem lichtgetrieben, das Schliessen vor allem wärmegetrieben.",
+        "silver": "Die ersten käuflichen Gläser dieser Art, 1964 von Corning, waren aus echtem Glas mit winzigen Silberhalogenid-Kristallen. Dort färbt UV-Licht, indem es Silber abscheidet. Diese Seite rechnet mit Kunststoffgläsern."
+      },
+      "computed": {
+        "numbers": "Das Modell braucht vier gemessene Zahlen. Zwei sind die Halbwertszeiten bei 21 und 6 °C. Die zwei anderen stammen aus einer Patentanmeldung: Elf käufliche Gläser wurden in einer künstlichen Sonne im Mittel um 0.94 optische Dichte dunkler, wenn sie 10 °C hatten, bei 35 °C nur um 0.34. Daraus folgt, wie schnell die Prüfsonne öffnet: 24 von 1000 geschlossenen Molekülen pro Sekunde.",
+        "way": "Es gibt keine Zeitschritte: Der offene Anteil läuft auf einer Exponentialkurve zum Endwert. Bei 21 °C in der Prüfsonne sind neun Zehntel des Wegs nach 64 s geschafft. Nach einer Minute kommen noch 21 % des Lichts durch, am Ende 17 %.",
+        "quarter": "Der Endwert hängt nur vom Verhältnis der beiden Raten ab. Ein Viertel des UV-Lichts gibt also dasselbe Dunkel, wenn sich auch die Moleküle viermal langsamer schliessen. Statt 21 °C sind das 8.5 °C.",
+        "collections": "Die Halbwertszeiten und die Dichten stammen von verschiedenen Gläsern, zwölf aus koreanischen Läden und elf aus den Tests eines Herstellers. Gerechnet wird also ein Durchschnittsglas, das es so nicht zu kaufen gibt. Einzelne Gläser verblassten bei 21 °C in 38 bis 72 s zur Hälfte.",
+        "left_out": "Nicht gerechnet ist, dass die Vorderseite des Glases das meiste UV-Licht abfängt, dass manche Moleküle in einer langsamen offenen Form hängen bleiben, dass sich der Farbton beim Verblassen verschieben kann und dass der Farbstoff altert. Auch nutzen manche neueren Gläser etwas mehr als nur UV-Licht. Und ein Glas braucht Zeit, bis es so warm ist wie die Luft; hier stellen Sie die Temperatur des Glases selbst ein."
+      },
+      "sweet": {
+        "answer": "Das UV-Licht färbt, die Wärme löscht, und beide arbeiten gleichzeitig. In der Kälte löscht die Wärme langsamer, also bleiben mehr Moleküle offen. Darum wird die Brille in der Kälte dunkler als in der Hitze: In der Prüfsonne lässt sie im Modell bei 6 °C noch 9 % des Lichts durch, bei 21 °C 17 % und bei 35 °C 40 %. In stärkerer Sonne wird das Glas im Modell dunkler, und die Temperatur macht weniger aus.",
+        "caption": "So viel Licht kommt am Ende durch. Punkte und Striche sind Messungen an elf Gläsern in der vollen Prüfsonne, an ihre Mittelwerte ist die Kurve angepasst. Der Ring ist Ihr Glas.",
+        "quarter": "Die Kälte kann sogar fehlendes Licht ersetzen. Mit nur einem Viertel des UV-Lichts lässt das Glas bei 6 °C 15 % durch und ist damit dunkler als bei 21 °C mit allem. Der Preis kommt im Schatten: Fünf Minuten nach der Sonne lässt es bei 21 °C schon wieder 85 % durch, bei 6 °C erst 28 %.",
+        "car": "Im Auto bleibt die Brille fast klar. Die Frontscheibe hält das UV-Licht zurück, im Mittel von 34 Autos 99.25 %. Im Modell kommen dahinter bei 21 °C 85 % durch das Glas, fast so viel wie die 88 % des klaren. Hinter dem Seitenfenster sind es 57 %.",
+        "warmth": "Dass Wärme eine Reaktion schneller macht, zeigen auch zwei Leuchtstäbe:",
+        "uv": "Was UV-Licht sonst noch mit Farbstoffen macht:"
+      },
+      "symbols": {
+        "xdot": "Änderung des offenen Anteils pro Sekunde",
+        "x": "Anteil der offenen Moleküle, 0 bis 1",
+        "xe": "offener Anteil am Ende",
+        "x0": "offener Anteil bei der letzten Änderung",
+        "kU": "Anteil der geschlossenen Moleküle, den das UV-Licht pro Sekunde öffnet",
+        "kT": "Anteil der offenen Moleküle, den die Wärme pro Sekunde schliesst",
+        "th": "Halbwertszeit der Farbe bei 21 °C, 56 s",
+        "theta": "Aktivierungsenergie durch Gaskonstante, 9206 K",
+        "T0": "21 °C, absolut: 294.15 K",
+        "T": "Temperatur des Glases, absolut",
+        "Tq": "Temperatur, bei der ein Viertel des UV-Lichts gleich viel bewirkt, absolut",
+        "t": "Zeit seit der letzten Änderung",
+        "L": "Anteil des Lichts, der durchkommt",
+        "L0": "Anteil beim klaren Glas, 0.88",
+        "D": "optische Dichte, wenn alle Moleküle offen wären, 1.08"
+      }
+    },
+    "checks": {
+      "cases": {
+        "photochrom": {
+          "cool_sun": {
+            "title": "Prüfsonne bei 10 °C: 10.6 %",
+            "setting": "Glas bei 10 °C, volle Prüfsonne, nach 15 min.",
+            "reads": "Wie viel Licht am Ende durchkommt.",
+            "why": "Mittelwert von elf käuflichen Gläsern, sie liegen zwischen 6 und 15.5 %. Das Modell gibt 10.2 %. Unabhängig ist die Probe nicht: Die Dichten derselben Gläser stecken im Modell. Gemessen wurde nach 30 Minuten; im Modell ist der Endwert schon nach 15 erreicht."
+          },
+          "hot_sun": {
+            "title": "Prüfsonne bei 35 °C: 40.5 %",
+            "setting": "Glas bei 35 °C, volle Prüfsonne, nach 15 min.",
+            "reads": "Wie viel Licht am Ende durchkommt.",
+            "why": "Dieselben elf Gläser in der Hitze, sie liegen zwischen 28 und 51 %. Das Modell gibt 40.1 %. Auch diese Probe zeigt nur, dass die Anpassung stimmt."
+          },
+          "ten": {
+            "title": "Zehn Grad kälter: Die Farbe hält dreimal so lange",
+            "setting": "Glas bei 16 °C, verglichen mit 6 °C.",
+            "reads": "Das Verhältnis der beiden Halbwertszeiten.",
+            "why": "Eine unabhängige Probe an einem verwandten Farbstoff in einem Lösungsmittel. «Dreimal» ist eine runde Zahl, das Modell gibt 3.13."
+          },
+          "minute": {
+            "title": "Nach einer Minute in der Sonne: 20.7 %",
+            "setting": "Klares Glas bei 21 °C, volle Prüfsonne, nach 60 s.",
+            "reads": "Wie viel Licht nach einer Minute durchkommt.",
+            "why": "Prüft die Exponentialkurve auf einem anderen Weg.",
+            "step": "Aus den gemessenen Halbwertszeiten und Dichten werden beide Raten bestimmt. Dann wird die Minute in 6000 Schritten durchgerechnet: In jedem öffnen sich einige Moleküle, und einige schliessen sich."
+          },
+          "windscreen": {
+            "title": "Hinter der Frontscheibe: 85.0 %",
+            "setting": "Klares Glas bei 21 °C, 0.75 % des UV-Lichts, nach 15 min.",
+            "reads": "Wie viel Licht am Ende durchkommt.",
+            "why": "Zeigt, warum die Brille im Auto fast klar bleibt.",
+            "step": "Die Scheibe hält im Mittel 99.25 % des UV-A zurück, also öffnen sich nur 0.75 % so viele Moleküle. Gesucht wird durch Halbieren der offene Anteil, bei dem gleich viele auf- wie zugehen."
+          },
+          "quarter": {
+            "title": "Ein Viertel des UV-Lichts genügt bei 8.5 °C",
+            "setting": "Glas bei 21 °C, volle Prüfsonne.",
+            "reads": "Die Temperatur, bei der ein Viertel des UV-Lichts das Glas gleich dunkel macht.",
+            "why": "Prüft die Formel mit dem Logarithmus auf einem anderen Weg.",
+            "step": "Gesucht ist die Temperatur, bei der sich die Moleküle ein Viertel so schnell schliessen wie bei 21 °C. Sie wird zwischen −20 und 21 °C durch Halbieren eingegrenzt."
+          }
+        }
+      },
+      "symbols": {
+        "photochrom_L": "Anteil des Lichts, der durchkommt",
+        "photochrom_L0": "Anteil beim klaren Glas, 0.88",
+        "photochrom_D": "optische Dichte, wenn alle Moleküle offen wären, 1.08",
+        "photochrom_x": "Anteil der offenen Moleküle, 0 bis 1",
+        "photochrom_xe": "offener Anteil am Ende",
+        "photochrom_kU": "Anteil der geschlossenen Moleküle, den das UV-Licht pro Sekunde öffnet",
+        "photochrom_kT": "Anteil der offenen Moleküle, den die Wärme pro Sekunde schliesst",
+        "photochrom_theta": "Aktivierungsenergie durch Gaskonstante, 9206 K",
+        "photochrom_T": "Temperatur des Glases, absolut",
+        "photochrom_Tq": "Temperatur, bei der ein Viertel des UV-Lichts gleich viel bewirkt, absolut",
+        "photochrom_t12": "Halbwertszeiten bei den beiden Temperaturen",
+        "photochrom_T12": "die beiden Temperaturen, absolut, 279.15 und 289.15 K",
+        "photochrom_s": "Anteil des UV-Lichts, den die Scheibe durchlässt, 0.0075"
+      }
+    }
+  }
+}

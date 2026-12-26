@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "rollingshutter": {
+      "view_film": "One picture of the film: a landscape with dark horizontal stripes running over it",
+      "view_time": "The light over time as bright bands and, slanting across them, when each line of the camera is open; on the right, how bright the lines become",
+      "view_trick": "How much light the darkest stripe lacks, over the exposure time: nothing at 10, 20 and 30 ms, and less and less in between",
+      "at": {
+        "phone": "Film a screen with your phone, and dark stripes sometimes run through the picture. With the naked eye you see nothing of them.",
+        "here": "Here you set the light and the camera yourself. The film runs at the top; below it you see when the light is on and when each line of the picture is exposed."
+      },
+      "play": {
+        "title": "Filming a blinking light",
+        "hint": "First move the light a little: at a multiple of the frame rate the stripes stand still, beside it they climb or sink. Then change the exposure.",
+        "clean": "Stripes gone",
+        "light": "What is filmed",
+        "lights": {
+          "screen": "Screen",
+          "lamp": "Lamp"
+        },
+        "fps": "Pictures a second",
+        "light_hz": "Light per second",
+        "light_hz_hint": "How often the light comes in a second. A lamp on 50 Hz mains comes 100 times, on 60 Hz mains 120 times.",
+        "duty": "Time lit",
+        "duty_hint": "The share of the time in which the screen’s backlight is on. The smaller it is, the darker the screen looks. The lamp has none: its light swells and fades. Here it goes fully dark twice in each mains cycle; a filament lamp only dips a little, and its stripes are far paler.",
+        "exposure": "Exposure",
+        "exposure_hint": "How long each line gathers light, at most as long as one picture lasts.",
+        "readout": "Read-out",
+        "readout_hint": "How much later than the first line the last one has its turn. The 20 ms at the start are assumed; cameras differ in this.",
+        "caption_film": "One picture of the film. Each line is blackened by as much light as it lacks against the brightest.",
+        "caption_time": "Time runs to the right, the lines run down. Coloured: the light is on. Slanting: how long each line is open, for this picture and the next.",
+        "real_time": "The film runs in real time.",
+        "slowed": "The film runs {{times}} times slower, so that nothing here flashes fast.",
+        "stripes_tile": "Stripes in the picture",
+        "lacking_tile": "Light the darkest one lacks",
+        "passes_tile": "Stripes passing one place",
+        "speed_tile": "Speed in picture heights",
+        "status": {
+          "none": "No stripes to be seen: all lines gather practically the same light, each over {{periods}} periods.",
+          "part_still": "Less than one stripe fits into the picture, and it stands still.",
+          "part": "Less than one stripe fits into the picture: the whole picture grows brighter and darker {{passes}} times a second.",
+          "still": "The stripes stand still: from picture to picture exactly {{whole}} periods of the light go by. The darkest stripe lacks {{dark}} % of the light.",
+          "half": "From picture to picture the stripes jump by half their spacing. Whether they climb or sink cannot be told.",
+          "up": "The stripes climb. At any one place a stripe passes {{passes}} times a second. The darkest lacks {{dark}} % of the light.",
+          "down": "The stripes sink. At any one place a stripe passes {{passes}} times a second. The darkest lacks {{dark}} % of the light."
+        }
+      },
+      "model": {
+        "light": "Many screens are dimmed by switching their backlight off and on quickly. The longer it is off each time, the darker the picture looks. Some do this only 180 times a second. The eye mostly blends that into steady light.",
+        "camera": "A phone’s camera mostly does not take its picture all at once. It exposes one line after another, from top to bottom. So the finished picture has lines from different moments, one below the other.",
+        "open": "This is the moment at which a line opens: the time until its picture begins and the time for the way down the picture add up.",
+        "stripes": "So many stripes stand in the picture. While the camera reads it out, the light comes that often. The exposure changes nothing about it.",
+        "rolling": "Time passes between two pictures as well. If it is exactly whole periods of the light, every line meets the same again, and the stripes stand. If something is left over, they move on by that much.",
+        "passes": "So often a stripe passes one place in the picture. If the value is positive the stripes climb, if it is negative they sink. At 180.5 Hz and 30 pictures a second it is 0.5.",
+        "speed": "So many picture heights the stripes climb in a second. With the values of the start one takes 7.2 s through the whole picture.",
+        "moving": "For the same reason such a camera bends whatever moves fast: a fence beside the moving car leans, and a propeller looks crooked. There too, each line belongs to a different moment."
+      },
+      "computed": {
+        "solved": "The page uses closed formulas, without time steps. For 120 lines it works out how much light falls into the time in which the line is open.",
+        "screen": "The light of the brightest and of the darkest line in front of a screen, measured against one that is always lit. The whole periods count the same for every line. Only the rest can fall into the light or into the dark.",
+        "lamp": "The same for the lamp, whose light swells and fades as the square of a sine. Plus is for the brightest line, minus for the darkest. That the lamp goes fully dark twice in each mains cycle is an assumption. Lamps differ widely: a filament lamp’s light dips only a little, and its stripes are far paler.",
+        "film": "If a stripe passed more often than 2.5 times a second, the film would flash. The page then shows it so many times slower that it stays at that. The figures always hold for real time.",
+        "left_out": "Left out are screens that light up line by line themselves, such as cathode-ray tubes and many with organic light-emitting diodes: there the number of stripes is a different one. The afterglow, the noise and the corrections of a real camera are missing too."
+      },
+      "sweet": {
+        "answer": "The screen really does blink, only too fast for the eye. The camera exposes its lines one after another. Some lines catch more light, others less, and so a blinking in time becomes a stripe in the picture. If the pictures do not quite keep step with the blinking, the stripes wander.",
+        "exposure": "They vanish if every line is open for exactly a whole number of periods. Then each sees equally much light and dark, whenever it begins. With a lamp on 50 Hz mains that is 1/100 s, 1/50 s and so on.",
+        "clean": "At these exposure times there are no stripes. The frame rate plays no part in that.",
+        "still": "A fitting frame rate only halts the stripes. At 25 pictures a second and light at 100 Hz they stand still but are still there.",
+        "strobe_link": "The same with a wheel instead of stripes:",
+        "sampling_link": "And what happens if a tone is measured too rarely:"
+      },
+      "trick": {
+        "lacking": "Light the darkest stripe lacks, in %",
+        "exposure": "Exposure in ms",
+        "screen": "Screen, on half the time",
+        "lamp": "Lamp on the mains",
+        "caption": "A light that comes 100 times a second. At 10, 20 and 30 ms nothing is lacking. At 15 ms half is lacking in front of the screen, 35 % in front of the lamp. This lamp goes fully dark in between."
+      },
+      "time": {
+        "lines": "Lines, from top to bottom",
+        "light": "Light and open lines",
+        "picture": "Picture",
+        "axis": "Time in ms"
+      },
+      "symbols": {
+        "t": "moment at which the line opens",
+        "k": "number of the picture, from 0",
+        "F": "pictures a second",
+        "y": "place of the line: 0 at the top, 1 at the bottom",
+        "T": "time from the first line to the last",
+        "n": "number of stripes in the picture",
+        "f": "how often the light comes in a second",
+        "s": "stripes a second at one place",
+        "N": "whole number that brings s nearest to nought",
+        "v": "speed upwards, in picture heights a second",
+        "E": "exposure time of a line",
+        "m": "whole number of periods",
+        "H": "light of the brightest line",
+        "h": "light of the darkest line",
+        "x": "exposure time in periods of the light",
+        "r": "rest of the exposure, less than a period",
+        "D": "share of the time in which the screen is lit"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollingshutter": {
+          "vga": {
+            "title": "4.4 stripes in the picture",
+            "setting": "Lamp at 120 Hz, 25 pictures a second, 36.7 ms from the first line to the last.",
+            "reads": "The light per second times the time for the read-out.",
+            "why": "Checks the number of stripes on the camera a patent works out: 480 of 523 lines become the picture."
+          },
+          "cycle": {
+            "title": "Open for one whole period",
+            "setting": "Lamp at 100 Hz, exposure 10 ms.",
+            "reads": "If the exposure lasts one period, the darkest stripe lacks nothing.",
+            "why": "Checks that the stripes vanish altogether at this exposure."
+          },
+          "still": {
+            "title": "Stripes that stand",
+            "setting": "Lamp at 100 Hz, 25 pictures a second.",
+            "reads": "If the light is a whole multiple of the frame rate, the speed is nought.",
+            "why": "Checks that every picture shows the stripes in the same place. The source says: subtract two such pictures from each other and no stripe is left."
+          },
+          "passes": {
+            "title": "Ten times a second",
+            "setting": "Lamp at 100 Hz, 30 pictures a second.",
+            "reads": "The smallest distance of the light from a multiple of the frame rate.",
+            "why": "Checks how often a stripe passes one place: 10 times a second.",
+            "step": "The source names all the frequencies that sampling cannot tell apart: one adds or takes away multiples of the frame rate. Of 100 Hz that leaves 10 Hz as the smallest amount, for 90 is three times 30."
+          },
+          "lamp": {
+            "title": "Dark stripes under the lamp",
+            "setting": "Lamp that goes fully dark in between, at 100 Hz, exposure 4 ms.",
+            "reads": "One minus the ratio of the darkest light to the brightest.",
+            "why": "Checks how much the darkest stripe lacks: 0.862, that is 86 %.",
+            "step": "The source’s formula has a cosine that changes from line to line between 1 and −1. Its two ends give the brightest and the darkest line. Its f is the mains frequency, 50 Hz; the light comes twice as often."
+          },
+          "climb": {
+            "title": "How fast they climb",
+            "setting": "Screen at 180.5 Hz, 30 pictures a second, 20 ms read-out.",
+            "reads": "The rest per second, divided by the number of stripes in the picture.",
+            "why": "Checks the speed: 0.139 picture heights a second.",
+            "step": "According to the source the speed depends on how far the light moves on in its period between two pictures. Here that is 6 periods and a sixtieth. The picture’s height is 3.61 periods long, and this happens 30 times a second."
+          }
+        }
+      },
+      "symbols": {
+        "rollingshutter_f": "how often the light comes in a second",
+        "rollingshutter_F": "pictures a second",
+        "rollingshutter_T": "time from the first line to the last",
+        "rollingshutter_n": "number of stripes in the picture",
+        "rollingshutter_E": "exposure time of a line",
+        "rollingshutter_q": "share of the light the darkest stripe lacks",
+        "rollingshutter_s": "stripes a second at one place",
+        "rollingshutter_N": "whole number",
+        "rollingshutter_v": "speed upwards, in picture heights a second",
+        "rollingshutter_a": "half the angle the light runs through during the exposure"
+      }
+    }
+  }
+}

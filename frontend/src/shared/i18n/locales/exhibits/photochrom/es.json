@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "photochrom": {
+      "view_glasses": "Unas gafas ante un paisaje de invierno. Debajo, las moléculas de la lente, las abiertas rellenas y las cerradas vacías, y cuántas se abren y se cierran por segundo.",
+      "view_time": "Cuánta luz deja pasar la lente con el tiempo",
+      "view_warmth": "Cuánta luz deja pasar la lente al final, según su temperatura",
+      "view": {
+        "open": "abiertas",
+        "closed": "cerradas",
+        "opening": "se abren",
+        "closing": "se cierran"
+      },
+      "chart": {
+        "end": "valor final",
+        "light": "Luz a través de la lente (%)",
+        "minutes": "Minutos desde el último cambio",
+        "full": "todo el sol de ensayo",
+        "quarter": "un cuarto del ultravioleta",
+        "measured": "once lentes, media y margen",
+        "temperature": "Temperatura de la lente (°C)"
+      },
+      "at": {
+        "glasses": "Unas gafas de lentes claras salen al sol. Al cabo de un minuto son gafas de sol. De vuelta en la habitación se aclaran otra vez, solo que más despacio. Sin interruptor y sin pila.",
+        "page": "En esta página usted lleva las gafas al sol, al coche o a una habitación, y ajusta lo caliente que está la lente."
+      },
+      "play": {
+        "title": "Las gafas al sol y a la sombra",
+        "hint": "Deje correr el tiempo, un cuarto de hora en un minuto. Luego cambie el lugar o la temperatura.",
+        "caption": "Arriba, las gafas, tan oscuras como dice el cálculo. Abajo, 40 moléculas en lugar de todas las de la lente. Los números dicen cuántas de cada 1000 se abren y se cierran en un segundo; a partir de 24 la barra está llena.",
+        "chart_caption": "La curva empieza de nuevo tras cada cambio, con la luz que pasa en ese momento. El punto es el instante actual.",
+        "places": "¿Adónde van las gafas?",
+        "sun": "Al sol de ensayo",
+        "side_window": "Tras la ventanilla",
+        "windscreen": "Tras el parabrisas",
+        "indoors": "A la habitación",
+        "to_the_end": "Tras 15 min",
+        "temperature": "Temperatura de la lente",
+        "temperature_hint": "El desvanecimiento se midió a 6 y 21 °C, el oscurecimiento a 10 y 35 °C. Para las demás temperaturas la página usa las mismas fórmulas.",
+        "uv": "Luz ultravioleta",
+        "uv_hint": "El 100 % es el sol de ensayo de las mediciones: 6,7 W/m² de UV-A, en lux más o menos la mitad que el pleno sol de mediodía. Los parabrisas de 34 coches dejaron pasar de media el 0,75 %, las ventanillas del conductor el 11,22 %. En la habitación la página cuenta con 0.",
+        "light_now": "Luz a través de la lente, ahora",
+        "light_end": "Luz a través de la lente, al final",
+        "open": "Moléculas abiertas",
+        "most_of_the_way": "Nueve décimas partes del camino tras",
+        "half_life": "Sin UV, medio aclarada tras",
+        "quarter": "Igual de oscura con un cuarto del UV a",
+        "status": {
+          "clear": "La lente está clara: pasa el {{light}} % de la luz. Sin ultravioleta se queda así.",
+          "still": "Valor final alcanzado: pasa el {{light}} % de la luz.",
+          "darker": "Camino de lo oscuro: ahora pasa el {{light}} % de la luz, al final el {{end}} %.",
+          "lighter": "Camino de lo claro: ahora pasa el {{light}} % de la luz, al final el {{end}} %."
+        }
+      },
+      "model": {
+        "intro": "La lente de plástico lleva un colorante cuyas moléculas tienen dos formas. Cerradas son transparentes. Cuando les llega luz ultravioleta se abre un anillo, y en esa forma abierta absorben luz visible. Para volver a cerrarse no necesitan luz, solo calor.",
+        "rates": "Ambas cosas ocurren sin parar. El ultravioleta abre una parte fija de las moléculas cerradas y el calor cierra una parte fija de las abiertas. La diferencia dice con qué rapidez crece la parte abierta.",
+        "balance": "Cuantas más hay abiertas, más se cierran. Llega un momento en que se abren tantas como se cierran. Entonces la lente ya no cambia, aunque ninguna molécula descansa.",
+        "warmth": "El calor solo acelera el cierre, según la ecuación de Arrhenius. En doce lentes, el color se había desvanecido a la mitad a los 56 s de media a 21 °C, y solo a los 301 s a 6 °C. En el modelo eso da un factor de 3,1 entre 6 y 16 °C.",
+        "light": "Cada molécula abierta retiene una parte de la luz. Por eso la parte abierta cuenta en el exponente: con todas abiertas pasaría más o menos la doceava parte de lo que deja pasar una lente clara.",
+        "dye": "Que solo el calor cierre las moléculas es una simplificación. Una patente de los fabricantes dice que la apertura se debe sobre todo a la luz y el cierre sobre todo al calor.",
+        "silver": "Las primeras lentes de este tipo a la venta, de Corning en 1964, eran de vidrio de verdad con diminutos cristales de haluro de plata. Allí el ultravioleta tiñe el vidrio al liberar plata. Esta página calcula con lentes de plástico."
+      },
+      "computed": {
+        "numbers": "El modelo necesita cuatro números medidos. Dos son los tiempos de semidesvanecimiento a 21 y 6 °C. Los otros dos vienen de una solicitud de patente: en un sol artificial, once lentes a la venta ganaron de media 0,94 de densidad óptica a 10 °C y solo 0,34 a 35 °C. De ahí sale lo rápido que abre el sol de ensayo: 24 de cada 1000 moléculas cerradas por segundo.",
+        "way": "No hay pasos de tiempo: la parte abierta sigue una curva exponencial hasta su valor final. A 21 °C, en el sol de ensayo, nueve décimas partes del camino están hechas a los 64 s. Tras un minuto pasa todavía el 21 % de la luz, al final el 17 %.",
+        "quarter": "El valor final depende solo de la proporción entre los dos ritmos. Un cuarto del ultravioleta da, pues, la misma oscuridad si las moléculas también se cierran cuatro veces más despacio. En lugar de 21 °C, eso ocurre a 8,5 °C.",
+        "collections": "Los tiempos y las densidades proceden de lentes distintas, doce de tiendas coreanas y once de las pruebas de un fabricante. Se calcula, pues, una lente media que nadie vende. A 21 °C, algunas lentes se desvanecieron a la mitad en 38 s y otras en 72 s.",
+        "left_out": "No se calcula que la cara delantera de la lente atrapa la mayor parte del ultravioleta, que algunas moléculas se quedan en una forma abierta lenta, que el tono puede cambiar al desvanecerse ni que el colorante envejece. Algunas lentes nuevas aprovechan además algo más que el ultravioleta. Y una lente tarda en ponerse a la temperatura del aire; aquí usted ajusta la de la propia lente."
+      },
+      "sweet": {
+        "answer": "El ultravioleta tiñe, el calor borra, y los dos trabajan a la vez. Con frío el calor borra más despacio, así que quedan más moléculas abiertas. Por eso las gafas se oscurecen más con frío que con calor: en el sol de ensayo, el modelo deja pasar el 9 % de la luz a 6 °C, el 17 % a 21 °C y el 40 % a 35 °C. Con un sol más fuerte, en el modelo la lente se oscurece más y la temperatura cuenta menos.",
+        "caption": "Esta es la luz que pasa al final. Los puntos y las barras son mediciones de once lentes con todo el sol de ensayo; la curva está ajustada a sus medias. El anillo es su lente.",
+        "quarter": "El frío puede incluso suplir la luz que falta. Con solo un cuarto del ultravioleta, la lente deja pasar el 15 % a 6 °C, más oscura que a 21 °C con todo. El precio se paga a la sombra: cinco minutos después del sol deja pasar ya el 85 % a 21 °C, pero solo el 28 % a 6 °C.",
+        "car": "En el coche las gafas se quedan casi claras. El parabrisas retiene el ultravioleta, el 99,25 % de media en 34 coches. Detrás de él, en el modelo, la lente deja pasar el 85 % a 21 °C, casi tanto como el 88 % de una clara. Tras la ventanilla es el 57 %.",
+        "warmth": "Que el calor acelera una reacción lo muestran también dos barras luminosas:",
+        "uv": "Qué más hace la luz ultravioleta con los colorantes:"
+      },
+      "symbols": {
+        "xdot": "cambio de la parte abierta por segundo",
+        "x": "parte de moléculas abiertas, de 0 a 1",
+        "xe": "parte abierta al final",
+        "x0": "parte abierta en el último cambio",
+        "kU": "parte de las moléculas cerradas que el ultravioleta abre por segundo",
+        "kT": "parte de las moléculas abiertas que el calor cierra por segundo",
+        "th": "tiempo en que el color se reduce a la mitad a 21 °C, 56 s",
+        "theta": "energía de activación entre constante de los gases, 9206 K",
+        "T0": "21 °C, absoluta: 294,15 K",
+        "T": "temperatura de la lente, absoluta",
+        "Tq": "temperatura a la que un cuarto del ultravioleta hace lo mismo, absoluta",
+        "t": "tiempo desde el último cambio",
+        "L": "parte de la luz que pasa",
+        "L0": "lo mismo en una lente clara, 0,88",
+        "D": "densidad óptica si todas las moléculas estuvieran abiertas, 1,08"
+      }
+    },
+    "checks": {
+      "cases": {
+        "photochrom": {
+          "cool_sun": {
+            "title": "Sol de ensayo a 10 °C: 10,6 %",
+            "setting": "Lente a 10 °C, todo el sol de ensayo, tras 15 min.",
+            "reads": "Cuánta luz pasa al final.",
+            "why": "Media de once lentes a la venta, que van del 6 al 15,5 %. El modelo da 10,2 %. La prueba no es independiente: las densidades de esas mismas lentes están en el modelo. Se midió a los 30 minutos; el modelo ya está en su valor final a los 15."
+          },
+          "hot_sun": {
+            "title": "Sol de ensayo a 35 °C: 40,5 %",
+            "setting": "Lente a 35 °C, todo el sol de ensayo, tras 15 min.",
+            "reads": "Cuánta luz pasa al final.",
+            "why": "Las mismas once lentes con calor, entre el 28 y el 51 %. El modelo da 40,1 %. También esta prueba muestra solo que el ajuste es correcto."
+          },
+          "ten": {
+            "title": "Diez grados menos: el color dura el triple",
+            "setting": "Lente a 16 °C, comparada con 6 °C.",
+            "reads": "La proporción entre los dos tiempos.",
+            "why": "Una prueba independiente, con un colorante emparentado en un disolvente. «Tres veces» es un número redondo; el modelo da 3,13."
+          },
+          "minute": {
+            "title": "Tras un minuto al sol: 20,7 %",
+            "setting": "Lente clara a 21 °C, todo el sol de ensayo, tras 60 s.",
+            "reads": "Cuánta luz pasa tras un minuto.",
+            "why": "Comprueba la curva exponencial por otro camino.",
+            "step": "Los tiempos y las densidades medidos dan los dos ritmos. Luego se recorre el minuto en 6000 pasos: en cada uno se abren algunas moléculas y se cierran otras."
+          },
+          "windscreen": {
+            "title": "Tras el parabrisas: 85,0 %",
+            "setting": "Lente clara a 21 °C, 0,75 % del ultravioleta, tras 15 min.",
+            "reads": "Cuánta luz pasa al final.",
+            "why": "Muestra por qué las gafas se quedan casi claras en el coche.",
+            "step": "El cristal retiene de media el 99,25 % del UV-A, así que solo se abre el 0,75 % de las moléculas que se abrirían al sol. Por bisección se busca la parte abierta en la que se abren tantas como se cierran."
+          },
+          "quarter": {
+            "title": "Un cuarto del ultravioleta basta a 8,5 °C",
+            "setting": "Lente a 21 °C, todo el sol de ensayo.",
+            "reads": "La temperatura a la que un cuarto del ultravioleta deja la lente igual de oscura.",
+            "why": "Comprueba la fórmula del logaritmo por otro camino.",
+            "step": "Se busca la temperatura a la que las moléculas se cierran a un cuarto del ritmo de 21 °C. Se acota entre −20 y 21 °C por bisección."
+          }
+        }
+      },
+      "symbols": {
+        "photochrom_L": "parte de la luz que pasa",
+        "photochrom_L0": "lo mismo en una lente clara, 0,88",
+        "photochrom_D": "densidad óptica si todas las moléculas estuvieran abiertas, 1,08",
+        "photochrom_x": "parte de moléculas abiertas, de 0 a 1",
+        "photochrom_xe": "parte abierta al final",
+        "photochrom_kU": "parte de las moléculas cerradas que el ultravioleta abre por segundo",
+        "photochrom_kT": "parte de las moléculas abiertas que el calor cierra por segundo",
+        "photochrom_theta": "energía de activación entre constante de los gases, 9206 K",
+        "photochrom_T": "temperatura de la lente, absoluta",
+        "photochrom_Tq": "temperatura a la que un cuarto del ultravioleta hace lo mismo, absoluta",
+        "photochrom_t12": "tiempos de reducción a la mitad a las dos temperaturas",
+        "photochrom_T12": "las dos temperaturas, absolutas, 279,15 y 289,15 K",
+        "photochrom_s": "parte del ultravioleta que deja pasar el cristal, 0,0075"
+      }
+    }
+  }
+}

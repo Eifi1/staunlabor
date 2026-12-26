@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "squid": {
+      "at": {
+        "ring": "Szupravezető gyűrű, amelyet két helyen szigetelőréteg szakít meg; ez csak körülbelül egymilliomod milliméter vastag. Az áram mégis átfolyik rajta, és a feszültségmérő nullát mutat. Az ilyen gyűrű neve SQUID.",
+        "page": "Itt lassan erősödik a gyűrűn áthaladó mágneses tér. Eleinte több mint százezerszer gyengébb, mint a Földé. Figyelje, mikor mozdul meg a feszültségmérő.",
+        "model": "Ez számított modell. Az igazi SQUID nagyon hidegben működik, a földi mágneses tértől leárnyékolva, és az árama zajos."
+      },
+      "view_scene": "A gyűrű felülről a két réssel, a benne lévő mágneses térrel, a bal és a jobb oldali árammal és a feszültségmérővel",
+      "view_waves": "A két rés árama összeadódó nyilakként, a ráküldött árammal összevetve",
+      "view_voltage": "A gyűrű feszültsége a mágneses tér függvényében",
+      "view_trick": "A gyűrű feszültsége 0,50 és 0,55 nanoteslánál",
+      "scene": {
+        "caption": "Az áram felül folyik be és alul folyik ki. A pontok a mágneses teret jelzik, amely Ön felé tart. A rések óriásira vannak nagyítva; ha színesek, feszültség van rajtuk. Ilyenkor a bal és a jobb oldali áram átlagérték."
+      },
+      "waves": {
+        "carried": "feszültség nélkül legfeljebb {{v}} µA",
+        "sent": "ráküldve: {{v}} µA",
+        "caption": "Mindkét nyíl azt a 10 µA-t jelenti, amelyet egy rés legfeljebb átvisz. A mágneses tér szétforgatja a nyilakat. A vastag vonal az, amire együtt képesek."
+      },
+      "chart": {
+        "voltage": "Feszültség, mikrovoltban",
+        "field": "Mágneses tér, nanoteslában",
+        "quantum": "egy fluxuskvantum",
+        "caption": "A görbe minden fluxuskvantum után ismétlődik. A pont a mostani tér."
+      },
+      "play": {
+        "title": "A gyűrű a mágneses térben",
+        "hint": "A tér magától erősödik és gyengül, amíg Ön meg nem állítja vagy be nem állítja. A gomb a földi mágneses tér egymilliomod részét adja hozzá.",
+        "more": "Egymilliomodnyi földi térrel több",
+        "field": "Mágneses tér",
+        "field_hint": "A gyűrűn áthaladó tér. A Földé körülbelül 50 000 nT.",
+        "area": "Felület",
+        "area_hint": "A felület, amely a teret befogja. Az igazi eszközökben külön tekercs gyűjti össze.",
+        "bias": "Áram",
+        "bias_hint": "A gyűrűre küldött áram. A két rés együtt legfeljebb 20 µA-t visz át feszültség nélkül.",
+        "voltage": "Feszültség",
+        "step": "Egymilliomodnyi földi tér ennyit változtat rajta",
+        "critical": "Feszültség nélkül átvisz",
+        "frequency": "Az áram rezgése",
+        "quanta": "Fluxus a gyűrűben",
+        "quantum": "Egy fluxuskvantum",
+        "status": {
+          "none": "Nincs feszültség: {{bias}} µA folyik, és a gyűrű ebben a térben legfeljebb {{most}} µA-t visz át.",
+          "volts": "A feszültség {{volts}} µV: {{bias}} µA folyik, de a gyűrű ebben a térben csak {{most}} µA-t visz át feszültség nélkül."
+        }
+      },
+      "model": {
+        "intro": "A szupravezetőben az elektronok párokban mozognak, mind egy ütemben, mint egyetlen hullám. Egy vékony résnél a két oldal hullámai egymásba érnek, és a párok átjutnak. Brian Josephson ezt 1962-ben megjósolta.",
+        "gap": "A résen átfolyó áram csak attól függ, mennyire tolódtak el egymáshoz képest a két oldal hullámai. Feszültségre nincs szüksége. Így azonban I₀-nál több nem jut át.",
+        "loop": "A gyűrű két rése nem független egymástól. A gyűrűn áthaladó mágneses tér az egyik hullámot eltolja a másikhoz képest. Egy fluxuskvantum egy teljes fordulat, és parányi.",
+        "sum": "Ezért a két áram úgy adódik össze, mint két hullám. Tér nélkül a gyűrű 20 µA-t visz át. Fél fluxuskvantumnál az áramok kioltják egymást, és semmit sem visz át. Egy egésznél minden olyan, mint az elején.",
+        "voltage": "Ha több áramot küldünk rá, mint amennyit a gyűrű éppen átvisz, feszültség jelenik meg. A képlet az időbeli átlagra érvényes.",
+        "frequency": "Feszültség alatt a hullámok elfutnak egymáshoz képest, és az áram rezeg. Egy mikrovolt másodpercenként 483,6 millió rezgés, bármilyen anyagból van is a gyűrű. A mérőlaboratóriumok ezzel az összefüggéssel valósítják meg a voltot.",
+        "real": "Az I₀ = 10 µA és az R = 3 Ω Granata és Vettoliere áttekintő cikkének jellemző értékei. A két rést egyformának vettük.",
+        "left_out": "A modellből kimarad az a mágneses tér, amelyet maga a gyűrű árama kelt. Egy puszta, egy milliméteres gyűrűnél ez túl nagy volna ahhoz, hogy elhagyjuk. Az igazi SQUID ezért kicsi, és szupravezető tekercs gyűjti össze neki a teret. Az itteni felület a kettőt együtt jelenti. Hiányzik a zaj és a rések kapacitása is."
+      },
+      "computed": {
+        "closed": "Minden zárt képletekből adódik. A feszültség a fázis egyenletéből következik.",
+        "phase": "Ha I kisebb annál, amennyit a gyűrű átvisz, a fázis áll, és nincs feszültség. Ha I nagyobb, a fázis fut. Egy fordulat éppen annyi ideig tart, hogy a fenti gyökös képlet jön ki.",
+        "circling": "Feszültség nélkül a bal oldalon nem folyik annyi, mint a jobbon: egy J áram is kering a gyűrűben, és elbillenti az egyensúlyt. Fél fluxuskvantum után megfordul."
+      },
+      "sweet": {
+        "answer": "Olyan gyűrűvel, amely egy fluxuskvantum töredékére is reagál. A földi mágneses tér egymilliomod része 0,05 nT. Egy négyzetmilliméteren át ez egy fluxuskvantum negyvenegyed része. Ha 20 µA-t küldünk rá, és a gyűrűt a görbe meredek részére állítjuk, a modellben a feszültség 1,6 µV-tal változik. Ez leolvasható.",
+        "beyond": "Az igazi eszközök sokkal tovább jutnak. Egy körülbelül egy négyzetcentiméteres tekerccsel a zajuk Granata és Vettoliere szerint csak 1 femtotesla, egy hertz sávszélességre. Ez 50 000-szer kevesebb, mint a mi egymilliomod részünk. Így mérik az agy mágneses terét: az alfa-ritmus körülbelül 1000 femtoteslát ad.",
+        "catch": "Van egy bökkenő. Minden fluxuskvantum után elölről kezdődik a görbe, itt 2,07 nT-nként. A gyűrű tehát azt árulja el, mennyit változik a tér, nem azt, mekkora. A teljes földi tér körülbelül 24 000 fluxuskvantum volna.",
+        "superconductor": "Mit tud még egy szupravezető:",
+        "tunnel": "Hogyan jut át valami a falon:"
+      },
+      "trick": {
+        "caption": "20 µA, egy négyzetmilliméter. A két pont között a földi mágneses tér egymilliomod része a különbség."
+      },
+      "symbols": {
+        "Igap": "egy résen átfolyó áram",
+        "I0": "a legnagyobb áram, amelyet egy rés feszültség nélkül átvisz, 10 µA",
+        "phi": "a hullámok eltolódása egymáshoz képest, a fázis",
+        "phil": "fázis a bal oldali résnél",
+        "phir": "fázis a jobb oldali résnél",
+        "Phi": "mágneses fluxus a gyűrűn át",
+        "Phi0": "egy fluxuskvantum, 2,068 · 10⁻¹⁵ Wb",
+        "B": "mágneses tér a gyűrűn át",
+        "A": "a teret befogó felület",
+        "h": "Planck-állandó",
+        "e": "egy elektron töltése",
+        "Ic": "a legnagyobb áram, amelyet a gyűrű feszültség nélkül átvisz",
+        "V": "a gyűrű feszültsége, átlagosan",
+        "R": "ellenállás mindkét rés mellett, 3 Ω",
+        "I": "a gyűrűre küldött áram",
+        "f": "az áram rezgésének frekvenciája",
+        "t": "idő",
+        "Ilr": "áram a bal és a jobb oldalon",
+        "J": "a gyűrűben ezen felül keringő áram"
+      }
+    },
+    "checks": {
+      "cases": {
+        "squid": {
+          "quantum": {
+            "title": "Egy fluxuskvantum egy négyzetmilliméteren át",
+            "setting": "Fél fluxuskvantum: 1,03 nT, 1 mm², 20 µA.",
+            "reads": "A fluxuskvantum osztva a felülettel.",
+            "why": "Azt ellenőrzi, mekkora térnél kezdődik elölről a görbe: 2,07 nT után."
+          },
+          "quarter": {
+            "title": "Negyed fluxuskvantum: még 14,14 µA",
+            "setting": "0,52 nT, 1 mm², 10 µA.",
+            "reads": "Egy rés áramának kétszerese, szorozva 45 fok koszinuszával.",
+            "why": "Azt ellenőrzi, hogyan adódik össze a két áram."
+          },
+          "swing": {
+            "title": "Nulláról 30 µV-ra",
+            "setting": "Fél fluxuskvantum: 1,03 nT, 1 mm², 20 µA.",
+            "reads": "Egy rés árama szorozva az ellenállással.",
+            "why": "Azt ellenőrzi, legfeljebb mennyit változtat a feszültségen fél fluxuskvantum. Tér nélkül 20 µA-nél nulla."
+          },
+          "frequency": {
+            "title": "30 µV az 14,5 GHz",
+            "setting": "Fél fluxuskvantum: 1,03 nT, 1 mm², 20 µA.",
+            "reads": "A Josephson-állandó szorozva a feszültséggel.",
+            "why": "Azt ellenőrzi, milyen gyorsan rezeg az áram feszültség alatt."
+          },
+          "millionth": {
+            "title": "A földi tér egymilliomod része: 1,59 µV",
+            "setting": "0,50 nT, 1 mm², 20 µA.",
+            "reads": "A lépés utáni feszültség mínusz az előtte lévő.",
+            "why": "Az oldal kérdésére adott választ ellenőrzi.",
+            "step": "I = 2I₀ esetén a feszültség képletében a gyökből 2I₀ szorozva a szinusszal lesz, tehát V = I₀R · sin(πBA/Φ₀). 0,50 nT-nál ez 20,66 µV, 0,55 nT-nál 22,25 µV."
+          },
+          "circling": {
+            "title": "5 µA kering a gyűrűben",
+            "setting": "Negyed fluxuskvantum: 0,52 nT, 1 mm², 10 µA.",
+            "reads": "A fele annak, amennyivel a bal oldalon több folyik, mint a jobbon.",
+            "why": "Azt ellenőrzi, hogyan oszlik meg az áram a két oldal között.",
+            "step": "A gyűrű 14,14 µA-t visz át. 10 µA-hez sin φ = 0,707 kell, vagyis 45 fok. A tér a réseket 45 fokkal felfelé és lefelé tolja: 90 és 0 fokra. A bal oldalon 10 µA folyik, a jobbon semmi."
+          }
+        }
+      },
+      "symbols": {
+        "squid_B1": "a tér, amely egy fluxuskvantumot küld át a felületen",
+        "squid_Phi0": "egy fluxuskvantum, 2,068 · 10⁻¹⁵ Wb",
+        "squid_A": "a gyűrű felülete, 1 mm²",
+        "squid_Ic": "a legnagyobb áram, amelyet a gyűrű feszültség nélkül átvisz",
+        "squid_I0": "a legnagyobb áram, amelyet egy rés feszültség nélkül átvisz, 10 µA",
+        "squid_Phi": "mágneses fluxus a gyűrűn át",
+        "squid_dV": "a feszültség változása",
+        "squid_R": "ellenállás mindkét rés mellett, 3 Ω",
+        "squid_f": "az áram rezgésének frekvenciája",
+        "squid_KJ": "Josephson-állandó, 2e/h",
+        "squid_V": "a gyűrű feszültsége",
+        "squid_before": "a tér a lépés előtt",
+        "squid_after": "a tér a lépés után",
+        "squid_J": "a gyűrűben keringő áram",
+        "squid_phil": "fázis a bal oldali résnél",
+        "squid_phir": "fázis a jobb oldali résnél"
+      }
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "rainwindow": {
+      "at": {
+        "pane": "Egy ablak esőben. Mindenütt kis cseppek ülnek rajta, és meg sem mozdulnak. Aztán egy nagyobb elindul, lefut, és magával visz mindegyiket, amelyik az útjába esik.",
+        "you": "Ön állítja be, mekkora a legfelső csepp, miből van a lap, és milyen meredeken áll. Marad a csepp, vagy lefut? És milyen gyors, mire leér?"
+      },
+      "view_scene": "Balra a lap szemből egy nagy és sok kis cseppel, jobbra a nagy csepp oldalról",
+      "view_forces": "Egy csepp súlya és tartása az átmérője szerint",
+      "view_run": "Egy lefutó csepp sebessége az útja mentén, ha négyzetcentiméterenként nulla, négy vagy nyolc kis csepp van",
+      "scene": {
+        "side": "oldalról",
+        "stays": "marad"
+      },
+      "play": {
+        "title": "Az ablaknál",
+        "hint": "Az indítógomb elengedi a cseppet, ha elég nagy. A 3 s-nál rövidebb futást 3 s-ra lassítjuk.",
+        "surface": "Lap",
+        "surfaces": {
+          "glass": "Üveg",
+          "acrylic": "Akril",
+          "teflon": "Teflon"
+        },
+        "enough": "Éppen túl nagy",
+        "caption": "Balra 15 cm út a szemből látott lapon; a kis cseppek helye kitalált, a számuk átlagosan helyes. Jobbra a csepp oldalról, bő ötször akkorában, a felső és az alsó peremén mért szögekkel. A nyíl csak azt mutatja, merre húz a súly.",
+        "at": "Az indulás óta eltelt idő",
+        "at_hint": "A futás egyetlen képét választja ki.",
+        "drop": "A csepp átmérője",
+        "drop_hint": "Gömbként a levegőben, mielőtt leérkezik. A lapon laposabb lesz, üvegen és akrilon szélesebb is.",
+        "tilt": "A lap dőlése",
+        "tilt_hint": "A 90° függőleges ablak, a 10° majdnem lapos tetőablak.",
+        "crowd": "Kis cseppek",
+        "crowd_hint": "Hány 1 mm-es csepp ül egy négyzetcentiméteren. Magukban minden itt beállítható lapon megmaradnak.",
+        "tiles": "Számokban",
+        "critical_tile": "A legnagyobb, amelyik marad",
+        "critical_note": "átmérő gömbként",
+        "critical_width_tile": "Ennek szélessége",
+        "volume_tile": "Víz a cseppben",
+        "width_tile": "Szélesség a lapon",
+        "height_tile": "Magasság a lapon",
+        "least_tilt_tile": "Ettől a dőléstől fut",
+        "least_tilt_note": "függőlegesen is marad",
+        "steady_tile": "Sebesség a többi nélkül",
+        "steady_note": "ha már beállt",
+        "stays_note": "a csepp marad",
+        "end_width_tile": "Szélesség a végén",
+        "swallowed_tile": "Magával vitt cseppek",
+        "status": {
+          "stays": "A csepp marad: a súlya {{weight}} µN erővel húzza lefelé a lapon, a pereme legfeljebb {{hold}} µN erőt tud megtartani.",
+          "runs": "A csepp fut: a súlya {{weight}} µN erővel húzza lefelé a lapon, a pereme csak {{hold}} µN erőt tud megtartani.",
+          "foot": "{{s}} s múlva 15 cm-rel lejjebb jár, a sebessége {{speed}} cm/s. A magával vitt cseppekkel annyi víz van benne, mint egy {{mm}} mm-es cseppben.",
+          "foot_alone": "{{s}} s múlva 15 cm-rel lejjebb jár, a sebessége {{speed}} cm/s.",
+          "slow": "Csak kúszik: 10 s alatt még nem tette meg a 15 cm-t.",
+          "too_fast": "0,7 m/s fölött a súrlódást nem mérték; ez a sebesség csak kiterjesztett számítás."
+        }
+      },
+      "forces": {
+        "stays": "marad",
+        "weight": "súly",
+        "hold": "tartás",
+        "force": "Erő (µN)",
+        "size": "A csepp átmérője (mm)",
+        "caption": "A súly lap menti része és a perem legnagyobb tartása. Ahol a vonalak metszik egymást, ott van a legnagyobb csepp, amelyik marad. Szaggatottan az Ön cseppje; ha annál több mint kétszer nagyobb, a képen kívül esik."
+      },
+      "run": {
+        "speed": "Sebesség (cm/s)",
+        "way": "Út (cm)",
+        "caption": "Egy 2,5 mm-es csepp függőleges üvegen. A jobb oldali szám azt mondja meg, hány kis csepp ül az útja minden négyzetcentiméterén."
+      },
+      "sweet": {
+        "cube": "Kicsinek lenni segít a kapaszkodásban. A kétszer akkora csepp nyolcszor olyan nehéz, a pereme viszont csak kétszer olyan széles. A modell függőleges üvegén egy 1 mm-es csepp kevesebb mint negyedével húz annak, amit a pereme megtarthat. 2,08 mm-nél a két erő egyenlő, 4 mm-nél pedig a súly 3,7-szerese a tartásnak.",
+        "difference": "A tartás nem pusztán a tapadásból ered, hanem egy különbségből: lent a csepp kidudorodik és meredeken áll, fent laposra nyúlik. A perem csak akkor mozdul, ha lent az egyik, fent a másik határszög is beállt. Ha a két szög egyforma volna, ebben a modellben a legkisebb csepp is lefutna.",
+        "snowball": "Ha egyszer elindult, minden cseppel nő, amellyel találkozik, és ettől gyorsul. Egyedül egy 2,5 mm-es csepp 2,1 cm/s-ig jutna. Négyzetcentiméterenként négy kis cseppel 15 cm után 12,2 cm/s-mal halad, nyolccal 21,1 cm/s-mal.",
+        "to_raindrop": "Hogyan jut a csepp az ablakig:"
+      },
+      "model": {
+        "edges": "A vízcsepp pereme egy bizonyos szögben éri a lapot, a vízen át mérve. Valódi felületen ez a szög nem állandó. A perem csak akkor nyomul előre, ha meredekebb az előrehaladó szögnél, és csak akkor húzódik vissza, ha laposabb a visszahúzódó szögnél. A kettő között rögzül. Ez a tapadási súrlódáshoz hasonlít.",
+        "hold": "Ennyit tarthat meg legfeljebb a perem: felületi feszültség szorozva a szélességgel és a két koszinusz különbségével. A k tényező azt foglalja össze, hogy a szög a csepp körül fokozatosan változik; a 24/π³ értéke 0,77, és ElSherbinitől és Jacobitól származik.",
+        "surfaces": "Üvegen 36,1°-ot és 11,6°-ot, akrilon 70,7°-ot és 25,2°-ot mértek (Aouad és társai), teflonon 122°-ot és 110°-ot (Li és társai, 2023). A teflonon a víz gyöngyözik, és a két szög közel van egymáshoz. Az akrilon messze esnek egymástól.",
+        "cap": "A modell a cseppet egy gömb darabjának veszi, amely a két szög átlagával ül a lapon. Így a benne lévő víz csak a szélességtől függ. Üvegen egy 2 mm-es csepp 4,6 mm széles és 0,5 mm magas.",
+        "balance": "Fent a határ: a súlynak a lapon lefelé húzó része éppen akkora, mint a tartás. Lent az ebből adódó szélesség. Laposabb lapon a csepp nagyobb lehet.",
+        "sizes": "Függőleges üvegen ez 2,08 mm-es átmérőt ad, akrilon 3,33 mm-t, teflonon 1,40 mm-t. Ez nem pontos: már az üvegen mért két szög hibája is 1,7 és 2,4 mm között bármit megenged, és Li és társai a k tényezőt folyadéktól és felülettől függően 0,43 és 1,46 között találták.",
+        "friction": "Ha a csepp fut, olyan súrlódás is fellép, amely a sebességgel nő. Li és társai így írták le a futó cseppeken végzett méréseiket 0,7 m/s-ig. Az állandó rész helyére a modell a fenti tartást teszi.",
+        "borrowed": "A β számot teflonra megmérték: 63. Üvegre és akrilra nem találtunk mérést. Itt az üveg egy oxidhártyás szilíciumlap 216 ± 92 értékét kapja kölcsön, az akril a polisztirol 104 ± 7 értékét. Az, hogy a csepp mikor indul el, ettől nem függ; az, hogy milyen gyors lesz, igen.",
+        "sweep": "Útközben a csepp elnyeli az összes vizet egy olyan széles sávból, mint ő maga. Szélességének négyzete ezért egyenletesen nő az úttal.",
+        "real": "Egy valódi ablak változatosabb. A futó csepp vizet hagy a nyomában, ezért nem nő a végtelenségig. A nehéz cseppek hosszúkásabbak és laposabbak egy gömbdarabnál. A szennyeződés is rögzíti a peremet, és a csepp gyakran egy korábbinak a nyomát követi.",
+        "to_coffeering": "Mit tehet még egy rögzült perem:"
+      },
+      "computed": {
+        "intro": "Két mennyiség változik az idővel: az út és a sebesség. A csepp szélessége és vize az útból következik.",
+        "motion": "A súly hajt, a tartás és a súrlódás fékez. Az utolsó tag is fékez: a magával vitt cseppek álltak, előbb mozgásba kell hozni őket.",
+        "solved": "Ezt a klasszikus Runge–Kutta-módszerrel oldjuk meg 2 ms-os lépésekben, amíg a csepp 15 cm-t meg nem tett, de legfeljebb 10 s-ig.",
+        "left_out": "Kimaradt: a nyomban hagyott víz, a nehéz és gyors cseppek hosszúkás alakja, az, hogy a szögek a sebességgel változnak, a szennyeződés és a régi nyomok, a szél, a becsapódás és a párolgás. A víz sűrűsége itt 998 kg/m³, felületi feszültsége 0,072 N/m, viszkozitása 0,92 mPa·s."
+      },
+      "symbols": {
+        "H": "a perem legnagyobb tartása",
+        "k": "alaktényező, 24/π³",
+        "gamma": "a víz felületi feszültsége",
+        "w": "a csepp szélessége a lapon",
+        "front": "előrehaladó szög, az alsó peremen",
+        "back": "visszahúzódó szög, a felső peremen",
+        "V": "a csepp térfogata",
+        "f": "egy 1 szélességű csepp térfogata",
+        "theta": "a két szög átlaga",
+        "rho": "a víz sűrűsége",
+        "g": "nehézségi gyorsulás",
+        "alpha": "a lap dőlése",
+        "F": "a futó cseppet fékező erő",
+        "beta": "a víz és a felület párjának súrlódási száma",
+        "eta": "a víz viszkozitása",
+        "U": "a csepp sebessége",
+        "s": "a kis cseppek vize felületenként, rétegvastagságként",
+        "y": "út lefelé a lapon",
+        "w0": "szélesség az elején"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rainwindow_H": "a perem legnagyobb tartása",
+        "rainwindow_gamma": "a víz felületi feszültsége",
+        "rainwindow_w": "a csepp szélessége a lapon",
+        "rainwindow_front": "előrehaladó szög, az alsó peremen",
+        "rainwindow_back": "visszahúzódó szög, a felső peremen",
+        "rainwindow_V": "a csepp térfogata",
+        "rainwindow_f": "egy 1 szélességű csepp térfogata",
+        "rainwindow_theta": "a két szög átlaga",
+        "rainwindow_rho": "a víz sűrűsége",
+        "rainwindow_g": "nehézségi gyorsulás",
+        "rainwindow_alpha": "a lap dőlése",
+        "rainwindow_beta": "a víz és a felület párjának súrlódási száma",
+        "rainwindow_eta": "a víz viszkozitása",
+        "rainwindow_U": "a csepp sebessége",
+        "rainwindow_s": "a kis cseppek vize felületenként, rétegvastagságként",
+        "rainwindow_y": "út lefelé a lapon",
+        "rainwindow_w0": "szélesség az elején",
+        "rainwindow_r": "annak a gömbnek a sugara, amelynek a csepp egy darabja"
+      },
+      "cases": {
+        "rainwindow": {
+          "dussan": {
+            "title": "A legnagyobb csepp teflonon",
+            "setting": "Teflonlap, a többi úgy, ahogy az oldal megnyílik.",
+            "reads": "A két szög kis különbségére van egy képlet Dussantól, itt a víz teflonon mért szögeivel.",
+            "why": "A még éppen megmaradó cseppet ellenőrzi egy másképp levezetett képlettel. Az 1,53 mm-t ad, az oldal 1,40 mm-t; 12 % megengedett. A képlet nagyjából 10° különbségig érvényes, itt 12° van."
+          },
+          "friction": {
+            "title": "Tartás teflonon, futó cseppekből",
+            "setting": "Teflonlap, átmérő 3,86 mm, dőlés 10°, kis cseppek nélkül.",
+            "reads": "30 mg-os vízcseppek teflonon: előrehaladó szög 122°, visszahúzódó szög 110°, tartás szélességenként 8,0 ± 1 mN/m, futó cseppek súrlódásából nulla sebességre visszaszámolva.",
+            "why": "A nyugalmi tartást futó cseppeken végzett méréssel veti össze. Az oldal 10,5 mN/m-t kap, 31 %-kal többet; 35 % megengedett. Az ok az alaktényező: itt a mérésből 0,59 adódik, az oldal mindenütt 0,77-tel számol."
+          },
+          "width": {
+            "title": "Milyen széles lesz 2 mm",
+            "setting": "Minden úgy, ahogy az oldal megnyílik.",
+            "reads": "Egy gömbsüveg térfogata a gömb sugarából és a peremnél mért szögből következik.",
+            "why": "A csepp szélességét ellenőrzi az üvegen.",
+            "step": "A szög a 36,1° és a 11,6° átlaga, azaz 23,85°. Egy 2 mm-es gömb vize, 4,19 µl, így 4,63 mm széles süveget ad."
+          },
+          "tilt": {
+            "title": "A legkisebb dőlés",
+            "setting": "Teflonlap, átmérő 3,86 mm, dőlés 10°, kis cseppek nélkül.",
+            "reads": "A tartás k·γ·w szorozva a két koszinusz különbségével, ahol k = 24/π³.",
+            "why": "Azt ellenőrzi, milyen dőléstől fut le egy 30 mg-os csepp. A mérésben az ilyen cseppek 10°-nál futottak.",
+            "step": "A csepp súlya egy méter szélességre 79,1 mN, a tartása 10,5 mN. A dőlés szinusza a kettő hányadosa, ez 7,6°."
+          },
+          "steady": {
+            "title": "A sebesség 10°-nál",
+            "setting": "Teflonlap, átmérő 3,86 mm, dőlés 10°, kis cseppek nélkül.",
+            "reads": "A futó cseppek súrlódása 0,7 m/s-ig egy állandó résszel és a β·w·η·U taggal írható le.",
+            "why": "Azt a sebességet ellenőrzi, amelyre a csepp beáll.",
+            "step": "Egy méter szélességre a súly 13,7 mN erővel húz, ebből 10,5 mN-t elvisz a tartás. A maradék osztva 63 · 0,92 mPa·s-mal 5,6 cm/s."
+          },
+          "sweep": {
+            "title": "Ennyit nőtt 15 cm után",
+            "setting": "Átmérő 2,5 mm, a többi úgy, ahogy az oldal megnyílik.",
+            "reads": "A lefutó csepp összeszedi az útjába eső kisebbeket, és közben gyorsan nő.",
+            "why": "A csepp szélességét ellenőrzi az útja végén.",
+            "step": "Négyzetcentiméterenként négy 1 mm-es csepp 0,021 mm vastag réteg. A sáv olyan széles, mint a csepp; az 5,8 mm szélességből így 9,1 mm lesz."
+          }
+        }
+      }
+    }
+  }
+}

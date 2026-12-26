@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "smog": {
+      "view_scene": "A sinistra un parco, a destra una strada con case e un’auto, sotto lo stesso Sole. Sotto ogni luogo tre barre: ozono, diossido di azoto e monossido di azoto.",
+      "view_day": "L’ozono nel corso della giornata, nel parco e sulla strada",
+      "view_nox": "L’ozono e il diossido di azoto secondo i gas di scarico presenti nell’aria",
+      "view": {
+        "park": "Nel parco",
+        "street": "Sulla strada",
+        "height": "Altezza del Sole"
+      },
+      "chart": {
+        "park": "Ozono nel parco",
+        "street": "Ozono sulla strada",
+        "hours": "Ora solare",
+        "both": "Ozono e NO₂ insieme",
+        "ozone": "Ozono",
+        "no2": "NO₂",
+        "nox": "Ossidi di azoto nell’aria (ppb)"
+      },
+      "at": {
+        "places": "Un giorno di giugno, un parco e una strada sotto lo stesso Sole. Nell’aria del parco c’è più ozono che accanto alle auto, anche se i gas di scarico vengono da lì.",
+        "page": "In questa pagina lei fa scorrere la giornata, manda più o meno auto sulla strada e mette nuvole davanti al Sole."
+      },
+      "play": {
+        "title": "Una giornata nel parco e sulla strada",
+        "hint": "Faccia scorrere la giornata, un’ora al secondo. Dopo mezzanotte ricomincia, finché lei non la ferma.",
+        "caption": "I numeri sono ppb: tante su un miliardo di molecole d’aria. La barra è piena a 100, il numero prosegue.",
+        "chart_caption": "Il punto è l’ora attuale. Nel modello la strada ha tutto il giorno gli stessi gas di scarico nell’aria.",
+        "traffic": "Quanto traffico?",
+        "little": "Poco",
+        "much": "Molto",
+        "jam": "Moltissimo",
+        "hour": "Ora solare",
+        "hour_hint": "Alle 12 il Sole è nel punto più alto. Il giorno calcolato è il 21 giugno a 47° di latitudine nord.",
+        "nox": "Ossidi di azoto sulla strada",
+        "nox_hint": "NO e NO₂ insieme. Nel 2000 la media annua era di 210 ppb in una grande strada di Londra, di 59 nel giardino di una piazza in pieno centro e di 9,4 in campagna. Il parco qui ne ha sempre 5.",
+        "sun": "Luce del Sole",
+        "sun_hint": "100 % è un cielo sereno. Più nuvole ci sono, meno luce passa.",
+        "region": "Ozono che l’aria porta con sé",
+        "region_hint": "L’ozono che l’aria della regione avrebbe senza gas di scarico sul posto. Nei giorni di smog è molto; uno studio londinese contava come episodi di ozono i giorni con più di 50 ppb di ozono e NO₂ insieme.",
+        "ozone_park": "Ozono nel parco",
+        "ozone_street": "Ozono sulla strada",
+        "both_park": "Ozono e NO₂ nel parco",
+        "both_street": "Ozono e NO₂ sulla strada",
+        "splits": "Volte che la luce spezzerebbe un NO₂",
+        "status": {
+          "even": "Nei due luoghi c’è lo stesso ozono nell’aria: {{park}} ppb.",
+          "dark": "Senza luce del Sole restano {{park}} ppb di ozono nel parco e {{street}} ppb sulla strada.",
+          "less": "{{park}} ppb di ozono nel parco, {{street}} ppb sulla strada. Lì il resto si trova nel NO₂."
+        }
+      },
+      "model": {
+        "intro": "Dal tubo di scarico esce soprattutto monossido di azoto, NO. Quando incontra l’ozono gli toglie un atomo di ossigeno: NO e ozono diventano diossido di azoto, NO₂, e normale ossigeno. La luce del Sole fa il contrario. Spezza il NO₂, e l’atomo di ossigeno libero forma nuovo ozono con l’ossigeno dell’aria.",
+        "balance": "Le due cose avvengono di continuo. Dopo pochi minuti si forma tanto ozono quanto ne toglie il NO. Questa relazione porta il nome di Philip Leighton. Più luce alza l’ozono, più NO lo abbassa.",
+        "sum": "Nessuna delle due reazioni cambia la somma di ozono e NO₂. Scompare una molecola di ozono e ne compare una di NO₂, e viceversa. La somma è ciò che l’aria della regione porta con sé più circa un decimo degli ossidi di azoto del luogo. Così è stato misurato a Londra e dintorni.",
+        "smog": "Il ciclo da solo non fa smog, sposta soltanto l’ozono avanti e indietro. Se ne forma di nuovo quando nell’aria ci sono anche composti organici volatili, per esempio da solventi, benzina o boschi. Con la luce del Sole rifanno NO₂ dal NO senza consumare ozono. Ci vogliono da ore a giorni. Questa pagina non lo calcola: il risultato lo imposta lei.",
+        "afternoon": "Nel modello la strada ha più ozono a mezzogiorno, quando la luce è più forte. In realtà i valori sono massimi più tardi: l’Agenzia bavarese per l’ambiente indica tra le 13 e le 19. Fino ad allora si forma nuovo ozono."
+      },
+      "computed": {
+        "root": "Note le somme, resta un’incognita: l’ozono. È la soluzione positiva di un’equazione di secondo grado. Non servono passi di tempo.",
+        "light": "Quante volte la luce spezza una molecola di NO₂ si ricava dall’irraggiamento solare. La formula è stata adattata a misure dal 1994 al 2008. A mezzogiorno, con cielo sereno, arrivano al suolo 944 W/m², e un NO₂ viene spezzato in media dopo 1,7 minuti, cioè 34 volte all’ora.",
+        "sun": "L’altezza del Sole si ricava dalla latitudine, dalla data e dall’ora. A mezzogiorno è di 66°.",
+        "settled": "L’equilibrio si raggiunge in fretta. Se a mezzogiorno si mescolano 80 ppb di ossidi di azoto freschi con aria che contiene 60 ppb di ozono, dopo 10 s restano 47 ppb di ozono, dopo un minuto 28, dopo due minuti 26, alla fine 25. Perciò la pagina calcola solo l’equilibrio.",
+        "assumed": "Si suppongono 25 °C a ogni ora, 5 ppb di ossidi di azoto nel parco e gli stessi gas di scarico sulla strada di giorno e di notte. Che un decimo degli ossidi di azoto si aggiunga alla somma è una media di sei punti di misura.",
+        "left_out": "Non è calcolato che il suolo e le foglie assorbono ozono, né che il vento porta e mescola aria. Di notte perciò l’ozono cala anche nel verde, più che qui. E se di notte scarseggiano sia l’ozono sia il NO, impiegano ore a trovarsi. Allora la pagina mostra solo dove si va a finire."
+      },
+      "sweet": {
+        "answer": "In campagna mancano i gas di scarico freschi che tolgono l’ozono. Sulla strada una gran parte si trova nel NO₂. Nel modello a mezzogiorno ci sono 57 ppb di ozono nell’aria del parco e 25 sulla strada con molto traffico. Contando anche il NO₂, i due luoghi si somigliano: 60,5 e 68 ppb.",
+        "caption": "All’ora e con la luce impostate: più gas di scarico, più ozono diventa NO₂. La somma sale solo lentamente. La linea verticale è la sua strada.",
+        "sun": "Solo il Sole riprende l’ozono dal NO₂. Di notte il NO continua a toglierne finché uno dei due è esaurito. Sulla strada con molto traffico nel modello è l’ozono; nel parco ne restano 56 ppb. Con poco traffico ne restano 42 anche sulla strada.",
+        "country": "Quando il vento porta fuori l’aria della città, i gas di scarico si diluiscono e la luce ritrasforma il NO₂ in ozono. Lungo la strada se ne aggiunge di nuovo. Perciò lo smog estivo sta piuttosto in campagna che là da dove vengono i suoi ingredienti.",
+        "measured": "Nei valori di punta la differenza misurata è minore che qui nel modello. Nel 2025 erano di 131 e 135 µg/m³ nelle due stazioni svizzere lungo strade di città, e da 146 a 163 nelle quattro rurali sotto i 1000 m e lontane dalle autostrade. Lontano dal traffico erano altrettanto alti anche in città: 148 a Zurigo, 185 a Lugano. Conta quindi più la vicinanza al traffico che la città o la campagna. Sono valori superati solo per il 2 % del tempo nel mese più ricco di ozono. 1 ppb di ozono è circa 2 µg/m³.",
+        "shield": "Molto in alto lo stesso gas protegge:"
+      },
+      "symbols": {
+        "O3": "ozono nell’aria",
+        "NO2": "diossido di azoto nell’aria",
+        "NO": "monossido di azoto nell’aria",
+        "j": "parte delle molecole di NO₂ che la luce spezza in un secondo",
+        "k": "quanto in fretta reagiscono NO e ozono, 0,000426 a 25 °C",
+        "R": "ozono che l’aria della regione porta con sé",
+        "N": "ossidi di azoto del luogo, NO e NO₂ insieme",
+        "x": "l’ozono cercato",
+        "S": "somma di ozono e NO₂",
+        "a": "rapporto tra le due reazioni",
+        "G": "luce del Sole su un suolo orizzontale",
+        "B1": "numero adattato, 1,47·10⁻⁵",
+        "B2": "numero adattato, 4,84·10⁻⁹",
+        "s": "parte della luce che le nuvole lasciano passare, da 0 a 1",
+        "G0": "numero della formula di Haurwitz per il cielo sereno, 1098",
+        "h": "altezza del Sole sopra l’orizzonte",
+        "phi": "latitudine, 47°",
+        "delta": "distanza del Sole dall’equatore celeste, 23,44°",
+        "tau": "angolo di cui la Terra ha girato da mezzogiorno, 15° all’ora"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smog": {
+          "forty": {
+            "title": "Media annua di Londra a 40 ppb di ossidi di azoto: da 10 a 15 ppb di ozono",
+            "setting": "40 ppb di ossidi di azoto, 35,7 ppb dalla regione, 16,7 % di luce.",
+            "reads": "L’ozono sulla strada.",
+            "why": "Gli autori hanno calcolato per Londra lo stesso equilibrio con numeri propri. Si confronta con il valore centrale, 12,5; questa pagina dà 11,8 ppb."
+          },
+          "level": {
+            "title": "Tanto ozono quanto NO₂ a 25 ppb di ossidi di azoto",
+            "setting": "25 ppb di ossidi di azoto, 31,1 ppb dalla regione, 22,5 % di luce.",
+            "reads": "L’ozono diviso per il NO₂ sulla strada.",
+            "why": "Così era nel novembre 1998 e 1999 in sei luoghi di Londra e dintorni, a «circa» 25 ppb. Questa pagina dà 0,91, ma calcola con 25 °C."
+          },
+          "halves": {
+            "title": "Tanto NO quanto NO₂ a 60 ppb di ossidi di azoto",
+            "setting": "60 ppb di ossidi di azoto, 31,1 ppb dalla regione, 22,5 % di luce.",
+            "reads": "Il NO diviso per il NO₂ sulla strada.",
+            "why": "Il secondo punto d’incrocio delle stesse misure londinesi, a «circa» 60 ppb. Questa pagina dà 0,99."
+          },
+          "splits": {
+            "title": "A mezzogiorno la luce spezza un NO₂ 34,4 volte all’ora",
+            "setting": "Ore 12 solari, cielo sereno.",
+            "reads": "Quante volte all’ora la luce spezzerebbe un NO₂.",
+            "why": "Controlla il percorso dall’altezza del Sole alla rottura.",
+            "step": "Il 21 giugno a mezzogiorno il Sole è a 47 − 23,44 = 23,56° dallo zenit. La formula di Haurwitz dà la luce al suolo, la curva adattata le rotture al secondo. Per 3600 sono quelle di un’ora."
+          },
+          "exhaust": {
+            "title": "I gas di scarico freschi lasciano 25,5 ppb a mezzogiorno",
+            "setting": "80 ppb di ossidi di azoto, 60 ppb dalla regione, ore 12, cielo sereno.",
+            "reads": "L’ozono sulla strada.",
+            "why": "Controlla la soluzione dell’equazione di secondo grado per un’altra via.",
+            "step": "Si parte da 60 ppb di ozono, 72 ppb di NO e 8 ppb di NO₂. Poi le due reazioni procedono per un quarto d’ora a passi di un ventesimo di secondo, finché nulla cambia più."
+          },
+          "night": {
+            "title": "Di notte restano 24 ppb di ozono accanto a 40 ppb di ossidi di azoto",
+            "setting": "Ore 0, 40 ppb di ossidi di azoto, 60 ppb dalla regione.",
+            "reads": "L’ozono sulla strada.",
+            "why": "Controlla il caso senza luce, in cui NO e ozono non durano fianco a fianco.",
+            "step": "Nove decimi degli ossidi di azoto arrivano come NO, cioè 36 ppb. Ciascuno toglie una molecola di ozono: 60 − 36 = 24."
+          }
+        }
+      },
+      "symbols": {
+        "smog_t": "tempo",
+        "smog_O3": "ozono nell’aria",
+        "smog_NO2": "diossido di azoto nell’aria",
+        "smog_NO": "monossido di azoto nell’aria",
+        "smog_j": "parte delle molecole di NO₂ che la luce spezza in un secondo",
+        "smog_k": "quanto in fretta reagiscono NO e ozono, 0,000426 a 25 °C",
+        "smog_R": "ozono che l’aria della regione porta con sé",
+        "smog_N": "ossidi di azoto del luogo, NO e NO₂ insieme",
+        "smog_S": "somma di ozono e NO₂",
+        "smog_G": "luce del Sole su un suolo orizzontale",
+        "smog_B1": "numero adattato, 1,47·10⁻⁵",
+        "smog_B2": "numero adattato, 4,84·10⁻⁹",
+        "smog_G0": "numero della formula di Haurwitz per il cielo sereno, 1098",
+        "smog_h": "altezza del Sole sopra l’orizzonte",
+        "smog_phi": "latitudine, 47°",
+        "smog_delta": "distanza del Sole dall’equatore celeste, 23,44°"
+      }
+    }
+  }
+}

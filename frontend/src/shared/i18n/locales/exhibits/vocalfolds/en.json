@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "vocalfolds": {
+      "at": {
+        "paper": "Hold two sheets of paper side by side and blow between them. They come together instead of moving apart. The voice is often explained the same way: in the larynx lie two folds, the vocal folds, and the breath streams between them.",
+        "set": "Here you see the two folds from the front, cut open and slowed down 200 times. You set how hard the breath presses, how tight the folds are and how far apart they stand. And you can lock their edges together: then the voice falls silent."
+      },
+      "view_folds": "The two vocal folds from the front, cut open: below, the air from the lungs presses; each fold has a lower and an upper edge",
+      "view_trace": "The width between the lower and between the upper edges over the last 30 milliseconds",
+      "view_loop": "The pressure on the lower edges over the width between them, during one swing",
+      "scene": {
+        "mouth": "to the mouth",
+        "lungs": "air from the lungs",
+        "width": "Width between the edges (mm)",
+        "last": "the last {{time}}",
+        "lower": "lower edges",
+        "upper": "upper edges"
+      },
+      "chart": {
+        "push": "Pressure on the lower edges (cm of water)",
+        "width": "Width between the lower edges (mm)",
+        "out": "Way out: the gap opens",
+        "back": "Way back: the gap closes",
+        "none": "No swing, no loop"
+      },
+      "play": {
+        "title": "Make the folds sing",
+        "hint": "Lock the edges together and watch the swing die. Set them free again. Then tighten the folds, or open the gap as if to breathe.",
+        "edges": "Upper and lower edge",
+        "free": "free",
+        "locked": "locked together",
+        "pressure": "Pressure of the breath (water column)",
+        "pressure_hint": "This is how high the pressure could lift water in a tube. 8 cm is the sources’ usual value.",
+        "tension": "Tension of the folds",
+        "tension_hint": "1 is the sources’ usual value. Tighter folds are also lighter here: twice the tension, half the mass.",
+        "gap": "Gap at rest",
+        "gap_hint": "How far apart the folds stand before they swing. At the start it is 0.36 mm, a value of the sources.",
+        "pitch": "Pitch",
+        "threshold": "Pressure needed (water column)",
+        "widest": "Widest opening",
+        "shut": "Time the gap is shut",
+        "flow": "Breath on average",
+        "work": "Energy from the air, per fold and swing",
+        "sound_hint": "The raw tone straight above the folds, without throat and mouth: a buzz.",
+        "caption": "The arrows pointing outwards show how hard the air presses on the lower edges. The folds’ shape is simplified.",
+        "trace_caption": "With free edges the lower ones open first and close first. Zero means the edges touch.",
+        "status": {
+          "locked": "Both edges move as one. In this model the air then gives the folds nothing, and every swing dies away.",
+          "quiet": "No tone: with this tension and this gap the model needs at least {{needs}} cm of pressure.",
+          "open": "The folds swing {{pitch}} times a second and always leave a gap open.",
+          "shut": "The folds swing {{pitch}} times a second and shut the gap every time."
+        }
+      },
+      "sweet": {
+        "answer": "So how does the throat make a voice? As soon as two folds part a little, the breath pushes them wider, they spring back, and that more than a hundred times a second. The gap chops the breath into puffs, and the puffs are the tone. No nerve sets this beat. The air alone keeps it going.",
+        "suction": "The suction between the sheets of paper does not explain this yet. If the force of the air depended only on where the folds are, it would hold them back on the way out exactly as much as it helps them on the way back. Nothing would be left over, and friction would bring the folds to rest. The voice scientist Ingo Titze wrote in 2019 that the wrong explanation lives on all the same.",
+        "lag": "The trick is two edges. The upper one lags behind the lower one, here by about an eighth of a swing. While the gap opens it is narrower at the top, and the air backs up and pushes. While it closes it is wider at the top, and the pressure on the lower edges falls away. So the folds get more of a push on the way out than on the way back, in every swing.",
+        "caption": "One swing of your folds. The area inside the loop stands for the energy they take from the air. With locked edges there is no loop.",
+        "balance": "With the values from the start, the air pushes with 6.5 cm on average on the way out and with only 0.1 cm on the way back. Each fold gains 17.5 microjoules a swing that way, and loses as much to friction. That is why the swing stays the same size. With locked edges it shrinks to a third every time.",
+        "real": "According to Titze a real throat has a second helper: the column of air above the folds is sluggish and pulls along as they close. It is missing from this model.",
+        "links": "How the buzz becomes a voice with vowels:"
+      },
+      "model": {
+        "intro": "The model is by Ina Steinecke and Hanspeter Herzel (1995). Each fold is two masses one above the other, each on a spring, with a third spring joining them. Left and right are alike. The air comes from below and leaves the folds as a jet at the narrowest place.",
+        "push": "This is how hard the air presses on the lower edges. With only the upper ones shut it is the whole pressure. With the upper ones half as wide as the lower ones it is three quarters. With the upper ones as wide or wider, nothing is left. While the lower edges are shut the model reckons with no push; then the springs open the gap.",
+        "onset": "At least this much pressure is needed to keep the swing from dying: twice as much for twice the tension, and twice as much for twice the gap. At the start it is 2.35 cm. People need about 2 to 3 cm, according to Wikipedia. With the gap 3 mm open the model would need 19.6 cm. That is why you can breathe through open folds without a tone.",
+        "pitch": "With the values from the start the folds swing 136 times a second. Men’s voices average about 125 Hz, women’s 210 Hz. The model gets to 210 Hz when you set the tension to 1.57. In the body the reason is shorter and thinner folds; they are lighter too. More breath raises the tone only a little, here by 1.4 Hz a centimetre. In people it is 3 to 5 Hz according to one source, probably because the pressure also stretches the folds.",
+        "sources": "The equations and values are taken from two open papers, by Zhang and others (2018) and by Robertson and others (2016). Of the 1995 paper itself only the abstract was read."
+      },
+      "computed": {
+        "intro": "Four numbers describe a fold: where its two edges are and how fast they move. Two coupled equations say what happens next.",
+        "system": "The air presses on the lower mass, not on the upper one. Springs and friction hold both back, and the shared spring pulls them towards one another. Where the edges touch, a spring three times as stiff is added that pushes them apart.",
+        "steps": "The page solves the equations in small steps of at most 0.025 ms, after Runge and Kutta. After every change it lets the folds swing half a second ahead, less with more tension, and then measures a single swing: that gives pitch, opening and energy.",
+        "scale": "There is a shortcut in the equations: with twice the tension and twice the pressure, the same motion runs exactly twice as fast. And all that counts is how large the pressure is against tension times gap. So a single fixed number is enough for the pressure needed; it was found once from the calculation.",
+        "sound": "For the sound the page works out how fast the flow of air changes and splits that into the ground tone and 23 overtones. The ground tone is the strongest.",
+        "left_out": "Not in the model: the air above and below the folds with a sound of its own, that the folds are layered, stretched bands and also move up and down, the friction of the air, and small differences between left and right."
+      },
+      "symbols": {
+        "p1": "pressure on the lower edges",
+        "p": "pressure of the breath",
+        "wmin": "narrowest place between the folds",
+        "w1": "width between the lower edges",
+        "pmin": "pressure needed, as a water column",
+        "c": "fixed number from the calculation, 6.53",
+        "Q": "tension of the folds, 1 as in the sources",
+        "w0": "gap at rest",
+        "x": "how far the lower and the upper edge are from rest",
+        "m": "lower and upper mass, 0.125 and 0.025 g",
+        "k": "springs of the lower and the upper mass, 80 and 8 N/m",
+        "kc": "spring between the two masses, 25 N/m",
+        "r": "friction of each mass, 0.02 kg/s",
+        "L": "length of the folds, 14 mm",
+        "d": "height of the lower mass, 2.5 mm"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "vocalfolds_p1": "pressure on the lower edges",
+        "vocalfolds_p": "pressure of the breath",
+        "vocalfolds_wmin": "narrowest place between the folds",
+        "vocalfolds_w1": "width between the lower edges",
+        "vocalfolds_pmin": "pressure needed, as a water column",
+        "vocalfolds_c": "fixed number from the calculation, 6.53",
+        "vocalfolds_Q": "tension of the folds, 1 as in the sources",
+        "vocalfolds_w0": "gap at rest",
+        "vocalfolds_m": "lower and upper mass, 0.125 and 0.025 g",
+        "vocalfolds_k": "springs of the lower and the upper mass, 80 and 8 N/m",
+        "vocalfolds_L": "length of the folds, 14 mm",
+        "vocalfolds_f": "pitch, swings a second",
+        "vocalfolds_T": "time of one swing",
+        "vocalfolds_U": "flow of air",
+        "vocalfolds_rho": "density of air at 37 °C, 1.138 kg/m³",
+        "vocalfolds_x": "deflection after one swing",
+        "vocalfolds_x0": "deflection at the start, 0.1 mm",
+        "vocalfolds_gamma": "how fast the swing fades",
+        "vocalfolds_r": "friction of one mass, 0.02 kg/s; two of them over twice the mass"
+      },
+      "cases": {
+        "vocalfolds": {
+          "onset": {
+            "title": "The pressure needed: 2 to 3 cm",
+            "setting": "Tension 1, gap 0.36 mm, free edges. The pressure is set to 2.5 cm, just above.",
+            "reads": "The pressure needed.",
+            "why": "Checks whether the model starts to sound at a pressure like the one people need. It is compared with the middle of the range; the range itself is the tolerance."
+          },
+          "man": {
+            "title": "A man’s voice: about 125 Hz",
+            "setting": "The values from the start: 8 cm of pressure, tension 1, gap 0.36 mm.",
+            "reads": "The pitch.",
+            "why": "Checks whether the sources’ masses and springs give a human pitch. 125 Hz is an average over many men, the model a single fold; hence the wide tolerance."
+          },
+          "push": {
+            "title": "Half as wide at the top: three quarters of the pressure",
+            "setting": "8 cm of pressure. The lower edges are 1 mm apart, the upper ones 0.5 mm.",
+            "reads": "The pressure the page works out on the lower edges at that instant.",
+            "why": "Checks Bernoulli’s law in the gap: where the air flows faster its pressure is lower."
+          },
+          "flow": {
+            "title": "Air through one millimetre: 0.52 litres a second",
+            "setting": "8 cm of pressure. The narrowest place is 1 mm wide and 14 mm long.",
+            "reads": "The flow of air the page works out at that instant.",
+            "why": "Checks the jet in the gap. It runs at 37 m/s; averaged over a swing less flows, because the gap is mostly narrower."
+          },
+          "fade": {
+            "title": "Locked edges: a third is left after one swing",
+            "setting": "Locked edges, tension 1. At the start both edges are pushed 0.1 mm from rest.",
+            "reads": "The deflection of an edge after exactly one swing.",
+            "why": "Checks the steps of the calculation against a formula: with locked edges the fold is a simple damped spring.",
+            "step": "Both masses together are 0.15 g, both springs 88 N/m. Twice 0.02 kg/s of friction over twice the mass gives 133 per second. One swing takes 8.33 ms. The exponent is 1.11, and 0.1 mm becomes 0.0329 mm."
+          },
+          "double": {
+            "title": "Twice the tension, twice the pressure: twice as high",
+            "setting": "16 cm of pressure and tension 2, compared with 8 cm and tension 1. The gap stays at 0.36 mm.",
+            "reads": "The pitch, divided by the one at the start.",
+            "why": "Checks how the tension enters the calculation: it makes the springs stiffer and the masses lighter.",
+            "step": "Twice the springs and half the masses accelerate four times as much, friction on half the mass twice as much. Over half the time that is the same motion, if the pressure is doubled too."
+          }
+        }
+      }
+    }
+  }
+}

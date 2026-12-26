@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "flamefridge": {
+      "at": {
+        "fridge": "Im Wohnwagen steht oft ein Kühlschrank, der mit Gas läuft. Hinten brennt eine kleine Flamme, innen wird es kalt. Einen Motor gibt es nicht, und man hört praktisch nichts. In manchen Hotelzimmern steht ein solches Gerät als Minibar. Dort heizt statt der Flamme elektrischer Strom.",
+        "page": "Hier sehen Sie das Gerät von der Seite, mit den Rohren hinter der Rückwand. Darin läuft Ammoniak im Kreis: als Dampf, als Flüssigkeit und in Wasser gelöst. Sie stellen die Flamme, die Kälte und den Raum ein.",
+        "model": "Gerechnet sind die Wärmemengen, die Drücke und die Grenze, die keine solche Maschine überschreitet. Wie viel davon ein Gerät erreicht, haben wir so gewählt, dass es zu kleinen Kühlschränken passt."
+      },
+      "view_ring": "Der Kühlschrank von der Seite, aufgeschnitten: innen der kalte Verdampfer, dahinter die Rohre, unten rechts der Kocher über der Flamme",
+      "view_pressure": "Zwei Balken gleicher Länge: Im Verflüssiger kommt der ganze Druck vom Ammoniak, im Verdampfer der grössere Teil vom Wasserstoff",
+      "view_limit": "Wärme aus dem Kalten pro Wärme der Flamme, über der Temperatur des Kochers: die Grenze und das Erreichte",
+      "view_trick": "Stromverbrauch zweier Minibars am Tag als Balken: ohne Motor und mit Kompressor",
+      "scene": {
+        "liquid": "flüssig",
+        "vapour": "Dampf",
+        "dissolved": "im Wasser gelöst",
+        "boiler": "Kocher: Die Flamme treibt das Ammoniak aus dem Wasser.",
+        "condenser": "Verflüssiger: Der Dampf wird flüssig und heizt den Raum.",
+        "evaporator": "Verdampfer: Das Ammoniak verdampft und nimmt Wärme mit.",
+        "absorber": "Absorber: Wasser schluckt den Dampf und heizt den Raum.",
+        "caption": "Gestrichelt fliesst Wasser vom Kocher zurück zum Absorber. Der eigene Kreis des Wasserstoffs zwischen 3 und 4 fehlt in der Zeichnung. Das Tempo ist frei gewählt."
+      },
+      "pressure": {
+        "ammonia": "Ammoniak",
+        "hydrogen": "Wasserstoff",
+        "caption": "Der Druck ist überall im Ring etwa gleich, denn nichts presst. Bei 3 stellt Wasserstoff den grösseren Teil. Darum kann das Ammoniak dort bei Kälte verdampfen. Gezeichnet ist der kleinste Druck, bei dem das Ammoniak bei 2 noch flüssig wird."
+      },
+      "chart": {
+        "ratio": "Wärme aus dem Kalten pro Wärme der Flamme",
+        "boiler": "Temperatur des Kochers, in °C",
+        "limit": "Grenze zwischen diesen Temperaturen",
+        "reached": "erreicht",
+        "caption": "Je heisser der Kocher, desto höher liegt die Grenze. Gerechnet ist, dass die Maschine immer denselben Anteil davon erreicht."
+      },
+      "play": {
+        "title": "Heizen, um zu kühlen",
+        "hint": "Machen Sie den Raum wärmer oder das Innere kälter: Wie viel Wärme holt die gleiche Flamme dann noch heraus? Setzen Sie den Anteil auf 100 %, um die Grenze zu sehen.",
+        "hot": "Temperatur im Kocher",
+        "hot_hint": "Ein in London vermessenes Gerät lief mit 150 bis 200 °C.",
+        "heat": "Wärme der Flamme",
+        "heat_hint": "Was davon im Kocher ankommt. Laut Wikipedia sind es bei üblichen Kühlschränken um 120 W.",
+        "cold": "Temperatur im Verdampfer",
+        "room": "Temperatur im Raum",
+        "share": "Erreichter Anteil der Grenze",
+        "share_hint": "8 % ist unsere Wahl. Damit kommt am Anfang das Verhältnis 0.2 heraus, das für kleine Geräte genannt wird. 100 % erreicht keine wirkliche Maschine.",
+        "ratio": "Aus dem Kalten pro Joule der Flamme",
+        "limit": "Höchstens möglich",
+        "ammonia": "Verdampftes Ammoniak",
+        "total": "Druck im Ring, mindestens",
+        "status": {
+          "real": "Die Flamme gibt {{heat}} W. Dazu kommen {{drawn}} W aus dem Kalten, und der Raum bekommt beides: {{out}} W. Aus dem Kalten wären höchstens {{most}} W möglich.",
+          "limit": "An der Grenze: Die Flamme gibt {{heat}} W, {{drawn}} W kommen aus dem Kalten, der Raum bekommt {{out}} W. Mehr als {{most}} W aus dem Kalten sind bei diesen Temperaturen nicht möglich."
+        }
+      },
+      "model": {
+        "intro": "Die Maschine kennt drei Temperaturen: heiss im Kocher, warm im Raum, kalt im Verdampfer. An zwei Stellen geht Wärme hinein, bei der Flamme und im Kalten. An einer Stelle geht sie hinaus, in den Raum.",
+        "balance": "Es verschwindet nichts. Am Anfang sind es 120 W von der Flamme und 24 W aus dem Kalten, also 144 W in den Raum.",
+        "engine": "Wärme, die von heiss nach warm fällt, könnte unterwegs Arbeit leisten. Von 175 auf 25 °C ist es höchstens ein Drittel, 33 %. Aus 120 W werden also höchstens 40 W.",
+        "limit": "Mit dieser Arbeit liesse sich eine ideale Kältemaschine antreiben. Von −10 auf 25 °C hebt sie pro Joule Arbeit 7.5 J Wärme. Beides zusammen ergibt die Grenze: 2.5 J aus dem Kalten für jedes Joule der Flamme. Alle Temperaturen zählen in Kelvin, also vom absoluten Nullpunkt an.",
+        "share": "Wirkliche Geräte bleiben weit darunter. Mit 8 % der Grenze kommt 0.2 heraus. Dass der Anteil beim Verstellen der Temperaturen gleich bleibt, ist eine Annahme.",
+        "measured": "Die deutsche Wikipedia nennt für kleine Geräte ein Verhältnis von etwa 0.2. Najjaran und andere haben 2017 in London ein Gerät vermessen und kamen je nach Heizleistung auf 0.11 bis 0.26. In der Mitte ihrer Temperaturen ergibt unser Modell 0.19.",
+        "left_out": "Nicht gerechnet sind das Wasser, das im Kocher mitverdampft, der Weg des Wasserstoffs und die Wärme, die mit den Abgasen verloren geht. Auch wie heiss der Kocher sein muss, damit überhaupt Ammoniak austritt, sagt das Modell nicht. Am linken Rand der Kurve ist es darum zu freundlich."
+      },
+      "computed": {
+        "closed": "Für alles gibt es fertige Formeln, ohne Zeitschritte. Dampfdruck und Wärmeinhalt von Ammoniak stammen aus dem WebBook des NIST, alle 5 °C ein Wert.",
+        "pressure": "Das Ammoniak verflüssigt sich im Modell 10 K über der Raumtemperatur, bei 35 °C. Dafür braucht es im ganzen Ring mindestens 13.5 bar. Den wirklichen Druck bestimmt die Füllung ab Werk: Das in London vermessene Gerät hatte 23.8 bar. Im Verdampfer bei −10 °C hat Ammoniak höchstens 2.9 bar. Den Rest, mindestens 10.6 bar, stellt der Wasserstoff.",
+        "ammonia": "Jedes Gramm Ammoniak nimmt im Verdampfer 1084 J mit. Für 24 W verdampfen 80 g in der Stunde, immer wieder dieselbe Füllung.",
+        "entropy": "Entropie misst, wie weit sich Energie verteilt hat. Sie kann im Ganzen nicht abnehmen. An der Grenze entsteht keine, am Anfang sind es 0.12 W/K. Aus dieser Bedingung folgt die Grenze."
+      },
+      "sweet": {
+        "answer": "Die Flamme kühlt nicht selbst. Kalt wird es, weil innen Ammoniak verdampft und dabei Wärme mitnimmt. Dieser Dampf muss weg, sonst hört das Verdampfen auf. Hinten schluckt ihn Wasser. Die Flamme kocht ihn wieder aus dem Wasser heraus, und die Runde beginnt von vorn.",
+        "pump": "Im gewöhnlichen Kühlschrank schafft ein Kompressor den Dampf weg und presst ihn zusammen. Hier erledigen das Wasser, Flamme und Wasserstoff. Sogar das Wasser wird ohne Pumpe gehoben: Dampfblasen drücken es im Rohr nach oben.",
+        "more": "Erstaunlich ist die Grenze: Ein Joule der Flamme könnte mehr als ein Joule aus dem Kalten holen, am Anfang bis zu 2.5. Denn die Wärme wird nicht erzeugt, nur gehoben. In diesem Modell sind es 0.2.",
+        "silence": "Wozu dann der Aufwand? Mit Gas braucht er keinen Strom, und er ist still. Im Hotel, wo Strom ihn heizt, zahlt man für die Stille: Im Katalog eines Herstellers braucht die Minibar ohne Motor 3.2-mal so viel Strom wie die mit Kompressor und hat weniger Platz. Strom könnte seine ganze Energie als Arbeit abgeben. Wer damit nur heizt, verschenkt das.",
+        "heatpump": "Dieselbe Hebearbeit, mit Kompressor:",
+        "fridgeopen": "Was die Wärme hinten in der Küche macht:"
+      },
+      "trick": {
+        "absorption": "ohne Motor: {{kwh}} kWh am Tag, {{db}} dB(A), {{litres}} Liter",
+        "compressor": "mit Kompressor: {{kwh}} kWh am Tag, {{db}} dB(A), {{litres}} Liter",
+        "caption": "Zwei Minibars von Dometic, Reihe HiPro Care, nach dem Katalog des Herstellers. Der Balken ist der Strom."
+      },
+      "symbols": {
+        "Qg": "Wärme der Flamme, pro Sekunde",
+        "Qe": "Wärme aus dem Kalten, pro Sekunde",
+        "Qo": "Wärme an den Raum, pro Sekunde",
+        "W": "Arbeit, die daraus höchstens würde, pro Sekunde",
+        "Tg": "Temperatur im Kocher",
+        "To": "Temperatur im Raum",
+        "Te": "Temperatur im Verdampfer",
+        "zetamax": "Wärme aus dem Kalten pro Wärme der Flamme, höchstens",
+        "zeta": "Wärme aus dem Kalten pro Wärme der Flamme",
+        "g": "erreichter Anteil der Grenze",
+        "p": "Druck im Ring, mindestens",
+        "ps": "Dampfdruck von Ammoniak bei dieser Temperatur",
+        "pH": "Anteil des Wasserstoffs am Druck im Verdampfer, mindestens",
+        "dT": "so viel wärmer als der Raum ist der Verflüssiger, 10 K",
+        "m": "Ammoniak, das pro Sekunde verdampft",
+        "q": "Wärme, die ein Gramm Ammoniak mitnimmt",
+        "S": "Entropie, die pro Sekunde entsteht"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flamefridge": {
+          "limit": {
+            "title": "Höchstens 2.5 Joule für eines",
+            "setting": "175 °C im Kocher, 25 °C im Raum, −10 °C im Verdampfer, Anteil 100 %.",
+            "reads": "Der Wirkungsgrad der idealen Wärmekraftmaschine mal die Leistungszahl der idealen Kältemaschine.",
+            "why": "Prüft die Grenze zwischen drei Temperaturen gegen die von Hand eingesetzten Werte.",
+            "step": "In Kelvin sind es 448.15, 298.15 und 263.15. Der erste Bruch ist 150/448.15, der zweite 263.15/35. Ihr Produkt ist 2.5165."
+          },
+          "reversible": {
+            "title": "An der Grenze entsteht keine Entropie",
+            "setting": "Dieselben Temperaturen, Anteil 100 %.",
+            "reads": "Was der Raum an Entropie bekommt, minus was von der Flamme und aus dem Kalten kommt.",
+            "why": "Prüft, dass die Grenze genau dort liegt, wo der zweite Hauptsatz sie setzt.",
+            "step": "Eine umkehrbare Maschine ändert die Entropie im Ganzen nicht. Mit der Bilanz der Wärme folgt daraus die Formel der Grenze, und die Summe muss null sein."
+          },
+          "small": {
+            "title": "Kleine Kühlschränke: etwa 0.2",
+            "setting": "Der Kühlschrank vom Anfang.",
+            "reads": "Der gewählte Anteil mal die Grenze.",
+            "why": "Zeigt, wie gut der gewählte Anteil von 8 % zur Angabe der deutschen Wikipedia passt. Er ist danach ausgesucht, also keine Vorhersage."
+          },
+          "unit": {
+            "title": "Ein vermessenes Gerät: 0.11 bis 0.26",
+            "setting": "Die Mitte der gemessenen Temperaturen: 175 °C im Kocher, −13 °C im Verdampfer, 24 °C im Raum, dazu 400 W.",
+            "reads": "Derselbe Anteil mal die Grenze bei diesen Temperaturen.",
+            "why": "Vergleicht das Modell mit einer Messreihe aus London. Es kommt auf 0.19; verglichen wird mit der Mitte, erlaubt ist die ganze Spanne."
+          },
+          "pressure": {
+            "title": "14.3 bar bei 37 °C",
+            "setting": "Ein Raum von 27 °C, sonst wie am Anfang.",
+            "reads": "Der Dampfdruck von Ammoniak, 10 K über der Raumtemperatur.",
+            "why": "Prüft den Druck zwischen zwei Werten der Tabelle gegen den Wert, den das NIST für genau diese Temperatur angibt."
+          },
+          "ammonia": {
+            "title": "80 Gramm Ammoniak pro Stunde",
+            "setting": "Der Kühlschrank vom Anfang.",
+            "reads": "Die Wärme aus dem Kalten, geteilt durch das, was ein Gramm mitnimmt.",
+            "why": "Prüft, wie viel Ammoniak für die Kälte verdampfen muss.",
+            "step": "Dampf von −10 °C enthält 1595.9 J/g, Flüssigkeit von 35 °C 511.56 J/g. Der Unterschied ist 1084 J/g. 24.16 W geteilt durch 1084 J/g, mal 3600 s, sind 80.2 g."
+          }
+        }
+      },
+      "symbols": {
+        "flamefridge_Tg": "Temperatur im Kocher",
+        "flamefridge_To": "Temperatur im Raum",
+        "flamefridge_Te": "Temperatur im Verdampfer",
+        "flamefridge_Qg": "Wärme der Flamme, pro Sekunde",
+        "flamefridge_Qe": "Wärme aus dem Kalten, pro Sekunde",
+        "flamefridge_Qo": "Wärme an den Raum, pro Sekunde",
+        "flamefridge_zeta": "Wärme aus dem Kalten pro Wärme der Flamme",
+        "flamefridge_g": "erreichter Anteil der Grenze",
+        "flamefridge_zetamax": "Wärme aus dem Kalten pro Wärme der Flamme, höchstens",
+        "flamefridge_S": "Entropie, die pro Sekunde entsteht",
+        "flamefridge_p": "Druck im Ring, mindestens",
+        "flamefridge_ps": "Dampfdruck von Ammoniak bei dieser Temperatur",
+        "flamefridge_dT": "so viel wärmer als der Raum ist der Verflüssiger, 10 K",
+        "flamefridge_m": "Ammoniak, das pro Sekunde verdampft",
+        "flamefridge_q": "Wärme, die ein Gramm Ammoniak mitnimmt"
+      }
+    }
+  }
+}

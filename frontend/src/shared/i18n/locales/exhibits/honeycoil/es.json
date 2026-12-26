@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "honeycoil": {
+      "view_fall": "El hilo de miel desde la abertura hasta el plato y, al lado, su pie bajo la lupa",
+      "view_chart": "Vueltas por segundo según la altura de caída, con su ajuste",
+      "at": {
+        "spoon": "Deje correr miel de una cuchara. Justo encima del pan el hilo no sigue recto: se tiende en círculos, vuelta sobre vuelta, como una cuerda.",
+        "here": "Aquí usted elige desde qué altura cae, lo espesa que es la miel y cuánta fluye. La lupa muestra el pie del hilo, a cámara lenta si hace falta."
+      },
+      "play": {
+        "title": "Deje correr la miel",
+        "hint": "Suba la abertura y observe qué pasa con el hilo, el círculo y la velocidad.",
+        "thick": "Miel espesa",
+        "runny": "Miel líquida",
+        "height": "Altura de caída",
+        "height_hint": "Desde la abertura hasta donde la miel queda en reposo.",
+        "viscosity": "Viscosidad",
+        "viscosity_hint": "Viscosidad cinemática. Los botones ajustan dos mieles medidas: 350 y 60 cm²/s. La miel caliente es más líquida.",
+        "flow": "Caudal",
+        "flow_hint": "Cuánta miel fluye por segundo. Una cucharadita contiene unos 5 mL.",
+        "opening": "Abertura",
+        "opening_hint": "La anchura del hilo arriba del todo.",
+        "caption_fall": "A la izquierda, toda la caída a escala; los hilos muy finos, algo reforzados. A la derecha, el pie bajo la lupa.",
+        "slower": "El giro está ralentizado {{times}} veces.",
+        "real_time": "El giro se ve en tiempo real.",
+        "caption_chart": "Cada línea hacia arriba es diez veces más rápida. El punto es su ajuste. En la franja gris, la miel real tiene varias velocidades posibles.",
+        "tiles": {
+          "turns": "Vueltas por segundo",
+          "coil": "Diámetro del círculo",
+          "thread": "Grosor del hilo en el círculo",
+          "hanging": "Grosor justo encima",
+          "landing": "Velocidad abajo",
+          "start": "Velocidad en la abertura"
+        },
+        "status": {
+          "none": "Desde {{height}} cm el círculo no sería más ancho que el propio hilo. Así, en el modelo no se forma ninguna vuelta.",
+          "push": "Desde {{height}} cm: {{turns}} vueltas por segundo. Es sobre todo el empuje desde arriba lo que mantiene el círculo.",
+          "weight": "Desde {{height}} cm: {{turns}} vueltas por segundo. Es sobre todo el peso del hilo lo que lo curva en círculo.",
+          "hop": "Desde {{height}} cm: {{turns}} vueltas por segundo en el modelo. Aquí la miel real puede tener dos o tres velocidades y saltar entre ellas.",
+          "inertia": "Desde {{height}} cm: {{turns}} vueltas por segundo. Aquí cuenta sobre todo el impulso del hilo rápido."
+        }
+      },
+      "chart": {
+        "turns": "Vueltas por segundo",
+        "height": "Altura de caída, cm"
+      },
+      "model": {
+        "fall": "El hilo cuelga de la abertura y tira de sí mismo con su peso. Hacia abajo va más rápido y, por eso, es más fino, pues por cada sección pasa la misma cantidad de miel. La viscosidad frena ese estiramiento.",
+        "stretch": "A la izquierda, la aceleración de un trozo de miel; a la derecha, su peso y el tirón viscoso de los trozos vecinos.",
+        "squeezed": "Abajo, el hilo rápido topa con miel que ya está quieta. Se comprime y engorda un poco. El factor 1,2 lo hemos sacado de dos fotos de una tesis doctoral.",
+        "thread": "La mitad del diámetro del hilo en el círculo, a partir del caudal y de la velocidad abajo.",
+        "circle": "El círculo tiene que recibir exactamente tanto hilo como llega desde arriba.",
+        "laid": "A la izquierda, la longitud que el círculo tiende por segundo; a la derecha, la que llega.",
+        "three": "Lo cerrado que es el círculo lo decide la resistencia de la miel a curvarse. Algo la equilibra: el empuje desde arriba, el peso o la inercia. Para cada uno de los tres casos la investigación conoce una velocidad de giro.",
+        "rates": "Las tres velocidades de giro: frente al empuje, al peso y a la inercia.",
+        "joined": "Esta ecuación une las tres. Bien dentro de un intervalo queda casi solo la suya.",
+        "hop": "Entre el peso y la inercia hay inquietud. Allí la parte colgante del hilo puede oscilar como un péndulo, y la misma miel puede tomar dos o tres velocidades distintas desde la misma altura. El modelo solo conoce una, y es demasiado alta: frente a mediciones con aceite de silicona, aquí gira de 1,2 a 2 veces más rápido.",
+        "measured": "Fuera de esta zona inquieta, el modelo acierta la mayoría de los puntos medidos con aceite de silicona con un margen de algo más del 10 %. No es del todo independiente: los factores 1,36 y 0,43 proceden de los mismos experimentos. Para la miel espesa desde 7 cm, es decir, en la zona inquieta, el modelo da 4,0 vueltas por segundo. Se midieron 2,5, y eso da también el cálculo de la tesis.",
+        "thick": "Desde más arriba el hilo suele girar más rápido, pero no siempre. Donde es sobre todo el empuje lo que mantiene el círculo, la velocidad de giro baja con la altura. Así ocurre con un líquido muy espeso y un hilo fino, con la abertura a menos de un centímetro: en el modelo, el aceite de silicona de 1000 cm²/s gira 1,3 veces por segundo desde 0,4 cm, pero solo 0,8 veces desde 0,8 cm (0,0038 mL/s, abertura de 0,68 mm)."
+      },
+      "computed": {
+        "upwards": "Se calcula desde el pie hacia arriba, paso a paso. Allí abajo ya nada tira del hilo, así que el estiramiento en el pie es cero.",
+        "system": "La misma ecuación en dos pasos: cómo cambia la velocidad y cómo cambia ese cambio.",
+        "search": "La velocidad en el pie no se conoce de antemano. La página prueba una, calcula hacia arriba hasta que el hilo va tan lento como en la abertura y mira a qué altura está. Luego corrige hasta que la altura cuadra. La curva se compone de 60 hilos así.",
+        "left_out": "Quedan fuera la tensión superficial, el aire y el montón, que acorta la caída. En el modelo el hilo cuelga recto, la cuchara no se mueve y la miel está igual de caliente en todas partes. La torre del dibujo se hunde por abajo tan rápido como crece por arriba."
+      },
+      "table": {
+        "height": "Altura, cm",
+        "speed": "Vel. abajo, cm/s",
+        "thread": "Hilo, mm",
+        "coil": "Círculo, mm",
+        "turns": "Vueltas por s",
+        "caption": "La misma miel espesa, cada vez desde el doble de altura. Hilo y círculo son diámetros. 6 cm cae en la zona inquieta: allí la miel real tiende a girar más despacio que aquí en el modelo."
+      },
+      "sweet": {
+        "answer": "Porque el hilo llega más rápido de lo que la miel de abajo puede apartarse. Topa con miel que ya está ahí. Desde arriba empuja más, así que su pie se comprime. Algo tan esbelto no lo aguanta: se dobla hacia un lado. El hilo se tumba, y lo que viene detrás lo sigue empujando. En círculo esto puede seguir sin fin y sin dar la vuelta. Hacia la izquierda o hacia la derecha le da igual.",
+        "faster": "Si la miel cae desde más arriba, el hilo llega más rápido y más fino. De 12 a 24 cm va abajo 3,2 veces más rápido y, como un hilo fino se curva más fácilmente, el círculo también encoge. Más hilo en un contorno más corto: eso da 5,5 veces más vueltas por segundo.",
+        "low": "Si sostiene la cuchara a menos de 1 cm más o menos, el hilo queda grueso y no se forma ningún círculo. Y si la mueve al verter, los círculos se estiran en lazos y ondas. Los investigadores lo llaman la máquina de coser fluida.",
+        "buckling_link": "También una regla de acero se pandea si se la aprieta desde arriba:"
+      },
+      "symbols": {
+        "v": "velocidad de la miel",
+        "dash": "cambio por centímetro hacia abajo",
+        "g": "aceleración de la gravedad",
+        "nu": "viscosidad cinemática",
+        "v1": "velocidad al pie del hilo",
+        "a": "radio del hilo en el círculo",
+        "Q": "caudal",
+        "R": "radio del círculo",
+        "Omega": "velocidad angular, 2π por las vueltas por segundo",
+        "OmegaV": "lo mismo cuando cuenta el empuje",
+        "OmegaG": "lo mismo cuando cuenta el peso",
+        "OmegaI": "lo mismo cuando cuenta la inercia",
+        "H": "altura de caída",
+        "u": "logaritmo natural de la velocidad",
+        "s": "estiramiento: aumento relativo de la velocidad por centímetro"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "honeycoil_a": "radio del hilo en el círculo",
+        "honeycoil_Q": "caudal",
+        "honeycoil_v1": "velocidad al pie del hilo",
+        "honeycoil_H": "altura de caída",
+        "honeycoil_g": "aceleración de la gravedad",
+        "honeycoil_nu": "viscosidad cinemática",
+        "honeycoil_n": "vueltas por segundo",
+        "honeycoil_v0": "velocidad en la abertura",
+        "honeycoil_k": "número auxiliar: cuánto estira el peso el hilo"
+      },
+      "cases": {
+        "honeycoil": {
+          "photo": {
+            "title": "El hilo de la foto",
+            "setting": "Aceite de silicona de 300 cm²/s desde 5 cm, 0,093 mL/s por una abertura de 5 mm.",
+            "reads": "El diámetro del hilo en el círculo.",
+            "why": "El factor 1,2 procede de esta foto y de otra. El caso muestra lo bien que encaja."
+          },
+          "slow": {
+            "title": "Muy bajo, muy lento",
+            "setting": "Aceite de silicona de 1000 cm²/s desde 0,48 cm, 0,0038 mL/s por una abertura de 0,68 mm.",
+            "reads": "Cuántas vueltas tiende el aceite por segundo.",
+            "why": "Leído en una figura impresa, un círculo entre los puntos medidos. Dos factores del modelo proceden de la misma serie de experimentos."
+          },
+          "middle": {
+            "title": "Desde media altura",
+            "setting": "Aceite de silicona de 300 cm²/s desde 13,9 cm, 0,094 mL/s por una abertura de 5 mm.",
+            "reads": "Cuántas vueltas tiende el aceite por segundo.",
+            "why": "Leído en una figura impresa, un círculo entre los puntos medidos. Dos factores del modelo proceden de la misma serie de experimentos."
+          },
+          "fast": {
+            "title": "Desde muy arriba",
+            "setting": "Aceite de silicona de 300 cm²/s desde 20,6 cm, 0,094 mL/s por una abertura de 5 mm.",
+            "reads": "Cuántas vueltas tiende el aceite por segundo.",
+            "why": "También leído en la figura. Aquí cuenta casi solo la inercia, y un hilo apenas más fino ya gira mucho más rápido. Dos factores del modelo proceden de la misma serie de experimentos."
+          },
+          "stretch": {
+            "title": "Solo frena la viscosidad",
+            "setting": "La miel más espesa, 2000 cm²/s, desde 2 cm, 0,08 mL/s por una abertura de 8 mm.",
+            "reads": "La velocidad al pie del hilo.",
+            "why": "Tan lenta y tan espesa, la inercia no interviene y la ecuación se resuelve a mano.",
+            "step": "La fuente da la ecuación para k. Sin inercia y sin tirón en el pie, la ecuación del estiramiento da v₁ = v₀/cos²(k/2)."
+          },
+          "fall": {
+            "title": "Caída casi libre",
+            "setting": "La miel más líquida, 5 cm²/s, desde 30 cm, 0,1 mL/s por la abertura más ancha, 50 mm.",
+            "reads": "La velocidad al pie del hilo.",
+            "why": "La miel líquida desde muy arriba cae casi como una piedra. La viscosidad aún la frena un poco.",
+            "step": "La fuente da el grosor, a₁ ∼ (Q²/gH)^¼. Con Q = π·a²·v y la ley de la caída se obtiene v₁ = √(2gH)."
+          }
+        }
+      }
+    }
+  }
+}

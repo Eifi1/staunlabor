@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "elephantcall": {
+      "at": {
+        "savanna": "Este a szavannán. Egy elefánttehén hívó hangot ad, olyan mélyet, hogy az ember alig vagy egyáltalán nem hallja. Kilométerekkel arrébb egy másik csorda felemeli a fülét.",
+        "set": "Ön meleg levegőréteget terít a síkság fölé, vagy elveszi onnan. Közben látja, merre megy a hang, és milyen messziről hallani a hívást."
+      },
+      "view_savanna": "A szavanna oldalról: balra egy elefánt hív, hangsugarai jobbra futnak, négy csorda áll 2–20 km távolságban",
+      "view_area": "A szavanna felülről: a kör, amelyen belül a hívás hallható, szaggatottan pedig a déli kör",
+      "view_chart": "Milyen hangos még a hívás 100 m és 30 km között: délben, egyenletes levegőben és éjjel",
+      "scene": {
+        "heard": "Eddig hallható: {{way}}",
+        "air": "Szaggatott: 100 m magasan, {{top}}. A talajnál: {{ground}}",
+        "area": "Ekkora területen hallható: {{area}}"
+      },
+      "play": {
+        "title": "Tegyen rá egy fedőt meleg levegőből",
+        "hint": "Hasonlítsa össze a delet és egy derült éjszakát. Aztán tegye az éjszakát kicsit zajosabbá vagy a hívást magasabbá.",
+        "noon": "Dél",
+        "night": "Derült éjszaka",
+        "caption": "A sugarak addig vastagok, ameddig a hívás hallható; színük mutatja, hogy a réteg megtartja-e őket, vagy megszöknek. A magasságok a távolságokhoz képest nagyjából {{stretch}}-szeres nagyításban látszanak, ezért a lapos sugarak meredeknek tűnnek. Az elefántok jóval nagyobbak a valósnál.",
+        "area_caption": "Felülnézet, szél nélkül. A pont a hívó elefánt, a szaggatott kör a delet mutatja.",
+        "warmer": "100 m magasan ennyivel melegebb a levegő",
+        "warmer_hint": "A talaj menti levegőhöz képest. A mínusz azt jelenti: fent hűvösebb, mint egy napos napon. 1 K egy fok különbség.",
+        "needs": "Ilyen hangosan kell megérkeznie",
+        "needs_hint": "Hogy a másik csorda kihallja a környező zajokból. A kezdeti 47 dB-t úgy választottuk, hogy dél 2,5 km-t adjon. A több zajosabb környezetet vagy gyengébb hallást jelent.",
+        "pitch": "A hívás hangmagassága",
+        "pitch_hint": "14 és 35 Hz közötti hívásokat mértek. Az 500 Hz az emberi hang tartományába esik.",
+        "range": "Hatótávolság",
+        "area": "Terület, ahol hallható",
+        "travel": "Ennyi ideig tart az út odáig",
+        "wave": "Hullámhossz",
+        "limit": "Eddig a szögig marad bent",
+        "fade": "Veszteség a hangárnyékban, messze kint",
+        "status": {
+          "shadow": "Fent hűvösebb a levegő, és a hang elhajlik a talajtól. Ebben a modellben eddig hallható a hívás: {{way}}.",
+          "even": "A levegő mindenütt egyforma meleg, semmi sem hajlítja a hangot. Ebben a modellben eddig hallható a hívás: {{way}}.",
+          "weak": "Fent melegebb levegő van, de ekkora távolságon még nem segít. Ebben a modellben eddig hallható a hívás: {{way}}.",
+          "lid": "A fenti meleg levegő a talaj közelében tartja a laposan induló hangot. Ebben a modellben eddig hallható a hívás: {{way}}. Ez a déli távolság ({{noon}}) szorozva ennyivel: {{times}}."
+        }
+      },
+      "chart": {
+        "level": "Hangerő (dB)",
+        "way": "Távolság (km)",
+        "noon": "Dél, fent 1 K-nel hűvösebb: {{way}}",
+        "even": "Mindenütt egyforma meleg: {{way}}",
+        "night": "Éjszaka, fent 3 K-nel melegebb: {{way}}"
+      },
+      "sweet": {
+        "answer": "Hogyan hívják hát egymást az elefántok kilométerekről? Hangosan, mélyen, és leginkább derült éjszakán. Egy forrás szerint a leghangosabb mért hívás 1 m-ről 117 dB volt. A mély hang szinte semmit sem veszít a levegőben. Éjjel pedig melegebb levegő rétege takarja be a talaj menti hideget.",
+        "lid": "Ez a réteg a trükk. Nélküle a hang minden irányba és fölfelé is szétoszlik, és a távolság minden kétszereződésekor 6 dB vész el. Alatta a laposan induló rész a talaj közelében marad, és már csak oldalra oszlik szét. Ekkor 3 dB a veszteség. Így lesz ebben a modellben a déli 2,5 km-ből éjjel 10 km: négyszer olyan messze, és nagyjából 17-szeres területen. Ehhez a szükséges hangerőt úgy választottuk, hogy dél 2,5 km-t adjon, a 3 K pedig feltevés. 47 helyett 50 dB-lel már csak 2,7-szer olyan messze jutna.",
+        "caption": "Az Ön hívása háromféle levegőben. Szaggatott vonal mutatja, mennyi kell a másik csordának; a pontok azt, meddig ér el. Éjjel az első kilométer után a görbe már csak feleolyan meredeken esik, amíg a hívás mély.",
+        "noise": "Cserébe az éjszaka érzékeny. Ha a hívásnak csak 3 dB-lel hangosabban kell megérkeznie, például mert körben zörög a bozót, a 10 km 5,1 km-re zsugorodik. Délben a 2,5 km-ből csak 1,9 km lesz.",
+        "bass": "És miért a basszusban? Egy ugyanilyen hangos, 500 Hz-es hívás ebben a modellben éjjel 2,5 km-re, délben 1,3 km-re jutna. A levegő jobban elnyeli a magas hangokat, délben pedig a mély hullámok jobban bekúsznak a talaj mentén a hangárnyékba. Itt csak az út számít: az nincs benne, hogy a fül melyik hangmagasságon mennyire jól hall.",
+        "real": "Azt, hogy az elefántok válaszolnak egy hívásra, 2,5 km-ig igazolták; kísérletekből legalább 4 km-re következtettek. A 10 km a szakembereknél is számítás, nem megfigyelés. Azt, hogy az elefántok a levegőhöz igazítják-e a hívásaikat, egy 2018-as tanulmány szerint semmilyen adat nem támasztotta alá.",
+        "links": "Ugyanez egy tó fölött és a tengerben:"
+      },
+      "model": {
+        "intro": "A modell sík, kemény talajú, szélcsendes vidéket vesz. A levegő a talajnál 15 °C-os, hőmérséklete 100 m magasságig egyenletesen változik. Egy elefántokról szóló tanulmány szerint eddig ér az éjszakai réteg.",
+        "even": "Egyenletes levegőben a hangerő a távolsággal csökken, mert a hang szétoszlik; ehhez jön, amit a levegő elnyel. 15 Hz-en ez kilométerenként csak 0,005 dB, 500 Hz-en 2,4 dB. A 117 dB-es hívásból így 3,2 km után 47 dB marad.",
+        "bend": "A hang meleg levegőben gyorsabb, és a hidegebb oldal felé hajlik. Nappal a talaj meleg, fent hűvösebb a levegő: a hang fölfelé hajlik, és a talajnál hangárnyék marad. Derült éjszakákon a talaj lehűti a legalsó levegőt, és a hang visszatér. Namíbiában azt találták, hogy ez a réteg napnyugta előtt alakul ki, és napkeltével bomlik fel.",
+        "limit": "Az marad bent, ami ennél a szögnél laposabban indul. Ha 100 m magasan 3 K-nel melegebb van, ez 5,8°, és ez a hang tizede. A legmeredekebb ilyen sugár 3,9 km után ér vissza a talajra.",
+        "gain": "Ez a tized csak a réteget tölti ki, nem az egész eget. Ennyivel hangosabb ezért a hívás, mint egyenletes levegőben; 10 km-nél ez 10 dB. Levezetett, nem mért érték.",
+        "weak": "A hívó közelében a réteg még nem segít. 3 K-nél csak nagyjából 1 km-től nagyobb G nullánál; addig az oldal úgy számol, mint egyenletes levegőben.",
+        "sources": "1995-ben Michael Garstang és munkatársai pontosabban számoltak, Namíbiában mért levegővel. Náluk a hívás éjjel több mint kétszer olyan messze jut, legmesszebbre egy-két órával napnyugta után, derült, inkább hideg, szélcsendes éjszakákon; ekkor szerintük 10 km-nél több is valószínű. Egy második tanulmány szerint a terület egy nap alatt akár tízszeresére nő és zsugorodik. Mindkettőnek itt csak az összefoglalóját olvastuk."
+      },
+      "computed": {
+        "intro": "Az éjszakához elegendők a fenti képletek. Délben a távolban egy sugár sem éri el a talajt. Mégsincs ott csend: egy hullám a talaj mentén bekúszik az árnyékba.",
+        "share": "A hangnyomás ekkora része van még meg az árnyékban az egyenletes levegőhöz képest. Az összeg 80 tagból áll; messze kint csak az első marad, és a hívás minden kilométeren ugyanannyit veszít, 15 Hz-en és 1 K-nél nagyjából 2,7 dB-lel többet.",
+        "place": "Ilyen mélyen van az árnyékban a másik csorda. A hangmagasság köbgyök alatt áll: a nyolcszor olyan magas hívás messze kint kétszer olyan gyorsan halkul.",
+        "range": "A hatótávolságot kereséssel kapjuk: 1 m és 100 km között 60-szor felezzük a közt, amíg a hívás éppen olyan hangos, amennyire a másik csordának kell.",
+        "assumed": "Két szám feltevés. A 47 dB-t úgy választottuk, hogy dél az igazolt 2,5 km-t adja. Az éjszaka 3 K-je kerek érték. Hogy ebből éppen 10 km lesz, az tehát semmit sem igazol. Egyetlen elefánt hallását mérték meg: 16 Hz-en 65 dB-re volt szüksége. Ezzel a legmélyebb hang csak 400 m-ig hallatszana. Jobban hallanak az elefántok a szabadban, vagy a hívás magasabb hangjait is hallják? A modell ezt nem mondja meg.",
+        "waves": "Ilyen mély hangnál a sugarak csak durva képet adnak: hullámai 22,7 m hosszúak, a réteg alig több mint négy hullám magas. A sugarak helyett hullámokkal végzett számítás 10 km-nél, a talajon 3 dB-lel többet ad, mint ez az oldal.",
+        "left_out": "Nincs a modellben: a puha talaj, a fák és dombok, a szél, amely az egyik irányba viszi a hangot, a másikba nem, a légörvények, a hívás felhangjai, és az, hogy a levegő a talaj közelében változik a legerősebben."
+      },
+      "symbols": {
+        "L": "hangerő a talajon D távolságban",
+        "L1": "a hívás hangereje 1 m-ről, 117 dB",
+        "D": "távolság a hívó elefánttól",
+        "D1": "távolság, ahol a hívást mérik, 1 m",
+        "theta": "a talajjal bezárt legnagyobb szög, amelyet a réteg megtart",
+        "H": "a réteg magassága, 100 m",
+        "R": "sugár, amellyel a levegő a lapos hangsugarat hajlítja",
+        "W": "a hangnyomás árnyékban megmaradó része",
+        "a": "amennyit a levegő méterenként elnyel",
+        "c0": "hangsebesség a talajnál",
+        "cH": "hangsebesség 100 m magasan",
+        "G": "ennyivel hangosabb, mint egyenletes levegőben",
+        "x": "milyen mélyen az árnyékban, mértékegység nélkül",
+        "zn": "állandó számok, az Airy-függvény deriváltjának zérushelyei előjel nélkül: 1,019, 3,248 és így tovább",
+        "i": "a képzetes egység, i² = −1",
+        "f": "a hívás frekvenciája"
+      }
+    },
+    "checks": {
+      "cases": {
+        "elephantcall": {
+          "ear": {
+            "title": "A mért hallás: 398 m",
+            "setting": "Mindenütt egyforma meleg levegő, 16 Hz-es hívás, és a csordának 65 dB kell.",
+            "reads": "A hatótávolságot.",
+            "why": "Az egyenletes levegőben való szétoszlást ellenőrzi: minden kétszereződésnél 6 dB-lel kevesebb. A 65 dB annak az egy elefántnak a hallásküszöbe, amelynek a hallását megmérték."
+          },
+          "fade": {
+            "title": "Veszteség az árnyékban: 11,9 dB kilométerenként",
+            "setting": "100 m magasan 1,69 K-nel hűvösebb, 500 Hz-es hang. A hangsebesség ekkor méterenként 0,01 m/s-mal csökken fölfelé.",
+            "reads": "A veszteséget a hangárnyékban, messze kint.",
+            "why": "A talaj mentén kúszó hullámot egy 1955-ös jelentéssel ellenőrzi. Az puha talajon mérföldenként 44 dB-t ad, keményen 2,3-szer kevesebbet. Saját példája a kemény talajra, 12,5 dB, nem illik ehhez; a mérési táblázata igen."
+          },
+          "top": {
+            "title": "A legmeredekebb bent maradó sugár: 100 m magas",
+            "setting": "100 m magasan 3 K-nel melegebb. A sugár 5,8°-ban indul.",
+            "reads": "A sugár legnagyobb magasságát, 1,97 km után.",
+            "why": "A megrajzolt íveket a törési törvénnyel ellenőrzi: a határsugárnak pontosan a réteg felső szélén kell visszafordulnia.",
+            "step": "A hangsebesség 100 m-en 340,28-ról 342,04 m/s-ra nő. A sugár 340,28 · 100 / 1,767 = 19 260 m. A szög koszinusza 340,28 / 342,04, így R osztva a koszinusszal pontosan 100 m-rel hosszabb R-nél."
+          },
+          "night": {
+            "title": "Éjszaka, 10 km-re: 47,1 dB",
+            "setting": "100 m magasan 3 K-nel melegebb, 15 Hz-es hívás.",
+            "reads": "A hangerőt a talajon 10 km távolságban.",
+            "why": "Azt ellenőrzi, mit ad a réteg. A forrásban minden hang a rétegben marad; itt csak az a rész, amely elég laposan indul.",
+            "step": "10 km-nél 80 dB-lel kevesebb, mint 1 m-nél, marad 37 dB. 5,83° szinusza 0,1015. Szorozva 10 000 m-rel és osztva 100 m-rel 10,15, ez 10,1 dB többlet."
+          },
+          "noon": {
+            "title": "Dél, 10 km-re: 20,6 dB",
+            "setting": "100 m magasan 1 K-nel hűvösebb, 15 Hz-es hívás.",
+            "reads": "A hangerőt a talajon 10 km távolságban.",
+            "why": "A kúszó hullámok összegét ellenőrzi, az oldal 80 zérushelye helyett három, táblázatból vett értékkel.",
+            "step": "A sugár 57 580 m, így x = 3,47. πx gyöke 3,30, az összeg 0,046, tehát W = 0,152. Ez 16,4 dB-lel kevesebb, mint a 37 dB egyenletes levegőben."
+          }
+        }
+      },
+      "symbols": {
+        "elephantcall_L": "hangerő a talajon D távolságban",
+        "elephantcall_L1": "a hívás hangereje 1 m-ről, 117 dB",
+        "elephantcall_D": "távolság a hívó elefánttól",
+        "elephantcall_D1": "távolság, ahol a hívást mérik, 1 m",
+        "elephantcall_theta": "a talajjal bezárt legnagyobb szög, amelyet a réteg megtart",
+        "elephantcall_H": "a réteg magassága, 100 m",
+        "elephantcall_R": "sugár, amellyel a levegő a lapos hangsugarat hajlítja",
+        "elephantcall_W": "a hangnyomás árnyékban megmaradó része",
+        "elephantcall_b": "veszteség az árnyékban kemény talaj fölött",
+        "elephantcall_bs": "veszteség az árnyékban puha talaj fölött"
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "spacethrow": {
+      "names": {
+        "ship": "Nave"
+      },
+      "view_scene": "Una nave spaziale, un’astronauta con i suoi attrezzi e la distanza tra le due",
+      "view_gap": "La distanza dell’astronauta dalla nave nel corso del tempo",
+      "gap": {
+        "axis": "Distanza dalla nave in m",
+        "caption": "Tempo dal primo lancio. Ogni punto è un lancio: lì la linea si piega."
+      },
+      "at": {
+        "adrift": "Un’astronauta si è staccata dalla nave e va lentamente alla deriva. Attorno a lei non c’è nulla a cui aggrapparsi o da cui spingersi. Però ha con sé degli attrezzi.",
+        "guess": "Ogni dieci secondi può lanciare un attrezzo. In quale verso deve volare perché lei arrivi alla nave, e ne basta uno solo?"
+      },
+      "play": {
+        "title": "Ritorno alla nave",
+        "hint": "Scelga il verso del lancio, indovini che cosa succederà e poi avvii. Il primo lancio parte subito.",
+        "way": "Lei lancia",
+        "way_away": "lontano dalla nave",
+        "way_towards": "verso la nave",
+        "tools": "Numero di attrezzi",
+        "tools_hint": "Li lancia uno dopo l’altro, ogni dieci secondi. Questo ritmo è un’ipotesi.",
+        "tool": "Massa di un attrezzo",
+        "tool_hint": "Tre da 4 kg pesano insieme più o meno come la borsa degli attrezzi da 13 kg che nel 2008 si perse nel vuoto presso la stazione spaziale.",
+        "throw": "Velocità del lancio",
+        "throw_hint": "La velocità con cui l’attrezzo si allontana da lei dopo il lancio. I 5 m/s vengono da un esercizio di un libro di testo. Con guanti rigidi potrebbe essere meno.",
+        "drift": "Velocità con cui si allontana",
+        "drift_hint": "La velocità con cui lascia la nave prima del primo lancio. Un lavoro nell’archivio della NASA indica 0,76 m/s come velocità possibile.",
+        "gap": "Distanza iniziale",
+        "gap_hint": "Dalla nave fino a lei al primo lancio.",
+        "astronaut": "Massa con la tuta",
+        "astronaut_hint": "Senza gli attrezzi. 225 kg sono una persona di 80 kg (ipotesi) nella tuta della stazione spaziale, di 145 kg.",
+        "caption": "La freccia sopra di lei mostra in quale verso si muove; quella colorata accanto a lei, subito dopo ogni lancio, in quale verso vola l’attrezzo. Nave, astronauta e attrezzi sono disegnati più grandi di quanto vorrebbe la distanza.",
+        "first_tile": "Velocità data dal primo lancio",
+        "gain_tile": "Velocità data da tutti i lanci",
+        "bundle_tile": "Tutto in un lancio, stessa velocità di lancio",
+        "same_work_tile": "Tutto in un lancio, lavoro di un lancio singolo",
+        "limit_tile": "Stessa massa in infinite particelle",
+        "home_speed_tile": "Velocità verso la nave dopo tutti i lanci",
+        "home_tile": "Alla nave dopo",
+        "status": {
+          "guess": "Si allontana dalla nave. Che cosa succede quando lancia?",
+          "guess_still": "Fluttua immobile accanto alla nave. Che cosa succede quando lancia?",
+          "thrown": "Lanciati: {{thrown}} su {{tools}}.",
+          "leaving": "Si allontana dalla nave.",
+          "coming": "Si avvicina alla nave.",
+          "standing": "È ferma.",
+          "home": "Dopo {{seconds}} s è alla nave.",
+          "turned": "Si muove verso di essa dal lancio numero {{number}}.",
+          "late": "Si avvicina alla nave, ma troppo lentamente: supponiamo che le resti solo la riserva della tuta, che dopo {{minutes}} min è finita.",
+          "lost": "Ha lanciato tutto e si allontana ancora dalla nave.",
+          "stands": "Ha lanciato tutto ed è ferma. Così non arriverà alla nave."
+        }
+      },
+      "sweet": {
+        "answer": "Lontano dalla nave. Ciò che lancia la spinge nel verso opposto. Non le servono né un appoggio né l’aria, solo qualcosa di cui possa disfarsi. Con i valori iniziali il primo lancio la frena soltanto; è il secondo a farla tornare indietro.",
+        "parts": "Uno dopo l’altro o tutto in una volta? A parità di velocità di lancio cambia poco: tre lanci danno 0,258 m/s, uno solo con tutto dà 0,253 m/s. Ma se nel lancio grande mette solo il lavoro di uno singolo, il pesante fagotto vola più piano e a lei restano 0,149 m/s.",
+        "jet": "Rende di più ciò che parte più veloce. Lo zaino di soccorso della NASA cambia la velocità di circa 3 m/s con 1,4 kg di azoto. Gli stessi 1,4 kg lanciati a mano a 5 m/s ne darebbero solo circa un centesimo. Sullo stesso principio vola un razzo:"
+      },
+      "model": {
+        "intro": "In questo modello dall’esterno non agisce alcuna forza. Allora la quantità di moto dell’insieme, massa per velocità, resta sempre uguale. Se l’attrezzo ne riceve in un verso, lei ne riceve altrettanta nell’altro.",
+        "one": "Questa è la velocità che le dà un lancio. Poiché lei è molto più pesante dell’attrezzo, è piccola: con i valori iniziali il primo lancio dà 0,084 m/s, meno degli 0,1 m/s con cui si allontana.",
+        "lighter": "Dopo ogni lancio è un po’ più leggera, e il successivo le dà un po’ di più: 0,084, 0,086 e 0,087 m/s.",
+        "sum": "Se lancia lontano dalla nave, tutti i lanci si sommano e si sottrae la velocità con cui si allontanava. Con i valori iniziali restano 0,158 m/s verso la nave.",
+        "time": "Tanto dura il resto del tragitto dopo l’ultimo lancio. Con i valori iniziali mancano allora 9,45 m, cioè 60 s, e con i 20 s fino all’ultimo lancio 80 s.",
+        "together": "Il centro di massa comune dell’astronauta e degli attrezzi non si accorge di nulla. Continua ad allontanarsi dalla nave a 0,1 m/s.",
+        "real": "Le vere astronaute sono assicurate a un cavo. Se il cavo non tenesse, alla stazione spaziale portano un piccolo zaino a getti di gas, SAFER. Finora non è mai servito in un’emergenza. Sa anche fermare il capitombolo provocato da un lancio che non passa per il centro di massa e che qui manca. Se si allontana a 0,76 m/s, tre attrezzi non bastano. Dieci da 4 kg nel modello la riporterebbero indietro in 15 min.",
+        "docking_link": "Il modello vale lontano da ogni pianeta. In orbita attorno alla Terra il percorso si incurva: dopo 80 s senza spinta lo scarto arriva fino al 9 % del tragitto, e più tardi è molto maggiore. Come si arriva laggiù:",
+        "boatwalk_link": "Anche in barca ci si spinge via da soli quando ci si mette a camminare:"
+      },
+      "computed": {
+        "steps": "Tra due lanci tutto si muove in linea retta a velocità costante. La pagina unisce i tratti da un lancio all’altro, senza passi di tempo.",
+        "limit": "Da questa massa, a questa velocità di lancio, non si ricava di più, nemmeno in infinite particelle. È l’equazione del razzo. Con i valori iniziali sono 0,260 m/s, appena più che con tre lanci.",
+        "work": "Questo è il lavoro di un lancio. Per un attrezzo sono 49 J con i valori iniziali. Con lo stesso lavoro tutti e tre insieme partono a soli 2,9 m/s.",
+        "sources": "Distanza, allontanamento e velocità di lancio iniziali vengono da un esercizio di un libro di testo, la massa della tuta e la riserva di 30 min da Wikipedia. Che le resti solo questa riserva è un’ipotesi; di norma la tuta dura circa 8 ore. Non abbiamo trovato misure di un vero lancio nello spazio: gli esempi verificano il modello, non un salvataggio.",
+        "left_out": "Sono tralasciati: il capitombolo, l’orbita, il cavo e i getti di gas, l’attrazione della nave, e il fatto che le cose pesanti lasciano la mano più lentamente di quelle leggere. Tutto avviene su una retta. Se lancia verso la nave, l’attrezzo la colpirebbe; manca anche questo."
+      },
+      "symbols": {
+        "dv": "variazione della sua velocità con un lancio",
+        "u": "velocità del lancio, vista da lei",
+        "m": "massa di un attrezzo",
+        "M": "massa di lei e di tutto ciò che ha ancora prima del lancio",
+        "v": "la sua velocità verso la nave dopo tutti i lanci",
+        "M_first": "massa di lei e di tutti gli attrezzi all’inizio",
+        "v0": "velocità con cui si allontana all’inizio",
+        "t": "tempo dall’ultimo lancio fino alla nave",
+        "d": "distanza dalla nave all’ultimo lancio",
+        "vinf": "velocità data da infiniti piccoli lanci",
+        "M1": "massa di lei senza attrezzi",
+        "W": "lavoro di un lancio",
+        "m_thrown": "massa che viene lanciata"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacethrow": {
+          "exercise": {
+            "title": "Ritorno con una borsa di 10 kg: 22,5 s",
+            "setting": "100 kg con la borsa, a 10 m dalla nave, in allontanamento a 0,1 m/s. La borsa vola a 5 m/s vista dalla nave; vista da lei sono 5,44 m/s.",
+            "reads": "La quantità di moto prima del lancio è uguale a quella di borsa e astronauta dopo. Se ne ricava la sua velocità e, con la distanza, il tempo.",
+            "why": "Verifica il tempo fino alla nave con un solo lancio. A mano: (50 − 10)/90 = 0,444 m/s, quindi 22,5 s per 10 m.",
+            "step": "Il libro pone solo l’esercizio, senza soluzione. Intendiamo i 100 kg con la borsa e i 5 m/s visti dalla nave. Il tempo segue allora dalla conservazione della quantità di moto."
+          },
+          "minutes": {
+            "title": "200 m prima che finisca l’aria: 225 s",
+            "setting": "80 kg senza la cassetta degli attrezzi, a 200 m dalla stazione, ferma. La cassetta di 10 kg vola via a 8 m/s, vista da lei.",
+            "reads": "Prima la quantità di moto è zero. Lei ne riceve quindi quanto la cassetta, nel verso opposto. La soluzione dell’esercizio dà 0,89 m/s e 225 s.",
+            "why": "Verifica un secondo esercizio, con un tragitto lungo. A mano: 8 · 10/90 = 0,889 m/s, quindi 225 s per 200 m. Sono 3,75 min; i 4 min d’aria dell’esercizio bastano."
+          },
+          "momentum": {
+            "title": "La quantità di moto dell’insieme resta: 23,7 kg·m/s",
+            "setting": "L’inizio della pagina, 25 s dopo il primo lancio. Tutti e tre gli attrezzi sono in viaggio.",
+            "reads": "Prima, tutti i 237 kg si allontanano dalla nave a 0,1 m/s. Dopo i lanci, attrezzi e astronauta hanno insieme la stessa quantità di moto.",
+            "why": "Verifica le posizioni che la pagina disegna: da due posizioni a 1 s di distanza si ricavano tutte e quattro le velocità. A mano: 237 · 0,1 = 23,7 kg·m/s."
+          },
+          "limit": {
+            "title": "Più di 0,260 m/s non si ottiene",
+            "setting": "12 kg divisi in 10 000 parti, lanciate ciascuna a 5 m/s. L’astronauta ha 225 kg.",
+            "reads": "Molti piccoli lanci si avvicinano all’equazione del razzo.",
+            "why": "Verifica la somma dei lanci. A mano: 5 · ln(237/225) = 0,260 m/s. Nemmeno 10 000 lanci sono infiniti, perciò mancano circa tre milionesimi."
+          },
+          "work": {
+            "title": "Tutto in una volta, lavoro di un lancio: 0,149 m/s",
+            "setting": "L’inizio della pagina. I tre attrezzi volano insieme, lanciati con il lavoro di un solo lancio.",
+            "reads": "La fonte calcola con il lavoro per massa che vola via. Qui 49,2 J si ripartiscono su 12 kg.",
+            "why": "Verifica il confronto con un solo grande lancio. A mano: il fagotto parte a 2,94 m/s, per 12/237 fanno 0,149 m/s.",
+            "step": "La fonte dà la formula per un pezzo di carburante. Il lavoro di un lancio singolo segue dalla stessa formula con 4 kg e 5 m/s."
+          }
+        }
+      },
+      "symbols": {
+        "spacethrow_M": "massa di tutto prima del lancio",
+        "spacethrow_v0": "velocità con cui tutto si allontana all’inizio",
+        "spacethrow_m": "massa di un attrezzo",
+        "spacethrow_w": "velocità dell’attrezzo, vista dalla nave",
+        "spacethrow_v": "velocità dell’astronauta verso la nave",
+        "spacethrow_d": "distanza dalla nave",
+        "spacethrow_t": "tempo fino alla nave",
+        "spacethrow_p": "quantità di moto dell’insieme, contata in allontanamento dalla nave",
+        "spacethrow_ws": "velocità dei tre attrezzi, in allontanamento dalla nave",
+        "spacethrow_M1": "massa dell’astronauta senza attrezzi",
+        "spacethrow_vinf": "velocità data da infiniti piccoli lanci",
+        "spacethrow_u": "velocità del lancio, vista da lei",
+        "spacethrow_dv": "variazione della sua velocità",
+        "spacethrow_veff": "velocità che corrisponde al lavoro per massa lanciata",
+        "spacethrow_B": "massa di tutti gli attrezzi",
+        "spacethrow_W": "lavoro di un lancio singolo"
+      }
+    }
+  }
+}

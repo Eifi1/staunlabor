@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "bikecomputer": {
+      "at": {
+        "bicycle": "Su un raggio c’è un piccolo magnete, sulla forcella un interruttore. A ogni giro della ruota il magnete passa una volta davanti all’interruttore, e il piccolo computer sul manubrio riceve un clic. Altro non viene a sapere.",
+        "here": "Qui una bici viaggia a velocità costante, frena e si ferma. Lei guarda il computer fare i conti, monta altri pneumatici, inserisce la circonferenza sbagliata e gli fa misurare il tempo tra i clic o contare i clic."
+      },
+      "view_wheel": "La ruota anteriore con magnete e interruttore, accanto il display del computer",
+      "view_ride": "L’intera corsa: velocità reale, display e clic nel tempo",
+      "view_methods": "Che cosa può mostrare il display a ogni velocità se misura o se conta",
+      "play": {
+        "title": "Andare, frenare, fermarsi",
+        "hint": "Scelga pneumatico, circonferenza inserita e velocità. Il display dispone solo dei clic e di quella circonferenza.",
+        "caption": "La ruota anteriore a mezza velocità. In alto a destra, ingrandito, l’interruttore sulla forcella: si chiude finché il magnete gli sta accanto.",
+        "open": "interruttore aperto",
+        "closed": "chiuso: clic",
+        "display": "display",
+        "truly": "in realtà",
+        "method": "Il computer",
+        "method_time": "misura il tempo",
+        "method_count": "conta i clic",
+        "gate": "Conta per",
+        "tyre": "Pneumatico (larghezza-cerchio in mm)",
+        "correct": "Correggi",
+        "entered": "Circonferenza inserita",
+        "entered_hint": "Quanto avanza la ruota in un giro secondo il computer. La tacca indica la circonferenza dello pneumatico scelto.",
+        "speed": "Velocità prima di frenare",
+        "speed_hint": "La bici va a questa velocità per quattro secondi, poi frena.",
+        "clock": "Momento della corsa",
+        "clock_hint": "Scorra lungo la corsa. Intanto il movimento si ferma.",
+        "period": "Tempo tra due clic",
+        "error": "Errore dovuto alla circonferenza",
+        "hundred": "Conta per 100 km reali",
+        "step": "Un clic in più aggiunge",
+        "patience": "Aspetta il clic successivo",
+        "stop": "La bici è ferma dopo",
+        "zero": "Il display resta a 0 dopo",
+        "status": {
+          "slow": "Andatura costante a {{truly}} km/h: al computer risultano meno di 4,0 km/h e mostra 0.",
+          "right": "Andatura costante: un clic ogni {{period}} s, {{metres}} m ogni volta. Fanno {{display}} km/h, ed è proprio la velocità della bici.",
+          "close": "La circonferenza inserita è sbagliata del {{error}} %. Sul display arrotondato non si vede: {{display}} km/h.",
+          "high": "La circonferenza inserita è troppo grande: il display dice {{display}} invece di {{truly}} km/h, il {{error}} % in più.",
+          "low": "La circonferenza inserita è troppo piccola: il display dice {{display}} invece di {{truly}} km/h, il {{error}} % in meno.",
+          "jump": "Numero di clic in {{gate}} s: {{fewest}} o {{most}}. Il display può dire solo {{low}} o {{high}} km/h; la bici va a {{truly}}.",
+          "even": "Numero di clic in {{gate}} s: sempre {{most}}. Il display dice {{high}} km/h; la bici va a {{truly}}.",
+          "lag": "Dopo la frenata la bici è ferma, e solo {{lag}} s più tardi il display resta a 0."
+        }
+      },
+      "chart": {
+        "axis": "secondi dall’inizio",
+        "caption": "Tra due clic (trattini in basso) il display non cambia, anche se la bici va già molto più piano. La linea tratteggiata è il momento mostrato in alto."
+      },
+      "model": {
+        "answer": "La bici non sa nulla della velocità. Si accorge solo quando la ruota ha fatto un altro giro. A ogni giro la ruota srotola la propria circonferenza sulla strada, cioè una distanza nota. Distanza diviso tempo è la velocità.",
+        "switch": "L’interruttore è spesso un contatto reed: due sottili lamelle di metallo in un tubetto di vetro che nel campo del magnete si attraggono e si toccano. Altri sensori sentono il campo magnetico senza parti in movimento:",
+        "rule": "La velocità mostrata è la circonferenza inserita, divisa per il tempo tra due clic.",
+        "example": "Una ruota con pneumatico da 25 mm avanza di 2,105 m in un giro. Se fa clic ogni 0,379 s, la bici va a 20 km/h.",
+        "share": "Se in realtà la ruota avanza di un’altra lunghezza, il display sbaglia esattamente di quella proporzione, a ogni velocità e su ogni distanza.",
+        "tyre": "Chi passa da pneumatici da 25 a 28 mm senza inserire nulla avanza di 2,136 m per clic, e il computer continua a calcolare con 2,105. Mostra 19,7 invece di 20 km/h e per 100 km ne conta solo 98,5.",
+        "tables": "Di solito la circonferenza si legge in una tabella. Due tabelle pubblicate danno allo stesso pneumatico da 25 mm 2105 e 2146 mm, quasi il 2 % di differenza. Quanto avanza davvero la ruota dipende anche dalla pressione e dal peso della persona. Lo sa con esattezza chi sale in sella, fa rotolare la ruota di un giro in linea retta e misura la distanza.",
+        "silence": "Tra due clic il computer non sa nulla. E quando la bici è ferma non arriva più alcun clic, nemmeno uno che dica «alt». Può solo aspettare. Più dura il silenzio, più lenta deve essere stata la ruota dopo l’ultimo clic.",
+        "wait": "Dopo quest’attesa la ruota è stata in media più lenta della velocità minima mostrata dal computer. Allora mostra 0.",
+        "lag": "Per il suo ciclocomputer Velo 9 CatEye indica 4,0 km/h come velocità minima sopra lo zero. La pagina usa questo valore e con questa ruota aspetta 1,9 s. Se qui la bici frena da 20 km/h, è già ferma e il display dice ancora 11,3 km/h per 0,66 s: la velocità dell’ultimo giro intero.",
+        "count": "L’altra via: contare i clic per un tempo fisso. Il numero di clic per la circonferenza, diviso per il tempo di conteggio, dà di nuovo una velocità, ma solo a clic interi.",
+        "real": "I produttori dicono di rado che cosa fa un certo computer tra due clic. Potrebbe anche fare la media su più giri: il display tremerebbe meno e ritarderebbe di più. La pagina mostra le due vie più semplici.",
+        "gps": "Un apparecchio con GPS fa a meno della circonferenza. Trova la propria posizione dai segnali dei satelliti:"
+      },
+      "computed": {
+        "ride": "La corsa è inventata: quattro secondi a velocità costante, poi la bici frena a 2 m/s² fino a fermarsi, 16 s in tutto. Anche prima andava alla stessa velocità. L’ultimo clic prima dell’inizio risale a mezzo giro prima.",
+        "reads": "A ogni clic corrisponde una distanza percorsa. Da questa segue il momento: a velocità costante con una divisione, in frenata con la formula dello spazio di frenata.",
+        "display": "Il display nasce dai momenti dei clic: misurando, un nuovo numero a ogni clic e uno 0 dopo l’attesa; contando, un nuovo numero alla fine di ogni tempo di conteggio. Il browser lo calcola senza passi temporali.",
+        "left_out": "Non calcolati: un interruttore che rimbalza o perde un clic, ruote bloccate che slittano, una traiettoria a zigzag, la finezza dell’orologio e come cambia la circonferenza con la pressione e il carico. La frenata, i tempi di conteggio e il momento del primo clic sono ipotesi."
+      },
+      "sweet": {
+        "trick": "La via più ovvia sarebbe contare i clic: tanti in un secondo, per la circonferenza. Ma i clic sono solo interi. A 20 km/h sono 2 o 3 in un secondo, e il display salterebbe tra 15,2 e 22,7 km/h. Perciò si rovescia la domanda: non quanti clic in un secondo, ma quanto tempo per un clic. Un orologio divide molto più finemente di una manciata di clic.",
+        "axis": "velocità reale (km/h)",
+        "timed": "tempo misurato",
+        "counted": "contando 1 s",
+        "caption": "Un computer che conta per un secondo può mostrare solo i gradini orizzontali. I punti: le due possibilità a 20 km/h.",
+        "longer": "Contare più a lungo rende i gradini più fini e il display più lento. Con 5 s i gradini sono di 1,5 km/h, ma quando la bici ha frenato da 20 km/h, nel modello passano ancora 8,2 s prima che il display resti a 0."
+      },
+      "symbols": {
+        "V": "velocità mostrata",
+        "Cset": "circonferenza inserita",
+        "T": "tempo tra due clic",
+        "v": "velocità reale",
+        "C": "circonferenza reale: avanzamento per giro",
+        "tw": "attesa fino allo 0",
+        "Vmin": "velocità minima mostrata",
+        "n": "numero di clic nel tempo di conteggio",
+        "G": "tempo di conteggio",
+        "sn": "distanza percorsa al clic",
+        "tn": "momento del clic",
+        "nth": "numero d’ordine del clic",
+        "tb": "inizio della frenata, 4",
+        "a": "decelerazione in frenata, 2"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bikecomputer": {
+          "ticks": {
+            "title": "Due marche temporali di un sensore senza fili",
+            "setting": "Una circonferenza di 210,5 cm; tra due clic passano 388 tic da 1/1024 s.",
+            "reads": "La formula del produttore del chip dà 20,0 km/h.",
+            "why": "Verifica la regola di base sui clic della pagina."
+          },
+          "tables": {
+            "title": "Due tabelle, uno pneumatico",
+            "setting": "La ruota avanza di 2105 mm (CatEye), sono inseriti 2146 mm (Wikipedia in tedesco).",
+            "reads": "2146 diviso 2105: 1,95 % in più.",
+            "why": "Verifica l’errore dovuto alla circonferenza. Rientra nell’uno o due per cento citato per le tabelle."
+          },
+          "course": {
+            "title": "Corretto su un percorso misurato",
+            "setting": "Pneumatico da 28 mm, 2136 mm, nel computer ancora 2105 mm; 100 km percorsi.",
+            "reads": "Distanza reale diviso distanza mostrata, per la vecchia circonferenza: 2136 mm.",
+            "why": "Verifica la distanza contata: la correzione deve restituire la vera circonferenza."
+          },
+          "slowest": {
+            "title": "La velocità minima",
+            "setting": "Una ruota da 2,155 m e la velocità minima del Velo 9 di CatEye, 4,0 km/h.",
+            "reads": "Un giro dura allora 1,94 s.",
+            "why": "Verifica quanto a lungo il computer aspetta un clic.",
+            "step": "Circonferenza diviso velocità, con 4,0 km/h come 4000 m in 3600 s. Che il computer aspetti proprio questo tempo è la nostra lettura del dato del produttore."
+          },
+          "whole": {
+            "title": "Un clic in più",
+            "setting": "Una ruota da 2,105 m, conteggio di un secondo.",
+            "reads": "Un clic in più significa 7,578 km/h in più.",
+            "why": "Verifica i gradini del conteggio.",
+            "step": "Contando, il numero è incerto fino a un clic. Un clic vale 2,105 m, quindi in un secondo 2,105 m/s."
+          },
+          "standstill": {
+            "title": "Il display è in ritardo",
+            "setting": "Frenata da 20 km/h, circonferenza di 2,105 m inserita correttamente.",
+            "reads": "Il display va a 0 0,66 s dopo l’arresto.",
+            "why": "Verifica insieme clic, frenata e attesa.",
+            "step": "Calcolato a ritroso dall’arresto: il resto del percorso dopo l’ultimo clic richiede 1,23 s, l’attesa è di 1,89 s; rimane la differenza."
+          }
+        }
+      },
+      "symbols": {
+        "bikecomputer_V": "velocità mostrata",
+        "bikecomputer_Cset": "circonferenza inserita",
+        "bikecomputer_tw": "attesa fino allo 0",
+        "bikecomputer_C": "circonferenza reale: avanzamento per giro",
+        "bikecomputer_Vmin": "velocità minima mostrata",
+        "bikecomputer_G": "tempo di conteggio",
+        "bikecomputer_a": "decelerazione in frenata, 2",
+        "bikecomputer_e": "errore del display, come proporzione",
+        "bikecomputer_C1": "circonferenza corretta",
+        "bikecomputer_d": "distanza reale",
+        "bikecomputer_dshown": "distanza mostrata",
+        "bikecomputer_dV": "gradino del display",
+        "bikecomputer_dt": "tempo dall’arresto allo 0",
+        "bikecomputer_x": "percorso dall’ultimo clic all’arresto"
+      }
+    }
+  }
+}

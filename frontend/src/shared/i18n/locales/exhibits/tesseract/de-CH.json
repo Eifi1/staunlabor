@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "tesseract": {
+      "view_shadow": "Der Schatten des vierdimensionalen Würfels: 16 Ecken und 32 Kanten im Raum, zwei seiner acht Würfel gefärbt, A und B",
+      "view_sheet": "Ein gewöhnlicher Würfel unter demselben Licht und sein flacher Schatten auf einem Blatt",
+      "view_trick": "Die Grösse der Schatten von A und B über einer halben Drehung: A beginnt gross, geht bei 70.5° durch null und endet klein; B umgekehrt",
+      "at": {
+        "shadow": "Unter einer Lampe wirft ein Würfel aus Draht einen flachen Schatten auf den Tisch: ein Quadrat im Quadrat. Ein Würfel mit einer Richtung mehr als unsere drei würfe seinen Schatten in den Raum: einen Würfel im Würfel.",
+        "here": "Einen solchen Körper hat niemand. Rechnen lässt sich mit ihm aber wie mit einem gewöhnlichen. Hier drehen Sie ihn unter der Lampe und gehen um seinen Schatten herum. Zwei seiner acht Würfel sind gefärbt und heissen A und B."
+      },
+      "play": {
+        "title": "Den Körper unter der Lampe drehen",
+        "hint": "Drehen Sie den Körper und schauen Sie auf A: Aus dem äusseren Würfel wird der innere. «A flach» hält in dem Augenblick an, in dem sein Schatten keinen Inhalt hat.",
+        "start": "Drehen",
+        "flatten": "A flach",
+        "pose": "Unter der Lampe liegt",
+        "poses": {
+          "cell": "ein Würfel",
+          "face": "eine Fläche",
+          "edge": "eine Kante",
+          "corner": "eine Ecke"
+        },
+        "light": "Licht",
+        "lights": {
+          "lamp": "Lampe",
+          "sun": "Sonne"
+        },
+        "turn": "Drehung",
+        "turn_hint": "Dreht den Körper in der Ebene aus x und w, der vierten Richtung. y und z bleiben, wie sie sind.",
+        "second": "Zweite Drehung",
+        "second_hint": "Dreht danach in der Ebene aus y und w.",
+        "third": "Dritte Drehung",
+        "third_hint": "Dreht zuletzt in der Ebene aus z und w. Der gewöhnliche Würfel hat diese Drehung nicht.",
+        "lamp": "Abstand der Lampe in Kanten",
+        "lamp_hint": "Von der Mitte des Körpers aus gemessen. Je näher die Lampe, desto kleiner ist zu Beginn der innere Würfel gegen den äusseren.",
+        "yaw": "Um den Schatten herumgehen",
+        "yaw_hint": "Dreht nur Ihren Blick. Am Schatten ändert sich nichts.",
+        "caption_shadow": "Der Schatten ist ein Körper im Raum, hier von der Seite gesehen. Dicke Kanten gehören zu A und B, dünne verbinden die beiden.",
+        "caption_sheet": "Dasselbe eine Richtung tiefer: ein gewöhnlicher Würfel unter demselben Licht und sein flacher Schatten. A und B sind hier zwei seiner Flächen.",
+        "a_tile": "Schatten von A (der Würfel selbst: 1)",
+        "b_tile": "Schatten von B (der Würfel selbst: 1)",
+        "whole_tile": "Ganzer Schatten",
+        "facing_tile": "Dem Licht zugewandte Würfel, von 8",
+        "status": {
+          "a_outside": "A liegt aussen, B steckt darin. Ihre Schatten haben den Inhalt {{a}} und {{b}}, obwohl beide Würfel gleich gross sind: B ist nur weiter von der Lampe weg.",
+          "b_outside": "Jetzt liegt B aussen, und A steckt darin. A hat nur noch den Inhalt {{a}}, B hat {{b}}. A ist umgestülpt: Links und rechts sind vertauscht.",
+          "flat_a": "Der Schatten von A ist flach: Die Lampe liegt im Raum von A. Ein Stück weiter ist er sein eigenes Spiegelbild.",
+          "flat_b": "Der Schatten von B ist flach: Die Lampe liegt im Raum von B. Ein Stück weiter ist er sein eigenes Spiegelbild.",
+          "a_front": "A ist der Lampe zugewandt, B abgewandt. Ihre Schatten haben den Inhalt {{a}} und {{b}}.",
+          "b_front": "B ist der Lampe zugewandt, A abgewandt. Die Schatten von A und B haben den Inhalt {{a}} und {{b}}.",
+          "aside": "A und B sind beide von der Lampe abgewandt. Ihre Schatten haben den Inhalt {{a}} und {{b}}; der Lampe zugewandt sind jetzt andere Würfel.",
+          "sun_same": "Im Sonnenlicht decken sich die Schatten von A und B genau, beide mit dem Inhalt {{a}}. Welcher Würfel der Sonne näher ist, sieht man nicht.",
+          "sun_apart": "Im Sonnenlicht sind die Schatten von A und B gleich gross, mit dem Inhalt {{a}}, aber verschoben.",
+          "sun_flat": "Das Sonnenlicht streift genau an A und B entlang. Beide Schatten sind flach."
+        }
+      },
+      "model": {
+        "body": "Eine Strecke, quer verschoben, gibt ein Quadrat. Ein Quadrat, quer verschoben, gibt einen Würfel. Verschiebt man den Würfel noch einmal, im rechten Winkel zu allen drei Richtungen, entsteht der vierdimensionale Würfel, der Tesserakt. Seine vierte Richtung w ist hier eine Richtung im Raum, nicht die Zeit.",
+        "count": "So viele Teile der Dimension m hat ein Würfel der Dimension n. Für n = 4 sind es 16 Ecken, 32 Kanten, 24 Quadrate und 8 Würfel.",
+        "turning": "In unserem Raum dreht sich ein Körper um eine Achse, und alles bewegt sich in Ebenen quer dazu. In vier Dimensionen bleibt bei einer einfachen Drehung statt der Achse eine ganze Ebene liegen.",
+        "turn": "Die erste Drehung mischt x und w. y und z bleiben, wie sie sind. Die zweite mischt ebenso y mit w, die dritte z mit w.",
+        "light": "Die Lampe steht in der Richtung w über der Mitte des Körpers. Der Schatten fällt in den Raum durch die Mitte, wo w null ist. Läge dieser Raum tiefer, wäre der Schatten nur grösser. Alle Längen sind in Kanten des Würfels gemessen.",
+        "shadow": "Ähnliche Dreiecke: Eine Ecke, die näher bei der Lampe liegt, rückt im Schatten weiter nach aussen.",
+        "nested": "Zu Beginn liegt A eine halbe Kante über der Mitte, B eine halbe darunter. Steht die Lampe 1.5 Kanten hoch, ist die Kante des inneren Würfels halb so lang wie die des äusseren.",
+        "inside_out": "Die übrigen sechs Würfel sind zu Beginn sechs Pyramidenstümpfe zwischen dem grossen und dem kleinen. Auch sie sind in Wirklichkeit lauter gleiche Würfel. Beim Drehen wird der Schatten von A zuerst flach, dann ein solcher Stumpf und schliesslich der innere Würfel.",
+        "flat": "Bei dieser Drehung liegt die Lampe genau im Raum von A, wie ein Auge, das ein Blatt Papier von der Kante her sieht. Bei D = 1.5 sind das 70.5°. Die Formel gilt, wenn die zweite und die dritte Drehung null sind."
+      },
+      "computed": {
+        "solved": "Die Seite rechnet mit fertigen Formeln, ohne Zeitschritte. Sie dreht 16 Ecken, bestimmt ihre Schatten und zieht die 32 Kanten dazwischen. Der Schatten jedes der acht Würfel wird in sechs Tetraeder zerlegt, und daraus folgt sein Inhalt. Die Würfel, die dem Licht zugewandt sind, füllen den ganzen Schatten genau einmal.",
+        "sun": "Im Sonnenlicht wird der Inhalt des ganzen Schattens so einfach. Jeder Summand ist der Schatten eines Paars gegenüberliegender Würfel.",
+        "bodies": "Liegt ein Würfel unter der Sonne, ist der Schatten selbst ein Würfel mit dem Inhalt 1. Bei einer Fläche ist er ein Quader mit 1.41, bei einer Kante eine sechseckige Säule mit 1.73. Bei einer Ecke ist er ein Rhombendodekaeder mit 2, und das ist im Sonnenlicht der grösste.",
+        "left_out": "Weggelassen ist, was eine echte Lampe hat: ihre Grösse, ihre Helligkeit und unscharfe Ränder. Dass Licht auch in vier Dimensionen geradeaus liefe, ist angenommen. Die Seite zeigt Geometrie, keinen Körper, den jemand bauen könnte."
+      },
+      "sweet": {
+        "answer": "Den Körper selbst kann niemand sehen, wohl aber seinen Schatten. Zu Beginn ist das ein kleiner Würfel in einem grossen, Ecke mit Ecke verbunden. Es stecken acht gleich grosse Würfel darin. Dass sie verschieden gross und schief aussehen, kommt nur vom Schattenwurf.",
+        "sheet": "Der gewöhnliche Würfel macht es vor. Auch in seinem Schatten liegt ein kleines Quadrat in einem grossen. Das kleine gehört aber zu einer gleich grossen Fläche, die weiter von der Lampe weg ist. «Innen» heisst in diesem Schatten «weiter weg». Nach einer halben Drehung haben die beiden den Platz getauscht.",
+        "flat": "Beim Tauschen reisst nichts. Der Schatten von A wird immer dünner, ist einmal ganz flach und geht auf der anderen Seite als sein eigenes Spiegelbild wieder auf. Aus einem rechten Handschuh würde ein linker. Der Körper selbst bleibt dabei starr.",
+        "screen": "Auf dem Bildschirm sehen Sie übrigens den Schatten noch einmal flach gemacht. Darum hilft es, um ihn herumzugehen.",
+        "necker_link": "Auch zwölf flache Linien lassen offen, was vorn und was hinten ist:",
+        "rupert_link": "Was die Schatten eines gewöhnlichen Würfels sonst noch verraten:"
+      },
+      "trick": {
+        "size": "Schatten (der Würfel selbst: 1)",
+        "turn": "Drehung",
+        "away": "von der Lampe abgewandt",
+        "flat": "{{name}} flach: {{deg}}°",
+        "caption": "Die Lampe steht 1.5 Kanten hoch. Wo eine Kurve durch null geht, stülpt sich der Schatten um. Unter null zählt der Inhalt negativ."
+      },
+      "symbols": {
+        "E": "Anzahl der Teile",
+        "n": "Dimension des Würfels",
+        "m": "Dimension der gezählten Teile: 0 für Ecken, 1 für Kanten, 2 für Flächen, 3 für Würfel",
+        "x": "Ort in der ersten Richtung, in Kanten",
+        "w": "Ort in der vierten Richtung, zur Lampe hin, in Kanten",
+        "turned": "dieselben Orte nach der Drehung",
+        "alpha": "Winkel der ersten Drehung",
+        "XYZ": "Ort des Schattens, in Kanten",
+        "xyz": "Ort in unseren drei Richtungen, in Kanten",
+        "D": "Abstand der Lampe von der Mitte, in Kanten",
+        "k": "Kante des inneren Würfels, geteilt durch die des äusseren",
+        "V": "Inhalt des ganzen Schattens, der Würfel selbst hat 1",
+        "u": "wie weit die Richtung zur Sonne entlang jeder der vier Kantenrichtungen zeigt; ihre Länge ist 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tesseract": {
+          "edges": {
+            "title": "32 Kanten",
+            "setting": "Der ungedrehte Körper.",
+            "reads": "2 hoch 3, mal 4.",
+            "why": "Prüft, dass die Seite jede Kante des Körpers einmal zeichnet."
+          },
+          "nested": {
+            "title": "Würfel im Würfel",
+            "setting": "Nicht gedreht, Lampe 1.5 Kanten hoch.",
+            "reads": "Das Verhältnis der beiden Kanten, hoch drei.",
+            "why": "Prüft den Schatten von B gegen den von A: ein Achtel, 0.125.",
+            "step": "Ähnliche Dreiecke: Der Schatten wächst im selben Mass, wie der Abstand zur Lampe schrumpft. A ist 1 Kante von ihr entfernt, B 2 Kanten. Also ist die innere Kante halb so lang und der Inhalt ein Achtel."
+          },
+          "frustum": {
+            "title": "Ein Stumpf nach der Vierteldrehung",
+            "setting": "Erste Drehung 90°, Lampe 1.5 Kanten hoch.",
+            "reads": "Der Inhalt eines quadratischen Pyramidenstumpfs.",
+            "why": "Prüft einen der sechs Würfel zwischen dem grossen und dem kleinen: 0.492.",
+            "step": "Nach einer Vierteldrehung liegt A dort, wo zu Beginn einer der sechs seitlichen Würfel lag. Der grosse Würfel hat die Kante 1.5, der kleine 0.75. Der Stumpf dazwischen ist halb so hoch wie ihr Unterschied, 0.375."
+          },
+          "flat": {
+            "title": "Flacher Schatten",
+            "setting": "Erste Drehung 70.53°, Lampe 1.5 Kanten hoch.",
+            "reads": "Liegt die Lampe im Raum von A, hat sein Schatten keinen Inhalt.",
+            "why": "Prüft den Augenblick, in dem sich A umstülpt: Der Inhalt ist 0.",
+            "step": "Der Raum von A liegt eine halbe Kante von der Mitte entfernt. Die Lampe liegt darin, wenn ihr Abstand, auf seine Senkrechte gemessen, auch eine halbe Kante ist. Bei 1.5 muss der Kosinus also ein Drittel sein."
+          },
+          "cellfirst": {
+            "title": "Ein Würfel zur Sonne",
+            "setting": "Nicht gedreht, Sonnenlicht.",
+            "reads": "Der Schatten ist ein Würfel mit der Kante 1.",
+            "why": "Prüft die Hülle, die die Quelle nennt: ein Würfel mit dem Inhalt 1."
+          },
+          "cornerfirst": {
+            "title": "Eine Ecke zur Sonne",
+            "setting": "Drehungen 45°, 35.26° und 30°, Sonnenlicht.",
+            "reads": "Der Inhalt eines Rhombendodekaeders, dessen Kanten verkürzte Würfelkanten sind.",
+            "why": "Prüft den grössten Schatten im Sonnenlicht: 2.",
+            "step": "Die Quellen nennen die Form und ihren Inhalt. Zeigt eine Ecke zur Sonne, stehen alle Kanten gleich steil zum Licht, jede mit dem Kosinus ½. Ihr Schatten ist also √(1 − ¼) = 0.866 lang."
+          }
+        }
+      },
+      "symbols": {
+        "tesseract_E": "Anzahl der Kanten",
+        "tesseract_n": "Dimension des Körpers, hier 4",
+        "tesseract_m": "Dimension einer Kante, 1",
+        "tesseract_D": "Abstand der Lampe von der Mitte, in Kanten",
+        "tesseract_q": "Inhalt des Schattens von B, geteilt durch den von A",
+        "tesseract_V": "Inhalt des ganzen Schattens",
+        "tesseract_VA": "Inhalt des Schattens von A",
+        "tesseract_a": "Kante der grossen Fläche des Stumpfs",
+        "tesseract_b": "Kante der kleinen Fläche des Stumpfs",
+        "tesseract_h": "Höhe des Stumpfs",
+        "tesseract_s": "Kante des Rhombendodekaeders",
+        "tesseract_alpha": "Winkel der ersten Drehung"
+      }
+    }
+  }
+}

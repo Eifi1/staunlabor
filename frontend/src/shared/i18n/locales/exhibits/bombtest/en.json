@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "bombtest": {
+      "view_chain": "Two level tracks with beam splitters between them, two detectors at the right and a photon on its way",
+      "view_tally": "Bars: how the photons have ended so far, with a stroke at the expected share",
+      "view_efficiency": "Curves: the share of sensors found without setting them off, for 2 to 50 beam splitters",
+      "at": {
+        "ways": "A single photon, the smallest portion of light, meets a beam splitter. That is a mirror that lets part of the light through. Behind it there are two tracks. A second beam splitter brings them together, and at each of the two exits stands a detector that clicks for a photon.",
+        "sensor": "With both tracks free, only the bright detector clicks and the dark one stays silent. The setup is adjusted that way. But a sensor may stand in the lower track. It swallows every photon it finds and goes off. In 1993 Avshalom Elitzur and Lev Vaidman imagined a bomb in its place.",
+        "guess": "Guess first: can you find out whether the sensor is there without setting it off?"
+      },
+      "play": {
+        "title": "Send photons",
+        "hint": "Watch a few photons, then send a hundred at once. After that, take the sensor away.",
+        "many": "A hundred more photons",
+        "way": "In the lower track",
+        "ways": {
+          "sensor": "a sensor",
+          "empty": "nothing"
+        },
+        "splitters": "Number of beam splitters",
+        "splitters_hint": "The more there are, the less light each lets into the other track. With free tracks and without loss all of it still arrives below every time.",
+        "loss": "Loss per section",
+        "loss_hint": "So many photons are lost from one beam splitter to the next, at mirrors for instance.",
+        "caption": "The area of the dots shows the chance of finding the photon in that track. With more than two beam splitters the way is unrolled: the photon passes the same sensor again and again. Once it has gone off, it is replaced for the next photon.",
+        "tally_caption": "How the photons have ended so far. The stroke shows the share the model expects.",
+        "dark_tile": "Click at the dark detector",
+        "swallowed_tile": "Sensor goes off",
+        "efficiency_tile": "Found before it goes off",
+        "crossing_tile": "Light a beam splitter lets into the other track",
+        "status": {
+          "none": "No photon has arrived yet.",
+          "empty": "Photons so far: {{sent}}. No click at the dark detector, because both tracks are free.",
+          "quiet": "Photons so far: {{sent}}. No click at the dark detector yet.",
+          "found": "Photons so far: {{sent}}. Clicks at the dark detector: {{dark}}. Each one gives the sensor away without setting it off."
+        }
+      },
+      "scene": {
+        "sensor": "sensor",
+        "dark": "dark detector",
+        "bright": "bright detector"
+      },
+      "ends": {
+        "dark": "Click at the dark detector",
+        "bright": "Click at the bright detector",
+        "swallowed": "Swallowed by the sensor",
+        "lost": "Lost on the way"
+      },
+      "trick_chart": {
+        "share": "Found before it goes off, in %",
+        "splitters": "Number of beam splitters",
+        "half": "two unequal ones: at most",
+        "lossless": "without loss",
+        "loss": "{{loss}} % loss",
+        "caption": "You send photons until the dark detector clicks or the sensor goes off. The curves show how often the detector comes first. Dashed: the limit for only two beam splitters if you are free to choose how much they let through."
+      },
+      "model": {
+        "intro": "The model describes the photon with two numbers, one for each track. Their square is the chance of finding it there.",
+        "crossing": "This much light a beam splitter lets into the other track. With two beam splitters it is half, with 50 only 0.1 %.",
+        "empty": "With free tracks the beam splitters add up: N times α makes 90°. If nothing is lost, every photon ends at the bright detector.",
+        "dark": "With the sensor, the photon must stay in the upper track N times and must not be lost on N−1 sections. For two beam splitters without loss that makes a quarter, for 20 it is 88 %.",
+        "swallowed": "On each section the sensor can find the photon if it is still on its way by then. The chances of all sections are added up.",
+        "efficiency": "If you send photons until the dark detector clicks or the sensor goes off, this is the chance that the click comes first.",
+        "touch": "Has the light really not touched the sensor? It swallowed nothing, or no detector would have clicked. But whether that may be called touch-free is disputed. Elitzur and Vaidman themselves wrote that it depends on how one interprets quantum physics. This much is clear: the sensor has an effect only because it could take the photon out of the lower track. If it let the photon through unchanged, the dark detector would stay silent.",
+        "history": "In 1994 Paul Kwiat, Harald Weinfurter, Anton Zeilinger and Thomas Herzog tested the idea with single photons. Instead of a sensor, a small mirror stood in the way and led to a further detector. About half of the photons ended there, about a quarter at the dark detector."
+      },
+      "computed": {
+        "system": "The page works from beam splitter to beam splitter and carries the two numbers along. At the start the upper one is one and the lower one is zero.",
+        "step": "A beam splitter turns the two numbers by the angle α. The minus sign is what allows parts to cancel.",
+        "sensor": "Then comes the sensor. The chance of the lower track is put down to it. If it finds nothing, the photon is wholly in the upper track, and the two numbers are back at one and zero. The loss strikes both tracks alike.",
+        "photons": "How a single photon ends is decided by a random number. That is why the count differs from the expected share.",
+        "left_out": "Left out is what troubles real devices: tracks of unequal length, imprecise beam splitters, and detectors that miss a photon or click without one. A real dark detector is never quite silent. A sensor that lets some light through is missing too."
+      },
+      "sweet": {
+        "answer": "In this sense, yes: if the dark detector clicks, the sensor is there, because with free tracks it never clicks. And the sensor did not find the photon. Otherwise it would have swallowed it, and no detector would have clicked.",
+        "waves": "With free tracks, something reaches the second beam splitter on both. At the dark exit the parts cancel, like the crest and the trough of a wave. The sensor takes the lower part away. The upper one then lacks its counterpart, and the dark detector can click.",
+        "price": "With two equal beam splitters this has a price: for half of the photons the sensor goes off, and only a quarter click dark. If you send photons until one of the two happens, you find a third of the sensors before they go off. With two unequal ones you get almost to a half.",
+        "chain": "More beam splitters help. Each lets only a little light into the lower track, and every time the sensor finds nothing, the photon starts again wholly in the upper one. With 20 you find 89 % of the sensors before they go off, with 50 it is 95 %.",
+        "real": "That holds as long as nothing is lost. With a loss of 5 % per section, 32 beam splitters are best in this model, with 83.5 %. Beyond that it gets worse, because for a click the photon has to make it all the way. In 1999 Kwiat and his colleagues measured up to 74.4 ± 1.2 %. Once they allowed for the photons their detectors missed, 62.9 ± 1.3 % was left at best.",
+        "zeno_link": "Looking can hold a process up here too:",
+        "electrons_link": "Particles that come one by one and still cancel out:"
+      },
+      "symbols": {
+        "N": "number of beam splitters",
+        "alpha": "turn per beam splitter",
+        "q": "share a beam splitter lets into the other track",
+        "PH": "chance of a click at the bright detector, with free tracks",
+        "PD": "chance of a click at the dark detector",
+        "PS": "chance that the sensor goes off",
+        "T": "share that survives a section",
+        "k": "number of the section",
+        "eta": "share of the sensors found before they go off",
+        "before": "numbers for the upper and the lower track before the beam splitter",
+        "after": "the same numbers after it"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bombtest": {
+          "quarter": {
+            "title": "Click at the dark detector: a quarter",
+            "setting": "Sensor in the way, two beam splitters, no loss.",
+            "reads": "The photon must stay in the upper track twice, each time with the chance ½.",
+            "why": "Checks the number Elitzur and Vaidman gave in 1993."
+          },
+          "half": {
+            "title": "Sensor goes off: half",
+            "setting": "Sensor in the way, two beam splitters, no loss.",
+            "reads": "The first beam splitter sends half into the lower track.",
+            "why": "Checks the price of the simple arrangement."
+          },
+          "third": {
+            "title": "Found before it goes off: a third",
+            "setting": "Sensor in the way, two beam splitters, no loss.",
+            "reads": "For each photon it is a quarter, and a quarter is left open for the next.",
+            "why": "Checks what comes out if you send photons until the matter is decided."
+          },
+          "six": {
+            "title": "Six beam splitters: 66.0 %",
+            "setting": "Sensor in the way, six beam splitters, no loss.",
+            "reads": "Six times the photon must stay in the upper track, each time with the chance cos² 15°.",
+            "why": "Checks the reckoning from beam splitter to beam splitter against Paul Kwiat’s closed formula."
+          },
+          "empty": {
+            "title": "Nothing in the way: all at the bright detector",
+            "setting": "Free tracks, six beam splitters, no loss.",
+            "reads": "All photons arrive at the bright detector, none at the dark one.",
+            "why": "Checks what the whole proof rests on: without a sensor the dark detector never clicks."
+          },
+          "loss": {
+            "title": "With 5 % loss: 83.5 %",
+            "setting": "Sensor in the way, 32 beam splitters, 5 % loss per section.",
+            "reads": "So many sensors are found before they go off, with the best number of beam splitters.",
+            "why": "Checks the loss, which keeps more beam splitters from always being better.",
+            "step": "The source counts rounds: in each one the photon meets the sensor and the loss. Here only N−1 sections lie between N beam splitters. So N−1 stands with the loss and the sensor, and for the click the last beam splitter comes in once more."
+          }
+        }
+      },
+      "symbols": {
+        "bombtest_PD": "chance of a click at the dark detector",
+        "bombtest_PS": "chance that the sensor goes off",
+        "bombtest_PH": "chance of a click at the bright detector",
+        "bombtest_eta": "share of the sensors found before they go off",
+        "bombtest_N": "number of beam splitters",
+        "bombtest_c": "chance to stay in the upper track at one beam splitter",
+        "bombtest_T": "share that survives a section"
+      }
+    }
+  }
+}

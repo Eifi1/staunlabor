@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "spacethrow": {
+      "names": {
+        "ship": "Vaisseau"
+      },
+      "view_scene": "Un vaisseau spatial, une astronaute avec ses outils et la distance qui les sépare",
+      "view_gap": "La distance de l’astronaute au vaisseau au fil du temps",
+      "gap": {
+        "axis": "Distance au vaisseau en m",
+        "caption": "Temps depuis le premier lancer. Chaque point est un lancer : la ligne s’y brise."
+      },
+      "at": {
+        "adrift": "Une astronaute s’est détachée du vaisseau et dérive lentement. Autour d’elle, rien pour se retenir ni pour prendre appui. Mais elle a des outils avec elle.",
+        "guess": "Toutes les dix secondes, elle peut lancer un outil. Dans quel sens doit-il partir pour qu’elle rejoigne le vaisseau, et un seul suffit-il ?"
+      },
+      "play": {
+        "title": "Retour au vaisseau",
+        "hint": "Choisissez le sens du lancer, devinez ce qui va se passer, puis démarrez. Le premier lancer a lieu aussitôt.",
+        "way": "Elle lance",
+        "way_away": "à l’opposé du vaisseau",
+        "way_towards": "vers le vaisseau",
+        "tools": "Nombre d’outils",
+        "tools_hint": "Elle les lance l’un après l’autre, toutes les dix secondes. Ce rythme est supposé.",
+        "tool": "Masse d’un outil",
+        "tool_hint": "Trois outils de 4 kg pèsent ensemble à peu près autant que le sac à outils de 13 kg qui s’est échappé près de la station spatiale en 2008.",
+        "throw": "Vitesse du lancer",
+        "throw_hint": "La vitesse à laquelle l’outil s’éloigne d’elle après le lancer. Les 5 m/s viennent d’un exercice de manuel. Avec des gants raides, ce serait peut-être moins.",
+        "drift": "Vitesse à laquelle elle dérive",
+        "drift_hint": "La vitesse à laquelle elle s’éloigne du vaisseau avant le premier lancer. Un article des archives de la NASA donne 0,76 m/s comme vitesse possible.",
+        "gap": "Distance au départ",
+        "gap_hint": "Du vaisseau jusqu’à elle au premier lancer.",
+        "astronaut": "Masse avec la combinaison",
+        "astronaut_hint": "Sans les outils. 225 kg, c’est une personne de 80 kg (supposé) dans la combinaison de la station spatiale, qui en fait 145 kg.",
+        "caption": "La flèche au-dessus d’elle montre dans quel sens elle dérive ; celle en couleur à côté d’elle, juste après chaque lancer, dans quel sens part l’outil. Le vaisseau, l’astronaute et les outils sont dessinés plus grands que ne le voudrait la distance.",
+        "first_tile": "Vitesse due au premier lancer",
+        "gain_tile": "Vitesse due à tous les lancers",
+        "bundle_tile": "Tout en un lancer, même vitesse de lancer",
+        "same_work_tile": "Tout en un lancer, travail d’un seul outil",
+        "limit_tile": "Même masse en une infinité de grains",
+        "home_speed_tile": "Vitesse vers le vaisseau quand tout est lancé",
+        "home_tile": "Au vaisseau après",
+        "status": {
+          "guess": "Elle s’éloigne du vaisseau. Que se passe-t-il quand elle lance ?",
+          "guess_still": "Elle flotte, immobile, près du vaisseau. Que se passe-t-il quand elle lance ?",
+          "thrown": "Lancés : {{thrown}} sur {{tools}}.",
+          "leaving": "Elle s’éloigne du vaisseau.",
+          "coming": "Elle se rapproche du vaisseau.",
+          "standing": "Elle est immobile.",
+          "home": "Après {{seconds}} s, elle est au vaisseau.",
+          "turned": "Elle avance vers lui depuis le lancer numéro {{number}}.",
+          "late": "Elle se rapproche du vaisseau, mais trop lentement : on suppose qu’il ne lui reste que la réserve de la combinaison, vide après {{minutes}} min.",
+          "lost": "Tout est lancé, et elle s’éloigne encore du vaisseau.",
+          "stands": "Tout est lancé, et elle est immobile. Elle n’atteindra pas le vaisseau ainsi."
+        }
+      },
+      "sweet": {
+        "answer": "À l’opposé du vaisseau. Ce qu’elle lance la pousse dans l’autre sens. Elle n’a besoin ni d’appui ni d’air, seulement d’une chose dont elle peut se défaire. Avec les valeurs de départ, le premier lancer ne fait que la freiner ; c’est le deuxième qui la fait revenir.",
+        "parts": "L’un après l’autre ou tout d’un coup ? À la même vitesse de lancer, cela change peu : trois lancers donnent 0,258 m/s, un seul avec tout donne 0,253 m/s. Mais si elle ne met dans le grand lancer que le travail d’un petit, le lourd paquet part plus lentement et il lui reste 0,149 m/s.",
+        "jet": "Ce qui part plus vite rapporte davantage. Le sac à dos de secours de la NASA change la vitesse d’environ 3 m/s avec 1,4 kg d’azote. Les mêmes 1,4 kg lancés à la main à 5 m/s n’en donneraient qu’un centième environ. Une fusée vole selon le même principe :"
+      },
+      "model": {
+        "intro": "Dans ce modèle, aucune force n’agit de l’extérieur. La quantité de mouvement de l’ensemble, masse fois vitesse, reste alors toujours la même. Si l’outil en reçoit dans un sens, elle en reçoit autant dans l’autre.",
+        "one": "Voilà la vitesse que lui donne un lancer. Comme elle est bien plus lourde que l’outil, elle reste faible : avec les valeurs de départ, le premier lancer donne 0,084 m/s, moins que les 0,1 m/s de sa dérive.",
+        "lighter": "Après chaque lancer, elle est un peu plus légère, et le suivant lui donne un peu plus : 0,084, 0,086 et 0,087 m/s.",
+        "sum": "Si elle lance à l’opposé du vaisseau, tous les lancers s’ajoutent, et la dérive s’en retranche. Avec les valeurs de départ, il reste 0,158 m/s vers le vaisseau.",
+        "time": "Voilà ce que dure le reste du chemin après le dernier lancer. Avec les valeurs de départ, il reste alors 9,45 m, soit 60 s, et avec les 20 s jusqu’au dernier lancer, 80 s.",
+        "together": "Le centre de masse commun de l’astronaute et des outils ne remarque rien de tout cela. Il continue de s’éloigner du vaisseau à 0,1 m/s.",
+        "real": "Les vraies astronautes sont attachées. Au cas où le câble lâcherait, elles portent à la station spatiale un petit sac à dos à jets de gaz, SAFER. Jusqu’ici, il n’a jamais servi en urgence. Il sait aussi arrêter le tournoiement que provoque un lancer à côté du centre de masse et qui manque ici. Si elle dérive à 0,76 m/s, trois outils ne suffisent pas. Dix de 4 kg la ramèneraient en 15 min dans le modèle.",
+        "docking_link": "Le modèle vaut loin de toute planète. Sur une orbite autour de la Terre, le chemin se courbe : après 80 s sans poussée, l’écart atteint jusqu’à 9 % du trajet, et bien plus ensuite. Comment on y arrive :",
+        "boatwalk_link": "Dans un bateau aussi, on se repousse soi-même en se mettant à marcher :"
+      },
+      "computed": {
+        "steps": "Entre deux lancers, tout avance en ligne droite à vitesse constante. La page met bout à bout les trajets d’un lancer à l’autre, sans pas de temps.",
+        "limit": "On ne peut pas tirer plus de cette masse à cette vitesse de lancer, même en une infinité de grains. C’est l’équation des fusées. Avec les valeurs de départ, cela fait 0,260 m/s, à peine plus qu’avec trois lancers.",
+        "work": "Voilà le travail d’un lancer. Pour un outil, c’est 49 J avec les valeurs de départ. Avec le même travail, les trois ensemble ne partent qu’à 2,9 m/s.",
+        "sources": "La distance, la dérive et la vitesse du lancer au départ viennent d’un exercice de manuel, la masse de la combinaison et la réserve de 30 min de Wikipédia. Qu’il ne lui reste que cette réserve est une hypothèse ; normalement, la combinaison tient environ 8 heures. Nous n’avons trouvé aucune mesure d’un vrai lancer dans l’espace : les exemples vérifient le modèle, pas un sauvetage.",
+        "left_out": "Sont laissés de côté : le tournoiement, l’orbite, le câble et les jets de gaz, l’attraction du vaisseau, et le fait que les objets lourds quittent la main plus lentement que les légers. Tout se passe sur une droite. Si elle lance vers le vaisseau, l’outil le heurterait ; cela manque aussi."
+      },
+      "symbols": {
+        "dv": "changement de sa vitesse dû à un lancer",
+        "u": "vitesse du lancer, vue par elle",
+        "m": "masse d’un outil",
+        "M": "masse d’elle et de tout ce qu’elle a encore avant le lancer",
+        "v": "sa vitesse vers le vaisseau après tous les lancers",
+        "M_first": "masse d’elle et de tous les outils au départ",
+        "v0": "vitesse à laquelle elle dérive au départ",
+        "t": "temps du dernier lancer jusqu’au vaisseau",
+        "d": "distance au vaisseau lors du dernier lancer",
+        "vinf": "vitesse due à une infinité de petits lancers",
+        "M1": "sa masse sans outils",
+        "W": "travail d’un lancer",
+        "m_thrown": "masse lancée"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacethrow": {
+          "exercise": {
+            "title": "De retour avec un sac de 10 kg : 22,5 s",
+            "setting": "100 kg avec le sac, à 10 m du vaisseau, s’éloignant à 0,1 m/s. Le sac part à 5 m/s vu du vaisseau ; vu par elle, c’est 5,44 m/s.",
+            "reads": "La quantité de mouvement avant le lancer égale celle du sac et de l’astronaute après. On en tire sa vitesse puis, avec la distance, le temps.",
+            "why": "Vérifie le temps jusqu’au vaisseau avec un seul lancer. À la main : (50 − 10)/90 = 0,444 m/s, donc 22,5 s pour 10 m.",
+            "step": "Le livre pose seulement l’exercice, sans solution. Nous comprenons les 100 kg avec le sac et les 5 m/s vus du vaisseau. Le temps découle alors de la conservation de la quantité de mouvement."
+          },
+          "minutes": {
+            "title": "200 m avant la fin de l’air : 225 s",
+            "setting": "80 kg sans la caisse à outils, à 200 m de la station, au repos. La caisse de 10 kg part à 8 m/s, vue par elle.",
+            "reads": "Avant, la quantité de mouvement est nulle. Elle en reçoit donc autant que la caisse, dans l’autre sens. Le corrigé de l’exercice donne 0,89 m/s et 225 s.",
+            "why": "Vérifie un second exercice, avec un long trajet. À la main : 8 · 10/90 = 0,889 m/s, donc 225 s pour 200 m. Cela fait 3,75 min ; les 4 min d’air de l’exercice suffisent."
+          },
+          "momentum": {
+            "title": "La quantité de mouvement de l’ensemble reste : 23,7 kg·m/s",
+            "setting": "Le départ de la page, 25 s après le premier lancer. Les trois outils sont en route.",
+            "reads": "Avant, les 237 kg s’éloignent ensemble du vaisseau à 0,1 m/s. Après les lancers, outils et astronaute ont ensemble la même quantité de mouvement.",
+            "why": "Vérifie les positions que dessine la page : deux positions à 1 s d’écart donnent les quatre vitesses. À la main : 237 · 0,1 = 23,7 kg·m/s."
+          },
+          "limit": {
+            "title": "Pas plus de 0,260 m/s",
+            "setting": "12 kg partagés en 10 000 parts, lancées chacune à 5 m/s. L’astronaute fait 225 kg.",
+            "reads": "Beaucoup de petits lancers approchent l’équation des fusées.",
+            "why": "Vérifie la somme des lancers. À la main : 5 · ln(237/225) = 0,260 m/s. Même 10 000 lancers ne sont pas une infinité, il manque donc environ trois millionièmes."
+          },
+          "work": {
+            "title": "Tout d’un coup, travail d’un lancer : 0,149 m/s",
+            "setting": "Le départ de la page. Les trois outils partent ensemble, lancés avec le travail d’un seul lancer.",
+            "reads": "La source compte avec le travail par masse qui s’envole. Ici, 49,2 J se répartissent sur 12 kg.",
+            "why": "Vérifie la comparaison avec un seul grand lancer. À la main : le paquet part à 2,94 m/s, fois 12/237, cela fait 0,149 m/s.",
+            "step": "La source donne la formule pour un morceau de carburant. Le travail d’un lancer simple découle de la même formule avec 4 kg et 5 m/s."
+          }
+        }
+      },
+      "symbols": {
+        "spacethrow_M": "masse de l’ensemble avant le lancer",
+        "spacethrow_v0": "vitesse à laquelle tout dérive au départ",
+        "spacethrow_m": "masse d’un outil",
+        "spacethrow_w": "vitesse de l’outil, vue du vaisseau",
+        "spacethrow_v": "vitesse de l’astronaute vers le vaisseau",
+        "spacethrow_d": "distance au vaisseau",
+        "spacethrow_t": "temps jusqu’au vaisseau",
+        "spacethrow_p": "quantité de mouvement de l’ensemble, comptée en s’éloignant du vaisseau",
+        "spacethrow_ws": "vitesses des trois outils, en s’éloignant du vaisseau",
+        "spacethrow_M1": "masse de l’astronaute sans outils",
+        "spacethrow_vinf": "vitesse due à une infinité de petits lancers",
+        "spacethrow_u": "vitesse du lancer, vue par elle",
+        "spacethrow_dv": "changement de sa vitesse",
+        "spacethrow_veff": "vitesse qui correspond au travail par masse lancée",
+        "spacethrow_B": "masse de tous les outils",
+        "spacethrow_W": "travail d’un lancer simple"
+      }
+    }
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "waterstrider": {
+      "at": {
+        "pond": "En un estanque hay un zapatero de agua. No nada; ni siquiera se le mojan las patas. Bajo cada pata solo hay un hoyuelo poco profundo en el agua.",
+        "you": "Póngale otros zapateros en el lomo, hágalo más grande o eche jabón al agua. Puede elegir entre tres especies que los investigadores han pesado y medido: Aquarius paludum, de Corea, y Ptilomera tigrina y Gigantometra gigas, el mayor de todos, de Vietnam."
+      },
+      "view_scene": "Un zapatero de agua visto de lado, con su carga en el lomo",
+      "view_dimple": "Corte a través de una pata en su hoyuelo, con dos flechas para el tirón de la superficie",
+      "view_chart": "Cuántas veces su carga podría sostener la superficie, según la masa del animal",
+      "play": {
+        "title": "¿Cuánto sostiene el agua?",
+        "hint": "Con +1 se añade en el lomo otro zapatero del mismo tamaño.",
+        "animal": "Especie",
+        "one_more": "Uno más en el lomo",
+        "soap": "Echar jabón",
+        "clean": "Agua limpia",
+        "riders": "Otros en el lomo",
+        "riders_hint": "Todos tan grandes y pesados como el propio animal.",
+        "times": "Tamaño respecto al natural",
+        "times_hint": "Ampliado por igual en todas las direcciones, también las patas. El doble de grande significa ocho veces más pesado.",
+        "tension": "Tensión superficial",
+        "tension_hint": "El agua limpia tiene 72,8 mN/m. La mayoría de los jabones la reducen más o menos a la mitad.",
+        "contact": "Ángulo de contacto en la pata",
+        "contact_hint": "Con 0° el agua moja la pata por completo, con 180° nada en absoluto. En las patas de los zapateros se midieron 168°. Eche jabón y luego devuelva solo este ángulo a 168°.",
+        "status": {
+          "stands": "El zapatero se sostiene. La carga es de {{load}} mN; bajo sus cuatro patas largas el agua podría sostener {{most}} mN.",
+          "carries": "Otros en el lomo: {{riders}}. El zapatero se sostiene. La carga es de {{load}} mN; el agua podría sostener {{most}} mN.",
+          "sinks": "El zapatero atraviesa la superficie: la carga es de {{load}} mN y el agua sostiene como mucho {{most}} mN.",
+          "wet": "El agua moja las patas por completo y ya no las sostiene. El zapatero se hunde."
+        },
+        "tiles": "Las cifras",
+        "margin_tile": "Fuerza de sostén",
+        "margin_note": "tantas veces el peso de un animal",
+        "weight_tile": "Peso",
+        "mass_tile": "Masa",
+        "alone_note": "un animal solo",
+        "body_tile": "Longitud del cuerpo",
+        "legs_tile": "Pata sobre el agua",
+        "legs_note": "las cuatro juntas",
+        "needed_tile": "Longitud de pata necesaria",
+        "needed_note": "para esta carga",
+        "needed_never": "Ninguna longitud basta.",
+        "break_tile": "Máximo por metro de pata",
+        "slope_tile": "Pendiente junto a la pata",
+        "none_note": "El animal ha atravesado la superficie.",
+        "hollow_tile": "Volumen de los hoyuelos",
+        "hollow_note": "Esa cantidad de agua pesa lo mismo que la carga.",
+        "limit_tile": "Límite de tamaño",
+        "limit_note": "solo, en esta agua"
+      },
+      "scene": {
+        "load": "Carga {{force}} mN",
+        "most": "El agua sostiene hasta {{force}} mN",
+        "caption": "El animal es un esbozo y sus hoyuelos están muy exagerados. En el dibujo crece menos que en el cálculo."
+      },
+      "dimple": {
+        "now": "Hoyuelo de {{depth}} mm",
+        "none": "superficie atravesada",
+        "deepest": "hoyuelo más hondo {{depth}} mm",
+        "caption": "Corte a través de una pata, a escala; solo la pata está dibujada demasiado gruesa. Las flechas muestran hacia dónde tira la superficie. Cuanto más empinadas, más sostienen."
+      },
+      "chart": {
+        "reserve": "Fuerza de sostén entre carga",
+        "stands": "se sostiene",
+        "sinks": "se hunde",
+        "mass": "Masa del animal (mg)",
+        "caption": "Puntos: las tres especies medidas, solas. Discontinua: la especie elegida, más pequeña y más grande con la misma forma. Anillo: su animal con su carga. Los valores inferiores a 0,1 aparecen en el borde de abajo."
+      },
+      "sweet": {
+        "edge": "Al zapatero no lo sostiene la superficie de sus pies, sino su borde: solo cuenta cuántos milímetros de pata descansan sobre el agua. Por eso tiene patas largas y finas y no pies anchos.",
+        "ratio": "Si un animal se hace s veces mayor, el borde sostiene s veces más, pero el peso crece con el cubo de s. La reserva disminuye con el cuadrado del tamaño.",
+        "large": "Con el doble de tamaño, el agua aún podría sostener 3,5 veces el peso de Aquarius paludum; con 3,76 veces el tamaño se acabaría, con un cuerpo de 58 mm y 2,6 g. El mayor zapatero, Gigantometra gigas, pesa 414 mg, más de ocho veces más. Con la misma forma tendría 94 mm de pata sobre el agua y una reserva de 3,4. Pero tiene 254 mm y, en el modelo, una reserva de 9,1: los grandes tienen patas mucho más largas en proporción.",
+        "human": "Según el mismo cálculo, una persona de 70 kg necesitaría 4,7 km de pata sobre el agua.",
+        "to_scaling": "Por qué tampoco en tierra se puede ampliar un animal sin más:"
+      },
+      "model": {
+        "intro": "Las partículas del agua se sujetan unas a otras, y en la superficie eso se nota como un tirón, la tensión superficial: 72,8 mN por cada metro de borde a 20 °C. Una pata que descansa encima forma un hoyuelo. A ambos lados la superficie tira ahora en diagonal hacia arriba, y ese tirón sostiene la pata.",
+        "force": "De cada metro de pata tiran dos bordes. Hacia arriba solo cuenta la parte sen ψ: cuanto más empinada sube la superficie junto a la pata, más sostiene.",
+        "numbers": "Más que vertical no puede ser. Un metro de pata sostiene, pues, como mucho 145,6 mN; Koh y sus coautores dan 144 mN, y entonces la superficie se rompe. Aquarius paludum tiene 48 mg de masa, es decir, 0,47 mN de peso, y 45,8 mm de pata sobre el agua. Eso podría sostener 6,67 mN, 14,2 veces más. Bastarían 3,2 mm.",
+        "depth": "El hoyuelo es más hondo cuanto más empinado es su borde. La escala la da la longitud capilar ℓ, 2,72 mm en el agua: hasta ahí se nota la tensión superficial frente a la gravedad.",
+        "hollow": "Bajo el animal en reposo el hoyuelo solo tiene 0,19 mm de profundidad, y la superficie sube con 4,0°. El hoyuelo más hondo antes de romperse mide 3,85 mm. El agua que falta en todos los hoyuelos juntos pesa exactamente lo mismo que el animal: 48 mm³ para 48 mg. Así, el principio de Arquímedes vale también aquí, solo que el agua falta al lado de la pata.",
+        "wetting": "Todo esto vale solo mientras el agua no moje las patas. El ángulo de contacto θ dice cuánto las moja. La superficie no puede subir desde una pata fina con más pendiente que ese ángulo; si no, se cierra sobre ella.",
+        "most": "Por debajo de 90° el agua sostiene menos. A partir de 90° el límite es siempre el mismo. Los finos pelos que llevan el ángulo a 168° no aumentan en este modelo la fuerza máxima de sostén; mantienen seca la pata.",
+        "soap": "El jabón reduce la tensión más o menos a la mitad. Solo por eso el zapatero no se hundiría; quedaría una reserva de 7,0. Pero el agua jabonosa se mete entre los pelos y moja la pata. Solo por debajo de un ángulo de contacto de 8,2° deja de sostener al animal, pero el agua jabonosa moja la pata casi por completo. Hu y Bush vieron hundirse a los zapateros al añadir detergente, y lo explican justo así.",
+        "real": "La fuerza de sostén es un límite superior. El modelo reparte la carga por igual en toda la longitud de las patas medias y traseras. Las patas reales se doblan, y al deslizarse y saltar aprietan de forma desigual y con mucha más fuerza. Para eso está la reserva: las especies más pequeñas, como Aquarius paludum, despegan sin romper la superficie. Las dos grandes, Ptilomera tigrina y Gigantometra gigas, casi siempre la rompen al saltar, y entonces se impulsan también contra la resistencia del agua. En una sola pata de otra especie, Gerris remigis, Feng y sus coautores midieron hasta 1,52 mN, unas 15 veces el insecto entero, que por tanto solo pesaba unos 10 mg.",
+        "to_tension": "Cómo retiene la superficie un anillo que se saca de ella:",
+        "to_soapboat": "Cómo el jabón mueve un barco al debilitar la superficie:"
+      },
+      "computed": {
+        "intro": "De la especie y el tamaño salen el peso y la longitud de pata, y de ellos la pendiente de la superficie y la profundidad del hoyuelo. Si la carga supera la fuerza de sostén, el animal atraviesa la superficie. No hay pasos en el tiempo.",
+        "shape": "La forma dibujada del hoyuelo, para una pata larga: la distancia a la pata a la que la superficie aún tiene la pendiente φ.",
+        "data": "Las masas y longitudes de pata son medias de Kim y sus coautores (versión previa de un artículo de 2023). Como pata sobre el agua cuentan la tibia y el tarso de las patas medias y traseras. Para el agua jabonosa suponemos 36 mN/m y un ángulo de contacto de 0°.",
+        "left_out": "Se omiten las cortas patas delanteras, los extremos de las patas, su grosor y su flexión, los hoyuelos que se tocan entre sí y todo movimiento, es decir, remar, saltar y las olas."
+      },
+      "symbols": {
+        "F": "fuerza con la que el agua sostiene las patas",
+        "Fmax": "mayor fuerza que el agua puede sostener",
+        "gamma": "tensión superficial",
+        "L": "longitud de todas las patas sobre el agua",
+        "psi": "pendiente de la superficie junto a la pata",
+        "h": "profundidad del hoyuelo",
+        "ell": "longitud capilar",
+        "rho": "densidad del agua, 1000 kg/m³",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "theta": "ángulo de contacto",
+        "x": "distancia a la pata",
+        "X": "magnitud auxiliar para la distancia",
+        "phi": "pendiente de la superficie en ese punto",
+        "G": "peso del animal",
+        "s": "ampliación del animal"
+      }
+    },
+    "checks": {
+      "cases": {
+        "waterstrider": {
+          "breaks": {
+            "title": "Cuándo se rompe la superficie",
+            "setting": "Todo como al principio de la página.",
+            "reads": "Al despegar, los zapateros estudiados apretaban con una fuerza justo por debajo de la que rompe la superficie: 144 mN por metro de pata.",
+            "why": "Comprueba la mayor fuerza por metro de pata. Se admite un 1,2 %: el modelo da 145,6 mN porque calcula con 72,8 mN/m."
+          },
+          "giant": {
+            "title": "El mayor zapatero",
+            "setting": "Gigantometra gigas, lo demás como al principio.",
+            "reads": "16 machos pesaron de media 414 mg. La tibia y el tarso medían 5,35 cm en la pata media y 7,35 cm en la trasera.",
+            "why": "Comprueba la reserva en una especie medida.",
+            "step": "Dos veces la tensión por 254 mm de pata son 37,0 mN, entre 4,06 mN de peso: 9,11."
+          },
+          "limit": {
+            "title": "Demasiado grande para el agua",
+            "setting": "Todo como al principio de la página.",
+            "reads": "La masa crece con el cubo de la longitud, el borde de las patas solo con la longitud.",
+            "why": "Comprueba con qué tamaño el animal atraviesa la superficie.",
+            "step": "Se comparan el peso y la fuerza de sostén del animal ampliado y se va acotando hasta que son iguales: con 3,76 veces el tamaño."
+          },
+          "deepest": {
+            "title": "El hoyuelo más hondo",
+            "setting": "Todo como al principio de la página.",
+            "reads": "Justo antes de romperse, el hoyuelo tiene √2 longitudes capilares de profundidad.",
+            "why": "Comprueba el límite que aparece discontinuo en el dibujo.",
+            "step": "Se sigue la superficie en 20 000 pasos, de plana a vertical: 3,85 mm."
+          },
+          "hollow": {
+            "title": "El agua que falta",
+            "setting": "Todo como al principio de la página.",
+            "reads": "La fuerza de la superficie es exactamente igual al peso del agua desplazada junto a la pata.",
+            "why": "Comprueba la forma del hoyuelo con el peso del animal.",
+            "step": "48 mg de agua llenan 48 mm³."
+          },
+          "loaded": {
+            "title": "Diez en el lomo",
+            "setting": "Otros diez en el lomo, lo demás como al principio.",
+            "reads": "El agua desplazada pesa lo mismo que la carga.",
+            "why": "Comprueba la profundidad dibujada con una carga grande.",
+            "step": "Se pesa el agua que falta en 4000 capas y se busca la profundidad con la que equilibra a once animales: 2,34 mm."
+          }
+        }
+      },
+      "symbols": {
+        "waterstrider_gamma": "tensión superficial",
+        "waterstrider_L": "longitud de todas las patas sobre el agua",
+        "waterstrider_m": "masa de un animal",
+        "waterstrider_g": "aceleración de la gravedad, 9,81 m/s²",
+        "waterstrider_rho": "densidad del agua, 1000 kg/m³",
+        "waterstrider_ell": "longitud capilar",
+        "waterstrider_z": "profundidad bajo el nivel del agua",
+        "waterstrider_phi": "pendiente de la superficie a esa profundidad",
+        "waterstrider_f": "mayor fuerza por metro de pata",
+        "waterstrider_s": "ampliación del animal",
+        "waterstrider_V": "volumen de todos los hoyuelos",
+        "waterstrider_h": "profundidad del hoyuelo junto a la pata"
+      }
+    }
+  }
+}

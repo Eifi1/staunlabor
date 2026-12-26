@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "smog": {
+      "view_scene": "À gauche un parc, à droite une rue avec des maisons et une voiture, sous le même Soleil. Sous chaque lieu, trois barres : ozone, dioxyde d’azote et monoxyde d’azote.",
+      "view_day": "L’ozone au fil de la journée, au parc et dans la rue",
+      "view_nox": "L’ozone et le dioxyde d’azote selon la quantité de gaz d’échappement dans l’air",
+      "view": {
+        "park": "Au parc",
+        "street": "Dans la rue",
+        "height": "Hauteur du Soleil"
+      },
+      "chart": {
+        "park": "Ozone au parc",
+        "street": "Ozone dans la rue",
+        "hours": "Heure solaire",
+        "both": "Ozone et NO₂ ensemble",
+        "ozone": "Ozone",
+        "no2": "NO₂",
+        "nox": "Oxydes d’azote dans l’air (ppb)"
+      },
+      "at": {
+        "places": "Un jour de juin, un parc et une rue sous le même Soleil. Il y a plus d’ozone dans l’air du parc qu’à côté des voitures, alors que les gaz d’échappement viennent de là.",
+        "page": "Sur cette page, vous laissez passer la journée, vous envoyez plus ou moins de voitures dans la rue et vous tirez des nuages devant le Soleil."
+      },
+      "play": {
+        "title": "Une journée au parc et dans la rue",
+        "hint": "Laissez passer la journée, une heure par seconde. Après minuit, elle recommence, jusqu’à ce que vous l’arrêtiez.",
+        "caption": "Les nombres sont des ppb : tant de molécules sur un milliard de molécules d’air. La barre est pleine à 100, le nombre continue.",
+        "chart_caption": "Le point est l’heure actuelle. Dans le modèle, la rue a toute la journée autant de gaz d’échappement dans l’air.",
+        "traffic": "Combien de trafic ?",
+        "little": "Peu",
+        "much": "Beaucoup",
+        "jam": "Énormément",
+        "hour": "Heure solaire",
+        "hour_hint": "À 12 h, le Soleil est au plus haut. Le jour calculé est le 21 juin à 47° de latitude nord.",
+        "nox": "Oxydes d’azote dans la rue",
+        "nox_hint": "NO et NO₂ ensemble. En 2000, la moyenne annuelle était de 210 ppb dans une grande rue de Londres, de 59 dans le jardin d’une place en plein centre et de 9,4 à la campagne. Le parc en a ici toujours 5.",
+        "sun": "Lumière du Soleil",
+        "sun_hint": "100 % est un ciel dégagé. Plus il y a de nuages, moins la lumière passe.",
+        "region": "Ozone que l’air apporte",
+        "region_hint": "L’ozone qu’aurait l’air de la région sans gaz d’échappement sur place. Les jours de smog, il y en a beaucoup ; une étude londonienne comptait comme épisodes d’ozone les jours à plus de 50 ppb d’ozone et de NO₂ ensemble.",
+        "ozone_park": "Ozone au parc",
+        "ozone_street": "Ozone dans la rue",
+        "both_park": "Ozone et NO₂ au parc",
+        "both_street": "Ozone et NO₂ dans la rue",
+        "splits": "Fois où la lumière casserait un NO₂",
+        "status": {
+          "even": "Aux deux endroits, il y a autant d’ozone dans l’air : {{park}} ppb.",
+          "dark": "Sans lumière du Soleil, il reste {{park}} ppb d’ozone au parc et {{street}} ppb dans la rue.",
+          "less": "{{park}} ppb d’ozone au parc, {{street}} ppb dans la rue. Là, le reste se trouve dans le NO₂."
+        }
+      },
+      "model": {
+        "intro": "Du pot d’échappement sort surtout du monoxyde d’azote, NO. Quand il rencontre l’ozone, il lui prend un atome d’oxygène : le NO et l’ozone deviennent du dioxyde d’azote, NO₂, et de l’oxygène ordinaire. La lumière du Soleil fait l’inverse. Elle casse le NO₂, et l’atome d’oxygène libre forme du nouvel ozone avec l’oxygène de l’air.",
+        "balance": "Les deux se passent sans arrêt. Après quelques minutes, il se forme autant d’ozone que le NO en retire. Cette relation porte le nom de Philip Leighton. Plus de lumière fait monter l’ozone, plus de NO le fait baisser.",
+        "sum": "Aucune des deux réactions ne change la somme de l’ozone et du NO₂. Une molécule d’ozone disparaît, une de NO₂ apparaît, et inversement. La somme est ce que l’air de la région apporte, plus environ un dixième des oxydes d’azote du lieu. C’est ce qui a été mesuré à Londres et autour.",
+        "smog": "Le cycle seul ne fait pas de smog, il ne fait que déplacer l’ozone. Il s’en forme du nouveau quand l’air contient aussi des composés organiques volatils, venus par exemple de solvants, d’essence ou de forêts. Avec la lumière du Soleil, ils refont du NO₂ à partir du NO sans consommer d’ozone. Cela prend des heures à des jours. Cette page ne le calcule pas, vous réglez le résultat vous-même.",
+        "afternoon": "Dans le modèle, la rue a le plus d’ozone à midi, quand la lumière est la plus forte. En réalité, les valeurs culminent plus tard : l’Office bavarois de l’environnement indique entre 13 et 19 heures. Jusque-là, du nouvel ozone se forme."
+      },
+      "computed": {
+        "root": "Une fois les sommes connues, il reste une inconnue : l’ozone. C’est la solution positive d’une équation du second degré. Il ne faut pas de pas de temps.",
+        "light": "Le nombre de fois où la lumière casse une molécule de NO₂ découle du rayonnement solaire. La formule a été ajustée à des mesures de 1994 à 2008. À midi, par ciel dégagé, 944 W/m² arrivent au sol, et un NO₂ est cassé en moyenne après 1,7 minute, donc 34 fois par heure.",
+        "sun": "La hauteur du Soleil découle de la latitude, de la date et de l’heure. À midi, elle est de 66°.",
+        "settled": "L’équilibre s’établit vite. Si l’on mélange à midi 80 ppb d’oxydes d’azote frais à de l’air contenant 60 ppb d’ozone, il reste 47 ppb d’ozone après 10 s, 28 après une minute, 26 après deux minutes et 25 à la fin. La page ne calcule donc que l’équilibre.",
+        "assumed": "On suppose 25 °C à toute heure, 5 ppb d’oxydes d’azote au parc et autant de gaz d’échappement dans la rue de jour comme de nuit. Qu’un dixième des oxydes d’azote s’ajoute à la somme est une moyenne sur six points de mesure.",
+        "left_out": "Il n’est pas calculé que le sol et les feuilles absorbent de l’ozone, ni que le vent apporte et mélange de l’air. La nuit, l’ozone baisse donc aussi dans la verdure, plus qu’ici. Et si l’ozone et le NO sont tous deux rares la nuit, il leur faut des heures pour se trouver. La page montre alors seulement vers quoi l’on va."
+      },
+      "sweet": {
+        "answer": "À la campagne manquent les gaz d’échappement frais qui retirent l’ozone. Dans la rue, une grande part se trouve dans le NO₂. Dans le modèle, il y a à midi 57 ppb d’ozone dans l’air du parc et 25 dans la rue à fort trafic. Si l’on compte aussi le NO₂, les deux lieux se ressemblent : 60,5 et 68 ppb.",
+        "caption": "À l’heure et avec la lumière choisies : plus il y a de gaz d’échappement, plus l’ozone passe en NO₂. La somme ne monte que lentement. Le trait vertical est votre rue.",
+        "sun": "Seul le Soleil reprend l’ozone au NO₂. La nuit, le NO continue d’en retirer jusqu’à ce que l’un des deux soit épuisé. Dans la rue à fort trafic, c’est l’ozone dans le modèle ; au parc, il en reste 56 ppb. Avec peu de trafic, il en reste 42 dans la rue aussi.",
+        "country": "Quand le vent emporte l’air de la ville, les gaz d’échappement se diluent et la lumière refait de l’ozone à partir du NO₂. En chemin, du nouveau s’ajoute. C’est pourquoi le smog d’été se trouve plutôt à la campagne que là d’où viennent ses ingrédients.",
+        "measured": "Pour les pointes, l’écart mesuré est plus petit qu’ici dans le modèle. En 2025, elles étaient de 131 et 135 µg/m³ aux deux stations suisses situées dans des rues de ville, et de 146 à 163 aux quatre stations rurales au-dessous de 1000 m, loin des autoroutes. À l’écart du trafic, elles étaient aussi hautes en ville : 148 à Zurich, 185 à Lugano. C’est donc la proximité du trafic qui compte, plus que la ville ou la campagne. Ce sont des valeurs dépassées seulement 2 % du temps pendant le mois le plus riche en ozone. 1 ppb d’ozone fait environ 2 µg/m³.",
+        "shield": "Très haut, le même gaz protège :"
+      },
+      "symbols": {
+        "O3": "ozone dans l’air",
+        "NO2": "dioxyde d’azote dans l’air",
+        "NO": "monoxyde d’azote dans l’air",
+        "j": "part des molécules de NO₂ que la lumière casse en une seconde",
+        "k": "rapidité de la réaction entre NO et ozone, 0,000426 à 25 °C",
+        "R": "ozone que l’air de la région apporte",
+        "N": "oxydes d’azote du lieu, NO et NO₂ ensemble",
+        "x": "l’ozone cherché",
+        "S": "somme de l’ozone et du NO₂",
+        "a": "rapport des deux réactions",
+        "G": "lumière du Soleil sur un sol horizontal",
+        "B1": "nombre ajusté, 1,47·10⁻⁵",
+        "B2": "nombre ajusté, 4,84·10⁻⁹",
+        "s": "part de la lumière que les nuages laissent passer, de 0 à 1",
+        "G0": "nombre de la formule de Haurwitz pour le ciel dégagé, 1098",
+        "h": "hauteur du Soleil au-dessus de l’horizon",
+        "phi": "latitude, 47°",
+        "delta": "distance du Soleil à l’équateur céleste, 23,44°",
+        "tau": "angle dont la Terre a tourné depuis midi, 15° par heure"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smog": {
+          "forty": {
+            "title": "Moyenne annuelle de Londres à 40 ppb d’oxydes d’azote : 10 à 15 ppb d’ozone",
+            "setting": "40 ppb d’oxydes d’azote, 35,7 ppb de la région, 16,7 % de lumière.",
+            "reads": "L’ozone dans la rue.",
+            "why": "Les auteurs ont calculé pour Londres le même équilibre avec leurs propres nombres. On compare au milieu, 12,5 ; cette page donne 11,8 ppb."
+          },
+          "level": {
+            "title": "Autant d’ozone que de NO₂ à 25 ppb d’oxydes d’azote",
+            "setting": "25 ppb d’oxydes d’azote, 31,1 ppb de la région, 22,5 % de lumière.",
+            "reads": "L’ozone divisé par le NO₂ dans la rue.",
+            "why": "C’était ainsi en novembre 1998 et 1999 en six lieux de Londres et des environs, à « environ » 25 ppb. Cette page donne 0,91, mais elle calcule à 25 °C."
+          },
+          "halves": {
+            "title": "Autant de NO que de NO₂ à 60 ppb d’oxydes d’azote",
+            "setting": "60 ppb d’oxydes d’azote, 31,1 ppb de la région, 22,5 % de lumière.",
+            "reads": "Le NO divisé par le NO₂ dans la rue.",
+            "why": "Le second point de croisement des mêmes mesures londoniennes, à « environ » 60 ppb. Cette page donne 0,99."
+          },
+          "splits": {
+            "title": "À midi, la lumière casse un NO₂ 34,4 fois par heure",
+            "setting": "12 h, heure solaire, ciel dégagé.",
+            "reads": "Combien de fois par heure la lumière casserait un NO₂.",
+            "why": "Vérifie le chemin de la hauteur du Soleil à la cassure.",
+            "step": "Le 21 juin à midi, le Soleil est à 47 − 23,44 = 23,56° du zénith. La formule de Haurwitz donne la lumière au sol, la courbe ajustée les cassures par seconde. Multipliées par 3600, ce sont celles d’une heure."
+          },
+          "exhaust": {
+            "title": "Les gaz d’échappement frais laissent 25,5 ppb à midi",
+            "setting": "80 ppb d’oxydes d’azote, 60 ppb de la région, 12 h, ciel dégagé.",
+            "reads": "L’ozone dans la rue.",
+            "why": "Vérifie la solution de l’équation du second degré par un autre chemin.",
+            "step": "On part de 60 ppb d’ozone, 72 ppb de NO et 8 ppb de NO₂. Puis les deux réactions avancent un quart d’heure par pas d’un vingtième de seconde, jusqu’à ce que plus rien ne change."
+          },
+          "night": {
+            "title": "La nuit, il reste 24 ppb d’ozone à côté de 40 ppb d’oxydes d’azote",
+            "setting": "0 h, 40 ppb d’oxydes d’azote, 60 ppb de la région.",
+            "reads": "L’ozone dans la rue.",
+            "why": "Vérifie le cas sans lumière, où le NO et l’ozone ne durent pas côte à côte.",
+            "step": "Neuf dixièmes des oxydes d’azote arrivent sous forme de NO, soit 36 ppb. Chacun retire une molécule d’ozone : 60 − 36 = 24."
+          }
+        }
+      },
+      "symbols": {
+        "smog_t": "temps",
+        "smog_O3": "ozone dans l’air",
+        "smog_NO2": "dioxyde d’azote dans l’air",
+        "smog_NO": "monoxyde d’azote dans l’air",
+        "smog_j": "part des molécules de NO₂ que la lumière casse en une seconde",
+        "smog_k": "rapidité de la réaction entre NO et ozone, 0,000426 à 25 °C",
+        "smog_R": "ozone que l’air de la région apporte",
+        "smog_N": "oxydes d’azote du lieu, NO et NO₂ ensemble",
+        "smog_S": "somme de l’ozone et du NO₂",
+        "smog_G": "lumière du Soleil sur un sol horizontal",
+        "smog_B1": "nombre ajusté, 1,47·10⁻⁵",
+        "smog_B2": "nombre ajusté, 4,84·10⁻⁹",
+        "smog_G0": "nombre de la formule de Haurwitz pour le ciel dégagé, 1098",
+        "smog_h": "hauteur du Soleil au-dessus de l’horizon",
+        "smog_phi": "latitude, 47°",
+        "smog_delta": "distance du Soleil à l’équateur céleste, 23,44°"
+      }
+    }
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "bombtest": {
+      "view_chain": "Dos vías horizontales con divisores de haz entre ellas, dos detectores a la derecha y un fotón en camino",
+      "view_tally": "Barras: cómo han acabado los fotones hasta ahora, con una raya en la proporción esperada",
+      "view_efficiency": "Curvas: proporción de sensores que se encuentran sin que salten, con 2 a 50 divisores de haz",
+      "at": {
+        "ways": "Un solo fotón, la porción más pequeña de luz, llega a un divisor de haz. Es un espejo que deja pasar una parte de la luz. Detrás hay dos vías. Un segundo divisor las reúne, y en cada una de las dos salidas hay un detector que suena cuando llega un fotón.",
+        "sensor": "Con las dos vías libres solo suena el detector claro; el oscuro calla. El montaje está ajustado así. Pero en la vía de abajo puede haber un sensor. Se traga cada fotón que encuentra y salta. En 1993, Avshalom Elitzur y Lev Vaidman imaginaron una bomba en su lugar.",
+        "guess": "Adivine primero: ¿se puede averiguar si el sensor está ahí sin que salte?"
+      },
+      "play": {
+        "title": "Enviar fotones",
+        "hint": "Observe unos cuantos fotones y envíe luego cien de golpe. Después, quite el sensor.",
+        "many": "Cien fotones más",
+        "way": "En la vía de abajo",
+        "ways": {
+          "sensor": "un sensor",
+          "empty": "nada"
+        },
+        "splitters": "Número de divisores de haz",
+        "splitters_hint": "Cuantos más hay, menos luz deja pasar cada uno a la otra vía. Con las vías libres y sin pérdida, aun así, todo llega siempre abajo.",
+        "loss": "Pérdida por tramo",
+        "loss_hint": "Tantos fotones se pierden de un divisor al siguiente, por ejemplo en los espejos.",
+        "caption": "El área de los puntos muestra la probabilidad de encontrar el fotón en esa vía. Con más de dos divisores, el camino está desenrollado: el fotón pasa una y otra vez junto al mismo sensor. Si ha saltado, se cambia por otro para el fotón siguiente.",
+        "tally_caption": "Así han acabado los fotones hasta ahora. La raya muestra la proporción que espera el modelo.",
+        "dark_tile": "Clic en el detector oscuro",
+        "swallowed_tile": "El sensor salta",
+        "efficiency_tile": "Encontrado antes de que salte",
+        "crossing_tile": "Luz que un divisor deja pasar a la otra vía",
+        "status": {
+          "none": "Todavía no ha llegado ningún fotón.",
+          "empty": "Fotones hasta ahora: {{sent}}. Ningún clic en el detector oscuro, porque las dos vías están libres.",
+          "quiet": "Fotones hasta ahora: {{sent}}. Todavía ningún clic en el detector oscuro.",
+          "found": "Fotones hasta ahora: {{sent}}. Clics en el detector oscuro: {{dark}}. Cada uno delata al sensor sin que haya saltado."
+        }
+      },
+      "scene": {
+        "sensor": "sensor",
+        "dark": "detector oscuro",
+        "bright": "detector claro"
+      },
+      "ends": {
+        "dark": "Clic en el detector oscuro",
+        "bright": "Clic en el detector claro",
+        "swallowed": "Tragado por el sensor",
+        "lost": "Perdido por el camino"
+      },
+      "trick_chart": {
+        "share": "Encontrado antes de que salte, en %",
+        "splitters": "Número de divisores de haz",
+        "half": "dos desiguales: como máximo",
+        "lossless": "sin pérdida",
+        "loss": "{{loss}} % de pérdida",
+        "caption": "Se envían fotones hasta que suena el detector oscuro o salta el sensor. Las curvas muestran con qué frecuencia el detector va primero. A trazos: el límite para solo dos divisores, si se elige libremente cuánta luz dejan pasar."
+      },
+      "model": {
+        "intro": "El modelo describe el fotón con dos números, uno para cada vía. Su cuadrado es la probabilidad de encontrarlo allí.",
+        "crossing": "Esta parte de la luz deja pasar un divisor a la otra vía. Con dos divisores es la mitad, con 50 solo el 0,1 %.",
+        "empty": "Con las vías libres, los divisores se suman: N veces α da 90°. Si no se pierde nada, todos los fotones acaban en el detector claro.",
+        "dark": "Con el sensor, el fotón tiene que quedarse N veces en la vía de arriba y no perderse en N−1 tramos. Con dos divisores sin pérdida resulta una cuarta parte; con 20 es el 88 %.",
+        "swallowed": "En cada tramo, el sensor puede encontrar el fotón si para entonces sigue en camino. Se suman las probabilidades de todos los tramos.",
+        "efficiency": "Si se envían fotones hasta que suena el detector oscuro o salta el sensor, esta es la probabilidad de que el clic llegue primero.",
+        "touch": "¿De verdad la luz no ha tocado el sensor? No se ha tragado nada; si no, ningún detector habría sonado. Pero se discute si eso puede llamarse «sin contacto». Los propios Elitzur y Vaidman escribieron que depende de cómo se interprete la física cuántica. Algo está claro: el sensor solo influye porque podría sacar el fotón de la vía inferior. Si lo dejara pasar sin cambios, el detector oscuro seguiría callado.",
+        "history": "En 1994, Paul Kwiat, Harald Weinfurter, Anton Zeilinger y Thomas Herzog probaron la idea con fotones sueltos. En lugar de un sensor había en el camino un pequeño espejo que llevaba a otro detector. Allí acabó cerca de la mitad de los fotones; en el detector oscuro, cerca de una cuarta parte."
+      },
+      "computed": {
+        "system": "La página calcula de divisor en divisor y lleva consigo los dos números. Al principio, el de arriba es uno y el de abajo, cero.",
+        "step": "Un divisor gira los dos números un ángulo α. El signo menos permite que unas partes anulen a otras.",
+        "sensor": "Luego viene el sensor. Se le atribuye la probabilidad de la vía de abajo. Si no encuentra nada, el fotón está por completo arriba, y los dos números vuelven a uno y cero. La pérdida afecta por igual a las dos vías.",
+        "photons": "Cómo acaba cada fotón lo decide un número al azar. Por eso el recuento se aparta de la proporción esperada.",
+        "left_out": "Queda fuera lo que molesta a los aparatos reales: vías de distinta longitud, divisores imprecisos y detectores que se pierden un fotón o suenan sin ninguno. Un detector oscuro real nunca calla del todo. Tampoco hay sensores que dejen pasar algo de luz."
+      },
+      "sweet": {
+        "answer": "En este sentido, sí: si suena el detector oscuro, el sensor está ahí, porque con las vías libres nunca suena. Y el sensor no ha encontrado el fotón. Si no, se lo habría tragado y ningún detector habría sonado.",
+        "waves": "Con las vías libres, algo llega por ambas al segundo divisor. En la salida oscura, las partes se anulan, como la cresta y el valle de una ola. El sensor quita la parte de abajo. A la de arriba le falta entonces su contraria, y el detector oscuro puede sonar.",
+        "price": "Con dos divisores iguales esto tiene un precio: con la mitad de los fotones salta el sensor, y solo una cuarta parte suena en el oscuro. Quien envía fotones hasta que ocurre una de las dos cosas encuentra un tercio de los sensores antes de que salten. Con dos desiguales se llega casi a la mitad.",
+        "chain": "Más divisores ayudan. Cada uno deja pasar solo un poco de luz a la vía de abajo, y cada vez que el sensor no encuentra nada, el fotón vuelve a empezar por completo arriba. Con 20 se encuentra el 89 % de los sensores antes de que salten; con 50, el 95 %.",
+        "real": "Eso vale mientras no se pierda nada. Con una pérdida del 5 % por tramo, en este modelo lo mejor son 32 divisores, con un 83,5 %. A partir de ahí empeora, porque para un clic el fotón tiene que completar todo el camino. En 1999, Kwiat y sus colegas midieron hasta 74,4 ± 1,2 %. Si contaban también los fotones que sus detectores no vieron, quedaba en el mejor de los casos un 62,9 ± 1,3 %.",
+        "zeno_link": "Que mirar puede frenar un proceso lo muestra también:",
+        "electrons_link": "Partículas que llegan de una en una y aun así se anulan:"
+      },
+      "symbols": {
+        "N": "número de divisores de haz",
+        "alpha": "giro por divisor",
+        "q": "parte que un divisor deja pasar a la otra vía",
+        "PH": "probabilidad de un clic en el detector claro, con las vías libres",
+        "PD": "probabilidad de un clic en el detector oscuro",
+        "PS": "probabilidad de que salte el sensor",
+        "T": "parte que supera un tramo",
+        "k": "número del tramo",
+        "eta": "parte de los sensores encontrados antes de que salten",
+        "before": "números de la vía de arriba y la de abajo antes del divisor",
+        "after": "los mismos números después"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bombtest": {
+          "quarter": {
+            "title": "Clic en el detector oscuro: una cuarta parte",
+            "setting": "Sensor en el camino, dos divisores, sin pérdida.",
+            "reads": "El fotón tiene que quedarse dos veces en la vía de arriba, cada vez con probabilidad ½.",
+            "why": "Comprueba el número que dieron Elitzur y Vaidman en 1993."
+          },
+          "half": {
+            "title": "El sensor salta: la mitad",
+            "setting": "Sensor en el camino, dos divisores, sin pérdida.",
+            "reads": "El primer divisor manda la mitad a la vía de abajo.",
+            "why": "Comprueba el precio del montaje sencillo."
+          },
+          "third": {
+            "title": "Encontrado antes de que salte: un tercio",
+            "setting": "Sensor en el camino, dos divisores, sin pérdida.",
+            "reads": "Con cada fotón es una cuarta parte, y otra cuarta parte queda abierta para el siguiente.",
+            "why": "Comprueba qué resulta si se envían fotones hasta que el asunto queda decidido."
+          },
+          "six": {
+            "title": "Seis divisores: 66,0 %",
+            "setting": "Sensor en el camino, seis divisores, sin pérdida.",
+            "reads": "Seis veces tiene que quedarse arriba el fotón, cada vez con probabilidad cos² 15°.",
+            "why": "Comprueba el cálculo de divisor en divisor con la fórmula cerrada de Paul Kwiat."
+          },
+          "empty": {
+            "title": "Nada en el camino: todo en el detector claro",
+            "setting": "Vías libres, seis divisores, sin pérdida.",
+            "reads": "Todos los fotones llegan al detector claro y ninguno al oscuro.",
+            "why": "Comprueba aquello en que se apoya toda la prueba: sin sensor, el detector oscuro nunca suena."
+          },
+          "loss": {
+            "title": "Con un 5 % de pérdida: 83,5 %",
+            "setting": "Sensor en el camino, 32 divisores, 5 % de pérdida por tramo.",
+            "reads": "Tantos sensores se encuentran antes de que salten con el mejor número de divisores.",
+            "why": "Comprueba la pérdida, que impide que más divisores sean siempre mejores.",
+            "step": "La fuente cuenta vueltas: en cada una el fotón se topa con el sensor y con la pérdida. Aquí, entre N divisores hay solo N−1 tramos. Por eso figura N−1 en la pérdida y en el sensor, y para el clic se añade una vez más el último divisor."
+          }
+        }
+      },
+      "symbols": {
+        "bombtest_PD": "probabilidad de un clic en el detector oscuro",
+        "bombtest_PS": "probabilidad de que salte el sensor",
+        "bombtest_PH": "probabilidad de un clic en el detector claro",
+        "bombtest_eta": "parte de los sensores encontrados antes de que salten",
+        "bombtest_N": "número de divisores de haz",
+        "bombtest_c": "probabilidad de quedarse en la vía de arriba en un divisor",
+        "bombtest_T": "parte que supera un tramo"
+      }
+    }
+  }
+}

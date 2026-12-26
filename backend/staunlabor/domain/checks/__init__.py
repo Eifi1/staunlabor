@@ -135,6 +135,9 @@ def results(exhibit: str) -> tuple[Result, ...]:
 
 _ENGINE = "staunlabor.domain.experiments"
 _CHECKS = "staunlabor.domain.checks"
+#: The check modules not called as their exhibit: a module ``fingerprint`` would, once imported, take the place of
+#: :func:`fingerprint` in this package.
+_NAMED_APART = {"fingerprint": "fingerprint_points"}
 
 
 def _source(module: str) -> str:
@@ -203,7 +206,7 @@ def fingerprint(exhibit: str) -> str:
     once it differs, the exhibit counts as unchecked again."""
     if exhibit not in _registry():
         raise ValueError(f"no checks for {exhibit!r}")
-    todo = [f"{_CHECKS}.{exhibit}"]
+    todo = [f"{_CHECKS}.{_NAMED_APART.get(exhibit, exhibit)}"]
     seen: dict[str, str] = {}
     while todo:
         module = todo.pop()

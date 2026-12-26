@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "flamefridge": {
+      "at": {
+        "fridge": "Many a caravan has a fridge that runs on gas. A small flame burns at the back, and it gets cold inside. There is no motor, and you hear practically nothing. In some hotel rooms such a device is the minibar. There, electricity does the heating in place of the flame.",
+        "page": "Here you see the device from the side, with the pipes behind its back wall. Ammonia goes round in them: as vapour, as a liquid and dissolved in water. You set the flame, the cold and the room.",
+        "model": "What is computed are the amounts of heat, the pressures and the limit that no such machine exceeds. How much of it a device reaches we chose so that it fits small fridges."
+      },
+      "view_ring": "The fridge from the side, cut open: the cold evaporator inside, the pipes behind it, the boiler over the flame at the bottom right",
+      "view_pressure": "Two bars of equal length: in the condenser all the pressure is ammonia’s, in the evaporator the larger part is hydrogen’s",
+      "view_limit": "Heat from the cold per heat of the flame, against the boiler’s temperature: the limit and what is reached",
+      "view_trick": "Electricity two minibars use in a day, as bars: without a motor and with a compressor",
+      "scene": {
+        "liquid": "liquid",
+        "vapour": "vapour",
+        "dissolved": "dissolved in water",
+        "boiler": "Boiler: the flame drives the ammonia out of the water.",
+        "condenser": "Condenser: the vapour turns liquid and heats the room.",
+        "evaporator": "Evaporator: the ammonia evaporates and takes heat along.",
+        "absorber": "Absorber: water swallows the vapour and heats the room.",
+        "caption": "Along the dashed line water flows from the boiler back to the absorber. The hydrogen’s own circuit between 3 and 4 is not drawn. The pace is chosen freely."
+      },
+      "pressure": {
+        "ammonia": "ammonia",
+        "hydrogen": "hydrogen",
+        "caption": "The pressure is about the same all round the ring, for nothing compresses. At 3 hydrogen makes up the larger part. That is why the ammonia can evaporate there in the cold. Drawn is the lowest pressure at which the ammonia still condenses at 2."
+      },
+      "chart": {
+        "ratio": "Heat from the cold per heat of the flame",
+        "boiler": "Temperature of the boiler, in °C",
+        "limit": "limit between these temperatures",
+        "reached": "reached",
+        "caption": "The hotter the boiler, the higher the limit. The machine is taken to reach the same share of it always."
+      },
+      "play": {
+        "title": "Heating in order to cool",
+        "hint": "Make the room warmer or the inside colder: how much heat does the same flame still draw out? Set the share to 100 % to see the limit.",
+        "hot": "Temperature in the boiler",
+        "hot_hint": "A device measured in London ran at 150 to 200 °C.",
+        "heat": "Heat of the flame",
+        "heat_hint": "What of it reaches the boiler. According to the German Wikipedia it is about 120 W in common fridges.",
+        "cold": "Temperature in the evaporator",
+        "room": "Temperature in the room",
+        "share": "Share of the limit reached",
+        "share_hint": "8 % is our choice. It gives, at the start, the ratio of 0.2 that is named for small devices. No real machine reaches 100 %.",
+        "ratio": "From the cold per joule of the flame",
+        "limit": "At most possible",
+        "ammonia": "Ammonia evaporated",
+        "total": "Pressure in the ring, at least",
+        "status": {
+          "real": "The flame gives {{heat}} W. Another {{drawn}} W come out of the cold, and the room gets both: {{out}} W. At most {{most}} W from the cold would be possible.",
+          "limit": "At the limit: the flame gives {{heat}} W, {{drawn}} W come out of the cold, the room gets {{out}} W. More than {{most}} W from the cold is not possible at these temperatures."
+        }
+      },
+      "model": {
+        "intro": "The machine knows three temperatures: hot in the boiler, warm in the room, cold in the evaporator. Heat goes in at two places, at the flame and in the cold. It goes out at one, into the room.",
+        "balance": "Nothing vanishes. At the start it is 120 W from the flame and 24 W from the cold, so 144 W into the room.",
+        "engine": "Heat that falls from hot to warm could do work on its way. From 175 to 25 °C it is a third at most, 33 %. So 120 W become 40 W at most.",
+        "limit": "That work could drive an ideal refrigerating machine. From −10 to 25 °C it lifts 7.5 J of heat for each joule of work. Both together give the limit: 2.5 J from the cold for each joule of the flame. All temperatures count in kelvins, that is, from absolute zero.",
+        "share": "Real devices stay far below it. With 8 % of the limit the ratio comes out at 0.2. That the share stays the same when the temperatures are changed is an assumption.",
+        "measured": "The German Wikipedia names a ratio of about 0.2 for small devices. In 2017 Najjaran and others measured a device in London and got 0.11 to 0.26, depending on the heating power. In the middle of their temperatures our model gives 0.19.",
+        "left_out": "Not computed are the water that boils off along with the ammonia, the hydrogen’s way and the heat that is lost with the exhaust. Nor does the model say how hot the boiler must be for any ammonia to come out at all. At the left end of the curve it is therefore too kind."
+      },
+      "computed": {
+        "closed": "There are ready formulas for everything, without time steps. Ammonia’s vapour pressure and heat content are from the NIST WebBook, one value every 5 °C.",
+        "pressure": "In the model the ammonia condenses 10 K above the room’s temperature, at 35 °C. That takes at least 13.5 bar in the whole ring. The real pressure is set by the filling at the factory: the unit measured in London had 23.8 bar. In the evaporator at −10 °C ammonia has 2.9 bar at most. The rest, at least 10.6 bar, is hydrogen’s.",
+        "ammonia": "Each gram of ammonia takes 1084 J along in the evaporator. For 24 W, 80 g evaporate in an hour, the same filling again and again.",
+        "entropy": "Entropy measures how far energy has spread out. On the whole it cannot decrease. At the limit none is made, at the start it is 0.12 W/K. The limit follows from this condition."
+      },
+      "sweet": {
+        "answer": "The flame itself does not cool. It gets cold because ammonia evaporates inside and takes heat along. That vapour has to go, or the evaporating stops. At the back, water swallows it. The flame boils it out of the water again, and the round starts anew.",
+        "pump": "In an ordinary fridge a compressor takes the vapour away and squeezes it. Here water, flame and hydrogen do that. Even the water is lifted without a pump: bubbles of vapour push it up in the pipe.",
+        "more": "The surprise is the limit: one joule of the flame could draw more than one joule out of the cold, up to 2.5 at the start. For the heat is not made, only lifted. In this model it is 0.2.",
+        "silence": "Then why bother? On gas it needs no electricity, and it is silent. In a hotel, where electricity heats it, one pays for the silence: in one maker’s catalogue the minibar without a motor takes 3.2 times as much electricity as the one with a compressor, and holds less. Electricity could give all its energy as work. Using it only to heat gives that away.",
+        "heatpump": "The same lifting, with a compressor:",
+        "fridgeopen": "What the heat at the back does to the kitchen:"
+      },
+      "trick": {
+        "absorption": "without a motor: {{kwh}} kWh a day, {{db}} dB(A), {{litres}} litres",
+        "compressor": "with a compressor: {{kwh}} kWh a day, {{db}} dB(A), {{litres}} litres",
+        "caption": "Two minibars by Dometic, the HiPro Care range, from the maker’s catalogue. The bar is the electricity."
+      },
+      "symbols": {
+        "Qg": "heat of the flame, per second",
+        "Qe": "heat from the cold, per second",
+        "Qo": "heat to the room, per second",
+        "W": "work it could become at most, per second",
+        "Tg": "temperature in the boiler",
+        "To": "temperature in the room",
+        "Te": "temperature in the evaporator",
+        "zetamax": "heat from the cold per heat of the flame, at most",
+        "zeta": "heat from the cold per heat of the flame",
+        "g": "share of the limit reached",
+        "p": "pressure in the ring, at least",
+        "ps": "vapour pressure of ammonia at this temperature",
+        "pH": "hydrogen’s part of the pressure in the evaporator, at least",
+        "dT": "how much warmer than the room the condenser is, 10 K",
+        "m": "ammonia that evaporates per second",
+        "q": "heat that one gram of ammonia takes along",
+        "S": "entropy made per second"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flamefridge": {
+          "limit": {
+            "title": "At most 2.5 joules for one",
+            "setting": "175 °C in the boiler, 25 °C in the room, −10 °C in the evaporator, share 100 %.",
+            "reads": "The efficiency of the ideal heat engine times the coefficient of performance of the ideal refrigerating machine.",
+            "why": "Checks the limit between three temperatures against the values put in by hand.",
+            "step": "In kelvins they are 448.15, 298.15 and 263.15. The first fraction is 150/448.15, the second 263.15/35. Their product is 2.5165."
+          },
+          "reversible": {
+            "title": "At the limit no entropy is made",
+            "setting": "The same temperatures, share 100 %.",
+            "reads": "The entropy the room gets, less what comes from the flame and from the cold.",
+            "why": "Checks that the limit lies exactly where the second law puts it.",
+            "step": "A reversible machine does not change the entropy on the whole. With the balance of the heat, the formula of the limit follows, and the sum must be zero."
+          },
+          "small": {
+            "title": "Small fridges: about 0.2",
+            "setting": "The fridge from the start.",
+            "reads": "The chosen share times the limit.",
+            "why": "Shows how well the chosen share of 8 % fits the figure in the German Wikipedia. It was picked to do so, so this is no prediction."
+          },
+          "unit": {
+            "title": "A measured device: 0.11 to 0.26",
+            "setting": "The middle of the measured temperatures: 175 °C in the boiler, −13 °C in the evaporator, 24 °C in the room, and 400 W.",
+            "reads": "The same share times the limit at these temperatures.",
+            "why": "Compares the model with a series of measurements from London. It gives 0.19; the comparison is with the middle, the whole range is allowed."
+          },
+          "pressure": {
+            "title": "14.3 bar at 37 °C",
+            "setting": "A room of 27 °C, otherwise as at the start.",
+            "reads": "Ammonia’s vapour pressure 10 K above the room’s temperature.",
+            "why": "Checks the pressure between two values of the table against the one the NIST gives for exactly this temperature."
+          },
+          "ammonia": {
+            "title": "80 grams of ammonia an hour",
+            "setting": "The fridge from the start.",
+            "reads": "The heat from the cold, divided by what a gram takes along.",
+            "why": "Checks how much ammonia has to evaporate for the cold.",
+            "step": "Vapour at −10 °C holds 1595.9 J/g, liquid at 35 °C 511.56 J/g. The difference is 1084 J/g. 24.16 W divided by 1084 J/g, times 3600 s, are 80.2 g."
+          }
+        }
+      },
+      "symbols": {
+        "flamefridge_Tg": "temperature in the boiler",
+        "flamefridge_To": "temperature in the room",
+        "flamefridge_Te": "temperature in the evaporator",
+        "flamefridge_Qg": "heat of the flame, per second",
+        "flamefridge_Qe": "heat from the cold, per second",
+        "flamefridge_Qo": "heat to the room, per second",
+        "flamefridge_zeta": "heat from the cold per heat of the flame",
+        "flamefridge_g": "share of the limit reached",
+        "flamefridge_zetamax": "heat from the cold per heat of the flame, at most",
+        "flamefridge_S": "entropy made per second",
+        "flamefridge_p": "pressure in the ring, at least",
+        "flamefridge_ps": "vapour pressure of ammonia at this temperature",
+        "flamefridge_dT": "how much warmer than the room the condenser is, 10 K",
+        "flamefridge_m": "ammonia that evaporates per second",
+        "flamefridge_q": "heat that one gram of ammonia takes along"
+      }
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "spacefill": {
+      "view_ring": "Körper im Raum, um eine gemeinsame senkrechte Kante gestellt",
+      "view_block": "Ein Körper in der Mitte, auf jeder seiner Flächen ein Nachbar",
+      "view_edge": "Dieselben Stücke entlang der Kante gesehen: ihre Winkel und was von der vollen Runde offen bleibt",
+      "view_walls": "Oberfläche einer Zelle mit dem Volumen 1: Würfel 6, Rhombendodekaeder 5.345, Oktaederstumpf 5.315, Kelvins Schaum 5.306, Schaum von Weaire und Phelan 5.288, Kugel 4.836",
+      "at": {
+        "blocks": "Würfel lassen sich stapeln, bis der Raum lückenlos voll ist. Mit anderen Bausteinen geht das selten. Ob es überhaupt gehen kann, verrät oft schon eine einzige Kante.",
+        "here": "Hier stellen Sie gleiche Körper Stück für Stück um eine gemeinsame Kante. Geht die Runde auf, können Sie weiterbauen. Bleibt ein Spalt, hilft kein Schieben und kein Drehen."
+      },
+      "play": {
+        "title": "Stellen Sie Körper um eine Kante",
+        "hint": "Wählen Sie einen Körper und setzen Sie Stück für Stück ein. Schliesst sich die Runde, baut der Knopf daneben auf jeder Fläche einen Nachbarn an.",
+        "start": "Drehen",
+        "to_ring": "Nur um die Kante",
+        "to_block": "Rundum einbauen",
+        "kit": "Baustein",
+        "kits": {
+          "tetrahedron": "Tetraeder",
+          "cube": "Würfel",
+          "octahedron": "Oktaeder",
+          "dodecahedron": "Dodekaeder",
+          "icosahedron": "Ikosaeder",
+          "rhombic": "Rhombendodekaeder",
+          "truncated": "Oktaederstumpf",
+          "mixed": "Tetraeder und Oktaeder"
+        },
+        "count": "Stücke um die Kante",
+        "count_hint": "So viele Stücke teilen sich die Kante. Weiter als bis zum Anschlag passt keines mehr hinein.",
+        "pull": "Auseinandergezogen, in Kanten",
+        "pull_hint": "Zieht die Stücke auseinander, damit man hineinsieht. Eine Kante ist 1 lang.",
+        "yaw": "Darum herumgehen",
+        "yaw_hint": "Dreht nur Ihren Blick. An den Stücken ändert sich nichts.",
+        "caption_ring": "Der senkrechte Strich ist die gemeinsame Kante. Jedes Stück hat die Farbe seines Winkels im Bild darunter.",
+        "caption_block": "In der Mitte ein Stück, auf jeder seiner Flächen ein Nachbar. Die vorderen Nachbarn sind durchsichtig gezeichnet.",
+        "caption_edge": "Von oben entlang der Kante gesehen: Jeder Sektor ist der Winkel eines Stücks. Gestrichelt ist, was offen bleibt.",
+        "filled_tile": "Belegt von 360°",
+        "left_tile": "Bleibt offen",
+        "surface_tile": "Oberfläche bei Volumen 1",
+        "status": {
+          "room": "Eingesetzt: {{n}}. Offen sind noch {{left}}°, das nächste Stück braucht {{next}}°.",
+          "crack": "Eingesetzt: {{n}}. Offen bleiben {{left}}°, ein weiteres Stück bräuchte {{next}}°. Dieser Körper allein füllt den Raum nicht.",
+          "closed": "Eingesetzt: {{n}}. Das sind zusammen genau 360°, die Runde ist geschlossen. Diese Bausteine füllen den Raum.",
+          "block": "Das Stück in der Mitte hat auf jeder Fläche einen gleichen Nachbarn. So geht es nach allen Seiten weiter.",
+          "block_mixed": "Das Oktaeder in der Mitte hat auf jeder seiner 8 Flächen ein Tetraeder. In die Winkel dazwischen passen weitere Oktaeder.",
+          "pulled": "Hier sind die Stücke zum Hineinsehen auseinandergezogen."
+        }
+      },
+      "model": {
+        "angle": "Zwei Flächen, die sich an einer Kante treffen, schliessen im Innern des Körpers einen Winkel ein. Beim Würfel sind es 90°, beim Tetraeder 70.53°. Man liest ihn an zwei Pfeilen ab, die senkrecht auf den Flächen nach aussen stehen.",
+        "dihedral": "Je weiter die beiden Pfeile auseinanderzeigen, desto spitzer ist die Kante. Beim Tetraeder ist der Kosinus des Winkels ein Drittel.",
+        "round": "Stehen mehrere Körper um eine Kante, teilen sie sich die volle Runde von 360°. Bleibt etwas übrig, ist dort ein Loch.",
+        "crack": "Fünf Tetraeder brauchen 352.64°, es bleiben 7.36°. Drei Dodekaeder lassen 10.30°, drei Oktaeder 31.59° und zwei Ikosaeder 83.62°. Nur bei vier Würfeln bleibt nichts.",
+        "flat": "Eine Kante kann auch mitten auf der Fläche eines Nachbarn liegen. Dann sind noch 180° zu füllen. Auch das geht mit keinem dieser vier Winkel auf. Von den fünf regelmässigen Körpern füllt darum nur der Würfel den Raum allein.",
+        "two": "Zusammen geht mehr. Die Winkel von Tetraeder und Oktaeder ergänzen sich genau zu 180°. Und schneidet man einem Oktaeder die sechs Spitzen ab, entsteht der Oktaederstumpf mit acht Sechsecken und sechs Quadraten.",
+        "mixed": "Zwei Tetraeder und zwei Oktaeder schliessen abwechselnd die Runde: 70.53° und 109.47°, je zweimal.",
+        "truncated": "Beim Oktaederstumpf treffen sich drei Stücke an jeder Kante. Eines hat dort 109.47° zwischen zwei Sechsecken, zwei haben 125.26° zwischen Sechseck und Quadrat. Ungerundet gibt das genau 360°.",
+        "proof": "Der Winkel kann einen Körper nur ausschliessen. Dass die übrigen den Raum wirklich füllen, zeigt der Bau selbst: Würfel, Rhombendodekaeder und Oktaederstumpf schiebt man ohne Drehen durch jede ihrer Flächen, und jede Kopie sitzt genau auf der nächsten."
+      },
+      "computed": {
+        "solved": "Die Seite rechnet mit geschlossenen Formeln, ohne Zeitschritte. Sie kennt die Ecken jedes Körpers, findet daraus Flächen und Winkel und stellt die Stücke nacheinander um die Kante. Alle Kanten sind gleich lang.",
+        "surface": "So viel Oberfläche hat ein Körper, wenn man ihn auf das Volumen 1 bringt. Der Würfel hat 6, der Oktaederstumpf 5.315.",
+        "foams": "Die Werte der beiden Schäume mit gewölbten Wänden stammen aus der Literatur, die Seite rechnet sie nicht nach. Das Ikosaeder käme sogar mit 5.148 aus, aber es füllt den Raum nicht.",
+        "left_out": "Weggelassen sind Mischungen aus anderen Körpern und Bausteine, die man zum Füllen drehen oder spiegeln muss. Echte Klötze haben zudem runde Kanten und etwas Spiel; ein so schmaler Spalt wie der von fünf Tetraedern fällt darum kaum auf."
+      },
+      "sweet": {
+        "answer": "Ohne Lücke gehen Würfel, Rhombendodekaeder und Oktaederstümpfe, dazu Tetraeder und Oktaeder gemeinsam. Das sind nicht alle: Auch Ziegelsteine und sechseckige Säulen füllen den Raum. Tetraeder allein schaffen es nicht, so gut es auch aussieht.",
+        "aristotle": "Genau darin irrte sich Aristoteles. In seiner Schrift über den Himmel steht, nur zwei Körper füllten den Raum: die Pyramide und der Würfel. Mit der Pyramide ist das regelmässige Tetraeder gemeint. Im 15. Jahrhundert soll Regiomontanus dem Aristoteles-Kommentator Averroes widersprochen haben; die Schrift ist verloren. Die dichteste bisher gefundene Packung von Tetraedern füllt 85.63 % des Raums.",
+        "foam": "Welche lückenlose Teilung in gleich grosse Zellen braucht am wenigsten Wand? Das fragte Lord Kelvin 1887 und dachte an Seifenschaum. Sein Vorschlag war der Oktaederstumpf mit leicht gewölbten Wänden. Die Wölbung spart knapp 0.2 %.",
+        "weaire": "Mehr als hundert Jahre fand niemand etwas Besseres. 1993 fanden Denis Weaire und Robert Phelan am Computer einen Schaum aus zwei Sorten Zellen mit 12 und 14 Flächen, der noch einmal 0.3 % spart. Ob es noch besser geht, ist nicht bewiesen. Verlangt man flache Wände und nur verschobene Kopien eines Körpers, gewinnt laut einem Preprint von 2026 der Oktaederstumpf.",
+        "ice": "Die Chemie kennt dasselbe Muster. In einer Form von Gashydrat, etwa mit Methan, sitzen Wassermoleküle an den Ecken solcher Zellen, und das Gas steckt in den Käfigen.",
+        "honeycomb_link": "Dieselbe Frage in der Ebene haben die Bienen:",
+        "packing_link": "Kugeln lassen immer Lücken. Wie wenige es sein können:"
+      },
+      "walls": {
+        "axis": "Oberfläche einer Zelle mit Volumen 1",
+        "cube": "Würfel",
+        "rhombic": "Rhombendodekaeder",
+        "truncated": "Oktaederstumpf",
+        "kelvin": "Kelvins Schaum, gewölbt",
+        "weaire": "Schaum von Weaire und Phelan",
+        "ball": "Kugel (lässt Lücken)",
+        "caption": "Weiter links heisst weniger Wand. Die Achse beginnt nicht bei null. Beim Schaum von Weaire und Phelan ist es der Mittelwert seiner Zellen."
+      },
+      "symbols": {
+        "theta": "Winkel im Innern des Körpers zwischen zwei Flächen an einer Kante",
+        "normals": "Pfeile der Länge 1, senkrecht auf den beiden Flächen, nach aussen",
+        "n": "Zahl der Stücke um die Kante",
+        "delta": "Winkel, der offen bleibt",
+        "thetaT": "Winkel des Tetraeders",
+        "thetaO": "Winkel des Oktaeders",
+        "theta66": "Winkel zwischen zwei Sechsecken",
+        "theta46": "Winkel zwischen Quadrat und Sechseck",
+        "s": "Oberfläche bei Volumen 1",
+        "A": "Oberfläche des Körpers",
+        "V": "Volumen des Körpers"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacefill": {
+          "tetrahedra": {
+            "title": "Fünf Tetraeder",
+            "setting": "Fünf Tetraeder um eine Kante.",
+            "reads": "Der offene Winkel als Teil der vollen Runde.",
+            "why": "Prüft den Spalt gegen die Angabe eines Mathematikers: 0.020433 der Runde."
+          },
+          "dodecahedra": {
+            "title": "Drei Dodekaeder",
+            "setting": "Drei Dodekaeder um eine Kante.",
+            "reads": "Der Winkel des Dodekaeders und was drei davon offen lassen.",
+            "why": "Prüft die Lücke der Dodekaeder: 10.305°.",
+            "step": "Die Quelle nennt den Winkel an der Kante. Drei davon werden von 360° abgezogen."
+          },
+          "mixed": {
+            "title": "Tetraeder und Oktaeder",
+            "setting": "Je zwei, abwechselnd um eine Kante.",
+            "reads": "Die Summe der vier Winkel.",
+            "why": "Prüft, dass sich die Runde schliesst: 360°.",
+            "step": "Die Quellen nennen beide Winkel und dass die zwei Körper gemeinsam den Raum füllen. An der Kante stehen je zwei, ihre Winkel werden addiert."
+          },
+          "truncated": {
+            "title": "Drei Oktaederstümpfe",
+            "setting": "Drei Oktaederstümpfe um eine Kante.",
+            "reads": "Die Summe der drei Winkel.",
+            "why": "Prüft, dass sich die Runde schliesst: 360°.",
+            "step": "An jeder Kante liegen zwei Sechsecke und ein Quadrat zwischen den drei Stücken. Eines liegt also zwischen zwei Sechsecken, zwei liegen zwischen Sechseck und Quadrat."
+          },
+          "rhombic": {
+            "title": "Wand des Rhombendodekaeders",
+            "setting": "Ein Rhombendodekaeder, rundum eingebaut.",
+            "reads": "Oberfläche bei Volumen 1.",
+            "why": "Prüft Fläche und Volumen gegen die Literatur: 5.345."
+          },
+          "least": {
+            "title": "Wand des Oktaederstumpfs",
+            "setting": "Ein Oktaederstumpf, rundum eingebaut.",
+            "reads": "Oberfläche bei Volumen 1.",
+            "why": "Prüft Fläche und Volumen gegen den Satz im Preprint: 5.315."
+          }
+        }
+      },
+      "symbols": {
+        "spacefill_delta": "Winkel, der offen bleibt",
+        "spacefill_theta": "Winkel des Körpers an der Kante",
+        "spacefill_sum": "Summe der Winkel um die Kante",
+        "spacefill_s": "Oberfläche bei Volumen 1",
+        "spacefill_A": "Oberfläche des Körpers",
+        "spacefill_V": "Volumen des Körpers"
+      }
+    }
+  }
+}

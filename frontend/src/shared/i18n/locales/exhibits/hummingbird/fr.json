@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "hummingbird": {
+      "at": {
+        "bird": "Un colibri reste immobile en l’air devant la fleur et boit. Ses ailes battent si vite qu’on ne voit qu’un voile. Un cygne ne peut pas faire cela. Il doit courir longtemps sur l’eau avant de décoller.",
+        "page": "Ici, les ailes battent vingt fois plus lentement. Choisissez un oiseau ou construisez le vôtre, et voyez ce qu’un seul battement demande au muscle."
+      },
+      "view_scene": "Un oiseau vu de dessus qui bat des ailes sur place ; à droite, s’il reste en l’air ; en dessous, une barre avec le travail d’un battement et deux repères",
+      "view_chart": "Travail d’un battement selon la masse : six oiseaux, du colibri au cygne, la ligne de la colombe et la limite, un anneau pour votre oiseau",
+      "birds": {
+        "hummingbird": "Colibri",
+        "giant": "Colibri géant",
+        "starling": "Étourneau",
+        "mallard": "Colvert",
+        "goose": "Oie cendrée",
+        "swan": "Cygne tuberculé"
+      },
+      "scene": {
+        "beats": "{{beats}} battements/s",
+        "air": "Air vers le bas : {{speed}} m/s",
+        "easy": "reste en l’air",
+        "edge": "peut-être, un instant",
+        "never": "reste au sol",
+        "work": "Un battement : {{work}} J par kg de muscle",
+        "dove": "Colombe {{work}}",
+        "limit": "Limite {{work}}"
+      },
+      "chart": {
+        "up": "Travail d’un battement, J par kg de muscle",
+        "along": "Masse de l’oiseau",
+        "limit": "limite estimée",
+        "dove": "colombe au décollage",
+        "caption": "L’anneau est votre oiseau. Les deux axes vont de dix en dix : chaque repère vaut dix fois le précédent."
+      },
+      "play": {
+        "title": "Voler sur place",
+        "hint": "Commencez par le colibri et doublez sa longueur encore et encore. Choisissez ensuite le cygne.",
+        "caption": "Tous les oiseaux sont dessinés de la même taille, leurs ailes vingt fois plus lentes et au plus trois battements par seconde. Les éventails colorés sont la surface à travers laquelle l’oiseau pousse l’air vers le bas. Les ailes très larges et très étroites sont dessinées avec une limite, et la barre s’arrête à 60 J.",
+        "longer": "Deux fois plus long",
+        "shorter": "Deux fois plus court",
+        "mass": "Masse",
+        "mass_hint": "Avec les mêmes ailes, un oiseau deux fois plus lourd ne demande dans le modèle que 9 % de plus par battement et par kilogramme de muscle : il a aussi deux fois plus de muscle, et il bat plus vite.",
+        "span": "Envergure",
+        "span_hint": "D’une pointe d’aile à l’autre.",
+        "width": "Largeur des ailes",
+        "width_hint": "La moyenne sur toute l’envergure. Des ailes plus larges battent plus lentement, et chaque battement demande davantage.",
+        "beats_tile": "Battements d’ailes",
+        "power_tile": "Puissance par kg d’oiseau",
+        "work_tile": "Travail d’un battement par kg de muscle",
+        "room_tile": "Limite atteinte à cette longueur",
+        "nectar_tile": "Nectar en un jour",
+        "nectar_note": "seulement pour les colibris, jusqu’à 24 g",
+        "status": {
+          "easy": "Dans le modèle, cet oiseau peut rester immobile en l’air. Un battement ne demande pas plus que ce que donne le muscle d’une colombe au décollage. Combien de temps il tient ainsi, le calcul ne le dit pas.",
+          "edge": "Cet oiseau est au bord du possible. Un battement demande plus que ce que donne le muscle d’une colombe au décollage, mais pas plus que la limite estimée.",
+          "never": "Dans le modèle, cet oiseau ne peut pas rester immobile en l’air. Un battement demande plus que la limite estimée d’un muscle de vol."
+        }
+      },
+      "sweet": {
+        "answer": "Parce que ses ailes battent trop rarement. Par kilogramme, le cygne n’a besoin dans le modèle que de 2,1 fois la puissance du colibri. Mais il bat 7,6 fois moins souvent, et un muscle de vol ne travaille qu’une fois par battement. Chaque battement demande donc 16 fois plus à un kilogramme de muscle : 58 J. Selon une estimation, un muscle ne donne pas plus d’environ 45 J.",
+        "longer": "Rendez le colibri deux fois plus long, plus large et plus haut : il pèse huit fois plus, et chaque battement demande exactement le double à un kilogramme de muscle. À environ 12,6 fois la longueur, la limite est atteinte. Ce géant pèserait environ 10 kg et aurait 1,5 m d’envergure.",
+        "near": "Le cygne est proche de la limite, et le calcul n’est pas si précis. Si un quart de son corps était du muscle de vol, et non un cinquième, ce serait 46 J. Avec la perte d’air plus faible que l’on a supposée plus tard pour les oiseaux migrateurs, ce serait 43 J, et s’il battait deux fois plus vite, 29 J. En revanche, il manque au calcul ce que l’air freine les ailes et ce qu’il en coûte de les lancer d’un côté à l’autre. Et la limite vaut pour un battement. Elle ne dit pas combien de temps un oiseau tient.",
+        "nectar": "Le colibri paie en sucre. Un colibri sauvage de 5 g dépense environ 36 kJ par jour, bien qu’il reste posé la plupart du temps. Si le nectar contient un quart de sucre, cela fait 8,8 g, soit 1,75 fois son poids.",
+        "link_shrew": "Un animal qui ne vole pas doit lui aussi beaucoup manger s’il est petit :",
+        "link_scaling": "Pourquoi on ne peut pas simplement agrandir un animal :",
+        "link_helicopter": "Un hélicoptère aussi pousse l’air vers le bas et reste sur place :"
+      },
+      "model": {
+        "intro": "Pour rester immobile en l’air, un oiseau doit porter son poids avec l’air qu’il pousse vers le bas. Pour cela, ses deux ailes balaient deux éventails.",
+        "air": "En haut, la vitesse à laquelle l’air doit descendre à travers les éventails pour porter l’oiseau. En bas, la puissance qu’il faut. Des ailes courtes saisissent peu d’air et doivent le pousser plus vite, et cela coûte davantage.",
+        "beats": "Voilà combien de fois les ailes battent en une seconde. Le biologiste Colin Pennycuick a déduit la formule des unités des grandeurs et l’a vérifiée sur 16 espèces d’oiseaux en vol. Les ailes longues et larges battent lentement.",
+        "beats_numbers": "La formule vaut pour des oiseaux en vol de croisière ; ici, on l’emploie aussi pour le vol sur place. Des cygnes tuberculés en vol battaient en moyenne 3,38 fois par seconde, la formule dit 3,37. Pour les colibris, elle donne trop peu : quinze colibris de l’espèce Thalurania glaucopis en vol sur place battaient en moyenne 31,5 fois, la formule dit 25,5. Un colibri à gorge rubis est arrivé à 52 battements, le calcul en donne 33. Dans le modèle, leur avance sur le cygne est donc plutôt trop petite.",
+        "work": "Le muscle se contracte une fois par battement. Ce qui compte, c’est donc le travail qui revient à un battement et à un kilogramme de muscle de vol.",
+        "work_numbers": "Deux repères aident à lire. Des colombes au décollage ont donné 206 W par kilogramme de muscle de vol, à 9,8 battements par seconde : cela fait 21 J par battement. La limite de 45 J est une estimation, tirée de la plus grande force d’un muscle et du cinquième dont il se raccourcit. Ici, un cinquième du corps compte comme muscle de vol chez tous les oiseaux ; chez les vrais, c’est environ 15 à 25 %.",
+        "link_vformation": "Comment les oies économisent leurs forces en volant vers l’avant :"
+      },
+      "computed": {
+        "how": "La page calcule avec des formules, sans pas de temps. Les ailes dessinées battent au rythme calculé, mais plus lentement.",
+        "day": "En haut, l’énergie qu’un colibri sauvage dépense en un jour, mesurée sur 17 espèces. En bas, le nectar qu’il faut pour cela.",
+        "sources": "La masse et les ailes des deux colibris viennent d’un recueil de données de 2025, celles des autres oiseaux d’un travail de 2013 sur des oiseaux migrateurs. L’éventail de 142° est la moyenne de 64 colibris ; la page l’emploie aussi pour les autres oiseaux.",
+        "left_out": "Laissés de côté : la résistance de l’air sur les ailes, le travail pour les arrêter et les relancer à chaque battement, et la respiration, qui décide combien de temps un oiseau tient. Le travail calculé est donc plutôt trop petit. En vol sur place, beaucoup d’oiseaux battent en biais et non à plat comme le colibri."
+      },
+      "symbols": {
+        "v": "vitesse de l’air dans les éventails",
+        "m": "masse de l’oiseau",
+        "g": "accélération de la pesanteur",
+        "rho": "masse volumique de l’air, 1,225",
+        "Phi": "angle que balaie une aile, 142°",
+        "R": "longueur d’une aile, la moitié de l’envergure",
+        "P": "puissance pour pousser l’air vers le bas",
+        "k": "supplément pour l’écoulement inégal, 1,2",
+        "f": "battements d’ailes par seconde",
+        "b": "envergure",
+        "S": "surface des deux ailes ensemble",
+        "W": "travail d’un battement par kilogramme de muscle de vol",
+        "mu": "part du muscle de vol dans le corps, 0,2",
+        "E": "énergie que l’oiseau dépense en un jour",
+        "M": "masse de l’oiseau en grammes",
+        "N": "nectar en un jour",
+        "s": "part de sucre dans le nectar, 0,25",
+        "H": "énergie d’un gramme de sucre, 16,48"
+      }
+    },
+    "checks": {
+      "cases": {
+        "hummingbird": {
+          "swan": {
+            "title": "Le cygne bat 3,37 fois par seconde",
+            "setting": "Un cygne tuberculé de 9,01 kg et de 2,31 m d’envergure.",
+            "reads": "Les battements d’ailes par seconde.",
+            "why": "Vérifie la formule sur le tableau de son auteur. Sur des cygnes en vol, il a compté 3,38 battements."
+          },
+          "power": {
+            "title": "Le colibri a besoin d’au moins 92 millièmes de watt",
+            "setting": "Le colibri de la page, 5,03 g.",
+            "reads": "La puissance avec laquelle il pousse l’air vers le bas.",
+            "why": "Vérifie le calcul avec l’air qui le porte.",
+            "step": "Les sources donnent la vitesse de l’air sous un rotor en vol sur place, la surface des éventails et le supplément d’un cinquième. Le poids fois la vitesse fois 1,2 donne la puissance."
+          },
+          "limit": {
+            "title": "La limite : environ 45 J par kilogramme",
+            "setting": "Le cygne tuberculé, qui la dépasse.",
+            "reads": "Le plus grand travail d’un battement par kilogramme de muscle.",
+            "why": "Vérifie la ligne à laquelle la page mesure tous les oiseaux. La source elle-même parle d’estimations."
+          },
+          "twice": {
+            "title": "Deux fois plus long, deux fois plus de travail par battement",
+            "setting": "Le colibri, deux fois plus long et huit fois plus lourd.",
+            "reads": "Son travail par battement et par kilogramme de muscle, divisé par celui du colibri.",
+            "why": "Vérifie comment le travail croît avec la taille ; la réponse de la page en découle.",
+            "step": "D’après la source, le nombre de battements baisse avec la racine sixième de la masse, donc d’un facteur √2 pour huit fois la masse. La puissance par kilogramme croît de √2. Ensemble, cela fait 2."
+          },
+          "day": {
+            "title": "Une journée d’un colibri sauvage : 32 kJ",
+            "setting": "Un colibri de 4,48 g.",
+            "reads": "L’énergie qu’il dépense en un jour.",
+            "why": "Vérifie la formule de la journée sur une mesure faite sur des colibris d’Anna en liberté. La page trouve 32,4 kJ."
+          }
+        }
+      },
+      "symbols": {
+        "hummingbird_m": "masse de l’oiseau",
+        "hummingbird_g": "accélération de la pesanteur",
+        "hummingbird_rho": "masse volumique de l’air, 1,225",
+        "hummingbird_f": "battements d’ailes par seconde",
+        "hummingbird_b": "envergure",
+        "hummingbird_S": "surface des deux ailes ensemble",
+        "hummingbird_P": "puissance pour pousser l’air vers le bas",
+        "hummingbird_k": "supplément pour l’écoulement inégal, 1,2",
+        "hummingbird_Phi": "angle que balaie une aile, 142°",
+        "hummingbird_R": "longueur d’une aile, la moitié de l’envergure",
+        "hummingbird_W": "travail d’un battement par kilogramme de muscle de vol",
+        "hummingbird_E": "énergie que l’oiseau dépense en un jour",
+        "hummingbird_M": "masse de l’oiseau en grammes",
+        "hummingbird_Wmax": "plus grand travail d’un battement par kilogramme de muscle",
+        "hummingbird_sigma": "plus grande contrainte dans le muscle, 240 000",
+        "hummingbird_epsilon": "raccourcissement du muscle, 0,20",
+        "hummingbird_rhoM": "masse volumique du muscle, 1060",
+        "hummingbird_prime": "l’oiseau deux fois plus long"
+      }
+    }
+  }
+}

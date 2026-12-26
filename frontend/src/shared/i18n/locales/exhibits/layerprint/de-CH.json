@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "layerprint": {
+      "view_section": "Die aufgeschnittene Kugel, so weit sie gedruckt ist, auf der Druckplatte, mit ihren Stützen",
+      "view_threads": "Der Rand der letzten Schichten, vergrössert: Faden auf Faden",
+      "at": {
+        "printer": "Der 3D-Drucker schmilzt einen Kunststofffaden und legt ihn durch eine feine Düse ab. Hat er eine Schicht fertig gezeichnet, geht es ein wenig höher weiter. So wächst ein Körper aus lauter Scheiben.",
+        "here": "Hier drucken Sie eine hohle Kugel, ganz oder in zwei Hälften. Die Lupe zeigt, ob der äusserste Faden noch auf der Schicht darunter liegt."
+      },
+      "play": {
+        "title": "Drucken Sie die Kugel",
+        "hint": "Lassen Sie die Kugel wachsen und schauen Sie zu, was unter dem Dach der Höhlung geschieht. Drucken Sie danach zwei Hälften.",
+        "way": "Gedruckt wird",
+        "ways": {
+          "whole": "Ganze Kugel",
+          "domes": "Hälften, Öffnung unten",
+          "bowls": "Hälften, Öffnung oben"
+        },
+        "support": "Stützen",
+        "supports": {
+          "on": "Mitdrucken",
+          "off": "Weglassen"
+        },
+        "done": "Gedruckt",
+        "done_hint": "Anteil der Schichten, die schon liegen. Zwei Hälften wachsen gleichzeitig.",
+        "layer": "Schichthöhe",
+        "layer_hint": "Dünne Schichten machen feine Stufen und brauchen mehr Zeit.",
+        "width": "Fadenbreite",
+        "width_hint": "So breit liegt der Faden, wenn er auf die Schicht darunter gedrückt ist.",
+        "diameter": "Durchmesser der Kugel",
+        "wall": "Wandstärke",
+        "caption_section": "Schnitt durch die Mitte. Gestrichelt ist die Form, die entstehen soll, der Ring zeigt, wohin die Lupe schaut.",
+        "caption_threads": "Die Lupe: der Rand der letzten Schicht und der Schichten darunter. Oben steht, wie weit die letzte über die vorige hinausragt. Rote Fäden brauchen eine Stütze.",
+        "tiles": {
+          "held": "Randfaden liegt auf",
+          "ridge": "Stufe an der Aussenseite",
+          "limit": "Flachste Neigung ohne Stütze, vom Lot aus",
+          "hanging": "Schichten mit zu weitem Überhang, je Stück",
+          "wall": "Kunststoff der Kugel",
+          "support": "Kunststoff der Stützen",
+          "filament": "Filament ab Spule",
+          "minutes": "Reine Druckzeit"
+        },
+        "status": {
+          "start": "Die Druckplatte ist leer. {{all}} Schichten sollen es werden.",
+          "first": "Schicht {{n}} von {{all}}: Sie liegt auf der Druckplatte.",
+          "resting": "Schicht {{n}} von {{all}}: Ihr Rand liegt ganz auf der Schicht darunter.",
+          "holds": "Schicht {{n}} von {{all}}: Ihr Rand ragt {{step}} mm vor. Mindestens der halbe Faden liegt auf, das hält.",
+          "carried": "Schicht {{n}} von {{all}}: Ihr Rand ragt {{step}} mm vor, der Faden liegt mehr als zur Hälfte in der Luft. Eine Stütze trägt ihn.",
+          "sags": "Schicht {{n}} von {{all}}: Ihr Rand ragt {{step}} mm vor, der Faden liegt mehr als zur Hälfte in der Luft. Ohne Stütze sackt er in diesem Modell ab.",
+          "done_whole": "Fertig. Die Stützen aussen lassen sich abbrechen. Die im Innern sind eingeschlossen: {{inside}} g Kunststoff.",
+          "done_domes": "Fertig. Die Stützen stehen in den Hälften und lassen sich von unten herausbrechen. Dann wird geklebt.",
+          "done_bowls": "Fertig. Die Stützen stehen aussen unter den Hälften, die Höhlung ist leer. Dann wird geklebt.",
+          "done_off": "Durchgelaufen, aber nicht gelungen: Schichten, deren Randfaden mehr als zur Hälfte in der Luft lag, je Stück: {{hung}}."
+        }
+      },
+      "legend": {
+        "wall": "Faden, der hält",
+        "support": "Stütze",
+        "air": "Mehr als zur Hälfte in der Luft"
+      },
+      "model": {
+        "slices": "Zuerst schneidet ein Programm die Kugel in flache Schichten. Jede ist ein Ring: aussen so weit wie die Kugel auf dieser Höhe, innen so weit wie die Höhlung.",
+        "radius": "Der Radius einer Schicht auf der Höhe z, von der Mitte der Kugel aus. Er gilt aussen, und mit dem Radius der Höhlung auch innen.",
+        "rim": "Unten wird jede Schicht weiter als die vorige, und ihr Rand ragt vor. Im Dach der Höhlung ist es umgekehrt: Dort rückt der Rand nach innen, ebenfalls über nichts.",
+        "reach": "So weit ragt eine Schicht vor. Bei senkrechter Wand ist es nichts, bei 45° gerade eine Schichthöhe, und je flacher die Fläche wird, desto mehr.",
+        "half": "Wann hält der äusserste Faden? Wir nehmen eine Regel aus der Fachliteratur: wenn er mindestens mit der halben Breite auf dem Faden darunter liegt.",
+        "limit": "Das ist die flachste Neigung, die in diesem Modell ohne Stütze hält. Bei 0.45 mm Breite und 0.2 mm Höhe sind es 48° vom Lot aus.",
+        "zones": "Eine Kugel hat jede Neigung, vom senkrechten Rand bis zum waagrechten Scheitel. Darum gibt es immer zwei flache Zonen: aussen zuunterst und innen zuoberst. Darunter stehen Stützen.",
+        "inside": "Diesen Raum füllt die Stütze im Innern einer ganzen Kugel. Je flacher die Neigung, die noch hält, desto schmaler wird die Säule.",
+        "steps": "Auch wo alles hält, bleibt die Fläche eine Treppe.",
+        "ridge": "So hoch ist eine Stufe, senkrecht zur Fläche gemessen. An der steilen Seite sieht man sie kaum, am Scheitel ist sie eine ganze Schicht hoch."
+      },
+      "computed": {
+        "layers": "Die Seite rechnet Schicht um Schicht: Radius, Vorsprung, Stütze. Am Anfang sind es 200 Schichten. Eine Kugel von 100 mm hat bei 0.1 mm Schichthöhe 1000, und ihr Druck dauert so gerechnet rund 9 Stunden.",
+        "thread": "Der Faden gilt als Rechteck mit halbrunden Enden. Nebeneinander überlappen die Fäden so weit, dass sie die Schicht gerade füllen. Zwei Werte haben wir gewählt: 60 mm Faden in der Sekunde, und Stützen, deren Raum zu 20 % aus Kunststoff besteht.",
+        "area": "Der Querschnitt des Fadens. Mit 0.45 mm Breite und 0.2 mm Höhe sind es 0.081 mm².",
+        "time": "Der Kunststoff geteilt durch das, was je Sekunde aus der Düse kommt. Für die Kugel vom Anfang sind es 42 Minuten, die Stützen eingerechnet.",
+        "filament": "Dasselbe Volumen als Faden auf der Spule, 1.75 mm dick. Die Kugel vom Anfang braucht mit den Stützen 5.1 m davon.",
+        "left_out": "Weggelassen sind Wege ohne Druck, das Bremsen in Kurven, das Verziehen beim Abkühlen und Brücken, also kurze Strecken, die ein Faden frei überspannt. Echte Drucke dauern darum länger, und ein kleines Loch im Dach schliesst sich auch ohne Stütze."
+      },
+      "table": {
+        "layer": "Schichthöhe, mm",
+        "slope": "Hält bis, °",
+        "support": "Stützen, g",
+        "time": "Zeit, min",
+        "caption": "Dieselbe ganze Kugel, 40 mm gross, aus drei verschieden hohen Schichten. Die Neigung zählt vom Lot aus."
+      },
+      "sweet": {
+        "answer": "Man druckt sie Ring um Ring von unten nach oben, und jeder Ring muss auf dem vorigen liegen. An den Seiten geht das von selbst. Unter dem Scheitel der Höhlung aber wird das Dach so flach, dass der nächste Ring fast ganz in der Luft läge. Dort braucht es eine Stütze, und aus der geschlossenen Kugel kommt sie nicht mehr heraus. In unserer Rechnung sind es 3.5 g in einer Kugel, deren Wand 11.3 g wiegt.",
+        "ways": "Darum druckt man zwei Hälften. Mit der Öffnung nach unten kommt man an die Stützen heran. Mit der Öffnung nach oben braucht die Höhlung gar keine, und aussen genügen 0.67 g. Den Preis zahlt man mit einer Klebenaht. Oder man lässt die Stütze drin: Viele Programme füllen das Innere eines Körpers ohnehin mit einem lockeren Gitter.",
+        "thin": "Auch dünnere Schichten helfen. Jede rückt weniger weit vor, und der Faden bleibt gleich breit. So hält im Modell ein flacheres Dach, und die Stütze wird schmaler. Dafür dauert der Druck länger.",
+        "rule": "Unter Leuten, die drucken, gilt die Faustregel von 45°. Im Modell kommt sie heraus, wenn der Faden doppelt so breit ist wie die Schicht hoch. Ein Hersteller, Prusa, nennt 45 bis 60°, je nach Düse und Einstellungen, und für seine Drucker mit besonders starker Kühlung bis 75°. Mit den Werten vom Anfang hält unser Modell bis 48°; ein gut gekühlter Drucker kann mehr. Bei sehr dünnen Schichten verspricht es dagegen mehr als der Hersteller: 77° bei 0.05 mm. Es kennt nur die Geometrie, weder das Kühlen noch das Durchhängen.",
+        "steppermotor_link": "Woher der Druckkopf weiss, wo er steht:",
+        "overhang_link": "Auch hier ragt jede Lage ein Stück über die untere hinaus:"
+      },
+      "symbols": {
+        "r": "Radius der Schicht",
+        "R": "Radius der Kugel",
+        "z": "Höhe der Schicht über der Mitte der Kugel",
+        "delta": "Vorsprung über die Schicht darunter",
+        "h": "Schichthöhe",
+        "alpha": "Neigung der Fläche, vom Lot aus",
+        "limit": "flachste Neigung, die ohne Stütze hält",
+        "w": "Fadenbreite",
+        "Vs": "Raum der Stütze im Innern",
+        "Ri": "Radius der Höhlung",
+        "s": "Höhe der Stufe, senkrecht zur Fläche",
+        "A": "Querschnitt des Fadens",
+        "t": "Druckzeit",
+        "V": "Volumen des Kunststoffs, mit Stützen",
+        "v": "Tempo der Düse",
+        "L": "Länge des Filaments",
+        "d": "Durchmesser des Filaments"
+      }
+    },
+    "checks": {
+      "cases": {
+        "layerprint": {
+          "slope": {
+            "title": "Die Faustregel von 45°",
+            "setting": "Schichthöhe 0.25 mm, Fadenbreite 0.5 mm.",
+            "reads": "Halbe Fadenbreite geteilt durch Schichthöhe.",
+            "why": "Prüft die flachste Neigung ohne Stütze: 45°, wenn der Faden doppelt so breit ist wie die Schicht hoch.",
+            "step": "Die Quelle verlangt, dass der halbe Faden aufliegt. Dann darf eine Schicht um w/2 vorrücken, während sie um h steigt. Das Verhältnis der beiden ist der Tangens der Neigung."
+          },
+          "thread": {
+            "title": "Querschnitt des Fadens",
+            "setting": "Schichthöhe 0.2 mm, Fadenbreite 0.45 mm.",
+            "reads": "Ein Rechteck und zwei Halbkreise.",
+            "why": "Prüft den Querschnitt, aus dem die Druckzeit folgt: 0.0814 mm²."
+          },
+          "wall": {
+            "title": "Gewicht der Kugel",
+            "setting": "Ganze Kugel, 40 mm, Wand 2 mm, Schichthöhe 0.2 mm.",
+            "reads": "Grosse Kugel weniger kleine Kugel, mal Dichte.",
+            "why": "Prüft, dass 200 flache Ringe zusammen so viel wiegen wie die runde Schale: 11.26 g."
+          },
+          "spool": {
+            "title": "Ein Kilogramm Filament",
+            "setting": "Ganze Kugel vom Anfang, mit Stützen.",
+            "reads": "Masse durch Dichte und durch den Querschnitt des Filaments.",
+            "why": "Prüft, wie die Seite Gramm in Meter umrechnet: 335 m auf ein Kilogramm."
+          },
+          "ridge": {
+            "title": "Höhe einer Stufe",
+            "setting": "Die Kugel vom Anfang, Schicht 171 von 200: 14.1 mm über der Mitte.",
+            "reads": "Schichthöhe mal Kosinus des Winkels zwischen Lot und Flächennormale, bei der Kugel z durch R.",
+            "why": "Prüft die Treppe an der Aussenseite gegen die Formel aus der Fachliteratur: 0.141 mm."
+          },
+          "inside": {
+            "title": "Die eingeschlossene Stütze",
+            "setting": "Ganze Kugel, 40 mm, Wand 2 mm, Schichthöhe 0.2 mm, Fadenbreite 0.45 mm.",
+            "reads": "Eine Säule durch die Höhlung, zu 20 % aus Kunststoff.",
+            "why": "Prüft die Stütze, die nicht mehr herauskommt: 3.5 g. Erlaubt sind 2 %, weil die Seite in ganzen Schichten rechnet.",
+            "step": "Die Stütze reicht so weit von der Achse, wie das Dach zu flach ist: bis zum Radius Rᵢ · cos α. Der Teil der Höhlung innerhalb dieser Säule ist die ganze Höhlung ohne den Ring darum, dessen Volumen mit sin³ α geht."
+          }
+        }
+      },
+      "symbols": {
+        "layerprint_limit": "flachste Neigung ohne Stütze, vom Lot aus",
+        "layerprint_w": "Fadenbreite",
+        "layerprint_h": "Schichthöhe",
+        "layerprint_A": "Querschnitt des Fadens",
+        "layerprint_m": "Masse des Kunststoffs",
+        "layerprint_rho": "Dichte des Kunststoffs",
+        "layerprint_R": "Radius der Kugel",
+        "layerprint_Ri": "Radius der Höhlung",
+        "layerprint_L": "Länge des Filaments",
+        "layerprint_d": "Durchmesser des Filaments",
+        "layerprint_s": "Höhe der Stufe",
+        "layerprint_z": "Höhe der Schicht über der Mitte",
+        "layerprint_f": "Anteil Kunststoff im Raum der Stütze"
+      }
+    }
+  }
+}

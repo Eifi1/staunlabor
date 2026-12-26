@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "spacefill": {
+      "view_ring": "Testek a térben, egy közös függőleges él köré állítva",
+      "view_block": "Egy test középen, minden lapján egy szomszéddal",
+      "view_edge": "Ugyanazok a darabok az él mentén nézve: a szögeik, és ami a teljes körből nyitva marad",
+      "view_walls": "Egy 1 térfogatú cella felszíne: kocka 6, rombdodekaéder 5,345, csonkított oktaéder 5,315, Kelvin habja 5,306, Weaire és Phelan habja 5,288, gömb 4,836",
+      "at": {
+        "blocks": "Kockákból addig rakhatunk egymásra, amíg a tér hézag nélkül meg nem telik. Más építőelemekkel ez ritkán sikerül. Hogy egyáltalán sikerülhet-e, azt sokszor egyetlen él elárulja.",
+        "here": "Itt egyforma testeket állít darabonként egy közös él köré. Ha a kör bezárul, tovább építhet. Ha rés marad, sem tolás, sem forgatás nem segít."
+      },
+      "play": {
+        "title": "Állítson testeket egy él köré",
+        "hint": "Válasszon egy testet, és tegye be a darabokat egymás után. Ha a kör bezárul, a mellette lévő gomb minden lapra egy szomszédot illeszt.",
+        "start": "Forgatás",
+        "to_ring": "Csak az él köré",
+        "to_block": "Körbeépítés",
+        "kit": "Építőelem",
+        "kits": {
+          "tetrahedron": "Tetraéder",
+          "cube": "Kocka",
+          "octahedron": "Oktaéder",
+          "dodecahedron": "Dodekaéder",
+          "icosahedron": "Ikozaéder",
+          "rhombic": "Rombdodekaéder",
+          "truncated": "Csonkított oktaéder",
+          "mixed": "Tetraéder és oktaéder"
+        },
+        "count": "Darabok az él körül",
+        "count_hint": "Ennyi darab osztozik az élen. A csúszka végén túl már egy sem fér be.",
+        "pull": "Széthúzva, élhosszban",
+        "pull_hint": "Széthúzza a darabokat, hogy be lehessen látni közéjük. Egy él hossza 1.",
+        "yaw": "Körbejárás",
+        "yaw_hint": "Csak a nézőpontját forgatja. A darabokon semmi sem változik.",
+        "caption_ring": "A függőleges vonal a közös él. Minden darab színe megegyezik a szögéével az alsó képen.",
+        "caption_block": "Középen egy darab, minden lapján egy szomszéd. Az elöl lévő szomszédok átlátszóan vannak rajzolva.",
+        "caption_edge": "Felülről, az él mentén nézve: minden körcikk egy darab szöge. Szaggatott vonal jelzi, ami nyitva marad.",
+        "filled_tile": "Betöltve a 360°-ból",
+        "left_tile": "Nyitva marad",
+        "surface_tile": "Felszín 1 térfogatnál",
+        "status": {
+          "room": "Betett darabok: {{n}}. Még nyitva: {{left}}°, a következő darabnak {{next}}° kell.",
+          "crack": "Betett darabok: {{n}}. Nyitva marad {{left}}°, még egy darabnak {{next}}° kellene. Ez a test egymaga nem tölti ki a teret.",
+          "closed": "Betett darabok: {{n}}. Együtt ez pontosan 360°, a kör bezárult. Ezek az építőelemek kitöltik a teret.",
+          "block": "A középső darabnak minden lapján egy ugyanilyen szomszédja van. Így megy tovább minden irányban.",
+          "block_mixed": "A középső oktaédernek mind a 8 lapján egy tetraéder áll. A köztük maradó szögekbe további oktaéderek illenek.",
+          "pulled": "Itt a darabok szét vannak húzva, hogy be lehessen látni."
+        }
+      },
+      "model": {
+        "angle": "Két lap, amely egy élben találkozik, szöget zár be a test belsejében. A kockánál ez 90°, a tetraédernél 70,53°. Két nyílról olvasható le, amelyek merőlegesek a lapokra, és kifelé mutatnak.",
+        "dihedral": "Minél jobban széttart a két nyíl, annál hegyesebb az él. A tetraédernél a szög koszinusza egyharmad.",
+        "round": "Az egy él köré állított testek a 360°-os teljes körön osztoznak. Ha marad valami, ott lyuk van.",
+        "crack": "Öt tetraédernek 352,64° kell, 7,36° marad. Három dodekaéder 10,30°-ot, három oktaéder 31,59°-ot, két ikozaéder 83,62°-ot hagy. Csak négy kockánál nem marad semmi.",
+        "flat": "Egy él a szomszéd lapjának közepén is feküdhet. Ekkor 180°-ot kell kitölteni. Ez sem jön ki e négy szög egyikével sem. Ezért az öt szabályos test közül egymaga csak a kocka tölti ki a teret.",
+        "two": "Együtt több sikerül. A tetraéder és az oktaéder szöge pontosan 180°-ra egészíti ki egymást. Ha pedig egy oktaédernek levágjuk a hat csúcsát, csonkított oktaédert kapunk, nyolc hatszöggel és hat négyzettel.",
+        "mixed": "Két tetraéder és két oktaéder felváltva bezárja a kört: 70,53° és 109,47°, mindkettő kétszer.",
+        "truncated": "A csonkított oktaédereknél minden élnél három darab találkozik. Az egyiknek ott 109,47°-a van két hatszög között, kettőnek 125,26°-a egy hatszög és egy négyzet között. Kerekítés nélkül ez pontosan 360°.",
+        "proof": "A szög csak kizárni tud egy testet. Hogy a többi valóban kitölti a teret, azt maga az építés mutatja meg: a kockát, a rombdodekaédert és a csonkított oktaédert forgatás nélkül toljuk át bármelyik lapjukon, és minden másolat pontosan illeszkedik a következőhöz."
+      },
+      "computed": {
+        "solved": "Az oldal zárt képletekkel számol, időlépések nélkül. Ismeri minden test csúcsait, ezekből megkapja a lapokat és a szögeket, majd egymás után az él köré állítja a darabokat. Minden él egyforma hosszú.",
+        "surface": "Ekkora egy test felszíne, ha 1 térfogatúra hozzuk. A kockáé 6, a csonkított oktaéderé 5,315.",
+        "foams": "A két görbült falú hab értéke a szakirodalomból származik, az oldal nem számolja ki őket. Az ikozaéder még 5,148-cal is beérné, de nem tölti ki a teret.",
+        "left_out": "Kimaradtak a más testekből álló keverékek és azok az építőelemek, amelyeket a kitöltéshez forgatni vagy tükrözni kell. A valódi építőelemeknek ráadásul lekerekített élük és némi játékuk van; az öt tetraéderéhez hasonló keskeny rés ezért alig tűnik fel."
+      },
+      "sweet": {
+        "answer": "Hézag nélkül illeszkednek a kockák, a rombdodekaéderek és a csonkított oktaéderek, valamint a tetraéderek és az oktaéderek együtt. Ez nem mind: a téglák és a hatszögű oszlopok is kitöltik a teret. A tetraédereknek egymaguknak nem sikerül, bármilyen jól néz is ki.",
+        "aristotle": "Éppen ebben tévedett Arisztotelész. Az égboltról szóló művében az áll, hogy csak két test tölti ki a teret: a gúla és a kocka. Gúlán a szabályos tetraédert kell érteni. A 15. században Regiomontanus állítólag ellentmondott Averroësnek, Arisztotelész kommentátorának; az írás elveszett. A tetraéderek eddig talált legsűrűbb elrendezése a tér 85,63 %-át tölti ki.",
+        "foam": "Melyik hézagmentes, egyforma nagy cellákra való felosztáshoz kell a legkevesebb fal? Ezt Lord Kelvin kérdezte 1887-ben, a szappanhabra gondolva. A csonkított oktaédert javasolta, enyhén görbült falakkal. A görbület valamivel kevesebb mint 0,2 %-ot takarít meg.",
+        "weaire": "Több mint száz évig senki sem talált jobbat. 1993-ban Denis Weaire és Robert Phelan számítógéppel talált egy kétféle, 12 és 14 lapú cellából álló habot, amely további 0,3 %-ot takarít meg. Hogy van-e ennél is jobb, az nincs bizonyítva. Ha sík falakat és egyetlen test eltolt másolatait követeljük meg, egy 2026-os preprint szerint a csonkított oktaéder nyer.",
+        "ice": "A kémia ismeri ugyanezt a mintát. A gázhidrátok egyik formájában, például metánnal, vízmolekulák ülnek az ilyen cellák csúcsain, a gáz pedig a kalitkákban van.",
+        "honeycomb_link": "Ugyanez a kérdés a síkban a méheké:",
+        "packing_link": "A golyók mindig hagynak hézagot. Milyen kevés lehet ez:"
+      },
+      "walls": {
+        "axis": "Egy 1 térfogatú cella felszíne",
+        "cube": "Kocka",
+        "rhombic": "Rombdodekaéder",
+        "truncated": "Csonkított oktaéder",
+        "kelvin": "Kelvin habja, görbült",
+        "weaire": "Weaire és Phelan habja",
+        "ball": "Gömb (hézagot hagy)",
+        "caption": "Balrább kevesebb falat jelent. A tengely nem nullánál kezdődik. Weaire és Phelan habjánál ez a cellák átlaga."
+      },
+      "symbols": {
+        "theta": "a test belsejében két lap közötti szög egy élnél",
+        "normals": "1 hosszúságú nyilak, merőlegesek a két lapra, kifelé mutatnak",
+        "n": "a darabok száma az él körül",
+        "delta": "a nyitva maradó szög",
+        "thetaT": "a tetraéder szöge",
+        "thetaO": "az oktaéder szöge",
+        "theta66": "két hatszög közötti szög",
+        "theta46": "egy négyzet és egy hatszög közötti szög",
+        "s": "felszín 1 térfogatnál",
+        "A": "a test felszíne",
+        "V": "a test térfogata"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacefill": {
+          "tetrahedra": {
+            "title": "Öt tetraéder",
+            "setting": "Öt tetraéder egy él körül.",
+            "reads": "A nyitott szög a teljes kör részeként.",
+            "why": "A rést egy matematikus adatával veti össze: a kör 0,020433 része."
+          },
+          "dodecahedra": {
+            "title": "Három dodekaéder",
+            "setting": "Három dodekaéder egy él körül.",
+            "reads": "A dodekaéder szöge, és amit három belőle nyitva hagy.",
+            "why": "A dodekaéderek hézagát ellenőrzi: 10,305°.",
+            "step": "A forrás megadja az élnél lévő szöget. Ebből hármat vonunk le 360°-ból."
+          },
+          "mixed": {
+            "title": "Tetraéder és oktaéder",
+            "setting": "Kettő-kettő, felváltva egy él körül.",
+            "reads": "A négy szög összege.",
+            "why": "Azt ellenőrzi, hogy a kör bezárul: 360°.",
+            "step": "A források megadják mindkét szöget, és azt, hogy a két test együtt kitölti a teret. Az élnél mindkettőből kettő áll, a szögeiket összeadjuk."
+          },
+          "truncated": {
+            "title": "Három csonkított oktaéder",
+            "setting": "Három csonkított oktaéder egy él körül.",
+            "reads": "A három szög összege.",
+            "why": "Azt ellenőrzi, hogy a kör bezárul: 360°.",
+            "step": "Minden élnél két hatszög és egy négyzet van a három darab között. Egy darab tehát két hatszög között van, kettő pedig egy hatszög és egy négyzet között."
+          },
+          "rhombic": {
+            "title": "A rombdodekaéder fala",
+            "setting": "Egy rombdodekaéder, körbeépítve.",
+            "reads": "Felszín 1 térfogatnál.",
+            "why": "A felszínt és a térfogatot a szakirodalommal veti össze: 5,345."
+          },
+          "least": {
+            "title": "A csonkított oktaéder fala",
+            "setting": "Egy csonkított oktaéder, körbeépítve.",
+            "reads": "Felszín 1 térfogatnál.",
+            "why": "A felszínt és a térfogatot a preprint tételével veti össze: 5,315."
+          }
+        }
+      },
+      "symbols": {
+        "spacefill_delta": "a nyitva maradó szög",
+        "spacefill_theta": "a test szöge az élnél",
+        "spacefill_sum": "az él körüli szögek összege",
+        "spacefill_s": "felszín 1 térfogatnál",
+        "spacefill_A": "a test felszíne",
+        "spacefill_V": "a test térfogata"
+      }
+    }
+  }
+}

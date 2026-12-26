@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "electricfence": {
+      "at": {
+        "fence": "Una valla eléctrica hace tic: más o menos una vez por segundo, el aparato manda al alambre un pulso de varios miles de voltios. Quien toca el alambre con los pies en el suelo cierra el circuito y recibe una sacudida.",
+        "page": "Aquí hay una mano en el alambre, y usted mira dentro del milisegundo en que ocurre todo. Debajo se ve cuánta carga eléctrica pasa por el cuerpo, en comparación con un enchufe.",
+        "model": "Es un modelo de cálculo y no dice qué es inofensivo. En una valla real cuentan el aparato, la piel, el calzado, el suelo y la persona."
+      },
+      "view_scene": "Una valla eléctrica vista de lado: el aparato con su pica de tierra, el alambre y una persona al lado",
+      "view_current": "La corriente a través del cuerpo durante un pulso",
+      "view_charge": "La carga que ha pasado desde la valla y desde el enchufe, y la línea a partir de la cual empieza la fibrilación en el modelo",
+      "view_trick": "La corriente de dos pulsos de igual energía, uno de 5 y otro de 10 kilovoltios",
+      "scene": {
+        "device": "Electrificador",
+        "volts": "en el pulso {{v}} kV",
+        "amps": "en el pulso {{v}} A por el cuerpo",
+        "none": "ninguna corriente por el cuerpo",
+        "rod": "Pica de tierra",
+        "back": "de vuelta por la tierra",
+        "caption": "En el aparato, el condensador se llena durante un segundo y el pulso lo vacía. El destello está muy alargado: aquí dura 0,2 s."
+      },
+      "chart": {
+        "current": "Corriente a través del cuerpo, en amperios",
+        "socket_a": "Enchufe: {{v}} A",
+        "ms": "Milisegundos",
+        "current_caption": "Así pasa la corriente cuando alguien toca el alambre. La superficie coloreada es la carga.",
+        "charge": "Carga que ha pasado, en miliculombios",
+        "since": "Tiempo desde el comienzo",
+        "fence": "valla, un pulso",
+        "socket": "enchufe, 230 V por 1000 Ω",
+        "line": "desde aquí, fibrilación en el modelo",
+        "charge_caption": "Los dos ejes van en potencias de diez. La curva de la valla se aplana en cuanto el condensador está vacío. El enchufe sigue suministrando y alcanza la línea en el punto."
+      },
+      "play": {
+        "title": "Una mano en el alambre",
+        "hint": "Deje la energía como está y duplique la tensión: ¿qué hace la carga? Cambie después la resistencia del cuerpo.",
+        "hand": "La mano",
+        "hand_on": "en el alambre",
+        "hand_off": "lejos del alambre",
+        "voltage": "Tensión del alambre sin tocar",
+        "voltage_hint": "La guía «Sichere Weidezäune» da para los aparatos de 12 voltios un máximo de 7 a 15 kV, según el modelo.",
+        "energy": "Energía en el condensador",
+        "energy_hint": "Según la misma guía, los aparatos de 12 voltios almacenan de 1 a 8 J.",
+        "body": "Resistencia del cuerpo",
+        "body_hint": "De la mano al suelo. La norma prueba con 500 Ω. Kroll y otros calculan desde 400 Ω para un niño descalzo hasta 2000 Ω para un adulto que solo toca la valla.",
+        "peak": "Corriente al comienzo",
+        "touched": "Tensión del alambre tocado",
+        "duration": "Duración del pulso",
+        "charge": "Carga por pulso",
+        "given": "Energía en el cuerpo por pulso",
+        "nearest": "Mayor parte de la línea",
+        "status": {
+          "away": "Nadie toca el alambre: en el pulso está a {{kv}} kV, pero no pasa corriente por el cuerpo.",
+          "under": "Al comienzo {{amps}} A, casi terminado tras {{ms}} ms: {{charge}} mC. En este modelo es como máximo el {{share}} % de la carga a partir de la cual empieza la fibrilación.",
+          "over": "Al comienzo {{amps}} A, casi terminado tras {{ms}} ms: {{charge}} mC. En este modelo el pulso llega al {{share}} % de la carga a partir de la cual empieza la fibrilación."
+        }
+      },
+      "model": {
+        "intro": "Visto desde la valla, el aparato es aquí un solo condensador cargado, un depósito de carga eléctrica. En realidad hay en medio un transformador que primero eleva la tensión. En lugar de este, del alambre y de la pica de tierra hay una resistencia de 500 Ω. Ese valor lo hemos elegido nosotros: con un cuerpo de 500 Ω quedan entonces en el alambre 4 de los 8 kV. La guía «Sichere Weidezäune» da de 3,5 a 5 kV para los aparatos de 12 voltios.",
+        "capacitor": "La energía y la tensión determinan el tamaño del condensador, visto desde la valla: 3 J a 8 kV dan 94 nF.",
+        "current": "La corriente es máxima al comienzo, 8 A, y luego cae. Tras el tiempo τ, aquí 0,094 ms, queda el 37 %.",
+        "charge": "Lo que había en el condensador pasa una vez: 0,75 mC. La resistencia del cuerpo no aparece. Cambia la intensidad y la duración de la corriente, no la carga.",
+        "body": "El cuerpo y el aparato se reparten la energía según su resistencia, aquí 1,5 J cada uno. La norma cuenta como duración de un pulso el tiempo más corto que contiene el 95 % de su energía: 0,14 ms. Si el segundo se estirase hasta un día, la corriente pasaría durante 12 segundos.",
+        "rules": "Una norma limita estos aparatos, la IEC 60335-2-76. Hemos leído la edición india de 1999. Permite como máximo un pulso por segundo y, en aparatos de potencia media, como máximo 5 J en una resistencia de prueba de 500 Ω.",
+        "limits": "¿Cuándo empieza la fibrilación ventricular? En las descargas cortas cuenta la carga. Panescu y otros (2015) reunieron ensayos con animales y otros estudios en un modelo: 1 mC con un microsegundo, más con descargas más largas. Otros ponen más alto el límite para los pulsos cortos: una patente cita 2,5 mC como norma en Nueva Zelanda, Kroll y otros (2020) citan 4 mC como propuesta. La línea, pues, no separa lo inofensivo de lo mortal. Con 5 kV y 5 J, el pulso llega aquí al 124 % de la línea y aun así queda por debajo de los 5 J de la norma.",
+        "left_out": "No se calculan la piel y el calzado por separado, el camino por el cuerpo, el momento del latido ni la hierba en el alambre. Los pulsos reales suben de forma menos brusca."
+      },
+      "computed": {
+        "closed": "Para el pulso hay fórmulas hechas. Cada posición de los controles se calcula de nuevo, sin pasos de tiempo. La línea consta de tres tramos.",
+        "line": "En las descargas cortas, la línea empieza en 1 mC y crece 0,494 mC por milisegundo. Después se queda en 100 mC, y para las largas vale una corriente de 38 mA. En la corriente alterna del enchufe cuenta el valor eficaz por el tiempo.",
+        "nearest": "¿Cuándo se acerca más la carga a la línea? El lado izquierdo solo baja con x, así que dividir por la mitad una y otra vez encuentra el lugar. En el pulso del comienzo es tras 0,30 ms, con el 63 %.",
+        "joined": "Del trabajo solo hemos leído el resumen. La pendiente de 0,494 procede de unas diapositivas de Maytum (2018). El resumen da por válidos los 100 mC ya desde 10 ms; nosotros prolongamos el primer tramo hasta que los alcanza. Eso no cambia nada en la comparación entre valla y enchufe."
+      },
+      "sweet": {
+        "answer": "Porque enseguida ya no llega nada más. El condensador del aparato se vacía en una fracción de milisegundo. En el modelo pasan al comienzo 8 A, 35 veces más que desde el enchufe por 1000 Ω. Tras 0,14 ms el pulso casi ha terminado, y han pasado 0,75 mC. La corriente, pues, no es pequeña: es breve. Solo como promedio de todo el segundo es diminuta: 0,75 mA.",
+        "time": "Si siguiera con toda su fuerza, la línea del modelo se alcanzaría tras 0,13 ms. El pulso llega como máximo al 63 %. El enchufe no para: su carga alcanza la línea tras 0,43 s. La pausa también ayuda. Los pulsos separados más de 0,3 s cuentan para el corazón uno a uno, escribe Maytum sobre la norma IEC TS 60479-2.",
+        "volts": "¿Y tantos voltios? La valla los necesita para que una chispa atraviese el pelaje. No traen más carga: con la misma energía, el doble de tensión significa la mitad de carga.",
+        "harm": "Eso no la hace inofensiva. Una energía de pulso demasiado alta puede llegar a dañar la salud, sobre todo de niños o enfermos, dice la guía «Sichere Weidezäune». Las muertes en vallas ganaderas son muy raras, según Burke y otros (2017), pero ocurren. Y las vallas que estaban siempre bajo alta tensión, como la de la frontera entre Bélgica y los Países Bajos en la Primera Guerra Mundial, mataron a mucha gente.",
+        "feel": "Qué poca corriente se nota ya:",
+        "defib": "Un condensador que pone fin a la fibrilación:",
+        "rcd": "Lo que debe cortar a tiempo el enchufe:"
+      },
+      "trick": {
+        "low": "5 kV: 1,2 mC",
+        "high": "10 kV: 0,6 mC",
+        "caption": "Dos pulsos con 3 J cada uno en el condensador, por 500 Ω. La superficie bajo la curva es la carga."
+      },
+      "symbols": {
+        "E": "energía en el condensador",
+        "C": "capacidad del condensador, vista desde la valla",
+        "U0": "tensión del alambre sin tocar",
+        "I": "corriente a través del cuerpo",
+        "t": "tiempo desde el comienzo",
+        "Ri": "resistencia del aparato, el alambre y la pica de tierra, 500 Ω",
+        "R": "resistencia del cuerpo",
+        "tau": "tiempo hasta que la corriente ha caído al 37 %",
+        "Q": "carga que pasa en total",
+        "ER": "energía que recibe el cuerpo",
+        "T95": "duración del pulso: contiene el 95 % de la energía",
+        "QF": "carga a partir de la cual empieza la fibrilación en el modelo",
+        "QW": "esa carga en descargas muy cortas, 1 mC",
+        "k": "lo que se añade por milisegundo, 0,494 mC",
+        "QP": "esa carga en descargas de duración media, 100 mC",
+        "IL": "corriente a partir de la cual empieza la fibrilación en descargas largas, 38 mA",
+        "x": "tiempo, en múltiplos de τ",
+        "cc": "crecimiento de la línea en el tiempo τ, dividido por su comienzo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electricfence": {
+          "touched": {
+            "title": "4000 voltios en el alambre tocado",
+            "setting": "La valla del comienzo: 8 kV, 3 J, 500 Ω.",
+            "reads": "La tensión se reparte entre el aparato y el cuerpo según su resistencia.",
+            "why": "Comprueba cuánta tensión queda al tocar. La guía da de 3500 a 5000 voltios con 500 Ω; se compara con el punto medio y se admite todo el margen. La resistencia interna está elegida para que el valor caiga en ese margen; así que solo se comprueba cómo se reparte la tensión."
+          },
+          "charge": {
+            "title": "5 J a 10 kV: un miliculombio",
+            "setting": "Un condensador lleno: 10 kV, 5 J, 500 Ω.",
+            "reads": "Dos veces la energía, dividido por la tensión.",
+            "why": "Comprueba que toda la carga pasa una vez por el cuerpo.",
+            "step": "De E = ½CU² sale C = 2E/U². En el condensador está la carga CU, es decir, 2E/U = 10 J/10 000 V = 1 mC."
+          },
+          "duration": {
+            "title": "El pulso dura 0,14 ms",
+            "setting": "La valla del comienzo: 8 kV, 3 J, 500 Ω.",
+            "reads": "La mitad del tiempo de caída por el logaritmo de 20.",
+            "why": "Comprueba la duración como la cuenta la norma: el tiempo más corto con el 95 % de la energía.",
+            "step": "La energía va con el cuadrado de la corriente, y lo que queda cae como e^(−2t/τ). Queda el 5 % cuando 2t/τ = ln 20. Con τ = 0,09375 ms resultan 0,1404 ms."
+          },
+          "short": {
+            "title": "1 mC con un microsegundo",
+            "setting": "La línea a la izquierda del gráfico inferior. La valla está como al comienzo.",
+            "reads": "El comienzo de la línea y un poco de crecimiento.",
+            "why": "Comprueba el extremo izquierdo de la línea con el modelo de Panescu y otros."
+          },
+          "long": {
+            "title": "10 culombios en cinco minutos",
+            "setting": "La línea a los 300 s, muy a la derecha del dibujo. La valla está como al comienzo.",
+            "reads": "Una corriente de 38 mA por el tiempo.",
+            "why": "Comprueba el otro extremo de la línea. La página obtiene 11,4 culombios, pues los 38 mA son ya en la fuente una aproximación."
+          },
+          "socket": {
+            "title": "El enchufe alcanza la línea tras 435 ms",
+            "setting": "230 V por 1000 Ω. La valla está como al comienzo.",
+            "reads": "La carga de la línea dividida por la corriente.",
+            "why": "Comprueba el punto en que se encuentran las dos curvas.",
+            "step": "230 V por 1000 Ω impulsan 0,23 A. Entre 10 ms y 5 s, la línea de la fuente está en 100 mC. 100 mC divididos por 0,23 A son 435 ms."
+          }
+        }
+      },
+      "symbols": {
+        "electricfence_UR": "tensión del alambre tocado",
+        "electricfence_U0": "tensión del alambre sin tocar",
+        "electricfence_R": "resistencia del cuerpo",
+        "electricfence_Ri": "resistencia del aparato, el alambre y la pica de tierra, 500 Ω",
+        "electricfence_Q": "carga que pasa en total",
+        "electricfence_E": "energía en el condensador",
+        "electricfence_T95": "duración del pulso: contiene el 95 % de la energía",
+        "electricfence_tau": "tiempo hasta que la corriente ha caído al 37 %",
+        "electricfence_QF": "carga a partir de la cual empieza la fibrilación en el modelo",
+        "electricfence_QW": "esa carga en descargas muy cortas, 1 mC",
+        "electricfence_k": "lo que se añade por milisegundo, 0,494 mC",
+        "electricfence_t": "tiempo desde el comienzo",
+        "electricfence_IL": "corriente a partir de la cual empieza la fibrilación en descargas largas, 38 mA",
+        "electricfence_U": "tensión del enchufe, 230 V"
+      }
+    }
+  }
+}

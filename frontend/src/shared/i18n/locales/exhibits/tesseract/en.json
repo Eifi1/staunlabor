@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "tesseract": {
+      "view_shadow": "The shadow of the four-dimensional cube: 16 corners and 32 edges in space, two of its eight cubes in colour, A and B",
+      "view_sheet": "A common cube under the same light and its flat shadow on a sheet",
+      "view_trick": "The size of the shadows of A and B over half a turn: A begins large, passes through zero at 70.5° and ends small; B the other way round",
+      "at": {
+        "shadow": "Under a lamp a wire cube casts a flat shadow on the table: a square within a square. A cube with one direction more than our three would cast its shadow into space: a cube within a cube.",
+        "here": "Nobody has such a body, but it can be reckoned with like a common one. Here you turn it under the lamp and walk round its shadow. Two of its eight cubes are in colour and are called A and B."
+      },
+      "play": {
+        "title": "Turn the body under the lamp",
+        "hint": "Turn the body and watch A: the outer cube becomes the inner one. “A flat” stops at the moment when its shadow has no volume.",
+        "start": "Turn",
+        "flatten": "A flat",
+        "pose": "Under the lamp lies",
+        "poses": {
+          "cell": "a cube",
+          "face": "a face",
+          "edge": "an edge",
+          "corner": "a corner"
+        },
+        "light": "Light",
+        "lights": {
+          "lamp": "Lamp",
+          "sun": "Sun"
+        },
+        "turn": "Turn",
+        "turn_hint": "Turns the body in the plane of x and w, the fourth direction. y and z stay as they are.",
+        "second": "Second turn",
+        "second_hint": "Then turns it in the plane of y and w.",
+        "third": "Third turn",
+        "third_hint": "Last, turns it in the plane of z and w. The common cube does not have this turn.",
+        "lamp": "Distance of the lamp in edges",
+        "lamp_hint": "Measured from the middle of the body. The nearer the lamp, the smaller the inner cube is at the start against the outer one.",
+        "yaw": "Walk round the shadow",
+        "yaw_hint": "Turns only your view. Nothing about the shadow changes.",
+        "caption_shadow": "The shadow is a solid in space, seen here from the side. Thick edges belong to A and B, thin ones join the two.",
+        "caption_sheet": "The same one direction lower: a common cube under the same light and its flat shadow. Here A and B are two of its faces.",
+        "a_tile": "Shadow of A (the cube itself: 1)",
+        "b_tile": "Shadow of B (the cube itself: 1)",
+        "whole_tile": "Whole shadow",
+        "facing_tile": "Cubes facing the light, of 8",
+        "status": {
+          "a_outside": "A is outside, B sits within it. Their shadows have the volumes {{a}} and {{b}}, though both cubes are the same size: B is only further from the lamp.",
+          "b_outside": "Now B is outside and A sits within it. A has only the volume {{a}} left, B has {{b}}. A is turned inside out: left and right are swapped.",
+          "flat_a": "The shadow of A is flat: the lamp lies in A’s own space. A little further on it is its own mirror image.",
+          "flat_b": "The shadow of B is flat: the lamp lies in B’s own space. A little further on it is its own mirror image.",
+          "a_front": "A faces the lamp, B is turned away. Their shadows have the volumes {{a}} and {{b}}.",
+          "b_front": "B faces the lamp, A is turned away. The shadows of A and B have the volumes {{a}} and {{b}}.",
+          "aside": "A and B are both turned away from the lamp. Their shadows have the volumes {{a}} and {{b}}; other cubes face the lamp now.",
+          "sun_same": "In sunlight the shadows of A and B cover each other exactly, both with the volume {{a}}. Which cube is nearer the sun cannot be seen.",
+          "sun_apart": "In sunlight the shadows of A and B are the same size, with the volume {{a}}, but shifted.",
+          "sun_flat": "The sunlight runs exactly along A and B. Both shadows are flat."
+        }
+      },
+      "model": {
+        "body": "A line, moved sideways, gives a square. A square, moved sideways, gives a cube. Move the cube once more, at right angles to all three directions, and you get the four-dimensional cube, the tesseract. Its fourth direction w is a direction in space here, not time.",
+        "count": "This is how many parts of dimension m a cube of dimension n has. For n = 4 these are 16 corners, 32 edges, 24 squares and 8 cubes.",
+        "turning": "In our space a body turns about an axis, and everything moves in planes across it. In four dimensions a simple turn leaves not an axis but a whole plane at rest.",
+        "turn": "The first turn mixes x and w. y and z stay as they are. In the same way the second mixes y with w, and the third z with w.",
+        "light": "The lamp stands over the middle of the body in the direction w. The shadow falls into the space through the middle, where w is zero. If that space lay lower, the shadow would only be larger. All lengths are measured in edges of the cube.",
+        "shadow": "Similar triangles: a corner nearer the lamp moves further out in the shadow.",
+        "nested": "At the start A lies half an edge above the middle, B half an edge below. With the lamp 1.5 edges up, the inner cube’s edge is half as long as the outer one’s.",
+        "inside_out": "The other six cubes are, at the start, six truncated pyramids between the large one and the small one. In truth they too are all equal cubes. As the body turns, the shadow of A first becomes flat, then such a truncated pyramid and at last the inner cube.",
+        "flat": "At this turn the lamp lies exactly in A’s own space, like an eye that sees a sheet of paper edge on. For D = 1.5 that is 70.5°. The formula holds when the second and the third turn are zero."
+      },
+      "computed": {
+        "solved": "The page uses closed formulas, without time steps. It turns 16 corners, finds their shadows and draws the 32 edges between them. The shadow of each of the eight cubes is cut into six tetrahedra, and these give its volume. The cubes that face the light fill the whole shadow exactly once.",
+        "sun": "In sunlight the volume of the whole shadow becomes this simple. Each term is the shadow of one pair of opposite cubes.",
+        "bodies": "With a cube towards the sun, the shadow is itself a cube of volume 1. With a face it is a box of 1.41, with an edge a hexagonal prism of 1.73. With a corner it is a rhombic dodecahedron of 2, and in sunlight that is the largest.",
+        "left_out": "Left out is what a real lamp has: its size, its brightness and blurred edges. That light would run straight in four dimensions too is an assumption. The page shows geometry, not a body that anybody could build."
+      },
+      "sweet": {
+        "answer": "Nobody can see the body itself, but its shadow can be seen. At the start that is a small cube within a large one, corner joined to corner. Eight cubes of equal size are in it. That they look slanted and unequal comes only from the casting of the shadow.",
+        "sheet": "The common cube shows how. In its shadow, too, a small square lies within a large one. But the small one belongs to a face of the same size that is further from the lamp. In this shadow “inside” means “further away”. After half a turn the two have changed places.",
+        "flat": "Nothing tears as they change places. The shadow of A grows thinner and thinner, is quite flat for a moment and opens again on the other side as its own mirror image. A right-hand glove would become a left-hand one. The body itself stays rigid all the while.",
+        "screen": "On the screen, by the way, you see the shadow made flat once more. That is why it helps to walk round it.",
+        "necker_link": "Twelve flat lines, too, leave open what is in front and what is behind:",
+        "rupert_link": "What else the shadows of a common cube give away:"
+      },
+      "trick": {
+        "size": "Shadow (the cube itself: 1)",
+        "turn": "Turn",
+        "away": "turned away from the lamp",
+        "flat": "{{name}} flat: {{deg}}°",
+        "caption": "The lamp is 1.5 edges up. Where a curve passes through zero, the shadow turns inside out. Below zero the volume counts as negative."
+      },
+      "symbols": {
+        "E": "number of parts",
+        "n": "dimension of the cube",
+        "m": "dimension of the parts counted: 0 for corners, 1 for edges, 2 for faces, 3 for cubes",
+        "x": "place in the first direction, in edges",
+        "w": "place in the fourth direction, towards the lamp, in edges",
+        "turned": "the same places after the turn",
+        "alpha": "angle of the first turn",
+        "XYZ": "place of the shadow, in edges",
+        "xyz": "place in our three directions, in edges",
+        "D": "distance of the lamp from the middle, in edges",
+        "k": "edge of the inner cube divided by that of the outer one",
+        "V": "volume of the whole shadow; the cube itself has 1",
+        "u": "how far the direction to the sun points along each of the four edge directions; its length is 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tesseract": {
+          "edges": {
+            "title": "32 edges",
+            "setting": "The body not turned.",
+            "reads": "2 to the power of 3, times 4.",
+            "why": "Checks that the page draws every edge of the body once."
+          },
+          "nested": {
+            "title": "A cube within a cube",
+            "setting": "Not turned, lamp 1.5 edges up.",
+            "reads": "The ratio of the two edges, cubed.",
+            "why": "Checks the shadow of B against that of A: an eighth, 0.125.",
+            "step": "Similar triangles: the shadow grows by as much as the distance to the lamp shrinks. A is 1 edge from it, B 2 edges. So the inner edge is half as long and the volume an eighth."
+          },
+          "frustum": {
+            "title": "A truncated pyramid after a quarter turn",
+            "setting": "First turn 90°, lamp 1.5 edges up.",
+            "reads": "The volume of a square truncated pyramid.",
+            "why": "Checks one of the six cubes between the large one and the small one: 0.492.",
+            "step": "After a quarter turn A lies where one of the six cubes at the sides lay at the start. The large cube has the edge 1.5, the small one 0.75. The truncated pyramid between them is half as high as their difference, 0.375."
+          },
+          "flat": {
+            "title": "A flat shadow",
+            "setting": "First turn 70.53°, lamp 1.5 edges up.",
+            "reads": "If the lamp lies in A’s space, its shadow has no volume.",
+            "why": "Checks the moment at which A turns inside out: the volume is 0.",
+            "step": "A’s space lies half an edge from the middle. The lamp lies in it when its distance, measured along the perpendicular to it, is half an edge too. At 1.5 the cosine must therefore be a third."
+          },
+          "cellfirst": {
+            "title": "A cube towards the sun",
+            "setting": "Not turned, sunlight.",
+            "reads": "The shadow is a cube of edge 1.",
+            "why": "Checks the envelope the source names: a cube of volume 1."
+          },
+          "cornerfirst": {
+            "title": "A corner towards the sun",
+            "setting": "Turns 45°, 35.26° and 30°, sunlight.",
+            "reads": "The volume of a rhombic dodecahedron whose edges are shortened edges of the cube.",
+            "why": "Checks the largest shadow in sunlight: 2.",
+            "step": "The sources name the shape and its volume. With a corner towards the sun all edges stand equally steep to the light, each with the cosine ½. So each edge’s shadow is √(1 − ¼) = 0.866 long."
+          }
+        }
+      },
+      "symbols": {
+        "tesseract_E": "number of edges",
+        "tesseract_n": "dimension of the body, here 4",
+        "tesseract_m": "dimension of an edge, 1",
+        "tesseract_D": "distance of the lamp from the middle, in edges",
+        "tesseract_q": "volume of B’s shadow divided by that of A’s",
+        "tesseract_V": "volume of the whole shadow",
+        "tesseract_VA": "volume of A’s shadow",
+        "tesseract_a": "edge of the large face of the truncated pyramid",
+        "tesseract_b": "edge of the small face of the truncated pyramid",
+        "tesseract_h": "height of the truncated pyramid",
+        "tesseract_s": "edge of the rhombic dodecahedron",
+        "tesseract_alpha": "angle of the first turn"
+      }
+    }
+  }
+}

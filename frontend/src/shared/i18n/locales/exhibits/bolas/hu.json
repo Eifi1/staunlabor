@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "bolas": {
+      "names": {
+        "ball": "{{number}}. golyó"
+      },
+      "view_scene": "Egy bola felülről: három golyó zsinórokon, amelyek egy csomóban futnak össze, és egy oszlop",
+      "view_turns": "Hányszor kerülte meg az egyes zsinór az oszlopot az idő múlásával",
+      "view_split": "Egy golyó sebessége a zsinór menti és a rá merőleges részre bontva",
+      "turns": {
+        "up": "Körök az óramutató járásával ellentétesen",
+        "down": "Körök az óramutató járásával egyezően",
+        "caption": "Az ütközés óta eltelt idő. Minden vonal egyre meredekebb: a körök egyre gyorsabban követik egymást."
+      },
+      "split": {
+        "cord": "zsinór",
+        "flight": "repülés",
+        "across": "keresztben: megmarad",
+        "along": "zsinór mentén: elvész",
+        "caption": "Egy golyó felülről abban a pillanatban, amikor a zsinórja megfeszül. A rajz vázlat, nem méretarányos."
+      },
+      "at": {
+        "bola": "A bola golyókból áll, amelyek zsinórjai egy csomóban futnak össze. Dél-Amerikában állatok elfogására dobták: a lábuk köré tekeredik. Itt egy háromgolyós bola repül egy oszlop felé.",
+        "guess": "Repülés közben a golyók a csomó körül keringenek. A csomó pontosan az oszlop közepének ütközik. Mit csinál ezután a három golyó?"
+      },
+      "play": {
+        "title": "A bola eldobása",
+        "hint": "Először találja ki, merre megy a három golyó, aztán indítsa el. Valós időben két másodperc alatt vége, ezért az oldal lassítva kezd.",
+        "spin": "Fordulatok repülés közben",
+        "spin_hint": "Másodpercenként ennyiszer fordulnak körbe a golyók a csomó körül, felülről nézve az óramutató járásával ellentétesen. A kezdőérték feltételezett.",
+        "speed": "A bola sebessége",
+        "speed_hint": "Ilyen gyorsan repül a csomó az oszlop felé. A kezdőérték feltételezett.",
+        "angle": "Az első zsinór szöge",
+        "angle_hint": "Az 1. zsinór és a repülési irány közötti szög az ütközéskor. 120° után a három zsinór ismét ugyanúgy áll.",
+        "cord": "Egy zsinór hossza",
+        "cord_hint": "Az oszloptól a golyóig. Az 1,2 m a fele annak a nyolc lábnak, amelyet Darwin az egyszerűbb, kétgolyós boláról ír.",
+        "post": "Az oszlop átmérője",
+        "post_hint": "Vastag oszlopra kevesebb körrel tekeredik fel a zsinór.",
+        "caption": "Felülnézet, nehézségi erő nélkül. A színes vonalak a golyók útjai az ütközés óta. A golyók és a vékony oszlopok a valóságosnál nagyobbra vannak rajzolva.",
+        "ball_tile": "Sebesség a zsinórra merőlegesen, {{number}}. golyó",
+        "turns_tile": "Körök, míg egy golyó az oszlophoz ér",
+        "quicker_tile": "Körök másodpercenként, a végén a kezdethez képest",
+        "half_tile": "A körök első felének ideje",
+        "kept_tile": "A zsinórok megfeszülése után megmaradó energia",
+        "status": {
+          "guess": "A bola jobbra, az oszlop felé repül. Mit csinálnak a golyók az ütközés után?",
+          "flying": "A bola repül és forog.",
+          "winding": "A csomó áll. A golyók továbbrepülnek.",
+          "ways": "Golyók az óramutató járásával ellentétesen: {{left}}, azzal egyezően: {{right}}.",
+          "turns": "Az oszlophoz ért golyók megtett körei: {{turns}}.",
+          "under_way": "{{seconds}} s után még úton: {{balls}}.",
+          "strikes": "Egyenesen az oszlopnak repült: {{balls}}.",
+          "hangs": "A zsinórra merőleges sebesség nélkül, tehát megállt: {{balls}}.",
+          "sags": "Olyan lassú, hogy a zsinór eleinte kisebb erővel húz, mint a golyó súlya: {{balls}}. A valóságban lesüllyedne."
+        },
+        "kept_note": "nem minden zsinór feszül meg"
+      },
+      "sweet": {
+        "answer": "Az oszlop csak a csomót állítja meg, a golyókat nem. Azok továbbrepülnek, és mivel a zsinór fogja őket, csak az oszlop körüli út marad nekik.",
+        "cross": "A kezdőértékekkel két golyó az egyik irányba kerüli meg az oszlopot, egy a másikba. Ezért a zsinórok keresztezik és rögzítik egymást. Ezt a kereszteződést és rögzülést már Darwin is leírta, aki a gaucsókat figyelte; hogy a golyók különböző irányba kerülnek, az ebből a modellből következik. Ha a golyók repülés közben gyorsabban keringenek, mint ahogy a bola repül, mindhárom ugyanabba az irányba megy.",
+        "faster": "Eközben egyik golyó sem gyorsul. Csak a zsinór lesz rövidebb, és vele minden kör. Az a golyó, amely eleinte másodpercenként 1,5 kört tesz meg, a végén 26 kört tesz meg, ugyanolyan sebességgel. Ezért a körök első fele az idő 72 %-át viszi el."
+      },
+      "model": {
+        "intro": "Ebben a modellben két dolog történik: először minden zsinór egy rántással megfeszül, aztán feltekeredik.",
+        "strike": "Először a rántás. Egy zsinór csak a saját irányában tud húzni. Elveszi a golyó zsinór menti sebességét, és meghagyja a rá merőlegeset. Ez a forgásból és a repülésből tevődik össze.",
+        "across": "Ennyi marad egy golyónak. Ha pozitív, az óramutató járásával ellentétesen halad, ha negatív, azzal egyezően. A három szög 120°-ra van egymástól.",
+        "numbers": "A kezdőértékekkel az első golyónak 6,9 m/s marad az óramutató járásával egyezően, a másodiknak 11,4 m/s, a harmadiknak 18,1 m/s azzal ellentétesen.",
+        "energy": "Ennyi energia marad a három golyónak együtt, bárhogyan állnak is a zsinórok az ütközéskor, feltéve, hogy egyik golyó sem repül egyenesen az oszlopnak. A forgás energiája egészen megmarad, a repülésé félig. A kezdőértékekkel ez 60 %.",
+        "winding": "Most a feltekeredés. A zsinór az oszlop peremétől egyenesen fut a golyóhoz, és a golyó mindig rá merőlegesen repül. Ezért a zsinór nem fékezi és nem is hajtja.",
+        "rate": "Másodpercenként ennyiszer ér körbe a golyó. A sebesség marad, a szabad zsinór rövidül, tehát a szám nő. A kezdőértékekkel a végén valamivel több mint 17-szer akkora, mint az elején.",
+        "turns": "Ennyiszer kerüli meg minden golyó az oszlopot, míg hozzáér. A sebesség nem szerepel benne: a kezdőértékekkel mindháromnál 3,6 kör. A leggyorsabb 0,79 s után ér oda, a leglassúbb 2,07 s után.",
+        "real": "Egy igazi bola rendetlenebb. Ritkán épp a csomó ütközik, az engedékeny zsinór kissé visszadobja a golyót, és a golyók meg a zsinórok egymásnak ütköznek. A nehézségi erő itt kevésbé zavar: a kezdőértékekkel minden zsinór kezdettől fogva a golyója súlyának több mint négyszeresével húz. 3,4 m/s alatt ez kisebb lenne, mint maga a súly.",
+        "tetherball_link": "Miért nem gyorsítja a labdát a feltekeredő zsinór, és miért gyorsítja, ha behúzzák:",
+        "capstan_link": "Miért alig csúszik meg egy feltekert zsinór:"
+      },
+      "computed": {
+        "slack": "Ha egy golyó az ütközéskor az oszlop felé repül, a zsinórja először meglazul. A golyó egyenesen repül tovább, míg a zsinór a másik oldalon újra megfeszül. A rántás ekkor ugyanannyi sebességet vesz el, mint amennyit azonnal elvett volna. Ha az egyenes út az oszlopba vezet, a számítás ott véget ér.",
+        "slack_time": "Ennyi ideig marad laza a zsinór. A második golyónál ez a kezdőértékekkel 0,10 s.",
+        "cord": "Minél rövidebb a szabad zsinór, annál gyorsabban fogy. A megoldás kész képlet, időlépések nélkül.",
+        "sources": "Repülő bolán végzett mérést nem találtunk. A példák ezért a modell lépéseit ellenőrzik, nem egy igazi bolát. Az oldal legfeljebb az ütközés utáni 4 s-ig számol.",
+        "left_out": "Kimaradt: a nehézségi erő és a levegő, a zsinórok tömege, vastagsága és nyúlása, a csomó melletti ütközés, a megcsúszó csomó, valamint a golyók és zsinórok egymásnak ütközése. Minden golyó egyforma nehéz, és 3,5 cm sugarú, ami feltételezés."
+      },
+      "symbols": {
+        "vq": "a golyó sebessége a zsinórra merőlegesen",
+        "omega": "szögsebesség repülés közben, 2π-szer a másodpercenkénti fordulatok",
+        "l": "a zsinór hossza az oszloptól a golyóig",
+        "V": "a bola sebessége",
+        "phi": "a zsinór és a repülési irány közötti szög az ütközéskor",
+        "E": "a három golyó energiája az ütközés előtt",
+        "E1": "a három golyó energiája, amikor minden zsinór feszes",
+        "n": "körök másodpercenként",
+        "s": "a zsinór szabad hossza",
+        "N": "körök, míg a golyó az oszlophoz ér",
+        "s1": "a szabad zsinór, amikor a golyó az oszlophoz ér",
+        "a": "az oszlop sugara",
+        "b": "egy golyó sugara",
+        "t1": "az idő, amíg a zsinór laza",
+        "vl": "a golyó sebessége a zsinór mentén",
+        "t": "a feltekeredés kezdete óta eltelt idő"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bolas": {
+          "across": {
+            "title": "A zsinórra merőlegesen 14,489 m/s marad",
+            "setting": "Az oldal bolája, de forgás nélkül eldobva. Az 1. zsinór az ütközéskor 75°-os szöget zár be a repülési iránnyal.",
+            "reads": "Amikor egy zsinór megfeszül, eltűnik az irányába eső sebesség. A rá merőleges rész marad meg.",
+            "why": "Az első golyó rántás utáni sebességét ellenőrzi. Kézzel: 15 · sin 75° = 14,489 m/s."
+          },
+          "half": {
+            "title": "A repülés energiájának a fele marad meg",
+            "setting": "Az oldal bolája, de forgás nélkül eldobva.",
+            "reads": "Minden golyónak csak a zsinórra merőleges sebessége marad meg. Ennek energiája a szinusz négyzetével nő.",
+            "why": "A zsinórok megfeszülése után megmaradó energiát ellenőrzi. Kézzel: (0,933 + 0,067 + 0,5)/3 = 0,5.",
+            "step": "A forrás csak annyit mond, hogy a zsinór menti sebesség eltűnik. Forgás nélkül előtte minden golyó egyforma gyors, így az arány a három négyzet átlaga."
+          },
+          "slack": {
+            "title": "A zsinór 0,102 s-ig laza",
+            "setting": "Az oldal kezdete, a második golyó.",
+            "reads": "Laza zsinórnál semmi sem húzza a golyót, egyenesen repül. A zsinór akkor feszül meg újra, amikor a golyó olyan messze van, mint az elején.",
+            "why": "Azt ellenőrzi, mikor kezd a második golyó feltekeredni. Kézzel: a hely és a sebesség vektorként a képletbe írva.",
+            "step": "A források azt mondják, hogy a középpont felé mutató erő nem változtatja meg a perdületet, és hogy mit vesz el a rántás. Az idő a körön átvezető egyenes útból következik."
+          },
+          "kept_speed": {
+            "title": "Feltekeredéskor megmarad a sebesség: 18,146 m/s",
+            "setting": "Az oldal kezdete, a harmadik golyó, egy ezredmásodperccel azelőtt, hogy az oszlophoz ér.",
+            "reads": "Az oszlop nem végez munkát a zsinóron, a zsinór sem a golyón. A golyó a végén olyan gyors, mint az elején.",
+            "why": "Két, az oldal által röviddel egymás után rajzolt helyből olvasott sebességet ellenőriz. Kézzel: 2π · 1,2 + 15 · sin 45° = 18,146 m/s."
+          },
+          "turns": {
+            "title": "Minden zsinór 3,601 kört tesz meg",
+            "setting": "Az oldal kezdete.",
+            "reads": "A feltekeredő zsinór pontosan annyival rövidül, amekkora íven utána fekszik.",
+            "why": "A köröket ellenőrzi, míg egy golyó az oszlophoz ér. Kézzel: ekkor még 6,9 cm zsinór szabad. A többi 1,131 m osztva a 0,314 m-es kerülettel 3,601."
+          },
+          "winding_time": {
+            "title": "A feltekeredés 0,791 s-ig tart",
+            "setting": "Az oldal kezdete, a harmadik golyó.",
+            "reads": "A körevolvens hossza osztva a golyó sebességével.",
+            "why": "A feltekeredés idejét ellenőrzi. Kézzel: 0,025 · (24² − 1,375²) = 14,353 m, ez 18,146 m/s-mal 0,791 s.",
+            "step": "A forrás csak a görbe hosszát adja meg. Az érintkezésig megtett szakasz két ilyen hossz különbsége. Mivel a sebesség megmarad, a hossz osztva a sebességgel az idő."
+          }
+        }
+      },
+      "symbols": {
+        "bolas_vq": "a zsinórra merőleges sebesség",
+        "bolas_V": "a bola sebessége",
+        "bolas_phi": "a zsinór és a repülési irány közötti szög",
+        "bolas_E": "energia az ütközés előtt",
+        "bolas_E1": "energia, amikor minden zsinór feszes",
+        "bolas_phis": "a három zsinór szöge",
+        "bolas_p": "a golyó helye az ütközéskor, a csomótól",
+        "bolas_u": "a golyó sebességvektora az ütközéskor",
+        "bolas_t_slack": "a laza zsinór ideje",
+        "bolas_vend": "a golyó sebessége a végén",
+        "bolas_omega": "szögsebesség repülés közben",
+        "bolas_l": "a zsinór hossza",
+        "bolas_N": "körök",
+        "bolas_s1": "a szabad zsinór, amikor a golyó az oszlophoz ér",
+        "bolas_a": "az oszlop sugara",
+        "bolas_b": "a golyó sugara",
+        "bolas_t_wind": "a feltekeredés ideje",
+        "bolas_w": "a szabad zsinór osztva az oszlop sugarával, az elején és a végén"
+      }
+    }
+  }
+}

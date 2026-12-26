@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "fingerprint": {
+      "view_finger": "On the left the finger on the sensor with its points marked, on the right the stored points laid as rings over those that were read",
+      "view_errors": "How many points agreed in each try, the owner’s finger above, strangers’ below",
+      "view_strangers": "How many points of strangers’ fingers agree: calculated for one single position, and counted in the best position",
+      "at": {
+        "lines": "A fingertip is covered with fine ridges of skin. Here and there one ends, or splits in two. Such places are called minutiae; here they are simply points. Automatic comparisons mostly rest on them.",
+        "sensor": "Here a finger lies on a sensor. All that is stored of the owner’s finger is a list: 36 points, each with its place and the direction of its ridge. Put the owner’s or a stranger’s finger down, and decide how many points must agree.",
+        "drawn": "Every finger is drawn by lot; none is a real print. This page reads and stores nothing of your own finger."
+      },
+      "finger": {
+        "sensor": "on the sensor",
+        "compared": "compared",
+        "caption": "Left: circles are ends, squares are forks; smudged places were not read. Right: the rings are the stored points, as wide as the tolerance. Filled means that place and direction agree."
+      },
+      "errors": {
+        "owner": "Owner’s finger: {{out}} of {{tries}} turned away",
+        "strangers": "Strangers’ fingers: {{let_in}} of {{tries}} let in",
+        "axis": "points that agree",
+        "caption": "Each try is counted at the number of points it reached. To the right of the dashed line the lock opens. The mistakes have another colour."
+      },
+      "strangers": {
+        "once": "in one single position (calculated)",
+        "best": "in the best position (100 strangers’ fingers)"
+      },
+      "play": {
+        "title": "Put a finger down",
+        "hint": "Put down the owner’s finger, then a stranger’s. After that, let more tries be counted and move the threshold.",
+        "again": "New fingers",
+        "who": "Whose finger?",
+        "owner": "Owner’s",
+        "stranger": "Stranger’s",
+        "needed": "Points needed",
+        "needed_hint": "So many points must agree before the lock opens.",
+        "read": "Points read",
+        "read_hint": "So many of the 36 points the sensor makes out on average. With a poor print there are fewer. The count then starts again.",
+        "tries": "Tries of each sort",
+        "tries_hint": "So often the owner’s finger was put down, and so many strangers’. The last try is drawn.",
+        "agree_tile": "Points that agree",
+        "needed_tile": "Of these needed",
+        "strangers_tile": "Strangers let in",
+        "owner_tile": "Owner’s finger turned away",
+        "status": {
+          "count": "Points that agree: {{agree}}, needed: {{needed}}.",
+          "owner_open": "The owner’s finger is recognised.",
+          "owner_shut": "The owner’s finger is turned away: a mistake.",
+          "stranger_shut": "The stranger’s finger stays out.",
+          "stranger_open": "The stranger’s finger is let in: a mistake."
+        }
+      },
+      "sweet": {
+        "answer": "In this model the phone does not know the finger by the whole picture. It lays the stored points on those it read so that as many as possible coincide, and counts them. If there are enough, it opens.",
+        "twelve": "Are twelve enough? Lay the points of a stranger’s finger down once, and by one study’s calculation only 1.3 agree on average. Twelve or more would come up about once in 2 billion cases. But the comparison looks for the best of many positions, and many fingers have ridges that run alike. So the 100 strangers’ fingers of the first draw reach 7.9 points on average, and 4 of them reach twelve.",
+        "caption": "Strangers’ fingers when 80% of the points are read: share of cases with so many points that agree.",
+        "choice": "Ask for more points and strangers are more likely to stay out, but the owner’s finger is more likely to be turned away too. When 80% of the points are read, any threshold from 14 to 21 points gets every try of the first draw right. At 50% none does. All that is left then is to choose which mistake is less bad."
+      },
+      "model": {
+        "intro": "The skin has ridges with grooves between them. Where a ridge is added, it either begins on its own, and one sees an end. Or a groove begins in the middle of a ridge, and the ridge splits. Both are the same kind of place, and so a whole print can be drawn with one formula.",
+        "lines": "Where the cosine of ψ is positive there is a ridge, elsewhere a groove. The first part lays even ridges round a centre. Each term of the sum adds one ridge at its point. Whether an end or a fork appears there follows from the other points.",
+        "tolerance": "Two prints of the same finger are never quite alike: the skin is pressed and stretched, and the sensor does not read everything. So the comparison needs a tolerance.",
+        "agree": "Two points agree if they lie at most 0.76 mm apart and their directions differ by at most 22.5°. In one study each of these held for 97.5% of the same finger’s points.",
+        "chance": "How often do points of different fingers agree by chance? The study divides the print into M places and deals the points of both fingers onto them like drawn cards.",
+        "once": "This is how likely it is that exactly q points agree in one single, fixed position: first they must fall on the same place, then their directions must match too.",
+        "study": "For two fingers of 36 points each, the study gives 6.1 × 10⁻⁸ for exactly twelve in common. With real prints and a program that looks for the best position it found far more: with prints of 26 points on average, 3 in 100 pairs of different fingers had ten or more in common.",
+        "phone": "A phone may use more than points. Apple writes that Touch ID also looks at tiny variations caused by pores and stores no image of the finger. It puts the chance that a stranger’s finger is taken for a stored one at 1 in 50,000. A four-digit code is guessed with a chance of 1 in 10,000.",
+        "police": "For comparisons by hand, England and Wales required at least 16 points in common until 2001; since then no fixed number applies there. For France, Wikipedia gives 12. In such a comparison people also look for contradictions. This model counts only what fits.",
+        "touch_link": "How the glass notices a finger in the first place:",
+        "birthday_link": "Why among many, two are more likely to match:"
+      },
+      "computed": {
+        "fingers": "Each finger is an oval of 12.2 mm by 15.3 mm with 36 points in places drawn by lot, no two closer than 1 mm. That is 0.246 per square millimetre, as many as a count on 100 real prints gave. The ridges run round a centre or turn back in a loop. That two fingers in three are loops is assumed.",
+        "place": "In each try the finger lands turned by lot, up to 20°, and shifted, up to 1 mm; that is assumed too. Each point that is read slips a little, such that 97.5% stay within the tolerance. Once the finger has landed, the comparison begins.",
+        "best": "Every stored point is laid on every point read, if that takes a turn of at most 30°. In each position it is counted how many points find a partner. The largest number is what counts.",
+        "fit": "Finally the best position is lined up with all its pairs, as long as that brings further pairs. Whether a point is an end or a fork is not compared: on an unclean print the two cannot be told apart reliably.",
+        "picked": "The first draw is picked, because its owner’s finger has a clean whorl. No new draw after it is.",
+        "left_out": "Left out are false points, which a sensor sees where there are none, the stretching of the skin, and the arches and triangles of real prints. In the middle of a loop the formula sometimes draws a ridge that is too wide."
+      },
+      "symbols": {
+        "psi": "phase of the ridge pattern",
+        "d": "distance from the centre of the pattern",
+        "w": "distance from ridge to ridge, 0.463 mm",
+        "pn": "sense of rotation at the n-th point, 1 or −1",
+        "alpha": "angle at which the place is seen from the n-th point",
+        "xy": "place on the finger",
+        "xyn": "place of the n-th point",
+        "dxy": "distances of the two points, across and along",
+        "dtheta": "difference of the two directions",
+        "r0": "tolerance in place, 0.762 mm",
+        "theta0": "tolerance in direction, 22.5°",
+        "P": "chance of exactly q points that agree",
+        "q": "points that agree in place and direction",
+        "rho": "points that agree in place",
+        "A": "chance that ρ points fall on the same place",
+        "B": "chance that the direction of q of them matches too",
+        "M": "places on the print",
+        "mn": "stored points and points read",
+        "l": "chance that on the same place the direction matches too, 0.267",
+        "N": "points that agree in the best position",
+        "phi": "turn of the stored points",
+        "v": "shift of the stored points",
+        "a": "1 if the i-th stored point finds a partner, else 0"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fingerprint_P": "chance of exactly q points that agree",
+        "fingerprint_q": "points that agree in place and direction",
+        "fingerprint_rho": "points that agree in place",
+        "fingerprint_M": "places on the print",
+        "fingerprint_mn": "stored points and points read",
+        "fingerprint_l": "chance that on the same place the direction matches too, 0.267",
+        "fingerprint_area": "area of the print",
+        "fingerprint_w": "distance from ridge to ridge, 0.463 mm",
+        "fingerprint_r0": "tolerance in place, 0.762 mm",
+        "fingerprint_D": "points per area",
+        "fingerprint_ab": "half the width and half the height of the oval",
+        "fingerprint_mean": "mean number of points that agree",
+        "fingerprint_psi": "phase of the ridge pattern",
+        "fingerprint_pn": "sense of rotation at the n-th point, 1 or −1"
+      },
+      "cases": {
+        "fingerprint": {
+          "shared": {
+            "title": "Twelve points in common out of 36",
+            "setting": "The sixth stranger’s finger of the first draw: in its best position twelve points agree.",
+            "reads": "The chance of exactly twelve points that agree in one single position.",
+            "why": "Checks the study’s calculation on its best-known example, 6.10 × 10⁻⁸. The small deviation comes from the study giving 0.267 rounded."
+          },
+          "guideline": {
+            "title": "All twelve points of a trace",
+            "setting": "The sixth stranger’s finger of the first draw: in its best position twelve points agree.",
+            "reads": "The chance that all twelve points of a small print match twelve of a stranger’s.",
+            "why": "Checks the same calculation where everything must fit. The study gives 1.22 × 10⁻²⁰."
+          },
+          "cells": {
+            "title": "104 places on a small sensor",
+            "setting": "The page’s start: the owner’s finger, 80% of the points read.",
+            "reads": "The whole length of the ridges, divided by twice the tolerance.",
+            "why": "Checks into how many places a print is divided. The study’s sensor saw 28,383 pixels on average, which is 73.2 mm²."
+          },
+          "density": {
+            "title": "36 points on the oval",
+            "setting": "The owner’s finger, all points read.",
+            "reads": "The number of points, divided by the oval’s area.",
+            "why": "Checks whether the points lie as close here as on real fingers. The count gave 0.246 per square millimetre."
+          },
+          "by_chance": {
+            "title": "1.34 points by chance on average",
+            "setting": "The tenth stranger’s finger of the first draw.",
+            "reads": "Stored points times points read times the chance for place and direction.",
+            "why": "Checks the whole distribution for one single position at once. By hand: 36 × 29 × 0.267/208 = 1.34.",
+            "step": "Each point read falls on the place of a stored one with the chance m/M, and with the chance l the direction then matches too. That holds for each of the n points, and means may be added."
+          },
+          "one_line": {
+            "title": "Once round a point: one ridge more",
+            "setting": "The owner’s finger, all points read.",
+            "reads": "The phase, added up once round the first point, in whole turns.",
+            "why": "Checks that each point adds exactly one ridge. Without a point in the circle the result would be 0.",
+            "step": "On the way round, the angle to the point itself grows by one whole turn. All other parts of the phase come back to where they began. One turn of the phase is one ridge with its groove."
+          }
+        }
+      }
+    }
+  }
+}

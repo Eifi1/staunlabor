@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "downjacket": {
+      "at": {
+        "jacket": "En invierno uno se pone una chaqueta de plumón y pronto se está caliente dentro. ¿De dónde viene el calor? Si se mete un termómetro en la chaqueta vacía, marca lo mismo que al lado.",
+        "page": "Aquí el mismo relleno de plumón rodea tres cosas: a una persona sentada y quieta, un bloque de hielo de medio kilogramo y un termómetro. Un segundo bloque de hielo está al lado sin chaqueta. Ajuste el aire y la chaqueta, y deje correr el tiempo."
+      },
+      "view_scene": "A la izquierda una persona envuelta en plumón, arriba a la derecha un bloque de hielo con plumón y otro sin él, debajo un termómetro en una funda de plumón vacía; flechas naranjas muestran hacia dónde fluye el calor",
+      "view_melt": "Hielo que queda, en porcentaje, según el tiempo en horas: dos rectas que bajan, menos inclinada con chaqueta que sin ella",
+      "view_trick": "Calor que pasa, en porcentaje, según el grosor del relleno: dos curvas que bajan, una para la persona y otra para el hielo, cada una con un punto para su chaqueta",
+      "scene": {
+        "person": "Persona",
+        "wrapped": "con chaqueta",
+        "bare": "sin chaqueta",
+        "left": "{{share}} % de hielo",
+        "after": "tras {{time}}",
+        "empty": "chaqueta vacía",
+        "loss": "cede {{watts}} W"
+      },
+      "melt": {
+        "wrapped": "hielo con chaqueta",
+        "bare": "hielo sin chaqueta",
+        "up": "hielo que queda, %",
+        "along": "tiempo, h",
+        "caption": "Los puntos son el momento actual. A la derecha el tiempo termina cuando se acaba el hielo de la chaqueta. Con aire a 0 °C o más frío no se funde ninguno, y ambas líneas se quedan arriba."
+      },
+      "trick": {
+        "person": "persona: calor que sale",
+        "ice": "hielo: calor que entra",
+        "up": "calor que pasa, %",
+        "along": "grosor del relleno seco, cm",
+        "caption": "100 % es el calor que fluye sin chaqueta. Los puntos son su chaqueta. Para estas curvas da igual lo caliente que esté el aire."
+      },
+      "play": {
+        "title": "La misma chaqueta para una persona y para el hielo",
+        "hint": "Compare la habitación y la helada. Las flechas van siempre de lo caliente a lo frío, y una chaqueta más gruesa las hace más finas. El termómetro no tiene flecha. Después deje correr el tiempo en la habitación.",
+        "caption": "Naranja: calor en camino, cuanto más gruesa la flecha, más calor; en el hielo, con una escala propia. Azul: plumón. La persona está dibujada más pequeña que el hielo. En el cálculo va envuelta por completo, también la cara y las manos.",
+        "room": "Habitación",
+        "frost": "Helada",
+        "off": "Sin chaqueta",
+        "air": "Aire",
+        "air_hint": "El aire que los rodea a todos, sin viento ni sol. La marca está en 0 °C.",
+        "thickness": "Grosor del relleno",
+        "thickness_hint": "Medido en seco. En 0 no hay chaqueta. Mojado, el relleno se aplasta hasta la quinta parte.",
+        "filling": "Plumón",
+        "dry": "seco",
+        "wet": "mojado",
+        "holds_tile": "La persona sigue caliente hasta",
+        "clo_tile": "Aislamiento de la chaqueta",
+        "loss_tile": "La persona cede",
+        "bare_loss_tile": "Persona sin chaqueta",
+        "ice_tile": "El hielo recibe",
+        "bare_ice_tile": "Hielo sin chaqueta",
+        "status": {
+          "person_cold": "La persona pierde {{loss}} W, pero solo tiene que soltar {{spare}} W: en el modelo pasa frío.",
+          "person_warm": "La persona tiene que soltar {{spare}} W, pero con la piel a 31,5 °C solo salen {{loss}} W: la piel pasa de 35,5 °C. En el modelo pasa demasiado calor.",
+          "person_even": "La persona pierde {{loss}} W, más o menos lo que tiene que soltar: en el modelo sigue justo caliente.",
+          "ice_wrapped": "El hielo dura {{melt}} con la chaqueta y {{bare}} sin ella.",
+          "ice_bare": "El hielo dura {{bare}} sin chaqueta.",
+          "ice_frozen": "A {{air}} °C el hielo no se funde.",
+          "person_comfortable": "La persona tiene que soltar {{spare}} W, pero con la piel a 31,5 °C solo salen {{loss}} W: la piel se calienta un poco y en el modelo está a gusto."
+        }
+      },
+      "sweet": {
+        "answer": "No. La chaqueta no tiene calor que dar, solo lo frena, y en ambos sentidos. El calor fluye de lo caliente a lo frío: en invierno sale de la persona, en la habitación entra en el hielo. En el modelo, 3 cm de plumón dejan pasar todavía el 16 % del calor en la persona y el 27 % en el hielo. Donde nada calienta y todo está a la misma temperatura, como en el termómetro, la chaqueta no cambia nada.",
+        "ball": "Al hielo le llega más porque, alrededor de un bloque pequeño, la chaqueta es mucho mayor por fuera que por dentro. Una superficie grande deja pasar más calor.",
+        "person": "Dentro de la chaqueta se está caliente porque la persona calienta, sentada y quieta con unos 105 W. Con 3 cm de plumón por todas partes eso basta en el modelo hasta −9 °C; sin chaqueta ya se siente fresco por debajo de 25 °C. Una chaqueta de verdad deja libres la cara, las manos y las piernas, y por eso no llega tan lejos.",
+        "air": "Lo que aísla es el aire. El aire en reposo conduce el calor unas ocho veces peor que la queratina, la materia de las plumas. El plumón retiene el aire para que no circule y se lleve el calor.",
+        "wet": "Mojado, el plumón se aplasta. En un experimento perdió el 80 % de su grosor. En otro, el plumón mojado conducía solo un 16,8 % mejor que el seco; quizá no estaba empapado del todo. Con ambas cifras, la chaqueta mojada mantiene caliente a la persona en el modelo solo hasta 19 °C en vez de −9 °C, y casi todo se debe al grosor que falta. No se cuenta que secarse cuesta además calor.",
+        "honest": "Se calcula con hielo puro porque se sabe con exactitud cuánto calor necesita para fundirse. Un helado contiene también aire, grasa y azúcar. Por eso dura otro tiempo, pero también en él la chaqueta frena el calor.",
+        "link_thermos": "Aún mejor que el aire en reposo aísla que no haya aire:"
+      },
+      "model": {
+        "intro": "Todos están en el mismo aire. Dentro la temperatura está fijada: en la persona la de la piel, 31,5 °C, en el hielo 0 °C. En medio hay dos capas que retienen el calor: el plumón y, por fuera, un poco de aire en reposo.",
+        "layer": "Lo que retiene el plumón, su resistencia térmica R: el doble de grosor retiene el doble.",
+        "layer_numbers": "3 cm de plumón seco tienen 0,64 m²·K/W. La ropa se mide en clo: 1 clo son 0,155 m²·K/W, más o menos un traje. Los 3 cm son 4,1 clo.",
+        "loss": "Este es el calor que pierde la persona. Las resistencias del plumón y del aire de fuera se suman.",
+        "loss_numbers": "Con aire a 20 °C son 27,3 W con 3 cm de plumón y 172,5 W sin chaqueta.",
+        "holds": "Con aire así de frío la piel se mantiene justo a 31,5 °C, el extremo inferior de lo que las personas sienten como agradable. q es el calor que tiene que salir por cada metro cuadrado de chaqueta.",
+        "holds_numbers": "Sentada y quieta, la persona produce 58,2 W por metro cuadrado de piel. El 8 % se va con la respiración, quedan 53,5 W/m² para la chaqueta, 96 W en 1,8 m² de piel. Sigue siendo agradable hasta una piel de 35,5 °C. Llega a eso con aire 4 °C más caliente, es decir, con 3 cm de plumón a −5 °C.",
+        "ice": "Este es el calor que entra en el bloque de hielo, calculado como una bola. En el denominador está primero la resistencia de una capa esférica de plumón y después la del aire en su cara exterior.",
+        "melt": "Esto tarda el hielo en fundirse: el calor que necesita para ello dividido por el calor que llega cada segundo.",
+        "melt_numbers": "Con aire a 20 °C el bloque recibe 5,4 W sin chaqueta y dura 8,6 h. En 3 cm de plumón son 1,4 W y 32,1 h.",
+        "link_igloo": "También la nieve retiene aire y aísla sin calentar:",
+        "link_penguins": "Quien no tiene una chaqueta más gruesa puede arrimarse a los demás:"
+      },
+      "computed": {
+        "how": "La página calcula con fórmulas, sin pasos de tiempo: chaqueta, piel y aire están en equilibrio, como si llevaran así mucho rato. El bloque de hielo está en una bolsa fina que conserva su forma y sigue a 0 °C hasta que se acaba el hielo. Por eso entra cada hora el mismo calor.",
+        "left": "La parte del hielo que queda después del tiempo t.",
+        "sources": "El valor del plumón viene de medidas que recoge una tesis de la Universidad de Leeds de 2015: mojado 0,055 W/(m·K), un 16,8 % más que seco. Incluyen todo lo que atraviesa el relleno, también la radiación. En una almohadilla de 2 cm medida para la misma tesis, un relleno abundante retuvo 0,38 m²·K/W; el modelo da 0,42.",
+        "left_out": "Se omite: lo que se evapora de la piel, el viento y el sol, la tela de la chaqueta, los huecos en el cuello y el bajo, el calor que el plumón mojado necesita para secarse y el agua del aire que se condensa en la bolsa fría. La página no es un consejo sobre qué ponerse con frío."
+      },
+      "symbols": {
+        "R": "resistencia térmica del plumón",
+        "d": "grosor del relleno",
+        "k": "conductividad térmica del plumón, seco 0,047, mojado 0,055",
+        "P": "calor que la persona pierde cada segundo",
+        "A": "piel de la persona, 1,8 m²",
+        "TH": "temperatura de la piel, 31,5 °C",
+        "TL": "temperatura del aire",
+        "RL": "resistencia térmica del aire en reposo de fuera, 0,12 m²·K/W",
+        "Tmin": "aire más frío en el que la persona sigue caliente",
+        "q": "calor que tiene que salir por cada metro cuadrado, 53,5 W/m²",
+        "PE": "calor que el hielo recibe cada segundo",
+        "r1": "radio del bloque de hielo, 5,07 cm",
+        "r2": "radio en la cara exterior de la chaqueta",
+        "ts": "tiempo hasta que se funde todo el hielo",
+        "m": "masa del hielo, 0,5 kg",
+        "L": "calor de fusión del hielo, 333 550 J/kg",
+        "x": "parte del hielo que queda",
+        "t": "tiempo desde el comienzo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "downjacket": {
+          "loss": {
+            "title": "En la helada salen 98,7 W",
+            "setting": "Aire a −10 °C, 3 cm de plumón seco.",
+            "reads": "El calor que pierde la persona.",
+            "why": "Comprueba las dos capas, una tras otra, con la fórmula de la fuente: la diferencia de temperatura es el flujo de calor por la resistencia."
+          },
+          "bare": {
+            "title": "Medio kilogramo de hielo sin chaqueta: 8,61 h",
+            "setting": "Aire a 20 °C, sin chaqueta.",
+            "reads": "Cuánto dura el hielo.",
+            "why": "Comprueba el calor de fusión y la superficie del bloque antes de añadir plumón."
+          },
+          "wrapped": {
+            "title": "El mismo hielo con chaqueta: 32,1 h",
+            "setting": "Aire a 20 °C, 3 cm de plumón seco.",
+            "reads": "Cuánto dura el hielo en la chaqueta.",
+            "why": "Comprueba la capa esférica, que en el hielo sustituye a la capa plana.",
+            "step": "La resistencia de la capa es (1/r₁ − 1/r₂)/(4π·k), la del aire de fuera 0,12/(4π·r₂²). Sumadas, con 20 °C de diferencia, dan 1,44 W; 166 775 J tardan así 32,1 h."
+          },
+          "comfort": {
+            "title": "Con un traje, caliente hasta 17,5 °C",
+            "setting": "Aire a 17,5 °C, 0,73 cm de plumón, que es 1 clo.",
+            "reads": "El aire más frío en el que la persona sigue caliente.",
+            "why": "Comprueba a la persona con un modelo publicado de su balance de calor. Allí produce algo más de calor y además evapora agua de la piel; la página llega a 16,8 °C.",
+            "step": "La fuente calcula con ropa de 1 clo y encuentra agradable de 17,5 a 24,0 °C. El extremo inferior corresponde a la misma temperatura de la piel que aquí, 31,5 °C."
+          },
+          "square": {
+            "title": "Una almohadilla de plumón medida: 0,38 m²·K/W",
+            "setting": "2 cm de plumón seco.",
+            "reads": "Lo que retiene el plumón: el aislamiento de la casilla por 0,155.",
+            "why": "Comprueba el valor del plumón con una segunda medida. Las almohadillas, de justo llenas a abombadas, quedaron entre 0,25 y 0,49, de ahí la tolerancia amplia.",
+            "step": "La almohadilla tenía tabiques de 2 cm de alto y casi el doble del plumón que le cabe suelto. Se midieron 0,46 m²·K/W, y 0,08 en la funda vacía. La diferencia es lo que añade el plumón."
+          },
+          "wet": {
+            "title": "Mojada, la chaqueta solo sirve hasta 19,2 °C",
+            "setting": "3 cm de plumón, mojado.",
+            "reads": "El aire más frío en el que la persona sigue caliente.",
+            "why": "Comprueba lo que hace el agua: menos grosor y una conductividad algo mayor.",
+            "step": "De 3 cm queda la quinta parte, 6 mm. Dividido por 0,055 W/(m·K) son 0,109 m²·K/W, con el aire de fuera 0,229. Por 53,5 W/m² da 12,3 °C por debajo de la piel."
+          }
+        }
+      },
+      "symbols": {
+        "downjacket_R": "resistencia térmica del plumón",
+        "downjacket_d": "grosor del relleno",
+        "downjacket_k": "conductividad térmica del plumón, seco 0,047, mojado 0,055",
+        "downjacket_P": "calor que la persona pierde cada segundo",
+        "downjacket_A": "piel de la persona, 1,8 m²",
+        "downjacket_TH": "temperatura de la piel, 31,5 °C",
+        "downjacket_TL": "temperatura del aire",
+        "downjacket_RL": "resistencia térmica del aire en reposo de fuera, 0,12 m²·K/W",
+        "downjacket_Tmin": "aire más frío en el que la persona sigue caliente",
+        "downjacket_q": "calor que tiene que salir por cada metro cuadrado, 53,5 W/m²",
+        "downjacket_PE": "calor que el hielo recibe cada segundo",
+        "downjacket_r1": "radio del bloque de hielo, 5,07 cm",
+        "downjacket_r2": "radio en la cara exterior de la chaqueta",
+        "downjacket_ts": "tiempo hasta que se funde todo el hielo",
+        "downjacket_m": "masa del hielo, 0,5 kg",
+        "downjacket_L": "calor de fusión del hielo, 333 550 J/kg",
+        "downjacket_kn": "conductividad térmica del plumón mojado, 0,055"
+      }
+    }
+  }
+}

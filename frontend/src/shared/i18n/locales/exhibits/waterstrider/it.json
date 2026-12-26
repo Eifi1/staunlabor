@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "waterstrider": {
+      "at": {
+        "pond": "Su uno stagno sta un gerride. Non nuota; le sue zampe non si bagnano nemmeno. Sotto ogni zampa c’è solo una conca poco profonda nell’acqua.",
+        "you": "Gli metta sul dorso altri gerridi, lo ingrandisca o aggiunga sapone all’acqua. Può scegliere fra tre specie che i ricercatori hanno pesato e misurato: Aquarius paludum, dalla Corea, e Ptilomera tigrina e Gigantometra gigas, il più grande di tutti, dal Vietnam."
+      },
+      "view_scene": "Un gerride visto di lato, con il suo carico sul dorso",
+      "view_dimple": "Sezione di una zampa nella sua conca, con due frecce per la trazione della superficie",
+      "view_chart": "Quante volte il suo carico la superficie potrebbe reggere, secondo la massa dell’animale",
+      "play": {
+        "title": "Quanto regge l’acqua?",
+        "hint": "Con +1 sale sul dorso un altro gerride della stessa grandezza.",
+        "animal": "Specie",
+        "one_more": "Ancora uno sul dorso",
+        "soap": "Aggiungere sapone",
+        "clean": "Acqua pulita",
+        "riders": "Altri sul dorso",
+        "riders_hint": "Tutti grandi e pesanti come l’animale stesso.",
+        "times": "Grandezza rispetto alla natura",
+        "times_hint": "Ingrandito allo stesso modo in ogni direzione, zampe comprese. Due volte più grande vuol dire otto volte più pesante.",
+        "tension": "Tensione superficiale",
+        "tension_hint": "L’acqua pulita ha 72,8 mN/m. La maggior parte dei saponi la dimezza all’incirca.",
+        "contact": "Angolo di contatto alla zampa",
+        "contact_hint": "A 0° l’acqua bagna la zampa del tutto, a 180° per niente. Sulle zampe dei gerridi sono stati misurati 168°. Aggiunga sapone, poi riporti solo questo angolo a 168°.",
+        "status": {
+          "stands": "Il gerride sta a galla. Il carico è di {{load}} mN; sotto le sue quattro zampe lunghe l’acqua potrebbe reggere {{most}} mN.",
+          "carries": "Altri sul dorso: {{riders}}. Il gerride sta a galla. Il carico è di {{load}} mN; l’acqua potrebbe reggere {{most}} mN.",
+          "sinks": "Il gerride sfonda la superficie: il carico è di {{load}} mN e l’acqua regge al massimo {{most}} mN.",
+          "wet": "L’acqua bagna del tutto le zampe e non le regge più. Il gerride affonda."
+        },
+        "tiles": "I numeri",
+        "margin_tile": "Forza portante",
+        "margin_note": "tante volte il peso di un animale",
+        "weight_tile": "Peso",
+        "mass_tile": "Massa",
+        "alone_note": "un animale da solo",
+        "body_tile": "Lunghezza del corpo",
+        "legs_tile": "Zampa sull’acqua",
+        "legs_note": "tutte e quattro insieme",
+        "needed_tile": "Lunghezza di zampa necessaria",
+        "needed_note": "per questo carico",
+        "needed_never": "Nessuna lunghezza basta.",
+        "break_tile": "Massimo per metro di zampa",
+        "slope_tile": "Pendenza alla zampa",
+        "none_note": "L’animale ha sfondato la superficie.",
+        "hollow_tile": "Volume delle conche",
+        "hollow_note": "Tanta acqua pesa quanto il carico.",
+        "limit_tile": "Limite di grandezza",
+        "limit_note": "da solo, in quest’acqua"
+      },
+      "scene": {
+        "load": "Carico {{force}} mN",
+        "most": "L’acqua regge fino a {{force}} mN",
+        "caption": "L’animale è uno schizzo e le sue conche sono molto esagerate. Nel disegno cresce meno che nel calcolo."
+      },
+      "dimple": {
+        "now": "Conca di {{depth}} mm",
+        "none": "superficie sfondata",
+        "deepest": "conca più profonda {{depth}} mm",
+        "caption": "Sezione di una zampa, in scala; solo la zampa è disegnata troppo spessa. Le frecce mostrano dove tira la superficie. Più sono ripide, più reggono."
+      },
+      "chart": {
+        "reserve": "Forza portante diviso carico",
+        "stands": "regge",
+        "sinks": "affonda",
+        "mass": "Massa dell’animale (mg)",
+        "caption": "Punti: le tre specie misurate, da sole. Tratteggiata: la specie scelta, più piccola e più grande nella stessa forma. Anello: il Suo animale con il suo carico. I valori sotto 0,1 stanno sul bordo inferiore."
+      },
+      "sweet": {
+        "edge": "A reggere il gerride non è l’area dei suoi piedi, ma il loro bordo: conta solo quanti millimetri di zampa poggiano sull’acqua. Per questo ha zampe lunghe e sottili e non piedi larghi.",
+        "ratio": "Se un animale diventa s volte più grande, il bordo regge s volte tanto, ma il peso cresce con il cubo di s. La riserva cala con il quadrato della grandezza.",
+        "large": "Grande il doppio, l’acqua potrebbe ancora reggere 3,5 volte il peso di Aquarius paludum; a 3,76 volte la grandezza sarebbe finita, con un corpo di 58 mm e 2,6 g. Il gerride più grande, Gigantometra gigas, pesa 414 mg, più di otto volte tanto. Con la stessa forma avrebbe 94 mm di zampa sull’acqua e una riserva di 3,4. Ma ne ha 254 mm e, nel modello, una riserva di 9,1: i grandi hanno zampe molto più lunghe in proporzione.",
+        "human": "Secondo lo stesso calcolo, a una persona di 70 kg servirebbero 4,7 km di zampa sull’acqua.",
+        "to_scaling": "Perché nemmeno sulla terraferma si può semplicemente ingrandire un animale:"
+      },
+      "model": {
+        "intro": "Le particelle dell’acqua si trattengono a vicenda, e alla superficie questo si avverte come una trazione, la tensione superficiale: 72,8 mN per ogni metro di bordo a 20 °C. Una zampa che vi poggia forma una conca. Da entrambi i lati la superficie tira ora obliquamente verso l’alto, e questa trazione regge la zampa.",
+        "force": "Ogni metro di zampa è tirato da due bordi. Verso l’alto conta solo la parte sen ψ: più la superficie sale ripida alla zampa, più regge.",
+        "numbers": "Più che verticale non può essere. Un metro di zampa regge quindi al massimo 145,6 mN; Koh e i suoi coautori indicano 144 mN, poi la superficie si rompe. Aquarius paludum ha una massa di 48 mg, cioè un peso di 0,47 mN, e 45,8 mm di zampa sull’acqua. Potrebbero reggere 6,67 mN, 14,2 volte tanto. Ne basterebbero 3,2 mm.",
+        "depth": "La conca è tanto più profonda quanto più ripido è il suo bordo. La scala è data dalla lunghezza capillare ℓ, 2,72 mm nell’acqua: fin lì la tensione superficiale si fa sentire contro la gravità.",
+        "hollow": "Sotto l’animale fermo la conca è profonda solo 0,19 mm e la superficie sale con 4,0°. La conca più profonda prima della rottura misura 3,85 mm. L’acqua che manca in tutte le conche insieme pesa esattamente quanto l’animale: 48 mm³ per 48 mg. Il principio di Archimede vale dunque anche qui, solo che l’acqua manca accanto alla zampa.",
+        "wetting": "Tutto questo vale solo finché l’acqua non bagna le zampe. L’angolo di contatto θ dice quanto le bagna. Da una zampa sottile la superficie non può salire più ripida di questo angolo, altrimenti vi si richiude sopra.",
+        "most": "Sotto i 90° l’acqua regge meno. Dai 90° in su il limite è sempre lo stesso. I peli sottili che portano l’angolo a 168° in questo modello non aumentano la massima forza portante; tengono asciutta la zampa.",
+        "soap": "Il sapone dimezza all’incirca la tensione. Solo per questo il gerride non affonderebbe; resterebbe una riserva di 7,0. Ma l’acqua saponata s’infila tra i peli e bagna la zampa. Solo sotto un angolo di contatto di 8,2° non regge più l’animale, ma l’acqua saponata bagna la zampa quasi del tutto. Hu e Bush hanno visto affondare i gerridi dopo l’aggiunta di detersivo, e lo spiegano proprio così.",
+        "real": "La forza portante è un limite superiore. Il modello distribuisce il carico in modo uniforme su tutta la lunghezza delle zampe medie e posteriori. Le zampe vere si piegano, e scivolando e saltando premono in modo disuguale e molto più forte. A questo serve la riserva: le specie più piccole, come Aquarius paludum, si staccano senza rompere la superficie. Le due grandi, Ptilomera tigrina e Gigantometra gigas, saltando la rompono quasi sempre, e allora si spingono anche contro la resistenza dell’acqua. Su una sola zampa di un’altra specie, Gerris remigis, Feng e i suoi coautori hanno misurato fino a 1,52 mN, circa 15 volte l’intero insetto, che dunque pesava solo circa 10 mg.",
+        "to_tension": "Come la superficie trattiene un anello che ne viene estratto:",
+        "to_soapboat": "Come il sapone muove una barca indebolendo la superficie:"
+      },
+      "computed": {
+        "intro": "Dalla specie e dalla grandezza seguono il peso e la lunghezza di zampa, e da questi la pendenza della superficie e la profondità della conca. Se il carico supera la forza portante, l’animale sfonda la superficie. Non ci sono passi nel tempo.",
+        "shape": "La forma disegnata della conca, per una zampa lunga: la distanza dalla zampa alla quale la superficie ha ancora la pendenza φ.",
+        "data": "Masse e lunghezze delle zampe sono medie di Kim e dei suoi coautori (versione preliminare di un articolo del 2023). Come zampa sull’acqua contano la tibia e il tarso delle zampe medie e posteriori. Per l’acqua saponata assumiamo 36 mN/m e un angolo di contatto di 0°.",
+        "left_out": "Tralasciati: le corte zampe anteriori, le estremità delle zampe, il loro spessore e la loro flessione, le conche che si toccano e ogni movimento, cioè remare, saltare e le onde."
+      },
+      "symbols": {
+        "F": "forza con cui l’acqua regge le zampe",
+        "Fmax": "massima forza che l’acqua può reggere",
+        "gamma": "tensione superficiale",
+        "L": "lunghezza di tutte le zampe sull’acqua",
+        "psi": "pendenza della superficie alla zampa",
+        "h": "profondità della conca",
+        "ell": "lunghezza capillare",
+        "rho": "densità dell’acqua, 1000 kg/m³",
+        "g": "accelerazione di gravità, 9,81 m/s²",
+        "theta": "angolo di contatto",
+        "x": "distanza dalla zampa",
+        "X": "grandezza ausiliaria per la distanza",
+        "phi": "pendenza della superficie in quel punto",
+        "G": "peso dell’animale",
+        "s": "ingrandimento dell’animale"
+      }
+    },
+    "checks": {
+      "cases": {
+        "waterstrider": {
+          "breaks": {
+            "title": "Quando la superficie si rompe",
+            "setting": "Tutto come all’inizio della pagina.",
+            "reads": "Nello stacco i gerridi studiati premevano con una forza appena inferiore a quella che rompe la superficie: 144 mN per metro di zampa.",
+            "why": "Verifica la massima forza per metro di zampa. È ammesso l’1,2 %: il modello dà 145,6 mN perché calcola con 72,8 mN/m."
+          },
+          "giant": {
+            "title": "Il gerride più grande",
+            "setting": "Gigantometra gigas, il resto come all’inizio.",
+            "reads": "16 maschi pesavano in media 414 mg. Tibia e tarso misuravano 5,35 cm nella zampa media e 7,35 cm in quella posteriore.",
+            "why": "Verifica la riserva su una specie misurata.",
+            "step": "Due volte la tensione per 254 mm di zampa fanno 37,0 mN, divisi per 4,06 mN di peso: 9,11."
+          },
+          "limit": {
+            "title": "Troppo grande per l’acqua",
+            "setting": "Tutto come all’inizio della pagina.",
+            "reads": "La massa cresce con il cubo della lunghezza, il bordo delle zampe solo con la lunghezza.",
+            "why": "Verifica a quale grandezza l’animale sfonda la superficie.",
+            "step": "Peso e forza portante dell’animale ingrandito vengono confrontati e stretti finché sono uguali: a 3,76 volte la grandezza."
+          },
+          "deepest": {
+            "title": "La conca più profonda",
+            "setting": "Tutto come all’inizio della pagina.",
+            "reads": "Appena prima della rottura, la conca è profonda √2 lunghezze capillari.",
+            "why": "Verifica il limite tratteggiato nel disegno.",
+            "step": "La superficie viene seguita in 20 000 passi, da piana a verticale: 3,85 mm."
+          },
+          "hollow": {
+            "title": "L’acqua che manca",
+            "setting": "Tutto come all’inizio della pagina.",
+            "reads": "La forza della superficie è esattamente uguale al peso dell’acqua spostata accanto alla zampa.",
+            "why": "Verifica la forma della conca con il peso dell’animale.",
+            "step": "48 mg d’acqua riempiono 48 mm³."
+          },
+          "loaded": {
+            "title": "Dieci sul dorso",
+            "setting": "Altri dieci sul dorso, il resto come all’inizio.",
+            "reads": "L’acqua spostata pesa quanto il carico.",
+            "why": "Verifica la profondità disegnata sotto un carico pesante.",
+            "step": "L’acqua che manca viene pesata in 4000 strati e si cerca la profondità alla quale equilibra undici animali: 2,34 mm."
+          }
+        }
+      },
+      "symbols": {
+        "waterstrider_gamma": "tensione superficiale",
+        "waterstrider_L": "lunghezza di tutte le zampe sull’acqua",
+        "waterstrider_m": "massa di un animale",
+        "waterstrider_g": "accelerazione di gravità, 9,81 m/s²",
+        "waterstrider_rho": "densità dell’acqua, 1000 kg/m³",
+        "waterstrider_ell": "lunghezza capillare",
+        "waterstrider_z": "profondità sotto il livello dell’acqua",
+        "waterstrider_phi": "pendenza della superficie a quella profondità",
+        "waterstrider_f": "massima forza per metro di zampa",
+        "waterstrider_s": "ingrandimento dell’animale",
+        "waterstrider_V": "volume di tutte le conche",
+        "waterstrider_h": "profondità della conca alla zampa"
+      }
+    }
+  }
+}

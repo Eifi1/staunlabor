@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "flamefridge": {
+      "at": {
+        "fridge": "Dans beaucoup de caravanes, il y a un frigo qui marche au gaz. Une petite flamme brûle derrière, et il fait froid dedans. Il n’y a pas de moteur, et l’on n’entend pratiquement rien. Dans certaines chambres d’hôtel, un tel appareil sert de minibar. Là, c’est l’électricité qui chauffe à la place de la flamme.",
+        "page": "Vous voyez ici l’appareil de côté, avec les tuyaux derrière la paroi arrière. De l’ammoniac y tourne en rond : en vapeur, en liquide et dissous dans l’eau. Vous réglez la flamme, le froid et la pièce.",
+        "model": "Sont calculées les quantités de chaleur, les pressions et la limite qu’aucune machine de ce genre ne dépasse. La part qu’un appareil en atteint, nous l’avons choisie pour qu’elle convienne aux petits frigos."
+      },
+      "view_ring": "Le frigo de côté, en coupe : dedans l’évaporateur froid, derrière les tuyaux, en bas à droite le bouilleur au-dessus de la flamme",
+      "view_pressure": "Deux barres de même longueur : dans le condenseur, toute la pression vient de l’ammoniac, dans l’évaporateur, la plus grande part vient de l’hydrogène",
+      "view_limit": "Chaleur tirée du froid par chaleur de la flamme, selon la température du bouilleur : la limite et ce qui est atteint",
+      "view_trick": "Électricité que deux minibars consomment par jour, en barres : sans moteur et avec compresseur",
+      "scene": {
+        "liquid": "liquide",
+        "vapour": "vapeur",
+        "dissolved": "dissous dans l’eau",
+        "boiler": "Bouilleur : la flamme chasse l’ammoniac de l’eau.",
+        "condenser": "Condenseur : la vapeur devient liquide et chauffe la pièce.",
+        "evaporator": "Évaporateur : l’ammoniac s’évapore et emporte de la chaleur.",
+        "absorber": "Absorbeur : l’eau avale la vapeur et chauffe la pièce.",
+        "caption": "Le long du tireté, l’eau revient du bouilleur à l’absorbeur. Le circuit propre de l’hydrogène, entre 3 et 4, n’est pas dessiné. L’allure est choisie librement."
+      },
+      "pressure": {
+        "ammonia": "ammoniac",
+        "hydrogen": "hydrogène",
+        "caption": "La pression est à peu près la même dans tout l’anneau, car rien ne comprime. En 3, l’hydrogène en fournit la plus grande part. C’est pourquoi l’ammoniac peut s’y évaporer au froid. Le dessin montre la plus basse pression à laquelle l’ammoniac se condense encore en 2."
+      },
+      "chart": {
+        "ratio": "Chaleur tirée du froid par chaleur de la flamme",
+        "boiler": "Température du bouilleur, en °C",
+        "limit": "limite entre ces températures",
+        "reached": "atteint",
+        "caption": "Plus le bouilleur est chaud, plus la limite est haute. On suppose que la machine en atteint toujours la même part."
+      },
+      "play": {
+        "title": "Chauffer pour refroidir",
+        "hint": "Rendez la pièce plus chaude ou l’intérieur plus froid : combien de chaleur la même flamme tire-t-elle encore ? Mettez la part à 100 % pour voir la limite.",
+        "hot": "Température dans le bouilleur",
+        "hot_hint": "Un appareil mesuré à Londres marchait entre 150 et 200 °C.",
+        "heat": "Chaleur de la flamme",
+        "heat_hint": "Ce qui en arrive au bouilleur. Selon la Wikipédia allemande, c’est environ 120 W dans les frigos courants.",
+        "cold": "Température dans l’évaporateur",
+        "room": "Température dans la pièce",
+        "share": "Part atteinte de la limite",
+        "share_hint": "8 % est notre choix. Il donne au départ le rapport de 0,2 que l’on cite pour les petits appareils. Aucune machine réelle n’atteint 100 %.",
+        "ratio": "Tiré du froid par joule de la flamme",
+        "limit": "Au plus possible",
+        "ammonia": "Ammoniac évaporé",
+        "total": "Pression dans l’anneau, au moins",
+        "status": {
+          "real": "La flamme donne {{heat}} W. S’y ajoutent {{drawn}} W tirés du froid, et la pièce reçoit les deux : {{out}} W. Du froid, on pourrait tirer au plus {{most}} W.",
+          "limit": "À la limite : la flamme donne {{heat}} W, {{drawn}} W viennent du froid, la pièce reçoit {{out}} W. À ces températures, on ne peut pas tirer du froid plus de {{most}} W."
+        }
+      },
+      "model": {
+        "intro": "La machine connaît trois températures : chaude dans le bouilleur, tiède dans la pièce, froide dans l’évaporateur. La chaleur entre à deux endroits, à la flamme et au froid. Elle sort à un seul, vers la pièce.",
+        "balance": "Rien ne disparaît. Au départ, ce sont 120 W de la flamme et 24 W du froid, donc 144 W vers la pièce.",
+        "engine": "La chaleur qui tombe du chaud au tiède pourrait fournir un travail en route. De 175 à 25 °C, c’est au plus un tiers, 33 %. De 120 W, on tire donc au plus 40 W.",
+        "limit": "Ce travail pourrait entraîner une machine frigorifique idéale. De −10 à 25 °C, elle monte 7,5 J de chaleur par joule de travail. Les deux ensemble donnent la limite : 2,5 J tirés du froid pour chaque joule de la flamme. Toutes les températures comptent en kelvins, donc à partir du zéro absolu.",
+        "share": "Les appareils réels restent bien en dessous. Avec 8 % de la limite, on obtient 0,2. Que cette part ne change pas quand on modifie les températures est une hypothèse.",
+        "measured": "La Wikipédia allemande cite pour les petits appareils un rapport d’environ 0,2. En 2017, Najjaran et d’autres ont mesuré un appareil à Londres et obtenu 0,11 à 0,26, selon la puissance de chauffe. Au milieu de leurs températures, notre modèle donne 0,19.",
+        "left_out": "Ne sont pas calculés l’eau qui bout avec l’ammoniac, le chemin de l’hydrogène et la chaleur qui part avec les gaz brûlés. Le modèle ne dit pas non plus à quelle température l’ammoniac commence à sortir du bouilleur. Au bout gauche de la courbe, il est donc trop aimable."
+      },
+      "computed": {
+        "closed": "Il existe pour tout des formules toutes faites, sans pas de temps. La pression de vapeur et le contenu de chaleur de l’ammoniac viennent du WebBook du NIST, une valeur tous les 5 °C.",
+        "pressure": "Dans le modèle, l’ammoniac se condense 10 K au-dessus de la température de la pièce, à 35 °C. Il faut pour cela au moins 13,5 bar dans tout l’anneau. La pression réelle dépend du remplissage en usine : l’appareil mesuré à Londres avait 23,8 bar. Dans l’évaporateur, à −10 °C, l’ammoniac a au plus 2,9 bar. Le reste, au moins 10,6 bar, vient de l’hydrogène.",
+        "ammonia": "Chaque gramme d’ammoniac emporte 1084 J dans l’évaporateur. Pour 24 W, il s’en évapore 80 g par heure, toujours la même charge qui repasse.",
+        "entropy": "L’entropie mesure à quel point l’énergie s’est répandue. Dans l’ensemble, elle ne peut pas diminuer. À la limite, il ne s’en crée pas ; au départ, c’est 0,12 W/K. La limite découle de cette condition."
+      },
+      "sweet": {
+        "answer": "La flamme ne refroidit pas elle-même. Il fait froid parce que de l’ammoniac s’évapore dedans et emporte de la chaleur. Cette vapeur doit partir, sinon l’évaporation s’arrête. Derrière, l’eau l’avale. La flamme la chasse de nouveau de l’eau en la faisant bouillir, et le tour recommence.",
+        "pump": "Dans un frigo ordinaire, un compresseur évacue la vapeur et la comprime. Ici, l’eau, la flamme et l’hydrogène s’en chargent. Même l’eau monte sans pompe : des bulles de vapeur la poussent vers le haut du tuyau.",
+        "more": "L’étonnant, c’est la limite : un joule de la flamme pourrait tirer du froid plus d’un joule, jusqu’à 2,5 au départ. Car la chaleur n’est pas produite, seulement remontée. Dans ce modèle, c’est 0,2.",
+        "silence": "À quoi bon, alors ? Au gaz, il n’a pas besoin d’électricité, et il est silencieux. À l’hôtel, où l’électricité le chauffe, on paie le silence : dans le catalogue d’un fabricant, le minibar sans moteur consomme 3,2 fois l’électricité de celui à compresseur, et contient moins. L’électricité pourrait donner toute son énergie en travail. Ne faire que chauffer avec elle, c’est gaspiller cela.",
+        "heatpump": "La même remontée, avec un compresseur :",
+        "fridgeopen": "Ce que la chaleur de derrière fait à la cuisine :"
+      },
+      "trick": {
+        "absorption": "sans moteur : {{kwh}} kWh par jour, {{db}} dB(A), {{litres}} litres",
+        "compressor": "à compresseur : {{kwh}} kWh par jour, {{db}} dB(A), {{litres}} litres",
+        "caption": "Deux minibars de Dometic, gamme HiPro Care, d’après le catalogue du fabricant. La barre est l’électricité."
+      },
+      "symbols": {
+        "Qg": "chaleur de la flamme, par seconde",
+        "Qe": "chaleur tirée du froid, par seconde",
+        "Qo": "chaleur donnée à la pièce, par seconde",
+        "W": "travail qu’elle pourrait donner au plus, par seconde",
+        "Tg": "température dans le bouilleur",
+        "To": "température dans la pièce",
+        "Te": "température dans l’évaporateur",
+        "zetamax": "chaleur tirée du froid par chaleur de la flamme, au plus",
+        "zeta": "chaleur tirée du froid par chaleur de la flamme",
+        "g": "part atteinte de la limite",
+        "p": "pression dans l’anneau, au moins",
+        "ps": "pression de vapeur de l’ammoniac à cette température",
+        "pH": "part de l’hydrogène dans la pression de l’évaporateur, au moins",
+        "dT": "de combien le condenseur est plus chaud que la pièce, 10 K",
+        "m": "ammoniac qui s’évapore par seconde",
+        "q": "chaleur qu’emporte un gramme d’ammoniac",
+        "S": "entropie créée par seconde"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flamefridge": {
+          "limit": {
+            "title": "Au plus 2,5 joules pour un",
+            "setting": "175 °C dans le bouilleur, 25 °C dans la pièce, −10 °C dans l’évaporateur, part de 100 %.",
+            "reads": "Le rendement du moteur thermique idéal, multiplié par le coefficient de la machine frigorifique idéale.",
+            "why": "Vérifie la limite entre trois températures avec les valeurs posées à la main.",
+            "step": "En kelvins, ce sont 448,15, 298,15 et 263,15. La première fraction est 150/448,15, la seconde 263,15/35. Leur produit est 2,5165."
+          },
+          "reversible": {
+            "title": "À la limite, aucune entropie ne se crée",
+            "setting": "Les mêmes températures, part de 100 %.",
+            "reads": "L’entropie que reçoit la pièce, moins celle qui vient de la flamme et du froid.",
+            "why": "Vérifie que la limite est exactement là où la met le second principe.",
+            "step": "Une machine réversible ne change pas l’entropie dans l’ensemble. Avec le bilan de la chaleur, on en tire la formule de la limite, et la somme doit être nulle."
+          },
+          "small": {
+            "title": "Petits frigos : environ 0,2",
+            "setting": "Le frigo du départ.",
+            "reads": "La part choisie, multipliée par la limite.",
+            "why": "Montre à quel point la part choisie de 8 % convient au chiffre de la Wikipédia allemande. Elle a été choisie pour cela, ce n’est donc pas une prédiction."
+          },
+          "unit": {
+            "title": "Un appareil mesuré : 0,11 à 0,26",
+            "setting": "Le milieu des températures mesurées : 175 °C dans le bouilleur, −13 °C dans l’évaporateur, 24 °C dans la pièce, et 400 W.",
+            "reads": "La même part, multipliée par la limite à ces températures.",
+            "why": "Compare le modèle à une série de mesures de Londres. Il donne 0,19 ; on compare au milieu, et toute la plage est admise."
+          },
+          "pressure": {
+            "title": "14,3 bar à 37 °C",
+            "setting": "Une pièce à 27 °C, le reste comme au départ.",
+            "reads": "La pression de vapeur de l’ammoniac 10 K au-dessus de la température de la pièce.",
+            "why": "Vérifie la pression entre deux valeurs de la table avec celle que le NIST donne pour cette température précise."
+          },
+          "ammonia": {
+            "title": "80 grammes d’ammoniac par heure",
+            "setting": "Le frigo du départ.",
+            "reads": "La chaleur tirée du froid, divisée par ce qu’emporte un gramme.",
+            "why": "Vérifie combien d’ammoniac doit s’évaporer pour ce froid.",
+            "step": "La vapeur à −10 °C contient 1595,9 J/g, le liquide à 35 °C 511,56 J/g. La différence est de 1084 J/g. 24,16 W divisés par 1084 J/g, fois 3600 s, font 80,2 g."
+          }
+        }
+      },
+      "symbols": {
+        "flamefridge_Tg": "température dans le bouilleur",
+        "flamefridge_To": "température dans la pièce",
+        "flamefridge_Te": "température dans l’évaporateur",
+        "flamefridge_Qg": "chaleur de la flamme, par seconde",
+        "flamefridge_Qe": "chaleur tirée du froid, par seconde",
+        "flamefridge_Qo": "chaleur donnée à la pièce, par seconde",
+        "flamefridge_zeta": "chaleur tirée du froid par chaleur de la flamme",
+        "flamefridge_g": "part atteinte de la limite",
+        "flamefridge_zetamax": "chaleur tirée du froid par chaleur de la flamme, au plus",
+        "flamefridge_S": "entropie créée par seconde",
+        "flamefridge_p": "pression dans l’anneau, au moins",
+        "flamefridge_ps": "pression de vapeur de l’ammoniac à cette température",
+        "flamefridge_dT": "de combien le condenseur est plus chaud que la pièce, 10 K",
+        "flamefridge_m": "ammoniac qui s’évapore par seconde",
+        "flamefridge_q": "chaleur qu’emporte un gramme d’ammoniac"
+      }
+    }
+  }
+}

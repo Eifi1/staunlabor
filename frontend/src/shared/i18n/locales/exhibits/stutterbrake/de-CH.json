@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "stutterbrake": {
+      "at": {
+        "cars": "Zwei gleiche Autos fahren auf dasselbe Hindernis zu. Beide Fahrer treten im gleichen Augenblick voll auf die Bremse und lenken gleich stark nach links. Beim ersten blockieren die Räder. Das zweite hat ein ABS, das die Bremse immer wieder kurz löst.",
+        "you": "Sie bestimmen das Tempo, die Strasse, wie stark gelenkt wird und wie weit das Hindernis entfernt ist. Von oben sehen Sie, welches Auto daran vorbeikommt.",
+        "no_advice": "Das ist ein Rechenmodell und kein Fahrkurs: Gerechnet wird mit einem einzigen Rad statt mit vieren, und ein echtes ABS regelt feiner als dieses."
+      },
+      "view_scene": "Zwei Strassen von oben: ein Auto mit blockierten Rädern und eines mit ABS, vor jedem ein Hindernis",
+      "view_wheels": "Tempo des Autos und der Räder über die Zeit, darunter das Bremsmoment",
+      "view_shares": "Haftung beim Bremsen und beim Lenken, nach Schlupf des Rads",
+      "cars": {
+        "locked": "Räder blockiert",
+        "antilock": "mit ABS"
+      },
+      "scene": {
+        "hit": "Aufprall mit {{v}} km/h",
+        "speed": "{{v}} km/h",
+        "ahead": "{{m}} m bis zum Hindernis"
+      },
+      "play": {
+        "title": "Bremsen und ausweichen",
+        "hint": "Beide Pedale werden im gleichen Augenblick getreten. Jede Änderung stellt die Autos zurück. In Zeitlupe sieht man, wie die Vorderräder stehen.",
+        "speed": "Tempo",
+        "speed_hint": "So schnell fahren beide Autos, wenn die Fahrer auf die Bremse treten.",
+        "steer": "Lenkwinkel",
+        "steer_hint": "So weit drehen die Fahrer die Vorderräder aus der Fahrtrichtung. Bei 0° bremsen beide geradeaus.",
+        "ahead": "Abstand des Hindernisses",
+        "ahead_hint": "Vom Bug des Autos aus, in dem Augenblick, in dem die Bremse getreten wird. Die Reaktionszeit ist schon vorbei.",
+        "road": "Strasse",
+        "roads": {
+          "dry": "trocken",
+          "wet": "nass",
+          "gravel": "Kies"
+        },
+        "caption": "Quer zur Strasse ist in anderem Massstab gezeichnet als längs, der Einschlag der Vorderräder viermal so gross. Durchgezogene Spur: Die Räder rutschen. Vorbei kommt ein Auto, das am Hindernis mindestens 2 m zur Seite gekommen ist.",
+        "status": {
+          "drive": "Beide Autos bremsen.",
+          "locked": {
+            "stops": "Mit blockierten Rädern steht das Auto nach {{way}} m, vor dem Hindernis.",
+            "passes": "Mit blockierten Rädern rutscht das Auto am Hindernis vorbei, {{side}} m daneben.",
+            "hits": "Mit blockierten Rädern prallt das Auto mit {{kmh}} km/h auf; es ist {{side}} m zur Seite gekommen."
+          },
+          "antilock": {
+            "stops": "Mit ABS steht es nach {{way}} m, vor dem Hindernis.",
+            "passes": "Mit ABS fährt es mit {{kmh}} km/h am Hindernis vorbei, {{side}} m daneben.",
+            "hits": "Mit ABS prallt es mit {{kmh}} km/h auf; es ist {{side}} m zur Seite gekommen."
+          }
+        },
+        "locked_side_tile": "Zur Seite, blockiert",
+        "antilock_side_tile": "Zur Seite, mit ABS",
+        "locked_way_tile": "Bremsweg, blockiert",
+        "antilock_way_tile": "Bremsweg, mit ABS",
+        "lock_tile": "Rad steht nach",
+        "rate_tile": "ABS löst die Bremse",
+        "longer_tile": "Weg mit ABS länger um",
+        "note": "«Zur Seite» gilt am Hindernis oder dort, wo das Auto vorher steht; die Bremswege gelten ohne Hindernis. Bis zum Stillstand löst dieses ABS die Bremse {{times}}-mal. Mehr als {{hold}} N·m Bremsmoment hält die Strasse nicht."
+      },
+      "chart": {
+        "car": "Auto (ABS)",
+        "rim_abs": "Rad mit ABS",
+        "rim_locked": "Rad blockiert",
+        "torque": "Bremsmoment (N·m)",
+        "time": "Zeit (s)",
+        "works": "ABS",
+        "braking": "bremst",
+        "steering": "lenkt",
+        "grip": "Haftung",
+        "slip": "Schlupf (%)",
+        "wheels_caption": "Oben das Tempo: Ein Rad blockiert sofort, das andere wird immer wieder eingefangen. Unten, wie stark gebremst wird. Über der gestrichelten Linie hält die Strasse nicht mehr dagegen; was höher als das Bild liegt, ist am Rand abgeschnitten. Unter 6 km/h schaltet das ABS ab."
+      },
+      "sweet": {
+        "share": "Ein Rad kann seine Haftung aufteilen, solange es rollt: Ein Teil bremst, ein Teil schiebt das Auto zur Seite. Bei 5° Lenkwinkel und 14 % Schlupf sind das auf nasser Strasse 0.69 und 0.36 des Gewichts. Steht das Rad, rutscht der Reifen einfach dorthin, wohin das Auto fährt. Dann bremst er noch mit 0.64, lenkt aber mit null, wie weit man das Steuer auch dreht.",
+        "caption": "Nasse Strasse, 5° Lenkwinkel. Ganz links rollt das Rad frei, ganz rechts steht es. Im grauen Streifen arbeitet das ABS dieser Seite.",
+        "pedal": "Darum rüttelt das Pedal: Das ABS lässt die Bremse los, sobald ein Rad zu blockieren beginnt, und fasst wieder zu, sobald es wieder rollt, etwa zehnmal in der Sekunde. Die Flüssigkeit, die es dabei ablässt, pumpt es zurück zum Pedal, und das spürt der Fuss.",
+        "way": "Gewonnen ist damit in diesem Modell vor allem das Lenken, kaum Weg, denn auf nasser Strasse arbeitet dieses ABS über dem besten Schlupf von 9 %. Bei 70 km/h geradeaus stehen die Autos auf nasser Strasse nach 30.7 m blockiert und 29.6 m mit ABS, auf trockener nach 22.0 und 22.2 m. Auf Kies braucht das ABS 27 % mehr: Ein stehendes Rad schiebt dort einen Keil vor sich her, der mitbremst. Ein echtes ABS kann den Bremsweg auf nasser Strasse verkürzen; auf trockener Strasse oder losem Grund kann er länger werden."
+      },
+      "model": {
+        "wheel_intro": "An jedem gebremsten Rad ziehen zwei: Die Strasse dreht es weiter, die Bremse hält es fest. Gerechnet wird mit einem Viertel eines Autos, 400 kg auf einem Rad.",
+        "wheel": "Das Rad dreht sich langsamer, sobald die Bremse stärker zieht als die Strasse.",
+        "slip": "Der Schlupf sagt, wie viel langsamer das Rad läuft als das Auto: 0 heisst, es rollt frei, 1 heisst, es steht.",
+        "runaway": "Mit dem Schlupf wächst die Haftung zuerst, und das Rad findet ein Gleichgewicht. Auf nasser Strasse ist sie bei 9 % am grössten, auf trockener bei 18 %. Danach nimmt sie ab: Das Rad wird langsamer, verliert Haftung und wird noch schneller langsamer. Beim voll getretenen Pedal steht es hier nach 0.16 s. Nur wer die Bremse löst, bekommt es wieder zum Rollen.",
+        "shares_intro": "Beim Lenken und Bremsen zugleich zählt, wohin der Reifen über die Strasse gleitet: längs, quer oder schräg. Dieses Modell stammt von Kiencke und Nielsen.",
+        "slips": "Der Schlupf längs und quer zur Fahrtrichtung und beide zusammen. Steht das Rad, ist u null und damit auch der Schlupf quer.",
+        "shares": "Die Haftung gehört zum ganzen Schlupf und zeigt ihm genau entgegen. So teilt sie sich auf in einen Teil, der bremst, und einen, der lenkt. Die Kurve ist Pacejkas «Magic Formula».",
+        "shares_numbers": "Mit einem stehenden Rad ist der lenkende Teil null, bei jedem Lenkwinkel. Das Auto rutscht in die Richtung weiter, die es beim Blockieren hatte. Weil bis dahin schon ein wenig gelenkt war, kommt es hier trotzdem 0.7 m zur Seite, mit ABS 2.5 m.",
+        "gravel": "Die Kurve für Kies ist keine Messung. Sie steigt bis zum stehenden Rad an, weil sich davor ein Keil aufschiebt, und ist so gewählt, dass der Weg mit ABS bei 70 km/h um 27 % länger wird. So viel fand eine Studie der amerikanischen Verkehrsbehörde NHTSA im Mittel; wir kennen sie nur aus der englischen Wikipedia.",
+        "to_brakes": "Was das Tempo mit dem Bremsweg macht:"
+      },
+      "computed": {
+        "intro": "Für jedes Auto laufen sechs Grössen durch die Zeit: Tempo, Richtung, zwei Koordinaten, die Drehung des Rads und das Bremsmoment.",
+        "way": "Der bremsende Teil der Haftung nimmt dem Auto Tempo, der lenkende dreht seine Richtung, umso schneller, je langsamer es fährt.",
+        "valve": "Das ABS kennt nur zwei Schwellen. Fällt der Schlupf unter 0.10, baut es die Bremse auf; steigt er über 0.18, lässt es sie los. Dazwischen bleibt es bei dem, was es gerade tut. Schwellen und Geschwindigkeiten haben wir so gewählt, dass es etwa zehnmal pro Sekunde arbeitet. Unter 6 km/h schaltet es ab.",
+        "driver": "Auch der Fahrer ist eine Regel: Er lenkt aus, bis das Auto 1.5 m zur Seite gekommen oder um 12° gedreht ist, und lenkt dann zurück. Bei 70 km/h und mindestens 3° Lenkwinkel endet er mit ABS so 2 bis 3 m daneben und fährt wieder geradeaus; bei kleinem Tempo steht das Auto schon vorher. Mit blockierten Rädern nützt ihm das nichts.",
+        "steps": "Gelöst wird schrittweise nach Runge und Kutta, alle 0.25 Millisekunden. Kleinere Schritte ändern den Bremsweg um weniger als 5 cm.",
+        "left_out": "Weggelassen sind: die Last, die sich beim Bremsen nach vorn verlagert, vier verschiedene Räder, das Drehen des Autos um sich selbst, die Federung, Wasser und Wärme unter dem Reifen und dass Haftung vom Tempo abhängt. Ein echtes ABS hält den Druck zwischendurch auch einmal konstant und achtet darauf, wie schnell ein Rad langsamer wird. Der Aufprall wird nicht gerechnet."
+      },
+      "symbols": {
+        "sL": "Schlupf längs zur Fahrtrichtung",
+        "sS": "Schlupf quer zur Fahrtrichtung",
+        "s": "ganzer Schlupf",
+        "u": "Tempo des Radumfangs, geteilt durch das des Autos",
+        "alpha": "Winkel zwischen Rad und Fahrtrichtung",
+        "muL": "bremsender Teil der Haftung",
+        "muS": "lenkender Teil der Haftung",
+        "mu": "Haftung: Kraft auf den Reifen, geteilt durch die Last",
+        "phi": "Zwischengrösse",
+        "BCDE": "vier Konstanten der Strasse",
+        "J": "Trägheitsmoment des Rads, 1 kg·m²",
+        "omegadot": "wie schnell sich die Drehung ändert",
+        "r": "Radius des Rads, 0.3 m",
+        "F": "Kraft der Strasse in der Ebene des Rads",
+        "M": "Bremsmoment",
+        "kappa": "Schlupf des Rads",
+        "omega": "Drehung des Rads",
+        "v": "Tempo des Autos",
+        "theta": "Fahrtrichtung, gegen die Strasse",
+        "x": "Weg längs der Strasse",
+        "y": "Weg zur Seite",
+        "g": "Fallbeschleunigung",
+        "Mdot": "wie schnell sich das Bremsmoment ändert"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stutterbrake": {
+          "cycle": {
+            "title": "Etwa zehnmal pro Sekunde",
+            "setting": "Nasse Strasse, 70 km/h, geradeaus.",
+            "reads": "Das Arbeitsspiel eines ABS wiederholt sich etwa zehnmal pro Sekunde.",
+            "why": "Prüft, wie oft das ABS die Bremse löst. Es ist keine Bestätigung, denn Schwellen und Geschwindigkeiten sind dafür gewählt; Strasse und Tempo ändern den Takt, darum sind 25 % erlaubt."
+          },
+          "skid": {
+            "title": "Der Weg mit stehenden Rädern",
+            "setting": "Nasse Strasse, 70 km/h, geradeaus.",
+            "reads": "Der Bremsweg ist das Quadrat des Tempos, geteilt durch zweimal Haftung mal Fallbeschleunigung.",
+            "why": "Prüft den schrittweise gerechneten Weg an der Formel. Erlaubt sind 3 %, denn die Formel lässt die Räder sofort stehen, im Modell vergehen bis dahin 0.17 s."
+          },
+          "gravel": {
+            "title": "Länger auf Kies",
+            "setting": "Kies, 70 km/h, geradeaus.",
+            "reads": "Eine Studie der NHTSA vom Juni 1999 fand auf losem Kies mit ABS im Mittel um 27.2 % längere Wege.",
+            "why": "Prüft, ob die gewählte Kurve für Kies diesen Mittelwert trifft. Dafür ist sie gewählt; bei anderem Tempo kommt anderes heraus."
+          },
+          "hold": {
+            "title": "Was die Strasse hält",
+            "setting": "Alles wie am Anfang der Seite.",
+            "reads": "Das Rad dreht sich gleichmässig, wenn die Strasse am Radius so stark zieht wie die Bremse.",
+            "why": "Prüft das grösste Bremsmoment, dem die nasse Strasse standhält.",
+            "step": "Mehr als 0.82 der Last von 400 kg gibt die nasse Strasse nicht her. Am Radius von 0.3 m sind das 965 N·m."
+          },
+          "side": {
+            "title": "Der lenkende Teil",
+            "setting": "Alles wie am Anfang der Seite; der Schlupf in der Mitte zwischen den Schwellen des ABS, 14 %.",
+            "reads": "Der ganze Schlupf ist die Wurzel aus der Summe der Quadrate, und die Kraft liegt auf derselben Linie wie er.",
+            "why": "Prüft, wie sich die Haftung auf Bremsen und Lenken verteilt.",
+            "step": "Das Dreieck aus dem Tempo des Autos, 1, und dem des Radumfangs, 0.86, mit 5° dazwischen: Der Kosinussatz gibt den ganzen Schlupf, der Sinus seinen Teil quer. Mit der Haftung mal genommen sind es 0.358."
+          },
+          "locked": {
+            "title": "Ein stehendes Rad lenkt nicht",
+            "setting": "Nasse Strasse, 70 km/h, Lenkwinkel 8°.",
+            "reads": "Blockieren die Reifen, lassen sich keine Seitenkräfte übertragen; ein Lenkeinschlag bewirkt keine Richtungsänderung.",
+            "why": "Prüft den Satz, um den es auf dieser Seite geht: Der lenkende Teil der Haftung ist genau null."
+          }
+        }
+      },
+      "symbols": {
+        "stutterbrake_f": "wie oft pro Sekunde die Bremse gelöst wird",
+        "stutterbrake_n": "wie oft sie im Ganzen gelöst wird",
+        "stutterbrake_t1": "Zeitpunkt des ersten Lösens",
+        "stutterbrake_tn": "Zeitpunkt des letzten Lösens",
+        "stutterbrake_s": "Bremsweg",
+        "stutterbrake_v": "Tempo am Anfang",
+        "stutterbrake_mu": "Haftung",
+        "stutterbrake_g": "Fallbeschleunigung",
+        "stutterbrake_p": "wie viel länger der Weg mit ABS ist",
+        "stutterbrake_sA": "Weg mit ABS",
+        "stutterbrake_sB": "Weg mit blockierten Rädern",
+        "stutterbrake_M": "grösstes Bremsmoment, das die Strasse hält",
+        "stutterbrake_D": "grösste Haftung der Strasse",
+        "stutterbrake_r": "Radius des Rads",
+        "stutterbrake_m": "Masse auf einem Rad",
+        "stutterbrake_muS": "lenkender Teil der Haftung",
+        "stutterbrake_u": "Tempo des Radumfangs, geteilt durch das des Autos",
+        "stutterbrake_alpha": "Winkel zwischen Rad und Fahrtrichtung",
+        "stutterbrake_slip": "ganzer Schlupf",
+        "stutterbrake_sS": "Schlupf quer zur Fahrtrichtung"
+      }
+    }
+  }
+}

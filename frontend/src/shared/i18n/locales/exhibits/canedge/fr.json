@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "canedge": {
+      "at": {
+        "trick": "Un tour de fête : quelqu’un boit une partie de la canette, la penche sur son arête inférieure, la lâche, et elle reste là, inclinée. Ni colle ni fil. Avec une canette pleine, cela ne marche pas, avec une vide non plus.",
+        "here": "Ici, vous tenez la canette penchée sur son arête. Réglez la quantité d’eau et lâchez."
+      },
+      "view_edge": "Canette coupée, penchée sur la table, avec l’eau et le centre de masse",
+      "view_chart": "Position du centre de masse selon la quantité d’eau",
+      "view_trick": "La même canette penchée : vide, remplie au tiers et pleine",
+      "strip": "Centre de masse sur la table, l’arête en couleur",
+      "play": {
+        "title": "La poser sur l’arête",
+        "hint": "Choisissez une canette, versez de l’eau et lâchez. Si elle tient, vous pouvez continuer à changer l’eau jusqu’à ce qu’elle bascule.",
+        "can": "Canette",
+        "caption": "Le point est le centre de masse commun de la canette et de l’eau, la ligne en tirets descend de là à la table. L’échelle du bas est agrandie et vaut pour la canette sur son arête ; 0 est le pied intérieur. La canette est supposée fermée. Sa chute est seulement dessinée, pas calculée.",
+        "water": "Eau dans la canette",
+        "water_hint": "De vide à la quantité imprimée sur la canette.",
+        "shell": "Poids de la canette vide",
+        "shell_hint": "Une petite canette en aluminium pèse environ 14 g.",
+        "let_go": "Lâcher",
+        "hold": "Tenir",
+        "lowest": "Tient à partir de",
+        "highest": "Tient jusqu’à",
+        "share": "Part du contenu qui convient",
+        "tilt": "Inclinaison sur l’arête",
+        "contact": "Distance entre les deux pieds",
+        "brim": "Remplie à ras bord",
+        "status": {
+          "held_over": "Vous tenez la canette. Son centre de masse est au-dessus de l’arête, à {{mm}} mm du pied extérieur.",
+          "held_beside": "Vous tenez la canette. Son centre de masse est à côté de l’arête, {{mm}} mm au-delà du pied extérieur.",
+          "stands": "La canette tient toute seule. Il reste {{mm}} mm à son centre de masse jusqu’au pied extérieur.",
+          "never": "La canette bascule sur le côté. Avec ce qu’elle pèse à vide, elle ne tient avec aucune quantité d’eau.",
+          "too_little": "Trop peu d’eau : le centre de masse est à {{mm}} mm à côté de l’arête, la canette bascule sur le côté.",
+          "too_much": "Trop d’eau : le centre de masse est à {{mm}} mm à côté de l’arête, la canette bascule sur le côté."
+        }
+      },
+      "chart": {
+        "axis": "Eau en ml",
+        "caption": "À combien de millimètres du pied intérieur se trouve le centre de masse. La bande de couleur est l’arête : la canette ne tient que tant que la ligne passe dedans."
+      },
+      "model": {
+        "answer": "La canette tient parce que son arête n’est pas une ligne mais une marche étroite, et parce qu’un peu d’eau amène le centre de masse juste au-dessus de cette marche. Vide, il est trop haut ; pleine, aussi. Entre les deux, il est assez bas.",
+        "step": "En bas, la canette a un anneau étroit, sur lequel elle repose d’habitude, et plus à l’extérieur une épaule arrondie. Penchée, elle touche la table avec les deux : deux pieds, distants de 8,5 mm dans le modèle, pour une inclinaison de 38,9°. Elle tient tant que le centre de masse commun est au-dessus du segment entre les pieds :",
+        "rule": "x est la position du centre de masse, mesurée sur la table depuis le pied intérieur. C’est la moyenne pondérée de la position de la canette et de celle de l’eau. Si x dépasse b, la canette bascule sur le côté.",
+        "water": "Dans une canette penchée, haut veut aussi dire loin vers l’extérieur. Le centre de masse de la canette vide est à mi-hauteur, donc à côté de l’arête. La première eau se rassemble en bas, près des pieds, et le ramène. S’il en vient davantage, la surface monte, la nouvelle eau est de plus en plus haute et repousse le centre de masse vers l’extérieur.",
+        "numbers": "Dans la canette de 330 ml, il est à 8,4 mm à côté de l’arête quand elle est vide et à 7,5 mm quand elle est pleine. Avec 26 à 219 ml d’eau, elle tient dans le modèle. Il est au plus près du pied intérieur vers 100 ml, un peu moins d’un tiers.",
+        "tall": "Les canettes hautes sont plus délicates. Celle de 500 ml ne tient qu’avec 55 à 204 ml, si elle aussi pèse 14 g à vide. À partir de 34 g, aucune quantité ne conviendrait.",
+        "chance": "Faut-il viser juste ? Non. Pour la canette de 330 ml, 59 % du contenu convient. Qui la poserait à une quantité prise au hasard, toutes aussi probables, aurait dans le modèle une canette qui tient dans 59 cas sur 100.",
+        "real": "L’ingénieur Said Shakerin écrivait en 2013 que pour la canette de 12 onces, 355 ml, toute quantité entre environ 40 et 210 ml convient. Le modèle donne 31 à 218 ml. L’écart peut venir de la main, car aux extrémités la canette ne tient qu’à un cheveu, dans le modèle aussi, ou d’un fond un peu différent de sa canette. Les démonstrations de deux universités prennent environ 150 et 165 ml et conseillent d’essayer un peu avec d’autres canettes.",
+        "forks": "Un centre de masse suspendu sous l’appui au lieu d’être au-dessus :",
+        "crane": "La même règle, en bien plus grand :"
+      },
+      "computed": {
+        "tilt_intro": "En coupe, l’anneau et l’épaule sont deux arcs de cercle. L’inclinaison vient de ce que la table touche les deux par-dessous :",
+        "tilt": "La première partie est la direction d’un centre de cercle à l’autre, la seconde tient compte de ce que l’épaule est bien plus ronde que l’anneau.",
+        "slices_intro": "La surface de l’eau reste horizontale, même dans la canette penchée. On coupe donc la canette en travers de son axe en 400 tranches. Dans chacune, l’eau est d’un côté d’une ligne droite :",
+        "slices": "C’est l’aire mouillée d’une tranche. Toutes ensemble donnent la quantité et le centre de masse de l’eau. La hauteur de la surface est cherchée par moitiés jusqu’à ce que la quantité soit juste.",
+        "assumed": "Les dimensions du fond viennent du brevet d’un fabricant pour une canette de 12 onces, les hauteurs et le col de données de fabricants et de vendeurs. On suppose que les trois canettes ont le même fond, que le centre de masse de la canette vide est à mi-hauteur et qu’un millilitre pèse un gramme.",
+        "left_out": "Non calculés : le ballottement de l’eau, la poussée au moment de lâcher, la chute, les bosses et une table molle. L’ouverture et la languette manquent aussi. Elles décalent un peu le centre de masse ; c’est pourquoi une vraie canette roule parfois sur son arête vers une position préférée. Dans le modèle, elle tient de même dans toutes les directions."
+      },
+      "sweet": {
+        "trick": "L’eau n’est pas ici un lest qui ne fait qu’alourdir. Ce qui compte, c’est où elle se trouve. Au tiers, presque toute l’eau est basse et près des pieds.",
+        "caption": "La même canette de 330 ml, tenue à la même inclinaison. Le fil à plomb montre si le centre de masse est au-dessus de l’arête.",
+        "try": "Et pour essayer, pas besoin de verre gradué : la plage est si large que quelques bonnes gorgées suffisent.",
+        "stands": "tient",
+        "falls": "tombe"
+      },
+      "symbols": {
+        "x": "position du centre de masse commun, depuis le pied intérieur",
+        "b": "distance entre les deux pieds",
+        "m": "masse de la canette vide",
+        "M": "masse de l’eau",
+        "xD": "position du centre de masse de la canette vide, depuis le pied intérieur",
+        "xW": "position du centre de masse de l’eau, depuis le pied intérieur",
+        "beta": "inclinaison de la canette sur son arête",
+        "a": "de combien le centre du cercle de l’épaule est plus à l’extérieur que celui de l’anneau",
+        "u": "de combien il est plus haut",
+        "R": "rayon de l’épaule",
+        "rho": "rayon de l’arrondi de l’anneau",
+        "A": "aire mouillée d’une tranche",
+        "r": "rayon de la tranche",
+        "q": "distance de la ligne d’eau à l’axe"
+      }
+    },
+    "checks": {
+      "cases": {
+        "canedge": {
+          "contact": {
+            "title": "Deux pieds",
+            "setting": "Canette de 355 ml, sur son arête.",
+            "reads": "La source indique environ 1 cm.",
+            "why": "Vérifie la largeur de l’arête. Le modèle donne 8,5 mm."
+          },
+          "lowest": {
+            "title": "Juste assez d’eau",
+            "setting": "Canette de 355 ml, 40 ml d’eau.",
+            "reads": "La source donne environ 40 ml comme plus petite quantité.",
+            "why": "Vérifie l’extrémité basse. Le modèle donne 31 ml, où le centre de masse est juste à la limite. Si la source donne plus, cela peut venir de la main ou d’un fond de canette un peu différent."
+          },
+          "highest": {
+            "title": "Pas encore trop",
+            "setting": "Canette de 355 ml, 210 ml d’eau.",
+            "reads": "La source donne environ 210 ml comme plus grande quantité.",
+            "why": "Vérifie l’extrémité haute. Le modèle donne 218 ml, là aussi juste à la limite."
+          },
+          "tilt": {
+            "title": "Combien elle penche",
+            "setting": "Le fond selon le brevet.",
+            "reads": "Calculé à la main : 38,9°.",
+            "why": "Vérifie la formule de l’inclinaison.",
+            "step": "Le brevet donne la position et le rayon des deux arrondis. On cherche par moitiés l’inclinaison à laquelle leurs points les plus bas sont à la même hauteur."
+          },
+          "empty": {
+            "title": "La canette vide",
+            "setting": "Canette de 330 ml, sans eau.",
+            "reads": "Calculé à la main : 16,9 mm depuis le pied intérieur, l’extérieur est à 8,5 mm.",
+            "why": "Vérifie pourquoi la canette vide tombe.",
+            "step": "Le centre de masse est à la moitié des 115,2 mm. Avec l’inclinaison du brevet, on le projette d’aplomb sur la table."
+          },
+          "brim": {
+            "title": "Ce qu’elle contient",
+            "setting": "Canette de 355 ml, remplie à ras bord.",
+            "reads": "Calculé à la main : 384,6 ml.",
+            "why": "Vérifie la forme de la canette. Le modèle donne 386,7 ml ; le vrai col est courbe.",
+            "step": "Aux 355 ml s’ajoute l’espace vide au-dessus, haut de 0,46 pouce selon la fiche, compté comme un tronc de cône dans le col."
+          }
+        }
+      },
+      "symbols": {
+        "canedge_b": "distance entre les deux pieds",
+        "canedge_m": "masse de la canette vide",
+        "canedge_M": "masse de l’eau",
+        "canedge_xD": "position du centre de masse de la canette vide, depuis le pied intérieur",
+        "canedge_xW": "position du centre de masse de l’eau, depuis le pied intérieur",
+        "canedge_beta": "inclinaison de la canette sur son arête",
+        "canedge_a": "de combien le centre du cercle de l’épaule est plus à l’extérieur que celui de l’anneau",
+        "canedge_u": "de combien il est plus haut",
+        "canedge_R": "rayon de l’épaule",
+        "canedge_rho": "rayon de l’arrondi de l’anneau",
+        "canedge_H": "hauteur de la canette",
+        "canedge_rS": "rayon de l’anneau sur lequel elle tient debout",
+        "canedge_V": "contenu jusqu’au bord",
+        "canedge_h": "hauteur de l’espace vide",
+        "canedge_r12": "rayon du col en haut et en bas de l’espace vide"
+      }
+    }
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "oceancurrent": {
+      "at": {
+        "ocean": "In the Atlantic warm water flows north at the top, turns cold and heavy there, sinks and runs back in the deep. This overturning acts like a heating system for the northern North Atlantic. Rain and meltwater make the northern water fresher and so lighter: that slows it down.",
+        "page": "This page shows the simplest model of it, two boxes of sea, one warm, one cold, after Henry Stommel (1961). It is a toy, not a forecast. Add fresh water slowly, then take it away again."
+      },
+      "view_scene": "A cut through the sea: the warm box at the left, the cold one at the right, the current going round through both, and above them the fresh water the air brings north",
+      "view_states": "The current over the fresh water: a line that bends back, with two stable parts and a dashed one between",
+      "view_balance": "How much fresh water is carried away, over the difference in salt: a hill and a valley, crossed three times by the line of the fresh water that arrives",
+      "view": {
+        "fresh": "fresh water through the air: {{fresh}} Sv",
+        "salt": "north: {{salt}} g/kg less salt",
+        "warm": "warm tropics",
+        "cold": "cold north",
+        "flow_axis": "Current in Sv",
+        "fresh_axis": "Fresh water in Sv",
+        "salt_axis": "Difference in salt in g/kg",
+        "stable": "stays",
+        "tips": "tips",
+        "carried": "is carried away",
+        "arrives": "{{fresh}} Sv arrive",
+        "runs": "runs",
+        "weak": "weak"
+      },
+      "play": {
+        "title": "Add fresh water",
+        "hint": "Let the fresh water grow slowly until the current dies. Then take it away again, back to {{from}} Sv: where does the current start again?",
+        "steer": "As the years pass",
+        "steer_more": "more fresh water",
+        "steer_hold": "the same",
+        "steer_less": "less fresh water",
+        "caption": "The tropics at the left, the north at the right. How thick and fast the current is follows the calculation, not to scale. One second is 600 years. A minus means: the other way round.",
+        "states_caption": "Every rest of the model. The dot is the sea now, the coloured trace its way. As fresh water is added slowly it runs on past the end of the line, because the sea takes centuries to respond.",
+        "fresh": "Fresh water for the north",
+        "fresh_hint": "How much the air carries from the tropics to the north. 1 Sv is a million cubic metres a second.",
+        "contrast": "Tropics warmer by",
+        "contrast_hint": "What drives it: 1 Sv for every degree, as long as no fresh water slows it.",
+        "mixing": "Exchange without overturning",
+        "mixing_hint": "Eddies and winds go on mixing even when the current stands still. 0 is the simplest version of the model.",
+        "flow": "Current now",
+        "salt": "Tropics saltier by",
+        "stop": "Runs up to",
+        "restart": "Returns below",
+        "weakest": "Weakest that lasts",
+        "years": "Time passed",
+        "years_unit": "years",
+        "status": {
+          "moving": "On its way: {{flow}} Sv now. If the fresh water stayed as it is, the current would come to rest at {{target}} Sv.",
+          "running_two": "The current runs: {{flow}} Sv. With the same fresh water it could also have died ({{other}} Sv).",
+          "running_only": "The current runs: {{flow}} Sv. With so little fresh water there is no other state.",
+          "stopped_two": "The current to the north has died: {{flow}} Sv. With the same fresh water it could also run ({{other}} Sv).",
+          "stopped_only": "The current to the north has died: {{flow}} Sv. With so much fresh water it can no longer run."
+        }
+      },
+      "sweet": {
+        "answer": "In the model, yes, and suddenly: once more than 0.80 Sv of fresh water arrives, the current dies down to a weak remnant that runs the other way round. For the real ocean this is no timetable. The IPCC finds it very likely that the overturning weakens over the 21st century; it does not expect an abrupt collapse before 2100 (medium confidence). The Gulf Stream as a whole is driven by the wind, not by this overturning.",
+        "feeds": "The current keeps itself going. It brings salty water north and carries the fresh water away. Salty water is heavier, and the heavy water in the north drives it. If it slows, more fresh water stays, the north gets lighter, and the current slows further.",
+        "caption": "The curve: how much fresh water current and exchange take away, depending on the difference in salt. The level line: what arrives. Where they cross the two balance; filled dots are stable, at the open one it tips.",
+        "two": "So with 0.60 Sv of fresh water there are two rests: 14.3 Sv northwards or 1.6 Sv the other way round. Which one holds depends on what came before. As the temperatures are fixed in the model, the weak current alone carries only a ninth of the heat. Together with the exchange, a good quarter still arrives in the model.",
+        "back": "If more arrives than the hill is high, 0.80 Sv, the rest on the left vanishes and the current dies. It returns only when less arrives than the valley’s level, 0.36 Sv: not even half as much."
+      },
+      "model": {
+        "intro": "Two well-mixed boxes of sea of the same size are joined at the top and at the bottom. The air carries fresh water from the warm one to the cold one: it evaporates there and falls as rain here.",
+        "flow": "The current is the stronger, the heavier the northern water is compared with that of the tropics. Cold makes it heavier, missing salt lighter. One gram of salt per kilogram counts as much as 4.7 °C.",
+        "salt": "The fresh water widens the difference in salt, current and exchange even it out. The bars for the absolute value are there because the current also evens it out when it runs the other way round.",
+        "ends": "The strong current exists only up to the upper value, the weak one only from the lower value on. In between both are possible.",
+        "numbers": "This page starts with a difference of 20 °C. Without fresh water 20 Sv would then flow, and the exchange is 3 Sv. That gives 0.80 and 0.36 Sv. At the upper end 8.5 Sv still flow; no weaker current lasts. 1 Sv (sverdrup) is a million cubic metres a second.",
+        "without": "Without the exchange it is over at 0.61 Sv already, at exactly half the current, 10 Sv. In the model it would then stay dead as long as any fresh water arrives at all."
+      },
+      "computed": {
+        "values": "The numbers for heat, salt and the size of a box (10¹⁷ m³) are those of Titz and others (2002). Two are chosen here: 1 Sv of current per degree, so that it starts at 18.0 Sv, about as strong as the Atlantic’s overturning (Rahmstorf 1996: about 17 Sv), and the exchange of 3 Sv. With other values the tipping points lie elsewhere.",
+        "rest": "The strong rest in closed form. Once the expression under the root falls below zero, it no longer exists.",
+        "steps": "The way there is computed in steps of at most two years. The fresh water grows by 0.05 Sv in a thousand years, as slowly as in Rahmstorf’s experiments. Even so the sea lags behind: as fresh water is added, the current turns round only at about 0.87 Sv.",
+        "left_out": "Nearly everything is left out: winds and the Gulf Stream, ice, a warmer climate, other oceans and chance; the temperatures are fixed. That the current runs backwards in the end is a quirk of the two boxes and vanishes in richer models.",
+        "real": "In Rahmstorf’s paper a circulation model of the whole globe showed such a loop too. Whether and where the real Atlantic tips this page does not say."
+      },
+      "symbols": {
+        "q": "current, positive when it runs north at the top",
+        "k": "how strongly a difference in density drives the current",
+        "alpha": "the share by which one degree makes the water lighter",
+        "dT": "how much warmer the tropics are",
+        "beta": "the share by which a gram of salt per kilogram makes it heavier",
+        "dS": "how much saltier the tropics are",
+        "V": "volume of one box",
+        "t": "time",
+        "S0": "salt in sea water, 35 g/kg",
+        "F": "fresh water the air carries north",
+        "d": "exchange that does not depend on the density",
+        "Fmax": "most fresh water with which the strong current exists",
+        "Fmin": "least fresh water with which the weak one exists",
+        "q0": "current without fresh water, k·α·ΔT"
+      }
+    },
+    "checks": {
+      "cases": {
+        "oceancurrent": {
+          "running": {
+            "title": "The current with little fresh water: 17.7 Sv",
+            "setting": "0.25 Sv of fresh water, a difference of 20 °C, no exchange.",
+            "reads": "Rahmstorf’s equation 5, Stommel’s quadratic, with the plus before the root.",
+            "why": "Checks the strong rest. Everything else starts from it."
+          },
+          "stops": {
+            "title": "Where the current ends: 0.61 Sv",
+            "setting": "0.60 Sv of fresh water, just before the end, a difference of 20 °C, no exchange.",
+            "reads": "As much fresh water as leaves exactly zero under the root.",
+            "why": "Checks the tipping point this page is about, in the simplest version."
+          },
+          "half": {
+            "title": "The weakest that lasts: 10 Sv",
+            "setting": "0.60 Sv of fresh water, just before the end, a difference of 20 °C, no exchange.",
+            "reads": "At the tipping point half as much flows as without any fresh water.",
+            "why": "Checks that the current does not fade gradually to zero but breaks off in full run."
+          },
+          "reversed": {
+            "title": "The other state: −1.9 Sv",
+            "setting": "0.25 Sv of fresh water, a difference of 20 °C, no exchange, after the current has died.",
+            "reads": "The third solution in Tziperman’s notes, in their signs: cold box against warm.",
+            "why": "Checks that with the same fresh water there is a second state, weak and the other way round."
+          },
+          "stops_mixed": {
+            "title": "This page’s tipping point: 0.80 Sv",
+            "setting": "0.60 Sv of fresh water, a difference of 20 °C, 3 Sv of exchange.",
+            "reads": "The most fresh water that current and exchange can take away together.",
+            "why": "Checks the upper end with the exchange, which the simple formula does not contain.",
+            "step": "At rest current and exchange take away as much fresh water as arrives: S₀·F = (q + d)·ΔS. If more arrives than the largest value of the right-hand side, there is no rest any more. That largest value is found here by trying, not with the page’s formula."
+          },
+          "restarts": {
+            "title": "Where it returns: 0.36 Sv",
+            "setting": "0.60 Sv of fresh water, a difference of 20 °C, 3 Sv of exchange, after the current has died.",
+            "reads": "The fresh water the exchange takes away alone when the current stands exactly still.",
+            "why": "Checks the lower end, down to which the weak state exists.",
+            "step": "The current stands still when salt and heat cancel: β·ΔS = α·ΔT. What is left is S₀·F = d·ΔS. If less arrives, the difference in salt goes on shrinking and the current starts."
+          }
+        }
+      },
+      "symbols": {
+        "oceancurrent_q": "current, positive when it runs north at the top",
+        "oceancurrent_k": "how strongly a difference in density drives the current",
+        "oceancurrent_alpha": "the share by which one degree makes the water lighter",
+        "oceancurrent_beta": "the share by which a gram of salt per kilogram makes it heavier",
+        "oceancurrent_dt": "how much warmer the tropics are",
+        "oceancurrent_ds": "how much saltier the tropics are",
+        "oceancurrent_s0": "salt in sea water, 35 g/kg",
+        "oceancurrent_f": "fresh water the air carries north",
+        "oceancurrent_fmax": "most fresh water with which the strong current exists",
+        "oceancurrent_fmin": "least fresh water with which the weak one exists",
+        "oceancurrent_d": "exchange that does not depend on the density",
+        "oceancurrent_qmin": "weakest current that lasts",
+        "oceancurrent_x": "difference in density due to heat, cold box against warm, as a share",
+        "oceancurrent_y": "difference in density due to salt, likewise"
+      }
+    }
+  }
+}

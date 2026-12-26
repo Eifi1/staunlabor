@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "taxinumbers": {
+      "view": "Taxis seen with the numbers {{numbers}}, below them their numbers on a line and the estimates as bars",
+      "view_towns": "What four rules estimate in {{towns}} towns with {{taxis}} taxis each",
+      "view_gaps": "The gaps between the numbers seen, and their average",
+      "rules": {
+        "largest": "highest number alone",
+        "twice": "twice the average − 1",
+        "ends": "highest + lowest − 1",
+        "gap": "highest + average gap"
+      },
+      "bars": {
+        "largest": "Highest number: {{value}}",
+        "guess": "Your guess: {{value}}",
+        "rule": "Highest number + average gap: {{value}}",
+        "fleet": "Taxis in the town: {{value}}"
+      },
+      "at": {
+        "town": "You arrive in a town you do not know. Its taxis are numbered, from 1 on and without a gap. A few of them drive past, and you note their numbers.",
+        "question": "That is all you know. How many taxis does the town have?"
+      },
+      "play": {
+        "title": "See taxis and guess",
+        "hint": "Make your own guess first, then ask for the answer. Every town has 100 to 999 taxis.",
+        "more": "One more taxi",
+        "town": "Another town",
+        "caption": "The dots on the line are the numbers seen. The bars are on the same scale.",
+        "guess": "Your guess",
+        "seen": "Taxis seen",
+        "own": "Your own numbers",
+        "own_hint": "Numbers from your town, separated by commas. Leave empty for the made-up town. None of it is stored or sent.",
+        "own_wrong": "At most {{most}} whole numbers from 1 to {{highest}}, please.",
+        "limit": "If there were more than {{limit}} taxis, the highest number seen would be this small in fewer than one case in 20.",
+        "status": {
+          "start": "Taxis seen: {{seen}}. Highest number: {{largest}}. How many are there?",
+          "low": "Your guess is too small: you have already seen taxi {{largest}}.",
+          "shown": "Taxis in the town: {{fleet}}. Your guess is off by {{yours}}, the rule by {{rule}}.",
+          "own": "Taxis seen: {{seen}}. Highest number: {{largest}}. The rule estimates {{estimate}}."
+        }
+      },
+      "figures": {
+        "largest": "Highest number",
+        "gap": "Average gap",
+        "estimate": "The rule’s estimate",
+        "fleet": "Taxis in the town",
+        "limit": "Upper limit"
+      },
+      "towns": {
+        "title": "A thousand towns at once",
+        "hint": "Here the number of taxis is known, the same in every town. That shows which rule estimates well.",
+        "caption": "The taller a bar, the more often that estimate came up. Dashed: the true number. Ø is the average of the estimates, ± their typical error.",
+        "taxis": "Taxis in every town",
+        "met": "Seen in every town",
+        "miss": "Typical error of the gap rule, calculated",
+        "impossible": "Twice the average below a number seen"
+      },
+      "sweet": {
+        "answer": "Take the highest number and add the average gap. Of the four rules on this page this one has the smallest typical error over many towns, from two taxis seen on. In a single town another can be nearer: with 500 taxis and five seen, in more than a third of cases the highest number alone is.",
+        "gaps": "Each bar shows how many numbers are missing below a taxi seen. The dashed line is their average. The last bar is the estimated gap above the highest number.",
+        "why": "The numbers seen cut the row into gaps. Which one turns out large and which small is chance, and none is favoured. So the gap above the highest number, the one you cannot see, is on average as large as the others.",
+        "small": "The lower numbers play no part in this. All the gaps together are always the highest number minus the number of taxis seen, wherever the others lie.",
+        "compare": "Twice the average minus 1 is also right on average but scatters more: with 500 taxis and five seen it is typically off by 129 instead of 84. And sometimes it is impossible: in 226 of the first 1000 towns it lay below a number already seen. The highest number alone is never too large but mostly too small.",
+        "chart": "The typical error with {{taxis}} taxis, depending on how many you have seen. The second and third taxi already help a lot.",
+        "miss": "typical error",
+        "seen": "taxis seen"
+      },
+      "model": {
+        "intro": "In this model the taxis bear the numbers 1 to N. Each is as likely as any other to be the next one seen. A taxi you know already does not count again.",
+        "expected": "This is how large the highest number seen is on average. The numbers seen divide the row into k + 1 gaps, and on average all are equally large. With 500 taxis and five seen that gives 417.5.",
+        "rule": "Solved for N: to the highest number comes the average gap below it. In the first town that is 514 + 102 = 616 after five taxis. In fact it has 556. Averaged over many towns the rule is exactly right in this model.",
+        "spread": "This is how far off the rule typically is. With 500 taxis it is 84 after five seen, and 45 after ten.",
+        "limit": "On the left stands the probability that in a town with N taxis all the numbers seen are at most m. The largest N for which it is still at least 1/20 is the upper limit. In the first town that is 934 after five taxis. The true number lies above it in at most one town in twenty.",
+        "history": "The problem is known as the “German tank problem”. In the Second World War the Allies estimated from serial numbers how many tanks Germany built a month. After the war this could be compared with the German records:",
+        "sober": "The serial numbers did not hit it exactly either: for June 1940 they gave 47 tanks too many. But conventional intelligence named a good eight times as many as there were. And the real work was more laborious than here: gearbox numbers ran on without a break, but chassis numbers had gaps between the models.",
+        "turing": "Alan Turing and Andrew Gleason discussed the problem with taxis in a restaurant in Washington in 1942. So Cory Simon reports in a paper of 2023.",
+        "real": "Real taxis do not keep to the model. If you always stand at the same rank you often see the same cars. And where numbers are missing because taxis were given up, the rule estimates the highest number issued rather than the number of taxis.",
+        "guess_link": "How well many people estimate together:",
+        "album_link": "This one too is about what you have not seen yet:"
+      },
+      "computed": {
+        "system": "There is no differential equation in this, only chance. A random generator with a fixed start draws the number of taxis first, each from 100 to 999 as likely as any other, and then one taxi after another. The rule does not know these bounds.",
+        "draw": "The random number picks a place among the numbers not yet seen. So no taxi comes up twice.",
+        "towns": "For the comparison 1000 towns are drawn. The typical error is the root of the mean square of the deviations from the true number. The curves in the trick are not drawn at random but calculated over all possible samples.",
+        "left_out": "Left out are: numbers that do not start at 1 or have gaps, taxis that are seen more often than others, and anything else one already knows about the town."
+      },
+      "history": {
+        "table": "Tanks a month, estimated and by the records",
+        "month": "Month",
+        "numbers": "Serial numbers",
+        "agents": "Conventional intelligence",
+        "records": "German records"
+      },
+      "symbols": {
+        "N": "number of taxis in the town",
+        "k": "number of taxis seen",
+        "m": "highest number seen",
+        "guess": "estimate of N",
+        "Em": "average of the highest number over all samples",
+        "sigma": "typical error of the rule (standard deviation)",
+        "z": "place among the numbers not yet seen",
+        "j": "number of taxis already seen",
+        "u": "random number from 0 to below 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "taxinumbers": {
+          "four": {
+            "title": "Four numbers give 74",
+            "setting": "Your own numbers: 19, 40, 42 and 60.",
+            "reads": "The highest number plus the average gap below it.",
+            "why": "Checks the rule against a published example. By hand: 60 + 60/4 − 1 = 74."
+          },
+          "column": {
+            "title": "Five numbers give about 109",
+            "setting": "Your own numbers: 20, 31, 43, 78 and 92.",
+            "reads": "The Guardian subtracts the 1 before multiplying, the page’s rule only afterwards.",
+            "why": "Checks the rule against a newspaper’s formula. By hand: 91 · 6/5 = 109.2, on the page 92 · 6/5 − 1 = 109.4. 0.3 % are allowed, as the formulas differ by 1/k."
+          },
+          "limit": {
+            "title": "More than 165 taxis are unlikely",
+            "setting": "Your own numbers: 20, 31, 43, 78 and 92.",
+            "reads": "With five taxis the limit lies at 1.82 times the highest number.",
+            "why": "Checks the upper limit. By hand: 92/0.05^(1/5) = 167.5. The source calculates as if a taxi could be seen twice and so comes out a little higher. 2 % are allowed."
+          },
+          "largest": {
+            "title": "The highest number is 417.5 on average",
+            "setting": "A thousand towns with 500 taxis, five seen in each.",
+            "reads": "On average the highest of k numbers reaches the share k/(k + 1) of the row.",
+            "why": "Checks how far too low the highest number alone lies. By hand: 5 · 501/6 = 417.5."
+          },
+          "spread": {
+            "title": "The rule is typically off by 84.2",
+            "setting": "A thousand towns with 500 taxis, five seen in each.",
+            "reads": "The standard deviation of the estimate, from Johnson’s table.",
+            "why": "Checks the calculated error of the gap rule. By hand: √(495 · 501/35) = 84.2."
+          },
+          "thousand": {
+            "title": "Averaged over a thousand towns it is right",
+            "setting": "A thousand towns with 500 taxis, five seen in each.",
+            "reads": "The estimate is sometimes too high and sometimes too low, but right on average.",
+            "why": "Checks the towns drawn. The average of 1000 estimates itself varies by 84.2/√1000 = 2.7. Three times that is allowed, which is 1.6 %."
+          }
+        }
+      },
+      "symbols": {
+        "taxinumbers_guess": "estimate of the number of taxis",
+        "taxinumbers_N": "number of taxis in the town",
+        "taxinumbers_m": "highest number seen",
+        "taxinumbers_k": "number of taxis seen",
+        "taxinumbers_column": "estimate by the newspaper’s formula",
+        "taxinumbers_limit": "upper limit of the number of taxis",
+        "taxinumbers_Em": "average of the highest number",
+        "taxinumbers_sigma": "typical error of the rule",
+        "taxinumbers_Eguess": "average of the estimate over all samples"
+      }
+    }
+  }
+}

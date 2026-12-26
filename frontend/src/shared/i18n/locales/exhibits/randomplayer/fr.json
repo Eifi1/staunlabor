@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "randomplayer": {
+      "view_grid": "La grille et ses sept colonnes ; au-dessus de chaque colonne ouverte, la part des parties au hasard gagnées, dès qu’elle est montrée",
+      "view_trap": "Le piège : une grille presque pleine avec trois colonnes ouvertes et leurs parts",
+      "view_chart": "Combien de fois cent recherches ont trouvé la bonne colonne dans le piège, selon le nombre de parties au hasard",
+      "at": {
+        "game": "Quatre à la suite : deux joueurs laissent tomber à tour de rôle des pions dans une grille de sept colonnes et six rangées. Le premier qui en aligne quatre, à l’horizontale, à la verticale ou en diagonale, gagne.",
+        "here": "Votre adversaire ne connaît que ces règles. Il ignore ce qu’est un bon coup. Avant chaque coup, il termine la partie un grand nombre de fois, tous les coups tirés au sort, puis il prend la colonne que ces parties recommandent."
+      },
+      "play": {
+        "title": "Jouez contre les dés",
+        "hint": "Commencez avec mille parties par coup, puis essayez avec dix. Tendez ensuite le piège.",
+        "sample": "Montrer une partie au hasard",
+        "trap": "Le piège",
+        "games": "Parties au hasard par coup",
+        "way": "Comment elles sont réparties",
+        "ways": {
+          "even": "À parts égales",
+          "tree": "En arbre"
+        },
+        "way_hint": {
+          "even": "Chaque colonne ouverte reçoit autant de parties. Celle qui a la meilleure part est prise.",
+          "tree": "Là où cela va bien, on joue davantage, aussi pour les réponses de l’adversaire. La colonne qui a le plus de parties est prise."
+        },
+        "first": "Qui commence",
+        "firsts": {
+          "first": "Vous",
+          "second": "La page"
+        },
+        "open": "Lancer les dés aussi pour mes coups",
+        "open_hint": "Montre ce que les dés disent de vos colonnes et encadre celle qu’ils prendraient.",
+        "column": "Colonne {{n}}, le choix des dés",
+        "share": "Part gagnée",
+        "count": "Parties au hasard",
+        "deepest": "Profondeur de l’arbre, en coups",
+        "scatter": "Dispersion de la part",
+        "points": "points de pourcentage",
+        "caption": "Les disques pleins sont à celui qui a commencé, les anneaux à l’autre.",
+        "caption_shares": "En haut, la part des parties au hasard gagnées par celui qui a le trait, une partie nulle comptant pour moitié. En bas, le nombre de parties.",
+        "sampled": {
+          "you": "En pâle : une partie au hasard d’ici jusqu’à la fin. Après {{moves}} coups, vous la gagnez.",
+          "page": "En pâle : une partie au hasard d’ici jusqu’à la fin. Après {{moves}} coups, la page la gagne.",
+          "drawn": "En pâle : une partie au hasard d’ici jusqu’à la fin. Après {{moves}} coups, la grille est pleine et personne ne gagne."
+        },
+        "status": {
+          "your_turn": "À vous de jouer. Choisissez une colonne.",
+          "page_took": "La page a pris la colonne {{n}}. À vous de jouer.",
+          "thinking": "La page lance les dés. Parties au hasard jouées : {{games}}.",
+          "even": "Aucune colonne n’a une meilleure part que la colonne {{n}} : {{share}} % gagnées. La page la prend.",
+          "tree": "Aucune colonne n’a reçu plus de parties que la colonne {{n}} : {{games}}. La page la prend.",
+          "end": {
+            "you": "Quatre alignés : vous avez gagné.",
+            "page": "Quatre alignés : la page a gagné.",
+            "drawn": "La grille est pleine. Partie nulle."
+          }
+        }
+      },
+      "scene": {
+        "column": "Colonne {{n}}, depuis le bas : {{stones}}",
+        "empty": "vide",
+        "first": "disque",
+        "second": "anneau",
+        "share": "{{share}} % gagnées"
+      },
+      "chart": {
+        "games": "parties au hasard par recherche",
+        "right": "bons choix, sur 100",
+        "even": "à parts égales",
+        "tree": "en arbre"
+      },
+      "model": {
+        "intro": "Une seule partie au hasard ne dit presque rien, car les deux camps la jouent affreusement mal. Mais celui qui est mieux placé gagne malgré tout, en général, un peu plus souvent. Cela se voit dans la part de nombreuses parties.",
+        "share": "La part d’une colonne : les parties gagnées divisées par toutes celles qui ont commencé par elle. Une partie nulle compte pour une demi-victoire.",
+        "scatter": "Voilà de combien la part s’écarte de la vraie valeur quand les parties sont réparties à égalité. Cent fois plus de parties rendent la dispersion dix fois plus petite. Si deux colonnes sont plus proches, c’est la chance qui décide.",
+        "tree": "Réparties à égalité, beaucoup de parties sont gaspillées sur de mauvais coups. L’arbre apprend en route : il retient les positions qui suivent la grille actuelle et mène chaque nouvelle partie d’abord là où la valeur U est la plus grande.",
+        "upper": "D’abord la part jusqu’ici, puis un supplément pour les coups rarement essayés. Ainsi le meilleur coup reçoit le plus de parties, et aucun n’est tout à fait oublié.",
+        "back": "Au bout de l’arbre connu s’ajoute une nouvelle position, et de là tout est tiré au sort. Le résultat compte sur tout le chemin du retour, à chaque coup pour celui qui l’a joué. C’est pourquoi l’arbre cherche aussi les bonnes réponses de l’adversaire.",
+        "limit": "Il est démontré qu’avec toujours plus de parties, l’évaluation de l’arbre se rapproche de celle d’un joueur sans faute. Pour mille parties, la démonstration ne promet rien, et la page fait des erreurs.",
+        "history": "Rémi Coulom a donné à la méthode en 2006 le nom de recherche arborescente Monte-Carlo. La même année, Levente Kocsis et Csaba Szepesvári ont décrit la règle avec le supplément. AlphaGo, qui a battu en 2016 le maître de go Lee Sedol, associait la recherche dans l’arbre à des réseaux de neurones."
+      },
+      "computed": {
+        "steps": "La page joue vraiment chaque partie au hasard jusqu’à la fin. Depuis la grille vide, une partie dure en moyenne environ 21 coups. Les tirages viennent d’un générateur aléatoire à graine.",
+        "strength": "Ce que vaut le nombre de parties se voit dans un tournoi de la page contre elle-même, 40 rencontres, chacun commençant à son tour : avec 100 parties par coup, l’arbre en a gagné 34 contre l’arbre à 10. Contre 100 parties réparties à égalité, il en a gagné 18 et perdu 22. Avec si peu de parties, on ne voit ici aucun avantage de l’arbre.",
+        "endless": "Quand il ne reste que peu de cases, la part peut se compter sans dés : on fait la moyenne, sur les k coups, de ce que l’adversaire n’obtient pas ensuite. C’est la valeur vers laquelle tendent les parties réparties à égalité.",
+        "left_out": "Toute connaissance du jeu est laissée de côté : la page ne regarde même pas si elle peut gagner ou perdre tout de suite. Elle oublie son arbre après chaque coup. Les programmes forts ne tirent pas non plus à l’aveugle, ils préfèrent les bons coups."
+      },
+      "sweet": {
+        "answer": "Le hasard ne joue pas bien, il mesure. Celui qui est mieux placé gagne en général plus souvent, même entre maladroits, et de nombreuses parties rendent visible cette petite différence. La page trouve ainsi des coups convenables sans rien comprendre au jeu.",
+        "trap": "En général ne veut pas dire toujours : les parties réparties à égalité comptent avec un adversaire qui lance aussi les dés. Dans cette position, c’est au disque de jouer. La colonne 4 a la meilleure part, 61 %. Mais celui qui la prend perd si l’anneau prend aussitôt la colonne 4 à son tour. Un adversaire qui lance les dés ne le trouve qu’une fois sur trois. La colonne 6 gagne à coup sûr si l’on joue bien, et n’a que 48 %.",
+        "trap_caption": "Les parts vers lesquelles tendent les parties réparties à égalité, comptées sur toutes les suites possibles.",
+        "tree": "Davantage de parties n’y changent rien. La page n’en est que plus sûre de son erreur. L’arbre, lui, remarque quelle réponse sert l’adversaire et la lui laisse donner de plus en plus souvent. Avec 100 parties, les cent recherches ont toutes trouvé la colonne 6.",
+        "chart_caption": "Cent recherches par point dans le piège. À parts égales, aucune n’a trouvé la bonne colonne avec 300 parties ou plus.",
+        "tictactoe_link": "Cet adversaire ne lance pas de dés, il calcule chaque partie jusqu’à la fin :",
+        "bandit_link": "La même question, essayer ou rester avec le meilleur, devant deux machines :"
+      },
+      "symbols": {
+        "P": "part des parties gagnées",
+        "w": "parties gagnées par ce coup, une nulle pour moitié",
+        "n": "parties par ce coup",
+        "sigma": "dispersion de la part (écart-type)",
+        "U": "valeur selon laquelle l’arbre choisit le chemin",
+        "c": "poids du supplément, ici racine carrée de 2",
+        "N": "parties par la position précédente",
+        "E": "gain moyen de celui qui a le trait si les deux lancent les dés",
+        "Ei": "la même valeur pour l’adversaire après le coup i",
+        "k": "nombre de colonnes ouvertes"
+      }
+    },
+    "checks": {
+      "cases": {
+        "randomplayer": {
+          "bonus": {
+            "title": "Valeur d’un coup dans l’arbre",
+            "setting": "6 parties gagnées sur 10, 100 parties par la position précédente.",
+            "reads": "Part plus un supplément pour les coups rarement essayés.",
+            "why": "Vérifie la règle qui choisit le chemin dans l’arbre avec la formule publiée : 1,560."
+          },
+          "positions": {
+            "title": "Toutes les positions après huit coups",
+            "setting": "Grille vide, huit coups.",
+            "reads": "Nombre de positions différentes.",
+            "why": "Vérifie les règles du jeu avec le décompte publié : 184 275 positions. Celui qui en a déjà quatre alignés ne joue plus."
+          },
+          "opening": {
+            "title": "Le premier coup",
+            "setting": "Grille vide, 1000 parties, en arbre.",
+            "reads": "La colonne que prend la page.",
+            "why": "Vérifie le premier coup avec la solution du jeu : sans faute, la colonne du milieu gagne. D’autres tirages mènent parfois à une autre colonne : sur 20 recherches, 18 ont pris le milieu."
+          },
+          "trap": {
+            "title": "La sortie du piège",
+            "setting": "Le piège, 1000 parties, en arbre.",
+            "reads": "La colonne que prend la page.",
+            "why": "Vérifie que l’arbre trouve la seule colonne qui gagne à coup sûr : la sixième.",
+            "step": "La source dit que l’évaluation de l’arbre se rapproche de celle du jeu sans faute. Avec dix cases libres, celui-ci se calcule entièrement : après les colonnes 4 et 5, l’adversaire peut forcer la victoire, après la colonne 6 il ne peut plus l’empêcher."
+          },
+          "chance": {
+            "title": "Une part à la main",
+            "setting": "Six cases libres, trois dans chacune des colonnes 4 et 5.",
+            "reads": "Part de la colonne 5 si les deux lancent les dés.",
+            "why": "Vérifie le décompte sur un cas que l’on peut faire de tête : un quart.",
+            "step": "Après la colonne 5, l’adversaire gagne tout de suite avec la colonne 4, donc dans la moitié des cas. S’il prend la 5, la colonne 4 gagne maintenant pour le premier, de nouveau dans la moitié des cas. Sinon l’adversaire prend la 4 et gagne. Cela fait un quart."
+          },
+          "scatter": {
+            "title": "De combien une part s’écarte",
+            "setting": "Le piège, 100 parties à parts égales, 400 recherches.",
+            "reads": "Dispersion de la part de la colonne 4.",
+            "why": "Vérifie la dispersion des parts tirées avec la formule : environ 8 points de pourcentage. 400 recherches ne la mesurent qu’à quelques pour cent près.",
+            "step": "Sur 100 parties, 34 commencent par la colonne 4. La part comptée, 0,611, et n = 34 donnent 0,0836 dans la formule de la source."
+          }
+        }
+      },
+      "symbols": {
+        "randomplayer_U": "valeur selon laquelle l’arbre choisit le chemin",
+        "randomplayer_Z": "nombre de positions après huit coups",
+        "randomplayer_s": "colonne prise",
+        "randomplayer_E": "part de la colonne 5 si les deux lancent les dés",
+        "randomplayer_sigma": "dispersion de la part",
+        "randomplayer_E4": "part comptée de la colonne 4"
+      }
+    }
+  }
+}

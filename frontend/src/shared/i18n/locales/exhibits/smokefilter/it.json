@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "smokefilter": {
+      "at": {
+        "lane": "Il gas di scarico di una centrale a carbone scorre tra due lunghe lastre di metallo. In mezzo pendono fili sottili, in fondo c’è il camino. L’alta tensione è ancora spenta, e sale fumo denso.",
+        "play": "Accenda l’alta tensione e guardi il camino. Poi renda i granelli di fumo sempre più piccoli. Quali passano più facilmente?"
+      },
+      "view_lane": "Dall’alto, un corridoio tra due lastre di metallo con fili nel mezzo, attraversato da granelli di fumo; a destra, di lato, un camino da cui sale fumo",
+      "view_left": "Il fumo ancora nel gas, metro per metro: sotto tensione cala prima in fretta, poi sempre più lentamente",
+      "view_size": "Due curve secondo la grandezza dei granelli: intorno a 0,3 micrometri ne passa di più, con granelli più piccoli e più grandi di meno; con lastre lunghe il doppio molto meno",
+      "drawn": {
+        "out": "Esce: {{share}} % del fumo",
+        "out_least": "Esce: meno dello 0,1 %",
+        "wires": "fili: {{kv}} kV",
+        "wires_off": "fili: spenti",
+        "plates": "lastre: lunghe {{metres}} m, a terra"
+      },
+      "chart": {
+        "metres": "strada tra le lastre, m",
+        "left": "ancora nel gas, %",
+        "left_caption": "Ogni metro in più prende quasi la stessa parte di ciò che resta. Perciò la curva diventa sempre più piatta e non arriva mai a zero.",
+        "size": "grandezza dei granelli, µm",
+        "through": "passa, %",
+        "short": "lastre di 8 m",
+        "long": "lastre di 16 m",
+        "size_caption": "Calcolato per 30 kV e 1 m al secondo. Da sinistra a destra il granello diventa cento volte più grande."
+      },
+      "play": {
+        "title": "Accenda il filtro",
+        "hint": "Dopo la commutazione ci vuole qualche secondo perché passi il fumo di prima.",
+        "caption": "Il corridoio è visto dall’alto, il camino di lato. Quanti granelli restano sulle lastre, e dove, è calcolato. Il loro zigzag, la loro andatura e la loro grandezza sono solo disegnati.",
+        "power": "Alta tensione",
+        "power_off": "Spenta",
+        "power_on": "Accesa",
+        "grain": "Grandezza dei granelli",
+        "grain_hint": "1 µm è un millesimo di millimetro. Qui tutti i granelli sono uguali; il fumo vero è un miscuglio.",
+        "voltage": "Tensione dei fili",
+        "voltage_hint": "Secondo l’agenzia statunitense per l’ambiente, l’EPA, questi filtri lavorano con 20 a 100 kV, di solito appena sotto la tensione a cui scoccano scintille.",
+        "plates": "Lunghezza delle lastre",
+        "plates_hint": "Una lastra a sinistra, una a destra, ognuna a 11,4 cm dai fili.",
+        "speed": "Velocità del gas",
+        "speed_hint": "Per le ceneri volanti l’EPA indica al massimo circa 1,5 m al secondo; un gas più veloce strappa di nuovo la polvere dalle lastre. Questo modello non ne tiene conto.",
+        "escaped_tile": "Esce dal camino",
+        "charges_tile": "Cariche su un granello",
+        "drift_tile": "Velocità verso la lastra, alla fine",
+        "seconds_tile": "Tempo tra le lastre",
+        "worst_tile": "Il più difficile da catturare",
+        "worst_escaped_tile": "Di questi escono",
+        "no_ions": "solo quando il filtro lavora",
+        "status": {
+          "off": "Il filtro è spento: tutto il fumo esce dal camino.",
+          "weak": "Troppo poca tensione: sotto {{kv}} kV in questo modello i fili non danno ioni, e tutto il fumo esce.",
+          "sparks": "Troppa tensione: sopra {{kv}} kV scoccano scintille verso le lastre. In questo modello il filtro non cattura più nulla.",
+          "clean": "In questo modello esce dal camino meno dello 0,1 % del fumo.",
+          "works": "In questo modello il {{caught}} % del fumo resta sulle lastre e il {{escaped}} % esce dal camino."
+        }
+      },
+      "model": {
+        "intro": "Come fa una centrale a carbone a trattenere il suo fumo? Non con un setaccio: carica il fumo di elettricità e lo tira fuori dal gas. Presso i fili sottili il campo elettrico è così forte che vi nascono ioni, cioè particelle cariche. Vanno verso le lastre e per strada si attaccano ai granelli di fumo.",
+        "to_ionwind": "Questi ioni spingono anche l’aria:",
+        "charge": "Un granello si carica in due modi. La prima parte: il campo porta ioni sul granello finché la sua stessa carica li respinge. Questo cresce con la superficie. La seconda parte: gli ioni urtano il granello per caso, perché il calore li tiene in movimento. Questo cresce solo con il diametro.",
+        "counts": "In 8 s a 30 kV, nel modello un granello di 10 µm raccoglie circa 14 500 cariche, uno di 0,1 µm solo 7 circa.",
+        "to_smokealarm": "Anche qui il fumo cattura ioni:",
+        "drift": "Il campo tira il granello carico, il gas lo frena. I due si bilanciano, e il granello avanza verso la lastra a velocità costante. I granelli molto piccoli scivolano tra le molecole del gas e sono frenati di meno: a 0,1 µm è un fattore quattro.",
+        "to_millikan": "Goccioline cariche che fluttuano in un campo:",
+        "deutsch": "Il gas forma vortici e rimescola di continuo il fumo. Perciò in ogni istante le lastre prendono la stessa parte di ciò che resta. La formula porta il nome di Walter Deutsch, che la ricavò nel 1922.",
+        "dust": "Sulle lastre cresce uno strato di polvere. Ogni tanto lo si scuote e cade in una tramoggia. Una parte torna nel gas, e un po’ di gas passa del tutto accanto ai campi. Per le ceneri volanti l’EPA conta in media il 12 e il 7 %. Un solo campo lascerebbe così passare almeno il 18 %, quattro di fila ancora lo 0,1 %. Il nostro modello tralascia entrambe le cose.",
+        "soot": "Il fumo qui è cenere volante, la cenere del carbone. La fuliggine è più difficile: conduce bene, cede subito la sua carica alla lastra e rimbalza nel gas."
+      },
+      "computed": {
+        "ions": "La tensione dà il campo, e il campo la corrente di ioni; il numero con la quinta potenza è adattato a gas di centrali elettriche. La corrente dà il numero degli ioni, e questo i due tempi in cui un granello si carica. Il gas è a 149 °C.",
+        "way": "La carica cresce lungo la strada, e con essa la velocità verso la lastra. Perciò si somma la velocità nel tempo. Si può fare senza passi intermedi; qui c’è la parte per la carica dovuta al campo.",
+        "spark": "Questa regola pratica dell’EPA dice quando scoccano scintille: a 11,4 cm di distanza e 149 °C, da 35 kV in su. I fili cominciano ad agire a 13,8 kV se sono spessi 2,7 mm.",
+        "low": "Il modello cattura i granelli piccoli peggio del filtro misurato e i più grandi meglio, perché calcola senza perdite. Per i granelli da 0,2 a 4,5 µm il rapporto da cui vengono le formule aumenta la velocità verso la lastra con un fattore adattato a misure. Questa pagina lo tralascia.",
+        "left_out": "Sono tralasciate anche la carica che il fumo stesso porta nel campo e gli strati di polvere che conducono male e rimandano scariche. Mancano i granelli sotto 0,1 µm: alcuni non ricevono nessuna carica."
+      },
+      "sweet": {
+        "share": "Il primo trucco: la forza tira solo il fumo, non il gas. Con i valori dell’inizio e la tensione accesa, dal terzo metro in poi ogni metro prende circa il 40 % di ciò che resta. Dopo 8 m resta il 2,2 %, dopo 16 m ancora lo 0,03 %.",
+        "size": "Il secondo punto sorprende: i più difficili da catturare sono i granelli medi. I grandi portano molta carica. I più piccoli ne portano poca, ma scivolano facilmente nel gas. In mezzo, intorno a 0,3 µm, mancano entrambe le cose: nel modello ne passa il 26 %, a 0,1 µm il 19 %, a 3 µm solo il 2,2 %.",
+        "measured": "Così è stato anche misurato. Nel filtro di una centrale a carbone con altrettanta superficie di lastre per il suo gas, la parte catturata era minima intorno a 0,4 µm: circa il 91 %. Il nostro modello dà lì l’85 %, calcolato appena sotto la tensione delle scintille. In peso lo si nota appena, perché un granello dieci volte più piccolo pesa mille volte di meno."
+      },
+      "symbols": {
+        "q": "carica di un granello",
+        "d": "diametro di un granello",
+        "E": "campo elettrico: tensione diviso distanza",
+        "t": "tempo tra le lastre",
+        "tau": "tempo finché il campo ha caricato il granello a metà",
+        "t0": "tempo dopo il quale la carica da urti casuali cresce ormai lentamente",
+        "eps0": "costante elettrica",
+        "k": "costante di Boltzmann",
+        "T": "temperatura del gas, contata da −273,15 °C",
+        "e": "carica di un elettrone",
+        "w": "velocità del granello verso la lastra",
+        "Ep": "campo presso la lastra: E diviso 1,75",
+        "C": "correzione per granelli piccoli che scivolano tra le molecole",
+        "eta": "viscosità del gas",
+        "n": "fumo ancora nel gas",
+        "n0": "fumo all’inizio",
+        "A": "superficie delle lastre",
+        "Q": "gas che passa in un secondo",
+        "N": "numero di ioni in un metro cubo",
+        "j": "corrente di ioni su un metro quadrato di lastra",
+        "b": "velocità degli ioni per unità di campo",
+        "v": "velocità degli ioni dovuta al calore",
+        "s": "distanza dal filo alla lastra",
+        "Us": "tensione a cui scoccano scintille"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smokefilter": {
+          "spark": {
+            "title": "Quando scoccano scintille?",
+            "setting": "Fili a 11,4 cm dalla lastra, gas a 149 °C.",
+            "reads": "EPA, manuale dei costi per il controllo dell’inquinamento dell’aria (2002): 35 000 V con 11,4 cm e 149 °C.",
+            "why": "Verifica la tensione più alta a cui questo filtro lavora."
+          },
+          "onset": {
+            "title": "Quando nascono ioni?",
+            "setting": "Un filo di 2,7 mm a 11,4 cm dalla lastra, gas a 149 °C.",
+            "reads": "EPA: il campo necessario presso il filo e la tensione per ottenerlo; 0,6 volte tanto per fili in uso. Rapporto per la California (1982): un filo di 2,7 mm.",
+            "why": "Verifica la tensione sotto la quale non succede nulla.",
+            "step": "La fonte dà le formule, ma nessun esempio. Vi sono messi il filo di un filtro del rapporto e le misure di questa pagina."
+          },
+          "charge": {
+            "title": "Quante cariche porta un granello?",
+            "setting": "Un granello di 0,3 µm, 8 s a 30 kV.",
+            "reads": "Rapporto per la California: la carica come somma di due parti, che si accorda abbastanza bene con le misure. L’EPA calcola allo stesso modo.",
+            "why": "Verifica insieme i due modi di caricarsi, a una grandezza in cui contano entrambi.",
+            "step": "L’equazione del rapporto contiene anche quanto il granello risponde a un campo. Qui, come per l’EPA, vale come conduttore; quel fattore è allora 3."
+          },
+          "steps": {
+            "title": "La strada a piccoli passi",
+            "setting": "Granelli di 3 µm, 30 kV, lastre di 8 m, 1 m al secondo.",
+            "reads": "Rapporto per la California: la legge di Deutsch, per ogni passo di tempo con la carica che il granello ha in quel momento.",
+            "why": "Verifica la formula che fa a meno dei passi.",
+            "step": "Gli 8 s sono divisi in 20 000 passi. In ognuno il granello avanza con la velocità che ha a metà del passo."
+          },
+          "hardest": {
+            "title": "Il più difficile da catturare",
+            "setting": "30 kV, lastre di 8 m, 1 m al secondo.",
+            "reads": "EPA: la velocità verso la lastra è di solito minima intorno a 0,5 µm. Rapporto per la California: la parte catturata è minima tra 0,1 e 1 µm.",
+            "why": "Verifica se i granelli medi sono i più difficili. Il modello trova 0,29 µm; le fonti stesse danno solo valori approssimativi."
+          },
+          "plant": {
+            "title": "Misurato in una centrale",
+            "setting": "Granelli di 0,4 µm, 35 kV, tanta superficie di lastre per il gas quanta nella centrale.",
+            "reads": "Rapporto per la California, figura 5.1-1: circa il 91 % catturato a 0,4 µm, 160 °C e 70 m² per ogni metro cubo al secondo.",
+            "why": "Confronta il modello con una misura. La tensione della centrale non è indicata; qui è appena sotto quella delle scintille. Il modello cattura meno, 85 invece di 91 %."
+          }
+        }
+      },
+      "symbols": {
+        "smokefilter_s": "distanza dal filo alla lastra",
+        "smokefilter_T": "temperatura del gas, contata da −273,15 °C",
+        "smokefilter_d": "diametro di un granello",
+        "smokefilter_E": "campo elettrico: tensione diviso distanza",
+        "smokefilter_t": "tempo tra le lastre",
+        "smokefilter_share": "parte del fumo che passa",
+        "smokefilter_w": "velocità del granello verso la lastra",
+        "smokefilter_Us": "tensione a cui scoccano scintille",
+        "smokefilter_Uc": "tensione da cui il filo dà ioni",
+        "smokefilter_Ec": "campo necessario alla superficie del filo",
+        "smokefilter_r": "raggio del filo",
+        "smokefilter_delta": "densità del gas, confrontata con aria a 20 °C",
+        "smokefilter_z": "numero di cariche su un granello",
+        "smokefilter_tau": "tempo finché il campo ha caricato il granello a metà",
+        "smokefilter_t0": "tempo dopo il quale la carica da urti casuali cresce ormai lentamente",
+        "smokefilter_eps0": "costante elettrica",
+        "smokefilter_k": "costante di Boltzmann",
+        "smokefilter_e": "carica di un elettrone",
+        "smokefilter_wi": "velocità verso la lastra a metà del passo i",
+        "smokefilter_dt": "durata di un passo",
+        "smokefilter_AQ": "superficie di lastre per ogni metro cubo di gas al secondo"
+      }
+    }
+  }
+}

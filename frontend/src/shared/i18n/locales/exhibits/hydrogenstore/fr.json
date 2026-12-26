@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "hydrogenstore": {
+      "view_way": "Un flux de trois kilowattheures descend à travers le stockage d’hydrogène et perd un bras à chaque étape",
+      "view_cost": "Le coût d’un kilowattheure livré par trois stockages, selon le nombre d’heures que dure le stockage",
+      "view_back": "Ce que la batterie, le lac et l’hydrogène rendent sur trois kilowattheures",
+      "view_build": "Le coût de construction des trois stockages selon le nombre d’heures qu’ils durent",
+      "stores": {
+        "battery": "Batterie",
+        "lake": "Lac de pompage",
+        "hydrogen": "Hydrogène"
+      },
+      "view": {
+        "wind": "Vent : {{energy}}",
+        "store": "en hydrogène : {{energy}}",
+        "back": "de retour : {{energy}}",
+        "rectifier": "électronique",
+        "splitting": "séparer l’eau",
+        "squeezing": "comprimer",
+        "cell": "pile à combustible",
+        "inverter": "électronique"
+      },
+      "chart": {
+        "cost": "Coût par kWh livré (ct)",
+        "build": "Coût de construction par kW (dollars)",
+        "hours": "Heures que dure le stockage"
+      },
+      "at": {
+        "detour": "Les jours de vent, il y a parfois plus de courant qu’il n’en faut. Une façon de le garder : séparer l’eau grâce à lui, comprimer l’hydrogène dans une cavité creusée au fond du sel, puis, quand le vent tombe, en refaire du courant avec une pile à combustible.",
+        "page": "Ici, vous envoyez trois kilowattheures sur ce détour et vous le comparez à une batterie et à un lac de pompage, où l’on fait monter de l’eau avec le courant."
+      },
+      "play": {
+        "title": "Trois kilowattheures sur le détour",
+        "hint": "Lancez le trajet du vent à la prise. Les curseurs changent chaque étape et la tâche du stockage.",
+        "caption": "La largeur montre l’énergie. Les bras sont des pertes en kWh, elles deviennent de la chaleur. La hauteur n’a pas de sens.",
+        "cost_caption": "Les deux axes progressent par facteurs de dix. Le trait vertical marque les heures choisies, les coûts à cet endroit figurent en haut. Prix de 2021 en cents américains, calcul simplifié.",
+        "night": "Chaque nuit",
+        "lull": "Accalmie",
+        "electrolyser": "Rendement de l’électrolyse",
+        "electrolyser_hint": "C’est la part de l’énergie qui se trouve dans l’hydrogène une fois l’eau séparée. Un rapport pour le ministère américain de l’Énergie compte 72,5 %.",
+        "squeeze_kwh_kg": "Courant pour comprimer",
+        "squeeze_kwh_kg_hint": "Le rapport compte 5 kWh par kilogramme jusqu’à 200 bar. Dans des stations-service, on a mesuré 1,7 à 6,4 kWh ; la liquéfaction demande le plus souvent 10 à 13 kWh.",
+        "cell": "Rendement de la pile",
+        "cell_hint": "C’est la part de l’énergie de l’hydrogène qui redevient du courant, le reste devient de la chaleur. Le rapport compte 50,7 %.",
+        "electronics": "Électronique, par sens",
+        "electronics_hint": "Le réseau et l’installation utilisent des tensions et des courants différents. Il reste cette part à l’entrée, puis encore à la sortie.",
+        "hours": "Le stockage dure",
+        "hours_hint": "Pendant ce nombre d’heures, le stockage plein fournit un kilowatt. Une nuit compte environ 10 h, deux semaines 336 h.",
+        "fills": "Remplissages par an",
+        "fills_hint": "C’est le nombre de fois où le stockage est rempli et vidé. Plus il est élevé, mieux le coût de construction se répartit.",
+        "price_ct": "Prix du courant éolien",
+        "price_ct_hint": "C’est le prix du courant qui remplit le stockage. À 0, les pertes ne gênent presque plus : elles ne coûtent que du temps.",
+        "back": "Rendu sur 3 kWh",
+        "share": "Part qui revient",
+        "mass": "Hydrogène de 3 kWh",
+        "battery": "Construire 1 kW : batterie",
+        "lake": "Construire 1 kW : lac",
+        "hydrogen": "Construire 1 kW : hydrogène",
+        "status": {
+          "start": "Trois kilowattheures de courant éolien sont prêts.",
+          "in": "Le courant sépare l’eau, un compresseur comprime l’hydrogène.",
+          "stored": "{{hydrogen}} kWh sont maintenant stockés, dans {{grams}} g d’hydrogène.",
+          "out": "La pile à combustible refait du courant avec l’hydrogène.",
+          "done": "Sur 3 kWh de courant éolien, {{back}} kWh reviennent, soit {{share}} %."
+        }
+      },
+      "verdict": {
+        "battery": "Ici, le moins cher est la batterie : {{ct}} ct par kilowattheure livré.",
+        "lake": "Ici, le moins cher est le lac de pompage : {{ct}} ct par kilowattheure livré.",
+        "hydrogen": "Ici, le moins cher est l’hydrogène : {{ct}} ct par kilowattheure livré.",
+        "from": "Avec autant de remplissages, l’hydrogène reste dans le modèle le stockage le moins cher à partir de {{hours}} h.",
+        "never": "Avec ces valeurs, l’hydrogène n’est pas le stockage le moins cher, même pour 1000 h.",
+        "pressed": "Remplir et vider prend du temps. Le calcul retient donc ce nombre de remplissages par an : batterie {{battery}}, lac {{lake}}, hydrogène {{hydrogen}}."
+      },
+      "model": {
+        "intro": "Un stockage a deux prix : l’énergie perdue en route et l’argent que coûte sa construction. Pour l’hydrogène, le premier est élevé ; le second dépend du temps que le stockage doit durer.",
+        "trip": "En haut, le courant que rend un kilogramme d’hydrogène ; en bas, le courant qu’il a coûté : pour séparer l’eau et pour comprimer le gaz. L’électronique prélève sa part deux fois. Avec les valeurs de départ de la page, il reste 31 %.",
+        "build": "Un stockage pour un kilowatt coûte une part fixe pour les machines, et une part de plus pour chaque heure supplémentaire. Les deux viennent, pour chaque stockage, de deux prix totaux du même rapport.",
+        "cost": "Chaque année, il faut payer une part fixe du coût de construction. Elle se répartit sur tous les kilowattheures que le stockage livre dans l’année. S’y ajoute le courant acheté : qui ne récupère que 31 % doit en acheter un peu plus de trois pour un."
+      },
+      "computed": {
+        "numbers": "Tous les prix et toutes les pertes viennent d’un rapport de 2022 pour le ministère américain de l’Énergie, pour des installations de 100 MW aux prix de 2021. La batterie y rend 83 %, le lac de pompage 80 %.",
+        "rate": "C’est la part payée chaque année pour que la construction soit remboursée, intérêts compris, en 20 ans. À 6,52 % d’intérêt, cela fait 9,1 % par an.",
+        "fills": "Il ne tient pas plus de remplissages dans une année si le stockage se charge à la puissance à laquelle il livre. L’hydrogène se charge alors un peu plus de trois fois plus longtemps qu’il ne livre. Sur 365 nuits de 10 h, il en assure 208.",
+        "search": "L’ordinateur calcule cela pour de nombreuses durées entre 1 et 1000 h et cherche celle à partir de laquelle l’hydrogène reste moins cher que les deux autres. Là où une courbe du graphique se casse, l’année est pleine pour ce stockage.",
+        "report": "Le modèle ménage l’hydrogène. Pour dix heures, le rapport lui-même arrive à 35 ct par kilowattheure, le modèle à 23. Le rapport compte aussi le remplacement des cellules usées, l’entretien, les impôts et la durée des travaux.",
+        "left_out": "Ne sont pas comptés non plus : les fuites, la lente autodécharge de la batterie, l’usage de la chaleur perdue, ni la question de savoir s’il existe sur place une vallée pour un lac ou du sel pour une cavité."
+      },
+      "sweet": {
+        "answer": "Un peu plus des deux tiers sont perdus. Sur trois kilowattheures de courant éolien, 0,93 reviennent par l’hydrogène, 2,48 d’une batterie, 2,40 d’un lac de pompage.",
+        "back_caption": "Ce qui revient sur 3 kWh, avec les valeurs de départ de la page.",
+        "steps": "Aucune étape n’est seule en cause. Séparer l’eau coûte 0,73 kWh, comprimer 0,24, la pile à combustible 0,94, l’électronique 0,16. Chaque étape prend sa part. Même sans rien comprimer, seuls 34 % reviendraient.",
+        "why": "Pourquoi y penser quand même ? Un stockage se compose de machines qui transforment le courant et d’une place où l’énergie attend. Pour l’hydrogène, les machines coûtent cher, environ 2897 dollars par kilowatt, mais la place presque rien : 6 dollars par kilowattheure. Pour le lac, c’est 2000 et 63 dollars, pour la batterie 193 et 337.",
+        "build_caption": "Ce que coûte la construction d’un stockage pour un kilowatt. La ligne de la batterie sort de l’image par le haut.",
+        "lull": "Dix heures chaque nuit : dans le modèle, le lac gagne avec 10 ct par kilowattheure, devant la batterie avec 12 et l’hydrogène avec 23. Deux semaines sans vent, deux fois par an : le kilowattheure coûte 75 ct avec l’hydrogène, 3,17 dollars avec le lac et 15,36 dollars avec la batterie.",
+        "when": "Dans le modèle, il ne faut pas des semaines sans vent. Si le stockage ne sert que deux fois par an, l’hydrogène est le moins cher dès 16 h. S’il travaille sans arrêt, le courant perdu pèse davantage, et il faut attendre 114 h, presque cinq jours. Le rapport d’où viennent les prix compte aussi l’entretien et les cellules usées. Selon lui, sans arrêt, le lac reste nettement moins cher à 100 h, environ 30 contre 38 ct. Avec ce calcul, l’hydrogène ne vaut la peine que pour une durée plus longue encore. Pour la Grande-Bretagne, qui devrait garder des dizaines de térawattheures, la Royal Society juge le coût des batteries prohibitif et la place pour des lacs bien trop petite.",
+        "electrolysis": "Comment le courant sépare l’eau :",
+        "fuelcell": "Comment une pile à combustible en refait du courant :",
+        "reservoir": "Comment travaille un lac de pompage :",
+        "lithium": "Ce qui se passe dans la batterie :"
+      },
+      "symbols": {
+        "eta": "part du courant qui revient",
+        "etau": "part que laisse l’électronique dans chaque sens, 0,96",
+        "H": "énergie d’un kilogramme d’hydrogène (pouvoir calorifique supérieur), 39,4 kWh",
+        "etaz": "rendement de la pile à combustible",
+        "etae": "rendement de l’électrolyse",
+        "w": "courant pour comprimer un kilogramme",
+        "B": "coût de construction pour un kilowatt de puissance",
+        "a": "coût des machines",
+        "b": "coût de la place pour chaque kilowattheure",
+        "h": "heures que dure le stockage plein",
+        "n": "remplissages par an",
+        "r": "part du coût de construction à payer chaque année",
+        "c": "coût d’un kilowattheure livré",
+        "p": "prix du courant acheté",
+        "i": "intérêt annuel, 0,0652",
+        "N": "années jusqu’au remboursement, 20"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hydrogenstore_eta": "part du courant qui revient",
+        "hydrogenstore_etau": "part que laisse l’électronique dans chaque sens, 0,96",
+        "hydrogenstore_H": "énergie d’un kilogramme d’hydrogène (pouvoir calorifique supérieur), 39,4 kWh",
+        "hydrogenstore_etaz": "rendement de la pile à combustible",
+        "hydrogenstore_etae": "rendement de l’électrolyse",
+        "hydrogenstore_w": "courant pour comprimer un kilogramme",
+        "hydrogenstore_B": "coût de construction pour un kilowatt de puissance",
+        "hydrogenstore_a": "coût des machines",
+        "hydrogenstore_b": "coût de la place pour chaque kilowattheure",
+        "hydrogenstore_h": "heures que dure le stockage plein",
+        "hydrogenstore_n": "remplissages par an",
+        "hydrogenstore_r": "part du coût de construction à payer chaque année",
+        "hydrogenstore_p": "prix du courant acheté",
+        "hydrogenstore_i": "intérêt annuel, 0,0652",
+        "hydrogenstore_N": "années jusqu’au remboursement, 20",
+        "hydrogenstore_m": "hydrogène pour un kilowattheure livré",
+        "hydrogenstore_aHS": "coût des machines : hydrogène, lac",
+        "hydrogenstore_bHS": "coût de la place pour chaque kilowattheure : hydrogène, lac",
+        "hydrogenstore_etaHS": "part du courant qui revient : hydrogène, lac"
+      },
+      "cases": {
+        "hydrogenstore": {
+          "trip": {
+            "title": "Aller et retour : 31 %",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "La part du courant qui revient.",
+            "why": "Vérifie toute la chaîne avec le rapport d’où viennent ses maillons. Il arrondit à deux chiffres."
+          },
+          "fuel": {
+            "title": "52 g d’hydrogène par kilowattheure",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "L’hydrogène pour un kilowattheure livré.",
+            "why": "Vérifie le retour seul : pile et électronique."
+          },
+          "royal": {
+            "title": "La Royal Society : 40,7 %",
+            "setting": "Électrolyse 74 %, pile 55 %, comme la source les donne ; rien pour la compression ni l’électronique.",
+            "reads": "La part du courant qui revient.",
+            "why": "Une deuxième source, avec des hypothèses pour 2050. Elle rapporte ses deux rendements au pouvoir calorifique inférieur de l’hydrogène, la page les siens au pouvoir supérieur. On ne peut donc pas les comparer un à un. Seul leur produit, 40,7 %, n’en dépend pas. Même ainsi, plus de la moitié est perdue."
+          },
+          "lake": {
+            "title": "Un lac pour un jour : 143 dollars",
+            "setting": "Le stockage dure 24 h.",
+            "reads": "Le coût de construction du lac, divisé par 24 h.",
+            "why": "Le modèle trace une droite par les prix pour 10 et 100 h. Ce prix intermédiaire vérifie si c’est permis : il est atteint à 2 % près."
+          },
+          "annuity": {
+            "title": "Vingt paiements de 9,1 %",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "La part du coût de construction à payer chaque année.",
+            "why": "Vérifie la formule du paiement annuel par un autre chemin.",
+            "step": "Un paiement dans k ans vaut aujourd’hui moins, de l’intérêt de k années. Vingt paiements égaux doivent valoir ensemble aujourd’hui le coût de construction. Chacun est donc un divisé par la somme des vingt facteurs d’actualisation."
+          },
+          "pays": {
+            "title": "Dès 16 h, le détour en vaut la peine",
+            "setting": "Deux semaines sans vent, deux remplissages par an, courant à 3 ct.",
+            "reads": "Le nombre d’heures à partir duquel l’hydrogène est le stockage le moins cher.",
+            "why": "L’ordinateur cherche ce point par essais. À la main, une équation le donne.",
+            "step": "On égale le coût du kilowattheure du lac et celui de l’hydrogène, puis on résout pour les heures. La batterie y est déjà plus chère. La comparaison vaut tant que l’année suffit pour tous les remplissages."
+          }
+        }
+      }
+    }
+  }
+}

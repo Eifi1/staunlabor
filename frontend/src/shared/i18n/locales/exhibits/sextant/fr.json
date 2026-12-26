@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "sextant": {
+      "at": {
+        "ship": "Midi en haute mer, rien que de l’eau tout autour. Vous tenez un sextant : une lunette, deux petits miroirs et un bras sur un arc de cercle.",
+        "arm": "Vous regardez droit devant vous l’horizon et tournez le bras. Dans le miroir, le Soleil descend jusqu’à se poser sur l’eau. Vous lisez alors l’angle."
+      },
+      "view_sextant": "Un sextant de côté, avec le trajet de la lumière par les deux miroirs et la vue dans la lunette",
+      "view_chart": "Une carte marine avec le navire au milieu et le lieu qui résulte de la lecture",
+      "view_earth": "La Terre de côté : le navire, le zénith et la direction du Soleil",
+      "place": {
+        "north": "{{angle}} N",
+        "south": "{{angle}} S",
+        "east": "{{angle}} E",
+        "west": "{{angle}} O"
+      },
+      "scene": {
+        "arm": "Bras tourné : {{angle}}",
+        "gaze": "Visée des miroirs : {{angle}}",
+        "horizon": "Horizon"
+      },
+      "chart": {
+        "north": "Nord",
+        "ring": "Cercle : {{miles}} milles marins autour du navire",
+        "unread": "Pas encore de lecture utile"
+      },
+      "earth": {
+        "equator": "Équateur",
+        "zenith": "Zénith",
+        "sun": "vers le Soleil"
+      },
+      "play": {
+        "title": "Faites descendre le Soleil",
+        "hint": "Tournez le bras jusqu’à ce que le bord inférieur du Soleil touche l’horizon. Tournez-le ensuite d’une minute de trop et regardez la carte.",
+        "bring": "Soleil sur l’horizon",
+        "minute": "1′ de plus",
+        "caption": "Dans le champ rond : ce que l’œil voit dans la lunette, 2° de haut en bas. Une flèche indique où se trouve encore le Soleil. En tirets : la direction où regardent les deux miroirs et le trajet de la lumière jusqu’à l’œil.",
+        "chart_caption": "Cercle ouvert : le navire. Point de couleur : le lieu d’après la lecture et l’horloge. Une minute ne se distingue qu’ici ; dans la lunette, ce serait un trentième de la largeur du Soleil.",
+        "degrees": "Échelle, degrés entiers",
+        "degrees_hint": "Le bras ne tourne que de la moitié de ce qu’indique l’échelle.",
+        "minutes": "Tambour, minutes",
+        "minutes_hint": "Un degré a 60 minutes, notées 60′. Le tambour en montre les dixièmes.",
+        "latitude": "Latitude du navire",
+        "latitude_hint": "À quelle distance au nord de l’équateur le navire est vraiment ; au sud, avec un moins. À bord, vous ne le sauriez pas.",
+        "longitude": "Longitude du navire",
+        "longitude_hint": "À quelle distance à l’est de Greenwich le navire est vraiment ; à l’ouest, avec un moins.",
+        "declination": "Latitude sous le Soleil",
+        "declination_hint": "Là, le Soleil est à midi juste à la verticale. L’almanach des marins la donne pour chaque jour : 0° aux équinoxes, 23,4° en juin, −23,4° en décembre.",
+        "clock": "Erreur de l’horloge",
+        "clock_hint": "Plus signifie que l’horloge avance. Elle doit montrer l’heure de Greenwich.",
+        "eye": "Œil au-dessus de l’eau",
+        "eye_hint": "Plus vous êtes haut, plus l’horizon est bas.",
+        "arm": "Rotation du bras",
+        "off": "Écart au navire, milles marins",
+        "off_km": "Écart au navire, kilomètres",
+        "raw": "Erreur sans les trois corrections, milles marins",
+        "status": {
+          "turning": "Le bras tourne et le Soleil va vers l’horizon.",
+          "far_above": "Dans la lunette, le Soleil est encore {{deg}}° au-dessus de l’horizon. Tournez davantage le bras.",
+          "far_below": "Dans la lunette, le Soleil est passé {{deg}}° au-dessous de l’horizon. Ramenez le bras en arrière.",
+          "touch": "Le Soleil touche l’horizon. L’échelle indique {{reading}}. Cette lecture et l’horloge donnent le lieu : {{latitude}}, {{longitude}}.",
+          "above": "Le bord inférieur du Soleil est encore {{min}}′ au-dessus de l’horizon. Qui lit maintenant se place {{miles}} milles marins {{side}}.",
+          "below": "Le bord inférieur du Soleil est {{min}}′ au-dessous de l’horizon. Qui lit maintenant se place {{miles}} milles marins {{side}}.",
+          "north": "trop au nord",
+          "south": "trop au sud",
+          "fast": "L’horloge avance de {{sec}} s : {{miles}} milles marins trop à l’ouest.",
+          "slow": "L’horloge retarde de {{sec}} s : {{miles}} milles marins trop à l’est.",
+          "good": "À moins de {{miles}} milles marins : c’est ce que la plupart réussissent en mer dans de bonnes conditions."
+        }
+      },
+      "reckoning": {
+        "title": "Le calcul à bord",
+        "reading": "Lecture",
+        "dip": "L’horizon est plus bas",
+        "refraction": "L’air élève le Soleil",
+        "half_sun": "demi-Soleil",
+        "height": "Hauteur du centre du Soleil",
+        "zenith_north": "90° moins la hauteur, vers le nord depuis le lieu sous le Soleil",
+        "zenith_south": "90° moins la hauteur, vers le sud depuis le lieu sous le Soleil",
+        "declination": "Latitude sous le Soleil",
+        "latitude": "Latitude du navire",
+        "clock": "Horloge au midi du navire",
+        "longitude": "Longitude du navire"
+      },
+      "model": {
+        "mirrors_intro": "La lumière du Soleil frappe d’abord le miroir du bras, puis un miroir fixe, puis arrive à l’œil. À côté du miroir fixe, vous voyez l’horizon directement.",
+        "mirrors": "Deux miroirs font tourner la lumière du double de l’angle qui les sépare. Si le bras tourne de 30°, vous regardez par les miroirs à 60° de hauteur. C’est pourquoi l’arc de 60° porte une échelle jusqu’à 120°.",
+        "steady": "Le roulis du navire gêne peu : dans la lunette, l’horizon et le Soleil bougent ensemble et restent l’un sur l’autre.",
+        "noon_intro": "À midi, le Soleil est au plus haut, exactement au sud ou au nord. Ce qui lui manque jusqu’au zénith est la distance entre le navire et le lieu où il est à la verticale.",
+        "noon": "La latitude du navire est la latitude sous le Soleil, plus ou moins ce qui manque au Soleil jusqu’au zénith : plus s’il est au sud, moins s’il est au nord. Au départ, il est à 60° de hauteur et au zénith de 10° nord, donc 10° + 30° = 40° nord.",
+        "clock_intro": "Pour le second nombre, la longitude, aucun angle ne suffit. La Terre tourne de 15° en une heure. Qui sait quelle heure il est à Greenwich à son propre midi sait à quelle distance il en est.",
+        "clock": "La longitude vaut 15° pour chaque heure dont le midi du navire précède celui de Greenwich. Au départ, l’horloge indique 14 heures : deux heures plus tard, donc 30° ouest.",
+        "seconds": "Quatre secondes d’erreur font un mille marin à l’équateur. Plus au nord et plus au sud, les méridiens sont plus serrés ; à 60° de latitude, ce n’est plus qu’un demi-mille."
+      },
+      "computed": {
+        "intro": "Le sextant mesure de l’horizon visible au bord inférieur du Soleil. On cherche la hauteur de son centre au-dessus de l’horizontale. Trois corrections y mènent.",
+        "sum": "De la lecture, on retranche l’abaissement de l’horizon et l’élévation due à l’air, et on ajoute la demi-largeur du Soleil, 16′.",
+        "dip": "L’horizon est plus bas que l’œil parce que la Terre est ronde. Avec l’œil à 3 m, c’est 3,0′ ; à 30 m, 9,6′.",
+        "refraction": "L’air courbe la lumière et fait paraître le Soleil plus haut. La formule de Bennett le donne en minutes, la hauteur dans la cotangente étant en degrés. Avec le Soleil du départ amené sur l’horizon, c’est 0,6′.",
+        "forgotten": "Qui amène le Soleil du départ sur l’horizon et oublie les trois corrections se trompe de 12,4 milles marins, soit 23 km.",
+        "noon": "La page suppose que midi est connu à la seconde près. À bord, c’est la partie difficile : au départ, le Soleil ne baisse que de 1′ dans les 4,5 premières minutes après midi. On mesure donc la même hauteur avant et après midi et on prend le milieu des deux heures.",
+        "left_out": "Sont laissés de côté : la marche du navire, un sextant déréglé, l’aplatissement de la Terre, la taille changeante du Soleil et sa parallaxe (moins de 0,15′), l’air chaud ou froid qui déplace l’horizon. L’horloge montre ici l’heure solaire de Greenwich ; l’écart avec une horloge régulière se prend sinon dans l’almanach."
+      },
+      "sweet": {
+        "answer": "Ils mesuraient deux choses. La hauteur du Soleil à midi leur disait à quelle distance au nord ou au sud ils étaient. Une horloge à l’heure de Greenwich leur disait à quelle distance à l’est ou à l’ouest. Il leur fallait aussi un almanach où la course du Soleil est calculée d’avance.",
+        "angle": "L’astuce : le Soleil est si loin que sa lumière arrive partout dans la même direction. L’angle dans le ciel entre le Soleil et le zénith est donc le même que l’angle au centre de la Terre entre le navire et le lieu sous le Soleil.",
+        "caption": "En haut près du navire et au centre de la Terre : deux fois le même angle. Il suit la latitude du navire et la latitude sous le Soleil que vous avez réglées plus haut.",
+        "mile": "Voilà pourquoi l’angle et le mille marin s’accordent : une minute sur le globe est un mille marin, 1852 m. Une minute mal lue, et sur la carte le navire est à un mille marin de sa place. L’échelle se lit à 0,1′ près ; sur un navire en marche, la plupart réussissent environ 1,5 mille marin dans de bonnes conditions.",
+        "history": "Vers 1730, John Hadley en Angleterre et Thomas Godfrey à Philadelphie ont inventé, chacun de son côté, un tel instrument à deux miroirs. La longitude est restée plus difficile, jusqu’à ce que des horloges comme celles de John Harrison gardent l’heure de Greenwich en mer aussi. Sans une telle horloge, les marins lisaient cette heure dans la course de la Lune.",
+        "eyes": "Pour les yeux : un sextant a des verres filtrants foncés pour le Soleil. D’après la NASA, il n’est pas sûr de regarder directement le Soleil sans protection spéciale pour l’observation solaire."
+      },
+      "links": {
+        "startrails": "La nuit, l’étoile polaire indique la latitude :",
+        "eratosthenes": "Le même angle, mesuré en deux lieux, donne la taille de la Terre :",
+        "analemma": "Pourquoi le Soleil ne suit pas l’horloge :",
+        "gps": "Quatre horloges au lieu d’une :"
+      },
+      "symbols": {
+        "reading": "ce qu’indique l’échelle",
+        "alpha": "l’angle entre les deux miroirs, dont le bras est tourné",
+        "phi": "la latitude du navire, nord positif",
+        "delta": "la latitude au-dessus de laquelle le Soleil est à la verticale (déclinaison)",
+        "h": "la hauteur du centre du Soleil au-dessus de l’horizontale",
+        "lambda": "la longitude du navire, est positif",
+        "t": "l’heure à Greenwich au midi du navire",
+        "k": "de combien l’horizon est sous l’horizontale",
+        "R": "de combien l’air élève le Soleil",
+        "H": "la hauteur de l’œil au-dessus de l’eau, en mètres",
+        "hs": "la hauteur à laquelle on voit le Soleil, en degrés"
+      }
+    },
+    "checks": {
+      "cases": {
+        "sextant": {
+          "mirrors": {
+            "title": "Le bras tourné de 60° : 120°",
+            "setting": "Échelle à 120°, donc le bras au bout de son arc.",
+            "reads": "De combien l’image de l’horizon est descendue.",
+            "why": "Vérifie les deux réflexions, que la page effectue l’une après l’autre. Ensemble, elles tournent la lumière du double de l’angle du bras."
+          },
+          "noon": {
+            "title": "Un midi du manuel : 39° 42,2′ N",
+            "setting": "Le midi du 16 mai 1995 dans le tableau de Bowditch : échelle 69° 16,0′, plus 2,1′ pour l’erreur de l’instrument, donc 69° 18,1′ ; œil à 48 pieds (14,6 m) ; Soleil au-dessus de 19° 9,2′ N.",
+            "reads": "La latitude qui résulte de la lecture.",
+            "why": "Vérifie tout le calcul avec les trois corrections sur un exemple pour marins, à 0,1′ près. Pour l’œil et le Soleil, le texte du livre donne d’autres nombres que son tableau ; seul le tableau mène à sa latitude."
+          },
+          "dip": {
+            "title": "L’horizon vu de 18 pieds : 4,1′ plus bas",
+            "setting": "Œil à 18 pieds au-dessus de l’eau, soit 5,49 m.",
+            "reads": "De combien l’horizon est sous l’horizontale.",
+            "why": "Vérifie la racine de la hauteur de l’œil et le passage aux mètres. Le tableau est arrondi à 0,1′."
+          },
+          "equinox": {
+            "title": "Équinoxe à 20° N : 70° de hauteur",
+            "setting": "Navire à 20° N, le Soleil à la verticale de l’équateur.",
+            "reads": "La hauteur du centre du Soleil à midi.",
+            "why": "Vérifie le principe de la page sans aucune correction : ce qui manque au Soleil jusqu’au zénith est ici la latitude."
+          },
+          "seconds": {
+            "title": "Quatre secondes à l’équateur : un mille marin",
+            "setting": "Navire sur l’équateur, l’horloge avance de 4 s.",
+            "reads": "À quelle distance à l’ouest du navire tombe le lieu calculé.",
+            "why": "Vérifie comment la page change le temps en distance : 15° par heure font 1′ en quatre secondes."
+          },
+          "sixty": {
+            "title": "Quatre secondes à 60° N : un demi-mille marin",
+            "setting": "Navire à 60° N, l’horloge avance de 4 s.",
+            "reads": "À quelle distance à l’ouest du navire tombe le lieu calculé.",
+            "why": "Vérifie que les méridiens se resserrent vers le pôle.",
+            "step": "Quatre secondes font 1′ de longitude, un mille marin à l’équateur. Le parallèle de 60° est plus petit que l’équateur d’un facteur cos 60° = 0,5, et une minute sur lui aussi."
+          }
+        }
+      },
+      "symbols": {
+        "sextant_h": "la hauteur du centre du Soleil, ou de combien les miroirs tournent l’image",
+        "sextant_alpha": "l’angle entre les deux miroirs",
+        "sextant_phi": "la latitude du navire",
+        "sextant_delta": "la latitude au-dessus de laquelle le Soleil est à la verticale",
+        "sextant_k": "de combien l’horizon est sous l’horizontale",
+        "sextant_H": "la hauteur de l’œil au-dessus de l’eau",
+        "sextant_x": "à quelle distance du navire tombe le lieu calculé, en milles marins",
+        "sextant_s": "l’erreur de l’horloge"
+      }
+    }
+  }
+}

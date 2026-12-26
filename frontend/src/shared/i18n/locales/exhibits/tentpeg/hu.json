@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "tentpeg": {
+      "at": {
+        "line": "A sátor szélétől egy kötél fut ferdén lefelé a földbe vert cövekhez. A szél eltolná a sátrat, a kötél visszatartja.",
+        "play": "Ön közelebb vagy távolabb teszi a cöveket a sátortól, megdönti, és addig erősíti a szelet, amíg a cövek enged."
+      },
+      "view_scene": "A sátor széle a rúddal, a kötél és a cövek a földben, a szél nyílként",
+      "view_chart": "A kötél húzóereje és a cövek tartása a kötél lejtése szerint",
+      "view_forces": "A cöveket húzó erő felbontva a cövekkel párhuzamos és arra merőleges részre",
+      "view_lean": "A cövek tartása a dőlése szerint, a modellben és egy kézikönyvben",
+      "play": {
+        "title": "Tartsa meg a sátrat",
+        "hint": "Erősítse a szelet, amíg a cövek enged. Aztán fektesse laposabbra a kötelet, és nézze meg, újra tart-e.",
+        "until": "Szél, amíg enged",
+        "square": "Merőlegesre állítás",
+        "caption": "A nyíl a szél. A szögek helyesek, a cövek a valóságosnál jóval nagyobb. Ha enged, részben kiáll a földből; szaggatottan látszik, hol volt.",
+        "slope": "A kötél lejtése",
+        "slope_hint": "A talajhoz mérve. Ha a cövek messzebb van a sátortól, a kötél laposabb.",
+        "lean": "A cövek dőlése",
+        "lean_hint": "A nulla a függőleges. Pozitív értéknél a feje a sátortól elfelé dől, negatívnál a sátor felé.",
+        "wind": "Szél ezen a kötélen",
+        "wind_hint": "A vízszintes erő, amelyet ennek az egy kötélnek kell felvennie. 10 N nagyjából egy kilogramm súlya.",
+        "ground": "Talaj",
+        "loam": "Vályogos",
+        "sand": "Homokos",
+        "size": "A cövek hossza",
+        "long": "23 cm",
+        "short": "15 cm",
+        "pull": "A kötél húzóereje",
+        "hold": "A cövek tartása",
+        "most": "Ennyi szelet bír",
+        "lift": "Felfelé húzó erő",
+        "reach": "Távolság a rúd méterenként",
+        "best": "Legjobb dőlés a modellben",
+        "status": {
+          "calm": "Szélcsend: a kötél nem húz.",
+          "holds": "A kötél ereje {{pull}}. A cövek legfeljebb ennyit bír: {{hold}}. A helyén marad.",
+          "limit": "A kötél ereje {{pull}}. Ennél többet a cövek nem bír.",
+          "gives": "A kötél ereje {{pull}}. A cövek csak ennyit bír: {{hold}}. Enged."
+        }
+      },
+      "scene": {
+        "forces": "A kötél ereje {{pull}}, a cövek tartása {{hold}}",
+        "line": "Kötél {{angle}}",
+        "peg": "Cövek {{angle}}",
+        "whole": "A kötél húzóereje: {{force}}",
+        "across": "A cövekre merőlegesen: {{force}}",
+        "out": "A cövek mentén, kifelé a földből: {{force}}",
+        "in": "A cövek mentén, befelé a földbe: {{force}}"
+      },
+      "chart": {
+        "hold": "A cövek tartása (N)",
+        "pull": "A kötél húzóereje (N)",
+        "slope": "A kötél lejtése (°)",
+        "caption": "Az Ön szelére és cövekére. Ahol a szaggatott vonal a folytonos fölött fut, a cövek enged. A pontok az Ön kötelét jelzik.",
+        "model": "Modell, az Ön cöveke",
+        "measured": "Kézikönyv, 0,9 m-es acélcövekek",
+        "lean": "A cövek dőlése (°)"
+      },
+      "model": {
+        "intro": "A kötél csak a saját irányában húz. A szél ellen ebből csak a vízszintes rész segít. Minél meredekebb a kötél, annál kisebb ez a rész, és annál nagyobb erővel kell húznia.",
+        "pull": "A húzóerő a szél ereje osztva a lejtés koszinuszával. 40 N szélnél ez 30 fokos kötélnél 46 N, 60 fokosnál 80 N.",
+        "parts_intro": "A cövekre a húzóerő egyszerre kétféleképpen hat: hosszában kihúzza, és oldalra nyomja a talajban.",
+        "caption": "Az Ön kötele és cöveke. A nyilak azt mutatják, hogyan oszlik meg a húzóerő. Hosszuk az egészhez viszonyított rész, nem a newtonban mért érték.",
+        "parts": "Az számít, mennyire tér el a cövek a kötélre merőleges állástól. Ha merőleges rá, semmi sem húzza többé hosszában.",
+        "measured": "A talaj a kettőnek nagyon eltérően áll ellen. Ryan Jordan függőleges cövekekkel mérte meg: vályogos talajból a hosszút hosszában 54 N húzta ki, oldalra 243 N kellett. Mind a négy esetben, két hosszal kétféle talajban, oldalra 2,4–4,5-szer akkora erő kellett.",
+        "twice": "Függőleges cöveknél ezért a lapos kötél kétszer nyer: kisebb erővel húz, és inkább oldalra. A modellben a hosszú cövek vályogban 60 fokos kötéllel 31 N szelet bír, 30 fokossal 88 N-t."
+      },
+      "computed": {
+        "intro": "A húzóerő egyszerre hat hosszában és oldalra. Együttes hatásukat egy közelítés becsli, amelyet Meyerhof ferdén terhelt cölöpökre javasolt. A cövek akkor enged, amikor:",
+        "both": "A húzóerő mindkét részét ahhoz mérjük, amennyit a cövek csak abban az irányban bír. A két arány négyzetének összege egy.",
+        "compared": "Jordan ugyanebben a négy esetben 45 fokban is húzta a cöveket. Ezek a mérések nincsenek benne a modellben, amely 2–14 százalék eltéréssel adja vissza őket. Hat-hat kísérletből vett átlagaira ő maga 15–25 százalékos hibát ad meg. A legtöbbet tartó dőlésre ez adódik:",
+        "best": "Ha a cövek hosszában semmit sem tartana, pontosan a kötélre merőlegesen állna a legjobban. Mivel valamennyit tart, és ferdén kevésbé mélyre ér, a modellben kissé függőlegesebben áll.",
+        "assumed": "A feltevés szerint a talaj a mélységgel egyenletesen keményebb. A ferde cövek kevésbé mélyre ér, ezért a dőlés koszinuszának arányában kevesebbet tart. Ha a kötélre merőlegesnél is jobban dől, a húzóerő a földbe nyomja; ez a modellben nem jelent nyereséget. A közelítés homokba nyomott cölöpökre készült. Húzott cövekre alkalmazni ennek az oldalnak a saját lépése.",
+        "left_out": "Kimaradtak: a cöveket lassan meglazító széllökések és rázkódás, a nedves talaj, a talaj fölött rögzített kötél, a meghajló vagy más alakú cövekek és a sátor többi kötele. Az oldal nem alkalmas valódi sátor rögzítésének megtervezésére."
+      },
+      "sweet": {
+        "answer": "A modellben a kötélre majdnem merőlegesen áll a legjobban, fejjel a sátortól elfelé: 45 fokos kötélnél a hosszú cövek vályogban 42 fokkal dől, a rövid homokban 35 fokkal. Így szinte semmi sem húzza ki hosszában.",
+        "caption": "Tartás 45 fokos kötélnél a függőleges cövekhez viszonyítva, amely 1-nél áll. A két görbe ellentmond egymásnak.",
+        "disagree": "A sátorkölcsönzők egyik kézikönyve másként látja. A 0,9 m mélyre vert acélcövekekre 15 fokig azonos tartást ad meg, 30 foknál pedig 23 százalékkal kevesebbet. A modell ott többet jósol. Lehet, hogy a ferde cövek több támasztó talajt veszít, mint amennyit a modell feltételez. Egyetlen helyes szám tehát nincs, és Jordan is ezt írja.",
+        "line": "A kötél szögénél a modell és a mérések ugyanabba az irányba mutatnak: a laposabb jobb. A kézikönyv 53 fokos kötélnél 15 százalékkal kisebb tartást ad meg, mint 45 fokosnál. Az amerikai kölcsönzők egyik vizsgálatában a függőleges cövekek mind a hét bemutatott helyen kevesebbet tartottak 60 foknál, mint 45-nél, jellemzően 10–50, a legnagyobb esetben 81 százalékkal. A modell a hosszú, vályogban álló cövekre 17 százalékot jósol, a szokásos tartomány alsó vége felé.",
+        "washing": "A ruhaszárító kötélnél fordítva van: annak súlyt kell tartania, és minél laposabb, annál nagyobb erővel húz."
+      },
+      "symbols": {
+        "T": "a kötél húzóereje",
+        "H": "a szél vízszintes ereje ezen a kötélen",
+        "beta": "a kötél lejtése a talajhoz képest",
+        "alpha": "a cövek dőlése a függőlegestől, fejjel a sátortól elfelé",
+        "Ta": "a húzóerő cövekkel párhuzamos, a földből kifelé mutató része",
+        "Tb": "a húzóerő cövekre merőleges része",
+        "A": "amennyi a függőleges cöveket hosszában kihúzza",
+        "B": "amennyi a függőleges cöveket oldalra kifordítja",
+        "best": "az a dőlés, amelynél a cövek a modellben a legtöbbet tartja",
+        "a": "az A négyzetének reciproka",
+        "b": "a B négyzetének reciproka"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tentpeg": {
+          "pull": {
+            "title": "Meredek kötél: kétszeres húzóerő",
+            "setting": "30 N szél, 60 fokos kötél.",
+            "reads": "A kötél húzóereje.",
+            "why": "Azt ellenőrzi, hogy a meredek kötél nagyobb erővel húz, nem kisebbel.",
+            "step": "Egy erő vízszintes része az erő és a szöge koszinuszának szorzata. Ennek akkorának kell lennie, mint a szél. 60 fok koszinusza egyketted, a húzóerő tehát kétszeres: 60 N."
+          },
+          "loam_long": {
+            "title": "Hosszú cövek vályogban: 72,5 N",
+            "setting": "Függőleges, 23 cm-es cövek vályogos talajban, 45 fokos kötél.",
+            "reads": "Az a húzóerő, amelynél a cövek enged.",
+            "why": "Olyan mérésen ellenőrzi a modellt, amely nincs benne. A modell 74,9 N-t ad. A megengedett eltérés 25 százalék, a legnagyobb hiba, amelyet a forrás az átlagaira megad."
+          },
+          "loam_short": {
+            "title": "Rövid cövek vályogban: 37,8 N",
+            "setting": "Függőleges, 15 cm-es cövek vályogos talajban, 45 fokos kötél.",
+            "reads": "Az a húzóerő, amelynél a cövek enged.",
+            "why": "Ugyanez az ellenőrzés egy másik cöveken. A modell 33,2 N-t ad, a megengedett eltérés ismét 25 százalék."
+          },
+          "sand_long": {
+            "title": "Hosszú cövek homokban: 57,8 N",
+            "setting": "Függőleges, 23 cm-es cövek homokos talajban, 45 fokos kötél.",
+            "reads": "Az a húzóerő, amelynél a cövek enged.",
+            "why": "Ugyanez az ellenőrzés egy másik cöveken. A modell 49,9 N-t ad, a megengedett eltérés ismét 25 százalék."
+          },
+          "steeper": {
+            "title": "Meredekebb kötél: 0,85-szoros tartás",
+            "setting": "Függőleges, 23 cm-es cövek vályogos talajban. A kötél 2 m-en 3 m-t emelkedik.",
+            "reads": "A tartás osztva a 45 fokos kötélnél mérttel.",
+            "why": "A kötél hatását egy jóval nagyobb cövekekről szóló kézikönyvön ellenőrzi. Ez 53 fokot ír, de 2 m-en 3 m emelkedés 56 fok; ott a modell 0,86-ot ad, 53 foknál 0,89-et. Ezért 5 százalék a megengedett eltérés."
+          },
+          "square": {
+            "title": "A kötélre merőlegesen: 172 N",
+            "setting": "23 cm-es cövek vályogos talajban, 45 fokkal megdöntve, 45 fokos kötél.",
+            "reads": "Az a húzóerő, amelynél a cövek enged.",
+            "why": "Azt ellenőrzi, hogy itt a húzóerő már csak oldalra hat. Ez a feltevések következménye, nem mérés.",
+            "step": "Oldalra a függőleges cövek 54,7 fontot bír, ez 243 N. 45 fokkal megdöntve csak 0,71-szer olyan mélyre ér. Az oldal feltételezi, hogy a tartása ugyanilyen arányban csökken: 172 N-ra."
+          }
+        }
+      },
+      "symbols": {
+        "tentpeg_T": "a kötél húzóereje",
+        "tentpeg_H": "a szél vízszintes ereje ezen a kötélen",
+        "tentpeg_beta": "a kötél lejtése a talajhoz képest",
+        "tentpeg_alpha": "a cövek dőlése a függőlegestől, fejjel a sátortól elfelé",
+        "tentpeg_A": "amennyi a függőleges cöveket hosszában kihúzza",
+        "tentpeg_B": "amennyi a függőleges cöveket oldalra kifordítja",
+        "tentpeg_P": "az a húzóerő, amelynél a cövek enged",
+        "tentpeg_Cl": "a tartás a 45 fokoshoz viszonyítva"
+      }
+    }
+  }
+}

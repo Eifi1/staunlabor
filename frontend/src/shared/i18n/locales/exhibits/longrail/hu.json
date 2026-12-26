@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "longrail": {
+      "at": {
+        "track": "Ön 40 méter vágányt lát felülről. Két acélsín aljakra van rögzítve, az aljak pedig zúzottkőben fekszenek. A síneket egyetlen hosszú darabbá hegesztették, a nyári tágulásnak nem hagytak hézagot.",
+        "play": "Ön felmelegíti vagy lehűti a sínt, és kiválasztja, milyen hőmérsékleten fektették le. Aztán oldalra nyomja a vágányt. Vagy visszarugózik, vagy kihajlik."
+      },
+      "view_track": "Vágány felülről sínekkel, aljakkal és zúzottkővel; a nyilak a sínekben ébredő erőt mutatják",
+      "view_scale": "A sín hőmérsékleti skálája három tartománnyal",
+      "view_chart": "Az a felmelegedés, amelynél az ív nyugalomban marad, a kitérése szerint",
+      "scene": {
+        "heat": "Sín: {{rail}}, lefektetve: {{laid}}",
+        "pushes": "Egy sín nyomóereje: {{force}}",
+        "pulls": "Egy sín húzóereje: {{force}}",
+        "calm": "A sínekben nincs erő",
+        "zone_cold": "hidegebb, mint lefektetéskor: húz",
+        "zone_safe": "melegebb: nyom, a vágány egyenes marad",
+        "zone_hot": "még melegebb: elég lehet egy lökés"
+      },
+      "chart": {
+        "shapes": "ívek, amelyekben a vágány megállhat",
+        "yours": "az Ön felmelegedése a lefektetéshez képest",
+        "out": "kitérés oldalanként, cm; magasság: K"
+      },
+      "play": {
+        "title": "Nyomjon oldalra egy forró vágányt",
+        "hint": "Nyomja oldalra a vágányt. Aztán válassza a frissen aláverett zúzottkövet, és nyomja meg újra.",
+        "push": "Oldalra nyomás",
+        "straighten": "Kiegyenesítés",
+        "caption": "Keresztben minden nyolcszor akkora, mint hosszában. Az erők súlyként szerepelnek: 1 t itt 9,8 kN. Hogy hová jut a vágány, azt számoljuk, az odáig vezető mozgás csak rajz.",
+        "scale_caption": "A sín hőmérséklete °C-ban. A harmadik tartomány hiányzik, ha csak 70 °C fölött kezdődik.",
+        "rail_c": "A sín hőmérséklete",
+        "rail_c_hint": "Napon a sín melegebb lesz, mint a levegő.",
+        "neutral_c": "Lefektetés hőmérséklete",
+        "neutral_c_hint": "Ezen a hőmérsékleten rögzítették a sínt. Ilyenkor nincs benne erő.",
+        "push_cm": "Oldalirányú lökés",
+        "push_cm_hint": "Ennyire nyomjuk oldalra a vágányt, aztán elengedjük.",
+        "across_kn_m": "A zúzottkő tartása oldalra",
+        "across_kn_m_hint": "Az az erő, amellyel a vágány minden métere ellenáll az oldalirányú eltolásnak.",
+        "along_kn_m": "A zúzottkő tartása hosszában",
+        "along_kn_m_hint": "Az az erő, amellyel a vágány minden métere ellenáll a hosszirányú csúszásnak.",
+        "settled": "Beállt zúzottkő",
+        "tamped": "Frissen aláverve",
+        "rail": "Sínszelvény",
+        "rails": {
+          "s49": "S 49",
+          "uic54": "UIC 54",
+          "uic60": "UIC 60",
+          "re132": "132 RE"
+        },
+        "force": "Erő sínenként, egyenesen",
+        "stress": "Feszültség az acélban",
+        "limit": "A modellben biztonságos eddig",
+        "need": "Elegendő lökés",
+        "never": "egyik sem elég",
+        "free": "Szabad kilométer hosszabb ennyivel",
+        "end": "Zúzottkőben: egy vég elmozdulása",
+        "status": {
+          "cold": "A sín hidegebb, mint lefektetéskor. Egy sín húzóereje {{force}}. Így a vágány nem hajolhat ki.",
+          "calm": "A sín ugyanolyan meleg, mint lefektetéskor. Se nem nyom, se nem húz.",
+          "safe": "Egy sín nyomóereje {{force}}. Ebben a modellben a vágány bármilyen lökés után visszarugózik, eddig a hőmérsékletig: {{limit}}.",
+          "short": "Egy sín nyomóereje {{force}}. A lökés ({{push}}) túl kicsi: a vágány csak nagyobbtól hajlik ki, legalább ennyi kell: {{need}}.",
+          "ready": "Egy sín nyomóereje {{force}}. A lökés ({{push}}) elég: a vágány kihajlik, ha legalább ennyi: {{need}}.",
+          "bent": "A vágány kihajlott, oldalanként ennyire: {{out}}. Az ívben egy sín nyomóereje már csak {{left}}."
+        }
+      },
+      "model": {
+        "intro": "A meleg acélnak több hely kell. Egy szabad sín annál többet nyúlik, minél hosszabb eleve, és minél jobban felmelegszik.",
+        "growth": "A nyúlás a hossz, a felmelegedés és egy kis tényező szorzata: az acél minden métere fokonként valamivel több mint egy századmillimétert nő.",
+        "held": "A vágányban a sín nem tud megnyúlni, mert az aljak és a zúzottkő tartják. Képzelje el, hogy szabadon megnyúlt, majd visszanyomták az eredeti hosszára. Az ehhez kellő erő most benne van.",
+        "force": "Merevség szorozva a keresztmetszettel és a méterenként megakadályozott nyúlással. Itt A a két sín együttes keresztmetszete. Ha a sín hidegebb, mint lefektetéskor, a nyomásból húzás lesz.",
+        "length": "A hossz nem szerepel ebben a képletben. Ha a vágány elég hosszú, egy kilométer ugyanakkora erővel nyom, mint száz. Csak egy szabad vég közelében mozdul el valami, mert ott a zúzottkőnek méterről méterre kell felépítenie az erőt.",
+        "ends": "A szabad végtől számított b távolságon az erő a teljes értékére nő. Maga a vég csak u-val csúszik ki.",
+        "example": "A kezdeti értékekkel, 35 fokkal a lefektetési hőmérséklet fölött: egy szabad kilométer 40 cm-rel lenne hosszabb, 70 °C-on pedig 52 cm-rel. A két sín együtt 130 t erővel nyom. Ha a kilométer végei szabadok, a zúzottkőben csak a legkülső 127 m mozog, és mindkét vég 2,6 cm-t csúszik."
+      },
+      "computed": {
+        "intro": "Arnold Kerr mérnök 1976-ban a két sínt egyetlen hajlékony gerendaként kezelte. A modellben a zúzottkő minden elmozdulásnak méterenként ugyanakkora erővel áll ellen. A kihajlott vágány két egyforma félből álló S. Kerr 1978-as jelentése, amelyre ez az oldal támaszkodik, csak a görbéket mutatja; a képleteket ehhez az oldalhoz vezettük le.",
+        "shape": "A hosszú ívhez kisebb nyomás kell, mint a rövidhez, és sokkal messzebb áll ki: kétszeres hossz negyedakkora nyomást és tizenhatszoros kitérést jelent.",
+        "length": "Az ív hosszabb, mint az alatta lévő egyenes. Ezt a hosszt maga az acél adja: az ívben és mellette enyhül a nyomás, és a sín mindkét oldalról utánacsúszik, a zúzottkő tartása ellenében.",
+        "balance": "Felül a bal oldalon az a hossz áll, amelyet a tehermentesülő acél ad, a jobb oldalon az, amely az ív egyik feléhez kell. Ebből adódik D. P-vel együtt ez a kihajlás előtti nyomás, abból pedig a felmelegedés.",
+        "search": "Az ív minden hosszához tehát pontosan egy felmelegedés tartozik. Az oldal ismételt felezéssel keresi meg ezek közül a legkisebbet, és azt a két ívet, amely az Ön felmelegedéséhez illik. Hogy egy lökés elég-e, azt csak aszerint dönti el, hogy messzebb ér-e a kisebb ívnél. Ez ennek az oldalnak az egyszerűsítése.",
+        "compared": "Kerr saját vágányára az oldal 48,6, 33,4 és 37,1 fok biztonságos felmelegedést kap, a zúzottkőtől függően. A jelentésben 48,5, 33,5 és 37 áll.",
+        "left_out": "Nem számoljuk az íves pályát, a már elgörbült helyeket, a vonatokat, a sínleerősítések elcsavarással szembeni ellenállását, az első megcsúszás után gyengébben tartó zúzottkövet és a görbén maradó acélt."
+      },
+      "sweet": {
+        "answer": "Két dolog tartja egyenesen a sínt. Közepes hőmérsékleten rögzítették, ezért a legforróbb nap is csak néhány tíz fokkal tér el ettől. A zúzottkő pedig oldalra is megtartja az aljakat.",
+        "why": "Az ívbe hajló vágány hosszabb lesz, és ettől enyhül a nyomás. Egy bizonyos felmelegedés alatt túl kevés nyomás marad ahhoz, hogy az ívet a zúzottkővel szemben megtartsa. Ebben a modellben ilyenkor nincs olyan hajlott alak, amelyben a vágány megállhatna. Visszarugózik.",
+        "caption": "A görbe legmélyebb pontja alatt csak az egyenes vágány létezik. Ha az Ön vonala fölötte van, két ívet metsz: a lökésnek a kisebbig kell érnie, a vágány pedig a nagyobban áll meg.",
+        "tamped": "Az aláverés fellazítja és újratömöríti a zúzottkövet az aljak alatt. Utána gyengébben tart; az oldal Kerr példája nyomán a felével számol. A kezdeti értékekkel így a biztonságos felmelegedés 50-ről 35 fokra csökken. Ugyanazon a 60 °C-os napon ekkor már egy 13 cm-es lökés is elég. Kerr szerint egyes vasutak nyáron nem végeztek ilyen munkát.",
+        "cold": "Télen minden megfordul. −20 °C-on minden sín 84 t erővel húz. Ilyenkor nem hajolhat ki, de eltörhet. Ezért nem a legforróbb naphoz fektetik le, hanem a középértékhez.",
+        "bound": "A határ egyenes vágányra érvényes, és óvatos: Kerr szerint Karlsruhéban tizenkét fűtött, faaljas kísérleti vágány csak 65 foknál nagyobb felmelegedésnél hajlott ki. Az ívek és a görbe helyek viszont hamarabb engedik kihajolni a vágányt, a vonatok pedig teljesen hiányoznak ebből a modellből. Hogy az összehegesztett vágányok mégis kihajolhatnak, azt Kerr is leírja: Angliában ez 1969 forró nyári napjain három kisikláshoz vezetett.",
+        "ruler": "Egy vonalzót semmi sem tart oldalról, amikor kihajlik. Hogy ott mi számít, azt itt látja:"
+      },
+      "symbols": {
+        "dL": "mennyivel lesz hosszabb a szabad sín",
+        "alpha": "az acél nyúlása méterenként és fokonként, 1,15 · 10⁻⁵",
+        "L": "a sín hossza lefektetéskor",
+        "dT": "felmelegedés a lefektetési hőmérséklet fölé",
+        "N": "nyomás a két sínben együtt, amíg a vágány egyenes",
+        "E": "az acél merevsége (Young-modulus)",
+        "A": "a két sín együttes keresztmetszete",
+        "b": "az a szakasz a szabad végnél, amelyen a vágány mozog",
+        "u": "mennyit csúszik ki a szabad vég",
+        "r": "a zúzottkő tartása hosszában, a vágány méterenként",
+        "p": "a zúzottkő tartása oldalra, a vágány méterenként",
+        "P": "az ívben megmaradó nyomás",
+        "D": "mennyivel csökkent a nyomás az ívben",
+        "v": "az ív legnagyobb kitérése",
+        "I": "az alak merevsége oldalirányú hajlításra, két sín (másodrendű nyomaték)",
+        "half": "az ív egyik felének hossza"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "longrail_dL": "mennyivel lesz hosszabb a szabad sín",
+        "longrail_alpha": "az acél nyúlása méterenként és fokonként, 1,15 · 10⁻⁵",
+        "longrail_L": "a sín hossza lefektetéskor",
+        "longrail_dT": "felmelegedés a lefektetési hőmérséklet fölé",
+        "longrail_N": "nyomás a két sínben együtt, amíg a vágány egyenes",
+        "longrail_E": "az acél merevsége (Young-modulus)",
+        "longrail_A": "a két sín együttes keresztmetszete",
+        "longrail_b": "az a szakasz a szabad végnél, amelyen a vágány mozog",
+        "longrail_r": "a zúzottkő tartása hosszában, a vágány méterenként",
+        "longrail_p": "a zúzottkő tartása oldalra, a vágány méterenként",
+        "longrail_P": "az ívben megmaradó nyomás",
+        "longrail_D": "mennyivel csökkent a nyomás az ívben",
+        "longrail_v": "az ív legnagyobb kitérése",
+        "longrail_I": "az alak merevsége oldalirányú hajlításra, két sín (másodrendű nyomaték)",
+        "longrail_half": "az ív egyik felének hossza",
+        "longrail_least": "a legkisebb felmelegedés, amelynél egy ív megállhat"
+      },
+      "cases": {
+        "longrail": {
+          "growth": {
+            "title": "Egy kilométer, 35 fokkal melegebben: 40,25 cm",
+            "setting": "25 °C-on lefektetve, most 60 °C.",
+            "reads": "Mennyivel lenne hosszabb egy kilométernyi szabad sín.",
+            "why": "A tágulást ellenőrzi, amelyből minden kiindul.",
+            "step": "Kerr szerint fokonként 1,15 · 10⁻⁵. Szorozva 100 000 cm-rel és 35 fokkal 40,25 cm."
+          },
+          "force": {
+            "title": "A nyomás Kerr vágányában: 202 t",
+            "setting": "Kerr vágánya (132 RE), 50 fokkal a lefektetési hőmérséklet fölött.",
+            "reads": "A két sín együttes nyomása, súlyként.",
+            "why": "Az erőt Kerr saját példáján ellenőrzi. Ő egész tonnára kerekít, az oldal 201,8-at kap."
+          },
+          "ends": {
+            "title": "A mozgó vég: 252 m",
+            "setting": "Kerr vágánya (132 RE), 50 fokkal a lefektetési hőmérséklet fölött, a zúzottkő hosszában 7,8 kN/m.",
+            "reads": "A szabad végtől milyen távolságig mozog a vágány.",
+            "why": "Azt ellenőrzi, hogy a hosszú vágány közepe áll. Kerrnél 252 m, az oldalon 252,2."
+          },
+          "settled": {
+            "title": "Bolygatatlan zúzottkő: 48,5 fokig biztonságos",
+            "setting": "Kerr vágánya (132 RE), 50 fokkal a lefektetési hőmérséklet fölött, a zúzottkő oldalra 11,8 kN/m, hosszában 9,8 kN/m.",
+            "reads": "Az a felmelegedés, amely alatt nincs olyan ív, amelyben a vágány megállhat.",
+            "why": "Azt a határt ellenőrzi, amelyről ez az oldal szól. Kerr egy görbéről olvassa le, az oldal 48,6-ot kap. Egy százalék az engedett eltérés."
+          },
+          "tamped": {
+            "title": "Frissen aláverve: már csak 33,5 fok",
+            "setting": "Kerr vágánya (132 RE), 50 fokkal a lefektetési hőmérséklet fölött, a zúzottkő oldalra 5,9 kN/m, hosszában 4,9 kN/m.",
+            "reads": "Az a felmelegedés, amely alatt nincs olyan ív, amelyben a vágány megállhat.",
+            "why": "Ugyanaz az ellenőrzés feleannyira szilárd zúzottkővel. Az oldal 33,4-et kap, az engedett eltérés megint egy százalék."
+          },
+          "bow": {
+            "title": "Kihajolva: oldalanként 32 cm",
+            "setting": "Kerr vágánya (132 RE), 50 fokkal a lefektetési hőmérséklet fölött, a zúzottkő oldalra 8,8 kN/m, hosszában 9,8 kN/m.",
+            "reads": "Mennyire áll ki a vágány a kihajlás után.",
+            "why": "A két ív közül a nagyobbat ellenőrzi. Az oldal 31,8 cm-t kap; két százalék az engedett eltérés, mert Kerr egész centimétert ad meg."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "taxinumbers": {
+      "view": "Taxis vus avec les numéros {{numbers}}, au-dessous leurs numéros sur une ligne et les estimations en barres",
+      "view_towns": "Ce que quatre règles estiment dans {{towns}} villes de {{taxis}} taxis chacune",
+      "view_gaps": "Les écarts entre les numéros vus et leur moyenne",
+      "rules": {
+        "largest": "plus grand numéro seul",
+        "twice": "double de la moyenne − 1",
+        "ends": "plus grand + plus petit − 1",
+        "gap": "plus grand + écart moyen"
+      },
+      "bars": {
+        "largest": "Plus grand numéro : {{value}}",
+        "guess": "Votre estimation : {{value}}",
+        "rule": "Plus grand numéro + écart moyen : {{value}}",
+        "fleet": "Taxis dans la ville : {{value}}"
+      },
+      "at": {
+        "town": "Vous arrivez dans une ville inconnue. Ses taxis sont numérotés à partir de 1, sans trou. Quelques-uns passent devant vous et vous notez leurs numéros.",
+        "question": "Vous n’en savez pas plus. Combien de taxis la ville a-t-elle ?"
+      },
+      "play": {
+        "title": "Voir des taxis et estimer",
+        "hint": "Estimez d’abord vous-même, puis demandez la réponse. Chaque ville a de 100 à 999 taxis.",
+        "more": "Encore un taxi",
+        "town": "Autre ville",
+        "caption": "Les points sur la ligne sont les numéros vus. Les barres sont à la même échelle.",
+        "guess": "Votre estimation",
+        "seen": "Taxis vus",
+        "own": "Vos propres numéros",
+        "own_hint": "Des numéros de votre ville, séparés par des virgules. Laissez vide pour la ville inventée. Rien n’est enregistré ni envoyé.",
+        "own_wrong": "Au plus {{most}} nombres entiers de 1 à {{highest}}, s’il vous plaît.",
+        "limit": "S’il y avait plus de {{limit}} taxis, le plus grand numéro vu serait aussi petit dans moins d’un cas sur 20.",
+        "status": {
+          "start": "Taxis vus : {{seen}}. Plus grand numéro : {{largest}}. Combien y en a-t-il ?",
+          "low": "Votre estimation est trop petite : vous avez déjà vu le taxi {{largest}}.",
+          "shown": "Taxis dans la ville : {{fleet}}. Votre estimation s’écarte de {{yours}}, la règle de {{rule}}.",
+          "own": "Taxis vus : {{seen}}. Plus grand numéro : {{largest}}. La règle estime {{estimate}}."
+        }
+      },
+      "figures": {
+        "largest": "Plus grand numéro",
+        "gap": "Écart moyen",
+        "estimate": "Estimation de la règle",
+        "fleet": "Taxis dans la ville",
+        "limit": "Limite supérieure"
+      },
+      "towns": {
+        "title": "Mille villes à la fois",
+        "hint": "Ici, le nombre de taxis est connu, le même dans chaque ville. On voit ainsi quelle règle estime bien.",
+        "caption": "Plus une barre est haute, plus cette estimation est sortie souvent. En tirets : le vrai nombre. Ø est la moyenne des estimations, ± leur erreur typique.",
+        "taxis": "Taxis dans chaque ville",
+        "met": "Vus dans chaque ville",
+        "miss": "Erreur typique de la règle de l’écart, calculée",
+        "impossible": "Double de la moyenne inférieur à un numéro vu"
+      },
+      "sweet": {
+        "answer": "Prenez le plus grand numéro et ajoutez l’écart moyen. Des quatre règles de cette page, c’est celle qui a la plus petite erreur typique sur beaucoup de villes, à partir de deux taxis vus. Dans une ville donnée, une autre peut tomber plus près : avec 500 taxis et cinq vus, c’est le cas du plus grand numéro seul plus d’une fois sur trois.",
+        "gaps": "Chaque barre montre combien de numéros manquent au-dessous d’un taxi vu. La ligne en tirets est leur moyenne. La dernière barre est l’écart estimé au-dessus du plus grand numéro.",
+        "why": "Les numéros vus découpent la rangée en écarts. Lequel sera grand et lequel petit, c’est le hasard, et aucun n’est favorisé. L’écart au-dessus du plus grand numéro, celui qu’on ne voit pas, est donc en moyenne aussi grand que les autres.",
+        "small": "Les numéros plus petits n’y jouent aucun rôle. Tous les écarts ensemble font toujours le plus grand numéro moins le nombre de taxis vus, où que soient les autres.",
+        "compare": "Le double de la moyenne moins 1 est juste en moyenne lui aussi, mais se disperse davantage : avec 500 taxis et cinq vus, il s’écarte typiquement de 129 au lieu de 84. Et parfois il est impossible : dans 226 des 1000 premières villes, il était inférieur à un numéro déjà vu. Le plus grand numéro seul n’est jamais trop grand, mais le plus souvent trop petit.",
+        "chart": "L’erreur typique avec {{taxis}} taxis, selon le nombre de taxis vus. Le deuxième et le troisième taxi aident déjà beaucoup.",
+        "miss": "erreur typique",
+        "seen": "taxis vus"
+      },
+      "model": {
+        "intro": "Dans ce modèle, les taxis portent les numéros 1 à N. Chacun a la même probabilité d’être le prochain qu’on voit. Un taxi déjà connu ne compte pas une seconde fois.",
+        "expected": "Voilà la taille moyenne du plus grand numéro vu. Les numéros vus divisent la rangée en k + 1 écarts, tous égaux en moyenne. Avec 500 taxis et cinq vus, cela donne 417,5.",
+        "rule": "Résolu pour N : au plus grand numéro s’ajoute l’écart moyen au-dessous. Dans la première ville, cela fait 514 + 102 = 616 après cinq taxis. En réalité, elle en a 556. En moyenne sur beaucoup de villes, la règle est exactement juste dans ce modèle.",
+        "spread": "Voilà de combien la règle s’écarte typiquement. Avec 500 taxis, c’est 84 après cinq taxis vus et 45 après dix.",
+        "limit": "À gauche se trouve la probabilité que, dans une ville de N taxis, tous les numéros vus soient au plus m. Le plus grand N pour lequel elle vaut encore au moins 1/20 est la limite supérieure. Dans la première ville, c’est 934 après cinq taxis. Le vrai nombre la dépasse dans une ville sur vingt au plus.",
+        "history": "Le problème est connu sous le nom de « German tank problem », le problème des chars allemands. Pendant la Seconde Guerre mondiale, les Alliés ont estimé à partir de numéros de série combien de chars l’Allemagne construisait par mois. Après la guerre, on a pu comparer avec les registres allemands :",
+        "sober": "Les numéros de série ne tombaient pas juste non plus : pour juin 1940, ils donnaient 47 chars de trop. Mais le renseignement habituel annonçait un peu plus de huit fois le nombre réel. Et le vrai travail était plus pénible qu’ici : les numéros des boîtes de vitesses se suivaient sans interruption, mais ceux des châssis avaient des trous entre les modèles.",
+        "turing": "Alan Turing et Andrew Gleason ont discuté du problème avec des taxis dans un restaurant de Washington en 1942. C’est ce que rapporte Cory Simon dans un article de 2023.",
+        "real": "Les vrais taxis ne suivent pas le modèle. Qui se tient toujours à la même station voit souvent les mêmes voitures. Et là où des numéros manquent parce que des taxis ont été abandonnés, la règle estime plutôt le plus grand numéro attribué que le nombre de taxis.",
+        "guess_link": "À quel point beaucoup de gens estiment bien ensemble :",
+        "album_link": "Ici aussi, il s’agit de ce qu’on n’a pas encore vu :"
+      },
+      "computed": {
+        "system": "Il n’y a pas d’équation différentielle ici, seulement du hasard. Un générateur aléatoire au départ fixe tire d’abord le nombre de taxis, de 100 à 999, tous aussi probables, puis un taxi après l’autre. La règle ne connaît pas ces bornes.",
+        "draw": "Le nombre aléatoire choisit une place parmi les numéros pas encore vus. Aucun taxi ne sort donc deux fois.",
+        "towns": "Pour la comparaison, 1000 villes sont tirées. L’erreur typique est la racine de la moyenne des carrés des écarts au vrai nombre. Les courbes de l’astuce ne sont pas tirées au hasard, mais calculées sur tous les échantillons possibles.",
+        "left_out": "Sont laissés de côté : les numéros qui ne commencent pas à 1 ou qui ont des trous, les taxis qu’on voit plus souvent que d’autres, et tout ce qu’on sait déjà de la ville."
+      },
+      "history": {
+        "table": "Chars par mois, estimés et selon les registres",
+        "month": "Mois",
+        "numbers": "Numéros de série",
+        "agents": "Renseignement habituel",
+        "records": "Registres allemands"
+      },
+      "symbols": {
+        "N": "nombre de taxis dans la ville",
+        "k": "nombre de taxis vus",
+        "m": "plus grand numéro vu",
+        "guess": "estimation de N",
+        "Em": "moyenne du plus grand numéro sur tous les échantillons",
+        "sigma": "erreur typique de la règle (écart type)",
+        "z": "place parmi les numéros pas encore vus",
+        "j": "nombre de taxis déjà vus",
+        "u": "nombre aléatoire de 0 à moins de 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "taxinumbers": {
+          "four": {
+            "title": "Quatre numéros donnent 74",
+            "setting": "Vos propres numéros : 19, 40, 42 et 60.",
+            "reads": "Le plus grand numéro plus l’écart moyen au-dessous.",
+            "why": "Vérifie la règle sur un exemple publié. À la main : 60 + 60/4 − 1 = 74."
+          },
+          "column": {
+            "title": "Cinq numéros donnent environ 109",
+            "setting": "Vos propres numéros : 20, 31, 43, 78 et 92.",
+            "reads": "Le Guardian retranche le 1 avant de multiplier, la règle de la page seulement après.",
+            "why": "Vérifie la règle sur la formule d’un journal. À la main : 91 · 6/5 = 109,2, sur la page 92 · 6/5 − 1 = 109,4. 0,3 % sont permis, car les formules diffèrent de 1/k."
+          },
+          "limit": {
+            "title": "Plus de 165 taxis sont peu probables",
+            "setting": "Vos propres numéros : 20, 31, 43, 78 et 92.",
+            "reads": "Avec cinq taxis, la limite est à 1,82 fois le plus grand numéro.",
+            "why": "Vérifie la limite supérieure. À la main : 92/0,05^(1/5) = 167,5. La source calcule comme si on pouvait voir un taxi deux fois et trouve donc un peu plus. 2 % sont permis."
+          },
+          "largest": {
+            "title": "Le plus grand numéro vaut 417,5 en moyenne",
+            "setting": "Mille villes de 500 taxis, cinq vus dans chacune.",
+            "reads": "En moyenne, le plus grand de k numéros atteint la part k/(k + 1) de la rangée.",
+            "why": "Vérifie de combien le plus grand numéro seul est trop bas. À la main : 5 · 501/6 = 417,5."
+          },
+          "spread": {
+            "title": "La règle s’écarte typiquement de 84,2",
+            "setting": "Mille villes de 500 taxis, cinq vus dans chacune.",
+            "reads": "L’écart type de l’estimation, d’après le tableau de Johnson.",
+            "why": "Vérifie l’erreur calculée de la règle de l’écart. À la main : √(495 · 501/35) = 84,2."
+          },
+          "thousand": {
+            "title": "En moyenne sur mille villes, c’est juste",
+            "setting": "Mille villes de 500 taxis, cinq vus dans chacune.",
+            "reads": "L’estimation est tantôt trop haute, tantôt trop basse, mais juste en moyenne.",
+            "why": "Vérifie les villes tirées au hasard. La moyenne de 1000 estimations varie elle-même de 84,2/√1000 = 2,7. Le triple est permis, soit 1,6 %."
+          }
+        }
+      },
+      "symbols": {
+        "taxinumbers_guess": "estimation du nombre de taxis",
+        "taxinumbers_N": "nombre de taxis dans la ville",
+        "taxinumbers_m": "plus grand numéro vu",
+        "taxinumbers_k": "nombre de taxis vus",
+        "taxinumbers_column": "estimation selon la formule du journal",
+        "taxinumbers_limit": "limite supérieure du nombre de taxis",
+        "taxinumbers_Em": "moyenne du plus grand numéro",
+        "taxinumbers_sigma": "erreur typique de la règle",
+        "taxinumbers_Eguess": "moyenne de l’estimation sur tous les échantillons"
+      }
+    }
+  }
+}

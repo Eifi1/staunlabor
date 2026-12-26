@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "hydrogenstore": {
+      "view_way": "Ein Strom aus drei Kilowattstunden fliesst nach unten durch den Wasserstoffspeicher und verliert bei jedem Schritt einen Seitenarm",
+      "view_cost": "Die Kosten einer gelieferten Kilowattstunde aus drei Speichern, aufgetragen über den Stunden, die der Speicher reicht",
+      "view_back": "Was Batterie, Speichersee und Wasserstoff von drei Kilowattstunden zurückgeben",
+      "view_build": "Die Baukosten der drei Speicher, aufgetragen über den Stunden, die sie reichen",
+      "stores": {
+        "battery": "Batterie",
+        "lake": "Speichersee",
+        "hydrogen": "Wasserstoff"
+      },
+      "view": {
+        "wind": "Wind: {{energy}}",
+        "store": "als Wasserstoff: {{energy}}",
+        "back": "zurück: {{energy}}",
+        "rectifier": "Elektronik",
+        "splitting": "Wasser zerlegen",
+        "squeezing": "Zusammenpressen",
+        "cell": "Brennstoffzelle",
+        "inverter": "Elektronik"
+      },
+      "chart": {
+        "cost": "Kosten pro gelieferter kWh (ct)",
+        "build": "Baukosten pro kW (US-Dollar)",
+        "hours": "Stunden, die der Speicher reicht"
+      },
+      "at": {
+        "detour": "An windigen Tagen gibt es manchmal mehr Strom, als gerade jemand braucht. Eine Möglichkeit, ihn aufzuheben: Man zerlegt damit Wasser, presst den Wasserstoff in einen Hohlraum tief im Salz und macht bei Flaute mit einer Brennstoffzelle wieder Strom daraus.",
+        "page": "Hier schicken Sie drei Kilowattstunden auf diesen Umweg und vergleichen ihn mit einer Batterie und einem Speichersee, in den man mit dem Strom Wasser hinaufpumpt."
+      },
+      "play": {
+        "title": "Drei Kilowattstunden auf dem Umweg",
+        "hint": "Starten Sie den Weg vom Wind bis zur Steckdose. Mit den Reglern verändern Sie jeden Schritt und die Aufgabe des Speichers.",
+        "caption": "Die Breite zeigt die Energie. Die Seitenarme sind Verluste in kWh, sie werden zu Wärme. Die Höhe hat keine Bedeutung.",
+        "cost_caption": "Beide Achsen wachsen in Zehnerschritten. Der senkrechte Strich zeigt die eingestellten Stunden, oben stehen die Kosten dort. Preise von 2021 in US-Cent, vereinfacht gerechnet.",
+        "night": "Jede Nacht",
+        "lull": "Lange Flaute",
+        "electrolyser": "Wirkungsgrad Elektrolyse",
+        "electrolyser_hint": "So viel von der Energie steckt nach dem Zerlegen des Wassers im Wasserstoff. Ein Bericht für das US-Energieministerium rechnet mit 72.5 %.",
+        "squeeze_kwh_kg": "Strom fürs Zusammenpressen",
+        "squeeze_kwh_kg_hint": "Der Bericht rechnet mit 5 kWh pro Kilogramm bis 200 bar. An Tankstellen mass man 1.7 bis 6.4 kWh, Verflüssigen braucht meist 10 bis 13 kWh.",
+        "cell": "Wirkungsgrad Brennstoffzelle",
+        "cell_hint": "So viel von der Energie des Wasserstoffs wird wieder Strom, der Rest wird Wärme. Der Bericht rechnet mit 50.7 %.",
+        "electronics": "Elektronik, je Richtung",
+        "electronics_hint": "Netz und Anlage brauchen verschiedene Spannungen und Stromarten. Beim Hinein und beim Hinaus bleibt je dieser Anteil übrig.",
+        "hours": "So lange reicht der Speicher",
+        "hours_hint": "So viele Stunden gibt der volle Speicher ein Kilowatt. Eine Nacht hat etwa 10 h, zwei Wochen haben 336 h.",
+        "fills": "Füllungen im Jahr",
+        "fills_hint": "So oft wird der Speicher gefüllt und geleert. Je öfter, desto besser verteilen sich die Baukosten.",
+        "price_ct": "Preis des Windstroms",
+        "price_ct_hint": "So viel kostet der Strom, mit dem der Speicher gefüllt wird. Bei 0 schaden die Verluste kaum noch, sie kosten nur Zeit.",
+        "back": "Zurück von 3 kWh",
+        "share": "Anteil, der zurückkommt",
+        "mass": "Wasserstoff aus 3 kWh",
+        "battery": "Baukosten für 1 kW: Batterie",
+        "lake": "Baukosten für 1 kW: Speichersee",
+        "hydrogen": "Baukosten für 1 kW: Wasserstoff",
+        "status": {
+          "start": "Drei Kilowattstunden Windstrom stehen bereit.",
+          "in": "Der Strom zerlegt Wasser, ein Kompressor presst den Wasserstoff zusammen.",
+          "stored": "{{hydrogen}} kWh liegen jetzt im Speicher, in {{grams}} g Wasserstoff.",
+          "out": "Die Brennstoffzelle macht aus dem Wasserstoff wieder Strom.",
+          "done": "Von 3 kWh Windstrom kommen {{back}} kWh zurück, das sind {{share}} %."
+        }
+      },
+      "verdict": {
+        "battery": "Am günstigsten ist hier die Batterie: {{ct}} ct pro gelieferter Kilowattstunde.",
+        "lake": "Am günstigsten ist hier der Speichersee: {{ct}} ct pro gelieferter Kilowattstunde.",
+        "hydrogen": "Am günstigsten ist hier der Wasserstoff: {{ct}} ct pro gelieferter Kilowattstunde.",
+        "from": "Bei so vielen Füllungen ist Wasserstoff im Modell ab {{hours}} h dauerhaft der günstigste Speicher.",
+        "never": "Bei diesen Werten ist Wasserstoff auch für 1000 h nicht der günstigste Speicher.",
+        "pressed": "Laden und Leeren brauchen Zeit. Gerechnet wird darum mit so vielen Füllungen im Jahr: Batterie {{battery}}, Speichersee {{lake}}, Wasserstoff {{hydrogen}}."
+      },
+      "model": {
+        "intro": "Ein Speicher hat zwei Preise: die Energie, die unterwegs verloren geht, und das Geld, das sein Bau kostet. Beim Wasserstoff ist der erste hoch, der zweite hängt davon ab, wie lange der Speicher reichen soll.",
+        "trip": "Oben steht der Strom, den ein Kilogramm Wasserstoff zurückgibt, unten der Strom, den es gekostet hat: fürs Zerlegen des Wassers und fürs Zusammenpressen. Die Elektronik nimmt zweimal ihren Teil. Mit den Werten vom Anfang der Seite bleiben 31 %.",
+        "build": "Ein Speicher für ein Kilowatt kostet einen festen Teil für die Maschinen und für jede Stunde, die er länger reicht, einen Teil mehr. Beide Teile stammen aus je zwei Gesamtpreisen im selben Bericht.",
+        "cost": "Jedes Jahr ist ein fester Anteil der Baukosten zu zahlen. Er verteilt sich auf alle Kilowattstunden, die der Speicher im Jahr liefert. Dazu kommt der eingekaufte Strom: Wer nur 31 % zurückbekommt, muss für jede Kilowattstunde gut drei kaufen."
+      },
+      "computed": {
+        "numbers": "Alle Preise und Verluste stammen aus einem Bericht für das US-Energieministerium von 2022, für Anlagen von 100 MW mit Preisen von 2021. Die Batterie gibt dort 83 % zurück, der Speichersee 80 %.",
+        "rate": "Diesen Anteil zahlt man jedes Jahr, damit der Bau nach 20 Jahren samt Zinsen bezahlt ist. Bei 6.52 % Zins sind es 9.1 % im Jahr.",
+        "fills": "Mehr Füllungen passen nicht in ein Jahr, wenn der Speicher mit derselben Leistung lädt, mit der er liefert. Der Wasserstoff lädt dann gut dreimal so lange, wie er liefert. Von 365 Nächten zu 10 h schafft er 208.",
+        "search": "Der Computer rechnet das für viele Dauern zwischen 1 und 1000 h aus und sucht, ab welcher der Wasserstoff günstiger bleibt als die beiden anderen. Wo eine Kurve im Diagramm knickt, ist das Jahr für diesen Speicher voll.",
+        "report": "Das Modell schont den Wasserstoff. Für zehn Stunden kommt der Bericht selbst auf 35 ct pro Kilowattstunde, das Modell auf 23. Der Bericht zählt auch Ersatz für verbrauchte Zellen, Unterhalt, Steuern und die Bauzeit.",
+        "left_out": "Nicht gerechnet sind ausserdem: Lecks, die langsame Selbstentladung der Batterie, die Nutzung der Abwärme und ob es am Ort überhaupt ein Tal für einen See oder Salz für einen Hohlraum gibt."
+      },
+      "sweet": {
+        "answer": "Gut zwei Drittel gehen verloren. Von drei Kilowattstunden Windstrom kommen über den Wasserstoff 0.93 zurück, aus einer Batterie 2.48, aus einem Speichersee 2.40.",
+        "back_caption": "Was von 3 kWh zurückkommt, mit den Werten vom Anfang der Seite.",
+        "steps": "Kein einzelner Schritt ist schuld. Das Zerlegen des Wassers kostet 0.73 kWh, das Zusammenpressen 0.24, die Brennstoffzelle 0.94, die Elektronik 0.16. Jeder Schritt nimmt seinen Teil. Auch ganz ohne Zusammenpressen kämen nur 34 % zurück.",
+        "why": "Warum denkt man trotzdem daran? Ein Speicher besteht aus Maschinen, die Strom umwandeln, und aus Platz, an dem die Energie liegt. Beim Wasserstoff kosten die Maschinen viel, rund 2897 Dollar pro Kilowatt, der Platz aber fast nichts: 6 Dollar pro Kilowattstunde. Beim Speichersee sind es 2000 und 63 Dollar, bei der Batterie 193 und 337.",
+        "build_caption": "Was der Bau eines Speichers für ein Kilowatt kostet. Die Linie der Batterie läuft oben aus dem Bild.",
+        "lull": "Jede Nacht zehn Stunden: Da gewinnt im Modell der Speichersee mit 10 ct pro Kilowattstunde vor der Batterie mit 12 und dem Wasserstoff mit 23. Zwei Wochen Flaute, zweimal im Jahr: Da kostet die Kilowattstunde aus Wasserstoff 75 ct, aus dem See 3.17 Dollar und aus der Batterie 15.36 Dollar.",
+        "when": "Im Modell muss es dafür nicht Wochen still sein. Braucht man den Speicher nur zweimal im Jahr, ist Wasserstoff ab 16 h am günstigsten. Arbeitet er ohne Pause, zählt der verlorene Strom mehr, und es dauert bis 114 h, fast fünf Tage. Der Bericht, aus dem die Preise stammen, zählt auch Unterhalt und verbrauchte Zellen. Bei ihm ist der See ohne Pause bei 100 h noch deutlich günstiger, rund 30 gegen 38 ct. So gerechnet lohnt sich Wasserstoff erst bei noch längerer Dauer. Für Grossbritannien, das Dutzende Terawattstunden aufheben müsste, hält die Royal Society Batterien für unbezahlbar und den Platz für Speicherseen für viel zu klein.",
+        "electrolysis": "Wie Strom Wasser zerlegt:",
+        "fuelcell": "Wie eine Brennstoffzelle daraus wieder Strom macht:",
+        "reservoir": "Wie ein Speichersee arbeitet:",
+        "lithium": "Was in der Batterie geschieht:"
+      },
+      "symbols": {
+        "eta": "Anteil des Stroms, der zurückkommt",
+        "etau": "Anteil, den die Elektronik je Richtung übrig lässt, 0.96",
+        "H": "Energie von einem Kilogramm Wasserstoff (Brennwert), 39.4 kWh",
+        "etaz": "Wirkungsgrad der Brennstoffzelle",
+        "etae": "Wirkungsgrad der Elektrolyse",
+        "w": "Strom, um ein Kilogramm zusammenzupressen",
+        "B": "Baukosten für ein Kilowatt Leistung",
+        "a": "Kosten der Maschinen",
+        "b": "Kosten für jede Kilowattstunde Platz",
+        "h": "Stunden, die der volle Speicher reicht",
+        "n": "Füllungen im Jahr",
+        "r": "Anteil der Baukosten, der jedes Jahr zu zahlen ist",
+        "c": "Kosten einer gelieferten Kilowattstunde",
+        "p": "Preis des eingekauften Stroms",
+        "i": "Zins pro Jahr, 0.0652",
+        "N": "Jahre, bis der Bau bezahlt ist, 20"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hydrogenstore_eta": "Anteil des Stroms, der zurückkommt",
+        "hydrogenstore_etau": "Anteil, den die Elektronik je Richtung übrig lässt, 0.96",
+        "hydrogenstore_H": "Energie von einem Kilogramm Wasserstoff (Brennwert), 39.4 kWh",
+        "hydrogenstore_etaz": "Wirkungsgrad der Brennstoffzelle",
+        "hydrogenstore_etae": "Wirkungsgrad der Elektrolyse",
+        "hydrogenstore_w": "Strom, um ein Kilogramm zusammenzupressen",
+        "hydrogenstore_B": "Baukosten für ein Kilowatt Leistung",
+        "hydrogenstore_a": "Kosten der Maschinen",
+        "hydrogenstore_b": "Kosten für jede Kilowattstunde Platz",
+        "hydrogenstore_h": "Stunden, die der volle Speicher reicht",
+        "hydrogenstore_n": "Füllungen im Jahr",
+        "hydrogenstore_r": "Anteil der Baukosten, der jedes Jahr zu zahlen ist",
+        "hydrogenstore_p": "Preis des eingekauften Stroms",
+        "hydrogenstore_i": "Zins pro Jahr, 0.0652",
+        "hydrogenstore_N": "Jahre, bis der Bau bezahlt ist, 20",
+        "hydrogenstore_m": "Wasserstoff für eine gelieferte Kilowattstunde",
+        "hydrogenstore_aHS": "Kosten der Maschinen: Wasserstoff, Speichersee",
+        "hydrogenstore_bHS": "Kosten für jede Kilowattstunde Platz: Wasserstoff, Speichersee",
+        "hydrogenstore_etaHS": "Anteil des Stroms, der zurückkommt: Wasserstoff, Speichersee"
+      },
+      "cases": {
+        "hydrogenstore": {
+          "trip": {
+            "title": "Hin und zurück: 31 %",
+            "setting": "Die Werte vom Anfang der Seite.",
+            "reads": "Der Anteil des Stroms, der zurückkommt.",
+            "why": "Prüft die ganze Kette gegen den Bericht, aus dem ihre Glieder stammen. Er rundet auf zwei Stellen."
+          },
+          "fuel": {
+            "title": "52 g Wasserstoff pro Kilowattstunde",
+            "setting": "Die Werte vom Anfang der Seite.",
+            "reads": "Der Wasserstoff für eine gelieferte Kilowattstunde.",
+            "why": "Prüft den Rückweg für sich: Brennstoffzelle und Elektronik."
+          },
+          "royal": {
+            "title": "Die Royal Society: 40.7 %",
+            "setting": "Elektrolyse 74 %, Brennstoffzelle 55 %, wie die Quelle sie angibt; nichts fürs Zusammenpressen und die Elektronik.",
+            "reads": "Der Anteil des Stroms, der zurückkommt.",
+            "why": "Eine zweite Quelle mit Annahmen für 2050. Sie bezieht ihre beiden Anteile auf den Heizwert des Wasserstoffs, die Seite ihre auf den höheren Brennwert. Einzeln darf man sie darum nicht vergleichen. Nur ihr Produkt, 40.7 %, hängt nicht davon ab. Auch so geht mehr als die Hälfte verloren."
+          },
+          "lake": {
+            "title": "Ein See für einen Tag: 143 Dollar",
+            "setting": "Der Speicher reicht 24 h.",
+            "reads": "Die Baukosten des Speichersees, geteilt durch 24 h.",
+            "why": "Das Modell legt eine Gerade durch die Preise für 10 und 100 h. Dieser Preis dazwischen prüft, ob das erlaubt ist: Es trifft ihn auf 2 % genau."
+          },
+          "annuity": {
+            "title": "Zwanzig Raten zu 9.1 %",
+            "setting": "Die Werte vom Anfang der Seite.",
+            "reads": "Der Anteil der Baukosten, der jedes Jahr zu zahlen ist.",
+            "why": "Prüft die Formel für die Jahresrate auf einem anderen Weg.",
+            "step": "Eine Zahlung in k Jahren ist heute um den Zins aus k Jahren weniger wert. Zwanzig gleiche Raten müssen heute zusammen die Baukosten wert sein. Jede ist also eins geteilt durch die Summe der zwanzig Abschläge."
+          },
+          "pays": {
+            "title": "Ab 16 h lohnt sich der Umweg",
+            "setting": "Zwei Wochen Flaute, zwei Füllungen im Jahr, Strom zu 3 ct.",
+            "reads": "Die Stunden, ab denen Wasserstoff der günstigste Speicher ist.",
+            "why": "Der Computer sucht diese Stelle durch Probieren. Von Hand findet man sie mit einer Gleichung.",
+            "step": "Die Kosten einer Kilowattstunde aus dem See und aus dem Wasserstoff gleichsetzen und nach den Stunden auflösen. Die Batterie ist dort schon teurer. Der Vergleich gilt, solange das Jahr für alle Füllungen reicht."
+          }
+        }
+      }
+    }
+  }
+}

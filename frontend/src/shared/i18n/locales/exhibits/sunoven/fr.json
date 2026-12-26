@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "sunoven": {
+      "at": {
+        "dish": "Une parabole brillante regarde le soleil. Au-dessus de son centre se trouve une casserole noire avec un litre d’eau, là où le miroir envoie toute la lumière.",
+        "page": "Ici, le temps passe plus vite. Vous choisissez le miroir, le soleil et l’eau, et vous pouvez mettre le miroir à l’ombre à tout moment. La page calcule ; ce n’est pas un mode d’emploi pour en construire un."
+      },
+      "view_scene": "Une parabole en coupe qui renvoie les rayons du soleil vers une casserole, avec un thermomètre à côté",
+      "view_warming": "La température de l’eau au fil des minutes",
+      "view_balance": "Ce qui entre dans la casserole et ce qu’elle perd, selon sa température",
+      "scene": {
+        "in": "Vers la casserole : {{power}}",
+        "out": "Reperdu : {{power}}"
+      },
+      "chart": {
+        "water": "Eau, °C",
+        "minutes": "Minutes",
+        "in": "Entre : {{power}}",
+        "out": "Se perd : {{loss}} W par degré au-dessus de l’air",
+        "pot": "Température de la casserole, °C"
+      },
+      "play": {
+        "title": "Mettez l’eau à chauffer",
+        "hint": "Laissez le temps passer. Puis réduisez le miroir jusqu’à ce que l’eau ne bouille plus. Chaque changement repart avec de l’eau froide.",
+        "cover": "Mettre à l’ombre",
+        "uncover": "Au soleil",
+        "caption": "Miroir et casserole à la même échelle. Plus le soleil est fort, plus les rayons sont marqués.",
+        "chart_caption": "Pâle : toujours au soleil. Vif : votre essai. En tirets : 100 °C. Le soleil garde la même force, même pendant des heures.",
+        "dish_m": "Miroir, diamètre",
+        "dish_m_hint": "L’ouverture de la parabole. Deux fois plus large, elle capte quatre fois plus de lumière.",
+        "sun_w_m2": "Soleil",
+        "sun_w_m2_hint": "Le soleil direct sur une surface tournée droit vers lui. Le miroir ne peut pas concentrer la lumière du ciel.",
+        "water_kg": "Eau",
+        "water_kg_hint": "Un kilogramme, c’est un litre. La casserole reste la même.",
+        "share": "Part de la lumière dans la casserole",
+        "share_hint": "La part de la lumière reçue par le miroir qui devient chaleur dans la casserole. Un miroir terne ou mal orienté fait moins. 0,42 a été mesuré en 1991 sur un autre cuiseur ; un second n’a atteint qu’environ 0,23. Il faut alors 66 min pour le litre avec le miroir de 1 m.",
+        "loss_w_k": "Perte par degré",
+        "loss_w_k_hint": "Ce que la casserole perd pour chaque degré au-dessus de l’air. 0,92 W/K a été mesuré sur une casserole avec couvercle ; le vent l’augmente.",
+        "air_c": "Air",
+        "air_c_hint": "L’eau est aussi à cette température au départ.",
+        "sunlight": "Lumière sur le miroir",
+        "net": "Reste à la casserole",
+        "kj": "Chaleur dans l’eau",
+        "boil": "Bout, à partir du froid, après",
+        "boil_never": "ne bout jamais",
+        "hottest": "Température maximale si rien ne bouillait",
+        "hottest_more": "plus de 160 °C",
+        "least": "Plus petit miroir qui y arrive",
+        "status": {
+          "shade_cold": "À l’ombre : l’eau reste aussi froide que l’air.",
+          "shade": "À l’ombre : {{water}}, et la casserole refroidit.",
+          "boils": "L’eau bout : {{steam}} g de vapeur par minute.",
+          "will": "Partie froide, l’eau bout après {{minutes}} min.",
+          "never": "Cette eau ne bout jamais : à {{hottest}}, la casserole perd autant qu’elle reçoit."
+        }
+      },
+      "model": {
+        "intro": "Le miroir rassemble la lumière d’une grande surface sur une petite casserole. Ce qui arrive sous forme de chaleur dépend de l’ouverture de la parabole, du soleil et de la qualité du miroir et de la casserole.",
+        "power": "Le soleil multiplié par l’ouverture donne la lumière sur le miroir ; la part utile est la chaleur dans la casserole.",
+        "share": "Sur le miroir d’un mètre tombent 668 W. Avec la part de 0,42, 280 W arrivent dans la casserole, toujours autant, qu’elle soit froide ou chaude. Le 0,42 vient d’un autre cuiseur. Avec 0,23, la valeur d’un second, le litre ne bout qu’après 66 au lieu de 31 min.",
+        "balance": "Ce qui entre, moins ce qui se perd, chauffe l’eau et la casserole. Plus la casserole est chaude par rapport à l’air, plus elle perd : c’est la loi de refroidissement de Newton.",
+        "hottest": "Ici, la perte a rattrapé l’apport : il sort autant qu’il entre, et la casserole ne chauffe plus.",
+        "boil": "Si cette valeur dépasse 100 °C, l’eau bout. Elle reste alors à 100 °C, et le surplus fait de la vapeur. Si elle est en dessous, attendre longtemps n’y change rien."
+      },
+      "computed": {
+        "intro": "L’équation est linéaire, elle a donc une solution toute faite. Rien n’est calculé par petits pas de temps.",
+        "way": "Ce qui manque jusqu’à la température maximale diminue de la même part en des temps égaux. La courbe monte donc d’abord vite, puis de plus en plus lentement.",
+        "time": "C’est le temps qu’il faut à l’eau froide pour atteindre 100 °C. La formule ne vaut que si la température maximale est au-dessus.",
+        "measured": "La perte vient d’un mémoire de master indien de 2019. Un litre d’eau dans une casserole noire y a refroidi à l’ombre de 96 à 55 °C en 100 min. L’ajustement aux 37 mesures donne 0,92 W/K. Le mémoire lui-même trouve cinq fois plus ; il semble avoir pris l’intervalle entre deux mesures, cinq minutes, pour une minute.",
+        "compared": "La part de 0,42 est une valeur mesurée en 1991 que cite le mémoire. Son propre miroir n’a atteint qu’environ 0,23, si l’on suppose un soleil de 435 W/m² ; il faudrait alors ici 66 au lieu de 31 min pour le litre. Dans une autre étude, un litre avec un miroir du même modèle, large de 1,4 m, a atteint 90 °C en 10 à 15 min. Avec 0,42, le modèle est à 94 °C après 12,5 min, avec 0,23 seulement à 63 °C. Les deux mesures ne s’accordent donc pas, et la concordance montre seulement qu’une part d’environ 0,42 est possible.",
+        "hot": "Bien au-dessus de 100 °C, la droite ne convient plus, car une casserole très chaude rayonne beaucoup plus. Dans la casserole vide de ce mémoire, l’air a atteint environ 160 °C. Au-delà, cette page ne donne pas de chiffre.",
+        "left_out": "Sont laissés de côté : le vent et les nuages, la course du soleil, la lumière qui tombe directement sur la casserole et l’ombre qu’elle jette sur le miroir."
+      },
+      "sweet": {
+        "answer": "Oui, si le miroir est assez grand. Il envoie toujours autant de chaleur dans la casserole. Mais plus elle est chaude, plus elle en perd. Ce qui décide, c’est s’il reste quelque chose à 100 °C.",
+        "caption": "Votre cuiseur ci-dessus. L’anneau montre ce que la casserole perd à 100 °C. Si la ligne horizontale est au-dessus, l’eau bout. Le point montre où les lignes se croisent, si c’est en dessous de 160 °C.",
+        "size": "La casserole de cette page perd 74 W à 100 °C. Avec ce soleil et la part de 0,42, un miroir d’un peu plus de 51 cm y suffit. Avec 40 cm, l’eau s’arrête à 69 °C.",
+        "water": "Plus d’eau n’y change rien, c’est seulement plus long : un demi-litre 19 min, quatre litres 100 min.",
+        "hotspot": "Où un miroir concave rassemble sa lumière :",
+        "cooker": "Et comment l’eau dépasse 100 °C :"
+      },
+      "symbols": {
+        "P": "la chaleur que reçoit la casserole",
+        "C": "la chaleur qu’absorbent l’eau et la casserole par degré",
+        "T": "la température de l’eau",
+        "t": "le temps",
+        "k": "la perte par degré au-dessus de l’air",
+        "Ta": "la température de l’air",
+        "T0": "la température de l’eau au départ",
+        "s": "la part de la lumière qui devient chaleur dans la casserole",
+        "G": "le soleil direct sur une surface tournée vers lui",
+        "D": "le diamètre du miroir",
+        "Tmax": "la température maximale si rien ne bouillait",
+        "tb": "le temps jusqu’à l’ébullition"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sunoven_P": "la chaleur que reçoit la casserole",
+        "sunoven_C": "la chaleur qu’absorbent l’eau et la casserole par degré",
+        "sunoven_T": "la température de l’eau",
+        "sunoven_t": "le temps",
+        "sunoven_k": "la perte par degré au-dessus de l’air",
+        "sunoven_Ta": "la température de l’air",
+        "sunoven_T0": "la température de l’eau au départ",
+        "sunoven_Pnet": "ce qui reste à la casserole",
+        "sunoven_Q": "la chaleur dans l’eau",
+        "sunoven_m": "la masse de l’eau",
+        "sunoven_c": "la capacité thermique de l’eau"
+      },
+      "cases": {
+        "sunoven": {
+          "cooling": {
+            "title": "100 minutes à l’ombre : 55,4 °C",
+            "setting": "Un litre d’eau à 96,3 °C, air à 30,8 °C, le miroir à l’ombre, 100 min plus tard.",
+            "reads": "La température de l’eau.",
+            "why": "Vérifie le refroidissement sur une mesure. La perte a été ajustée à la même série ; la comparaison n’est donc pas indépendante."
+          },
+          "ninety": {
+            "title": "Un litre avec 1,4 m de miroir : 90 °C en 10 à 15 min",
+            "setting": "Miroir de 1,4 m, soleil de 850 W/m², un litre à partir de 25 °C, après 12,5 min. L’étude ne donne pour cet essai ni la part de 0,42 ni les 25 °C du début.",
+            "reads": "La température de l’eau.",
+            "why": "Compare le modèle à un essai qui n’a pas servi à ses chiffres. Il est à 81 °C après 10 min et bout avant la 15e minute. Le miroir est du même modèle que celui du mémoire. Avec la part de celui-ci, 0,23, il ne serait qu’à 63 °C après 12,5 min : la comparaison montre seulement qu’une part d’environ 0,42 est possible."
+          },
+          "line": {
+            "title": "La droite de la norme d’essai : 58 W",
+            "setting": "Un cuiseur qui reçoit 86,2 W à froid et perd 0,57 W par degré, 50 degrés au-dessus de l’air. Ici, c’est un miroir de 0,61 m sous 700 W/m².",
+            "reads": "Ce qui reste à la casserole.",
+            "why": "Vérifie que la perte est une droite, comme celle que la norme ajuste à des cuiseurs mesurés. L’exemple est un cuiseur à panneaux, pas une parabole."
+          },
+          "energy": {
+            "title": "Un litre de 25 à 90 °C : 272 kJ",
+            "setting": "Miroir de 1,4 m, soleil de 850 W/m², un litre à partir de 25 °C, après 11,7 min.",
+            "reads": "La chaleur dans l’eau.",
+            "why": "Vérifie la capacité thermique de l’eau et le temps que met le modèle pour atteindre 90 °C."
+          },
+          "rest": {
+            "title": "Le petit miroir : fin à 68,8 °C",
+            "setting": "Miroir de 40 cm, le reste comme au départ, après 50 heures.",
+            "reads": "La température de l’eau.",
+            "why": "Vérifie qu’une longue attente mène à la température où la casserole perd autant qu’elle reçoit.",
+            "step": "850 W/m² sur 0,126 m² font 107 W, dont 0,42 donne 44,9 W. Il se perd 0,92 W par degré ; cela suffit pour 48,8 degrés au-dessus de l’air à 20 °C."
+          },
+          "boil": {
+            "title": "Le litre de la page : 31,0 min jusqu’à l’ébullition",
+            "setting": "Miroir de 1 m, soleil de 850 W/m², part de 0,42, un litre à partir de 20 °C.",
+            "reads": "Le temps jusqu’à l’ébullition.",
+            "why": "Vérifie la formule avec le logarithme par un autre chemin.",
+            "step": "Le bilan est additionné seconde par seconde : 280 W entrent, 0,92 W par degré sortent, 5621 J chauffent l’eau et la casserole d’un degré. On compte jusqu’à 100 °C."
+          }
+        }
+      }
+    }
+  }
+}

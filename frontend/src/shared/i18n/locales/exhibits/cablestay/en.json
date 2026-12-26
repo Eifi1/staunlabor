@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "cablestay": {
+      "at": {
+        "bridge": "A road hangs from straight cables, and all of them run at a slant up to a tall tower, the pylon. None of them carries the whole road: each holds only the piece it is fastened to.",
+        "set": "Build the bridge outwards from the pylon, always one cable on the left and one on the right. Three arrows show what happens at the outermost cable. The steps under the road show how hard it is pressed together at each place."
+      },
+      "view_scene": "Cable-stayed bridge with the forces at the outermost cable and the compression in the road below it",
+      "view_chart": "Steel in the cables against the pylon's height, for fan and harp, with your bridge",
+      "scene": {
+        "pull": "Outermost cable pulls: {{force}}, {{angle}}",
+        "weight": "It carries: {{force}}",
+        "push": "It presses: {{force}}",
+        "deck": "Compression in the road, at the pylon {{force}}"
+      },
+      "chart": {
+        "up": "Steel in the cables, t",
+        "along": "Pylon, % of the span",
+        "fan": "Fan",
+        "harp": "Harp",
+        "real": "as built"
+      },
+      "play": {
+        "title": "Pair by pair",
+        "hint": "Let the bridge grow pair by pair. Then make the pylon lower, or arrange the cables as a harp, and watch the steps under the road.",
+        "caption": "On the right, at the outermost cable: its pull, the weight of its piece of road and the push on the road; the arrows are in proportion to one another. Below, the compression in the road, step by step. Dashed: what it would be at the pylon for a finished harp with the same pylon.",
+        "arrangement": "Arrangement",
+        "fan": "Fan",
+        "semi": "Semi-fan",
+        "harp": "Harp",
+        "spread": "Spread over the pylon",
+        "spread_hint": "At 0 % all cables start from the top: the fan. At 100 % they are spread over the whole pylon and run parallel: the harp. Many real bridges lie in between, because the top has too little room for all the cables.",
+        "height": "Pylon above the road",
+        "height_hint": "The lower the pylon, the flatter the cables and the harder they pull. In the model, half the height means twice the compression in the road.",
+        "arm": "Road on each side",
+        "arm_hint": "From the pylon to the outer end. Two such bridges, end to end, make a main span of twice this length.",
+        "cables": "Cables on each side",
+        "cables_hint": "More cables divide the same road into shorter pieces. Each carries less, and the compression at the pylon stays the same, with the semi-fan almost the same.",
+        "built": "Pairs already built",
+        "built_hint": "Counted outwards from the pylon. The same weight always hangs left and right, so the pylon does not tip.",
+        "piece": "Weight per cable",
+        "angle": "Angle, outermost cable",
+        "pull": "Pull, outermost cable",
+        "push": "Push, outermost cable",
+        "deck": "Compression at the pylon",
+        "steel": "Steel in all cables",
+        "status": {
+          "building": "{{built}} of {{all}} pairs of cables are up. The road presses against the pylon with {{deck}} from both sides.",
+          "done": "The bridge stands: the pylon carries {{pylon}}, and the road presses against it with {{deck}} from both sides."
+        }
+      },
+      "model": {
+        "intro": "Each cable has a piece of road of the same length hanging from it. A cable can only pull along its own direction, so at a slant, upwards and towards the pylon. Upwards it must supply exactly the weight of its piece. The flatter it lies, the harder it has to pull to do so.",
+        "pull": "The pull in the cable. At 30° it is twice the weight. At the start each cable carries 1250 kN: the innermost, at 82°, is nearly upright and pulls with 1262 kN, the outermost lies at 26° and pulls with 2889 kN.",
+        "push": "This is how hard the cable draws the road towards the pylon. The road has to stand up to it: it is pressed together. For the outermost cable at the start it is 2604 kN, a good twice the weight.",
+        "sum": "Each cable adds its push. At the outer end the road is almost free of it, at the pylon it is greatest: 11.1 MN at the start.",
+        "balance": "At the pylon the two halves push against each other with the same force, and the cables pull it equally to both sides. Only the weight is left, 20 MN, and the pylon leads that into the ground."
+      },
+      "computed": {
+        "intro": "The bridge reckoned here has one pylon and stands still. In the model the road weighs 100 kN a metre, a good ten tonnes; that number is assumed. All forces grow in proportion to it.",
+        "fan": "For the fan the cables can be added up. Twice the length with the same pylon means four times the compression. With a harp of the same height it is twice that of the fan, because its inner cables hold lower on the pylon and lie flatter.",
+        "steel": "A cable needs more steel the harder it pulls and the longer it is. Assumed are steel that may bear 500 MPa and a weight of 80 kN per cubic metre, as in a study of very long bridges. At the start it is 38.7 t for some 2000 t of road.",
+        "left_out": "Left out are the cables' own weight and sag, the stiffness of the road, which carries part of the load itself in real bridges, lorries on one side only, wind, and the buckling of the pressed road. In the model the pylon carries everything, even the piece right beside it. A single row of cables is reckoned; many bridges have two."
+      },
+      "sweet": {
+        "answer": "A cable-stayed bridge holds because each cable carries its piece of road and the road itself withstands the compression this causes. In an ordinary suspension bridge the main cables pull on heavy anchorages in the ground. Here the two halves of the road brace against each other, and no such anchorages are needed.",
+        "caption": "Lines: the steel in the cables of your bridge as the pylon gets higher. Shaded: how high pylons are usually built. Ring: your bridge, if its height fits on the axis. The span is twice the road on each side.",
+        "height": "How high should the pylon be? If it is low, the cables pull hard; if it is high, they get long. In the model the fan needs least steel in its cables at 29 % of the span, the harp only at half of it. Below 29 % the fan needs less of it, above it the harp. If road and pylon are counted too, and the road may also be in tension at mid-span, the harp is thriftiest at 43 %; that is how the check reckons. Usual are 20 to 29 %: tall pylons are difficult to build.",
+        "size": "A bridge of the same shape and twice the size has twice the compression in the road and four times as much steel in its cables. The Russky Bridge in Vladivostok spans 1104 m, 4.4 times the height of its pylons above the road. The bridge at the start has nearly the same shape.",
+        "links": "The other way to hang a road, why a flat rope pulls so hard, and a bridge made of triangles:"
+      },
+      "symbols": {
+        "T": "the pull in the cable",
+        "P": "the weight of the piece of road on one cable",
+        "alpha": "the angle between cable and road",
+        "N": "the push one cable puts into the road",
+        "D": "the push in the road at the pylon",
+        "w": "the road's weight per metre",
+        "a": "the length of road on each side",
+        "H": "the height of the pylon above the road",
+        "G": "the weight of all the cables",
+        "gamma": "the weight of a cubic metre of steel",
+        "sigma": "the stress the steel may bear",
+        "l": "the length of a cable",
+        "k": "the cable's number, counted from the pylon"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cablestay_T": "the pull in the cable",
+        "cablestay_P": "the weight of the piece of road on one cable",
+        "cablestay_alpha": "the angle between cable and road",
+        "cablestay_D": "the push in the road at the pylon",
+        "cablestay_w": "the road's weight per metre",
+        "cablestay_a": "the length of road on each side",
+        "cablestay_H": "the height of the pylon above the road",
+        "cablestay_k": "the cable's number, counted from the pylon",
+        "cablestay_v": "the bridge's material, as a plain number",
+        "cablestay_K": "force times length, for all cables together",
+        "cablestay_F": "force times length, for the pressed road",
+        "cablestay_M": "force times length, for the pylon above the road",
+        "cablestay_L": "the span, twice the road on each side"
+      },
+      "cases": {
+        "cablestay": {
+          "deck": {
+            "title": "The compression in the road: 55 to 65 % of the weight",
+            "setting": "The bridge from the start: fan, 100 m on each side, pylon 45 m.",
+            "reads": "The compression at the pylon divided by the weight the pylon carries.",
+            "why": "A trade magazine gives approximately 55 to 65 % of the main span's weight, depending on span, number of cables and height. The page reckons 55.6 %, in the lower part of that range."
+          },
+          "angle": {
+            "title": "A cable at 30° pulls with twice the weight",
+            "setting": "Harp, 100 m on each side, pylon 57.7 m: all cables lie at 30°.",
+            "reads": "The pull in the outermost cable.",
+            "why": "Checks the triangle of forces at an angle one can work out in one's head.",
+            "step": "Eight cables share 100 m of road at 100 kN a metre, so each carries 1250 kN. The pull is the weight divided by the sine of the angle. The sine of 30° is 1/2, so each cable pulls with 2500 kN."
+          },
+          "lever": {
+            "title": "Half a bridge as a lever: 22 500 kN",
+            "setting": "Fan, 150 m on each side, pylon 50 m.",
+            "reads": "The compression in the road at the pylon.",
+            "why": "Arrives at the same compression without the single cables: one side of the bridge as a whole must not turn about the pylon.",
+            "step": "One side weighs 150 · 100 = 15 000 kN, and its centre of gravity is 75 m from the pylon. At the pylon's top, 50 m above the road, the cables draw it back horizontally. Balance demands 15 000 · 75 / 50 = 22 500 kN, and the road is pressed just as hard."
+          },
+          "harp": {
+            "title": "The material of a harp: 1.052273",
+            "setting": "Harp, span 200 m, 4.4 times the pylon's height.",
+            "reads": "The material of cables, road and pylon, divided by the weight per metre times the span squared.",
+            "why": "Checks the three amounts of material against a table for bridges whose cables weigh nothing.",
+            "step": "The table gives only the total. It comes out here if the road may be pulled in mid-span and not only pressed: then it needs half the material it needs when only pressed. Cables + half the road + pylon, divided by 100 · 200², gives 1.052273."
+          },
+          "best": {
+            "title": "The harp with the least material: 0.866025",
+            "setting": "Harp, span 200 m, pylon 86.6 m.",
+            "reads": "The same number as in the case before.",
+            "why": "Checks the height at which this total is least: span over height equal to 4/√3, that is 2.31.",
+            "step": "With r = span over height the total becomes 3r/16 + 1/r. It is least at r = 4/√3, and there it is √3/2 = 0.866025."
+          }
+        }
+      }
+    }
+  }
+}

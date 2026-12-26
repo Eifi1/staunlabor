@@ -1,0 +1,184 @@
+{
+  "experiments": {
+    "rainwindow": {
+      "at": {
+        "pane": "A window in the rain. Small drops sit all over it and do not stir. Then a larger one lets go, runs down and takes along every drop that sits in its way.",
+        "you": "You set how large the topmost drop is, what the pane is made of and how steep it stands. Does the drop stay, or does it run? And how fast is it at the bottom?"
+      },
+      "view_scene": "On the left the pane from the front with one large and many small drops, on the right the large one from the side",
+      "view_forces": "Weight and hold of a drop against its diameter",
+      "view_run": "Speed of a running drop along its way, with no, four and eight small drops on each square centimetre",
+      "scene": {
+        "side": "from the side",
+        "stays": "stays"
+      },
+      "play": {
+        "title": "At the window",
+        "hint": "The start button lets the drop go if it is large enough. Runs shorter than 3 s are slowed down to 3 s.",
+        "surface": "Pane",
+        "surfaces": {
+          "glass": "Glass",
+          "acrylic": "Acrylic",
+          "teflon": "Teflon"
+        },
+        "enough": "Just too large",
+        "caption": "On the left 15 cm of way on the pane from the front; where the small drops sit is made up, their number is right on average. On the right the drop from the side, a good five times as large, with the angles at its upper and lower edge. The arrow only shows which way the weight pulls.",
+        "at": "Time since it let go",
+        "at_hint": "Picks one picture of the run.",
+        "drop": "Diameter of the drop",
+        "drop_hint": "As a ball in the air, before it lands. On the pane it becomes flatter, on glass and acrylic wider too.",
+        "tilt": "Tilt of the pane",
+        "tilt_hint": "90° is an upright window, 10° an almost flat skylight.",
+        "crowd": "Small drops",
+        "crowd_hint": "How many drops of 1 mm sit on each square centimetre. On their own they stay on every pane that can be set here.",
+        "tiles": "In numbers",
+        "critical_tile": "Largest that stays",
+        "critical_note": "diameter as a ball",
+        "critical_width_tile": "Width of that one",
+        "volume_tile": "Water in the drop",
+        "width_tile": "Width on the pane",
+        "height_tile": "Height on the pane",
+        "least_tilt_tile": "Runs from a tilt of",
+        "least_tilt_note": "stays even upright",
+        "steady_tile": "Speed without others",
+        "steady_note": "once it has settled",
+        "stays_note": "the drop stays",
+        "end_width_tile": "Width at the end",
+        "swallowed_tile": "Drops taken along",
+        "status": {
+          "stays": "The drop stays: its weight pulls it down the pane with {{weight}} µN, its edge can hold up to {{hold}} µN.",
+          "runs": "The drop runs: its weight pulls it down the pane with {{weight}} µN, its edge can hold only {{hold}} µN.",
+          "foot": "After {{s}} s it is 15 cm further down and moves at {{speed}} cm/s. With the drops taken along it holds as much water as one of {{mm}} mm.",
+          "foot_alone": "After {{s}} s it is 15 cm further down and moves at {{speed}} cm/s.",
+          "slow": "It creeps: after 10 s it has not yet covered the 15 cm.",
+          "too_fast": "The friction was not measured above 0.7 m/s; this speed is only extrapolated."
+        }
+      },
+      "forces": {
+        "stays": "stays",
+        "weight": "weight",
+        "hold": "hold",
+        "force": "Force (µN)",
+        "size": "Diameter of the drop (mm)",
+        "caption": "The weight along the pane and the most the edge can hold. Where the lines cross lies the largest drop that stays. Dashed is your drop; if it is more than twice as large as that one, it lies outside the picture."
+      },
+      "run": {
+        "speed": "Speed (cm/s)",
+        "way": "Way (cm)",
+        "caption": "A drop of 2.5 mm on upright glass. The number on the right says how many small drops sit on each square centimetre of its way."
+      },
+      "sweet": {
+        "cube": "Being small helps in holding on. A drop twice as large is eight times as heavy, but its edge only twice as wide. On the upright glass of this model a drop of 1 mm pulls with less than a quarter of what its edge can hold. At 2.08 mm the two forces are equal, and at 4 mm the weight is 3.7 times the hold.",
+        "difference": "The hold does not come from sticking alone but from a difference: at the bottom the drop bulges and stands steep, at the top it is drawn out flat. Only when the one limiting angle is reached below and the other above does the edge move. If the two angles were the same, even the smallest drop would run in this model.",
+        "snowball": "Once it runs, it grows with every drop it meets, and so gets faster. Alone, a drop of 2.5 mm would reach 2.1 cm/s. With four small drops on each square centimetre it is at 12.2 cm/s after 15 cm, with eight at 21.1 cm/s.",
+        "to_raindrop": "How the drop gets to the window:"
+      },
+      "model": {
+        "edges": "The edge of a water drop meets the pane at an angle, measured through the water. On a real surface this angle is not fixed. The edge moves forward only once it is steeper than the advancing angle, and draws back only once it is flatter than the receding angle. In between it is pinned. This is much like static friction.",
+        "hold": "This is the most the edge can hold: surface tension times width times the difference of the two cosines. The factor k sums up that the angle changes gradually round the drop; 24/π³ is 0.77 and comes from ElSherbini and Jacobi.",
+        "surfaces": "Measured were 36.1° and 11.6° on glass, 70.7° and 25.2° on acrylic (Aouad and others), 122° and 110° on Teflon (Li and others, 2023). On Teflon water beads up, and the two angles lie close together. On acrylic they lie far apart.",
+        "cap": "The model takes the drop as a piece of a ball that sits at the mean of the two angles. Its water then depends on the width alone. On glass a drop of 2 mm sits 4.6 mm wide and 0.5 mm high.",
+        "balance": "Above, the limit: the part of the weight that pulls down the pane is just as large as the hold. Below, the width that follows. On a flatter pane the drop may be larger.",
+        "sizes": "On upright glass this gives a diameter of 2.08 mm, on acrylic 3.33 mm, on Teflon 1.40 mm. That is not exact: the measuring errors of the two angles on glass alone allow for 1.7 to 2.4 mm, and Li and others found the factor k between 0.43 and 1.46, depending on the liquid and the surface.",
+        "friction": "When the drop runs, a friction is added that grows with the speed. This is how Li and others described their measurements on running drops up to 0.7 m/s. For its fixed part the model takes the hold from above.",
+        "borrowed": "The number β was measured for Teflon, 63. No measurement was found for glass and acrylic. Here glass borrows the 216 ± 92 of a silicon wafer with its skin of oxide, acrylic the 104 ± 7 of polystyrene. When a drop lets go does not depend on it; how fast it gets does.",
+        "sweep": "On its way the drop swallows all the water on a strip as wide as itself. The square of its width therefore grows evenly with the way.",
+        "real": "A real window is more varied. A running drop loses water to its trail, so it does not grow for ever. Heavy drops are longer and flatter than a piece of a ball. Dirt pins the edge as well, and a drop often follows the trail of an earlier one.",
+        "to_coffeering": "What else a pinned edge can do:"
+      },
+      "computed": {
+        "intro": "Two quantities change with time: the way and the speed. The width and the water of the drop follow from the way.",
+        "motion": "The weight drives, the hold and the friction brake. The last part brakes too: the drops taken along were at rest and have to be set moving first.",
+        "solved": "This is solved by the classical Runge-Kutta method in steps of 2 ms until the drop has come 15 cm, but for 10 s at most.",
+        "left_out": "Left out are: the water in the trail, the long shape of heavy and fast drops, that the angles change with the speed, dirt and old trails, wind, the impact and evaporation. Water has 998 kg/m³ here, a surface tension of 0.072 N/m and a viscosity of 0.92 mPa·s."
+      },
+      "symbols": {
+        "H": "the most the edge can hold",
+        "k": "shape factor, 24/π³",
+        "gamma": "surface tension of the water",
+        "w": "width of the drop on the pane",
+        "front": "advancing angle, at the lower edge",
+        "back": "receding angle, at the upper edge",
+        "V": "volume of the drop",
+        "f": "volume of a drop of width 1",
+        "theta": "mean of the two angles",
+        "rho": "density of the water",
+        "g": "acceleration of free fall",
+        "alpha": "tilt of the pane",
+        "F": "force that brakes the running drop",
+        "beta": "friction number of the pair of water and surface",
+        "eta": "viscosity of the water",
+        "U": "speed of the drop",
+        "s": "water of the small drops for each area, as a layer's thickness",
+        "y": "way down the pane",
+        "w0": "width at the start"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "rainwindow_H": "the most the edge can hold",
+        "rainwindow_gamma": "surface tension of the water",
+        "rainwindow_w": "width of the drop on the pane",
+        "rainwindow_front": "advancing angle, at the lower edge",
+        "rainwindow_back": "receding angle, at the upper edge",
+        "rainwindow_V": "volume of the drop",
+        "rainwindow_f": "volume of a drop of width 1",
+        "rainwindow_theta": "mean of the two angles",
+        "rainwindow_rho": "density of the water",
+        "rainwindow_g": "acceleration of free fall",
+        "rainwindow_alpha": "tilt of the pane",
+        "rainwindow_beta": "friction number of the pair of water and surface",
+        "rainwindow_eta": "viscosity of the water",
+        "rainwindow_U": "speed of the drop",
+        "rainwindow_s": "water of the small drops for each area, as a layer's thickness",
+        "rainwindow_y": "way down the pane",
+        "rainwindow_w0": "width at the start",
+        "rainwindow_r": "radius of the ball the drop is a piece of"
+      },
+      "cases": {
+        "rainwindow": {
+          "dussan": {
+            "title": "The largest drop on Teflon",
+            "setting": "Pane of Teflon, otherwise as the page opens.",
+            "reads": "For small differences of the two angles there is a formula by Dussan, here with the angles of water on Teflon.",
+            "why": "Checks the drop that only just stays against a formula derived in another way. It gives 1.53 mm, the page 1.40 mm; 12 % are allowed. It holds up to a difference of about 10°, here it is 12°."
+          },
+          "friction": {
+            "title": "The hold on Teflon, from running drops",
+            "setting": "Pane of Teflon, diameter 3.86 mm, tilt 10°, no small drops.",
+            "reads": "Water drops of 30 mg on Teflon: advancing angle 122°, receding angle 110°, hold for each width 8.0 ± 1 mN/m, worked back to speed naught from the friction of running drops.",
+            "why": "Checks the hold at rest against a measurement on running drops. The page comes to 10.5 mN/m, 31 % too much; 35 % are allowed. The reason is the shape factor: 0.59 follows from the measurement here, the page takes 0.77 everywhere."
+          },
+          "width": {
+            "title": "How wide 2 mm sit",
+            "setting": "Everything as the page opens.",
+            "reads": "The volume of a spherical cap follows from the ball's radius and the angle at the edge.",
+            "why": "Checks the width of the drop on the glass.",
+            "step": "The angle is the mean of 36.1° and 11.6°, that is 23.85°. The water of a ball of 2 mm, 4.19 µl, then makes a cap 4.63 mm wide."
+          },
+          "tilt": {
+            "title": "The least tilt",
+            "setting": "Pane of Teflon, diameter 3.86 mm, tilt 10°, no small drops.",
+            "reads": "The hold is k·γ·w times the difference of the two cosines, with k = 24/π³.",
+            "why": "Checks from which tilt on a drop of 30 mg runs. In the measurement such drops ran at 10°.",
+            "step": "For each metre of width the drop weighs 79.1 mN and is held by 10.5 mN. The sine of the tilt is their ratio, which makes 7.6°."
+          },
+          "steady": {
+            "title": "The speed at 10°",
+            "setting": "Pane of Teflon, diameter 3.86 mm, tilt 10°, no small drops.",
+            "reads": "The friction of running drops can be described up to 0.7 m/s as a fixed part plus β·w·η·U.",
+            "why": "Checks the speed the drop settles to.",
+            "step": "For each metre of width the weight pulls with 13.7 mN, of which the hold takes 10.5 mN. The rest, divided by 63 · 0.92 mPa·s, is 5.6 cm/s."
+          },
+          "sweep": {
+            "title": "Grown after 15 cm",
+            "setting": "Diameter 2.5 mm, otherwise as the page opens.",
+            "reads": "A drop that runs down collects the smaller ones in its path and grows rapidly.",
+            "why": "Checks the width of the drop at the end of its way.",
+            "step": "Four drops of 1 mm on each square centimetre are a layer of 0.021 mm. The strip is as wide as the drop; a width of 5.8 mm so becomes 9.1 mm."
+          }
+        }
+      }
+    }
+  }
+}

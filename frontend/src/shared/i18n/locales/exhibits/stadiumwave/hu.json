@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "stadiumwave": {
+      "at": {
+        "stand": "A lelátón egy csoport felugrik, karok a magasban. A mellettük ülők követik őket, és egy másodperc múlva visszaülnek. Így hullám fut végig az egész stadionon, pedig senki sem hagyja el a helyét.",
+        "you": "Itt 8000 ember ül egy gyűrűben, és mindegyik ugyanazt az egyszerű szabályt követi. Ön dönti el, hányan kezdik, milyen könnyű magukkal ragadni az embereket, kire figyelnek, és utána mennyit pihennek."
+      },
+      "view_scene": "A stadion felülről: 20 sorból álló gyűrű, minden ember egy pont, színe szerint ül, áll vagy pihen",
+      "view_chart": "Diagram: a középső sorban ki mikor áll, hely és idő szerint",
+      "view_front": "Egy sor ember oldalról: balra pihennek, középen állnak, jobbra készen ülnek; fölöttük oszlopok mutatják az állók húzását",
+      "scene": {
+        "now": "{{s}} s · {{up}} áll",
+        "ready": "ül és kész",
+        "up": "áll",
+        "resting": "pihen"
+      },
+      "chart": {
+        "time": "másodperc",
+        "seat": "hely a gyűrűben",
+        "caption": "A középső sor, helyről helyre; az idő felfelé halad. Élénk: az illető áll. Halvány: pihen. Minden vonás a helyén marad, csak a minta ferde. A 200. hely a csoport közepe."
+      },
+      "front": {
+        "need": "kell: {{need}} %",
+        "resting": "pihennek",
+        "up": "állnak",
+        "ready": "készen ülnek"
+      },
+      "play": {
+        "title": "Csináljon hullámot",
+        "hint": "Hány ember kell, hogy a hullám ne haljon el? És mi történik, ha senki sem pihen?",
+        "tries": "Kész próbák",
+        "caption": "Felülnézet, a csoport alul, középen ül. Egy futást legfeljebb egy percig követünk.",
+        "group": "Kezdő csoport",
+        "group_hint": "Ennyi ember áll fel ugyanabban a pillanatban.",
+        "threshold_pct": "Ragadási küszöb",
+        "threshold_pct_hint": "A szomszédok ekkora részének kell állnia, hogy valaki csatlakozzon. A közeli szomszédok többet számítanak, mint a távoliak. Minél alacsonyabb a küszöb, annál könnyebb valakit magával ragadni.",
+        "side_pct": "Féloldalasság",
+        "side_pct_hint": "Kire figyelnek az emberek. 0 %-nál a két oldal egyformán számít, 100 %-nál szinte csak a jobb oldali szomszédok, −100 %-nál szinte csak a bal oldaliak.",
+        "reaction_s": "Reakcióidő",
+        "reaction_s_hint": "Az elhatározástól a felállásig. Minél hosszabb, annál lassabb a hullám.",
+        "rest_s": "Pihenés",
+        "rest_s_hint": "Leülés után ennyi ideig senkit sem lehet magával ragadni.",
+        "speed": "A hullám sebessége",
+        "seats_s": "{{seats}} hely másodpercenként",
+        "lap": "Egy kör",
+        "smallest": "A legkisebb elég csoport",
+        "not_even": "80 sem elég",
+        "width": "Szélesség helyekben",
+        "round": "Újra kész ennyi idő után",
+        "no_front": "nem futhat hullám",
+        "try": {
+          "one": "Egy hullám",
+          "two": "Két hullám",
+          "few": "Túl kevesen",
+          "restless": "Pihenés nélkül"
+        },
+        "status": {
+          "start": "Felugrott emberek száma: {{group}}. Még senki sem csatlakozott.",
+          "spreading": "Az első szomszédok csatlakoznak.",
+          "one_cw": "Egy hullám fut körbe a stadionban az óramutató járásával egyezően.",
+          "one_ccw": "Egy hullám fut körbe a stadionban az óramutató járásával ellentétesen.",
+          "two": "Két hullám távolodik egymástól. A túloldalon találkoznak.",
+          "many": "Alig ülnek le az emberek, máris újra felrántja őket valami: hullám hullámot követ.",
+          "out": "{{s}} s után mindenki ül. A hullám már csak pihenőket talált.",
+          "fizzled": "{{s}} s után elhalt. A kezdő csoport túl kicsi volt: {{group}} fő, itt legalább ennyi kell: {{need}}.",
+          "never": "{{s}} s után elhalt. Ezekkel a beállításokkal 80 embernek sem sikerül."
+        }
+      },
+      "sweet": {
+        "answer": "Senki sem fut, csak a felállás fut. Mindenki felugrik, amint elegen állnak mellette, és így magával ragadja a következőket. Aztán leül, és egy kicsit pihen. A hullámnak ennél a szabálynál több nem kell.",
+        "why": "Miért nem fut visszafelé? Aki áll, mindkét irányba húz. A hullám előtt olyanok ülnek, akik készen állnak, és ők felugranak. Ha mindenki egyformán figyel a két oldalra, mint a rajzon, mögötte a húzás ugyanolyan erős. De ott mindenki éppen csak leült. 90 %-os féloldalasságnál a hullám mögött amúgy sem elég.",
+        "caption": "A hullám jobbra fut, itt olyan emberek között, akik mindkét oldalra egyformán figyelnek. Az oszlopok azt mutatják, a szomszédságuk mekkora része áll, százalékban. A szaggatott vonal fölött ez elég. Az állók közül hármat rajzoltunk le, a valódi sáv szélesebb.",
+        "mass": "Egy maroknyi ember nem elég. Ennek az oldalnak a beállításaival 14 azonnal elhal, 15 viszont az egész stadiont felállítja. Köztes eset nincs, mert a szabály csak csatlakozást vagy ülve maradást ismer.",
+        "direction": "Ha mindenki egyformán figyel a két oldalra, két hullám keletkezik. Nagyjából 15 s múlva a túloldalon találkoznak, mindkettő csak pihenőket talál, és mindkettőnek vége. Ha a jobb oldali szomszéd jóval többet számít, az egyik már az indulásnál elhal. Egyetlen hullám marad, az óramutató járásával egyezően."
+      },
+      "model": {
+        "intro": "A szakemberek ezt ingerelhető közegnek nevezik. Mindenki vagy kész, vagy áll, vagy pihen, mindig ebben a sorrendben. Csak az ugorhat fel, aki kész.",
+        "rule": "A szabály: valaki felugrik, ha a közelében állók együttes súlya nagyobb a küszöbnél.",
+        "weights_intro": "Az, hogy egy szomszéd mennyit számít, a távolságától és attól függ, melyik oldalon ül.",
+        "weights": "A súly minden hely távolsággal csökken; három hely után bő egyharmada marad. A modellben senki sem lát kilenc helynél messzebbre. A szöget a kedvelt oldaltól mérjük.",
+        "weights_numbers": "Az összes súly együtt 1. Ha a két oldal egyformán számít, mindkét oldalon 45 % van, a többi a saját oszlopban. Ezen az oldalon a bal oldali szomszéd csak tizedannyit számít, mint a jobb oldali.",
+        "front": "Egy egyenes hullám sebessége: egy reakcióidő alatt annyi oszlopot visz magával, ahány elég húzást érez.",
+        "front_numbers": "Négy hellyel a hullám előtt még 28 % érződik, és az illető csatlakozik; öt hellyel előtte 18 %, ez kevés. Vagyis négy hely 0,2 s alatt, 20 hely másodpercenként. Helyenként 0,6 m-rel ez 12 m/s. A másik irányban legfeljebb 19 % jön össze, ott semmi sem fut.",
+        "lap": "Hogy a hullám továbbfusson, az elsőknek újra késznek kell lenniük, mielőtt visszaér.",
+        "lap_numbers": "Itt 400 hely 20 s-ig tart, és 3,2 s után újra kész az ember. 30 s pihenésnél a hullám egy kör után csupa pihenőbe fut, és vége. Pihenés nélkül az indulás helyén rögtön újra felrántja valami az embereket, és onnan hullám hullám után indul. 20 s után ekkor a stadionnak nagyjából a négyötöde áll egyszerre.",
+        "nature": "Farkas Illés, Dirk Helbing és Vicsek Tamás 14 hullámot mért meg videókon, 50 000-nél több embert befogadó stadionokban: körülbelül 12 m/s vagy 20 hely másodpercenként, 6–12 m széles, legfeljebb néhány tucat ember indítja. 2002-ben azt írták, hogy a hullám gyakrabban fut az óramutató járásával egyezően. Négy évvel később ketten közülük 15 felvételen 7-et számoltak így és 8-at a másik irányban.",
+        "to_nerve": "Ugyanez a három állapot visz végig egy jelet az idegroston:",
+        "to_defib": "A szívizomban a pihenés tartja rendben az ingerületet. Hogy mi történik, ha hullámok kergetik egymást, itt látható:",
+        "to_reaction": "Folyadékban is futhatnak ilyen hullámok:"
+      },
+      "symbols": {
+        "w": "a j szomszéd súlya az i személy számára; együtt 1",
+        "C": "ragadási küszöb, itt 0,23",
+        "ij": "a személy és a szomszédja",
+        "r": "távolság helyekben",
+        "phi": "szög a kedvelt oldaltól",
+        "s": "féloldalasság, itt 0,9",
+        "delta": "a féloldalasság fele",
+        "v": "sebesség, hely másodpercenként",
+        "k": "egyszerre csatlakozó oszlopok",
+        "tau": "reakcióidő",
+        "S": "a hullám felőli oldalon k vagy több oszlopnyira lévő súlyok aránya",
+        "Tup": "állásban töltött idő, 1 s",
+        "Trest": "pihenési idő",
+        "U": "helyek körben, 400",
+        "z": "egy személy számlálója: 0 azt jelenti, kész; különben lépések az elhatározás óta",
+        "z_next": "a számláló egy lépéssel később",
+        "Z": "a pihenés utolsó lépése",
+        "pull": "a közelben állók súlya"
+      },
+      "computed": {
+        "system": "Az idő 0,1 s-os lépésekben halad. Minden lépésben mind a 8000 ember megnézi, ki áll a közelében, és mind egyszerre döntenek.",
+        "counter": "Mindenkinek van egy számlálója. 1-re ugrik, ha a húzás elég, végigszámol a reakción, az álláson és a pihenésen, aztán újra 0.",
+        "solved": "Mivel csak egész helyek és egész lépések számítanak, a sebesség ugrásokban változik, nem folytonosan. A legkisebb csoportot az oldal próbálgatással találja meg: addig felezi a tartományt, amíg a határ meg nem lesz.",
+        "own": "A szabály, a súlyok és az idők Farkas, Helbing és Vicsek munkáiból származnak. Három dolog itt más. Hiányzik a véletlen, hogy minden futás ugyanúgy végződjön. A gyűrűnek 80 helyett 20 sora van. És a féloldalasság sokkal erősebb, mint náluk; úgy választottuk, hogy a mért sebesség jöjjön ki. Farkasnál és Vicseknél az is számít, hogy az ember látja-e közeledni a hullámot.",
+        "left_out": "Nincs a modellben: az emberek közti különbség, a közeledő hullám várása, a lépcsők, a hézagok és az üres helyek. És senki sem un rá. Ezért fut itt a hullám vég nélkül, a stadionban viszont nem."
+      }
+    },
+    "checks": {
+      "cases": {
+        "stadiumwave": {
+          "pace": {
+            "title": "20 hely másodpercenként",
+            "setting": "Az oldal kezdőállása, 10 s után.",
+            "reads": "Videókból: körülbelül 12 m/s vagy 20 hely másodpercenként.",
+            "why": "Azt ellenőrzi, hogy a hullám 160 helyen át tartja-e a sebességét. A féloldalasságot ehhez a sebességhez választottuk; ez nem jóslat."
+          },
+          "width": {
+            "title": "Milyen széles a sáv?",
+            "setting": "Az oldal kezdőállása, 10 s után.",
+            "reads": "Videókból: 6–12 m, körülbelül 15 hely.",
+            "why": "A szélességet ellenőrzi, amelyet senki sem állított be. A modell 20 helyet ad, a mért értékek felső végét."
+          },
+          "even": {
+            "title": "A két oldal egyforma: 15 hely másodpercenként",
+            "setting": "Féloldalasság 0 %, 8 s után.",
+            "reads": "Három oszloppal a hullám előtt 23,7 % érződik, néggyel előtte csak 16,2 %.",
+            "why": "A sebességet a kézzel összeadott súlyokkal veti össze.",
+            "step": "Összeadjuk az összes hely súlyát 9 hely távolságig, aztán azokét, amelyek 3 vagy több oszlopnyira vannak az egyik oldalon. Az arányuk a 23 %-os küszöb fölött van, a 4 oszloptól számított alatta. Vagyis 3 hely 0,2 s alatt."
+          },
+          "again": {
+            "title": "20 s múlva visszatér",
+            "setting": "Az oldal kezdőállása, 25 s után.",
+            "reads": "400 hely, másodpercenként 20.",
+            "why": "A gyűrűt ellenőrzi: ugyanaz az ember pontosan egy körrel később ugrik fel újra.",
+            "step": "A Wikipédia szerint a hullám továbbfut, ha az elsők újra készek. Ők 3,2 s után készek, a kör pedig 400 hely osztva másodpercenként 20 hellyel."
+          },
+          "stopped": {
+            "title": "A túl hosszú pihenés kioltja",
+            "setting": "Pihenés 30 s, 25 s után.",
+            "reads": "A kör 20 s, a pihenés 30 s.",
+            "why": "Azt ellenőrzi, hogy egy kör után már senki sem áll."
+          },
+          "meeting": {
+            "title": "Két hullám kioltja egymást",
+            "setting": "Féloldalasság 0 %; a gomb a 13 s utáni állást mutatja, a számlálás 25 s-ig tart.",
+            "reads": "Ennyiszer áll fel a csoporttal pontosan szemben ülő ember: egyszer.",
+            "why": "Azt ellenőrzi, hogy a hullámok nem haladnak át egymáson, mint a vízen.",
+            "step": "Farkas és Vicsek két egyforma, ellentétes irányú hullámot ír le. A túloldalon mindkettő olyanokkal találkozik, akik éppen csak felálltak a másikkal. Aki pihen, megállítja a hullámot."
+          }
+        }
+      },
+      "symbols": {
+        "stadiumwave_v": "sebesség, hely másodpercenként",
+        "stadiumwave_T": "egy kör ideje",
+        "stadiumwave_b": "az álló sáv szélessége helyekben",
+        "stadiumwave_k": "egyszerre csatlakozó oszlopok",
+        "stadiumwave_tau": "reakcióidő",
+        "stadiumwave_S": "az egyik oldalon k vagy több oszlopnyira lévő súlyok aránya",
+        "stadiumwave_U": "helyek körben",
+        "stadiumwave_Trest": "pihenési idő",
+        "stadiumwave_n": "a még állók száma",
+        "stadiumwave_m": "hányszor áll fel a csoporttal szemben ülő ember"
+      }
+    }
+  }
+}

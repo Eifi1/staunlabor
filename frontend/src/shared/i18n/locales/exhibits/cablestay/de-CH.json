@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "cablestay": {
+      "at": {
+        "bridge": "Eine Strasse hängt an geraden Seilen, und alle Seile führen schräg hinauf zu einem hohen Pfeiler, dem Pylon. Keines trägt die ganze Strasse: Jedes hält nur das Stück, an dem es befestigt ist.",
+        "set": "Bauen Sie die Brücke vom Pylon aus nach aussen, immer ein Seil links und eines rechts. Drei Pfeile zeigen, was am äussersten Seil geschieht. Die Stufen unter der Strasse zeigen, wie stark sie an jeder Stelle zusammengepresst wird."
+      },
+      "view_scene": "Schrägseilbrücke mit den Kräften am äussersten Seil und dem Druck in der Strasse darunter",
+      "view_chart": "Stahl in den Seilen über der Höhe des Pylons, für Fächer und Harfe, mit Ihrer Brücke",
+      "scene": {
+        "pull": "Äusserstes Seil zieht: {{force}}, {{angle}}",
+        "weight": "Es trägt: {{force}}",
+        "push": "Es presst: {{force}}",
+        "deck": "Druck in der Strasse, am Pylon {{force}}"
+      },
+      "chart": {
+        "up": "Stahl der Seile, t",
+        "along": "Pylon, % der Spannweite",
+        "fan": "Fächer",
+        "harp": "Harfe",
+        "real": "gebaut"
+      },
+      "play": {
+        "title": "Paar um Paar",
+        "hint": "Lassen Sie die Brücke Paar um Paar entstehen. Machen Sie dann den Pylon niedriger, oder ordnen Sie die Seile als Harfe an, und beobachten Sie die Stufen unter der Strasse.",
+        "caption": "Rechts am äussersten Seil: sein Zug, das Gewicht seines Strassenstücks und der Druck auf die Strasse; die Pfeile stimmen im Verhältnis zueinander. Darunter der Druck in der Strasse, Stufe um Stufe. Gestrichelt: So gross wäre er am Pylon bei einer fertigen Harfe mit demselben Pylon.",
+        "arrangement": "Anordnung",
+        "fan": "Fächer",
+        "semi": "Halbfächer",
+        "harp": "Harfe",
+        "spread": "Auf dem Pylon verteilt",
+        "spread_hint": "Bei 0 % gehen alle Seile von der Spitze aus: der Fächer. Bei 100 % sind sie über den ganzen Pylon verteilt und liegen parallel: die Harfe. Viele gebaute Brücken liegen dazwischen, weil an der Spitze zu wenig Platz für alle Seile ist.",
+        "height": "Pylon über der Strasse",
+        "height_hint": "Je niedriger der Pylon, desto flacher die Seile und desto stärker ihr Zug. Halb so hoch heisst im Modell: doppelter Druck in der Strasse.",
+        "arm": "Strasse je Seite",
+        "arm_hint": "Vom Pylon bis zum äusseren Ende. Zwei solche Brücken, Ende an Ende, ergeben eine Hauptspannweite von doppelter Länge.",
+        "cables": "Seile je Seite",
+        "cables_hint": "Mehr Seile teilen dieselbe Strasse in kürzere Stücke. Jedes trägt weniger, der Druck am Pylon bleibt gleich, beim Halbfächer fast gleich.",
+        "built": "Schon gebaute Paare",
+        "built_hint": "Vom Pylon nach aussen gezählt. Links und rechts hängt immer gleich viel, darum kippt der Pylon nicht.",
+        "piece": "Gewicht je Seil",
+        "angle": "Winkel, äusserstes Seil",
+        "pull": "Zug, äusserstes Seil",
+        "push": "Druck, äusserstes Seil",
+        "deck": "Druck am Pylon",
+        "steel": "Stahl aller Seile",
+        "status": {
+          "building": "{{built}} von {{all}} Seilpaaren hängen. Die Strasse presst mit {{deck}} von beiden Seiten gegen den Pylon.",
+          "done": "Die Brücke steht: Der Pylon trägt {{pylon}}, und die Strasse presst mit {{deck}} von beiden Seiten gegen ihn."
+        }
+      },
+      "model": {
+        "intro": "An jedem Seil hängt ein gleich langes Stück Strasse. Das Seil kann nur in seiner eigenen Richtung ziehen, also schräg nach oben und zum Pylon hin. Nach oben muss es genau das Gewicht des Stücks aufbringen. Je flacher es liegt, desto stärker muss es dafür ziehen.",
+        "pull": "Der Zug im Seil. Bei 30° ist er doppelt so gross wie das Gewicht. Am Anfang trägt jedes Seil 1250 kN: Das innerste steht mit 82° fast senkrecht und zieht mit 1262 kN, das äusserste liegt bei 26° und zieht mit 2889 kN.",
+        "push": "So stark zieht das Seil die Strasse zum Pylon hin. Die Strasse muss diesem Zug standhalten: Sie wird zusammengepresst. Beim äussersten Seil sind es am Anfang 2604 kN, gut das Doppelte des Gewichts.",
+        "sum": "Jedes Seil fügt seinen Druck hinzu. Am äusseren Ende ist die Strasse fast frei davon, am Pylon ist er am grössten: am Anfang 11.1 MN.",
+        "balance": "Am Pylon stossen die beiden Hälften mit gleicher Kraft gegeneinander, und die Seile ziehen ihn nach beiden Seiten gleich stark. Übrig bleibt nur das Gewicht, 20 MN, und das leitet der Pylon in den Boden."
+      },
+      "computed": {
+        "intro": "Gerechnet ist eine Brücke mit einem Pylon, die still steht. Die Strasse wiegt im Modell 100 kN je Meter, gut zehn Tonnen; diese Zahl ist angenommen. Alle Kräfte wachsen im gleichen Verhältnis mit ihr.",
+        "fan": "Für den Fächer lassen sich die Seile zusammenzählen. Doppelt so lang bei gleichem Pylon heisst: vierfacher Druck. Bei der Harfe ist er bei gleicher Höhe doppelt so gross wie beim Fächer, denn ihre inneren Seile greifen tiefer am Pylon an und liegen flacher.",
+        "steel": "Ein Seil braucht umso mehr Stahl, je stärker es zieht und je länger es ist. Angenommen sind Stahl, der 500 MPa aushalten darf, und 80 kN je Kubikmeter, wie in einer Studie über weit gespannte Brücken. Am Anfang sind es 38.7 t für rund 2000 t Strasse.",
+        "left_out": "Weggelassen sind das Eigengewicht und der Durchhang der Seile, die Steifigkeit der Strasse, die bei wirklichen Brücken einen Teil der Last selbst trägt, Lastwagen auf nur einer Seite, Wind und das Ausknicken der gepressten Strasse. Der Pylon trägt im Modell alles, auch das Stück gleich neben ihm. Gerechnet ist eine einzige Reihe Seile; viele Brücken haben zwei."
+      },
+      "sweet": {
+        "answer": "Eine Schrägseilbrücke hält, weil jedes Seil sein Stück Strasse trägt und die Strasse selbst den Druck aushält, der dabei entsteht. Bei einer gewöhnlichen Hängebrücke ziehen die Hauptseile an schweren Verankerungen im Boden. Hier stemmen sich die beiden Hälften der Strasse gegeneinander, und solche Verankerungen braucht es nicht.",
+        "caption": "Linien: der Stahl in den Seilen Ihrer Brücke, wenn der Pylon höher wird. Fläche: So hoch werden Pylone üblicherweise gebaut. Ring: Ihre Brücke, falls ihre Höhe auf die Achse passt. Die Spannweite ist zweimal die Strasse je Seite.",
+        "height": "Wie hoch soll der Pylon sein? Ist er niedrig, ziehen die Seile stark; ist er hoch, werden sie lang. Am wenigsten Stahl in den Seilen braucht der Fächer im Modell bei 29 % der Spannweite, die Harfe erst bei der Hälfte. Unter 29 % braucht der Fächer weniger davon, darüber die Harfe. Zählt man Strasse und Pylon mit und darf die Strasse in der Mitte der Spannweite auch auf Zug belastet sein, ist die Harfe bei 43 % am sparsamsten; so rechnet die Prüfung. Üblich sind 20 bis 29 %: Hohe Pylone sind schwierig zu bauen.",
+        "size": "Eine doppelt so grosse Brücke derselben Form hat den doppelten Druck in der Strasse und viermal so viel Stahl in den Seilen. Die Russki-Brücke in Wladiwostok überspannt 1104 m, das 4.4-Fache der Pylonhöhe über der Strasse. Die Brücke am Anfang hat fast dieselbe Form.",
+        "links": "Die andere Art, eine Strasse aufzuhängen, warum ein flaches Seil so stark zieht, und eine Brücke aus Dreiecken:"
+      },
+      "symbols": {
+        "T": "der Zug im Seil",
+        "P": "das Gewicht des Strassenstücks an einem Seil",
+        "alpha": "der Winkel zwischen Seil und Strasse",
+        "N": "der Druck, den ein Seil in die Strasse bringt",
+        "D": "der Druck in der Strasse am Pylon",
+        "w": "das Gewicht der Strasse je Meter",
+        "a": "die Länge der Strasse je Seite",
+        "H": "die Höhe des Pylons über der Strasse",
+        "G": "das Gewicht aller Seile",
+        "gamma": "das Gewicht eines Kubikmeters Stahl",
+        "sigma": "die Spannung, die der Stahl aushalten darf",
+        "l": "die Länge eines Seils",
+        "k": "die Nummer des Seils, vom Pylon aus gezählt"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cablestay_T": "der Zug im Seil",
+        "cablestay_P": "das Gewicht des Strassenstücks an einem Seil",
+        "cablestay_alpha": "der Winkel zwischen Seil und Strasse",
+        "cablestay_D": "der Druck in der Strasse am Pylon",
+        "cablestay_w": "das Gewicht der Strasse je Meter",
+        "cablestay_a": "die Länge der Strasse je Seite",
+        "cablestay_H": "die Höhe des Pylons über der Strasse",
+        "cablestay_k": "die Nummer des Seils, vom Pylon aus gezählt",
+        "cablestay_v": "das Material der Brücke, als reine Zahl",
+        "cablestay_K": "Kraft mal Länge, für alle Seile zusammen",
+        "cablestay_F": "Kraft mal Länge, für die gepresste Strasse",
+        "cablestay_M": "Kraft mal Länge, für den Pylon über der Strasse",
+        "cablestay_L": "die Spannweite, zweimal die Strasse je Seite"
+      },
+      "cases": {
+        "cablestay": {
+          "deck": {
+            "title": "Der Druck in der Strasse: 55 bis 65 % des Gewichts",
+            "setting": "Die Brücke vom Anfang: Fächer, 100 m je Seite, Pylon 45 m.",
+            "reads": "Der Druck am Pylon, geteilt durch das Gewicht, das der Pylon trägt.",
+            "why": "Eine Fachzeitschrift nennt für die Hauptspannweite ungefähr 55 bis 65 % ihres Gewichts, je nach Spannweite, Zahl der Seile und Höhe. Die Seite rechnet 55.6 %, im unteren Teil dieses Bereichs."
+          },
+          "angle": {
+            "title": "Ein Seil bei 30° zieht mit dem doppelten Gewicht",
+            "setting": "Harfe, 100 m je Seite, Pylon 57.7 m: Alle Seile liegen bei 30°.",
+            "reads": "Der Zug im äussersten Seil.",
+            "why": "Prüft das Kräftedreieck an einem Winkel, den man im Kopf rechnen kann.",
+            "step": "Acht Seile teilen sich 100 m Strasse zu 100 kN je Meter, also trägt jedes 1250 kN. Der Zug ist das Gewicht, geteilt durch den Sinus des Winkels. Der Sinus von 30° ist 1/2, also zieht jedes Seil mit 2500 kN."
+          },
+          "lever": {
+            "title": "Eine halbe Brücke als Hebel: 22 500 kN",
+            "setting": "Fächer, 150 m je Seite, Pylon 50 m.",
+            "reads": "Der Druck in der Strasse am Pylon.",
+            "why": "Kommt ohne die einzelnen Seile zum selben Druck: Eine Seite der Brücke darf sich als Ganzes nicht um den Pylon drehen.",
+            "step": "Eine Seite wiegt 150 · 100 = 15 000 kN, ihr Schwerpunkt liegt 75 m vom Pylon. An der Pylonspitze, 50 m über der Strasse, ziehen die Seile sie waagrecht zurück. Gleichgewicht verlangt 15 000 · 75 / 50 = 22 500 kN, und gleich stark wird die Strasse gepresst."
+          },
+          "harp": {
+            "title": "Das Material einer Harfe: 1.052273",
+            "setting": "Harfe, Spannweite 200 m, 4.4-mal die Pylonhöhe.",
+            "reads": "Das Material von Seilen, Strasse und Pylon, geteilt durch Gewicht je Meter mal Spannweite im Quadrat.",
+            "why": "Prüft die drei Materialmengen an einer Tabelle für Brücken ohne Eigengewicht der Seile.",
+            "step": "Die Tabelle nennt nur die Summe. Sie ergibt sich hier, wenn die Strasse in der Mitte der Spannweite gezogen statt nur gepresst werden darf: Dann braucht sie halb so viel Material wie bei reinem Druck. Seile + halbe Strasse + Pylon, geteilt durch 100 · 200², gibt 1.052273."
+          },
+          "best": {
+            "title": "Die Harfe mit dem wenigsten Material: 0.866025",
+            "setting": "Harfe, Spannweite 200 m, Pylon 86.6 m.",
+            "reads": "Dieselbe Zahl wie im Fall davor.",
+            "why": "Prüft die Höhe, bei der diese Summe am kleinsten wird: Spannweite durch Höhe gleich 4/√3, also 2.31.",
+            "step": "Mit r = Spannweite durch Höhe wird die Summe zu 3r/16 + 1/r. Am kleinsten ist sie bei r = 4/√3, und dort beträgt sie √3/2 = 0.866025."
+          }
+        }
+      }
+    }
+  }
+}

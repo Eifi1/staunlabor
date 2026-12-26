@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "longrail": {
+      "at": {
+        "track": "Usted ve 40 metros de vía desde arriba. Dos carriles de acero están sujetos a traviesas, y las traviesas descansan en piedra machacada, el balasto. Los carriles están soldados en una sola pieza larga, sin huecos para el verano.",
+        "play": "Usted calienta o enfría el carril y elige a qué temperatura se tendió. Luego empuja la vía hacia un lado. O vuelve a su sitio, o se pandea."
+      },
+      "view_track": "Vía desde arriba con carriles, traviesas y balasto; las flechas muestran la fuerza en los carriles",
+      "view_scale": "Escala de temperatura del carril con tres zonas",
+      "view_chart": "Calentamiento con el que un arco queda en reposo, según su desviación",
+      "scene": {
+        "heat": "Carril a {{rail}}, tendido a {{laid}}",
+        "pushes": "Cada carril empuja con {{force}}",
+        "pulls": "Cada carril tira con {{force}}",
+        "calm": "Ninguna fuerza en los carriles",
+        "zone_cold": "más frío que al tenderlo: tira",
+        "zone_safe": "más caliente: empuja, la vía sigue recta",
+        "zone_hot": "aún más caliente: puede bastar un empujón"
+      },
+      "chart": {
+        "shapes": "formas curvas en las que la vía puede quedar",
+        "yours": "su calentamiento sobre la temperatura de tendido",
+        "out": "desviación a cada lado en cm; altura: K"
+      },
+      "play": {
+        "title": "Empuje una vía caliente hacia un lado",
+        "hint": "Empuje la vía hacia un lado. Luego elija el balasto recién bateado y empuje otra vez.",
+        "push": "Empujar",
+        "straighten": "Enderezar",
+        "caption": "De lado todo está dibujado ocho veces más grande que a lo largo. Las fuerzas se dan como un peso: 1 t equivale a 9,8 kN. Adónde va la vía está calculado; el movimiento hasta allí solo está dibujado.",
+        "scale_caption": "La temperatura del carril en °C. La tercera zona falta cuando empieza por encima de 70 °C.",
+        "rail_c": "Temperatura del carril",
+        "rail_c_hint": "Al sol, el carril se calienta más que el aire.",
+        "neutral_c": "Tendido a",
+        "neutral_c_hint": "A esta temperatura se sujetó el carril. Entonces no hay fuerza en él.",
+        "push_cm": "Empujón lateral",
+        "push_cm_hint": "La vía se empuja esta distancia hacia un lado y luego se suelta.",
+        "across_kn_m": "El balasto sujeta de lado",
+        "across_kn_m_hint": "La fuerza con la que cada metro de vía se resiste a desplazarse de lado.",
+        "along_kn_m": "El balasto sujeta a lo largo",
+        "along_kn_m_hint": "La fuerza con la que cada metro de vía se resiste a deslizarse a lo largo.",
+        "settled": "Balasto asentado",
+        "tamped": "Recién bateado",
+        "rail": "Perfil del carril",
+        "rails": {
+          "s49": "S 49",
+          "uic54": "UIC 54",
+          "uic60": "UIC 60",
+          "re132": "132 RE"
+        },
+        "force": "Fuerza por carril, vía recta",
+        "stress": "Tensión en el acero",
+        "limit": "Seguro en el modelo hasta",
+        "need": "Empujón que basta",
+        "never": "ninguno basta",
+        "free": "Kilómetro libre: más largo en",
+        "end": "En balasto: cada extremo avanza",
+        "status": {
+          "cold": "El carril está más frío que al tenderlo y cada uno tira con {{force}}. Así la vía no puede pandearse.",
+          "calm": "El carril está a la temperatura a la que se tendió. Ni empuja ni tira.",
+          "safe": "Cada carril empuja con {{force}}. En este modelo, la vía vuelve a su sitio tras cualquier empujón hasta {{limit}}.",
+          "short": "Cada carril empuja con {{force}}. Un empujón de {{push}} es demasiado pequeño: la vía solo se pandea a partir de {{need}}.",
+          "ready": "Cada carril empuja con {{force}}. Un empujón de {{push}} basta: a partir de {{need}} la vía se pandea.",
+          "bent": "La vía se ha pandeado, {{out}} hacia cada lado. En el arco cada carril empuja ya solo con {{left}}."
+        }
+      },
+      "model": {
+        "intro": "El acero caliente ocupa más sitio. Un carril libre se alarga tanto más cuanto más largo es ya y cuanto más se calienta.",
+        "growth": "El alargamiento es longitud por calentamiento por un factor pequeño: cada metro de acero crece algo más de una centésima de milímetro por grado.",
+        "held": "En la vía el carril no puede crecer, porque lo sujetan las traviesas y el balasto. Imagine que creció libremente y que luego se comprimió hasta su longitud anterior. Esa fuerza está ahora dentro de él.",
+        "force": "Rigidez por sección por el alargamiento impedido en cada metro. Aquí A es la sección de los dos carriles juntos. Si el carril está más frío que al tenderlo, el empuje se vuelve tracción.",
+        "length": "La longitud no aparece en esta fórmula. Si la vía es bastante larga, un kilómetro empuja tanto como cien. Solo cerca de un extremo libre se mueve algo, porque allí el balasto tiene que ir formando la fuerza metro a metro.",
+        "ends": "A lo largo de la distancia b desde el extremo libre, la fuerza crece hasta su valor completo. El extremo mismo solo avanza u.",
+        "example": "Con los valores del principio, 35 grados por encima de la temperatura de tendido: un kilómetro libre sería 40 cm más largo, y a 70 °C incluso 52 cm. Los dos carriles juntos empujan con 130 t. Si el kilómetro tiene los extremos libres, en el balasto solo se mueven los 127 m exteriores y cada extremo avanza 2,6 cm."
+      },
+      "computed": {
+        "intro": "En 1976 el ingeniero Arnold Kerr trató los dos carriles como una sola viga flexible. En el modelo, el balasto se opone a todo desplazamiento con la misma fuerza por metro. La vía pandeada es una S de dos mitades iguales. El informe de Kerr de 1978, en el que se basa esta página, solo muestra las curvas; las fórmulas se dedujeron para esta página.",
+        "shape": "Un arco largo necesita menos empuje que uno corto y sobresale mucho más: el doble de largo significa un cuarto del empuje y dieciséis veces más desviación.",
+        "length": "Un arco es más largo que la recta que tiene debajo. Esa longitud la da el propio acero: en el arco y junto a él el empuje disminuye, y el carril se desliza desde ambos lados contra la sujeción del balasto.",
+        "balance": "Arriba, a la izquierda está la longitud que cede el acero descargado y a la derecha la que necesita una mitad del arco. De ahí sale D. Junto con P da el empuje antes del pandeo y, con él, el calentamiento.",
+        "search": "Así, a cada longitud del arco le corresponde un solo calentamiento. La página busca el menor de ellos y los dos arcos que encajan con su calentamiento dividiendo una y otra vez por la mitad. Si un empujón basta, lo decide solo según si llega más lejos que el arco menor. Es una simplificación de esta página.",
+        "compared": "Para la vía del propio Kerr, la página obtiene 48,6, 33,4 y 37,1 grados de calentamiento seguro, según el balasto. En su informe figuran 48,5, 33,5 y 37.",
+        "left_out": "No se calculan las curvas, los tramos ya torcidos, los trenes, la resistencia de las sujeciones al giro, el balasto que sujeta menos tras el primer deslizamiento ni el acero que queda doblado."
+      },
+      "sweet": {
+        "answer": "Dos cosas mantienen recto el carril. Se sujetó a una temperatura media, así que el día más caluroso queda a solo unas decenas de grados. Y el balasto también sujeta las traviesas de lado.",
+        "why": "Una vía que se arquea se alarga, y con ello el empuje disminuye. Por debajo de cierto calentamiento queda demasiado poco empuje para mantener el arco contra el balasto. Entonces, en este modelo, no hay ninguna forma curva en la que la vía pueda quedarse. Vuelve a su sitio.",
+        "caption": "Por debajo del punto más bajo de la curva solo existe la vía recta. Si su línea queda por encima, corta dos arcos: el empujón debe llegar hasta el pequeño, y la vía se queda en el grande.",
+        "tamped": "Al batear se afloja el balasto bajo las traviesas y se vuelve a apretar. Después sujeta menos; siguiendo el ejemplo de Kerr, la página toma la mitad. Con los valores del principio, el calentamiento seguro baja así de 50 a 35 grados. El mismo día, a 60 °C, basta entonces un empujón de 13 cm. Algunos ferrocarriles no hacían esos trabajos en verano, escribió Kerr.",
+        "cold": "En invierno todo se invierte. A −20 °C cada carril tira con 84 t. Entonces no puede pandearse, pero sí romperse. Por eso no se tiende para el día más caluroso, sino para el término medio.",
+        "bound": "El límite vale para una vía recta y es prudente: según Kerr, doce vías de ensayo calentadas, sobre traviesas de madera, en Karlsruhe se pandearon solo con más de 65 grados de calentamiento. En cambio, las curvas y los tramos torcidos hacen ceder antes una vía, y en este modelo faltan por completo los trenes. Que aun así las vías soldadas pueden pandearse lo dice también Kerr: en Inglaterra, en días calurosos del verano de 1969, eso causó tres descarrilamientos.",
+        "ruler": "Una regla se pandea sin nada que la sujete de lado. Lo que cuenta entonces lo muestra"
+      },
+      "symbols": {
+        "dL": "cuánto se alarga el carril libre",
+        "alpha": "alargamiento del acero por metro y grado, 1,15 · 10⁻⁵",
+        "L": "longitud del carril al tenderlo",
+        "dT": "calentamiento sobre la temperatura de tendido",
+        "N": "empuje en los dos carriles juntos mientras la vía está recta",
+        "E": "rigidez del acero (módulo de Young)",
+        "A": "sección de los dos carriles juntos",
+        "b": "tramo junto al extremo libre en el que la vía se mueve",
+        "u": "cuánto avanza el extremo libre",
+        "r": "sujeción del balasto a lo largo, por metro de vía",
+        "p": "sujeción del balasto de lado, por metro de vía",
+        "P": "empuje que queda en el arco",
+        "D": "cuánto ha disminuido el empuje en el arco",
+        "v": "desviación máxima del arco",
+        "I": "rigidez de la forma ante la flexión lateral, ambos carriles (momento de inercia de área)",
+        "half": "longitud de una mitad del arco"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "longrail_dL": "cuánto se alarga el carril libre",
+        "longrail_alpha": "alargamiento del acero por metro y grado, 1,15 · 10⁻⁵",
+        "longrail_L": "longitud del carril al tenderlo",
+        "longrail_dT": "calentamiento sobre la temperatura de tendido",
+        "longrail_N": "empuje en los dos carriles juntos mientras la vía está recta",
+        "longrail_E": "rigidez del acero (módulo de Young)",
+        "longrail_A": "sección de los dos carriles juntos",
+        "longrail_b": "tramo junto al extremo libre en el que la vía se mueve",
+        "longrail_r": "sujeción del balasto a lo largo, por metro de vía",
+        "longrail_p": "sujeción del balasto de lado, por metro de vía",
+        "longrail_P": "empuje que queda en el arco",
+        "longrail_D": "cuánto ha disminuido el empuje en el arco",
+        "longrail_v": "desviación máxima del arco",
+        "longrail_I": "rigidez de la forma ante la flexión lateral, ambos carriles (momento de inercia de área)",
+        "longrail_half": "longitud de una mitad del arco",
+        "longrail_least": "menor calentamiento con el que un arco puede quedar en reposo"
+      },
+      "cases": {
+        "longrail": {
+          "growth": {
+            "title": "Un kilómetro, 35 grados más: 40,25 cm",
+            "setting": "Tendido a 25 °C, ahora a 60 °C.",
+            "reads": "Cuánto más largo sería un kilómetro de carril libre.",
+            "why": "Comprueba la dilatación de la que parte todo.",
+            "step": "Kerr da 1,15 · 10⁻⁵ por grado. Por 100 000 cm y por 35 grados resultan 40,25 cm."
+          },
+          "force": {
+            "title": "El empuje en la vía de Kerr: 202 t",
+            "setting": "Vía de Kerr (132 RE), 50 grados por encima de la temperatura de tendido.",
+            "reads": "El empuje de los dos carriles juntos, como peso.",
+            "why": "Comprueba la fuerza con el ejemplo del propio Kerr. Él redondea a toneladas enteras; la página da 201,8."
+          },
+          "ends": {
+            "title": "El extremo que se mueve: 252 m",
+            "setting": "Vía de Kerr (132 RE), 50 grados por encima de la temperatura de tendido, balasto con 7,8 kN/m a lo largo.",
+            "reads": "Hasta qué distancia del extremo libre se mueve la vía.",
+            "why": "Comprueba que el centro de una vía larga no se mueve. Kerr tiene 252 m; la página, 252,2."
+          },
+          "settled": {
+            "title": "Balasto intacto: seguro hasta 48,5 grados",
+            "setting": "Vía de Kerr (132 RE), 50 grados por encima de la temperatura de tendido, balasto con 11,8 kN/m de lado y 9,8 kN/m a lo largo.",
+            "reads": "El calentamiento por debajo del cual no hay arco en el que la vía pueda quedar.",
+            "why": "Comprueba el límite del que trata esta página. Kerr lo lee en una curva; la página da 48,6. Se admite un uno por ciento."
+          },
+          "tamped": {
+            "title": "Recién bateado: solo 33,5 grados",
+            "setting": "Vía de Kerr (132 RE), 50 grados por encima de la temperatura de tendido, balasto con 5,9 kN/m de lado y 4,9 kN/m a lo largo.",
+            "reads": "El calentamiento por debajo del cual no hay arco en el que la vía pueda quedar.",
+            "why": "La misma prueba con un balasto la mitad de firme. La página da 33,4; se admite de nuevo un uno por ciento."
+          },
+          "bow": {
+            "title": "Pandeada: 32 cm a cada lado",
+            "setting": "Vía de Kerr (132 RE), 50 grados por encima de la temperatura de tendido, balasto con 8,8 kN/m de lado y 9,8 kN/m a lo largo.",
+            "reads": "Cuánto se desvía la vía tras el pandeo.",
+            "why": "Comprueba el mayor de los dos arcos. La página da 31,8 cm; se admite un dos por ciento, porque Kerr da centímetros enteros."
+          }
+        }
+      }
+    }
+  }
+}

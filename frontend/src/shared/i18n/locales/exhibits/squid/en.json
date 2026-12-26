@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "squid": {
+      "at": {
+        "ring": "A ring of superconductor, broken in two places by an insulating layer only about a millionth of a millimetre thick. A current flows through all the same, and the voltmeter reads zero. Such a ring is called a SQUID.",
+        "page": "Here a magnetic field through the ring slowly grows. At first it is more than a hundred thousand times weaker than the Earth’s. Watch for the moment the voltmeter moves.",
+        "model": "This is a calculated model. A real SQUID works in deep cold, shielded from the Earth’s magnetic field, and the current in it is noisy."
+      },
+      "view_scene": "The ring from above with its two gaps, the magnetic field in it, the currents on the left and right and the voltmeter",
+      "view_waves": "The currents of the two gaps as arrows that add up, compared with the current sent",
+      "view_voltage": "The voltage across the ring over the magnetic field",
+      "view_trick": "The voltage across the ring at 0.50 and at 0.55 nanotesla",
+      "scene": {
+        "caption": "The current flows in at the top and out at the bottom. The dots are the magnetic field, coming towards you. The gaps are hugely enlarged; coloured means there is a voltage across them. The currents on the left and right are then averages."
+      },
+      "waves": {
+        "carried": "without a voltage at most {{v}} µA",
+        "sent": "sent: {{v}} µA",
+        "caption": "Each arrow stands for the 10 µA that one gap carries at most. The magnetic field turns the arrows apart. The thick line is what they manage together."
+      },
+      "chart": {
+        "voltage": "Voltage, in microvolts",
+        "field": "Magnetic field, in nanotesla",
+        "quantum": "one flux quantum",
+        "caption": "The curve repeats with every flux quantum. The dot is the field right now."
+      },
+      "play": {
+        "title": "The ring in the magnetic field",
+        "hint": "The field grows and shrinks by itself until you stop it or set it yourself. The button adds a millionth of the Earth’s magnetic field.",
+        "more": "Add a millionth of the Earth’s field",
+        "field": "Magnetic field",
+        "field_hint": "The field through the ring. The Earth’s is about 50,000 nT.",
+        "area": "Area",
+        "area_hint": "The area that catches the field. In real devices a separate coil collects it.",
+        "bias": "Current",
+        "bias_hint": "The current sent through the ring. Two gaps together carry at most 20 µA without a voltage.",
+        "voltage": "Voltage",
+        "step": "A millionth of the Earth’s field more changes it by",
+        "critical": "Carries without a voltage",
+        "frequency": "The current swings at",
+        "quanta": "Flux in the ring",
+        "quantum": "One flux quantum is",
+        "status": {
+          "none": "No voltage: {{bias}} µA are flowing, and in this field the ring carries up to {{most}} µA.",
+          "volts": "A voltage of {{volts}} µV: {{bias}} µA are flowing, but in this field the ring carries only {{most}} µA without a voltage."
+        }
+      },
+      "model": {
+        "intro": "In a superconductor the electrons move in pairs and all in step, like one single wave. At a thin gap the waves of the two sides reach into each other, and pairs get across. Brian Josephson predicted this in 1962.",
+        "gap": "The current through a gap depends only on how far the waves on its two sides are shifted against each other. It needs no voltage. But no more than I₀ gets through that way.",
+        "loop": "Two gaps in a ring are not independent. A magnetic field through the ring shifts one wave against the other. One flux quantum is a full turn, and it is tiny.",
+        "sum": "So the two currents add up like two waves. Without a field the ring carries 20 µA. At half a flux quantum the currents cancel and it carries nothing. At a whole one everything is as it was at first.",
+        "voltage": "Send more current than the ring carries at that moment, and a voltage appears. The formula holds for the average over time.",
+        "frequency": "Under a voltage the waves run against each other and the current swings. One microvolt is 483.6 million swings a second, whatever material the ring is made of. Measurement laboratories use this link to realise the volt.",
+        "real": "I₀ = 10 µA and R = 3 Ω are typical values from the review by Granata and Vettoliere. The two gaps are taken as equal.",
+        "left_out": "Not in the model: the magnetic field that the current in the ring makes itself. For a bare ring a millimetre across it would be far too large to ignore. That is why real SQUIDs are small, and a superconducting coil collects the field for them. The area here stands for both together. Noise and the capacitance of the gaps are missing too."
+      },
+      "computed": {
+        "closed": "Everything is in closed formulas. The voltage follows from the equation for the phase.",
+        "phase": "If I is smaller than what the ring carries, the phase stands still and there is no voltage. If I is larger, it runs. The time of one turn is just what gives the square-root formula above.",
+        "circling": "Without a voltage, the left does not carry as much as the right: a current J circles in the ring as well and tips the balance. Past half a flux quantum it turns round."
+      },
+      "sweet": {
+        "answer": "With a ring that responds to fractions of a flux quantum. A millionth of the Earth’s magnetic field is 0.05 nT. Through a square millimetre that is one forty-first of a flux quantum. Send 20 µA through and set the ring on the steep part of the curve, and in the model the voltage changes by 1.6 µV. That can be read off.",
+        "beyond": "Real devices go much further. With a coil of about a square centimetre their noise is only 1 femtotesla, say Granata and Vettoliere, for one hertz of bandwidth. That is 50,000 times less than our millionth. This is how the brain’s magnetic fields are measured: its alpha rhythm makes about 1000 femtotesla.",
+        "catch": "There is a catch. After each flux quantum the curve starts again, here every 2.07 nT. So the ring tells by how much a field changes, not how large it is. The whole field of the Earth would be some 24,000 flux quanta.",
+        "superconductor": "What else a superconductor can do:",
+        "tunnel": "How something gets through a wall:"
+      },
+      "trick": {
+        "caption": "20 µA through a square millimetre. The two dots are a millionth of the Earth’s magnetic field apart."
+      },
+      "symbols": {
+        "Igap": "current through one gap",
+        "I0": "the largest current a gap carries without a voltage, 10 µA",
+        "phi": "shift of the waves against each other, the phase",
+        "phil": "phase at the left gap",
+        "phir": "phase at the right gap",
+        "Phi": "magnetic flux through the ring",
+        "Phi0": "one flux quantum, 2.068 · 10⁻¹⁵ Wb",
+        "B": "magnetic field through the ring",
+        "A": "area that catches the field",
+        "h": "Planck constant",
+        "e": "charge of an electron",
+        "Ic": "the largest current the ring carries without a voltage",
+        "V": "voltage across the ring, on average",
+        "R": "resistance beside each gap, 3 Ω",
+        "I": "current sent through the ring",
+        "f": "frequency at which the current swings",
+        "t": "time",
+        "Ilr": "current on the left and on the right",
+        "J": "current that circles in the ring as well"
+      }
+    },
+    "checks": {
+      "cases": {
+        "squid": {
+          "quantum": {
+            "title": "One flux quantum through a square millimetre",
+            "setting": "Half a flux quantum: 1.03 nT through 1 mm², 20 µA.",
+            "reads": "The flux quantum, divided by the area.",
+            "why": "Checks at which field the curve starts again: after 2.07 nT."
+          },
+          "quarter": {
+            "title": "A quarter of a flux quantum: 14.14 µA left",
+            "setting": "0.52 nT through 1 mm², 10 µA.",
+            "reads": "Twice the current of one gap, times the cosine of 45 degrees.",
+            "why": "Checks how the two currents add up."
+          },
+          "swing": {
+            "title": "From zero to 30 µV",
+            "setting": "Half a flux quantum: 1.03 nT through 1 mm², 20 µA.",
+            "reads": "The current of one gap, times the resistance.",
+            "why": "Checks by how much half a flux quantum changes the voltage at most. Without a field it is zero at 20 µA."
+          },
+          "frequency": {
+            "title": "30 µV are 14.5 GHz",
+            "setting": "Half a flux quantum: 1.03 nT through 1 mm², 20 µA.",
+            "reads": "The Josephson constant, times the voltage.",
+            "why": "Checks how fast the current swings under a voltage."
+          },
+          "millionth": {
+            "title": "A millionth of the Earth’s field: 1.59 µV",
+            "setting": "0.50 nT through 1 mm², 20 µA.",
+            "reads": "The voltage after the step, less the one before.",
+            "why": "Checks the answer to the page’s question.",
+            "step": "At I = 2I₀ the root in the voltage formula becomes 2I₀ times the sine, so V = I₀R · sin(πBA/Φ₀). At 0.50 nT that is 20.66 µV, at 0.55 nT 22.25 µV."
+          },
+          "circling": {
+            "title": "5 µA circle in the ring",
+            "setting": "A quarter of a flux quantum: 0.52 nT through 1 mm², 10 µA.",
+            "reads": "Half of what flows more on the left than on the right.",
+            "why": "Checks how the current is shared between the two sides.",
+            "step": "The ring carries 14.14 µA. 10 µA of that need sin φ = 0.707, so 45 degrees. The field shifts the gaps 45 degrees up and down: to 90 and 0 degrees. On the left 10 µA flow, on the right nothing."
+          }
+        }
+      },
+      "symbols": {
+        "squid_B1": "field that puts one flux quantum through the area",
+        "squid_Phi0": "one flux quantum, 2.068 · 10⁻¹⁵ Wb",
+        "squid_A": "area of the ring, 1 mm²",
+        "squid_Ic": "the largest current the ring carries without a voltage",
+        "squid_I0": "the largest current a gap carries without a voltage, 10 µA",
+        "squid_Phi": "magnetic flux through the ring",
+        "squid_dV": "change of the voltage",
+        "squid_R": "resistance beside each gap, 3 Ω",
+        "squid_f": "frequency at which the current swings",
+        "squid_KJ": "Josephson constant, 2e/h",
+        "squid_V": "voltage across the ring",
+        "squid_before": "field before the step",
+        "squid_after": "field after the step",
+        "squid_J": "current that circles in the ring",
+        "squid_phil": "phase at the left gap",
+        "squid_phir": "phase at the right gap"
+      }
+    }
+  }
+}

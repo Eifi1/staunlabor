@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "squid": {
+      "at": {
+        "ring": "Ein Ring aus einem Supraleiter, an zwei Stellen durch eine Isolierschicht unterbrochen, die nur etwa einen Millionstelmillimeter dick ist. Trotzdem fliesst Strom hindurch, und das Voltmeter zeigt null. Ein solcher Ring heisst SQUID.",
+        "page": "Hier wächst langsam ein Magnetfeld, das durch den Ring geht. Am Anfang ist es mehr als hunderttausendmal schwächer als das der Erde. Schauen Sie, wann das Voltmeter ausschlägt.",
+        "model": "Das ist ein gerechnetes Modell. Ein echtes SQUID arbeitet in tiefer Kälte, abgeschirmt vom Erdmagnetfeld, und der Strom darin rauscht."
+      },
+      "view_scene": "Der Ring von oben mit seinen zwei Spalten, dem Magnetfeld darin, den Strömen links und rechts und dem Voltmeter",
+      "view_waves": "Die beiden Spaltströme als Pfeile, die sich zusammensetzen, und der geschickte Strom im Vergleich",
+      "view_voltage": "Die Spannung am Ring über dem Magnetfeld",
+      "view_trick": "Die Spannung am Ring bei 0.50 und bei 0.55 Nanotesla",
+      "scene": {
+        "caption": "Oben fliesst der Strom hinein, unten hinaus. Die Punkte sind das Magnetfeld, das Ihnen entgegenkommt. Die Spalte sind riesig vergrössert; farbig heisst: hier liegt Spannung an. Dann stehen links und rechts die mittleren Ströme."
+      },
+      "waves": {
+        "carried": "ohne Spannung höchstens {{v}} µA",
+        "sent": "geschickt: {{v}} µA",
+        "caption": "Jeder Pfeil steht für die 10 µA, die ein Spalt höchstens trägt. Das Magnetfeld dreht die Pfeile auseinander. Der dicke Strich ist, was sie zusammen schaffen."
+      },
+      "chart": {
+        "voltage": "Spannung, in Mikrovolt",
+        "field": "Magnetfeld, in Nanotesla",
+        "quantum": "ein Flussquant",
+        "caption": "Die Kurve wiederholt sich mit jedem Flussquant. Der Punkt ist das Feld von jetzt."
+      },
+      "play": {
+        "title": "Der Ring im Magnetfeld",
+        "hint": "Das Feld wächst und schrumpft von selbst, bis Sie es anhalten oder selbst einstellen. Der Knopf gibt ein Millionstel des Erdmagnetfelds dazu.",
+        "more": "Ein Millionstel Erdfeld mehr",
+        "field": "Magnetfeld",
+        "field_hint": "Das Feld durch den Ring. Das der Erde ist rund 50 000 nT stark.",
+        "area": "Fläche",
+        "area_hint": "Die Fläche, die das Feld einfängt. Bei echten Geräten sammelt es eine eigene Spule.",
+        "bias": "Strom",
+        "bias_hint": "Der Strom, der durch den Ring geschickt wird. Zwei Spalte tragen zusammen höchstens 20 µA ohne Spannung.",
+        "voltage": "Spannung",
+        "step": "Ein Millionstel Erdfeld mehr ändert sie um",
+        "critical": "Trägt ohne Spannung",
+        "frequency": "Der Strom schwingt mit",
+        "quanta": "Fluss im Ring",
+        "quantum": "Ein Flussquant sind",
+        "status": {
+          "none": "Keine Spannung: Es fliessen {{bias}} µA, und der Ring trägt in diesem Feld bis zu {{most}} µA.",
+          "volts": "{{volts}} µV Spannung: Es fliessen {{bias}} µA, der Ring trägt in diesem Feld aber nur {{most}} µA ohne Spannung."
+        }
+      },
+      "model": {
+        "intro": "In einem Supraleiter bewegen sich die Elektronen paarweise und alle im Gleichtakt, wie eine einzige Welle. An einem dünnen Spalt reichen die Wellen beider Seiten ineinander, und Paare kommen hinüber. Brian Josephson sagte das 1962 voraus.",
+        "gap": "Der Strom durch einen Spalt hängt nur davon ab, wie weit die Wellen links und rechts des Spalts gegeneinander verschoben sind. Eine Spannung braucht er nicht. Mehr als I₀ geht so aber nicht hindurch.",
+        "loop": "Zwei Spalte im Ring sind nicht unabhängig. Geht ein Magnetfeld durch den Ring, verschiebt es die eine Welle gegen die andere. Ein Flussquant ist eine ganze Umdrehung, und es ist winzig.",
+        "sum": "Darum addieren sich die beiden Ströme wie zwei Wellen. Ohne Feld trägt der Ring 20 µA. Bei einem halben Flussquant löschen sich die Ströme aus, und er trägt nichts. Bei einem ganzen ist alles wieder wie am Anfang.",
+        "voltage": "Schickt man mehr Strom hindurch, als der Ring gerade trägt, entsteht eine Spannung. Die Formel gilt im Mittel über die Zeit.",
+        "frequency": "Unter Spannung laufen die Wellen gegeneinander, und der Strom schwingt. Ein Mikrovolt sind 483.6 Millionen Schwingungen in der Sekunde, gleich aus welchem Material der Ring ist. Mit diesem Zusammenhang stellen Messlabors das Volt dar.",
+        "real": "I₀ = 10 µA und R = 3 Ω sind typische Werte aus der Übersicht von Granata und Vettoliere. Gerechnet ist mit zwei gleichen Spalten.",
+        "left_out": "Nicht im Modell: das Magnetfeld, das der Strom im Ring selbst erzeugt. Bei einem blossen Ring von einem Millimeter wäre es viel zu gross dafür. Echte SQUIDs sind darum klein, und eine supraleitende Spule sammelt das Feld für sie ein. Die Fläche hier steht für beides zusammen. Es fehlen auch das Rauschen und die Kapazität der Spalte."
+      },
+      "computed": {
+        "closed": "Alles steht in geschlossenen Formeln. Die Spannung folgt aus der Gleichung für die Phase.",
+        "phase": "Ist I kleiner als das, was der Ring trägt, bleibt die Phase stehen, und es gibt keine Spannung. Ist I grösser, läuft sie. Eine Umdrehung dauert im Mittel so lange, dass die Wurzelformel von oben herauskommt.",
+        "circling": "Ohne Spannung fliesst links nicht gleich viel wie rechts: Ein Strom J kreist zusätzlich im Ring und verschiebt das Gleichgewicht. Hinter einem halben Flussquant kehrt er um."
+      },
+      "sweet": {
+        "answer": "Mit einem Ring, der auf Bruchteile eines Flussquants reagiert. Ein Millionstel des Erdmagnetfelds sind 0.05 nT. Durch einen Quadratmillimeter ist das ein Einundvierzigstel eines Flussquants. Schickt man 20 µA hindurch und stellt den Ring auf den steilen Teil der Kurve, ändert sich die Spannung im Modell um 1.6 µV. Das lässt sich ablesen.",
+        "beyond": "Echte Geräte kommen viel weiter. Mit einer Spule von etwa einem Quadratzentimeter rauschen sie laut Granata und Vettoliere nur um 1 Femtotesla, bezogen auf ein Hertz Bandbreite. Das ist 50 000-mal weniger als unser Millionstel. So misst man die Magnetfelder des Gehirns: Der Alpharhythmus bringt rund 1000 Femtotesla.",
+        "catch": "Einen Haken hat es. Nach jedem Flussquant beginnt die Kurve von vorn, hier alle 2.07 nT. Der Ring verrät also, um wie viel sich ein Feld ändert, nicht wie gross es ist. Das ganze Erdfeld wären rund 24 000 Flussquanten.",
+        "superconductor": "Was ein Supraleiter sonst noch kann:",
+        "tunnel": "Wie etwas durch eine Wand kommt:"
+      },
+      "trick": {
+        "caption": "20 µA durch einen Quadratmillimeter. Die beiden Punkte liegen ein Millionstel des Erdmagnetfelds auseinander."
+      },
+      "symbols": {
+        "Igap": "Strom durch einen Spalt",
+        "I0": "der grösste Strom, den ein Spalt ohne Spannung trägt, 10 µA",
+        "phi": "Verschiebung der Wellen gegeneinander, die Phase",
+        "phil": "Phase am linken Spalt",
+        "phir": "Phase am rechten Spalt",
+        "Phi": "magnetischer Fluss durch den Ring",
+        "Phi0": "ein Flussquant, 2.068 · 10⁻¹⁵ Wb",
+        "B": "Magnetfeld durch den Ring",
+        "A": "Fläche, die das Feld einfängt",
+        "h": "Planck-Konstante",
+        "e": "Ladung eines Elektrons",
+        "Ic": "der grösste Strom, den der Ring ohne Spannung trägt",
+        "V": "Spannung am Ring, im Mittel",
+        "R": "Widerstand neben jedem Spalt, 3 Ω",
+        "I": "Strom, der durch den Ring geschickt wird",
+        "f": "Frequenz, mit der der Strom schwingt",
+        "t": "Zeit",
+        "Ilr": "Strom links und rechts",
+        "J": "Strom, der zusätzlich im Ring kreist"
+      }
+    },
+    "checks": {
+      "cases": {
+        "squid": {
+          "quantum": {
+            "title": "Ein Flussquant durch einen Quadratmillimeter",
+            "setting": "Ein halbes Flussquant: 1.03 nT durch 1 mm², 20 µA.",
+            "reads": "Das Flussquant, geteilt durch die Fläche.",
+            "why": "Prüft, bei welchem Feld die Kurve von vorn beginnt: nach 2.07 nT."
+          },
+          "quarter": {
+            "title": "Ein Viertel Flussquant: noch 14.14 µA",
+            "setting": "0.52 nT durch 1 mm², 10 µA.",
+            "reads": "Zweimal der Strom eines Spalts, mal der Kosinus von 45 Grad.",
+            "why": "Prüft, wie sich die beiden Ströme zusammensetzen."
+          },
+          "swing": {
+            "title": "Von null auf 30 µV",
+            "setting": "Ein halbes Flussquant: 1.03 nT durch 1 mm², 20 µA.",
+            "reads": "Der Strom eines Spalts, mal der Widerstand.",
+            "why": "Prüft, um wie viel ein halbes Flussquant die Spannung höchstens ändert. Ohne Feld ist sie bei 20 µA null."
+          },
+          "frequency": {
+            "title": "30 µV sind 14.5 GHz",
+            "setting": "Ein halbes Flussquant: 1.03 nT durch 1 mm², 20 µA.",
+            "reads": "Die Josephson-Konstante, mal die Spannung.",
+            "why": "Prüft, wie schnell der Strom unter Spannung schwingt."
+          },
+          "millionth": {
+            "title": "Ein Millionstel Erdfeld: 1.59 µV",
+            "setting": "0.50 nT durch 1 mm², 20 µA.",
+            "reads": "Die Spannung nach dem Schritt, weniger die davor.",
+            "why": "Prüft die Antwort auf die Frage der Seite.",
+            "step": "Bei I = 2I₀ wird die Wurzel in der Spannungsformel zu 2I₀ mal dem Sinus, also V = I₀R · sin(πBA/Φ₀). Bei 0.50 nT sind das 20.66 µV, bei 0.55 nT 22.25 µV."
+          },
+          "circling": {
+            "title": "Im Ring kreisen 5 µA",
+            "setting": "Ein Viertel Flussquant: 0.52 nT durch 1 mm², 10 µA.",
+            "reads": "Die Hälfte dessen, was links mehr fliesst als rechts.",
+            "why": "Prüft, wie sich der Strom auf die beiden Seiten verteilt.",
+            "step": "Der Ring trägt 14.14 µA. 10 µA davon verlangen sin φ = 0.707, also 45 Grad. Das Feld verschiebt die Spalte um 45 Grad nach oben und unten: auf 90 und 0 Grad. Links fliessen 10 µA, rechts nichts."
+          }
+        }
+      },
+      "symbols": {
+        "squid_B1": "Feld, das ein Flussquant durch die Fläche schickt",
+        "squid_Phi0": "ein Flussquant, 2.068 · 10⁻¹⁵ Wb",
+        "squid_A": "Fläche des Rings, 1 mm²",
+        "squid_Ic": "der grösste Strom, den der Ring ohne Spannung trägt",
+        "squid_I0": "der grösste Strom, den ein Spalt ohne Spannung trägt, 10 µA",
+        "squid_Phi": "magnetischer Fluss durch den Ring",
+        "squid_dV": "Änderung der Spannung",
+        "squid_R": "Widerstand neben jedem Spalt, 3 Ω",
+        "squid_f": "Frequenz, mit der der Strom schwingt",
+        "squid_KJ": "Josephson-Konstante, 2e/h",
+        "squid_V": "Spannung am Ring",
+        "squid_before": "Feld vor dem Schritt",
+        "squid_after": "Feld nach dem Schritt",
+        "squid_J": "Strom, der im Ring kreist",
+        "squid_phil": "Phase am linken Spalt",
+        "squid_phir": "Phase am rechten Spalt"
+      }
+    }
+  }
+}

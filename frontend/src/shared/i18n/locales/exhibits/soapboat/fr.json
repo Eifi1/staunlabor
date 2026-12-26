@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "soapboat": {
+      "at": {
+        "dish": "Un bateau léger et plat repose dans un bassin rond d’eau propre. Un peu de savon colle à sa poupe. Dès qu’il touche l’eau, le bateau part, sans moteur et sans voile.",
+        "you": "Vous choisissez la force d’action du savon, la taille du bateau et celle du bassin. Au lieu de savon, la poupe peut porter du camphre, une substance qui s’évapore ensuite de l’eau."
+      },
+      "view_dish": "Un bassin rond vu d’en haut, avec le bateau sur sa trajectoire",
+      "view_pull": "Le bateau vu d’en haut, avec des flèches pour la traction de l’eau devant, derrière et sur les côtés",
+      "view_speed": "Vitesse du bateau pendant 40 secondes",
+      "play": {
+        "title": "Le laisser partir",
+        "hint": "Le bateau reste immobile jusqu’à ce que vous le lanciez. L’horloge va aussi vite que dans la réalité.",
+        "fuel": "À la poupe",
+        "fuels": {
+          "soap": "Savon",
+          "camphor": "Camphre"
+        },
+        "caption": "Plus le bassin est teinté, plus l’eau est couverte. Que le bateau tourne en rond et l’aspect de son sillage sont dessinés, pas calculés ; le calcul vaut pour un trajet en ligne droite.",
+        "at": "Temps depuis le départ",
+        "at_hint": "Choisir un instant du trajet.",
+        "drop": "Affaiblissement à la poupe",
+        "drop_hint": "Ce que l’eau tire en moins derrière, par mètre de largeur du bateau. L’eau propre a 72,8 mN/m. La plupart des savons divisent cela à peu près par deux ; pour un bateau à camphre, on a trouvé une différence de 1,1 mN/m.",
+        "width": "Largeur du bateau",
+        "width_hint": "Essayez : la largeur change-t-elle la vitesse ?",
+        "length": "Longueur du bateau",
+        "length_hint": "Un bateau plus long frotte sur plus d’eau.",
+        "draft": "Tirant d’eau",
+        "draft_hint": "La profondeur du fond plat dans l’eau. Le poids en découle : le bateau pèse autant que l’eau qu’il déplace.",
+        "dish": "Diamètre du bassin",
+        "dish_hint": "Un bassin plus grand se remplit plus tard.",
+        "status": {
+          "still": "L’eau tire aussi fort derrière que devant : le bateau ne bouge pas.",
+          "ready": "Le bateau est prêt. Devant, l’eau tire avec {{front}} mN, derrière avec {{back}} mN.",
+          "going": "Après {{at}} s, le bateau avance à {{speed}} cm/s. Devant, l’eau tire avec {{front}} mN, derrière avec {{back}} mN.",
+          "coasting": "Après {{full}} s, tout le bassin était plein de savon. Depuis, l’eau tire autant devant que derrière et le bateau continue sur son élan à {{speed}} cm/s.",
+          "stopped": "Après {{full}} s, tout le bassin était plein de savon. Le bateau est pour ainsi dire arrêté."
+        },
+        "tiles": "Les chiffres",
+        "push_tile": "Traction vers l’avant",
+        "push_note": "au départ, devant moins derrière",
+        "steady_tile": "Vitesse d’équilibre",
+        "steady_note": "si l’eau devant restait propre",
+        "skin_tile": "Frottement sur le fond",
+        "bow_tile": "Résistance à la proue",
+        "drag_note": "à cette vitesse",
+        "boat_tile": "Poids du bateau",
+        "boat_note": "d’après la surface et le tirant d’eau",
+        "start_tile": "Accélération au départ",
+        "full_tile": "Bassin plein après",
+        "full_note": "Le camphre repart assez vite.",
+        "last_tile": "Vitesse durable",
+        "last_note": "tant que la réserve dure",
+        "way_tile": "Trajet en 40 s",
+        "last_note_soap": "Le bassin est alors plein."
+      },
+      "pull": {
+        "front": "devant {{force}} mN",
+        "back": "derrière {{force}} mN",
+        "caption": "Les flèches devant et derrière sont à la même échelle. Les petites, sur les côtés, s’annulent."
+      },
+      "speed": {
+        "speed": "Vitesse (cm/s)",
+        "time": "Temps (s)",
+        "full": "plein",
+        "caption": "Tirets horizontaux : la vitesse à laquelle traction et résistance seraient égales en eau propre. Tirets verticaux : le bassin est plein de savon."
+      },
+      "sweet": {
+        "pull": "Dans ce modèle, le savon ne pousse pas du tout. L’eau tire toujours sur chaque bord du bateau, mais les tractions s’annulent. Le savon affaiblit celle de derrière, et l’eau propre devant l’emporte. Quand il y a du savon partout, la différence disparaît et le trajet est fini, même s’il reste du savon à la poupe.",
+        "width": "Un bateau plus large est-il plus rapide ? Pas dans ce modèle. Un bateau cinq fois plus large est tiré cinq fois plus fort, mais il pèse aussi cinq fois plus et subit cinq fois plus de résistance. La largeur se simplifie.",
+        "no_width": "Traction et résistance, toutes deux par mètre de largeur : il ne reste rien de la largeur. Seuls comptent l’affaiblissement à la poupe, la longueur et le tirant d’eau.",
+        "light": "Ce qui accélère vraiment, c’est un tirant d’eau plus faible : avec 1 mm au lieu de 0,5 mm, la vitesse d’équilibre tombe de 25 à 20,5 cm/s. Et la moitié de l’affaiblissement laisse deux tiers de la vitesse, car la résistance croît fortement avec la vitesse.",
+        "to_oilfilm": "À quel point une goutte s’étale et s’amincit sur l’eau :"
+      },
+      "model": {
+        "skin_intro": "Les particules de l’eau se retiennent entre elles. À la surface, cela se ressent comme une traction, la tension superficielle : une force pour chaque mètre de bord. Pour de l’eau propre à 20 °C, c’est 72,8 mN/m. L’eau tire donc sur le bateau de tous côtés. À gauche et à droite, cela s’annule ; devant et derrière, seulement tant que l’eau est la même aux deux bouts.",
+        "pull": "Ce qui reste est la différence entre les tensions devant et derrière, multipliée par la largeur du bateau.",
+        "soap": "Les particules de savon se rassemblent à la surface et affaiblissent la tension, à peu près de moitié pour la plupart des savons. Sur le bateau du début de la page, large de 3 cm, il reste 1,08 mN vers l’avant. C’est le poids de 0,11 g, et le bateau pèse 0,9 g. C’est le maximum que le savon puisse faire : le modèle suppose qu’il agit pleinement sur toute la poupe et que la proue est dans l’eau propre.",
+        "drag": "À la première ligne, le frottement de l’eau sur le fond plat, d’après Blasius. À la seconde, la résistance à la proue, qui retient l’eau devant elle ; le facteur 1/2 est notre hypothèse.",
+        "even": "Le bateau accélère jusqu’à ce que la résistance égale la traction. En eau propre, avec les réglages du début de la page, ce serait à 25 cm/s, avec 0,61 mN de frottement et 0,47 mN à la proue.",
+        "end": "Il ne reste pas aussi rapide. Le savon court sur l’eau, et bientôt la traction faiblit aussi devant. Dans un bassin de 40 cm, tout est couvert après 10 s ; ensuite le bateau continue seulement sur son élan, pour 1,65 m en tout. Ces 10 s ne sont pas un résultat : nous avons choisi ainsi la vitesse d’étalement du savon parce que Burton et ses coauteurs (2013) donnent à peu près cette durée pour un trajet dans un récipient fermé.",
+        "camphor": "Le camphre tire beaucoup moins fort, à 3,0 cm/s dans le modèle, mais il quitte de lui-même la surface. Le bassin n’est donc jamais plein : dans le modèle, 18 % restent couverts à la fin, et le bateau continue à 2,7 cm/s tant que la réserve dure.",
+        "real": "Les vrais bateaux à savon sont le plus souvent plus lents : Burton et ses coauteurs donnent environ 10 cm/s. Un bateau en silicone avec un propulseur proche du savon a par contre atteint 25 cm/s, autant que le modèle. La force n’est pas si simple non plus : sur ce bateau, elle était un peu plus grande que la différence de tension multipliée par la largeur. Les auteurs l’expliquent ainsi : le savon met aussi en mouvement l’eau sous le bateau, et ce courant entraîne le bateau.",
+        "to_wineglass": "La même différence fait ici grimper le vin le long du verre :",
+        "to_soap": "Pourquoi le savon se tient à la surface et ce qu’il fait d’autre :"
+      },
+      "computed": {
+        "intro": "Le trajet est calculé par pas d’un centième de seconde, à partir du repos. À chaque pas, la vitesse change comme l’exigent la traction et la résistance.",
+        "motion": "La masse multipliée par l’accélération est la traction moins la résistance. À la traction manque la part de l’eau déjà couverte. La masse du bateau est celle de l’eau déplacée.",
+        "cover": "La part couverte croît avec ce que le bateau libère et diminue de ce qui repart. On ne peut pas couvrir plus que tout. Pour le savon, k est nul.",
+        "assumed": "Hypothèses : le savon couvre 125 cm² par seconde, le camphre 4 cm², et tous deux se répartissent aussitôt uniformément. Que le camphre reparte à raison de 0,018 par seconde a été mesuré par Suematsu et ses coauteurs (2014, cité par Shimokawa) ; il faut 56 s pour qu’il en reste un bon tiers.",
+        "left_out": "Laissés de côté : le courant que le savon déclenche lui-même, le savon qui contourne le bateau vers l’avant, les courbes de la trajectoire et les côtés du bateau. Les vagues manquent aussi. Sur l’eau, aucune n’est plus lente que 23 cm/s ; un bateau plus rapide peut donc en créer et y perd de la force."
+      },
+      "symbols": {
+        "F": "force vers l’avant",
+        "front": "tension superficielle devant",
+        "back": "tension superficielle derrière",
+        "w": "largeur du bateau",
+        "R": "résistance de l’eau",
+        "rho": "masse volumique de l’eau, 1000 kg/m³",
+        "mu": "viscosité de l’eau, 0,001 Pa·s",
+        "L": "longueur du bateau",
+        "d": "tirant d’eau",
+        "v": "vitesse du bateau",
+        "m": "masse du bateau",
+        "s": "part de la surface qui est couverte",
+        "D": "affaiblissement de la tension à la poupe",
+        "c": "surface couverte à chaque seconde",
+        "A": "surface du bassin",
+        "k": "part qui repart à chaque seconde"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soapboat": {
+          "pull": {
+            "title": "La force sur un bateau en silicone",
+            "setting": "Affaiblissement 46,8 mN/m, bateau long de 4,5 cm, large de 1,86 cm, tirant d’eau 0,93 mm, bassin de 70 cm.",
+            "reads": "Lyu et ses coauteurs ont filmé un bateau en silicone de 0,78 g. L’accélération initiale donnait 0,98 mN ; ils estimaient la tension fois la largeur à 0,87 mN.",
+            "why": "Vérifie la traction au départ avec une force mesurée. On admet 12 %, car le modèle, comme l’estimation des auteurs, est en dessous. La largeur ne figure pas dans le texte lu ; elle est déduite des 0,87 mN."
+          },
+          "speed": {
+            "title": "25 cm/s en pointe",
+            "setting": "Le même bateau en silicone.",
+            "reads": "Le bateau, long de 45 mm, a atteint une pointe de 250 mm/s.",
+            "why": "Vérifie la vitesse avec une mesure. On admet 2 %. Que l’accord soit si bon tient aussi à la chance : nous avons choisi le facteur à la proue, et c’est un seul bateau."
+          },
+          "skin": {
+            "title": "Le frottement sur le fond",
+            "setting": "Tout comme au début de la page.",
+            "reads": "Sur une plaque, l’eau frotte le plus fort à l’avant ; vers l’arrière, le frottement diminue avec la racine carrée de la distance.",
+            "why": "Vérifie le frottement à la vitesse d’équilibre.",
+            "step": "Le fond est découpé en 1000 bandes, chacune avec le frottement à sa place. Ensemble, elles donnent 0,61 mN."
+          },
+          "steady": {
+            "title": "Traction égale résistance",
+            "setting": "Tout comme au début de la page.",
+            "reads": "Le bateau accélère jusqu’à ce que la résistance équilibre la traction. La plupart des savons divisent la tension par deux.",
+            "why": "Vérifie la vitesse d’équilibre.",
+            "step": "Traction et résistance par mètre de largeur sont égalées et résolues pour la vitesse par la méthode de Newton : 25,0 cm/s."
+          },
+          "camphor": {
+            "title": "Le camphre continue",
+            "setting": "Camphre avec 1,1 mN/m, le reste comme au début.",
+            "reads": "Un bateau à camphre était entraîné par 4,2 µN, ce qui correspond à 1,1 mN/m. Le camphre repart à raison de 0,018 par seconde.",
+            "why": "Vérifie la vitesse que le camphre maintient à la longue.",
+            "step": "À la longue, il arrive autant de camphre qu’il en repart. Avec les 4 cm² par seconde supposés, cela fait 17,7 % du bassin. Le reste de la traction maintient 2,70 cm/s."
+          },
+          "way": {
+            "title": "Jusqu’où va le bateau",
+            "setting": "Tout comme au début de la page.",
+            "reads": "Le trajet dans un récipient fermé dure environ 10 s, parce que la surface se remplit de savon.",
+            "why": "Vérifie le calcul par pas.",
+            "step": "Le même trajet avec une autre règle de calcul et des pas cinq fois plus fins : 1,648 m en 40 s."
+          }
+        }
+      },
+      "symbols": {
+        "soapboat_w": "largeur du bateau",
+        "soapboat_rho": "masse volumique de l’eau, 1000 kg/m³",
+        "soapboat_mu": "viscosité de l’eau, 0,001 Pa·s",
+        "soapboat_L": "longueur du bateau",
+        "soapboat_d": "tirant d’eau",
+        "soapboat_v": "vitesse du bateau",
+        "soapboat_s": "part de la surface qui est couverte",
+        "soapboat_D": "affaiblissement de la tension à la poupe",
+        "soapboat_c": "surface couverte à chaque seconde",
+        "soapboat_A": "surface du bassin",
+        "soapboat_k": "part qui repart à chaque seconde",
+        "soapboat_F": "force",
+        "soapboat_x": "distance à la proue",
+        "soapboat_t": "temps depuis le départ"
+      }
+    }
+  }
+}

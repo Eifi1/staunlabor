@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "sunoven": {
+      "at": {
+        "dish": "Egy fényes tányér a Nap felé néz. A közepe fölött fekete fazék áll egy liter vízzel, éppen ott, ahová a tükör az összes fényt küldi.",
+        "page": "Itt gyorsabban telik az idő. Ön választja meg a tükröt, a napsütést és a vizet, és bármikor beárnyékolhatja a tükröt. Az oldal számol; nem építési útmutató."
+      },
+      "view_scene": "Egy tükörtányér metszete, amely a napsugarakat egy fazékra tereli, mellette hőmérő",
+      "view_warming": "A víz hőmérséklete a percek során",
+      "view_balance": "Ami a fazékba jut és amit az elveszít, a hőmérséklete függvényében",
+      "scene": {
+        "in": "A fazékba jut: {{power}}",
+        "out": "Elvész: {{power}}"
+      },
+      "chart": {
+        "water": "Víz, °C",
+        "minutes": "Perc",
+        "in": "Bejön: {{power}}",
+        "out": "Elvész: {{loss}} W a levegő fölötti fokonként",
+        "pot": "A fazék hőmérséklete, °C"
+      },
+      "play": {
+        "title": "Tegye fel a vizet",
+        "hint": "Indítsa el az időt. Azután kicsinyítse a tükröt, amíg a víz már nem forr fel. Minden változtatás hideg vízzel kezd újra.",
+        "cover": "Árnyékba",
+        "uncover": "Napra",
+        "caption": "A tükör és a fazék azonos méretarányban. Minél erősebb a Nap, annál erősebbek a sugarak.",
+        "chart_caption": "Halvány: végig napon. Erős: az Ön kísérlete. Szaggatott: 100 °C. A Nap ereje órákon át is változatlan.",
+        "dish_m": "Tükör, átmérő",
+        "dish_m_hint": "A tányér nyílása. Kétszer olyan szélesen négyszer annyi fényt fog fel.",
+        "sun_w_m2": "Napsütés",
+        "sun_w_m2_hint": "A közvetlen napsütés egy pontosan a Nap felé néző felületen. Az égbolt szórt fényét a tükör nem tudja összegyűjteni.",
+        "water_kg": "Víz",
+        "water_kg_hint": "Egy kilogramm egy liter. A fazék ugyanaz marad.",
+        "share": "A fény fazékba jutó része",
+        "share_hint": "A tükörre eső fény ekkora része lesz hő a fazékban. Egy homályos vagy rosszul irányított tükör kevesebbet tud. A 0,42-t 1991-ben egy másik tűzhelyen mérték; egy második csak körülbelül 0,23-ot ért el. Azzal a liternek az 1 m-es tükörrel 66 min kell.",
+        "loss_w_k": "Veszteség fokonként",
+        "loss_w_k_hint": "Ennyit veszít a fazék minden fokért, amennyivel melegebb a levegőnél. A 0,92 W/K értéket fedős fazékon mérték; a szél növeli.",
+        "air_c": "Levegő",
+        "air_c_hint": "Induláskor a víz is ilyen meleg.",
+        "sunlight": "Fény a tükrön",
+        "net": "A fazéknak marad",
+        "kj": "Hő a vízben",
+        "boil": "Hidegről indulva felforr",
+        "boil_never": "soha nem forr fel",
+        "hottest": "Legmagasabb hőmérséklet, ha semmi sem forrna",
+        "hottest_more": "több mint 160 °C",
+        "least": "A legkisebb elegendő tükör",
+        "status": {
+          "shade_cold": "Árnyékban: a víz olyan hideg marad, mint a levegő.",
+          "shade": "Árnyékban: {{water}}, és a fazék hűl.",
+          "boils": "A víz forr: percenként {{steam}} g gőz.",
+          "will": "Hidegen feltéve a víz {{minutes}} min után forr.",
+          "never": "Ez a víz soha nem forr fel: {{hottest}} hőmérsékleten a fazék annyit veszít, amennyit kap."
+        }
+      },
+      "model": {
+        "intro": "A tükör nagy felületről gyűjti a fényt egy kis fazékra. Hogy ebből mennyi érkezik hőként, az a tányér nyílásán, a napsütésen, valamint a tükör és a fazék minőségén múlik.",
+        "power": "A napsütés és a nyílás szorzata a tükörre eső fény; ennek egy része lesz hő a fazékban.",
+        "share": "Az egyméteres tükörre 668 W esik. A 0,42-es résszel 280 W jut a fazékba, mindig ugyanannyi, akár hideg, akár forró. A 0,42 egy másik tűzhelyről származik. 0,23-dal, egy második értékével, a liter 31 helyett csak 66 min után forr fel.",
+        "balance": "Ami bejön, mínusz ami elvész, a vizet és a fazekat melegíti. Minél melegebb a fazék a levegőnél, annál több vész el: ez Newton lehűlési törvénye.",
+        "hottest": "Itt a veszteség utolérte a bevételt: annyi megy ki, amennyi bejön, és a fazék nem melegszik tovább.",
+        "boil": "Ha ez az érték 100 °C fölött van, a víz felforr. Ekkor 100 °C-on marad, a fölösleg pedig gőzt termel. Ha alatta van, a hosszú várakozás sem segít."
+      },
+      "computed": {
+        "intro": "Az egyenlet lineáris, ezért van kész megoldása. Nem kell apró időlépésekben számolni.",
+        "way": "Ami a legmagasabb hőmérsékletig hiányzik, egyenlő idők alatt ugyanakkora arányban csökken. Így a görbe előbb gyorsan, majd egyre lassabban emelkedik.",
+        "time": "Ennyi idő kell a hideg víznek 100 °C-ig. A képlet csak akkor érvényes, ha a legmagasabb hőmérséklet ennél nagyobb.",
+        "measured": "A veszteség egy 2019-es indiai mesterszakos dolgozatból származik. Ott egy liter víz egy fekete fazékban, árnyékban 100 min alatt 96-ról 55 °C-ra hűlt. A 37 mért értékhez illesztve ez 0,92 W/K. Maga a dolgozat ennek ötszörösét kapja; úgy tűnik, két mérés közét, az öt percet, egy percnek vette.",
+        "compared": "A 0,42-es rész egy 1991-es mérés értéke, amelyet a dolgozat idéz. Saját tükre csak körülbelül 0,23-ot ért el, ha a napsütést 435 W/m²-nek vesszük; ezzel a liternek itt 31 helyett 66 min kellene. Egy másik vizsgálatban egy liter víz ugyanilyen típusú, 1,4 m széles tükörrel 10–15 min alatt érte el a 90 °C-ot. A modell 0,42-dal 12,5 min után 94 °C-nál tart, 0,23-dal csak 63 °C-nál. A két mérés tehát nem egyezik, és az egybeesés csak azt mutatja, hogy a 0,42 körüli rész elérhető.",
+        "hot": "Jóval 100 °C fölött az egyenes már nem jó, mert egy forró fazék sokkal több hőt sugároz. A dolgozat üres fazekában a levegő körülbelül 160 °C-ra melegedett. E fölött ez az oldal nem ad számot.",
+        "left_out": "Kimaradt: a szél és a felhők, a Nap vándorlása, a közvetlenül a fazékra eső fény és az árnyék, amelyet a fazék a tükörre vet."
+      },
+      "sweet": {
+        "answer": "Igen, ha a tükör elég nagy. Mindig ugyanannyi hőt küld a fazékba. A fazék viszont annál többet veszít, minél forróbb. Az dönt, marad-e még valami 100 °C-on.",
+        "caption": "Az Ön fenti tűzhelye. A gyűrű mutatja, mennyit veszít a fazék 100 °C-on. Ha a vízszintes vonal fölötte van, a víz felforr. A pont mutatja, hol találkoznak a vonalak, ha ez 160 °C alatt történik.",
+        "size": "Ennek az oldalnak a fazeka 100 °C-on 74 W-ot veszít. Ehhez ilyen napsütésben, a 0,42-es résszel elég egy alig több mint 51 cm-es tükör. 40 cm-rel a víz 69 °C-on megáll.",
+        "water": "A több víz ezen nem változtat, csak tovább tart: fél liter 19 min, négy liter 100 min.",
+        "hotspot": "Hol gyűjti össze a fényt egy homorú tükör:",
+        "cooker": "És hogyan lesz a víz 100 °C-nál forróbb:"
+      },
+      "symbols": {
+        "P": "a hő, amelyet a fazék kap",
+        "C": "a hő, amelyet a víz és a fazék fokonként felvesz",
+        "T": "a víz hőmérséklete",
+        "t": "az idő",
+        "k": "a veszteség a levegő fölötti fokonként",
+        "Ta": "a levegő hőmérséklete",
+        "T0": "a víz kezdeti hőmérséklete",
+        "s": "a fény része, amely a fazékban hővé válik",
+        "G": "a közvetlen napsütés a Nap felé néző felületen",
+        "D": "a tükör átmérője",
+        "Tmax": "a legmagasabb hőmérséklet, ha semmi sem forrna",
+        "tb": "az idő a forrásig"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sunoven_P": "a hő, amelyet a fazék kap",
+        "sunoven_C": "a hő, amelyet a víz és a fazék fokonként felvesz",
+        "sunoven_T": "a víz hőmérséklete",
+        "sunoven_t": "az idő",
+        "sunoven_k": "a veszteség a levegő fölötti fokonként",
+        "sunoven_Ta": "a levegő hőmérséklete",
+        "sunoven_T0": "a víz kezdeti hőmérséklete",
+        "sunoven_Pnet": "ami a fazéknak marad",
+        "sunoven_Q": "a vízben lévő hő",
+        "sunoven_m": "a víz tömege",
+        "sunoven_c": "a víz hőkapacitása"
+      },
+      "cases": {
+        "sunoven": {
+          "cooling": {
+            "title": "100 perc árnyékban: 55,4 °C",
+            "setting": "Egy liter 96,3 °C-os víz, a levegő 30,8 °C, a tükör árnyékban, 100 min múlva.",
+            "reads": "A víz hőmérséklete.",
+            "why": "A lehűlést egy mért értékkel veti össze. A veszteséget ugyanehhez a méréssorhoz illesztettük, az összevetés tehát nem független."
+          },
+          "ninety": {
+            "title": "Egy liter 1,4 m-es tükörrel: 90 °C 10–15 min alatt",
+            "setting": "1,4 m-es tükör, 850 W/m² napsütés, egy liter 25 °C-ról, 12,5 min után. A 0,42-es részt és a kezdeti 25 °C-ot a vizsgálat ehhez a kísérlethez nem adja meg.",
+            "reads": "A víz hőmérséklete.",
+            "why": "A modellt olyan kísérlettel veti össze, amely nem szerepelt a számaiban. 10 min után 81 °C-os, és a 15. perc előtt felforr. A tükör ugyanolyan típusú, mint a dolgozaté. Annak 0,23-es részével 12,5 min után csak 63 °C-os lenne: az összevetés tehát csak azt mutatja, hogy a 0,42 körüli rész elérhető."
+          },
+          "line": {
+            "title": "A vizsgálati szabvány egyenese: 58 W",
+            "setting": "Tűzhely, amely hidegen 86,2 W-ot kap és fokonként 0,57 W-ot veszít, 50 fokkal a levegő fölött. Itt ez egy 0,61 m-es tükör 700 W/m² mellett.",
+            "reads": "Ami a fazéknak marad.",
+            "why": "Azt ellenőrzi, hogy a veszteség egyenes, amilyet a szabvány illeszt a megmért tűzhelyekre. A példa paneles tűzhely, nem tányér."
+          },
+          "energy": {
+            "title": "Egy liter 25-ről 90 °C-ra: 272 kJ",
+            "setting": "1,4 m-es tükör, 850 W/m² napsütés, egy liter 25 °C-ról, 11,7 min után.",
+            "reads": "A vízben lévő hő.",
+            "why": "A víz hőkapacitását és azt az időt ellenőrzi, amikor a modell eléri a 90 °C-ot."
+          },
+          "rest": {
+            "title": "A kis tükör: 68,8 °C-nál vége",
+            "setting": "40 cm-es tükör, minden más, mint az elején, 50 óra után.",
+            "reads": "A víz hőmérséklete.",
+            "why": "Azt ellenőrzi, hogy a hosszú várakozás ahhoz a hőmérséklethez vezet, ahol a fazék annyit veszít, amennyit kap.",
+            "step": "850 W/m² 0,126 m²-en 107 W, ennek 0,42 része 44,9 W. Fokonként 0,92 W vész el, ez tehát 48,8 fokra elég a 20 °C-os levegő fölött."
+          },
+          "boil": {
+            "title": "Az oldal litere: 31,0 min a forrásig",
+            "setting": "1 m-es tükör, 850 W/m² napsütés, 0,42-es rész, egy liter 20 °C-ról.",
+            "reads": "Az idő a forrásig.",
+            "why": "A logaritmusos képletet más úton ellenőrzi.",
+            "step": "A mérleget másodpercenként összeadjuk: 280 W be, fokonként 0,92 W ki, 5621 J melegíti egy fokkal a vizet és a fazekat. A számlálás 100 °C-ig tart."
+          }
+        }
+      }
+    }
+  }
+}

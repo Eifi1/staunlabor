@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "firstgirl": {
+      "at": {
+        "village": "In un villaggio inventato ogni famiglia desidera una femmina. Se il primo figlio lo è, ci si ferma lì. Altrimenti ne arriva un altro, e un altro ancora, finché non c’è una femmina. Allora la famiglia smette.",
+        "question": "Ogni colonna è una famiglia, il figlio maggiore sta in basso. Ci pensi prima: in questo villaggio ci sono più femmine, più maschi o altrettanti? Scelga poi altre regole."
+      },
+      "view": {
+        "village": "Le ultime famiglie, figlio per figlio, e sotto la quota di femmine, contata in due modi",
+        "last": "Le ultime famiglie, fino alla famiglia {{family}}",
+        "share": "quota di femmine",
+        "families": "numero di famiglie",
+        "births": "Femmine e maschi tra i primi, secondi, terzi figli e i successivi",
+        "births_share": "Su 100 famiglie, tante hanno un tale figlio",
+        "order": "posto del figlio nella famiglia"
+      },
+      "legend": {
+        "by_child": "tra tutti i figli",
+        "by_family": "media delle famiglie"
+      },
+      "rules": {
+        "girl": "Una femmina",
+        "ahead": "Più femmine che maschi",
+        "both": "Una femmina e un maschio",
+        "two": "Due figli"
+      },
+      "play": {
+        "title": "Una regola per tutte le famiglie",
+        "hint": "Scelga quando una famiglia smette. Aggiunga singole famiglie e poi ne lasci arrivare molte, fino a 100 000.",
+        "one": "Una famiglia",
+        "other": "Altre famiglie",
+        "rule": "Una famiglia smette appena ha:",
+        "caption": "I cerchi pieni sono femmine, i quadrati vuoti sono maschi. La linea punteggiata è la probabilità di una femmina che ha impostato.",
+        "families": "Numero di famiglie",
+        "most": "Numero massimo di figli",
+        "girl": "Probabilità di una femmina",
+        "status": {
+          "running": "Arrivano altre famiglie.",
+          "counted": "Famiglie: {{families}}. Figli: {{children}}, di cui femmine: {{girls}}. È il {{child}} % di tutti i figli e, come media delle famiglie, il {{family}} %."
+        }
+      },
+      "figures": {
+        "by_child": "Femmine tra tutti i figli",
+        "by_family": "Femmine, media delle famiglie",
+        "size": "Figli per famiglia",
+        "ahead": "Famiglie con più femmine che maschi",
+        "girl_siblings": "Fratelli e sorelle di una femmina, in media",
+        "boy_siblings": "Fratelli e sorelle di un maschio, in media",
+        "expected": "alla lunga {{value}}"
+      },
+      "sweet": {
+        "answer": "No. In questo modello la quota di femmine tra tutti i figli resta alla lunga la probabilità di una singola nascita, qualunque regola scelgano le famiglie. In un villaggio piccolo oscilla molto, ma quello è il caso.",
+        "caption": "Il Suo villaggio con la regola scelta, famiglie: {{families}}. Pieno: femmine, vuoto: maschi. Verso destra i figli non sono mai di più, spesso di meno, e le due barre restano circa uguali se le famiglie sono molte e le probabilità uguali.",
+        "next": "Una regola decide solo chi ha un altro figlio. Non decide che cosa sarà. Con probabilità uguali è femmina la metà dei primi figli, la metà dei secondi e la metà dei terzi. Quindi lo è anche la metà di tutti.",
+        "families": "Perché ci si sbaglia così facilmente? Perché si pensa alle famiglie. Con la prima regola e probabilità uguali metà delle famiglie ha un solo figlio, una femmina: la loro quota è del 100 %. I maschi stanno nelle poche famiglie grandi, e ognuna di queste conta una volta sola nella media. Così si arriva al 69,3 %, anche se tra tutti i figli le femmine sono il 50 %.",
+        "table": "Alla lunga, con al massimo {{most}} figli per famiglia e una probabilità di una femmina del {{chance}} %. Quote in per cento. La regola cambia il numero di figli e la media delle famiglie, ma non l’ultima colonna."
+      },
+      "table": {
+        "name": "Quattro regole a confronto",
+        "rule": "Smettere con",
+        "size": "Figli per famiglia",
+        "by_family": "Femmine, media delle famiglie",
+        "by_child": "Femmine tra tutti i figli"
+      },
+      "model": {
+        "intro": "Nel modello ogni figlio è femmina con la stessa probabilità p, qualunque cosa sia venuta prima. Una famiglia vede solo i figli che ha e decide allora se smettere. Al numero massimo impostato smette in ogni caso.",
+        "wald": "Ecco quante femmine ha in media una famiglia: la probabilità p per il suo numero medio di figli. Vale per ogni regola che non guarda nel futuro, finché il numero medio di figli è finito. Si chiama equazione di Wald. Dividendo per il numero di figli resta p.",
+        "geometric": "La probabilità che la prima femmina sia l’n-esimo figlio: prima n − 1 maschi, poi una femmina. Con probabilità uguali metà delle famiglie ha un figlio, un quarto due, un ottavo tre.",
+        "size": "Ecco quanti figli servono in media a una famiglia fino alla prima femmina. Con p = 50 % sono due: una femmina e, in media, un maschio. Solo una famiglia su 4096 ha dodici maschi di fila.",
+        "own": "La media delle famiglie con probabilità uguali. Una famiglia con n figli ha una femmina, cioè una quota di 1/n. Moltiplicata per la sua probabilità e sommato tutto, dà il logaritmo naturale di 2, il 69,3 %. Un massimo di 12 figli non cambia quasi nulla.",
+        "siblings": "Anche fratelli e sorelle tradiscono la regola. Con la prima regola e probabilità uguali una femmina ha in media un fratello, un maschio tre tra fratelli e sorelle. I maschi infatti vivono nelle famiglie grandi.",
+        "ceiling": "Con la regola «Più femmine che maschi» e al massimo 12 figli, il 77,4 % delle famiglie finisce con più femmine che maschi. Eppure alla lunga sono altrettanti: le altre famiglie hanno 12 figli, e alcune molti più maschi. Con al massimo 20 figli è l’82 % delle famiglie, ma con 6,2 figli invece di 4,6. Senza alcun massimo e con probabilità uguali il numero medio di figli non avrebbe fine, e l’equazione qui sopra non varrebbe più.",
+        "natural": "In realtà nascono circa 105 maschi ogni 100 femmine. La probabilità di una femmina è allora del 48,8 %, e a una famiglia servirebbero in media 2,05 figli fino alla prima.",
+        "couples": "Il modello dà a tutte le coppie la stessa probabilità. Se fosse diversa da coppia a coppia, smettere potrebbe comunque spostare un poco la quota. Un esempio calcolato: se metà delle coppie ha una probabilità del 40 % e l’altra metà del 60 %, con la prima regola è femmina il 48 % dei figli invece del 50 %, perché le prime hanno più figli.",
+        "real": "Nel 2010 gli economisti Deepankar Basu e Robert de Jong hanno studiato famiglie che aspettano un figlio maschio. Anche lì smettere, da solo, non cambia il rapporto alla nascita. Ma le femmine hanno più fratelli e sorelle dei maschi. Lo hanno trovato in molti Paesi dell’Asia meridionale, del Sud-est asiatico e del Nord Africa.",
+        "game_link": "Un altro gioco che dura fino al primo colpo riuscito:",
+        "runs_link": "Quante volte di fila esce lo stesso lato di una moneta:"
+      },
+      "computed": {
+        "drawn": "Qui non c’è nessuna equazione differenziale, solo il caso. Un generatore casuale con un valore iniziale fisso dà un numero a ogni figlio. Se è inferiore alla probabilità di una femmina, lo è. Cambiando la regola le famiglie tengono i loro numeri: i figli che esistono con entrambe le regole sono gli stessi.",
+        "exact": "I valori «alla lunga» non sono sorteggiati. Figlio per figlio si continua a calcolare la probabilità di ogni famiglia possibile, finché la regola o il massimo la chiudono. Da lì seguono tutte le medie.",
+        "left_out": "Sono tralasciati i gemelli, le probabilità che dipendono dalla coppia o dall’età dei genitori, i decessi e ogni selezione del sesso."
+      },
+      "symbols": {
+        "p": "probabilità che un figlio sia femmina",
+        "N": "numero medio di figli di una famiglia",
+        "M": "numero medio di femmine di una famiglia",
+        "P": "probabilità che la prima femmina sia l’n-esimo figlio",
+        "n": "posto del figlio nella famiglia",
+        "a": "quota di femmine, media delle famiglie"
+      }
+    },
+    "checks": {
+      "cases": {
+        "firstgirl": {
+          "children": {
+            "title": "Fino alla prima femmina servono in media due figli",
+            "setting": "Regola: una femmina. Al massimo 20 figli, probabilità del 50 %.",
+            "reads": "Uno diviso per la probabilità.",
+            "why": "Verifica il numero medio di figli. La fonte non conosce un massimo, la pagina si ferma a 20 figli. Questo vale un milionesimo."
+          },
+          "own": {
+            "title": "Come media delle famiglie il 69,3 % è femmina",
+            "setting": "Regola: una femmina. Al massimo 20 figli, probabilità del 50 %.",
+            "reads": "La quota 1/n di ogni famiglia, per la sua probabilità.",
+            "why": "Verifica la quota contata per famiglie e non per figli. A mano: ln 2 = 0,693.",
+            "step": "La probabilità di n figli è 1/2ⁿ, e la quota di femmine è allora 1/n. La somma di 1/(2ⁿ · n) è ln 2 secondo la seconda fonte."
+          },
+          "ahead": {
+            "title": "Il 77,4 % delle famiglie finisce con più femmine",
+            "setting": "Regola: più femmine che maschi. Al massimo 12 figli, probabilità del 50 %.",
+            "reads": "Tutte le famiglie tranne quelle in cui le femmine non sono mai in vantaggio.",
+            "why": "Verifica le famiglie che smettono con più femmine che maschi. A mano: 1 − 924/4096 = 77,44 %.",
+            "step": "Dodici figli possono susseguirsi in 4096 modi. In 924 di questi non ci sono mai più femmine che maschi. Solo quelle famiglie non raggiungono mai il loro scopo."
+          },
+          "natural": {
+            "title": "Con 105 maschi ogni 100 femmine: 2,05 figli",
+            "setting": "Regola: una femmina. Al massimo 20 figli, probabilità del 48,8 %.",
+            "reads": "Tutte le nascite divise per le femmine.",
+            "why": "Verifica il numero medio di figli con il rapporto che vale all’incirca in tutto il mondo. A mano: 205/100 = 2,05.",
+            "step": "La probabilità di una femmina è 100/205. Uno diviso per questa probabilità è 2,05. Il massimo di 20 figli lo cambia di meno di due milionesimi."
+          },
+          "siblings": {
+            "title": "Un maschio ha in media tre fratelli e sorelle",
+            "setting": "Regola: una femmina. Al massimo 20 figli, probabilità del 50 %.",
+            "reads": "Le famiglie grandi hanno più maschi, quindi contano più volte.",
+            "why": "Verifica fratelli e sorelle contati dai maschi. A mano: (2 + 1)/1 = 3. Il massimo di 20 figli lo cambia di 19 milionesimi.",
+            "step": "Una famiglia con b maschi e una femmina dà a ognuno dei suoi maschi b fratelli e sorelle. In media su tutti i maschi è la media di b² divisa per la media di b. Secondo la fonte b ha media 1 e varianza 2, quindi b² ha media 3."
+          },
+          "drawn": {
+            "title": "Tra 200 000 figli la metà è femmina",
+            "setting": "100 000 famiglie dall’inizio della pagina. Regola: una femmina, al massimo 12 figli, probabilità del 50 %.",
+            "reads": "Tutte le femmine del villaggio divise per tutti i figli.",
+            "why": "Verifica le famiglie sorteggiate. Con circa 200 000 figli la quota oscilla di 0,11 punti percentuali. È ammesso il triplo."
+          }
+        }
+      },
+      "symbols": {
+        "firstgirl_N": "numero medio di figli di una famiglia",
+        "firstgirl_p": "probabilità che un figlio sia femmina",
+        "firstgirl_a": "quota di femmine, media delle famiglie",
+        "firstgirl_n": "numero di figli di una famiglia",
+        "firstgirl_P": "quota di famiglie con più femmine che maschi",
+        "firstgirl_g": "numero medio di fratelli e sorelle di un maschio",
+        "firstgirl_m": "numero medio di maschi di una famiglia",
+        "firstgirl_s": "varianza del numero di maschi di una famiglia",
+        "firstgirl_share": "quota di femmine tra tutti i figli",
+        "firstgirl_M": "numero di femmine",
+        "firstgirl_K": "numero di figli"
+      }
+    }
+  }
+}

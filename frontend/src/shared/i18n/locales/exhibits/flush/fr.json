@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "flush": {
+      "view_scene": "Des toilettes en coupe : en haut le réservoir avec sa soupape, son flotteur et son robinet, en bas la cuvette, et derrière un tube qui passe par-dessus un seuil et descend vers l’égout.",
+      "view_levels": "Le niveau de l’eau dans la cuvette pendant les six premières secondes, pour une chasse rapide et une chasse lente",
+      "view": {
+        "full": "Tube plein jusqu’en haut",
+        "edge": "Seuil dans le tube",
+        "mouth": "L’air entre ici",
+        "drain": "Égout"
+      },
+      "chart": {
+        "quick": "Soupape de 75 mm : rapide",
+        "slow": "Soupape de 40 mm : lent",
+        "level": "Niveau au-dessus du seuil (mm)",
+        "seconds": "Secondes depuis l’ouverture"
+      },
+      "at": {
+        "toilet": "Des toilettes en coupe : en haut le réservoir, en bas la cuvette, et derrière un tube qui monte puis descend. On n’ouvre qu’une soupape. L’eau se précipite dans la cuvette, celle-ci se vide en gargouillant, et le réservoir se remplit de nouveau. Puis tout s’arrête tout seul.",
+        "page": "Sur cette page, vous réglez l’ouverture de la soupape, la largeur du tube et la hauteur de l’eau dans le réservoir.",
+        "here": "C’est surtout en Amérique du Nord que les toilettes fonctionnent ainsi. En Europe, les toilettes à chasse directe sont plus répandues : l’eau y pousse le contenu par-dessus le seuil, sans que le tube se mette à tirer."
+      },
+      "play": {
+        "title": "Tirer la chasse",
+        "hint": "Tirez la chasse une fois vite et une fois lentement. Le réservoir contient chaque fois la même quantité d’eau.",
+        "caption": "Le réservoir, la cuvette et le tube sont dessinés à la même échelle ; le conduit entre eux, le flotteur et le robinet ne le sont pas. Les trois premières secondes et la vidange passent à la moitié de leur vitesse réelle, tout le reste plus vite.",
+        "quick": "Vite",
+        "slow": "Lentement",
+        "valve": "Ouverture de la soupape",
+        "valve_hint": "Plus elle est ouverte, plus la même eau sort vite.",
+        "bore": "Largeur du tube",
+        "bore_hint": "Un tube étroit se remplit plus facilement. Pour sept toilettes mesurées, c’était de 49 à 57 mm.",
+        "level": "Niveau de l’eau dans le réservoir",
+        "level_hint": "À ce niveau, le flotteur ferme le robinet. 10 mm font 0,4 litre.",
+        "poured": "Sort du réservoir au début",
+        "rule": "Un fabricant exige",
+        "narrowest": "Soupape la plus étroite qui suffit",
+        "top": "Niveau maximal au-dessus du seuil",
+        "ran": "Le tube tire pendant",
+        "least": "Minimum d’eau dans la cuvette",
+        "tap": "Eau du robinet",
+        "shut": "Robinet fermé après",
+        "status": {
+          "ready": "Le réservoir est plein, la soupape fermée. La chasse peut commencer.",
+          "rising": "L’eau est à {{above}} mm au-dessus du seuil. Le tube est plein à {{bore}} mm.",
+          "siphon": "Le tube est plein et vide la cuvette, à {{drain}} l/s.",
+          "broken": "L’air est entré dans le tube, qui ne tire plus. Le robinet remplit.",
+          "over": "Le tube ne s’est pas rempli : l’eau est montée au plus à {{top}} mm au-dessus du seuil et ne fait que s’écouler par-dessus. Le robinet remplit.",
+          "done_full": "Terminé. Le flotteur a fermé le robinet, et la cuvette est de nouveau pleine.",
+          "done_short": "Terminé. Le flotteur a fermé le robinet. Dans la cuvette, il manque {{short}} mm jusqu’au seuil.",
+          "done_over": "Terminé, mais rien n’a été vidé : l’eau de la cuvette n’est jamais descendue sous le seuil."
+        }
+      },
+      "model": {
+        "intro": "Derrière la cuvette, un tube passe par-dessus un seuil puis descend vers l’égout. L’eau de la cuvette arrive jusqu’à ce seuil. S’il en tombe plus qu’il n’en passe par-dessus, elle monte.",
+        "pour": "Plus l’eau est haute dans le réservoir et plus la soupape s’ouvre, plus il en sort (loi de Torricelli). Avec les valeurs de départ de la page, c’est d’abord 6,3 l/s.",
+        "balance": "L’eau de la cuvette augmente tant qu’il en entre plus qu’il n’en sort. Elle vient du réservoir et, en partie, directement du robinet.",
+        "spill": "Tant qu’il y a de l’air en haut du tube, l’eau passe le seuil comme un déversoir. Le modèle le prend aussi large que le tube. Quand l’eau arrive presque en haut du tube, cela fait 0,95 l/s.",
+        "draw": "Quand l’eau atteint le haut, le modèle considère le tube comme plein. C’est maintenant un siphon : toute la hauteur jusqu’à la sortie pousse l’eau, et il passe jusqu’à 3,4 l/s, plus du triple.",
+        "stop": "Le siphon tire jusqu’à ce que le niveau de la cuvette descende au bord supérieur de l’ouverture du tube. L’air entre alors et le siphon se désamorce. Des 2,5 l de la cuvette, il reste 0,4 l."
+      },
+      "computed": {
+        "steps": "L’ordinateur calcule le réservoir et la cuvette par pas de 0,005 s. À chaque pas, de l’eau entre et sort, d’où les nouveaux niveaux.",
+        "bowl": "Dans le modèle, la cuvette est étroite en bas et large en haut. Jusqu’au seuil, elle contient 2,5 l. Pour dix-sept toilettes d’un brevet, c’est de 2,1 à 3,0 l.",
+        "float": "Le flotteur est un régulateur. S’il manque beaucoup d’eau dans le réservoir, le robinet est grand ouvert. Sur les 20 derniers mm, il donne d’autant moins qu’il en manque peu.",
+        "closing": "Sur ces 20 derniers mm, ce qui manque se réduit à un peu plus d’un tiers toutes les 10,3 s. Quand il ne manque plus que 0,5 mm, le robinet compte comme fermé. C’est le cas après 80 s, et 6,2 l ont coulé.",
+        "measured": "Certains chiffres viennent de brevets de fabricants. Sept toilettes ont évacué au plus de 3,1 à 4,0 l/s ; la perte dans le tube est ajustée sur elles. Pour un tube de 55 mm, un fabricant prend une soupape de 70 à 75 mm ; le modèle a besoin de 74,7 mm. C’est en partie de la chance, car la forme de la cuvette est supposée.",
+        "left_out": "Selon Wikipédia, une vraie chasse dure de 4 à 7 s ; dans le modèle, la cuvette est vidée après 2,7 s. Ne sont pas calculés l’air que l’eau doit chasser du tube, le jet de nombreuses cuvettes, les trous du rebord, l’inertie de l’eau, celle qui retombe du tube et tout ce qui doit partir en plus de l’eau."
+      },
+      "sweet": {
+        "answer": "Les toilettes n’ont pas besoin de pompe : l’eau du réservoir est plus haute que la cuvette. Mais elle doit arriver vite. Par la soupape large, elle est à 50 mm au-dessus du seuil après 0,8 s, le tube est plein et vide la cuvette. Par la soupape étroite, la même eau ne monte qu’à 42 mm et s’échappe par-dessus le seuil. Dans ce modèle, la limite est à 59 mm.",
+        "caption": "Deux fois la même eau dans le réservoir, une fois vite et une fois lentement. Seule la courbe rapide atteint la ligne du haut, puis elle plonge.",
+        "twice": "La chasse s’arrête deux fois toute seule. Le siphon tire jusqu’à ce que la cuvette soit assez vide pour que l’air entre. Et l’eau qui monte dans le réservoir soulève le flotteur, qui ferme le robinet. Les deux fois, l’eau met fin à ce qu’elle a commencé.",
+        "maker": "Un fabricant exige plus que ce modèle : 0,24 l/s pour chaque cm² du tube, ici 4,7 l/s. Le modèle commence à tirer dès 3,9 l/s, car il ne compte pas l’air que l’eau doit d’abord chasser du tube.",
+        "siphon": "Pourquoi l’eau d’un tube plein passe par-dessus un seuil :",
+        "governor": "Un autre régulateur qui se passe d’électricité :"
+      },
+      "symbols": {
+        "q": "eau sortant du réservoir par seconde",
+        "D": "ouverture de la soupape",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "h": "niveau de l’eau dans le réservoir",
+        "V": "eau dans la cuvette",
+        "t": "temps depuis l’ouverture",
+        "a": "eau qui s’écoule par seconde",
+        "s": "part de l’eau du robinet qui va dans la cuvette, 0,35",
+        "w": "eau du robinet par seconde",
+        "w0": "eau du robinet grand ouvert par seconde, 0,00012 m³/s",
+        "d": "largeur du tube",
+        "y": "niveau de l’eau dans la cuvette au-dessus du seuil",
+        "H": "hauteur du seuil au-dessus de la sortie, 0,25 m",
+        "zeta": "perte dans les coudes et l’ouverture, 2 ; sans perte, ce serait 1",
+        "beta": "forme de la cuvette, 0,25 m",
+        "y0": "profondeur de la cuvette sous le seuil, 0,1 m",
+        "m": "ce qui manque au réservoir pour être plein",
+        "b": "distance sur laquelle le robinet se ferme, 0,02 m",
+        "t_last": "temps depuis qu’il manque 20 mm",
+        "tau": "constante de temps, 10,3 s",
+        "A": "surface du fond du réservoir, 0,04 m²"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flush": {
+          "valve": {
+            "title": "Quelle soupape suffit : 72,5 mm",
+            "setting": "Tube de 55 mm, réservoir rempli à 110 mm.",
+            "reads": "La soupape la plus étroite avec laquelle le tube se remplit.",
+            "why": "Pour ce tube et ce réservoir, un fabricant prend de 70 à 75 mm ; on compare au milieu. Le modèle a besoin de 74,7 mm. Comme la forme de la cuvette est supposée, la chance y est aussi pour quelque chose."
+          },
+          "rule": {
+            "title": "La règle du fabricant : 181 litres par minute",
+            "setting": "Tube de 40 mm.",
+            "reads": "Ce que la règle exige pour ce tube, en litres par minute.",
+            "why": "Vérifie que la page lit bien la règle. Le brevet écrit 0,24 litre par minute pour chaque cm², mais il veut dire par seconde : c’est la seule façon de trouver ses propres 181 litres."
+          },
+          "peak": {
+            "title": "Sept toilettes mesurées : 3,54 l/s",
+            "setting": "Réservoir plein, soupape la plus large, sept tubes de 49 à 57 mm ; la page se règle sur 50,8 mm.",
+            "reads": "Le maximum que le tube plein évacue, en moyenne des sept.",
+            "why": "Le modèle donne 3,65 l/s. La vérification n’est pas indépendante, car la perte dans le tube est ajustée sur ces mesures. Certaines toilettes s’en écartent de 13 % au plus."
+          },
+          "spill": {
+            "title": "Un mince filet se tient à 28 mm",
+            "setting": "Tube de 50 mm, il entre 0,4 l/s de façon constante.",
+            "reads": "La hauteur au-dessus du seuil où il en sort autant.",
+            "why": "Montre pourquoi une chasse lente ne suffit pas : l’eau trouve une hauteur bien au-dessous de 50 mm où elle s’échappe par-dessus le seuil.",
+            "step": "La source donne le débit à partir de la hauteur. Ici, la formule est résolue pour la hauteur, avec la largeur du tube comme largeur du déversoir. La page cherche la même hauteur par dichotomie."
+          },
+          "closing": {
+            "title": "Le robinet se ferme en 37,8 s",
+            "setting": "Les valeurs de départ de la page.",
+            "reads": "Le temps que met ce qui manque pour passer de 20 à 0,5 mm.",
+            "why": "Vérifie les pas de temps sur une partie qui se calcule exactement.",
+            "step": "La source appelle le flotteur un régulateur proportionnel : le débit est proportionnel à ce qui manque. Ce qui manque diminue donc selon une exponentielle, dont le logarithme est l’inverse."
+          }
+        }
+      },
+      "symbols": {
+        "flush_y": "niveau de l’eau dans la cuvette au-dessus du seuil",
+        "flush_t": "temps depuis l’ouverture",
+        "flush_D": "ouverture de la soupape",
+        "flush_d": "largeur du tube",
+        "flush_a": "eau qui s’écoule par seconde",
+        "flush_g": "accélération de la pesanteur, 9,81 m/s²",
+        "flush_H": "hauteur du seuil au-dessus de la sortie, 0,25 m",
+        "flush_zeta": "perte dans les coudes et l’ouverture, 2 ; sans perte, ce serait 1",
+        "flush_t_last": "temps depuis qu’il manque 20 mm",
+        "flush_b": "distance sur laquelle le robinet se ferme, 0,02 m",
+        "flush_A": "surface du fond du réservoir, 0,04 m²",
+        "flush_s": "part de l’eau du robinet qui va dans la cuvette, 0,35",
+        "flush_w0": "eau du robinet grand ouvert par seconde, 0,00012 m³/s",
+        "flush_m": "ce qui manque au réservoir pour être plein",
+        "flush_qr": "ce que la règle exige pour tout le tube",
+        "flush_r": "ce que la règle exige pour chaque centimètre carré, 0,24"
+      }
+    }
+  }
+}

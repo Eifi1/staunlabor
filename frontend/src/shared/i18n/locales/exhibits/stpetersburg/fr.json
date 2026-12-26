@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "stpetersburg": {
+      "at": {
+        "game": "Il y a 2 francs dans le pot. Vous lancez une pièce. Pile double le pot, et vous relancez. Face termine la partie, et le pot est à vous.",
+        "question": "Pour chaque partie, vous payez une mise. Réfléchissez d’abord : combien une partie vaudrait-elle pour vous ? Ici, l’argent est seulement calculé, il n’est pas réel."
+      },
+      "view": {
+        "game": "Les lancers de la dernière partie et, dessous, le paiement moyen de toutes les parties jusqu’ici",
+        "number": "Partie {{game}}",
+        "paid": "Paiement : {{paid}} francs",
+        "mean": "Francs par partie, moyenne de toutes jusqu’ici",
+        "games": "parties jouées",
+        "steps": "Ce que les parties d’un, deux, trois lancers et plus apportent à la moyenne",
+        "share": "Apport à la moyenne, francs par partie",
+        "tosses": "lancers dans la partie",
+        "worth": "La valeur d’une partie selon l’argent de la banque et selon sa propre fortune",
+        "francs": "Francs par partie",
+        "money": "francs en banque ou fortune personnelle"
+      },
+      "legend": {
+        "mean": "paiement moyen",
+        "rule": "règle approchée de Feller",
+        "stake": "votre mise"
+      },
+      "play": {
+        "title": "Fixer une mise et jouer",
+        "hint": "Réglez votre mise. Jouez ensuite quelques parties une à une, puis laissez-en défiler beaucoup, jusqu’à un bon million.",
+        "one": "Une partie",
+        "other": "Autres lancers",
+        "caption": "En haut, la dernière partie : les anneaux sont pile, la pièce pleine est face. En bas, chaque repère de l’axe correspond à cent fois plus de parties.",
+        "stake": "Votre mise par partie",
+        "francs": "francs",
+        "games": "Parties jouées",
+        "status": {
+          "running": "Les parties défilent.",
+          "won": "Après la partie {{games}} : {{mean}} francs par partie en moyenne. Avec une mise de {{stake}} francs, vous gagnez {{balance}} francs.",
+          "lost": "Après la partie {{games}} : {{mean}} francs par partie en moyenne. Avec une mise de {{stake}} francs, vous perdez {{balance}} francs.",
+          "even": "Après la partie {{games}} : {{mean}} francs par partie en moyenne. Avec une mise de {{stake}} francs, vous ne gagnez ni ne perdez."
+        }
+      },
+      "figures": {
+        "mean": "Francs par partie, en moyenne",
+        "largest": "Plus gros paiement",
+        "balance": "Gain après toutes les mises",
+        "covers": "Probabilité qu’une partie couvre la mise"
+      },
+      "worth": {
+        "title": "Ce qui reste de l’infini",
+        "hint": "Aucune banque n’a un argent infini, et pour qui possède déjà beaucoup, un franc compte moins. L’un comme l’autre rend petite la valeur du jeu.",
+        "caption": "Chaque repère de l’axe correspond à mille fois plus d’argent. Les deux lignes se confondent presque.",
+        "by_bank": "moyenne, si la banque a cette somme",
+        "by_wealth": "prix selon Bernoulli, si l’on possède cette somme",
+        "says_bank": "Avec cette banque, une partie paie {{value}} francs en moyenne.",
+        "says_wealth": "Avec cette fortune, une partie vaut la peine jusqu’à {{value}} francs selon Bernoulli.",
+        "bank": "Argent de la banque",
+        "wealth": "Votre fortune",
+        "francs": "francs"
+      },
+      "sweet": {
+        "answer": "Il n’y a pas un seul bon prix. Mais la moyenne trompe ici : la moitié des parties ne paie que 2 francs, et une sur 16 seulement couvre une mise de 20 francs. Qui joue une seule fois reçoit presque sûrement peu.",
+        "caption": "Vos parties jusqu’ici : {{games}}. Les barres montrent ce que les parties courtes et longues ont apporté à la moyenne, celles d’un seul lancer {{first}} francs. En tirets : le franc que chaque longueur apporte à la longue.",
+        "why": "Chaque lancer de plus est deux fois moins probable, mais paie deux fois plus. Chaque longueur apporte donc autant : un franc par partie. Il y a une infinité de longueurs, la somme n’a donc pas de fin.",
+        "rare": "Mais ces francs, on ne les voit que si l’on vit les longues parties. Une partie de 20 lancers ou plus arrive en moyenne une fois en un peu plus de 500 000 parties. Jusque-là, les barres de droite manquent.",
+        "many": "La moyenne croît donc avec le nombre de parties, mais lentement : chaque doublement ajoute environ un franc. Selon la règle approchée de Feller, une mise de 10 francs est équitable pour 1024 parties, et 20 francs seulement pour environ un million."
+      },
+      "model": {
+        "intro": "Dans ce modèle, la pièce est équilibrée et la partie dure jusqu’à ce que face tombe. Face au premier lancer paie 2 francs, au deuxième 4, au troisième 8, et ainsi de suite.",
+        "endless": "Chaque paiement multiplié par sa probabilité, le tout additionné. Chaque terme vaut 1, et il y en a une infinité. L’espérance dépasse tout nombre.",
+        "feller": "C’est à peu près ce que N parties paient en moyenne. William Feller a montré que plus il y a de parties, moins il est probable que le rapport des deux côtés soit loin de 1. Mais cela va très lentement. Mille parties donnent le plus souvent une moyenne un peu supérieure à 10 francs, dans huit séries sur dix entre 9 et 27. Et même après un million de parties, un seul gros gain peut porter la moyenne bien au-dessus de la règle.",
+        "bank": "Si la banque n’a que W francs et paie au plus tout ce qu’elle a, la somme s’arrête. Avec un million de francs, cela fait 20,91 francs par partie, avec un milliard 30,86. Si la banque avait autant que ce que le monde entier a produit en 2020, 83,8 billions de dollars, ce serait {{world}}.",
+        "utility": "Daniel Bernoulli n’a pas compté les francs, mais ce qu’ils représentent pour quelqu’un : doubler sa fortune doit toujours compter autant, que l’on soit pauvre ou riche. C’est ce que fait le logarithme. On cherche la mise c pour laquelle le jeu vaut tout juste la peine en moyenne. Qui possède 1000 francs devrait payer au plus 10,95 francs, qui possède un million, 20,87.",
+        "open": "La question n’est pas réglée pour autant. Karl Menger a montré en 1934 que si les paiements croissent plus vite encore, la contradiction revient, même avec la mesure de Bernoulli.",
+        "people": "Les gens offrent encore moins. Dans une expérience publiée en 2009, l’offre médiane de vingt personnes pour une vraie partie était de {{bid}} dollar. Le pot y commençait à 1 dollar. Les chercheurs supposent que l’on se fie à la partie du milieu et non à la moyenne.",
+        "history": "Nicolas Bernoulli a posé le problème dans une lettre de 1713, encore avec un dé. Gabriel Cramer en a fait une pièce en 1728. Le nom vient de l’Académie de Saint-Pétersbourg : Daniel Bernoulli en a parlé dans sa revue en 1738. Son pot commençait à un ducat, et il estimait que tout homme raisonnable vendrait volontiers sa chance pour vingt ducats.",
+        "buffon": "Le naturaliste Buffon a fait lancer 2048 parties par un enfant. Son pot commençait à un écu, une pièce d’argent. En moyenne, les parties ont payé {{mean}} écus. Avec 2 francs dans le premier pot, ce serait 9,8 francs.",
+        "ruin_link": "Ce qui arrive quand l’argent s’épuise en jouant :",
+        "runs_link": "Combien de fois de suite tombe le même côté d’une pièce :"
+      },
+      "buffon": {
+        "table": "Les 2048 parties de Buffon selon leur paiement",
+        "paid": "Écus",
+        "counted": "comptées",
+        "expected": "attendues en moyenne",
+        "more": "plus"
+      },
+      "computed": {
+        "system": "Il n’y a pas d’équation différentielle ici, seulement du hasard. Un générateur aléatoire à départ fixe donne pour chaque partie un nombre de 32 zéros et uns. Zéro veut dire pile, un veut dire face.",
+        "draw": "Le premier un termine la partie après n lancers. Si les 32 chiffres sont nuls, le 33e lancer compte comme face. Cela arrive une fois en un peu plus de quatre milliards de parties.",
+        "price": "La mise selon Bernoulli se trouve par dichotomie : l’intervalle où elle doit se trouver est coupé en deux cinquante fois. De la somme infinie, 60 termes suffisent pour cela.",
+        "left_out": "Sont laissés de côté : le temps que prennent les longues parties, une banque qui ne paie pas, l’argent emprunté et d’autres règles pour décider. Le prix selon Bernoulli suppose une banque sans limite."
+      },
+      "symbols": {
+        "n": "nombre de lancers dans une partie",
+        "E": "espérance du paiement, en francs",
+        "mean": "paiement moyen par partie, en francs",
+        "N": "nombre de parties jouées",
+        "EW": "espérance avec une banque finie, en francs",
+        "W": "argent de la banque, en francs",
+        "L": "nombre de pots que la banque peut payer en entier",
+        "w": "fortune avant la partie, en francs",
+        "c": "plus haute mise qui vaut encore la peine, en francs",
+        "x": "paiement, en francs"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stpetersburg": {
+          "thousand": {
+            "title": "Avec 1000 francs, on paie au plus 10,95",
+            "setting": "Fortune personnelle : 1000 francs.",
+            "reads": "La mise pour laquelle le logarithme de la fortune reste le même en moyenne.",
+            "why": "Vérifie le prix selon Bernoulli avec une valeur publiée. Avec c = 10,95, la somme est presque exactement nulle."
+          },
+          "million": {
+            "title": "Avec un million, on paie au plus 20,88",
+            "setting": "Fortune personnelle : un million de francs.",
+            "reads": "Une fortune mille fois plus grande ne donne au jeu qu’environ 10 francs de valeur en plus.",
+            "why": "Vérifie le même prix pour une grande fortune. La source donne 20,88, la page trouve 20,874. L’écart admis est de 0,05 %."
+          },
+          "bank": {
+            "title": "Une banque de 2048 francs paie 12 en moyenne",
+            "setting": "Argent de la banque : 2048 francs.",
+            "reads": "Onze pots qui apportent chacun un franc, et toute la banque pour le reste.",
+            "why": "Vérifie le jeu avec une banque finie. Dans la source, le pot commence à 1 dollar et s’arrête à 1024, et la moyenne est de 6 dollars. Ici, tout est deux fois plus grand. À la main : 11 + 2048/2048 = 12.",
+            "step": "Chaque pot de 2 à 2048 francs apporte un franc, donc L = 11. Une partie qui continue après onze lancers arrive une fois en 2048 parties et reçoit toute la banque."
+          },
+          "covered": {
+            "title": "Un quart des parties couvre une mise de 5 francs",
+            "setting": "Mise : 5 francs.",
+            "reads": "Toutes les parties sauf celles qui paient 2 ou 4 francs.",
+            "why": "Vérifie la probabilité qu’une partie couvre sa mise. Les trois quarts des parties paient au plus 4 francs, le reste paie 8 ou plus."
+          },
+          "first": {
+            "title": "Les parties les plus courtes apportent un franc",
+            "setting": "4096 parties, avec les lancers du début de la page.",
+            "reads": "Ce que les parties d’un lancer apportent à la moyenne.",
+            "why": "Vérifie les parties tirées. La moitié devrait ne payer que 2 francs, donc apporter un franc par partie. Sur 4096 parties, cela varie de 1,6 %. Le triple est admis."
+          },
+          "buffon": {
+            "title": "Les parties de Buffon ont payé 4,9 écus en moyenne",
+            "setting": "2048 parties, autant que Buffon, mais avec d’autres lancers. Leur moyenne est différente, car chaque série tourne autrement. Le 4,9 vient du tableau des parties de Buffon.",
+            "reads": "Tous les paiements comptés, divisés par le nombre de parties.",
+            "why": "Vérifie la moyenne de Buffon avec les nombres séparés que transmet Poisson. À la main : 10 057/2048 = 4,91."
+          }
+        }
+      },
+      "symbols": {
+        "stpetersburg_w": "fortune personnelle, en francs",
+        "stpetersburg_c": "plus haute mise, en francs",
+        "stpetersburg_n": "nombre de lancers dans une partie",
+        "stpetersburg_E": "paiement moyen avec cette banque, en francs",
+        "stpetersburg_L": "nombre de pots que la banque peut payer en entier",
+        "stpetersburg_W": "argent de la banque, en francs",
+        "stpetersburg_P": "probabilité qu’une partie paie au moins 5 francs",
+        "stpetersburg_e1": "apport des parties d’un lancer, en francs par partie",
+        "stpetersburg_mean": "paiement moyen, en écus",
+        "stpetersburg_a": "nombre de parties de n lancers"
+      }
+    }
+  }
+}

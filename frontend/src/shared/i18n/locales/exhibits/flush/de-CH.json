@@ -1,0 +1,159 @@
+{
+  "experiments": {
+    "flush": {
+      "view_scene": "Ein aufgeschnittenes WC: oben der Kasten mit Ventil, Schwimmer und Hahn, unten die Schüssel, dahinter eine Röhre, die über eine Kante steigt und zum Abfluss fällt.",
+      "view_levels": "Der Wasserstand in der Schüssel in den ersten sechs Sekunden, bei schneller und bei langsamer Spülung",
+      "view": {
+        "full": "Röhre bis oben voll",
+        "edge": "Kante in der Röhre",
+        "mouth": "Hier dringt Luft ein",
+        "drain": "Abfluss"
+      },
+      "chart": {
+        "quick": "Ventil 75 mm: schnell",
+        "slow": "Ventil 40 mm: langsam",
+        "level": "Wasserstand über der Kante (mm)",
+        "seconds": "Sekunden seit dem Öffnen"
+      },
+      "at": {
+        "toilet": "Ein WC, aufgeschnitten: oben der Kasten, unten die Schüssel, dahinter eine Röhre, die erst steigt und dann fällt. Geöffnet wird nur ein Ventil. Das Wasser stürzt in die Schüssel, sie leert sich mit einem Gurgeln, und der Kasten füllt sich wieder. Dann ist von selbst Schluss.",
+        "page": "Auf dieser Seite stellen Sie ein, wie weit das Ventil öffnet, wie weit die Röhre ist und wie hoch das Wasser im Kasten steht.",
+        "here": "So arbeiten vor allem WCs in Nordamerika. In Europa ist das Tiefspül-WC verbreiteter: Dort schiebt das Wasser den Inhalt über die Kante, ohne dass die Röhre zu ziehen beginnt."
+      },
+      "play": {
+        "title": "Einmal spülen",
+        "hint": "Spülen Sie einmal schnell und einmal langsam. Im Kasten steht beide Male gleich viel Wasser.",
+        "caption": "Kasten, Schüssel und Röhre sind im selben Massstab gezeichnet, Zuleitung, Schwimmer und Hahn nicht. Die ersten drei Sekunden und das Leerziehen laufen halb so schnell wie in Wirklichkeit, alles andere schneller.",
+        "quick": "Schnell",
+        "slow": "Langsam",
+        "valve": "Öffnung des Ventils",
+        "valve_hint": "Weiter offen stürzt dasselbe Wasser schneller heraus.",
+        "bore": "Weite der Röhre",
+        "bore_hint": "Eine enge Röhre ist eher voll. Bei sieben gemessenen WCs waren es 49 bis 57 mm.",
+        "level": "Wasserstand im Kasten",
+        "level_hint": "Bei diesem Stand schliesst der Schwimmer den Hahn. 10 mm sind 0.4 Liter.",
+        "poured": "Aus dem Kasten am Anfang",
+        "rule": "Ein Hersteller verlangt",
+        "narrowest": "Engstes Ventil, das genügt",
+        "top": "Höchster Stand über der Kante",
+        "ran": "Die Röhre zieht während",
+        "least": "Wenigstes Wasser in der Schüssel",
+        "tap": "Wasser aus dem Hahn",
+        "shut": "Hahn zu nach",
+        "status": {
+          "ready": "Der Kasten ist voll, das Ventil zu. Die Spülung kann beginnen.",
+          "rising": "Das Wasser steht {{above}} mm über der Kante. Voll ist die Röhre bei {{bore}} mm.",
+          "siphon": "Die Röhre ist voll und zieht die Schüssel leer, mit {{drain}} l/s.",
+          "broken": "Luft ist in die Röhre gekommen, sie zieht nicht mehr. Der Hahn füllt nach.",
+          "over": "Die Röhre wurde nicht voll: Das Wasser stieg höchstens {{top}} mm über die Kante und läuft nur darüber ab. Der Hahn füllt nach.",
+          "done_full": "Fertig. Der Schwimmer hat den Hahn geschlossen, und die Schüssel ist wieder gefüllt.",
+          "done_short": "Fertig. Der Schwimmer hat den Hahn geschlossen. In der Schüssel fehlen {{short}} mm bis zur Kante.",
+          "done_over": "Fertig, aber leer gezogen wurde nichts: Das Wasser in der Schüssel sank nie unter die Kante."
+        }
+      },
+      "model": {
+        "intro": "Hinter der Schüssel steigt eine Röhre über eine Kante und fällt dann zum Abfluss. Bis zu dieser Kante steht das Wasser in der Schüssel. Stürzt mehr hinein, als über die Kante abläuft, steigt es höher.",
+        "pour": "Je höher das Wasser im Kasten steht und je weiter das Ventil öffnet, desto mehr stürzt heraus (Gesetz von Torricelli). Mit den Werten vom Anfang der Seite sind es zuerst 6.3 l/s.",
+        "balance": "Das Wasser in der Schüssel nimmt zu, solange mehr hereinkommt als abläuft. Herein kommt es aus dem Kasten und zu einem Teil direkt vom Hahn.",
+        "spill": "Solange oben in der Röhre Luft ist, läuft das Wasser über die Kante wie über ein Wehr. Das Modell nimmt dieses Wehr so breit wie die Röhre. Steht das Wasser fast bis oben in der Röhre, sind es 0.95 l/s.",
+        "draw": "Reicht das Wasser bis oben, gilt die Röhre im Modell als voll. Sie ist jetzt ein Saugheber: Der ganze Höhenunterschied bis zum Auslass treibt das Wasser, und es fliessen bis zu 3.4 l/s, mehr als das Dreifache.",
+        "stop": "Der Heber zieht, bis der Stand in der Schüssel zur Oberkante der Röhrenöffnung sinkt. Dann kommt Luft hinein, und er reisst ab. Von den 2.5 l in der Schüssel sind dann noch 0.4 l übrig."
+      },
+      "computed": {
+        "steps": "Der Computer rechnet Kasten und Schüssel in Schritten von 0.005 s durch. In jedem Schritt läuft Wasser hinein und hinaus, daraus folgen die neuen Wasserstände.",
+        "bowl": "Die Schüssel ist im Modell unten eng und oben weit. Bis zur Kante fasst sie 2.5 l. Bei siebzehn WCs in einer Patentschrift sind es 2.1 bis 3.0 l.",
+        "float": "Der Schwimmer ist ein Regler. Fehlt im Kasten viel Wasser, ist der Hahn ganz offen. Auf den letzten 20 mm gibt er umso weniger, je weniger fehlt.",
+        "closing": "Auf diesen letzten 20 mm schrumpft das Fehlende alle 10.3 s auf gut ein Drittel. Fehlt nur noch 0.5 mm, gilt der Hahn als zu. Das ist nach 80 s so, und 6.2 l sind geflossen.",
+        "measured": "Einige Zahlen stammen aus Patentschriften von Herstellern. Sieben WCs gaben höchstens 3.1 bis 4.0 l/s ab; daran ist der Verlust in der Röhre angepasst. Für eine Röhre von 55 mm nimmt ein Hersteller ein Ventil von 70 bis 75 mm, das Modell braucht 74.7 mm. Das ist zum Teil Glück, denn die Form der Schüssel ist angenommen.",
+        "left_out": "Eine wirkliche Spülung dauert laut Wikipedia 4 bis 7 s, im Modell ist die Schüssel nach 2.7 s leer gezogen. Nicht gerechnet sind die Luft, die das Wasser aus der Röhre spülen muss, die Düse vieler Schüsseln, die Löcher im Rand, die Trägheit des Wassers, das Zurückfallen aus der Röhre und alles, was ausser Wasser hinunter soll."
+      },
+      "sweet": {
+        "answer": "Eine Pumpe braucht das WC nicht: Das Wasser im Kasten steht höher als die Schüssel. Es muss aber schnell kommen. Durch das weite Ventil steht es nach 0.8 s 50 mm über der Kante, die Röhre ist voll und zieht die Schüssel leer. Durch das enge Ventil kommt dasselbe Wasser nur 42 mm hoch und läuft über die Kante davon. Die Grenze liegt in diesem Modell bei 59 mm.",
+        "caption": "Zweimal gleich viel Wasser im Kasten, einmal schnell und einmal langsam. Nur die schnelle Kurve erreicht die oberste Linie und stürzt dann ab.",
+        "twice": "Zweimal stellt sich die Spülung selbst ab. Der Heber zieht, bis er die Schüssel so weit geleert hat, dass Luft hineinkommt. Und der steigende Wasserstand im Kasten hebt den Schwimmer, der den Hahn schliesst. Beide Male beendet das Wasser, was es angefangen hat.",
+        "maker": "Ein Hersteller verlangt mehr als dieses Modell: 0.24 l/s für jeden cm² der Röhre, hier 4.7 l/s. Das Modell beginnt schon bei 3.9 l/s zu ziehen, denn es rechnet nicht mit der Luft, die das Wasser zuerst aus der Röhre treiben muss.",
+        "siphon": "Warum Wasser in einer vollen Röhre über eine Kante steigt:",
+        "governor": "Ein anderer Regler, der ohne Strom auskommt:"
+      },
+      "symbols": {
+        "q": "Wasser aus dem Kasten pro Sekunde",
+        "D": "Öffnung des Ventils",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "h": "Wasserstand im Kasten",
+        "V": "Wasser in der Schüssel",
+        "t": "Zeit seit dem Öffnen",
+        "a": "Wasser, das pro Sekunde abläuft",
+        "s": "Teil des Hahnwassers, der in die Schüssel läuft, 0.35",
+        "w": "Wasser aus dem Hahn pro Sekunde",
+        "w0": "Wasser aus dem ganz offenen Hahn pro Sekunde, 0.00012 m³/s",
+        "d": "Weite der Röhre",
+        "y": "Wasserstand in der Schüssel über der Kante",
+        "H": "Höhe der Kante über dem Auslass, 0.25 m",
+        "zeta": "Verlust in Bögen und Öffnung, 2; ohne Verlust wäre es 1",
+        "beta": "Form der Schüssel, 0.25 m",
+        "y0": "Tiefe der Schüssel unter der Kante, 0.1 m",
+        "m": "was im Kasten bis zum vollen Stand fehlt",
+        "b": "Strecke, auf der sich der Hahn schliesst, 0.02 m",
+        "t_last": "Zeit, seit noch 20 mm fehlen",
+        "tau": "Zeitkonstante, 10.3 s",
+        "A": "Grundfläche des Kastens, 0.04 m²"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flush": {
+          "valve": {
+            "title": "Welches Ventil genügt: 72.5 mm",
+            "setting": "Röhre 55 mm, Kasten 110 mm hoch gefüllt.",
+            "reads": "Das engste Ventil, mit dem die Röhre voll wird.",
+            "why": "Für diese Röhre und diesen Kasten nimmt ein Hersteller 70 bis 75 mm, verglichen wird mit der Mitte. Das Modell braucht 74.7 mm. Weil die Form der Schüssel angenommen ist, gehört auch Glück dazu."
+          },
+          "rule": {
+            "title": "Regel des Herstellers: 181 Liter pro Minute",
+            "setting": "Röhre 40 mm.",
+            "reads": "Was die Regel für diese Röhre verlangt, in Litern pro Minute.",
+            "why": "Prüft, dass die Seite die Regel richtig liest. In der Patentschrift steht 0.24 Liter pro Minute für jeden cm², gemeint ist pro Sekunde: Nur so kommen ihre eigenen 181 Liter heraus."
+          },
+          "peak": {
+            "title": "Sieben gemessene WCs: 3.54 l/s",
+            "setting": "Voller Kasten, weitestes Ventil, sieben Röhren von 49 bis 57 mm; eingestellt wird 50.8 mm.",
+            "reads": "Wie viel die volle Röhre höchstens abführt, im Mittel der sieben.",
+            "why": "Das Modell gibt 3.65 l/s. Unabhängig ist die Probe nicht, denn der Verlust in der Röhre ist an diese Messungen angepasst. Einzelne WCs weichen bis zu 13 % ab."
+          },
+          "spill": {
+            "title": "Ein dünner Strahl steht 28 mm hoch",
+            "setting": "Röhre 50 mm, es laufen gleichmässig 0.4 l/s hinein.",
+            "reads": "Die Höhe über der Kante, bei der gleich viel abläuft.",
+            "why": "Zeigt, warum eine langsame Spülung nicht genügt: Das Wasser findet eine Höhe weit unter 50 mm, bei der es über die Kante davonläuft.",
+            "step": "Die Quelle gibt den Abfluss aus der Höhe. Hier ist die Formel nach der Höhe aufgelöst, mit der Weite der Röhre als Breite des Wehrs. Die Seite sucht dieselbe Höhe durch Halbieren."
+          },
+          "closing": {
+            "title": "Der Hahn schliesst sich in 37.8 s",
+            "setting": "Die Werte vom Anfang der Seite.",
+            "reads": "Die Zeit, in der das Fehlende von 20 auf 0.5 mm schrumpft.",
+            "why": "Prüft die Zeitschritte an einer Strecke, die sich genau ausrechnen lässt.",
+            "step": "Die Quelle nennt den Schwimmer einen Proportionalregler: Der Zufluss ist proportional zu dem, was fehlt. Darum schrumpft das Fehlende auf einer Exponentialkurve, und ihre Umkehrung ist der Logarithmus."
+          }
+        }
+      },
+      "symbols": {
+        "flush_y": "Wasserstand in der Schüssel über der Kante",
+        "flush_t": "Zeit seit dem Öffnen",
+        "flush_D": "Öffnung des Ventils",
+        "flush_d": "Weite der Röhre",
+        "flush_a": "Wasser, das pro Sekunde abläuft",
+        "flush_g": "Fallbeschleunigung, 9.81 m/s²",
+        "flush_H": "Höhe der Kante über dem Auslass, 0.25 m",
+        "flush_zeta": "Verlust in Bögen und Öffnung, 2; ohne Verlust wäre es 1",
+        "flush_t_last": "Zeit, seit noch 20 mm fehlen",
+        "flush_b": "Strecke, auf der sich der Hahn schliesst, 0.02 m",
+        "flush_A": "Grundfläche des Kastens, 0.04 m²",
+        "flush_s": "Teil des Hahnwassers, der in die Schüssel läuft, 0.35",
+        "flush_w0": "Wasser aus dem ganz offenen Hahn pro Sekunde, 0.00012 m³/s",
+        "flush_m": "was im Kasten bis zum vollen Stand fehlt",
+        "flush_qr": "was die Regel für die ganze Röhre verlangt",
+        "flush_r": "was die Regel für jeden Quadratzentimeter verlangt, 0.24"
+      }
+    }
+  }
+}

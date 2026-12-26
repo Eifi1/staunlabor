@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "packets": {
+      "at": {
+        "phone": "Ön elküld valakinek egy fényképet. Nem egyben utazik: a készüléke kis, számozott darabokra vágja, és a hálózat útválasztóról útválasztóra adja tovább őket. A hálózat nem ígéri, hogy mind megérkezik.",
+        "here": "Itt erősen lelassítva látja futni a darabokat. Vágjon el egy vonalat, amíg úton vannak, és nézze meg, hogy a kép így is egész lesz-e."
+      },
+      "view_net": "A feladó és a címzett közötti hálózat hat útválasztóval, alatta a két kép",
+      "view_chart": "A feladó ablaka az idő során",
+      "view_trick": "Átlagosan mennyit kell küldeni, ha a darabok {{loss}} %-a elvész",
+      "line": "A(z) {{from}}–{{to}} vonal elvágása",
+      "sender": "Feladó",
+      "receiver": "Címzett",
+      "signs": {
+        "piece": "darab",
+        "answer": "válasz",
+        "lost": "elveszett"
+      },
+      "chart": {
+        "axis": "Idő a hálózatban, s",
+        "window": "Ablak, darabban",
+        "lost": "elveszett darab",
+        "caption": "Ennyi darab lehet egyszerre úton válasz nélkül. Ha a feladó észreveszi, hogy egy hiányzik, az ablak összeesik."
+      },
+      "play": {
+        "title": "Kép küldése",
+        "hint": "Koppintson egy vonalra az A–F útválasztók között, és elvágja; még egy koppintás megjavítja.",
+        "caption": "Balra az eredeti: színes, ami válasz nélkül úton van, üres, ami biztosan megérkezett. Jobbra nő a kép. A vonal melletti darabok arra várnak, hogy szabad legyen; legfeljebb négyet rajzolunk ki.",
+        "loss": "Véletlen veszteség",
+        "loss_hint": "Átlagosan 100 darabból ennyi tűnik el útközben. Ehhez jönnek azok, amelyeknek egy útválasztónál nincs hely.",
+        "most": "Egyszerre legfeljebb úton",
+        "most_hint": "Darabok válasz nélkül. 1-nél a feladó minden darab után megvárja a választ.",
+        "sent": "Elküldve",
+        "again": "Ebből újra",
+        "lost": "Elveszett",
+        "twice": "Kétszer érkezett",
+        "window": "Ablak",
+        "way": "Válasz nélkül",
+        "cut_upper": "Fent elvágni",
+        "mend_upper": "Fent megjavítani",
+        "cut_lower": "Lent elvágni",
+        "mend_lower": "Lent megjavítani",
+        "end": "A végére",
+        "dice": "Más véletlen",
+        "speed": "Lassabban a hálózatnál",
+        "status": {
+          "start": "Elindul az első darab. A feladó várja a választ.",
+          "flowing": "Úton, és eddig semmi sem veszett el. Minden válasz helyet ad további daraboknak.",
+          "lossy": "Úton, veszteségekkel. Ha hiányzik egy válasz, a feladó újra elküldi a darabot.",
+          "silent": "Nem jött több válasz. A feladó egyetlen darabbal próbálkozik, és most legfeljebb {{wait}} s-ig vár.",
+          "last": "Minden darab megvan. A feladó még nem tudja, mert hiányoznak válaszok.",
+          "clean": "A kép egész, {{seconds}} s után a hálózatban. Egyetlen darabot sem kellett újra elküldeni.",
+          "whole": "A kép egész, {{seconds}} s után a hálózatban. A 144 darabhoz a feladó {{sent}} alkalommal küldött."
+        }
+      },
+      "model": {
+        "answer": "Egy kép kis, számozott darabokban jut át az interneten. A hálózat csak továbbadja őket, és el is veszíthet néhányat. A kép azért lesz egész, mert a címzett minden darabot visszaigazol, a feladó pedig újra elküldi, amire nem jön visszaigazolás.",
+        "ways": "Az útválasztó, angolul router, minden darabot külön néz. Itt arra a vonalra teszi, amelyen a leghamarabb odaérne; a már várakozók is számítanak. Ezért a darabok más-más úton mennek, és megelőzik egymást. A számok mondják meg a címzettnek, melyik hová való.",
+        "answers": "Ha három később küldött darabra előbb jön válasz, mint egy korábbira, a korábbi elveszettnek számít, és újra elindul. A feladó sosem tudja meg, hol tűnt el egy darab. Csak azt látja, hogy hiányzik a válasz.",
+        "window": "Hány darabot küldhet ki a feladó anélkül, hogy válaszra várna? Nem tudja, mennyit bír a hálózat, ezért óvatosan tapogatózik. A megengedett számot ablaknak hívják.",
+        "grow": "Minden válasszal 1-gyel nő az ablak, tehát körönként megkétszereződik. Egy küszöb fölött óvatosabban nő, körönként nagyjából 1-gyel.",
+        "halve": "Ha hiányzik egy darab, a feladó túlterheltnek veszi a hálózatot. A küszöb és az ablak az éppen úton lévő darabok felére esik, de sosem 2 alá.",
+        "silence": "Ha egyáltalán nem jön válasz, például mert mindkét út el van vágva, a feladó újra egyetlen darabbal kezd. 0,1 s-ot vár, aztán 0,2 s-ot, aztán 0,4 s-ot és így tovább, hogy ne dugítsa el a bajban lévő hálózatot.",
+        "rate": "Amíg egy darab odaér és a válasza visszajön, legfeljebb egy ablaknyi érkezik meg. Ezért lassú a kis ablak akkor is, ha a vonalak szabadok. Nagy ablaknál már maguk a vonalak szabnak határt.",
+        "numbers": "A kezdő beállítással a kép a modellben 0,93 s után egész, 150 küldéssel. A-tól 90 darab megy a felső úton és 58 az alsón. Ha egyszerre csak egy darab lehetne úton, 7,15 s-ig tartana.",
+        "real": "Az igazi internet kevésbé tarka. Egy útválasztóknak szóló ajánlás (RFC 2991) azt tanácsolja, hogy egy átvitel darabjai ugyanazon az úton maradjanak, mert a megelőzött darab elveszettnek látszik. Ha egy vonal kiesik, időbe telik, amíg az útválasztók megtudják; itt rögtön tudják. Az ablak szabályai az RFC 5681 szabványból valók. Vannak mások is: a Linux alapból a CUBIC nevűt használja.",
+        "queue": "Miért alakul ki sor egy vonal előtt:",
+        "hamming": "Hogyan javítható ki egy hiba újrakérdezés nélkül:"
+      },
+      "computed": {
+        "clock": "A számítás egész ezredmásodpercekben halad. Egy darab 1500 bájt, egy Ethernet-csomag legnagyobb rakománya. Egy belső vonal 4 Mbit/s-ot tud, ehhez 3 ms kell, az út további 3–6 ms. A vonalak és a sebességek választottak, nem mértek.",
+        "choice": "Minden útválasztónál minden darabhoz újra megkeressük a célhoz vezető utakat az éppen ép vonalakon. Minden vonalnál négy darab várhat. Ha minden hely foglalt, vagy egyetlen vonal sem vezet tovább, a darab elvész.",
+        "chance": "A véletlent utánozzuk: minden küldésnél egy véletlen szám dönti el, hogy a darab eltűnik-e az első három belső vonal egyikén. Ezért ugyanaz a beállítás mindig ugyanazt a lefolyást adja. Válasz csak akkor vész el, ha elvágják a vonalát.",
+        "left_out": "Kimaradt: a sérült darabok, az első darab előtti köszönés és mások forgalma a vonalakon. A 0,1 s várakozás rögzített; az RFC 6298 szabvány a mért oda-vissza időkből számítja, és rendszerint legalább 1 s-ot kér."
+      },
+      "sweet": {
+        "trick": "A fortély a számozás. Nélküle, ha a képből bármi elveszne, mindent újra kellene küldeni, és megint elveszne valami. Számokkal csak egy kis darab hiányzik, és csak az indul el újra.",
+        "pieces": "Csak a hiányzó darabokat újra",
+        "whole": "Minden veszteségnél az egész képet újra",
+        "count": "átlagosan {{pieces}} darab",
+        "caption": "2 % véletlen veszteségnél az egész kép 100 próbálkozásból csak 5,5-ször ér célba hiánytalanul. Átlagosan valamivel több mint 18 próbálkozás kell.",
+        "sums": "Egyetlen darabhoz átlagosan 1/(1 − p) próbálkozás kell. Az egész kép csak akkor ér célba, ha minden darab egyszerre szerencsés, és ez minden további darabbal ritkább. Mindkettő csak a véletlen veszteségre érvényes."
+      },
+      "symbols": {
+        "W": "ablak: ennyi darab lehet úton válasz nélkül",
+        "S": "küszöb, amely fölött az ablak lassabban nő",
+        "F": "éppen válasz nélkül úton lévő darabok",
+        "R": "másodpercenként megérkező darabok",
+        "T": "oda-vissza idő: oda a darabbal, vissza a válasszal",
+        "A": "küldések átlagosan, ha csak a hiányzó megy újra",
+        "B": "átlagosan elküldött darabok, ha az egész kép megy újra",
+        "N": "a kép darabjai, 144",
+        "p": "a véletlenül elvesző darabok aránya"
+      }
+    },
+    "checks": {
+      "cases": {
+        "packets": {
+          "one_by_one": {
+            "title": "Darabonként",
+            "setting": "Nincs veszteség, legfeljebb egy darab úton.",
+            "reads": "Kézzel kiszámolva: 6750 ms, amíg a kép egész lesz.",
+            "why": "Ellenőrzi a legrövidebb utat, a választ és a várakozást.",
+            "step": "A forrás szerint oda-vissza útanként legfeljebb egy ablaknyi. Egy darabos ablakkal ez 143 oda-vissza út, egyenként 47 ms, a végén pedig egy 29 ms-os odaút. Mindkét idő a felső út öt vonalából adódik össze."
+          },
+          "doubling": {
+            "title": "Négy kör kétszerezés",
+            "setting": "Nincs véletlen veszteség, az ablak 230 ms után.",
+            "reads": "1 + 2 + 4 + 8 válasz után az ablak 16.",
+            "why": "Ellenőrzi, hogy az ablak minden válasszal 1-gyel nő."
+          },
+          "halving": {
+            "title": "Az első visszaesés",
+            "setting": "A kezdő beállítás, az ablak közvetlenül az első esés után.",
+            "reads": "32 darab volt úton, egyet épp visszaigazoltak: 31 fele 15,5.",
+            "why": "Ellenőrzi, mit tesz a feladó, ha hiányzik egy darab."
+          },
+          "backoff": {
+            "title": "Egyik út sem járható",
+            "setting": "Az A utáni mindkét vonal elvágva, a negyedik próbálkozás.",
+            "reads": "100, 200 és 400 ms-ot vár, összesen 700 ms-ot.",
+            "why": "Ellenőrzi, hogy a várakozás mindig megkétszereződik."
+          },
+          "in_pieces": {
+            "title": "Csak a hiányzót újra",
+            "setting": "2 % véletlen veszteség.",
+            "reads": "Kézzel kiszámolva: átlagosan 146,94 küldés.",
+            "why": "Ellenőrzi a ráfordítást, ha minden darab magában számít.",
+            "step": "A forrás megadja annak a valószínűségét, hogy egy darab a k-adik próbálkozásra ér célba. Minden próbálkozásszámot megszorzunk a valószínűségével, összeadjuk, és 144-szer vesszük."
+          },
+          "whole": {
+            "title": "Újra meg újra az egész kép",
+            "setting": "Megint 2 % véletlen veszteség.",
+            "reads": "Kézzel kiszámolva: átlagosan 2641 darab.",
+            "why": "Ellenőrzi, mit takarítanak meg a számok.",
+            "step": "Annak esélye, hogy mind a 144 darab egyszerre átjut, 0,98 144-szer összeszorozva, vagyis 5,5 %. Ezzel a valószínűséggel úgy számolunk, mint egyetlen darabnál."
+          }
+        }
+      },
+      "symbols": {
+        "packets_t": "idő",
+        "packets_h": "egy darab odaútja",
+        "packets_T0": "első várakozás, 100",
+        "packets_k": "próbálkozások száma",
+        "packets_q": "annak valószínűsége, hogy az egész kép átjut",
+        "packets_N": "a kép darabjai, 144",
+        "packets_p": "a véletlenül elvesző darabok aránya",
+        "packets_W": "ablak: ennyi darab lehet úton válasz nélkül",
+        "packets_T": "oda-vissza idő: oda a darabbal, vissza a válasszal",
+        "packets_F": "éppen válasz nélkül úton lévő darabok",
+        "packets_A": "küldések átlagosan, ha csak a hiányzó megy újra",
+        "packets_B": "átlagosan elküldött darabok, ha az egész kép megy újra"
+      }
+    }
+  }
+}

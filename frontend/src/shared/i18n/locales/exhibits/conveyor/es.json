@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "conveyor": {
+      "at": {
+        "belt": "Una cinta transportadora avanza a velocidad constante. Alguien pone encima una maleta, sin impulso. La cinta se desliza por debajo y la arrastra hasta que va igual de rápido.",
+        "you": "Usted elige cuánto agarra la cinta, a qué velocidad va y cuánto pesa la maleta. Y en lugar de una cinta puede poner varias seguidas, cada una un escalón más rápida que la anterior. Fíjese en las dos barras: lo que aporta el motor y en qué se convierte."
+      },
+      "view_scene": "Una maleta sobre una cinta transportadora en marcha, de lado; debajo, el trabajo del motor y en qué se convierte",
+      "view_speeds": "Velocidad de la cinta y de la maleta durante el deslizamiento",
+      "view_belts": "Trabajo del motor con una a cinco cintas, dividido en movimiento y calor",
+      "scene": {
+        "case": "Maleta: {{speed}} m/s",
+        "motor": "Trabajo del motor: {{joules}} J",
+        "motion": "Movimiento: {{joules}} J",
+        "heat": "Calor: {{joules}} J"
+      },
+      "play": {
+        "title": "Poner la maleta en la cinta",
+        "hint": "La imagen muestra el instante en que la maleta alcanza toda la velocidad. El botón de inicio lo muestra todo desde el principio, a la mitad del ritmo real.",
+        "caption": "La franja de color en la cinta es el tramo que ha rozado con la maleta; se aleja con la cinta y desaparece en su extremo. Debajo de cada cinta está su velocidad en m/s. Solo se cuenta el trabajo que cuesta la maleta.",
+        "at": "Tiempo desde que se pone",
+        "at_hint": "Elegir un instante, desde que se pone hasta el final de la última cinta.",
+        "friction": "Coeficiente de rozamiento",
+        "friction_hint": "El rozamiento en proporción al peso. Madera que desliza sobre madera tiene cerca de 0,3; goma sobre hormigón seco, cerca de 0,7.",
+        "belts": "Número de cintas",
+        "belts_hint": "Una tras otra, cada una más rápida en el mismo escalón. La última va a toda la velocidad.",
+        "speed": "Velocidad final",
+        "speed_hint": "A esta velocidad va la última cinta, y a esta velocidad acaba la maleta.",
+        "mass": "Masa de la maleta",
+        "mass_hint": "20 kg es una maleta llena; 300 kg, la caja de uno de los ejemplos.",
+        "status": {
+          "slides": "La maleta desliza: va a {{speed}} m/s; la cinta, a {{runs}} m/s.",
+          "slides_on": "Cinta {{belt}} de {{belts}}: la maleta desliza, va a {{speed}} m/s; la cinta, a {{runs}} m/s.",
+          "rides": "Cinta {{belt}} de {{belts}}: la maleta viaja a {{runs}} m/s sin deslizar.",
+          "half": "La maleta va a toda la velocidad. El motor ha aportado {{motor}} J y la mitad, {{heat}} J, se ha convertido en calor.",
+          "less": "La maleta va a toda la velocidad. El motor ha aportado {{motor}} J, de los que {{heat}} J se han convertido en calor: {{share}} % en vez de la mitad."
+        },
+        "tiles": "Las cifras",
+        "lost_tile": "Se convierte en calor",
+        "lost_note": "del trabajo del motor",
+        "time_tile": "Duración del deslizamiento",
+        "case_tile": "Recorrido de la maleta",
+        "belt_tile": "Recorrido de la cinta",
+        "rub_tile": "Tramo de cinta que roza",
+        "all_note": "mientras desliza, todas las cintas juntas",
+        "force_tile": "Fuerza de rozamiento"
+      },
+      "speeds": {
+        "speed": "Velocidad (m/s)",
+        "time": "Tiempo de deslizamiento (s)",
+        "motion": "Movimiento",
+        "heat": "Calor",
+        "caption": "Arriba, la velocidad de las cintas; debajo, como línea inclinada, la de la maleta. Un área es aquí un recorrido y, multiplicada por la fuerza de rozamiento, una energía. Bajo la línea inclinada está el movimiento de la maleta; entre las dos, el calor. La línea discontinua es el instante de la imagen de arriba."
+      },
+      "belts": {
+        "count": "Número de cintas",
+        "caption": "La maleta del principio de la página. Abajo en cada barra, su movimiento, siempre el mismo; encima, el calor. Arriba se lee qué parte del trabajo se convierte en calor."
+      },
+      "model": {
+        "slide_intro": "Mientras la maleta va más despacio que la cinta, desliza. El rozamiento tira entonces de ella hacia delante, con la misma fuerza tanto si está quieta como si ya casi la ha alcanzado.",
+        "slide": "Arriba, la fuerza de rozamiento: el coeficiente por el peso. Abajo, el tiempo hasta que la maleta tiene la velocidad de la cinta. Su masa desaparece: de una maleta pesada se tira más, pero también cuesta más moverla. Al principio de la página son 59 N y 0,68 s.",
+        "ways_intro": "En ese tiempo, la maleta y la cinta recorren distancias distintas.",
+        "ways": "La maleta acelera de manera uniforme y va, en promedio, a la mitad de la velocidad de la cinta. Recorre 0,68 m; la cinta, 1,36 m. La diferencia, otros 0,68 m, es el tramo de cinta que roza con ella.",
+        "energy_intro": "Sobre la cinta y la maleta actúa la misma fuerza, solo que en sentidos opuestos. Trabajo es fuerza por recorrido, y el de la cinta es el doble de largo.",
+        "energy": "Arriba, el trabajo del motor; en medio, la energía que la maleta se lleva en su movimiento; abajo, el resto: el calor. Ya no aparecen ni el coeficiente de rozamiento ni el tiempo. Para 20 kg y 2 m/s son 80 J, 40 J y 40 J.",
+        "belt_view": "Si uno viaja mentalmente con la cinta, se ve de otro modo: la maleta llega a 2 m/s y desliza hasta quedarse quieta. Todo su movimiento, 40 J, se convierte en calor, deslice mucho o poco tiempo.",
+        "to_brakes": "Visto desde ahí, es una distancia de frenado:",
+        "sand": "Si en lugar de la maleta cae arena en vertical sobre la cinta, hay que acelerar de nuevo cada palada. A 2 m/s, 10 kg por segundo cuestan 40 W, y 20 W de ellos se convierten en calor.",
+        "left_out": "Se omiten el golpe al poner la maleta, la flexión de la cinta, los rodillos, las pérdidas del motor y cualquier pendiente; una cinta real necesita más. Aquí la maleta pasa a la cinta siguiente con su centro, de golpe. Y la cinta mantiene su velocidad: si una cinta ligera se frenara bajo la maleta, la cuenta saldría distinta."
+      },
+      "computed": {
+        "intro": "Que sea la mitad ni siquiera depende de que el rozamiento tire de manera uniforme. Puede dar tirones o aflojar: mientras la cinta mantenga su velocidad, para el trabajo del motor vale siempre lo mismo.",
+        "any": "Trabajo es fuerza por velocidad, sumado a lo largo del tiempo. La velocidad constante de la cinta se puede sacar fuera. Queda la fuerza a lo largo del tiempo, que es la cantidad de movimiento que recibe la maleta. El resultado, m·v², es el doble de la energía de su movimiento.",
+        "solved": "Todas las cifras de la página salen de fórmulas, sin pasos de tiempo. Varias cintas van cada una más rápida en el mismo escalón. En cada una la maleta desliza el mismo tiempo y después viaja al menos 0,8 m."
+      },
+      "sweet": {
+        "why": "Mientras la maleta desliza, la cinta tira de ella con la misma fuerza con la que ella frena la cinta. Pero los recorridos son distintos: la maleta parte de cero, va en promedio a la mitad de la velocidad de la cinta y por eso llega solo la mitad de lejos. Misma fuerza, doble recorrido: el motor hace el doble del trabajo que la maleta se lleva. El resto se convierte en calor donde las dos rozan.",
+        "friction": "Una cinta que agarra más no cambia nada de eso. Con el triple de rozamiento, la maleta alcanza la velocidad en un tercio del tiempo y desliza solo un tercio de la distancia, pero con el triple de fuerza. Fuerza por recorrido da lo mismo.",
+        "steps": "Lo que sí ayuda son los escalones. Si la maleta llega a la cinta rápida ya a media velocidad, allí solo roza la diferencia, y esta cuenta al cuadrado. Los 40 J de calor se quedan en 20 J con dos cintas y en 8 J con cinco. La maleta tarda lo mismo y avanza lo mismo que en una sola. Pero desliza menos sobre las cintas: la mitad con dos, una quinta parte con cinco.",
+        "share": "Arriba, el calor de N cintas: N escalones, cada uno de solo una N-ésima parte de altura. Abajo, su parte del trabajo del motor: la mitad con una cinta, un tercio con dos, un sexto con cinco.",
+        "luggage": "Escalones así aparecen también en patentes para aeropuertos: allí el equipaje pasa, por ejemplo, de 0,5 a 7,6 m/s sobre seis cintas. Los escalones no son iguales, sino que crecen hacia arriba."
+      },
+      "symbols": {
+        "F": "fuerza de rozamiento entre cinta y maleta",
+        "mu": "coeficiente de rozamiento al deslizar",
+        "m": "masa de la maleta",
+        "g": "aceleración de caída libre, 9,81 m/s²",
+        "t": "tiempo que la maleta desliza",
+        "v": "velocidad de la cinta",
+        "sK": "recorrido de la maleta mientras desliza",
+        "sB": "recorrido de la cinta en ese tiempo",
+        "W": "trabajo del motor",
+        "E": "energía del movimiento de la maleta al final",
+        "Q": "calor",
+        "F_any": "fuerza de rozamiento, que ahora puede cambiar",
+        "time": "tiempo",
+        "N": "número de cintas",
+        "v_last": "velocidad de la última cinta"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "conveyor_m": "masa de la maleta",
+        "conveyor_v": "velocidad de la cinta",
+        "conveyor_mu": "coeficiente de rozamiento al deslizar",
+        "conveyor_g": "aceleración de caída libre, 9,81 m/s²",
+        "conveyor_W": "trabajo del motor",
+        "conveyor_Q": "calor",
+        "conveyor_t": "tiempo que la maleta desliza",
+        "conveyor_sB": "recorrido de la cinta en ese tiempo",
+        "conveyor_sK": "recorrido de la maleta mientras desliza",
+        "conveyor_N": "número de cintas",
+        "conveyor_ds": "tramo de cinta que roza con la maleta"
+      },
+      "cases": {
+        "conveyor": {
+          "crate": {
+            "title": "La caja de 300 kg",
+            "setting": "Masa 300 kg, velocidad 1,2 m/s, coeficiente de rozamiento 0,4, una cinta.",
+            "reads": "En un ejercicio muy comentado, una caja de 300 kg cae sobre una cinta a 1,2 m/s. Quien preguntaba había calculado 216 J; la solución dice 432 J.",
+            "why": "Comprueba el trabajo del motor: el doble de la energía de movimiento. El coeficiente de rozamiento del ejercicio no interviene, no hace falta."
+          },
+          "heat": {
+            "title": "40 J de calor",
+            "setting": "Todo como al principio de la página.",
+            "reads": "El calor es exactamente ½·m·v², tanto como la energía de movimiento de la maleta.",
+            "why": "Comprueba la otra mitad: lo que se convierte en calor al deslizar."
+          },
+          "time": {
+            "title": "0,44 s en una cinta que agarra",
+            "setting": "Velocidad 3 m/s, coeficiente de rozamiento 0,7, lo demás como al principio.",
+            "reads": "El tiempo hasta la velocidad de la cinta es v entre μ·g. Para goma sobre hormigón seco, la tabla da 0,7.",
+            "why": "Comprueba cuánto tiempo desliza la maleta."
+          },
+          "rub": {
+            "title": "El tramo de cinta que roza",
+            "setting": "Todo como al principio de la página.",
+            "reads": "La diferencia de los dos recorridos es v² entre 2·μ·g.",
+            "why": "Comprueba qué longitud alcanza la franja de color en la cinta: 0,68 m."
+          },
+          "twice": {
+            "title": "El doble de lejos",
+            "setting": "Coeficiente de rozamiento 0,1, lo demás como al principio.",
+            "reads": "La maleta va en promedio a la mitad de la velocidad de la cinta, así que la cinta recorre el doble.",
+            "why": "Comprueba el porqué de la mitad en una cinta resbaladiza: 2,04 m para la maleta, 4,08 m para la cinta."
+          },
+          "steps": {
+            "title": "Cuatro cintas",
+            "setting": "Cuatro cintas, lo demás como al principio.",
+            "reads": "Una patente describe cintas de equipaje escalonadas, cada una más rápida que la anterior. El calor en una cinta es ½·m por el cuadrado de la diferencia.",
+            "why": "Comprueba lo que ahorran los escalones: 10 J en vez de 40 J.",
+            "step": "Cada cinta va 0,5 m/s más rápida que la maleta que llega a ella. Eso da ½·20 kg·(0,5 m/s)² en cada una, es decir 2,5 J, y 10 J con cuatro cintas."
+          }
+        }
+      }
+    }
+  }
+}

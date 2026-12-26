@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "blinkers": {
+      "at": {
+        "cars": "Két autó vár egymás mellett a lámpánál, balra kanyarodnának. Irányjelzőik majdnem egyforma gyorsan villognak.",
+        "you": "Először együtt gyulladnak ki, aztán szétcsúsznak, míg felváltva villannak, majd újra összetalálkoznak. Ön állítja be, milyen gyorsan villog az egyik és a másik.",
+        "flashing": "Ezen az oldalon két kis lámpa villog, mindegyik legfeljebb kétszer másodpercenként, felváltva tehát együtt akár négyszer. Csak akkor kezdik, amikor Ön elindítja őket, és bármikor megállíthatók."
+      },
+      "view_scene": "Két autó hátulról, bal irányjelzőjük ég vagy sötét",
+      "view_chart": "Húsz másodperc: mikor ég az egyik és a másik irányjelző, és mennyire vannak eltolva",
+      "view_caliper": "Egy tolómérő léce, alatta a tolóka tíz osztással",
+      "scene": {
+        "first": "bal oldali autó",
+        "second": "jobb oldali autó",
+        "apart": "eltolás {{percent}} %"
+      },
+      "play": {
+        "title": "Várakozás a lámpánál",
+        "hint": "Az indítógomb egy percig járatja az órát. Ha a jobb oldali nem kezd később, az elején a kettő együtt jár.",
+        "next": "Következő találkozás",
+        "caption": "Mindkét autó balra kanyarodna. Jobbra fent az eltolás: 0 % azt jelenti, hogy együtt, 50 %, hogy pontosan felváltva villannak.",
+        "at": "Óra",
+        "at_hint": "A perc egy pillanatának kiválasztása.",
+        "first": "Bal: egy villogás ideje",
+        "first_hint": "Egyszer fel és le. Minél közelebb van egymáshoz a két idő, annál ritkább a találkozás: balról 0,76 s, jobbról 0,80 s mellett 15,2 s-onként van egy.",
+        "second": "Jobb: egy villogás ideje",
+        "second_hint": "Az előírás percenként 60–120 villanást enged meg, vagyis 1 s és 0,5 s közötti időt.",
+        "late": "Jobb ennyivel később kezd",
+        "late_hint": "Jobbról ennyivel később kezdődik egy kör, mint balról. Ez eltolja a találkozásokat, de a köztük lévő időt nem változtatja meg.",
+        "status": {
+          "together": "Most a kettő gyakorlatilag együtt villog.",
+          "opposite": "Most gyakorlatilag felváltva villognak.",
+          "parting": "Most távolodnak egymástól.",
+          "closing": "Most újra közelednek egymáshoz.",
+          "shifted": "Eltolva villognak.",
+          "equal": "Mindkettő egyforma gyors: ez így is marad.",
+          "every": "Pontosan egyszerre {{seconds}} s-onként járnak.",
+          "quick": "Gyorsan váltanak az együtt és a felváltva között."
+        },
+        "tiles": "Számok hozzá",
+        "meet_tile": "Két találkozás között",
+        "never_note": "mindkettő egyforma gyors",
+        "gain_tile": "Előny villanásonként",
+        "gain_note": "a gyorsabbé",
+        "first_flashes_tile": "Villanások balról",
+        "second_flashes_tile": "Villanások jobbról",
+        "flashes_note": "két találkozás között",
+        "first_rate_tile": "Ütem balról",
+        "second_rate_tile": "Ütem jobbról"
+      },
+      "chart": {
+        "first": "bal oldali autó, világos = ég",
+        "second": "jobb oldali autó",
+        "apart": "Eltolás: lent együtt, fent felváltva",
+        "time": "idő (s)",
+        "caption": "Az óra húsz másodperce. A függőleges vonal a most, a szaggatott egy-egy találkozás. A világos mezők villanásról villanásra ugyanannyit csúsznak el, ezért az eltolás egyenes vonalakban nő és csökken."
+      },
+      "caliper": {
+        "rule": "léc (mm)",
+        "slide": "tolóka",
+        "length": "Mért hossz",
+        "length_hint": "Ennyire van nyitva a tolómérő. Itt áll a tolóka nullája.",
+        "caption": "A vastag vonás esik legjobban egybe a léc egyik vonásával. A száma adja a tizedeket; jobbra fent a teljes leolvasás áll."
+      },
+      "sweet": {
+        "count": "Egyik sem igazodik a másikhoz. A gyorsabb minden villanással ugyanannyit nyer, az oldal elején 80 ms-ot. Ezért előbb felváltva villannak, és amikor egy teljes kör előny összegyűlt, ismét együtt gyulladnak ki. Stopper sem kell hozzá: ha két találkozás között az egyik tízszer, a másik kilencszer villan, akkor az egyik villanása kilenc tizedannyi ideig tart, mint a másiké.",
+        "ruler": "A tolómérő pontosan így olvassa le a tizedmillimétereket. A tolókán tíz osztás kilenc milliméterre jut, mindegyik 0,9 mm-re van a következőtől. Ha csak 0,1 mm-rel tolja odébb, az egybeesés egy teljes vonással ugrik. Így lesz egy apró különbségből nagy.",
+        "reading": "A tolóka minden osztása 0,1 mm-rel rövidebb egy milliméternél. Ha a nulla három tizeddel van túl egy egész milliméteren, a harmadik vonás behozta ezt a három tizedet, és pontosan egybeesik.",
+        "eye": "A szem is segít: a legtöbb ember különösen jól látja, hogy két vonás pontosan összeér-e. A tolóka beosztása a francia Pierre Vernier nevét viseli, aki 1631-ben leírta, vagy nóniuszként a portugál Pedro Nunesét.",
+        "to_moire": "Két majdnem egyforma osztású rács ugyanezt teszi egy felületen:"
+      },
+      "model": {
+        "intro": "Egy kör: egyszer ég, egyszer sötét. Egy másodperc alatt az egyik irányjelző egy kicsivel több vagy kevesebb kört tesz meg, mint a másik. Amint a különbség egy teljes kör, ismét együtt járnak.",
+        "meet": "A két találkozás közti idő a két ütem különbségéből adódik. 0,72 s és 0,80 s esetén 7,2 s, 0,99 s és 1 s esetén már 99 s: a majdnem egyforma irányjelzőknek kell a legtöbb idő.",
+        "counting": "Ha ezt az időt elosztjuk egy villogás idejével, megkapjuk, hányszor villan közben az egyik és a másik.",
+        "flashes": "A két szám mindig pontosan eggyel tér el. Az oldal elején 10 és 9.",
+        "rules": "Sok helyen az ENSZ 48. számú előírása vonatkozik az autókra: az irányjelző percenként 90 ± 30-szor villan, és a jármű egyik oldalán lévő összes irányjelzőnek egy ütemben kell villognia. Ez egy járműre szól, nem kettőre egymás mellett.",
+        "elsewhere": "Ugyanez a számítás érvényes az égen: a Föld 365,256 nap alatt kerüli meg a Napot, a Jupiter 4332,589 nap alatt. A Föld 398,9 naponként előzi le.",
+        "real": "Ebben a modellben mindkettő teljesen egyenletesen villog. Valódi irányjelzőket nem mértünk; ha az idejük kicsit ingadozik, a találkozások is egyenetlenek, annál inkább, minél hasonlóbb a kettő.",
+        "to_beats": "Két lámpa helyett két hanggal hallani is lehet:",
+        "to_metronomes": "Ezek viszont hatnak egymásra, ezért maradnak egy ütemben:"
+      },
+      "computed": {
+        "intro": "Az oldal minden pillanatra megszámolja, hány kört tett meg az egyik és a másik. A különbségből csak az számít, ami az egész körökön túl van. Zárt képletek ezek, lépések nélkül.",
+        "apart": "Fent a bal irányjelző előnye körökben, lent a távolság a legközelebbi egész körtől: 0, ha együtt járnak, legfeljebb ½, ha pontosan felváltva. A szögletes zárójelek lefelé és felfelé kerekítenek egész körre. Százzal szorozva ez az eltolás a képen.",
+        "left_out": "Feltesszük, hogy mindkét lámpa a köre első felében ég, és hogy már az óra indulása előtt is villogtak. Elhagytuk, hogy egy izzószál lassan gyullad ki és alszik el. Amit itt „gyakorlatilag együtt” névvel illetünk, legfeljebb 10 % eltolás, a mi választásunk, nem a szem határa."
+      },
+      "symbols": {
+        "T": "idő két találkozás között",
+        "a": "egy villogás ideje balról",
+        "b": "egy villogás ideje jobbról",
+        "d": "eltolás körökben, 0 és ½ között",
+        "t": "az óra ideje",
+        "s": "ennyivel később kezd a jobb",
+        "na": "villanások balról két találkozás között",
+        "nb": "villanások jobbról két találkozás között",
+        "phi": "a bal irányjelző előnye körökben",
+        "n": "az egybeeső vonás száma",
+        "L": "mért hossz; szögletes zárójelben az egész milliméterei"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "blinkers_T": "idő két találkozás között",
+        "blinkers_a": "egy villogás ideje balról",
+        "blinkers_b": "egy villogás ideje jobbról",
+        "blinkers_d": "eltolás körökben, 0 és ½ között",
+        "blinkers_t": "az óra ideje",
+        "blinkers_s": "ennyivel később kezd a jobb",
+        "blinkers_fa": "villanás percenként balról",
+        "blinkers_fb": "villanás percenként jobbról",
+        "blinkers_n": "villanások balról a találkozásig"
+      },
+      "cases": {
+        "blinkers": {
+          "beat": {
+            "title": "7,2 s a következő találkozásig",
+            "setting": "Minden úgy, mint az oldal elején, az óra 7,20 s-on.",
+            "reads": "Két majdnem egyforma hang másodpercenként annyiszor erősödik és halkul, amennyi a frekvenciáik különbsége.",
+            "why": "A találkozások közti időt a lebegés képletével ellenőrzi."
+          },
+          "ten": {
+            "title": "Tíz a kilenc ellen",
+            "setting": "Minden úgy, mint az oldal elején.",
+            "reads": "A tolómérő tolókáján tíz osztás olyan hosszú, mint a lécen kilenc.",
+            "why": "A bal oldali villanások számát ellenőrzi két találkozás között: 0,72 s a 0,80 s kilenc tizede."
+          },
+          "half": {
+            "title": "Félúton felváltva",
+            "setting": "Minden úgy, mint az oldal elején, az óra 3,60 s-on.",
+            "reads": "Két hullám fél ciklussal elcsúszik; ugyanannyi idő múlva ismét egy ütemben járnak.",
+            "why": "A képen látható eltolást ellenőrzi két találkozás közötti pillanatban.",
+            "step": "A két idő egyforma, a fél ciklus tehát középen van: 7,2 s fele 3,6 s."
+          },
+          "ends": {
+            "title": "A leggyorsabb a leglassabb ellen",
+            "setting": "Balról 0,50 s, jobbról 1,00 s.",
+            "reads": "Az irányjelző percenként 90 ± 30-szor villan.",
+            "why": "A számítást a csúszkák szélső állásainál ellenőrzi.",
+            "step": "Percenként 120 villanásból levonunk 60-at: a gyorsabb percenként 60 kört nyer, másodpercenként egyet."
+          },
+          "late": {
+            "title": "A jobb oldali később kezd",
+            "setting": "A jobb oldali 0,16 s-mal később kezd, az óra 5,76 s-on, a többi mint az elején.",
+            "reads": "Ha a tolókát két tizeddel eltoljuk, már nem a nullák, hanem a második vonások esnek egybe.",
+            "why": "Azt ellenőrzi, hová tolja a találkozást a későbbi kezdés.",
+            "step": "0,16 s a tíz, egyenként 80 ms-os lépésből kettő. A bal oldali már ennyivel előrébb van, nyolc hiányzik: nyolcszor 0,72 s az 5,76 s."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "liftweight": {
+      "at": {
+        "lift": "You step in, press a button and ride up. In the shaft a heavy block of iron goes down at the same time. It hangs on the other end of the same ropes, and at the top the ropes run over a wheel that the motor turns.",
+        "page": "Here the shaft stands open. Put people into the car, make the counterweight lighter or heavier, and let the lift run. The meter shows how much electricity it takes or gives back."
+      },
+      "view_scene": "An open lift shaft: the car with people on the left, the counterweight on the right, the wheel with the ropes at the top; beside it the motor's power as a bar and the electricity meter",
+      "view_power": "The motor's power in kilowatts against the load in the car: a rising line going up, a falling line going down, with a dot for your ride",
+      "view_trick": "The power of the hardest ride against the mass of the counterweight: the line falls until 1400 kg and rises after that; a dot shows your counterweight",
+      "scene": {
+        "car": "Car: {{kg}} kg",
+        "weight": "Counterweight: {{kg}} kg",
+        "takes": "Motor takes {{kw}} kW",
+        "gives": "Motor gives {{kw}} kW",
+        "idle": "Motor has little to do",
+        "slips": "The rope slips",
+        "bar_gives": "gives back",
+        "bar_takes": "takes",
+        "meter": "Electricity meter"
+      },
+      "power": {
+        "upward": "going up",
+        "downward": "going down",
+        "up": "power, kW; below 0 electricity comes back",
+        "along": "people in the car, kg",
+        "caption": "The dot is your ride. Where the lines cross, both sides weigh the same. Where they are missing, the rope slips."
+      },
+      "trick": {
+        "worst": "hardest ride",
+        "holds": "The rope holds with every load",
+        "up": "power needed, kW",
+        "along": "counterweight, kg",
+        "caption": "The hardest ride is the full car up or the empty one down. The dot is your counterweight. Outside the green band the rope slips with some loads; there the line is for a lift whose rope is fastened."
+      },
+      "play": {
+        "title": "Car against counterweight",
+        "hint": "Ride up empty, then down empty, and watch the meter. Then do the same with a full car. Last of all, take the counterweight away.",
+        "caption": "One figure stands for 80 kg. After each ride the lift goes on the other way, and the meter keeps counting. A different counterweight sets it to zero. A minus means that electricity comes back. The ride is drawn faster than it is computed: the real one takes 25 seconds.",
+        "empty": "Empty",
+        "level": "Same weight",
+        "full": "Full",
+        "load": "People",
+        "load_hint": "All of them together, in kilograms. This lift may carry no more than 800 kg. At the mark the car weighs as much as the usual counterweight.",
+        "weight": "Counterweight",
+        "weight_hint": "The empty car weighs 1000 kg. The mark at 1360 kg is the car and 45 % of the load it may carry. At 0 nothing hangs on the other end.",
+        "way": "Ride",
+        "up": "up",
+        "down": "down",
+        "ride_tile": "This ride",
+        "round_tile": "There and back",
+        "drum_tile": "Power without a counterweight, on a drum",
+        "worst_tile": "Hardest ride",
+        "grip_tile": "Grip of the rope, used",
+        "grip_note": "too much, it slips",
+        "status": {
+          "none": "Without a counterweight nothing pulls at the other end. The wheel has no grip, and the rope slips through.",
+          "light": "The counterweight is too light: at the start the car pulls {{ratio}} times as hard on the rope, and it slips. With this load the model needs at least {{kg}} kg.",
+          "heavy": "The counterweight is too heavy: at the start it pulls {{ratio}} times as hard on the rope as the car, and the rope slips. With this load the model allows at most {{kg}} kg.",
+          "idle": "One side is {{kg}} kg heavier. That just covers the friction, and the motor has next to nothing to do.",
+          "even": "Both sides weigh the same. The motor only overcomes the friction and takes {{kw}} kW.",
+          "gives_up": "The counterweight is {{kg}} kg heavier and pulls the car up. The motor brakes and gives back {{kw}} kW.",
+          "gives_down": "The car is {{kg}} kg heavier and sinks. The motor brakes and gives back {{kw}} kW.",
+          "friction": "The heavier side is sinking, but {{kg}} kg more are not enough for the friction. The motor helps and takes {{kw}} kW.",
+          "takes_up": "The car is {{kg}} kg heavier than the counterweight. The motor lifts this difference and takes {{kw}} kW.",
+          "takes_down": "The counterweight is {{kg}} kg heavier and has to go up. The motor lifts it and takes {{kw}} kW."
+        }
+      },
+      "sweet": {
+        "answer": "So that the motor does not have to lift the whole lift, only the difference. With a full car going up it takes 6.4 kW in the model. If the same car hung on a drum without a counterweight, it would be 23.0 kW. The counterweight also keeps the rope tight: without that pull the wheel would have no grip.",
+        "back": "The counterweight weighs as much as the car with 360 kg of people in it. With less than 280 kg inside, it pulls the car up even against the friction. The motor then brakes and becomes a generator; empty, it gives back 2.2 kW. That is no gift: on the way down the motor had to raise the counterweight, with 5.4 kW. Of that electricity 41 % comes back in the model.",
+        "half": "The hardest ride asks least when the counterweight balances the car and half the load it may carry. Here that is 1400 kg, and 5.9 kW are enough for every ride. The usual choice is the car and 40 to 50 % of the load.",
+        "grip": "The rope is not fastened to the wheel, it only lies in a wedge-shaped groove. If one side pulls much harder than the other, it slips. In the model it holds with every load if the counterweight weighs between about 1080 and 1670 kg. The 1360 kg lie well between.",
+        "honest": "The electricity flows back into the building only if the drive is built for it. Otherwise it turns to heat in a resistor. Light and controls need electricity even while the lift stands still; the page does not count that.",
+        "link_recuperation": "A car can also get electricity back when it brakes:",
+        "link_crane": "A tower crane has a counterweight made for half the load, too:"
+      },
+      "model": {
+        "intro": "The car hangs on one side of the wheel, the counterweight on the other. When the lift moves, one side rises as fast as the other sinks.",
+        "power": "The upper line says how hard the motor has to pull on the rope when the car goes up: the difference between the two sides, and the friction. The lower line is the electricity for it. If F is below zero, the motor brakes and gives electricity back. Going down, car and counterweight change places in the formula.",
+        "power_numbers": "The page's lift: car 1000 kg, load it may carry 800 kg, counterweight 1360 kg, 1 m a second. Empty, the car is 360 kg lighter. Going up the motor gives back 2.2 kW, going down it takes 5.4 kW.",
+        "fitted": "Friction and efficiency were not measured on this lift. They are chosen to match two readings from a larger one: empty and going down it took 23 kW, empty and going up it gave back 9.0 kW. Another lift has other losses.",
+        "grip": "This is how much harder one side may pull on the rope than the other before it slips. The groove wedges the rope in and turns the small coefficient of friction μ into a larger one, f.",
+        "start": "On starting and stopping the difference grows: the heavier side pulls harder than its weight, the lighter one less hard.",
+        "grip_numbers": "The groove holds 2.04 times. With an empty car the counterweight pulls 1.66 times as hard as the car when stopping; that holds. The coefficient of 0.1 is cautious on purpose, a real rope would probably hold longer.",
+        "link_capstan": "The same formula holds a ship at a bollard:"
+      },
+      "computed": {
+        "how": "The page works with formulas, without steps in time: the lift covers the whole 25 m at the same speed, and its power stays the same.",
+        "energy": "The electricity for one ride: power times riding time. 3600 joules are one watt-hour.",
+        "sources": "Car, load, counterweight, speed and groove come from a worked example for lift engineers of 2019, the two readings from a paper on the energy lifts use.",
+        "left_out": "Left out: the electricity for getting under way, part of which comes back on stopping; the weight of the ropes, 57 kg here, which moves from one side to the other during the ride; doors, light and controls; hydraulic lifts. The page is no calculation for a real lift."
+      },
+      "symbols": {
+        "F": "force with which the motor pulls on the rope",
+        "P": "mass of the empty car, 1000 kg",
+        "m": "mass of the people",
+        "W": "mass of the counterweight",
+        "rho": "friction as a share of the load it may carry, 0.1",
+        "Q": "load the lift may carry, 800 kg",
+        "g": "acceleration of gravity, 9.81 m/s²",
+        "N": "electrical power of the motor",
+        "v": "speed of the lift, 1 m/s",
+        "eta": "efficiency of motor and electronics, 0.8",
+        "T1": "pull on the rope on the heavier side",
+        "T2": "pull on the rope on the lighter side",
+        "f": "coefficient of friction of the rope in the groove, 0.29",
+        "alpha": "angle over which the rope lies on the wheel, 2.44 rad or 140°",
+        "mu": "coefficient of friction of rope on wheel, 0.1",
+        "gamma": "angle of the wedge-shaped groove, 40°",
+        "M1": "mass of the heavier side",
+        "M2": "mass of the lighter side",
+        "a": "acceleration on starting, a tenth of g",
+        "E": "energy of one ride",
+        "H": "height of the ride, 25 m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "liftweight": {
+          "grip": {
+            "title": "The groove holds 2.04 times",
+            "setting": "The usual counterweight, 1360 kg.",
+            "reads": "How much harder one side may pull than the other.",
+            "why": "Tests groove, coefficient of friction and wrap against the worked example the lift comes from."
+          },
+          "stop": {
+            "title": "Full, going down and stopped: 1.67",
+            "setting": "800 kg of people, counterweight 1360 kg, going down.",
+            "reads": "How much harder the car pulls than the counterweight.",
+            "why": "Tests what stopping adds. The source reckons an emergency stop, for which it allows at most 1.91. It counts the ropes and stops a little harder, with 1 instead of 0.98 m/s²; the page gets 1.62."
+          },
+          "half": {
+            "title": "Best is the car and half the load: 1400 kg",
+            "setting": "800 kg of people, counterweight 1400 kg, going up.",
+            "reads": "The counterweight with which the hardest ride asks least, looked for in steps of 10 kg.",
+            "why": "Tests that the full car up and the empty one down become equally hard when the counterweight lies in the middle."
+          },
+          "up": {
+            "title": "A measured lift, up and empty: −9.0 kW",
+            "setting": "Empty, counterweight 1336 kg, going up: as in the measured lift, the car and 42 % of the load.",
+            "reads": "The page's power times 4.5.",
+            "why": "This reading and the next one fix friction and efficiency. The case therefore shows that the two fit together and is no prediction.",
+            "step": "The measured lift carries 1800 instead of 800 kg and runs at 2 instead of 1 m/s. With equal shares the power grows with both, together to 4.5 times."
+          },
+          "down": {
+            "title": "The same lift, down and empty: 23 kW",
+            "setting": "Empty, counterweight 1336 kg, going down.",
+            "reads": "The page's power times 4.5.",
+            "why": "The second reading that fixes friction and efficiency. Both readings are rounded.",
+            "step": "Again 4.5 times, for more load and twice the speed."
+          },
+          "even": {
+            "title": "Same weight: only friction, 981 W",
+            "setting": "360 kg of people, counterweight 1360 kg.",
+            "reads": "What the motor takes.",
+            "why": "Tests that the two sides cancel and only the friction is left, as the source describes it.",
+            "step": "The friction is the weight of 80 kg, 785 N. At 1 m/s that is 785 W, and divided by the efficiency of 0.8 it gives 981 W."
+          }
+        }
+      },
+      "symbols": {
+        "liftweight_P": "mass of the empty car, 1000 kg",
+        "liftweight_Q": "load the lift may carry, 800 kg",
+        "liftweight_W": "mass of the counterweight",
+        "liftweight_rho": "friction as a share of the load it may carry, 0.1",
+        "liftweight_g": "acceleration of gravity, 9.81 m/s²",
+        "liftweight_v": "speed of the lift, 1 m/s",
+        "liftweight_eta": "efficiency of motor and electronics, 0.8",
+        "liftweight_N": "electrical power of the motor",
+        "liftweight_f": "coefficient of friction of the rope in the groove, 0.29",
+        "liftweight_alpha": "angle over which the rope lies on the wheel, 2.44 rad or 140°",
+        "liftweight_mu": "coefficient of friction of rope on wheel, 0.1",
+        "liftweight_gamma": "angle of the wedge-shaped groove, 40°",
+        "liftweight_T1": "pull on the rope on the heavier side",
+        "liftweight_T2": "pull on the rope on the lighter side",
+        "liftweight_a": "acceleration on starting, a tenth of g"
+      }
+    }
+  }
+}

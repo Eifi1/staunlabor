@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "bikecomputer": {
+      "at": {
+        "bicycle": "Un petit aimant est fixé à un rayon, un interrupteur à la fourche. À chaque tour de roue, l’aimant passe une fois devant l’interrupteur, et le petit ordinateur du guidon reçoit un clic. Il n’en apprend pas plus.",
+        "here": "Ici, un vélo roule régulièrement, freine et s’arrête. Vous regardez l’ordinateur calculer, montez d’autres pneus, saisissez une mauvaise circonférence et le laissez mesurer le temps entre les clics ou compter les clics."
+      },
+      "view_wheel": "La roue avant avec l’aimant et l’interrupteur, et à côté l’affichage de l’ordinateur",
+      "view_ride": "Tout le trajet : vitesse réelle, affichage et clics au fil du temps",
+      "view_methods": "Ce que l’affichage peut montrer à chaque vitesse s’il mesure ou s’il compte",
+      "play": {
+        "title": "Rouler, freiner, s’arrêter",
+        "hint": "Choisissez le pneu, la circonférence saisie et la vitesse. L’affichage ne dispose que des clics et de cette circonférence.",
+        "caption": "La roue avant à demi-vitesse. En haut à droite, agrandi, l’interrupteur de la fourche : il se ferme tant que l’aimant est à côté de lui.",
+        "open": "interrupteur ouvert",
+        "closed": "fermé : clic",
+        "display": "affichage",
+        "truly": "en réalité",
+        "method": "L’ordinateur",
+        "method_time": "mesure le temps",
+        "method_count": "compte les clics",
+        "gate": "Il compte pendant",
+        "tyre": "Pneu sur la roue (largeur-jante en mm)",
+        "correct": "Corriger",
+        "entered": "Circonférence saisie",
+        "entered_hint": "Ce que la roue parcourt en un tour, selon l’ordinateur. Le repère indique la circonférence du pneu choisi.",
+        "speed": "Vitesse avant le freinage",
+        "speed_hint": "Le vélo roule à cette vitesse pendant quatre secondes, puis il freine.",
+        "clock": "Moment du trajet",
+        "clock_hint": "Parcourez le trajet avec le curseur. Le mouvement s’arrête pendant ce temps.",
+        "period": "Temps entre deux clics",
+        "error": "Erreur due à la circonférence",
+        "hundred": "Compte pour 100 km réels",
+        "step": "Un clic de plus ajoute",
+        "patience": "Attend le clic suivant",
+        "stop": "Le vélo est arrêté après",
+        "zero": "L’affichage reste à 0 après",
+        "status": {
+          "slow": "Allure régulière à {{truly}} km/h : l’ordinateur trouve moins de 4,0 km/h et affiche 0.",
+          "right": "Allure régulière : un clic toutes les {{period}} s, {{metres}} m à chaque fois. Cela fait {{display}} km/h, et c’est bien la vitesse du vélo.",
+          "close": "La circonférence saisie est fausse de {{error}} %. Sur l’affichage arrondi, cela ne se voit pas : {{display}} km/h.",
+          "high": "La circonférence saisie est trop grande : l’affichage indique {{display}} au lieu de {{truly}} km/h, {{error}} % de trop.",
+          "low": "La circonférence saisie est trop petite : l’affichage indique {{display}} au lieu de {{truly}} km/h, {{error}} % de moins.",
+          "jump": "Nombre de clics en {{gate}} s : {{fewest}} ou {{most}}. L’affichage ne peut indiquer que {{low}} ou {{high}} km/h ; le vélo roule à {{truly}}.",
+          "even": "Nombre de clics en {{gate}} s : toujours {{most}}. L’affichage indique {{high}} km/h ; le vélo roule à {{truly}}.",
+          "lag": "Après le freinage, le vélo est arrêté, et l’affichage ne reste à 0 que {{lag}} s plus tard."
+        }
+      },
+      "chart": {
+        "axis": "secondes depuis le début",
+        "caption": "Entre deux clics (traits du bas), l’affichage ne bouge pas, même si le vélo a déjà bien ralenti. La ligne en tirets est le moment montré en haut."
+      },
+      "model": {
+        "answer": "Le vélo ne sait rien de la vitesse. Il remarque seulement quand la roue a fait un tour de plus. À chaque tour, la roue déroule sa circonférence sur la route, donc une distance connue. La distance divisée par le temps, c’est la vitesse.",
+        "switch": "L’interrupteur est souvent un contact reed : deux fines lames de métal dans un petit tube de verre, qui s’attirent et se touchent dans le champ de l’aimant. D’autres capteurs sentent le champ magnétique sans pièce mobile :",
+        "rule": "La vitesse affichée est la circonférence saisie, divisée par le temps entre deux clics.",
+        "example": "Une roue avec un pneu de 25 mm parcourt 2,105 m en un tour. Si elle clique toutes les 0,379 s, le vélo roule à 20 km/h.",
+        "share": "Si la roue parcourt en réalité une autre longueur, l’affichage se trompe exactement de cette proportion, à toute vitesse et sur toute distance.",
+        "tyre": "Qui passe de pneus de 25 à 28 mm sans rien saisir parcourt 2,136 m par clic, et l’ordinateur continue de calculer avec 2,105. Il affiche 19,7 au lieu de 20 km/h et ne compte que 98,5 pour 100 km.",
+        "tables": "La circonférence se lit le plus souvent dans un tableau. Deux tableaux publiés donnent au même pneu de 25 mm 2105 et 2146 mm, presque 2 % d’écart. Ce que la roue parcourt vraiment dépend aussi de la pression et du poids de la personne. Pour le savoir exactement, on s’assied sur le vélo, on laisse la roue faire un tour en ligne droite et on mesure la distance.",
+        "silence": "Entre deux clics, l’ordinateur ne sait rien. Et quand le vélo est arrêté, aucun clic ne vient plus, pas même un clic qui dirait « stop ». Il ne peut qu’attendre. Plus le silence dure, plus la roue a dû être lente depuis le dernier clic.",
+        "wait": "Après cette attente, la roue a été en moyenne plus lente que la plus petite vitesse affichée par l’ordinateur. Il affiche alors 0.",
+        "lag": "Pour son compteur Velo 9, CatEye indique 4,0 km/h comme plus petite vitesse au-dessus de zéro. La page reprend cette valeur et attend 1,9 s avec cette roue. Si le vélo freine ici depuis 20 km/h, il est déjà arrêté que l’affichage indique encore 11,3 km/h pendant 0,66 s : la vitesse du dernier tour complet.",
+        "count": "L’autre voie : compter les clics pendant un temps fixe. Le nombre de clics fois la circonférence, divisé par le temps de comptage, redonne une vitesse, mais seulement en clics entiers.",
+        "real": "Les fabricants disent rarement ce que fait un ordinateur donné entre deux clics. Il pourrait aussi faire la moyenne sur plusieurs tours : l’affichage tremblerait moins et retarderait davantage. La page montre les deux voies les plus simples.",
+        "gps": "Un appareil avec GPS se passe de la circonférence. Il trouve sa position grâce aux signaux de satellites :"
+      },
+      "computed": {
+        "ride": "Le trajet est inventé : quatre secondes à vitesse constante, puis le vélo freine à 2 m/s² jusqu’à l’arrêt, 16 s en tout. Avant, il roulait déjà aussi vite. Le dernier clic avant le début remonte à un demi-tour.",
+        "reads": "À chaque clic correspond une distance parcourue. On en tire le moment : à vitesse constante par une division, au freinage par la formule de la distance de freinage.",
+        "display": "L’affichage naît des moments des clics : en mesurant, un nouveau nombre à chaque clic et un 0 après l’attente ; en comptant, un nouveau nombre à la fin de chaque temps de comptage. Le navigateur calcule cela sans pas de temps.",
+        "left_out": "Non calculés : un interrupteur qui rebondit ou manque un clic, des roues bloquées qui glissent, une trajectoire sinueuse, la finesse de l’horloge et la variation de la circonférence avec la pression et la charge. Le freinage, les temps de comptage et le moment du premier clic sont supposés."
+      },
+      "sweet": {
+        "trick": "L’idée la plus simple serait de compter les clics : tant en une seconde, fois la circonférence. Mais il n’y a que des clics entiers. À 20 km/h, il y en a 2 ou 3 en une seconde, et l’affichage sauterait entre 15,2 et 22,7 km/h. On retourne donc la question : non pas combien de clics en une seconde, mais combien de temps pour un clic. Une horloge divise bien plus finement qu’une poignée de clics.",
+        "axis": "vitesse réelle (km/h)",
+        "timed": "temps mesuré",
+        "counted": "compté sur 1 s",
+        "caption": "Un ordinateur qui compte pendant une seconde ne peut montrer que les marches horizontales. Les points : les deux possibilités à 20 km/h.",
+        "longer": "Compter plus longtemps rend les marches plus fines et l’affichage plus lent. Avec 5 s, les marches sont de 1,5 km/h, mais quand le vélo a freiné depuis 20 km/h, il faut encore 8,2 s dans le modèle pour que l’affichage reste à 0."
+      },
+      "symbols": {
+        "V": "vitesse affichée",
+        "Cset": "circonférence saisie",
+        "T": "temps entre deux clics",
+        "v": "vitesse réelle",
+        "C": "circonférence réelle : distance par tour",
+        "tw": "attente jusqu’au 0",
+        "Vmin": "plus petite vitesse affichée",
+        "n": "nombre de clics pendant le comptage",
+        "G": "temps de comptage",
+        "sn": "distance parcourue au clic",
+        "tn": "moment du clic",
+        "nth": "numéro du clic",
+        "tb": "début du freinage, 4",
+        "a": "décélération au freinage, 2"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bikecomputer": {
+          "ticks": {
+            "title": "Deux horodatages d’un capteur sans fil",
+            "setting": "Une circonférence de 210,5 cm ; 388 tops de 1/1024 s passent entre deux clics.",
+            "reads": "La formule du fabricant de la puce donne 20,0 km/h.",
+            "why": "Vérifie la règle de base sur les clics de la page."
+          },
+          "tables": {
+            "title": "Deux tableaux, un pneu",
+            "setting": "La roue parcourt 2105 mm (CatEye), 2146 mm sont saisis (Wikipédia en allemand).",
+            "reads": "2146 sur 2105 : 1,95 % de trop.",
+            "why": "Vérifie l’erreur due à la circonférence. Elle reste dans le un ou deux pour cent cité pour les tableaux."
+          },
+          "course": {
+            "title": "Corrigé sur un parcours mesuré",
+            "setting": "Pneu de 28 mm, 2136 mm, encore 2105 mm dans l’ordinateur ; 100 km parcourus.",
+            "reads": "Distance réelle sur distance affichée, fois l’ancienne circonférence : 2136 mm.",
+            "why": "Vérifie la distance comptée : la correction doit rendre la vraie circonférence."
+          },
+          "slowest": {
+            "title": "La plus petite vitesse",
+            "setting": "Une roue de 2,155 m et la plus petite vitesse du Velo 9 de CatEye, 4,0 km/h.",
+            "reads": "Un tour dure alors 1,94 s.",
+            "why": "Vérifie combien de temps l’ordinateur attend un clic.",
+            "step": "Circonférence sur vitesse, 4,0 km/h valant 4000 m en 3600 s. Que l’ordinateur attende exactement ce temps est notre lecture de la donnée du fabricant."
+          },
+          "whole": {
+            "title": "Un clic de plus",
+            "setting": "Une roue de 2,105 m, comptage pendant une seconde.",
+            "reads": "Un clic de plus, c’est 7,578 km/h de plus.",
+            "why": "Vérifie les marches du comptage.",
+            "step": "En comptant, le nombre est incertain jusqu’à un clic. Un clic vaut 2,105 m, donc 2,105 m/s en une seconde."
+          },
+          "standstill": {
+            "title": "L’affichage retarde",
+            "setting": "Freinage depuis 20 km/h, circonférence de 2,105 m bien saisie.",
+            "reads": "L’affichage passe à 0 0,66 s après l’arrêt.",
+            "why": "Vérifie ensemble les clics, le freinage et l’attente.",
+            "step": "Calculé à rebours depuis l’arrêt : le reste du chemin après le dernier clic prend 1,23 s, l’attente est de 1,89 s ; reste la différence."
+          }
+        }
+      },
+      "symbols": {
+        "bikecomputer_V": "vitesse affichée",
+        "bikecomputer_Cset": "circonférence saisie",
+        "bikecomputer_tw": "attente jusqu’au 0",
+        "bikecomputer_C": "circonférence réelle : distance par tour",
+        "bikecomputer_Vmin": "plus petite vitesse affichée",
+        "bikecomputer_G": "temps de comptage",
+        "bikecomputer_a": "décélération au freinage, 2",
+        "bikecomputer_e": "erreur de l’affichage, en proportion",
+        "bikecomputer_C1": "circonférence corrigée",
+        "bikecomputer_d": "distance réelle",
+        "bikecomputer_dshown": "distance affichée",
+        "bikecomputer_dV": "marche de l’affichage",
+        "bikecomputer_dt": "temps de l’arrêt jusqu’au 0",
+        "bikecomputer_x": "chemin du dernier clic à l’arrêt"
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "electricfence": {
+      "at": {
+        "fence": "A villanypásztor ketyeg: a készülék nagyjából másodpercenként egyszer több ezer voltos impulzust ad a huzalra. Aki a földön állva hozzáér a huzalhoz, zárja az áramkört, és ütést kap.",
+        "page": "Itt egy kéz van a huzalon, és Ön abba az ezredmásodpercbe lát bele, amelyben minden történik. Alatta látszik, mennyi elektromos töltés folyik át a testen, a konnektorral összehasonlítva.",
+        "model": "Ez egy számítási modell, és nem mondja meg, mi veszélytelen. Az igazi kerítésnél a készülék, a bőr, a cipő, a talaj és az ember is számít."
+      },
+      "view_scene": "Villanypásztor oldalról: a készülék a földelőrúddal, a huzal és mellette egy ember",
+      "view_current": "A testen átfolyó áram egy impulzus alatt",
+      "view_charge": "A kerítésből és a konnektorból átfolyt töltés, és a vonal, amelytől a modellben fibrilláció kezdődik",
+      "view_trick": "Két azonos energiájú impulzus árama, az egyik 5, a másik 10 kilovolttal",
+      "scene": {
+        "device": "Készülék",
+        "volts": "az impulzusban {{v}} kV",
+        "amps": "az impulzusban {{v}} A a testen át",
+        "none": "nem folyik áram a testen át",
+        "rod": "Földelőrúd",
+        "back": "vissza a földön át",
+        "caption": "A készülékben a kondenzátor egy másodpercig töltődik, az impulzus kiüríti. A felvillanás erősen meg van nyújtva: itt 0,2 s-ig tart."
+      },
+      "chart": {
+        "current": "A testen átfolyó áram, amperben",
+        "socket_a": "Konnektor: {{v}} A",
+        "ms": "Ezredmásodperc",
+        "current_caption": "Így folyik az áram, amikor valaki hozzáér a huzalhoz. A színezett terület a töltés.",
+        "charge": "Átfolyt töltés, millicoulombban",
+        "since": "A kezdet óta eltelt idő",
+        "fence": "kerítés, egy impulzus",
+        "socket": "konnektor, 230 V 1000 Ω-on át",
+        "line": "innen fibrilláció a modellben",
+        "charge_caption": "Mindkét tengely tízhatványokban halad. A kerítés görbéje ellaposodik, amint a kondenzátor kiürült. A konnektor tovább szolgáltat, és a pontnál eléri a vonalat."
+      },
+      "play": {
+        "title": "Egy kéz a huzalon",
+        "hint": "Hagyja az energiát, ahogy van, és kétszerezze meg a feszültséget: mit tesz a töltés? Azután változtassa a test ellenállását.",
+        "hand": "A kéz",
+        "hand_on": "a huzalon",
+        "hand_off": "távol a huzaltól",
+        "voltage": "Az érintetlen huzal feszültsége",
+        "voltage_hint": "A „Sichere Weidezäune” útmutató a 12 voltos készülékekre legfeljebb 7–15 kV-ot ad meg, készüléktől függően.",
+        "energy": "Energia a kondenzátorban",
+        "energy_hint": "Az 12 voltos készülékek ugyanezen útmutató szerint 1–8 J-t tárolnak.",
+        "body": "A test ellenállása",
+        "body_hint": "A kéztől a talajig. A szabvány 500 Ω-mal vizsgál. Kroll és mások 400 Ω-mal számolnak mezítlábas gyermekre, és legfeljebb 2000 Ω-mal olyan felnőttre, aki csak hozzáér a kerítéshez.",
+        "peak": "Áram az elején",
+        "touched": "A megérintett huzal feszültsége",
+        "duration": "Az impulzus hossza",
+        "charge": "Töltés impulzusonként",
+        "given": "Energia a testben impulzusonként",
+        "nearest": "Legnagyobb arány a vonalhoz képest",
+        "status": {
+          "away": "Senki sem ér a huzalhoz: az impulzusban {{kv}} kV van rajta, de a testen át nem folyik áram.",
+          "under": "Az elején {{amps}} A, {{ms}} ms után szinte vége: {{charge}} mC. Ebben a modellben ez legfeljebb {{share}}%-a annak a töltésnek, amelytől fibrilláció kezdődik.",
+          "over": "Az elején {{amps}} A, {{ms}} ms után szinte vége: {{charge}} mC. Ebben a modellben az impulzus eléri annak a töltésnek a {{share}}%-át, amelytől fibrilláció kezdődik."
+        }
+      },
+      "model": {
+        "intro": "A kerítés felől nézve a készülék itt egyetlen feltöltött kondenzátor, az elektromos töltés tárolója. A valóságban még egy transzformátor is van közben, amely előbb megemeli a feszültséget. Ezt, a huzalt és a földelőrudat egy 500 Ω-os ellenállás helyettesíti. Az értéket mi választottuk: 500 Ω-os testtel így 8 kV-ból 4 marad a huzalon. A „Sichere Weidezäune” útmutató a 12 voltos készülékekre 3,5–5 kV-ot ad meg.",
+        "capacitor": "Az energia és a feszültség megszabja, mekkora a kondenzátor a kerítés felől nézve: 3 J 8 kV-on 94 nF.",
+        "current": "Az áram az elején a legerősebb, 8 A, aztán csökken. A τ idő, itt 0,094 ms után 37%-a van meg.",
+        "charge": "Ami a kondenzátorban volt, egyszer átfolyik: 0,75 mC. A test ellenállása nem szerepel benne. Az áram erősségét és hosszát változtatja, a töltést nem.",
+        "body": "A test és a készülék az ellenállásuk szerint osztozik az energián, itt 1,5–1,5 J jut rájuk. A szabvány az impulzus hosszának azt a legrövidebb időt veszi, amelyben az energia 95%-a benne van: 0,14 ms. Ha a másodpercet egy nappá nyújtanánk, 12 másodpercig folyna áram.",
+        "rules": "Az ilyen készülékeket szabvány korlátozza, az IEC 60335-2-76. Mi az 1999-es indiai kiadást olvastuk. Másodpercenként legfeljebb egy impulzust enged meg, és közepes teljesítményű készülékeknél legfeljebb 5 J-t egy 500 Ω-os vizsgáló ellenállásban.",
+        "limits": "Mikor kezdődik kamrafibrilláció? Rövid ütéseknél a töltés számít. Panescu és mások (2015) állatkísérleteket és további vizsgálatokat egyesítettek egy modellben: egy mikroszekundumnál 1 mC, hosszabb ütéseknél több. Mások a rövid impulzusok határát magasabbra teszik: egy szabadalom 2,5 mC-ot említ új-zélandi előírásként, Kroll és mások (2020) 4 mC-ot javaslatként. A vonal tehát nem választja el az ártalmatlant a halálostól. 5 kV-tal és 5 J-lal az impulzus itt a vonal 124%-át éri el, és mégis a szabvány 5 J-ja alatt marad.",
+        "left_out": "Nem számoljuk külön a bőrt és a cipőt, az utat a testen át, a szívverés pillanatát és a huzalhoz érő füvet. Az igazi impulzusok kevésbé hirtelen emelkednek."
+      },
+      "computed": {
+        "closed": "Az impulzusra kész képletek vannak. A csúszkák minden állását újraszámoljuk, időlépések nélkül. A vonal három darabból áll.",
+        "line": "Rövid ütéseknél a vonal 1 mC-nál kezdődik, és ezredmásodpercenként 0,494 mC-bal nő. Aztán 100 mC-on marad, hosszú ütésekre pedig 38 mA áram érvényes. A konnektor váltóáramánál az effektív érték szorozva az idővel számít.",
+        "nearest": "Mikor van a töltés a legközelebb a vonalhoz? A bal oldal x-szel csak csökken, így ismételt felezéssel megtalálható a hely. A kezdeti impulzusnál 0,30 ms után, 63%-kal.",
+        "joined": "A dolgozatnak csak az összefoglalóját olvastuk. A 0,494-es meredekség Maytum (2018) előadásdiáiról való. Az összefoglaló a 100 mC-ot már 10 ms-tól érvényesnek veszi; mi az első darabot addig hosszabbítjuk, amíg el nem éri. A kerítés és a konnektor összehasonlításán ez nem változtat."
+      },
+      "sweet": {
+        "answer": "Mert egy pillanat után nem jön több. A készülék kondenzátora egy ezredmásodperc töredéke alatt kiürül. A modellben az elején 8 A folyik, 35-ször annyi, mint a konnektorból 1000 Ω-on át. 0,14 ms után az impulzusnak szinte vége, és 0,75 mC folyt át. Az áram tehát nem kicsi, hanem rövid. Csak az egész másodpercre átlagolva parányi: 0,75 mA.",
+        "time": "Ha teljes erővel folyna tovább, a modell vonalát 0,13 ms után elérné. Az impulzus legfeljebb a 63%-áig jut. A konnektor nem hagyja abba: a töltése 0,43 s után eléri a vonalat. A szünet is segít. A 0,3 s-nál távolabbi impulzusok a szív számára egyenként számítanak, írja Maytum az IEC TS 60479-2 szabványról.",
+        "volts": "És a sok volt? A kerítésnek azért kell, hogy egy szikra átüsse az állat szőrét. Több töltést nem hoz: azonos energiánál kétszeres feszültség fele töltést jelent.",
+        "harm": "Ettől még nem ártalmatlan. A túl nagy impulzusenergia a „Sichere Weidezäune” útmutató szerint esetleg egészségkárosodást okozhat, különösen gyermekeknél vagy betegeknél. Mezőgazdasági kerítéseknél Burke és mások (2017) szerint nagyon ritka a haláleset, de előfordul. Az állandóan nagyfeszültség alatt álló kerítések pedig, mint az első világháborúban a belga–holland határon, sok embert megöltek.",
+        "feel": "Milyen kevés áram érezhető már:",
+        "defib": "Egy kondenzátor, amely véget vet a fibrillációnak:",
+        "rcd": "Aminek a konnektornál időben le kell kapcsolnia:"
+      },
+      "trick": {
+        "low": "5 kV: 1,2 mC",
+        "high": "10 kV: 0,6 mC",
+        "caption": "Két impulzus, a kondenzátorban 3–3 J-lal, 500 Ω-on át. A görbe alatti terület a töltés."
+      },
+      "symbols": {
+        "E": "energia a kondenzátorban",
+        "C": "a kondenzátor kapacitása a kerítés felől nézve",
+        "U0": "az érintetlen huzal feszültsége",
+        "I": "a testen átfolyó áram",
+        "t": "a kezdet óta eltelt idő",
+        "Ri": "a készülék, a huzal és a földelőrúd ellenállása, 500 Ω",
+        "R": "a test ellenállása",
+        "tau": "idő, amíg az áram 37%-ra csökken",
+        "Q": "az összesen átfolyó töltés",
+        "ER": "energia, amelyet a test kap",
+        "T95": "az impulzus hossza: ebben van az energia 95%-a",
+        "QF": "töltés, amelytől a modellben fibrilláció kezdődik",
+        "QW": "ez a töltés nagyon rövid ütéseknél, 1 mC",
+        "k": "ennyi jön hozzá ezredmásodpercenként, 0,494 mC",
+        "QP": "ez a töltés közepes hosszú ütéseknél, 100 mC",
+        "IL": "áram, amelytől hosszú ütéseknél fibrilláció kezdődik, 38 mA",
+        "x": "idő, τ többszöröseiben",
+        "cc": "a vonal növekedése a τ idő alatt, osztva a kezdetével"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electricfence": {
+          "touched": {
+            "title": "4000 volt a megérintett huzalon",
+            "setting": "A kezdeti kerítés: 8 kV, 3 J, 500 Ω.",
+            "reads": "A feszültség az ellenállások szerint oszlik meg a készülék és a test között.",
+            "why": "Azt ellenőrzi, mennyi feszültség marad érintéskor. Az útmutató 500 Ω-nál 3500–5000 voltot ad meg; a középértékkel hasonlítjuk össze, és az egész tartomány megengedett. A belső ellenállást úgy választottuk, hogy az érték ebbe a tartományba essen; az ellenőrzés tehát csak a feszültség megoszlására vonatkozik."
+          },
+          "charge": {
+            "title": "5 J 10 kV-on: egy millicoulomb",
+            "setting": "Tele kondenzátor: 10 kV, 5 J, 500 Ω.",
+            "reads": "Az energia kétszerese, osztva a feszültséggel.",
+            "why": "Azt ellenőrzi, hogy a teljes töltés egyszer átfolyik a testen.",
+            "step": "Az E = ½CU² képletből C = 2E/U². A kondenzátorban CU töltés van, tehát 2E/U = 10 J/10 000 V = 1 mC."
+          },
+          "duration": {
+            "title": "Az impulzus 0,14 ms-ig tart",
+            "setting": "A kezdeti kerítés: 8 kV, 3 J, 500 Ω.",
+            "reads": "A lecsengési idő fele, szorozva 20 logaritmusával.",
+            "why": "A hosszt ellenőrzi, ahogy a szabvány számolja: a legrövidebb idő az energia 95%-ával.",
+            "step": "Az energia az áram négyzetével megy, a maradék úgy csökken, mint e^(−2t/τ). 5% marad, amikor 2t/τ = ln 20. τ = 0,09375 ms esetén ez 0,1404 ms."
+          },
+          "short": {
+            "title": "1 mC egy mikroszekundumnál",
+            "setting": "A vonal az alsó ábra bal szélén. A kerítés úgy áll, mint az elején.",
+            "reads": "A vonal kezdete és egy kevés növekedés.",
+            "why": "A vonal bal végét ellenőrzi Panescu és mások modelljével."
+          },
+          "long": {
+            "title": "10 coulomb öt perc alatt",
+            "setting": "A vonal 300 s-nál, messze jobbra a rajztól. A kerítés úgy áll, mint az elején.",
+            "reads": "38 mA áram, szorozva az idővel.",
+            "why": "A vonal másik végét ellenőrzi. Az oldal 11,4 coulombot kap, mert a 38 mA már a forrásban is közelítés."
+          },
+          "socket": {
+            "title": "A konnektor 435 ms után éri el a vonalat",
+            "setting": "230 V 1000 Ω-on át. A kerítés úgy áll, mint az elején.",
+            "reads": "A vonal töltése, osztva az árammal.",
+            "why": "Azt a pontot ellenőrzi, ahol a két görbe találkozik.",
+            "step": "230 V 1000 Ω-on át 0,23 A áramot hajt. 10 ms és 5 s között a forrás vonala 100 mC-on van. 100 mC osztva 0,23 A-rel 435 ms."
+          }
+        }
+      },
+      "symbols": {
+        "electricfence_UR": "a megérintett huzal feszültsége",
+        "electricfence_U0": "az érintetlen huzal feszültsége",
+        "electricfence_R": "a test ellenállása",
+        "electricfence_Ri": "a készülék, a huzal és a földelőrúd ellenállása, 500 Ω",
+        "electricfence_Q": "az összesen átfolyó töltés",
+        "electricfence_E": "energia a kondenzátorban",
+        "electricfence_T95": "az impulzus hossza: ebben van az energia 95%-a",
+        "electricfence_tau": "idő, amíg az áram 37%-ra csökken",
+        "electricfence_QF": "töltés, amelytől a modellben fibrilláció kezdődik",
+        "electricfence_QW": "ez a töltés nagyon rövid ütéseknél, 1 mC",
+        "electricfence_k": "ennyi jön hozzá ezredmásodpercenként, 0,494 mC",
+        "electricfence_t": "a kezdet óta eltelt idő",
+        "electricfence_IL": "áram, amelytől hosszú ütéseknél fibrilláció kezdődik, 38 mA",
+        "electricfence_U": "a konnektor feszültsége, 230 V"
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "ignition": {
+      "at": {
+        "coil": "In a petrol engine a spark lights the mixture. A spark plug usually needs 12,000 to 25,000 volts for it, yet the car’s battery has only 12. Between them sits the ignition coil: two windings of wire on one iron core.",
+        "page": "Here you close the circuit, let the current in the coil grow and break it off. At a gap in open air you see whether the voltage is enough for a spark.",
+        "model": "The numbers are those of a Bosch ignition coil, but without losses. A real coil therefore stays below these voltages."
+      },
+      "view_scene": "A circuit with battery, switch and ignition coil, on the right a gap between two balls",
+      "view_filling": "The current in the coil while the switch is closed",
+      "view_voltage": "The voltage at the gap in the microseconds after the switch opens",
+      "view_break": "The highest voltage, depending on how long the switching off takes",
+      "scene": {
+        "battery": "Battery",
+        "capacitor": "Capacitor",
+        "closed": "Switch closed",
+        "open": "Switch open",
+        "turns": "1 : {{v}} turns",
+        "spark": "spark at {{v}}",
+        "most": "at most {{v}}",
+        "caption": "On the left the battery’s current flows through the switch; the colour in the iron hints at the magnetic field. On the right stands the voltage at the gap. The filling is slowed down a great deal, the opening far more still."
+      },
+      "chart": {
+        "amps": "Current in the coil, in amperes",
+        "ms": "Milliseconds since closing",
+        "filling_caption": "This is how the current grows. At the dot the switch opens; dashed is how it would go on.",
+        "kv": "Voltage at the gap, in kilovolts",
+        "us": "Microseconds since opening",
+        "needs": "{{mm}} mm need {{v}}",
+        "voltage_caption": "If the voltage gets to the dashed line, the spark jumps and the voltage collapses. Dotted is how it would go without a spark.",
+        "peak_kv": "Highest voltage, in kilovolts",
+        "break": "How long the switching off takes"
+      },
+      "play": {
+        "title": "Break the current",
+        "hint": "Switch off more slowly: from when on is there no spark? Then change the turns.",
+        "break": "Time to switch off",
+        "break_hint": "How long the current through the switch takes to get to zero. An arc burning between the contacts makes it longer; the capacitor beside them helps against that.",
+        "closed": "Switch closed for",
+        "closed_hint": "How long the coil fills. A four-stroke engine with four cylinders and a single coil needs a spark every 5 ms at 6000 revolutions a minute.",
+        "turns": "Turns on the right per turn on the left",
+        "turns_hint": "The Bosch coil has 80. At 1 there is no step-up, only the switching off is at work.",
+        "gap": "Gap",
+        "gap_hint": "Reckoned with 3 kV per millimetre, as between round balls in air at normal pressure. Between points a spark jumps at less.",
+        "amps": "Current at opening",
+        "energy": "Energy in the coil",
+        "primary": "Highest voltage, left",
+        "peak": "Highest voltage, right",
+        "reach": "Widest gap",
+        "closing": "Voltage on the right at switching on",
+        "status": {
+          "spark": "After {{us}} µs the voltage has reached {{needed}}, which is what the gap needs: the spark jumps. Without a spark it would climb to {{peak}}.",
+          "none": "The voltage climbs to {{peak}} at most, the gap needs {{needed}}: no spark."
+        }
+      },
+      "model": {
+        "intro": "The left winding, the primary, has few thick turns. The battery’s current flows through it. The right one, the secondary, has many thin turns and leads to the gap. Both go round the same iron and so round the same magnetic field.",
+        "filling": "While the switch is closed the current grows, fast at first, then ever more slowly, to 3.9 A at most. The magnetic field stores energy as it does: after 4 ms there are 2.8 A and 38 mJ.",
+        "law": "A coil resists every change of its current. The faster the current changes, the greater the coil’s voltage. When it is switched off, this voltage therefore arises without the battery at all.",
+        "most": "It does not climb without end. With the switch open, the coil’s current flows into the capacitor and charges it. The voltage is highest when all the energy has arrived there: here 333 V, 28 times the battery’s voltage.",
+        "turns": "Every turn gets the same voltage. So 80 times as many turns have 80 times as much: 26.7 kV. The right side has a small capacitance too, 72 pF with plug and lead. Seen from the left it counts with the square of the turns.",
+        "gap": "In open air a spark between round balls needs about 3 kV per millimetre. So the gap of 6 mm asks for 18 kV. Between points less is enough, because the electric field crowds together there. In the cylinder the mixture is compressed, and the same gap needs more.",
+        "real": "The model is not that far off: for ignition coils on 12 V, Wikipedia gives 15,000 to 30,000 V. A racing coil by Bosch, the P65, gives 24.3 kV at 5 A and 33.2 kV at 7 A by its data sheet.",
+        "left_out": "Left out are the losses in iron and wire during the switching off, the field that does not go through both windings, the saturation of the iron, and what the spark does once it burns. The arc at the switch is stood for only by the time to switch off."
+      },
+      "computed": {
+        "closed": "There are ready formulas for everything, and every setting of the sliders is worked out anew. We assume that the current through the switch falls evenly to zero. What the switch no longer lets through charges the capacitance.",
+        "swing": "Until the switching off ends the first line holds, after that the second. Coil and capacitance form an oscillating circuit; only its first swing is shown. The voltage at the gap is n times as large.",
+        "numbers": "The coil is the “K12V” by Bosch: 9.7 mH, 3.1 Ω, 80 turns to one and 22 pF. Added to it are a capacitor of 0.22 µF and 50 pF for plug and lead. Our own choices are the start with 4 ms, 10 µs and 6 mm, and that other numbers of turns do not change the winding’s capacitance."
+      },
+      "sweet": {
+        "answer": "In two steps. First the coil gathers energy from the battery, for a few milliseconds. Then the current is broken off. As it cannot stop at once in the coil, it pushes on, and in the model 12 V become 333 V. The second winding, with 80 times as many turns, makes 26.7 kV of that.",
+        "speed": "It has to be quick. If the switching off takes a millisecond instead of 10 µs, 4.3 kV are left, enough for only 1.4 mm between the balls. The gap of 6 mm has no spark from 240 µs on.",
+        "caption": "The coil of the start, only switched off at different speeds. On the left the curve is flat: being quicker still no longer helps.",
+        "energy": "There is no more energy in this. The 38 mJ come from the battery; they are only given out in a much shorter time. That is why more turns help less and less, too: 200 instead of 80 give 31.2 instead of 26.7 kV.",
+        "closing": "In the model no spark jumps at switching on. Then the left winding has only the battery’s 12 V across it, and on the right there are 960 V at most. Real ignition coils sometimes have a diode or a second gap, so that not even this small voltage lights the mixture too early.",
+        "transformer": "How two coils step a voltage up or down:",
+        "spark": "When a spark jumps:",
+        "piezo": "A spark without any battery:"
+      },
+      "symbols": {
+        "I": "current in the primary winding",
+        "Ib": "current as the switch opens",
+        "t": "time since closing",
+        "tb": "time since opening",
+        "U": "voltage of the battery, 12 V",
+        "R": "resistance of the primary winding",
+        "L": "inductance of the primary winding: how strongly it resists changes of the current",
+        "E": "energy in the magnetic field",
+        "v": "voltage across the primary winding",
+        "dI": "change of the current",
+        "dt": "time in which it changes",
+        "C": "whole capacitance, seen from the primary winding",
+        "vmax": "highest voltage across the primary winding when switched off quickly",
+        "U2": "voltage across the secondary winding",
+        "n": "turns of the secondary winding per turn of the primary",
+        "C1": "capacitance of the capacitor at the switch",
+        "C2": "capacitance of the secondary winding with plug and lead",
+        "UF": "voltage at which the spark jumps",
+        "d": "width of the gap",
+        "T": "time the switching off takes",
+        "omega": "pace of the oscillation of coil and capacitance"
+      }
+    },
+    "checks": {
+      "cases": {
+        "ignition": {
+          "turns": {
+            "title": "9.7 mH become 62 H",
+            "setting": "The coil of the start.",
+            "reads": "Inductance goes with the square of the turns.",
+            "why": "Checks the coil’s numbers: the table gives 62 H for the second winding, the model gets 62.1 H."
+          },
+          "range": {
+            "title": "26.7 kV out of 12 V",
+            "setting": "The page’s start: filled for 4 ms, switched off in 10 µs.",
+            "reads": "The current, times the root of inductance over capacitance, times the turns.",
+            "why": "Checks the result against the range on Wikipedia, 15,000 to 30,000 V. The comparison is with the middle, and the whole range is allowed."
+          },
+          "dwell": {
+            "title": "A racing coil fills",
+            "setting": "The P65 coil by Bosch, with 0.57 Ω on 12 V. The page stays as at the start.",
+            "reads": "The current grows as on the page, only with other values.",
+            "why": "Checks the growth of the current. The data sheet gives no inductance; from 5 A after 2.36 ms follow 5.0 mH. With that the model gives 6.3 A after 3.1 ms, the data sheet 6. There the transistor that switches is included as well."
+          },
+          "ampere": {
+            "title": "More current, more voltage",
+            "setting": "The P65 coil by Bosch at 5 and at 7 A. The page stays as at the start.",
+            "reads": "The voltage grows with the current.",
+            "why": "Checks that 1.4 times the current gives 1.4 times the voltage. From 24.3 kV at 5 A the model makes 34.0 kV at 7 A; the data sheet gives 33.2."
+          },
+          "energy": {
+            "title": "All the energy in the capacitor",
+            "setting": "Switched off as quickly as possible, in 1 µs.",
+            "reads": "The coil’s energy becomes the capacitance’s energy.",
+            "why": "Checks the limit that even the quickest switching off does not get past.",
+            "step": "From ½CU² = ½LI² follows U = I√(L/C). With 2.793 A, 9.7 mH and 0.22 µF + 80² · 72 pF = 0.6808 µF that is 333.4 V, times 80 so 26.67 kV. As 1 µs is not zero, a few millionths are missing."
+          },
+          "slope": {
+            "title": "Switched off slowly: 433 V",
+            "setting": "Switched off as slowly as possible, in 10 ms.",
+            "reads": "Twice turns times inductance times current, divided by the time.",
+            "why": "Checks the coil’s law, voltage equals inductance times change of current per time.",
+            "step": "9.7 mH · 2.793 A/10 ms is 2.71 V, times 80 makes 217 V. The voltage swings round this value, starting from zero, so its peak is at twice that: 433 V."
+          }
+        }
+      },
+      "symbols": {
+        "ignition_L2": "inductance of the secondary winding",
+        "ignition_U2": "voltage across the secondary winding",
+        "ignition_n": "turns of the secondary winding per turn of the primary",
+        "ignition_L": "inductance of the primary winding: how strongly it resists changes of the current",
+        "ignition_I": "current as the switch opens",
+        "ignition_C": "whole capacitance, seen from the primary winding",
+        "ignition_U": "voltage of the battery, 12 V",
+        "ignition_R": "resistance of the primary winding",
+        "ignition_t": "time since closing",
+        "ignition_T": "time the switching off takes"
+      }
+    }
+  }
+}

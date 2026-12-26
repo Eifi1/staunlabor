@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "blinkers": {
+      "at": {
+        "cars": "Two cars wait side by side at a traffic light, both about to turn left. Their indicators flash at almost the same rate.",
+        "you": "At first both light up together, then they drift apart until they take turns, and come together again. You set how fast each one flashes.",
+        "flashing": "Two small lamps flash on this page, each at most twice a second, so by turns up to four times together. They begin only when you start them and can be paused at any time."
+      },
+      "view_scene": "Two cars from behind, their left indicators lit or dark",
+      "view_chart": "Twenty seconds: when each indicator is lit and how far apart the two are",
+      "view_caliper": "The rule of a caliper and under it its slide with ten marks",
+      "scene": {
+        "first": "left car",
+        "second": "right car",
+        "apart": "{{percent}}% apart"
+      },
+      "play": {
+        "title": "Waiting at the light",
+        "hint": "The start button runs the clock for one minute. Unless the right begins later, the two are in step at the beginning.",
+        "next": "Next meeting",
+        "caption": "Both cars are about to turn left. Top right is how far apart the flashing is: 0% means in step, 50% exactly by turns.",
+        "at": "Clock",
+        "at_hint": "Pick a moment of the minute.",
+        "first": "Left: one flash takes",
+        "first_hint": "Once on and off. The closer the two times, the rarer the meetings: 0.76 s left against 0.80 s right gives one every 15.2 s.",
+        "second": "Right: one flash takes",
+        "second_hint": "The regulation allows 60 to 120 flashes a minute, that is 1 s to 0.5 s.",
+        "late": "Right begins later by",
+        "late_hint": "So much later than the left does the right begin a round. This moves the meetings but not the time between them.",
+        "status": {
+          "together": "Now the two flash as good as together.",
+          "opposite": "Now they flash as good as by turns.",
+          "parting": "Now they are drifting apart.",
+          "closing": "Now they are coming together again.",
+          "shifted": "They flash out of step.",
+          "equal": "Both are equally fast: it stays like this.",
+          "every": "They are exactly in step every {{seconds}} s.",
+          "quick": "They change quickly between together and by turns."
+        },
+        "tiles": "The numbers",
+        "meet_tile": "From meeting to meeting",
+        "never_note": "both equally fast",
+        "gain_tile": "Gained per flash",
+        "gain_note": "by the faster one",
+        "first_flashes_tile": "Flashes left",
+        "second_flashes_tile": "Flashes right",
+        "flashes_note": "from meeting to meeting",
+        "first_rate_tile": "Rate left",
+        "second_rate_tile": "Rate right"
+      },
+      "chart": {
+        "first": "left car, bright = lit",
+        "second": "right car",
+        "apart": "Apart: bottom in step, top by turns",
+        "time": "time (s)",
+        "caption": "Twenty seconds of the clock. The upright line is now, each meeting is dashed. From flash to flash the bright fields shift by the same amount, so the distance rises and falls in straight lines."
+      },
+      "caliper": {
+        "rule": "rule (mm)",
+        "slide": "slide",
+        "length": "Length measured",
+        "length_hint": "How far the caliper is open. There stands the slide’s nought.",
+        "caption": "The thick mark is the one that best meets a mark of the rule. Its number is the tenths; top right is the whole reading."
+      },
+      "sweet": {
+        "count": "Neither follows the other. With every flash the faster one gains the same small bit, 80 ms at the start of this page. So first they come to take turns, and once a whole round is gained they light up together again. You need no stopwatch for it: if one flashes ten times from meeting to meeting and the other nine, a flash of the one takes nine tenths as long as a flash of the other.",
+        "ruler": "A caliper reads tenths of a millimetre in just this way. On its slide ten marks cover nine millimetres, so each is 0.9 mm from the next. Slide it on by only 0.1 mm and the meeting jumps by a whole mark. That makes a tiny difference large.",
+        "reading": "Each mark of the slide falls 0.1 mm short of a millimetre. If the nought stands three tenths past a whole millimetre, the third mark has made up these three tenths and meets exactly.",
+        "eye": "The eye helps: most people are especially good at seeing whether two lines meet exactly. The slide is named after the Frenchman Pierre Vernier, who described it in 1631, or in some languages, as the nonius, after the Portuguese Pedro Nunes.",
+        "to_moire": "Two gratings of nearly equal spacing do the same on a surface:"
+      },
+      "model": {
+        "intro": "A round is once on and once off. In a second each indicator gets through slightly more or fewer rounds than the other. As soon as the difference is a whole round, they are in step again.",
+        "meet": "The time from meeting to meeting follows from the difference of the two rates. For 0.72 s and 0.80 s it is 7.2 s, for 0.99 s and 1 s already 99 s: indicators that are almost alike take longest.",
+        "counting": "Dividing this time by the length of one flash gives how often each flashes meanwhile.",
+        "flashes": "The two numbers always differ by exactly one. At the start of the page they are 10 and 9.",
+        "rules": "In many places UN Regulation No. 48 applies to cars: an indicator flashes 90 ± 30 times a minute, and all indicators on one side of a vehicle must flash in phase. That holds for one vehicle, not for two side by side.",
+        "elsewhere": "The same sum holds in the sky: the Earth takes 365.256 days round the Sun, Jupiter 4332.589. Every 398.9 days the Earth overtakes it.",
+        "real": "In this model each flashes perfectly steadily. We have not measured real indicators; if their timing wanders a little, the meetings come unevenly too, the more so the more alike the two are.",
+        "to_beats": "With two tones instead of two lamps one hears it:",
+        "to_metronomes": "These do influence each other, and so they stay in step:"
+      },
+      "computed": {
+        "intro": "For every moment the page counts how many rounds each has behind it. Of the difference only what goes beyond whole rounds matters. These are closed formulas, no steps.",
+        "apart": "Above, the lead of the left indicator in rounds; below, the distance to the nearest whole round: 0 in step, at most ½ when they take turns exactly. The square brackets round down and up to whole rounds. Times a hundred it is the percentage in the picture.",
+        "left_out": "It is assumed that each lamp is lit for the first half of its round and that both were flashing before the clock begins. Left out is that a filament brightens and fades slowly. What we call “as good as together” here, at most 10% apart, is our choice and no limit of the eye."
+      },
+      "symbols": {
+        "T": "time from one meeting to the next",
+        "a": "length of one flash, left",
+        "b": "length of one flash, right",
+        "d": "how far apart, in rounds, 0 to ½",
+        "t": "time on the clock",
+        "s": "how much later the right begins",
+        "na": "flashes left from meeting to meeting",
+        "nb": "flashes right from meeting to meeting",
+        "phi": "lead of the left indicator in rounds",
+        "n": "number of the mark that meets",
+        "L": "length measured; in the square brackets its whole millimetres"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "blinkers_T": "time from one meeting to the next",
+        "blinkers_a": "length of one flash, left",
+        "blinkers_b": "length of one flash, right",
+        "blinkers_d": "how far apart, in rounds, 0 to ½",
+        "blinkers_t": "time on the clock",
+        "blinkers_s": "how much later the right begins",
+        "blinkers_fa": "flashes a minute, left",
+        "blinkers_fb": "flashes a minute, right",
+        "blinkers_n": "flashes left up to the meeting"
+      },
+      "cases": {
+        "blinkers": {
+          "beat": {
+            "title": "7.2 s to the next meeting",
+            "setting": "Everything as at the start of the page, the clock at 7.20 s.",
+            "reads": "Two nearly equal tones swell and fade as many times a second as their frequencies differ.",
+            "why": "Checks the time from meeting to meeting against the formula for beats."
+          },
+          "ten": {
+            "title": "Ten against nine",
+            "setting": "Everything as at the start of the page.",
+            "reads": "Ten divisions on a caliper’s slide are as long as nine on the rule.",
+            "why": "Checks the number of flashes on the left from meeting to meeting: 0.72 s is nine tenths of 0.80 s."
+          },
+          "half": {
+            "title": "By turns half-way",
+            "setting": "Everything as at the start of the page, the clock at 3.60 s.",
+            "reads": "Two waves get half a cycle out of step; after as long again they are back in step.",
+            "why": "Checks the distance shown in the picture at a time between two meetings.",
+            "step": "Both times are equally long, so the half cycle lies in the middle: 7.2 s divided by two is 3.6 s."
+          },
+          "ends": {
+            "title": "The fastest against the slowest",
+            "setting": "Left 0.50 s, right 1.00 s.",
+            "reads": "An indicator flashes 90 ± 30 times a minute.",
+            "why": "Checks the sum at the very ends of the sliders.",
+            "step": "Take 60 flashes a minute from 120: the faster gains 60 rounds a minute, one a second."
+          },
+          "late": {
+            "title": "The right begins later",
+            "setting": "The right begins 0.16 s later, the clock at 5.76 s, otherwise as at the start.",
+            "reads": "Move the slide by two tenths and it is no longer the noughts that meet but the second marks.",
+            "why": "Checks where a later start moves the meeting.",
+            "step": "0.16 s is two of the ten steps of 80 ms. The left is already that far ahead, eight are missing: eight times 0.72 s is 5.76 s."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "randomplayer": {
+      "view_grid": "El tablero con sus siete columnas; sobre cada columna abierta, la proporción de partidas al azar ganadas, cuando se muestra",
+      "view_trap": "La trampa: un tablero casi lleno con tres columnas abiertas y sus proporciones",
+      "view_chart": "Cuántas veces cien búsquedas hallaron la columna correcta en la trampa, según el número de partidas al azar",
+      "at": {
+        "game": "Cuatro en raya: dos jugadores dejan caer por turno fichas en un tablero de siete columnas y seis filas. Gana quien logra primero cuatro en línea, en horizontal, vertical o diagonal.",
+        "here": "Su adversario solo conoce estas reglas. No sabe qué es una buena jugada. Antes de cada jugada termina la partida muchas veces, con todas las jugadas al azar, y luego elige la columna que esas partidas recomiendan."
+      },
+      "play": {
+        "title": "Juegue contra los dados",
+        "hint": "Empiece con mil partidas por jugada y pruebe después con diez. Luego ponga la trampa.",
+        "sample": "Mostrar una partida al azar",
+        "trap": "La trampa",
+        "games": "Partidas al azar por jugada",
+        "way": "Cómo se reparten",
+        "ways": {
+          "even": "Por igual",
+          "tree": "En árbol"
+        },
+        "way_hint": {
+          "even": "Cada columna abierta recibe el mismo número de partidas. Se elige la de mejor proporción.",
+          "tree": "Donde va bien se juega más, también en las respuestas del adversario. Se elige la columna con más partidas."
+        },
+        "first": "Quién empieza",
+        "firsts": {
+          "first": "Usted",
+          "second": "La página"
+        },
+        "open": "Tirar los dados también en mi turno",
+        "open_hint": "Muestra lo que dicen los dados de sus columnas y enmarca la que elegirían.",
+        "column": "Columna {{n}}, la elección de los dados",
+        "share": "Proporción ganada",
+        "count": "Partidas al azar",
+        "deepest": "Profundidad del árbol, en jugadas",
+        "scatter": "Dispersión de la proporción",
+        "points": "puntos porcentuales",
+        "caption": "Los discos llenos son de quien empezó, los anillos del otro.",
+        "caption_shares": "Arriba, la proporción de partidas al azar ganadas por quien tiene el turno; un empate cuenta la mitad. Abajo, el número de partidas.",
+        "sampled": {
+          "you": "En tenue: una partida al azar desde aquí hasta el final. Tras {{moves}} jugadas la gana usted.",
+          "page": "En tenue: una partida al azar desde aquí hasta el final. Tras {{moves}} jugadas la gana la página.",
+          "drawn": "En tenue: una partida al azar desde aquí hasta el final. Tras {{moves}} jugadas el tablero está lleno y nadie gana."
+        },
+        "status": {
+          "your_turn": "Le toca a usted. Elija una columna.",
+          "page_took": "La página ha elegido la columna {{n}}. Le toca a usted.",
+          "thinking": "La página tira los dados. Partidas al azar jugadas: {{games}}.",
+          "even": "Ninguna columna tiene mejor proporción que la columna {{n}}: {{share}} % ganadas. La página la elige.",
+          "tree": "Por ninguna columna pasaron más partidas que por la columna {{n}}: {{games}}. La página la elige.",
+          "end": {
+            "you": "Cuatro en línea: ha ganado usted.",
+            "page": "Cuatro en línea: ha ganado la página.",
+            "drawn": "El tablero está lleno. Empate."
+          }
+        }
+      },
+      "scene": {
+        "column": "Columna {{n}}, desde abajo: {{stones}}",
+        "empty": "vacía",
+        "first": "disco",
+        "second": "anillo",
+        "share": "{{share}} % ganadas"
+      },
+      "chart": {
+        "games": "partidas al azar por búsqueda",
+        "right": "aciertos, de 100",
+        "even": "repartidas por igual",
+        "tree": "en árbol"
+      },
+      "model": {
+        "intro": "Una sola partida al azar no dice casi nada, pues ambos bandos la juegan fatal. Pero quien está mejor gana, aun así, casi siempre algo más a menudo. Eso se ve en la proporción de muchas partidas.",
+        "share": "La proporción de una columna: partidas ganadas entre todas las que empezaron por ella. Un empate cuenta como media victoria.",
+        "scatter": "Así de lejos se aparta la proporción del valor verdadero cuando las partidas se reparten por igual. Cien veces más partidas hacen la dispersión diez veces menor. Si dos columnas están más cerca, decide la suerte.",
+        "tree": "Repartidas por igual, muchas partidas se pierden en malas jugadas. El árbol aprende por el camino: recuerda las posiciones que siguen al tablero actual y lleva cada partida nueva primero adonde el valor U es mayor.",
+        "upper": "Primero va la proporción hasta ahora, después un suplemento para las jugadas poco probadas. Así la mejor jugada recibe más partidas y ninguna se olvida del todo.",
+        "back": "Al final del árbol conocido se añade una posición nueva y desde allí todo se sortea. El resultado cuenta en todo el camino de vuelta, en cada jugada para quien la hizo. Por eso el árbol busca también las buenas respuestas del adversario.",
+        "limit": "Está demostrado que, con cada vez más partidas, la valoración del árbol se acerca a la de un jugador sin fallos. Para mil partidas la demostración no promete nada, y la página comete errores.",
+        "history": "Rémi Coulom dio al método en 2006 el nombre de búsqueda en árbol de Monte Carlo. Ese mismo año Levente Kocsis y Csaba Szepesvári describieron la regla con el suplemento. AlphaGo, que en 2016 venció al maestro de go Lee Sedol, unió la búsqueda en árbol con redes neuronales."
+      },
+      "computed": {
+        "steps": "La página juega de verdad cada partida al azar hasta el final. Desde el tablero vacío una dura en promedio unas 21 jugadas. Los sorteos salen de un generador de azar con semilla.",
+        "strength": "Cuánto importa el número de partidas lo muestra un torneo de la página contra sí misma, 40 encuentros, empezando por turno: con 100 partidas por jugada el árbol ganó 34 contra el árbol con 10. Contra 100 partidas repartidas por igual ganó 18 y perdió 22. Con tan pocas partidas no se ve aquí ninguna ventaja del árbol.",
+        "endless": "Cuando quedan pocas casillas, la proporción puede contarse sin dados: se promedia, sobre las k jugadas, lo que después no obtiene el adversario. Ese es el valor al que tienden las partidas repartidas por igual.",
+        "left_out": "Se omite todo conocimiento del juego: la página ni siquiera mira si puede ganar o perder enseguida. Tras cada jugada olvida su árbol. Los programas fuertes tampoco sortean a ciegas, sino que prefieren las buenas jugadas."
+      },
+      "sweet": {
+        "answer": "El azar no juega bien: mide. Quien está mejor suele ganar más a menudo incluso entre chapuceros, y muchas partidas hacen visible esa pequeña diferencia. Así la página encuentra jugadas aceptables sin entender nada del juego.",
+        "trap": "Casi siempre no es siempre: las partidas repartidas por igual cuentan con un adversario que también tira dados. En esta posición mueve el disco. La columna 4 tiene la mejor proporción, 61 %. Pero quien la elige pierde si el anillo elige enseguida también la columna 4. Un adversario que tira dados solo lo encuentra una de cada tres veces. La columna 6 gana con seguridad si se juega bien, y solo tiene 48 %.",
+        "trap_caption": "Las proporciones a las que tienden las partidas repartidas por igual, contadas sobre todas las continuaciones posibles.",
+        "tree": "Más partidas no ayudan aquí. Solo hacen que la página esté más segura de su error. El árbol, en cambio, nota qué respuesta conviene al adversario y se la deja dar cada vez más a menudo. Con 100 partidas, las cien búsquedas hallaron la columna 6.",
+        "chart_caption": "Cien búsquedas por punto en la trampa. Repartidas por igual, con 300 partidas o más ninguna halló la columna correcta.",
+        "tictactoe_link": "Este adversario no tira dados, calcula cada partida hasta el final:",
+        "bandit_link": "La misma pregunta, probar o quedarse con lo mejor, ante dos máquinas:"
+      },
+      "symbols": {
+        "P": "proporción de partidas ganadas",
+        "w": "partidas ganadas por esta jugada, un empate la mitad",
+        "n": "partidas por esta jugada",
+        "sigma": "dispersión de la proporción (desviación típica)",
+        "U": "valor con el que el árbol elige el camino",
+        "c": "peso del suplemento, aquí la raíz cuadrada de 2",
+        "N": "partidas por la posición anterior",
+        "E": "ganancia media de quien tiene el turno si ambos tiran dados",
+        "Ei": "el mismo valor para el adversario tras la jugada i",
+        "k": "número de columnas abiertas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "randomplayer": {
+          "bonus": {
+            "title": "Valor de una jugada en el árbol",
+            "setting": "6 de 10 partidas ganadas, 100 partidas por la posición anterior.",
+            "reads": "Proporción más un suplemento para lo poco probado.",
+            "why": "Comprueba la regla que elige el camino en el árbol con la fórmula publicada: 1,560."
+          },
+          "positions": {
+            "title": "Todas las posiciones tras ocho jugadas",
+            "setting": "Tablero vacío, ocho jugadas.",
+            "reads": "Número de posiciones distintas.",
+            "why": "Comprueba las reglas del juego con el recuento publicado: 184 275 posiciones. Quien ya tiene cuatro en línea no sigue jugando."
+          },
+          "opening": {
+            "title": "La primera jugada",
+            "setting": "Tablero vacío, 1000 partidas, en árbol.",
+            "reads": "La columna que elige la página.",
+            "why": "Comprueba la primera jugada con la solución del juego: sin fallos gana la columna central. Otros sorteos llevan a veces a otra columna: de 20 búsquedas, 18 eligieron el centro."
+          },
+          "trap": {
+            "title": "La salida de la trampa",
+            "setting": "La trampa, 1000 partidas, en árbol.",
+            "reads": "La columna que elige la página.",
+            "why": "Comprueba que el árbol halla la única columna que gana con seguridad: la sexta.",
+            "step": "La fuente dice que la valoración del árbol se acerca a la del juego sin fallos. Con diez casillas libres este puede calcularse por completo: tras las columnas 4 y 5 el adversario puede forzar la victoria, tras la columna 6 ya no puede impedirla."
+          },
+          "chance": {
+            "title": "Una proporción a mano",
+            "setting": "Seis casillas libres, tres en la columna 4 y tres en la 5.",
+            "reads": "Proporción de la columna 5 si ambos tiran dados.",
+            "why": "Comprueba el recuento en un caso que se puede hacer de cabeza: un cuarto.",
+            "step": "Tras la columna 5 el adversario gana enseguida con la columna 4, es decir, en la mitad de los casos. Si elige la 5, la columna 4 gana ahora para el primero, otra vez en la mitad de los casos. Si no, el adversario elige la 4 y gana. Resulta un cuarto."
+          },
+          "scatter": {
+            "title": "Cuánto se dispersa una proporción",
+            "setting": "La trampa, 100 partidas repartidas por igual, 400 búsquedas.",
+            "reads": "Dispersión de la proporción de la columna 4.",
+            "why": "Comprueba la dispersión de las proporciones sorteadas con la fórmula: unos 8 puntos porcentuales. 400 búsquedas solo la miden con un error de algunos por ciento.",
+            "step": "De 100 partidas, 34 empiezan en la columna 4. La proporción contada, 0,611, y n = 34 dan 0,0836 en la fórmula de la fuente."
+          }
+        }
+      },
+      "symbols": {
+        "randomplayer_U": "valor con el que el árbol elige el camino",
+        "randomplayer_Z": "número de posiciones tras ocho jugadas",
+        "randomplayer_s": "columna elegida",
+        "randomplayer_E": "proporción de la columna 5 si ambos tiran dados",
+        "randomplayer_sigma": "dispersión de la proporción",
+        "randomplayer_E4": "proporción contada de la columna 4"
+      }
+    }
+  }
+}

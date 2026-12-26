@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "coolroof": {
+      "at": {
+        "roof": "A flat roof lies in the blazing midday sun, painted with an especially white paint. In experiments such surfaces stayed cooler than the air around, without power and without water.",
+        "page": "Here you paint the roof yourself and choose the weather. The arrows show what light and heat come and go. The page assumes a clear sky."
+      },
+      "view_scene": "A flat roof, above it arrows for sun, reflection, sky, roof and air, below it the temperatures",
+      "view_day": "The roof’s temperature over the 24 hours of the day",
+      "view_spectrum": "What the roof radiates at each wavelength and what the sky sends back",
+      "scene": {
+        "sun": "sun",
+        "back": "reflected",
+        "sky": "sky",
+        "roof": "roof",
+        "air": "air",
+        "surface": "Roof: {{celsius}}",
+        "outside": "Air: {{celsius}}",
+        "clock": "Time {{clock}}"
+      },
+      "chart": {
+        "celsius": "Temperature, °C",
+        "hour": "Hour of the day",
+        "sends": "The roof radiates (W/m² per µm)",
+        "back": "The sky sends back",
+        "gap": "Out through the window: {{power}}",
+        "wavelength": "Wavelength, µm"
+      },
+      "play": {
+        "title": "Paint the roof",
+        "hint": "Change the paint and let the day run. Then find how much sunlight the roof has to throw back to stay cooler than the air at noon.",
+        "caption": "All in W/m². The wider the arrow, the more power. The roof is drawn as light as it reflects.",
+        "chart_caption": "Bold: your roof. Pale: a roof with ordinary white paint. Dashed: the air, here equally warm all day. Above 100 °C the lines are cut off.",
+        "paint": "Paint",
+        "special": "Ultra-white",
+        "ordinary": "White",
+        "black": "Black",
+        "reflects": "Sunlight reflected",
+        "reflects_hint": "The share of the sun the roof throws back, the invisible part included. The ultra-white paint manages 98.1%, an ordinary white one here 71%.",
+        "emits": "The roof’s heat radiation",
+        "emits_hint": "Compared with a black body, which radiates the most. Paints radiate almost equally well, white or black; bare metal hardly radiates.",
+        "noon_w_m2": "Sun at noon",
+        "noon_w_m2_hint": "What falls on each square metre at noon. On a clear day it can be 1000 W/m². At 6 and at 18 o’clock it is nought here.",
+        "air_c": "Air",
+        "air_c_hint": "The air temperature, in the model the same all day.",
+        "humidity_pct": "Humidity",
+        "humidity_pct_hint": "Water vapour radiates heat back to the roof. The more of it in the air, the further the window closes.",
+        "wind_m_s": "Wind",
+        "wind_m_s_hint": "Wind brings the roof closer to the air’s temperature, from above as from below.",
+        "hour": "Time of day",
+        "hour_hint": "12 is noon, 0 and 24 are midnight.",
+        "film": "Thin film over it",
+        "film_hint": "A polyethylene film lets heat radiation through and keeps the wind off. Many experiments are measured this way.",
+        "apart": "Roof against the air",
+        "apart_beyond": "roof above 100 °C",
+        "absorbed": "Sun taken up",
+        "through": "Through the window, at air temperature",
+        "least": "Least share of sun to reflect",
+        "least_any": "any roof stays cooler",
+        "sky": "Sky compared with black",
+        "dew": "Dew point",
+        "status": {
+          "beyond": "The roof is hotter than 100 °C. So far above the air temperature this page’s numbers are not tested.",
+          "same": "The roof is as warm as the air.",
+          "day": "In the sun and yet cooler than the air: {{apart}} degrees.",
+          "night": "Without sun the roof is cooler than the air: {{apart}} degrees.",
+          "warmer": "The sun wins: the roof is warmer than the air, by {{apart}} degrees.",
+          "dew": "Below the dew point of {{dew}} dew would settle on it; its heat is missing from the model."
+        }
+      },
+      "model": {
+        "intro": "The roof is treated as a thin skin, insulated from below. It takes on the temperature at which as much goes out as comes in.",
+        "balance": "On the left is what comes in: the sunlight not reflected, the sky’s heat radiation and, if the roof is cooler, heat from the air. On the right the roof radiates.",
+        "numbers": "On this page’s ultra-white roof at noon that is 19.0 + 371.5 + 41.7 = 432.2 W/m². It radiates that much at 26.1 °C, while the air is at 30 °C.",
+        "sky": "This is how much the clear sky radiates, compared with a black body at the air’s temperature. The formula is fitted to measurements by day.",
+        "damp": "At 30 °C and 40% humidity the dew point is 14.9 °C, and the sky radiates 82% as strongly as a black body. The missing 18% are all the roof has to gain.",
+        "least": "Put the roof at the air’s temperature and the air drops out of the sum. What is left is how much sunlight it has to reflect at least.",
+        "wind": "In this weather it is 91.7%. The wind is not in the formula: it can shrink the difference, but never turn a cooler roof into a warmer one."
+      },
+      "computed": {
+        "solve": "The temperature stands in the balance once plainly and once to the fourth power. The page finds it by halving: 60 times it checks whether more still comes in than goes out. No time steps are needed, since in the model the thin roof follows the sun at once.",
+        "air": "The heat from the air for each degree: (1) at the open surface, (2) under the film. The values hold for a plate of 0.58 m a side and up to 8 m/s of wind; a large roof may differ.",
+        "day": "The day is drawn, not measured: the sun rises from 6 o’clock as half a sine curve and sets at 18. Air and humidity stay the same, and the formula for the daytime sky is used at night too.",
+        "measured": "In Boulder (USA) it was measured how much a cooling sheet gives off at 20 °C. The curve through the readings gives 60 W/m² by day and 98 W/m² at night. The model comes to 63 and 105 W/m²; the humidity for it is estimated from the measured water vapour.",
+        "compared": "In an experiment in 2018 a coating of barium sulphate stayed 4.5 °C below the air temperature under 907 W/m² of sun; ordinary white paint was 6.8 °C above it. It was measured in an insulated box under a film, in other weather than here. In Hong Kong’s humid and cloudy weather a cooler showed no cooling at all by day.",
+        "left_out": "Left out are clouds (under a dense, low cover almost nothing is left of the gain), dew, dirt on the paint, houses and trees in front of the sky, and the heat from the house. The model also assumes that the paint radiates equally well at all wavelengths of heat radiation."
+      },
+      "sweet": {
+        "answer": "Yes, if it does two things at once: throw back almost all the sunlight and radiate heat strongly. The air lets part of the heat radiation between 8 and 13 µm of wavelength out into cold space. Through this window the roof loses more than the sun brings it.",
+        "caption": "Your roof, imagined as warm as the air. Outside the window the sky sends back just as much. That is simplified: in reality the window has no such sharp edges.",
+        "both": "With this page’s ultra-white roof 83 W/m² go through the window at air temperature, and 19 of the sun stay. Ordinary white paint radiates almost as well but keeps 290 W/m² of sun and gets 12.4 degrees warmer than the air in the model. A surface that reflects just as well but radiates only 5% as strongly as a black body gets warmer than the air too, by 1.3 degrees.",
+        "wind": "Damp air closes the window: at 80% humidity instead of 40% the lead shrinks in the model from 3.9 to 2.0 degrees. A strong wind of 8 m/s turns 3.9 degrees into 1.9, the thin film turns them into 6.2.",
+        "greenhouse": "Why the air otherwise holds back so much heat:",
+        "clay": "And how water cools without power:"
+      },
+      "symbols": {
+        "T": "the roof’s temperature",
+        "Ta": "the air’s temperature",
+        "R": "the share of the sunlight reflected",
+        "eps": "how strongly the roof radiates, compared with a black body",
+        "sky": "how strongly the sky radiates, compared with a black body",
+        "G": "the sun on the roof",
+        "sigma": "the Stefan–Boltzmann constant, 5.67·10⁻⁸",
+        "h": "the heat from the air for each degree of difference",
+        "Rmin": "the share the roof has to reflect at least",
+        "Td": "the air’s dew point",
+        "v": "the wind’s speed"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolroof_T": "the roof’s temperature",
+        "coolroof_Ta": "the air’s temperature",
+        "coolroof_R": "the share of the sunlight reflected",
+        "coolroof_eps": "how strongly the roof radiates, compared with a black body",
+        "coolroof_sky": "how strongly the sky radiates, compared with a black body",
+        "coolroof_G": "the sun on the roof",
+        "coolroof_sigma": "the Stefan–Boltzmann constant, 5.67·10⁻⁸",
+        "coolroof_h": "the heat from the air for each degree of difference",
+        "coolroof_Rmin": "the share the roof has to reflect at least",
+        "coolroof_P": "what is left to cool with at air temperature",
+        "coolroof_f": "the window’s share of a black body’s radiation",
+        "coolroof_B": "Planck’s law: the radiation at each wavelength",
+        "coolroof_lambda": "the wavelength"
+      },
+      "cases": {
+        "coolroof": {
+          "black": {
+            "title": "The black reference surface: 355.61 K",
+            "setting": "Reflects 5%, radiates 90%. Sun 1000 W/m², air 310 K, sky as a black body of 300 K, 12 W/(m²·K) from the air: the standard’s conditions. The page meets them with 50.9% humidity and 1.48 m/s of wind.",
+            "reads": "The roof’s temperature, in kelvin.",
+            "why": "Checks the whole balance far above the air temperature. The roofing standard uses the same equation, and its authors state the result."
+          },
+          "white": {
+            "title": "The white reference surface: 317.76 K",
+            "setting": "Reflects 80%, radiates 90%. Sun 1000 W/m², air 310 K, sky as a black body of 300 K, 12 W/(m²·K) from the air: the standard’s conditions. The page meets them with 50.9% humidity and 1.48 m/s of wind.",
+            "reads": "The roof’s temperature, in kelvin.",
+            "why": "Checks that even light roofs are much cooler than black ones, and that 80% of reflection is not yet enough: the surface is 7.8 degrees warmer than the air."
+          },
+          "day": {
+            "title": "Measured at noon in Boulder: 60 W/m²",
+            "setting": "A cooling sheet that reflects 96% and radiates 93%, at 20 °C and 700 W/m² of sun. The humidity of 42% is estimated from the measured water vapour.",
+            "reads": "What is left to cool with at air temperature.",
+            "why": "Compares the model with a curve through measured values. The formula for the sky comes from other measurements."
+          },
+          "night": {
+            "title": "Measured at night: 98 W/m²",
+            "setting": "The same sheet at midnight at 20 °C. The nights were drier; the humidity of 27% is again estimated.",
+            "reads": "What is left to cool with at air temperature.",
+            "why": "Checks the window alone, without sun. The model lies 7% higher, partly because it uses the daytime sky’s formula at night."
+          },
+          "least": {
+            "title": "What the roof has to reflect: 91.7%",
+            "setting": "The ultra-white roof at noon, air 30 °C, humidity 40%, sun 1000 W/m².",
+            "reads": "The smallest share with which it gets no warmer than the air.",
+            "why": "Checks the page’s answer. The researchers of the first such experiment in the sun also write: even an ideal surface that radiates only in the window has to reflect more than 90% of the sunlight.",
+            "step": "Dew point 14.93 °C, so the sky radiates 0.727 + 0.0060·14.93 = 0.817. A black body gives off 479 W/m² at 30 °C. 0.95 · 0.183 · 479 is about 83 W/m², or 8.3% of 1000: that much sun may stay."
+          },
+          "window": {
+            "title": "The window: 32.5% of the radiation",
+            "setting": "The ultra-white roof at noon, air 30 °C, humidity 40%, sun 1000 W/m².",
+            "reads": "The share between 8 and 13 µm of the radiation of a black body at 30 °C.",
+            "why": "Checks the area in the chart: even a fully open window would let out just under a third.",
+            "step": "Planck’s law is summed from 8 to 13 µm in 5000 narrow strips and divided by the whole radiation σT⁴. The page uses a series for it."
+          }
+        }
+      }
+    }
+  }
+}

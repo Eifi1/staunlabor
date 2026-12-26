@@ -304,7 +304,6 @@ from staunlabor.domain.checks._catalogue_twentyfirst import TWENTYFIRST_CASES
 from staunlabor.domain.checks._catalogue_twentysecond import TWENTYSECOND_CASES
 from staunlabor.domain.checks._catalogue_twentythird_a import TWENTYTHIRD_A_CASES
 from staunlabor.domain.checks._catalogue_twentythird_b import TWENTYTHIRD_B_CASES
-from staunlabor.domain.checks._catalogue_twentythird_c import TWENTYTHIRD_C_CASES
 
 CASES: dict[str, tuple[Case, ...]] = {
     "acoustic": acoustic.CASES,
@@ -593,5 +592,4 @@ CASES: dict[str, tuple[Case, ...]] = {
     **TWENTYSECOND_CASES,
     **TWENTYTHIRD_A_CASES,
     **TWENTYTHIRD_B_CASES,
-    **TWENTYTHIRD_C_CASES,
 }

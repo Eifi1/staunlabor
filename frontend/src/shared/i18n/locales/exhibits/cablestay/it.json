@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "cablestay": {
+      "at": {
+        "bridge": "Una strada è appesa a cavi diritti, gli stralli, che salgono tutti obliqui verso un’alta torre, il pilone. Nessuno porta tutta la strada: ognuno regge solo il pezzo a cui è fissato.",
+        "set": "Costruisca il ponte dal pilone verso l’esterno, sempre un cavo a sinistra e uno a destra. Tre frecce mostrano che cosa succede al cavo più esterno. I gradini sotto la strada mostrano con quanta forza essa è compressa in ogni punto."
+      },
+      "view_scene": "Ponte strallato con le forze al cavo più esterno e, sotto, la compressione nella strada",
+      "view_chart": "Acciaio dei cavi secondo l’altezza del pilone, per ventaglio e arpa, con il Suo ponte",
+      "scene": {
+        "pull": "Il cavo più esterno tira: {{force}}, {{angle}}",
+        "weight": "Porta: {{force}}",
+        "push": "Preme: {{force}}",
+        "deck": "Compressione nella strada, al pilone {{force}}"
+      },
+      "chart": {
+        "up": "Acciaio dei cavi, t",
+        "along": "Pilone, % della luce",
+        "fan": "Ventaglio",
+        "harp": "Arpa",
+        "real": "reali"
+      },
+      "play": {
+        "title": "Coppia dopo coppia",
+        "hint": "Lasci crescere il ponte coppia dopo coppia. Poi abbassi il pilone, o disponga i cavi ad arpa, e osservi i gradini sotto la strada.",
+        "caption": "A destra, al cavo più esterno: la sua trazione, il peso del suo pezzo di strada e la spinta sulla strada; le frecce sono in proporzione tra loro. Sotto, la compressione nella strada, gradino dopo gradino. Tratteggiata: quella che avrebbe al pilone un’arpa finita con lo stesso pilone.",
+        "arrangement": "Disposizione",
+        "fan": "Ventaglio",
+        "semi": "Semiventaglio",
+        "harp": "Arpa",
+        "spread": "Distribuiti sul pilone",
+        "spread_hint": "Con 0 % tutti i cavi partono dalla cima: il ventaglio. Con 100 % sono distribuiti su tutto il pilone e paralleli: l’arpa. Molti ponti reali stanno nel mezzo, perché in cima manca il posto per tutti i cavi.",
+        "height": "Pilone sopra la strada",
+        "height_hint": "Più basso è il pilone, più distesi sono i cavi e più forte tirano. Nel modello, metà altezza significa il doppio della compressione nella strada.",
+        "arm": "Strada per lato",
+        "arm_hint": "Dal pilone all’estremità esterna. Due ponti così, uno in fila all’altro, formano una campata principale lunga il doppio.",
+        "cables": "Cavi per lato",
+        "cables_hint": "Più cavi dividono la stessa strada in pezzi più corti. Ognuno porta meno, e la compressione al pilone resta uguale, con il semiventaglio quasi uguale.",
+        "built": "Coppie già montate",
+        "built_hint": "Contate dal pilone verso l’esterno. A sinistra e a destra è appeso sempre lo stesso peso, perciò il pilone non si ribalta.",
+        "piece": "Peso per cavo",
+        "angle": "Angolo, cavo più esterno",
+        "pull": "Trazione, cavo più esterno",
+        "push": "Spinta, cavo più esterno",
+        "deck": "Compressione al pilone",
+        "steel": "Acciaio di tutti i cavi",
+        "status": {
+          "building": "Coppie di cavi montate: {{built}} su {{all}}. La strada preme contro il pilone con {{deck}} da entrambi i lati.",
+          "done": "Il ponte è in piedi: il pilone porta {{pylon}}, e la strada preme contro di esso con {{deck}} da entrambi i lati."
+        }
+      },
+      "model": {
+        "intro": "A ogni cavo è appeso un pezzo di strada della stessa lunghezza. Un cavo può tirare solo nella propria direzione, quindi di sbieco, verso l’alto e verso il pilone. Verso l’alto deve fornire esattamente il peso del pezzo. Più è disteso, più forte deve tirare per riuscirci.",
+        "pull": "La trazione del cavo. A 30° è il doppio del peso. All’inizio ogni cavo porta 1250 kN: il più interno, a 82°, è quasi verticale e tira con 1262 kN, il più esterno sta a 26° e tira con 2889 kN.",
+        "push": "Con questa forza il cavo attira la strada verso il pilone. La strada deve resistere: viene compressa. Per il cavo più esterno sono all’inizio 2604 kN, poco più del doppio del peso.",
+        "sum": "Ogni cavo aggiunge la sua spinta. All’estremità esterna la strada ne è quasi libera, al pilone è massima: 11,1 MN all’inizio.",
+        "balance": "Al pilone le due metà spingono l’una contro l’altra con la stessa forza, e i cavi lo tirano ugualmente da entrambi i lati. Resta solo il peso, 20 MN, e il pilone lo porta nel terreno."
+      },
+      "computed": {
+        "intro": "Si calcola un ponte con un solo pilone, fermo. Nel modello la strada pesa 100 kN al metro, poco più di dieci tonnellate; questo numero è ipotizzato. Tutte le forze crescono in proporzione.",
+        "fan": "Per il ventaglio i cavi si possono sommare. Il doppio della lunghezza con lo stesso pilone significa quattro volte la compressione. In un’arpa della stessa altezza è il doppio che nel ventaglio, perché i suoi cavi interni si attaccano più in basso sul pilone e sono più distesi.",
+        "steel": "Un cavo richiede tanto più acciaio quanto più forte tira e quanto più è lungo. Si ipotizza un acciaio che può sopportare 500 MPa e pesa 80 kN al metro cubo, come in uno studio sui ponti molto lunghi. All’inizio sono 38,7 t per circa 2000 t di strada.",
+        "left_out": "Sono tralasciati il peso proprio e la freccia dei cavi, la rigidezza della strada, che nei ponti reali porta da sé una parte del carico, i camion su un solo lato, il vento e l’instabilità della strada compressa. Nel modello il pilone porta tutto, anche il pezzo accanto a sé. È calcolata una sola fila di cavi; molti ponti ne hanno due."
+      },
+      "sweet": {
+        "answer": "Un ponte strallato regge perché ogni cavo porta il suo pezzo di strada e la strada stessa resiste alla compressione che ne nasce. In un comune ponte sospeso i cavi principali tirano su pesanti ancoraggi nel terreno. Qui le due metà della strada si puntellano a vicenda, e di tali ancoraggi non c’è bisogno.",
+        "caption": "Linee: l’acciaio nei cavi del Suo ponte quando il pilone si alza. Fascia: l’altezza abituale dei piloni. Anello: il Suo ponte, se la sua altezza sta sull’asse. La luce è il doppio della strada per lato.",
+        "height": "Quanto dev’essere alto il pilone? Se è basso, i cavi tirano forte; se è alto, si allungano. Nel modello il ventaglio richiede il minimo di acciaio nei cavi al 29 % della luce, l’arpa solo alla metà. Sotto il 29 % ne richiede meno il ventaglio, sopra l’arpa. Se si contano anche strada e pilone, e la strada può essere tesa a metà della luce, l’arpa è più parsimoniosa al 43 %; così calcola la verifica. Di solito si sta tra il 20 e il 29 %: i piloni alti sono difficili da costruire.",
+        "size": "Un ponte della stessa forma e grande il doppio ha il doppio della compressione nella strada e quattro volte più acciaio nei cavi. Il ponte Russkij a Vladivostok supera 1104 m, 4,4 volte l’altezza dei suoi piloni sopra la strada. Il ponte dell’inizio ha quasi la stessa forma.",
+        "links": "L’altro modo di appendere una strada, perché una corda quasi orizzontale tira così forte, e un ponte fatto di triangoli:"
+      },
+      "symbols": {
+        "T": "la trazione del cavo",
+        "P": "il peso del pezzo di strada di un cavo",
+        "alpha": "l’angolo tra il cavo e la strada",
+        "N": "la spinta che un cavo porta nella strada",
+        "D": "la compressione della strada al pilone",
+        "w": "il peso della strada al metro",
+        "a": "la lunghezza della strada per lato",
+        "H": "l’altezza del pilone sopra la strada",
+        "G": "il peso di tutti i cavi",
+        "gamma": "il peso di un metro cubo d’acciaio",
+        "sigma": "la tensione che l’acciaio può sopportare",
+        "l": "la lunghezza di un cavo",
+        "k": "il numero del cavo, contato dal pilone"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cablestay_T": "la trazione del cavo",
+        "cablestay_P": "il peso del pezzo di strada di un cavo",
+        "cablestay_alpha": "l’angolo tra il cavo e la strada",
+        "cablestay_D": "la compressione della strada al pilone",
+        "cablestay_w": "il peso della strada al metro",
+        "cablestay_a": "la lunghezza della strada per lato",
+        "cablestay_H": "l’altezza del pilone sopra la strada",
+        "cablestay_k": "il numero del cavo, contato dal pilone",
+        "cablestay_v": "il materiale del ponte, come numero puro",
+        "cablestay_K": "forza per lunghezza, per tutti i cavi insieme",
+        "cablestay_F": "forza per lunghezza, per la strada compressa",
+        "cablestay_M": "forza per lunghezza, per il pilone sopra la strada",
+        "cablestay_L": "la luce, il doppio della strada per lato"
+      },
+      "cases": {
+        "cablestay": {
+          "deck": {
+            "title": "La compressione nella strada: dal 55 al 65 % del peso",
+            "setting": "Il ponte dell’inizio: ventaglio, 100 m per lato, pilone di 45 m.",
+            "reads": "La compressione al pilone divisa per il peso che il pilone porta.",
+            "why": "Una rivista tecnica indica circa il 55–65 % del peso della campata principale, secondo la luce, il numero di cavi e l’altezza. La pagina calcola 55,6 %, nella parte bassa dell’intervallo."
+          },
+          "angle": {
+            "title": "Un cavo a 30° tira con il doppio del peso",
+            "setting": "Arpa, 100 m per lato, pilone di 57,7 m: tutti i cavi stanno a 30°.",
+            "reads": "La trazione del cavo più esterno.",
+            "why": "Verifica il triangolo delle forze con un angolo che si calcola a mente.",
+            "step": "Otto cavi si dividono 100 m di strada a 100 kN al metro, quindi ognuno porta 1250 kN. La trazione è il peso diviso per il seno dell’angolo. Il seno di 30° è 1/2, quindi ogni cavo tira con 2500 kN."
+          },
+          "lever": {
+            "title": "Mezzo ponte come leva: 22 500 kN",
+            "setting": "Ventaglio, 150 m per lato, pilone di 50 m.",
+            "reads": "La compressione della strada al pilone.",
+            "why": "Arriva alla stessa compressione senza i singoli cavi: un lato del ponte, nel suo insieme, non deve ruotare attorno al pilone.",
+            "step": "Un lato pesa 150 · 100 = 15 000 kN, e il suo baricentro è a 75 m dal pilone. In cima al pilone, 50 m sopra la strada, i cavi lo trattengono in orizzontale. L’equilibrio richiede 15 000 · 75 / 50 = 22 500 kN, e la strada è compressa altrettanto."
+          },
+          "harp": {
+            "title": "Il materiale di un’arpa: 1,052273",
+            "setting": "Arpa, luce di 200 m, 4,4 volte l’altezza del pilone.",
+            "reads": "Il materiale di cavi, strada e pilone, diviso per il peso al metro per il quadrato della luce.",
+            "why": "Verifica le tre quantità di materiale con una tabella per ponti i cui cavi non pesano nulla.",
+            "step": "La tabella dà solo il totale. Qui lo si ritrova se la strada, a metà campata, può essere tirata e non solo compressa: allora richiede la metà del materiale di una strada solo compressa. Cavi + mezza strada + pilone, diviso per 100 · 200², dà 1,052273."
+          },
+          "best": {
+            "title": "L’arpa con meno materiale: 0,866025",
+            "setting": "Arpa, luce di 200 m, pilone di 86,6 m.",
+            "reads": "Lo stesso numero del caso precedente.",
+            "why": "Verifica l’altezza alla quale questo totale è minimo: luce diviso altezza uguale a 4/√3, cioè 2,31.",
+            "step": "Con r = luce diviso altezza il totale diventa 3r/16 + 1/r. È minimo per r = 4/√3, e lì vale √3/2 = 0,866025."
+          }
+        }
+      }
+    }
+  }
+}

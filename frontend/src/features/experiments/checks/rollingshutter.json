@@ -1,0 +1,146 @@
+[
+ {
+  "key": "vga",
+  "unit": "",
+  "expected": 4.4,
+  "measured": 4.40535372849,
+  "deviation": 0.00121675647488,
+  "tolerance": 0.002,
+  "derived": false,
+  "setting": {
+   "light": "lamp",
+   "light_hz": 120.0,
+   "duty": 0.5,
+   "fps": 25,
+   "readout_ms": 36.7112810707457,
+   "exposure_ms": 4.0
+  },
+  "sources": [
+   {
+    "cite": "US patent 7,142,234 B2, “Method for mismatch detection between the frequency of illumination source and the duration of optical integration time for imager with rolling shutter”",
+    "url": "https://patents.google.com/patent/US7142234B2/en",
+    "quote": "Therefore, in this example, a VGA imager with 480 active lines will show approximately 4.4 periods of flicker-induced sine intensity fluctuations."
+   }
+  ]
+ },
+ {
+  "key": "cycle",
+  "unit": "",
+  "expected": 0.0,
+  "measured": 0.0,
+  "deviation": 0.0,
+  "tolerance": 1e-06,
+  "derived": false,
+  "setting": {
+   "light": "lamp",
+   "light_hz": 100.0,
+   "duty": 0.5,
+   "fps": 30,
+   "readout_ms": 20.0,
+   "exposure_ms": 10.0
+  },
+  "sources": [
+   {
+    "cite": "US patent 7,911,505 B2, “Detecting illuminant flicker”",
+    "url": "https://patents.google.com/patent/US7911505B2/en",
+    "quote": "This exposure exhibits no banding, because each row of the image sensor is exposed for one full cycle of the illuminant flicker."
+   }
+  ]
+ },
+ {
+  "key": "still",
+  "unit": "1/s",
+  "expected": 0.0,
+  "measured": 0.0,
+  "deviation": 0.0,
+  "tolerance": 1e-06,
+  "derived": false,
+  "setting": {
+   "light": "lamp",
+   "light_hz": 100.0,
+   "duty": 0.5,
+   "fps": 25,
+   "readout_ms": 20.0,
+   "exposure_ms": 4.0
+  },
+  "sources": [
+   {
+    "cite": "US patent 7,911,505 B2, “Detecting illuminant flicker”",
+    "url": "https://patents.google.com/patent/US7911505B2/en",
+    "quote": "If the time interval from one frame to the next frame is an integer multiple of the illuminant flicker period, the column difference vector will not show exposure bands."
+   }
+  ]
+ },
+ {
+  "key": "passes",
+  "unit": "Hz",
+  "expected": 10.0,
+  "measured": 10.0,
+  "deviation": 0.0,
+  "tolerance": 1e-06,
+  "derived": true,
+  "setting": {
+   "light": "lamp",
+   "light_hz": 100.0,
+   "duty": 0.5,
+   "fps": 30,
+   "readout_ms": 20.0,
+   "exposure_ms": 4.0
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Aliasing”, Sampling sinusoidal functions",
+    "url": "https://en.wikipedia.org/wiki/Aliasing",
+    "quote": "the following functions of time (t) yield identical sets of samples if the sampling starts from t = 0 such that t = n/f_s where n = 0, 1, 2, 3, and so on: { sin(2π(f + N f_s)t + φ), N = 0, ±1, ±2, ±3, … }."
+   }
+  ]
+ },
+ {
+  "key": "lamp",
+  "unit": "",
+  "expected": 0.861583804825,
+  "measured": 0.861583804825,
+  "deviation": 0.0,
+  "tolerance": 1e-06,
+  "derived": true,
+  "setting": {
+   "light": "lamp",
+   "light_hz": 100.0,
+   "duty": 0.5,
+   "fps": 30,
+   "readout_ms": 20.0,
+   "exposure_ms": 4.0
+  },
+  "sources": [
+   {
+    "cite": "US patent 7,142,234 B2, “Method for mismatch detection between the frequency of illumination source and the duration of optical integration time for imager with rolling shutter”, equation 2",
+    "url": "https://patents.google.com/patent/US7142234B2/en",
+    "quote": "g(T₀) = ∫ L(t) dt = A/(4π·f) (2π·f·IT + cos(2π·f(2T₀ + IT))·sin(2π·f·IT))"
+   }
+  ]
+ },
+ {
+  "key": "climb",
+  "unit": "1/s",
+  "expected": 0.138504155125,
+  "measured": 0.138504155125,
+  "deviation": 3.60711460701e-15,
+  "tolerance": 1e-06,
+  "derived": true,
+  "setting": {
+   "light": "screen",
+   "light_hz": 180.5,
+   "duty": 0.5,
+   "fps": 30,
+   "readout_ms": 20.0,
+   "exposure_ms": 4.0
+  },
+  "sources": [
+   {
+    "cite": "US patent 7,142,234 B2, “Method for mismatch detection between the frequency of illumination source and the duration of optical integration time for imager with rolling shutter”",
+    "url": "https://patents.google.com/patent/US7142234B2/en",
+    "quote": "The “speed” of the running stripes depends on the light intensity phase difference corresponding to the time elapsed between the reset pointer hitting the same row in two subsequent frames."
+   }
+  ]
+ }
+]

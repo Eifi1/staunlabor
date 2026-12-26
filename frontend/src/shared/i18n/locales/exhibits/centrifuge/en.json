@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "centrifuge": {
+      "at": {
+        "blood": "Leave a tube of blood that cannot clot standing, and the red cells slowly sink to the bottom. A yellowish liquid stays on top, the plasma. In a laboratory nobody wants to wait that long. There the tube goes into a centrifuge.",
+        "you": "Here are two equal tubes: one stands in a rack, the other spins. Let the time run and compare them. Then change the speed."
+      },
+      "view_scene": "Above, the centrifuge from the side, its tubes swung outwards; below, the tube from the rack beside the one from the centrifuge",
+      "view_clear": "Two curves: how much plasma is clear after which time, in the centrifuge and much later in the rack",
+      "view_half": "Two falling straight lines: how long half of the plasma takes at each pull, for clumps and for lone cells",
+      "units": {
+        "s": "s",
+        "min": "min",
+        "h": "h",
+        "day": "day",
+        "days": "days",
+        "rpm": "rpm"
+      },
+      "scene": {
+        "clear": "{{p}} % clear",
+        "rack": "in the rack",
+        "spun": "in the centrifuge",
+        "speed": "{{rpm}} rpm · {{rcf}} g",
+        "since": "since mixing"
+      },
+      "chart": {
+        "clear": "Clear plasma, %",
+        "time": "Time since mixing",
+        "rack": "in the rack",
+        "spun": "in the centrifuge",
+        "caption": "How much of the plasma stands clear above the cells if the present speed holds from the start. Each mark on the time axis is a multiple of the one before. The dots are the two tubes at this moment."
+      },
+      "play": {
+        "title": "Two tubes of blood",
+        "hint": "Let the time run, or jump ten minutes ahead. Then compare with a day.",
+        "ten_minutes": "+10 min",
+        "one_day": "+1 day",
+        "caption": "Time runs 20 times as fast as in reality. The tube on the right is drawn upright for comparison; above it lies as it spins. The pale line between plasma and cells stands for white cells and platelets. It is only drawn, not computed.",
+        "rpm": "Speed",
+        "rpm_hint": "Turns a minute. Twice as fast pulls four times as strongly. At 0 the centrifuge stands still, and both tubes feel only the Earth.",
+        "radius_cm": "Distance from the axle",
+        "radius_cm_hint": "From the axle to the middle of the tube when it has swung out. Twice as far out, the pull is twice as strong.",
+        "cells": "Cells that stick together",
+        "cells_hint": "In plasma red cells stick to each other. In blood at rest, one measurement pointed to clumps of at least about 15. How many hold together in a centrifuge is assumed here. At 1 every cell sinks by itself. A change mixes afresh.",
+        "haematocrit_pct": "Cells’ share of the blood",
+        "haematocrit_pct_hint": "The haematocrit: how much of the blood is red cells. The more there are, the more they slow each other. A change mixes afresh.",
+        "rcf": "Outward pull",
+        "crowd": "The cells sink this fast at first",
+        "alone": "A clump alone would sink this fast",
+        "clear": "Clear plasma in the centrifuge",
+        "half": "Half the plasma clear, centrifuge",
+        "rack_half": "Half the plasma clear, rack",
+        "same": "The rack would be as far after",
+        "status": {
+          "mixed": "Both tubes are freshly mixed.",
+          "standing": "The centrifuge stands still. Both tubes now feel only the Earth’s pull. In the centrifuge {{spun}} % of the plasma is clear, in the rack {{rack}} %.",
+          "spinning": "In the centrifuge {{spun}} % of the plasma is clear, in the rack {{rack}} %.",
+          "separated": "In the centrifuge the blood is largely separated: {{spun}} % of the plasma is clear. In the rack it is {{rack}} %."
+        }
+      },
+      "sweet": {
+        "answer": "A centrifuge does nothing new. It makes everything heavier, and what is denser is pulled outwards more strongly. Red cells are only about 5 % denser than the plasma. On Earth they therefore hardly sink. At 3000 turns a minute the pull is 1409 times as strong, and they sink 1409 times as fast.",
+        "why": "So the cells gather on the outside, at the bottom of the tube, and the plasma stays on the inside, at the top. Between them lies a thin pale layer of white cells and platelets.",
+        "caption": "How long it takes in the model until half of the plasma is clear, with 45 % cells. The dots: on the left in the rack, on the right in the centrifuge at 3000 rpm. Both axes go in multiples.",
+        "exchange": "In the model only one thing counts: pull times time. Ten minutes in this centrifuge do as much as 9.8 days in the rack. Half of the plasma is clear after a minute and a half instead of 35 hours, if cells stick together in fifteens. If every cell sinks by itself, it is 9.2 minutes instead of 9 days.",
+        "speed": "That is why laboratory instructions often give the pull in g and not the speed. The same speed pulls more strongly in a larger centrifuge."
+      },
+      "half": {
+        "title": "Time until half of the plasma is clear",
+        "axis": "Pull; 1 is the Earth’s",
+        "lone": "lone cells",
+        "clumps": "clumps of 15 cells"
+      },
+      "model": {
+        "circle": "What goes round in a circle wants to go straight on. Inside the tube that feels like an outward pull. It grows with the distance from the axle and with the square of the speed.",
+        "pull": "The outward pull, measured against the Earth’s. It is also called the relative centrifugal force.",
+        "both": "With 3000 turns a minute at 14 cm it comes to 1409 g. The Earth still pulls downwards as well. The tube hangs freely and lines up with the direction in which the two pull together. Here it lies almost level.",
+        "cell": "Two forces act on a cell in the plasma. What it weighs more than the same amount of plasma pulls it down. The viscous liquid holds it back. Almost at once it sinks steadily.",
+        "stokes": "This is how fast a sphere sinks by Stokes’s law. In the rack a equals g, in the centrifuge it is larger accordingly. The red cell is flat; f allows for that.",
+        "clump": "A lone cell sinks 0.46 µm a second in the rack. For a tube of 80 mm it would need two days. A clump of 15 cells sinks about 6 times as fast, because with size the weight grows faster than the drag.",
+        "crowd": "But in blood the cells do not sink alone. Where they want to go down, plasma has to go up, between them. That slows them all.",
+        "slowed": "The crowding after Richardson and Zaki. With 45 % cells they sink about 16 times more slowly than one alone.",
+        "measured": "The numbers for cell and plasma come from Zhbanov and Yang. They also measured: in salt water, where nothing sticks, the edge sank by 0.06 µm a second; the formula gives 0.057. Another paper, on blood in the centrifuge, reckons with cells that sink 7 times as fast as a lone one here, and agrees with experiments that way. That is close to the clumps of 15.",
+        "rack_test": "How fast blood sinks in a rack is a blood test in itself, the erythrocyte sedimentation rate. In inflammation the cells stick together more, and it goes faster. But there can be other reasons too. In a real rack the clumps go on growing, and the blood settles more like a loose gel. So the hours in the rack are the model’s here; real blood can sink much faster.",
+        "to_spindryer": "The same force presses the water out of the washing:",
+        "to_oxygen": "What the red cells are for:"
+      },
+      "symbols": {
+        "RCF": "outward pull as a multiple of the Earth’s",
+        "omega": "angular velocity, 2π times the turns a second",
+        "r": "distance of the tube’s middle from the axle",
+        "g": "the Earth’s gravity, 9.81",
+        "v": "speed of a cell or a clump alone",
+        "rhoc": "density of the red cells, 1095",
+        "rhop": "density of the plasma, 1045",
+        "a": "acceleration along the tube, g · √(1 + RCF²)",
+        "R": "radius of a sphere of the cell’s volume, 2.78 µm, or of the clump",
+        "eta": "viscosity of the plasma at 24 °C, 0.00165",
+        "f": "correction for the flat shape, 1.111",
+        "w": "speed in the crowd",
+        "phi": "the cells’ share of the volume at this place",
+        "n": "measured exponent, 4.65",
+        "u": "how fast a layer with the share φ rises from the bottom",
+        "t": "time at which the plasma’s edge meets this layer",
+        "phi0": "the cells’ share when mixed",
+        "H": "height of the blood, 80 mm",
+        "h": "height of the edge above the bottom"
+      },
+      "computed": {
+        "pile": "At first the edge between plasma and cells sinks steadily. Meanwhile the cells pile up at the bottom, and the pile grows upwards. Once it meets the edge, things go on only slowly: the closer the cells lie, the harder it is for the plasma to get out.",
+        "edge": "By Kynch’s theory every layer with a fixed share φ rises at a fixed speed. The page looks for the layer that the edge is just meeting at the time t; that gives its height h.",
+        "path": "Everything depends only on the distance v · t that a clump would have sunk alone. So the page keeps only this distance for each tube, even if you change the speed on the way.",
+        "recipe": "A comparison with practice: one laboratory instruction for plasma asks for 10 minutes at 1000 to 2000 g. In the model 78 to 84 % of the plasma is then clear if cells stick together in fifteens, and 39 to 63 % if each sinks by itself.",
+        "left_out": "Not in the model: that at a distance of 14 cm the pull is 29 % weaker at the top of the blood and 29 % stronger at the bottom than in the middle; the starting and braking; clumps that grow or break up; the wall of the tube. The law for the crowd holds for hard spheres. Red cells are soft and can be packed more closely. So a real centrifuge probably presses out the last of the plasma faster than the model."
+      }
+    },
+    "checks": {
+      "cases": {
+        "centrifuge": {
+          "rcf": {
+            "title": "3000 turns pull with 1409 g",
+            "setting": "14 cm from the axle, 3000 rpm.",
+            "reads": "The rule of thumb for the pull, with the distance in millimetres.",
+            "why": "Tests the outward pull. The rule of thumb is rounded."
+          },
+          "lone": {
+            "title": "A cell alone: 0.459 µm/s",
+            "setting": "Centrifuge at rest, every cell by itself.",
+            "reads": "A sphere of a red cell’s volume, with the correction for the flat shape.",
+            "why": "Tests densities, viscosity and size against the source’s table."
+          },
+          "crowd": {
+            "title": "40 times slower in the crowd",
+            "setting": "55 % cells.",
+            "reads": "How much faster a cell would sink alone.",
+            "why": "Tests the law for the crowd. The source rounds 41 to 40."
+          },
+          "clump": {
+            "title": "15 cells sink 6.1 times as fast",
+            "setting": "Clumps of 15 cells.",
+            "reads": "A clump against a lone cell.",
+            "why": "Tests how size counts. The source goes the other way, from the ratio 6.1 to about 15 cells."
+          },
+          "volume": {
+            "title": "No cell is lost",
+            "setting": "After 10 minutes at 3000 rpm.",
+            "reads": "All cells from the bottom to the edge, as a height without plasma between them.",
+            "why": "Tests the layers in the tube: together they must hold as many cells as when mixed.",
+            "step": "The cells’ share is added up over the height. Nothing comes and nothing goes, so 45 % of 80 mm remain."
+          },
+          "minutes": {
+            "title": "10 minutes are 9.8 days",
+            "setting": "3000 rpm, 14 cm.",
+            "reads": "How long the rack needs for the same.",
+            "why": "Tests that only pull times time counts.",
+            "step": "The speed grows in step with the pull. The Earth’s pull and the outward one are at right angles, hence the root."
+          }
+        }
+      },
+      "symbols": {
+        "centrifuge_rcf": "outward pull as a multiple of the Earth’s",
+        "centrifuge_r": "distance from the axle",
+        "centrifuge_Nr": "turns a minute",
+        "centrifuge_v": "speed alone",
+        "centrifuge_rhoc": "density of the red cells, 1095",
+        "centrifuge_rhop": "density of the plasma, 1045",
+        "centrifuge_g": "the Earth’s gravity, 9.81",
+        "centrifuge_R": "radius of a sphere of the cell’s volume",
+        "centrifuge_eta": "viscosity of the plasma, 0.00165",
+        "centrifuge_f": "correction for the flat shape, 1.111",
+        "centrifuge_w": "speed in the crowd",
+        "centrifuge_phi": "the cells’ share of the volume",
+        "centrifuge_vN": "speed of the clump",
+        "centrifuge_v1": "speed of one cell",
+        "centrifuge_N": "cells in the clump",
+        "centrifuge_x": "height above the bottom",
+        "centrifuge_h": "height of the plasma’s edge",
+        "centrifuge_phi0": "the cells’ share when mixed",
+        "centrifuge_H": "height of the blood",
+        "centrifuge_t1": "time in the rack",
+        "centrifuge_t": "time in the centrifuge"
+      }
+    }
+  }
+}

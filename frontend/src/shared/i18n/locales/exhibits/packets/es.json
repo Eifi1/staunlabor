@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "packets": {
+      "at": {
+        "phone": "Usted envía una foto a alguien. No viaja de una vez: su aparato la corta en pequeños trozos numerados, y la red los pasa de un encaminador al siguiente. La red no promete que lleguen todos.",
+        "here": "Aquí ve correr los trozos, muy ralentizados. Corte una línea mientras están en camino y mire si la imagen llega aun así a completarse."
+      },
+      "view_net": "La red de seis encaminadores entre remitente y destinatario, y debajo las dos imágenes",
+      "view_chart": "La ventana del remitente a lo largo del tiempo",
+      "view_trick": "Cuánto se envía de media si se pierde el {{loss}} % de los trozos",
+      "line": "Cortar la línea {{from}}–{{to}}",
+      "sender": "Remitente",
+      "receiver": "Destinatario",
+      "signs": {
+        "piece": "trozo",
+        "answer": "respuesta",
+        "lost": "perdido"
+      },
+      "chart": {
+        "axis": "Tiempo en la red, en s",
+        "window": "Ventana, en trozos",
+        "lost": "un trozo perdido",
+        "caption": "Tantos trozos pueden estar a la vez en camino sin respuesta. Cuando el remitente nota que falta uno, la ventana cae."
+      },
+      "play": {
+        "title": "Enviar una imagen",
+        "hint": "Toque una línea entre los encaminadores A a F para cortarla, y otra vez para repararla.",
+        "caption": "A la izquierda, el original: en color, lo que está en camino sin respuesta; vacío, lo que ha llegado con seguridad. A la derecha crece la imagen. Los trozos junto a una línea esperan a que quede libre; se dibujan cuatro como máximo.",
+        "loss": "Pérdida por azar",
+        "loss_hint": "Tantos de cada 100 trozos desaparecen de media por el camino. A ellos se suman los que no caben en un encaminador.",
+        "most": "Como máximo a la vez en camino",
+        "most_hint": "Trozos sin respuesta. Con 1, el remitente espera la respuesta después de cada trozo.",
+        "sent": "Enviados",
+        "again": "De ellos, otra vez",
+        "lost": "Perdidos",
+        "twice": "Llegados dos veces",
+        "window": "Ventana",
+        "way": "Sin respuesta",
+        "cut_upper": "Cortar arriba",
+        "mend_upper": "Reparar arriba",
+        "cut_lower": "Cortar abajo",
+        "mend_lower": "Reparar abajo",
+        "end": "Al final",
+        "dice": "Otro azar",
+        "speed": "Más lento que la red",
+        "status": {
+          "start": "Sale el primer trozo. El remitente espera la respuesta.",
+          "flowing": "En camino, y hasta ahora no se ha perdido nada. Cada respuesta hace sitio para más trozos.",
+          "lossy": "En camino, con pérdidas. Si falta una respuesta, el remitente envía el trozo otra vez.",
+          "silent": "No llegó ninguna respuesta más. El remitente lo intenta con un solo trozo y espera ahora hasta {{wait}} s.",
+          "last": "Todos los trozos han llegado. El remitente aún no lo sabe, le faltan respuestas.",
+          "clean": "La imagen está entera, tras {{seconds}} s en la red. Ningún trozo tuvo que enviarse otra vez.",
+          "whole": "La imagen está entera, tras {{seconds}} s en la red. Para 144 trozos, el remitente ha enviado {{sent}} veces."
+        }
+      },
+      "model": {
+        "answer": "Una imagen atraviesa internet en pequeños trozos numerados. La red solo los pasa y puede perder algunos. La imagen se completa porque el destinatario confirma cada trozo y el remitente vuelve a enviar lo que queda sin confirmar.",
+        "ways": "Un encaminador, en inglés router, mira cada trozo por separado. Aquí lo pone en la línea por la que llegaría antes, contando los que ya esperan. Por eso los trozos toman caminos distintos y se adelantan. Los números dicen al destinatario dónde va cada uno.",
+        "answers": "Si tres trozos enviados después reciben respuesta antes que uno anterior, el anterior se da por perdido y sale otra vez. El remitente nunca sabe dónde desapareció un trozo. Solo ve que falta la respuesta.",
+        "window": "¿Cuántos trozos puede enviar el remitente sin esperar respuestas? No sabe cuánto aguanta la red y va tanteando. El número permitido se llama ventana.",
+        "grow": "Con cada respuesta, la ventana crece en 1, así que se duplica en cada ronda. Por encima de un umbral crece con más cautela, más o menos en 1 por ronda.",
+        "halve": "Si falta un trozo, el remitente supone que la red está sobrecargada. El umbral y la ventana caen a la mitad de lo que está en camino en ese momento, pero nunca por debajo de 2.",
+        "silence": "Si no llega ninguna respuesta, por ejemplo porque los dos caminos están cortados, el remitente vuelve a empezar con un trozo. Espera 0,1 s, luego 0,2 s, luego 0,4 s y así sucesivamente, para no atascar una red con problemas.",
+        "rate": "En el tiempo que un trozo y su respuesta tardan en ir y volver llega como máximo una ventana llena. Por eso una ventana pequeña es lenta aunque las líneas estén libres. Con una grande, el límite lo ponen las propias líneas.",
+        "numbers": "Con el ajuste inicial, la imagen está entera en el modelo tras 0,93 s, con 150 envíos. Desde A, 90 trozos toman el camino de arriba y 58 el de abajo. Si solo pudiera haber un trozo en camino a la vez, tardaría 7,15 s.",
+        "real": "El internet real es menos variado. Una recomendación para encaminadores (RFC 2991) aconseja mantener los trozos de una transmisión en el mismo camino, porque un trozo adelantado parece perdido. Cuando falla una línea, los encaminadores tardan en saberlo; aquí lo saben al instante. Las reglas de la ventana proceden del estándar RFC 5681. Hay otras: Linux usa por defecto una llamada CUBIC.",
+        "queue": "Por qué se forma una cola delante de una línea:",
+        "hamming": "Cómo reparar un error sin volver a preguntar:"
+      },
+      "computed": {
+        "clock": "Se calcula en milisegundos enteros. Un trozo tiene 1500 bytes, la mayor carga de un paquete Ethernet. Una línea interior da 4 Mbit/s y necesita 3 ms para él, más 3 a 6 ms de camino. Líneas y velocidades están elegidas, no medidas.",
+        "choice": "En cada encaminador se buscan de nuevo, para cada trozo, los caminos hasta el destino por las líneas que están enteras en ese momento. En cada línea pueden esperar cuatro trozos. Si todos los sitios están ocupados o ninguna línea sigue adelante, el trozo se pierde.",
+        "chance": "El azar está imitado: en cada envío, un número aleatorio decide si el trozo desaparece en una de las tres primeras líneas interiores. Por eso el mismo ajuste da siempre el mismo desarrollo. Las respuestas solo se pierden si se corta su línea.",
+        "left_out": "Se omite: trozos dañados, el saludo antes del primer trozo y el tráfico ajeno en las líneas. La espera de 0,1 s es fija; el estándar RFC 6298 la deduce de los tiempos de ida y vuelta medidos y pide por regla general al menos 1 s."
+      },
+      "sweet": {
+        "trick": "El truco son los números. Sin ellos, si se perdiera algo de la imagen, habría que enviarlo todo otra vez, y otra vez se perdería algo. Con números solo falta un trocito, y solo ese vuelve a salir.",
+        "pieces": "Otra vez solo los trozos que faltan",
+        "whole": "Con cada pérdida, otra vez la imagen entera",
+        "count": "{{pieces}} trozos de media",
+        "caption": "Con un 2 % de pérdida por azar, la imagen entera llega sin huecos solo en 5,5 de cada 100 intentos. De media hacen falta algo más de 18 intentos.",
+        "sums": "Un solo trozo necesita de media 1/(1 − p) intentos. La imagen entera solo llega si todos los trozos tienen suerte a la vez, y eso es más raro con cada trozo más. Ambas cosas valen solo para pérdidas por azar."
+      },
+      "symbols": {
+        "W": "ventana: tantos trozos pueden estar en camino sin respuesta",
+        "S": "umbral a partir del cual la ventana crece más despacio",
+        "F": "trozos en camino sin respuesta en ese momento",
+        "R": "trozos que llegan por segundo",
+        "T": "tiempo de ida y vuelta: ida con el trozo, vuelta con la respuesta",
+        "A": "envíos de media si solo se repite lo que falta",
+        "B": "trozos enviados de media si se repite la imagen entera",
+        "N": "trozos de la imagen, 144",
+        "p": "proporción de trozos perdidos por azar"
+      }
+    },
+    "checks": {
+      "cases": {
+        "packets": {
+          "one_by_one": {
+            "title": "Trozo a trozo",
+            "setting": "Sin pérdidas, como máximo un trozo en camino.",
+            "reads": "Calculado a mano: 6750 ms hasta que la imagen está entera.",
+            "why": "Comprueba el camino más corto, la respuesta y su espera.",
+            "step": "La fuente dice: como máximo una ventana por ida y vuelta. Con un trozo en la ventana son 143 idas y vueltas de 47 ms y al final una ida de 29 ms. Ambos tiempos se suman a partir de las cinco líneas del camino de arriba."
+          },
+          "doubling": {
+            "title": "Cuatro rondas duplicando",
+            "setting": "Sin pérdidas por azar, la ventana tras 230 ms.",
+            "reads": "Tras 1 + 2 + 4 + 8 respuestas, la ventana está en 16.",
+            "why": "Comprueba que la ventana crece en 1 con cada respuesta."
+          },
+          "halving": {
+            "title": "El primer revés",
+            "setting": "El ajuste inicial, la ventana justo después de su primera caída.",
+            "reads": "Había 32 trozos en camino y uno acaba de confirmarse: la mitad de 31 es 15,5.",
+            "why": "Comprueba qué hace el remitente cuando falta un trozo."
+          },
+          "backoff": {
+            "title": "Ningún camino pasa",
+            "setting": "Las dos líneas después de A cortadas, el cuarto intento.",
+            "reads": "Espera 100, 200 y 400 ms, en total 700 ms.",
+            "why": "Comprueba que la espera se duplica cada vez."
+          },
+          "in_pieces": {
+            "title": "Otra vez solo lo que falta",
+            "setting": "2 % de pérdida por azar.",
+            "reads": "Calculado a mano: 146,94 envíos de media.",
+            "why": "Comprueba el gasto cuando cada trozo cuenta por separado.",
+            "step": "La fuente da la probabilidad de que un trozo llegue en el k-ésimo intento. Cada número de intentos se multiplica por su probabilidad, se suma todo y se toma 144 veces."
+          },
+          "whole": {
+            "title": "Una y otra vez la imagen entera",
+            "setting": "De nuevo 2 % de pérdida por azar.",
+            "reads": "Calculado a mano: 2641 trozos de media.",
+            "why": "Comprueba lo que ahorran los números.",
+            "step": "Que los 144 trozos pasen a la vez es 0,98 multiplicado 144 veces, es decir, 5,5 %. Con esta probabilidad se calcula como con un solo trozo."
+          }
+        }
+      },
+      "symbols": {
+        "packets_t": "tiempo",
+        "packets_h": "ida de un trozo",
+        "packets_T0": "primera espera, 100",
+        "packets_k": "número de intentos",
+        "packets_q": "probabilidad de que pase la imagen entera",
+        "packets_N": "trozos de la imagen, 144",
+        "packets_p": "proporción de trozos perdidos por azar",
+        "packets_W": "ventana: tantos trozos pueden estar en camino sin respuesta",
+        "packets_T": "tiempo de ida y vuelta: ida con el trozo, vuelta con la respuesta",
+        "packets_F": "trozos en camino sin respuesta en ese momento",
+        "packets_A": "envíos de media si solo se repite lo que falta",
+        "packets_B": "trozos enviados de media si se repite la imagen entera"
+      }
+    }
+  }
+}

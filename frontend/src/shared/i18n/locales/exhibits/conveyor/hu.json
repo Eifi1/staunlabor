@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "conveyor": {
+      "at": {
+        "belt": "Egy futószalag állandó sebességgel jár. Valaki ráteszi a bőröndöt, lökés nélkül. A szalag csúszik alatta, és húzza magával, amíg a bőrönd ugyanolyan gyors nem lesz.",
+        "you": "Ön választja meg, mennyire tapad a szalag, milyen gyorsan jár, és milyen nehéz a bőrönd. Egy szalag helyett többet is állíthat egymás után, mindegyik egy lépcsővel gyorsabb az előzőnél. Figyelje a két sávot: mit ad a motor, és mi lesz belőle."
+      },
+      "view_scene": "Bőrönd egy járó futószalagon oldalról, alatta a motor munkája és ami lesz belőle",
+      "view_speeds": "A szalag és a bőrönd sebessége a csúszás ideje alatt",
+      "view_belts": "A motor munkája egy–öt szalaggal, mozgásra és hőre osztva",
+      "scene": {
+        "case": "Bőrönd: {{speed}} m/s",
+        "motor": "A motor munkája: {{joules}} J",
+        "motion": "Mozgás: {{joules}} J",
+        "heat": "Hő: {{joules}} J"
+      },
+      "play": {
+        "title": "Bőrönd a szalagra",
+        "hint": "A kép azt a pillanatot mutatja, amikor a bőrönd eléri a teljes sebességet. Az indítógomb elölről mutat mindent, a valóságosnál feleakkora tempóban.",
+        "caption": "A színes csík a szalagon az a darab, amely a bőröndhöz dörzsölődött; a szalaggal együtt elfut, és a végén eltűnik. Minden szalag alatt a sebessége áll, m/s-ban. Csak az a munka számít bele, amelybe a bőrönd kerül.",
+        "at": "A letétel óta eltelt idő",
+        "at_hint": "Válasszon egy pillanatot a letételtől az utolsó szalag végéig.",
+        "friction": "Súrlódási együttható",
+        "friction_hint": "A súrlódás a súlyhoz képest. Fán csúszó fánál körülbelül 0,3, száraz betonon csúszó guminál körülbelül 0,7.",
+        "belts": "Szalagok száma",
+        "belts_hint": "Egymás után, mindegyik ugyanakkora lépcsővel gyorsabb. Az utolsó teljes sebességgel jár.",
+        "speed": "Végsebesség",
+        "speed_hint": "Ilyen gyorsan jár az utolsó szalag, és ilyen gyors lesz a bőrönd.",
+        "mass": "A bőrönd tömege",
+        "mass_hint": "20 kg egy tele bőrönd, 300 kg az egyik példa ládája.",
+        "status": {
+          "slides": "A bőrönd csúszik: a sebessége {{speed}} m/s, a szalagé {{runs}} m/s.",
+          "slides_on": "{{belt}}. szalag, összesen {{belts}}: a bőrönd csúszik, a sebessége {{speed}} m/s, a szalagé {{runs}} m/s.",
+          "rides": "{{belt}}. szalag, összesen {{belts}}: a bőrönd csúszás nélkül halad, {{runs}} m/s sebességgel.",
+          "half": "A bőrönd elérte a teljes sebességet. A motor munkája {{motor}} J, ennek fele, {{heat}} J, hővé vált.",
+          "less": "A bőrönd elérte a teljes sebességet. A motor munkája {{motor}} J, ebből {{heat}} J vált hővé: a fele helyett {{share}} %."
+        },
+        "tiles": "A számok",
+        "lost_tile": "Hővé válik",
+        "lost_note": "a motor munkájából",
+        "time_tile": "A csúszás ideje",
+        "case_tile": "A bőrönd útja",
+        "belt_tile": "A szalag útja",
+        "rub_tile": "Dörzsölődő szalagdarab",
+        "all_note": "amíg csúszik, az összes szalagon együtt",
+        "force_tile": "Súrlódási erő"
+      },
+      "speeds": {
+        "speed": "Sebesség (m/s)",
+        "time": "A csúszás ideje (s)",
+        "motion": "Mozgás",
+        "heat": "Hő",
+        "caption": "Felül a szalagok sebessége, alatta ferde vonalként a bőröndé. A terület itt út, a súrlódási erővel szorozva pedig energia. A ferde vonal alatt van a bőrönd mozgása, a kettő között a hő. A szaggatott vonal a fenti kép pillanata."
+      },
+      "belts": {
+        "count": "Szalagok száma",
+        "caption": "Az oldal elején álló bőrönd. Minden oszlop alján a mozgása, mindig ugyanannyi, rajta a hő. Fölötte az áll, hogy a munka mekkora része válik hővé."
+      },
+      "model": {
+        "slide_intro": "Amíg a bőrönd lassabb a szalagnál, csúszik. A súrlódás ilyenkor előre húzza, ugyanolyan erősen, akár áll még, akár már majdnem utolérte a szalagot.",
+        "slide": "Felül a súrlódási erő: az együttható szorozva a súllyal. Alul az az idő, amíg a bőrönd eléri a szalag sebességét. A tömege kiesik: a nehéz bőröndöt nagyobb erő húzza, de nehezebb is megmozdítani. Az oldal elején ez 59 N és 0,68 s.",
+        "ways_intro": "Ezalatt a bőrönd és a szalag különböző utat tesz meg.",
+        "ways": "A bőrönd egyenletesen gyorsul, és átlagosan feleolyan gyors, mint a szalag. 0,68 m-t tesz meg, a szalag 1,36 m-t. A különbség, újabb 0,68 m, az a szalagdarab, amely hozzá dörzsölődik.",
+        "energy_intro": "A szalagra és a bőröndre ugyanakkora erő hat, csak ellentétes irányban. A munka erő szorozva úttal, és a szalag útja kétszer olyan hosszú.",
+        "energy": "Felül a motor munkája, középen az az energia, amelyet a bőrönd a mozgásában magával visz, alul a maradék: a hő. Sem a súrlódási együttható, sem az idő nem szerepel már bennük. 20 kg és 2 m/s esetén ez 80 J, 40 J és 40 J.",
+        "belt_view": "Ha gondolatban együtt utazunk a szalaggal, mást látunk: a bőrönd 2 m/s sebességgel érkezik, és csúszik, amíg meg nem áll. Egész mozgása, 40 J, hővé válik, akár sokáig csúszik, akár nem.",
+        "to_brakes": "Onnan nézve ez egy fékút:",
+        "sand": "Ha a bőrönd helyett homok hullik függőlegesen a szalagra, minden lapátnyit újra fel kell gyorsítani. 2 m/s mellett másodpercenként 10 kg 40 W-ba kerül, és ebből 20 W hővé válik.",
+        "left_out": "Kimaradt a letétel ütése, a szalag hajlása, a görgők, a motor vesztesége és minden emelkedő; egy valódi futószalagnak több kell. A bőrönd itt a közepével vált a következő szalagra, egy csapásra. És a szalag tartja a sebességét: ha egy könnyű szalag lelassulna a bőrönd alatt, a számítás másként alakulna."
+      },
+      "computed": {
+        "intro": "Hogy éppen a fele, még azon sem múlik, hogy a súrlódás egyenletesen húz-e. Rángathat, lankadhat: amíg a szalag tartja a sebességét, a motor munkájára mindig ugyanaz igaz.",
+        "any": "A munka erő szorozva sebességgel, az időben összeadva. A szalag állandó sebessége kiemelhető. Marad az erő az időben összeadva, és ez az a lendület, amelyet a bőrönd kap. Az eredmény, m·v², kétszer annyi, mint a mozgásának energiája.",
+        "solved": "Az oldal minden száma képletekből adódik, időlépések nélkül. Több szalag esetén mindegyik ugyanakkora lépcsővel gyorsabb. A bőrönd mindegyiken ugyanannyi ideig csúszik, aztán még legalább 0,8 m-t halad rajta."
+      },
+      "sweet": {
+        "why": "Amíg a bőrönd csúszik, a szalag ugyanakkora erővel húzza, amekkorával ő a szalagot fékezi. De az utak különböznek: a bőrönd nulláról indul, átlagosan feleolyan gyors, mint a szalag, ezért csak feleolyan messzire jut. Ugyanaz az erő, kétszeres út: a motor kétszer annyi munkát végez, mint amennyit a bőrönd magával visz. A maradék ott válik hővé, ahol a kettő egymáshoz dörzsölődik.",
+        "friction": "A jobban tapadó szalag ezen nem változtat. Háromszoros súrlódással a bőrönd harmadannyi idő alatt felgyorsul, és csak harmadolyan messzire csúszik, de háromszoros erővel. Az erő és az út szorzata ugyanaz marad.",
+        "steps": "Ami segít, az a lépcső. Ha a bőrönd már félsebességgel ér a gyors szalagra, ott csak a különbség dörzsölődik, és az a négyzetével számít. A 40 J hőből két szalaggal 20 J lesz, öttel 8 J. A bőröndnek ez ugyanannyi ideig tart, és ugyanolyan messzire jut, mint egyetlen szalagon. A szalagokon viszont kevesebbet csúszik: kettővel feleannyit, öttel ötödannyit.",
+        "share": "Felül N szalag hője: N lépcső, mindegyik csak N-ed olyan magas. Alul a része a motor munkájából: egy szalagnál a fele, kettőnél a harmada, ötnél a hatoda.",
+        "luggage": "Ilyen lépcsők repülőtereknek szánt szabadalmakban is vannak: ott a poggyász például hat szalagon jut 0,5-ről 7,6 m/s-ra. A lépcsők ott nem egyformák, hanem fölfelé egyre magasabbak."
+      },
+      "symbols": {
+        "F": "a szalag és a bőrönd közötti súrlódási erő",
+        "mu": "súrlódási együttható csúszáskor",
+        "m": "a bőrönd tömege",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "t": "az idő, amíg a bőrönd csúszik",
+        "v": "a szalag sebessége",
+        "sK": "a bőrönd útja, amíg csúszik",
+        "sB": "a szalag útja ezalatt",
+        "W": "a motor munkája",
+        "E": "a bőrönd mozgásának energiája a végén",
+        "Q": "hő",
+        "F_any": "súrlódási erő, amely most változhat",
+        "time": "idő",
+        "N": "a szalagok száma",
+        "v_last": "az utolsó szalag sebessége"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "conveyor_m": "a bőrönd tömege",
+        "conveyor_v": "a szalag sebessége",
+        "conveyor_mu": "súrlódási együttható csúszáskor",
+        "conveyor_g": "nehézségi gyorsulás, 9,81 m/s²",
+        "conveyor_W": "a motor munkája",
+        "conveyor_Q": "hő",
+        "conveyor_t": "az idő, amíg a bőrönd csúszik",
+        "conveyor_sB": "a szalag útja ezalatt",
+        "conveyor_sK": "a bőrönd útja, amíg csúszik",
+        "conveyor_N": "a szalagok száma",
+        "conveyor_ds": "a szalagnak a bőröndhöz dörzsölődő darabja"
+      },
+      "cases": {
+        "conveyor": {
+          "crate": {
+            "title": "A 300 kg-os láda",
+            "setting": "Tömeg 300 kg, sebesség 1,2 m/s, súrlódási együttható 0,4, egy szalag.",
+            "reads": "Egy sokat vitatott feladatban 300 kg-os láda esik egy 1,2 m/s sebességű szalagra. A kérdező 216 J-t számolt, a megoldás 432 J.",
+            "why": "A motor munkáját ellenőrzi: a mozgási energia kétszeresét. A feladat súrlódási együtthatója nem játszik szerepet, nincs rá szükség."
+          },
+          "heat": {
+            "title": "40 J hő",
+            "setting": "Minden úgy, mint az oldal elején.",
+            "reads": "A hő pontosan ½·m·v², annyi, mint a bőrönd mozgási energiája.",
+            "why": "A másik felét ellenőrzi: ami csúszás közben hővé válik."
+          },
+          "time": {
+            "title": "0,44 s tapadós szalagon",
+            "setting": "Sebesség 3 m/s, súrlódási együttható 0,7, a többi mint az elején.",
+            "reads": "A szalag sebességéig eltelő idő v osztva μ·g-vel. Száraz betonon csúszó gumira a táblázat 0,7-et ad.",
+            "why": "Azt ellenőrzi, meddig csúszik a bőrönd."
+          },
+          "rub": {
+            "title": "A dörzsölődő szalagdarab",
+            "setting": "Minden úgy, mint az oldal elején.",
+            "reads": "A két út különbsége v² osztva 2·μ·g-vel.",
+            "why": "Azt ellenőrzi, milyen hosszú lesz a színes csík a szalagon: 0,68 m."
+          },
+          "twice": {
+            "title": "Kétszer olyan messzire",
+            "setting": "Súrlódási együttható 0,1, a többi mint az elején.",
+            "reads": "A bőrönd átlagosan feleolyan gyors, mint a szalag, tehát a szalag kétszer akkora utat tesz meg.",
+            "why": "A felezés okát ellenőrzi csúszós szalagon: 2,04 m a bőröndnek, 4,08 m a szalagnak."
+          },
+          "steps": {
+            "title": "Négy szalag",
+            "setting": "Négy szalag, a többi mint az elején.",
+            "reads": "Egy szabadalom lépcsőzetes poggyászszalagokat ír le, mindegyik gyorsabb az előzőnél. Egy szalagnál a hő ½·m szorozva a különbség négyzetével.",
+            "why": "Azt ellenőrzi, mit takarítanak meg a lépcsők: 40 J helyett 10 J.",
+            "step": "Mindegyik szalag 0,5 m/s-mal gyorsabb, mint a ráérkező bőrönd. Ez egyenként ½·20 kg·(0,5 m/s)², vagyis 2,5 J, négy szalagnál 10 J."
+          }
+        }
+      }
+    }
+  }
+}

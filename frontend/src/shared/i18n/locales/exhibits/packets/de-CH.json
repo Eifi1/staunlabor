@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "packets": {
+      "at": {
+        "phone": "Sie schicken jemandem ein Foto. Es reist nicht am Stück: Ihr Gerät zerlegt es in kleine, nummerierte Stücke, und das Netz gibt sie von einem Vermittler zum nächsten weiter. Das Netz verspricht nicht, dass alle ankommen.",
+        "here": "Hier sehen Sie die Stücke laufen, stark verlangsamt. Durchtrennen Sie unterwegs eine Leitung und schauen Sie, ob das Bild trotzdem ganz wird."
+      },
+      "view_net": "Das Netz aus sechs Vermittlern zwischen Absender und Empfänger, darunter die beiden Bilder",
+      "view_chart": "Das Fenster des Absenders über der Zeit",
+      "view_trick": "Wie viel im Mittel gesendet wird, wenn {{loss}} % der Stücke verloren gehen",
+      "line": "Leitung {{from}}–{{to}} durchtrennen",
+      "sender": "Absender",
+      "receiver": "Empfänger",
+      "signs": {
+        "piece": "Stück",
+        "answer": "Antwort",
+        "lost": "verloren"
+      },
+      "chart": {
+        "axis": "Zeit im Netz, in s",
+        "window": "Fenster, in Stücken",
+        "lost": "ein Stück verloren",
+        "caption": "So viele Stücke dürfen zugleich ohne Antwort unterwegs sein. Merkt der Absender, dass eines fehlt, fällt das Fenster."
+      },
+      "play": {
+        "title": "Ein Bild verschicken",
+        "hint": "Tippen Sie auf eine Leitung zwischen den Vermittlern A bis F, um sie zu durchtrennen, und noch einmal, um sie zu flicken.",
+        "caption": "Links das Original: Gefärbt ist, was ohne Antwort unterwegs ist, leer ist, was sicher angekommen ist. Rechts wächst das Bild. Stücke neben einer Leitung warten, bis sie frei wird; gezeichnet sind höchstens vier.",
+        "loss": "Verlust durch Zufall",
+        "loss_hint": "So viele von 100 Stücken verschwinden im Mittel unterwegs. Dazu kommen Stücke, für die an einem Vermittler kein Platz ist.",
+        "most": "Höchstens zugleich unterwegs",
+        "most_hint": "Stücke ohne Antwort. Bei 1 wartet der Absender nach jedem Stück auf die Antwort.",
+        "sent": "Gesendet",
+        "again": "Davon noch einmal",
+        "lost": "Verloren",
+        "twice": "Doppelt angekommen",
+        "window": "Fenster",
+        "way": "Ohne Antwort",
+        "cut_upper": "Oben trennen",
+        "mend_upper": "Oben flicken",
+        "cut_lower": "Unten trennen",
+        "mend_lower": "Unten flicken",
+        "end": "Zum Ende",
+        "dice": "Anderer Zufall",
+        "speed": "Langsamer als das Netz",
+        "status": {
+          "start": "Das erste Stück geht hinaus. Der Absender wartet auf die Antwort.",
+          "flowing": "Unterwegs, bisher ging nichts verloren. Jede Antwort macht Platz für weitere Stücke.",
+          "lossy": "Unterwegs, mit Verlusten. Fehlt eine Antwort, schickt der Absender das Stück noch einmal.",
+          "silent": "Es kam keine Antwort mehr. Der Absender versucht es mit einem einzigen Stück und wartet jetzt bis zu {{wait}} s.",
+          "last": "Alle Stücke sind da. Der Absender weiss es noch nicht, ihm fehlen Antworten.",
+          "clean": "Das Bild ist ganz, nach {{seconds}} s im Netz. Kein Stück musste noch einmal gesendet werden.",
+          "whole": "Das Bild ist ganz, nach {{seconds}} s im Netz. Für 144 Stücke hat der Absender {{sent}}-mal gesendet."
+        }
+      },
+      "model": {
+        "answer": "Ein Bild kommt in kleinen, nummerierten Stücken durchs Internet. Das Netz reicht sie nur weiter und darf welche verlieren. Ganz wird das Bild, weil der Empfänger jedes Stück bestätigt und der Absender noch einmal schickt, was unbestätigt bleibt.",
+        "ways": "Ein Vermittler, englisch Router, betrachtet jedes Stück für sich. Hier gibt er es auf die Leitung, über die es am schnellsten ankäme; wer schon wartet, zählt mit. Darum nehmen die Stücke verschiedene Wege und überholen einander. Die Nummern sagen dem Empfänger, wohin jedes gehört.",
+        "answers": "Werden drei später gesendete Stücke vor einem früheren bestätigt, gilt das frühere als verloren und geht noch einmal hinaus. Der Absender erfährt nie, wo ein Stück verschwand. Er sieht nur, dass die Antwort fehlt.",
+        "window": "Wie viele Stücke darf der Absender hinausschicken, ohne auf Antworten zu warten? Er weiss nicht, wie viel das Netz verträgt, und tastet sich heran. Die erlaubte Zahl heisst Fenster.",
+        "grow": "Mit jeder Antwort wächst das Fenster um 1, also verdoppelt es sich mit jeder Runde. Oberhalb einer Schwelle wächst es vorsichtiger, etwa um 1 in jeder Runde.",
+        "halve": "Fehlt ein Stück, nimmt der Absender das Netz als überlastet an. Schwelle und Fenster fallen auf die Hälfte dessen, was gerade unterwegs ist, aber nie unter 2.",
+        "silence": "Bleibt jede Antwort aus, zum Beispiel weil beide Wege durchtrennt sind, beginnt der Absender wieder mit einem Stück. Er wartet 0.1 s, dann 0.2 s, dann 0.4 s und so weiter, um ein gestörtes Netz nicht zu verstopfen.",
+        "rate": "Je Umlauf eines Stücks und seiner Antwort kommt höchstens ein Fenster voll an. Deshalb ist ein kleines Fenster langsam, selbst wenn die Leitungen frei sind. Bei einem grossen bremsen die Leitungen selbst.",
+        "numbers": "Mit der Anfangseinstellung ist das Bild im Modell nach 0.93 s ganz, mit 150 Sendungen. Von A aus nehmen 90 Stücke den oberen Weg und 58 den unteren. Dürfte immer nur ein Stück unterwegs sein, dauerte es 7.15 s.",
+        "real": "Das wirkliche Internet ist weniger bunt. Eine Empfehlung für Router (RFC 2991) rät, die Stücke einer Übertragung auf demselben Weg zu halten, weil ein überholtes Stück wie ein verlorenes aussieht. Fällt eine Leitung aus, dauert es, bis die Router davon wissen; hier wissen sie es sofort. Die Regeln für das Fenster stammen aus dem Standard RFC 5681. Es gibt auch andere: Linux verwendet als Vorgabe eine namens CUBIC.",
+        "queue": "Warum sich vor einer Leitung eine Schlange bildet:",
+        "hamming": "Wie man einen Fehler repariert, ohne noch einmal zu fragen:"
+      },
+      "computed": {
+        "clock": "Gerechnet wird in ganzen Millisekunden. Ein Stück hat 1500 Byte, die grösste Nutzlast eines Ethernet-Pakets. Eine innere Leitung schafft 4 Mbit/s und braucht dafür 3 ms, dazu 3 bis 6 ms für den Weg. Leitungen und Tempo sind gewählt, nicht gemessen.",
+        "choice": "Bei jedem Vermittler werden für jedes Stück die Wege zum Ziel neu gesucht, mit den Leitungen, die gerade ganz sind. An jeder Leitung können vier Stücke warten. Sind alle Plätze besetzt oder führt keine Leitung weiter, geht das Stück verloren.",
+        "chance": "Der Zufall ist nachgeahmt: Bei jedem Senden entscheidet eine Zufallszahl, ob das Stück auf einer der ersten drei inneren Leitungen verschwindet. Dieselbe Einstellung ergibt darum immer denselben Ablauf. Antworten gehen nur verloren, wenn ihre Leitung durchtrennt wird.",
+        "left_out": "Weggelassen: beschädigte Stücke, die Begrüssung vor dem ersten Stück und fremder Verkehr auf den Leitungen. Die Wartezeit von 0.1 s ist fest; der Standard RFC 6298 leitet sie aus gemessenen Umlaufzeiten ab und verlangt in der Regel mindestens 1 s."
+      },
+      "sweet": {
+        "trick": "Der Kniff sind die Nummern. Geht vom ganzen Bild etwas verloren, müsste man ohne sie alles noch einmal schicken, und wieder ginge etwas verloren. Mit Nummern fehlt nur ein kleines Stück, und nur dieses geht noch einmal hinaus.",
+        "pieces": "Nur die fehlenden Stücke noch einmal",
+        "whole": "Bei jedem Verlust das ganze Bild noch einmal",
+        "count": "im Mittel {{pieces}} Stücke",
+        "caption": "Bei 2 % Verlust durch Zufall kommt das ganze Bild nur in 5.5 von 100 Versuchen ohne Lücke an. Im Mittel braucht es gut 18 Versuche.",
+        "sums": "Ein einzelnes Stück braucht im Mittel 1/(1 − p) Versuche. Das ganze Bild kommt nur an, wenn alle Stücke zugleich Glück haben, und das wird mit jedem weiteren Stück seltener. Beides gilt für Verluste durch Zufall allein."
+      },
+      "symbols": {
+        "W": "Fenster: so viele Stücke dürfen ohne Antwort unterwegs sein",
+        "S": "Schwelle, ab der das Fenster langsamer wächst",
+        "F": "Stücke, die gerade ohne Antwort unterwegs sind",
+        "R": "Stücke, die je Sekunde ankommen",
+        "T": "Umlaufzeit: hin mit dem Stück, zurück mit der Antwort",
+        "A": "Sendungen im Mittel, wenn nur Fehlendes noch einmal geht",
+        "B": "gesendete Stücke im Mittel, wenn das ganze Bild noch einmal geht",
+        "N": "Stücke des Bildes, 144",
+        "p": "Anteil der Stücke, die durch Zufall verloren gehen"
+      }
+    },
+    "checks": {
+      "cases": {
+        "packets": {
+          "one_by_one": {
+            "title": "Stück für Stück",
+            "setting": "Kein Verlust, höchstens ein Stück unterwegs.",
+            "reads": "Von Hand ausgerechnet: 6750 ms, bis das Bild ganz ist.",
+            "why": "Prüft den kürzesten Weg, die Antwort und das Warten darauf.",
+            "step": "Die Quelle sagt: je Umlauf höchstens ein Fenster. Mit einem Stück im Fenster sind das 143 Umläufe zu 47 ms und zuletzt noch ein Hinweg von 29 ms. Beide Zeiten sind aus den fünf Leitungen des oberen Wegs zusammengezählt."
+          },
+          "doubling": {
+            "title": "Vier Runden Verdoppeln",
+            "setting": "Kein Verlust durch Zufall, das Fenster nach 230 ms.",
+            "reads": "Nach 1 + 2 + 4 + 8 Antworten steht das Fenster auf 16.",
+            "why": "Prüft, dass das Fenster mit jeder Antwort um 1 wächst."
+          },
+          "halving": {
+            "title": "Der erste Rückschlag",
+            "setting": "Die Anfangseinstellung, das Fenster gleich nach dem ersten Fall.",
+            "reads": "Es waren 32 Stücke unterwegs, eines wird gerade bestätigt: die Hälfte von 31 ist 15.5.",
+            "why": "Prüft, was der Absender tut, wenn ein Stück fehlt."
+          },
+          "backoff": {
+            "title": "Kein Weg führt durch",
+            "setting": "Beide Leitungen nach A durchtrennt, der vierte Versuch.",
+            "reads": "Gewartet wird 100, 200 und 400 ms, zusammen 700 ms.",
+            "why": "Prüft, dass sich die Wartezeit jedes Mal verdoppelt."
+          },
+          "in_pieces": {
+            "title": "Nur das Fehlende noch einmal",
+            "setting": "2 % Verlust durch Zufall.",
+            "reads": "Von Hand ausgerechnet: im Mittel 146.94 Sendungen.",
+            "why": "Prüft den Aufwand, wenn jedes Stück für sich zählt.",
+            "step": "Die Quelle nennt die Wahrscheinlichkeit, dass ein Stück beim k-ten Versuch ankommt. Jeder Versuch wird mit seiner Wahrscheinlichkeit malgenommen, alles zusammengezählt und mal 144 gerechnet."
+          },
+          "whole": {
+            "title": "Immer wieder das ganze Bild",
+            "setting": "Wieder 2 % Verlust durch Zufall.",
+            "reads": "Von Hand ausgerechnet: im Mittel 2641 Stücke.",
+            "why": "Prüft, was die Nummern ersparen.",
+            "step": "Dass alle 144 Stücke zugleich durchkommen, ist 144-mal 0.98 miteinander malgenommen, also 5.5 %. Mit dieser Wahrscheinlichkeit wird gerechnet wie beim einzelnen Stück."
+          }
+        }
+      },
+      "symbols": {
+        "packets_t": "Zeit",
+        "packets_h": "Hinweg eines Stücks",
+        "packets_T0": "erste Wartezeit, 100",
+        "packets_k": "Zahl der Versuche",
+        "packets_q": "Wahrscheinlichkeit, dass das ganze Bild durchkommt",
+        "packets_N": "Stücke des Bildes, 144",
+        "packets_p": "Anteil der Stücke, die durch Zufall verloren gehen",
+        "packets_W": "Fenster: so viele Stücke dürfen ohne Antwort unterwegs sein",
+        "packets_T": "Umlaufzeit: hin mit dem Stück, zurück mit der Antwort",
+        "packets_F": "Stücke, die gerade ohne Antwort unterwegs sind",
+        "packets_A": "Sendungen im Mittel, wenn nur Fehlendes noch einmal geht",
+        "packets_B": "gesendete Stücke im Mittel, wenn das ganze Bild noch einmal geht"
+      }
+    }
+  }
+}

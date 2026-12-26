@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "concerthall": {
+      "at": {
+        "hall": "Auf der Bühne klatscht jemand einmal. Bei Ihnen kommt zuerst der Schall an, der geradeaus fliegt. Kurz darauf folgt derselbe Klatscher noch einmal von den Wänden und von der Decke, und danach so viele Rückwürfe, dass sie zum Nachhall verschmelzen.",
+        "you": "Wählen Sie einen Saal oder stellen Sie Grösse, Nachhall und Ihren Platz selbst ein. Welche Wände antworten innerhalb von 80 ms? Und wie bringen Sie die Rückwand dazu, ein Echo zu werfen? Zu hören ist hier nichts, die Seite rechnet nur."
+      },
+      "view_hall": "Ein Saal von oben mit den Wegen des Schalls von der Bühne über vier Wände zum Platz, darunter Balken für die Ankunft von fünf Rückwürfen",
+      "view_width": "Verspätung der beiden Seitenwände je nach Breite des Saals",
+      "scene": {
+        "early": "früh",
+        "late": "spät",
+        "axis": "ms nach dem direkten Schall"
+      },
+      "chart": {
+        "far": "ferne Seitenwand",
+        "near": "nahe Seitenwand",
+        "delay": "Verspätung, ms",
+        "width": "Breite des Saals, m"
+      },
+      "sweet": {
+        "answer": "Wenn er spät kommt und allein heraussticht. Vorne im ersten Saal, 5 m vor der Bühne, kommt die Rückwand erst nach 218 ms zurück. Trotzdem ist es im Modell kein Echo: Der Nachhall, der dann noch folgt, ist 17 dB lauter und deckt sie zu. Erst wenn eine gekrümmte Wand den Schall bündelt, ragt sie heraus. Oder wenn man den Saal stark dämpft: Klingt er nur noch 0.6 s nach, ist zu wenig Nachhall da, der sie zudeckt. Bleibt die Rückwand dabei hart, wird dieselbe flache Wand zum Echo.",
+        "sides": "Ein schmaler Saal hat einen Vorteil: Seine Seitenwände antworten früh. Im ersten Saal kommt die ferne Wand nach 28 ms. Wäre er 38 m breit, käme sie nach mehr als 80 ms.",
+        "caption": "Wie spät die Seitenwände antworten, wenn man den ersten Saal breiter macht und 20 m vor der Bühne sitzt. Die Punkte sind der Saal, wie er ist; im gefärbten Streifen ist der Rückwurf früh.",
+        "same": "Die Klarheit C₈₀ merkt davon nichts: Der schmale Saal hat −0.4 dB, der breite 0.1 dB. Sie zählt nur, wann der Schall kommt, nicht woher. Dabei macht früher Schall von der Seite die Klangquelle breiter, und das gilt als entscheidend für gute Säle. Fachleute messen ihn darum mit einer eigenen Zahl, die diese Seite nicht berechnet."
+      },
+      "model": {
+        "walls": "Schall fliegt 343 m in einer Sekunde. Der Weg über eine Wand ist länger als der gerade, also kommt der Rückwurf später an, und weil sich der Schall unterwegs verteilt, auch leiser.",
+        "delay": "So viel später kommt ein Rückwurf an: der Umweg geteilt durch die Schallgeschwindigkeit. 80 ms sind 27.4 m Umweg.",
+        "early": "Alle Punkte, über die der Umweg genau 27.4 m beträgt, liegen auf einer Ellipse um Bühne und Platz. Sie ist im Bild gestrichelt. Reicht eine Wand in sie hinein, antwortet sie früh.",
+        "late": "Was früh kommt, trennt das Ohr bei Musik kaum vom direkten Schall; es macht den Klang voller. Der späte Schall ist deshalb nicht schlecht: Aus vielen dichten Rückwürfen wird der Nachhall, der einen einhüllt. Ein guter Saal braucht beides.",
+        "clarity": "Die Klarheit vergleicht beides: den Schall der ersten 80 ms, den direkten mitgezählt, mit allem späteren. Bei 0 dB sind sie gleich stark. Für Konzertsäle empfiehlt der Akustiker Michael Barron −2 bis +2 dB.",
+        "eighty": "Die 80 ms sind keine scharfe Grenze im Ohr. Sie sind eine Übereinkunft, ein brauchbarer Mittelwert für Orchestermusik. Bei Sprache hört man ein Echo schon ab etwa 50 ms, bei Musik ab etwa 100 ms.",
+        "albert": "Ein berühmtes Echo hatte die Royal Albert Hall in London: Ihre grosse gewölbte Kuppel bündelte den Schall und warf ihn etwa 170 ms später zurück, nach 58 m Umweg. Schluckendes Material und 134 aufgehängte Schalen haben es weitgehend beseitigt.",
+        "to_precedence": "Zwei gleiche Schalle kurz nacheinander, und was das Ohr daraus macht:",
+        "to_reverb": "Wie lange ein Raum nachklingt, und warum:",
+        "to_echo": "Ein Echo, das wirklich spät kommt:"
+      },
+      "computed": {
+        "mirror": "Eine flache Wand wirft den Schall so zurück, als käme er von einem Spiegelbild der Bühne hinter ihr. Der Weg eines Rückwurfs ist darum eine gerade Linie von diesem Spiegelbild zum Platz. Gerechnet werden die ersten Rückwürfe von vier Wänden und der Decke, in einem Saal wie einer Schachtel.",
+        "barron": "Früh und spät nach Barrons Formeln, gemessen am direkten Schall in 10 m Abstand. Sie brauchen nur Rauminhalt, Nachhallzeit und Abstand. Bei 212 Messungen in 19 Sälen lag die Klarheit aus diesen Formeln im quadratischen Mittel um 1.4 dB daneben.",
+        "stands_out": "Oben der Pegel eines Rückwurfs, unten der Nachhall, der nach der Zeit t noch kommt, beide gegen den direkten Schall. In der Nachhallzeit fällt der Nachhall um 60 dB. Barrons gerundete Zahl 1.11 macht daraus 60.3 dB, und damit rechnet die Seite.",
+        "own_rule": "Ein Echo nennt diese Seite einen Rückwurf, der mindestens 100 ms nach dem direkten Schall kommt und lauter ist als aller Nachhall, der dann noch folgt. Die 100 ms sind der übliche Richtwert für Musik. Die zweite Bedingung ist eine Festlegung dieser Seite, kein Messwert.",
+        "good": "Was gut klingt, sagt keine dieser Zahlen allein. Barron fand Zuhörer, die viel Nachhall mögen, andere, die Nähe wollen, und wieder andere, denen Klarheit am wichtigsten ist.",
+        "left_out": "Nicht im Modell: der Boden und die Sitze, Balkone, Rückwürfe über mehrere Wände als eigene Balken, was die fünf Flächen schlucken, tiefe und hohe Töne und wohin die Instrumente strahlen. Bündelt die Rückwand, zählt das weder in der Klarheit noch in der Lautstärke mit."
+      },
+      "symbols": {
+        "ti": "Verspätung des Rückwurfs",
+        "ri": "Weg des Rückwurfs",
+        "r": "gerader Weg von der Bühne zum Platz",
+        "c": "Schallgeschwindigkeit, 343 m/s",
+        "C80": "Klarheit",
+        "d": "direkter Schall, gegen den in 10 m Abstand",
+        "er": "Rückwürfe bis 80 ms, ebenso gemessen",
+        "l": "Schall nach 80 ms, ebenso gemessen",
+        "lg": "Logarithmus zur Basis 10",
+        "e": "alle Rückwürfe zusammen",
+        "T": "Nachhallzeit, bis der Schall um 60 dB gefallen ist",
+        "V": "Rauminhalt des Saals",
+        "Li": "Pegel des Rückwurfs gegen den direkten Schall",
+        "g": "Bündelung, nur bei der Rückwand",
+        "N": "Nachhall, der noch kommt, gegen den direkten Schall",
+        "t": "Zeit nach dem direkten Schall"
+      },
+      "play": {
+        "title": "Der Saal",
+        "hint": "Ein Klatscher auf der Bühne, 25-mal verlangsamt.",
+        "narrow": "Schmaler Saal",
+        "chamber": "Kammersaal",
+        "wide": "Breiter Saal",
+        "curved": "Gekrümmte Rückwand",
+        "damped": "Gedämpfter Saal",
+        "caption": "Oben der Saal von oben: links der Punkt ist die Bühne, der Ring Ihr Platz. In der gestrichelten Ellipse kommt der Schall innerhalb von 80 ms zurück. Unten, was wann ankommt, mit den Nummern der Tabelle; die Decke, Nummer 5, fehlt im Plan. Der dicke Balken bei 0 ist der direkte Schall, die graue Fläche der Nachhall, der noch kommt.",
+        "seat_m": "Platz vor der Bühne",
+        "seat_m_hint": "Abstand von der Bühne in der Länge des Saals. Der Platz liegt ein Sechstel der Breite neben der Mitte.",
+        "width_m": "Breite",
+        "width_m_hint": "Von Seitenwand zu Seitenwand. Der erste Saal ist so gross wie der Grosse Saal des Wiener Musikvereins.",
+        "length_m": "Länge",
+        "length_m_hint": "Von der Wand hinter der Bühne bis zur Rückwand. Der hinterste Platz ist 2 m vor der Rückwand.",
+        "height_m": "Höhe",
+        "height_m_hint": "Vom Boden bis zur Decke. Bühne und Ohr sind 1.2 m über dem Boden.",
+        "reverb_s": "Nachhallzeit",
+        "reverb_s_hint": "So lange dauert es, bis der Schall um 60 dB gefallen ist. Für Konzertsäle empfiehlt Barron 1.8 bis 2.2 s.",
+        "focus_db": "Bündelung der Rückwand",
+        "focus_db_hint": "0 dB ist eine flache Wand. Eine gekrümmte sammelt den Schall, ihr Rückwurf ist um so viel lauter.",
+        "clarity": "Klarheit C₈₀",
+        "clarity_note": "Empfohlen: −2 bis +2 dB.",
+        "early": "Früher Schall",
+        "early_note": "Anteil der ersten 80 ms an allem Schall.",
+        "strength": "Lautstärke G",
+        "strength_note": "Gegen den direkten Schall in 10 m Abstand; empfohlen über 0 dB.",
+        "loner": "Später Rückwurf",
+        "loner_note": "Der auffälligste nach 100 ms, gegen den Nachhall, der dann noch kommt. Über 0 dB: Echo.",
+        "table": {
+          "wall": "Wand",
+          "counts": "zählt als"
+        },
+        "walls": {
+          "front": "Vorderwand",
+          "near": "nahe Seite",
+          "far": "ferne Seite",
+          "back": "Rückwand",
+          "ceiling": "Decke"
+        },
+        "kinds": {
+          "early": "früh",
+          "late": "spät",
+          "echo": "Echo"
+        },
+        "status": {
+          "echo": "Echo: {{wall}}, {{ms}} ms nach dem direkten Schall und lauter als aller Nachhall, der dann noch kommt.",
+          "blurred": "Der Nachhall überwiegt: Die Klarheit liegt unter den empfohlenen −2 dB.",
+          "balanced": "Ausgewogen: Die Klarheit liegt zwischen −2 und +2 dB, wie für Konzertsäle empfohlen.",
+          "clear": "Sehr klar: Die Klarheit liegt über +2 dB. Der frühe Schall überwiegt, der Nachhall hüllt weniger ein."
+        }
+      }
+    },
+    "checks": {
+      "cases": {
+        "concerthall": {
+          "albert": {
+            "title": "Royal Albert Hall: ab 17 m unter 0 dB",
+            "setting": "Ein Saal mit 86 650 m³ und 2.4 s Nachhall, Platz 17 m von der Bühne.",
+            "reads": "In diesem Abstand ist aller Schall zusammen so stark wie der direkte in 10 m Abstand.",
+            "why": "Prüft die Lautstärke an einem Ort, den Barron für seine Theorie nennt. Er gibt ganze Meter an, darum sind 3 % erlaubt."
+          },
+          "forty": {
+            "title": "0 dB in 40 m Abstand",
+            "setting": "Ein Saal mit 30 000 m³ und 2 s Nachhall, Platz 40 m von der Bühne.",
+            "reads": "Barrons Grenze für die nötige Lautstärke trifft in 40 m Abstand 0 dB.",
+            "why": "Prüft den Abfall mit dem Abstand weit hinten. Mit überall gleich starkem Nachhall kämen 3.3 dB heraus."
+          },
+          "decay": {
+            "title": "10 dB in den ersten 330 ms",
+            "setting": "Der erste Saal mit 2 s Nachhall.",
+            "reads": "Bei 2 s Nachhall fällt er in 330 ms um 10 dB.",
+            "why": "Prüft, wie schnell der Nachhall im Bild sinkt. Die Quelle rundet, darum sind 2 % erlaubt."
+          },
+          "clarity": {
+            "title": "Klarheit in 20 m Abstand",
+            "setting": "Ein Saal mit 16 000 m³ und 2 s Nachhall, Platz 20 m von der Bühne.",
+            "reads": "Früher Schall durch späten, als Pegel; hier von Hand aus Barrons Formeln gerechnet.",
+            "why": "Prüft, dass der direkte Schall zum frühen zählt. Ohne ihn wären es −1.3 dB."
+          },
+          "ceiling": {
+            "title": "Die Decke antwortet nach 26 ms",
+            "setting": "Decke 10.5 m über den Ohren, Platz 20 m von der Bühne.",
+            "reads": "Der Weg über die Decke ist so lang wie der gerade Weg zum Spiegelbild über ihr; davon geht der direkte Weg ab.",
+            "why": "Prüft das Spiegelbild. Wer die Höhe nur einmal nimmt, erhält 7.5 ms.",
+            "step": "Die Quellen nennen Spiegelbild und Reflexionsgesetz, nicht diesen Weg. Das Spiegelbild liegt 21 m über den Ohren. 20 m und 21 m sind die kurzen Seiten eines rechtwinkligen Dreiecks, die lange misst 29 m. Der Umweg ist also 9 m, geteilt durch 343 m/s."
+          },
+          "ellipse": {
+            "title": "So breit ist die Ellipse",
+            "setting": "Platz 20 m von der Bühne.",
+            "reads": "Die halbe Breite der Ellipse, in der jeder Rückwurf früh ist.",
+            "why": "Prüft die gestrichelte Linie im Bild. Wer 80 ms als ganzen Weg statt als Umweg nimmt, erhält nur 9.4 m.",
+            "step": "Bühne und Platz sind die Brennpunkte. Auf der Ellipse ist der Weg über den Rand überall gleich lang, 20 m plus 343 m/s mal 0.08 s. An der breitesten Stelle sind beide Hälften gleich, und Pythagoras gibt die halbe Breite."
+          }
+        }
+      },
+      "symbols": {
+        "concerthall_r": "gerader Weg von der Bühne zum Platz",
+        "concerthall_T": "Nachhallzeit",
+        "concerthall_V": "Rauminhalt des Saals",
+        "concerthall_G": "Lautstärke gegen den direkten Schall in 10 m Abstand",
+        "concerthall_lg": "Logarithmus zur Basis 10",
+        "concerthall_c": "Schallgeschwindigkeit, 343 m/s",
+        "concerthall_N": "Nachhall, der noch kommt",
+        "concerthall_C80": "Klarheit",
+        "concerthall_d": "direkter Schall",
+        "concerthall_er": "Rückwürfe bis 80 ms",
+        "concerthall_l": "Schall nach 80 ms",
+        "concerthall_t": "Verspätung des Rückwurfs",
+        "concerthall_h": "Höhe der Decke über den Ohren",
+        "concerthall_b": "halbe Breite der Ellipse",
+        "concerthall_a": "halbe Länge der Ellipse"
+      }
+    }
+  }
+}

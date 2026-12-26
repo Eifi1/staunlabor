@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "smog": {
+      "view_scene": "A la izquierda un parque, a la derecha una calle con casas y un coche, bajo el mismo Sol. Debajo de cada lugar, tres barras: ozono, dióxido de nitrógeno y monóxido de nitrógeno.",
+      "view_day": "El ozono a lo largo de todo el día, en el parque y en la calle",
+      "view_nox": "El ozono y el dióxido de nitrógeno según los gases de escape que hay en el aire",
+      "view": {
+        "park": "En el parque",
+        "street": "En la calle",
+        "height": "Altura del Sol"
+      },
+      "chart": {
+        "park": "Ozono en el parque",
+        "street": "Ozono en la calle",
+        "hours": "Hora solar",
+        "both": "Ozono y NO₂ juntos",
+        "ozone": "Ozono",
+        "no2": "NO₂",
+        "nox": "Óxidos de nitrógeno en el aire (ppb)"
+      },
+      "at": {
+        "places": "Un día de junio, un parque y una calle bajo el mismo Sol. En el parque hay más ozono en el aire que junto a los coches, aunque los gases de escape salen de allí.",
+        "page": "En esta página usted deja correr el día, manda más o menos coches por la calle y pone nubes delante del Sol."
+      },
+      "play": {
+        "title": "Un día en el parque y en la calle",
+        "hint": "Deje correr el día, una hora por segundo. Pasada la medianoche vuelve a empezar, hasta que usted lo pare.",
+        "caption": "Los números son ppb: tantas de cada mil millones de moléculas de aire. La barra se llena con 100, el número sigue.",
+        "chart_caption": "El punto es la hora actual. En el modelo la calle tiene todo el día los mismos gases de escape en el aire.",
+        "traffic": "¿Cuánto tráfico?",
+        "little": "Poco",
+        "much": "Mucho",
+        "jam": "Muchísimo",
+        "hour": "Hora solar",
+        "hour_hint": "A las 12 el Sol está en lo más alto. El día calculado es el 21 de junio a 47° de latitud norte.",
+        "nox": "Óxidos de nitrógeno en la calle",
+        "nox_hint": "NO y NO₂ juntos. En el año 2000 la media anual fue de 210 ppb en una gran calle de Londres, 59 en el jardín de una plaza en pleno centro y 9,4 en el campo. El parque tiene aquí siempre 5.",
+        "sun": "Luz solar",
+        "sun_hint": "100 % es un cielo despejado. Cuantas más nubes, menos luz pasa.",
+        "region": "Ozono que trae el aire",
+        "region_hint": "El ozono que tendría el aire de la región sin gases de escape en el lugar. En días de smog es mucho; un estudio de Londres contó como episodios de ozono los días con más de 50 ppb de ozono y NO₂ juntos.",
+        "ozone_park": "Ozono en el parque",
+        "ozone_street": "Ozono en la calle",
+        "both_park": "Ozono y NO₂ en el parque",
+        "both_street": "Ozono y NO₂ en la calle",
+        "splits": "Veces que la luz partiría un NO₂",
+        "status": {
+          "even": "En ambos lugares hay el mismo ozono en el aire: {{park}} ppb.",
+          "dark": "Sin luz solar quedan {{park}} ppb de ozono en el parque y {{street}} ppb en la calle.",
+          "less": "{{park}} ppb de ozono en el parque, {{street}} ppb en la calle. Allí el resto está en el NO₂."
+        }
+      },
+      "model": {
+        "intro": "Del tubo de escape sale sobre todo monóxido de nitrógeno, NO. Cuando se encuentra con el ozono, le quita un átomo de oxígeno: el NO y el ozono se convierten en dióxido de nitrógeno, NO₂, y oxígeno común. La luz solar lo invierte. Parte el NO₂, y el átomo de oxígeno libre forma ozono nuevo con el oxígeno del aire.",
+        "balance": "Las dos cosas ocurren sin parar. A los pocos minutos se forma tanto ozono como quita el NO. Esta relación lleva el nombre de Philip Leighton. Más luz sube el ozono, más NO lo baja.",
+        "sum": "Ninguna de las dos reacciones cambia la suma de ozono y NO₂. Desaparece una molécula de ozono y aparece una de NO₂, y al revés. La suma es lo que trae el aire de la región más cerca de una décima parte de los óxidos de nitrógeno del lugar. Así se midió en Londres y sus alrededores.",
+        "smog": "El ciclo por sí solo no hace smog, solo lleva el ozono de un lado a otro. Se forma ozono nuevo cuando en el aire hay también compuestos orgánicos volátiles, por ejemplo de disolventes, gasolina o bosques. Con luz solar vuelven a hacer NO₂ del NO sin gastar ozono. Eso tarda de horas a días. Esta página no lo calcula: el resultado lo ajusta usted.",
+        "afternoon": "En el modelo la calle tiene más ozono a mediodía, cuando la luz es más fuerte. En la realidad los valores son máximos más tarde: la Agencia de Medio Ambiente de Baviera habla de entre las 13 y las 19 horas. Hasta entonces se forma ozono nuevo."
+      },
+      "computed": {
+        "root": "Si se conocen las sumas, queda una incógnita: el ozono. Es la solución positiva de una ecuación de segundo grado. No hacen falta pasos de tiempo.",
+        "light": "Cuántas veces parte la luz una molécula de NO₂ se deduce de la radiación solar. La fórmula se ajustó a mediciones de 1994 a 2008. A mediodía, con cielo despejado, llegan al suelo 944 W/m², y un NO₂ se parte de media a los 1,7 minutos, es decir, 34 veces por hora.",
+        "sun": "La altura del Sol se deduce de la latitud, la fecha y la hora. A mediodía son 66°.",
+        "settled": "El equilibrio se alcanza pronto. Si a mediodía se mezclan 80 ppb de óxidos de nitrógeno recientes con aire que lleva 60 ppb de ozono, a los 10 s quedan 47 ppb de ozono, al minuto 28, a los dos minutos 26 y al final 25. Por eso la página solo calcula el equilibrio.",
+        "assumed": "Se suponen 25 °C a todas horas, 5 ppb de óxidos de nitrógeno en el parque y los mismos gases de escape en la calle de día y de noche. Que una décima parte de los óxidos de nitrógeno se añada a la suma es una media de seis puntos de medición.",
+        "left_out": "No se calcula que el suelo y las hojas absorben ozono ni que el viento trae y mezcla aire. Por eso de noche el ozono baja también entre el verde, más que aquí. Y si de noche escasean a la vez el ozono y el NO, tardan horas en encontrarse. Entonces la página solo muestra hacia dónde va todo."
+      },
+      "sweet": {
+        "answer": "En el campo faltan los gases de escape recientes que quitan el ozono. En la calle, buena parte está en el NO₂. En el modelo, a mediodía hay 57 ppb de ozono en el aire del parque y 25 en la calle con mucho tráfico. Si se cuenta también el NO₂, los dos lugares se parecen: 60,5 y 68 ppb.",
+        "caption": "A la hora y con la luz que ha elegido: cuantos más gases de escape, más ozono pasa a NO₂. La suma sube solo despacio. La línea vertical es su calle.",
+        "sun": "Solo el Sol recupera el ozono del NO₂. De noche el NO sigue quitándolo hasta que uno de los dos se agota. En la calle con mucho tráfico se agota, en el modelo, el ozono; en el parque quedan 56 ppb. Con poco tráfico quedan 42 también en la calle.",
+        "country": "Cuando el viento se lleva el aire de la ciudad, los gases de escape se diluyen y la luz convierte el NO₂ otra vez en ozono. Por el camino se añade ozono nuevo. Por eso el smog de verano está más bien en el campo que donde nacen sus ingredientes.",
+        "measured": "En los valores máximos la diferencia medida es menor que aquí en el modelo. En 2025 fueron de 131 y 135 µg/m³ en las dos estaciones suizas junto a calles urbanas, y de 146 a 163 en las cuatro rurales por debajo de 1000 m y lejos de autopistas. Lejos del tráfico fueron igual de altos también en la ciudad: 148 en Zúrich, 185 en Lugano. Cuenta, pues, más la cercanía del tráfico que la ciudad o el campo. Son valores que en el mes con más ozono solo se superaron el 2 % del tiempo. 1 ppb de ozono equivale a unos 2 µg/m³.",
+        "shield": "Muy arriba, el mismo gas protege:"
+      },
+      "symbols": {
+        "O3": "ozono en el aire",
+        "NO2": "dióxido de nitrógeno en el aire",
+        "NO": "monóxido de nitrógeno en el aire",
+        "j": "parte de las moléculas de NO₂ que la luz parte en un segundo",
+        "k": "rapidez con que reaccionan el NO y el ozono, 0,000426 a 25 °C",
+        "R": "ozono que trae el aire de la región",
+        "N": "óxidos de nitrógeno del lugar, NO y NO₂ juntos",
+        "x": "el ozono buscado",
+        "S": "suma de ozono y NO₂",
+        "a": "relación entre las dos reacciones",
+        "G": "luz solar sobre suelo horizontal",
+        "B1": "número ajustado, 1,47·10⁻⁵",
+        "B2": "número ajustado, 4,84·10⁻⁹",
+        "s": "parte de la luz solar que dejan pasar las nubes, de 0 a 1",
+        "G0": "número de la fórmula de Haurwitz para el cielo despejado, 1098",
+        "h": "altura del Sol sobre el horizonte",
+        "phi": "latitud, 47°",
+        "delta": "distancia del Sol al ecuador celeste, 23,44°",
+        "tau": "ángulo que ha girado la Tierra desde mediodía, 15° por hora"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smog": {
+          "forty": {
+            "title": "Media anual de Londres con 40 ppb de óxidos de nitrógeno: de 10 a 15 ppb de ozono",
+            "setting": "40 ppb de óxidos de nitrógeno, 35,7 ppb de la región, 16,7 % de luz solar.",
+            "reads": "El ozono en la calle.",
+            "why": "Los autores calcularon para Londres el mismo equilibrio con sus propios números. Se compara con el centro, 12,5; esta página da 11,8 ppb."
+          },
+          "level": {
+            "title": "Tanto ozono como NO₂ con 25 ppb de óxidos de nitrógeno",
+            "setting": "25 ppb de óxidos de nitrógeno, 31,1 ppb de la región, 22,5 % de luz solar.",
+            "reads": "El ozono dividido por el NO₂ en la calle.",
+            "why": "Así fue en noviembre de 1998 y 1999 en seis lugares de Londres y alrededores, «más o menos» a 25 ppb. Esta página da 0,91, pero calcula con 25 °C."
+          },
+          "halves": {
+            "title": "Tanto NO como NO₂ con 60 ppb de óxidos de nitrógeno",
+            "setting": "60 ppb de óxidos de nitrógeno, 31,1 ppb de la región, 22,5 % de luz solar.",
+            "reads": "El NO dividido por el NO₂ en la calle.",
+            "why": "El segundo punto de cruce de las mismas mediciones de Londres, «más o menos» a 60 ppb. Esta página da 0,99."
+          },
+          "splits": {
+            "title": "A mediodía la luz parte un NO₂ 34,4 veces por hora",
+            "setting": "Las 12, hora solar, cielo despejado.",
+            "reads": "Cuántas veces por hora partiría la luz un NO₂.",
+            "why": "Comprueba el camino de la altura del Sol a la partición.",
+            "step": "El 21 de junio el Sol está a mediodía a 47 − 23,44 = 23,56° del cenit. La fórmula de Haurwitz da para ello la luz en el suelo, y la curva ajustada, las particiones por segundo. Por 3600 son las de una hora."
+          },
+          "exhaust": {
+            "title": "Los gases de escape recientes dejan 25,5 ppb a mediodía",
+            "setting": "80 ppb de óxidos de nitrógeno, 60 ppb de la región, las 12, cielo despejado.",
+            "reads": "El ozono en la calle.",
+            "why": "Comprueba la solución de la ecuación de segundo grado por otro camino.",
+            "step": "Se empieza con 60 ppb de ozono, 72 ppb de NO y 8 ppb de NO₂. Después las dos reacciones corren un cuarto de hora en pasos de una vigésima de segundo, hasta que ya nada cambia."
+          },
+          "night": {
+            "title": "De noche quedan 24 ppb de ozono junto a 40 ppb de óxidos de nitrógeno",
+            "setting": "Las 0 horas, 40 ppb de óxidos de nitrógeno, 60 ppb de la región.",
+            "reads": "El ozono en la calle.",
+            "why": "Comprueba el caso sin luz, en el que el NO y el ozono no perduran juntos.",
+            "step": "Nueve décimas partes de los óxidos de nitrógeno llegan como NO, es decir, 36 ppb. Cada una quita una molécula de ozono: 60 − 36 = 24."
+          }
+        }
+      },
+      "symbols": {
+        "smog_t": "tiempo",
+        "smog_O3": "ozono en el aire",
+        "smog_NO2": "dióxido de nitrógeno en el aire",
+        "smog_NO": "monóxido de nitrógeno en el aire",
+        "smog_j": "parte de las moléculas de NO₂ que la luz parte en un segundo",
+        "smog_k": "rapidez con que reaccionan el NO y el ozono, 0,000426 a 25 °C",
+        "smog_R": "ozono que trae el aire de la región",
+        "smog_N": "óxidos de nitrógeno del lugar, NO y NO₂ juntos",
+        "smog_S": "suma de ozono y NO₂",
+        "smog_G": "luz solar sobre suelo horizontal",
+        "smog_B1": "número ajustado, 1,47·10⁻⁵",
+        "smog_B2": "número ajustado, 4,84·10⁻⁹",
+        "smog_G0": "número de la fórmula de Haurwitz para el cielo despejado, 1098",
+        "smog_h": "altura del Sol sobre el horizonte",
+        "smog_phi": "latitud, 47°",
+        "smog_delta": "distancia del Sol al ecuador celeste, 23,44°"
+      }
+    }
+  }
+}

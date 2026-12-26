@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "mpemba": {
+      "at": {
+        "freezer": "Zwei gleiche Gläser stehen in einem Gefrierfach, in beiden gleich viel Wasser. Das eine wurde heiss eingefüllt, das andere kalt. Welches gefriert zuerst? Der eine Versuch sagt: das heisse. Der nächste sagt: das kalte.",
+        "clocks": "Drei Stoppuhren laufen mit. Die erste hält an, wenn das Wasser 0 °C erreicht, die zweite beim ersten Eis, die dritte, wenn alles Eis ist. «Gefroren» kann jede davon meinen.",
+        "model": "Es ist ein Rechenmodell, kein Film eines Versuchs. Die Gläser sind so gross wie die in einer Messung von 2016. Bei welcher Temperatur das Eis beginnt, wird für jedes Glas ausgelost."
+      },
+      "view_scene": "Zwei Gläser auf Schaumstoff im Gefrierfach, links das heiss gestartete, rechts das kalt gestartete, darunter ihre Temperaturen",
+      "view_chart": "Temperatur beider Gläser über der Zeit, vom Einfüllen bis alles Eis ist",
+      "view_board": "Wer in den bisherigen Versuchen zuerst Eis hatte und wer zuerst ganz gefroren war",
+      "view_start": "Wie viel länger das Durchfrieren dauert als ab 35 °C, über der Starttemperatur, für drei Gläser",
+      "scene": {
+        "hot": "heiss gestartet",
+        "cold": "kalt gestartet",
+        "ice": "Eis",
+        "caption": "Das Eis ist als Schicht von oben gezeichnet. Gerechnet ist nur sein Anteil, nicht seine Form."
+      },
+      "clocks": {
+        "caption": "Stoppuhren, in Minuten",
+        "hot": "heiss",
+        "cold": "kalt",
+        "winner": "zuerst",
+        "zero": "0 °C erreicht",
+        "first": "erstes Eis",
+        "solid": "alles Eis"
+      },
+      "chart": {
+        "hours": "Stunden",
+        "caption": "Ein Punkt zeigt das erste Eis, ein Quadrat das Ende des Gefrierens. Mit dem ersten Eis springt die Temperatur auf 0 °C. Gestrichelt ist die Luft im Gefrierfach."
+      },
+      "board": {
+        "caption": "Gespielte Versuche: {{played}}. Erstes Eis beim heissen Wasser: {{first}}-mal. Ganz gefroren zuerst das heisse: {{solid}}-mal."
+      },
+      "start": {
+        "percent": "Dauer, in % länger als ab 35 °C",
+        "celsius": "Starttemperatur, in °C",
+        "lid": "Deckel, gedämmt",
+        "glass": "offen, Glas",
+        "foam": "offen, gedämmt",
+        "caption": "Ohne Unterkühlung, bei −18 °C. Unter null heisst: schneller ganz gefroren als Wasser, das mit 35 °C beginnt."
+      },
+      "play": {
+        "title": "Drei Stoppuhren für zwei Gläser",
+        "hint": "Spielen Sie mehrere Versuche hintereinander. Legen Sie dann einen Deckel auf, oder stellen Sie die Unterkühlung auf 0 K.",
+        "next": "Nächster Versuch",
+        "all": "Alle 20",
+        "lid": "Deckel",
+        "lid_open": "offen",
+        "lid_on": "mit Deckel",
+        "wall": "Wärme durch die Wand",
+        "wall_hint": "0 heisst: rundum gut gedämmt. 4.5 passt zum Glas in der Messung von 2016.",
+        "hot": "Heisses Wasser",
+        "cold": "Kaltes Wasser",
+        "air": "Gefrierfach",
+        "below": "Unterkühlung höchstens",
+        "below_hint": "So weit unter 0 °C kann das Wasser flüssig bleiben. Jedes Glas zieht seinen Wert dazwischen, jeder ist gleich wahrscheinlich. Das ist eine Annahme.",
+        "chance_first": "Chance: heiss hat zuerst Eis",
+        "chance_solid": "Chance: heiss ist zuerst ganz Eis",
+        "lost_hot": "Heiss: verdunstet bis 0 °C",
+        "lost_cold": "Kalt: verdunstet bis 0 °C",
+        "status": {
+          "running": "Versuch {{run}} von {{runs}}: Die Uhren laufen.",
+          "hot_hot": "Versuch {{run}} von {{runs}}: Das heisse Wasser hat zuerst Eis, und es ist zuerst ganz gefroren.",
+          "hot_cold": "Versuch {{run}} von {{runs}}: Das heisse Wasser hat zuerst Eis. Zuerst ganz gefroren ist das kalte.",
+          "cold_hot": "Versuch {{run}} von {{runs}}: Das kalte Wasser hat zuerst Eis. Zuerst ganz gefroren ist das heisse.",
+          "cold_cold": "Versuch {{run}} von {{runs}}: Das kalte Wasser hat zuerst Eis, und es ist zuerst ganz gefroren."
+        }
+      },
+      "model": {
+        "intro": "Das heisse Wasser muss erst so kalt werden, wie das kalte am Anfang war. Bis dahin hat das kalte einen Vorsprung. Aufholen kann das heisse nur, wenn sich unterwegs etwas geändert hat, zum Beispiel die Menge des Wassers.",
+        "cooling": "Ein Glas verliert Wärme an die kältere Luft, durch die Oberfläche und durch die Wand, und mit dem Wasser, das verdunstet. Jede verlorene Wärme senkt die Temperatur.",
+        "evaporation": "Je wärmer das Wasser, desto mehr Dampf steht über ihm und desto schneller verdunstet es. Am Ende fehlen dem heissen Glas 12 % seines Wassers, dem kalten 5 %, wenn beide offen und gedämmt sind und bei 0 °C zu gefrieren beginnen. Mit Deckel verdunstet im Modell nichts.",
+        "chance": "Bei 0 °C gefriert Wasser meist noch nicht. Es kühlt weiter ab, bis irgendwo ein erster Eiskristall entsteht. Bei welcher Temperatur das geschieht, wechselt von Glas zu Glas. Hier wird sie ausgelost, für beide Gläser nach derselben Regel.",
+        "first": "Mit dem ersten Eis wird Wärme frei, und das Wasser springt auf 0 °C zurück. Nach 8 K Unterkühlung ist dann ein Zehntel schon Eis.",
+        "solid": "Der Rest gefriert so schnell, wie bei 0 °C Wärme abfliesst. Weniger Wasser ist schneller fertig. Das Gefrieren selbst braucht so viel Wärmeabgabe wie das Abkühlen von 80 auf 0 °C.",
+        "measured": "Burridge und Linden haben 2016 drei Gläser mit je 400 g Wasser bei −18 °C gemessen: 6397 s von 21.8 auf 0 °C, 9504 s von 57.3 °C, 10 812 s von 84.7 °C. Zwei Zahlen im Modell sind so gewählt, dass es alle drei Zeiten auf 5 % genau trifft.",
+        "left_out": "Nicht gerechnet sind: dass Eis das Wasser darunter dämmt, dass sich im Glas warme und kalte Schichten bilden, dass heisses Wasser das Gefrierfach aufwärmt oder den Reif unter sich schmilzt. Das Modell verfehlt die gemessenen Zeiten um bis zu 4 %. Der Vorsprung, den das heisse Wasser hier ohne Unterkühlung hat, beträgt nur 1.6 %. Bewiesen ist er damit nicht."
+      },
+      "computed": {
+        "steps": "Gerechnet wird in 240 gleichen Schritten von y, nicht der Zeit. Mit Deckel ergibt das genau Newtons Abkühlungsgesetz.",
+        "draws": "Die Chancen zählen alle Paare von Gefriertemperaturen, 200 für jedes Glas. Die 20 Versuche einer Reihe sind ausgelost."
+      },
+      "sweet": {
+        "answer": "Manchmal, und es kommt darauf an, was «gefroren» heisst. Bis 0 °C ist in diesem Modell immer das kalte Wasser schneller. Beim ersten Eis entscheidet der Zufall: Mit den Werten am Anfang gewinnt das heisse etwa jeden dritten Versuch.",
+        "water": "Ganz gefroren kann das heisse zuerst sein, weil es weniger geworden ist. Beginnen beide bei 0 °C zu gefrieren, ist Wasser ab 90 °C nach 1146 Minuten fertig, Wasser ab 35 °C nach 1164. Das sind 18 Minuten in 19 Stunden. Mit Deckel ist das heisse 216 Minuten später dran. Und offen gewinnt es nur, weil das kalte mit 35 °C schon lauwarm beginnt: Ab 20 °C wäre das kalte im Modell 22 Minuten vor dem heissen fertig.",
+        "history": "Der Schüler Erasto Mpemba aus Tansania bemerkte 1963, dass seine heiss eingefüllte Eismischung zuerst gefror. Mit dem Physiker Denis Osborne veröffentlichte er 1969 Messungen: 30 Minuten bis zum Gefrieren ab 90 °C, 100 Minuten ab 20 °C. So gross hat es laut Burridge und Linden niemand mehr gemessen. Ihr Schluss: Es gibt keinen brauchbaren Beleg für den Effekt. Ein Thermometer, das 1 cm falsch sitzt, genügt, um ihn vorzutäuschen.",
+        "open": "Entschieden ist der Streit nicht. James Brownridge liess heisses Wasser 28-mal in 28 Versuchen zuerst gefrieren. Dafür hatte er zwei Röhrchen ausgesucht, von denen das eine im Mittel bei etwa 5.5 K höherer Temperatur gefror. 2025 berichtete er mit anderen, dass in einem Gefrierfach voller Eiskeime heisses Wasser später zu gefrieren beginnt und dann doch schneller und tiefer gefriert.",
+        "supercooling": "Warum Wasser unter null flüssig bleibt:",
+        "coffee": "Noch ein Wettlauf zweier Becher:"
+      },
+      "symbols": {
+        "Q": "Wärme, die das Glas pro Sekunde verliert",
+        "G": "Wärme pro Sekunde und Grad Unterschied, durch Oberfläche und Wand",
+        "T": "Temperatur des Wassers",
+        "TL": "Temperatur der Luft im Gefrierfach",
+        "Lv": "Wärme, die ein Kilogramm beim Verdunsten mitnimmt",
+        "mdot": "Wasser, das pro Sekunde verdunstet",
+        "m": "Masse des Wassers im Glas",
+        "c": "Wärme, um ein Kilogramm Wasser um ein Grad zu erwärmen",
+        "t": "Zeit",
+        "beta": "wie schnell der Dampf von der Oberfläche wegkommt",
+        "A": "Wasseroberfläche",
+        "rho": "Dampf in einem Kubikmeter gesättigter Luft",
+        "x": "Anteil, der sofort Eis ist",
+        "dT": "Unterkühlung unter 0 °C",
+        "L": "Wärme, die beim Gefrieren eines Kilogramms frei wird",
+        "te": "Dauer vom ersten Eis bis alles Eis ist",
+        "Q0": "Wärme, die bei 0 °C pro Sekunde abfliesst",
+        "m0": "Wasser, das bei 0 °C pro Sekunde verdunstet",
+        "y": "Logarithmus des Abstands zur Luft"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mpemba": {
+          "measured_cold": {
+            "title": "Die Messung ab 21.8 °C",
+            "setting": "Kaltes Wasser 21.8 °C, Gefrierfach −18 °C, offen, Glaswand 4.5 W/(m²·K).",
+            "reads": "Gemessene Zeit bis 0 °C.",
+            "why": "Prüft das Abkühlen gegen eine Messung, an die zwei Zahlen des Modells angepasst sind. Es zeigt, dass das Modell ihr folgen kann, nicht dass es sie voraussagt."
+          },
+          "measured_hot": {
+            "title": "Die Messung ab 84.7 °C",
+            "setting": "Heisses Wasser 84.7 °C, sonst wie im Beispiel davor.",
+            "reads": "Gemessene Zeit bis 0 °C.",
+            "why": "Prüft dasselbe für das heisseste der drei gemessenen Gläser. Newtons Gesetz ohne Verdunstung träfe nicht beide Zeiten zugleich."
+          },
+          "evaporated": {
+            "title": "Was im Freien verdunstet",
+            "setting": "80 °C, Luft −6.5 °C, offen und rundum gedämmt.",
+            "reads": "Gemessener Verlust an Wasser.",
+            "why": "Prüft die Verdunstung gegen einen Versuch von G. S. Kell, 1969, in einem offenen Isoliergefäss. Bis wann er wog, sagt unsere Quelle nicht. Die Seite zählt bis 0 °C und kommt auf 8 %."
+          },
+          "newton": {
+            "title": "Newtons Gesetz unter dem Deckel",
+            "setting": "90 °C, Luft −18 °C, mit Deckel, Glaswand 4.5 W/(m²·K).",
+            "reads": "Zeit bis 0 °C nach Newtons Abkühlungsgesetz.",
+            "why": "Prüft die Rechenschritte: Ohne Verdunstung gibt es eine fertige Formel.",
+            "step": "Aus T(t) der Quelle nach der Zeit aufgelöst, mit der Wassermenge des Glases und G = 0.17 W/K."
+          },
+          "freezing": {
+            "title": "So lange dauert das Gefrieren",
+            "setting": "90 °C, Luft −18 °C, mit Deckel, Glaswand 4.5 W/(m²·K), Unterkühlung 0 K.",
+            "reads": "Zeit vom ersten Eis bis alles Eis ist.",
+            "why": "Prüft die dritte Stoppuhr. Mit Deckel ist diese Zeit für beide Gläser gleich.",
+            "step": "Die Gefrierwärme des ganzen Wassers, geteilt durch die Wärme, die bei 0 °C abfliesst."
+          },
+          "luck": {
+            "title": "Die Chance des heissen Wassers",
+            "setting": "90 gegen 35 °C, Luft −12.5 °C, mit Deckel, gedämmt, Unterkühlung bis 12 K.",
+            "reads": "Anteil aller Paare von Gefriertemperaturen, bei denen das heisse zuerst Eis hat.",
+            "why": "Prüft die gezählte Chance gegen eine Fläche, die sich von Hand ausrechnen lässt. Die Seite zählt 200 Werte, darum stimmen nicht alle Stellen.",
+            "step": "Das heisse Wasser ist zuerst dran, wenn das kalte, gemessen ab der Luft, unter r-mal der Gefriertemperatur des heissen gefriert. Das ist ein Dreieck in einem Quadrat."
+          }
+        }
+      },
+      "symbols": {
+        "mpemba_t0": "Zeit bis 0 °C",
+        "mpemba_m": "Masse des Wassers",
+        "mpemba_G": "Wärme pro Sekunde und Grad Unterschied",
+        "mpemba_T1": "Temperatur am Anfang",
+        "mpemba_TL": "Temperatur der Luft",
+        "mpemba_dm": "verdunstetes Wasser",
+        "mpemba_c": "Wärme, um ein Kilogramm Wasser um ein Grad zu erwärmen",
+        "mpemba_te": "Dauer des Gefrierens",
+        "mpemba_L": "Wärme, die beim Gefrieren eines Kilogramms frei wird",
+        "mpemba_r": "Verhältnis der Abstände zur Luft am Anfang, kalt durch heiss",
+        "mpemba_P": "Chance, dass das heisse Wasser zuerst Eis hat"
+      }
+    }
+  }
+}

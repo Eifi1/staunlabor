@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "randomplayer": {
+      "view_grid": "A rács hét oszloppal; minden nyitott oszlop fölött a megnyert véletlen játszmák aránya, amikor látható",
+      "view_trap": "A csapda: majdnem tele rács három nyitott oszloppal és arányaikkal",
+      "view_chart": "Száz keresésből hány találta meg a csapdában a jó oszlopot, a véletlen játszmák száma szerint",
+      "at": {
+        "game": "Négyet egy sorba: ketten felváltva ejtenek korongokat egy hét oszlopos, hat soros rácsba. Az nyer, akinek előbb van négy egy vonalban, vízszintesen, függőlegesen vagy átlósan.",
+        "here": "Az ellenfele csak ezeket a szabályokat ismeri. Nem tudja, mi a jó lépés. Minden lépés előtt sokszor végigjátssza a játszmát, minden lépést kisorsolva, aztán azt az oszlopot választja, amely mellett ezek a játszmák szólnak."
+      },
+      "play": {
+        "title": "Játsszon a kockák ellen",
+        "hint": "Kezdje lépésenként ezer játszmával, azután próbálja tízzel. Végül állítsa fel a csapdát.",
+        "sample": "Egy véletlen játszma",
+        "trap": "A csapda",
+        "games": "Véletlen játszmák lépésenként",
+        "way": "Hogyan osztja el őket",
+        "ways": {
+          "even": "Egyenlően",
+          "tree": "Faként"
+        },
+        "way_hint": {
+          "even": "Minden nyitott oszlop ugyanannyi játszmát kap. A legjobb arányút választja.",
+          "tree": "Ahol jól megy, ott többet játszik, az ellenfél válaszainál is. A legtöbb játszmát kapott oszlopot választja."
+        },
+        "first": "Ki kezd",
+        "firsts": {
+          "first": "Ön",
+          "second": "Az oldal"
+        },
+        "open": "Az én lépésemnél is dobjon",
+        "open_hint": "Megmutatja, mit mondanak a kockák az Ön oszlopairól, és bekeretezi, amelyiket választanák.",
+        "column": "{{n}}. oszlop, a kockák választása",
+        "share": "Megnyert arány",
+        "count": "Véletlen játszmák",
+        "deepest": "A fa mélysége, lépésben",
+        "scatter": "Az arány szórása",
+        "points": "százalékpont",
+        "caption": "A teli korongok azé, aki kezdett, a gyűrűk a másiké.",
+        "caption_shares": "Fent a lépő fél által megnyert véletlen játszmák aránya, a döntetlen félnek számít. Lent a játszmák száma.",
+        "sampled": {
+          "you": "Halványan: egy véletlen játszma innen a végéig. {{moves}} lépés után Ön nyeri meg.",
+          "page": "Halványan: egy véletlen játszma innen a végéig. {{moves}} lépés után az oldal nyeri meg.",
+          "drawn": "Halványan: egy véletlen játszma innen a végéig. {{moves}} lépés után tele a rács, senki sem nyer."
+        },
+        "status": {
+          "your_turn": "Ön következik. Válasszon oszlopot.",
+          "page_took": "Az oldal választása: {{n}}. oszlop. Ön következik.",
+          "thinking": "Az oldal dob. Lejátszott véletlen játszmák: {{games}}.",
+          "even": "Egyik oszlop aránya sem jobb, mint a(z) {{n}}. oszlopé: {{share}} % megnyerve. Az oldal ezt választja.",
+          "tree": "Egyik oszlop sem kapott több játszmát, mint a(z) {{n}}. oszlop: {{games}}. Az oldal ezt választja.",
+          "end": {
+            "you": "Négy egy vonalban: Ön nyert.",
+            "page": "Négy egy vonalban: az oldal nyert.",
+            "drawn": "A rács megtelt. Döntetlen."
+          }
+        }
+      },
+      "scene": {
+        "column": "{{n}}. oszlop, alulról: {{stones}}",
+        "empty": "üres",
+        "first": "korong",
+        "second": "gyűrű",
+        "share": "{{share}} % megnyerve"
+      },
+      "chart": {
+        "games": "véletlen játszmák keresésenként",
+        "right": "jó választás, 100-ból",
+        "even": "egyenlően elosztva",
+        "tree": "faként"
+      },
+      "model": {
+        "intro": "Egyetlen véletlen játszma szinte semmit sem mond, hiszen mindkét fél csapnivalóan játssza. De aki jobban áll, többnyire így is valamivel gyakrabban nyer. Ez sok játszma arányában látszik meg.",
+        "share": "Egy oszlop aránya: a megnyert játszmák osztva az összessel, amely vele kezdődött. A döntetlen fél győzelemnek számít.",
+        "scatter": "Ennyire tér el az arány a valódi értéktől, ha a játszmákat egyenlően osztják el. Százszor annyi játszma tizedére csökkenti a szórást. Ha két oszlop ennél közelebb van egymáshoz, a szerencse dönt.",
+        "tree": "Egyenlő elosztásnál sok játszma megy veszendőbe rossz lépésekre. A fa menet közben tanul: megjegyzi a mostani rácsból következő állásokat, és minden új játszmát először oda vezet, ahol az U érték a legnagyobb.",
+        "upper": "Elöl az eddigi arány áll, utána pótlék a ritkán kipróbált lépéseknek. Így a legjobb lépés kapja a legtöbb játszmát, és egyik sem merül egészen feledésbe.",
+        "back": "Az ismert fa végén egy új állás kerül hozzá, onnan a végéig sorsolás dönt. Az eredmény a teljes visszaúton számít, minden lépésnél annak, aki megtette. Ezért a fa az ellenfél jó válaszait is keresi.",
+        "limit": "Bizonyított, hogy egyre több játszmával a fa értékelése a hibátlan játékoséhoz közelít. Ezer játszmára a bizonyítás semmit sem ígér, és az oldal hibázik.",
+        "history": "Rémi Coulom 2006-ban adta a módszernek a Monte-Carlo-fakeresés nevet. Ugyanabban az évben írta le Levente Kocsis és Csaba Szepesvári a pótlékos szabályt. Az AlphaGo, amely 2016-ban legyőzte Lee Sedol gomestert, a fakeresést neurális hálózatokkal kapcsolta össze."
+      },
+      "computed": {
+        "steps": "Az oldal minden véletlen játszmát valóban a végéig lejátszik. Az üres rácstól egy játszma átlagosan mintegy 21 lépés. A sorsolást egy kezdőszámmal indított véletlengenerátor adja.",
+        "strength": "Hogy mennyit ér a játszmák száma, azt az oldal önmaga elleni tornája mutatja, 40 mérkőzés, felváltva kezdve: lépésenként 100 játszmával a fa 34-et nyert meg a 10 játszmás fa ellen. Az egyenlően elosztott 100 játszma ellen 18-at nyert és 22-t vesztett. Ilyen kevés játszmánál itt nem látszik a fa előnye.",
+        "endless": "Ha már csak kevés mező szabad, az arány kocka nélkül is kiszámolható: átlagolni kell a k lépésre azt, amit az ellenfél utána nem kap meg. Ehhez az értékhez tartanak az egyenlően elosztott játszmák.",
+        "left_out": "Kimarad minden tudás a játékról: az oldal azt sem nézi meg, nyerhet-e vagy veszíthet-e azonnal. Minden lépés után elfelejti a fáját. Az erős programok sem vakon sorsolnak, hanem a jó lépéseket részesítik előnyben."
+      },
+      "sweet": {
+        "answer": "A véletlen nem játszik jól, hanem mér. Aki jobban áll, kontárok között is többnyire gyakrabban nyer, és sok játszma láthatóvá teszi ezt a kis különbséget. Így talál az oldal használható lépéseket anélkül, hogy bármit értene a játékból.",
+        "trap": "A többnyire nem mindig: az egyenlően elosztott játszmák olyan ellenféllel számolnak, aki maga is kockát dob. Ebben az állásban a korong következik. A 4. oszlop aránya a legjobb, 61 %. De aki ezt választja, veszít, ha a gyűrű rögtön utána szintén a 4. oszlopba lép. A kockát dobó ellenfél ezt csak három esetből egyszer találja meg. A 6. oszlop helyes játékkal biztosan nyer, mégis csak 48 %.",
+        "trap_caption": "Az arányok, amelyekhez az egyenlően elosztott játszmák tartanak, az összes lehetséges folytatáson végigszámolva.",
+        "tree": "Több játszma itt nem segít. Az oldal csak még biztosabb lesz a tévedésében. A fa viszont észreveszi, melyik válasz jó az ellenfélnek, és egyre gyakrabban hagyja, hogy azt adja. 100 játszmával mind a száz keresés megtalálta a 6. oszlopot.",
+        "chart_caption": "Pontonként száz keresés a csapdában. Egyenlő elosztásnál 300 vagy több játszmával egy sem találta meg a jó oszlopot.",
+        "tictactoe_link": "Ez az ellenfél nem dob kockát, minden játszmát a végéig kiszámol:",
+        "bandit_link": "Ugyanaz a kérdés, próbálkozni vagy a legjobbnál maradni, két automatánál:"
+      },
+      "symbols": {
+        "P": "a megnyert játszmák aránya",
+        "w": "megnyert játszmák ezzel a lépéssel, a döntetlen fél",
+        "n": "játszmák ezzel a lépéssel",
+        "sigma": "az arány szórása",
+        "U": "az érték, amely szerint a fa utat választ",
+        "c": "a pótlék súlya, itt a 2 négyzetgyöke",
+        "N": "játszmák az előző álláson át",
+        "E": "a lépő fél átlagos nyeresége, ha mindketten kockát dobnak",
+        "Ei": "ugyanez az ellenfélnek az i-edik lépés után",
+        "k": "a nyitott oszlopok száma"
+      }
+    },
+    "checks": {
+      "cases": {
+        "randomplayer": {
+          "bonus": {
+            "title": "Egy lépés értéke a fában",
+            "setting": "10 játszmából 6 megnyerve, 100 játszma az előző álláson át.",
+            "reads": "Arány és pótlék a ritkán kipróbált lépéseknek.",
+            "why": "A fában utat választó szabályt veti össze a közölt képlettel: 1,560."
+          },
+          "positions": {
+            "title": "Minden állás nyolc lépés után",
+            "setting": "Üres rács, nyolc lépés.",
+            "reads": "A különböző állások száma.",
+            "why": "A játékszabályokat veti össze a közölt számlálással: 184 275 állás. Akinek már négy van egy vonalban, nem játszik tovább."
+          },
+          "opening": {
+            "title": "Az első lépés",
+            "setting": "Üres rács, 1000 játszma, faként.",
+            "reads": "Az oszlop, amelyet az oldal választ.",
+            "why": "Az első lépést veti össze a játék megoldásával: hibátlan játékkal a középső oszlop nyer. Más sorsolás néha más oszlophoz vezet: 20 keresésből 18 választotta a közepet."
+          },
+          "trap": {
+            "title": "Kiút a csapdából",
+            "setting": "A csapda, 1000 játszma, faként.",
+            "reads": "Az oszlop, amelyet az oldal választ.",
+            "why": "Azt ellenőrzi, hogy a fa megtalálja az egyetlen biztosan nyerő oszlopot: a hatodikat.",
+            "step": "A forrás szerint a fa értékelése a hibátlan játékéhoz közelít. Tíz szabad mezővel ez teljesen végigszámolható: a 4. és az 5. oszlop után az ellenfél kikényszerítheti a győzelmet, a 6. után már nem tudja megakadályozni."
+          },
+          "chance": {
+            "title": "Egy arány kézzel",
+            "setting": "Hat szabad mező, három a 4. és három az 5. oszlopban.",
+            "reads": "Az 5. oszlop aránya, ha mindketten kockát dobnak.",
+            "why": "A számlálást ellenőrzi egy fejben is kiszámolható eseten: egynegyed.",
+            "step": "Az 5. oszlop után az ellenfél a 4. oszloppal azonnal nyer, tehát az esetek felében. Ha az 5.-et választja, most az elsőnek nyer a 4. oszlop, megint az esetek felében. Különben az ellenfél lép a 4.-be, és nyer. Ez egynegyed."
+          },
+          "scatter": {
+            "title": "Mennyire szór egy arány",
+            "setting": "A csapda, 100 játszma egyenlően elosztva, 400 keresés.",
+            "reads": "A 4. oszlop arányának szórása.",
+            "why": "A kisorsolt arányok szórását veti össze a képlettel: mintegy 8 százalékpont. 400 keresés csak néhány százalék pontossággal méri.",
+            "step": "100 játszmából 34 kezdődik a 4. oszlopban. A végigszámolt 0,611-es arány és n = 34 a forrás képletében 0,0836-ot ad."
+          }
+        }
+      },
+      "symbols": {
+        "randomplayer_U": "az érték, amely szerint a fa utat választ",
+        "randomplayer_Z": "az állások száma nyolc lépés után",
+        "randomplayer_s": "a választott oszlop",
+        "randomplayer_E": "az 5. oszlop aránya, ha mindketten kockát dobnak",
+        "randomplayer_sigma": "az arány szórása",
+        "randomplayer_E4": "a 4. oszlop végigszámolt aránya"
+      }
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "recommender": {
+      "view": "Tabelle der Sterne: oben Ihre Zeile mit der Schätzung für den Western, {{guess}}, darunter {{others}} weitere Zeilen, jede mit ihrer Ähnlichkeit zu Ihnen",
+      "view_pushes": "Wie die anderen die Schätzung von Ihrem Mittel {{mean}} auf {{guess}} schieben",
+      "alike": "ähnlich",
+      "you": "Sie",
+      "films": {
+        "space": "Weltall",
+        "love": "Liebe",
+        "heist": "Raub",
+        "horror": "Grusel",
+        "animals": "Tiere",
+        "western": "Western"
+      },
+      "rules": {
+        "film": "Mittel des Films",
+        "strict": "Mittel des Films, an Ihre Strenge angepasst",
+        "like": "nach Ähnlichkeit gewichtet"
+      },
+      "at": {
+        "rate": "Sie geben fünf Arten von Filmen Sterne, so wie Sie sie mögen: Weltall, Liebe, Raub, Grusel, Tiere. Zum Western sagen Sie nichts. Trotzdem steht dort gleich eine Zahl.",
+        "others": "Über die Filme selbst weiss die Rechnung nichts. Sie kennt nur die Sterne von acht anderen, die wir erfunden haben. Trifft sie es bei Ihnen?"
+      },
+      "play": {
+        "title": "Fünf Filme bewerten, den sechsten erraten lassen",
+        "hint": "Stellen Sie Ihre Sterne ein und beobachten Sie die Schätzung für den Western. Nichts davon wird gespeichert oder gesendet.",
+        "turn": "Alles umkehren",
+        "again": "Zurück zum Anfang",
+        "caption": "Rechts steht, wie ähnlich jemand urteilt: +1 heisst genau wie Sie, −1 genau umgekehrt, 0 weder noch.",
+        "unseen": "0 heisst: nicht gesehen. Der Film zählt dann nicht mit.",
+        "table": "Die anderen",
+        "tables": {
+          "eight": "Acht Erfundene",
+          "paper": "Beispiel von 1994"
+        },
+        "paper": "Ein Beispiel aus dem Fachartikel von 1994. Dort bewerten Ken, Lee, Meg und Nan Beiträge im Netz, keine Filme. Sie sind Ken: 1, 5, 0, 2 und 4 Sterne. Nan hat das Sechste nicht bewertet und zählt darum nicht.",
+        "guess": "Schätzung für Sie",
+        "everyone": "Mittel der anderen"
+      },
+      "status": {
+        "none": "Noch kein Vergleich möglich. Er braucht zwei Filme, denen Sie verschieden viele Sterne geben und die auch andere bewertet haben.",
+        "guess": "Geschätzt für den Western: {{stars}} Sterne. Am meisten Gewicht: {{names}}.",
+        "edge": "Die Rechnung ergibt {{value}}, die Skala endet aber bei {{stars}}."
+      },
+      "town": {
+        "title": "Trifft die Schätzung?",
+        "hint": "Eine erfundene Stadt: 200 Leute haben alle Filme gesehen, 100 Neue erst ein paar. Für jeden Neuen werden zehn weitere Filme geschätzt und mit seinen eigenen Sternen verglichen.",
+        "other": "Andere Stadt",
+        "miss": "typischer Fehler in Sternen",
+        "films": "bewertete Filme",
+        "caption": "Je tiefer die Linie, desto besser die Schätzung. Gestrichelt senkrecht: die eingestellte Zahl der Filme.",
+        "rated": "Filme, die ein Neuer bewertet hat",
+        "taste": "Verschiedenheit der Geschmäcker",
+        "taste_hint": "Um so viele Sterne verschiebt der eigene Geschmack eine Bewertung typischerweise. Bei 0 haben alle denselben.",
+        "chance": "Zufall in jeder Bewertung",
+        "chance_hint": "Um so viele Sterne schwankt eine Bewertung typischerweise ohne jeden Grund, zum Beispiel nach Laune.",
+        "figures": "Typischer Fehler in Sternen"
+      },
+      "sweet": {
+        "answer": "Dieses Verfahren weiss nichts über Filme. Es sucht Leute, deren Sterne mit Ihren steigen und fallen, und schaut, was sie dem Film gegeben haben, den Sie noch nicht kennen.",
+        "opposite": "Wer immer umgekehrt urteilt, hilft genauso. Am Anfang der Seite zählt Dan am meisten, mit −0.91. Dan gibt dem Western nur einen Stern, 1.8 weniger als im eigenen Mittel. Das hebt Ihre Schätzung um 0.29 Sterne.",
+        "none": "Sobald ein Vergleich möglich ist, steht hier, wer die Schätzung wohin schiebt.",
+        "caption": "Von Ihrem Mittel zur Schätzung. Die erste Zahl sagt, wie ähnlich jemand urteilt, die zweite, wie weit der Western über oder unter dem eigenen Mittel dieser Person liegt. Zwei gleiche Vorzeichen schieben nach oben, zwei verschiedene nach unten.",
+        "own_mean": "Gerechnet wird mit Abständen vom eigenen Mittel. Darum stört es nicht, wenn jemand streng ist: Geben Sie allen fünf Filmen einen Stern mehr, so steigt die Schätzung um einen Stern, solange alles auf der Skala von 1 bis 5 bleibt. Die Ähnlichkeiten bleiben gleich.",
+        "few": "Fünf Filme sind allerdings wenig. In der ersten Stadt oben liegt die Schätzung nach zwei Filmen typischerweise um 1.01 Sterne daneben, nicht besser als das Mittel des Films mit 0.99. Nach fünf Filmen sind es 0.92, nach vierzig 0.71. Diese Zahlen folgen aus den Annahmen der Stadt.",
+        "same": "Und wo alle denselben Geschmack haben, sind Unterschiede in der Ähnlichkeit nur Zufall. Danach zu gewichten schadet dann, wenn es erst wenige Filme sind: Bei Verschiedenheit 0 liegt die Schätzung in der ersten Stadt nach fünf Filmen um 0.85 Sterne daneben, das an die Strenge angepasste Mittel nur um 0.71. In den meisten anderen Städten ist der Abstand kleiner, und nach vierzig Filmen ist er weg."
+      },
+      "pushes": {
+        "mean": "Ihr Mittel",
+        "guess": "Schätzung"
+      },
+      "model": {
+        "intro": "Das Verfahren heisst kollaboratives Filtern. Es nimmt an: Wer bisher ähnlich geurteilt hat, tut es wohl auch beim nächsten Film. Das stimmt oft, aber nicht immer.",
+        "likeness": "Die Ähnlichkeit zweier Leute ist die Korrelation ihrer Sterne über alle Filme, die beide bewertet haben. Sie liegt zwischen −1 und +1. Bei nur zwei gemeinsamen Filmen ist sie immer −1 oder +1, sofern beide verschieden viele Sterne vergeben haben. Das sagt dann noch wenig.",
+        "guess": "Die Schätzung beginnt bei Ihrem Mittel. Dazu kommt, wie weit die anderen beim sechsten Film von ihrem eigenen Mittel abweichen, gewichtet mit der Ähnlichkeit. Ein negatives Gewicht dreht die Abweichung um. Was unter 1 oder über 5 herauskommt, wird auf den Rand gesetzt.",
+        "history": "So rechnete 1994 GroupLens, ein Dienst für Beiträge in Diskussionsgruppen im Netz. Das Beispiel aus dem Fachartikel steht oben zur Wahl: Ken bekommt 4.56 vorausgesagt, weil Meg ganz wie er urteilt und Lee fast umgekehrt.",
+        "factors": "Ein zweites Verfahren sucht verborgene Merkmale. Jeder Film und jede Person bekommt ein paar Zahlen, und zwar so, dass sie zusammen die bekannten Sterne möglichst gut ergeben. Niemand sagt vorher, was die Zahlen bedeuten.",
+        "hidden": "Nach dieser Formel vergeben die Leute in der erfundenen Stadt ihre Sterne; dazu kommt der Zufall, und gerundet wird auf ganze Sterne von 1 bis 5. Die Schätzung kennt die Formel nicht, sie sieht nur die Sterne.",
+        "prize": "Für einen Wettbewerb gab Netflix mehr als 100 Millionen Bewertungen von rund 480 000 Nutzern heraus. 2009 ging eine Million Dollar an ein Team, das rund 10 % besser schätzte als das Verfahren von Netflix selbst.",
+        "real": "Wo es keine Sterne gibt, schliessen Dienste aus dem Verhalten: was jemand kauft, anschaut oder sucht. Die meisten mischen heute mehrere Verfahren. Diese Seite zeigt nur eines davon.",
+        "bubble": "Wird die Auswahl dabei immer enger? Forscher von GroupLens prüften das 2014 am Filmdienst MovieLens. Die Empfehlungen wurden mit der Zeit tatsächlich enger, die bewerteten Filme auch. Bei Leuten, die den Empfehlungen folgten, wurden sie es aber weniger als bei Leuten, die sie nicht nutzten.",
+        "guess_link": "Auch hier wissen viele zusammen mehr als einer allein:",
+        "pagerank_link": "Auch hier entscheidet eine Tabelle von Verbindungen, was zuoberst steht:"
+      },
+      "computed": {
+        "system": "Hier steckt keine Differentialgleichung. Jede Änderung an Ihren Sternen rechnet die Ähnlichkeiten und die Schätzung neu, direkt im Browser.",
+        "town": "Für die Stadt zieht ein Zufallsgenerator mit festem Startwert für jeden Film und jede Person die verborgenen Zahlen und dann jede Bewertung. Die Schätzung sieht von den Neuen nur die ersten Filme. An zehn anderen wird sie gemessen.",
+        "miss": "Der typische Fehler ist die Wurzel aus dem mittleren Quadrat der Abweichungen. Gemittelt wird über 100 Neue und je zehn Filme.",
+        "left_out": "Weggelassen sind: Lücken in der Tabelle der 200, Angaben zu den Filmen selbst, Geschmack, der sich ändert, und das Lernen der verborgenen Zahlen aus den Sternen."
+      },
+      "symbols": {
+        "w": "Ähnlichkeit zweier Leute, von −1 bis +1",
+        "a": "Ihre Sterne für einen Film",
+        "abar": "Ihr Mittel",
+        "b": "Sterne der anderen Person für denselben Film",
+        "bbar": "Mittel der anderen Person",
+        "guess": "geschätzte Sterne",
+        "b6": "Sterne der anderen Person für den sechsten Film",
+        "r": "Bewertung in Sternen, vor dem Runden",
+        "mu": "Mittel über alle Filme und Leute, in Sternen",
+        "f": "Anteil des Films, in Sternen: Manche gefallen allen besser",
+        "s": "Anteil der Person, in Sternen: Manche geben allen Filmen mehr",
+        "p": "zwei Vorlieben der Person",
+        "q": "zwei Merkmale des Films",
+        "F": "typischer Fehler in Sternen",
+        "n": "Zahl der geschätzten Bewertungen",
+        "given": "tatsächlich vergebene Sterne"
+      }
+    },
+    "checks": {
+      "cases": {
+        "recommender": {
+          "ken": {
+            "title": "Ken bekommt 4.56 vorausgesagt",
+            "setting": "Beispiel von 1994, Ihre Sterne: 1, 5, 0, 2, 4.",
+            "reads": "Kens Mittel plus die gewichteten Abweichungen von Lee und Meg.",
+            "why": "Prüft die Schätzung am Beispiel des Fachartikels. Von Hand: 3 + (2 · 1 + 1 · 0.8)/(1 + 0.8) = 4.56."
+          },
+          "lee": {
+            "title": "Lee urteilt fast umgekehrt: −0.8",
+            "setting": "Beispiel von 1994, Ihre Sterne: 1, 5, 0, 2, 4.",
+            "reads": "Die Korrelation von Ken und Lee über die vier Beiträge, die beide bewertet haben.",
+            "why": "Prüft eine negative Ähnlichkeit. Von Hand: (−2 − 2 − 2 − 2)/(√10 · √10) = −0.8."
+          },
+          "meg": {
+            "title": "Meg urteilt ganz wie Ken: 1",
+            "setting": "Beispiel von 1994, Ihre Sterne: 1, 5, 0, 2, 4.",
+            "reads": "Die Korrelation von Ken und Meg über die zwei Beiträge, die beide bewertet haben.",
+            "why": "Prüft, dass nur gemeinsame Beiträge zählen. Von Hand: Ken gibt 1 und 5, Meg 2 und 4; die Abweichungen sind −2, 2 und −1, 1, also 4/(√8 · √2) = 1."
+          },
+          "turned": {
+            "title": "Alles umgekehrt gibt 1.44",
+            "setting": "Beispiel von 1994, Ihre Sterne: 5, 1, 0, 4, 2.",
+            "reads": "Aus jedem Stern s wird 6 − s, und so auch aus der Schätzung.",
+            "why": "Prüft, dass sich mit den Sternen jedes Vorzeichen dreht. Von Hand: 6 − 4.56 = 1.44.",
+            "step": "Aus a wird 6 − a und aus dem Mittel 6 minus das Mittel. Jede Abweichung wechselt das Vorzeichen, damit auch jede Ähnlichkeit und jeder Beitrag zur Schätzung. So bleibt 6 minus die alte Schätzung."
+          },
+          "strict": {
+            "title": "Einen Stern strenger, einen Stern tiefer",
+            "setting": "Acht Erfundene, Ihre Sterne: 4, 2, 3, 3, 1.",
+            "reads": "Die Schätzung für jemanden, der allen Filmen einen Stern weniger gibt.",
+            "why": "Prüft, dass Strenge die Ähnlichkeit nicht verändert. Für 5, 3, 4, 4, 2 ergibt die Rechnung mit einer anderen Korrelationsroutine 4.46, also hier 3.46.",
+            "step": "Ein fester Abzug fällt aus jeder Abweichung vom Mittel heraus. Die Ähnlichkeiten bleiben gleich, nur das eigene Mittel vor der Summe sinkt um eins."
+          },
+          "shares": {
+            "title": "Ohne Geschmack und Zufall bleiben 0.577",
+            "setting": "Erste Stadt, Verschiedenheit der Geschmäcker 0, Zufall 0.",
+            "reads": "Der Fehler des Filmmittels, wenn sich die Leute nur in ihrer Strenge unterscheiden.",
+            "why": "Prüft die gezogene Stadt. Von Hand: √(0.5² + 1/12) = 0.577, auf der Seite 0.573. Erlaubt sind 10 %, weil 100 Neue und zehn Filme etwas Zufall übrig lassen.",
+            "step": "Die Strenge schwankt typischerweise um 0.5 Sterne. Das Runden auf ganze Sterne fügt eine gleichmässige Abweichung von −½ bis ½ hinzu, mit der Varianz 1/12. Unabhängige Varianzen addieren sich."
+          }
+        }
+      },
+      "symbols": {
+        "recommender_w": "Ähnlichkeit zweier Leute",
+        "recommender_a": "eigene Sterne für einen Film",
+        "recommender_b": "Sterne der anderen Person für denselben Film",
+        "recommender_abar": "eigenes Mittel",
+        "recommender_bbar": "Mittel der anderen Person",
+        "recommender_guess": "geschätzte Sterne",
+        "recommender_turned": "geschätzte Sterne nach der Änderung",
+        "recommender_F": "typischer Fehler des Filmmittels, in Sternen",
+        "recommender_s": "typische Grösse der Strenge, in Sternen"
+      }
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "blinkers": {
+      "at": {
+        "cars": "Zwei Autos warten nebeneinander vor der Ampel und wollen nach links. Ihre Blinker gehen fast gleich schnell.",
+        "you": "Erst leuchten beide gemeinsam, dann laufen sie auseinander, bis sie sich abwechseln, und finden wieder zusammen. Sie stellen ein, wie schnell jeder blinkt.",
+        "flashing": "Auf dieser Seite blinken zwei kleine Lampen, jede höchstens zweimal in der Sekunde, abwechselnd also zusammen bis zu viermal. Sie beginnen erst, wenn Sie sie starten, und lassen sich jederzeit anhalten."
+      },
+      "view_scene": "Zwei Autos von hinten, ihre linken Blinker an oder aus",
+      "view_chart": "Zwanzig Sekunden: wann jeder Blinker leuchtet und wie weit die beiden versetzt sind",
+      "view_caliper": "Der Massstab eines Messschiebers und darunter sein Schieber mit zehn Strichen",
+      "scene": {
+        "first": "linkes Auto",
+        "second": "rechtes Auto",
+        "apart": "{{percent}} % versetzt"
+      },
+      "play": {
+        "title": "Warten an der Ampel",
+        "hint": "Der Startknopf lässt die Uhr eine Minute lang laufen. Beginnt rechts nicht später, sind beide am Anfang im Takt.",
+        "next": "Nächster Treffpunkt",
+        "caption": "Beide Autos wollen nach links. Oben rechts steht, wie weit das Blinken versetzt ist: 0 % heisst im Takt, 50 % genau abwechselnd.",
+        "at": "Uhr",
+        "at_hint": "Einen Augenblick der Minute auswählen.",
+        "first": "Links: ein Blinken dauert",
+        "first_hint": "Einmal an und aus. Je näher die beiden Zeiten beieinanderliegen, desto seltener treffen sie sich: 0.76 s links gegen 0.80 s rechts gibt alle 15.2 s ein Treffen.",
+        "second": "Rechts: ein Blinken dauert",
+        "second_hint": "Die Vorschrift erlaubt 60 bis 120 Blinken pro Minute, also 1 s bis 0.5 s.",
+        "late": "Rechts beginnt später um",
+        "late_hint": "So viel später als links beginnt rechts eine Runde. Das verschiebt die Treffen, ändert aber nicht ihren Abstand.",
+        "status": {
+          "together": "Jetzt blinken beide so gut wie gemeinsam.",
+          "opposite": "Jetzt blinken sie so gut wie abwechselnd.",
+          "parting": "Jetzt laufen sie auseinander.",
+          "closing": "Jetzt finden sie wieder zusammen.",
+          "shifted": "Sie blinken versetzt.",
+          "equal": "Beide sind gleich schnell: So bleibt es.",
+          "every": "Genau im Takt sind sie alle {{seconds}} s.",
+          "quick": "Sie wechseln rasch zwischen gemeinsam und abwechselnd."
+        },
+        "tiles": "Zahlen dazu",
+        "meet_tile": "Von Treffen zu Treffen",
+        "never_note": "beide gleich schnell",
+        "gain_tile": "Vorsprung pro Blinken",
+        "gain_note": "gewinnt der schnellere",
+        "first_flashes_tile": "Blinken links",
+        "second_flashes_tile": "Blinken rechts",
+        "flashes_note": "von Treffen zu Treffen",
+        "first_rate_tile": "Tempo links",
+        "second_rate_tile": "Tempo rechts"
+      },
+      "chart": {
+        "first": "linkes Auto, hell = Licht an",
+        "second": "rechtes Auto",
+        "apart": "Versatz: unten im Takt, oben abwechselnd",
+        "time": "Zeit (s)",
+        "caption": "Zwanzig Sekunden der Uhr. Der senkrechte Strich ist jetzt, gestrichelt ist jedes Treffen. Von Blinken zu Blinken rücken die hellen Felder gleich viel gegeneinander vor, darum steigt und fällt der Versatz in geraden Linien."
+      },
+      "caliper": {
+        "rule": "Massstab (mm)",
+        "slide": "Schieber",
+        "length": "Gemessene Länge",
+        "length_hint": "So weit ist der Messschieber offen. Dort steht die Null des Schiebers.",
+        "caption": "Der dicke Strich ist der, der einen Strich des Massstabs am besten trifft. Seine Nummer sind die Zehntel; oben rechts steht die ganze Ablesung."
+      },
+      "sweet": {
+        "count": "Keiner richtet sich nach dem anderen. Der schnellere gewinnt mit jedem Blinken das gleiche kleine Stück, am Anfang der Seite 80 ms. Erst wechseln sie sich deshalb ab, und wenn eine ganze Runde gewonnen ist, leuchten sie wieder gemeinsam. Sie brauchen dafür keine Stoppuhr: Blinkt der eine von Treffen zu Treffen zehnmal und der andere neunmal, dauert ein Blinken beim einen neun Zehntel so lang wie beim anderen.",
+        "ruler": "Genau so liest ein Messschieber Zehntelmillimeter ab. Auf seinem Schieber liegen zehn Striche auf neun Millimetern, jeder also 0.9 mm vom nächsten. Schieben Sie ihn um nur 0.1 mm weiter, springt der Treffpunkt um einen ganzen Strich. So wird ein winziger Unterschied gross.",
+        "reading": "Jeder Strich des Schiebers liegt 0.1 mm kürzer als ein Millimeter. Steht die Null drei Zehntel über einem ganzen Millimeter, hat der dritte Strich diese drei Zehntel aufgeholt und trifft genau.",
+        "eye": "Das Auge hilft mit: Ob zwei Striche genau aneinanderstossen, sehen die meisten Menschen besonders gut. Benannt ist der Schieber nach dem Franzosen Pierre Vernier, der ihn 1631 beschrieb, oder, als Nonius, nach dem Portugiesen Pedro Nunes.",
+        "to_moire": "Zwei Gitter mit fast gleichem Abstand machen dasselbe auf einer Fläche:"
+      },
+      "model": {
+        "intro": "Eine Runde ist einmal an und einmal aus. In einer Sekunde schafft jeder Blinker einen Bruchteil mehr oder weniger Runden als der andere. Sobald der Unterschied eine ganze Runde beträgt, sind sie wieder im Takt.",
+        "meet": "Die Zeit von Treffen zu Treffen folgt aus dem Unterschied der beiden Tempi. Bei 0.72 s und 0.80 s sind es 7.2 s, bei 0.99 s und 1 s schon 99 s: Fast gleiche Blinker brauchen am längsten.",
+        "counting": "Teilt man diese Zeit durch die Dauer eines Blinkens, erhält man, wie oft jeder unterdessen blinkt.",
+        "flashes": "Die beiden Zahlen liegen immer genau um eins auseinander. Am Anfang der Seite sind es 10 und 9.",
+        "rules": "Für Autos gilt vielerorts die UN-Regelung Nr. 48: Ein Blinker geht 90 ± 30 Mal pro Minute, und alle Blinker auf einer Seite eines Fahrzeugs müssen im Takt gehen. Das gilt für ein Fahrzeug, nicht für zwei nebeneinander.",
+        "elsewhere": "Dieselbe Rechnung gilt am Himmel: Die Erde braucht 365.256 Tage um die Sonne, Jupiter 4332.589. Alle 398.9 Tage überholt ihn die Erde.",
+        "real": "In diesem Modell blinkt jeder völlig gleichmässig. Echte Blinker haben wir nicht gemessen; schwankt ihre Dauer ein wenig, kommen auch die Treffen unregelmässig, und das umso mehr, je ähnlicher die beiden sind.",
+        "to_beats": "Mit zwei Tönen statt zwei Lampen hört man es:",
+        "to_metronomes": "Diese hier beeinflussen einander und bleiben darum im Takt:"
+      },
+      "computed": {
+        "intro": "Für jeden Augenblick zählt die Seite, wie viele Runden jeder hinter sich hat. Vom Unterschied zählt nur, was über ganze Runden hinausgeht. Es sind geschlossene Formeln, keine Schritte.",
+        "apart": "Oben der Vorsprung des linken Blinkers in Runden, unten der Abstand zur nächsten ganzen Runde: 0 im Takt, höchstens ½, wenn sie sich genau abwechseln. Die eckigen Klammern runden auf ganze Runden ab und auf. Mal hundert ist es der Versatz im Bild.",
+        "left_out": "Angenommen ist, dass jede Lampe die erste Hälfte ihrer Runde leuchtet und dass beide schon blinkten, bevor die Uhr beginnt. Weggelassen ist, dass eine Glühlampe langsam hell und dunkel wird. Was wir hier «so gut wie gemeinsam» nennen, höchstens 10 % versetzt, ist unsere Wahl und keine Grenze des Auges."
+      },
+      "symbols": {
+        "T": "Zeit von einem Treffen zum nächsten",
+        "a": "Dauer eines Blinkens links",
+        "b": "Dauer eines Blinkens rechts",
+        "d": "Versatz in Runden, 0 bis ½",
+        "t": "Zeit auf der Uhr",
+        "s": "so viel später beginnt rechts",
+        "na": "Blinken links von Treffen zu Treffen",
+        "nb": "Blinken rechts von Treffen zu Treffen",
+        "phi": "Vorsprung des linken Blinkers in Runden",
+        "n": "Nummer des Strichs, der trifft",
+        "L": "gemessene Länge; in den eckigen Klammern ihre ganzen Millimeter"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "blinkers_T": "Zeit von einem Treffen zum nächsten",
+        "blinkers_a": "Dauer eines Blinkens links",
+        "blinkers_b": "Dauer eines Blinkens rechts",
+        "blinkers_d": "Versatz in Runden, 0 bis ½",
+        "blinkers_t": "Zeit auf der Uhr",
+        "blinkers_s": "so viel später beginnt rechts",
+        "blinkers_fa": "Blinken pro Minute links",
+        "blinkers_fb": "Blinken pro Minute rechts",
+        "blinkers_n": "Blinken links bis zum Treffen"
+      },
+      "cases": {
+        "blinkers": {
+          "beat": {
+            "title": "7.2 s bis zum nächsten Treffen",
+            "setting": "Alles wie am Anfang der Seite, die Uhr auf 7.20 s.",
+            "reads": "Zwei fast gleiche Töne schwellen so oft pro Sekunde an und ab, wie sich ihre Frequenzen unterscheiden.",
+            "why": "Prüft die Zeit von Treffen zu Treffen an der Formel für Schwebungen."
+          },
+          "ten": {
+            "title": "Zehn gegen neun",
+            "setting": "Alles wie am Anfang der Seite.",
+            "reads": "Zehn Teile auf dem Schieber eines Messschiebers sind so lang wie neun Teile auf dem Massstab.",
+            "why": "Prüft die Zahl der Blinken links von Treffen zu Treffen: 0.72 s sind neun Zehntel von 0.80 s."
+          },
+          "half": {
+            "title": "Auf halbem Weg abwechselnd",
+            "setting": "Alles wie am Anfang der Seite, die Uhr auf 3.60 s.",
+            "reads": "Zwei Wellen geraten um einen halben Umlauf auseinander; nach nochmals gleich langer Zeit sind sie wieder im Takt.",
+            "why": "Prüft den Versatz im Bild zu einem Zeitpunkt zwischen zwei Treffen.",
+            "step": "Beide Zeiten sind gleich lang, also liegt der halbe Umlauf in der Mitte: 7.2 s geteilt durch zwei sind 3.6 s."
+          },
+          "ends": {
+            "title": "Der schnellste gegen den langsamsten",
+            "setting": "Links 0.50 s, rechts 1.00 s.",
+            "reads": "Ein Blinker geht 90 ± 30 Mal pro Minute.",
+            "why": "Prüft die Rechnung am äussersten Rand der Regler.",
+            "step": "Von 120 Blinken pro Minute gehen 60 ab: Der schnellere gewinnt 60 Runden pro Minute, also eine pro Sekunde."
+          },
+          "late": {
+            "title": "Rechts beginnt später",
+            "setting": "Rechts beginnt 0.16 s später, die Uhr auf 5.76 s, sonst wie am Anfang.",
+            "reads": "Schiebt man den Schieber um zwei Zehntel, treffen sich nicht mehr die Nullen, sondern die zweiten Striche.",
+            "why": "Prüft, wohin ein späterer Beginn das Treffen verschiebt.",
+            "step": "0.16 s sind zwei der zehn Schritte von 80 ms. So viel ist links schon voraus, es fehlen acht: achtmal 0.72 s sind 5.76 s."
+          }
+        }
+      }
+    }
+  }
+}

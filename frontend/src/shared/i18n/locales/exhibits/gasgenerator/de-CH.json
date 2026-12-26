@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "gasgenerator": {
+      "at": {
+        "bag": "Ein Lenkrad mit Airbag, von der Seite gesehen. In der Dose dahinter liegen Tabletten aus Natriumazid. Nach dem Aufprall werden sie gezündet und zerfallen, und dabei entsteht Stickstoff, der Hauptbestandteil der Luft. Der Fahrer ist da schon unterwegs nach vorn.",
+        "play": "Lassen Sie den Aufprall laufen, fünfzigmal verlangsamt. Machen Sie die Tabletten dann doppelt so gross, oder nehmen Sie den Stoff, der heute meist in Airbags steckt. Wird der Luftsack noch rechtzeitig voll?"
+      },
+      "view_bag": "Ein Lenkrad von der Seite, links davon eine Dose mit Tabletten, rechts ein Luftsack und ein Fahrer, der sich nach vorn bewegt",
+      "view_fill": "Der Inhalt des Luftsacks über 100 Millisekunden: Er steigt nach der Zündung erst steil, dann flacher, bis der Luftsack voll ist",
+      "view_size": "Zwei steigende Geraden: Je grösser die Tabletten, desto später ist der Luftsack voll, mit Guanidinnitrat noch später als mit Natriumazid",
+      "drawn": {
+        "clock": "{{ms}} ms nach dem Aufprall",
+        "waits": "noch nicht gezündet",
+        "burnt": "Tabletten zu {{share}} % verbrannt",
+        "tablets": "Tabletten",
+        "bag": "Luftsack: {{litres}} L",
+        "pressure": "Druck: {{atm}} atm"
+      },
+      "chart": {
+        "time": "Zeit nach dem Aufprall, ms",
+        "litres": "Inhalt, L",
+        "blown": "Inhalt des Luftsacks",
+        "full": "voll",
+        "lit": "Zündung",
+        "driver": "Fahrer am Luftsack",
+        "fill_caption": "Der Punkt zeigt den Moment, den Sie oben sehen. Die Uhr hält nach 100 ms an.",
+        "size": "Grösse der Tabletten, mm",
+        "full_at": "Luftsack voll, ms nach dem Aufprall",
+        "azide": "Natriumazid",
+        "guanidine": "Guanidinnitrat",
+        "size_caption": "Gerechnet für 60 L und 150 °C, mit 80 g Natriumazid und mit 45 g Guanidinnitrat. Unter der gestrichelten Linie ist der Luftsack vor dem Fahrer bereit."
+      },
+      "play": {
+        "title": "Zünden Sie den Airbag",
+        "hint": "Eine Sekunde hier sind 20 Millisekunden beim Aufprall. Sobald Sie etwas ändern, beginnt er von vorn.",
+        "caption": "Lenkrad und Luftsack haben denselben Massstab, die Tabletten sind vergrössert. Der Weg des Fahrers ist nur angedeutet. Dass er nach etwa 50 ms am Luftsack ist, gibt die Zeitschrift Scientific American an.",
+        "fuel": "Tabletten aus",
+        "azide": "Natriumazid (früher)",
+        "guanidine": "Guanidinnitrat (heute)",
+        "tablet": "Grösse der Tabletten",
+        "tablet_hint": "So hoch wie breit. Im Modell brennen sie von allen Seiten nach innen.",
+        "grams": "Masse der Tabletten",
+        "grams_hint": "Reines Natriumazid oder Guanidinnitrat. Was echte Tabletten sonst noch enthalten, ist nicht mitgezählt.",
+        "bag": "Grösse des Luftsacks",
+        "bag_hint": "Laut Wikipedia hatten Fahrerairbags rund 35 bis 65 Liter; auf der Beifahrerseite sind es 80 bis 120.",
+        "temp": "Temperatur des Gases",
+        "temp_hint": "Wikipedia nennt rund 150 °C für das Gas, das in den Luftsack strömt. Mit Guanidinnitrat beginnt der Regler bei 100 °C, denn ein Teil dieses Gases ist Wasserdampf.",
+        "gas_tile": "Gas bei Luftdruck",
+        "solid_tile": "Platz als Feststoff",
+        "times_tile": "So viel Mal grösser wird es",
+        "needed_tile": "Nötig für diesen Luftsack",
+        "full_tile": "Voll nach der Zündung in",
+        "end_tile": "Druck am Ende, ohne Öffnungen",
+        "never": "wird nicht voll",
+        "status": {
+          "early": "In diesem Modell ist der Luftsack {{at}} ms nach dem Aufprall voll. Das reicht: Der Fahrer kommt nach etwa 50 ms an.",
+          "late": "Zu spät: In diesem Modell ist der Luftsack erst {{at}} ms nach dem Aufprall voll. Der Fahrer kommt nach etwa 50 ms an.",
+          "never": "Das Gas reicht nicht: In diesem Modell wird der Luftsack nur zu {{share}} % voll."
+        }
+      },
+      "model": {
+        "intro": "Wie füllt sich ein Airbag so schnell? Das Gas wird nicht hineingepumpt. Es entsteht erst beim Aufprall aus einem Feststoff, und der brennt in vielen kleinen Tabletten von allen Seiten zugleich ab.",
+        "reaction": "Wird Natriumazid heiss genug, zerfällt es in Natrium und Stickstoff. Zwei Einheiten geben drei Moleküle Stickstoff.",
+        "sodium": "Natrium ist sehr reaktiv und darf nicht übrig bleiben. Die Tabletten enthielten darum weitere Stoffe, die es binden, etwa Kaliumnitrat und Siliziumdioxid. Dabei entsteht noch ein Fünfzehntel mehr Stickstoff, das dieses Modell weglässt.",
+        "volume": "Wie viel Platz ein Gas braucht, hängt von der Zahl seiner Moleküle und von der Temperatur ab, nicht davon, welches Gas es ist. Ein Mol Natriumazid wiegt 65 g und gibt 1.5 Mol Stickstoff.",
+        "warm": "Die Wärme hilft mit. Bei 0 °C bräuchte es für 60 L im Modell 116 g Natriumazid, bei 150 °C genügen 75 g. Scientific American nennt 130 g für 67 L; das stimmt bei 0 °C. Wikipedia nennt 50 bis 80 g für den Fahrerairbag; das passt zu heissem Gas.",
+        "to_warm": "Warum warmes Gas mehr Platz braucht:",
+        "burns": "Jede Tablette ist so hoch wie breit und wird ringsum kleiner, in jeder Sekunde um denselben Weg. Am Anfang ist die Oberfläche am grössten, darum kommt dann am meisten Gas. Der Bruch wird höchstens 1; dann ist alles verbrannt.",
+        "pressure": "Zuerst entfaltet sich der Luftsack bei Luftdruck. Erst wenn er voll ist, steigt der Druck, mit den Werten vom Anfang der Seite auf 1.07 atm. Ein echter Airbag hat Öffnungen, durch die das Gas gleich wieder entweicht. So gibt er nach, wenn der Fahrer hineinfällt.",
+        "to_airbag": "Was Knautschzone, Gurt und Airbag beim Bremsen ausmachen:",
+        "later": "Heute steckt meist Guanidinnitrat in den Airbags. Jede Einheit gibt fünf Moleküle Gas: drei Wasserdampf und zwei Stickstoff. Zurück bleibt Kohlenstoff. So steht die Reaktion bei Wikipedia; laut der deutschen Ausgabe steckt in den Tabletten noch etwas Kupfernitrat.",
+        "toxic": "Natriumazid ist sehr giftig. Seit Anfang der 1990er-Jahre suchte man darum nach anderen Stoffen.",
+        "to_powder": "Gas aus einem Pulver, aber gemächlich:"
+      },
+      "computed": {
+        "full": "Umgestellt gibt das die Zeit, bis der Luftsack voll ist. Eine Tablette von 4.5 mm brennt bei 45 mm pro Sekunde 50 ms lang. Nach 30 ms sind 94 % davon weg, und das genügt für 60 L.",
+        "clock": "Dazu kommen 15 ms vom Aufprall bis zur Zündung, eine Angabe der deutschen Wikipedia. Voll ist der Luftsack hier also nach 45 ms; dieselbe Quelle nennt 50.",
+        "short": "Die Zeiten des Modells sind eher zu kurz. Für 2 mm und 20 mm pro Sekunde rechnet das Patent, aus dem die Brenngeschwindigkeiten stammen, mit etwa 100 ms, das Modell mit 50. Es lässt alle Tabletten im selben Augenblick und immer gleich schnell brennen. Die Geschwindigkeiten des Patents gelten aber nur bei einem bestimmten Druck in der Dose.",
+        "tank": "Ein Versuch aus einem anderen Patent: 80 g Tabletten mit Azid füllen einen geschlossenen Tank von 60 L. Nach 20 ms war 51 % des Enddrucks erreicht, nach etwa 85 ms alles. Eine Tablette, die im Modell 85 ms lang brennt, ist nach 20 ms zu 55 % weg. Die Tabletten im Versuch waren aber flacher, 6.35 mm breit und 2.03 mm hoch. Mit den 21.5 mm pro Sekunde, die das Patent für sie angibt, wären sie schon nach 47 ms verbrannt: Auch hier sind gerechnete Zeiten zu kurz.",
+        "left_out": "Weggelassen sind die Öffnungen des Luftsacks, das Abkühlen des Gases und was die Tabletten sonst noch enthalten."
+      },
+      "sweet": {
+        "solid": "Der erste Trick: Das Gas ist als Feststoff verpackt. 80 g Natriumazid sind 43 cm³, knapp drei Esslöffel. Daraus werden bei 150 °C 64 Liter Stickstoff, fast 1500-mal so viel.",
+        "small": "Der zweite Trick: viele kleine Tabletten. Sie brennen nur an der Oberfläche, mit etwa 45 mm pro Sekunde nach innen. Halb so grosse Tabletten sind in der halben Zeit weg. Die 4.5 mm am Anfang hat diese Seite so gewählt, dass der Luftsack 30 ms nach der Zündung voll ist. Scientific American nennt 30 ms vom Moment, in dem der Sensor den Aufprall erkennt, bis zum vollen Luftsack. Mit 9 mm dauert es 60 ms, und der Fahrer ist schneller.",
+        "today": "Guanidinnitrat gibt pro Gramm mehr Gas: 45 g leisten so viel wie 80 g Natriumazid. Doch solche Tabletten brennen langsamer, in einem Beispiel des Patents mit 20 mm pro Sekunde. Für dieselben 30 ms dürfen sie im Modell nur noch 2 mm gross sein."
+      },
+      "symbols": {
+        "NaN3": "Natriumazid",
+        "Na": "Natrium",
+        "N2": "Stickstoff, ein Gas",
+        "V": "Volumen des Gases bei Luftdruck",
+        "nu": "Mol Gas aus einem Mol Feststoff: 1.5 bei Natriumazid, 5 bei Guanidinnitrat",
+        "m": "Masse des Feststoffs",
+        "M": "Masse eines Mols davon",
+        "R": "Gaskonstante",
+        "T": "Temperatur des Gases, von −273.15 °C an gezählt",
+        "p0": "Luftdruck",
+        "s": "verbrannter Anteil der Tabletten",
+        "r": "Weg, um den eine Oberfläche in einer Sekunde abbrennt",
+        "t": "Zeit seit der Zündung",
+        "d": "Grösse einer Tablette am Anfang",
+        "guanidine": "Guanidinnitrat",
+        "H2O": "Wasser, hier als Dampf",
+        "C": "Kohlenstoff",
+        "tv": "Zeit von der Zündung, bis der Luftsack voll ist",
+        "Vb": "Grösse des Luftsacks"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gasgenerator": {
+          "handful": {
+            "title": "Eine Handvoll Natriumazid",
+            "setting": "130 g, 0 °C, Luftdruck.",
+            "reads": "Scientific American (1999): Eine Handvoll, 130 g, gibt 67 Liter Stickstoff.",
+            "why": "Prüft, wie viel Gas der Feststoff gibt. Die Quelle nennt keine Temperatur; ihre Zahl passt zu 0 °C."
+          },
+          "lab": {
+            "title": "Ein Beispiel aus dem Chemiepraktikum",
+            "setting": "173 g in einem Luftsack von 75 L, 25 °C.",
+            "reads": "Florida State University, Praktikumsanleitung: Für 75.0 L bei 1.30 atm und 25.0 °C braucht es etwa 173 g Natriumazid.",
+            "why": "Prüft den Druck im vollen Luftsack, bei einer anderen Temperatur."
+          },
+          "hot": {
+            "title": "Dieselben Liter, aber heiss",
+            "setting": "67 L bei 150 °C.",
+            "reads": "Scientific American: 130 g für 67 L. Wikipedia (de): Das Gas strömt mit rund 150 °C in den Luftsack.",
+            "why": "Prüft, wie viel weniger Feststoff heisses Gas braucht. Die Abweichung kommt von den gerundeten Litern der Quelle.",
+            "step": "Bei gleichem Druck wächst das Volumen mit der Temperatur, von −273.15 °C an gezählt. Für gleich viele Liter braucht es darum 273.15/423.15 der Masse; das setzt voraus, dass die Quelle mit 0 °C rechnet."
+          },
+          "today": {
+            "title": "Der Stoff von heute",
+            "setting": "45 g Guanidinnitrat, 150 °C.",
+            "reads": "Wikipedia: Eine Einheit gibt drei Moleküle Wasserdampf und zwei Moleküle Stickstoff.",
+            "why": "Prüft das Gas aus Guanidinnitrat, Dampf eingerechnet.",
+            "step": "Ein Mol wiegt nach den Atommassen 122.084 g und gibt fünf Mol Gas. Das Volumen folgt aus dem Gasgesetz."
+          },
+          "tank": {
+            "title": "Ein Versuch im geschlossenen Tank",
+            "setting": "Tabletten von 7.65 mm, 35 ms nach dem Aufprall, also 20 ms nach der Zündung.",
+            "reads": "Patent US 4,836,255: 12.9 N/cm² nach 20 ms, 25.3 N/cm² am Ende, nach etwa 85 ms.",
+            "why": "Prüft, ob das Gas so ungleichmässig kommt wie gemessen: zuerst viel, dann immer weniger. Das Modell liegt 8 % höher.",
+            "step": "Die Tabletten im Versuch waren flach, 6.35 mm breit und 2.03 mm hoch, und das Patent gibt für sie 21.5 mm pro Sekunde an. Das Modell kennt nur Tabletten, die so hoch wie breit sind. Darum steht hier nicht die echte, sondern eine, die im Modell mit 45 mm pro Sekunde 85 ms lang brennt; verglichen wird nur, welcher Anteil nach 20 ms da ist. Darum ist die Toleranz weit."
+          },
+          "layers": {
+            "title": "Schicht um Schicht",
+            "setting": "80 g, 60 L, 150 °C, Tabletten von 4.5 mm.",
+            "reads": "Patent US 6,406,060: Tabletten mit Azid brennen mit etwa 45 bis 50 mm pro Sekunde.",
+            "why": "Prüft die Formel für die Zeit, bis der Luftsack voll ist, gegen eine Summe.",
+            "step": "Eine Tablette wird in 5000 dünne Schichten zerlegt, jede aus zwei Deckeln und einem Mantel. Man zählt ihr Volumen zusammen, bis genug Gas für 60 L da ist."
+          }
+        }
+      },
+      "symbols": {
+        "gasgenerator_V": "Volumen des Gases bei Luftdruck",
+        "gasgenerator_m": "Masse des Feststoffs",
+        "gasgenerator_M": "Masse eines Mols davon",
+        "gasgenerator_R": "Gaskonstante",
+        "gasgenerator_T": "Temperatur des Gases, von −273.15 °C an gezählt",
+        "gasgenerator_p0": "Luftdruck",
+        "gasgenerator_p": "Druck im Luftsack",
+        "gasgenerator_Vb": "Grösse des Luftsacks",
+        "gasgenerator_m0": "Masse, die bei 0 °C nötig ist",
+        "gasgenerator_T0": "0 °C, von −273.15 °C an gezählt",
+        "gasgenerator_pt": "Druck im Tank zur Zeit t nach der Zündung",
+        "gasgenerator_k": "Zahl der abgebrannten Schichten",
+        "gasgenerator_dk": "Grösse der Tablette bei Schicht k",
+        "gasgenerator_dx": "Dicke einer Schicht",
+        "gasgenerator_d": "Grösse der Tablette am Anfang",
+        "gasgenerator_tv": "Zeit, bis der Luftsack voll ist",
+        "gasgenerator_r": "Weg, um den eine Oberfläche in einer Sekunde abbrennt"
+      }
+    }
+  }
+}

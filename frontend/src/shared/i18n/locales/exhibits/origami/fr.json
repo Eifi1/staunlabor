@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "origami": {
+      "at": {
+        "map": "Une carte au format A3 est pliée en un petit paquet. Les uns des plis vont tout droit, les autres les croisent en zigzag.",
+        "play": "Vous tirez sur deux coins opposés, et toute la carte s’ouvre. Mettez ensuite les plis transversaux à angle droit, comme sur une carte ordinaire, et comparez."
+      },
+      "view_sheet": "La carte pliée dans l’espace, deux coins avec des flèches, la carte ouverte en pointillé",
+      "view_packet": "Le paquet fermé vu de face, devant la carte ouverte",
+      "view_chart": "Part ouverte de la longueur selon la part ouverte de la largeur, pour trois angles des plis",
+      "play": {
+        "title": "Ouvrez la carte en tirant",
+        "hint": "Ouvrez la carte, puis refermez-la. Mettez ensuite les plis transversaux à angle droit et recommencez.",
+        "open": "Ouvrir",
+        "close": "Replier",
+        "stop": "Arrêter",
+        "caption": "En pointillé, la carte ouverte à la même échelle. Ses petits bords suivent ici le zigzag des plis.",
+        "packet_caption": "Entièrement plié, de face. Des plis obliques décalent chaque colonne un peu par rapport à la précédente ; des plis à angle droit, non.",
+        "kind": "Plis transversaux",
+        "slanted": "Obliques",
+        "right": "À angle droit",
+        "pull": "Ouverture",
+        "pull_hint": "Zéro : entièrement plié ; 100 : entièrement à plat. On mesure la moyenne des angles aux deux sortes de plis.",
+        "slant": "Angle des plis",
+        "slant_hint": "L’angle entre les plis droits et le zigzag. À 90 degrés, le zigzag devient une droite.",
+        "columns": "Colonnes",
+        "columns_hint": "Panneaux dans la longueur de la carte, séparés par les plis transversaux.",
+        "strips": "Bandes",
+        "strips_hint": "Panneaux dans la largeur de la carte, séparés par les plis droits.",
+        "sheet": "Épaisseur de la feuille",
+        "sheet_hint": "Elle ne compte que pour la hauteur de la pile. Le pliage est calculé sans épaisseur.",
+        "strip_angle": "Angle aux plis droits",
+        "column_angle": "Angle aux plis transversaux",
+        "smaller": "Surface : carte sur paquet",
+        "layers": "Panneaux dans la pile",
+        "stack": "Pile, au plus",
+        "status": {
+          "closed": "Repliée : un paquet de {{long}} × {{high}} mm.",
+          "open": "Ouverte : toute la carte est à plat.",
+          "both": "Les deux s’ouvrent d’un seul geste : la largeur à {{width}} %, la longueur à {{length}} %.",
+          "first": "D’abord la largeur : elle est ouverte à {{width}} %. La longueur reste fermée.",
+          "between": "La largeur est ouverte, la longueur encore toute fermée. Il faut maintenant un second geste.",
+          "second": "Puis la longueur, d’un second geste : elle est ouverte à {{length}} %."
+        }
+      },
+      "scene": {
+        "size": "Long {{long}} mm, large {{wide}} mm, haut {{high}} mm",
+        "open": "Carte ouverte",
+        "packet": "Paquet : {{long}} × {{high}} mm"
+      },
+      "chart": {
+        "length": "Longueur (%)",
+        "width": "Largeur ouverte (%)"
+      },
+      "model": {
+        "intro": "Chaque panneau de la carte est un parallélogramme qui reste plat ; seuls les plis sont des charnières. Quatre plis se rejoignent à chaque coin intérieur. Si les plis transversaux sont obliques, aucun ne peut bouger seul : l’angle aux plis droits fixe celui aux plis transversaux.",
+        "link": "Quand un pli s’ouvre, l’autre s’ouvre aussi. Tous deux sont entièrement fermés en même temps et entièrement plats en même temps.",
+        "right": "À 90 degrés, le cosinus est nul. Les plis transversaux restent alors fermés tant que les plis droits ne sont pas entièrement à plat. Ce n’est qu’ensuite qu’on peut les ouvrir, par un mouvement à part. C’est la carte ordinaire.",
+        "shares": "L’angle aux plis droits donne la portée restante d’un panneau : en largeur et en longueur, chacune en part de son côté.",
+        "widening": "Tirer sur la longueur élargit aussi la carte, au lieu de la rétrécir comme un élastique. Le nombre dit de combien de pour cent quand la longueur croît d’un pour cent.",
+        "widening_now": "Avec votre réglage, un pour cent de longueur en plus donne {{share}} pour cent de largeur en plus. Le bord en zigzag n’est pas compté.",
+        "widening_none": "Avec votre réglage, ce nombre n’a pas de valeur : la carte est entièrement fermée, ou ses plis sont à angle droit.",
+        "packet": "Entièrement fermée, chaque colonne est un peu décalée sur la précédente. En tout, cela fait la longueur de la carte fois le cosinus, quel que soit le nombre de colonnes.",
+        "cost": "À 84 degrés, cela fait 44 mm. Le paquet mesure 104 sur 60 mm, et la carte est 20 fois plus grande que lui. Pliée à angle droit, ce serait 59 sur 60 mm, et 35 fois."
+      },
+      "computed": {
+        "intro": "Rien n’est calculé pas à pas : un seul nombre, l’ouverture, fixe toute la forme. Cette page prend pour cela la moyenne des deux angles, en part de 180 degrés. Les deux angles s’en déduisent aussitôt.",
+        "pull": "La demi-somme des angles donne leur demi-différence. Cela vaut aussi à 90 degrés, où les formules des parts échouent dès que les plis droits sont à plat.",
+        "rigid": "Les formules des longueurs sont de Wei et d’autres. Elles valent pour des panneaux rigides sur des charnières sans frottement. Une vraie carte se courbe, ses plis font ressort, et le papier permet plus que ce modèle.",
+        "left_out": "Sont laissés de côté l’épaisseur pendant le pliage, la force à exercer et les bords droits d’une vraie carte. À angle droit, cette page ouvre toutes les bandes ensemble ; en réalité, chaque pli droit pourrait y bouger seul."
+      },
+      "sweet": {
+        "answer": "On met les plis transversaux en oblique. Tous les plis sont alors liés, et un seul geste à deux bouts ouvre le tout. Quelques degrés d’écart avec l’angle droit suffisent.",
+        "caption": "Chaque ligne est le chemin de fermé (en bas à gauche) à ouvert (en haut à droite). À 90 degrés, il fait un coude : d’abord la largeur, puis la longueur. Le point est votre carte, la ligne fine son chemin.",
+        "cost": "L’oblique a son prix : le paquet s’allonge. Une carte de 15 sur 15 panneaux n’est que 70 fois plus grande que son paquet à 84 degrés, 129 fois à 88 et 225 fois à angle droit. Plus on plie fin, plus l’angle doit être proche de 90 degrés. Mais il ne doit pas l’atteindre.",
+        "history": "Koryo Miura et Masamori Sakamaki étudiaient l’emballage de grandes choses plates pour l’espace et ont montré ce pliage sur une carte. Le New Scientist en a parlé en 1980 et indiquait environ 84 degrés pour la carte. En 1995, le satellite japonais Space Flyer Unit a été lancé avec une membrane triangulaire pliée ainsi.",
+        "lightsail": "Ce qui pousse une voile dans l’espace, un autre objet le montre :"
+      },
+      "symbols": {
+        "alpha": "l’angle entre un pli droit et le zigzag",
+        "theta": "l’angle entre deux panneaux à un pli droit",
+        "beta": "l’angle entre deux panneaux à un pli transversal",
+        "xi": "la portée d’un panneau en largeur, en part de son côté oblique",
+        "zeta": "la portée d’un panneau en longueur, en part de son côté",
+        "b": "le côté d’un panneau sur le zigzag",
+        "q": "gain de largeur par pour cent de longueur, en pour cent",
+        "L": "la longueur de la carte ouverte le long des plis droits",
+        "l": "la longueur du paquet fermé"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "origami_alpha": "l’angle entre un pli droit et le zigzag",
+        "origami_theta": "l’angle entre deux panneaux à un pli droit",
+        "origami_beta": "l’angle entre deux panneaux à un pli transversal",
+        "origami_xi": "la portée d’un panneau en largeur, en part de son côté oblique",
+        "origami_zeta": "la portée d’un panneau en longueur, en part de son côté",
+        "origami_b": "le côté d’un panneau sur le zigzag",
+        "origami_q": "gain de largeur par pour cent de longueur, en pour cent",
+        "origami_L": "la longueur de la carte ouverte le long des plis droits",
+        "origami_a": "le côté d’un panneau sur un pli droit",
+        "origami_h": "la hauteur de la carte au-dessus de la table",
+        "origami_W": "la largeur de la carte ouverte",
+        "origami_n": "combien de fois la carte est plus grande que son paquet"
+      },
+      "cases": {
+        "origami": {
+          "angle": {
+            "setting": "Plis à 60 degrés, 7 colonnes et 5 bandes, à moitié ouverte.",
+            "title": "À moitié : 109,5 degrés",
+            "reads": "L’angle aux plis droits.",
+            "why": "Vérifie que les deux sortes de plis bougent ensemble.",
+            "step": "Des deux premières formules de la source, il suit que la tangente d’un demi-angle est celle de l’autre fois le cosinus de l’oblique. À moitié ouverte veut dire ici que les demi-angles font ensemble 90 degrés. Le produit de leurs tangentes vaut alors un. À 60 degrés, le cosinus vaut un demi, la tangente aux plis droits est donc la racine de 2."
+          },
+          "length": {
+            "setting": "Plis à 60 degrés, 7 colonnes et 5 bandes, à moitié ouverte.",
+            "title": "À moitié : 0,707 de la longueur",
+            "reads": "La part ouverte de la longueur.",
+            "why": "Vérifie la longueur par la formule de la source, qui ne part que de l’angle aux plis droits."
+          },
+          "height": {
+            "setting": "Plis à 60 degrés, 7 colonnes et 5 bandes, à moitié ouverte.",
+            "title": "À moitié : 42,4 mm de haut",
+            "reads": "La hauteur de la carte pliée.",
+            "why": "Vérifie que les panneaux gardent leur taille : ce qui manque en longueur se retrouve en hauteur."
+          },
+          "widening": {
+            "setting": "Plis à 60 degrés, 7 colonnes et 5 bandes, à moitié ouverte.",
+            "title": "À moitié : un pour cent pour un pour cent",
+            "reads": "Gain de largeur par pour cent de longueur.",
+            "why": "Vérifie que la carte s’élargit quand on tire, au lieu de rétrécir. La source appelle coefficient de Poisson le même nombre de signe opposé."
+          },
+          "closed": {
+            "setting": "Plis à 84 degrés, 7 colonnes et 5 bandes, entièrement repliée.",
+            "title": "Entièrement fermée : encore 0,105 de la longueur",
+            "reads": "La part ouverte de la longueur.",
+            "why": "Vérifie la fin du mouvement : des plis obliques ne se replient pas entièrement sur une seule colonne."
+          },
+          "smaller": {
+            "setting": "Plis à 84 degrés, 7 colonnes et 5 bandes, entièrement repliée.",
+            "title": "Entièrement fermée : 20 contre 1",
+            "reads": "La surface de la carte divisée par celle du paquet.",
+            "why": "Vérifie ce que le pliage oblique coûte en place. À angle droit, ce serait exactement 35.",
+            "step": "Fermée, chaque colonne avance, d’après la source, de son côté fois le cosinus. Sept colonnes font 43,9 mm, et il s’y ajoute un côté oblique de 59,7 mm. En hauteur, le paquet mesure un côté fois le sinus, 59,7 mm. On divise la surface de la carte, 420 sur 297 mm, par ce rectangle."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "bolas": {
+      "names": {
+        "ball": "Ball {{number}}"
+      },
+      "view_scene": "A bola from above: three balls on cords that meet in a knot, and a post",
+      "view_turns": "How often each cord has gone round the post, over time",
+      "view_split": "A ball’s velocity split into a part along the cord and a part across it",
+      "turns": {
+        "up": "Laps counterclockwise",
+        "down": "Laps clockwise",
+        "caption": "Time since the strike. Every line gets steeper and steeper: the laps follow one another ever more quickly."
+      },
+      "split": {
+        "cord": "cord",
+        "flight": "flight",
+        "across": "across: stays",
+        "along": "along: is lost",
+        "caption": "One ball from above at the moment its cord pulls taut. The drawing is a sketch and not to scale."
+      },
+      "at": {
+        "bola": "A bola is made of balls on cords that meet in a knot. In South America it was thrown to catch animals: it winds round their legs. Here a bola with three balls flies towards a post.",
+        "guess": "As it flies, the balls circle round their knot. The knot strikes the very middle of the post. What do the three balls do next?"
+      },
+      "play": {
+        "title": "Throw the bola",
+        "hint": "Guess first which way the three balls will go, then start. In real time it is all over in two seconds, so the page begins in slow motion.",
+        "spin": "Turns in flight",
+        "spin_hint": "How often a second the balls turn round the knot, counterclockwise seen from above. The starting value is assumed.",
+        "speed": "Speed of the bola",
+        "speed_hint": "How fast the knot flies towards the post. The starting value is assumed.",
+        "angle": "Angle of the first cord",
+        "angle_hint": "The angle between cord 1 and the direction of flight at the strike. After 120° the three cords stand as before.",
+        "cord": "Length of a cord",
+        "cord_hint": "From the post to the ball. 1.2 m is half of the eight feet that Darwin gives for the simpler bola with two balls.",
+        "post": "Diameter of the post",
+        "post_hint": "Round a thick post the cord is wound up after fewer laps.",
+        "caption": "Seen from above, without gravity. The coloured lines are the balls’ paths since the strike. Balls and thin posts are drawn larger than they are.",
+        "ball_tile": "Speed across the cord, ball {{number}}",
+        "turns_tile": "Laps until a ball touches the post",
+        "quicker_tile": "Laps per second, end against start",
+        "half_tile": "Time for the first half of the laps",
+        "kept_tile": "Energy left once the cords are taut",
+        "status": {
+          "guess": "The bola is flying to the right, towards the post. What will the balls do after the strike?",
+          "flying": "The bola flies and turns.",
+          "winding": "The knot stands still. The balls fly on.",
+          "ways": "Balls going counterclockwise: {{left}}, clockwise: {{right}}.",
+          "turns": "Each ball now against the post has gone round it {{turns}} times.",
+          "under_way": "Still on the way after {{seconds}} s: {{balls}}.",
+          "strikes": "Flew straight into the post: {{balls}}.",
+          "hangs": "Without any speed across the cord, so stopped dead: {{balls}}.",
+          "sags": "So slow that at first the cord pulls less than the ball’s weight: {{balls}}. In reality it would sink."
+        },
+        "kept_note": "not every cord pulls taut"
+      },
+      "sweet": {
+        "answer": "The post stops only the knot, not the balls. They fly on, and since the cord holds them, the only way left is round the post.",
+        "cross": "With the starting values two balls go round one way and one the other. So the cords cross and hold one another. Darwin, who watched the gauchos, already described this crossing and holding; that the balls go different ways round follows from this model. If the balls turn faster in flight than the bola flies, all three go round the same way.",
+        "faster": "No ball gets any faster in all this. Only the cord gets shorter, and each lap with it. A ball that comes round 1.5 times a second at first makes 26 laps a second at the end, at the same speed. That is why the first half of the laps takes 72 % of the time."
+      },
+      "model": {
+        "intro": "Two things happen in this model: first each cord pulls taut with a jerk, then it winds up.",
+        "strike": "First the jerk. A cord can pull only along itself. It takes the ball’s speed along the cord and leaves the speed across it. That speed is made up of the turning and the flight.",
+        "across": "This is what a ball keeps. If it is positive the ball goes counterclockwise, if negative clockwise. The three angles are 120° apart.",
+        "numbers": "With the starting values the first ball keeps 6.9 m/s clockwise, the second 11.4 m/s and the third 18.1 m/s counterclockwise.",
+        "energy": "This much energy is left to the three balls together, however the cords stand at the strike, as long as no ball flies straight into the post. The energy of the turning stays whole, that of the flight by half. With the starting values it is 60 %.",
+        "winding": "Now the winding. The cord runs straight from the post’s rim to the ball, and the ball always flies across it. So the cord neither slows it nor drives it.",
+        "rate": "How often a second the ball comes round. The speed stays, the free cord shrinks, so the number rises. With the starting values it is a good 17 times as large at the end as at the start.",
+        "turns": "How often each ball goes round before it touches the post. The speed does not appear in it: with the starting values it is 3.6 laps for all three. The fastest touches after 0.79 s, the slowest after 2.07 s.",
+        "real": "A real bola is messier. The knot is seldom what strikes, a cord that gives throws the ball back a little, and balls and cords bump into one another. Gravity matters less here: with the starting values every cord pulls from the first with more than four times its ball’s weight. Below 3.4 m/s it would be less than the weight itself.",
+        "tetherball_link": "Why a cord that winds up does not make the ball faster, while one that is pulled in does:",
+        "capstan_link": "Why a cord wound round something hardly slips any more:"
+      },
+      "computed": {
+        "slack": "If a ball is flying towards the post at the strike, its cord first goes slack. The ball flies straight on until the cord is taut again on the other side. The jerk then takes as much speed as it would have taken at once. If the straight path leads into the post, the calculation ends there.",
+        "slack_time": "This is how long the cord stays slack. For the second ball it is 0.10 s with the starting values.",
+        "cord": "The shorter the free cord, the faster it dwindles. The solution is a finished formula, without time steps.",
+        "sources": "We found no measurements of a bola in flight. The examples therefore check the steps of the model, not a real bola. The page calculates for at most 4 s after the strike.",
+        "left_out": "Left out are: gravity and air, the cords’ mass, thickness and stretch, a strike beside the knot, a knot that slips, and collisions between balls and cords. All balls weigh the same and have a radius of 3.5 cm, which is assumed."
+      },
+      "symbols": {
+        "vq": "speed of the ball across the cord",
+        "omega": "angular velocity in flight, 2π times the turns per second",
+        "l": "length of the cord from the post to the ball",
+        "V": "speed of the bola",
+        "phi": "angle between cord and direction of flight at the strike",
+        "E": "energy of the three balls before the strike",
+        "E1": "energy of the three balls once all cords are taut",
+        "n": "laps per second",
+        "s": "free length of the cord",
+        "N": "laps until the ball touches the post",
+        "s1": "free cord when the ball touches the post",
+        "a": "radius of the post",
+        "b": "radius of a ball",
+        "t1": "time for which the cord is slack",
+        "vl": "speed of the ball along the cord",
+        "t": "time since the cord began to wind up"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bolas": {
+          "across": {
+            "title": "Across the cord 14.489 m/s is left",
+            "setting": "The page’s bola, but thrown without a spin. Cord 1 stands at 75° to the flight at the strike.",
+            "reads": "When a cord pulls taut, the speed along it vanishes. What is left is the part across it.",
+            "why": "Checks the first ball’s speed after the jerk. By hand: 15 · sin 75° = 14.489 m/s."
+          },
+          "half": {
+            "title": "Half of the flight’s energy is left",
+            "setting": "The page’s bola, but thrown without a spin.",
+            "reads": "Each ball keeps only its speed across the cord. The energy of that grows with the square of the sine.",
+            "why": "Checks the energy left once the cords are taut. By hand: (0.933 + 0.067 + 0.5)/3 = 0.5.",
+            "step": "The source says only that the speed along the cord vanishes. Without a spin all balls are equally fast before, so the share is the mean of the three squares."
+          },
+          "slack": {
+            "title": "The cord is slack for 0.102 s",
+            "setting": "The page’s start, the second ball.",
+            "reads": "With a slack cord nothing pulls on the ball, and it flies straight. The cord is taut again when the ball is as far away as at first.",
+            "why": "Checks when the second ball begins to wind up. By hand: place and velocity put into the formula as vectors.",
+            "step": "The sources say that a force towards the middle leaves the angular momentum alone, and what the jerk takes. The time follows from the straight way across the circle."
+          },
+          "kept_speed": {
+            "title": "The winding keeps the speed: 18.146 m/s",
+            "setting": "The page’s start, the third ball, a thousandth of a second before it touches the post.",
+            "reads": "The post does no work on the cord and the cord none on the ball. At the end it is as fast as at the start.",
+            "why": "Checks the speed read off two places the page draws shortly after one another. By hand: 2π · 1.2 + 15 · sin 45° = 18.146 m/s."
+          },
+          "turns": {
+            "title": "Every cord goes round 3.601 times",
+            "setting": "The page’s start.",
+            "reads": "A cord that winds up gets shorter by exactly the arc on which it then lies.",
+            "why": "Checks the laps until a ball touches the post. By hand: 6.9 cm of cord are still free then. The other 1.131 m divided by the girth of 0.314 m make 3.601."
+          },
+          "winding_time": {
+            "title": "The winding takes 0.791 s",
+            "setting": "The page’s start, the third ball.",
+            "reads": "The length of the circle’s involute, divided by the ball’s speed.",
+            "why": "Checks how long the winding takes. By hand: 0.025 · (24² − 1.375²) = 14.353 m, at 18.146 m/s that is 0.791 s.",
+            "step": "The source gives only the curve’s length. The stretch until the ball touches is the difference of two such lengths. As the speed stays, length over speed gives the time."
+          }
+        }
+      },
+      "symbols": {
+        "bolas_vq": "speed across the cord",
+        "bolas_V": "speed of the bola",
+        "bolas_phi": "angle between cord and direction of flight",
+        "bolas_E": "energy before the strike",
+        "bolas_E1": "energy once all cords are taut",
+        "bolas_phis": "angles of the three cords",
+        "bolas_p": "place of the ball at the strike, from the knot",
+        "bolas_u": "velocity of the ball at the strike",
+        "bolas_t_slack": "time with a slack cord",
+        "bolas_vend": "speed of the ball at the end",
+        "bolas_omega": "angular velocity in flight",
+        "bolas_l": "length of the cord",
+        "bolas_N": "laps",
+        "bolas_s1": "free cord when the ball touches the post",
+        "bolas_a": "radius of the post",
+        "bolas_b": "radius of the ball",
+        "bolas_t_wind": "time the winding takes",
+        "bolas_w": "free cord divided by the post’s radius, at the start and at the end"
+      }
+    }
+  }
+}

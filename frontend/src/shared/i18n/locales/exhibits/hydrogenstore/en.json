@@ -1,0 +1,187 @@
+{
+  "experiments": {
+    "hydrogenstore": {
+      "view_way": "A stream of three kilowatt-hours flows down through the hydrogen store and loses a branch at every step",
+      "view_cost": "The cost of a delivered kilowatt-hour from three stores, plotted over the hours the store lasts",
+      "view_back": "What battery, reservoir and hydrogen give back of three kilowatt-hours",
+      "view_build": "The building cost of the three stores, plotted over the hours they last",
+      "stores": {
+        "battery": "Battery",
+        "lake": "Reservoir",
+        "hydrogen": "Hydrogen"
+      },
+      "view": {
+        "wind": "Wind: {{energy}}",
+        "store": "as hydrogen: {{energy}}",
+        "back": "back: {{energy}}",
+        "rectifier": "electronics",
+        "splitting": "splitting water",
+        "squeezing": "squeezing",
+        "cell": "fuel cell",
+        "inverter": "electronics"
+      },
+      "chart": {
+        "cost": "Cost per delivered kWh (ct)",
+        "build": "Building cost per kW (US dollars)",
+        "hours": "Hours the store lasts"
+      },
+      "at": {
+        "detour": "On windy days there is sometimes more power than anyone needs. One way to keep it: use it to split water, squeeze the hydrogen into a cavern deep in salt, and in a lull turn it back into electricity with a fuel cell.",
+        "page": "Here you send three kilowatt-hours on this detour and compare it with a battery and a reservoir into which the electricity pumps water uphill."
+      },
+      "play": {
+        "title": "Three kilowatt-hours on the detour",
+        "hint": "Start the way from the wind to the socket. The sliders change every step and the store’s task.",
+        "caption": "The width shows the energy. The branches are losses in kWh; they turn into heat. The height means nothing.",
+        "cost_caption": "Both axes grow in steps of ten. The vertical line shows the hours set; the costs there stand at the top. Prices of 2021 in US cents, reckoned simply.",
+        "night": "Every night",
+        "lull": "Long lull",
+        "electrolyser": "Electrolyser efficiency",
+        "electrolyser_hint": "This much of the energy is in the hydrogen after the water is split. A report for the US Department of Energy reckons with 72.5 %.",
+        "squeeze_kwh_kg": "Power for squeezing",
+        "squeeze_kwh_kg_hint": "The report reckons with 5 kWh a kilogram up to 200 bar. At filling stations 1.7 to 6.4 kWh were measured; liquefying mostly takes 10 to 13 kWh.",
+        "cell": "Fuel cell efficiency",
+        "cell_hint": "This much of the hydrogen’s energy becomes electricity again; the rest becomes heat. The report reckons with 50.7 %.",
+        "electronics": "Electronics, each way",
+        "electronics_hint": "The grid and the plant need different voltages and kinds of current. This share is left on the way in, and again on the way out.",
+        "hours": "The store lasts",
+        "hours_hint": "For so many hours the full store gives one kilowatt. A night has about 10 h, two weeks have 336 h.",
+        "fills": "Fillings a year",
+        "fills_hint": "So often the store is filled and emptied. The more often, the better the building cost is spread.",
+        "price_ct": "Price of the wind power",
+        "price_ct_hint": "This is what the electricity costs that fills the store. At 0 the losses hardly hurt any more; they only cost time.",
+        "back": "Back of 3 kWh",
+        "share": "Share that comes back",
+        "mass": "Hydrogen from 3 kWh",
+        "battery": "Building 1 kW: battery",
+        "lake": "Building 1 kW: reservoir",
+        "hydrogen": "Building 1 kW: hydrogen",
+        "status": {
+          "start": "Three kilowatt-hours of wind power are ready.",
+          "in": "The current splits water, a compressor squeezes the hydrogen.",
+          "stored": "{{hydrogen}} kWh now lie in the store, in {{grams}} g of hydrogen.",
+          "out": "The fuel cell turns the hydrogen back into electricity.",
+          "done": "Of 3 kWh of wind power {{back}} kWh come back, that is {{share}} %."
+        }
+      },
+      "verdict": {
+        "battery": "The cheapest here is the battery: {{ct}} ct per delivered kilowatt-hour.",
+        "lake": "The cheapest here is the reservoir: {{ct}} ct per delivered kilowatt-hour.",
+        "hydrogen": "The cheapest here is hydrogen: {{ct}} ct per delivered kilowatt-hour.",
+        "from": "With so many fillings hydrogen stays the cheapest store in the model from {{hours}} h on.",
+        "never": "With these values hydrogen is not the cheapest store even for 1000 h.",
+        "pressed": "Filling and emptying take time. So the reckoning uses this many fillings a year: battery {{battery}}, reservoir {{lake}}, hydrogen {{hydrogen}}."
+      },
+      "model": {
+        "intro": "A store has two prices: the energy lost on the way and the money its building takes. For hydrogen the first is high; the second depends on how long the store is to last.",
+        "trip": "On top stands the electricity a kilogram of hydrogen gives back, below it the electricity it took: to split the water and to squeeze the gas. The electronics take their part twice. With the page’s starting values 31 % are left.",
+        "build": "A store for one kilowatt costs a fixed part for the machines, and a further part for every hour more that it lasts. Both parts come from two total prices each in the same report.",
+        "cost": "Each year a fixed share of the building cost has to be paid. It is spread over all the kilowatt-hours the store delivers in the year. The electricity bought comes on top: whoever gets only 31 % back must buy a good three for every one."
+      },
+      "computed": {
+        "numbers": "All prices and losses come from a 2022 report for the US Department of Energy, for plants of 100 MW at 2021 prices. There the battery gives back 83 %, the reservoir 80 %.",
+        "rate": "This share is paid every year so that the building is paid off with interest after 20 years. At 6.52 % interest it is 9.1 % a year.",
+        "fills": "No more fillings fit into a year if the store is charged at the power at which it delivers. Hydrogen is then charged for a good three times as long as it delivers. Of 365 nights of 10 h it manages 208.",
+        "search": "The computer works this out for many durations between 1 and 1000 h and looks for the one from which hydrogen stays cheaper than the other two. Where a curve in the chart bends, the year is full for that store.",
+        "report": "The model is kind to hydrogen. For ten hours the report itself comes to 35 ct a kilowatt-hour, the model to 23. The report also counts the replacement of worn cells, upkeep, taxes and the time of building.",
+        "left_out": "Also left out: leaks, the battery’s slow self-discharge, the use of the waste heat, and whether there is a valley for a lake or salt for a cavern at all."
+      },
+      "sweet": {
+        "answer": "A good two thirds are lost. Of three kilowatt-hours of wind power 0.93 come back by way of hydrogen, 2.48 from a battery, 2.40 from a reservoir.",
+        "back_caption": "What comes back of 3 kWh, with the page’s starting values.",
+        "steps": "No single step is to blame. Splitting the water costs 0.73 kWh, squeezing 0.24, the fuel cell 0.94, the electronics 0.16. Every step takes its part. Even with no squeezing at all only 34 % would come back.",
+        "why": "Why think of it all the same? A store consists of machines that convert electricity and of room in which the energy lies. For hydrogen the machines cost a lot, about 2897 dollars a kilowatt, but the room costs next to nothing: 6 dollars a kilowatt-hour. For the reservoir it is 2000 and 63 dollars, for the battery 193 and 337.",
+        "build_caption": "What it costs to build a store for one kilowatt. The battery’s line leaves the picture at the top.",
+        "lull": "Ten hours every night: here the reservoir wins in the model with 10 ct a kilowatt-hour, before the battery with 12 and hydrogen with 23. Two weeks without wind, twice a year: here a kilowatt-hour from hydrogen costs 75 ct, from the reservoir 3.17 dollars and from the battery 15.36 dollars.",
+        "when": "In the model the air need not be still for weeks. If the store is needed only twice a year, hydrogen is the cheapest from 16 h on. If it works without a rest, the lost electricity counts for more, and it takes until 114 h, almost five days. The report the prices come from also counts upkeep and worn cells. There, without a rest, the reservoir is still clearly cheaper at 100 h, about 30 against 38 ct. Reckoned that way, hydrogen pays only if the store lasts longer still. For Great Britain, which would have to keep tens of terawatt-hours, the Royal Society holds batteries to be prohibitively dear and the room for reservoirs much too small.",
+        "electrolysis": "How electricity splits water:",
+        "fuelcell": "How a fuel cell makes electricity of it again:",
+        "reservoir": "How a reservoir works:",
+        "lithium": "What goes on in the battery:"
+      },
+      "symbols": {
+        "eta": "share of the electricity that comes back",
+        "etau": "share the electronics leave each way, 0.96",
+        "H": "energy of one kilogram of hydrogen (higher heating value), 39.4 kWh",
+        "etaz": "efficiency of the fuel cell",
+        "etae": "efficiency of the electrolyser",
+        "w": "electricity to squeeze one kilogram",
+        "B": "building cost for one kilowatt of power",
+        "a": "cost of the machines",
+        "b": "cost of the room for each kilowatt-hour",
+        "h": "hours the full store lasts",
+        "n": "fillings a year",
+        "r": "share of the building cost to be paid each year",
+        "c": "cost of a delivered kilowatt-hour",
+        "p": "price of the electricity bought",
+        "i": "interest per year, 0.0652",
+        "N": "years until the building is paid off, 20"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "hydrogenstore_eta": "share of the electricity that comes back",
+        "hydrogenstore_etau": "share the electronics leave each way, 0.96",
+        "hydrogenstore_H": "energy of one kilogram of hydrogen (higher heating value), 39.4 kWh",
+        "hydrogenstore_etaz": "efficiency of the fuel cell",
+        "hydrogenstore_etae": "efficiency of the electrolyser",
+        "hydrogenstore_w": "electricity to squeeze one kilogram",
+        "hydrogenstore_B": "building cost for one kilowatt of power",
+        "hydrogenstore_a": "cost of the machines",
+        "hydrogenstore_b": "cost of the room for each kilowatt-hour",
+        "hydrogenstore_h": "hours the full store lasts",
+        "hydrogenstore_n": "fillings a year",
+        "hydrogenstore_r": "share of the building cost to be paid each year",
+        "hydrogenstore_p": "price of the electricity bought",
+        "hydrogenstore_i": "interest per year, 0.0652",
+        "hydrogenstore_N": "years until the building is paid off, 20",
+        "hydrogenstore_m": "hydrogen for one delivered kilowatt-hour",
+        "hydrogenstore_aHS": "cost of the machines: hydrogen, reservoir",
+        "hydrogenstore_bHS": "cost of the room for each kilowatt-hour: hydrogen, reservoir",
+        "hydrogenstore_etaHS": "share of the electricity that comes back: hydrogen, reservoir"
+      },
+      "cases": {
+        "hydrogenstore": {
+          "trip": {
+            "title": "There and back: 31 %",
+            "setting": "The page’s starting values.",
+            "reads": "The share of the electricity that comes back.",
+            "why": "Checks the whole chain against the report its links come from. It rounds to two figures."
+          },
+          "fuel": {
+            "title": "52 g of hydrogen per kilowatt-hour",
+            "setting": "The page’s starting values.",
+            "reads": "The hydrogen for one delivered kilowatt-hour.",
+            "why": "Checks the way back alone: fuel cell and electronics."
+          },
+          "royal": {
+            "title": "The Royal Society: 40.7 %",
+            "setting": "Electrolyser 74 %, fuel cell 55 %, as the source states them; nothing for squeezing and electronics.",
+            "reads": "The share of the electricity that comes back.",
+            "why": "A second source, with assumptions for 2050. It refers its two shares to hydrogen’s lower heating value, the page its own to the higher one. So they must not be compared one by one. Only their product, 40.7 %, does not depend on that. Even so more than half is lost."
+          },
+          "lake": {
+            "title": "A lake for a day: 143 dollars",
+            "setting": "The store lasts 24 h.",
+            "reads": "The building cost of the reservoir, divided by 24 h.",
+            "why": "The model lays a straight line through the prices for 10 and 100 h. This price in between checks whether that is fair: it is met to within 2 %."
+          },
+          "annuity": {
+            "title": "Twenty payments of 9.1 %",
+            "setting": "The page’s starting values.",
+            "reads": "The share of the building cost to be paid each year.",
+            "why": "Checks the formula for the yearly payment by another way.",
+            "step": "A payment k years from now is worth less today by k years’ interest. Twenty equal payments must together be worth the building cost today. So each is one divided by the sum of the twenty discounts."
+          },
+          "pays": {
+            "title": "From 16 h the detour pays",
+            "setting": "Two weeks without wind, two fillings a year, electricity at 3 ct.",
+            "reads": "The hours from which hydrogen is the cheapest store.",
+            "why": "The computer looks for this point by trying. By hand an equation finds it.",
+            "step": "Set the cost of a kilowatt-hour from the reservoir equal to that from hydrogen and solve for the hours. The battery is dearer there already. The comparison holds as long as the year has time for all fillings."
+          }
+        }
+      }
+    }
+  }
+}

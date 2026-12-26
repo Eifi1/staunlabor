@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "conveyor": {
+      "at": {
+        "belt": "Un nastro trasportatore scorre a velocità costante. Qualcuno vi appoggia una valigia, senza spinta. Il nastro le scivola sotto e la trascina finché va altrettanto veloce.",
+        "you": "Lei sceglie quanta presa ha il nastro, quanto va veloce e quanto pesa la valigia. E invece di un nastro può metterne diversi in fila, ognuno più veloce di un gradino del precedente. Osservi le due barre: ciò che fornisce il motore e che cosa ne diventa."
+      },
+      "view_scene": "Una valigia su un nastro trasportatore in moto, di lato; sotto, il lavoro del motore e che cosa ne diventa",
+      "view_speeds": "Velocità del nastro e della valigia durante lo scivolamento",
+      "view_belts": "Lavoro del motore con uno fino a cinque nastri, diviso in movimento e calore",
+      "scene": {
+        "case": "Valigia: {{speed}} m/s",
+        "motor": "Lavoro del motore: {{joules}} J",
+        "motion": "Movimento: {{joules}} J",
+        "heat": "Calore: {{joules}} J"
+      },
+      "play": {
+        "title": "Mettere la valigia sul nastro",
+        "hint": "L’immagine mostra l’istante in cui la valigia ha raggiunto la piena velocità. Il pulsante di avvio mostra tutto dall’inizio, a metà del ritmo reale.",
+        "caption": "La striscia colorata sul nastro è il tratto che ha strisciato contro la valigia; se ne va con il nastro e sparisce alla sua fine. Sotto ogni nastro c’è la sua velocità in m/s. Si conta solo il lavoro che costa la valigia.",
+        "at": "Tempo da quando è appoggiata",
+        "at_hint": "Scegliere un istante, da quando è appoggiata fino alla fine dell’ultimo nastro.",
+        "friction": "Coefficiente d’attrito",
+        "friction_hint": "L’attrito in rapporto al peso. Legno che scivola su legno ha circa 0,3, gomma su calcestruzzo asciutto circa 0,7.",
+        "belts": "Numero di nastri",
+        "belts_hint": "Uno dopo l’altro, ognuno più veloce dello stesso gradino. L’ultimo va alla piena velocità.",
+        "speed": "Velocità finale",
+        "speed_hint": "A questa velocità va l’ultimo nastro, e a questa velocità arriva la valigia.",
+        "mass": "Massa della valigia",
+        "mass_hint": "20 kg sono una valigia piena, 300 kg la cassa di uno degli esempi.",
+        "status": {
+          "slides": "La valigia scivola: va a {{speed}} m/s, il nastro a {{runs}} m/s.",
+          "slides_on": "Nastro {{belt}} di {{belts}}: la valigia scivola, va a {{speed}} m/s, il nastro a {{runs}} m/s.",
+          "rides": "Nastro {{belt}} di {{belts}}: la valigia viaggia a {{runs}} m/s senza scivolare.",
+          "half": "La valigia va alla piena velocità. Il motore ha fornito {{motor}} J e la metà, {{heat}} J, è diventata calore.",
+          "less": "La valigia va alla piena velocità. Il motore ha fornito {{motor}} J, di cui {{heat}} J sono diventati calore: {{share}} % invece della metà."
+        },
+        "tiles": "I numeri",
+        "lost_tile": "Diventa calore",
+        "lost_note": "del lavoro del motore",
+        "time_tile": "Durata dello scivolamento",
+        "case_tile": "Percorso della valigia",
+        "belt_tile": "Percorso del nastro",
+        "rub_tile": "Tratto di nastro che striscia",
+        "all_note": "mentre scivola, tutti i nastri insieme",
+        "force_tile": "Forza d’attrito"
+      },
+      "speeds": {
+        "speed": "Velocità (m/s)",
+        "time": "Tempo di scivolamento (s)",
+        "motion": "Movimento",
+        "heat": "Calore",
+        "caption": "In alto la velocità dei nastri, sotto, come linea obliqua, quella della valigia. Un’area è qui un percorso e, moltiplicata per la forza d’attrito, un’energia. Sotto la linea obliqua sta il movimento della valigia, fra le due il calore. La linea tratteggiata è l’istante dell’immagine in alto."
+      },
+      "belts": {
+        "count": "Numero di nastri",
+        "caption": "La valigia dell’inizio della pagina. In basso in ogni barra il suo movimento, sempre uguale, e sopra il calore. In cima si legge quale parte del lavoro diventa calore."
+      },
+      "model": {
+        "slide_intro": "Finché la valigia è più lenta del nastro, scivola. L’attrito la tira allora in avanti, con la stessa forza sia che stia ancora ferma sia che l’abbia quasi raggiunto.",
+        "slide": "In alto la forza d’attrito: il coefficiente per il peso. In basso il tempo finché la valigia ha la velocità del nastro. La sua massa sparisce: una valigia pesante è tirata di più, ma è anche più difficile da smuovere. All’inizio della pagina sono 59 N e 0,68 s.",
+        "ways_intro": "In questo tempo valigia e nastro fanno percorsi diversi.",
+        "ways": "La valigia accelera in modo uniforme e va in media alla metà della velocità del nastro. Percorre 0,68 m, il nastro 1,36 m. La differenza, altri 0,68 m, è il tratto di nastro che striscia contro di lei.",
+        "energy_intro": "Su nastro e valigia agisce la stessa forza, solo in versi opposti. Il lavoro è forza per percorso, e quello del nastro è lungo il doppio.",
+        "energy": "In alto il lavoro del motore, al centro l’energia che la valigia porta via nel suo movimento, in basso il resto: il calore. Non compaiono più né il coefficiente d’attrito né il tempo. Per 20 kg e 2 m/s sono 80 J, 40 J e 40 J.",
+        "belt_view": "Se si viaggia col pensiero insieme al nastro, si vede altro: la valigia arriva a 2 m/s e scivola finché si ferma. Tutto il suo movimento, 40 J, diventa calore, che scivoli a lungo o no.",
+        "to_brakes": "Visto da lì è uno spazio di frenata:",
+        "sand": "Se al posto della valigia cade sabbia in verticale sul nastro, ogni palata va portata di nuovo in velocità. A 2 m/s, 10 kg al secondo costano 40 W, e 20 W di questi diventano calore.",
+        "left_out": "Sono tralasciati l’urto quando la si appoggia, la flessione del nastro, i rulli, le perdite del motore e ogni pendenza; un nastro vero richiede di più. Qui la valigia passa al nastro successivo con il suo centro, in un colpo solo. E il nastro mantiene la sua velocità: se un nastro leggero rallentasse sotto la valigia, il conto sarebbe diverso."
+      },
+      "computed": {
+        "intro": "Che sia la metà non dipende nemmeno dal fatto che l’attrito tiri in modo uniforme. Può dare strappi o allentarsi: finché il nastro mantiene la sua velocità, per il lavoro del motore vale sempre la stessa cosa.",
+        "any": "Il lavoro è forza per velocità, sommato nel tempo. La velocità costante del nastro si può portare fuori. Resta la forza nel tempo, ed è la quantità di moto che la valigia riceve. Il risultato, m·v², è il doppio dell’energia del suo movimento.",
+        "solved": "Tutti i numeri della pagina vengono da formule, senza passi di tempo. Più nastri vanno ognuno più veloce dello stesso gradino. Su ciascuno la valigia scivola per lo stesso tempo e poi viaggia per almeno 0,8 m."
+      },
+      "sweet": {
+        "why": "Mentre la valigia scivola, il nastro la tira con la stessa forza con cui lei frena il nastro. Ma i percorsi sono diversi: la valigia parte da zero, va in media alla metà della velocità del nastro e quindi arriva solo a metà strada. Stessa forza, doppio percorso: il motore compie il doppio del lavoro che la valigia porta via. Il resto diventa calore dove i due strisciano.",
+        "friction": "Un nastro con più presa non cambia nulla. Con attrito triplo la valigia è in velocità in un terzo del tempo e scivola solo per un terzo della distanza, ma con forza tripla. Forza per percorso resta uguale.",
+        "steps": "Quello che aiuta sono i gradini. Se la valigia arriva sul nastro veloce già a metà velocità, lì striscia solo la differenza, e questa conta al quadrato. I 40 J di calore diventano 20 J con due nastri e 8 J con cinque. La valigia ci mette lo stesso tempo e avanza quanto su un nastro solo. Ma sui nastri scivola meno lontano: la metà con due, un quinto con cinque.",
+        "share": "In alto il calore di N nastri: N gradini, ognuno alto solo un N-esimo. In basso la sua parte del lavoro del motore: la metà con un nastro, un terzo con due, un sesto con cinque.",
+        "luggage": "Gradini così si trovano anche in brevetti per aeroporti: lì i bagagli passano per esempio da 0,5 a 7,6 m/s su sei nastri. I gradini non sono uguali, ma diventano più alti verso la fine."
+      },
+      "symbols": {
+        "F": "forza d’attrito fra nastro e valigia",
+        "mu": "coefficiente d’attrito durante lo scivolamento",
+        "m": "massa della valigia",
+        "g": "accelerazione di caduta libera, 9,81 m/s²",
+        "t": "tempo per cui la valigia scivola",
+        "v": "velocità del nastro",
+        "sK": "percorso della valigia mentre scivola",
+        "sB": "percorso del nastro in questo tempo",
+        "W": "lavoro del motore",
+        "E": "energia del movimento della valigia alla fine",
+        "Q": "calore",
+        "F_any": "forza d’attrito, che ora può cambiare",
+        "time": "tempo",
+        "N": "numero di nastri",
+        "v_last": "velocità dell’ultimo nastro"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "conveyor_m": "massa della valigia",
+        "conveyor_v": "velocità del nastro",
+        "conveyor_mu": "coefficiente d’attrito durante lo scivolamento",
+        "conveyor_g": "accelerazione di caduta libera, 9,81 m/s²",
+        "conveyor_W": "lavoro del motore",
+        "conveyor_Q": "calore",
+        "conveyor_t": "tempo per cui la valigia scivola",
+        "conveyor_sB": "percorso del nastro in questo tempo",
+        "conveyor_sK": "percorso della valigia mentre scivola",
+        "conveyor_N": "numero di nastri",
+        "conveyor_ds": "tratto di nastro che striscia contro la valigia"
+      },
+      "cases": {
+        "conveyor": {
+          "crate": {
+            "title": "La cassa di 300 kg",
+            "setting": "Massa 300 kg, velocità 1,2 m/s, coefficiente d’attrito 0,4, un nastro.",
+            "reads": "In un esercizio molto discusso una cassa di 300 kg cade su un nastro a 1,2 m/s. Chi chiedeva aveva calcolato 216 J, la soluzione dice 432 J.",
+            "why": "Verifica il lavoro del motore: il doppio dell’energia di movimento. Il coefficiente d’attrito dell’esercizio non ha alcun ruolo, non serve."
+          },
+          "heat": {
+            "title": "40 J di calore",
+            "setting": "Tutto come all’inizio della pagina.",
+            "reads": "Il calore è esattamente ½·m·v², quanto l’energia di movimento della valigia.",
+            "why": "Verifica l’altra metà: ciò che diventa calore durante lo scivolamento."
+          },
+          "time": {
+            "title": "0,44 s su un nastro con presa",
+            "setting": "Velocità 3 m/s, coefficiente d’attrito 0,7, il resto come all’inizio.",
+            "reads": "Il tempo fino alla velocità del nastro è v diviso μ·g. Per gomma su calcestruzzo asciutto la tabella dà 0,7.",
+            "why": "Verifica quanto a lungo scivola la valigia."
+          },
+          "rub": {
+            "title": "Il tratto di nastro che striscia",
+            "setting": "Tutto come all’inizio della pagina.",
+            "reads": "La differenza dei due percorsi è v² diviso 2·μ·g.",
+            "why": "Verifica quanto diventa lunga la striscia colorata sul nastro: 0,68 m."
+          },
+          "twice": {
+            "title": "Il doppio della strada",
+            "setting": "Coefficiente d’attrito 0,1, il resto come all’inizio.",
+            "reads": "La valigia va in media alla metà della velocità del nastro, quindi il nastro percorre il doppio.",
+            "why": "Verifica il motivo della metà su un nastro scivoloso: 2,04 m per la valigia, 4,08 m per il nastro."
+          },
+          "steps": {
+            "title": "Quattro nastri",
+            "setting": "Quattro nastri, il resto come all’inizio.",
+            "reads": "Un brevetto descrive nastri per bagagli a gradini, ognuno più veloce del precedente. Il calore su un nastro è ½·m per il quadrato della differenza.",
+            "why": "Verifica quanto fanno risparmiare i gradini: 10 J invece di 40 J.",
+            "step": "Ogni nastro va 0,5 m/s più veloce della valigia che vi arriva. Questo dà ogni volta ½·20 kg·(0,5 m/s)², cioè 2,5 J, e 10 J con quattro nastri."
+          }
+        }
+      }
+    }
+  }
+}

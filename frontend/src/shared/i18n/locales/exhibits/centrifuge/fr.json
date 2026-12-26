@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "centrifuge": {
+      "at": {
+        "blood": "Si on laisse reposer un tube de sang qui ne peut pas coaguler, les globules rouges descendent lentement. En haut reste un liquide jaunâtre, le plasma. Au laboratoire, personne ne veut attendre si longtemps. Le tube y passe dans une centrifugeuse.",
+        "you": "Voici deux tubes identiques : l’un est sur le portoir, l’autre tourne. Laissez passer le temps et comparez-les. Changez ensuite la vitesse."
+      },
+      "view_scene": "En haut, la centrifugeuse de côté, ses tubes basculés vers l’extérieur ; en bas, le tube du portoir à côté de celui de la centrifugeuse",
+      "view_clear": "Deux courbes : quelle part du plasma est claire après combien de temps, dans la centrifugeuse et bien plus tard sur le portoir",
+      "view_half": "Deux droites qui descendent : combien de temps il faut à la moitié du plasma selon l’attraction, pour des amas et pour des cellules seules",
+      "units": {
+        "s": "s",
+        "min": "min",
+        "h": "h",
+        "day": "jour",
+        "days": "jours",
+        "rpm": "tr/min"
+      },
+      "scene": {
+        "clear": "{{p}} % clair",
+        "rack": "sur le portoir",
+        "spun": "dans la centrifugeuse",
+        "speed": "{{rpm}} tr/min · {{rcf}} g",
+        "since": "depuis le mélange"
+      },
+      "chart": {
+        "clear": "Plasma clair, %",
+        "time": "Temps depuis le mélange",
+        "rack": "sur le portoir",
+        "spun": "dans la centrifugeuse",
+        "caption": "Quelle part du plasma est claire au-dessus des cellules si la vitesse actuelle vaut depuis le début. Chaque repère de l’axe du temps est un multiple du précédent. Les points sont les deux tubes en ce moment."
+      },
+      "play": {
+        "title": "Deux tubes de sang",
+        "hint": "Laissez passer le temps ou avancez de dix minutes d’un coup. Comparez ensuite avec une journée.",
+        "ten_minutes": "+10 min",
+        "one_day": "+1 jour",
+        "caption": "Le temps passe 20 fois plus vite qu’en réalité. Le tube de droite est dessiné debout pour la comparaison ; en haut, il est couché comme il tourne. Le trait clair entre plasma et cellules représente les globules blancs et les plaquettes. Il est seulement dessiné, pas calculé.",
+        "rpm": "Vitesse de rotation",
+        "rpm_hint": "Tours par minute. Deux fois plus vite, l’attraction est quatre fois plus forte. À 0, la centrifugeuse est arrêtée et les deux tubes ne sentent que la Terre.",
+        "radius_cm": "Distance à l’axe",
+        "radius_cm_hint": "De l’axe au milieu du tube basculé vers l’extérieur. Deux fois plus loin, l’attraction est deux fois plus forte.",
+        "cells": "Cellules collées ensemble",
+        "cells_hint": "Dans le plasma, les globules rouges se collent les uns aux autres. Dans du sang au repos, une mesure a indiqué des amas d’au moins 15 cellules environ. Combien restent ensemble dans la centrifugeuse est ici une hypothèse. À 1, chaque cellule descend seule. Un changement mélange à nouveau.",
+        "haematocrit_pct": "Part des cellules dans le sang",
+        "haematocrit_pct_hint": "L’hématocrite : quelle part du sang est faite de globules rouges. Plus il y en a, plus ils se freinent entre eux. Un changement mélange à nouveau.",
+        "rcf": "Attraction vers l’extérieur",
+        "crowd": "Vitesse des cellules au début",
+        "alone": "Vitesse qu’aurait un amas seul",
+        "clear": "Plasma clair dans la centrifugeuse",
+        "half": "Moitié du plasma claire, centrifugeuse",
+        "rack_half": "Moitié du plasma claire, portoir",
+        "same": "Le portoir en serait là après",
+        "status": {
+          "mixed": "Les deux tubes viennent d’être mélangés.",
+          "standing": "La centrifugeuse est arrêtée. Les deux tubes ne sentent maintenant que la pesanteur. Dans la centrifugeuse, {{spun}} % du plasma est clair, sur le portoir {{rack}} %.",
+          "spinning": "Dans la centrifugeuse, {{spun}} % du plasma est clair, sur le portoir {{rack}} %.",
+          "separated": "Dans la centrifugeuse, le sang est en grande partie séparé : {{spun}} % du plasma est clair. Sur le portoir, c’est {{rack}} %."
+        }
+      },
+      "sweet": {
+        "answer": "Une centrifugeuse ne fait rien de nouveau. Elle rend tout plus lourd, et ce qui est plus dense est tiré plus fort vers l’extérieur. Les globules rouges ne sont que 5 % environ plus denses que le plasma. Sur Terre, ils descendent donc à peine. À 3000 tours par minute, l’attraction est 1409 fois plus forte, et ils descendent 1409 fois plus vite.",
+        "why": "Les cellules se rassemblent ainsi à l’extérieur, au fond du tube, et le plasma reste à l’intérieur, donc en haut. Entre les deux se trouve une mince couche claire de globules blancs et de plaquettes.",
+        "caption": "Temps qu’il faut dans le modèle pour que la moitié du plasma soit claire, avec 45 % de cellules. Les points : à gauche sur le portoir, à droite dans la centrifugeuse à 3000 tr/min. Les deux axes avancent par multiples.",
+        "exchange": "Dans le modèle, une seule chose compte : l’attraction multipliée par le temps. Dix minutes dans cette centrifugeuse font autant que 9,8 jours sur le portoir. La moitié du plasma est claire après une minute et demie au lieu de 35 heures, si les cellules sont collées par 15. Si chaque cellule descend seule, ce sont 9,2 minutes au lieu de 9 jours.",
+        "speed": "C’est pourquoi les consignes de laboratoire donnent souvent l’attraction en g et non la vitesse de rotation. La même vitesse tire plus fort dans une centrifugeuse plus grande."
+      },
+      "half": {
+        "title": "Temps jusqu’à la moitié du plasma claire",
+        "axis": "Attraction ; 1 est celle de la Terre",
+        "lone": "cellules seules",
+        "clumps": "amas de 15 cellules"
+      },
+      "model": {
+        "circle": "Ce qui tourne en rond voudrait continuer tout droit. Dans le tube, cela se ressent comme une attraction vers l’extérieur. Elle croît avec la distance à l’axe et avec le carré de la vitesse de rotation.",
+        "pull": "L’attraction vers l’extérieur, comparée à celle de la Terre. On l’appelle aussi force centrifuge relative.",
+        "both": "Avec 3000 tours par minute à 14 cm, on arrive à 1409 g. La Terre continue de tirer vers le bas. Le tube est suspendu librement et s’oriente dans la direction où les deux tirent ensemble. Ici, il est presque horizontal.",
+        "cell": "Deux forces agissent sur une cellule dans le plasma. Ce qu’elle pèse de plus que le même volume de plasma la tire vers le bas. Le liquide visqueux la freine. Presque aussitôt, elle descend à vitesse constante.",
+        "stokes": "C’est la vitesse à laquelle descend une sphère selon la loi de Stokes. Sur le portoir, a est égal à g ; dans la centrifugeuse, il est plus grand d’autant. Le globule rouge est plat ; f en tient compte.",
+        "clump": "Une cellule seule descend de 0,46 µm par seconde sur le portoir. Pour un tube de 80 mm, il lui faudrait deux jours. Un amas de 15 cellules descend environ 6 fois plus vite, car avec la taille le poids croît plus vite que le freinage.",
+        "crowd": "Mais dans le sang, les cellules ne descendent pas seules. Là où elles veulent descendre, le plasma doit monter entre elles. Cela les freine toutes.",
+        "slowed": "L’encombrement selon Richardson et Zaki. Avec 45 % de cellules, elles descendent environ 16 fois plus lentement qu’une seule.",
+        "measured": "Les chiffres pour la cellule et le plasma viennent de Zhbanov et Yang. Ils ont aussi mesuré : dans l’eau salée, où rien ne colle, la limite est descendue de 0,06 µm par seconde ; la formule donne 0,057. Un autre travail, sur le sang dans la centrifugeuse, compte avec des cellules qui descendent 7 fois plus vite qu’une cellule seule ici, et s’accorde ainsi avec des expériences. C’est proche des amas de 15.",
+        "rack_test": "La vitesse à laquelle le sang descend sur le portoir est elle-même une analyse, la vitesse de sédimentation. En cas d’inflammation, les cellules collent davantage et cela va plus vite. Mais il peut y avoir d’autres raisons. Sur un vrai portoir, les amas continuent de grandir, et le sang se tasse plutôt comme un gel lâche. Les heures sur le portoir sont donc ici celles du modèle ; le vrai sang peut descendre bien plus vite.",
+        "to_spindryer": "La même force chasse l’eau du linge :",
+        "to_oxygen": "À quoi servent les globules rouges :"
+      },
+      "symbols": {
+        "RCF": "attraction vers l’extérieur, en multiple de celle de la Terre",
+        "omega": "vitesse angulaire, 2π fois les tours par seconde",
+        "r": "distance du milieu du tube à l’axe",
+        "g": "pesanteur terrestre, 9,81",
+        "v": "vitesse d’une cellule ou d’un amas seul",
+        "rhoc": "masse volumique des globules rouges, 1095",
+        "rhop": "masse volumique du plasma, 1045",
+        "a": "accélération le long du tube, g · √(1 + RCF²)",
+        "R": "rayon d’une sphère du volume de la cellule, 2,78 µm, ou de l’amas",
+        "eta": "viscosité du plasma à 24 °C, 0,00165",
+        "f": "correction pour la forme plate, 1,111",
+        "w": "vitesse dans l’encombrement",
+        "phi": "part du volume faite de cellules à cet endroit",
+        "n": "exposant mesuré, 4,65",
+        "u": "vitesse à laquelle une couche de part φ monte du fond",
+        "t": "moment où la limite du plasma rencontre cette couche",
+        "phi0": "part des cellules au mélange",
+        "H": "hauteur du sang, 80 mm",
+        "h": "hauteur de la limite au-dessus du fond"
+      },
+      "computed": {
+        "pile": "D’abord, la limite entre plasma et cellules descend à vitesse constante. Pendant ce temps, les cellules s’entassent en bas et le tas grandit. Quand il rencontre la limite, cela n’avance plus que lentement : plus les cellules sont serrées, plus le plasma a du mal à sortir.",
+        "edge": "Selon la théorie de Kynch, chaque couche de part fixe φ monte à vitesse fixe. La page cherche la couche que la limite rencontre juste au temps t ; cela donne sa hauteur h.",
+        "path": "Tout ne dépend que du chemin v · t qu’un amas aurait descendu seul. La page ne suit donc que ce chemin pour chaque tube, même si vous changez la vitesse en route.",
+        "recipe": "Une comparaison avec la pratique : une consigne de laboratoire pour obtenir du plasma demande 10 minutes entre 1000 et 2000 g. Dans le modèle, 78 à 84 % du plasma est alors clair si les cellules sont collées par 15, et 39 à 63 % si chacune descend seule.",
+        "left_out": "Ce que le modèle laisse de côté : l’attraction, à 14 cm de distance 29 % plus faible en haut du sang et 29 % plus forte au fond qu’au milieu ; le démarrage et le freinage ; les amas qui grandissent ou se défont ; la paroi du tube. La loi de l’encombrement vaut pour des sphères dures. Les globules rouges sont mous et se laissent serrer davantage. Une vraie centrifugeuse chasse donc sans doute le dernier reste de plasma plus vite que le modèle."
+      }
+    },
+    "checks": {
+      "cases": {
+        "centrifuge": {
+          "rcf": {
+            "title": "3000 tours tirent avec 1409 g",
+            "setting": "À 14 cm de l’axe, 3000 tr/min.",
+            "reads": "La règle pratique pour l’attraction, avec la distance en millimètres.",
+            "why": "Vérifie l’attraction vers l’extérieur. La règle pratique est arrondie."
+          },
+          "lone": {
+            "title": "Une cellule seule : 0,459 µm/s",
+            "setting": "Centrifugeuse arrêtée, chaque cellule seule.",
+            "reads": "Une sphère du volume d’un globule rouge, avec la correction pour la forme plate.",
+            "why": "Vérifie masses volumiques, viscosité et taille avec le tableau de la source."
+          },
+          "crowd": {
+            "title": "40 fois plus lent dans l’encombrement",
+            "setting": "55 % de cellules.",
+            "reads": "Combien de fois plus vite une cellule descendrait seule.",
+            "why": "Vérifie la loi de l’encombrement. La source arrondit 41 à 40."
+          },
+          "clump": {
+            "title": "15 cellules descendent 6,1 fois plus vite",
+            "setting": "Amas de 15 cellules.",
+            "reads": "Un amas face à une cellule seule.",
+            "why": "Vérifie comment compte la taille. La source va dans l’autre sens, du rapport 6,1 à environ 15 cellules."
+          },
+          "volume": {
+            "title": "Aucune cellule ne se perd",
+            "setting": "Après 10 minutes à 3000 tr/min.",
+            "reads": "Toutes les cellules du fond à la limite, en hauteur sans plasma entre elles.",
+            "why": "Vérifie les couches dans le tube : ensemble, elles doivent contenir autant de cellules qu’au mélange.",
+            "step": "La part des cellules est additionnée sur la hauteur. Rien n’entre et rien ne sort, il reste donc 45 % de 80 mm."
+          },
+          "minutes": {
+            "title": "10 minutes font 9,8 jours",
+            "setting": "3000 tr/min, 14 cm.",
+            "reads": "Combien de temps il faut au portoir pour la même chose.",
+            "why": "Vérifie que seule compte l’attraction multipliée par le temps.",
+            "step": "La vitesse croît dans la même mesure que l’attraction. Celle de la Terre et celle vers l’extérieur sont à angle droit, d’où la racine."
+          }
+        }
+      },
+      "symbols": {
+        "centrifuge_rcf": "attraction vers l’extérieur, en multiple de celle de la Terre",
+        "centrifuge_r": "distance à l’axe",
+        "centrifuge_Nr": "tours par minute",
+        "centrifuge_v": "vitesse d’une cellule seule",
+        "centrifuge_rhoc": "masse volumique des globules rouges, 1095",
+        "centrifuge_rhop": "masse volumique du plasma, 1045",
+        "centrifuge_g": "pesanteur terrestre, 9,81",
+        "centrifuge_R": "rayon d’une sphère du volume de la cellule",
+        "centrifuge_eta": "viscosité du plasma, 0,00165",
+        "centrifuge_f": "correction pour la forme plate, 1,111",
+        "centrifuge_w": "vitesse dans l’encombrement",
+        "centrifuge_phi": "part du volume faite de cellules",
+        "centrifuge_vN": "vitesse de l’amas",
+        "centrifuge_v1": "vitesse d’une cellule",
+        "centrifuge_N": "cellules dans l’amas",
+        "centrifuge_x": "hauteur au-dessus du fond",
+        "centrifuge_h": "hauteur de la limite du plasma",
+        "centrifuge_phi0": "part des cellules au mélange",
+        "centrifuge_H": "hauteur du sang",
+        "centrifuge_t1": "temps sur le portoir",
+        "centrifuge_t": "temps dans la centrifugeuse"
+      }
+    }
+  }
+}

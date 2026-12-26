@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "spacethrow": {
+      "names": {
+        "ship": "Ship"
+      },
+      "view_scene": "A spaceship, an astronaut with her tools, and the distance between them",
+      "view_gap": "The astronaut’s distance from the ship over time",
+      "gap": {
+        "axis": "Distance from the ship in m",
+        "caption": "Time since the first throw. Each dot is a throw: there the line bends."
+      },
+      "at": {
+        "adrift": "An astronaut has come loose from the ship and is slowly drifting away. Around her there is nothing to hold on to or push off from. But she has tools with her.",
+        "guess": "Every ten seconds she can throw a tool. Which way must it fly to bring her to the ship, and is one enough?"
+      },
+      "play": {
+        "title": "Back to the ship",
+        "hint": "Choose which way she throws, guess what will happen, then start. The first throw comes at once.",
+        "way": "She throws",
+        "way_away": "away from the ship",
+        "way_towards": "towards the ship",
+        "tools": "Number of tools",
+        "tools_hint": "She throws one after the other, every ten seconds. This rhythm is assumed.",
+        "tool": "Mass of one tool",
+        "tool_hint": "Three of 4 kg together weigh about as much as the 13 kg tool bag that floated off from the space station in 2008.",
+        "throw": "Speed of the throw",
+        "throw_hint": "How fast the tool moves away from her after the throw. The 5 m/s come from a textbook exercise. With stiff gloves it might be less.",
+        "drift": "Speed at which she drifts off",
+        "drift_hint": "How fast she is leaving the ship before the first throw. A paper in NASA’s archive gives 0.76 m/s as a possible speed.",
+        "gap": "Distance at the start",
+        "gap_hint": "From the ship to her at the first throw.",
+        "astronaut": "Mass with her suit",
+        "astronaut_hint": "Without the tools. 225 kg is a person of 80 kg (assumed) in the space station’s suit of 145 kg.",
+        "caption": "The arrow above her shows which way she is drifting, the coloured one beside her, just after each throw, which way the tool flies. Ship, astronaut and tools are drawn larger than the distance would allow.",
+        "first_tile": "Speed from the first throw",
+        "gain_tile": "Speed from all throws",
+        "bundle_tile": "All in one throw, same throwing speed",
+        "same_work_tile": "All in one throw, work of a single one",
+        "limit_tile": "Same mass in endlessly many bits",
+        "home_speed_tile": "Speed towards the ship once all is thrown",
+        "home_tile": "At the ship after",
+        "status": {
+          "guess": "She is drifting away from the ship. What happens when she throws?",
+          "guess_still": "She floats motionless beside the ship. What happens when she throws?",
+          "thrown": "Thrown: {{thrown}} of {{tools}}.",
+          "leaving": "She is moving away from the ship.",
+          "coming": "She is coming closer to the ship.",
+          "standing": "She is standing still.",
+          "home": "After {{seconds}} s she is at the ship.",
+          "turned": "She has been moving towards it since throw number {{number}}.",
+          "late": "She is coming closer to the ship, but too slowly: we assume she has only the suit’s reserve left, and after {{minutes}} min that is empty.",
+          "lost": "All is thrown, and she is still moving away from the ship.",
+          "stands": "All is thrown, and she is standing still. She will not get to the ship this way."
+        }
+      },
+      "sweet": {
+        "answer": "Away from the ship. Whatever she throws pushes her, and in the opposite direction. She needs no hold and no air for it, only something she can give away. With the starting values the first throw merely slows her, and only the second turns her round.",
+        "parts": "One after the other, or all at once? At the same throwing speed it matters little: three throws give 0.258 m/s, one with everything gives 0.253 m/s. But if she puts only the work of a single throw into the big one, the heavy bundle flies more slowly and leaves her 0.149 m/s.",
+        "jet": "Things that fly off faster do more. NASA’s rescue backpack changes the speed by about 3 m/s with 1.4 kg of nitrogen. The same 1.4 kg thrown by hand at 5 m/s would give only about a hundredth of that. A rocket flies on the same principle:"
+      },
+      "model": {
+        "intro": "In this model no force acts from outside. Then the momentum of everything together, mass times velocity, always stays the same. If the tool gets some in one direction, she gets as much in the other.",
+        "one": "This is the speed one throw gives her. Because she is much heavier than the tool it is small: with the starting values the first throw gives 0.084 m/s, less than the 0.1 m/s at which she drifts off.",
+        "lighter": "After each throw she is a little lighter, and the next one gives her a little more: 0.084, 0.086 and 0.087 m/s.",
+        "sum": "If she throws away from the ship, all the throws add up, and the drift is taken off. With the starting values 0.158 m/s towards the ship remain.",
+        "time": "This is how long the rest of the way takes after the last throw. With the starting values 9.45 m are left by then, so 60 s, and with the 20 s up to the last throw 80 s.",
+        "together": "The common centre of mass of astronaut and tools notices nothing of all this. It goes on drifting away from the ship at 0.1 m/s.",
+        "real": "Real astronauts are tethered. In case the tether fails, they wear a small backpack with gas jets at the space station, SAFER. So far it has never been needed in an emergency. It can also stop the tumbling that a throw beside the centre of mass sets off and that is missing here. At a drift of 0.76 m/s three tools are not enough. Ten of 4 kg would bring her back in 15 min in the model.",
+        "docking_link": "The model holds far from any planet. In an orbit round the Earth the path bends: after coasting for 80 s one is off by up to 9 % of the way, and later by much more. How to arrive there:",
+        "boatwalk_link": "In a boat, too, you push yourself away when you start walking:"
+      },
+      "computed": {
+        "steps": "Between two throws everything moves steadily in a straight line. The page joins the stretches from throw to throw, without time steps.",
+        "limit": "No more can be had from this mass at this throwing speed, not even in endlessly many bits. This is the rocket equation. With the starting values it is 0.260 m/s, hardly more than with three throws.",
+        "work": "This is the work in one throw. For one tool it is 49 J with the starting values. With the same work all three together fly off at only 2.9 m/s.",
+        "sources": "Distance, drift and throwing speed at the start come from a textbook exercise, the suit’s mass and the reserve of 30 min from Wikipedia. That she has only this reserve left is assumed; normally the suit lasts about 8 hours. We found no measurement of a real throw in space: the examples check the model, not a rescue.",
+        "left_out": "Left out are: the tumbling, the orbit, the tether and the gas jets, the ship’s own pull, and that heavy things leave the hand more slowly than light ones. Everything happens along one line. If she throws towards the ship, the tool would hit it; that is missing too."
+      },
+      "symbols": {
+        "dv": "change of her speed by one throw",
+        "u": "speed of the throw, as seen from her",
+        "m": "mass of one tool",
+        "M": "mass of her and all she still has before the throw",
+        "v": "her speed towards the ship after all throws",
+        "M_first": "mass of her and all tools at the start",
+        "v0": "speed at which she drifts off at the start",
+        "t": "time from the last throw to the ship",
+        "d": "distance from the ship at the last throw",
+        "vinf": "speed from endlessly many small throws",
+        "M1": "her mass without tools",
+        "W": "work of one throw",
+        "m_thrown": "mass that is thrown"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacethrow": {
+          "exercise": {
+            "title": "Back with a 10 kg bag: 22.5 s",
+            "setting": "100 kg with the bag, 10 m from the ship, moving off at 0.1 m/s. The bag flies at 5 m/s as seen from the ship; seen from her it is 5.44 m/s.",
+            "reads": "The momentum before the throw equals that of bag and astronaut after it. This gives her speed, and the distance then gives the time.",
+            "why": "Checks the time to the ship with a single throw. By hand: (50 − 10)/90 = 0.444 m/s, so 22.5 s for 10 m.",
+            "step": "The book only sets the exercise, without a solution. We take the 100 kg to include the bag and the 5 m/s as seen from the ship. The time then follows from the conservation of momentum."
+          },
+          "minutes": {
+            "title": "200 m before the air runs out: 225 s",
+            "setting": "80 kg without the tool kit, 200 m from the station, at rest. The 10 kg kit flies off at 8 m/s as seen from her.",
+            "reads": "Before the throw the momentum is nought. So she gets as much as the kit, in the opposite direction. The exercise’s solution gives 0.89 m/s and 225 s.",
+            "why": "Checks a second exercise, with a long way. By hand: 8 · 10/90 = 0.889 m/s, so 225 s for 200 m. That is 3.75 min; the exercise’s 4 min of air are enough."
+          },
+          "momentum": {
+            "title": "The momentum of everything stays: 23.7 kg·m/s",
+            "setting": "The page’s start, 25 s after the first throw. All three tools are on their way.",
+            "reads": "Before, all 237 kg drift away from the ship at 0.1 m/s. After the throws, tools and astronaut together have the same momentum.",
+            "why": "Checks the places the page draws: two places 1 s apart give all four speeds. By hand: 237 · 0.1 = 23.7 kg·m/s."
+          },
+          "limit": {
+            "title": "There is no more than 0.260 m/s",
+            "setting": "12 kg split into 10 000 parts, each thrown at 5 m/s. The astronaut has 225 kg.",
+            "reads": "Many small throws come close to the rocket equation.",
+            "why": "Checks the sum over the throws. By hand: 5 · ln(237/225) = 0.260 m/s. Even 10 000 throws are not endlessly many, so about three millionths are missing."
+          },
+          "work": {
+            "title": "All at once, work of one throw: 0.149 m/s",
+            "setting": "The page’s start. All three tools fly together, thrown with the work of a single throw.",
+            "reads": "The source reckons with the work per mass that flies off. Here 49.2 J are shared by 12 kg.",
+            "why": "Checks the comparison with one big throw. By hand: the bundle flies off at 2.94 m/s, times 12/237 makes 0.149 m/s.",
+            "step": "The source gives the formula for one piece of fuel. The work of a single throw follows from the same formula with 4 kg and 5 m/s."
+          }
+        }
+      },
+      "symbols": {
+        "spacethrow_M": "mass of everything before the throw",
+        "spacethrow_v0": "speed at which everything drifts off at the start",
+        "spacethrow_m": "mass of one tool",
+        "spacethrow_w": "speed of the tool, as seen from the ship",
+        "spacethrow_v": "the astronaut’s speed towards the ship",
+        "spacethrow_d": "distance from the ship",
+        "spacethrow_t": "time to the ship",
+        "spacethrow_p": "momentum of everything together, counted away from the ship",
+        "spacethrow_ws": "speeds of the three tools, away from the ship",
+        "spacethrow_M1": "mass of the astronaut without tools",
+        "spacethrow_vinf": "speed from endlessly many small throws",
+        "spacethrow_u": "speed of the throw, as seen from her",
+        "spacethrow_dv": "change of her speed",
+        "spacethrow_veff": "speed that matches the work per mass thrown",
+        "spacethrow_B": "mass of all tools",
+        "spacethrow_W": "work of a single throw"
+      }
+    }
+  }
+}

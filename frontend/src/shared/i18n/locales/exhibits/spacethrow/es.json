@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "spacethrow": {
+      "names": {
+        "ship": "Nave"
+      },
+      "view_scene": "Una nave espacial, una astronauta con sus herramientas y la distancia entre ambas",
+      "view_gap": "La distancia de la astronauta a la nave a lo largo del tiempo",
+      "gap": {
+        "axis": "Distancia a la nave en m",
+        "caption": "Tiempo desde el primer lanzamiento. Cada punto es un lanzamiento: ahí se quiebra la línea."
+      },
+      "at": {
+        "adrift": "Una astronauta se ha soltado de la nave y se aleja despacio. A su alrededor no hay nada a lo que agarrarse ni en lo que apoyarse. Pero lleva herramientas.",
+        "guess": "Cada diez segundos puede lanzar una herramienta. ¿Hacia dónde debe volar para que ella llegue a la nave, y basta con una sola?"
+      },
+      "play": {
+        "title": "De vuelta a la nave",
+        "hint": "Elija hacia dónde lanza, adivine qué ocurrirá y póngalo en marcha. El primer lanzamiento es inmediato.",
+        "way": "Ella lanza",
+        "way_away": "lejos de la nave",
+        "way_towards": "hacia la nave",
+        "tools": "Número de herramientas",
+        "tools_hint": "Las lanza una tras otra, cada diez segundos. Este ritmo es un supuesto.",
+        "tool": "Masa de una herramienta",
+        "tool_hint": "Tres de 4 kg pesan juntas más o menos lo que la bolsa de herramientas de 13 kg que se perdió flotando junto a la estación espacial en 2008.",
+        "throw": "Velocidad de lanzamiento",
+        "throw_hint": "La rapidez con que la herramienta se aleja de ella tras el lanzamiento. Los 5 m/s proceden de un ejercicio de libro de texto. Con guantes rígidos podría ser menos.",
+        "drift": "Velocidad con que se aleja",
+        "drift_hint": "La rapidez con que se aparta de la nave antes del primer lanzamiento. Un trabajo del archivo de la NASA da 0,76 m/s como velocidad posible.",
+        "gap": "Distancia inicial",
+        "gap_hint": "De la nave a ella en el primer lanzamiento.",
+        "astronaut": "Masa con el traje",
+        "astronaut_hint": "Sin las herramientas. 225 kg son una persona de 80 kg (supuesto) con el traje de la estación espacial, de 145 kg.",
+        "caption": "La flecha sobre ella muestra hacia dónde se mueve; la de color a su lado, justo después de cada lanzamiento, hacia dónde vuela la herramienta. La nave, la astronauta y las herramientas están dibujadas más grandes de lo que correspondería a la distancia.",
+        "first_tile": "Velocidad que da el primer lanzamiento",
+        "gain_tile": "Velocidad que dan todos los lanzamientos",
+        "bundle_tile": "Todo de una vez, a la misma velocidad de lanzamiento",
+        "same_work_tile": "Todo de una vez, con el trabajo de un solo lanzamiento",
+        "limit_tile": "La misma masa en infinitas partículas",
+        "home_speed_tile": "Velocidad hacia la nave con todo lanzado",
+        "home_tile": "En la nave al cabo de",
+        "status": {
+          "guess": "Se aleja de la nave. ¿Qué ocurre cuando lanza?",
+          "guess_still": "Flota inmóvil junto a la nave. ¿Qué ocurre cuando lanza?",
+          "thrown": "Lanzadas: {{thrown}} de {{tools}}.",
+          "leaving": "Se aleja de la nave.",
+          "coming": "Se acerca a la nave.",
+          "standing": "Está quieta.",
+          "home": "A los {{seconds}} s está en la nave.",
+          "turned": "Avanza hacia ella desde el lanzamiento número {{number}}.",
+          "late": "Se acerca a la nave, pero demasiado despacio: suponemos que solo le queda la reserva del traje, y a los {{minutes}} min se agota.",
+          "lost": "Lo ha lanzado todo y sigue alejándose de la nave.",
+          "stands": "Lo ha lanzado todo y está quieta. Así no llegará a la nave."
+        }
+      },
+      "sweet": {
+        "answer": "Lejos de la nave. Lo que lanza la empuja a ella en sentido contrario. No necesita apoyo ni aire, solo algo de lo que pueda desprenderse. Con los valores iniciales, el primer lanzamiento solo la frena; es el segundo el que la hace dar la vuelta.",
+        "parts": "¿Una tras otra o todo de una vez? A la misma velocidad de lanzamiento importa poco: tres lanzamientos dan 0,258 m/s y uno con todo da 0,253 m/s. Pero si pone en el lanzamiento grande solo el trabajo de uno sencillo, el pesado conjunto vuela más despacio y a ella le quedan 0,149 m/s.",
+        "jet": "Más aún da lo que sale más rápido. La mochila de rescate de la NASA cambia la velocidad en unos 3 m/s con 1,4 kg de nitrógeno. Esos mismos 1,4 kg lanzados a mano a 5 m/s darían solo una centésima parte, más o menos. Con el mismo principio vuela un cohete:"
+      },
+      "model": {
+        "intro": "En este modelo no actúa ninguna fuerza externa. Entonces la cantidad de movimiento del conjunto, masa por velocidad, no cambia nunca. Si la herramienta recibe algo en un sentido, ella recibe lo mismo en el otro.",
+        "one": "Esta es la velocidad que le da un lanzamiento. Como ella es mucho más pesada que la herramienta, es pequeña: con los valores iniciales, el primero da 0,084 m/s, menos que los 0,1 m/s con que se aleja.",
+        "lighter": "Tras cada lanzamiento es un poco más ligera, y el siguiente le da un poco más: 0,084, 0,086 y 0,087 m/s.",
+        "sum": "Si lanza lejos de la nave, todos los lanzamientos se suman y se resta la velocidad con que se alejaba. Con los valores iniciales quedan 0,158 m/s hacia la nave.",
+        "time": "Esto dura el resto del camino tras el último lanzamiento. Con los valores iniciales faltan entonces 9,45 m, es decir, 60 s, y con los 20 s hasta el último lanzamiento, 80 s.",
+        "together": "El centro de masas común de la astronauta y las herramientas no nota nada de todo esto. Sigue alejándose de la nave a 0,1 m/s.",
+        "real": "Las astronautas de verdad van atadas. Por si falla el cable, en la estación espacial llevan una pequeña mochila con chorros de gas, SAFER. Hasta ahora nunca ha hecho falta en una emergencia. También puede detener las volteretas que provoca un lanzamiento que no pasa por el centro de masas y que aquí faltan. Si se aleja a 0,76 m/s, tres herramientas no bastan. Diez de 4 kg la traerían de vuelta en 15 min en el modelo.",
+        "docking_link": "El modelo vale lejos de cualquier planeta. En una órbita alrededor de la Tierra el camino se curva: tras 80 s sin impulso, el desvío llega hasta el 9 % del recorrido, y después es mucho mayor. Cómo se llega allí:",
+        "boatwalk_link": "También en una barca uno se empuja a sí mismo cuando echa a andar:"
+      },
+      "computed": {
+        "steps": "Entre dos lanzamientos todo se mueve en línea recta y a velocidad constante. La página une los tramos de lanzamiento a lanzamiento, sin pasos de tiempo.",
+        "limit": "Con esta masa y esta velocidad de lanzamiento no se puede sacar más, ni siquiera en infinitas partículas. Es la ecuación del cohete. Con los valores iniciales son 0,260 m/s, apenas más que con tres lanzamientos.",
+        "work": "Este es el trabajo de un lanzamiento. Para una herramienta son 49 J con los valores iniciales. Con el mismo trabajo, las tres juntas salen a solo 2,9 m/s.",
+        "sources": "La distancia, el alejamiento y la velocidad de lanzamiento iniciales proceden de un ejercicio de libro de texto; la masa del traje y la reserva de 30 min, de Wikipedia. Que solo le quede esa reserva es una suposición; normalmente el traje dura unas 8 horas. No encontramos ninguna medición de un lanzamiento real en el espacio: los ejemplos comprueban el modelo, no un rescate.",
+        "left_out": "No se incluyen: las volteretas, la órbita, el cable y los chorros de gas, la atracción de la nave, ni que las cosas pesadas salen de la mano más despacio que las ligeras. Todo ocurre en una recta. Si lanza hacia la nave, la herramienta chocaría con ella; eso también falta."
+      },
+      "symbols": {
+        "dv": "cambio de su velocidad por un lanzamiento",
+        "u": "velocidad de lanzamiento, vista desde ella",
+        "m": "masa de una herramienta",
+        "M": "masa de ella y de todo lo que aún lleva antes del lanzamiento",
+        "v": "su velocidad hacia la nave tras todos los lanzamientos",
+        "M_first": "masa de ella y de todas las herramientas al principio",
+        "v0": "velocidad con que se aleja al principio",
+        "t": "tiempo desde el último lanzamiento hasta la nave",
+        "d": "distancia a la nave en el último lanzamiento",
+        "vinf": "velocidad que dan infinitos lanzamientos pequeños",
+        "M1": "masa de ella sin herramientas",
+        "W": "trabajo de un lanzamiento",
+        "m_thrown": "masa que se lanza"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacethrow": {
+          "exercise": {
+            "title": "De vuelta con una bolsa de 10 kg: 22,5 s",
+            "setting": "100 kg con la bolsa, a 10 m de la nave, alejándose a 0,1 m/s. La bolsa vuela a 5 m/s vista desde la nave; vista desde ella son 5,44 m/s.",
+            "reads": "La cantidad de movimiento antes del lanzamiento es igual a la de bolsa y astronauta después. De ahí sale su velocidad y, con la distancia, el tiempo.",
+            "why": "Comprueba el tiempo hasta la nave con un solo lanzamiento. A mano: (50 − 10)/90 = 0,444 m/s, es decir, 22,5 s para 10 m.",
+            "step": "El libro solo plantea el ejercicio, sin solución. Entendemos los 100 kg con la bolsa y los 5 m/s vistos desde la nave. Entonces el tiempo se deduce de la conservación de la cantidad de movimiento."
+          },
+          "minutes": {
+            "title": "200 m antes de que se acabe el aire: 225 s",
+            "setting": "80 kg sin la caja de herramientas, a 200 m de la estación, en reposo. La caja de 10 kg se aleja a 8 m/s vista desde ella.",
+            "reads": "Antes, la cantidad de movimiento es cero. Así que ella recibe tanto como la caja, en sentido contrario. La solución del ejercicio da 0,89 m/s y 225 s.",
+            "why": "Comprueba un segundo ejercicio, con un camino largo. A mano: 8 · 10/90 = 0,889 m/s, es decir, 225 s para 200 m. Son 3,75 min; los 4 min de aire del ejercicio bastan."
+          },
+          "momentum": {
+            "title": "La cantidad de movimiento total se mantiene: 23,7 kg·m/s",
+            "setting": "El inicio de la página, 25 s después del primer lanzamiento. Las tres herramientas van de camino.",
+            "reads": "Antes, los 237 kg se alejan juntos de la nave a 0,1 m/s. Tras los lanzamientos, herramientas y astronauta suman la misma cantidad de movimiento.",
+            "why": "Comprueba las posiciones que dibuja la página: de dos posiciones separadas 1 s salen las cuatro velocidades. A mano: 237 · 0,1 = 23,7 kg·m/s."
+          },
+          "limit": {
+            "title": "No hay más de 0,260 m/s",
+            "setting": "12 kg divididos en 10 000 partes, lanzadas a 5 m/s cada una. La astronauta tiene 225 kg.",
+            "reads": "Muchos lanzamientos pequeños se acercan a la ecuación del cohete.",
+            "why": "Comprueba la suma de los lanzamientos. A mano: 5 · ln(237/225) = 0,260 m/s. Tampoco 10 000 lanzamientos son infinitos; por eso faltan unas tres millonésimas."
+          },
+          "work": {
+            "title": "Todo de una vez, trabajo de un lanzamiento: 0,149 m/s",
+            "setting": "El inicio de la página. Las tres herramientas vuelan juntas, lanzadas con el trabajo de un solo lanzamiento.",
+            "reads": "La fuente calcula con el trabajo por masa que sale despedida. Aquí 49,2 J se reparten entre 12 kg.",
+            "why": "Comprueba la comparación con un solo lanzamiento grande. A mano: el conjunto sale a 2,94 m/s, y por 12/237 son 0,149 m/s.",
+            "step": "La fuente da la fórmula para una porción de combustible. El trabajo de un lanzamiento sencillo sale de la misma fórmula con 4 kg y 5 m/s."
+          }
+        }
+      },
+      "symbols": {
+        "spacethrow_M": "masa de todo antes del lanzamiento",
+        "spacethrow_v0": "velocidad con que todo se aleja al principio",
+        "spacethrow_m": "masa de una herramienta",
+        "spacethrow_w": "velocidad de la herramienta, vista desde la nave",
+        "spacethrow_v": "velocidad de la astronauta hacia la nave",
+        "spacethrow_d": "distancia a la nave",
+        "spacethrow_t": "tiempo hasta la nave",
+        "spacethrow_p": "cantidad de movimiento del conjunto, contada alejándose de la nave",
+        "spacethrow_ws": "velocidades de las tres herramientas, alejándose de la nave",
+        "spacethrow_M1": "masa de la astronauta sin herramientas",
+        "spacethrow_vinf": "velocidad que dan infinitos lanzamientos pequeños",
+        "spacethrow_u": "velocidad de lanzamiento, vista desde ella",
+        "spacethrow_dv": "cambio de su velocidad",
+        "spacethrow_veff": "velocidad que corresponde al trabajo por masa lanzada",
+        "spacethrow_B": "masa de todas las herramientas",
+        "spacethrow_W": "trabajo de un lanzamiento sencillo"
+      }
+    }
+  }
+}

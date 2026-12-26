@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "fourdegrees": {
+      "at": {
+        "flask": "Un ballon de verre est rempli d’eau jusque dans un mince tube. Que l’eau gonfle ne serait-ce que d’une goutte, et elle monte de plusieurs centimètres dans le tube.",
+        "cool": "Refroidissez le ballon et surveillez le niveau. Il baisse, fait demi-tour et remonte, bien avant que l’eau ne gèle."
+      },
+      "view": {
+        "flask": "Un ballon d’eau avec un tube, le niveau et le niveau le plus bas marqués",
+        "chart": "Le niveau dans le tube selon la température, pour trois récipients",
+        "lattice": "À gauche un réseau lâche de billes, à droite les mêmes billes serrées"
+      },
+      "play": {
+        "title": "Refroidissez l’eau",
+        "hint": "Démarrez et regardez le niveau dans le tube. Vous pouvez aussi régler la température à la main et changer de récipient.",
+        "caption": "250 mL d’eau ; le tube a 1,5 mm de diamètre et il est dessiné ici bien trop large. La glace pousse depuis la paroi. En vrai, refroidir et geler prend beaucoup plus de temps.",
+        "vessel": "Le ballon est en",
+        "vessels": {
+          "quartz": "Verre de quartz",
+          "lab": "Verre de laboratoire",
+          "glass": "Verre ordinaire"
+        },
+        "temperature": "Température",
+        "frozen": "Déjà gelé",
+        "frozen_hint": "La part de l’eau devenue glace. Ici il n’y a de glace qu’à 0 °C : ce curseur règle la température sur cette valeur.",
+        "density": "Densité dans le ballon",
+        "swollen": "Place en plus du volume minimal",
+        "above": "Au-dessus du niveau le plus bas, comme si le tube était sans fin",
+        "lowest": "Niveau le plus bas dans ce ballon à",
+        "spilled": "Débordé en haut",
+        "status": {
+          "contracts": "Encore {{above}} mm jusqu’au niveau le plus bas. Si elle refroidit, l’eau continue de se contracter.",
+          "lowest": "Niveau le plus bas : dans ce ballon, l’eau fait demi-tour à {{lowest}} °C.",
+          "vessel": "Le niveau remonte déjà, {{above}} mm au-dessus du plus bas : le verre se contracte maintenant plus vite que l’eau.",
+          "swells": "Plus froide, et pourtant l’eau gonfle : elle est à {{above}} mm au-dessus du niveau le plus bas.",
+          "freezing": "{{share}} % de glace, et l’eau est déjà à {{above}} mm au-dessus du niveau le plus bas.",
+          "over": "{{share}} % de glace, et le tube déborde.",
+          "solid": "Tout est glace. {{spilled}} mL n’avaient plus de place ; pour les contenir, le tube devrait mesurer {{metres}} m. Un vrai ballon aurait éclaté bien avant."
+        },
+        "reading": "La même hauteur, mesurée par le fabricant",
+        "no_reading": "seulement pour le verre de laboratoire dès 0,5 °C, sans glace"
+      },
+      "scene": {
+        "lowest": "niveau minimal à",
+        "over": "déborde",
+        "ice": "{{share}} % glace"
+      },
+      "chart": {
+        "level": "Niveau dans le tube (mm)",
+        "temperature": "Température (°C)",
+        "caption": "En gras : votre ballon ; en fin : les deux autres. Points avec le verre de laboratoire : mesures d’un fabricant, leur minimum posé sur celui de la courbe. L’anneau est votre eau ; une flèche indique qu’elle est sortie de l’image par le haut."
+      },
+      "lattice": {
+        "ice": "Glace : 4 voisines",
+        "tight": "serrées : 12",
+        "caption": "Chaque bille est une molécule d’eau. À plat, celle du milieu garde 3 de ses 4 voisines à gauche, 6 sur 12 à droite. La droite est imaginaire : l’eau ne se range pas ainsi."
+      },
+      "model": {
+        "intro": "Le tube ne montre pas l’eau seule. Le ballon aussi gonfle et se contracte avec la température, mais beaucoup moins. On voit la différence.",
+        "level": "Le niveau est ce que l’eau gonfle de plus que le ballon, divisé par la section du tube. Le tube est si mince qu’un millilitre y occupe 566 mm.",
+        "turn_intro": "L’eau n’est donc pas au plus bas là où elle est la plus dense, à 3,98 °C, mais un peu au-dessus :",
+        "turn": "Le demi-tour se fait là où l’eau gonfle aussi vite que son récipient. Dans ce modèle : 4,1 °C pour le quartz, 4,6 °C pour le verre de laboratoire, 5,6 °C pour le verre ordinaire.",
+        "freeze_intro": "Le gel ajoute un pas bien plus grand. Une part de glace, une part d’eau à 0 °C, ensemble cela donne :",
+        "freeze": "De 4 à 0 °C, les 250 mL gonflent de 0,033 mL. Entièrement gelés, c’est 22,7 mL, presque 700 fois plus. Avec le verre de laboratoire, le tube déborde ici dès que 2,6 % ont gelé.",
+        "bottle": "C’est ce qui fait éclater les bouteilles pleines et les conduites. Pour que la glace issue d’eau à 0 °C tienne tout juste, un récipient fermé et rigide peut être rempli au plus à 91,7 %."
+      },
+      "computed": {
+        "intro": "La densité de l’eau vient d’une formule ajustée à des mesures précises entre 0 et 40 °C :",
+        "density": "À 3,98 °C, l’eau est la plus dense, avec 999,975 kg/m³. Dans les deux sens la densité baisse, à peine d’abord, puis de plus en plus vite. La page trouve le niveau le plus bas par dichotomie.",
+        "readings": "Un fabricant a mesuré les points du graphique avec un ballon de ce genre. Ils descendent et montent comme la courbe, sans coller tout à fait : à 12 °C, l’eau était à 63,9 mm au-dessus de son niveau le plus bas, contre 56,4 mm dans le modèle. Elle était au plus bas à 4,0 °C et non à 4,6 °C. La source ne dit pas pourquoi.",
+        "lattice_intro": "La densité de la glace découle de la distance entre les molécules et de leur disposition :",
+        "lattice": "Dans la glace, chaque molécule est au milieu de quatre voisines, à 2,77 Å (dix-millionièmes de millimètre). Des billes à la même distance, serrées au maximum, pèseraient 1996 au lieu de 917 kg/m³.",
+        "left_out": "Sont laissés de côté : l’eau du tube qui gonfle elle aussi, le ballon en retard sur son bain, l’air dissous, la pression, l’eau qui reste liquide sous 0 °C, et le moment où le verre casse. Que l’eau soit à 40 mm dans le tube à 3,98 °C est un choix."
+      },
+      "sweet": {
+        "answer": "La glace flotte parce qu’elle est 8,3 % moins dense que l’eau à 0 °C. Ses molécules pèsent autant, mais elles sont plus espacées : chacune ne tient qu’à quatre voisines, et il reste beaucoup de vide entre elles.",
+        "four": "Dans l’eau liquide froide, beaucoup de molécules se tiennent déjà ainsi. Quand elle se réchauffe, des liaisons se rompent et d’autres molécules se glissent dans les vides : l’eau devient plus dense. En même temps, toutes s’agitent plus fort et prennent plus de place. Sous 4 °C le premier effet l’emporte, au-dessus le second.",
+        "scale": "Le demi-tour à 4 °C n’est donc qu’un signe avant-coureur. Ce qui fait éclater les bouteilles et flotter la glace n’arrive qu’au gel, quand toutes les molécules entrent dans le réseau lâche.",
+        "lakefreeze": "Ce que cela change pour un lac en hiver :",
+        "heavywater": "De la glace qui coule quand même :",
+        "supercooling": "De l’eau qui reste liquide sous zéro :"
+      },
+      "symbols": {
+        "h": "le niveau au-dessus du pied du tube",
+        "h0": "le niveau à 3,98 °C, ici 40 mm",
+        "V0": "le volume minimal de l’eau, 250 mL",
+        "A": "la section du tube",
+        "rho": "la densité de l’eau à la température T",
+        "rhom": "la densité maximale de l’eau",
+        "gamma": "la part dont le ballon gonfle par degré",
+        "T": "la température",
+        "Tm": "la température de densité maximale, 3,98 °C",
+        "V": "la place que prennent ensemble la glace et l’eau",
+        "f": "la part de la masse qui est gelée",
+        "rhoi": "la densité de la glace à 0 °C, 916,7 kg/m³",
+        "rhow": "la densité de l’eau à 0 °C, 999,84 kg/m³",
+        "ac": "deux nombres ajustés, 301,797 °C et 69,349 °C",
+        "b": "un troisième nombre ajusté, 522 528,9 K²",
+        "rhod": "la densité des mêmes molécules, serrées au maximum",
+        "m": "la masse d’une molécule d’eau",
+        "L": "la distance entre deux voisines"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fourdegrees_h": "le niveau au-dessus du pied du tube",
+        "fourdegrees_rho": "la densité de l’eau à la température T",
+        "fourdegrees_rhom": "la densité maximale de l’eau",
+        "fourdegrees_gamma": "la part dont le ballon gonfle par degré",
+        "fourdegrees_T": "la température",
+        "fourdegrees_V0": "le volume minimal de l’eau, 250 mL",
+        "fourdegrees_rhoi": "la densité de la glace à 0 °C, 916,7 kg/m³",
+        "fourdegrees_rhow": "la densité de l’eau à 0 °C, 999,84 kg/m³",
+        "fourdegrees_m": "la masse d’une molécule d’eau",
+        "fourdegrees_L": "la distance entre deux voisines",
+        "fourdegrees_h12": "le niveau lu à 12 et à 4 °C",
+        "fourdegrees_dV": "de combien l’eau gonfle"
+      },
+      "cases": {
+        "fourdegrees": {
+          "quartz": {
+            "title": "Le demi-tour dans un ballon de quartz : environ 4 °C",
+            "setting": "Ballon de quartz, 4,1 °C.",
+            "reads": "La température où le niveau est le plus bas.",
+            "why": "Compare le modèle à une démonstration de l’université du Maryland. On y lit « environ 4 degrés » ; la page donne 4,09 °C, car le quartz gonfle un peu lui aussi."
+          },
+          "reading": {
+            "title": "Mesuré à 12 °C : 63,9 mm",
+            "setting": "Ballon en verre de laboratoire, 12 °C.",
+            "reads": "À quelle hauteur l’eau se trouve au-dessus de son niveau le plus bas.",
+            "why": "Montre l’écart entre le modèle et un vrai ballon : il donne 56,4 mm, soit 12 % de moins. Volume et diamètre sont ceux du fabricant ; que le capillaire soit le tube est une hypothèse de la page."
+          },
+          "glass": {
+            "title": "Le demi-tour dans le verre ordinaire : 5,62 °C",
+            "setting": "Ballon en verre ordinaire, 5,6 °C.",
+            "reads": "La température où le niveau est le plus bas.",
+            "why": "Vérifie que la page tient compte du récipient : sans le verre, le demi-tour serait à 3,98 °C.",
+            "step": "Le verre gonfle de 25,5 millionièmes par degré. La formule de la densité dit à quelle vitesse l’eau gonfle : pas du tout à 3,98 °C, puis de plus en plus. À 5,62 °C, c’est aussi 25,5 millionièmes."
+          },
+          "swells": {
+            "title": "De 4 à 0 °C : 0,033 mL de plus",
+            "setting": "Ballon en verre de laboratoire, 0 °C, pas encore de glace.",
+            "reads": "Combien de place l’eau prend en plus de son volume minimal.",
+            "why": "Vérifie le gonflement sous 4 °C à partir de deux densités mesurées.",
+            "step": "La même masse prend d’autant plus de place que sa densité est faible. De 0,99997495 et 0,99984283 g/mL on tire 132 millionièmes de volume en plus ; sur 250 mL, cela fait 0,0330 mL."
+          },
+          "freezes": {
+            "title": "L’eau devient glace : 9 % de place en plus",
+            "setting": "0 °C, entièrement gelé.",
+            "reads": "Combien de place la glace prend en plus de la même eau à 0 °C.",
+            "why": "Vérifie la densité de la glace. La source arrondit au pour cent ; la page donne 9,07 %."
+          },
+          "lattice": {
+            "title": "Distance entre voisines dans la glace : 2,767 Å",
+            "setting": "0 °C, entièrement gelé.",
+            "reads": "La distance qui découle de la densité de la glace et de son réseau.",
+            "why": "Vérifie l’image du réseau lâche : quatre voisines, huit cubes d’arête L/√3 par molécule."
+          }
+        }
+      }
+    }
+  }
+}

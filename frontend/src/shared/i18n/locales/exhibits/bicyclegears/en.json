@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "bicyclegears": {
+      "at": {
+        "bicycle": "A road bike has two chainrings at the pedals and ten sprockets on the rear wheel. The chain always runs on one pair of them. Turn the pedals once by hand and watch how far the rear wheel turns: a little over once in the easiest gear, four and a half times in the hardest.",
+        "here": "Here you ride onto a slope and choose the chainring and the sprocket yourself. The effort stays the same. The gear to find is the one in which it takes you fastest."
+      },
+      "view_drive": "The drive of a bicycle from the side, on the chosen slope",
+      "view_chart": "The speed in each of the twenty gears",
+      "view_legs": "The power of the legs over the cadence",
+      "play": {
+        "title": "Shift on the hill",
+        "hint": "Choose the slope, the chainring and the sprocket. Below you see how fast the same effort takes you in every gear.",
+        "caption": "Chainring, sprocket, crank and wheel in true proportion, the motion slowed four times. Below, the way one turn of the pedals carries the bicycle, and the way of the pedal itself.",
+        "shift": "Right gear",
+        "ring": "Chainring in front (teeth)",
+        "sprocket": "Sprocket behind (teeth)",
+        "slope": "Slope",
+        "slope_hint": "How many metres the road rises over 100 metres on the level.",
+        "effort": "Effort",
+        "effort_hint": "Measured by the oxygen the body takes up in a minute. 2.5 L/min give 181 W at the pedals at best: for most people a sporty ride already.",
+        "mass": "Mass with bicycle",
+        "mass_hint": "You, the bicycle and the luggage together.",
+        "speed": "Speed",
+        "cadence": "Cadence",
+        "pedal": "Force on the pedal",
+        "pedal_note": "averaged over the turn",
+        "power": "Power at the pedals",
+        "best": "Best cadence",
+        "turn": "Way per turn",
+        "gain": "Bicycle’s way over pedal’s way",
+        "turn_strip": "One turn: {{metres}} m",
+        "pedal_strip": "Pedal: {{metres}} m",
+        "slope_label": "Slope {{slope}}%",
+        "status": {
+          "none": "At this effort no gear takes you up this slope in the model.",
+          "stuck": "{{gear}} is far too hard: the pedals all but stand still. The right gear would be {{right}}.",
+          "lowest": "{{gear}} is the easiest gear and still too hard: the cadence is {{rpm}} a minute, the best would be {{top}}. Speed: {{kmh}} km/h.",
+          "right": "{{gear}} is the right gear here: a cadence of {{rpm}} a minute, {{kmh}} km/h. No other is faster.",
+          "near": "{{gear}} is practically as good as {{right}}, the fastest gear: the speeds differ by at most 1%.",
+          "heavy": "{{gear}} is too hard: a cadence of only {{rpm}} a minute and {{kmh}} km/h. With {{right}} it would be {{most}} km/h.",
+          "light": "{{gear}} is too easy: at a cadence of {{rpm}} a minute the legs give less, you ride at {{kmh}} km/h. With {{right}} it would be {{most}} km/h."
+        }
+      },
+      "chart": {
+        "axis": "metres per turn of the pedals",
+        "best": "best: {{gear}}",
+        "caption": "The same effort in every gear. Circles: small chainring, squares: large one; the big mark is your gear. In the middle the two rows overlap."
+      },
+      "model": {
+        "answer": "The right gear is the one in which the legs turn near the rhythm that gives most at this effort. The steeper it gets, the slower you ride, and the fewer metres one turn may bring. That is why one shifts to a small chainring and a large sprocket uphill.",
+        "development": "One turn of the pedals turns the rear wheel as many times as the sprocket with its teeth fits into the chainring. Each time the wheel rolls off its circumference. The result is called the development.",
+        "twenty": "With 34 and 50 teeth in front and 32 to 11 behind this runs from 2.24 to 9.60 metres, 4.28 times as far. There are twenty pairs but not twenty different gears: from 3.30 to 6.53 metres both chainrings cover the same range, and 34/17 and 50/25 are exactly the same.",
+        "force": "What the gear gives in distance it takes in force: if one turn carries the bicycle six times as far as the pedal, the foot pushes six times as hard as the road holds back, and a little more for the chain. Force times distance stays the same.",
+        "road": "The road asks for the pull of the slope, the rolling resistance of the tyres and the drag of the air. Uphill the first is the largest, on the flat at high speed the last.",
+        "legs_intro": "What do the legs give? Researchers in Leipzig had 14 professionals pedal at 60, 90 and 120 turns a minute and measured the oxygen they used. At the same uptake the force on the pedal gets smaller the faster the legs turn; through the three values they laid a straight line. The page uses the mean values of that measurement.",
+        "legs": "Power is force times speed. If the force falls along a straight line, the power first rises and then sinks again. Its peak lies at half the cadence at which no force would be left.",
+        "numbers": "At 2.5 litres of oxygen a minute the peak in the model lies at 74 turns and 181 W. With 80 kg the right gear for that on the flat is 50/15, at 32.5 km/h. On a slope of 5% one would all but stand still in it; there 34/25 is right, at 13.4 km/h. At 10% even the easiest gear is too hard: the legs only reach 49 turns.",
+        "racers": "Real racers pedal differently: seven professionals in the great tours averaged 89 turns a minute on flat stages and 71 on long passes. On the flat they thus turn faster than is good for their oxygen uptake. Why, this model does not explain.",
+        "real": "The measurement runs from 60 to 120 turns; below and above that the line is only drawn on. That a gear “stands still” is therefore a statement of the model: in reality one would stand up and push with one’s whole weight for a while. And these were trained professionals; other legs have other values.",
+        "planetary": "There are gears without chainrings and sprockets too, hidden in the hub:",
+        "pedal": "How much heat or light the power of the legs gives:"
+      },
+      "computed": {
+        "balance": "In every gear the steady ride is looked for: what the legs give, less 6% for the chain, is exactly what the road takes. Divided by the cadence, one side is the straight line of the legs and the other the resistance times the way per turn.",
+        "reads": "On the left the force of the legs, which falls with the cadence, on the right the resistance, which grows with it. They meet once at most.",
+        "solved": "This is a quadratic equation for the cadence, solved directly. If the road asks more at rest than the legs can hold, there is no solution and the bicycle stands. The browser works out all twenty gears and takes the fastest.",
+        "fit": "The line of the legs is the best-fitting line through three points. For each of the three cadences the measurement says how many watts the chosen oxygen uptake gives. Assumed are a rolling coefficient of 0.005, a drag area of 0.30 m² and a wheel of 67.2 cm.",
+        "left_out": "Not reckoned: standing on the pedals, the rise and fall of the force within each turn, tiring, setting off, wind, descents, keeping one’s balance at walking pace, and that the chain runs at a slant in some gears and loses more."
+      },
+      "sweet": {
+        "trick": "The gear makes the hill no flatter and the legs no stronger. It only moves the point on their own hump at which they work. Too hard: much force, little rhythm. Too easy: much rhythm, little force. In between the same effort gives most.",
+        "axis": "turns a minute",
+        "caption": "The power at 2.5 litres of oxygen a minute, dashed outside the measurement. Three gears on a slope of 5% with their cadence.",
+        "flat_top": "The hump is flat on top: 15% away from the best cadence only a good 2% of the power is lost in the model. So as long as one gear comes close to it, the gear next to it is almost equally good. Where even the easiest gear is too hard, every sprocket counts: on 10%, at 2.5 L/min and 80 kg, 34/32 still gives 6.6 km/h, 34/28 only 5.4."
+      },
+      "symbols": {
+        "D": "way of the bicycle per turn of the pedals (development)",
+        "d": "diameter of the rear wheel with its tyre, 0.672",
+        "z1": "teeth of the chainring",
+        "z2": "teeth of the sprocket",
+        "F": "mean force on the pedal",
+        "R": "resistance of the road",
+        "eta": "share the chain passes on, 0.94",
+        "L": "length of the crank, 0.17",
+        "m": "mass with the bicycle",
+        "g": "gravitational acceleration, 9.81",
+        "alpha": "angle of the slope",
+        "Cr": "rolling coefficient, 0.005",
+        "rho": "density of the air, 1.225",
+        "A": "drag area, 0.30",
+        "v": "speed",
+        "P": "power at the pedals",
+        "n": "cadence",
+        "b": "power per cadence with the pedal at rest, drawn on",
+        "a": "fall of that value per turn more",
+        "nbest": "cadence with the greatest power",
+        "R0": "resistance at rest",
+        "k": "factor of the air drag"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bicyclegears": {
+          "lowest": {
+            "title": "The easiest gear",
+            "setting": "34 teeth in front, 32 behind, a wheel with a 25 mm tyre.",
+            "reads": "Circumference times the teeth in front over the teeth behind: 2.243 m.",
+            "why": "Checks the way per turn."
+          },
+          "range": {
+            "title": "From the easiest to the hardest gear",
+            "setting": "50/11 against 34/32.",
+            "reads": "The table gives 428% for this set of gears.",
+            "why": "Checks that the page has the same wheels as the source, which rounds to whole per cent."
+          },
+          "optimum": {
+            "title": "The professionals’ best cadence",
+            "setting": "As much oxygen as 278 W at 90 turns need on average: 3.87 L/min.",
+            "reads": "Measured were 82.24 ± 2.59 turns a minute; the page comes to 80.2.",
+            "why": "Checks the legs of the model. The study took each rider’s own line, the page the mean values; the riders’ scatter is allowed."
+          },
+          "flat": {
+            "title": "175 W on the flat",
+            "setting": "90 kg, 50/15, no slope; 175 W reach the wheel.",
+            "reads": "The source gives 9 m/s, or 32.4 km/h.",
+            "why": "Checks the drag of the air and the tyres. The source’s example counts no loss in the chain, so the legs give 186 W here."
+          },
+          "climb": {
+            "title": "175 W on a slope of 7%",
+            "setting": "90 kg, 34/32, 7%; 175 W reach the wheel.",
+            "reads": "The source gives 2.6 m/s, or 9.36 km/h.",
+            "why": "Checks the share of the slope. The source rounds to 0.1 m/s."
+          },
+          "pedal": {
+            "title": "The force on the pedal",
+            "setting": "80 kg, 34/25, a slope of 5%, 2.5 L/min.",
+            "reads": "Resistance of the road, over 0.94, times the bicycle’s way over the pedal’s way: 130.5 N.",
+            "why": "Checks that legs and road are in balance.",
+            "step": "The speed is found by hand by halving until the power of the legs meets that of the road. With the resistance at that speed the force follows from force times distance."
+          }
+        }
+      },
+      "symbols": {
+        "bicyclegears_D": "way of the bicycle per turn of the pedals (development)",
+        "bicyclegears_R": "resistance of the road",
+        "bicyclegears_v": "speed",
+        "bicyclegears_eta": "share the chain passes on, 0.94",
+        "bicyclegears_P": "power at the pedals",
+        "bicyclegears_nbest": "cadence with the greatest power",
+        "bicyclegears_alpha": "angle of the slope",
+        "bicyclegears_F": "mean force on the pedal",
+        "bicyclegears_L": "length of the crank, 0.17"
+      }
+    }
+  }
+}

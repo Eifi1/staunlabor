@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "bombtest": {
+      "view_chain": "Deux voies horizontales reliées par des lames séparatrices, deux détecteurs à droite et un photon en chemin",
+      "view_tally": "Barres : comment les photons ont fini jusqu’ici, avec un trait à la part attendue",
+      "view_efficiency": "Courbes : part des capteurs trouvés sans qu’ils se déclenchent, avec 2 à 50 lames séparatrices",
+      "at": {
+        "ways": "Un seul photon, la plus petite portion de lumière, arrive sur une lame séparatrice. C’est un miroir qui laisse passer une partie de la lumière. Derrière, il y a deux voies. Une deuxième lame les réunit, et à chacune des deux sorties se trouve un détecteur qui clique quand un photon arrive.",
+        "sensor": "Quand les deux voies sont libres, seul le détecteur clair clique, le sombre reste muet. Le montage est réglé ainsi. Mais un capteur peut se trouver dans la voie du bas. Il avale chaque photon qu’il trouve et se déclenche. En 1993, Avshalom Elitzur et Lev Vaidman ont imaginé une bombe à sa place.",
+        "guess": "Devinez d’abord : peut-on savoir si le capteur est là sans qu’il se déclenche ?"
+      },
+      "play": {
+        "title": "Envoyer des photons",
+        "hint": "Regardez passer quelques photons, puis envoyez-en cent d’un coup. Enlevez ensuite le capteur.",
+        "many": "Cent photons de plus",
+        "way": "Dans la voie du bas",
+        "ways": {
+          "sensor": "un capteur",
+          "empty": "rien"
+        },
+        "splitters": "Nombre de lames",
+        "splitters_hint": "Plus il y en a, moins chacune laisse passer de lumière dans l’autre voie. Quand les voies sont libres et que rien ne se perd, tout arrive quand même en bas à chaque fois.",
+        "loss": "Perte par tronçon",
+        "loss_hint": "Autant de photons se perdent d’une lame à la suivante, par exemple sur des miroirs.",
+        "caption": "L’aire des points montre la chance de trouver le photon dans cette voie. Avec plus de deux lames, le chemin est déroulé : le photon repasse sans cesse devant le même capteur. S’il s’est déclenché, on le remplace pour le photon suivant.",
+        "tally_caption": "Comment les photons ont fini jusqu’ici. Le trait montre la part attendue par le modèle.",
+        "dark_tile": "Clic au détecteur sombre",
+        "swallowed_tile": "Le capteur se déclenche",
+        "efficiency_tile": "Trouvé avant de se déclencher",
+        "crossing_tile": "Lumière qu’une lame laisse passer dans l’autre voie",
+        "status": {
+          "none": "Aucun photon n’est encore arrivé.",
+          "empty": "Photons jusqu’ici : {{sent}}. Aucun clic au détecteur sombre, car les deux voies sont libres.",
+          "quiet": "Photons jusqu’ici : {{sent}}. Pas encore de clic au détecteur sombre.",
+          "found": "Photons jusqu’ici : {{sent}}. Clics au détecteur sombre : {{dark}}. Chacun trahit le capteur sans l’avoir déclenché."
+        }
+      },
+      "scene": {
+        "sensor": "capteur",
+        "dark": "détecteur sombre",
+        "bright": "détecteur clair"
+      },
+      "ends": {
+        "dark": "Clic au détecteur sombre",
+        "bright": "Clic au détecteur clair",
+        "swallowed": "Avalé par le capteur",
+        "lost": "Perdu en chemin"
+      },
+      "trick_chart": {
+        "share": "Trouvé avant de se déclencher, en %",
+        "splitters": "Nombre de lames séparatrices",
+        "half": "deux lames inégales : au plus",
+        "lossless": "sans perte",
+        "loss": "{{loss}} % de perte",
+        "caption": "On envoie des photons jusqu’à ce que le détecteur sombre clique ou que le capteur se déclenche. Les courbes montrent à quelle fréquence le détecteur est le premier. En tirets : la limite avec seulement deux lames, si l’on choisit librement ce qu’elles laissent passer."
+      },
+      "model": {
+        "intro": "Le modèle décrit le photon par deux nombres, un pour chaque voie. Leur carré est la chance de l’y trouver.",
+        "crossing": "Voilà la part de lumière qu’une lame laisse passer dans l’autre voie. Avec deux lames, c’est la moitié, avec 50 seulement 0,1 %.",
+        "empty": "Quand les voies sont libres, les lames s’additionnent : N fois α donne 90°. Si rien ne se perd, chaque photon finit au détecteur clair.",
+        "dark": "Avec le capteur, le photon doit rester N fois dans la voie du haut et ne pas se perdre sur N−1 tronçons. Avec deux lames sans perte, cela fait un quart, avec 20 c’est 88 %.",
+        "swallowed": "Sur chaque tronçon, le capteur peut trouver le photon s’il est encore en chemin. On additionne les chances de tous les tronçons.",
+        "efficiency": "Si l’on envoie des photons jusqu’à ce que le détecteur sombre clique ou que le capteur se déclenche, voilà la chance que le clic vienne en premier.",
+        "touch": "La lumière n’a-t-elle vraiment pas touché le capteur ? Il n’a rien avalé, sinon aucun détecteur n’aurait cliqué. Mais on discute si l’on peut parler de mesure sans contact. Elitzur et Vaidman ont eux-mêmes écrit que cela dépend de la façon d’interpréter la physique quantique. Une chose est claire : le capteur n’agit que parce qu’il pourrait retirer le photon de la voie du bas. S’il le laissait passer inchangé, le détecteur sombre resterait muet.",
+        "history": "En 1994, Paul Kwiat, Harald Weinfurter, Anton Zeilinger et Thomas Herzog ont testé l’idée avec des photons isolés. À la place d’un capteur, un petit miroir menait à un autre détecteur. Environ la moitié des photons y a fini, environ un quart au détecteur sombre."
+      },
+      "computed": {
+        "system": "La page calcule de lame en lame et garde les deux nombres avec elle. Au début, celui du haut vaut un et celui du bas zéro.",
+        "step": "Une lame fait tourner les deux nombres de l’angle α. C’est le signe moins qui permet à des parties de s’annuler.",
+        "sensor": "Vient ensuite le capteur. On lui attribue la chance de la voie du bas. S’il ne trouve rien, le photon est entièrement en haut, et les deux nombres reviennent à un et zéro. La perte touche les deux voies de la même façon.",
+        "photons": "La fin de chaque photon est décidée par un nombre tiré au hasard. C’est pourquoi le compte s’écarte de la part attendue.",
+        "left_out": "On a laissé de côté ce qui gêne les vrais appareils : des voies de longueurs différentes, des lames imprécises et des détecteurs qui manquent un photon ou cliquent sans photon. Un vrai détecteur sombre n’est jamais tout à fait muet. Il manque aussi un capteur qui laisserait passer un peu de lumière."
+      },
+      "sweet": {
+        "answer": "En ce sens, oui : si le détecteur sombre clique, le capteur est là, car il ne clique jamais quand les voies sont libres. Et le capteur n’a pas trouvé le photon. Sinon il l’aurait avalé, et aucun détecteur n’aurait cliqué.",
+        "waves": "Quand les voies sont libres, quelque chose arrive par chacune à la deuxième lame. À la sortie sombre, les parties s’annulent, comme la crête et le creux d’une vague. Le capteur enlève la partie du bas. Celle du haut n’a plus son contraire, et le détecteur sombre peut cliquer.",
+        "price": "Avec deux lames égales, cela a un prix : pour la moitié des photons, le capteur se déclenche, et un quart seulement clique au détecteur sombre. Si l’on envoie des photons jusqu’à ce que l’un des deux arrive, on trouve un tiers des capteurs avant qu’ils se déclenchent. Avec deux lames inégales, on arrive presque à la moitié.",
+        "chain": "Davantage de lames aident. Chacune ne laisse passer que peu de lumière dans la voie du bas, et chaque fois que le capteur ne trouve rien, le photon recommence entièrement en haut. Avec 20 lames, on trouve 89 % des capteurs avant qu’ils se déclenchent, avec 50 c’est 95 %.",
+        "real": "Cela vaut tant que rien ne se perd. Avec 5 % de perte par tronçon, le mieux dans ce modèle est 32 lames, avec 83,5 %. Au-delà, cela se gâte, car pour un clic le photon doit faire tout le chemin. En 1999, Kwiat et ses collègues ont mesuré jusqu’à 74,4 ± 1,2 %. En tenant compte aussi des photons que leurs détecteurs manquaient, il restait au mieux 62,9 ± 1,3 %.",
+        "zeno_link": "Regarder peut aussi retenir un processus ici :",
+        "electrons_link": "Des particules qui viennent une à une et s’annulent pourtant :"
+      },
+      "symbols": {
+        "N": "nombre de lames séparatrices",
+        "alpha": "rotation par lame",
+        "q": "part qu’une lame laisse passer dans l’autre voie",
+        "PH": "chance d’un clic au détecteur clair, voies libres",
+        "PD": "chance d’un clic au détecteur sombre",
+        "PS": "chance que le capteur se déclenche",
+        "T": "part qui survit à un tronçon",
+        "k": "numéro du tronçon",
+        "eta": "part des capteurs trouvés avant qu’ils se déclenchent",
+        "before": "nombres de la voie du haut et de celle du bas avant la lame",
+        "after": "les mêmes nombres après"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bombtest": {
+          "quarter": {
+            "title": "Clic au détecteur sombre : un quart",
+            "setting": "Capteur en chemin, deux lames, pas de perte.",
+            "reads": "Le photon doit rester deux fois dans la voie du haut, chaque fois avec la chance ½.",
+            "why": "Vérifie le nombre donné par Elitzur et Vaidman en 1993."
+          },
+          "half": {
+            "title": "Le capteur se déclenche : la moitié",
+            "setting": "Capteur en chemin, deux lames, pas de perte.",
+            "reads": "La première lame envoie la moitié dans la voie du bas.",
+            "why": "Vérifie le prix du montage simple."
+          },
+          "third": {
+            "title": "Trouvé avant de se déclencher : un tiers",
+            "setting": "Capteur en chemin, deux lames, pas de perte.",
+            "reads": "Pour chaque photon c’est un quart, et un quart reste ouvert pour le suivant.",
+            "why": "Vérifie ce qui sort si l’on envoie des photons jusqu’à ce que l’affaire soit réglée."
+          },
+          "six": {
+            "title": "Six lames : 66,0 %",
+            "setting": "Capteur en chemin, six lames, pas de perte.",
+            "reads": "Six fois le photon doit rester en haut, chaque fois avec la chance cos² 15°.",
+            "why": "Vérifie le calcul de lame en lame avec la formule de Paul Kwiat."
+          },
+          "empty": {
+            "title": "Rien en chemin : tout au détecteur clair",
+            "setting": "Voies libres, six lames, pas de perte.",
+            "reads": "Tous les photons arrivent au détecteur clair, aucun au sombre.",
+            "why": "Vérifie ce sur quoi repose toute la preuve : sans capteur, le détecteur sombre ne clique jamais."
+          },
+          "loss": {
+            "title": "Avec 5 % de perte : 83,5 %",
+            "setting": "Capteur en chemin, 32 lames, 5 % de perte par tronçon.",
+            "reads": "Autant de capteurs sont trouvés avant de se déclencher, avec le meilleur nombre de lames.",
+            "why": "Vérifie la perte, qui empêche que plus de lames soit toujours mieux.",
+            "step": "La source compte des tours : à chacun, le photon rencontre le capteur et la perte. Ici, il n’y a que N−1 tronçons entre N lames. C’est pourquoi N−1 figure à la perte et au capteur, et pour le clic la dernière lame compte une fois de plus."
+          }
+        }
+      },
+      "symbols": {
+        "bombtest_PD": "chance d’un clic au détecteur sombre",
+        "bombtest_PS": "chance que le capteur se déclenche",
+        "bombtest_PH": "chance d’un clic au détecteur clair",
+        "bombtest_eta": "part des capteurs trouvés avant qu’ils se déclenchent",
+        "bombtest_N": "nombre de lames séparatrices",
+        "bombtest_c": "chance de rester dans la voie du haut à une lame",
+        "bombtest_T": "part qui survit à un tronçon"
+      }
+    }
+  }
+}

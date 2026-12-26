@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "bicyclegears": {
+      "at": {
+        "bicycle": "Az országúti kerékpáron két lánctányér van a pedáloknál és tíz lánckerék a hátsó keréken. A lánc mindig egy páron fut. Forgassa körbe egyszer kézzel a pedált, és nézze, mennyit fordul a hátsó kerék: a legkönnyebb fokozatban valamivel többet egy fordulatnál, a legnehezebben négy és felet.",
+        "here": "Itt emelkedőre hajt, és maga választja a lánctányért és a lánckereket. Az erőfeszítés ugyanaz marad. Azt a fokozatot keressük, amelyben vele a leggyorsabb."
+      },
+      "view_drive": "Egy kerékpár hajtása oldalról, a választott emelkedőn",
+      "view_chart": "A sebesség mind a húsz fokozatban",
+      "view_legs": "A lábak teljesítménye a pedálfordulat szerint",
+      "play": {
+        "title": "Váltson a hegyen",
+        "hint": "Válassza ki az emelkedőt, a lánctányért és a lánckereket. Alul látja, milyen gyorsan viszi ugyanaz az erőfeszítés az egyes fokozatokban.",
+        "caption": "Lánctányér, lánckerék, hajtókar és kerék valódi arányban, a mozgás négyszeresen lassítva. Alul az az út, amennyit a pedál egy fordulata visz a kerékpáron, és magának a pedálnak az útja.",
+        "shift": "Jó fokozat",
+        "ring": "Lánctányér elöl (fogak)",
+        "sprocket": "Lánckerék hátul (fogak)",
+        "slope": "Emelkedő",
+        "slope_hint": "Ennyi métert emelkedik az út 100 méter vízszintes távon.",
+        "effort": "Erőfeszítés",
+        "effort_hint": "Azzal az oxigénnel mérve, amelyet a test egy perc alatt felvesz. 2,5 L/min legjobb esetben 181 W-ot ad a pedálokon: a legtöbbeknek ez már sportos tempó.",
+        "mass": "Tömeg kerékpárral",
+        "mass_hint": "Ön, a kerékpár és a csomag együtt.",
+        "speed": "Sebesség",
+        "cadence": "Pedálfordulat",
+        "pedal": "Erő a pedálon",
+        "pedal_note": "a fordulat átlagában",
+        "power": "Teljesítmény a pedálon",
+        "best": "Legjobb pedálfordulat",
+        "turn": "Út fordulatonként",
+        "gain": "A kerékpár útja osztva a pedál útjával",
+        "turn_strip": "Egy fordulat: {{metres}} m",
+        "pedal_strip": "Pedál: {{metres}} m",
+        "slope_label": "Emelkedő {{slope}} %",
+        "status": {
+          "none": "Ezzel az erőfeszítéssel a modellben egyik fokozat sem viszi fel ezen az emelkedőn.",
+          "stuck": "{{gear}}: ez túlságosan nehéz, a pedál gyakorlatilag megáll. A jó fokozat ez volna: {{right}}.",
+          "lowest": "{{gear}}: ez a legkönnyebb fokozat, és még mindig túl nehéz. A pedálfordulat percenként {{rpm}}, a legjobb {{top}} volna. Sebesség: {{kmh}} km/h.",
+          "right": "{{gear}}: itt ez a jó fokozat. Percenként {{rpm}} fordulat, {{kmh}} km/h. Egyik másik sem gyorsabb.",
+          "near": "{{gear}}: gyakorlatilag ugyanolyan jó, mint a leggyorsabb fokozat, {{right}}. A sebességek legfeljebb 1 %-kal térnek el.",
+          "heavy": "{{gear}}: ez túl nehéz. Percenként csak {{rpm}} fordulat és {{kmh}} km/h. Ezzel: {{right}}, {{most}} km/h volna.",
+          "light": "{{gear}}: ez túl könnyű. Percenként {{rpm}} fordulatnál a láb kevesebbet ad, a sebesség {{kmh}} km/h. Ezzel: {{right}}, {{most}} km/h volna."
+        }
+      },
+      "chart": {
+        "axis": "méter a pedál egy fordulatára",
+        "best": "legjobb: {{gear}}",
+        "caption": "Ugyanaz az erőfeszítés minden fokozatban. Körök: kis lánctányér, négyzetek: nagy; a nagy jel az Ön fokozata. Középen a két sor átfedi egymást."
+      },
+      "model": {
+        "answer": "A jó fokozat az, amelyben a láb közel abban az ütemben forog, amelyben ezzel az erőfeszítéssel a legtöbbet adja. Minél meredekebb az út, annál lassabban halad, és annál kevesebb métert hozhat egy fordulat. Ezért váltunk hegynek felfelé kis lánctányérra és nagy lánckerékre.",
+        "development": "A pedál egy fordulata annyiszor fordítja körbe a hátsó kereket, ahányszor a lánckerék a fogaival belefér a lánctányérba. A kerék minden alkalommal a kerületét gördíti le. Az eredmény neve: egy fordulatra eső út.",
+        "twenty": "Elöl 34 és 50, hátul 32–11 foggal ez 2,24 métertől 9,60 méterig terjed, vagyis 4,28-szoros. Húsz párról van szó, de nem húsz különböző fokozatról: 3,30 és 6,53 méter között a két lánctányér ugyanazt a tartományt fedi le, a 34/17 és az 50/25 pedig pontosan egyforma.",
+        "force": "Amit a fokozat útban ad, azt erőben elveszi: ha egy fordulat hatszor olyan messzire viszi a kerékpárt, mint a pedált, a láb hatszor akkora erővel nyom, mint amekkorával az út fékez, és a lánc miatt még valamivel többel. Az erő szorozva az úttal ugyanannyi marad.",
+        "road": "Az úton a lejtő húzóerejét, a gumik gördülési ellenállását és a légellenállást kell legyőzni. Felfelé az első a legnagyobb, síkon, nagy sebességnél az utolsó.",
+        "legs_intro": "Mit adnak a lábak? Lipcsei kutatók 14 profi versenyzőt tekertettek percenként 60, 90 és 120 fordulattal, és mérték az elhasznált oxigént. Azonos fogyasztásnál a pedálra jutó erő annál kisebb, minél gyorsabban forog a láb; a három értékre egyenest fektettek. Az oldal ennek a mérésnek az átlagértékeivel számol.",
+        "legs": "A teljesítmény erő szorozva sebességgel. Ha az erő egyenes mentén csökken, a teljesítmény először nő, aztán ismét fogy. A csúcs annak a pedálfordulatnak a felénél van, amelynél már nem maradna erő.",
+        "numbers": "Percenként 2,5 liter oxigénnél a modell csúcsa 74 fordulatnál és 181 W-nál van. 80 kg-mal síkon ehhez az 50/15 a jó fokozat, 32,5 km/h-val. 5 %-os emelkedőn vele szinte megállnánk; ott a 34/25 a jó, 13,4 km/h-val. 10 %-nál a legkönnyebb fokozat is túl nehéz: a láb már csak 49 fordulatig jut.",
+        "racers": "Az igazi versenyzők másképp tekernek: hét profi a nagy körversenyek sík szakaszain átlagosan percenként 89, a hosszú hágókon 71 fordulattal hajtott. Síkon tehát gyorsabban forgatják a pedált, mint ami az oxigénfogyasztásnak kedvez. Hogy miért, azt ez a modell nem magyarázza meg.",
+        "real": "A mérés 60-tól 120 fordulatig tart; alatta és fölötte az egyenes csak meg van hosszabbítva. Hogy egy fokozat „megáll”, az tehát a modell állítása: a valóságban felállnánk, és egy ideig a teljes testsúlyunkkal nyomnánk. Ráadásul edzett profik voltak; más lábaknak más értékeik vannak.",
+        "planetary": "Lánctányér és lánckerék nélkül is van fokozat, az agyba rejtve:",
+        "pedal": "Mennyi meleget vagy fényt ad a lábak teljesítménye:"
+      },
+      "computed": {
+        "balance": "Minden fokozathoz az egyenletes haladást keressük: amit a lábak adnak, levonva 6 %-ot a láncra, az pontosan annyi, amennyit az út elvesz. A pedálfordulattal elosztva az egyik oldalon a lábak egyenese áll, a másikon az ellenállás szorozva az egy fordulatra eső úttal.",
+        "reads": "Balra a lábak ereje, amely a pedálfordulattal csökken, jobbra az ellenállás, amely vele nő. Legfeljebb egyszer találkoznak.",
+        "solved": "Ez a pedálfordulatra másodfokú egyenlet, közvetlenül megoldjuk. Ha az út már álló helyzetben többet kér, mint amennyit a láb megtart, nincs megoldás, és a kerékpár áll. A böngésző mind a húsz fokozatot kiszámolja, és a leggyorsabbat veszi.",
+        "fit": "A lábak egyenese a három pontra legjobban illeszkedő egyenes. A mérés mindhárom pedálfordulathoz megmondja, hány wattot ad a választott oxigénfogyasztás. Feltételezett érték a 0,005-ös gördülési ellenállási tényező, a 0,30 m²-es légellenállási felület és a 67,2 cm-es kerék.",
+        "left_out": "Nem számoljuk: a kiállást a pedálra, az erő hullámzását egy fordulaton belül, a fáradást, az elindulást, a szelet, a lejtőket, az egyensúlyt lépéstempóban, és azt, hogy egyes fokozatokban a lánc ferdén fut, és többet veszít."
+      },
+      "sweet": {
+        "trick": "A fokozat nem teszi laposabbá a hegyet, sem erősebbé a lábat. Csak azt tolja el, hogy a láb a saját púpjának melyik pontján dolgozik. Túl nehéz: sok erő, kevés ütem. Túl könnyű: sok ütem, kevés erő. Középen ugyanaz az erőfeszítés a legtöbbet adja.",
+        "axis": "fordulat percenként",
+        "caption": "A teljesítmény percenként 2,5 liter oxigénnél, a mérésen kívül szaggatva. Három fokozat 5 %-os emelkedőn, a pedálfordulatukkal.",
+        "flat_top": "A púp teteje lapos: a legjobb pedálfordulattól 15 %-kal eltérve a modellben a teljesítménynek csak valamivel több mint 2 %-a vész el. Ezért amíg egy fokozat közel jut hozzá, a szomszédja majdnem ugyanolyan jó. Ahol még a legkönnyebb fokozat is túl nehéz, minden lánckerék számít: 10 %-on, 2,5 L/min és 80 kg mellett a 34/32 még 6,6 km/h-t ad, a 34/28 csak 5,4-et."
+      },
+      "symbols": {
+        "D": "a kerékpár útja a pedál egy fordulatára",
+        "d": "a hátsó kerék átmérője gumival, 0,672",
+        "z1": "a lánctányér fogai",
+        "z2": "a lánckerék fogai",
+        "F": "átlagos erő a pedálon",
+        "R": "az út ellenállása",
+        "eta": "a lánc által továbbadott rész, 0,94",
+        "L": "a hajtókar hossza, 0,17",
+        "m": "tömeg kerékpárral",
+        "g": "nehézségi gyorsulás, 9,81",
+        "alpha": "az emelkedő szöge",
+        "Cr": "gördülési ellenállási tényező, 0,005",
+        "rho": "a levegő sűrűsége, 1,225",
+        "A": "légellenállási felület, 0,30",
+        "v": "sebesség",
+        "P": "teljesítmény a pedálon",
+        "n": "pedálfordulat",
+        "b": "egységnyi pedálfordulatra eső teljesítmény álló pedálnál, meghosszabbítva",
+        "a": "ennek az értéknek a csökkenése eggyel több fordulatnál",
+        "nbest": "a legnagyobb teljesítményhez tartozó pedálfordulat",
+        "R0": "ellenállás álló helyzetben",
+        "k": "a légellenállás tényezője"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bicyclegears": {
+          "lowest": {
+            "title": "A legkönnyebb fokozat",
+            "setting": "Elöl 34, hátul 32 fog, kerék 25 mm-es gumival.",
+            "reads": "Kerület szorozva az elülső fogakkal, osztva a hátsókkal: 2,243 m.",
+            "why": "Az egy fordulatra eső utat ellenőrzi."
+          },
+          "range": {
+            "title": "A legkönnyebb fokozattól a legnehezebbig",
+            "setting": "50/11 a 34/32-höz képest.",
+            "reads": "A táblázat ehhez a váltóhoz 428 %-ot ad meg.",
+            "why": "Azt ellenőrzi, hogy az oldal fogszámai a forráséi, amely egész százalékra kerekít."
+          },
+          "optimum": {
+            "title": "A profik legjobb pedálfordulata",
+            "setting": "Annyi oxigén, amennyit 90 fordulatnál átlagosan 278 W igényel: 3,87 L/min.",
+            "reads": "A mérés percenként 82,24 ± 2,59 fordulatot adott, az oldal 80,2-t.",
+            "why": "A modell lábait ellenőrzi. A tanulmány minden versenyző saját egyenesét vette, az oldal az átlagértékeket; a versenyzők szórása megengedett."
+          },
+          "flat": {
+            "title": "175 W síkon",
+            "setting": "90 kg, 50/15, emelkedő nélkül; a kerékre 175 W jut.",
+            "reads": "A forrás 9 m/s-ot ad meg, vagyis 32,4 km/h-t.",
+            "why": "A levegő és a gumik ellenállását ellenőrzi. A forrás példája nem számol a lánc veszteségével, ezért a láb itt 186 W-ot ad."
+          },
+          "climb": {
+            "title": "175 W 7 %-os emelkedőn",
+            "setting": "90 kg, 34/32, 7 %; a kerékre 175 W jut.",
+            "reads": "A forrás 2,6 m/s-ot ad meg, vagyis 9,36 km/h-t.",
+            "why": "Az emelkedő részét ellenőrzi. A forrás 0,1 m/s-ra kerekít."
+          },
+          "pedal": {
+            "title": "Az erő a pedálon",
+            "setting": "80 kg, 34/25, 5 %-os emelkedő, 2,5 L/min.",
+            "reads": "Az út ellenállása, osztva 0,94-dal, szorozva a kerékpár és a pedál útjának arányával: 130,5 N.",
+            "why": "Azt ellenőrzi, hogy a lábak és az út egyensúlyban vannak.",
+            "step": "A sebességet kézzel, felezéssel keressük, amíg a lábak teljesítménye egyenlő nem lesz az útéval. Az ehhez tartozó ellenállásból az erő az erő szorozva úttal összefüggésből adódik."
+          }
+        }
+      },
+      "symbols": {
+        "bicyclegears_D": "a kerékpár útja a pedál egy fordulatára",
+        "bicyclegears_R": "az út ellenállása",
+        "bicyclegears_v": "sebesség",
+        "bicyclegears_eta": "a lánc által továbbadott rész, 0,94",
+        "bicyclegears_P": "teljesítmény a pedálon",
+        "bicyclegears_nbest": "a legnagyobb teljesítményhez tartozó pedálfordulat",
+        "bicyclegears_alpha": "az emelkedő szöge",
+        "bicyclegears_F": "átlagos erő a pedálon",
+        "bicyclegears_L": "a hajtókar hossza, 0,17"
+      }
+    }
+  }
+}

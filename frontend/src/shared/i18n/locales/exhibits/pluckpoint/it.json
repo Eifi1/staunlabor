@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "pluckpoint": {
+      "at": {
+        "string": "Una corda d’acciaio lunga un metro, pizzicata, suona a 110 Hz. Con questa fondamentale vibrano parziali due, tre, quattro volte più veloci. Quali ci siano dipende da dove la pizzica.",
+        "finger": "Pizzichi la corda al centro e poi appoggi un dito, leggerissimo, nello stesso punto. Ammutolisce. Se la pizzica altrove, sotto lo stesso dito continua a suonare, un’ottava più in alto."
+      },
+      "view": {
+        "string": "La corda tra capotasto e ponticello, il plettro sopra, il dito sotto",
+        "partials": "Le prime sedici parziali: quanto erano forti al pizzico e quanto lo sono ora",
+        "mirror": "Sedici parziali in un punto della corda: verso l’alto quanto il pizzico vi risveglia ciascuna, verso il basso quanto il dito vi smorza ciascuna",
+        "nut": "capotasto",
+        "bridge": "ponticello",
+        "zoom": "ingrandita {{times}} volte",
+        "wakes": "che cosa risveglia qui il pizzico",
+        "takes": "che cosa smorza qui il dito"
+      },
+      "play": {
+        "title": "Pizzicare e toccare",
+        "hint": "Pizzichi la corda e appoggi il dito. Poi scelga altri punti: quando resta un suono, e quale?",
+        "pluck": "Pizzica",
+        "finger_on": "Metti dito",
+        "finger_off": "Togli dito",
+        "pluck_at_parts": "Pizzico a",
+        "pluck_at": "Punto di pizzico, frazione della lunghezza dal ponticello",
+        "pluck_at_hint": "50 % è il centro. Un punto nuovo pizzica di nuovo la corda. Il cursore procede per centoventesimi della lunghezza e coglie quindi esattamente la metà, i terzi, i quarti e i quinti.",
+        "touch_at_parts": "Dito a",
+        "touch_at": "Punto del dito, frazione della lunghezza dal ponticello",
+        "touch_at_hint": "Se il dito ha già toccato la corda, un punto nuovo la pizzica di nuovo.",
+        "sound_hint": "Suona le prime 16 parziali come toni sinusoidali, ciascuna forte quanto tira in quel momento sul ponticello. Le più alte si spengono prima (ipotesi).",
+        "volume": "Volume",
+        "caption": "Qui la corda oscilla {{slow}} volte più lentamente che nella realtà e {{taller}} volte più in alto. Si spegne in tempo reale. Quello che il dito lascia è spesso piccolo, e allora viene ingrandito ancora.",
+        "partials_caption": "Trazione delle prime 16 parziali sul ponticello, rispetto alla più forte al pizzico. Contorno: al pizzico. Pieno: ora. Croce: manca, perché ha un nodo dove la corda è stata pizzicata. Punto: il dito la risparmia, perché ha un nodo dove sta il dito.",
+        "tone_tile": "Suono sotto il dito",
+        "tone_note": "la parziale più grave che lascia",
+        "share_tile": "Parziale più forte dopo 0,5 s",
+        "share_note": "con il dito, rispetto alla più forte al pizzico",
+        "fades_tile": "Fondamentale sotto il dito",
+        "fades_note": "tempo per scendere al 37 %; senza dito 2 s (ipotesi)",
+        "status": {
+          "ended": "La corda si è spenta. La pizzichi di nuovo.",
+          "lifted": "Il dito è via. Quello che ha smorzato torna solo con il prossimo pizzico.",
+          "missing": "Pizzicata a {{pluck}}: fondamentale {{hz}} Hz. Mancano le parziali {{gone}}.",
+          "all_there": "Pizzicata a {{pluck}}: fondamentale {{hz}} Hz. Delle prime 16 parziali non ne manca nessuna.",
+          "left": "Il dito a {{touch}} lascia solo le parziali {{left}}. Resta un suono di {{tone}} Hz.",
+          "left_one": "Delle prime 16 parziali il dito a {{touch}} lascia solo la numero {{left}}: {{tone}} Hz.",
+          "silent": "Il dito a {{touch}} risparmia solo parziali che il pizzico a {{pluck}} non ha mai prodotto. La corda ammutolisce.",
+          "no_node": "A {{touch}} nessuna delle prime 16 parziali ha esattamente un nodo. Il dito le smorza tutte, più lentamente la numero {{slowest}}."
+        }
+      },
+      "sweet": {
+        "answer": "Ogni parziale divide la corda in ventri di uguale lunghezza. Tra l’uno e l’altro ci sono i nodi, che stanno fermi. Dove una parziale ha un nodo, il pizzico non può risvegliarla. E dove ha un nodo, il dito non può smorzarla. Nello stesso punto, dunque, pizzicare e toccare scelgono in modo esattamente opposto: il dito vi risparmia solo ciò che il pizzico non ha risvegliato. Perciò non resta nulla.",
+        "caption": "Il punto a {{at}}, dove ha pizzicato. Verso l’alto quanto vi oscilla ogni parziale, verso il basso il quadrato: tanto forte la smorza il dito. Numero in grassetto: qui ha un nodo, ed entrambi sono zero.",
+        "helmholtz": "Hermann von Helmholtz descrisse l’esperimento su un pianoforte: pizzicare una corda al centro e toccarla subito lì. Ammutolisce del tutto, scrisse, e ciò dimostra che mancavano le parziali pari. Che debbano mancare l’aveva mostrato Thomas Young.",
+        "play": "Sulla chitarra e sul violino si usa lo stesso effetto per i suoni armonici. Il dito sfiora la corda a metà, a un terzo o a un quarto della lunghezza, e la si pizzica o la si suona con l’archetto vicino all’estremità. Lì nessuna delle parziali gravi ha un nodo.",
+        "to_timbre": "Quali parziali risuonano, e quanto forte, fa il timbro:"
+      },
+      "model": {
+        "intro": "La corda è lunga 1 m, pesa 2,5 g al metro ed è tesa con 121 N. La fondamentale è a 110 Hz, l’n-esima parziale a n volte tanto. Per pizzicarla la si sposta di 5 mm e la si lascia andare.",
+        "pluck": "Quanto oscilla ogni parziale dopo il pizzico e quindi quanto forte tira sul ponticello, dove la raccoglie la cassa. Se n·β è un numero intero, il seno è zero: la parziale ha un nodo nel punto di pizzico e manca. Al centro capita a una su due.",
+        "to_pluck": "Di più su lunghezza, tensione e forma della corda pizzicata:",
+        "finger": "Nel modello il dito è un piccolo ammortizzatore in un solo punto: frena la corda tanto più quanto più veloce essa vi si muove. La sua forza frenante costa energia a ogni parziale, in proporzione al quadrato della sua oscillazione in quel punto.",
+        "damping": "Quanto rapidamente il dito leggero toglie l’oscillazione all’n-esima parziale. Con un nodo sotto il dito è zero. Ricavato dalla potenza della forza frenante, divisa per l’energia della parziale.",
+        "numbers": "Quanto freni davvero un dito non lo dice nessuna fonte che abbiamo letto. La pagina suppone che la sua resistenza sia un quinto dell’impedenza d’onda della corda. Sotto un dito al centro la fondamentale scende allora al 37 % in 22 ms.",
+        "level": "Ciò che tira ancora sul ponticello dopo il tempo t. Il primo fattore è lo spegnersi della corda stessa, più rapido per le parziali alte (ipotesi: 2 s per la fondamentale). Il secondo conta solo il tempo in cui il dito è appoggiato.",
+        "rule": "Scritti i due punti come frazioni ridotte ai minimi termini, dopo il pizzico mancano i multipli di e, e il dito risparmia i multipli di d. Se e non divide d, resta come più grave la parziale d. Se e divide d, non resta nulla, soprattutto quando i due punti coincidono.",
+        "examples": "Dito al centro, corda pizzicata a un quarto: restano 220 Hz, l’ottava. Dito a un terzo: 330 Hz. Pizzicata a un terzo, dito a un quarto: 440 Hz, due ottave sopra la fondamentale. Pizzicata al centro, la corda ammutolisce anche sotto un dito a un quarto, perché anche la quarta parziale ha un nodo al centro.",
+        "beside": "Non occorre cogliere il nodo con esattezza. A 8 mm dal terzo, il dito toglie l’oscillazione alla terza parziale così lentamente (al 37 % in 3,7 s) che questa si spegne prima da sola (al 37 % in 0,67 s, secondo l’ipotesi di sopra)."
+      },
+      "computed": {
+        "intro": "Ogni parziale è per sé un oscillatore smorzato. La pagina calcola le prime sedici, con formule chiuse nel browser.",
+        "mode": "L’oscillazione di una parziale: lo smorzamento è fatto dello spegnersi della corda e, finché è appoggiato, del dito. È così debole che l’altezza del suono resta praticamente uguale.",
+        "sum": "La corda disegnata è la somma delle sedici parziali.",
+        "exact": "La formula semplice per il dito vale solo finché tocca leggermente. Rispetto alla soluzione esatta per una corda con un ammortizzatore, qui si scosta al massimo dell’1,2 %, e l’altezza del suono si sposta di meno di 3 cent.",
+        "left_out": "Fuori dal modello: la larghezza e la cedevolezza del polpastrello, la rigidità della corda, il bordo arrotondato del plettro e tutte le parziali oltre la sedicesima. Un vero polpastrello copre più di un punto e, secondo Joe Wolfe (UNSW), i suoni armonici oltre l’ottavo circa non si riescono più a suonare in modo affidabile."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pluckpoint": {
+          "middle": {
+            "title": "Pizzicata e toccata al centro",
+            "setting": "Pizzico a 1/2, dito a 1/2, fin dall’inizio.",
+            "reads": "Helmholtz: pizzicata al centro e toccata subito lì, la corda ammutolisce del tutto.",
+            "why": "Verifica che non resti nulla. La pagina dice che dopo mezzo secondo resta meno di un miliardesimo."
+          },
+          "third": {
+            "title": "Pizzicata e toccata a un terzo",
+            "setting": "Pizzico a 1/3, dito a 1/3, fin dall’inizio.",
+            "reads": "Helmholtz: pizzicata a un terzo e toccata subito lì, la corda tace; manca la terza parziale.",
+            "why": "Verifica lo stesso silenzio in un altro punto. Lì il dito smorza la fondamentale un po’ meno che al centro."
+          },
+          "twelfth": {
+            "title": "La terza parziale da sola",
+            "setting": "Pizzico a 1/4, dito a 1/3.",
+            "reads": "Helmholtz: per sentire la terza parziale si percuote la corda nel nodo della quarta e la si tocca nel suo. La sua altezza segue da lunghezza, tensione e massa.",
+            "why": "Verifica il suono che resta sotto il dito."
+          },
+          "quarter": {
+            "title": "Un quarto dà la quarta",
+            "setting": "Pizzico a 1/3, dito a 1/4.",
+            "reads": "Joe Wolfe (UNSW): un tocco leggero a un quarto della lunghezza produce il quarto armonico.",
+            "why": "Verifica la regola per cui 1/n della lunghezza dà l’n-esima parziale."
+          },
+          "power": {
+            "title": "Che cosa toglie il dito",
+            "setting": "Dito a 1/3, la fondamentale.",
+            "reads": "Uno smorzatore frena con una forza proporzionale alla velocità. Qui la sua resistenza è un quinto dell’impedenza d’onda della corda.",
+            "why": "Verifica lo smorzamento con potenza ed energia invece che con la formula della pagina.",
+            "step": "La potenza media della forza frenante, divisa per l’energia della fondamentale, dà 66 al secondo. L’oscillazione cala a metà della rapidità dell’energia: 33."
+          },
+          "passes": {
+            "title": "Onde che passano sotto il dito",
+            "setting": "Dito a 1/2, la fondamentale.",
+            "reads": "Un’onda incontra lo smorzatore. Una parte passa, una parte torna indietro, il resto va perso.",
+            "why": "Verifica che il dito sia abbastanza leggero per la formula semplice. Il calcolo esatto dà 44,15 al secondo, la pagina 44,00.",
+            "step": "A ogni passaggio resta della fondamentale la frazione (2 − g)/(2 + g), 220 volte al secondo. Il suo logaritmo dà lo smorzamento."
+          }
+        }
+      },
+      "symbols": {
+        "pluckpoint_n": "numero della parziale, 1 è la fondamentale",
+        "pluckpoint_a": "ampiezza dell’n-esima parziale dopo il pizzico",
+        "pluckpoint_F": "trazione dell’n-esima parziale sul ponticello",
+        "pluckpoint_beta": "punto di pizzico, frazione della lunghezza dal ponticello",
+        "pluckpoint_phi": "punto del dito, frazione della lunghezza dal ponticello",
+        "pluckpoint_h": "di quanto si sposta la corda pizzicandola",
+        "pluckpoint_T": "tensione della corda",
+        "pluckpoint_L": "lunghezza della corda",
+        "pluckpoint_mu": "massa al metro",
+        "pluckpoint_gamma": "rapidità con cui il dito toglie l’oscillazione alla parziale",
+        "pluckpoint_R": "resistenza del dito: forza frenante per velocità",
+        "pluckpoint_g": "resistenza del dito rispetto all’impedenza d’onda della corda; 0,2 per ipotesi",
+        "pluckpoint_f1": "frequenza della fondamentale",
+        "pluckpoint_t": "tempo dal pizzico",
+        "pluckpoint_tau": "tempo di spegnimento della fondamentale senza dito; 2 s per ipotesi",
+        "pluckpoint_tF": "per quanto di questo tempo il dito è stato appoggiato",
+        "pluckpoint_e": "denominatore del punto di pizzico",
+        "pluckpoint_d": "denominatore del punto del dito",
+        "pluckpoint_pq": "numeratori delle due frazioni",
+        "pluckpoint_f": "frequenza del suono che resta",
+        "pluckpoint_q": "spostamento dell’n-esima parziale",
+        "pluckpoint_y": "spostamento della corda",
+        "pluckpoint_x": "distanza dal ponticello",
+        "pluckpoint_S": "parziale più forte dopo mezzo secondo, rispetto alla più forte al pizzico"
+      }
+    }
+  }
+}

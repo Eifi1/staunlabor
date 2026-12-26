@@ -855,7 +855,107 @@ export type Exhibit =
   | "twelvecoins"
   | "sofa"
   | "mirrorswap"
-  | "shipwake";
+  | "shipwake"
+  | "cellsize"
+  | "plasticsort"
+  | "bolas"
+  | "tyrepressure"
+  | "bicyclegears"
+  | "antikythera"
+  | "marsday"
+  | "chandler"
+  | "smallworld"
+  | "bikecomputer"
+  | "smokefilter"
+  | "gasgenerator"
+  | "karate"
+  | "stutterbrake"
+  | "tesseract"
+  | "concerthall"
+  | "electricfence"
+  | "flamefridge"
+  | "oceancurrent"
+  | "sunoven"
+  | "databump"
+  | "greenflash"
+  | "missingpiece"
+  | "rollingshutter"
+  | "taxinumbers"
+  | "recommender"
+  | "blinkers"
+  | "sextant"
+  | "rainwindow"
+  | "conveyor"
+  | "downjacket"
+  | "dnathread"
+  | "tentpeg"
+  | "leanoff"
+  | "landslide"
+  | "liftweight"
+  | "elephantcall"
+  | "spacefill"
+  | "squid"
+  | "starspectrum"
+  | "stpetersburg"
+  | "longrail"
+  | "soapboat"
+  | "ignition"
+  | "cdrainbow"
+  | "invisibleink"
+  | "canedge"
+  | "ropewave"
+  | "stadiumwave"
+  | "ebbinghaus"
+  | "thirdtone"
+  | "spacethrow"
+  | "upwelling"
+  | "chimneyspiral"
+  | "wallrider"
+  | "packets"
+  | "migrationbird"
+  | "chaosgame"
+  | "bombtest"
+  | "goldenratio"
+  | "photochrom"
+  | "flush"
+  | "coolingtower"
+  | "topspin"
+  | "overshootdot"
+  | "sunsetlate"
+  | "cablestay"
+  | "countatoms"
+  | "faintsmell"
+  | "fleajump"
+  | "expandingspace"
+  | "hummingbird"
+  | "smog"
+  | "vocalfolds"
+  | "origami"
+  | "submarine"
+  | "tidalpower"
+  | "mpemba"
+  | "layerprint"
+  | "randomplayer"
+  | "oilwave"
+  | "coolroof"
+  | "antenna"
+  | "fourdegrees"
+  | "pluckpoint"
+  | "weighsun"
+  | "hailstone"
+  | "snowball"
+  | "vanishingdots"
+  | "centrifuge"
+  | "waterstrider"
+  | "fastestslide"
+  | "hydrogenstore"
+  | "firstgirl"
+  | "retainingwall"
+  | "curvedtrack"
+  | "gaslimits"
+  | "honeycoil"
+  | "fingerprint"
+  | "numberlock";
 
 /** What an exhibit is about, as a reader would look for it: one word each,
  *  and an exhibit may be about two. */
@@ -1110,7 +1210,7 @@ export const TWENTYSECOND_SERIES = "2026-12-28";
 
 /**
  * The day the twenty-third series ships (`docs/plan.md`, "The twenty-third
- * series"): three hundred exhibits, over all the topics. Provisional until they ship.
+ * series"): two hundred exhibits, over all the topics. Provisional until they ship.
  */
 export const TWENTYTHIRD_SERIES = "2026-12-28";
 
@@ -5534,6 +5634,688 @@ export const EXHIBITS: readonly ExhibitEntry[] = [
     since: TWENTYSECOND_SERIES,
   },
   // The twenty-third series: from TWENTYTHIRD_SERIES on.
+  {
+    exhibit: "gaslimits",
+    path: "/gaslimits",
+    topics: ["chemistry", "technique"],
+    lessons: ["first_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "numberlock",
+    path: "/numberlock",
+    topics: ["technique", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "fingerprint",
+    path: "/fingerprint",
+    topics: ["information", "chance"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  { exhibit: "firstgirl", path: "/firstgirl", topics: ["chance", "life"], lessons: [], since: TWENTYTHIRD_SERIES },
+  {
+    exhibit: "honeycoil",
+    path: "/honeycoil",
+    topics: ["flow", "oscillation"],
+    lessons: ["numerics"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "curvedtrack",
+    path: "/curvedtrack",
+    topics: ["atoms", "momentum"],
+    lessons: ["first_order", "numerics"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "snowball",
+    path: "/snowball",
+    topics: ["earth", "heat", "space"],
+    lessons: ["first_order", "numerics"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "retainingwall",
+    path: "/retainingwall",
+    topics: ["equilibrium", "earth"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "hydrogenstore",
+    path: "/hydrogenstore",
+    topics: ["energy", "chemistry"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "vanishingdots",
+    path: "/vanishingdots",
+    topics: ["perception"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "fastestslide",
+    path: "/fastestslide",
+    topics: ["geometry", "energy", "momentum"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "waterstrider",
+    path: "/waterstrider",
+    topics: ["life", "equilibrium", "flow"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "stadiumwave",
+    path: "/stadiumwave",
+    topics: ["oscillation", "life"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "weighsun",
+    path: "/weighsun",
+    topics: ["space", "geometry"],
+    lessons: ["second_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "centrifuge",
+    path: "/centrifuge",
+    topics: ["angular_momentum", "life"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "hailstone",
+    path: "/hailstone",
+    topics: ["momentum", "earth"],
+    lessons: ["first_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "pluckpoint",
+    path: "/pluckpoint",
+    topics: ["sound", "oscillation"],
+    lessons: ["second_order", "eigenvalues"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "fourdegrees",
+    path: "/fourdegrees",
+    topics: ["chemistry", "heat"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "antenna",
+    path: "/antenna",
+    topics: ["electricity", "light"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "coolroof",
+    path: "/coolroof",
+    topics: ["light", "heat"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "oilwave",
+    path: "/oilwave",
+    topics: ["flow", "chemistry", "oscillation"],
+    lessons: ["first_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "randomplayer",
+    path: "/randomplayer",
+    topics: ["information", "chance"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "layerprint",
+    path: "/layerprint",
+    topics: ["technique", "geometry", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "mpemba",
+    path: "/mpemba",
+    topics: ["heat", "chance"],
+    lessons: ["first_order", "numerics"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "countatoms",
+    path: "/countatoms",
+    topics: ["atoms", "chance", "chemistry"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "tidalpower",
+    path: "/tidalpower",
+    topics: ["energy", "earth", "flow"],
+    lessons: ["first_order", "numerics"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "expandingspace",
+    path: "/expandingspace",
+    topics: ["space", "light", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "submarine",
+    path: "/submarine",
+    topics: ["equilibrium", "flow"],
+    lessons: ["second_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "origami",
+    path: "/origami",
+    topics: ["geometry", "space"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "vocalfolds",
+    path: "/vocalfolds",
+    topics: ["sound", "life", "flow"],
+    lessons: ["two_mass", "numerics"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "smallworld",
+    path: "/smallworld",
+    topics: ["chance", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "chandler",
+    path: "/chandler",
+    topics: ["angular_momentum", "space", "earth"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "smog",
+    path: "/smog",
+    topics: ["earth", "chemistry", "light"],
+    lessons: ["first_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "hummingbird",
+    path: "/hummingbird",
+    topics: ["life", "flow", "energy"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "overshootdot",
+    path: "/overshootdot",
+    topics: ["perception", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "cablestay",
+    path: "/cablestay",
+    topics: ["equilibrium", "technique"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "fleajump",
+    path: "/fleajump",
+    topics: ["life", "energy", "momentum"],
+    lessons: ["numerics"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "faintsmell",
+    path: "/faintsmell",
+    topics: ["chemistry", "perception"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "flush",
+    path: "/flush",
+    topics: ["technique", "flow"],
+    lessons: ["first_order", "numerics"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "smokefilter",
+    path: "/smokefilter",
+    topics: ["electricity", "chemistry"],
+    lessons: ["first_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "sunsetlate",
+    path: "/sunsetlate",
+    topics: ["light", "earth", "space"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "topspin",
+    path: "/topspin",
+    topics: ["flow", "momentum", "angular_momentum"],
+    lessons: ["numerics"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "chimneyspiral",
+    path: "/chimneyspiral",
+    topics: ["oscillation", "technique"],
+    lessons: ["second_order", "numerics"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "bombtest",
+    path: "/bombtest",
+    topics: ["atoms", "light", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "packets",
+    path: "/packets",
+    topics: ["information", "chance"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "coolingtower",
+    path: "/coolingtower",
+    topics: ["energy", "heat"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "marsday",
+    path: "/marsday",
+    topics: ["space", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "photochrom",
+    path: "/photochrom",
+    topics: ["chemistry", "light"],
+    lessons: ["first_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "goldenratio",
+    path: "/goldenratio",
+    topics: ["geometry", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "flamefridge",
+    path: "/flamefridge",
+    topics: ["heat", "energy"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "chaosgame",
+    path: "/chaosgame",
+    topics: ["chance", "geometry"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  { exhibit: "ebbinghaus", path: "/ebbinghaus", topics: ["perception"], lessons: [], since: TWENTYTHIRD_SERIES },
+  {
+    exhibit: "antikythera",
+    path: "/antikythera",
+    topics: ["technique", "information", "space"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "migrationbird",
+    path: "/migrationbird",
+    topics: ["life", "earth", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "wallrider",
+    path: "/wallrider",
+    topics: ["angular_momentum", "equilibrium"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "upwelling",
+    path: "/upwelling",
+    topics: ["earth", "flow"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "spacethrow",
+    path: "/spacethrow",
+    topics: ["momentum", "space"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "thirdtone",
+    path: "/thirdtone",
+    topics: ["sound", "perception"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "canedge",
+    path: "/canedge",
+    topics: ["equilibrium", "chance"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "ropewave",
+    path: "/ropewave",
+    topics: ["oscillation", "sound"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "invisibleink",
+    path: "/invisibleink",
+    topics: ["chemistry", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "ignition",
+    path: "/ignition",
+    topics: ["electricity", "energy"],
+    lessons: ["first_order", "second_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "cdrainbow",
+    path: "/cdrainbow",
+    topics: ["light", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "soapboat",
+    path: "/soapboat",
+    topics: ["flow", "chemistry", "momentum"],
+    lessons: ["first_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "recommender",
+    path: "/recommender",
+    topics: ["information", "chance"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "longrail",
+    path: "/longrail",
+    topics: ["heat", "technique"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  { exhibit: "stpetersburg", path: "/stpetersburg", topics: ["chance"], lessons: [], since: TWENTYTHIRD_SERIES },
+  {
+    exhibit: "starspectrum",
+    path: "/starspectrum",
+    topics: ["space", "light", "atoms"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "squid",
+    path: "/squid",
+    topics: ["atoms", "electricity"],
+    lessons: ["first_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "spacefill",
+    path: "/spacefill",
+    topics: ["geometry", "chemistry"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "elephantcall",
+    path: "/elephantcall",
+    topics: ["sound", "life", "earth"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "liftweight",
+    path: "/liftweight",
+    topics: ["energy", "equilibrium"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "landslide",
+    path: "/landslide",
+    topics: ["earth", "equilibrium"],
+    lessons: ["first_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "leanoff",
+    path: "/leanoff",
+    topics: ["angular_momentum", "geometry"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "plasticsort",
+    path: "/plasticsort",
+    topics: ["chemistry", "flow"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "stutterbrake",
+    path: "/stutterbrake",
+    topics: ["technique", "momentum"],
+    lessons: ["numerics"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "tentpeg",
+    path: "/tentpeg",
+    topics: ["equilibrium", "technique"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "bikecomputer",
+    path: "/bikecomputer",
+    topics: ["electricity", "technique"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "dnathread",
+    path: "/dnathread",
+    topics: ["life", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "conveyor",
+    path: "/conveyor",
+    topics: ["momentum", "energy"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "downjacket",
+    path: "/downjacket",
+    topics: ["heat", "life"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "rainwindow",
+    path: "/rainwindow",
+    topics: ["flow", "equilibrium"],
+    lessons: ["first_order", "numerics"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "missingpiece",
+    path: "/missingpiece",
+    topics: ["perception", "sound", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "sextant",
+    path: "/sextant",
+    topics: ["space", "geometry", "earth"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "blinkers",
+    path: "/blinkers",
+    topics: ["oscillation", "perception"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "taxinumbers",
+    path: "/taxinumbers",
+    topics: ["chance", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "rollingshutter",
+    path: "/rollingshutter",
+    topics: ["information", "perception", "light"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "greenflash",
+    path: "/greenflash",
+    topics: ["light", "earth"],
+    lessons: ["numerics"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "databump",
+    path: "/databump",
+    topics: ["atoms", "chance", "information"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "sunoven",
+    path: "/sunoven",
+    topics: ["energy", "heat", "light"],
+    lessons: ["first_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "electricfence",
+    path: "/electricfence",
+    topics: ["electricity", "life"],
+    lessons: ["first_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "oceancurrent",
+    path: "/oceancurrent",
+    topics: ["earth", "flow", "heat"],
+    lessons: ["first_order", "numerics"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "concerthall",
+    path: "/concerthall",
+    topics: ["sound", "perception"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "gasgenerator",
+    path: "/gasgenerator",
+    topics: ["chemistry", "momentum"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "bicyclegears",
+    path: "/bicyclegears",
+    topics: ["technique", "energy", "life"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "tesseract",
+    path: "/tesseract",
+    topics: ["geometry", "perception"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "karate",
+    path: "/karate",
+    topics: ["momentum", "equilibrium"],
+    lessons: ["second_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "tyrepressure",
+    path: "/tyrepressure",
+    topics: ["equilibrium", "technique"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "bolas",
+    path: "/bolas",
+    topics: ["angular_momentum", "energy"],
+    lessons: ["first_order"],
+    since: TWENTYTHIRD_SERIES,
+  },
+  {
+    exhibit: "cellsize",
+    path: "/cellsize",
+    topics: ["life", "chemistry", "geometry"],
+    lessons: [],
+    since: TWENTYTHIRD_SERIES,
+  },
 ];
 
 export function exhibitEntry(exhibit: Exhibit): ExhibitEntry {

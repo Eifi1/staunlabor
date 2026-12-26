@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "flamefridge": {
+      "at": {
+        "fridge": "In molte roulotte c’è un frigo che funziona a gas. Dietro arde una piccola fiamma, dentro fa freddo. Un motore non c’è e non si sente praticamente nulla. In alcune camere d’albergo un apparecchio così fa da minibar. Lì, al posto della fiamma, scalda l’elettricità.",
+        "page": "Qui vede l’apparecchio di lato, con i tubi dietro la parete posteriore. Vi gira dell’ammoniaca: come vapore, come liquido e sciolta nell’acqua. Lei regola la fiamma, il freddo e la stanza.",
+        "model": "Sono calcolate le quantità di calore, le pressioni e il limite che nessuna macchina di questo tipo supera. Quanta parte ne raggiunge un apparecchio l’abbiamo scelta in modo che vada bene per i frigo piccoli."
+      },
+      "view_ring": "Il frigo di lato, in sezione: dentro l’evaporatore freddo, dietro i tubi, in basso a destra il bollitore sopra la fiamma",
+      "view_pressure": "Due barre di uguale lunghezza: nel condensatore tutta la pressione è dell’ammoniaca, nell’evaporatore la parte maggiore è dell’idrogeno",
+      "view_limit": "Calore tolto al freddo per calore della fiamma, secondo la temperatura del bollitore: il limite e quanto si raggiunge",
+      "view_trick": "Elettricità che due minibar consumano in un giorno, a barre: senza motore e con compressore",
+      "scene": {
+        "liquid": "liquida",
+        "vapour": "vapore",
+        "dissolved": "sciolta nell’acqua",
+        "boiler": "Bollitore: la fiamma scaccia l’ammoniaca dall’acqua.",
+        "condenser": "Condensatore: il vapore diventa liquido e scalda la stanza.",
+        "evaporator": "Evaporatore: l’ammoniaca evapora e porta via calore.",
+        "absorber": "Assorbitore: l’acqua inghiotte il vapore e scalda la stanza.",
+        "caption": "Lungo il tratteggio l’acqua torna dal bollitore all’assorbitore. Il circuito proprio dell’idrogeno tra 3 e 4 non è disegnato. Il ritmo è scelto liberamente."
+      },
+      "pressure": {
+        "ammonia": "ammoniaca",
+        "hydrogen": "idrogeno",
+        "caption": "La pressione è circa uguale in tutto l’anello, perché niente comprime. In 3 l’idrogeno ne fornisce la parte maggiore. Perciò lì l’ammoniaca può evaporare al freddo. È disegnata la pressione più bassa alla quale l’ammoniaca si condensa ancora in 2."
+      },
+      "chart": {
+        "ratio": "Calore tolto al freddo per calore della fiamma",
+        "boiler": "Temperatura del bollitore, in °C",
+        "limit": "limite tra queste temperature",
+        "reached": "raggiunto",
+        "caption": "Più è caldo il bollitore, più è alto il limite. Si suppone che la macchina ne raggiunga sempre la stessa parte."
+      },
+      "play": {
+        "title": "Scaldare per raffreddare",
+        "hint": "Renda più calda la stanza o più freddo l’interno: quanto calore toglie ancora la stessa fiamma? Porti la parte al 100 % per vedere il limite.",
+        "hot": "Temperatura nel bollitore",
+        "hot_hint": "Un apparecchio misurato a Londra lavorava tra 150 e 200 °C.",
+        "heat": "Calore della fiamma",
+        "heat_hint": "Quello che ne arriva al bollitore. Secondo la Wikipedia tedesca, nei frigo comuni sono circa 120 W.",
+        "cold": "Temperatura nell’evaporatore",
+        "room": "Temperatura nella stanza",
+        "share": "Parte raggiunta del limite",
+        "share_hint": "L’8 % è una nostra scelta. Dà all’inizio il rapporto di 0,2 che si cita per gli apparecchi piccoli. Nessuna macchina reale raggiunge il 100 %.",
+        "ratio": "Tolto al freddo per joule della fiamma",
+        "limit": "Al massimo possibile",
+        "ammonia": "Ammoniaca evaporata",
+        "total": "Pressione nell’anello, almeno",
+        "status": {
+          "real": "La fiamma dà {{heat}} W. Si aggiungono {{drawn}} W tolti al freddo, e la stanza riceve entrambi: {{out}} W. Dal freddo se ne potrebbero togliere al massimo {{most}} W.",
+          "limit": "Al limite: la fiamma dà {{heat}} W, {{drawn}} W vengono dal freddo, la stanza riceve {{out}} W. A queste temperature non si possono togliere al freddo più di {{most}} W."
+        }
+      },
+      "model": {
+        "intro": "La macchina conosce tre temperature: calda nel bollitore, tiepida nella stanza, fredda nell’evaporatore. Il calore entra in due punti, dalla fiamma e dal freddo. Esce in uno solo, verso la stanza.",
+        "balance": "Niente sparisce. All’inizio sono 120 W dalla fiamma e 24 W dal freddo, quindi 144 W verso la stanza.",
+        "engine": "Il calore che cade dal caldo al tiepido potrebbe compiere lavoro lungo la strada. Da 175 a 25 °C è al massimo un terzo, il 33 %. Da 120 W si ricavano quindi al massimo 40 W.",
+        "limit": "Quel lavoro potrebbe azionare una macchina frigorifera ideale. Da −10 a 25 °C solleva 7,5 J di calore per ogni joule di lavoro. Le due cose insieme danno il limite: 2,5 J tolti al freddo per ogni joule della fiamma. Tutte le temperature contano in kelvin, cioè dallo zero assoluto.",
+        "share": "Gli apparecchi reali restano molto sotto. Con l’8 % del limite viene 0,2. Che questa parte resti uguale al variare delle temperature è un’ipotesi.",
+        "measured": "La Wikipedia tedesca dà per gli apparecchi piccoli un rapporto di circa 0,2. Nel 2017 Najjaran e altri hanno misurato un apparecchio a Londra e ottenuto da 0,11 a 0,26, secondo la potenza di riscaldamento. A metà delle loro temperature il nostro modello dà 0,19.",
+        "left_out": "Non sono calcolati l’acqua che bolle insieme all’ammoniaca, il percorso dell’idrogeno e il calore che si perde con i gas di scarico. Il modello non dice nemmeno quanto debba essere caldo il bollitore perché esca un po’ di ammoniaca. All’estremo sinistro della curva è quindi troppo generoso."
+      },
+      "computed": {
+        "closed": "Per tutto ci sono formule pronte, senza passi di tempo. La pressione di vapore e il contenuto di calore dell’ammoniaca vengono dal WebBook del NIST, un valore ogni 5 °C.",
+        "pressure": "Nel modello l’ammoniaca si condensa 10 K sopra la temperatura della stanza, a 35 °C. Per questo servono almeno 13,5 bar in tutto l’anello. La pressione reale dipende dalla carica di fabbrica: l’apparecchio misurato a Londra aveva 23,8 bar. Nell’evaporatore, a −10 °C, l’ammoniaca ha al massimo 2,9 bar. Il resto, almeno 10,6 bar, è dell’idrogeno.",
+        "ammonia": "Ogni grammo di ammoniaca porta via 1084 J nell’evaporatore. Per 24 W ne evaporano 80 g all’ora, sempre la stessa carica che ripassa.",
+        "entropy": "L’entropia misura quanto l’energia si è sparsa. Nell’insieme non può diminuire. Al limite non se ne crea, all’inizio sono 0,12 W/K. Da questa condizione segue il limite."
+      },
+      "sweet": {
+        "answer": "La fiamma non raffredda da sé. Fa freddo perché dentro evapora ammoniaca e porta via calore. Quel vapore deve andarsene, altrimenti l’evaporazione si ferma. Dietro lo inghiotte l’acqua. La fiamma lo scaccia di nuovo dall’acqua facendola bollire, e il giro ricomincia.",
+        "pump": "In un frigo comune un compressore porta via il vapore e lo comprime. Qui ci pensano l’acqua, la fiamma e l’idrogeno. Perfino l’acqua sale senza pompa: bolle di vapore la spingono su per il tubo.",
+        "more": "Sorprendente è il limite: un joule della fiamma potrebbe togliere al freddo più di un joule, all’inizio fino a 2,5. Perché il calore non viene prodotto, solo sollevato. In questo modello sono 0,2.",
+        "silence": "Allora perché farlo? A gas non ha bisogno di elettricità, ed è silenzioso. In albergo, dove lo scalda l’elettricità, si paga per il silenzio: nel catalogo di un produttore il minibar senza motore consuma 3,2 volte l’elettricità di quello con compressore, e contiene meno. L’elettricità potrebbe cedere tutta la sua energia come lavoro. Chi la usa solo per scaldare lo spreca.",
+        "heatpump": "Lo stesso sollevamento, con un compressore:",
+        "fridgeopen": "Che cosa fa in cucina il calore che esce dietro:"
+      },
+      "trick": {
+        "absorption": "senza motore: {{kwh}} kWh al giorno, {{db}} dB(A), {{litres}} litri",
+        "compressor": "con compressore: {{kwh}} kWh al giorno, {{db}} dB(A), {{litres}} litri",
+        "caption": "Due minibar di Dometic, serie HiPro Care, dal catalogo del produttore. La barra è l’elettricità."
+      },
+      "symbols": {
+        "Qg": "calore della fiamma, al secondo",
+        "Qe": "calore tolto al freddo, al secondo",
+        "Qo": "calore ceduto alla stanza, al secondo",
+        "W": "lavoro che potrebbe dare al massimo, al secondo",
+        "Tg": "temperatura nel bollitore",
+        "To": "temperatura nella stanza",
+        "Te": "temperatura nell’evaporatore",
+        "zetamax": "calore tolto al freddo per calore della fiamma, al massimo",
+        "zeta": "calore tolto al freddo per calore della fiamma",
+        "g": "parte raggiunta del limite",
+        "p": "pressione nell’anello, almeno",
+        "ps": "pressione di vapore dell’ammoniaca a questa temperatura",
+        "pH": "parte dell’idrogeno nella pressione dell’evaporatore, almeno",
+        "dT": "di quanto il condensatore è più caldo della stanza, 10 K",
+        "m": "ammoniaca che evapora al secondo",
+        "q": "calore che porta via un grammo di ammoniaca",
+        "S": "entropia che si crea al secondo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flamefridge": {
+          "limit": {
+            "title": "Al massimo 2,5 joule per uno",
+            "setting": "175 °C nel bollitore, 25 °C nella stanza, −10 °C nell’evaporatore, parte del 100 %.",
+            "reads": "Il rendimento della macchina termica ideale per il coefficiente della macchina frigorifera ideale.",
+            "why": "Verifica il limite tra tre temperature con i valori inseriti a mano.",
+            "step": "In kelvin sono 448,15, 298,15 e 263,15. La prima frazione è 150/448,15, la seconda 263,15/35. Il loro prodotto è 2,5165."
+          },
+          "reversible": {
+            "title": "Al limite non si crea entropia",
+            "setting": "Le stesse temperature, parte del 100 %.",
+            "reads": "L’entropia che riceve la stanza, meno quella che viene dalla fiamma e dal freddo.",
+            "why": "Verifica che il limite stia proprio dove lo mette il secondo principio.",
+            "step": "Una macchina reversibile non cambia l’entropia nell’insieme. Con il bilancio del calore ne segue la formula del limite, e la somma deve essere zero."
+          },
+          "small": {
+            "title": "Frigo piccoli: circa 0,2",
+            "setting": "Il frigo dell’inizio.",
+            "reads": "La parte scelta per il limite.",
+            "why": "Mostra quanto la parte scelta dell’8 % vada d’accordo con il dato della Wikipedia tedesca. È stata scelta per questo, quindi non è una previsione."
+          },
+          "unit": {
+            "title": "Un apparecchio misurato: da 0,11 a 0,26",
+            "setting": "La metà delle temperature misurate: 175 °C nel bollitore, −13 °C nell’evaporatore, 24 °C nella stanza, e 400 W.",
+            "reads": "La stessa parte per il limite a queste temperature.",
+            "why": "Confronta il modello con una serie di misure di Londra. Dà 0,19; il confronto è con il valore di mezzo ed è ammesso tutto l’intervallo."
+          },
+          "pressure": {
+            "title": "14,3 bar a 37 °C",
+            "setting": "Una stanza a 27 °C, il resto come all’inizio.",
+            "reads": "La pressione di vapore dell’ammoniaca 10 K sopra la temperatura della stanza.",
+            "why": "Verifica la pressione tra due valori della tabella con quello che il NIST dà proprio per questa temperatura."
+          },
+          "ammonia": {
+            "title": "80 grammi di ammoniaca all’ora",
+            "setting": "Il frigo dell’inizio.",
+            "reads": "Il calore tolto al freddo, diviso per quello che porta via un grammo.",
+            "why": "Verifica quanta ammoniaca deve evaporare per il freddo.",
+            "step": "Il vapore a −10 °C contiene 1595,9 J/g, il liquido a 35 °C 511,56 J/g. La differenza è 1084 J/g. 24,16 W diviso 1084 J/g, per 3600 s, fa 80,2 g."
+          }
+        }
+      },
+      "symbols": {
+        "flamefridge_Tg": "temperatura nel bollitore",
+        "flamefridge_To": "temperatura nella stanza",
+        "flamefridge_Te": "temperatura nell’evaporatore",
+        "flamefridge_Qg": "calore della fiamma, al secondo",
+        "flamefridge_Qe": "calore tolto al freddo, al secondo",
+        "flamefridge_Qo": "calore ceduto alla stanza, al secondo",
+        "flamefridge_zeta": "calore tolto al freddo per calore della fiamma",
+        "flamefridge_g": "parte raggiunta del limite",
+        "flamefridge_zetamax": "calore tolto al freddo per calore della fiamma, al massimo",
+        "flamefridge_S": "entropia che si crea al secondo",
+        "flamefridge_p": "pressione nell’anello, almeno",
+        "flamefridge_ps": "pressione di vapore dell’ammoniaca a questa temperatura",
+        "flamefridge_dT": "di quanto il condensatore è più caldo della stanza, 10 K",
+        "flamefridge_m": "ammoniaca che evapora al secondo",
+        "flamefridge_q": "calore che porta via un grammo di ammoniaca"
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "experiments": {
+    "concerthall": {
+      "at": {
+        "hall": "Someone claps once on the stage. The sound that flies straight reaches you first. Shortly after comes the same clap again from the walls and the ceiling, and then so many reflections that they melt into reverberation.",
+        "you": "Choose a hall, or set its size, its reverberation and your seat yourself. Which walls answer within 80 ms? And how do you get the back wall to throw an echo? There is nothing to hear on this page, it only calculates."
+      },
+      "view_hall": "A hall from above with the ways of the sound from the stage by four walls to the seat, below it bars for the arrival of five reflections",
+      "view_width": "Delay of the two side walls by the width of the hall",
+      "scene": {
+        "early": "early",
+        "late": "late",
+        "axis": "ms after the direct sound"
+      },
+      "chart": {
+        "far": "far side wall",
+        "near": "near side wall",
+        "delay": "delay, ms",
+        "width": "width of the hall, m"
+      },
+      "sweet": {
+        "answer": "When it comes late and stands out alone. At the front of the first hall, 5 m from the stage, the back wall answers only after 218 ms. Yet in the model this is no echo: the reverberation still to follow is 17 dB louder and covers it. Only when a curved wall gathers the sound does it stick out. Or when the hall is heavily damped: once it rings for only 0.6 s, too little reverberation is left to cover it. If the back wall itself stays hard, the same flat wall becomes an echo.",
+        "sides": "A narrow hall has an advantage: its side walls answer early. In the first hall the far wall comes after 28 ms. Were the hall 38 m wide, it would come after more than 80 ms.",
+        "caption": "How late the side walls answer if the first hall is made wider and you sit 20 m from the stage. The dots are the hall as it is; within the coloured band a reflection is early.",
+        "same": "The clarity C₈₀ notices none of this: the narrow hall has −0.4 dB, the wide one 0.1 dB. It counts only when the sound comes, not from where. Yet early sound from the side makes the source of the sound seem broader, and that is held to be crucial for good halls. Experts therefore measure it with a number of its own, which this page does not calculate."
+      },
+      "model": {
+        "walls": "Sound flies 343 m in a second. The way by a wall is longer than the straight one, so the reflection arrives later, and since the sound spreads on its way, quieter too.",
+        "delay": "This much later a reflection arrives: the detour divided by the speed of sound. 80 ms are a detour of 27.4 m.",
+        "early": "All points by which the detour is exactly 27.4 m lie on an ellipse round stage and seat, dashed in the picture. A wall that reaches into it answers early.",
+        "late": "With music the ear hardly separates what comes early from the direct sound; it makes the sound fuller. That does not make late sound bad: many dense reflections become the reverberation that envelops you. A good hall needs both.",
+        "clarity": "The clarity compares the two: the sound of the first 80 ms, the direct sound included, with all that is later. At 0 dB they are equally strong. For concert halls the acoustician Michael Barron recommends −2 to +2 dB.",
+        "eighty": "The 80 ms are no sharp limit in the ear. They are a convention, a usable average for orchestral music. With speech an echo is heard from about 50 ms on, with music from about 100 ms.",
+        "albert": "The Royal Albert Hall in London had a famous echo: its large curved dome gathered the sound and threw it back some 170 ms later, after a detour of 58 m. Absorbing material and 134 suspended saucers have mostly removed it.",
+        "to_precedence": "Two equal sounds shortly after one another, and what the ear makes of them:",
+        "to_reverb": "How long a room rings on, and why:",
+        "to_echo": "An echo that really comes late:"
+      },
+      "computed": {
+        "mirror": "A flat wall throws sound back as if it came from a mirror image of the stage behind it. The way of a reflection is therefore a straight line from that image to the seat. Calculated are the first reflections of four walls and the ceiling, in a hall shaped like a box.",
+        "barron": "Early and late after Barron’s formulas, against the direct sound at a distance of 10 m. They need only the volume, the reverberation time and the distance. In 212 measurements in 19 halls the clarity from these formulas was off by 1.4 dB on average (root mean square).",
+        "stands_out": "Above, the level of a reflection; below, the reverberation still to come after the time t, both against the direct sound. Within the reverberation time it falls by 60 dB. Barron’s rounded number 1.11 makes that 60.3 dB, and the page calculates with it.",
+        "own_rule": "This page calls a reflection an echo if it comes at least 100 ms after the direct sound and is louder than all the reverberation still to follow. The 100 ms are the usual guide for music. The second condition is this page’s own rule, not a measured value.",
+        "good": "None of these numbers alone says what sounds good. Barron found listeners who like much reverberation, others who want to feel close, and others again to whom clarity matters most.",
+        "left_out": "Not in the model: the floor and the seats, balconies, reflections by several walls as bars of their own, what the five surfaces absorb, low and high notes, and where the instruments send their sound. If the back wall gathers sound, that counts neither in the clarity nor in the loudness."
+      },
+      "symbols": {
+        "ti": "delay of the reflection",
+        "ri": "way of the reflection",
+        "r": "straight way from the stage to the seat",
+        "c": "speed of sound, 343 m/s",
+        "C80": "clarity",
+        "d": "direct sound, against that at 10 m",
+        "er": "reflections up to 80 ms, measured likewise",
+        "l": "sound after 80 ms, measured likewise",
+        "lg": "logarithm to base 10",
+        "e": "all reflections together",
+        "T": "reverberation time, until the sound has fallen by 60 dB",
+        "V": "volume of the hall",
+        "Li": "level of the reflection against the direct sound",
+        "g": "gathering, for the back wall only",
+        "N": "reverberation still to come, against the direct sound",
+        "t": "time after the direct sound"
+      },
+      "play": {
+        "title": "The hall",
+        "hint": "One clap on the stage, slowed down 25 times.",
+        "narrow": "Narrow hall",
+        "chamber": "Chamber hall",
+        "wide": "Wide hall",
+        "curved": "Curved back wall",
+        "damped": "Damped hall",
+        "caption": "At the top the hall from above: the dot on the left is the stage, the ring your seat. Within the dashed ellipse sound comes back within 80 ms. Below, what arrives when, with the numbers of the table; the ceiling, number 5, is missing in the plan. The thick bar at 0 is the direct sound, the grey area the reverberation still to come.",
+        "seat_m": "Seat from the stage",
+        "seat_m_hint": "Distance from the stage along the hall. The seat is a sixth of the width off the middle.",
+        "width_m": "Width",
+        "width_m_hint": "From side wall to side wall. The first hall is as large as the great hall of Vienna’s Musikverein.",
+        "length_m": "Length",
+        "length_m_hint": "From the wall behind the stage to the back wall. The last seat is 2 m from the back wall.",
+        "height_m": "Height",
+        "height_m_hint": "From the floor to the ceiling. Stage and ear are 1.2 m above the floor.",
+        "reverb_s": "Reverberation time",
+        "reverb_s_hint": "How long it takes the sound to fall by 60 dB. For concert halls Barron recommends 1.8 to 2.2 s.",
+        "focus_db": "Gathering by the back wall",
+        "focus_db_hint": "0 dB is a flat wall. A curved one gathers the sound, and its reflection is louder by this much.",
+        "clarity": "Clarity C₈₀",
+        "clarity_note": "Recommended: −2 to +2 dB.",
+        "early": "Early sound",
+        "early_note": "Share of the first 80 ms in all the sound.",
+        "strength": "Loudness G",
+        "strength_note": "Against the direct sound at 10 m; recommended above 0 dB.",
+        "loner": "Late reflection",
+        "loner_note": "The most conspicuous after 100 ms, against the reverberation still to come. Above 0 dB: echo.",
+        "table": {
+          "wall": "Wall",
+          "counts": "counts as"
+        },
+        "walls": {
+          "front": "front wall",
+          "near": "near side",
+          "far": "far side",
+          "back": "back wall",
+          "ceiling": "ceiling"
+        },
+        "kinds": {
+          "early": "early",
+          "late": "late",
+          "echo": "echo"
+        },
+        "status": {
+          "echo": "Echo: {{wall}}, {{ms}} ms after the direct sound and louder than all the reverberation still to come.",
+          "blurred": "The reverberation dominates: the clarity is below the recommended −2 dB.",
+          "balanced": "Balanced: the clarity is between −2 and +2 dB, as recommended for concert halls.",
+          "clear": "Very clear: the clarity is above +2 dB. Early sound dominates, the reverberation envelops less."
+        }
+      }
+    },
+    "checks": {
+      "cases": {
+        "concerthall": {
+          "albert": {
+            "title": "Royal Albert Hall: below 0 dB from 17 m on",
+            "setting": "A hall of 86 650 m³ and 2.4 s of reverberation, seat 17 m from the stage.",
+            "reads": "At this distance all the sound together is as strong as the direct sound at 10 m.",
+            "why": "Checks the loudness at a place Barron names for his theory. He gives whole metres, so 3 % are allowed."
+          },
+          "forty": {
+            "title": "0 dB at a distance of 40 m",
+            "setting": "A hall of 30 000 m³ and 2 s of reverberation, seat 40 m from the stage.",
+            "reads": "Barron’s limit for the loudness needed meets 0 dB at 40 m.",
+            "why": "Checks the fall with distance far back. With reverberation equally strong everywhere it would be 3.3 dB."
+          },
+          "decay": {
+            "title": "10 dB in the first 330 ms",
+            "setting": "The first hall with 2 s of reverberation.",
+            "reads": "With 2 s of reverberation it falls by 10 dB in 330 ms.",
+            "why": "Checks how fast the reverberation sinks in the picture. The source rounds, so 2 % are allowed."
+          },
+          "clarity": {
+            "title": "Clarity at a distance of 20 m",
+            "setting": "A hall of 16 000 m³ and 2 s of reverberation, seat 20 m from the stage.",
+            "reads": "Early sound over late, as a level; here worked by hand from Barron’s formulas.",
+            "why": "Checks that the direct sound counts as early. Without it the result would be −1.3 dB."
+          },
+          "ceiling": {
+            "title": "The ceiling answers after 26 ms",
+            "setting": "Ceiling 10.5 m above the ears, seat 20 m from the stage.",
+            "reads": "The way by the ceiling is as long as the straight way to the mirror image above it; the direct way is taken off.",
+            "why": "Checks the mirror image. Taking the height only once gives 7.5 ms.",
+            "step": "The sources state the mirror image and the law of reflection, not this way. The image is 21 m above the ears. 20 m and 21 m are the short sides of a right-angled triangle, whose long side is 29 m. The detour is thus 9 m, divided by 343 m/s."
+          },
+          "ellipse": {
+            "title": "How wide the ellipse is",
+            "setting": "Seat 20 m from the stage.",
+            "reads": "Half the width of the ellipse within which every reflection is early.",
+            "why": "Checks the dashed line in the picture. Taking 80 ms as the whole way and not as the detour gives only 9.4 m.",
+            "step": "Stage and seat are the foci. On the ellipse the way by the edge is the same everywhere, 20 m plus 343 m/s times 0.08 s. At the widest place both halves are equal, and Pythagoras gives half the width."
+          }
+        }
+      },
+      "symbols": {
+        "concerthall_r": "straight way from the stage to the seat",
+        "concerthall_T": "reverberation time",
+        "concerthall_V": "volume of the hall",
+        "concerthall_G": "loudness against the direct sound at 10 m",
+        "concerthall_lg": "logarithm to base 10",
+        "concerthall_c": "speed of sound, 343 m/s",
+        "concerthall_N": "reverberation still to come",
+        "concerthall_C80": "clarity",
+        "concerthall_d": "direct sound",
+        "concerthall_er": "reflections up to 80 ms",
+        "concerthall_l": "sound after 80 ms",
+        "concerthall_t": "delay of the reflection",
+        "concerthall_h": "height of the ceiling above the ears",
+        "concerthall_b": "half the width of the ellipse",
+        "concerthall_a": "half the length of the ellipse"
+      }
+    }
+  }
+}

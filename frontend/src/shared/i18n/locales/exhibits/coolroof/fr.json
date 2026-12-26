@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "coolroof": {
+      "at": {
+        "roof": "Un toit plat se trouve en plein soleil de midi, peint d’une peinture particulièrement blanche. Dans des expériences, de telles surfaces sont restées plus fraîches que l’air autour, sans courant et sans eau.",
+        "page": "Ici, vous peignez vous-même le toit et choisissez le temps. Les flèches montrent la lumière et la chaleur qui arrivent et repartent. La page suppose un ciel dégagé."
+      },
+      "view_scene": "Un toit plat, au-dessus des flèches pour le soleil, le reflet, le ciel, le toit et l’air, dessous les températures",
+      "view_day": "La température du toit sur les 24 heures de la journée",
+      "view_spectrum": "Ce que le toit rayonne à chaque longueur d’onde et ce que le ciel renvoie",
+      "scene": {
+        "sun": "soleil",
+        "back": "réfléchi",
+        "sky": "ciel",
+        "roof": "toit",
+        "air": "air",
+        "surface": "Toit : {{celsius}}",
+        "outside": "Air : {{celsius}}",
+        "clock": "{{clock}} h"
+      },
+      "chart": {
+        "celsius": "Température, °C",
+        "hour": "Heure de la journée",
+        "sends": "Le toit rayonne (W/m² par µm)",
+        "back": "Le ciel renvoie",
+        "gap": "Sort par la fenêtre : {{power}}",
+        "wavelength": "Longueur d’onde, µm"
+      },
+      "play": {
+        "title": "Peignez le toit",
+        "hint": "Changez la peinture et laissez passer la journée. Cherchez ensuite quelle part du soleil le toit doit renvoyer pour rester plus frais que l’air à midi.",
+        "caption": "Tout en W/m². Plus la flèche est large, plus la puissance est grande. Le toit est dessiné d’autant plus clair qu’il réfléchit.",
+        "chart_caption": "Vif : votre toit. Pâle : un toit à la peinture blanche ordinaire. En tirets : l’air, ici à la même température toute la journée. Au-dessus de 100 °C, les lignes sont coupées.",
+        "paint": "Peinture",
+        "special": "Ultrablanche",
+        "ordinary": "Blanche",
+        "black": "Noire",
+        "reflects": "Lumière solaire réfléchie",
+        "reflects_hint": "La part du soleil que le toit renvoie, y compris l’invisible. La peinture ultrablanche atteint 98,1 %, une blanche ordinaire ici 71 %.",
+        "emits": "Rayonnement thermique du toit",
+        "emits_hint": "Par rapport à un corps noir, qui rayonne le plus. Les peintures rayonnent presque aussi bien, blanches ou noires ; le métal nu ne rayonne guère.",
+        "noon_w_m2": "Soleil à midi",
+        "noon_w_m2_hint": "Ce qui tombe à midi sur chaque mètre carré. Par temps clair, cela peut être 1000 W/m². À 6 h et à 18 h, c’est zéro ici.",
+        "air_c": "Air",
+        "air_c_hint": "La température de l’air, la même toute la journée dans le modèle.",
+        "humidity_pct": "Humidité de l’air",
+        "humidity_pct_hint": "La vapeur d’eau renvoie de la chaleur vers le toit. Plus il y en a dans l’air, plus la fenêtre se ferme.",
+        "wind_m_s": "Vent",
+        "wind_m_s_hint": "Le vent rapproche le toit de la température de l’air, qu’il soit plus chaud ou plus froid.",
+        "hour": "Heure",
+        "hour_hint": "12 est midi, 0 et 24 sont minuit.",
+        "film": "Film mince par-dessus",
+        "film_hint": "Un film de polyéthylène laisse passer le rayonnement thermique et arrête le vent. Beaucoup d’expériences se mesurent ainsi.",
+        "apart": "Toit par rapport à l’air",
+        "apart_beyond": "toit à plus de 100 °C",
+        "absorbed": "Soleil absorbé",
+        "through": "Par la fenêtre, à la température de l’air",
+        "least": "Part minimale du soleil à réfléchir",
+        "least_any": "tout toit reste plus frais",
+        "sky": "Ciel comparé au noir",
+        "dew": "Point de rosée",
+        "status": {
+          "beyond": "Le toit dépasse 100 °C. Si loin au-dessus de la température de l’air, les chiffres de cette page ne sont pas vérifiés.",
+          "same": "Le toit est à la même température que l’air.",
+          "day": "Au soleil et pourtant plus frais que l’air : {{apart}} degrés.",
+          "night": "Sans soleil, le toit est plus frais que l’air : {{apart}} degrés.",
+          "warmer": "Le soleil l’emporte : le toit est plus chaud que l’air, de {{apart}} degrés.",
+          "dew": "Sous le point de rosée de {{dew}}, il se couvrirait de rosée ; cette chaleur manque dans le modèle."
+        }
+      },
+      "model": {
+        "intro": "Le toit est calculé comme une peau mince, isolée par-dessous. Il prend la température à laquelle il sort autant qu’il entre.",
+        "balance": "À gauche, ce qui entre : la lumière solaire non réfléchie, le rayonnement thermique du ciel et, si le toit est plus frais, la chaleur de l’air. À droite, ce que le toit rayonne.",
+        "numbers": "Sur le toit ultrablanc de cette page, cela fait à midi 19,0 + 371,5 + 41,7 = 432,2 W/m². Il rayonne autant à 26,1 °C, et l’air est à 30 °C.",
+        "sky": "Voilà ce que rayonne le ciel dégagé, comparé à un corps noir à la température de l’air. La formule est ajustée à des mesures de jour.",
+        "damp": "À 30 °C et 40 % d’humidité, le point de rosée est à 14,9 °C et le ciel rayonne à 82 % d’un corps noir. Les 18 % manquants sont tout le gain du toit.",
+        "least": "Si l’on met le toit à la température de l’air, l’air disparaît du calcul. Reste la part de soleil qu’il doit réfléchir au minimum.",
+        "wind": "Par ce temps, c’est 91,7 %. Le vent n’est pas dans la formule : il peut réduire l’écart, mais jamais rendre plus chaud que l’air un toit plus frais."
+      },
+      "computed": {
+        "solve": "La température figure dans le bilan une fois telle quelle et une fois à la puissance quatre. La page la cherche par dichotomie : 60 fois, elle vérifie s’il entre encore plus qu’il ne sort. Pas besoin de pas de temps, car dans le modèle le toit mince suit le soleil aussitôt.",
+        "air": "La chaleur de l’air par degré : (1) à la surface libre, (2) sous le film. Les valeurs valent pour une plaque de 0,58 m de côté et jusqu’à 8 m/s de vent ; un grand toit peut s’en écarter.",
+        "day": "La journée est dessinée, non mesurée : le soleil monte dès 6 h en demi-sinusoïde et se couche à 18 h. L’air et l’humidité ne changent pas, et la formule du ciel de jour sert ici aussi la nuit.",
+        "measured": "À Boulder (États-Unis), on a mesuré ce que cède un revêtement refroidissant à 20 °C. La courbe à travers les mesures donne 60 W/m² le jour et 98 W/m² la nuit. Le modèle arrive à 63 et 105 W/m² ; l’humidité correspondante est estimée d’après la vapeur d’eau mesurée.",
+        "compared": "Lors d’une expérience en 2018, une couche de sulfate de baryum est restée 4,5 °C sous la température de l’air avec 907 W/m² de soleil ; la peinture blanche ordinaire était 6,8 °C au-dessus. La mesure se faisait dans une boîte isolée sous un film, par un autre temps qu’ici. À Hong Kong, par temps humide et nuageux, un refroidisseur n’a pas refroidi du tout le jour.",
+        "left_out": "Sont laissés de côté les nuages (sous une couche dense et basse, il ne reste presque rien du gain), la rosée, la saleté sur la peinture, les maisons et les arbres devant le ciel et la chaleur de la maison. Le modèle suppose aussi que la peinture rayonne aussi bien à toutes les longueurs d’onde du rayonnement thermique."
+      },
+      "sweet": {
+        "answer": "Oui, si elle fait deux choses à la fois : renvoyer presque toute la lumière du soleil et bien rayonner sa chaleur. L’air laisse partir vers l’espace froid une partie du rayonnement thermique entre 8 et 13 µm de longueur d’onde. Par cette fenêtre, le toit perd plus que le soleil ne lui apporte.",
+        "caption": "Votre toit, supposé à la température de l’air. Hors de la fenêtre, le ciel renvoie autant. C’est simplifié : en réalité, la fenêtre n’a pas de bords aussi nets.",
+        "both": "Avec le toit ultrablanc de cette page, à la température de l’air, 83 W/m² sortent par la fenêtre et 19 restent du soleil. La peinture blanche ordinaire rayonne presque aussi bien, mais garde 290 W/m² de soleil et devient dans le modèle 12,4 degrés plus chaude que l’air. Une surface qui réfléchit aussi bien, mais ne rayonne qu’à 5 % d’un corps noir, devient elle aussi plus chaude que l’air, de 1,3 degré.",
+        "wind": "L’air humide ferme la fenêtre : à 80 % d’humidité au lieu de 40 %, l’avance passe dans le modèle de 3,9 à 2,0 degrés. Un vent fort de 8 m/s ramène les 3,9 degrés à 1,9, le film mince les porte à 6,2.",
+        "greenhouse": "Pourquoi l’air retient d’ordinaire tant de chaleur :",
+        "clay": "Et comment l’eau refroidit sans courant :"
+      },
+      "symbols": {
+        "T": "la température du toit",
+        "Ta": "la température de l’air",
+        "R": "la part réfléchie de la lumière solaire",
+        "eps": "ce que rayonne le toit, comparé à un corps noir",
+        "sky": "ce que rayonne le ciel, comparé à un corps noir",
+        "G": "le soleil sur le toit",
+        "sigma": "la constante de Stefan-Boltzmann, 5,67·10⁻⁸",
+        "h": "la chaleur de l’air par degré d’écart",
+        "Rmin": "la part que le toit doit réfléchir au minimum",
+        "Td": "le point de rosée de l’air",
+        "v": "la vitesse du vent"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolroof_T": "la température du toit",
+        "coolroof_Ta": "la température de l’air",
+        "coolroof_R": "la part réfléchie de la lumière solaire",
+        "coolroof_eps": "ce que rayonne le toit, comparé à un corps noir",
+        "coolroof_sky": "ce que rayonne le ciel, comparé à un corps noir",
+        "coolroof_G": "le soleil sur le toit",
+        "coolroof_sigma": "la constante de Stefan-Boltzmann, 5,67·10⁻⁸",
+        "coolroof_h": "la chaleur de l’air par degré d’écart",
+        "coolroof_Rmin": "la part que le toit doit réfléchir au minimum",
+        "coolroof_P": "ce qui reste pour refroidir à la température de l’air",
+        "coolroof_f": "la part de la fenêtre dans le rayonnement d’un corps noir",
+        "coolroof_B": "la loi de Planck : le rayonnement à chaque longueur d’onde",
+        "coolroof_lambda": "la longueur d’onde"
+      },
+      "cases": {
+        "coolroof": {
+          "black": {
+            "title": "La surface noire de référence : 355,61 K",
+            "setting": "Réfléchit 5 %, rayonne 90 %. Soleil 1000 W/m², air 310 K, ciel comme un corps noir de 300 K, 12 W/(m²·K) de l’air : les conditions de la norme. La page les atteint avec 50,9 % d’humidité et 1,48 m/s de vent.",
+            "reads": "La température du toit, en kelvins.",
+            "why": "Vérifie tout le bilan bien au-dessus de la température de l’air. La norme des toitures utilise la même équation, et ses auteurs donnent le résultat."
+          },
+          "white": {
+            "title": "La surface blanche de référence : 317,76 K",
+            "setting": "Réfléchit 80 %, rayonne 90 %. Soleil 1000 W/m², air 310 K, ciel comme un corps noir de 300 K, 12 W/(m²·K) de l’air : les conditions de la norme. La page les atteint avec 50,9 % d’humidité et 1,48 m/s de vent.",
+            "reads": "La température du toit, en kelvins.",
+            "why": "Vérifie que les toits clairs sont déjà bien plus frais que les noirs, et que réfléchir 80 % ne suffit pas encore : la surface est 7,8 degrés plus chaude que l’air."
+          },
+          "day": {
+            "title": "Mesuré à midi à Boulder : 60 W/m²",
+            "setting": "Un revêtement qui réfléchit 96 % et rayonne 93 %, à 20 °C et 700 W/m² de soleil. L’humidité de 42 % est estimée d’après la vapeur d’eau mesurée.",
+            "reads": "Ce qui reste pour refroidir à la température de l’air.",
+            "why": "Compare le modèle à une courbe tracée à travers des mesures. La formule du ciel vient d’autres mesures."
+          },
+          "night": {
+            "title": "Mesuré la nuit : 98 W/m²",
+            "setting": "Le même revêtement à minuit, à 20 °C. Les nuits étaient plus sèches ; l’humidité de 27 % est là aussi estimée.",
+            "reads": "Ce qui reste pour refroidir à la température de l’air.",
+            "why": "Vérifie la fenêtre seule, sans soleil. Le modèle est 7 % au-dessus, en partie parce qu’il garde la nuit la formule du ciel de jour."
+          },
+          "least": {
+            "title": "Ce que le toit doit réfléchir : 91,7 %",
+            "setting": "Le toit ultrablanc à midi, air 30 °C, humidité 40 %, soleil 1000 W/m².",
+            "reads": "La plus petite part avec laquelle il ne devient pas plus chaud que l’air.",
+            "why": "Vérifie la réponse de la page. Les chercheurs de la première expérience de ce genre au soleil l’écrivent aussi : même une surface idéale qui ne rayonne que dans la fenêtre doit réfléchir plus de 90 % de la lumière du soleil.",
+            "step": "Point de rosée 14,93 °C, donc le ciel rayonne 0,727 + 0,0060·14,93 = 0,817. Un corps noir émet 479 W/m² à 30 °C. 0,95 · 0,183 · 479 font environ 83 W/m², soit 8,3 % de 1000 : autant de soleil peut rester."
+          },
+          "window": {
+            "title": "La fenêtre : 32,5 % du rayonnement",
+            "setting": "Le toit ultrablanc à midi, air 30 °C, humidité 40 %, soleil 1000 W/m².",
+            "reads": "La part entre 8 et 13 µm du rayonnement d’un corps noir à 30 °C.",
+            "why": "Vérifie l’aire du diagramme : même une fenêtre grande ouverte ne laisserait sortir qu’un peu moins d’un tiers.",
+            "step": "La loi de Planck est sommée de 8 à 13 µm en 5000 bandes étroites et divisée par tout le rayonnement σT⁴. La page utilise pour cela une série."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "stadiumwave": {
+      "at": {
+        "stand": "Sulla tribuna un gruppo balza in piedi con le braccia in aria. Chi sta accanto lo segue e dopo un secondo si risiede. Così un’onda fa il giro di tutto lo stadio, e nessuno lascia il suo posto.",
+        "you": "Qui 8000 persone siedono in un anello e ognuna segue la stessa semplice regola. Lei decide quante cominciano, con quanta facilità ci si lascia trascinare, a chi si bada e quanto si riposa dopo."
+      },
+      "view_scene": "Lo stadio dall’alto: un anello di 20 file, ogni persona un punto, colorato secondo che sieda, stia in piedi o riposi",
+      "view_chart": "Grafico: chi sta in piedi e quando nella fila di mezzo, per posto e tempo",
+      "view_front": "Una fila di persone di lato: a sinistra riposano, al centro stanno in piedi, a destra siedono pronte; sopra, barre per il richiamo di chi sta in piedi",
+      "scene": {
+        "now": "{{s}} s · {{up}} in piedi",
+        "ready": "seduta e pronta",
+        "up": "in piedi",
+        "resting": "a riposo"
+      },
+      "chart": {
+        "time": "secondi",
+        "seat": "posto nell’anello",
+        "caption": "La fila di mezzo, posto per posto; il tempo corre verso l’alto. Intenso: la persona è in piedi. Pallido: riposa. Ogni tratto resta al suo posto; obliquo è solo il disegno. Il posto 200 è il centro del gruppo."
+      },
+      "front": {
+        "need": "serve: {{need}} %",
+        "resting": "a riposo",
+        "up": "in piedi",
+        "ready": "sedute, pronte"
+      },
+      "play": {
+        "title": "Fare l’onda",
+        "hint": "Quante persone servono perché l’onda non si spenga? E che cosa succede se nessuno riposa?",
+        "tries": "Prove già pronte",
+        "caption": "Visto dall’alto, con il gruppo in basso al centro. Una prova viene seguita al massimo per un minuto.",
+        "group": "Gruppo che comincia",
+        "group_hint": "Tante persone si alzano nello stesso istante.",
+        "threshold_pct": "Soglia di contagio",
+        "threshold_pct_hint": "Questa parte dei vicini deve essere in piedi perché qualcuno si unisca. I vicini prossimi contano più dei lontani. Più bassa è la soglia, più facilmente ci si lascia trascinare.",
+        "side_pct": "Attenzione a un lato",
+        "side_pct_hint": "A chi si bada. Con 0 % i due lati contano uguale, con 100 % quasi solo le persone a destra, con −100 % quasi solo quelle a sinistra.",
+        "reaction_s": "Tempo di reazione",
+        "reaction_s_hint": "Dalla decisione allo stare in piedi. Più è lungo, più l’onda è lenta.",
+        "rest_s": "Riposo",
+        "rest_s_hint": "Per questo tempo, dopo essersi seduto, nessuno si lascia trascinare.",
+        "speed": "Velocità dell’onda",
+        "seats_s": "{{seats}} posti al secondo",
+        "lap": "Un giro",
+        "smallest": "Gruppo minimo che basta",
+        "not_even": "nemmeno 80",
+        "width": "Larghezza in posti",
+        "round": "Di nuovo pronti dopo",
+        "no_front": "nessun’onda possibile",
+        "try": {
+          "one": "Un’onda",
+          "two": "Due onde",
+          "few": "Troppo pochi",
+          "restless": "Senza riposo"
+        },
+        "status": {
+          "start": "{{group}} persone sono balzate in piedi. Ancora nessuno le segue.",
+          "spreading": "I primi vicini si uniscono.",
+          "one_cw": "Un’onda gira per lo stadio in senso orario.",
+          "one_ccw": "Un’onda gira per lo stadio in senso antiorario.",
+          "two": "Due onde si allontanano l’una dall’altra. Si incontreranno sul lato opposto.",
+          "many": "Appena seduta, la gente viene di nuovo trascinata su: un’onda segue l’altra.",
+          "out": "Dopo {{s}} s tutti siedono. L’onda ha trovato solo gente a riposo.",
+          "fizzled": "Spenta dopo {{s}} s. {{group}} erano troppo poche, qui ne servono almeno {{need}}.",
+          "never": "Spenta dopo {{s}} s. Con queste impostazioni non ce la fanno nemmeno 80 persone."
+        }
+      },
+      "sweet": {
+        "answer": "Nessuno corre; corre solo l’alzarsi in piedi. Ognuno balza su appena accanto a lui stanno in piedi abbastanza persone, e così trascina le prossime. Poi si siede e riposa un momento. All’onda basta questa regola.",
+        "why": "Perché non torna indietro? Chi sta in piedi trascina da entrambi i lati. Davanti all’onda siedono persone pronte, e balzano su. Se tutti badano ugualmente ai due lati, come nel disegno, dietro il richiamo è altrettanto forte. Ma lì tutti si sono appena seduti. Con un’attenzione a un lato del 90 %, dietro l’onda non basta comunque.",
+        "caption": "L’onda corre verso destra, qui tra persone che badano ugualmente ai due lati. Le barre mostrano quale parte del loro vicinato sta in piedi, in percento. Sopra la linea tratteggiata basta. Di chi sta in piedi sono disegnate tre persone; la fascia vera è più larga.",
+        "mass": "Un pugno di persone non basta. Con le impostazioni di questa pagina 14 si spengono subito, e 15 fanno alzare tutto lo stadio. Non c’è via di mezzo, perché la regola conosce solo unirsi o restare seduti.",
+        "direction": "Se tutti badano ugualmente ai due lati, nascono due onde. Dopo circa 15 s si incontrano sul lato opposto, ciascuna trova solo gente a riposo, ed entrambe finiscono. Se il vicino di destra conta nettamente di più, una delle due muore già alla partenza. Resta una sola onda, in senso orario."
+      },
+      "model": {
+        "intro": "Gli specialisti lo chiamano un mezzo eccitabile. Ogni persona è pronta, in piedi o a riposo, sempre in quest’ordine. Può balzare su solo chi è pronto.",
+        "rule": "La regola: qualcuno balza su quando le persone in piedi vicino a lui pesano insieme più della soglia.",
+        "weights_intro": "Quanto conta un vicino dipende dalla distanza e dal lato su cui siede.",
+        "weights": "Il peso cala a ogni posto di distanza; dopo tre posti ne resta un buon terzo. Nel modello nessuno vede oltre nove posti. L’angolo si misura dal lato preferito.",
+        "weights_numbers": "Tutti i pesi insieme fanno 1. Se i due lati contano uguale, il 45 % sta su ciascun lato e il resto nella propria colonna. In questa pagina il vicino di sinistra conta solo un decimo di quello di destra.",
+        "front": "La velocità di un’onda dritta: in un tempo di reazione porta con sé tante colonne quante sentono un richiamo sufficiente.",
+        "front_numbers": "Quattro posti davanti all’onda si sente ancora il 28 % e ci si unisce; cinque posti davanti è il 18 %, troppo poco. Quindi quattro posti in 0,2 s, 20 posti al secondo. Con 0,6 m a posto sono 12 m/s. Nell’altra direzione si raccoglie al massimo il 19 %, e lì non corre nulla.",
+        "lap": "Perché l’onda continui, i primi devono essere di nuovo pronti prima che ritorni.",
+        "lap_numbers": "Qui 400 posti richiedono 20 s, e si è di nuovo pronti dopo 3,2 s. Con 30 s di riposo l’onda dopo un giro trova soltanto gente a riposo e finisce. Senza alcun riposo la gente al punto di partenza viene subito trascinata su di nuovo, e da lì parte un’onda dopo l’altra. Dopo 20 s stanno allora in piedi insieme circa quattro quinti dello stadio.",
+        "nature": "Illés Farkas, Dirk Helbing e Tamás Vicsek hanno misurato 14 onde su video, in stadi con più di 50 000 persone: circa 12 m/s o 20 posti al secondo, larghe da 6 a 12 m, avviate al massimo da qualche decina di persone. Nel 2002 scrivevano che l’onda gira più spesso in senso orario. Quattro anni dopo due di loro ne contarono, in 15 riprese, 7 in questo senso e 8 nell’altro.",
+        "to_nerve": "Gli stessi tre stati portano un impulso lungo una fibra nervosa:",
+        "to_defib": "Nel muscolo del cuore il riposo tiene in ordine l’eccitazione. Che cosa succede quando le onde si rincorrono lo mostra:",
+        "to_reaction": "Onde così possono correre anche in un liquido:"
+      },
+      "symbols": {
+        "w": "peso del vicino j per la persona i; tutti insieme 1",
+        "C": "soglia di contagio, qui 0,23",
+        "ij": "la persona e il suo vicino",
+        "r": "distanza in posti",
+        "phi": "angolo dal lato preferito",
+        "s": "attenzione a un lato, qui 0,9",
+        "delta": "metà dell’attenzione a un lato",
+        "v": "velocità in posti al secondo",
+        "k": "colonne che si uniscono insieme",
+        "tau": "tempo di reazione",
+        "S": "parte dei pesi a k o più colonne di distanza dal lato dell’onda",
+        "Tup": "tempo in piedi, 1 s",
+        "Trest": "tempo di riposo",
+        "U": "posti di tutto il giro, 400",
+        "z": "contatore di una persona: 0 vuol dire pronta, altrimenti passi dalla decisione",
+        "z_next": "contatore un passo dopo",
+        "Z": "ultimo passo del riposo",
+        "pull": "peso delle persone in piedi vicine"
+      },
+      "computed": {
+        "system": "Il tempo avanza a passi di 0,1 s. A ogni passo ciascuna delle 8000 persone guarda chi sta in piedi vicino a lei, e tutte decidono insieme.",
+        "counter": "Ogni persona ha un contatore. Salta a 1 quando il richiamo basta, conta la reazione, lo stare in piedi e il riposo, e poi torna a 0.",
+        "solved": "Poiché contano solo posti interi e passi interi, la velocità cambia a scatti e non in modo continuo. La pagina trova il gruppo minimo provando: dimezza l’intervallo finché il limite è fissato.",
+        "own": "La regola, i pesi e i tempi vengono dai lavori di Farkas, Helbing e Vicsek. Qui tre cose sono diverse. Manca il caso, perché ogni prova finisca allo stesso modo. L’anello ha 20 file invece di 80. E l’attenzione a un lato è molto più forte della loro; è scelta in modo che risulti la velocità misurata. In Farkas e Vicsek conta anche se si vede l’onda avvicinarsi.",
+        "left_out": "Non sono nel modello: le differenze tra le persone, l’attesa dell’onda che arriva, le scale, i vuoti e i posti liberi. E nessuno perde la voglia. Per questo qui l’onda gira senza fine, e in uno stadio no."
+      }
+    },
+    "checks": {
+      "cases": {
+        "stadiumwave": {
+          "pace": {
+            "title": "20 posti al secondo",
+            "setting": "L’inizio della pagina, dopo 10 s.",
+            "reads": "Dai video: circa 12 m/s o 20 posti al secondo.",
+            "why": "Verifica che l’onda tenga la sua velocità per 160 posti. L’attenzione a un lato è scelta per questa velocità; non è una previsione."
+          },
+          "width": {
+            "title": "Quanto è larga la fascia?",
+            "setting": "L’inizio della pagina, dopo 10 s.",
+            "reads": "Dai video: da 6 a 12 m, circa 15 posti.",
+            "why": "Verifica la larghezza, che nessuno ha impostato. Il modello dà 20 posti, l’estremo superiore di quanto misurato."
+          },
+          "even": {
+            "title": "I due lati uguali: 15 posti al secondo",
+            "setting": "Attenzione a un lato 0 %, dopo 8 s.",
+            "reads": "Tre colonne davanti all’onda si sente il 23,7 %, quattro davanti solo il 16,2 %.",
+            "why": "Verifica la velocità con i pesi sommati a mano.",
+            "step": "Si sommano i pesi di tutti i posti fino a 9 posti di distanza, poi quelli a 3 o più colonne da un lato. La loro parte supera la soglia del 23 %, quella da 4 colonne in poi resta sotto. Quindi 3 posti in 0,2 s."
+          },
+          "again": {
+            "title": "Dopo 20 s ritorna",
+            "setting": "L’inizio della pagina, dopo 25 s.",
+            "reads": "400 posti, 20 al secondo.",
+            "why": "Verifica l’anello: la stessa persona balza di nuovo su esattamente un giro dopo.",
+            "step": "Wikipedia dice che l’onda continua se i primi sono di nuovo pronti. Lo sono dopo 3,2 s, e il giro dura 400 posti diviso 20 posti al secondo."
+          },
+          "stopped": {
+            "title": "Un riposo troppo lungo la spegne",
+            "setting": "Riposo 30 s, dopo 25 s.",
+            "reads": "Il giro dura 20 s, il riposo 30 s.",
+            "why": "Verifica che dopo un giro nessuno stia più in piedi."
+          },
+          "meeting": {
+            "title": "Due onde si spengono a vicenda",
+            "setting": "Attenzione a un lato 0 %; il pulsante mostra la prova dopo 13 s, si conta fino a 25 s.",
+            "reads": "Quante volte si alza la persona esattamente di fronte al gruppo: una.",
+            "why": "Verifica che le onde non si attraversino come sull’acqua.",
+            "step": "Farkas e Vicsek descrivono due onde uguali in versi opposti. Sul lato opposto ciascuna incontra gente che si è appena alzata con l’altra. Chi riposa ferma un’onda."
+          }
+        }
+      },
+      "symbols": {
+        "stadiumwave_v": "velocità in posti al secondo",
+        "stadiumwave_T": "durata di un giro",
+        "stadiumwave_b": "larghezza della fascia in piedi, in posti",
+        "stadiumwave_k": "colonne che si uniscono insieme",
+        "stadiumwave_tau": "tempo di reazione",
+        "stadiumwave_S": "parte dei pesi a k o più colonne di distanza da un lato",
+        "stadiumwave_U": "posti di tutto il giro",
+        "stadiumwave_Trest": "tempo di riposo",
+        "stadiumwave_n": "persone ancora in piedi",
+        "stadiumwave_m": "quante volte si alza la persona di fronte al gruppo"
+      }
+    }
+  }
+}

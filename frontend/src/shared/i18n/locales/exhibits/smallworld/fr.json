@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "smallworld": {
+      "view": "{{people}} personnes en anneau avec leurs liens, dont {{moved}} déplacés, et un plus court chemin de vous au but",
+      "view_letters": "Combien des 64 lettres sont arrivées par combien d’intermédiaires, {{mean}} en moyenne",
+      "you": "vous",
+      "goal": "but",
+      "letters_axis": "intermédiaires",
+      "at": {
+        "ring": "Cent personnes forment un anneau. Chacune ne connaît que les deux plus proches de chaque côté. Pour joindre quelqu’un en face, il faut passer de main en main : 25 poignées de main.",
+        "move": "Quelqu’un échange maintenant un voisin contre une connaissance n’importe où dans l’anneau. Poussez le curseur vers la droite et regardez ce que devient le chemin."
+      },
+      "play": {
+        "title": "Déplacer des liens",
+        "hint": "Déplacez les liens un par un ou laissez-les défiler. Touchez un point pour choisir un autre but.",
+        "dice": "Redistribuer",
+        "caption": "Plus un point est soutenu, moins il y a de poignées de main jusqu’à vous. Le trait épais est un plus court chemin vers le but, les traits fins de couleur sont les liens déplacés.",
+        "moved": "Liens déplacés",
+        "moved_hint": "Un lien déplacé garde un bout. L’autre va à une personne tirée au hasard.",
+        "one_more": "Un de plus",
+        "other": "Place du but",
+        "other_hint": "Comptée depuis vous, dans le sens des aiguilles d’une montre.",
+        "people": "Personnes dans l’anneau",
+        "friends": "Connaissances par personne",
+        "mean": "Poignées de main en moyenne",
+        "farthest": "Poignées de main au plus",
+        "clique": "Connaissances qui se connaissent",
+        "share": "Déplacés"
+      },
+      "status": {
+        "way": "Jusqu’au but, il y a {{steps}} poignées de main.",
+        "known": "Vous connaissez le but vous-même : une poignée de main.",
+        "none": "Aucun chemin ne mène au but.",
+        "mean": "En moyenne sur toutes les paires : {{mean}}.",
+        "apart": "Paires sans chemin, non comptées dans la moyenne : {{pairs}}."
+      },
+      "curve": {
+        "title": "Les chemins s’effondrent, les cercles restent",
+        "hint": "La même ville, d’un seul lien déplacé jusqu’à tous.",
+        "mean": "poignées de main en moyenne",
+        "clique": "connaissances qui se connaissent",
+        "left": "en % de l’anneau",
+        "share": "liens déplacés en %",
+        "caption": "Les deux courbes montrent ce qui reste de la valeur de l’anneau intact. Trait vertical tireté : votre réglage."
+      },
+      "sweet": {
+        "answer": "Personne ne l’a mesuré pour le monde entier. Ce que l’on a indique environ cinq ou six poignées de main en moyenne, et davantage pour certaines paires. Le modèle explique pourquoi il peut y en avoir si peu : quelques connaissances au loin suffisent.",
+        "one": "Un seul lien déplacé peut faire beaucoup. Dans la première ville, le chemin vers la personne d’en face passe de 25 à 17 poignées de main avec le premier, et à 11 avec le deuxième. Le raccourci ne sert pas qu’à ses deux bouts, mais aussi à leurs voisins et aux voisins de ceux-ci.",
+        "few": "Dans cette ville, dix des 200 liens suffisent à réduire de moitié le chemin moyen, de 12,9 à 6,1. Les cercles le remarquent à peine : au lieu de 50 % des connaissances d’une personne, 45 % se connaissent encore. Si l’on déplace tous les liens, le chemin ne raccourcit plus que peu, à 3,5, mais il ne reste que 3 % des cercles.",
+        "letters": "En 1969, Jeffrey Travers et Stanley Milgram ont publié une expérience avec des lettres. 296 personnes du Nebraska et de Boston devaient faire parvenir un document à un agent de change par des connaissances personnelles. 217 l’ont transmis et 64 lettres sont arrivées. Entre le départ et le but, il y avait en moyenne 5,2 personnes, soit 6,2 poignées de main.",
+        "caption": "Les 64 lettres arrivées, lues sur la figure de 1969. Tireté : leur moyenne. On ignore quelle longueur auraient eue les lettres perdues. Les longues chaînes se rompent plus facilement, la vraie moyenne peut donc être plus élevée.",
+        "facebook": "En 2011, on a analysé Facebook, qui comptait alors 721 millions de personnes. De l’une à l’autre, il y avait en moyenne 4,74 pas. Toute amitié n’y est pas une poignée de main, et le monde est plus grand que Facebook.",
+        "world": "Un calcul grossier montre tout ce qui tient aux liens lointains. Supposons 8 milliards de personnes qui en connaissent chacune 100 autres. Si chacun ne connaît que ses voisins, le chemin est immense. Si les connaissances sont réparties au hasard, environ cinq pas suffisent, car multiplier cinq fois par cent donne 10 milliards.",
+        "world_title": "Le monde, à la louche",
+        "world_ring": "tous avec leurs seuls voisins",
+        "world_random": "tous reliés au hasard"
+      },
+      "model": {
+        "intro": "Le modèle est de Duncan Watts et Steven Strogatz, en 1998. Les personnes sont des points, les connaissances des traits. On compte les traits du plus court chemin, appelés ici poignées de main.",
+        "ring": "Dans l’anneau intact, le chemin moyen croît avec le nombre de personnes. La formule vaut pour les grands anneaux.",
+        "random": "Si tous les liens sont au hasard, chaque pas multiplie le nombre de personnes atteintes à peu près par le nombre de connaissances. C’est pourquoi le chemin ne croît qu’avec le logarithme. La formule dit comment il croît, pas sa valeur exacte.",
+        "size": "La différence se voit quand la ville grandit. Avec 500 personnes au lieu de 100, et quatre connaissances chacune, le chemin moyen dans l’anneau passe de 12,9 à 62,9. Avec tous les liens déplacés, il ne passe que de 3,5 à 4,8 dans la première ville.",
+        "circle": "Dans l’anneau, beaucoup des connaissances d’une personne se connaissent aussi entre elles. Leur part ne dépend que du nombre de connaissances de chacun.",
+        "cubed": "Trois personnes se connaissent encore toutes si aucun de leurs trois liens n’a été déplacé. D’où la puissance trois. Avec peu de liens déplacés, presque tout reste comme avant.",
+        "why": "Pourquoi un grand cercle d’amis ne suffit-il pas ? Parce que les connaissances de mes connaissances sont souvent encore les mêmes personnes. Seul quelqu’un qui connaît une personne lointaine met de nouvelles personnes à portée.",
+        "real": "Watts et Strogatz ont trouvé le même motif dans de vrais réseaux. Parmi 225 226 acteurs de cinéma, reliés par des films communs, il y avait en moyenne 3,65 pas, et la part des connaissances qui se connaissent était de 79 %. Avec autant de liens au hasard, ce serait 2,99 pas et 0,027 %.",
+        "epidemic_link": "Une maladie voyage vite, elle aussi, par des chemins courts. Cette page suppose que chacun rencontre tout le monde :",
+        "pagerank_link": "Un autre réseau où les liens décident de tout :"
+      },
+      "computed": {
+        "moves": "Le navigateur mélange tous les liens de l’anneau et les déplace l’un après l’autre. Un bout reste, l’autre va à une personne tirée au hasard et pas encore connue. Dans l’article, chaque lien est déplacé avec une probabilité fixe. Ici, c’est un nombre fixe, pour que chaque lien de plus s’ajoute dans la même ville.",
+        "ways": "Depuis chaque personne, la recherche s’étend pas à pas : d’abord les connaissances, puis les leurs. On obtient ainsi tous les plus courts chemins, puis leur moyenne sur toutes les paires.",
+        "left_out": "Beaucoup de choses sont laissées de côté. Certains connaissent énormément de monde, la plupart peu. Les connaissances viennent du travail, de la famille et du quartier, pas d’un anneau. Et personne ne voit le réseau entier : une lettre ne trouve donc pas forcément le plus court chemin."
+      },
+      "symbols": {
+        "L": "poignées de main sur le plus court chemin, en moyenne sur toutes les paires",
+        "n": "nombre de personnes",
+        "k": "connaissances par personne",
+        "ln": "logarithme naturel",
+        "C0": "part des connaissances qui se connaissent, dans l’anneau intact",
+        "C": "part des connaissances qui se connaissent",
+        "p": "part des liens déplacés, de 0 à 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smallworld": {
+          "sketch": {
+            "title": "Vingt personnes, comptées à la main",
+            "setting": "20 personnes, 4 connaissances chacune, rien de déplacé.",
+            "reads": "Les poignées de main d’une personne aux 19 autres, en moyenne.",
+            "why": "Vérifie le comptage des chemins. À la main : 55/19 = 2,895.",
+            "step": "Neuf personnes se tiennent de chaque côté. Deux par deux, elles sont à 1, 2, 3 et 4 poignées de main, la neuvième à 5. Cela fait 25 par côté. On ajoute la personne d’en face avec 5, soit 55."
+          },
+          "ring": {
+            "title": "Un grand anneau : 25 poignées de main",
+            "setting": "500 personnes, 10 connaissances chacune, rien de déplacé.",
+            "reads": "Le chemin moyen dans l’anneau sans raccourci.",
+            "why": "Vérifie l’un des cas limites. À la main : 500/(2 · 10) = 25, sur la page 25,45, car seules comptent les poignées de main entières. 2 % sont admis."
+          },
+          "clique": {
+            "title": "Deux tiers se connaissent",
+            "setting": "500 personnes, 10 connaissances chacune, rien de déplacé.",
+            "reads": "La part des connaissances d’une personne qui se connaissent aussi entre elles.",
+            "why": "Vérifie le comptage des cercles. À la main : 3 · 8/(4 · 9) = 0,667."
+          },
+          "cubed": {
+            "title": "Un dixième déplacé, les cercles tiennent",
+            "setting": "500 personnes, 10 connaissances chacune, 250 liens sur 2500 déplacés.",
+            "reads": "La même part quand un lien sur dix est déplacé.",
+            "why": "Vérifie le déplacement. À la main : 0,667 · 0,9³ = 0,486, sur la page 0,491. 5 % sont admis, car c’est une seule ville tirée au sort."
+          },
+          "random": {
+            "title": "Tout déplacé : presque trois",
+            "setting": "500 personnes, 10 connaissances chacune, les 2500 liens déplacés.",
+            "reads": "Le chemin moyen quand tous les liens sont au hasard.",
+            "why": "Vérifie l’autre cas limite. À la main : ln 500/ln 10 = 2,70, sur la page 2,94. La formule est une approximation, 10 % sont donc admis."
+          },
+          "letters": {
+            "title": "Les lettres de 1969 : 5,2 intermédiaires",
+            "setting": "Les 64 lettres arrivées, lues sur la figure.",
+            "reads": "La moyenne des personnes entre le départ et le but.",
+            "why": "Vérifie la lecture de la figure. 330 personnes pour 64 lettres font 5,16 ; l’article donne 5,2, arrondi. 1 % est admis."
+          }
+        }
+      },
+      "symbols": {
+        "smallworld_L": "poignées de main sur le plus court chemin, en moyenne",
+        "smallworld_S": "somme des poignées de main jusqu’aux neuf personnes d’un côté",
+        "smallworld_n": "nombre de personnes",
+        "smallworld_k": "connaissances par personne",
+        "smallworld_C0": "part des connaissances qui se connaissent, dans l’anneau intact",
+        "smallworld_C": "part des connaissances qui se connaissent",
+        "smallworld_p": "part des liens déplacés",
+        "smallworld_Z": "intermédiaires, en moyenne",
+        "smallworld_z": "personnes entre le départ et le but d’une lettre",
+        "smallworld_N": "nombre de lettres avec autant d’intermédiaires"
+      }
+    }
+  }
+}

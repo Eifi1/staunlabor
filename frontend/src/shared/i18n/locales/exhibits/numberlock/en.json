@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "numberlock": {
+      "view_lock": "The combination lock: notched discs side by side, above them the bolt with its teeth",
+      "view_chart": "How likely the number is to be found after so many tries, for both locks",
+      "at": {
+        "lock": "On the lock’s axle sit discs, each with a notch in a different place. Above them lies a bolt with teeth. Only when all the notches stand under the teeth at once does it sink in, and the lock is open.",
+        "here": "Turn the wheels by hand, or let a machine try all the numbers in order. Then take a lock that says of each wheel whether it stands right."
+      },
+      "play": {
+        "title": "Turn and try",
+        "hint": "The arrows turn one wheel each. Start the machine and it tries one number after another, in time lapse. The die draws a new number.",
+        "draw": "New number",
+        "up": "Wheel {{wheel}} forward",
+        "down": "Wheel {{wheel}} back",
+        "way": "The lock answers",
+        "ways": {
+          "whole": "for all at once",
+          "wheels": "for each wheel"
+        },
+        "way_hint": {
+          "whole": "It only says “open” or “shut”, as an ideal combination lock does.",
+          "wheels": "An imagined lock: a tick stands under every wheel that is right."
+        },
+        "housing": "Housing",
+        "housings": {
+          "glass": "see-through",
+          "shut": "closed"
+        },
+        "wheels": "Wheels",
+        "wheels_hint": "How many notched discs sit on the axle.",
+        "positions": "Positions per wheel",
+        "positions_hint": "On suitcases and bicycles mostly ten digits. The mark at 40: as few as that can be told apart on some safe locks with 100 graduations.",
+        "try_s": "Time per try",
+        "try_hint": "An assumption, not a measurement. The times below grow in proportion.",
+        "settings": "possible numbers",
+        "bits": "yes-or-no questions in the number",
+        "whole_mean": "tries on average, all at once",
+        "whole_time": "that takes",
+        "wheels_mean": "tries on average, wheel by wheel",
+        "wheels_time": "that takes, wheel by wheel",
+        "safe_most": "safe lock after Blaze, at most",
+        "units": {
+          "s": "s",
+          "min": "min",
+          "h": "h",
+          "days": "days",
+          "years": "years",
+          "million": "million"
+        },
+        "caption": "The discs are laid side by side; in the lock they sit one behind another. A dash stands for a wheel between two numbers, a dot for one that turns too fast.",
+        "caption_shut": "From outside one sees only the numbers, and whether the bolt has sunk in.",
+        "caption_wide": "The notches are drawn wider than they are.",
+        "status": {
+          "no": "Shut. This lock says no more than that.",
+          "told": "Shut. The lock gives away: {{right}} of {{all}} wheels stand right.",
+          "open": "Open: all {{all}} notches stand under the teeth.",
+          "trying": "Try {{tries}} of at most {{most}}: shut.",
+          "found": "Open at try {{tries}}. The average over all numbers is {{mean}}, the most {{most}}."
+        }
+      },
+      "scene": {
+        "open": "open",
+        "closed": "shut"
+      },
+      "chart": {
+        "tries": "tries",
+        "whole": "all at once",
+        "wheels": "wheel by wheel",
+        "caption": "How likely a number drawn by lot is to be found after so many tries. Each step to the right multiplies the tries by ten or more; the dot is the machine."
+      },
+      "model": {
+        "intro": "The lock compares no digits. It tests one single thing: whether along the row of discs there is a notch under every tooth. With an ideal lock, whoever does not have the number can only try them all.",
+        "settings": "Every further wheel multiplies the possible numbers: four wheels with ten digits have 10,000.",
+        "mean": "A number drawn by lot is equally likely at every place in the order. On average it therefore takes just over half of all the tries: 5000.5 of 10,000. At an assumed 2 s per try that is 2.8 h.",
+        "told_intro": "Now the imagined lock that answers for each wheel. One wheel after another can be set and left alone.",
+        "told": "The wheels no longer multiply, they add: 40 tries at most, 22 on average. At 2 s per try that is 44 s.",
+        "bits": "So many yes-or-no questions are in the number if every number is equally likely: 13.3 with four digits. A “no” from the whole lock answers almost none of them, for it strikes out just one of 10,000 numbers.",
+        "real": "Real mechanical locks lie in between. Matt Blaze explains why in his paper on safe locks: no disc is perfectly round, and every part has some play. So the lock gives a little away about its single wheels. For a common safe lock he states a bound:",
+        "safe": "By Blaze’s count this many tries are enough at most when each wheel gives itself away and it only remains open which number belongs to which wheel. For 3 wheels with 66 distinguishable positions that is 203 instead of 287,496.",
+        "history": "Combination locks are old: the earliest known one was buried with a woman in Athens in the Roman imperial period and had two dials. The engineer al-Jazari described one in his book on machines in 1206."
+      },
+      "computed": {
+        "steps": "The number is drawn wheel by wheel, every digit equally likely. The machine counts up from zero or, on the lock that gives each wheel away, sets one after another. The chances are counted out, not simulated.",
+        "chance": "The chance to be done after k tries: above for all wheels at once, below wheel by wheel. There one counts the numbers whose tries on the single wheels add up to k at most.",
+        "numbers": "After 40 tries the lock that gives each wheel away is certain to be open. The other one is open by then with a chance of 0.4 %.",
+        "left_out": "Left out is the play of the notches: a real wheel still counts as right when it is just beside the mark. That is why a safe lock with 100 graduations and three wheels sometimes has only 64,000 numbers instead of 1,000,000. Also left out: that people do not draw their numbers by lot, and how a real lock gives itself away."
+      },
+      "sweet": {
+        "answer": "The lock does not know its number at all. The number is in the places of the notches, and the lock only tests whether all of them stand under the bolt at once.",
+        "silence": "Its strength is how little it says. Three right wheels of four get the same answer as none. That is why the wheels multiply. If a lock says something about each wheel, they only add: a fifth wheel then brings not 90,000 more numbers but 10 more tries.",
+        "table": {
+          "caption": "Tries needed at most, with ten digits per wheel",
+          "wheels": "wheels",
+          "whole": "all at once",
+          "each": "wheel by wheel"
+        },
+        "elsewhere": "A mechanical lock cannot keep entirely silent: small inaccuracies always give something away. Good locks give away less.",
+        "lock_link": "Here too everything has to be right at once, but a key does the test:",
+        "zero_link": "How little an answer can give away is shown in:"
+      },
+      "symbols": {
+        "K": "number of possible numbers",
+        "M": "positions per wheel",
+        "N": "number of wheels",
+        "mean": "tries on average, all wheels at once",
+        "told": "tries on average, wheel by wheel",
+        "most": "tries at most, wheel by wheel",
+        "H": "yes-or-no questions in the number",
+        "safe": "tries at most on a safe lock, after Blaze",
+        "P": "chance after k tries, all at once",
+        "Pr": "chance after k tries, wheel by wheel",
+        "k": "number of tries",
+        "A": "how many numbers need exactly s tries, wheel by wheel"
+      }
+    },
+    "checks": {
+      "cases": {
+        "numberlock": {
+          "million": {
+            "title": "A safe lock with three numbers",
+            "setting": "3 wheels, 100 positions.",
+            "reads": "Number of possible numbers.",
+            "why": "Tests the multiplying against the published count: 1,000,000."
+          },
+          "coarse": {
+            "title": "The same lock, coarsely made",
+            "setting": "3 wheels, 40 distinguishable positions.",
+            "reads": "Number of possible numbers.",
+            "why": "Tests against the published count for a lock that neighbouring graduations open too: 64,000."
+          },
+          "told": {
+            "title": "When each wheel gives itself away",
+            "setting": "3 wheels, 66 positions.",
+            "reads": "Tries at most on a safe lock.",
+            "why": "Tests the bound against Blaze’s example in numbers: 203."
+          },
+          "bits": {
+            "title": "The questions in four digits",
+            "setting": "4 wheels, 10 positions.",
+            "reads": "Yes-or-no questions in the number.",
+            "why": "Tests the logarithm against the formula for random passwords: 13.29 bit."
+          },
+          "mean_whole": {
+            "title": "All at once, on average",
+            "setting": "4 wheels, 10 positions, one answer for all.",
+            "reads": "Mean number of tries.",
+            "why": "Tests the chances counted out against the mean of the uniform distribution: 5000.5.",
+            "step": "The right try is any from 1 to 10,000, all equally often. The source gives the mean as (a + b)/2, here 10,001/2."
+          },
+          "mean_wheels": {
+            "title": "Wheel by wheel, on average",
+            "setting": "4 wheels, 10 positions, one answer for each.",
+            "reads": "Mean number of tries.",
+            "why": "Tests the chances counted out against four means: 22.",
+            "step": "Each wheel takes 1 to 10 tries, all equally often, so 5.5 on average by the source’s formula. Four wheels in turn take four times as many."
+          }
+        }
+      },
+      "symbols": {
+        "numberlock_K": "number of possible numbers",
+        "numberlock_M": "positions per wheel",
+        "numberlock_N": "number of wheels",
+        "numberlock_a": "smallest number of tries",
+        "numberlock_b": "largest number of tries",
+        "numberlock_ns": "tries at most on a safe lock",
+        "numberlock_H": "yes-or-no questions in the number",
+        "numberlock_mean": "tries on average, all at once",
+        "numberlock_told": "tries on average, wheel by wheel"
+      }
+    }
+  }
+}

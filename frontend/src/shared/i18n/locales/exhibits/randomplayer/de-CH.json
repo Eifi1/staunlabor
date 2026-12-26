@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "randomplayer": {
+      "view_grid": "Das Spielfeld mit sieben Spalten; über jeder offenen Spalte ihr Anteil gewonnener Zufallsspiele, sobald er gezeigt wird",
+      "view_trap": "Die Falle: ein fast volles Spielfeld mit drei offenen Spalten und ihren Anteilen",
+      "view_chart": "Wie oft hundert Suchen in der Falle die richtige Spalte fanden, nach Zahl der Zufallsspiele",
+      "at": {
+        "game": "Vier gewinnt: Zwei lassen abwechselnd Steine in ein Gitter mit sieben Spalten und sechs Reihen fallen. Wer zuerst vier in einer Linie hat, waagrecht, senkrecht oder schräg, gewinnt.",
+        "here": "Ihr Gegner kennt nur diese Regeln. Er weiss nicht, was ein guter Zug ist. Vor jedem Zug spielt er die Partie viele Male zu Ende, jeden Zug ausgelost, und nimmt dann die Spalte, für die diese Spiele sprechen."
+      },
+      "play": {
+        "title": "Spielen Sie gegen die Würfel",
+        "hint": "Beginnen Sie mit tausend Spielen je Zug und versuchen Sie es dann mit zehn. Stellen Sie danach die Falle.",
+        "sample": "Ein Zufallsspiel zeigen",
+        "trap": "Die Falle",
+        "games": "Zufallsspiele je Zug",
+        "way": "So werden sie verteilt",
+        "ways": {
+          "even": "Gleichmässig",
+          "tree": "Als Baum"
+        },
+        "way_hint": {
+          "even": "Jede offene Spalte bekommt gleich viele Spiele. Genommen wird die mit dem besten Anteil.",
+          "tree": "Wo es gut läuft, wird öfter gespielt, auch bei den Antworten des Gegners. Genommen wird die Spalte mit den meisten Spielen."
+        },
+        "first": "Wer beginnt",
+        "firsts": {
+          "first": "Sie",
+          "second": "Die Seite"
+        },
+        "open": "Auch bei meinem Zug würfeln",
+        "open_hint": "Zeigt, was die Würfel zu Ihren Spalten sagen, und umrandet die, die sie nähmen.",
+        "column": "Spalte {{n}}, die Wahl der Würfel",
+        "share": "Anteil gewonnen",
+        "count": "Zufallsspiele",
+        "deepest": "Tiefe des Baums, in Zügen",
+        "scatter": "Streuung des Anteils",
+        "points": "Prozentpunkte",
+        "caption": "Volle Scheiben gehören dem, der begonnen hat, Ringe dem anderen.",
+        "caption_shares": "Oben der Anteil gewonnener Zufallsspiele für den, der am Zug ist, ein Unentschieden zählt halb. Unten die Zahl der Spiele.",
+        "sampled": {
+          "you": "Blass: ein Zufallsspiel von hier bis zum Ende. Nach {{moves}} Zügen gewinnen Sie es.",
+          "page": "Blass: ein Zufallsspiel von hier bis zum Ende. Nach {{moves}} Zügen gewinnt es die Seite.",
+          "drawn": "Blass: ein Zufallsspiel von hier bis zum Ende. Nach {{moves}} Zügen ist das Feld voll, niemand gewinnt."
+        },
+        "status": {
+          "your_turn": "Sie sind am Zug. Wählen Sie eine Spalte.",
+          "page_took": "Die Seite hat Spalte {{n}} genommen. Sie sind am Zug.",
+          "thinking": "Die Seite würfelt. Gespielte Zufallsspiele: {{games}}.",
+          "even": "Keine Spalte hat einen besseren Anteil als Spalte {{n}}: {{share}} % gewonnen. Die Seite nimmt sie.",
+          "tree": "Durch keine Spalte gingen mehr Spiele als durch Spalte {{n}}: {{games}}. Die Seite nimmt sie.",
+          "end": {
+            "you": "Vier in einer Linie: Sie haben gewonnen.",
+            "page": "Vier in einer Linie: Die Seite hat gewonnen.",
+            "drawn": "Das Feld ist voll. Unentschieden."
+          }
+        }
+      },
+      "scene": {
+        "column": "Spalte {{n}}, von unten: {{stones}}",
+        "empty": "leer",
+        "first": "Scheibe",
+        "second": "Ring",
+        "share": "{{share}} % gewonnen"
+      },
+      "chart": {
+        "games": "Zufallsspiele je Suche",
+        "right": "richtige Wahl, von 100",
+        "even": "gleichmässig verteilt",
+        "tree": "als Baum"
+      },
+      "model": {
+        "intro": "Ein einzelnes Zufallsspiel sagt fast nichts, denn beide Seiten spielen es miserabel. Aber wer besser steht, gewinnt auch so meistens etwas öfter. Das zeigt sich im Anteil vieler Spiele.",
+        "share": "Der Anteil einer Spalte: gewonnene Spiele durch alle Spiele, die mit ihr begannen. Ein Unentschieden zählt als halber Gewinn.",
+        "scatter": "So weit streut der Anteil bei gleichmässig verteilten Spielen um den wahren Wert. Hundertmal so viele Spiele machen die Streuung zehnmal kleiner. Liegen zwei Spalten näher beisammen, entscheidet das Glück.",
+        "tree": "Gleichmässig verteilt, gehen viele Spiele an schlechte Züge verloren. Der Baum lernt unterwegs: Er merkt sich die Stellungen vom jetzigen Feld aus und führt jedes neue Spiel zuerst dorthin, wo der Wert U am grössten ist.",
+        "upper": "Vorn steht der bisherige Anteil, hinten ein Zuschlag für selten probierte Züge. So bekommt der beste Zug die meisten Spiele, und keiner wird ganz vergessen.",
+        "back": "Am Ende des bekannten Baums kommt eine neue Stellung dazu, von dort wird bis zum Schluss gelost. Das Ergebnis zählt auf dem ganzen Weg zurück, bei jedem Zug für den, der ihn gemacht hat. Darum sucht der Baum auch für den Gegner die guten Antworten.",
+        "limit": "Bewiesen ist: Mit immer mehr Spielen nähert sich die Bewertung im Baum der eines fehlerlosen Spielers. Für tausend Spiele verspricht der Beweis nichts, die Seite macht Fehler.",
+        "history": "Rémi Coulom gab dem Verfahren 2006 den Namen Monte-Carlo-Baumsuche. Im selben Jahr beschrieben Levente Kocsis und Csaba Szepesvári die Regel mit dem Zuschlag. AlphaGo, das 2016 den Go-Meister Lee Sedol schlug, verband die Baumsuche mit neuronalen Netzen."
+      },
+      "computed": {
+        "steps": "Die Seite spielt jedes Zufallsspiel wirklich bis zum Ende. Vom leeren Feld aus dauert eines im Mittel rund 21 Züge. Die Lose kommen aus einem Zufallsgenerator mit Startzahl.",
+        "strength": "Wie viel die Zahl der Spiele ausmacht, zeigt ein Turnier der Seite gegen sich selbst, 40 Partien, abwechselnd begonnen: Mit 100 Spielen je Zug gewann der Baum 34 gegen den Baum mit 10. Gegen gleichmässig verteilte 100 Spiele gewann er 18 und verlor 22. Bei so wenigen Spielen ist hier kein Vorteil des Baums zu sehen.",
+        "endless": "Sind nur noch wenige Felder frei, lässt sich der Anteil ohne Würfel auszählen: Man mittelt über alle k Züge, was der Gegner danach nicht bekommt. Das ist der Wert, dem gleichmässig verteilte Spiele zustreben.",
+        "left_out": "Weggelassen ist jedes Wissen über das Spiel: Die Seite prüft nicht einmal, ob sie sofort gewinnen oder verlieren kann. Sie vergisst nach jedem Zug ihren Baum. Starke Programme losen auch nicht blind, sondern bevorzugen gute Züge."
+      },
+      "sweet": {
+        "answer": "Der Zufall spielt nicht gut, er misst. Wer besser steht, gewinnt auch unter Stümpern meistens öfter, und viele Spiele machen diesen kleinen Unterschied sichtbar. So findet die Seite brauchbare Züge, ohne etwas vom Spiel zu verstehen.",
+        "trap": "Meistens heisst nicht immer: Gleichmässig verteilte Spiele rechnen mit einem Gegner, der selbst würfelt. In dieser Stellung ist die Scheibe am Zug. Spalte 4 hat mit 61 % den besten Anteil. Doch wer sie nimmt, verliert, wenn der Ring gleich darauf auch Spalte 4 nimmt. Ein würfelnder Gegner findet das nur in einem von drei Fällen. Spalte 6 gewinnt bei richtigem Spiel sicher und hat nur 48 %.",
+        "trap_caption": "Die Anteile, denen gleichmässig verteilte Spiele zustreben, über alle möglichen Fortsetzungen ausgezählt.",
+        "tree": "Mehr Spiele helfen da nicht. Sie machen die Seite nur sicherer im Irrtum. Der Baum dagegen merkt, welche Antwort dem Gegner nützt, und lässt ihn sie immer öfter geben. Mit 100 Spielen fanden alle hundert Suchen die Spalte 6.",
+        "chart_caption": "Je hundert Suchen in der Falle. Gleichmässig verteilt, fand mit 300 und mehr Spielen keine einzige die richtige Spalte.",
+        "tictactoe_link": "Dieser Gegner würfelt nicht, er rechnet jede Partie bis zum Ende durch:",
+        "bandit_link": "Dieselbe Frage, ausprobieren oder beim Besten bleiben, an zwei Automaten:"
+      },
+      "symbols": {
+        "P": "Anteil der gewonnenen Spiele",
+        "w": "gewonnene Spiele durch diesen Zug, Unentschieden halb",
+        "n": "Spiele durch diesen Zug",
+        "sigma": "Streuung des Anteils (Standardabweichung)",
+        "U": "Wert, nach dem der Baum den Weg wählt",
+        "c": "Gewicht des Zuschlags, hier Wurzel aus 2",
+        "N": "Spiele durch die Stellung davor",
+        "E": "mittlerer Gewinn dessen, der am Zug ist, wenn beide würfeln",
+        "Ei": "derselbe Wert für den Gegner nach Zug i",
+        "k": "Zahl der offenen Spalten"
+      }
+    },
+    "checks": {
+      "cases": {
+        "randomplayer": {
+          "bonus": {
+            "title": "Wert eines Zugs im Baum",
+            "setting": "6 von 10 Spielen gewonnen, 100 Spiele durch die Stellung davor.",
+            "reads": "Anteil plus Zuschlag für selten probierte Züge.",
+            "why": "Prüft die Regel, die den Weg im Baum wählt, gegen die veröffentlichte Formel: 1.560."
+          },
+          "positions": {
+            "title": "Alle Stellungen nach acht Zügen",
+            "setting": "Leeres Feld, acht Züge.",
+            "reads": "Zahl der verschiedenen Stellungen.",
+            "why": "Prüft die Spielregeln gegen die veröffentlichte Zählung: 184 275 Stellungen. Wer schon vier in einer Linie hat, spielt nicht weiter."
+          },
+          "opening": {
+            "title": "Der erste Zug",
+            "setting": "Leeres Feld, 1000 Spiele, als Baum.",
+            "reads": "Die Spalte, die die Seite nimmt.",
+            "why": "Prüft den ersten Zug gegen die Lösung des Spiels: Die mittlere Spalte gewinnt bei fehlerlosem Spiel. Andere Lose führen manchmal zu einer anderen Spalte: Von 20 Suchen trafen 18 die Mitte."
+          },
+          "trap": {
+            "title": "Der Ausweg aus der Falle",
+            "setting": "Die Falle, 1000 Spiele, als Baum.",
+            "reads": "Die Spalte, die die Seite nimmt.",
+            "why": "Prüft, dass der Baum die einzige Spalte findet, die sicher gewinnt: die sechste.",
+            "step": "Die Quelle sagt, dass sich die Bewertung im Baum der des fehlerlosen Spiels nähert. Dieses lässt sich mit zehn freien Feldern ganz durchrechnen: Nach den Spalten 4 und 5 kann der Gegner den Sieg erzwingen, nach Spalte 6 kann er Ihren nicht mehr verhindern."
+          },
+          "chance": {
+            "title": "Ein Anteil von Hand",
+            "setting": "Sechs freie Felder, je drei in den Spalten 4 und 5.",
+            "reads": "Anteil der Spalte 5, wenn beide würfeln.",
+            "why": "Prüft das Auszählen an einem Fall, den man im Kopf rechnen kann: ein Viertel.",
+            "step": "Nach Spalte 5 gewinnt der Gegner sofort mit Spalte 4, also in der Hälfte der Fälle. Nimmt er Spalte 5, gewinnt nun Spalte 4 für den Ersten, wieder in der Hälfte der Fälle. Sonst nimmt der Gegner Spalte 4 und gewinnt. Das gibt ein Viertel."
+          },
+          "scatter": {
+            "title": "Wie weit ein Anteil streut",
+            "setting": "Die Falle, 100 Spiele, gleichmässig verteilt, 400 Suchen.",
+            "reads": "Streuung des Anteils von Spalte 4.",
+            "why": "Prüft die Streuung der gewürfelten Anteile gegen die Formel: rund 8 Prozentpunkte. 400 Suchen messen sie nur auf einige Prozent genau.",
+            "step": "Von 100 Spielen beginnen 34 in Spalte 4. Der ausgezählte Anteil von 0.611 und n = 34 geben in der Formel der Quelle 0.0836."
+          }
+        }
+      },
+      "symbols": {
+        "randomplayer_U": "Wert, nach dem der Baum den Weg wählt",
+        "randomplayer_Z": "Zahl der Stellungen nach acht Zügen",
+        "randomplayer_s": "gewählte Spalte",
+        "randomplayer_E": "Anteil der Spalte 5, wenn beide würfeln",
+        "randomplayer_sigma": "Streuung des Anteils",
+        "randomplayer_E4": "ausgezählter Anteil der Spalte 4"
+      }
+    }
+  }
+}

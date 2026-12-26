@@ -1,0 +1,144 @@
+{
+  "experiments": {
+    "cablestay": {
+      "at": {
+        "bridge": "Une route est suspendue à des câbles droits, les haubans, qui montent tous en biais vers une haute tour, le pylône. Aucun ne porte toute la route : chacun ne tient que le morceau auquel il est fixé.",
+        "set": "Construisez le pont depuis le pylône vers l’extérieur, toujours un câble à gauche et un à droite. Trois flèches montrent ce qui se passe au câble extérieur. Les marches sous la route montrent avec quelle force elle est comprimée à chaque endroit."
+      },
+      "view_scene": "Pont à haubans avec les forces au câble extérieur et, dessous, la compression dans la route",
+      "view_chart": "Acier des câbles selon la hauteur du pylône, pour l’éventail et la harpe, avec votre pont",
+      "scene": {
+        "pull": "Le câble extérieur tire : {{force}}, {{angle}}",
+        "weight": "Il porte : {{force}}",
+        "push": "Il presse : {{force}}",
+        "deck": "Compression dans la route, au pylône {{force}}"
+      },
+      "chart": {
+        "up": "Acier des câbles, t",
+        "along": "Pylône, % de la portée",
+        "fan": "Éventail",
+        "harp": "Harpe",
+        "real": "réels"
+      },
+      "play": {
+        "title": "Paire après paire",
+        "hint": "Laissez le pont grandir paire après paire. Abaissez ensuite le pylône, ou disposez les câbles en harpe, et observez les marches sous la route.",
+        "caption": "À droite, au câble extérieur : sa traction, le poids de son morceau de route et la poussée sur la route ; les flèches sont en proportion entre elles. Dessous, la compression dans la route, marche après marche. En tirets : ce qu’elle serait au pylône pour une harpe achevée avec le même pylône.",
+        "arrangement": "Disposition",
+        "fan": "Éventail",
+        "semi": "Semi-éventail",
+        "harp": "Harpe",
+        "spread": "Répartis sur le pylône",
+        "spread_hint": "À 0 %, tous les câbles partent du sommet : l’éventail. À 100 %, ils sont répartis sur tout le pylône et parallèles : la harpe. Beaucoup de ponts réels se situent entre les deux, car la place manque au sommet pour tous les câbles.",
+        "height": "Pylône au-dessus de la route",
+        "height_hint": "Plus le pylône est bas, plus les câbles sont couchés et plus ils tirent fort. Dans le modèle, deux fois moins haut veut dire deux fois plus de compression dans la route.",
+        "arm": "Route de chaque côté",
+        "arm_hint": "Du pylône jusqu’au bout extérieur. Deux ponts comme celui-ci, bout à bout, forment une travée principale deux fois plus longue.",
+        "cables": "Câbles de chaque côté",
+        "cables_hint": "Davantage de câbles partagent la même route en morceaux plus courts. Chacun porte moins, et la compression au pylône reste la même, presque la même pour le semi-éventail.",
+        "built": "Paires déjà posées",
+        "built_hint": "Comptées depuis le pylône vers l’extérieur. Il pend toujours autant à gauche qu’à droite, c’est pourquoi le pylône ne bascule pas.",
+        "piece": "Poids par câble",
+        "angle": "Angle, câble extérieur",
+        "pull": "Traction, câble extérieur",
+        "push": "Poussée, câble extérieur",
+        "deck": "Compression au pylône",
+        "steel": "Acier de tous les câbles",
+        "status": {
+          "building": "Paires de câbles posées : {{built}} sur {{all}}. La route pousse contre le pylône avec {{deck}} des deux côtés.",
+          "done": "Le pont est debout : le pylône porte {{pylon}}, et la route pousse contre lui avec {{deck}} des deux côtés."
+        }
+      },
+      "model": {
+        "intro": "À chaque câble est suspendu un morceau de route de même longueur. Un câble ne peut tirer que dans sa propre direction, donc en biais, vers le haut et vers le pylône. Vers le haut, il doit fournir exactement le poids du morceau. Plus il est couché, plus il doit tirer fort pour cela.",
+        "pull": "La traction du câble. À 30°, elle vaut deux fois le poids. Au départ, chaque câble porte 1250 kN : le plus proche du pylône, à 82°, est presque vertical et tire avec 1262 kN, le plus éloigné est à 26° et tire avec 2889 kN.",
+        "push": "C’est la force avec laquelle le câble attire la route vers le pylône. La route doit y résister : elle est comprimée. Pour le câble extérieur, ce sont au départ 2604 kN, un peu plus du double du poids.",
+        "sum": "Chaque câble ajoute sa poussée. Au bout extérieur, la route en est presque exempte, au pylône elle est la plus grande : 11,1 MN au départ.",
+        "balance": "Au pylône, les deux moitiés poussent l’une contre l’autre avec la même force, et les câbles le tirent autant des deux côtés. Il ne reste que le poids, 20 MN, que le pylône conduit dans le sol."
+      },
+      "computed": {
+        "intro": "Le calcul porte sur un pont à un seul pylône, au repos. Dans le modèle, la route pèse 100 kN par mètre, un peu plus de dix tonnes ; ce chiffre est supposé. Toutes les forces croissent en proportion.",
+        "fan": "Pour l’éventail, on peut additionner les câbles. Deux fois plus long avec le même pylône veut dire quatre fois plus de compression. Pour une harpe de même hauteur, elle est le double de celle de l’éventail, car ses câbles intérieurs s’attachent plus bas sur le pylône et sont plus couchés.",
+        "steel": "Un câble demande d’autant plus d’acier qu’il tire fort et qu’il est long. On suppose un acier qui peut supporter 500 MPa et pèse 80 kN par mètre cube, comme dans une étude sur les très longs ponts. Au départ, cela fait 38,7 t pour environ 2000 t de route.",
+        "left_out": "Sont laissés de côté le poids propre et la flèche des câbles, la rigidité de la route, qui dans les ponts réels porte elle-même une partie de la charge, les camions d’un seul côté, le vent et le flambage de la route comprimée. Dans le modèle, le pylône porte tout, même le morceau juste à côté de lui. Une seule nappe de câbles est calculée ; beaucoup de ponts en ont deux."
+      },
+      "sweet": {
+        "answer": "Un pont à haubans tient parce que chaque câble porte son morceau de route et que la route elle-même résiste à la compression qui en résulte. Dans un pont suspendu ordinaire, les câbles principaux tirent sur de lourds ancrages dans le sol. Ici, les deux moitiés de la route s’arc-boutent l’une contre l’autre, et de tels ancrages sont inutiles.",
+        "caption": "Lignes : l’acier des câbles de votre pont quand le pylône s’élève. Zone teintée : la hauteur habituelle des pylônes. Anneau : votre pont, si sa hauteur tient sur l’axe. La portée est le double de la route de chaque côté.",
+        "height": "Quelle hauteur donner au pylône ? S’il est bas, les câbles tirent fort ; s’il est haut, ils s’allongent. Dans le modèle, l’éventail demande le moins d’acier dans les câbles à 29 % de la portée, la harpe seulement à la moitié. Au-dessous de 29 %, l’éventail en demande moins, au-dessus c’est la harpe. Si l’on compte aussi la route et le pylône, et que la route peut être tendue au milieu de la portée, la harpe est la plus économe à 43 % ; c’est ainsi que calcule la vérification. L’usage est de 20 à 29 % : les hauts pylônes sont difficiles à construire.",
+        "size": "Un pont de même forme et deux fois plus grand a deux fois plus de compression dans la route et quatre fois plus d’acier dans ses câbles. Le pont Rousski à Vladivostok franchit 1104 m, soit 4,4 fois la hauteur de ses pylônes au-dessus de la route. Le pont du départ a presque la même forme.",
+        "links": "L’autre façon de suspendre une route, pourquoi une corde presque horizontale tire si fort, et un pont fait de triangles :"
+      },
+      "symbols": {
+        "T": "la traction du câble",
+        "P": "le poids du morceau de route d’un câble",
+        "alpha": "l’angle entre le câble et la route",
+        "N": "la poussée qu’un câble introduit dans la route",
+        "D": "la compression de la route au pylône",
+        "w": "le poids de la route par mètre",
+        "a": "la longueur de route de chaque côté",
+        "H": "la hauteur du pylône au-dessus de la route",
+        "G": "le poids de tous les câbles",
+        "gamma": "le poids d’un mètre cube d’acier",
+        "sigma": "la contrainte que l’acier peut supporter",
+        "l": "la longueur d’un câble",
+        "k": "le numéro du câble, compté depuis le pylône"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "cablestay_T": "la traction du câble",
+        "cablestay_P": "le poids du morceau de route d’un câble",
+        "cablestay_alpha": "l’angle entre le câble et la route",
+        "cablestay_D": "la compression de la route au pylône",
+        "cablestay_w": "le poids de la route par mètre",
+        "cablestay_a": "la longueur de route de chaque côté",
+        "cablestay_H": "la hauteur du pylône au-dessus de la route",
+        "cablestay_k": "le numéro du câble, compté depuis le pylône",
+        "cablestay_v": "la matière du pont, sous forme de nombre sans unité",
+        "cablestay_K": "force fois longueur, pour tous les câbles ensemble",
+        "cablestay_F": "force fois longueur, pour la route comprimée",
+        "cablestay_M": "force fois longueur, pour le pylône au-dessus de la route",
+        "cablestay_L": "la portée, le double de la route de chaque côté"
+      },
+      "cases": {
+        "cablestay": {
+          "deck": {
+            "title": "La compression dans la route : 55 à 65 % du poids",
+            "setting": "Le pont du départ : éventail, 100 m de chaque côté, pylône de 45 m.",
+            "reads": "La compression au pylône divisée par le poids que porte le pylône.",
+            "why": "Une revue technique donne environ 55 à 65 % du poids de la travée principale, selon la portée, le nombre de câbles et la hauteur. La page calcule 55,6 %, dans le bas de cette fourchette."
+          },
+          "angle": {
+            "title": "Un câble à 30° tire avec le double du poids",
+            "setting": "Harpe, 100 m de chaque côté, pylône de 57,7 m : tous les câbles sont à 30°.",
+            "reads": "La traction du câble extérieur.",
+            "why": "Vérifie le triangle des forces pour un angle qu’on peut calculer de tête.",
+            "step": "Huit câbles se partagent 100 m de route à 100 kN par mètre, donc chacun porte 1250 kN. La traction est le poids divisé par le sinus de l’angle. Le sinus de 30° est 1/2, donc chaque câble tire avec 2500 kN."
+          },
+          "lever": {
+            "title": "Un demi-pont comme levier : 22 500 kN",
+            "setting": "Éventail, 150 m de chaque côté, pylône de 50 m.",
+            "reads": "La compression de la route au pylône.",
+            "why": "Arrive à la même compression sans les câbles un à un : un côté du pont, pris en entier, ne doit pas tourner autour du pylône.",
+            "step": "Un côté pèse 150 · 100 = 15 000 kN, et son centre de gravité est à 75 m du pylône. Au sommet du pylône, 50 m au-dessus de la route, les câbles le retiennent horizontalement. L’équilibre exige 15 000 · 75 / 50 = 22 500 kN, et la route est comprimée d’autant."
+          },
+          "harp": {
+            "title": "La matière d’une harpe : 1,052273",
+            "setting": "Harpe, portée de 200 m, 4,4 fois la hauteur du pylône.",
+            "reads": "La matière des câbles, de la route et du pylône, divisée par le poids par mètre fois le carré de la portée.",
+            "why": "Vérifie les trois quantités de matière avec un tableau pour des ponts dont les câbles ne pèsent rien.",
+            "step": "Le tableau ne donne que le total. On le retrouve ici si la route, au milieu de la travée, peut être tirée et pas seulement comprimée : elle demande alors la moitié de la matière d’une route seulement comprimée. Câbles + moitié de la route + pylône, divisés par 100 · 200², donnent 1,052273."
+          },
+          "best": {
+            "title": "La harpe la plus économe : 0,866025",
+            "setting": "Harpe, portée de 200 m, pylône de 86,6 m.",
+            "reads": "Le même nombre que dans le cas précédent.",
+            "why": "Vérifie la hauteur pour laquelle ce total est le plus petit : portée sur hauteur égale à 4/√3, soit 2,31.",
+            "step": "Avec r = portée sur hauteur, le total devient 3r/16 + 1/r. Il est minimal pour r = 4/√3, et vaut alors √3/2 = 0,866025."
+          }
+        }
+      }
+    }
+  }
+}

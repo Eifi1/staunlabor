@@ -89,7 +89,7 @@ function checkHunt(hunt: Hunt): void {
 }
 
 /** The night air's absorption of a pure tone, dB a metre, at sea level: ISO 9613-1. */
-function airDbPerM(khz: number): number {
+export function airDbPerM(khz: number): number {
   const t = AIR_C + 273.15;
   const f2 = (1000 * khz) ** 2;
   const warm = t / 293.15;

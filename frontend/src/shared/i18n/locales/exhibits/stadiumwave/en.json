@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "stadiumwave": {
+      "at": {
+        "stand": "In the stand a group jumps up, arms in the air. Those beside them join in and sit down again after a second. So a wave runs round the whole stadium, and nobody leaves their seat.",
+        "you": "Here 8000 people sit in a ring, and each follows the same simple rule. You decide how many begin, how easily people are carried along, whom they watch and how long they rest afterwards."
+      },
+      "view_scene": "The stadium from above: a ring of 20 rows, every person a dot, coloured by sitting, standing and resting",
+      "view_chart": "Chart: who in the middle row stands when, by seat and time",
+      "view_front": "A row of people from the side: on the left they rest, in the middle they stand, on the right they sit ready; above them bars for the pull of those standing",
+      "scene": {
+        "now": "{{s}} s · {{up}} standing",
+        "ready": "sitting and ready",
+        "up": "standing",
+        "resting": "resting"
+      },
+      "chart": {
+        "time": "seconds",
+        "seat": "seat in the ring",
+        "caption": "The middle row, seat by seat, with time running upwards. Strong: the person stands. Pale: the person rests. Every stroke stays at its seat; only the pattern slants. Seat 200 is the middle of the group."
+      },
+      "front": {
+        "need": "needed: {{need}}%",
+        "resting": "resting",
+        "up": "standing",
+        "ready": "sitting ready"
+      },
+      "play": {
+        "title": "Make a wave",
+        "hint": "How many does it take for the wave not to die away? And what happens if nobody rests?",
+        "tries": "Ready-made tries",
+        "caption": "Seen from above, with the group at the bottom in the middle. A run is followed for a minute at most.",
+        "group": "Group that starts",
+        "group_hint": "This many people stand up at the same moment.",
+        "threshold_pct": "Threshold for joining in",
+        "threshold_pct_hint": "This share of the neighbours has to stand before someone joins in. Near neighbours count more than far ones. The lower the threshold, the more easily people are carried along.",
+        "side_pct": "One-sidedness",
+        "side_pct_hint": "Whom people watch. At 0% both sides count the same, at 100% almost only the people on the right, at −100% almost only those on the left.",
+        "reaction_s": "Reaction time",
+        "reaction_s_hint": "From the decision to standing. The longer, the slower the wave.",
+        "rest_s": "Rest",
+        "rest_s_hint": "For this long after sitting down nobody can be carried along.",
+        "speed": "Speed of the wave",
+        "seats_s": "{{seats}} seats a second",
+        "lap": "Once round",
+        "smallest": "Smallest group that is enough",
+        "not_even": "not even 80",
+        "width": "Width in seats",
+        "round": "Ready again after",
+        "no_front": "no wave possible",
+        "try": {
+          "one": "One wave",
+          "two": "Two waves",
+          "few": "Too few",
+          "restless": "No rest"
+        },
+        "status": {
+          "start": "{{group}} people have jumped up. Nobody has joined in yet.",
+          "spreading": "The first neighbours are joining in.",
+          "one_cw": "One wave runs clockwise round the stadium.",
+          "one_ccw": "One wave runs anticlockwise round the stadium.",
+          "two": "Two waves run apart. They will meet on the far side.",
+          "many": "No sooner do people sit than they are pulled up again: wave follows wave.",
+          "out": "After {{s}} s everyone sits. The wave met only people who were resting.",
+          "fizzled": "Died away after {{s}} s. {{group}} were too few; here it takes at least {{need}}.",
+          "never": "Died away after {{s}} s. With these settings not even 80 people manage it."
+        }
+      },
+      "sweet": {
+        "answer": "Nobody runs; only the standing up runs. Each person jumps up as soon as enough people beside them stand, and so carries the next ones along. Then they sit down and rest for a moment. The wave needs no more than this rule.",
+        "why": "Why does it not run back? Those who stand pull both ways. Ahead of the wave sit people who are ready, and they jump up. If everyone heeds both sides alike, as in the drawing, the pull behind it is just as strong. But there everyone has only just sat down. With a one-sidedness of 90% it is too weak behind the wave anyway.",
+        "caption": "The wave runs to the right, here among people who heed both sides alike. The bars show what share of their neighbourhood is standing, in percent. Above the dashed line it is enough. Three of those standing are drawn; the real band is wider.",
+        "mass": "A handful of people is not enough. With this page’s settings 14 die away at once, and 15 get the whole stadium up. There is nothing in between, for the rule knows only joining in or staying seated.",
+        "direction": "If everyone heeds both sides alike, two waves arise. After about 15 s they meet opposite, each finds only people who are resting, and both are over. If the neighbour on the right counts clearly more, one of them dies at the start. What is left is a single wave, running clockwise."
+      },
+      "model": {
+        "intro": "Specialists call this an excitable medium. Every person is either ready, up or resting, always in that order. Only those who are ready can jump up.",
+        "rule": "The rule: someone jumps up when the people standing nearby together carry more weight than the threshold.",
+        "weights_intro": "How much a neighbour counts depends on the distance and on which side they sit.",
+        "weights": "With every seat of distance the weight falls; after three seats a good third is left. In the model nobody sees further than nine seats. The angle is measured from the favoured side.",
+        "weights_numbers": "All the weights add up to 1. When both sides count alike, 45% lie on each side and the rest in one’s own column. On this page the neighbour on the left counts only a tenth of what the one on the right does.",
+        "front": "The speed of a straight wave: in one reaction time it takes along as many columns as feel enough pull.",
+        "front_numbers": "Four seats ahead of the wave one still feels 28% and joins in; five seats ahead it is 18%, too little. So four seats in 0.2 s, 20 seats a second. At 0.6 m a seat that is 12 m/s. In the other direction at most 19% comes together, and nothing runs there.",
+        "lap": "For the wave to go on, the first people must be ready again before it is back.",
+        "lap_numbers": "400 seats take 20 s here, and one is ready again after 3.2 s. With a rest of 30 s the wave runs into nothing but resting people after one round and is over. With no rest at all the people at the start are pulled straight up again, and wave after wave sets off from there. After 20 s about four fifths of the stadium then stand at once.",
+        "nature": "Illés Farkas, Dirk Helbing and Tamás Vicsek measured 14 waves on videos, in stadiums with more than 50,000 people: about 12 m/s or 20 seats a second, 6 to 12 m wide, started by a few dozen people at most. In 2002 they wrote that the wave more often runs clockwise. Four years later two of them counted 7 this way and 8 the other in 15 recordings.",
+        "to_nerve": "The same three states carry a pulse along a nerve fibre:",
+        "to_defib": "In heart muscle the rest keeps the excitation in order. What happens when waves chase one another is shown by:",
+        "to_reaction": "Such waves can run in a liquid too:"
+      },
+      "symbols": {
+        "w": "weight of neighbour j for person i; all together 1",
+        "C": "threshold for joining in, here 0.23",
+        "ij": "the person and their neighbour",
+        "r": "distance in seats",
+        "phi": "angle from the favoured side",
+        "s": "one-sidedness, here 0.9",
+        "delta": "half the one-sidedness",
+        "v": "speed in seats a second",
+        "k": "columns that join in at once",
+        "tau": "reaction time",
+        "S": "share of the weights that lie k or more columns away on the wave’s side",
+        "Tup": "time spent standing, 1 s",
+        "Trest": "time spent resting",
+        "U": "seats all round, 400",
+        "z": "a person’s counter: 0 means ready, otherwise steps since the decision",
+        "z_next": "counter one step later",
+        "Z": "last step of the rest",
+        "pull": "weight of the people standing nearby"
+      },
+      "computed": {
+        "system": "Time goes in steps of 0.1 s. At each step every one of the 8000 people looks who is standing nearby, and all decide at once.",
+        "counter": "Every person has a counter. It jumps to 1 when the pull is enough, counts through reaction, standing and resting, and is then back at 0.",
+        "solved": "Because only whole seats and whole steps count, the speed changes in jumps and not smoothly. The page finds the smallest group by trying: it halves the range until the limit is fixed.",
+        "own": "The rule, the weights and the times come from the papers by Farkas, Helbing and Vicsek. Three things are different here. Chance is left out, so that every run ends the same way. The ring has 20 rows instead of 80. And the one-sidedness is far stronger than theirs; it is chosen so that the measured speed comes out. With Farkas and Vicsek it also matters whether one sees the wave coming.",
+        "left_out": "Not in the model: differences between people, looking forward to the coming wave, stairs, gaps and empty seats. And nobody loses interest. That is why the wave runs on for ever here, and not in a stadium."
+      }
+    },
+    "checks": {
+      "cases": {
+        "stadiumwave": {
+          "pace": {
+            "title": "20 seats a second",
+            "setting": "The page’s start, after 10 s.",
+            "reads": "From videos: about 12 m/s or 20 seats a second.",
+            "why": "Checks that the wave keeps its speed over 160 seats. The one-sidedness is chosen for this speed; it is no prediction."
+          },
+          "width": {
+            "title": "How wide is the band?",
+            "setting": "The page’s start, after 10 s.",
+            "reads": "From videos: 6 to 12 m, about 15 seats.",
+            "why": "Checks the width, which nobody has set. The model gives 20 seats, the upper end of what was measured."
+          },
+          "even": {
+            "title": "Both sides alike: 15 seats a second",
+            "setting": "One-sidedness 0%, after 8 s.",
+            "reads": "Three columns ahead of the wave one feels 23.7%, four ahead only 16.2%.",
+            "why": "Checks the speed against the weights added up by hand.",
+            "step": "The weights of all seats up to 9 seats away are added up, then those 3 or more columns to one side. Their share is above the threshold of 23%, that from 4 columns on is below it. So 3 seats in 0.2 s."
+          },
+          "again": {
+            "title": "After 20 s it is back",
+            "setting": "The page’s start, after 25 s.",
+            "reads": "400 seats, 20 a second.",
+            "why": "Checks the ring: the same person jumps up again exactly one round later.",
+            "step": "Wikipedia says the wave goes on if the first people are ready again. They are ready after 3.2 s, and the round takes 400 seats divided by 20 seats a second."
+          },
+          "stopped": {
+            "title": "Too long a rest puts it out",
+            "setting": "Rest 30 s, after 25 s.",
+            "reads": "The round takes 20 s, the rest 30 s.",
+            "why": "Checks that nobody stands any more after one round."
+          },
+          "meeting": {
+            "title": "Two waves put each other out",
+            "setting": "One-sidedness 0%; the button shows the run after 13 s, the count goes on to 25 s.",
+            "reads": "This often the person exactly opposite the group stands up: once.",
+            "why": "Checks that the waves do not pass through each other as they do on water.",
+            "step": "Farkas and Vicsek describe two equal waves going opposite ways. On the far side each meets people who have only just stood up with the other. Someone resting stops a wave."
+          }
+        }
+      },
+      "symbols": {
+        "stadiumwave_v": "speed in seats a second",
+        "stadiumwave_T": "time for one round",
+        "stadiumwave_b": "width of the standing band in seats",
+        "stadiumwave_k": "columns that join in at once",
+        "stadiumwave_tau": "reaction time",
+        "stadiumwave_S": "share of the weights that lie k or more columns away on one side",
+        "stadiumwave_U": "seats all round",
+        "stadiumwave_Trest": "time spent resting",
+        "stadiumwave_n": "people still standing",
+        "stadiumwave_m": "how often the person opposite the group stands up"
+      }
+    }
+  }
+}

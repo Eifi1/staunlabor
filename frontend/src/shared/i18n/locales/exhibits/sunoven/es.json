@@ -1,0 +1,155 @@
+{
+  "experiments": {
+    "sunoven": {
+      "at": {
+        "dish": "Un plato brillante mira al sol. Sobre su centro hay una olla negra con un litro de agua, justo donde el espejo envía toda la luz.",
+        "page": "Aquí el tiempo pasa más deprisa. Usted elige el espejo, el sol y el agua, y puede dar sombra al espejo en cualquier momento. La página calcula; no es una guía de construcción."
+      },
+      "view_scene": "Un plato espejado en sección que dirige los rayos del sol a una olla, con un termómetro al lado",
+      "view_warming": "La temperatura del agua a lo largo de los minutos",
+      "view_balance": "Lo que entra en la olla y lo que pierde, según su temperatura",
+      "scene": {
+        "in": "Entra en la olla: {{power}}",
+        "out": "Se pierde: {{power}}"
+      },
+      "chart": {
+        "water": "Agua, °C",
+        "minutes": "Minutos",
+        "in": "Entra: {{power}}",
+        "out": "Se pierde: {{loss}} W por grado sobre el aire",
+        "pot": "Temperatura de la olla, °C"
+      },
+      "play": {
+        "title": "Ponga el agua a calentar",
+        "hint": "Deje correr el tiempo. Después reduzca el espejo hasta que el agua ya no hierva. Cada cambio empieza con agua fría.",
+        "cover": "Dar sombra",
+        "uncover": "Al sol",
+        "caption": "Espejo y olla a la misma escala. Cuanto más fuerte es el sol, más intensos son los rayos.",
+        "chart_caption": "Tenue: siempre al sol. Intenso: su intento. A rayas: 100 °C. El sol mantiene su fuerza, incluso durante horas.",
+        "dish_m": "Espejo, diámetro",
+        "dish_m_hint": "La abertura del plato. Con el doble de ancho recoge cuatro veces más luz.",
+        "sun_w_m2": "Sol",
+        "sun_w_m2_hint": "El sol directo sobre una superficie orientada de frente a él. El espejo no puede concentrar la luz del cielo.",
+        "water_kg": "Agua",
+        "water_kg_hint": "Un kilogramo es un litro. La olla es siempre la misma.",
+        "share": "Parte de la luz que llega a la olla",
+        "share_hint": "Cuánta de la luz que cae en el espejo se convierte en calor en la olla. Un espejo mate o mal orientado consigue menos. 0,42 se midió en 1991 en otra cocina; una segunda solo logró cerca de 0,23. Con eso el litro tarda 66 min con el espejo de 1 m.",
+        "loss_w_k": "Pérdida por grado",
+        "loss_w_k_hint": "Lo que pierde la olla por cada grado que está más caliente que el aire. 0,92 W/K se midió en una olla con tapa; el viento lo aumenta.",
+        "air_c": "Aire",
+        "air_c_hint": "El agua también está a esta temperatura al ponerla.",
+        "sunlight": "Luz sobre el espejo",
+        "net": "Le queda a la olla",
+        "kj": "Calor en el agua",
+        "boil": "Hierve, desde frío, tras",
+        "boil_never": "no hierve nunca",
+        "hottest": "Temperatura máxima si nada hirviera",
+        "hottest_more": "más de 160 °C",
+        "least": "Espejo más pequeño que lo logra",
+        "status": {
+          "shade_cold": "A la sombra: el agua sigue tan fría como el aire.",
+          "shade": "A la sombra: {{water}}, y la olla se enfría.",
+          "boils": "El agua hierve: {{steam}} g de vapor por minuto.",
+          "will": "Puesta en frío, el agua hierve a los {{minutes}} min.",
+          "never": "Esta agua no hierve nunca: a {{hottest}} la olla pierde tanto como recibe."
+        }
+      },
+      "model": {
+        "intro": "El espejo reúne la luz de una superficie grande en una olla pequeña. Cuánta llega como calor depende de la abertura del plato, del sol y de lo buenos que sean el espejo y la olla.",
+        "power": "Sol por abertura es la luz sobre el espejo; la parte útil es el calor en la olla.",
+        "share": "Sobre el espejo de un metro caen 668 W. Con la parte de 0,42 llegan 280 W a la olla, siempre lo mismo, esté fría o caliente. El 0,42 procede de otra cocina. Con 0,23, el valor de una segunda, el litro no hierve hasta los 66 min en vez de 31.",
+        "balance": "Lo que entra, menos lo que se pierde, calienta el agua y la olla. Cuanto más caliente está la olla respecto al aire, más se pierde: es la ley de enfriamiento de Newton.",
+        "hottest": "Aquí la pérdida ha alcanzado a la entrada: sale tanto como entra y la olla ya no se calienta más.",
+        "boil": "Si ese valor está por encima de 100 °C, el agua hierve. Entonces se queda en 100 °C y lo que sobra produce vapor. Si está por debajo, tampoco ayuda esperar mucho."
+      },
+      "computed": {
+        "intro": "La ecuación es lineal y por eso tiene una solución exacta. No se calcula en pequeños pasos de tiempo.",
+        "way": "Lo que falta hasta la temperatura máxima se reduce en la misma proporción en tiempos iguales. Así la curva sube primero deprisa y luego cada vez más despacio.",
+        "time": "Este es el tiempo que tarda el agua fría en llegar a 100 °C. La fórmula solo vale si la temperatura máxima es mayor.",
+        "measured": "La pérdida procede de una tesis de máster india de 2019. En ella, un litro de agua en una olla negra se enfrió a la sombra de 96 a 55 °C en 100 min. Ajustado a sus 37 mediciones, da 0,92 W/K. La propia tesis llega a cinco veces más; al parecer tomó el intervalo entre dos mediciones, cinco minutos, por un minuto.",
+        "compared": "La parte de 0,42 es un valor medido en 1991 que cita la tesis. Su propio espejo solo logró cerca de 0,23, si se supone un sol de 435 W/m²; con eso el litro necesitaría aquí 66 en vez de 31 min. En otro estudio, un litro con un espejo del mismo modelo, de 1,4 m, llegó a 90 °C en 10 a 15 min. Con 0,42 el modelo está a 94 °C tras 12,5 min; con 0,23, solo a 63 °C. Así que las dos mediciones no concuerdan, y la coincidencia solo muestra que una parte de cerca de 0,42 es alcanzable.",
+        "hot": "Muy por encima de 100 °C la línea recta ya no sirve, pues una olla caliente irradia mucho más calor. En la olla vacía de aquella tesis el aire llegó a unos 160 °C. Por encima, esta página no da cifras.",
+        "left_out": "Se omiten: el viento y las nubes, el recorrido del sol, la luz que cae directamente en la olla y la sombra que la olla proyecta en el espejo."
+      },
+      "sweet": {
+        "answer": "Sí, si el espejo es bastante grande. Siempre envía el mismo calor a la olla. Pero la olla pierde más cuanto más se calienta. Lo decisivo es si a 100 °C todavía sobra algo.",
+        "caption": "Su cocina de arriba. El anillo muestra lo que pierde la olla a 100 °C. Si la línea horizontal queda por encima, el agua hierve. El punto muestra dónde se cruzan las líneas, si ocurre por debajo de 160 °C.",
+        "size": "La olla de esta página pierde 74 W a 100 °C. Con este sol y la parte de 0,42 basta para eso un espejo de algo más de 51 cm. Con 40 cm el agua se queda en 69 °C.",
+        "water": "Más agua no cambia nada de eso, solo tarda más: medio litro 19 min, cuatro litros 100 min.",
+        "hotspot": "Dónde reúne la luz un espejo cóncavo:",
+        "cooker": "Y cómo el agua pasa de 100 °C:"
+      },
+      "symbols": {
+        "P": "el calor que recibe la olla",
+        "C": "el calor que toman el agua y la olla por grado",
+        "T": "la temperatura del agua",
+        "t": "el tiempo",
+        "k": "la pérdida por grado sobre el aire",
+        "Ta": "la temperatura del aire",
+        "T0": "la temperatura del agua al principio",
+        "s": "la parte de la luz que se convierte en calor en la olla",
+        "G": "el sol directo sobre una superficie orientada hacia él",
+        "D": "el diámetro del espejo",
+        "Tmax": "la temperatura máxima si nada hirviera",
+        "tb": "el tiempo hasta que el agua hierve"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "sunoven_P": "el calor que recibe la olla",
+        "sunoven_C": "el calor que toman el agua y la olla por grado",
+        "sunoven_T": "la temperatura del agua",
+        "sunoven_t": "el tiempo",
+        "sunoven_k": "la pérdida por grado sobre el aire",
+        "sunoven_Ta": "la temperatura del aire",
+        "sunoven_T0": "la temperatura del agua al principio",
+        "sunoven_Pnet": "lo que le queda a la olla",
+        "sunoven_Q": "el calor en el agua",
+        "sunoven_m": "la masa del agua",
+        "sunoven_c": "la capacidad calorífica del agua"
+      },
+      "cases": {
+        "sunoven": {
+          "cooling": {
+            "title": "100 minutos a la sombra: 55,4 °C",
+            "setting": "Un litro de agua a 96,3 °C, aire a 30,8 °C, el espejo a la sombra, 100 min después.",
+            "reads": "La temperatura del agua.",
+            "why": "Comprueba el enfriamiento con una medición. La pérdida se ajustó a la misma serie, así que la comparación no es independiente."
+          },
+          "ninety": {
+            "title": "Un litro con 1,4 m de espejo: 90 °C en 10 a 15 min",
+            "setting": "Espejo de 1,4 m, sol de 850 W/m², un litro desde 25 °C, tras 12,5 min. El estudio no da para este ensayo ni la parte de 0,42 ni los 25 °C del comienzo.",
+            "reads": "La temperatura del agua.",
+            "why": "Compara el modelo con un ensayo que no entró en sus cifras. Está a 81 °C tras 10 min y hierve antes del minuto 15. El espejo es del mismo modelo que el de la tesis. Con la parte de esta, 0,23, estaría solo a 63 °C tras 12,5 min: la comparación solo muestra que una parte de cerca de 0,42 es alcanzable."
+          },
+          "line": {
+            "title": "La recta de la norma de ensayo: 58 W",
+            "setting": "Una cocina que recibe 86,2 W en frío y pierde 0,57 W por grado, 50 grados por encima del aire. Aquí equivale a un espejo de 0,61 m con 700 W/m².",
+            "reads": "Lo que le queda a la olla.",
+            "why": "Comprueba que la pérdida es una recta, como la que la norma ajusta a cocinas medidas. El ejemplo es una cocina de paneles, no un plato."
+          },
+          "energy": {
+            "title": "Un litro de 25 a 90 °C: 272 kJ",
+            "setting": "Espejo de 1,4 m, sol de 850 W/m², un litro desde 25 °C, tras 11,7 min.",
+            "reads": "El calor en el agua.",
+            "why": "Comprueba la capacidad calorífica del agua y el tiempo en que el modelo llega a 90 °C."
+          },
+          "rest": {
+            "title": "El espejo pequeño: se acaba en 68,8 °C",
+            "setting": "Espejo de 40 cm, lo demás como al principio, tras 50 horas.",
+            "reads": "La temperatura del agua.",
+            "why": "Comprueba que una larga espera lleva a la temperatura en que la olla pierde tanto como recibe.",
+            "step": "850 W/m² sobre 0,126 m² son 107 W, y 0,42 de ellos, 44,9 W. Por grado se pierden 0,92 W, así que alcanza para 48,8 grados sobre el aire de 20 °C."
+          },
+          "boil": {
+            "title": "El litro de la página: 31,0 min hasta hervir",
+            "setting": "Espejo de 1 m, sol de 850 W/m², parte de 0,42, un litro desde 20 °C.",
+            "reads": "El tiempo hasta que el agua hierve.",
+            "why": "Comprueba la fórmula con el logaritmo por otro camino.",
+            "step": "El balance se suma segundo a segundo: entran 280 W, salen 0,92 W por grado, y 5621 J calientan el agua y la olla un grado. Se cuenta hasta llegar a 100 °C."
+          }
+        }
+      }
+    }
+  }
+}

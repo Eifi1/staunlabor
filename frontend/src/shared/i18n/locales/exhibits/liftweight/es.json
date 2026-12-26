@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "liftweight": {
+      "at": {
+        "lift": "Uno entra, pulsa un botón y sube. Al mismo tiempo, por el hueco baja un pesado bloque de hierro. Cuelga del otro extremo de los mismos cables, y arriba los cables pasan por una rueda que hace girar el motor.",
+        "page": "Aquí el hueco está abierto. Meta gente en la cabina, haga el contrapeso más ligero o más pesado y ponga en marcha el ascensor. El contador muestra cuánta electricidad toma o devuelve."
+      },
+      "view_scene": "Hueco de ascensor abierto: a la izquierda la cabina con gente, a la derecha el contrapeso, arriba la rueda con los cables; al lado, la potencia del motor como barra y el contador eléctrico",
+      "view_power": "Potencia del motor en kilovatios según la carga de la cabina: una línea que sube para la subida y otra que baja para la bajada, con un punto para su viaje",
+      "view_trick": "Potencia del viaje más duro según la masa del contrapeso: la línea baja hasta 1400 kg y después sube; un punto muestra su contrapeso",
+      "scene": {
+        "car": "Cabina: {{kg}} kg",
+        "weight": "Contrapeso: {{kg}} kg",
+        "takes": "El motor toma {{kw}} kW",
+        "gives": "El motor da {{kw}} kW",
+        "idle": "El motor apenas trabaja",
+        "slips": "El cable resbala",
+        "bar_gives": "devuelve",
+        "bar_takes": "toma",
+        "meter": "Contador eléctrico"
+      },
+      "power": {
+        "upward": "subiendo",
+        "downward": "bajando",
+        "up": "potencia, kW; bajo 0 vuelve electricidad",
+        "along": "gente en la cabina, kg",
+        "caption": "El punto es su viaje. Donde se cruzan las líneas, los dos lados pesan lo mismo. Donde faltan, el cable resbala."
+      },
+      "trick": {
+        "worst": "viaje más duro",
+        "holds": "El cable agarra con cualquier carga",
+        "up": "potencia necesaria, kW",
+        "along": "contrapeso, kg",
+        "caption": "El viaje más duro es la cabina llena hacia arriba o la vacía hacia abajo. El punto es su contrapeso. Fuera de la franja verde el cable resbala con algunas cargas; allí la línea vale para un ascensor con el cable sujeto."
+      },
+      "play": {
+        "title": "Cabina contra contrapeso",
+        "hint": "Suba vacío, luego baje vacío y mire el contador. Después haga lo mismo con la cabina llena. Al final, quite el contrapeso.",
+        "caption": "Cada figura representa 80 kg. Después de cada viaje el ascensor sigue en el otro sentido y el contador sigue contando. Otro contrapeso lo pone a cero. Un signo menos significa que vuelve electricidad. El viaje se dibuja más rápido de lo que se calcula: el real dura 25 segundos.",
+        "empty": "Vacío",
+        "level": "Mismo peso",
+        "full": "Lleno",
+        "load": "Gente",
+        "load_hint": "Todos juntos, en kilogramos. Este ascensor no puede llevar más de 800 kg. En la marca, la cabina pesa lo mismo que el contrapeso habitual.",
+        "weight": "Contrapeso",
+        "weight_hint": "La cabina vacía pesa 1000 kg. La marca de 1360 kg es la cabina y el 45 % de la carga permitida. Con 0 no cuelga nada del otro extremo.",
+        "way": "Viaje",
+        "up": "subir",
+        "down": "bajar",
+        "ride_tile": "Este viaje",
+        "round_tile": "Ida y vuelta",
+        "drum_tile": "Potencia sin contrapeso, con un tambor",
+        "worst_tile": "Viaje más duro",
+        "grip_tile": "Agarre del cable, usado",
+        "grip_note": "demasiado, resbala",
+        "status": {
+          "none": "Sin contrapeso, nada tira del otro extremo. La rueda no tiene agarre y el cable resbala.",
+          "light": "El contrapeso es demasiado ligero: al arrancar, la cabina tira del cable {{ratio}} veces más fuerte, y este resbala. Con esta carga, el modelo necesita al menos {{kg}} kg.",
+          "heavy": "El contrapeso es demasiado pesado: al arrancar tira del cable {{ratio}} veces lo que la cabina, y el cable resbala. Con esta carga, el modelo admite como mucho {{kg}} kg.",
+          "idle": "Un lado pesa {{kg}} kg más. Eso cubre justo el rozamiento, y el motor no tiene casi nada que hacer.",
+          "even": "Los dos lados pesan lo mismo. El motor solo vence el rozamiento y toma {{kw}} kW.",
+          "gives_up": "El contrapeso pesa {{kg}} kg más y sube la cabina. El motor frena y devuelve {{kw}} kW.",
+          "gives_down": "La cabina pesa {{kg}} kg más y baja. El motor frena y devuelve {{kw}} kW.",
+          "friction": "El lado más pesado baja, pero {{kg}} kg más no bastan para el rozamiento. El motor ayuda y toma {{kw}} kW.",
+          "takes_up": "La cabina pesa {{kg}} kg más que el contrapeso. El motor sube esa diferencia y toma {{kw}} kW.",
+          "takes_down": "El contrapeso pesa {{kg}} kg más y tiene que subir. El motor lo levanta y toma {{kw}} kW."
+        }
+      },
+      "sweet": {
+        "answer": "Para que el motor no tenga que levantar todo el ascensor, sino solo la diferencia. Con la cabina llena toma al subir 6,4 kW en el modelo. Si la misma cabina colgara de un tambor sin contrapeso, serían 23,0 kW. Además, el contrapeso tensa el cable: sin ese tirón, la rueda no tendría agarre.",
+        "back": "El contrapeso pesa lo mismo que la cabina con 360 kg de gente. Con menos de 280 kg dentro, la sube incluso contra el rozamiento. Entonces el motor frena y se convierte en generador; vacío devuelve 2,2 kW. No es un regalo: al bajar, el motor tuvo que levantar el contrapeso, con 5,4 kW. De esa electricidad vuelve en el modelo el 41 %.",
+        "half": "El viaje más duro exige lo mínimo cuando el contrapeso equilibra la cabina y la mitad de la carga permitida. Aquí son 1400 kg, y 5,9 kW bastan para cualquier viaje. Lo habitual es la cabina y entre el 40 y el 50 % de la carga.",
+        "grip": "El cable no está sujeto a la rueda, solo descansa en una ranura en forma de cuña. Si un lado tira mucho más fuerte que el otro, resbala. En el modelo agarra con cualquier carga si el contrapeso pesa entre unos 1080 y 1670 kg. Los 1360 kg quedan bien en medio.",
+        "honest": "La electricidad vuelve al edificio solo si el accionamiento está hecho para ello. Si no, se convierte en calor en una resistencia. La luz y el control gastan electricidad también con el ascensor parado; la página no lo cuenta.",
+        "link_recuperation": "También un coche puede recuperar electricidad al frenar:",
+        "link_crane": "También la grúa torre tiene un contrapeso pensado para media carga:"
+      },
+      "model": {
+        "intro": "La cabina cuelga de un lado de la rueda y el contrapeso del otro. Cuando el ascensor se mueve, un lado sube tan rápido como baja el otro.",
+        "power": "Arriba está la fuerza con que el motor debe tirar del cable cuando la cabina sube: la diferencia entre los dos lados y el rozamiento. Abajo está la electricidad correspondiente. Si F es menor que cero, el motor frena y devuelve electricidad. Al bajar, la cabina y el contrapeso cambian de lugar en la fórmula.",
+        "power_numbers": "El ascensor de la página: cabina 1000 kg, carga permitida 800 kg, contrapeso 1360 kg, 1 m por segundo. Vacía, a la cabina le faltan 360 kg. Al subir, el motor devuelve 2,2 kW; al bajar, toma 5,4 kW.",
+        "fitted": "El rozamiento y el rendimiento no se midieron en este ascensor. Se han elegido para que coincidan con dos medidas de uno más grande: vacío y bajando tomaba 23 kW, vacío y subiendo devolvía 9,0 kW. Otro ascensor tiene otras pérdidas.",
+        "grip": "Cuántas veces más fuerte puede tirar un lado del cable que el otro antes de que resbale. La ranura aprieta el cable y convierte el pequeño coeficiente de rozamiento μ en otro mayor, f.",
+        "start": "Al arrancar y al parar la diferencia crece: el lado más pesado tira más que su peso, y el más ligero, menos.",
+        "grip_numbers": "La ranura aguanta 2,04 veces. Vacío, al parar, el contrapeso tira 1,66 veces lo que la cabina; eso aguanta. El coeficiente de 0,1 es prudente a propósito, un cable real seguramente aguantaría más.",
+        "link_capstan": "La misma fórmula sujeta un barco a un bolardo:"
+      },
+      "computed": {
+        "how": "La página calcula con fórmulas, sin pasos de tiempo: el ascensor recorre los 25 m enteros a la misma velocidad, y su potencia no cambia.",
+        "energy": "La electricidad de un viaje: potencia por duración. 3600 julios son un vatio hora.",
+        "sources": "La cabina, la carga, el contrapeso, la velocidad y la ranura proceden de un ejemplo de cálculo para ingenieros de ascensores de 2019; las dos medidas, de un artículo sobre la energía que usan los ascensores.",
+        "left_out": "Se omite: la electricidad para arrancar, que en parte vuelve al parar; el peso de los cables, aquí 57 kg, que durante el viaje pasa de un lado al otro; puertas, luz y control; los ascensores hidráulicos. La página no es un cálculo para un ascensor real."
+      },
+      "symbols": {
+        "F": "fuerza con que el motor tira del cable",
+        "P": "masa de la cabina vacía, 1000 kg",
+        "m": "masa de la gente",
+        "W": "masa del contrapeso",
+        "rho": "rozamiento como parte de la carga permitida, 0,1",
+        "Q": "carga permitida, 800 kg",
+        "g": "aceleración de la gravedad, 9,81 m/s²",
+        "N": "potencia eléctrica del motor",
+        "v": "velocidad del ascensor, 1 m/s",
+        "eta": "rendimiento del motor y la electrónica, 0,8",
+        "T1": "tirón del cable en el lado más pesado",
+        "T2": "tirón del cable en el lado más ligero",
+        "f": "coeficiente de rozamiento del cable en la ranura, 0,29",
+        "alpha": "ángulo en que el cable toca la rueda, 2,44 rad o 140°",
+        "mu": "coeficiente de rozamiento del cable sobre la rueda, 0,1",
+        "gamma": "ángulo de la ranura en cuña, 40°",
+        "M1": "masa del lado más pesado",
+        "M2": "masa del lado más ligero",
+        "a": "aceleración al arrancar, una décima parte de g",
+        "E": "energía de un viaje",
+        "H": "altura del viaje, 25 m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "liftweight": {
+          "grip": {
+            "title": "La ranura aguanta 2,04 veces",
+            "setting": "El contrapeso habitual, 1360 kg.",
+            "reads": "Cuánto más fuerte puede tirar un lado que el otro.",
+            "why": "Comprueba la ranura, el coeficiente de rozamiento y el ángulo de contacto con el ejemplo de cálculo del que procede el ascensor."
+          },
+          "stop": {
+            "title": "Lleno, bajando y frenado: 1,67",
+            "setting": "800 kg de gente, contrapeso 1360 kg, bajando.",
+            "reads": "Cuánto más fuerte tira la cabina que el contrapeso.",
+            "why": "Comprueba lo que añade la parada. La fuente calcula una parada de emergencia, para la que admite como máximo 1,91. Cuenta los cables y frena algo más fuerte, con 1 en vez de 0,98 m/s²; la página obtiene 1,62."
+          },
+          "half": {
+            "title": "Lo mejor, la cabina y media carga: 1400 kg",
+            "setting": "800 kg de gente, contrapeso 1400 kg, subiendo.",
+            "reads": "El contrapeso con el que el viaje más duro exige menos, buscado en pasos de 10 kg.",
+            "why": "Comprueba que la cabina llena hacia arriba y la vacía hacia abajo resultan igual de duras cuando el contrapeso está en el medio."
+          },
+          "up": {
+            "title": "Un ascensor medido, vacío y subiendo: −9,0 kW",
+            "setting": "Vacío, contrapeso 1336 kg, subiendo: como en el ascensor medido, la cabina y el 42 % de la carga.",
+            "reads": "La potencia de la página por 4,5.",
+            "why": "Con esta medida y la siguiente quedan fijados el rozamiento y el rendimiento. El caso muestra, pues, que ambos encajan, y no es una predicción.",
+            "step": "El ascensor medido lleva 1800 en vez de 800 kg y va a 2 en vez de 1 m/s. Con las mismas proporciones, la potencia crece con ambos, en total 4,5 veces."
+          },
+          "down": {
+            "title": "El mismo ascensor, vacío y bajando: 23 kW",
+            "setting": "Vacío, contrapeso 1336 kg, bajando.",
+            "reads": "La potencia de la página por 4,5.",
+            "why": "La segunda medida que fija el rozamiento y el rendimiento. Las dos medidas están redondeadas.",
+            "step": "De nuevo 4,5 veces, por la mayor carga permitida y el doble de velocidad."
+          },
+          "even": {
+            "title": "Mismo peso: solo rozamiento, 981 W",
+            "setting": "360 kg de gente, contrapeso 1360 kg.",
+            "reads": "Lo que toma el motor.",
+            "why": "Comprueba que los dos lados se anulan y solo queda el rozamiento, como lo describe la fuente.",
+            "step": "El rozamiento es el peso de 80 kg, 785 N. A 1 m/s son 785 W, que divididos por el rendimiento de 0,8 dan 981 W."
+          }
+        }
+      },
+      "symbols": {
+        "liftweight_P": "masa de la cabina vacía, 1000 kg",
+        "liftweight_Q": "carga permitida, 800 kg",
+        "liftweight_W": "masa del contrapeso",
+        "liftweight_rho": "rozamiento como parte de la carga permitida, 0,1",
+        "liftweight_g": "aceleración de la gravedad, 9,81 m/s²",
+        "liftweight_v": "velocidad del ascensor, 1 m/s",
+        "liftweight_eta": "rendimiento del motor y la electrónica, 0,8",
+        "liftweight_N": "potencia eléctrica del motor",
+        "liftweight_f": "coeficiente de rozamiento del cable en la ranura, 0,29",
+        "liftweight_alpha": "ángulo en que el cable toca la rueda, 2,44 rad o 140°",
+        "liftweight_mu": "coeficiente de rozamiento del cable sobre la rueda, 0,1",
+        "liftweight_gamma": "ángulo de la ranura en cuña, 40°",
+        "liftweight_T1": "tirón del cable en el lado más pesado",
+        "liftweight_T2": "tirón del cable en el lado más ligero",
+        "liftweight_a": "aceleración al arrancar, una décima parte de g"
+      }
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "fleajump": {
+      "names": {
+        "spring": "avec ressort",
+        "muscle": "muscles seuls"
+      },
+      "view_flight": "Les trajectoires de deux puces, l’une avec ressort, l’autre avec ses seuls muscles",
+      "view_push": "Deux puces qui poussent sur le sol, agrandies, vues de côté",
+      "view_chart": "La vitesse au décollage selon la longueur de la poussée",
+      "chart": {
+        "speed": "Vitesse au décollage en m/s",
+        "push": "Longueur de la poussée en mm"
+      },
+      "at": {
+        "two": "Deux puces aux pattes et aux muscles identiques font un concours de saut. Toutes deux poussent sur le sol sur moins d’un millimètre, puis leurs pattes sont tendues.",
+        "guess": "L’une saute à la seule force de ses muscles. L’autre laisse d’abord ses muscles armer tranquillement un ressort, puis le déclenche. Laquelle va le plus loin, et de combien ?"
+      },
+      "play": {
+        "title": "Deux puces sautent",
+        "hint": "Devinez d’abord laquelle ira le plus loin, puis lancez le saut. Allongez ensuite la poussée jusqu’à ce que la puce sans ressort suive.",
+        "caption": "Les deux sauts à la même échelle, au ralenti. Les puces sont dessinées beaucoup trop grandes.",
+        "push_caption": "La poussée, encore bien plus ralentie et dessinée ici à la verticale. Le point dans la puce montre combien de travail le ressort contient. Dessous, la durée de la poussée.",
+        "chart_caption": "À l’horizontale : la vitesse avec ressort. En montant : le maximum des muscles seuls. À l’anneau, elles sont égales. Les points montrent votre réglage.",
+        "push": "Longueur de la poussée",
+        "push_hint": "Le chemin du corps tant que les pieds touchent le sol. 0,91 mm découle de 1,3 m/s et de 1,4 ms, mesurés sur des puces de hérisson.",
+        "speed": "Vitesse au décollage avec ressort",
+        "speed_hint": "Les puces de hérisson décollent à 1,3 m/s en moyenne ; on a mesuré de 0,9 à 1,85 m/s.",
+        "load": "Temps pour armer le ressort",
+        "load_hint": "Nous n’avons pas trouvé combien de temps une puce y met. Les 100 ms sont supposées.",
+        "muscle": "Puissance maximale des muscles",
+        "muscle_hint": "Par kilogramme de muscle. Les maxima mesurés chez différents animaux vont de 100 à 500 W/kg.",
+        "share": "Part des muscles du saut dans le corps",
+        "share_hint": "15 % est une estimation pour les mantes religieuses. Pour les puces, nous n’avons pas trouvé de valeur.",
+        "angle": "Angle de décollage",
+        "angle_hint": "Mesuré depuis le sol. Chez les puces de hérisson, 39° en moyenne ; à 90°, le saut monte tout droit.",
+        "mass": "Masse de la puce",
+        "mass_hint": "Elle ne compte ici que pour l’air, qui freine davantage une puce légère. Dans le modèle, les plus lourdes ont la même forme.",
+        "air": "Avec air",
+        "air_hint": "Désactivé, les deux volent comme dans le vide.",
+        "push_tile": "Durée de la poussée avec ressort",
+        "direct_tile": "Puissance musculaire requise sans ressort pour cette vitesse",
+        "load_tile": "Puissance musculaire requise pour armer",
+        "alone_tile": "Vitesse maximale avec les seuls muscles",
+        "range_tile": "Distance avec ressort",
+        "range_alone_tile": "Distance avec les seuls muscles",
+        "height_tile": "Hauteur avec ressort",
+        "height_alone_tile": "Hauteur avec les seuls muscles",
+        "lengths_note": "{{lengths}} fois sa longueur",
+        "left_note": "{{share}} % de la hauteur sans air",
+        "status": {
+          "before": "Mêmes pattes, mêmes muscles, mais une seule a un ressort. Laquelle ira le plus loin ?",
+          "load": "Les muscles arment le ressort, l’autre puce attend.",
+          "push": "Toutes deux poussent sur le sol.",
+          "flight": "Toutes deux ont décollé.",
+          "with": "Avec ressort {{spring}} m/s, avec les seuls muscles {{muscle}} m/s au plus : la poussée est trop courte pour les muscles.",
+          "without": "Ici, pas besoin de ressort : les muscles seuls atteignent jusqu’à {{muscle}} m/s, avec ressort c’est {{spring}} m/s.",
+          "short": "En {{load}} ms, le ressort n’est pas assez armé : il faudrait {{need}} W/kg, les muscles donnent {{most}} W/kg au plus. Le saut avec ressort montré ici est alors impossible."
+        }
+      },
+      "sweet": {
+        "answer": "Elle prend son temps avant de partir. La poussée ne dure que 1,4 ms. Si les muscles devaient fournir tout le travail pendant ce temps, il leur faudrait dans le modèle environ 4000 W/kg, huit fois leur maximum. S’ils arment d’abord un ressort pendant 100 ms, 56 W/kg suffisent. Le ressort rend ensuite ce travail environ soixante-dix fois plus vite.",
+        "energy": "Ce n’est pas le travail qui manque aux muscles, seulement le temps. Une étude de 1967 a trouvé chez la puce du lapin : un saut demande 0,225 µJ, et les deux muscles du saut peuvent fournir ensemble 0,39 µJ. Le ressort est un coussinet de résiline, une protéine caoutchouteuse, un de chaque côté. À eux deux, ils pourraient emmagasiner 0,8 µJ.",
+        "lengths": "On dit souvent que les puces sautent deux cents fois leur longueur. Pour les puces de hérisson mesurées, le modèle donne moins : 14,0 cm ou 78 fois leur longueur à la vitesse moyenne, 136 à la plus élevée, 1,85 m/s. Sans air, ce serait alors 190.",
+        "bow": "Avec un arc et une flèche, les humains font de même : tendre lentement, lâcher vite :"
+      },
+      "model": {
+        "intro": "Un sauteur ne gagne de la vitesse que tant qu’il pousse sur le sol. Ensuite, la pesanteur et l’air le freinent. Chez la puce, ce chemin mesure moins d’un millimètre. Le modèle suppose que le ressort pousse avec la même force tout du long.",
+        "time": "Quand la poussée est uniforme, la vitesse moyenne vaut la moitié de la vitesse finale. Avec les valeurs de départ, la poussée dure 1,4 ms et la puce accélère environ 95 fois plus qu’en chute libre.",
+        "power": "Le travail du saut, réparti sur les muscles du saut et sur le temps dont ils disposent. Plus ce temps est court, plus il faut de puissance. En 1,4 ms, ce serait environ 4000 W/kg avec les valeurs de départ.",
+        "load": "La même formule vaut quand on arme le ressort. Le temps y est bien plus long et la puissance baisse d’autant. Que rien ne se perde en armant et en relâchant est une hypothèse.",
+        "alone": "Et sans ressort ? Le modèle laisse les muscles donner leur puissance maximale dès le premier instant. C’est généreux, car à l’arrêt il faudrait pour cela une force sans limite.",
+        "cube_root": "C’est le maximum des muscles seuls. Avec les valeurs de départ, 0,59 m/s, soit 45 % de la vitesse avec ressort. La racine cubique rend le gain difficile : pour doubler la vitesse, la poussée doit être huit fois plus longue.",
+        "enough": "À partir de cette longueur de poussée, les muscles n’ont plus besoin de ressort. Avec les valeurs de départ, c’est 9,8 mm. De longues pattes donnent du temps aux muscles.",
+        "real": "La puissance d’un muscle de puce est ici supposée, non mesurée. Le résultat change peu : même avec 1200 W/kg, une valeur maximale chez les vertébrés, ce ne serait que 0,79 m/s. Chez la vraie puce, le ressort ne pousse pas uniformément : l’accélération monte puis retombe. La force arrive aux pieds par les pattes, qui servent de leviers.",
+        "scaling_link": "Que la taille décide de la construction du corps, cette autre exposition le montre aussi :"
+      },
+      "computed": {
+        "push": "La poussée et l’armement sont donnés par les formules du contexte mathématique ; ils ne demandent aucun pas de temps. Le vol est calculé pas à pas, 200 pas par saut, avec la méthode de Runge et Kutta.",
+        "flight": "Voici comment la vitesse change en vol : la pesanteur tire vers le bas et l’air freine avec le carré de la vitesse, toujours contre la direction du vol.",
+        "drag": "Le freinage de l’air vient d’une expérience de 1979 qui lançait des puces à la verticale avec un canon à ressort : à une vitesse qui suffirait pour 1 m sans air, une puce de 0,4 mg ne montait qu’à environ 0,4 m. Avec les valeurs de départ, l’air enlève dans le modèle 17 % de la distance et 10 % de la hauteur.",
+        "sources": "La vitesse, la durée, l’angle, la masse et la longueur de départ sont des moyennes de puces de hérisson, tirées d’une étude de 2011 et mesurées sur des images à haute vitesse. Des études de 1967 et de 1979, nous n’avons lu que les résumés.",
+        "left_out": "Sont laissés de côté : le poids pendant la poussée (pour la puce sans ressort, au plus 5 % du travail avec les valeurs de départ), les pertes dans le ressort et les pattes, les culbutes en vol, le vent et l’atterrissage."
+      },
+      "symbols": {
+        "t": "durée de la poussée",
+        "s": "longueur de la poussée",
+        "v": "vitesse au décollage",
+        "p": "puissance requise par kilogramme de muscle du saut",
+        "phi": "part des muscles du saut dans la masse du corps",
+        "vM": "vitesse maximale avec les seuls muscles",
+        "P": "puissance maximale par kilogramme de muscle",
+        "g": "accélération de la pesanteur",
+        "k": "freinage de l’air, selon la masse et la forme",
+        "t_any": "temps disponible : celui de la poussée ou de l’armement",
+        "s_enough": "longueur de poussée à partir de laquelle aucun ressort n’est nécessaire",
+        "u": "vitesse en vol, avec sa direction",
+        "t_flight": "temps depuis le décollage"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fleajump_t": "durée de la poussée",
+        "fleajump_s": "longueur de la poussée",
+        "fleajump_v": "vitesse au décollage",
+        "fleajump_p": "puissance requise par kilogramme de muscle du saut",
+        "fleajump_phi": "part des muscles du saut dans la masse du corps",
+        "fleajump_vM": "vitesse maximale avec les seuls muscles",
+        "fleajump_P": "puissance maximale par kilogramme de muscle",
+        "fleajump_g": "accélération de la pesanteur",
+        "fleajump_k": "freinage de l’air, selon la masse et la forme",
+        "fleajump_R": "longueur du saut sans air",
+        "fleajump_theta": "angle de décollage",
+        "fleajump_eta": "part de la hauteur que l’air laisse",
+        "fleajump_h": "hauteur du saut dans l’air"
+      },
+      "cases": {
+        "fleajump": {
+          "push_time": {
+            "title": "La poussée de la puce du lapin : 0,75 ms",
+            "setting": "La poussée mesure 0,37 mm, la vitesse finale est de 1 m/s.",
+            "reads": "Quand la poussée est uniforme, la vitesse moyenne vaut la moitié de la vitesse finale.",
+            "why": "Vérifie la durée de la poussée. La source donne 0,5 mm en 1,0 ms, soit 1 m/s, et 0,37 mm en 0,75 ms. À 1 m/s, 0,37 mm prend 0,74 ms : la source a arrondi."
+          },
+          "range": {
+            "title": "Le saut moyen de la puce de hérisson : 169 mm",
+            "setting": "1,3 m/s à 39°, sans air.",
+            "reads": "La portée d’une parabole sur un sol plat.",
+            "why": "Vérifie le vol sans air. La source aussi a calculé cette distance sans la mesurer, en laissant l’air de côté. À la main : 1,3² · sin 78° / 9,81 = 0,169 m."
+          },
+          "air_left": {
+            "title": "L’air laisse 0,8 de la hauteur",
+            "setting": "Tout droit vers le haut à 1,55 m/s, une puce de 0,4 mg.",
+            "reads": "La hauteur dans l’air, divisée par la hauteur sans air.",
+            "why": "Vérifie la résistance de l’air pour un saut d’environ 0,1 m. Elle a été réglée sur une autre phrase de la même source, celle sur 0,4 m au lieu de 1 m. Sans air, ce serait ici 0,122 m ; avec air, il en reste 0,81."
+          },
+          "straight_up": {
+            "title": "Tout droit vers le haut : 0,0757 m",
+            "setting": "La puce de la page, 1,3 m/s, 90°, avec air.",
+            "reads": "Si le saut est exactement vertical, il existe une formule fermée pour la hauteur.",
+            "why": "Vérifie les 200 pas du vol. La page trouve la même hauteur sans utiliser la formule."
+          },
+          "mantis": {
+            "title": "Sauter sans ressort : la mante religieuse",
+            "setting": "68 W/kg, 15 % de muscles du saut, une poussée de 9,1 mm : les plus jeunes animaux de l’étude.",
+            "reads": "La racine cubique de trois fois la part de muscle, la puissance et le chemin.",
+            "why": "Vérifie que notre calcul s’accorde avec celui de l’étude, sur des animaux qui sautent sans ressort. Cela ne confirme pas le modèle : la puissance et le chemin sont eux-mêmes calculés à partir des 0,66 m/s en 20,7 ms mesurés, le chemin avec le modèle. On obtient 0,653 m/s, car les valeurs sont des moyennes sur plusieurs animaux."
+          },
+          "power": {
+            "title": "Ce que la poussée demanderait aux muscles : 4024 W/kg",
+            "setting": "Le départ de la page : 1,3 m/s après 1,4 ms, 15 % de muscles du saut.",
+            "reads": "L’énergie de mouvement par kilogramme de puce, divisée par le temps et par la part des muscles.",
+            "why": "Vérifie le chiffre dont parle la page. À la main : 0,845 J/kg en 1,4 ms, sur 15 % de la masse, font 4024 W/kg. Les muscles donnent au plus de 100 à 500 W/kg.",
+            "step": "La vitesse et la durée ont été mesurées sur des puces de hérisson. La part des muscles vient des mantes. La puissance en découle : travail divisé par temps."
+          }
+        }
+      }
+    }
+  }
+}

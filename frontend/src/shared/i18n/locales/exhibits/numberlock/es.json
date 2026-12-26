@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "numberlock": {
+      "view_lock": "El candado de combinación: discos con muescas uno al lado del otro y, encima, el cerrojo con sus dientes",
+      "view_chart": "Probabilidad de haber encontrado el número tras tantos intentos, para los dos candados",
+      "at": {
+        "lock": "En el eje del candado hay discos, cada uno con una muesca en un lugar distinto. Sobre ellos descansa un cerrojo con dientes. Solo cuando todas las muescas están a la vez bajo los dientes, el cerrojo se hunde y el candado queda abierto.",
+        "here": "Gire las ruedas a mano o deje que una máquina pruebe todos los números por orden. Luego tome un candado que dice de cada rueda si está bien puesta."
+      },
+      "play": {
+        "title": "Girar y probar",
+        "hint": "Cada par de flechas gira una rueda. Ponga en marcha la máquina y probará un número tras otro, a cámara rápida. El dado sortea un número nuevo.",
+        "draw": "Número nuevo",
+        "up": "Rueda {{wheel}} adelante",
+        "down": "Rueda {{wheel}} atrás",
+        "way": "El candado responde",
+        "ways": {
+          "whole": "por todas a la vez",
+          "wheels": "por cada rueda"
+        },
+        "way_hint": {
+          "whole": "Solo dice «abierto» o «cerrado», como un candado ideal.",
+          "wheels": "Un candado imaginado: bajo cada rueda bien puesta aparece una marca."
+        },
+        "housing": "Caja",
+        "housings": {
+          "glass": "transparente",
+          "shut": "cerrada"
+        },
+        "wheels": "Ruedas",
+        "wheels_hint": "Cuántos discos con muesca hay en el eje.",
+        "positions": "Posiciones por rueda",
+        "positions_hint": "En maletas y bicicletas suelen ser diez cifras. La marca en 40: solo tantas se distinguen en algunas cerraduras de caja fuerte con 100 divisiones.",
+        "try_s": "Tiempo por intento",
+        "try_hint": "Una suposición, no una medida. Los tiempos de abajo crecen en proporción.",
+        "settings": "números posibles",
+        "bits": "preguntas de sí o no en el número",
+        "whole_mean": "intentos de media, todas a la vez",
+        "whole_time": "eso tarda",
+        "wheels_mean": "intentos de media, rueda a rueda",
+        "wheels_time": "eso tarda, rueda a rueda",
+        "safe_most": "caja fuerte según Blaze, como máximo",
+        "units": {
+          "s": "s",
+          "min": "min",
+          "h": "h",
+          "days": "días",
+          "years": "años",
+          "million": "millones"
+        },
+        "caption": "Los discos están puestos uno al lado del otro; en el candado van uno detrás de otro. Una raya indica una rueda entre dos números; un punto, una que gira demasiado rápido.",
+        "caption_shut": "Desde fuera solo se ven los números y si el cerrojo se ha hundido.",
+        "caption_wide": "Las muescas están dibujadas más anchas de lo que son.",
+        "status": {
+          "no": "Cerrado. Este candado no dice nada más.",
+          "told": "Cerrado. El candado revela: están bien {{right}} de {{all}} ruedas.",
+          "open": "Abierto: las {{all}} muescas están bajo los dientes.",
+          "trying": "Intento {{tries}} de {{most}} como máximo: cerrado.",
+          "found": "Abierto en el intento {{tries}}. La media de todos los números es {{mean}}; el máximo, {{most}}."
+        }
+      },
+      "scene": {
+        "open": "abierto",
+        "closed": "cerrado"
+      },
+      "chart": {
+        "tries": "intentos",
+        "whole": "todas a la vez",
+        "wheels": "rueda a rueda",
+        "caption": "Probabilidad de haber encontrado un número sorteado tras tantos intentos. Cada paso a la derecha multiplica los intentos por diez o más; el punto es la máquina."
+      },
+      "model": {
+        "intro": "El candado no compara cifras. Comprueba una sola cosa: si en la fila de discos hay una muesca bajo cada diente. Con un candado ideal, quien no tiene el número solo puede probarlos todos.",
+        "settings": "Cada rueda más multiplica los números posibles: cuatro ruedas con diez cifras tienen 10 000.",
+        "mean": "Un número sorteado puede estar con igual probabilidad en cualquier lugar del orden. Por eso, de media hace falta algo más de la mitad de los intentos: 5000,5 de 10 000. Suponiendo 2 s por intento, son 2,8 h.",
+        "told_intro": "Ahora, el candado imaginado que responde por cada rueda. Se puede dejar lista una rueda tras otra.",
+        "told": "Las ruedas ya no se multiplican, se suman: 40 intentos como máximo, 22 de media. A 2 s por intento, son 44 s.",
+        "bits": "Tantas preguntas de sí o no hay en el número si todos son igual de probables: 13,3 con cuatro cifras. Un «no» del candado entero no responde casi ninguna, pues solo tacha uno de los 10 000 números.",
+        "real": "Los candados mecánicos reales están en medio. Matt Blaze explica por qué en su trabajo sobre cerraduras de cajas fuertes: ningún disco es perfectamente redondo y toda pieza tiene algo de holgura. Así, la cerradura revela un poco de cada rueda. Para una cerradura común de caja fuerte da un límite:",
+        "safe": "Según Blaze, bastan como máximo estos intentos si cada rueda se delata y solo queda por saber qué número corresponde a qué rueda. Con 3 ruedas de 66 posiciones distinguibles son 203 en vez de 287 496.",
+        "history": "Los candados de combinación son antiguos: el más antiguo que se conoce fue enterrado con una mujer en Atenas en la época imperial romana y tenía dos diales. El ingeniero al-Yazari describió uno en su libro de máquinas en 1206."
+      },
+      "computed": {
+        "steps": "El número se sortea rueda a rueda, con todas las cifras igual de probables. La máquina cuenta desde cero o, en el candado que delata cada rueda, ajusta una tras otra. Las probabilidades están contadas, no simuladas.",
+        "chance": "La probabilidad de haber terminado tras k intentos: arriba, todas las ruedas a la vez; abajo, rueda a rueda. Ahí se cuentan los números cuyos intentos en cada rueda suman como máximo k.",
+        "numbers": "Tras 40 intentos, el candado que delata cada rueda está abierto con seguridad. El otro lo está entonces con una probabilidad del 0,4 %.",
+        "left_out": "No se incluye la holgura de las muescas: una rueda real también vale si queda justo al lado. Por eso una cerradura de caja fuerte con 100 divisiones y tres ruedas tiene a veces solo 64 000 números en vez de 1 000 000. Tampoco se incluye que la gente no sortea sus números, ni cómo se delata una cerradura real."
+      },
+      "sweet": {
+        "answer": "El candado no sabe su número. El número está en la posición de las muescas, y el candado solo comprueba si todas están a la vez bajo el cerrojo.",
+        "silence": "Su fuerza está en lo poco que dice. Tres ruedas bien de cuatro reciben la misma respuesta que ninguna. Por eso las ruedas se multiplican. Si un candado dice algo de cada rueda, solo se suman: una quinta rueda no añade entonces 90 000 números, sino 10 intentos.",
+        "table": {
+          "caption": "Intentos necesarios como máximo, con diez cifras por rueda",
+          "wheels": "ruedas",
+          "whole": "todas a la vez",
+          "each": "rueda a rueda"
+        },
+        "elsewhere": "Un candado mecánico no puede callar del todo: las pequeñas imprecisiones siempre revelan algo. Los buenos revelan menos.",
+        "lock_link": "También aquí todo tiene que encajar a la vez, pero lo comprueba una llave:",
+        "zero_link": "Lo poco que puede revelar una respuesta se ve en:"
+      },
+      "symbols": {
+        "K": "cantidad de números posibles",
+        "M": "posiciones por rueda",
+        "N": "cantidad de ruedas",
+        "mean": "intentos de media, todas las ruedas a la vez",
+        "told": "intentos de media, rueda a rueda",
+        "most": "intentos como máximo, rueda a rueda",
+        "H": "preguntas de sí o no en el número",
+        "safe": "intentos como máximo en una caja fuerte, según Blaze",
+        "P": "probabilidad tras k intentos, todas a la vez",
+        "Pr": "probabilidad tras k intentos, rueda a rueda",
+        "k": "cantidad de intentos",
+        "A": "cuántos números necesitan exactamente s intentos, rueda a rueda"
+      }
+    },
+    "checks": {
+      "cases": {
+        "numberlock": {
+          "million": {
+            "title": "Una cerradura de caja fuerte con tres números",
+            "setting": "3 ruedas, 100 posiciones.",
+            "reads": "Cantidad de números posibles.",
+            "why": "Comprueba la multiplicación con la cifra publicada: 1 000 000."
+          },
+          "coarse": {
+            "title": "La misma cerradura, menos precisa",
+            "setting": "3 ruedas, 40 posiciones distinguibles.",
+            "reads": "Cantidad de números posibles.",
+            "why": "Comprueba con la cifra publicada para una cerradura que también se abre con las divisiones vecinas: 64 000."
+          },
+          "told": {
+            "title": "Cuando cada rueda se delata",
+            "setting": "3 ruedas, 66 posiciones.",
+            "reads": "Intentos como máximo en una caja fuerte.",
+            "why": "Comprueba el límite con el ejemplo numérico de Blaze: 203."
+          },
+          "bits": {
+            "title": "Las preguntas en cuatro cifras",
+            "setting": "4 ruedas, 10 posiciones.",
+            "reads": "Preguntas de sí o no en el número.",
+            "why": "Comprueba el logaritmo con la fórmula para contraseñas aleatorias: 13,29 bit."
+          },
+          "mean_whole": {
+            "title": "Todas a la vez, de media",
+            "setting": "4 ruedas, 10 posiciones, una respuesta para todas.",
+            "reads": "Media de intentos.",
+            "why": "Comprueba las probabilidades contadas con la media de la distribución uniforme: 5000,5.",
+            "step": "El intento acertado es cualquiera de 1 a 10 000, todos con igual frecuencia. La fuente da como media (a + b)/2, aquí 10 001/2."
+          },
+          "mean_wheels": {
+            "title": "Rueda a rueda, de media",
+            "setting": "4 ruedas, 10 posiciones, una respuesta para cada una.",
+            "reads": "Media de intentos.",
+            "why": "Comprueba las probabilidades contadas con cuatro medias: 22.",
+            "step": "Cada rueda necesita de 1 a 10 intentos, todos con igual frecuencia: según la fórmula de la fuente, 5,5 de media. Cuatro ruedas seguidas necesitan cuatro veces más."
+          }
+        }
+      },
+      "symbols": {
+        "numberlock_K": "cantidad de números posibles",
+        "numberlock_M": "posiciones por rueda",
+        "numberlock_N": "cantidad de ruedas",
+        "numberlock_a": "menor cantidad de intentos",
+        "numberlock_b": "mayor cantidad de intentos",
+        "numberlock_ns": "intentos como máximo en una caja fuerte",
+        "numberlock_H": "preguntas de sí o no en el número",
+        "numberlock_mean": "intentos de media, todas a la vez",
+        "numberlock_told": "intentos de media, rueda a rueda"
+      }
+    }
+  }
+}

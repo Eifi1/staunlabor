@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "rollingshutter": {
+      "view_film": "Una imagen de la película: un paisaje recorrido por franjas oscuras horizontales",
+      "view_time": "La luz a lo largo del tiempo como bandas claras y, en diagonal sobre ellas, cuándo está abierta cada línea de la cámara; a la derecha, lo claras que quedan las líneas",
+      "view_trick": "Cuánta luz le falta a la franja más oscura según el tiempo de exposición: a 10, 20 y 30 ms nada, y entre ellos cada vez menos",
+      "at": {
+        "phone": "Si filma una pantalla con el móvil, a veces corren franjas oscuras por la imagen. A simple vista no se ve nada de ellas.",
+        "here": "Aquí ajusta usted mismo la luz y la cámara. Arriba corre la película; debajo se ve cuándo está encendida la luz y cuándo se expone cada línea de la imagen."
+      },
+      "play": {
+        "title": "Filmar una luz que parpadea",
+        "hint": "Mueva primero un poco la luz: en un múltiplo de la frecuencia de imágenes las franjas están quietas; al lado suben o bajan. Cambie después la exposición.",
+        "clean": "Sin franjas",
+        "light": "Se filma",
+        "lights": {
+          "screen": "Pantalla",
+          "lamp": "Lámpara"
+        },
+        "fps": "Imágenes por segundo",
+        "light_hz": "Luz por segundo",
+        "light_hz_hint": "Cuántas veces llega la luz en un segundo. Una lámpara en la red de 50 Hz llega 100 veces; en la de 60 Hz, 120 veces.",
+        "duty": "Tiempo encendida",
+        "duty_hint": "La parte del tiempo en que la iluminación de la pantalla está encendida. Cuanto menor es, más oscura parece la pantalla. La lámpara no la tiene: su luz crece y decrece. Aquí se apaga del todo dos veces en cada ciclo de la red; una bombilla de filamento solo se oscurece un poco, y sus franjas son mucho más pálidas.",
+        "exposure": "Exposición",
+        "exposure_hint": "Cuánto tiempo recoge luz cada línea, como mucho lo que dura una imagen.",
+        "readout": "Lectura",
+        "readout_hint": "Cuánto después de la primera línea le toca a la última. Los 20 ms del comienzo son supuestos; las cámaras difieren en esto.",
+        "caption_film": "Una imagen de la película. Cada línea está ennegrecida según la luz que le falta frente a la más clara.",
+        "caption_time": "Hacia la derecha, el tiempo; hacia abajo, las líneas. En color: la luz está encendida. En diagonal: cuánto está abierta cada línea, para esta imagen y la siguiente.",
+        "real_time": "La película corre en tiempo real.",
+        "slowed": "La película corre {{times}} veces más despacio, para que aquí nada destelle deprisa.",
+        "stripes_tile": "Franjas en la imagen",
+        "lacking_tile": "Luz que le falta a la más oscura",
+        "passes_tile": "Franjas que pasan por un lugar",
+        "speed_tile": "Velocidad en alturas de imagen",
+        "status": {
+          "none": "No se ven franjas: todas las líneas recogen prácticamente la misma luz, cada una durante {{periods}} períodos.",
+          "part_still": "En la imagen cabe menos de una franja, y está quieta.",
+          "part": "En la imagen cabe menos de una franja: toda la imagen se aclara y se oscurece {{passes}} veces por segundo.",
+          "still": "Las franjas están quietas: de una imagen a otra pasan exactamente {{whole}} períodos de la luz. A la franja más oscura le falta el {{dark}} % de la luz.",
+          "half": "De una imagen a otra las franjas saltan la mitad de su separación. No se puede decir si suben o bajan.",
+          "up": "Las franjas suben. Por cada lugar pasa una {{passes}} veces por segundo. A la más oscura le falta el {{dark}} % de la luz.",
+          "down": "Las franjas bajan. Por cada lugar pasa una {{passes}} veces por segundo. A la más oscura le falta el {{dark}} % de la luz."
+        }
+      },
+      "model": {
+        "light": "Muchas pantallas se atenúan apagando y encendiendo deprisa su iluminación. Cuanto más tiempo está apagada cada vez, más oscura parece la imagen. Algunas lo hacen solo 180 veces por segundo. El ojo suele fundirlo en una luz uniforme.",
+        "camera": "La cámara de un móvil no suele tomar su imagen de una vez. Expone una línea tras otra, de arriba abajo. Así, en la imagen acabada hay, una debajo de otra, líneas de instantes distintos.",
+        "open": "En este instante se abre una línea: se suman el tiempo hasta el comienzo de su imagen y el del camino por la imagen.",
+        "stripes": "Tantas franjas hay en la imagen. Mientras la cámara la lee, la luz llega ese número de veces. La exposición no cambia nada en ello.",
+        "rolling": "También entre dos imágenes pasa tiempo. Si son exactamente períodos enteros de la luz, cada línea encuentra otra vez lo mismo y las franjas no se mueven. Si queda un resto, avanzan ese resto.",
+        "passes": "Tantas veces pasa una franja por un lugar de la imagen. Si el valor es positivo, las franjas suben; si es negativo, bajan. Con 180,5 Hz y 30 imágenes por segundo es 0,5.",
+        "speed": "Tantas alturas de imagen suben las franjas en un segundo. Con los valores del comienzo, una tarda 7,2 s en cruzar toda la imagen.",
+        "moving": "Por la misma razón, una cámara así tuerce lo que se mueve deprisa: una valla junto al coche en marcha sale inclinada y una hélice parece curvada. También ahí cada línea pertenece a otro instante."
+      },
+      "computed": {
+        "solved": "La página calcula con fórmulas cerradas, sin pasos de tiempo. Para 120 líneas determina cuánta luz cae en el tiempo en que la línea está abierta.",
+        "screen": "La luz de la línea más clara y de la más oscura ante una pantalla, medida con la de una que luce siempre. Los períodos enteros cuentan igual para todas las líneas. Solo el resto puede caer en la luz o en la oscuridad.",
+        "lamp": "Lo mismo para la lámpara, cuya luz crece y decrece como el cuadrado de un seno. El más vale para la línea más clara; el menos, para la más oscura. Que la lámpara se apague del todo dos veces en cada ciclo de la red es una suposición. Las lámparas difieren mucho: la luz de una bombilla de filamento baja solo un poco, y sus franjas son mucho más pálidas.",
+        "film": "Si una franja pasara más de 2,5 veces por segundo, la película destellaría. Entonces la página la muestra tantas veces más despacio como haga falta para no pasar de ahí. Las cifras valen siempre para el tiempo real.",
+        "left_out": "Se omiten las pantallas que se encienden ellas mismas línea a línea, como las de tubo y muchas de diodos orgánicos: en ellas el número de franjas es otro. Faltan también la luminiscencia residual, el ruido y las correcciones de una cámara real."
+      },
+      "sweet": {
+        "answer": "La pantalla parpadea de verdad, solo que demasiado deprisa para el ojo. La cámara expone sus líneas una tras otra. Unas atrapan más luz y otras menos, y así un parpadeo en el tiempo se convierte en una franja en la imagen. Si las imágenes no van del todo al compás del parpadeo, las franjas se desplazan.",
+        "exposure": "Desaparecen si cada línea está abierta exactamente un número entero de períodos. Entonces todas ven la misma cantidad de luz y de oscuridad, empiecen cuando empiecen. Con una lámpara en la red de 50 Hz eso es 1/100 s, 1/50 s, etcétera.",
+        "clean": "Con estos tiempos de exposición no hay franjas. La frecuencia de imágenes no influye en ello.",
+        "still": "Una frecuencia de imágenes adecuada solo detiene las franjas. Con 25 imágenes por segundo y luz de 100 Hz están quietas, pero siguen ahí.",
+        "strobe_link": "Lo mismo con una rueda en vez de franjas:",
+        "sampling_link": "Y lo que ocurre si un tono se mide con poca frecuencia:"
+      },
+      "trick": {
+        "lacking": "Luz que falta a la franja más oscura, en %",
+        "exposure": "Exposición en ms",
+        "screen": "Pantalla, medio tiempo",
+        "lamp": "Lámpara en la red",
+        "caption": "Una luz que llega 100 veces por segundo. A 10, 20 y 30 ms no falta nada. A 15 ms falta la mitad ante la pantalla y el 35 % ante la lámpara. Esta lámpara se apaga del todo entre medias."
+      },
+      "time": {
+        "lines": "Líneas, de arriba abajo",
+        "light": "Luz y líneas abiertas",
+        "picture": "Imagen",
+        "axis": "Tiempo en ms"
+      },
+      "symbols": {
+        "t": "instante en que se abre la línea",
+        "k": "número de la imagen, desde 0",
+        "F": "imágenes por segundo",
+        "y": "posición de la línea: 0 arriba, 1 abajo",
+        "T": "tiempo de la primera línea a la última",
+        "n": "número de franjas en la imagen",
+        "f": "cuántas veces llega la luz por segundo",
+        "s": "franjas por segundo en un lugar",
+        "N": "número entero con el que s queda más cerca de cero",
+        "v": "velocidad hacia arriba, en alturas de imagen por segundo",
+        "E": "tiempo de exposición de una línea",
+        "m": "número entero de períodos",
+        "H": "luz de la línea más clara",
+        "h": "luz de la línea más oscura",
+        "x": "tiempo de exposición en períodos de la luz",
+        "r": "resto de la exposición, menor que un período",
+        "D": "parte del tiempo en que la pantalla está encendida"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollingshutter": {
+          "vga": {
+            "title": "4,4 franjas en la imagen",
+            "setting": "Lámpara a 120 Hz, 25 imágenes por segundo, 36,7 ms de la primera línea a la última.",
+            "reads": "La luz por segundo por el tiempo de lectura.",
+            "why": "Comprueba el número de franjas con la cámara que calcula una patente: 480 de 523 líneas forman la imagen."
+          },
+          "cycle": {
+            "title": "Abierta un período entero",
+            "setting": "Lámpara a 100 Hz, exposición de 10 ms.",
+            "reads": "Si la exposición dura un período, a la franja más oscura no le falta nada.",
+            "why": "Comprueba que con esta exposición las franjas desaparecen del todo."
+          },
+          "still": {
+            "title": "Franjas quietas",
+            "setting": "Lámpara a 100 Hz, 25 imágenes por segundo.",
+            "reads": "Si la luz es un múltiplo entero de la frecuencia de imágenes, la velocidad es cero.",
+            "why": "Comprueba que cada imagen muestra las franjas en el mismo lugar. La fuente dice: si se restan dos imágenes así, no queda ninguna franja."
+          },
+          "passes": {
+            "title": "Diez veces por segundo",
+            "setting": "Lámpara a 100 Hz, 30 imágenes por segundo.",
+            "reads": "La menor distancia de la luz a un múltiplo de la frecuencia de imágenes.",
+            "why": "Comprueba cuántas veces pasa una franja por un lugar: 10 veces por segundo.",
+            "step": "La fuente nombra todas las frecuencias que el muestreo no distingue: se suman o se restan múltiplos de la frecuencia de imágenes. De 100 Hz quedan así 10 Hz como menor valor, pues 90 es tres veces 30."
+          },
+          "lamp": {
+            "title": "Franjas oscuras bajo la lámpara",
+            "setting": "Lámpara que se apaga del todo entre medias, a 100 Hz, exposición de 4 ms.",
+            "reads": "Uno menos la razón entre la luz más oscura y la más clara.",
+            "why": "Comprueba cuánto le falta a la franja más oscura: 0,862, es decir, el 86 %.",
+            "step": "La fórmula de la fuente tiene un coseno que cambia de línea en línea entre 1 y −1. Sus dos extremos dan la línea más clara y la más oscura. Su f es la frecuencia de la red, 50 Hz; la luz llega el doble de veces."
+          },
+          "climb": {
+            "title": "Así de rápido suben",
+            "setting": "Pantalla a 180,5 Hz, 30 imágenes por segundo, 20 ms de lectura.",
+            "reads": "El resto por segundo, dividido por el número de franjas en la imagen.",
+            "why": "Comprueba la velocidad: 0,139 alturas de imagen por segundo.",
+            "step": "Según la fuente, la velocidad depende de cuánto avanza la luz en su período entre dos imágenes. Aquí son 6 períodos y un sesentavo. La altura de la imagen mide 3,61 períodos, y esto ocurre 30 veces por segundo."
+          }
+        }
+      },
+      "symbols": {
+        "rollingshutter_f": "cuántas veces llega la luz por segundo",
+        "rollingshutter_F": "imágenes por segundo",
+        "rollingshutter_T": "tiempo de la primera línea a la última",
+        "rollingshutter_n": "número de franjas en la imagen",
+        "rollingshutter_E": "tiempo de exposición de una línea",
+        "rollingshutter_q": "parte de la luz que le falta a la franja más oscura",
+        "rollingshutter_s": "franjas por segundo en un lugar",
+        "rollingshutter_N": "número entero",
+        "rollingshutter_v": "velocidad hacia arriba, en alturas de imagen por segundo",
+        "rollingshutter_a": "mitad del ángulo que recorre la luz durante la exposición"
+      }
+    }
+  }
+}

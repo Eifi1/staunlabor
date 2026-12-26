@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "mpemba": {
+      "at": {
+        "freezer": "Deux verres identiques sont au congélateur, avec autant d’eau dans chacun. L’un a été rempli d’eau chaude, l’autre d’eau froide. Lequel gèle le premier ? Une expérience dit : le chaud. La suivante dit : le froid.",
+        "clocks": "Trois chronomètres tournent. Le premier s’arrête quand l’eau atteint 0 °C, le deuxième à la première glace, le troisième quand tout est glace. « Gelée » peut désigner chacun des trois.",
+        "model": "C’est un modèle calculé, pas le film d’une expérience. Les verres ont la taille de ceux d’une mesure de 2016. La température à laquelle la glace commence est tirée au sort pour chaque verre."
+      },
+      "view_scene": "Deux verres sur de la mousse au congélateur, à gauche celui parti chaud, à droite celui parti froid, leurs températures au-dessous",
+      "view_chart": "Température des deux verres selon le temps, du remplissage jusqu’à ce que tout soit glace",
+      "view_board": "Qui a eu la première glace et qui a gelé entièrement en premier dans les expériences faites",
+      "view_start": "Combien de temps en plus il faut pour geler entièrement que depuis 35 °C, selon la température de départ, pour trois verres",
+      "scene": {
+        "hot": "partie chaude",
+        "cold": "partie froide",
+        "ice": "glace",
+        "caption": "La glace est dessinée comme une couche à partir du haut. Seule sa part est calculée, pas sa forme."
+      },
+      "clocks": {
+        "caption": "Chronomètres, en minutes",
+        "hot": "chaude",
+        "cold": "froide",
+        "winner": "en tête",
+        "zero": "0 °C atteint",
+        "first": "première glace",
+        "solid": "tout en glace"
+      },
+      "chart": {
+        "hours": "heures",
+        "caption": "Un point marque la première glace, un carré la fin du gel. À la première glace, la température saute à 0 °C. La ligne en tirets est l’air du congélateur."
+      },
+      "board": {
+        "caption": "Expériences faites : {{played}}. Première glace dans l’eau chaude : {{first}}. Eau chaude gelée entièrement en premier : {{solid}}."
+      },
+      "start": {
+        "percent": "durée, en % de plus que depuis 35 °C",
+        "celsius": "température de départ, en °C",
+        "lid": "couvercle, isolé",
+        "glass": "ouvert, verre",
+        "foam": "ouvert, isolé",
+        "caption": "Sans surfusion, à −18 °C. Sous zéro signifie : gelée entièrement plus tôt que l’eau partie de 35 °C."
+      },
+      "play": {
+        "title": "Trois chronomètres pour deux verres",
+        "hint": "Faites plusieurs expériences de suite. Posez ensuite un couvercle, ou mettez la surfusion à 0 K.",
+        "next": "Expérience suivante",
+        "all": "Les 20",
+        "lid": "Couvercle",
+        "lid_open": "ouvert",
+        "lid_on": "avec couvercle",
+        "wall": "Chaleur à travers la paroi",
+        "wall_hint": "0 signifie bien isolé de tous côtés. 4,5 correspond au verre de la mesure de 2016.",
+        "hot": "Eau chaude",
+        "cold": "Eau froide",
+        "air": "Congélateur",
+        "below": "Surfusion au plus",
+        "below_hint": "L’eau peut rester liquide jusqu’à cet écart sous 0 °C. Chaque verre tire sa valeur entre les deux, toutes aussi probables. C’est une hypothèse.",
+        "chance_first": "Chance : première glace dans la chaude",
+        "chance_solid": "Chance : la chaude tout en glace d’abord",
+        "lost_hot": "Chaude : évaporée jusqu’à 0 °C",
+        "lost_cold": "Froide : évaporée jusqu’à 0 °C",
+        "status": {
+          "running": "Expérience {{run}} sur {{runs}} : les chronomètres tournent.",
+          "hot_hot": "Expérience {{run}} sur {{runs}} : l’eau chaude a la première glace, et elle est gelée entièrement en premier.",
+          "hot_cold": "Expérience {{run}} sur {{runs}} : l’eau chaude a la première glace. L’eau froide est gelée entièrement en premier.",
+          "cold_hot": "Expérience {{run}} sur {{runs}} : l’eau froide a la première glace. L’eau chaude est gelée entièrement en premier.",
+          "cold_cold": "Expérience {{run}} sur {{runs}} : l’eau froide a la première glace, et elle est gelée entièrement en premier."
+        }
+      },
+      "model": {
+        "intro": "L’eau chaude doit d’abord devenir aussi froide que l’eau froide l’était au départ. À ce moment, la froide a de l’avance. La chaude ne peut la rattraper que si quelque chose a changé en route, par exemple la quantité d’eau.",
+        "cooling": "Un verre perd de la chaleur vers l’air plus froid, par sa surface et sa paroi, et avec l’eau qui s’évapore. Toute la chaleur perdue abaisse la température.",
+        "evaporation": "Plus l’eau est chaude, plus il y a de vapeur au-dessus et plus elle s’évapore vite. À la fin, il manque au verre chaud 12 % de son eau et au froid 5 %, si les deux sont ouverts et isolés et commencent à geler à 0 °C. Avec un couvercle, rien ne s’évapore dans le modèle.",
+        "chance": "À 0 °C, l’eau ne gèle en général pas encore. Elle continue de refroidir jusqu’à ce qu’un premier cristal de glace se forme quelque part. La température à laquelle cela arrive change d’un verre à l’autre. Ici, elle est tirée au sort, selon la même règle pour les deux.",
+        "first": "La première glace libère de la chaleur, et l’eau remonte d’un coup à 0 °C. Après 8 K de surfusion, un dixième est aussitôt de la glace.",
+        "solid": "Le reste gèle aussi vite que la chaleur s’en va à 0 °C. Moins d’eau a fini plus tôt. Geler demande d’enlever autant de chaleur que refroidir de 80 à 0 °C.",
+        "measured": "En 2016, Burridge et Linden ont mesuré trois verres contenant chacun 400 g d’eau à −18 °C : 6397 s de 21,8 à 0 °C, 9504 s depuis 57,3 °C, 10 812 s depuis 84,7 °C. Deux nombres du modèle sont choisis pour qu’il retrouve les trois durées à 5 % près.",
+        "left_out": "Ne sont pas calculés : la glace qui isole l’eau au-dessous, les couches chaudes et froides dans le verre, l’eau chaude qui réchauffe le congélateur ou fait fondre le givre sous elle. Le modèle s’écarte des durées mesurées jusqu’à 4 %. L’avance que l’eau chaude a ici sans surfusion n’est que de 1,6 %. Elle n’est donc pas prouvée."
+      },
+      "computed": {
+        "steps": "Le calcul avance par 240 pas égaux de y, et non du temps. Avec un couvercle, c’est exactement la loi de refroidissement de Newton.",
+        "draws": "Les chances comptent toutes les paires de températures de gel, 200 pour chaque verre. Les 20 expériences d’une série sont tirées au sort."
+      },
+      "sweet": {
+        "answer": "Parfois, et cela dépend de ce que veut dire « gelée ». Jusqu’à 0 °C, l’eau froide est toujours plus rapide dans ce modèle. La première glace dépend du hasard : avec les valeurs du début, l’eau chaude gagne environ une expérience sur trois.",
+        "water": "L’eau chaude peut être gelée entièrement en premier parce qu’il en reste moins. Si les deux commencent à geler à 0 °C, l’eau partie de 90 °C a fini après 1146 minutes, celle partie de 35 °C après 1164. Cela fait 18 minutes en 19 heures. Avec un couvercle, la chaude finit 216 minutes plus tard. Et sans couvercle, elle ne gagne que parce que la froide part déjà tiède, à 35 °C : depuis 20 °C, la froide finirait dans le modèle 22 minutes avant la chaude.",
+        "history": "En 1963, Erasto Mpemba, un élève de Tanzanie, remarqua que son mélange à glace gelait en premier s’il le mettait chaud. En 1969, il publia des mesures avec le physicien Denis Osborne : 30 minutes jusqu’au gel depuis 90 °C, 100 minutes depuis 20 °C. Selon Burridge et Linden, personne n’a plus mesuré un effet aussi grand. Leur conclusion : rien ne prouve d’observations significatives de l’effet. Un thermomètre mal placé de 1 cm suffit à le simuler.",
+        "open": "Le débat n’est pas tranché. James Brownridge a fait geler l’eau chaude en premier 28 fois sur 28 essais. Il avait pour cela choisi deux tubes dont l’un gelait en moyenne à une température plus haute d’environ 5,5 K. En 2025, il a rapporté avec d’autres que, dans un congélateur plein de germes de glace, l’eau chaude commence à geler plus tard et gèle pourtant plus vite et plus en profondeur.",
+        "supercooling": "Pourquoi l’eau reste liquide sous zéro :",
+        "coffee": "Une autre course entre deux tasses :"
+      },
+      "symbols": {
+        "Q": "chaleur que le verre perd par seconde",
+        "G": "chaleur par seconde et par degré d’écart, à travers la surface et la paroi",
+        "T": "température de l’eau",
+        "TL": "température de l’air du congélateur",
+        "Lv": "chaleur qu’un kilogramme emporte en s’évaporant",
+        "mdot": "eau qui s’évapore par seconde",
+        "m": "masse de l’eau dans le verre",
+        "c": "chaleur qui réchauffe d’un degré un kilogramme d’eau",
+        "t": "temps",
+        "beta": "vitesse à laquelle la vapeur quitte la surface",
+        "A": "surface de l’eau",
+        "rho": "vapeur dans un mètre cube d’air saturé",
+        "x": "part qui est aussitôt de la glace",
+        "dT": "surfusion au-dessous de 0 °C",
+        "L": "chaleur libérée quand un kilogramme gèle",
+        "te": "durée entre la première glace et la fin du gel",
+        "Q0": "chaleur qui s’en va par seconde à 0 °C",
+        "m0": "eau qui s’évapore par seconde à 0 °C",
+        "y": "logarithme de l’écart avec l’air"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mpemba": {
+          "measured_cold": {
+            "title": "La mesure depuis 21,8 °C",
+            "setting": "Eau froide à 21,8 °C, congélateur à −18 °C, ouvert, paroi de verre 4,5 W/(m²·K).",
+            "reads": "Durée mesurée jusqu’à 0 °C.",
+            "why": "Compare le refroidissement à une mesure sur laquelle deux nombres du modèle sont ajustés. Cela montre que le modèle peut la suivre, non qu’il la prédit."
+          },
+          "measured_hot": {
+            "title": "La mesure depuis 84,7 °C",
+            "setting": "Eau chaude à 84,7 °C, le reste comme dans l’exemple précédent.",
+            "reads": "Durée mesurée jusqu’à 0 °C.",
+            "why": "Vérifie la même chose pour le plus chaud des trois verres mesurés. La loi de Newton sans évaporation ne pourrait pas retrouver les deux durées à la fois."
+          },
+          "evaporated": {
+            "title": "Ce qui s’évapore dehors",
+            "setting": "80 °C, air à −6,5 °C, ouvert et isolé de tous côtés.",
+            "reads": "Perte d’eau mesurée.",
+            "why": "Compare l’évaporation à une expérience de G. S. Kell, en 1969, dans un vase isolant ouvert. Notre source ne dit pas jusqu’à quand il a pesé. La page compte jusqu’à 0 °C et trouve 8 %."
+          },
+          "newton": {
+            "title": "La loi de Newton sous le couvercle",
+            "setting": "90 °C, air à −18 °C, avec couvercle, paroi de verre 4,5 W/(m²·K).",
+            "reads": "Durée jusqu’à 0 °C selon la loi de refroidissement de Newton.",
+            "why": "Vérifie les pas du calcul : sans évaporation, il existe une formule toute faite.",
+            "step": "La T(t) de la source résolue pour le temps, avec la quantité d’eau du verre et G = 0,17 W/K."
+          },
+          "freezing": {
+            "title": "Combien de temps dure le gel",
+            "setting": "90 °C, air à −18 °C, avec couvercle, paroi de verre 4,5 W/(m²·K), surfusion 0 K.",
+            "reads": "Durée entre la première glace et la fin du gel.",
+            "why": "Vérifie le troisième chronomètre. Avec un couvercle, cette durée est la même pour les deux verres.",
+            "step": "La chaleur de fusion de toute l’eau, divisée par la chaleur qui s’en va à 0 °C."
+          },
+          "luck": {
+            "title": "La chance de l’eau chaude",
+            "setting": "90 contre 35 °C, air à −12,5 °C, avec couvercle, isolé, surfusion jusqu’à 12 K.",
+            "reads": "Part de toutes les paires de températures de gel où la chaude a la première glace.",
+            "why": "Compare la chance comptée à une aire qui se calcule à la main. La page compte 200 valeurs, si bien que tous les chiffres ne concordent pas.",
+            "step": "La chaude est première quand la froide gèle, en comptant depuis l’air, au-dessous de r fois la température de gel de la chaude. C’est un triangle dans un carré."
+          }
+        }
+      },
+      "symbols": {
+        "mpemba_t0": "durée jusqu’à 0 °C",
+        "mpemba_m": "masse de l’eau",
+        "mpemba_G": "chaleur par seconde et par degré d’écart",
+        "mpemba_T1": "température au départ",
+        "mpemba_TL": "température de l’air",
+        "mpemba_dm": "eau évaporée",
+        "mpemba_c": "chaleur qui réchauffe d’un degré un kilogramme d’eau",
+        "mpemba_te": "durée du gel",
+        "mpemba_L": "chaleur libérée quand un kilogramme gèle",
+        "mpemba_r": "rapport des écarts avec l’air au départ, froide sur chaude",
+        "mpemba_P": "chance que l’eau chaude ait la première glace"
+      }
+    }
+  }
+}

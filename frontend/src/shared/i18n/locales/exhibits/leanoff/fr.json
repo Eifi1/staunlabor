@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "leanoff": {
+      "at": {
+        "bend": "Sur le circuit, le pilote glisse de la selle avant le virage et se suspend à côté de la moto, vers l’intérieur, jusqu’à ce que son genou frotte l’asphalte. On dirait qu’il veut coucher la moto davantage. C’est le contraire.",
+        "here": "Ici, une moto prend un virage à droite, vue de derrière. Vous déplacez le pilote : vers l’intérieur, vers l’extérieur ou pas du tout. La vitesse et le virage ne changent pas. Regardez ce que fait la moto."
+      },
+      "view_bend": "Une moto et son pilote vus de derrière dans un virage à droite",
+      "view_chart": "L’inclinaison selon la vitesse",
+      "view_trick": "Trois pilotes dans le même virage, chacun assis autrement",
+      "legend": {
+        "bike": "Moto : {{deg}}°",
+        "inline": "Moto, pilote dans l’axe : {{deg}}°",
+        "line": "Du pneu au centre de masse : {{deg}}°"
+      },
+      "play": {
+        "title": "Pencher dans le virage",
+        "hint": "Choisissez comment le pilote est assis. Les curseurs règlent la vitesse, le virage et les pneus.",
+        "seat": "Position du pilote",
+        "seats": {
+          "outside": "à l’extérieur",
+          "inline": "dans l’axe",
+          "inside": "à l’intérieur"
+        },
+        "caption": "Inclinaison et pneus à l’échelle, corps et machine simplifiés. Le point est le centre de masse commun. Le genou est dessiné de façon à ne jamais passer sous la route. Si le virage demande plus d’adhérence que les pneus n’en ont, l’image s’arrête à la plus grande vitesse possible.",
+        "shift": "Pilote vers l’intérieur",
+        "shift_hint": "Distance entre le centre de masse du pilote et le plan médian de la moto. Moins veut dire vers l’extérieur du virage.",
+        "speed": "Vitesse",
+        "speed_hint": "Constante dans tout le virage, sans accélérer ni freiner.",
+        "radius": "Rayon du virage",
+        "radius_hint": "Un virage serré a un petit rayon.",
+        "tyre": "Largeur des pneus",
+        "tyre_hint": "La moyenne de l’avant et de l’arrière. Zéro est un pneu imaginaire, mince comme un trait.",
+        "height": "Hauteur du centre de masse",
+        "height_hint": "De la moto et du pilote ensemble, au-dessus de la route, la moto étant droite.",
+        "lean": "Inclinaison de la moto",
+        "inline_lean": "Avec le pilote dans l’axe",
+        "faster": "Vitesse à l’inclinaison « dans l’axe »",
+        "faster_note": "les pneus ne tiennent pas plus",
+        "grip": "Adhérence nécessaire",
+        "grip_note": "le modèle donne 1,2 au plus",
+        "hold": "Au plus vite dans ce virage",
+        "status": {
+          "slides": "Ce virage demande une adhérence de {{needs}}, les pneus donnent {{grip}} au plus. Impossible de dépasser {{kmh}} km/h ici, quelle que soit la position du pilote.",
+          "inline": "Le pilote est dans l’axe de la moto. Elle penche de {{lean}}°, soit {{added}}° de plus que la ligne du pneu au centre de masse, à cause de la largeur des pneus.",
+          "even": "Le pilote est dans l’axe de la moto, et elle penche autant que la ligne du pneu au centre de masse : {{lean}}°.",
+          "inside": "Le pilote se déhanche vers l’intérieur. La moto ne penche que de {{lean}}° au lieu de {{inline}}°, soit {{apart}}° de moins.",
+          "outside": "Le pilote reste à l’extérieur. La moto doit pencher de {{lean}}° au lieu de {{inline}}°, soit {{apart}}° de plus.",
+          "away": "À une vitesse aussi faible, le virage ne demande presque pas d’inclinaison. Le pilote est à l’intérieur et la moto, pour compenser, penche de {{lean}}° vers l’extérieur."
+        }
+      },
+      "chart": {
+        "axis": "vitesse en km/h",
+        "limit": "adhérence {{grip}} : fin",
+        "caption": "Les couleurs sont celles de l’image du dessus, le point est votre moto. Le trait horizontal montre comment la vitesse change à inclinaison égale."
+      },
+      "model": {
+        "answer": "Les pilotes se déhanchent vers l’intérieur pour que la moto ait moins à pencher. Les repose-pieds et le carénage touchent alors le sol plus tard, ou bien ils roulent plus vite à inclinaison égale. Le virage lui-même n’en devient pas plus facile : ce qu’il demande ne dépend que de la vitesse et du rayon.",
+        "line": "Dans le virage, le poids et la force centrifuge tirent ensemble de biais, vers le bas et l’extérieur. Personne ne bascule si cette traction va du centre de masse commun exactement là où le pneu touche la route. La vitesse et le rayon disent de combien cette ligne penche ; la masse s’élimine.",
+        "grip": "Le même nombre est l’adhérence dont les pneus ont besoin : force latérale divisée par charge. Sur asphalte sec, on a mesuré des valeurs maximales de 1,2 pour des pneus de moto. Dans le modèle, toute ligne s’arrête donc à 50,2°. La position du pilote n’y change rien.",
+        "tyre_intro": "Maintenant, le pneu a une largeur. Penché, il ne repose plus sur son milieu mais sur son flanc, un peu plus à l’intérieur. Pour que la ligne y arrive, la moto doit pencher plus qu’elle :",
+        "tyre": "Plus le pneu est large et le centre de masse bas, plus il s’en ajoute. La section du pneu est prise ici comme un cercle.",
+        "body_intro": "Dans le modèle, le pilote fait un tiers de la masse totale. S’il se déplace de côté, le centre de masse commun se déplace d’un tiers de cette distance. Il se trouve alors à côté du plan médian de la moto, et la machine peut rester plus droite :",
+        "body": "La deuxième partie est de nouveau le pneu, la troisième le corps. Elles agissent l’une contre l’autre.",
+        "numbers": "À 90 km/h et pour 70 m de rayon, la ligne penche de 42,3°. Des pneus larges de 16 cm ajoutent environ 6° : 48,3°. Si le pilote se déhanche de 15 cm vers l’intérieur, un peu plus de 5° s’en vont : 42,7°. S’il reste 10 cm à l’extérieur et pousse la machine sous lui dans le virage, il lui faut 51,9°. Ou bien il garde les 48,3° et roule déhanché à 98 km/h ; mais les pneus doivent alors tenir 1,08 au lieu de 0,91.",
+        "racing": "Se déhancher est devenu courant avec les pneus larges : selon Wikipédia, ils se sont élargis dans les années 1970, et cela a changé la technique en virage. Quelques-uns, comme John Surtees, se déhanchaient déjà dans les années 1950. Aujourd’hui, les MotoGP penchent jusqu’à 65°, selon le championnat lui-même. Il y faut des pneus de course qui tiennent mieux que le 1,2 d’ici : une ligne de 60° seulement demande déjà 1,7.",
+        "real": "Lors d’essais sur un parking, deux motos ont presque toujours penché plus que ne le dit la formule simple. La largeur des pneus en expliquait une partie, pas tout, et les valeurs étaient très dispersées. Pour le pilote déhanché, nous n’avons trouvé aucune mesure. Un mémoire de la TU Delft donne, d’après un modèle plus détaillé, environ 1° pour 5 cm, sans indiquer les masses ; ici, c’est 1,8°. Et ceci est un modèle, pas un cours de pilotage.",
+        "countersteer": "Comment la moto se met à pencher :",
+        "wheelie": "Ce que fait le centre de masse quand on met les gaz :"
+      },
+      "computed": {
+        "backwards": "Tout est en formules fermées ; rien n’est calculé pas à pas. Pour la vitesse à inclinaison égale, le calcul va à rebours : la moto garde l’inclinaison qu’elle a avec le pilote dans l’axe, le pilote se déplace de côté, et la nouvelle position du centre de masse dit à quelle vitesse elle correspond.",
+        "reads": "x dit de combien le centre de masse est à l’intérieur, y à quelle hauteur, tous deux depuis le contact du pneu. S’il est plus à l’intérieur et plus bas, une vitesse plus grande lui correspond. La vitesse que permet l’adhérence est le maximum.",
+        "assumed": "La moto et le pilote font ensemble 240 kg, comme dans un modèle de course de l’université de Berkeley. Sont supposés les 80 kg du pilote avec son équipement, le centre de masse à 0,6 m au-dessus de la route et les 16 cm de largeur des pneus. Dans ce modèle, le centre de masse commun se déplace de 5 cm au plus ; cela fait ici 15 cm pour le pilote.",
+        "left_out": "Non calculés : les forces gyroscopiques des roues, qui demandent un peu plus d’inclinaison ; le fait que le corps descend aussi en se déhanchant ; la vraie forme des pneus et leur souplesse ; la différence entre l’avant et l’arrière ; la suspension, l’air et les virages relevés ; et le fait que des parties de la moto touchent la route."
+      },
+      "sweet": {
+        "trick": "Le virage ne dicte pas de combien la moto penche. Il dicte seulement où se trouve le centre de masse commun : sur la ligne. La façon dont la moto et le pilote s’y répartissent est libre. Si le corps va vers l’intérieur, la machine se redresse.",
+        "outside": "à l’extérieur",
+        "inline": "dans l’axe",
+        "inside": "à l’intérieur",
+        "caption": "Le même virage, la même vitesse, la même ligne : 90 km/h, 70 m de rayon. En dessous, l’inclinaison de la moto.",
+        "not_grip": "Se déhancher ne donne pas plus d’adhérence dans ce modèle. Les pneus doivent tenir exactement autant de côté."
+      },
+      "symbols": {
+        "phi": "inclinaison de la ligne du pneu au centre de masse commun, par rapport à la verticale",
+        "mu0": "inclinaison de la moto avec le pilote dans l’axe",
+        "mu": "inclinaison de la moto",
+        "t": "demi-largeur du pneu",
+        "h": "hauteur du centre de masse commun, moto droite",
+        "rho": "distance du centre de masse au centre de la section du pneu",
+        "d": "distance du centre de masse commun au plan médian de la moto",
+        "s": "déplacement du pilote vers l’intérieur",
+        "x": "centre de masse vers l’intérieur, depuis le contact du pneu",
+        "y": "hauteur du centre de masse au-dessus de la route",
+        "v": "vitesse",
+        "g": "accélération de la pesanteur, 9,81",
+        "r": "rayon du virage"
+      }
+    },
+    "checks": {
+      "cases": {
+        "leanoff": {
+          "lean": {
+            "title": "Le virage simple",
+            "setting": "10 m/s, 10 m de rayon, pneus sans largeur, pilote dans l’axe.",
+            "reads": "La source donne 45,6°.",
+            "why": "Vérifie l’inclinaison de la ligne."
+          },
+          "wide_tyre": {
+            "title": "Un pneu de 12 pouces",
+            "setting": "Centre de masse à 26 pouces, la ligne penche de 25°, pilote dans l’axe.",
+            "reads": "La source donne 7,28° de plus.",
+            "why": "Vérifie l’effet d’un pneu large."
+          },
+          "narrow_tyre": {
+            "title": "Un pneu de 6 pouces",
+            "setting": "Comme avant, avec des pneus deux fois moins larges.",
+            "reads": "La source donne 3,16° de plus.",
+            "why": "Vérifie que la largeur n’agit pas simplement en proportion."
+          },
+          "grip": {
+            "title": "Là où les pneus lâchent",
+            "setting": "Adhérence 1,2, virage plat de 250 pieds de rayon, soit 76,2 m.",
+            "reads": "La source donne 67 miles par heure, soit 107,8 km/h.",
+            "why": "Vérifie la plus grande vitesse dans le virage."
+          },
+          "hang": {
+            "title": "Le pilote déhanché",
+            "setting": "90 km/h, 70 m de rayon, pneus de 16 cm, pilote 15 cm à l’intérieur.",
+            "reads": "Calculé à la main : 42,74°.",
+            "why": "Vérifie l’inclinaison avec le pilote hors de la selle.",
+            "step": "La moto et le pilote reposent sur le contact du pneu comme deux masses : 160 kg à 0,5 m de hauteur, 80 kg à 0,8 m. L’inclinaison est cherchée par dichotomie, jusqu’à ce que les poids tournent vers l’intérieur aussi fort que les forces centrifuges vers l’extérieur."
+          },
+          "faster": {
+            "title": "Plus vite à inclinaison égale",
+            "setting": "Le même virage. La moto penche comme avec le pilote dans l’axe, mais il est 15 cm à l’intérieur.",
+            "reads": "Calculé à la main : 98,2 km/h.",
+            "why": "Vérifie le calcul à rebours.",
+            "step": "De nouveau avec deux masses : l’inclinaison sans déhanchement est cherchée par dichotomie et gardée, puis de même la vitesse à laquelle les effets de rotation s’annulent avec le pilote déhanché."
+          }
+        }
+      },
+      "symbols": {
+        "leanoff_mu": "inclinaison de la moto",
+        "leanoff_phi": "inclinaison de la ligne du pneu au centre de masse commun, par rapport à la verticale",
+        "leanoff_v": "vitesse",
+        "leanoff_r": "rayon du virage",
+        "leanoff_g": "accélération de la pesanteur, 9,81",
+        "leanoff_t": "demi-largeur du pneu",
+        "leanoff_h": "hauteur du centre de masse commun, moto droite",
+        "leanoff_M": "masse de la moto et du pilote",
+        "leanoff_x": "de combien le centre de masse de la moto et du pilote est à l’intérieur, depuis le contact du pneu",
+        "leanoff_y": "à quelle hauteur il est au-dessus de la route"
+      }
+    }
+  }
+}

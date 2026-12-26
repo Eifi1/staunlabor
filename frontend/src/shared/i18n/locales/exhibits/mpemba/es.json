@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "mpemba": {
+      "at": {
+        "freezer": "Dos vasos iguales están en un congelador con la misma cantidad de agua. Uno se llenó con agua caliente, el otro con fría. ¿Cuál se congela primero? Un experimento dice: el caliente. El siguiente dice: el frío.",
+        "clocks": "Corren tres cronómetros. El primero se para cuando el agua llega a 0 °C, el segundo con el primer hielo, el tercero cuando todo es hielo. «Congelada» puede significar cualquiera de los tres.",
+        "model": "Es un modelo calculado, no la película de un experimento. Los vasos tienen el tamaño de los de una medición de 2016. La temperatura a la que empieza el hielo se sortea para cada vaso."
+      },
+      "view_scene": "Dos vasos sobre espuma en el congelador, a la izquierda el que empezó caliente, a la derecha el que empezó frío, debajo sus temperaturas",
+      "view_chart": "Temperatura de los dos vasos según el tiempo, desde que se llenan hasta que todo es hielo",
+      "view_board": "Quién tuvo el primer hielo y quién se congeló antes del todo en los experimentos hechos",
+      "view_start": "Cuánto más tarda en congelarse del todo que desde 35 °C, según la temperatura inicial, para tres vasos",
+      "scene": {
+        "hot": "empezó caliente",
+        "cold": "empezó fría",
+        "ice": "hielo",
+        "caption": "El hielo está dibujado como una capa desde arriba. Solo se calcula su parte, no su forma."
+      },
+      "clocks": {
+        "caption": "Cronómetros, en minutos",
+        "hot": "caliente",
+        "cold": "fría",
+        "winner": "primera",
+        "zero": "llega a 0 °C",
+        "first": "primer hielo",
+        "solid": "todo hielo"
+      },
+      "chart": {
+        "hours": "horas",
+        "caption": "Un punto marca el primer hielo, un cuadrado el final de la congelación. Con el primer hielo la temperatura salta a 0 °C. La línea discontinua es el aire del congelador."
+      },
+      "board": {
+        "caption": "Experimentos hechos: {{played}}. Primer hielo en el agua caliente: {{first}}. La caliente congelada antes del todo: {{solid}}."
+      },
+      "start": {
+        "percent": "duración, en % más que desde 35 °C",
+        "celsius": "temperatura inicial, en °C",
+        "lid": "tapa, aislado",
+        "glass": "abierto, vidrio",
+        "foam": "abierto, aislado",
+        "caption": "Sin subenfriamiento, a −18 °C. Bajo cero significa: congelada del todo antes que el agua que empieza a 35 °C."
+      },
+      "play": {
+        "title": "Tres cronómetros para dos vasos",
+        "hint": "Haga varios experimentos seguidos. Después ponga una tapa o lleve el subenfriamiento a 0 K.",
+        "next": "Siguiente experimento",
+        "all": "Los 20",
+        "lid": "Tapa",
+        "lid_open": "abierto",
+        "lid_on": "con tapa",
+        "wall": "Calor por la pared",
+        "wall_hint": "0 significa bien aislado por todos lados. 4,5 corresponde al vidrio de la medición de 2016.",
+        "hot": "Agua caliente",
+        "cold": "Agua fría",
+        "air": "Congelador",
+        "below": "Subenfriamiento máximo",
+        "below_hint": "Hasta aquí por debajo de 0 °C puede seguir líquida el agua. Cada vaso saca su valor entre medias, todos igual de probables. Es una suposición.",
+        "chance_first": "Probabilidad: primer hielo en la caliente",
+        "chance_solid": "Probabilidad: la caliente, antes todo hielo",
+        "lost_hot": "Caliente: evaporada hasta 0 °C",
+        "lost_cold": "Fría: evaporada hasta 0 °C",
+        "status": {
+          "running": "Experimento {{run}} de {{runs}}: los cronómetros corren.",
+          "hot_hot": "Experimento {{run}} de {{runs}}: el agua caliente tiene el primer hielo y también se congela antes del todo.",
+          "hot_cold": "Experimento {{run}} de {{runs}}: el agua caliente tiene el primer hielo. La fría se congela antes del todo.",
+          "cold_hot": "Experimento {{run}} de {{runs}}: el agua fría tiene el primer hielo. La caliente se congela antes del todo.",
+          "cold_cold": "Experimento {{run}} de {{runs}}: el agua fría tiene el primer hielo y también se congela antes del todo."
+        }
+      },
+      "model": {
+        "intro": "El agua caliente tiene que enfriarse primero hasta donde empezó la fría. Para entonces la fría lleva ventaja. La caliente solo puede alcanzarla si algo ha cambiado por el camino, por ejemplo la cantidad de agua.",
+        "cooling": "Un vaso cede calor al aire más frío, por la superficie y por la pared, y con el agua que se evapora. Todo el calor perdido baja la temperatura.",
+        "evaporation": "Cuanto más caliente está el agua, más vapor hay sobre ella y más deprisa se evapora. Al final al vaso caliente le falta el 12 % de su agua y al frío el 5 %, si ambos están abiertos y aislados y empiezan a congelarse a 0 °C. Con tapa no se evapora nada en el modelo.",
+        "chance": "A 0 °C el agua no suele congelarse todavía. Sigue enfriándose hasta que en algún sitio se forma un primer cristal de hielo. La temperatura a la que ocurre cambia de un vaso a otro. Aquí se sortea, con la misma regla para los dos.",
+        "first": "El primer hielo libera calor y el agua vuelve de golpe a 0 °C. Tras 8 K de subenfriamiento, una décima parte es hielo al instante.",
+        "solid": "El resto se congela tan deprisa como sale el calor a 0 °C. Menos agua acaba antes. Congelarla exige sacar tanto calor como enfriarla de 80 a 0 °C.",
+        "measured": "Burridge y Linden midieron en 2016 tres vasos con 400 g de agua cada uno a −18 °C: 6397 s de 21,8 a 0 °C, 9504 s desde 57,3 °C, 10 812 s desde 84,7 °C. Dos números del modelo están elegidos para que acierte los tres tiempos con un error de hasta el 5 %.",
+        "left_out": "No se calcula que el hielo aísla el agua que tiene debajo, que en el vaso se forman capas calientes y frías, que el agua caliente calienta el congelador o funde la escarcha que tiene debajo. El modelo se aparta de los tiempos medidos hasta un 4 %. La ventaja que tiene aquí el agua caliente sin subenfriamiento es solo del 1,6 %. No queda, pues, demostrada."
+      },
+      "computed": {
+        "steps": "Se calcula en 240 pasos iguales de y, no del tiempo. Con tapa sale exactamente la ley de enfriamiento de Newton.",
+        "draws": "Las probabilidades cuentan todas las parejas de temperaturas de congelación, 200 para cada vaso. Los 20 experimentos de una serie se sortean."
+      },
+      "sweet": {
+        "answer": "A veces, y depende de lo que signifique «congelada». Hasta 0 °C el agua fría es siempre más rápida en este modelo. El primer hielo depende del azar: con los valores del principio, la caliente gana más o menos uno de cada tres experimentos.",
+        "water": "La caliente puede quedar antes congelada del todo porque queda menos agua. Si ambas empiezan a congelarse a 0 °C, el agua que parte de 90 °C acaba en 1146 minutos y la de 35 °C en 1164. Son 18 minutos en 19 horas. Con tapa, la caliente acaba 216 minutos más tarde. Y sin tapa solo gana porque la fría empieza ya tibia, a 35 °C: desde 20 °C, la fría acabaría en el modelo 22 minutos antes que la caliente.",
+        "history": "En 1963 Erasto Mpemba, un alumno de Tanzania, notó que su mezcla para helado se congelaba antes si la metía caliente. En 1969 publicó mediciones con el físico Denis Osborne: 30 minutos hasta congelarse desde 90 °C, 100 minutos desde 20 °C. Según Burridge y Linden, nadie ha vuelto a medirlo tan grande. Su conclusión: no hay pruebas de observaciones significativas del efecto. Basta un termómetro colocado 1 cm fuera de su sitio para simularlo.",
+        "open": "La disputa no está resuelta. James Brownridge hizo que el agua caliente se congelara primero 28 veces en 28 intentos. Para ello había elegido dos tubos de los que uno se congelaba de media a una temperatura unos 5,5 K más alta. En 2025 él y otros informaron de que en un congelador lleno de núcleos de hielo el agua caliente empieza a congelarse más tarde y aun así se congela más deprisa y a mayor profundidad.",
+        "supercooling": "Por qué el agua sigue líquida bajo cero:",
+        "coffee": "Otra carrera entre dos tazas:"
+      },
+      "symbols": {
+        "Q": "calor que pierde el vaso por segundo",
+        "G": "calor por segundo y grado de diferencia, por la superficie y la pared",
+        "T": "temperatura del agua",
+        "TL": "temperatura del aire del congelador",
+        "Lv": "calor que se lleva un kilogramo al evaporarse",
+        "mdot": "agua que se evapora por segundo",
+        "m": "masa del agua en el vaso",
+        "c": "calor que calienta un grado un kilogramo de agua",
+        "t": "tiempo",
+        "beta": "rapidez con que el vapor se aleja de la superficie",
+        "A": "superficie del agua",
+        "rho": "vapor en un metro cúbico de aire saturado",
+        "x": "parte que es hielo al instante",
+        "dT": "subenfriamiento por debajo de 0 °C",
+        "L": "calor que se libera al congelarse un kilogramo",
+        "te": "tiempo desde el primer hielo hasta que todo es hielo",
+        "Q0": "calor que sale por segundo a 0 °C",
+        "m0": "agua que se evapora por segundo a 0 °C",
+        "y": "logaritmo de la distancia al aire"
+      }
+    },
+    "checks": {
+      "cases": {
+        "mpemba": {
+          "measured_cold": {
+            "title": "La medición desde 21,8 °C",
+            "setting": "Agua fría a 21,8 °C, congelador a −18 °C, abierto, pared de vidrio 4,5 W/(m²·K).",
+            "reads": "Tiempo medido hasta 0 °C.",
+            "why": "Comprueba el enfriamiento con una medición a la que se ajustaron dos números del modelo. Muestra que el modelo puede seguirla, no que la prediga."
+          },
+          "measured_hot": {
+            "title": "La medición desde 84,7 °C",
+            "setting": "Agua caliente a 84,7 °C, lo demás como en el ejemplo anterior.",
+            "reads": "Tiempo medido hasta 0 °C.",
+            "why": "Comprueba lo mismo con el más caliente de los tres vasos medidos. La ley de Newton sin evaporación no podría acertar los dos tiempos a la vez."
+          },
+          "evaporated": {
+            "title": "Lo que se evapora al aire libre",
+            "setting": "80 °C, aire a −6,5 °C, abierto y aislado por todos lados.",
+            "reads": "Pérdida de agua medida.",
+            "why": "Comprueba la evaporación con un experimento de G. S. Kell, de 1969, en un termo abierto. Nuestra fuente no dice hasta cuándo pesó. La página cuenta hasta 0 °C y obtiene el 8 %."
+          },
+          "newton": {
+            "title": "La ley de Newton bajo la tapa",
+            "setting": "90 °C, aire a −18 °C, con tapa, pared de vidrio 4,5 W/(m²·K).",
+            "reads": "Tiempo hasta 0 °C según la ley de enfriamiento de Newton.",
+            "why": "Comprueba los pasos del cálculo: sin evaporación hay una fórmula cerrada.",
+            "step": "La T(t) de la fuente despejada para el tiempo, con la cantidad de agua del vaso y G = 0,17 W/K."
+          },
+          "freezing": {
+            "title": "Lo que dura la congelación",
+            "setting": "90 °C, aire a −18 °C, con tapa, pared de vidrio 4,5 W/(m²·K), subenfriamiento 0 K.",
+            "reads": "Tiempo desde el primer hielo hasta que todo es hielo.",
+            "why": "Comprueba el tercer cronómetro. Con tapa este tiempo es igual para los dos vasos.",
+            "step": "El calor de fusión de toda el agua dividido entre el calor que sale a 0 °C."
+          },
+          "luck": {
+            "title": "La probabilidad del agua caliente",
+            "setting": "90 contra 35 °C, aire a −12,5 °C, con tapa, aislado, subenfriamiento hasta 12 K.",
+            "reads": "Parte de todas las parejas de temperaturas de congelación en que la caliente tiene el primer hielo.",
+            "why": "Comprueba la probabilidad contada con un área que se calcula a mano. La página cuenta 200 valores, por eso no coinciden todas las cifras.",
+            "step": "La caliente va primero cuando la fría se congela, contando desde el aire, por debajo de r veces la temperatura de congelación de la caliente. Es un triángulo en un cuadrado."
+          }
+        }
+      },
+      "symbols": {
+        "mpemba_t0": "tiempo hasta 0 °C",
+        "mpemba_m": "masa del agua",
+        "mpemba_G": "calor por segundo y grado de diferencia",
+        "mpemba_T1": "temperatura al principio",
+        "mpemba_TL": "temperatura del aire",
+        "mpemba_dm": "agua evaporada",
+        "mpemba_c": "calor que calienta un grado un kilogramo de agua",
+        "mpemba_te": "duración de la congelación",
+        "mpemba_L": "calor que se libera al congelarse un kilogramo",
+        "mpemba_r": "cociente de las distancias al aire al principio, fría entre caliente",
+        "mpemba_P": "probabilidad de que la caliente tenga el primer hielo"
+      }
+    }
+  }
+}

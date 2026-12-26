@@ -1,0 +1,176 @@
+{
+  "experiments": {
+    "soapboat": {
+      "at": {
+        "dish": "In einer runden Schale mit sauberem Wasser liegt ein leichtes, flaches Boot. An seinem Heck klebt etwas Seife. Kaum berührt sie das Wasser, fährt das Boot los, ohne Motor und ohne Segel.",
+        "you": "Sie bestimmen, wie stark die Seife wirkt, wie gross das Boot ist und wie weit die Schale. Statt Seife kann auch Kampfer am Heck kleben, ein Stoff, der aus dem Wasser wieder verdunstet."
+      },
+      "view_dish": "Eine runde Schale von oben, darin das Boot auf seiner Bahn",
+      "view_pull": "Das Boot von oben mit Pfeilen für den Zug des Wassers vorn, hinten und an den Seiten",
+      "view_speed": "Tempo des Boots über 40 Sekunden",
+      "play": {
+        "title": "Losfahren lassen",
+        "hint": "Das Boot liegt still, bis Sie es starten. Die Uhr läuft so schnell wie in Wirklichkeit.",
+        "fuel": "Am Heck",
+        "fuels": {
+          "soap": "Seife",
+          "camphor": "Kampfer"
+        },
+        "caption": "Je stärker die Schale getönt ist, desto mehr Wasser ist bedeckt. Dass das Boot im Kreis fährt und wie seine Spur aussieht, ist gezeichnet, nicht berechnet; gerechnet ist die Fahrt geradeaus.",
+        "at": "Zeit seit dem Start",
+        "at_hint": "Einen Augenblick der Fahrt auswählen.",
+        "drop": "Schwächung am Heck",
+        "drop_hint": "So viel weniger zieht das Wasser hinten, je Meter Bootsbreite. Sauberes Wasser hat 72.8 mN/m. Die meisten Seifen halbieren das etwa; beim Kampferboot wurden 1.1 mN/m Unterschied bestimmt.",
+        "width": "Breite des Boots",
+        "width_hint": "Probieren Sie es aus: Ändert die Breite das Tempo?",
+        "length": "Länge des Boots",
+        "length_hint": "Ein längeres Boot reibt auf mehr Wasser.",
+        "draft": "Tiefgang",
+        "draft_hint": "So tief liegt der flache Boden im Wasser. Daraus folgt das Gewicht: Das Boot wiegt so viel wie das Wasser, das es verdrängt.",
+        "dish": "Durchmesser der Schale",
+        "dish_hint": "Eine grössere Schale ist später voll.",
+        "status": {
+          "still": "Hinten zieht das Wasser so stark wie vorn: Das Boot bleibt liegen.",
+          "ready": "Das Boot liegt bereit. Vorn zieht das Wasser mit {{front}} mN, hinten mit {{back}} mN.",
+          "going": "Nach {{at}} s fährt das Boot mit {{speed}} cm/s. Vorn zieht das Wasser mit {{front}} mN, hinten mit {{back}} mN.",
+          "coasting": "Nach {{full}} s war die ganze Schale voll Seife. Seither zieht das Wasser vorn und hinten gleich, das Boot läuft mit {{speed}} cm/s aus.",
+          "stopped": "Nach {{full}} s war die ganze Schale voll Seife. Das Boot steht so gut wie still."
+        },
+        "tiles": "Zahlen dazu",
+        "push_tile": "Zug nach vorn",
+        "push_note": "am Start, vorn minus hinten",
+        "steady_tile": "Tempo im Gleichgewicht",
+        "steady_note": "wenn das Wasser vorn sauber bliebe",
+        "skin_tile": "Reibung am Boden",
+        "bow_tile": "Widerstand am Bug",
+        "drag_note": "bei diesem Tempo",
+        "boat_tile": "Gewicht des Boots",
+        "boat_note": "aus Fläche und Tiefgang",
+        "start_tile": "Beschleunigung am Start",
+        "full_tile": "Schale voll nach",
+        "full_note": "Der Kampfer verschwindet schnell genug wieder.",
+        "last_tile": "Tempo auf Dauer",
+        "last_note": "solange der Vorrat reicht",
+        "way_tile": "Weg in 40 s",
+        "last_note_soap": "Die Schale ist dann voll."
+      },
+      "pull": {
+        "front": "vorn {{force}} mN",
+        "back": "hinten {{force}} mN",
+        "caption": "Die Pfeile vorn und hinten sind im gleichen Massstab. Die kleinen an den Seiten heben sich auf."
+      },
+      "speed": {
+        "speed": "Tempo (cm/s)",
+        "time": "Zeit (s)",
+        "full": "voll",
+        "caption": "Waagrecht gestrichelt: das Tempo, bei dem Zug und Widerstand in sauberem Wasser gleich wären. Senkrecht gestrichelt: Die Schale ist voll Seife."
+      },
+      "sweet": {
+        "pull": "In diesem Modell schiebt die Seife gar nicht. Das Wasser zieht immer schon an jedem Rand des Boots, nur heben sich die Züge auf. Die Seife schwächt den hinteren, und das saubere Wasser vorn gewinnt. Ist überall Seife, ist der Unterschied weg und die Fahrt zu Ende, auch wenn am Heck noch Seife klebt.",
+        "width": "Ist ein breiteres Boot schneller? In diesem Modell nicht. Ein fünfmal so breites Boot wird fünfmal so stark gezogen, aber es wiegt auch fünfmal so viel und hat fünfmal so viel Widerstand. Die Breite kürzt sich heraus.",
+        "no_width": "Zug und Widerstand, beide je Meter Breite: Von der Breite bleibt nichts übrig. Es zählen nur die Schwächung am Heck, die Länge und der Tiefgang.",
+        "light": "Schneller macht ein flacheres Boot: Mit 1 mm statt 0.5 mm Tiefgang sinkt das Tempo im Gleichgewicht von 25 auf 20.5 cm/s. Und die halbe Schwächung lässt zwei Drittel des Tempos übrig, weil der Widerstand mit dem Tempo stark wächst.",
+        "to_oilfilm": "Wie dünn und wie weit sich ein Tropfen auf Wasser ausbreitet:"
+      },
+      "model": {
+        "skin_intro": "Die Teilchen des Wassers halten einander fest. An der Oberfläche spürt man das als Zug, die Oberflächenspannung: eine Kraft für jeden Meter Rand. Bei sauberem Wasser von 20 °C sind es 72.8 mN/m. Das Wasser zieht also ringsum am Boot. Links und rechts hebt sich das auf, vorn und hinten nur, solange das Wasser an beiden Enden gleich ist.",
+        "pull": "Was übrig bleibt, ist der Unterschied der Spannungen vorn und hinten, mal die Breite des Boots.",
+        "soap": "Seifenteilchen sammeln sich an der Oberfläche und schwächen die Spannung, bei den meisten Seifen etwa auf die Hälfte. Am Boot vom Anfang der Seite, 3 cm breit, bleiben 1.08 mN nach vorn. Das ist das Gewicht von 0.11 g, und das Boot wiegt 0.9 g. Es ist das Höchste, was die Seife leisten kann: Das Modell nimmt an, dass sie am ganzen Heck voll wirkt und der Bug in sauberem Wasser liegt.",
+        "drag": "Links die Reibung des Wassers am flachen Boden, nach Blasius. Rechts der Widerstand am Bug, der das Wasser vor sich aufhält; der Faktor 1/2 ist unsere Annahme.",
+        "even": "Das Boot wird schneller, bis der Widerstand so gross ist wie der Zug. In sauberem Wasser wäre das am Anfang der Seite bei 25 cm/s so, mit 0.61 mN Reibung und 0.47 mN am Bug.",
+        "end": "So schnell bleibt es nicht. Die Seife läuft über das Wasser, und bald zieht es auch vorn schwächer. In einer Schale von 40 cm ist nach 10 s alles bedeckt, dann läuft das Boot nur noch aus, nach 1.65 m Weg. Diese 10 s sind keine Rechnung: Wir haben das Tempo der Ausbreitung so gewählt, weil Burton und seine Mitautoren (2013) für die Fahrt in einem geschlossenen Gefäss etwa so viel angeben.",
+        "camphor": "Kampfer zieht das Boot viel schwächer, im Modell mit 3.0 cm/s, aber er verschwindet von selbst wieder aus der Oberfläche. Darum wird die Schale nie voll: Im Modell bleiben am Ende 18 % bedeckt, und das Boot fährt mit 2.7 cm/s weiter, solange der Vorrat reicht.",
+        "real": "Wirkliche Seifenboote sind meist langsamer: Burton und seine Mitautoren nennen rund 10 cm/s. Ein Boot aus Silikon mit einem seifenartigen Antrieb erreichte dagegen 25 cm/s, so viel wie das Modell. Auch die Kraft ist nicht so einfach: Bei diesem Boot war sie etwas grösser als der Unterschied der Spannungen mal die Breite. Die Autoren erklären das damit, dass die Seife auch das Wasser unter dem Boot in Bewegung setzt und diese Strömung das Boot mitnimmt.",
+        "to_wineglass": "Der gleiche Unterschied zieht hier Wein das Glas hinauf:",
+        "to_soap": "Warum Seife an der Oberfläche sitzt und was sie sonst tut:"
+      },
+      "computed": {
+        "intro": "Die Fahrt wird in Schritten von einer Hundertstelsekunde berechnet, von der Ruhe an. In jedem Schritt ändert sich das Tempo so, wie Zug und Widerstand es verlangen.",
+        "motion": "Masse mal Beschleunigung ist der Zug minus der Widerstand. Vom Zug fehlt der Anteil, zu dem das Wasser schon bedeckt ist. Die Masse des Boots ist die des verdrängten Wassers.",
+        "cover": "Der bedeckte Anteil wächst mit dem, was das Boot abgibt, und schrumpft um das, was wieder verschwindet. Mehr als alles kann nicht bedeckt sein. Für Seife ist k null.",
+        "assumed": "Angenommen: Seife bedeckt 125 cm² in der Sekunde, Kampfer 4 cm², und beides verteilt sich sofort gleichmässig. Dass Kampfer mit 0.018 je Sekunde verschwindet, haben Suematsu und seine Mitautoren gemessen (2014, zitiert nach Shimokawa); bis auf gut ein Drittel vergehen so 56 s.",
+        "left_out": "Weggelassen: die Strömung, die die Seife selbst auslöst, Seife, die um das Boot herum nach vorn läuft, die Kurven der Bahn und die Seiten des Boots. Auch Wellen fehlen. Auf Wasser läuft keine langsamer als 23 cm/s, ein schnelleres Boot kann also welche schlagen und verliert dabei Kraft."
+      },
+      "symbols": {
+        "F": "Kraft nach vorn",
+        "front": "Oberflächenspannung vorn",
+        "back": "Oberflächenspannung hinten",
+        "w": "Breite des Boots",
+        "R": "Widerstand des Wassers",
+        "rho": "Dichte des Wassers, 1000 kg/m³",
+        "mu": "Zähigkeit des Wassers, 0.001 Pa·s",
+        "L": "Länge des Boots",
+        "d": "Tiefgang",
+        "v": "Tempo des Boots",
+        "m": "Masse des Boots",
+        "s": "Anteil der Oberfläche, der bedeckt ist",
+        "D": "Schwächung der Spannung am Heck",
+        "c": "Fläche, die in jeder Sekunde bedeckt wird",
+        "A": "Fläche der Schale",
+        "k": "Anteil, der in jeder Sekunde wieder verschwindet"
+      }
+    },
+    "checks": {
+      "cases": {
+        "soapboat": {
+          "pull": {
+            "title": "Die Kraft auf ein Silikonboot",
+            "setting": "Schwächung 46.8 mN/m, Boot 4.5 cm lang, 1.86 cm breit, 0.93 mm tief, Schale 70 cm.",
+            "reads": "Lyu und Mitautoren filmten ein Boot aus Silikon von 0.78 g. Aus der Beschleunigung am Anfang ergaben sich 0.98 mN; Spannung mal Breite schätzten sie auf 0.87 mN.",
+            "why": "Prüft den Zug am Start an einer gemessenen Kraft. Erlaubt sind 12 %, denn das Modell liegt wie die Schätzung der Autoren darunter. Die Breite steht nicht im gelesenen Text; sie ist aus den 0.87 mN zurückgerechnet."
+          },
+          "speed": {
+            "title": "25 cm/s in der Spitze",
+            "setting": "Das gleiche Silikonboot.",
+            "reads": "Das 45 mm lange Boot erreichte in der Spitze 250 mm/s.",
+            "why": "Prüft das Tempo an einer Messung. Erlaubt sind 2 %. Dass es so genau passt, ist auch Glück: Den Faktor am Bug haben wir gewählt, und es ist ein einziges Boot."
+          },
+          "skin": {
+            "title": "Die Reibung am Boden",
+            "setting": "Alles wie am Anfang der Seite.",
+            "reads": "An einer Platte reibt das Wasser vorn am stärksten; nach hinten nimmt die Reibung mit der Wurzel des Abstands ab.",
+            "why": "Prüft die Reibung beim Tempo im Gleichgewicht.",
+            "step": "Der Boden wird in 1000 Streifen zerlegt, jeder mit der Reibung an seiner Stelle. Zusammen ergeben sie 0.61 mN."
+          },
+          "steady": {
+            "title": "Zug gleich Widerstand",
+            "setting": "Alles wie am Anfang der Seite.",
+            "reads": "Das Boot wird schneller, bis der Widerstand den Zug ausgleicht. Die meisten Seifen halbieren die Spannung.",
+            "why": "Prüft das Tempo im Gleichgewicht.",
+            "step": "Zug und Widerstand je Meter Breite werden gleichgesetzt und mit dem Verfahren von Newton nach dem Tempo gelöst: 25.0 cm/s."
+          },
+          "camphor": {
+            "title": "Kampfer fährt weiter",
+            "setting": "Kampfer mit 1.1 mN/m, sonst wie am Anfang.",
+            "reads": "Ein Kampferboot wurde mit 4.2 µN gezogen, das entspricht 1.1 mN/m. Der Kampfer verschwindet mit 0.018 je Sekunde.",
+            "why": "Prüft das Tempo, das der Kampfer auf Dauer hält.",
+            "step": "Auf Dauer kommt so viel Kampfer dazu, wie verschwindet. Mit den angenommenen 4 cm² je Sekunde sind das 17.7 % der Schale. Der Rest des Zugs hält 2.70 cm/s."
+          },
+          "way": {
+            "title": "Wie weit das Boot kommt",
+            "setting": "Alles wie am Anfang der Seite.",
+            "reads": "Die Fahrt in einem geschlossenen Gefäss dauert etwa 10 s, weil sich die Oberfläche mit Seife füllt.",
+            "why": "Prüft die Rechnung in Schritten.",
+            "step": "Die gleiche Fahrt, mit einer anderen Rechenregel und fünfmal feineren Schritten: 1.648 m in 40 s."
+          }
+        }
+      },
+      "symbols": {
+        "soapboat_w": "Breite des Boots",
+        "soapboat_rho": "Dichte des Wassers, 1000 kg/m³",
+        "soapboat_mu": "Zähigkeit des Wassers, 0.001 Pa·s",
+        "soapboat_L": "Länge des Boots",
+        "soapboat_d": "Tiefgang",
+        "soapboat_v": "Tempo des Boots",
+        "soapboat_s": "Anteil der Oberfläche, der bedeckt ist",
+        "soapboat_D": "Schwächung der Spannung am Heck",
+        "soapboat_c": "Fläche, die in jeder Sekunde bedeckt wird",
+        "soapboat_A": "Fläche der Schale",
+        "soapboat_k": "Anteil, der in jeder Sekunde wieder verschwindet",
+        "soapboat_F": "Kraft",
+        "soapboat_x": "Abstand vom Bug",
+        "soapboat_t": "Zeit seit dem Start"
+      }
+    }
+  }
+}

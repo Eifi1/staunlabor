@@ -1,0 +1,164 @@
+{
+  "experiments": {
+    "randomplayer": {
+      "view_grid": "La griglia con le sue sette colonne; sopra ogni colonna aperta la quota di partite a caso vinte, quando è mostrata",
+      "view_trap": "La trappola: una griglia quasi piena con tre colonne aperte e le loro quote",
+      "view_chart": "Quante volte cento ricerche hanno trovato la colonna giusta nella trappola, secondo il numero di partite a caso",
+      "at": {
+        "game": "Quattro in fila: due giocatori lasciano cadere a turno pedine in una griglia di sette colonne e sei righe. Vince chi ne allinea per primo quattro, in orizzontale, in verticale o in diagonale.",
+        "here": "Il Suo avversario conosce solo queste regole. Non sa che cosa sia una buona mossa. Prima di ogni mossa finisce la partita molte volte, con tutte le mosse sorteggiate, e poi prende la colonna che queste partite consigliano."
+      },
+      "play": {
+        "title": "Giochi contro i dadi",
+        "hint": "Cominci con mille partite per mossa, poi provi con dieci. Dopo prepari la trappola.",
+        "sample": "Mostra una partita a caso",
+        "trap": "La trappola",
+        "games": "Partite a caso per mossa",
+        "way": "Come sono ripartite",
+        "ways": {
+          "even": "In parti uguali",
+          "tree": "Ad albero"
+        },
+        "way_hint": {
+          "even": "Ogni colonna aperta riceve lo stesso numero di partite. Si prende quella con la quota migliore.",
+          "tree": "Dove va bene si gioca di più, anche per le risposte dell’avversario. Si prende la colonna con più partite."
+        },
+        "first": "Chi comincia",
+        "firsts": {
+          "first": "Lei",
+          "second": "La pagina"
+        },
+        "open": "Lanciare i dadi anche per le mie mosse",
+        "open_hint": "Mostra che cosa dicono i dadi delle Sue colonne e contorna quella che prenderebbero.",
+        "column": "Colonna {{n}}, la scelta dei dadi",
+        "share": "Quota vinta",
+        "count": "Partite a caso",
+        "deepest": "Profondità dell’albero, in mosse",
+        "scatter": "Dispersione della quota",
+        "points": "punti percentuali",
+        "caption": "I dischi pieni sono di chi ha cominciato, gli anelli dell’altro.",
+        "caption_shares": "Sopra, la quota di partite a caso vinte da chi deve muovere, una patta conta la metà. Sotto, il numero di partite.",
+        "sampled": {
+          "you": "In chiaro: una partita a caso da qui alla fine. Dopo {{moves}} mosse la vince Lei.",
+          "page": "In chiaro: una partita a caso da qui alla fine. Dopo {{moves}} mosse la vince la pagina.",
+          "drawn": "In chiaro: una partita a caso da qui alla fine. Dopo {{moves}} mosse la griglia è piena e nessuno vince."
+        },
+        "status": {
+          "your_turn": "Tocca a Lei. Scelga una colonna.",
+          "page_took": "La pagina ha preso la colonna {{n}}. Tocca a Lei.",
+          "thinking": "La pagina lancia i dadi. Partite a caso giocate: {{games}}.",
+          "even": "Nessuna colonna ha una quota migliore della colonna {{n}}: {{share}} % vinte. La pagina la prende.",
+          "tree": "Nessuna colonna ha avuto più partite della colonna {{n}}: {{games}}. La pagina la prende.",
+          "end": {
+            "you": "Quattro in linea: ha vinto Lei.",
+            "page": "Quattro in linea: ha vinto la pagina.",
+            "drawn": "La griglia è piena. Patta."
+          }
+        }
+      },
+      "scene": {
+        "column": "Colonna {{n}}, dal basso: {{stones}}",
+        "empty": "vuota",
+        "first": "disco",
+        "second": "anello",
+        "share": "{{share}} % vinte"
+      },
+      "chart": {
+        "games": "partite a caso per ricerca",
+        "right": "scelte giuste, su 100",
+        "even": "in parti uguali",
+        "tree": "ad albero"
+      },
+      "model": {
+        "intro": "Una sola partita a caso non dice quasi nulla, perché entrambi la giocano malissimo. Ma chi sta meglio di solito vince comunque un po’ più spesso. Lo si vede nella quota di molte partite.",
+        "share": "La quota di una colonna: le partite vinte divise per tutte quelle cominciate da lì. Una patta conta come mezza vittoria.",
+        "scatter": "Di tanto la quota si scosta dal valore vero quando le partite sono ripartite in parti uguali. Cento volte più partite rendono la dispersione dieci volte più piccola. Se due colonne sono più vicine, decide la fortuna.",
+        "tree": "Ripartite in parti uguali, molte partite vanno sprecate in cattive mosse. L’albero impara strada facendo: ricorda le posizioni che seguono la griglia attuale e porta ogni nuova partita prima dove il valore U è più grande.",
+        "upper": "Prima viene la quota fin qui, poi un supplemento per le mosse provate di rado. Così la mossa migliore riceve più partite e nessuna è del tutto dimenticata.",
+        "back": "Alla fine dell’albero conosciuto si aggiunge una nuova posizione e da lì si sorteggia fino in fondo. Il risultato conta su tutta la via del ritorno, a ogni mossa per chi l’ha fatta. Perciò l’albero cerca anche le buone risposte dell’avversario.",
+        "limit": "È dimostrato che con sempre più partite la valutazione dell’albero si avvicina a quella di un giocatore senza errori. Per mille partite la dimostrazione non promette nulla, e la pagina sbaglia.",
+        "history": "Rémi Coulom diede al metodo nel 2006 il nome di ricerca ad albero Monte Carlo. Nello stesso anno Levente Kocsis e Csaba Szepesvári descrissero la regola con il supplemento. AlphaGo, che nel 2016 batté il maestro di go Lee Sedol, univa la ricerca ad albero alle reti neurali."
+      },
+      "computed": {
+        "steps": "La pagina gioca davvero ogni partita a caso fino alla fine. Dalla griglia vuota una dura in media circa 21 mosse. I sorteggi vengono da un generatore casuale con un seme.",
+        "strength": "Quanto conta il numero di partite lo mostra un torneo della pagina contro se stessa, 40 incontri, cominciando a turno: con 100 partite per mossa l’albero ne ha vinti 34 contro l’albero con 10. Contro 100 partite in parti uguali ne ha vinti 18 e persi 22. Con così poche partite qui non si vede alcun vantaggio dell’albero.",
+        "endless": "Quando restano poche caselle, la quota si può contare senza dadi: si fa la media, sulle k mosse, di ciò che poi l’avversario non ottiene. È il valore a cui tendono le partite in parti uguali.",
+        "left_out": "È tralasciata ogni conoscenza del gioco: la pagina non guarda nemmeno se può vincere o perdere subito. Dopo ogni mossa dimentica il suo albero. Anche i programmi forti non sorteggiano alla cieca, ma preferiscono le buone mosse."
+      },
+      "sweet": {
+        "answer": "Il caso non gioca bene, misura. Chi sta meglio di solito vince più spesso anche tra incapaci, e molte partite rendono visibile questa piccola differenza. Così la pagina trova mosse discrete senza capire nulla del gioco.",
+        "trap": "Di solito non vuol dire sempre: le partite in parti uguali contano su un avversario che lancia i dadi anche lui. In questa posizione muove il disco. La colonna 4 ha la quota migliore, 61 %. Ma chi la prende perde, se l’anello prende subito dopo anche lui la colonna 4. Un avversario che lancia i dadi lo trova solo una volta su tre. La colonna 6 vince di sicuro se si gioca bene, e ha solo 48 %.",
+        "trap_caption": "Le quote a cui tendono le partite in parti uguali, contate su tutte le continuazioni possibili.",
+        "tree": "Più partite qui non aiutano. Rendono solo la pagina più sicura del suo errore. L’albero invece nota quale risposta giova all’avversario e gliela lascia dare sempre più spesso. Con 100 partite tutte le cento ricerche hanno trovato la colonna 6.",
+        "chart_caption": "Cento ricerche per punto nella trappola. In parti uguali, con 300 partite o più nessuna ha trovato la colonna giusta.",
+        "tictactoe_link": "Questo avversario non lancia dadi, calcola ogni partita fino alla fine:",
+        "bandit_link": "La stessa domanda, provare o restare con il migliore, davanti a due macchine:"
+      },
+      "symbols": {
+        "P": "quota delle partite vinte",
+        "w": "partite vinte per questa mossa, una patta la metà",
+        "n": "partite per questa mossa",
+        "sigma": "dispersione della quota (deviazione standard)",
+        "U": "valore con cui l’albero sceglie la via",
+        "c": "peso del supplemento, qui la radice quadrata di 2",
+        "N": "partite per la posizione precedente",
+        "E": "vincita media di chi deve muovere se entrambi lanciano i dadi",
+        "Ei": "lo stesso valore per l’avversario dopo la mossa i",
+        "k": "numero di colonne aperte"
+      }
+    },
+    "checks": {
+      "cases": {
+        "randomplayer": {
+          "bonus": {
+            "title": "Valore di una mossa nell’albero",
+            "setting": "6 partite vinte su 10, 100 partite per la posizione precedente.",
+            "reads": "Quota più un supplemento per le mosse provate di rado.",
+            "why": "Verifica la regola che sceglie la via nell’albero con la formula pubblicata: 1,560."
+          },
+          "positions": {
+            "title": "Tutte le posizioni dopo otto mosse",
+            "setting": "Griglia vuota, otto mosse.",
+            "reads": "Numero di posizioni diverse.",
+            "why": "Verifica le regole del gioco con il conteggio pubblicato: 184 275 posizioni. Chi ne ha già quattro in linea non gioca oltre."
+          },
+          "opening": {
+            "title": "La prima mossa",
+            "setting": "Griglia vuota, 1000 partite, ad albero.",
+            "reads": "La colonna che la pagina prende.",
+            "why": "Verifica la prima mossa con la soluzione del gioco: senza errori vince la colonna centrale. Altri sorteggi portano talvolta a un’altra colonna: su 20 ricerche, 18 hanno preso il centro."
+          },
+          "trap": {
+            "title": "L’uscita dalla trappola",
+            "setting": "La trappola, 1000 partite, ad albero.",
+            "reads": "La colonna che la pagina prende.",
+            "why": "Verifica che l’albero trovi la sola colonna che vince di sicuro: la sesta.",
+            "step": "La fonte dice che la valutazione dell’albero si avvicina a quella del gioco senza errori. Con dieci caselle libere questo si calcola per intero: dopo le colonne 4 e 5 l’avversario può forzare la vittoria, dopo la colonna 6 non può più impedirla."
+          },
+          "chance": {
+            "title": "Una quota a mano",
+            "setting": "Sei caselle libere, tre nella colonna 4 e tre nella 5.",
+            "reads": "Quota della colonna 5 se entrambi lanciano i dadi.",
+            "why": "Verifica il conteggio su un caso che si può fare a mente: un quarto.",
+            "step": "Dopo la colonna 5 l’avversario vince subito con la colonna 4, quindi nella metà dei casi. Se prende la 5, ora la colonna 4 vince per il primo, di nuovo nella metà dei casi. Altrimenti l’avversario prende la 4 e vince. Risulta un quarto."
+          },
+          "scatter": {
+            "title": "Quanto si scosta una quota",
+            "setting": "La trappola, 100 partite in parti uguali, 400 ricerche.",
+            "reads": "Dispersione della quota della colonna 4.",
+            "why": "Verifica la dispersione delle quote sorteggiate con la formula: circa 8 punti percentuali. 400 ricerche la misurano solo con qualche per cento di errore.",
+            "step": "Su 100 partite, 34 cominciano nella colonna 4. La quota contata, 0,611, e n = 34 danno 0,0836 nella formula della fonte."
+          }
+        }
+      },
+      "symbols": {
+        "randomplayer_U": "valore con cui l’albero sceglie la via",
+        "randomplayer_Z": "numero di posizioni dopo otto mosse",
+        "randomplayer_s": "colonna presa",
+        "randomplayer_E": "quota della colonna 5 se entrambi lanciano i dadi",
+        "randomplayer_sigma": "dispersione della quota",
+        "randomplayer_E4": "quota contata della colonna 4"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "experiments": {
+    "coolroof": {
+      "at": {
+        "roof": "Un tetto piano sta sotto il sole pieno di mezzogiorno, dipinto con una vernice particolarmente bianca. In esperimenti superfici simili sono rimaste più fresche dell’aria intorno, senza corrente e senza acqua.",
+        "page": "Qui è Lei a dipingere il tetto e a scegliere il tempo. Le frecce mostrano la luce e il calore che arrivano e se ne vanno. La pagina calcola con cielo sereno."
+      },
+      "view_scene": "Un tetto piano, sopra frecce per sole, riflesso, cielo, tetto e aria, sotto le temperature",
+      "view_day": "La temperatura del tetto nelle 24 ore del giorno",
+      "view_spectrum": "Ciò che il tetto irradia a ogni lunghezza d’onda e ciò che il cielo rimanda",
+      "scene": {
+        "sun": "sole",
+        "back": "riflesso",
+        "sky": "cielo",
+        "roof": "tetto",
+        "air": "aria",
+        "surface": "Tetto: {{celsius}}",
+        "outside": "Aria: {{celsius}}",
+        "clock": "Ore {{clock}}"
+      },
+      "chart": {
+        "celsius": "Temperatura, °C",
+        "hour": "Ora del giorno",
+        "sends": "Il tetto irradia (W/m² per µm)",
+        "back": "Il cielo rimanda",
+        "gap": "Esce dalla finestra: {{power}}",
+        "wavelength": "Lunghezza d’onda, µm"
+      },
+      "play": {
+        "title": "Dipinga il tetto",
+        "hint": "Cambi la vernice e faccia scorrere la giornata. Cerchi poi quanta luce solare il tetto deve rimandare per restare più fresco dell’aria a mezzogiorno.",
+        "caption": "Tutto in W/m². Più larga è la freccia, maggiore è la potenza. Il tetto è disegnato tanto più chiaro quanto più riflette.",
+        "chart_caption": "Marcata: il Suo tetto. Tenue: un tetto con normale vernice bianca. Tratteggiata: l’aria, qui ugualmente calda tutto il giorno. Sopra 100 °C le linee sono tagliate.",
+        "paint": "Vernice",
+        "special": "Ultrabianca",
+        "ordinary": "Bianca",
+        "black": "Nera",
+        "reflects": "Luce solare riflessa",
+        "reflects_hint": "La parte del sole che il tetto rimanda, compresa quella invisibile. La vernice ultrabianca arriva al 98,1 %, una bianca normale qui al 71 %.",
+        "emits": "Radiazione termica del tetto",
+        "emits_hint": "Rispetto a un corpo nero, che irradia più di tutti. Le vernici irradiano quasi ugualmente bene, bianche o nere; il metallo nudo irradia appena.",
+        "noon_w_m2": "Sole a mezzogiorno",
+        "noon_w_m2_hint": "Ciò che cade a mezzogiorno su ogni metro quadrato. In una giornata limpida può essere 1000 W/m². Alle 6 e alle 18 qui è zero.",
+        "air_c": "Aria",
+        "air_c_hint": "La temperatura dell’aria, nel modello la stessa tutto il giorno.",
+        "humidity_pct": "Umidità dell’aria",
+        "humidity_pct_hint": "Il vapore acqueo rimanda calore al tetto. Più ce n’è nell’aria, più la finestra si chiude.",
+        "wind_m_s": "Vento",
+        "wind_m_s_hint": "Il vento avvicina il tetto alla temperatura dell’aria, sia da sopra sia da sotto.",
+        "hour": "Ora",
+        "hour_hint": "12 è mezzogiorno, 0 e 24 sono mezzanotte.",
+        "film": "Pellicola sottile sopra",
+        "film_hint": "Una pellicola di polietilene lascia passare la radiazione termica e tiene lontano il vento. Così si misura in molti esperimenti.",
+        "apart": "Tetto rispetto all’aria",
+        "apart_beyond": "tetto sopra 100 °C",
+        "absorbed": "Sole assorbito",
+        "through": "Dalla finestra, alla temperatura dell’aria",
+        "least": "Quota minima di sole da riflettere",
+        "least_any": "ogni tetto resta più fresco",
+        "sky": "Cielo rispetto al nero",
+        "dew": "Punto di rugiada",
+        "status": {
+          "beyond": "Il tetto supera i 100 °C. Così al di sopra della temperatura dell’aria i numeri di questa pagina non sono verificati.",
+          "same": "Il tetto ha la stessa temperatura dell’aria.",
+          "day": "Al sole eppure più fresco dell’aria: {{apart}} gradi.",
+          "night": "Senza sole il tetto è più fresco dell’aria: {{apart}} gradi.",
+          "warmer": "Vince il sole: il tetto è più caldo dell’aria, di {{apart}} gradi.",
+          "dew": "Sotto il punto di rugiada di {{dew}} si coprirebbe di rugiada; quel calore manca nel modello."
+        }
+      },
+      "model": {
+        "intro": "Il tetto è calcolato come una pelle sottile, isolata da sotto. Assume la temperatura alla quale esce tanto quanto entra.",
+        "balance": "A sinistra ciò che entra: la luce solare non riflessa, la radiazione termica del cielo e, se il tetto è più fresco, calore dall’aria. A destra ciò che il tetto irradia.",
+        "numbers": "Sul tetto ultrabianco di questa pagina a mezzogiorno sono 19,0 + 371,5 + 41,7 = 432,2 W/m². Tanto irradia a 26,1 °C, e l’aria è a 30 °C.",
+        "sky": "Tanto irradia il cielo sereno, rispetto a un corpo nero alla temperatura dell’aria. La formula è adattata a misure diurne.",
+        "damp": "A 30 °C e 40 % di umidità il punto di rugiada è a 14,9 °C e il cielo irradia l’82 % di un corpo nero. Il 18 % che manca è tutto il guadagno del tetto.",
+        "least": "Se si pone il tetto alla temperatura dell’aria, l’aria sparisce dal conto. Resta quanta luce solare deve riflettere almeno.",
+        "wind": "Con questo tempo è il 91,7 %. Il vento non sta nella formula: può ridurre la differenza, ma non rendere mai più caldo dell’aria un tetto più fresco."
+      },
+      "computed": {
+        "solve": "La temperatura compare nel bilancio una volta così com’è e una volta alla quarta potenza. La pagina la cerca per dimezzamento: 60 volte controlla se entra ancora più di quanto esce. Non servono passi di tempo, perché nel modello il tetto sottile segue subito il sole.",
+        "air": "Il calore dall’aria per ogni grado: (1) sulla superficie aperta, (2) sotto la pellicola. I valori valgono per una lastra di 0,58 m di lato e fino a 8 m/s di vento; un tetto grande può scostarsene.",
+        "day": "La giornata è disegnata, non misurata: il sole sale dalle 6 come mezza sinusoide e tramonta alle 18. Aria e umidità restano uguali, e la formula per il cielo diurno vale qui anche di notte.",
+        "measured": "A Boulder (USA) si è misurato quanto cede un rivestimento raffreddante a 20 °C. La curva attraverso le misure dà 60 W/m² di giorno e 98 W/m² di notte. Il modello arriva a 63 e 105 W/m²; l’umidità relativa è stimata dal vapore acqueo misurato.",
+        "compared": "In un esperimento del 2018 uno strato di solfato di bario è rimasto 4,5 °C sotto la temperatura dell’aria con 907 W/m² di sole; la normale vernice bianca era 6,8 °C sopra. Si misurava in una scatola isolata sotto una pellicola, con un tempo diverso da qui. A Hong Kong, con tempo umido e nuvoloso, un dispositivo non ha raffreddato affatto di giorno.",
+        "left_out": "Sono tralasciate le nuvole (sotto uno strato fitto e basso non resta quasi nulla del guadagno), la rugiada, lo sporco sulla vernice, case e alberi davanti al cielo e il calore della casa. Il modello suppone inoltre che la vernice irradi ugualmente bene a tutte le lunghezze d’onda della radiazione termica."
+      },
+      "sweet": {
+        "answer": "Sì, se fa due cose insieme: rimandare quasi tutta la luce del sole e irradiare bene il calore. L’aria lascia uscire verso il freddo spazio una parte della radiazione termica tra 8 e 13 µm di lunghezza d’onda. Da questa finestra il tetto perde più di quanto il sole gli porti.",
+        "caption": "Il Suo tetto, immaginato alla temperatura dell’aria. Fuori dalla finestra il cielo rimanda altrettanto. È una semplificazione: in realtà la finestra non ha bordi così netti.",
+        "both": "Con il tetto ultrabianco di questa pagina, alla temperatura dell’aria escono dalla finestra 83 W/m² e del sole ne restano 19. La normale vernice bianca irradia quasi altrettanto bene, ma trattiene 290 W/m² di sole e nel modello diventa 12,4 gradi più calda dell’aria. Una superficie che riflette altrettanto bene, ma irradia solo il 5 % di un corpo nero, diventa anch’essa più calda dell’aria, di 1,3 gradi.",
+        "wind": "L’aria umida chiude la finestra: con l’80 % di umidità invece del 40 %, il vantaggio scende nel modello da 3,9 a 2,0 gradi. Un vento forte di 8 m/s riduce i 3,9 gradi a 1,9, la pellicola sottile li porta a 6,2.",
+        "greenhouse": "Perché di solito l’aria trattiene tanto calore:",
+        "clay": "E come l’acqua raffredda senza corrente:"
+      },
+      "symbols": {
+        "T": "la temperatura del tetto",
+        "Ta": "la temperatura dell’aria",
+        "R": "la parte riflessa della luce solare",
+        "eps": "quanto irradia il tetto, rispetto a un corpo nero",
+        "sky": "quanto irradia il cielo, rispetto a un corpo nero",
+        "G": "il sole sul tetto",
+        "sigma": "la costante di Stefan-Boltzmann, 5,67·10⁻⁸",
+        "h": "il calore dall’aria per ogni grado di differenza",
+        "Rmin": "la parte che il tetto deve riflettere almeno",
+        "Td": "il punto di rugiada dell’aria",
+        "v": "la velocità del vento"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolroof_T": "la temperatura del tetto",
+        "coolroof_Ta": "la temperatura dell’aria",
+        "coolroof_R": "la parte riflessa della luce solare",
+        "coolroof_eps": "quanto irradia il tetto, rispetto a un corpo nero",
+        "coolroof_sky": "quanto irradia il cielo, rispetto a un corpo nero",
+        "coolroof_G": "il sole sul tetto",
+        "coolroof_sigma": "la costante di Stefan-Boltzmann, 5,67·10⁻⁸",
+        "coolroof_h": "il calore dall’aria per ogni grado di differenza",
+        "coolroof_Rmin": "la parte che il tetto deve riflettere almeno",
+        "coolroof_P": "ciò che resta per raffreddare alla temperatura dell’aria",
+        "coolroof_f": "la parte della finestra nella radiazione di un corpo nero",
+        "coolroof_B": "la legge di Planck: la radiazione a ogni lunghezza d’onda",
+        "coolroof_lambda": "la lunghezza d’onda"
+      },
+      "cases": {
+        "coolroof": {
+          "black": {
+            "title": "La superficie nera di riferimento: 355,61 K",
+            "setting": "Riflette il 5 %, irradia il 90 %. Sole 1000 W/m², aria 310 K, cielo come un corpo nero di 300 K, 12 W/(m²·K) dall’aria: le condizioni della norma. La pagina le raggiunge con il 50,9 % di umidità e 1,48 m/s di vento.",
+            "reads": "La temperatura del tetto, in kelvin.",
+            "why": "Verifica l’intero bilancio ben sopra la temperatura dell’aria. La norma per i tetti usa la stessa equazione, e i suoi autori ne danno il risultato."
+          },
+          "white": {
+            "title": "La superficie bianca di riferimento: 317,76 K",
+            "setting": "Riflette l’80 %, irradia il 90 %. Sole 1000 W/m², aria 310 K, cielo come un corpo nero di 300 K, 12 W/(m²·K) dall’aria: le condizioni della norma. La pagina le raggiunge con il 50,9 % di umidità e 1,48 m/s di vento.",
+            "reads": "La temperatura del tetto, in kelvin.",
+            "why": "Verifica che già i tetti chiari sono molto più freschi di quelli neri, e che riflettere l’80 % non basta ancora: la superficie è 7,8 gradi più calda dell’aria."
+          },
+          "day": {
+            "title": "Misurato a mezzogiorno a Boulder: 60 W/m²",
+            "setting": "Un rivestimento che riflette il 96 % e irradia il 93 %, a 20 °C e con 700 W/m² di sole. L’umidità del 42 % è stimata dal vapore acqueo misurato.",
+            "reads": "Ciò che resta per raffreddare alla temperatura dell’aria.",
+            "why": "Confronta il modello con una curva attraverso valori misurati. La formula per il cielo viene da altre misure."
+          },
+          "night": {
+            "title": "Misurato di notte: 98 W/m²",
+            "setting": "Lo stesso rivestimento a mezzanotte, a 20 °C. Le notti erano più secche; anche l’umidità del 27 % è stimata.",
+            "reads": "Ciò che resta per raffreddare alla temperatura dell’aria.",
+            "why": "Verifica la finestra da sola, senza sole. Il modello sta il 7 % più in alto, in parte perché di notte usa la formula del cielo diurno."
+          },
+          "least": {
+            "title": "Quanto deve riflettere il tetto: 91,7 %",
+            "setting": "Il tetto ultrabianco a mezzogiorno, aria 30 °C, umidità 40 %, sole 1000 W/m².",
+            "reads": "La parte più piccola con cui non diventa più caldo dell’aria.",
+            "why": "Verifica la risposta della pagina. Anche i ricercatori del primo esperimento di questo tipo al sole scrivono: persino una superficie ideale che irradia solo nella finestra deve riflettere oltre il 90 % della luce solare.",
+            "step": "Punto di rugiada 14,93 °C, quindi il cielo irradia 0,727 + 0,0060·14,93 = 0,817. Un corpo nero emette 479 W/m² a 30 °C. 0,95 · 0,183 · 479 fanno circa 83 W/m², cioè l’8,3 % di 1000: tanto sole può restare."
+          },
+          "window": {
+            "title": "La finestra: il 32,5 % della radiazione",
+            "setting": "Il tetto ultrabianco a mezzogiorno, aria 30 °C, umidità 40 %, sole 1000 W/m².",
+            "reads": "La parte tra 8 e 13 µm della radiazione di un corpo nero a 30 °C.",
+            "why": "Verifica l’area nel grafico: anche una finestra del tutto aperta lascerebbe uscire poco meno di un terzo.",
+            "step": "La legge di Planck è sommata da 8 a 13 µm in 5000 strisce sottili e divisa per tutta la radiazione σT⁴. La pagina usa per questo una serie."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "smog": {
+      "view_scene": "Links ein Park, rechts eine Strasse mit Häusern und einem Auto, darüber dieselbe Sonne. Unter jedem Ort drei Balken: Ozon, Stickstoffdioxid und Stickstoffmonoxid.",
+      "view_day": "Das Ozon über den ganzen Tag, im Park und an der Strasse",
+      "view_nox": "Ozon und Stickstoffdioxid, je nachdem, wie viel Abgas in der Luft ist",
+      "view": {
+        "park": "Im Park",
+        "street": "An der Strasse",
+        "height": "Sonnenhöhe"
+      },
+      "chart": {
+        "park": "Ozon im Park",
+        "street": "Ozon an der Strasse",
+        "hours": "Sonnenzeit in Stunden",
+        "both": "Ozon und NO₂ zusammen",
+        "ozone": "Ozon",
+        "no2": "NO₂",
+        "nox": "Stickoxide in der Luft (ppb)"
+      },
+      "at": {
+        "places": "Ein Junitag, ein Park und eine Strasse, darüber dieselbe Sonne. Im Park hängt mehr Ozon in der Luft als neben den Autos, obwohl die Abgase doch von dort kommen.",
+        "page": "Auf dieser Seite lassen Sie den Tag laufen, schicken mehr oder weniger Autos durch die Strasse und ziehen Wolken vor die Sonne."
+      },
+      "play": {
+        "title": "Ein Tag im Park und an der Strasse",
+        "hint": "Lassen Sie den Tag laufen, eine Stunde pro Sekunde. Er beginnt nach Mitternacht von vorn, bis Sie ihn anhalten.",
+        "caption": "Die Zahlen sind ppb: so viele von einer Milliarde Luftmolekülen. Ab 100 ist der Balken voll, die Zahl läuft weiter.",
+        "chart_caption": "Der Punkt ist die jetzige Stunde. Die Strasse hat im Modell den ganzen Tag gleich viel Abgas in der Luft.",
+        "traffic": "Wie viel Verkehr?",
+        "little": "Wenig",
+        "much": "Viel",
+        "jam": "Sehr viel",
+        "hour": "Sonnenzeit",
+        "hour_hint": "Um 12 steht die Sonne am höchsten. Gerechnet ist der 21. Juni auf 47° nördlicher Breite.",
+        "nox": "Stickoxide an der Strasse",
+        "nox_hint": "NO und NO₂ zusammen. Im Jahr 2000 waren es im Jahresmittel an einer grossen Londoner Strasse 210 ppb, in einem Platzgarten mitten in der Stadt 59, auf dem Land 9.4. Der Park hat hier immer 5.",
+        "sun": "Sonnenlicht",
+        "sun_hint": "100 % ist ein klarer Himmel. Je mehr Wolken, desto weniger Licht kommt durch.",
+        "region": "Ozon, das die Luft mitbringt",
+        "region_hint": "So viel Ozon hätte die Luft der Gegend ohne Abgase am Ort. An Smogtagen ist es viel; eine Londoner Studie zählte Tage mit mehr als 50 ppb Ozon und NO₂ zusammen als Ozonepisoden.",
+        "ozone_park": "Ozon im Park",
+        "ozone_street": "Ozon an der Strasse",
+        "both_park": "Ozon und NO₂ im Park",
+        "both_street": "Ozon und NO₂ an der Strasse",
+        "splits": "So oft würde das Licht ein NO₂ spalten",
+        "status": {
+          "even": "An beiden Orten ist gleich viel Ozon in der Luft: {{park}} ppb.",
+          "dark": "Ohne Sonnenlicht bleiben im Park {{park}} ppb Ozon, an der Strasse {{street}} ppb.",
+          "less": "Im Park {{park}} ppb Ozon, an der Strasse {{street}} ppb. Der Rest steckt dort im NO₂."
+        }
+      },
+      "model": {
+        "intro": "Aus dem Auspuff kommt vor allem Stickstoffmonoxid, NO. Trifft es auf Ozon, nimmt es ihm ein Sauerstoffatom weg: Aus NO und Ozon werden Stickstoffdioxid, NO₂, und gewöhnlicher Sauerstoff. Das Sonnenlicht dreht es um. Es spaltet NO₂, und das freie Sauerstoffatom bildet mit dem Sauerstoff der Luft neues Ozon.",
+        "balance": "Beides läuft dauernd. Nach wenigen Minuten entsteht so viel Ozon, wie das NO wegnimmt. Diese Beziehung heisst nach Philip Leighton. Mehr Licht hebt das Ozon, mehr NO senkt es.",
+        "sum": "Keine der beiden Reaktionen ändert die Summe von Ozon und NO₂. Ein Ozonmolekül verschwindet, ein NO₂ kommt dazu, und umgekehrt. Die Summe ist das, was die Luft der Gegend mitbringt, und dazu etwa ein Zehntel der Stickoxide vom Ort. So wurde es in und um London gemessen.",
+        "smog": "Der Kreislauf allein macht noch keinen Smog, er schiebt das Ozon nur hin und her. Neues entsteht, wenn auch flüchtige organische Stoffe in der Luft sind, etwa aus Lösemitteln, Benzin oder Wäldern. Mit Sonnenlicht machen sie aus NO wieder NO₂, ohne dass Ozon verbraucht wird. Das dauert Stunden bis Tage. Diese Seite rechnet es nicht, Sie stellen das Ergebnis selbst ein.",
+        "afternoon": "Im Modell hat die Strasse am Mittag am meisten Ozon, weil dann das Licht am stärksten ist. In Wirklichkeit sind die Werte später am höchsten: Das Bayerische Landesamt für Umwelt nennt die Zeit zwischen 13 und 19 Uhr. Bis dahin bildet sich neues Ozon."
+      },
+      "computed": {
+        "root": "Sind die Summen bekannt, bleibt eine Unbekannte: das Ozon. Es ist die positive Lösung einer quadratischen Gleichung. Zeitschritte braucht es keine.",
+        "light": "Wie oft das Licht ein NO₂-Molekül spaltet, folgt aus der Sonneneinstrahlung. Die Formel wurde an Messungen von 1994 bis 2008 angepasst. Am Mittag fallen bei klarem Himmel 944 W/m² auf den Boden, und ein NO₂ wird im Schnitt nach 1.7 Minuten gespalten, also 34-mal pro Stunde.",
+        "sun": "Die Höhe der Sonne folgt aus der geografischen Breite, dem Datum und der Stunde. Am Mittag sind es 66°.",
+        "settled": "Das Gleichgewicht stellt sich schnell ein. Mischt man am Mittag 80 ppb frische Stickoxide in Luft mit 60 ppb Ozon, sind nach 10 s noch 47 ppb Ozon da, nach einer Minute 28, nach zwei Minuten 26, am Ende 25. Darum rechnet die Seite nur das Gleichgewicht.",
+        "assumed": "Angenommen sind 25 °C zu jeder Stunde, 5 ppb Stickoxide im Park und gleich viel Abgas an der Strasse bei Tag und Nacht. Dass ein Zehntel der Stickoxide zur Summe dazukommt, ist ein Mittelwert von sechs Messstellen.",
+        "left_out": "Nicht gerechnet ist, dass Boden und Blätter Ozon aufnehmen und der Wind Luft herbeiträgt und mischt. Nachts sinkt das Ozon darum auch im Grünen, stärker als hier. Und sind nachts Ozon und NO beide knapp, brauchen sie Stunden, bis sie sich gefunden haben. Dann zeigt die Seite nur, wohin es geht."
+      },
+      "sweet": {
+        "answer": "Auf dem Land fehlen die frischen Abgase, die das Ozon wegnehmen. An der Strasse steckt ein grosser Teil davon im NO₂. Im Modell sind am Mittag im Park 57 ppb Ozon in der Luft, an der Strasse mit viel Verkehr 25. Zählt man das NO₂ dazu, sind beide Orte ähnlich: 60.5 und 68 ppb.",
+        "caption": "Zur eingestellten Stunde und Sonne: Je mehr Abgas, desto mehr Ozon wird zu NO₂. Die Summe steigt nur langsam. Der senkrechte Strich ist Ihre Strasse.",
+        "sun": "Nur die Sonne holt das Ozon aus dem NO₂ zurück. Nachts nimmt das NO weiter weg, bis eines von beiden aufgebraucht ist. An der Strasse mit viel Verkehr ist das im Modell das Ozon, im Park bleiben 56 ppb. Mit wenig Verkehr bleiben auch an der Strasse 42.",
+        "country": "Treibt der Wind die Stadtluft hinaus, verdünnen sich die Abgase, und das Licht macht aus dem NO₂ wieder Ozon. Unterwegs kommt neues dazu. Darum liegt der Sommersmog eher auf dem Land als dort, wo seine Zutaten herkommen.",
+        "measured": "Bei den Spitzenwerten ist der gemessene Unterschied kleiner als hier im Modell. 2025 lagen sie an den zwei Schweizer Messstationen an Stadtstrassen bei 131 und 135 µg/m³, an den vier ländlichen unter 1000 m abseits der Autobahn bei 146 bis 163. Abseits des Verkehrs waren sie auch in der Stadt so hoch: 148 in Zürich, 185 in Lugano. Es kommt also eher auf die Nähe zum Verkehr an als auf Stadt oder Land. Es sind Werte, die im ozonreichsten Monat nur in 2 % der Zeit überschritten wurden. 1 ppb Ozon sind rund 2 µg/m³.",
+        "shield": "Hoch oben ist dasselbe Gas ein Schutz:"
+      },
+      "symbols": {
+        "O3": "Ozon in der Luft",
+        "NO2": "Stickstoffdioxid in der Luft",
+        "NO": "Stickstoffmonoxid in der Luft",
+        "j": "Anteil der NO₂-Moleküle, den das Licht pro Sekunde spaltet",
+        "k": "wie schnell NO und Ozon reagieren, 0.000426 bei 25 °C",
+        "R": "Ozon, das die Luft der Gegend mitbringt",
+        "N": "Stickoxide am Ort, NO und NO₂ zusammen",
+        "x": "das gesuchte Ozon",
+        "S": "Summe von Ozon und NO₂",
+        "a": "Verhältnis der beiden Reaktionen",
+        "G": "Sonnenlicht auf waagrechten Boden",
+        "B1": "angepasste Zahl, 1.47·10⁻⁵",
+        "B2": "angepasste Zahl, 4.84·10⁻⁹",
+        "s": "Anteil des Sonnenlichts, den die Wolken durchlassen, 0 bis 1",
+        "G0": "Zahl aus Haurwitz’ Formel für den klaren Himmel, 1098",
+        "h": "Höhe der Sonne über dem Horizont",
+        "phi": "geografische Breite, 47°",
+        "delta": "Abstand der Sonne vom Himmelsäquator, 23.44°",
+        "tau": "Winkel, um den sich die Erde seit Mittag gedreht hat, 15° pro Stunde"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smog": {
+          "forty": {
+            "title": "Londons Jahresmittel bei 40 ppb Stickoxiden: 10 bis 15 ppb Ozon",
+            "setting": "40 ppb Stickoxide, 35.7 ppb aus der Gegend, 16.7 % Sonnenlicht.",
+            "reads": "Das Ozon an der Strasse.",
+            "why": "Die Autoren rechneten für London dasselbe Gleichgewicht mit eigenen Zahlen. Verglichen wird mit der Mitte, 12.5; diese Seite gibt 11.8 ppb."
+          },
+          "level": {
+            "title": "Gleich viel Ozon wie NO₂ bei 25 ppb Stickoxiden",
+            "setting": "25 ppb Stickoxide, 31.1 ppb aus der Gegend, 22.5 % Sonnenlicht.",
+            "reads": "Ozon geteilt durch NO₂ an der Strasse.",
+            "why": "So lag es im November 1998 und 1999 an sechs Orten in und um London, «etwa» bei 25 ppb. Diese Seite gibt 0.91, sie rechnet aber mit 25 °C."
+          },
+          "halves": {
+            "title": "Gleich viel NO wie NO₂ bei 60 ppb Stickoxiden",
+            "setting": "60 ppb Stickoxide, 31.1 ppb aus der Gegend, 22.5 % Sonnenlicht.",
+            "reads": "NO geteilt durch NO₂ an der Strasse.",
+            "why": "Der zweite Kreuzungspunkt derselben Londoner Messungen, «etwa» bei 60 ppb. Diese Seite gibt 0.99."
+          },
+          "splits": {
+            "title": "Am Mittag spaltet das Licht ein NO₂ 34.4-mal pro Stunde",
+            "setting": "12 Uhr Sonnenzeit, klarer Himmel.",
+            "reads": "Wie oft pro Stunde das Licht ein NO₂ spalten würde.",
+            "why": "Prüft den Weg von der Sonnenhöhe bis zur Spaltung.",
+            "step": "Am 21. Juni steht die Sonne mittags um 47 − 23.44 = 23.56° neben dem Zenit. Haurwitz’ Formel gibt dafür das Licht am Boden, die angepasste Kurve die Spaltungen pro Sekunde. Mal 3600 ergibt es die pro Stunde."
+          },
+          "exhaust": {
+            "title": "Frische Abgase lassen am Mittag 25.5 ppb übrig",
+            "setting": "80 ppb Stickoxide, 60 ppb aus der Gegend, 12 Uhr, klarer Himmel.",
+            "reads": "Das Ozon an der Strasse.",
+            "why": "Prüft die Lösung der quadratischen Gleichung auf einem anderen Weg.",
+            "step": "Start mit 60 ppb Ozon, 72 ppb NO und 8 ppb NO₂. Dann laufen beide Reaktionen eine Viertelstunde lang in Schritten von einer Zwanzigstelsekunde, bis sich nichts mehr ändert."
+          },
+          "night": {
+            "title": "Nachts bleiben neben 40 ppb Stickoxiden 24 ppb Ozon",
+            "setting": "0 Uhr, 40 ppb Stickoxide, 60 ppb aus der Gegend.",
+            "reads": "Das Ozon an der Strasse.",
+            "why": "Prüft den Fall ohne Licht, in dem NO und Ozon nicht nebeneinander bestehen.",
+            "step": "Neun Zehntel der Stickoxide kommen als NO, das sind 36 ppb. Jedes nimmt ein Ozonmolekül weg: 60 − 36 = 24."
+          }
+        }
+      },
+      "symbols": {
+        "smog_t": "Zeit",
+        "smog_O3": "Ozon in der Luft",
+        "smog_NO2": "Stickstoffdioxid in der Luft",
+        "smog_NO": "Stickstoffmonoxid in der Luft",
+        "smog_j": "Anteil der NO₂-Moleküle, den das Licht pro Sekunde spaltet",
+        "smog_k": "wie schnell NO und Ozon reagieren, 0.000426 bei 25 °C",
+        "smog_R": "Ozon, das die Luft der Gegend mitbringt",
+        "smog_N": "Stickoxide am Ort, NO und NO₂ zusammen",
+        "smog_S": "Summe von Ozon und NO₂",
+        "smog_G": "Sonnenlicht auf waagrechten Boden",
+        "smog_B1": "angepasste Zahl, 1.47·10⁻⁵",
+        "smog_B2": "angepasste Zahl, 4.84·10⁻⁹",
+        "smog_G0": "Zahl aus Haurwitz’ Formel für den klaren Himmel, 1098",
+        "smog_h": "Höhe der Sonne über dem Horizont",
+        "smog_phi": "geografische Breite, 47°",
+        "smog_delta": "Abstand der Sonne vom Himmelsäquator, 23.44°"
+      }
+    }
+  }
+}

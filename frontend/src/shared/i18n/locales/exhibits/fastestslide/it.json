@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "fastestslide": {
+      "at": {
+        "slide": "Un piccolo blocco scivola senza attrito dalla partenza all’arrivo. L’arrivo si trova 1 m più in basso e 3 m più a destra. Il percorso in mezzo è libero.",
+        "you": "Qui costruite voi lo scivolo: tirate cinque angoli verso l’alto o verso il basso. Poi il vostro blocco sfida un secondo blocco, che scende sullo scivolo più veloce di tutti. Questo compare con la prima partenza."
+      },
+      "view_slide": "Il vostro scivolo con cinque angoli tra partenza e arrivo, il blocco sopra e, tratteggiato, il più veloce quando è mostrato",
+      "view_price": "Barre: quanto tempo costa un centimetro in più di lato su ciascuno dei sei tratti; tratteggiato, il valore dello scivolo più veloce",
+      "view_strobe": "Lo scivolo dritto e il più veloce, con i blocchi fissati ogni decimo di secondo",
+      "scene": {
+        "start": "Partenza",
+        "finish": "Arrivo",
+        "own": "il vostro scivolo",
+        "best": "il più veloce",
+        "straight": "quello dritto"
+      },
+      "play": {
+        "title": "Costruite il vostro scivolo",
+        "hint": "Tirate gli angoli numerati nell’immagine o con i cursori e fate partire la gara. Quanto vi avvicinate al più veloce?",
+        "lay_line": "Dritto",
+        "lay_arc": "Arco di cerchio",
+        "lay_best": "Metti sul più veloce",
+        "reveal": "Mostra lo scivolo più veloce",
+        "caption": "Quattro volte più lento che nella realtà. I blocchi sono ingranditi.",
+        "corner": "Angolo {{number}}",
+        "corner_hint": "Quanto l’angolo sta sotto la partenza. L’arrivo sta 1 m più in basso.",
+        "run": "Arrivo verso destra",
+        "run_hint": "Da 1,6 m in poi lo scivolo più veloce scende sotto l’arrivo e alla fine risale.",
+        "clock": "Tempo dalla partenza",
+        "time": "Il vostro tempo",
+        "best_time": "Tempo più veloce",
+        "line_time": "Tempo su quello dritto",
+        "way": "Il vostro percorso",
+        "best_way": "Percorso del più veloce",
+        "speed": "Velocità all’arrivo",
+        "speed_note": "uguale su ogni scivolo",
+        "status": {
+          "straight": "Il vostro blocco impiega {{time}} s, quanto sullo scivolo dritto. È il {{more}} % in più che sul più veloce ({{best}} s).",
+          "worse": "Il vostro blocco impiega {{time}} s. Perfino lo scivolo dritto è più rapido, con {{line}} s; il più veloce ce la fa in {{best}} s.",
+          "slower": "Il vostro blocco impiega {{time}} s, il {{more}} % in più che sul più veloce ({{best}} s).",
+          "near": "Il vostro blocco impiega {{time}} s, solo il {{more}} % in più che sul più veloce ({{best}} s). Con cinque angoli non ci si avvicina molto di più."
+        }
+      },
+      "chart": {
+        "best": "sul più veloce",
+        "axis": "Tratto dello scivolo, dalla partenza all’arrivo",
+        "caption": "Quanti millisecondi costa su ogni tratto un centimetro in più di lato. Se una barra è molto più alta della successiva, tirate più in basso l’angolo che sta in mezzo. Questo aiuta finché lo scivolo non risale dopo quell’angolo."
+      },
+      "sweet": {
+        "answer": "Lo scivolo più veloce all’inizio cade quasi in verticale e poi piega verso l’orizzontale. Così il percorso è più lungo, con questo arrivo 3,57 m invece di 3,16 m. Eppure il blocco arriva dopo 1,02 s, su quello dritto solo dopo 1,43 s.",
+        "caption": "I blocchi ogni decimo di secondo. Il punto grande è il posto dopo mezzo secondo.",
+        "early": "Il motivo è la velocità presa presto. Dopo 0,3 s i due blocchi si sono spostati appena di lato: 16 cm sul più veloce, 13 cm su quello dritto. Ma il primo è già 39 cm più in basso e va tre volte più veloce. Di questo vantaggio vive per tutto il resto del percorso. Perciò nel vostro scivolo il primo angolo aiuta più di tutti: abbassarlo da 5 a 20 cm su quello dritto fa già risparmiare 0,16 s.",
+        "dip": "Con questo arrivo lo scivolo più veloce scende perfino 24 cm sotto l’arrivo. La deviazione verso il basso rende il blocco più veloce lungo la strada, e questo fa risparmiare più tempo di quanto ne costi il percorso più lungo. Nella risalita finale perde di nuovo questa velocità: all’arrivo tutti i blocchi vanno ugualmente veloci, a 4,43 m/s, perché lì conta solo il dislivello."
+      },
+      "model": {
+        "intro": "Né l’attrito né l’aria frenano il blocco. Allora la sua velocità dipende solo da quanto si trova sotto la partenza, non da come ci è arrivato.",
+        "speed": "Velocità alla profondità h. L’altezza che il blocco perde diventa movimento.",
+        "piece": "Tempo per un tratto dritto dello scivolo. Su di esso la velocità cresce in modo uniforme, quindi conta la media tra quella all’inizio e quella alla fine.",
+        "trade": "Dove deve dunque andare di lato lo scivolo? Il blocco deve comunque fare 3 m di lato. L’unica domanda è a quale profondità li fa, perché più in basso va più veloce.",
+        "price": "Il prezzo: quanto dura in più un tratto se arriva un po’ più in là di lato e i suoi estremi restano alla stessa profondità. Sullo scivolo dritto un centimetro costa 19,2 ms in cima e 2,3 ms nell’ultimo tratto. Conviene quindi risparmiare in alto e spendere in basso. Solo quando il prezzo è uguale ovunque nessuno scambio aiuta più. Sul più veloce è ovunque di 2,0 ms.",
+        "light": "Lo stesso per una pista curva. Prezzo uguale ovunque vuol dire: più il blocco è veloce, più la pista è distesa. Alla partenza è ancora lento, perciò la pista comincia in verticale. Proprio così si curva un raggio di luce che entra in strati sempre più rarefatti e lì diventa più veloce: anche lui prende la via più rapida.",
+        "light_link": "Come l’aria curva i raggi del sole lo mostra",
+        "cycloid": "La pista con lo stesso prezzo ovunque è una cicloide. È la curva tracciata da un punto sul bordo di una ruota che rotola, qui capovolta.",
+        "history": "Galileo Galilei scrisse nel 1638 che la via più veloce era un arco di cerchio. Ci andò vicino: sul suo quarto di cerchio il blocco impiega solo l’1,6 % in più del necessario. Nel giugno 1696 Johann Bernoulli propose il problema ai matematici del suo tempo. Lui stesso lo risolse con la legge della luce. Mandarono soluzioni anche Newton, Leibniz, suo fratello Jakob, Tschirnhaus e de l’Hôpital. Nella sua soluzione chiama la curva brachistocrona, dal greco «tempo più breve».",
+        "race_link": "Come alcune palline gareggiano su sei piste fisse, e perché in una valle a cicloide arrivano tutte in fondo nello stesso momento, lo mostra",
+        "pendulum_link": "Un orologio con la stessa curva si trova in"
+      },
+      "computed": {
+        "own": "Il vostro scivolo è fatto di sei tratti dritti. Il tempo di ciascuno è noto con esattezza e la pagina somma i sei. Non c’è nulla da calcolare passo per passo.",
+        "best": "Per lo scivolo più veloce la pagina cerca di quanto gira la ruota fino all’arrivo. La riga in alto non si può risolvere direttamente, perciò la pagina dimezza l’intervallo finché il numero va bene. Da lì segue il tempo. La ruota gira sempre alla stessa andatura.",
+        "corners": "Gli angoli sono più fitti all’inizio, perché lì il blocco è più lento. Messi sullo scivolo più veloce, i tratti dritti rallentano il blocco al massimo dell’1 %.",
+        "left_out": "Non si tiene conto dell’attrito, dell’aria e della grandezza del blocco. Sta sulla pista come una perlina sul filo e non si stacca mai. Gli angoli vanno pensati appena arrotondati; a uno spigolo vivo un blocco vero perderebbe velocità. Una pallina che rotola impiega ovunque di più, nella stessa proporzione. Con l’attrito la più veloce sarebbe un’altra curva. Il peso del blocco non conta."
+      },
+      "symbols": {
+        "v": "velocità del blocco",
+        "g": "accelerazione di caduta libera, 9,81",
+        "h": "profondità sotto la partenza",
+        "t": "tempo per il tratto",
+        "L": "lunghezza del tratto",
+        "vbar": "velocità media sul tratto",
+        "v12": "velocità all’inizio e alla fine del tratto",
+        "p": "prezzo: tempo per percorso di lato; 1 s/m sono 10 ms/cm",
+        "dx": "di quanto il tratto va di lato",
+        "theta": "angolo della pista con la verticale",
+        "vmax": "velocità dove la pista è orizzontale",
+        "x": "percorso di lato",
+        "r": "raggio della ruota",
+        "phi": "di quanto ha girato la ruota",
+        "phiz": "di quanto gira la ruota fino all’arrivo",
+        "D": "percorso di lato fino all’arrivo",
+        "H": "profondità dell’arrivo, 1",
+        "T": "tempo fino all’arrivo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fastestslide": {
+          "level": {
+            "title": "Orizzontale all’arrivo: 0,709 s",
+            "setting": "Arrivo 1,571 m a destra, gli angoli sullo scivolo più veloce.",
+            "reads": "Huygens: il tempo è π/2 volte quello di una caduta libera per il diametro della ruota, qui 1 m.",
+            "why": "Controlla il tempo dello scivolo più veloce per un arrivo in cui è semplice. Lì la ruota fa esattamente mezzo giro."
+          },
+          "midway": {
+            "title": "A metà del tempo: 28,5 cm di lato",
+            "setting": "Arrivo 1,571 m a destra, dopo 0,355 s.",
+            "reads": "La ruota ha fatto un quarto di giro; il suo raggio è di 0,5 m.",
+            "why": "Controlla dove si trova il blocco lungo la via. In metà del tempo non fa nemmeno un quinto del percorso di lato."
+          },
+          "way": {
+            "title": "Il percorso del più veloce: 2 m",
+            "setting": "Arrivo 1,571 m a destra.",
+            "reads": "Un arco intero della cicloide è lungo otto volte il raggio della ruota. Qui è mezzo arco.",
+            "why": "Controlla la lunghezza indicata sotto l’immagine. Lo scivolo dritto sarebbe lungo 1,86 m."
+          },
+          "galileo": {
+            "title": "Il quarto di cerchio di Galileo: 0,592 s",
+            "setting": "Arrivo 1 m a destra, gli angoli sull’arco di cerchio.",
+            "reads": "Sul quarto di cerchio il blocco va come un pendolo di 1 m lasciato andare dall’orizzontale. K qui vale 1,854.",
+            "why": "Controlla i sei tratti dritti su un percorso rotondo. Impiegano 0,593 s: un po’ più dell’arco, come Galileo diceva dei poligoni."
+          },
+          "straight": {
+            "title": "Lo scivolo dritto: 1,428 s",
+            "setting": "Arrivo 3 m a destra, tutti gli angoli sulla retta.",
+            "reads": "La lunghezza divisa per metà della velocità all’arrivo.",
+            "why": "Controlla che sei tratti di fila diano lo stesso di uno solo.",
+            "step": "Sulla retta la velocità cresce in modo uniforme da zero a √(2gH). In media è la metà. Il percorso è √(D² + H²)."
+          },
+          "price": {
+            "title": "Ovunque lo stesso prezzo: 2,03 ms al centimetro",
+            "setting": "Arrivo 3 m a destra, gli angoli sullo scivolo più veloce.",
+            "reads": "Uno diviso la velocità più grande, quella che il blocco ha 1,239 m sotto la partenza.",
+            "why": "Controlla il cuore della pagina sul quarto tratto. Risultano 2,04 ms, perché un tratto dritto taglia la curva.",
+            "step": "Su un tratto breve Δx/L è il seno dell’angolo con la verticale, quindi il prezzo è sin θ/v. Secondo Bernoulli è ovunque 1/v_max. Moltiplicato per 10, s/m diventa ms/cm."
+          }
+        }
+      },
+      "symbols": {
+        "fastestslide_T": "tempo fino all’arrivo",
+        "fastestslide_r": "raggio della ruota, 0,5",
+        "fastestslide_H": "profondità dell’arrivo, 1",
+        "fastestslide_x": "percorso di lato",
+        "fastestslide_phi": "di quanto ha girato la ruota",
+        "fastestslide_t": "tempo dalla partenza",
+        "fastestslide_S": "lunghezza della pista",
+        "fastestslide_K": "integrale ellittico completo di prima specie",
+        "fastestslide_D": "percorso di lato fino all’arrivo",
+        "fastestslide_p": "prezzo: tempo per percorso di lato",
+        "fastestslide_hmax": "punto più basso dello scivolo più veloce"
+      }
+    }
+  }
+}

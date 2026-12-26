@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "conveyor": {
+      "at": {
+        "belt": "A conveyor belt runs at a steady speed. Someone sets a suitcase on it, without a push. The belt slips along under it and drags it on until it is just as fast.",
+        "you": "You choose how grippy the belt is, how fast it runs and how heavy the suitcase is. And instead of one belt you can set up several in a row, each one step faster than the last. Watch the two bars: what the motor puts in, and what becomes of it."
+      },
+      "view_scene": "A suitcase on a running conveyor belt from the side, below it the motor's work and what becomes of it",
+      "view_speeds": "Speed of belt and suitcase over the time of sliding",
+      "view_belts": "The motor's work with one to five belts, split into motion and heat",
+      "scene": {
+        "case": "Suitcase: {{speed}} m/s",
+        "motor": "Motor's work: {{joules}} J",
+        "motion": "Motion: {{joules}} J",
+        "heat": "Heat: {{joules}} J"
+      },
+      "play": {
+        "title": "Set a suitcase on the belt",
+        "hint": "The picture shows the moment at which the suitcase has reached full speed. The start button shows it all from the beginning, at half the real pace.",
+        "caption": "The coloured strip on the belt is the stretch that has rubbed along the suitcase; it runs off with the belt and vanishes at its end. Under each belt is its speed in m/s. Only the work that the suitcase costs is counted.",
+        "at": "Time since it was set down",
+        "at_hint": "Pick a moment, from setting it down to the end of the last belt.",
+        "friction": "Friction coefficient",
+        "friction_hint": "Friction as a share of the weight. Wood sliding on wood has about 0.3, rubber on dry concrete about 0.7.",
+        "belts": "Number of belts",
+        "belts_hint": "One after another, each faster by the same step. The last one runs at full speed.",
+        "speed": "Final speed",
+        "speed_hint": "The last belt runs this fast, and the suitcase ends up this fast.",
+        "mass": "Mass of the suitcase",
+        "mass_hint": "20 kg is a full suitcase, 300 kg the crate from one of the examples.",
+        "status": {
+          "slides": "The suitcase is sliding: it does {{speed}} m/s, the belt {{runs}} m/s.",
+          "slides_on": "Belt {{belt}} of {{belts}}: the suitcase is sliding, it does {{speed}} m/s, the belt {{runs}} m/s.",
+          "rides": "Belt {{belt}} of {{belts}}: the suitcase rides along at {{runs}} m/s without sliding.",
+          "half": "The suitcase is at full speed. The motor has put in {{motor}} J, and half of that, {{heat}} J, has become heat.",
+          "less": "The suitcase is at full speed. The motor has put in {{motor}} J, and {{heat}} J of that has become heat: {{share}} % instead of half."
+        },
+        "tiles": "The numbers",
+        "lost_tile": "Becomes heat",
+        "lost_note": "of the motor's work",
+        "time_tile": "Time spent sliding",
+        "case_tile": "Suitcase travels",
+        "belt_tile": "Belt travels",
+        "rub_tile": "Stretch of belt rubbed",
+        "all_note": "while it slides, all belts together",
+        "force_tile": "Force of friction"
+      },
+      "speeds": {
+        "speed": "Speed (m/s)",
+        "time": "Time of sliding (s)",
+        "motion": "Motion",
+        "heat": "Heat",
+        "caption": "On top the speed of the belts, below it, as a slanting line, that of the suitcase. An area here is a distance, and times the force of friction it is an energy. Under the slanting line lies the suitcase's motion, between the two the heat. The dashed line is the moment in the picture above."
+      },
+      "belts": {
+        "count": "Number of belts",
+        "caption": "The suitcase from the start of the page. At the bottom of each bar its motion, always the same amount, and on it the heat. Above stands which part of the work becomes heat."
+      },
+      "model": {
+        "slide_intro": "As long as the suitcase is slower than the belt, it slides. Friction then pulls it forward, and equally hard whether it is still at rest or has almost caught up.",
+        "slide": "On top the force of friction: the coefficient times the weight. Below, the time until the suitcase has the belt's speed. Its mass drops out: a heavy suitcase is pulled harder and is harder to move. At the start of the page these are 59 N and 0.68 s.",
+        "ways_intro": "In this time suitcase and belt cover different distances.",
+        "ways": "The suitcase speeds up evenly and is on average half as fast as the belt. It gets 0.68 m far, the belt 1.36 m. The difference, another 0.68 m, is the stretch of belt that rubs along it.",
+        "energy_intro": "The same force acts on belt and suitcase, only in opposite directions. Work is force times distance, and the belt's distance is twice as long.",
+        "energy": "On top the motor's work, in the middle the energy the suitcase carries off in its motion, below the rest: the heat. Neither the friction coefficient nor the time is left in them. For 20 kg and 2 m/s they are 80 J, 40 J and 40 J.",
+        "belt_view": "Ride along with the belt in your mind and it looks different: the suitcase arrives at 2 m/s and slides until it lies still. All of its motion, 40 J, becomes heat, whether it slides for long or not.",
+        "to_brakes": "Seen from there it is a braking distance:",
+        "sand": "If sand falls straight down onto the belt instead of the suitcase, every shovelful has to be brought up to speed anew. At 2 m/s, 10 kg each second cost 40 W, and 20 W of that becomes heat.",
+        "left_out": "Left out are the bump of setting it down, the bending of the belt, the rollers, the losses in the motor and any slope; a real conveyor needs more. The suitcase changes to the next belt with its middle here, all at once. And the belt keeps its speed: if a light belt slowed down under the suitcase, the sum would come out differently."
+      },
+      "computed": {
+        "intro": "That it is half does not even depend on friction pulling evenly. It may jerk or slacken: as long as the belt keeps its speed, the same always holds for the motor's work.",
+        "any": "Work is force times speed, added up over time. The belt's steady speed can be taken out. What remains is the force over time, and that is the momentum the suitcase receives. The result, m·v², is twice the energy of its motion.",
+        "solved": "All numbers on the page follow from formulas, without time steps. Several belts each run faster by the same step. On each of them the suitcase slides for the same time and then rides along for at least 0.8 m."
+      },
+      "sweet": {
+        "why": "While the suitcase slides, the belt pulls it with the same force with which it holds the belt back. But the distances differ: the suitcase starts from nothing, is on average half as fast as the belt, and so gets only half as far. Same force, twice the distance: the motor does twice the work the suitcase takes with it. The rest becomes heat where the two rub together.",
+        "friction": "A grippier belt changes nothing about that. With three times the friction the suitcase is up to speed in a third of the time and slides only a third as far, but with three times the force. Force times distance stays the same.",
+        "steps": "What does help is steps. If the suitcase comes onto the fast belt already at half speed, only the difference rubs there, and that counts squared. The 40 J of heat become 20 J with two belts and 8 J with five. The suitcase takes just as long and gets just as far as on one belt. But it slides less far along the belts: half as far with two, a fifth with five.",
+        "share": "On top the heat from N belts: N steps, each only one Nth as high. Below, its share of the motor's work: half with one belt, a third with two, a sixth with five.",
+        "luggage": "Such steps are found in patents for airports too: there the luggage is brought from 0.5 to 7.6 m/s, for example, over six belts. The steps there are not equal but get higher towards the top."
+      },
+      "symbols": {
+        "F": "force of friction between belt and suitcase",
+        "mu": "friction coefficient while sliding",
+        "m": "mass of the suitcase",
+        "g": "acceleration of free fall, 9.81 m/s²",
+        "t": "time for which the suitcase slides",
+        "v": "speed of the belt",
+        "sK": "distance of the suitcase while it slides",
+        "sB": "distance of the belt in that time",
+        "W": "work of the motor",
+        "E": "energy of the suitcase's motion at the end",
+        "Q": "heat",
+        "F_any": "force of friction, which may now change",
+        "time": "time",
+        "N": "number of belts",
+        "v_last": "speed of the last belt"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "conveyor_m": "mass of the suitcase",
+        "conveyor_v": "speed of the belt",
+        "conveyor_mu": "friction coefficient while sliding",
+        "conveyor_g": "acceleration of free fall, 9.81 m/s²",
+        "conveyor_W": "work of the motor",
+        "conveyor_Q": "heat",
+        "conveyor_t": "time for which the suitcase slides",
+        "conveyor_sB": "distance of the belt in that time",
+        "conveyor_sK": "distance of the suitcase while it slides",
+        "conveyor_N": "number of belts",
+        "conveyor_ds": "stretch of belt that rubs along the suitcase"
+      },
+      "cases": {
+        "conveyor": {
+          "crate": {
+            "title": "The 300 kg crate",
+            "setting": "Mass 300 kg, speed 1.2 m/s, friction coefficient 0.4, one belt.",
+            "reads": "In a much discussed exercise a crate of 300 kg drops onto a belt at 1.2 m/s. The reader who asked had worked out 216 J, the solution says 432 J.",
+            "why": "Checks the motor's work: twice the energy of motion. The exercise's friction coefficient plays no part, it is not needed."
+          },
+          "heat": {
+            "title": "40 J of heat",
+            "setting": "Everything as at the start of the page.",
+            "reads": "The heat is exactly ½·m·v², as much as the suitcase's energy of motion.",
+            "why": "Checks the other half: what becomes heat while it slides."
+          },
+          "time": {
+            "title": "0.44 s on a grippy belt",
+            "setting": "Speed 3 m/s, friction coefficient 0.7, the rest as at the start.",
+            "reads": "The time to the belt's speed is v over μ·g. For rubber on dry concrete the table has 0.7.",
+            "why": "Checks how long the suitcase slides."
+          },
+          "rub": {
+            "title": "The stretch of belt that rubs",
+            "setting": "Everything as at the start of the page.",
+            "reads": "The difference of the two distances is v² over 2·μ·g.",
+            "why": "Checks how long the coloured strip on the belt gets: 0.68 m."
+          },
+          "twice": {
+            "title": "Twice as far",
+            "setting": "Friction coefficient 0.1, the rest as at the start.",
+            "reads": "The suitcase is on average half as fast as the belt, so the belt covers twice the distance.",
+            "why": "Checks the reason for the half on a slippery belt: 2.04 m for the suitcase, 4.08 m for the belt."
+          },
+          "steps": {
+            "title": "Four belts",
+            "setting": "Four belts, the rest as at the start.",
+            "reads": "A patent describes luggage belts in steps, each faster than the last. The heat at one belt is ½·m times the square of the difference.",
+            "why": "Checks what steps save: 10 J instead of 40 J.",
+            "step": "Each belt is 0.5 m/s faster than the suitcase that comes onto it. That gives ½·20 kg·(0.5 m/s)² each, 2.5 J, and 10 J for four belts."
+          }
+        }
+      }
+    }
+  }
+}

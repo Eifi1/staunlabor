@@ -1,0 +1,154 @@
+{
+  "experiments": {
+    "fastestslide": {
+      "at": {
+        "slide": "Ein kleiner Klotz rutscht ohne Reibung vom Start zum Ziel. Das Ziel liegt 1 m tiefer und 3 m weiter rechts. Wie der Weg dazwischen verläuft, ist frei.",
+        "you": "Hier bauen Sie die Rutsche selbst: Sie ziehen fünf Ecken nach oben oder unten. Dann tritt Ihr Klotz gegen einen zweiten an, der auf der schnellsten Rutsche von allen läuft. Sie zeigt sich mit dem ersten Start."
+      },
+      "view_slide": "Ihre Rutsche mit fünf Ecken zwischen Start und Ziel, auf ihr der Klotz, dazu gestrichelt die schnellste, wenn sie eingeblendet ist",
+      "view_price": "Säulen: wie viel Zeit ein Zentimeter mehr zur Seite auf jedem der sechs Stücke kostet, gestrichelt der Wert der schnellsten Rutsche",
+      "view_strobe": "Die gerade und die schnellste Rutsche, die Klötze alle Zehntelsekunden festgehalten",
+      "scene": {
+        "start": "Start",
+        "finish": "Ziel",
+        "own": "Ihre Rutsche",
+        "best": "die schnellste",
+        "straight": "die gerade"
+      },
+      "play": {
+        "title": "Bauen Sie Ihre Rutsche",
+        "hint": "Ziehen Sie die nummerierten Ecken im Bild oder an den Reglern, und starten Sie das Rennen. Wie nahe kommen Sie an die schnellste heran?",
+        "lay_line": "Gerade",
+        "lay_arc": "Kreisbogen",
+        "lay_best": "Auf die schnellste legen",
+        "reveal": "Schnellste Rutsche zeigen",
+        "caption": "Viermal langsamer als in Wirklichkeit. Die Klötze sind vergrössert.",
+        "corner": "Ecke {{number}}",
+        "corner_hint": "So tief liegt die Ecke unter dem Start. Das Ziel liegt 1 m darunter.",
+        "run": "Ziel nach rechts",
+        "run_hint": "Ab 1.6 m führt die schnellste Rutsche tiefer als das Ziel und steigt am Schluss wieder.",
+        "clock": "Zeit seit dem Start",
+        "time": "Ihre Zeit",
+        "best_time": "Schnellste Zeit",
+        "line_time": "Zeit auf der geraden",
+        "way": "Ihr Weg",
+        "best_way": "Weg der schnellsten",
+        "speed": "Tempo im Ziel",
+        "speed_note": "auf jeder Rutsche gleich",
+        "status": {
+          "straight": "Ihr Klotz braucht {{time}} s, so lange wie auf der geraden Rutsche. Das ist {{more}} % länger als auf der schnellsten ({{best}} s).",
+          "worse": "Ihr Klotz braucht {{time}} s. Sogar die gerade Rutsche ist mit {{line}} s schneller, die schnellste schafft es in {{best}} s.",
+          "slower": "Ihr Klotz braucht {{time}} s, {{more}} % länger als auf der schnellsten ({{best}} s).",
+          "near": "Ihr Klotz braucht {{time}} s, nur {{more}} % länger als auf der schnellsten ({{best}} s). Viel näher kommt man mit fünf Ecken nicht."
+        }
+      },
+      "chart": {
+        "best": "auf der schnellsten",
+        "axis": "Stück der Rutsche, vom Start zum Ziel",
+        "caption": "So viele Millisekunden kostet auf jedem Stück ein Zentimeter mehr zur Seite. Ist eine Säule viel höher als die nächste, ziehen Sie die Ecke dazwischen tiefer. Das hilft, solange die Rutsche nach dieser Ecke nicht ansteigt."
+      },
+      "sweet": {
+        "answer": "Die schnellste Rutsche fällt am Anfang fast senkrecht und biegt dann in die Waagrechte. Das macht den Weg länger, bei diesem Ziel 3.57 m statt 3.16 m. Trotzdem ist der Klotz nach 1.02 s da, auf der geraden erst nach 1.43 s.",
+        "caption": "Die Klötze alle Zehntelsekunden. Der grosse Punkt ist die Stelle nach einer halben Sekunde.",
+        "early": "Der Grund ist das frühe Tempo. Nach 0.3 s sind beide Klötze kaum zur Seite gekommen: 16 cm auf der schnellsten, 13 cm auf der geraden. Aber der eine ist schon 39 cm tief und dreimal so schnell. Von diesem Vorsprung zehrt er auf dem ganzen Rest. Bei Ihrer Rutsche hilft darum die erste Ecke am meisten: Zieht man sie auf der geraden von 5 auf 20 cm Tiefe, spart das schon 0.16 s.",
+        "dip": "Bei diesem Ziel taucht die schnellste Rutsche sogar 24 cm unter das Ziel. Der Umweg nach unten macht den Klotz unterwegs schneller, und das spart mehr Zeit, als der längere Weg kostet. Beim Aufstieg am Schluss gibt er dieses Tempo wieder her: Im Ziel sind alle Klötze gleich schnell, 4.43 m/s, denn dort zählt nur der Höhenunterschied."
+      },
+      "model": {
+        "intro": "Weder Reibung noch Luft bremst den Klotz. Dann hängt sein Tempo nur davon ab, wie tief er unter dem Start ist, und nicht davon, wie er dorthin kam.",
+        "speed": "Tempo in der Tiefe h. Die Höhe, die der Klotz verliert, wird zu Bewegung.",
+        "piece": "Zeit für ein gerades Stück der Rutsche. Auf ihm wächst das Tempo gleichmässig, also zählt die Mitte aus dem Tempo am Anfang und am Ende.",
+        "trade": "Wo soll die Rutsche nun zur Seite führen? Zur Seite muss der Klotz auf jeden Fall 3 m. Die Frage ist nur, in welcher Tiefe er das tut, denn unten ist er schneller.",
+        "price": "Der Preis: So viel länger dauert ein Stück, wenn es ein wenig weiter zur Seite reicht und seine Enden gleich tief bleiben. Auf der geraden Rutsche kostet ein Zentimeter ganz oben 19.2 ms, im letzten Stück 2.3 ms. Es lohnt sich also, oben zu sparen und unten auszugeben. Erst wenn der Preis überall gleich ist, bringt kein Tausch mehr etwas. Auf der schnellsten sind es überall 2.0 ms.",
+        "light": "Dasselbe für eine gebogene Bahn. Überall gleicher Preis heisst: Je schneller der Klotz, desto flacher die Bahn. Am Start ist er noch langsam, also beginnt sie senkrecht. Genau so biegt sich ein Lichtstrahl, der in immer dünnere Schichten kommt und dort schneller wird: Auch er nimmt den schnellsten Weg.",
+        "light_link": "Wie die Luft Sonnenstrahlen biegt, zeigt",
+        "cycloid": "Die Bahn mit überall gleichem Preis ist eine Zykloide. So heisst die Kurve, die ein Punkt am Rand eines rollenden Rads zeichnet, hier auf den Kopf gestellt.",
+        "history": "Galileo Galilei schrieb 1638, der schnellste Weg sei ein Kreisbogen. Das ist nahe dran: Auf seinem Viertelkreis braucht der Klotz nur 1.6 % länger als nötig. Im Juni 1696 stellte Johann Bernoulli die Aufgabe den Mathematikern seiner Zeit. Er selbst löste sie mit dem Gesetz des Lichts. Lösungen schickten auch Newton, Leibniz, sein Bruder Jakob, Tschirnhaus und de l’Hôpital. In seiner Lösung nennt er die Kurve Brachistochrone, nach dem Griechischen für kürzeste Zeit.",
+        "race_link": "Wie Kugeln auf sechs festen Bahnen um die Wette rollen und warum in einem Zykloidental alle zur selben Zeit unten sind, zeigt",
+        "pendulum_link": "Eine Uhr mit derselben Kurve steht bei"
+      },
+      "computed": {
+        "own": "Ihre Rutsche besteht aus sechs geraden Stücken. Für jedes ist die Zeit genau bekannt, und die Seite zählt die sechs zusammen. Schritt für Schritt muss nichts gerechnet werden.",
+        "best": "Für die schnellste Rutsche sucht die Seite, wie weit sich das Rad bis zum Ziel dreht. Die obere Zeile lässt sich nicht auflösen, darum halbiert sie den Bereich, bis die Zahl stimmt. Daraus folgt die Zeit. Das Rad dreht sich dabei gleichmässig.",
+        "corners": "Die Ecken liegen vorn dichter, weil der Klotz dort am langsamsten ist. Legt man sie auf die schnellste Rutsche, ist der Klotz auf den geraden Stücken höchstens 1 % langsamer.",
+        "left_out": "Weggelassen sind Reibung, Luft und die Grösse des Klotzes. Er hängt wie eine Perle an der Bahn und hebt nie ab. Die Ecken denkt man sich ganz leicht gerundet, an einer scharfen verlöre ein wirklicher Klotz Tempo. Eine rollende Kugel braucht überall um denselben Faktor länger. Mit Reibung wäre eine andere Kurve die schnellste. Auf das Gewicht des Klotzes kommt es nicht an."
+      },
+      "symbols": {
+        "v": "Tempo des Klotzes",
+        "g": "Fallbeschleunigung, 9.81",
+        "h": "Tiefe unter dem Start",
+        "t": "Zeit für das Stück",
+        "L": "Länge des Stücks",
+        "vbar": "mittleres Tempo auf dem Stück",
+        "v12": "Tempo am Anfang und am Ende des Stücks",
+        "p": "Preis: Zeit pro Weg zur Seite; 1 s/m sind 10 ms/cm",
+        "dx": "wie weit das Stück zur Seite reicht",
+        "theta": "Winkel der Bahn zur Senkrechten",
+        "vmax": "Tempo, wo die Bahn waagrecht läuft",
+        "x": "Weg zur Seite",
+        "r": "Radius des Rads",
+        "phi": "wie weit sich das Rad gedreht hat",
+        "phiz": "wie weit sich das Rad bis zum Ziel dreht",
+        "D": "Weg zur Seite bis zum Ziel",
+        "H": "Tiefe des Ziels, 1",
+        "T": "Zeit bis ins Ziel"
+      }
+    },
+    "checks": {
+      "cases": {
+        "fastestslide": {
+          "level": {
+            "title": "Waagrecht ins Ziel: 0.709 s",
+            "setting": "Ziel 1.571 m rechts, die Ecken auf der schnellsten Rutsche.",
+            "reads": "Huygens: Die Zeit ist π/2-mal so lang wie der freie Fall durch den Durchmesser des Rads, hier 1 m.",
+            "why": "Prüft die Zeit der schnellsten Rutsche an einem Ziel, für das sie einfach ist. Das Rad dreht sich dort genau halb."
+          },
+          "midway": {
+            "title": "Nach der halben Zeit: 28.5 cm zur Seite",
+            "setting": "Ziel 1.571 m rechts, nach 0.355 s.",
+            "reads": "Das Rad hat sich um einen Viertelkreis gedreht, sein Radius ist 0.5 m.",
+            "why": "Prüft, wo der Klotz unterwegs ist. In der halben Zeit schafft er nicht einmal ein Fünftel des Wegs zur Seite."
+          },
+          "way": {
+            "title": "Der Weg der schnellsten: 2 m",
+            "setting": "Ziel 1.571 m rechts.",
+            "reads": "Ein ganzer Bogen der Zykloide ist achtmal so lang wie der Radius des Rads. Hier ist es ein halber.",
+            "why": "Prüft die Länge, die unter dem Bild steht. Die gerade Rutsche wäre 1.86 m lang."
+          },
+          "galileo": {
+            "title": "Galileis Viertelkreis: 0.592 s",
+            "setting": "Ziel 1 m rechts, die Ecken auf dem Kreisbogen.",
+            "reads": "Der Klotz auf dem Viertelkreis läuft wie ein Pendel von 1 m, das man waagrecht loslässt. K ist hier 1.854.",
+            "why": "Prüft die sechs geraden Stücke an einem runden Weg. Sie brauchen 0.593 s: ein wenig länger als der Bogen, wie Galilei es für Vielecke sagte."
+          },
+          "straight": {
+            "title": "Die gerade Rutsche: 1.428 s",
+            "setting": "Ziel 3 m rechts, alle Ecken auf der Geraden.",
+            "reads": "Die Länge geteilt durch das halbe Tempo im Ziel.",
+            "why": "Prüft, ob sechs Stücke hintereinander dasselbe ergeben wie eines.",
+            "step": "Das Tempo wächst auf der Geraden gleichmässig von null auf √(2gH). Im Mittel ist es halb so gross. Der Weg ist √(D² + H²)."
+          },
+          "price": {
+            "title": "Überall derselbe Preis: 2.03 ms pro Zentimeter",
+            "setting": "Ziel 3 m rechts, die Ecken auf der schnellsten Rutsche.",
+            "reads": "Eins durch das grösste Tempo, das der Klotz 1.239 m unter dem Start hat.",
+            "why": "Prüft den Kern der Seite am vierten Stück. Es kommt auf 2.04 ms, weil ein gerades Stück die Biegung abschneidet.",
+            "step": "Auf einem kurzen Stück ist Δx/L der Sinus des Winkels zur Senkrechten, also ist der Preis sin θ/v. Nach Bernoulli ist das überall 1/v_max. Aus s/m werden mal 10 ms/cm."
+          }
+        }
+      },
+      "symbols": {
+        "fastestslide_T": "Zeit bis ins Ziel",
+        "fastestslide_r": "Radius des Rads, 0.5",
+        "fastestslide_H": "Tiefe des Ziels, 1",
+        "fastestslide_x": "Weg zur Seite",
+        "fastestslide_phi": "wie weit sich das Rad gedreht hat",
+        "fastestslide_t": "Zeit seit dem Start",
+        "fastestslide_S": "Länge der Bahn",
+        "fastestslide_K": "vollständiges elliptisches Integral erster Art",
+        "fastestslide_D": "Weg zur Seite bis zum Ziel",
+        "fastestslide_p": "Preis: Zeit pro Weg zur Seite",
+        "fastestslide_hmax": "tiefster Punkt der schnellsten Rutsche"
+      }
+    }
+  }
+}

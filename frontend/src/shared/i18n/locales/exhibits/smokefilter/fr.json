@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "smokefilter": {
+      "at": {
+        "lane": "Le gaz d’échappement d’une centrale à charbon passe entre deux longues plaques de métal. Au milieu pendent des fils fins, au bout se dresse la cheminée. La haute tension est encore coupée, et une fumée épaisse s’élève.",
+        "play": "Mettez la haute tension et regardez la cheminée. Rendez ensuite les grains de fumée de plus en plus petits. Lesquels passent le plus facilement ?"
+      },
+      "view_lane": "Vu d’en haut, un couloir entre deux plaques de métal avec des fils au milieu, traversé par des grains de fumée ; à droite, vue de côté, une cheminée d’où monte de la fumée",
+      "view_left": "La fumée encore dans le gaz, mètre par mètre : sous tension, elle baisse d’abord vite, puis de plus en plus lentement",
+      "view_size": "Deux courbes selon la taille des grains : vers 0,3 micromètre, c’est là qu’il en passe le plus, moins avec des grains plus petits ou plus grands ; avec des plaques deux fois plus longues, beaucoup moins",
+      "drawn": {
+        "out": "Sort : {{share}} % de la fumée",
+        "out_least": "Sort : moins de 0,1 %",
+        "wires": "fils : {{kv}} kV",
+        "wires_off": "fils : hors tension",
+        "plates": "plaques : {{metres}} m de long, à la terre"
+      },
+      "chart": {
+        "metres": "chemin entre les plaques, m",
+        "left": "encore dans le gaz, %",
+        "left_caption": "Chaque mètre de plus prend presque la même part de ce qui reste. La courbe s’aplatit donc de plus en plus et n’atteint jamais zéro.",
+        "size": "taille des grains, µm",
+        "through": "passe, %",
+        "short": "plaques de 8 m",
+        "long": "plaques de 16 m",
+        "size_caption": "Calculé pour 30 kV et 1 m par seconde. De gauche à droite, le grain devient cent fois plus grand."
+      },
+      "play": {
+        "title": "Allumez le filtre",
+        "hint": "Après la commutation, il faut quelques secondes pour que l’ancienne fumée soit passée.",
+        "caption": "Le couloir est vu d’en haut, la cheminée de côté. Combien de grains restent sur les plaques, et où, est calculé. Leur zigzag, leur allure et leur taille sont seulement dessinés.",
+        "power": "Haute tension",
+        "power_off": "Arrêt",
+        "power_on": "Marche",
+        "grain": "Taille des grains",
+        "grain_hint": "1 µm est un millième de millimètre. Ici, tous les grains ont la même taille ; la vraie fumée est un mélange.",
+        "voltage": "Tension des fils",
+        "voltage_hint": "Selon l’agence américaine de l’environnement, l’EPA, de tels filtres travaillent sous 20 à 100 kV, en général juste en dessous de la tension où jaillissent des étincelles.",
+        "plates": "Longueur des plaques",
+        "plates_hint": "Une plaque à gauche, une à droite, chacune à 11,4 cm des fils.",
+        "speed": "Vitesse du gaz",
+        "speed_hint": "Pour les cendres volantes, l’EPA indique au plus 1,5 m par seconde environ ; un gaz plus rapide arrache de nouveau la poussière des plaques. Ce modèle n’en tient pas compte.",
+        "escaped_tile": "Sort par la cheminée",
+        "charges_tile": "Charges sur un grain",
+        "drift_tile": "Vitesse vers la plaque, à la fin",
+        "seconds_tile": "Temps entre les plaques",
+        "worst_tile": "Le plus difficile à attraper",
+        "worst_escaped_tile": "Il en sort",
+        "no_ions": "seulement quand le filtre travaille",
+        "status": {
+          "off": "Le filtre est éteint : toute la fumée sort par la cheminée.",
+          "weak": "Pas assez de tension : au-dessous de {{kv}} kV, les fils ne donnent pas d’ions dans ce modèle, et toute la fumée sort.",
+          "sparks": "Trop de tension : au-dessus de {{kv}} kV, des étincelles jaillissent vers les plaques. Dans ce modèle, le filtre n’attrape alors plus rien.",
+          "clean": "Dans ce modèle, moins de 0,1 % de la fumée sort par la cheminée.",
+          "works": "Dans ce modèle, {{caught}} % de la fumée reste sur les plaques et {{escaped}} % sort par la cheminée."
+        }
+      },
+      "model": {
+        "intro": "Comment une centrale à charbon retient-elle sa fumée ? Pas avec un tamis : elle charge la fumée d’électricité et la tire hors du gaz. Près des fils fins, le champ électrique est si fort que des ions s’y forment, c’est-à-dire des particules chargées. Ils vont vers les plaques et s’accrochent en chemin aux grains de fumée.",
+        "to_ionwind": "De tels ions poussent aussi l’air :",
+        "charge": "Un grain se charge de deux façons. Première partie : le champ amène des ions sur le grain jusqu’à ce que sa propre charge les repousse. Cela croît avec sa surface. Deuxième partie : des ions heurtent le grain par hasard, car la chaleur les agite. Cela ne croît qu’avec le diamètre.",
+        "counts": "En 8 s sous 30 kV, un grain de 10 µm rassemble dans le modèle environ 14 500 charges, un grain de 0,1 µm seulement 7 environ.",
+        "to_smokealarm": "Ici aussi, la fumée capte des ions :",
+        "drift": "Le champ tire sur le grain chargé, le gaz le freine. Les deux s’équilibrent, et le grain avance vers la plaque à vitesse constante. Les très petits grains se glissent entre les molécules du gaz et sont moins freinés : à 0,1 µm, cela fait un facteur quatre.",
+        "to_millikan": "Des gouttelettes chargées qui flottent dans un champ :",
+        "deutsch": "Le gaz tourbillonne et mélange sans cesse la fumée. Les plaques prennent donc à chaque instant la même part de ce qui reste. Cette formule porte le nom de Walter Deutsch, qui l’a établie en 1922.",
+        "dust": "Une couche de poussière grandit sur les plaques. De temps en temps, on la secoue et elle tombe dans une trémie. Une partie retourne dans le gaz, et un peu de gaz passe tout à fait à côté des champs. Pour les cendres volantes, l’EPA compte en moyenne 12 et 7 %. Un seul champ laisserait ainsi passer au moins 18 %, quatre à la suite encore 0,1 %. Notre modèle néglige les deux.",
+        "soot": "La fumée est ici de la cendre volante, la cendre du charbon. La suie est plus difficile : elle conduit bien, cède aussitôt sa charge à la plaque et rebondit dans le gaz."
+      },
+      "computed": {
+        "ions": "La tension donne le champ, et le champ le courant d’ions ; le nombre avec la puissance cinq est ajusté à des gaz de centrales électriques. Le courant donne le nombre d’ions, et celui-ci les deux temps de charge d’un grain. Le gaz est à 149 °C.",
+        "way": "La charge croît en chemin, et avec elle la vitesse vers la plaque. On additionne donc la vitesse au fil du temps. Cela se fait sans étapes intermédiaires ; voici la partie pour la charge due au champ.",
+        "spark": "Cette règle pratique de l’EPA dit quand jaillissent des étincelles : à 11,4 cm de distance et 149 °C, à partir de 35 kV. Les fils commencent à agir à 13,8 kV s’ils ont 2,7 mm d’épaisseur.",
+        "low": "Le modèle attrape les petits grains moins bien que le filtre mesuré, et les plus gros mieux, car il calcule sans pertes. Pour les grains de 0,2 à 4,5 µm, le rapport d’où viennent les formules augmente la vitesse vers la plaque d’un facteur ajusté à des mesures. Cette page le néglige.",
+        "left_out": "Sont aussi négligées la charge que la fumée elle-même apporte dans le champ et les couches de poussière qui conduisent mal et renvoient des décharges. Les grains de moins de 0,1 µm manquent : certains ne reçoivent aucune charge."
+      },
+      "sweet": {
+        "share": "Première astuce : la force ne tire que sur la fumée, pas sur le gaz. Avec les valeurs du début et la tension mise, chaque mètre à partir du troisième prend environ 40 % de ce qui reste. Après 8 m, il reste 2,2 %, après 16 m encore 0,03 %.",
+        "size": "Le deuxième point surprend : les plus difficiles à attraper sont les grains moyens. Les grands portent beaucoup de charge. Les plus petits en portent peu, mais se glissent facilement dans le gaz. Entre les deux, vers 0,3 µm, les deux avantages manquent : dans le modèle il en passe 26 %, à 0,1 µm 19 %, à 3 µm seulement 2,2 %.",
+        "measured": "C’est aussi ce qu’on a mesuré. Au filtre d’une centrale à charbon ayant autant de surface de plaques pour son gaz, la part attrapée était la plus faible vers 0,4 µm : environ 91 %. Notre modèle y donne 85 %, calculé juste en dessous de la tension des étincelles. En poids, cela se voit à peine, car un grain dix fois plus petit pèse mille fois moins."
+      },
+      "symbols": {
+        "q": "charge d’un grain",
+        "d": "diamètre d’un grain",
+        "E": "champ électrique : tension divisée par distance",
+        "t": "temps entre les plaques",
+        "tau": "temps jusqu’à ce que le champ ait chargé le grain à moitié",
+        "t0": "temps après lequel la charge due aux chocs au hasard ne croît plus que lentement",
+        "eps0": "constante électrique",
+        "k": "constante de Boltzmann",
+        "T": "température du gaz, comptée depuis −273,15 °C",
+        "e": "charge d’un électron",
+        "w": "vitesse du grain vers la plaque",
+        "Ep": "champ à la plaque : E divisé par 1,75",
+        "C": "correction pour les petits grains qui se glissent entre les molécules",
+        "eta": "viscosité du gaz",
+        "n": "fumée encore dans le gaz",
+        "n0": "fumée au début",
+        "A": "surface des plaques",
+        "Q": "gaz qui passe en une seconde",
+        "N": "nombre d’ions dans un mètre cube",
+        "j": "courant d’ions sur un mètre carré de plaque",
+        "b": "vitesse des ions par unité de champ",
+        "v": "vitesse des ions due à la chaleur",
+        "s": "distance du fil à la plaque",
+        "Us": "tension où jaillissent des étincelles"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smokefilter": {
+          "spark": {
+            "title": "Quand jaillissent des étincelles ?",
+            "setting": "Fils à 11,4 cm de la plaque, gaz à 149 °C.",
+            "reads": "EPA, manuel des coûts de la dépollution de l’air (2002) : 35 000 V à 11,4 cm et 149 °C.",
+            "why": "Vérifie la plus haute tension à laquelle ce filtre travaille."
+          },
+          "onset": {
+            "title": "Quand se forment des ions ?",
+            "setting": "Un fil de 2,7 mm à 11,4 cm de la plaque, gaz à 149 °C.",
+            "reads": "EPA : le champ nécessaire au fil et la tension correspondante ; 0,6 fois cela pour des fils en service. Rapport pour la Californie (1982) : un fil de 2,7 mm.",
+            "why": "Vérifie la tension au-dessous de laquelle rien ne se passe.",
+            "step": "La source donne les formules, mais aucun exemple. On y a mis le fil d’un filtre du rapport et les mesures de cette page."
+          },
+          "charge": {
+            "title": "Combien de charges porte un grain ?",
+            "setting": "Un grain de 0,3 µm, 8 s sous 30 kV.",
+            "reads": "Rapport pour la Californie : la charge comme somme de deux parties, ce qui s’accorde assez bien avec les mesures. L’EPA calcule de même.",
+            "why": "Vérifie ensemble les deux façons de se charger, à une taille où les deux comptent.",
+            "step": "L’équation du rapport contient aussi la réponse du grain à un champ. Ici, comme pour l’EPA, il est tenu pour conducteur ; ce facteur vaut alors 3."
+          },
+          "steps": {
+            "title": "Le chemin à petits pas",
+            "setting": "Grains de 3 µm, 30 kV, plaques de 8 m, 1 m par seconde.",
+            "reads": "Rapport pour la Californie : la loi de Deutsch, à chaque pas de temps avec la charge que le grain a alors.",
+            "why": "Vérifie la formule qui se passe de pas.",
+            "step": "Les 8 s sont découpées en 20 000 pas. À chacun, le grain avance à la vitesse qu’il a au milieu du pas."
+          },
+          "hardest": {
+            "title": "Le plus difficile à attraper",
+            "setting": "30 kV, plaques de 8 m, 1 m par seconde.",
+            "reads": "EPA : la vitesse vers la plaque est en général la plus faible vers 0,5 µm. Rapport pour la Californie : la part attrapée est la plus faible entre 0,1 et 1 µm.",
+            "why": "Vérifie si les grains moyens sont les plus difficiles. Le modèle trouve 0,29 µm ; les sources elles-mêmes ne donnent que des valeurs approchées."
+          },
+          "plant": {
+            "title": "Mesuré dans une centrale",
+            "setting": "Grains de 0,4 µm, 35 kV, autant de surface de plaques pour le gaz qu’à la centrale.",
+            "reads": "Rapport pour la Californie, figure 5.1-1 : environ 91 % attrapés à 0,4 µm, 160 °C et 70 m² par mètre cube par seconde.",
+            "why": "Compare le modèle à une mesure. La tension de la centrale n’est pas indiquée ; ici, elle est juste en dessous de celle des étincelles. Le modèle attrape moins, 85 au lieu de 91 %."
+          }
+        }
+      },
+      "symbols": {
+        "smokefilter_s": "distance du fil à la plaque",
+        "smokefilter_T": "température du gaz, comptée depuis −273,15 °C",
+        "smokefilter_d": "diamètre d’un grain",
+        "smokefilter_E": "champ électrique : tension divisée par distance",
+        "smokefilter_t": "temps entre les plaques",
+        "smokefilter_share": "part de la fumée qui passe",
+        "smokefilter_w": "vitesse du grain vers la plaque",
+        "smokefilter_Us": "tension où jaillissent des étincelles",
+        "smokefilter_Uc": "tension à partir de laquelle le fil donne des ions",
+        "smokefilter_Ec": "champ nécessaire à la surface du fil",
+        "smokefilter_r": "rayon du fil",
+        "smokefilter_delta": "densité du gaz, comparée à de l’air à 20 °C",
+        "smokefilter_z": "nombre de charges sur un grain",
+        "smokefilter_tau": "temps jusqu’à ce que le champ ait chargé le grain à moitié",
+        "smokefilter_t0": "temps après lequel la charge due aux chocs au hasard ne croît plus que lentement",
+        "smokefilter_eps0": "constante électrique",
+        "smokefilter_k": "constante de Boltzmann",
+        "smokefilter_e": "charge d’un électron",
+        "smokefilter_wi": "vitesse vers la plaque au milieu du pas i",
+        "smokefilter_dt": "durée d’un pas",
+        "smokefilter_AQ": "surface de plaques par mètre cube de gaz par seconde"
+      }
+    }
+  }
+}

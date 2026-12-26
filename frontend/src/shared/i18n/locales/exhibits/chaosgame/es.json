@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "chaosgame": {
+      "view_game": "Un polígono con los vértices de colores y los puntos donde cayeron los saltos",
+      "view_fern": "Un helecho hecho de puntos, cada uno del color de la regla que lo puso",
+      "at": {
+        "rule": "Hacen falta papel, regla y un dado. Dibuje un triángulo y un punto en cualquier sitio. Sortee un vértice, avance la mitad del camino hacia él y marque un punto nuevo. Desde ahí se sigue.",
+        "here": "Aquí salta el ordenador, hasta 10 000 veces. Usted elige los vértices, la longitud del salto y si de verdad se sortea."
+      },
+      "play": {
+        "title": "Haga saltar el punto",
+        "hint": "Empiece con saltos sueltos y luego déjelo correr. Después pruebe otros polígonos y los vértices por turno.",
+        "other": "Sortear de nuevo",
+        "one": "Un salto",
+        "touch": "Las copias se tocan",
+        "sides": "Polígono",
+        "shapes": {
+          "3": "Triángulo",
+          "4": "Cuadrado",
+          "5": "Pentágono",
+          "6": "Hexágono"
+        },
+        "draw": "Vértice siguiente",
+        "draws": {
+          "free": "Por sorteo",
+          "no_repeat": "Nunca el mismo dos veces",
+          "in_turn": "Por turno"
+        },
+        "points": "Saltos",
+        "points_hint": "Tantos puntos se han marcado. Se cuenta cuántas de las copias pequeñas, a {{deep}} saltos de profundidad, ya se han alcanzado.",
+        "share": "Longitud del salto",
+        "share_hint": "Parte del camino hasta el vértice que recorre un salto. En la marca, las copias de vértices vecinos se tocan justo.",
+        "caption_few": "El anillo vacío es la salida. A trazos, el resto del camino hasta el último vértice elegido. Cada punto lleva el color del vértice hacia el que saltó.",
+        "caption": "Cada punto lleva el color del vértice hacia el que saltó. Los puntos sueltos en los huecos son de los primeros saltos.",
+        "hit_tile": "Copias pequeñas alcanzadas, de {{all}}",
+        "covered_tile": "Área de esas copias",
+        "dimension_tile": "Dimensión",
+        "status": {
+          "start": "El punto está en el centro. Todavía no ha saltado.",
+          "few": "Saltos: {{n}}. Aún no se ve ningún patrón. Dos puntos de salida distintos estarían ahora a solo un {{left}} % de su distancia.",
+          "overlap": "Saltos: {{n}}. Las {{corners}} copias reducidas de la figura se solapan y el patrón se difumina.",
+          "touch": "Saltos: {{n}}. Aparecen {{corners}} copias reducidas de toda la figura, que se tocan justo.",
+          "apart": "Saltos: {{n}}. Las {{corners}} copias reducidas de la figura quedan separadas: aparece un polvo fino.",
+          "full": "Saltos: {{n}}. Las {{corners}} copias encajan sin hueco. El cuadrado se llena y no hay patrón.",
+          "no_repeat": "Saltos: {{n}}. Ningún vértice sale dos veces seguidas. Por eso a cada copia le falta la punta junto a su propio vértice.",
+          "in_turn": "Saltos: {{n}}. Sin sorteo no hay patrón: el punto da vueltas por {{corners}} lugares."
+        }
+      },
+      "model": {
+        "rule": "La regla tiene dos partes: el sorteo nombra un vértice y el punto recorre una parte fija del camino hacia él.",
+        "jump": "El lugar nuevo es el anterior, desplazado hacia el vértice en la parte r. En el triángulo, r es la mitad.",
+        "start": "Dónde se empieza pronto da igual. Imagine dos puntos de salida que reciben los mismos vértices: cada salto acorta su distancia en la misma proporción.",
+        "forget": "Con saltos de la mitad, tras diez saltos queda menos de una milésima de la distancia. Solo los primeros puntos caen visiblemente fuera de la figura. Por eso muchos los omiten.",
+        "copies": "Un salto hace con toda la figura lo mismo que con un punto: la reduce y la empuja hacia un vértice. Por eso los últimos sorteos dicen dónde está el punto. El último nombra la copia grande, el penúltimo la más pequeña dentro de ella, y así sucesivamente.",
+        "area": "Esta es el área que cubren las copias a k saltos de profundidad. En el triángulo quedan cada vez tres cuartos. A cinco saltos hay 243 triángulos pequeños, que suman el 23,7 % del área. Al final no queda nada.",
+        "between": "Una figura sin área y, aun así, más que una línea: la dimensión dice cuánto más. Una línea tiene 1; una superficie llena, 2.",
+        "dimension": "El triángulo de triángulos tiene 1,585; el cuadrado con saltos de la mitad, 2. La fórmula vale mientras las copias no se solapen."
+      },
+      "computed": {
+        "solved": "La página calcula cada salto uno a uno, 10 000 en un instante. Los sorteos vienen de un generador de azar con un número inicial, para poder repetir cada serie. En la primera, tras 100 saltos se han alcanzado 85 de los 243 triángulos pequeños, y tras 1000, 240.",
+        "touch": "Con esta longitud de salto, las copias de vértices vecinos se tocan justo. El triángulo y el cuadrado son tan anchos como su lado, y eso da la mitad. En el pentágono es 0,618; en el hexágono, dos tercios.",
+        "ban": "Si ningún vértice puede salir dos veces seguidas, cada copia contiene una copia menor menos. Así, hasta el cuadrado tiene un patrón.",
+        "ban_dimension": "En la fórmula hay entonces un vértice menos. Con saltos de la mitad, el cuadrado llega a 1,585, igual que el triángulo con sorteo libre.",
+        "left_out": "Se han omitido los vértices con probabilidades distintas, los saltos más allá del vértice y otras prohibiciones. Dan otros patrones."
+      },
+      "sweet": {
+        "answer": "El patrón no lo hace el azar, sino la regla. Cada salto reduce la figura y la empuja hacia un vértice. Ningún salto vuelve al gran hueco del centro del triángulo, y ese hueco reaparece, reducido, por todas partes. El azar solo rellena: tarde o temprano sale cualquier serie de vértices, y así cada copia pequeña se alcanza alguna vez.",
+        "turn": "Se ve cuando los vértices van por turno. Entonces la serie es siempre la misma, y en el triángulo el punto da vueltas por tres lugares. Sin embargo, bastaría una lista sin nada de azar, siempre que contenga todas las series cortas.",
+        "fern": "Con otras reglas salen otras imágenes. En su libro «Fractals Everywhere», Michael Barnsley describió cuatro reglas que reducen, giran y aplastan. Se sortean con probabilidades distintas. Resulta un helecho inspirado en uno real, Asplenium adiantum-nigrum.",
+        "genes": "En vez de sortear, se puede dejar que salte un texto. En 1990, H. J. Jeffrey tomó las cuatro letras del ADN como los cuatro vértices de un cuadrado. El sorteo lo llena por igual; un gen, en cambio, dibuja un patrón, y cada uno es distinto.",
+        "galton_link": "También aquí una regla ordena el azar:",
+        "coastline_link": "Otra línea que es más que una línea:"
+      },
+      "fern": {
+        "stem": "Tallo",
+        "rest": "Resto del helecho",
+        "left": "Hoja más baja, izquierda",
+        "right": "Hoja más baja, derecha",
+        "caption": "8000 puntos según cuatro reglas. Los porcentajes dicen con qué frecuencia sale cada regla."
+      },
+      "symbols": {
+        "x": "lugar tras n saltos",
+        "next": "lugar tras el salto siguiente",
+        "c": "vértice sorteado",
+        "r": "longitud del salto como parte del camino hasta el vértice",
+        "n": "número de saltos",
+        "d0": "distancia entre dos puntos de salida",
+        "dn": "su distancia tras n saltos",
+        "N": "número de vértices",
+        "k": "a cuántos saltos de profundidad se cuenta",
+        "F": "parte del área del polígono",
+        "D": "dimensión de la figura",
+        "touch": "longitud del salto con la que las copias se tocan",
+        "w": "anchura máxima del polígono a lo largo de un lado, en lados"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chaosgame": {
+          "dimension": {
+            "title": "Dimensión del triángulo",
+            "setting": "Triángulo, saltos de la mitad, sorteo libre.",
+            "reads": "Tres copias, cada una la mitad de grande.",
+            "why": "Comprueba la dimensión con la bibliografía: 1,585."
+          },
+          "area": {
+            "title": "Área tras cinco etapas",
+            "setting": "Triángulo, saltos de la mitad, sorteo libre.",
+            "reads": "En cada etapa quedan tres cuartos del área.",
+            "why": "Comprueba el área de las copias pequeñas con la bibliografía: 0,2373."
+          },
+          "copies": {
+            "title": "Se alcanza cada copia",
+            "setting": "Triángulo, saltos de la mitad, 10 000 saltos.",
+            "reads": "Número de triángulos pequeños, a cinco saltos de profundidad.",
+            "why": "Comprueba que el azar no omite ningún triángulo pequeño: son 243.",
+            "step": "Las fuentes dicen que la figura consta de 3 copias y que los puntos la llenan densamente. A cinco etapas son 3 · 3 · 3 · 3 · 3. Que 10 000 sorteos dejen fuera uno de ellos es prácticamente imposible."
+          },
+          "pentagon": {
+            "title": "Pentágono que se toca",
+            "setting": "Pentágono, longitud del salto 0,618.",
+            "reads": "Longitud del salto con la que las copias se tocan.",
+            "why": "Comprueba la anchura del pentágono con otra fórmula de la bibliografía: 0,618."
+          },
+          "hexagon": {
+            "title": "Hexágono que se toca",
+            "setting": "Hexágono, longitud del salto dos tercios.",
+            "reads": "Longitud del salto con la que las copias se tocan.",
+            "why": "Comprueba la anchura del hexágono con otra fórmula de la bibliografía: 0,667."
+          },
+          "turn": {
+            "title": "Vértices por turno",
+            "setting": "Triángulo, saltos de la mitad, los vértices por turno.",
+            "reads": "Distancia del último punto a su vértice, en lados.",
+            "why": "Comprueba dónde acaba la vuelta sin sorteo: a 0,378 lados del vértice.",
+            "step": "La fuente da la mitad del camino. Cuando la vuelta se repite, el último vértice cuenta cuatro séptimos, el penúltimo dos y el tercero uno. Hasta el último vértice faltan, pues, dos séptimos y un séptimo de lado, con un ángulo de 60°."
+          }
+        }
+      },
+      "symbols": {
+        "chaosgame_D": "dimensión de la figura",
+        "chaosgame_F": "parte del área del triángulo",
+        "chaosgame_M": "número de triángulos pequeños",
+        "chaosgame_r": "longitud del salto con la que las copias se tocan",
+        "chaosgame_N": "número de vértices",
+        "chaosgame_a": "distancia al último vértice elegido, en lados"
+      }
+    }
+  }
+}

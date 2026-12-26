@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "stadiumwave": {
+      "at": {
+        "stand": "Dans la tribune, un groupe bondit, les bras en l’air. Les voisins suivent et se rasseyent au bout d’une seconde. Une vague fait ainsi le tour du stade, et personne ne quitte sa place.",
+        "you": "Ici, 8000 personnes sont assises en anneau, et chacune suit la même règle simple. Vous choisissez combien commencent, avec quelle facilité on se laisse entraîner, qui l’on regarde et combien de temps on se repose ensuite."
+      },
+      "view_scene": "Le stade vu d’en haut : un anneau de 20 rangs, chaque personne un point, coloré selon qu’elle est assise, debout ou au repos",
+      "view_chart": "Graphique : qui est debout et quand dans le rang du milieu, selon la place et le temps",
+      "view_front": "Un rang de personnes vu de côté : à gauche elles se reposent, au milieu elles sont debout, à droite elles sont assises et prêtes ; au-dessus, des barres pour l’entraînement exercé par celles qui sont debout",
+      "scene": {
+        "now": "{{s}} s · {{up}} debout",
+        "ready": "assise et prête",
+        "up": "debout",
+        "resting": "au repos"
+      },
+      "chart": {
+        "time": "secondes",
+        "seat": "place dans l’anneau",
+        "caption": "Le rang du milieu, place par place ; le temps monte. Vif : la personne est debout. Pâle : elle se repose. Chaque trait reste à sa place ; seul le motif est oblique. La place 200 est le milieu du groupe."
+      },
+      "front": {
+        "need": "il faut {{need}} %",
+        "resting": "au repos",
+        "up": "debout",
+        "ready": "assises, prêtes"
+      },
+      "play": {
+        "title": "Lancer la vague",
+        "hint": "Combien en faut-il pour que la vague ne s’éteigne pas ? Et que se passe-t-il si personne ne se repose ?",
+        "tries": "Essais tout prêts",
+        "caption": "Vu d’en haut, le groupe est en bas au milieu. Un essai est suivi pendant une minute au plus.",
+        "group": "Groupe de départ",
+        "group_hint": "Autant de personnes se lèvent au même instant.",
+        "threshold_pct": "Seuil d’entraînement",
+        "threshold_pct_hint": "Cette part des voisins doit être debout pour que quelqu’un suive. Les voisins proches comptent plus que les lointains. Plus le seuil est bas, plus on se laisse facilement entraîner.",
+        "side_pct": "Attention d’un côté",
+        "side_pct_hint": "Qui l’on regarde. À 0 %, les deux côtés comptent autant ; à 100 %, presque seulement les gens de droite ; à −100 %, presque seulement ceux de gauche.",
+        "reaction_s": "Temps de réaction",
+        "reaction_s_hint": "De la décision à la position debout. Plus il est long, plus la vague est lente.",
+        "rest_s": "Repos",
+        "rest_s_hint": "Pendant ce temps, après s’être rassis, personne ne se laisse entraîner.",
+        "speed": "Vitesse de la vague",
+        "seats_s": "{{seats}} places par seconde",
+        "lap": "Un tour",
+        "smallest": "Plus petit groupe suffisant",
+        "not_even": "pas même 80",
+        "width": "Largeur en places",
+        "round": "Prêt de nouveau après",
+        "no_front": "aucune vague possible",
+        "try": {
+          "one": "Une vague",
+          "two": "Deux vagues",
+          "few": "Trop peu",
+          "restless": "Sans repos"
+        },
+        "status": {
+          "start": "{{group}} personnes ont bondi. Personne ne suit encore.",
+          "spreading": "Les premiers voisins suivent.",
+          "one_cw": "Une vague fait le tour du stade dans le sens des aiguilles d’une montre.",
+          "one_ccw": "Une vague fait le tour du stade dans le sens inverse des aiguilles d’une montre.",
+          "two": "Deux vagues s’éloignent l’une de l’autre. Elles se rencontreront en face.",
+          "many": "À peine rassis, les gens sont de nouveau entraînés : une vague suit l’autre.",
+          "out": "Après {{s}} s, tout le monde est assis. La vague n’a plus trouvé que des gens au repos.",
+          "fizzled": "Éteinte après {{s}} s. {{group}} ne suffisaient pas, il en faut ici au moins {{need}}.",
+          "never": "Éteinte après {{s}} s. Avec ces réglages, même 80 personnes n’y arrivent pas."
+        }
+      },
+      "sweet": {
+        "answer": "Personne ne court ; seul le geste de se lever se déplace. Chacun bondit dès qu’assez de gens sont debout à côté de lui, et entraîne ainsi les suivants. Puis il se rassied et se repose un instant. La vague n’a besoin que de cette règle.",
+        "why": "Pourquoi ne revient-elle pas en arrière ? Qui est debout entraîne des deux côtés. Devant la vague, des gens sont assis et prêts, et ils bondissent. Si tous regardent autant des deux côtés, comme sur le dessin, l’entraînement est tout aussi fort derrière elle. Mais là, tout le monde vient de se rasseoir. Avec une attention d’un côté de 90 %, il ne suffit de toute façon pas derrière la vague.",
+        "caption": "La vague va vers la droite, ici parmi des gens qui regardent autant des deux côtés. Les barres montrent quelle part de leur voisinage est debout, en pour cent. Au-dessus du trait tireté, cela suffit. Trois des personnes debout sont dessinées ; la vraie bande est plus large.",
+        "mass": "Une poignée de personnes ne suffit pas. Avec les réglages de cette page, 14 s’éteignent aussitôt, et 15 font lever tout le stade. Il n’y a rien entre les deux, car la règle ne connaît que suivre ou rester assis.",
+        "direction": "Si tous regardent autant des deux côtés, deux vagues naissent. Après 15 s environ, elles se rencontrent en face, chacune ne trouve plus que des gens au repos, et c’est fini pour les deux. Si le voisin de droite compte nettement plus, l’une d’elles meurt dès le départ. Il reste une seule vague, dans le sens des aiguilles d’une montre."
+      },
+      "model": {
+        "intro": "Les spécialistes parlent d’un milieu excitable. Chaque personne est prête, debout ou au repos, toujours dans cet ordre. Seul peut bondir qui est prêt.",
+        "rule": "La règle : quelqu’un bondit quand les gens debout près de lui pèsent ensemble plus que le seuil.",
+        "weights_intro": "Le poids d’un voisin dépend de sa distance et du côté où il est assis.",
+        "weights": "Le poids baisse à chaque place d’écart ; après trois places, il en reste un bon tiers. Dans le modèle, personne ne voit au-delà de neuf places. L’angle est mesuré depuis le côté préféré.",
+        "weights_numbers": "Tous les poids ensemble font 1. Quand les deux côtés comptent autant, 45 % se trouvent de chaque côté et le reste dans sa propre colonne. Sur cette page, le voisin de gauche ne compte que pour un dixième de celui de droite.",
+        "front": "La vitesse d’une vague droite : en un temps de réaction, elle emmène autant de colonnes qu’il y en a qui sont assez entraînées.",
+        "front_numbers": "Quatre places devant la vague, on ressent encore 28 % et l’on suit ; cinq places devant, c’est 18 %, trop peu. Donc quatre places en 0,2 s, 20 places par seconde. À 0,6 m par place, cela fait 12 m/s. Dans l’autre sens, on réunit au plus 19 %, et rien n’avance.",
+        "lap": "Pour que la vague continue, les premiers doivent être prêts de nouveau avant son retour.",
+        "lap_numbers": "Ici, 400 places prennent 20 s, et l’on est prêt de nouveau après 3,2 s. Avec 30 s de repos, la vague ne trouve après un tour que des gens au repos et s’arrête. Sans aucun repos, les gens du point de départ sont aussitôt entraînés de nouveau, et de là part une vague après l’autre. Après 20 s, environ quatre cinquièmes du stade sont alors debout en même temps.",
+        "nature": "Illés Farkas, Dirk Helbing et Tamás Vicsek ont mesuré 14 vagues sur des vidéos, dans des stades de plus de 50 000 personnes : environ 12 m/s ou 20 places par seconde, 6 à 12 m de large, lancées par quelques dizaines de personnes au plus. En 2002, ils écrivaient que la vague tourne plus souvent dans le sens des aiguilles d’une montre. Quatre ans plus tard, deux d’entre eux en comptaient 7 dans ce sens et 8 dans l’autre sur 15 enregistrements.",
+        "to_nerve": "Les trois mêmes états portent une impulsion le long d’une fibre nerveuse :",
+        "to_defib": "Dans le muscle du cœur, le repos maintient l’excitation en ordre. Ce qui arrive quand des ondes se poursuivent se voit ici :",
+        "to_reaction": "De telles ondes peuvent aussi parcourir un liquide :"
+      },
+      "symbols": {
+        "w": "poids du voisin j pour la personne i ; tous ensemble 1",
+        "C": "seuil d’entraînement, ici 0,23",
+        "ij": "la personne et son voisin",
+        "r": "distance en places",
+        "phi": "angle par rapport au côté préféré",
+        "s": "attention d’un côté, ici 0,9",
+        "delta": "la moitié de l’attention d’un côté",
+        "v": "vitesse en places par seconde",
+        "k": "colonnes qui suivent d’un coup",
+        "tau": "temps de réaction",
+        "S": "part des poids situés à k colonnes ou plus du côté de la vague",
+        "Tup": "temps passé debout, 1 s",
+        "Trest": "temps de repos",
+        "U": "places de tout le tour, 400",
+        "z": "compteur d’une personne : 0 signifie prête, sinon pas depuis la décision",
+        "z_next": "compteur un pas plus tard",
+        "Z": "dernier pas du repos",
+        "pull": "poids des gens debout à proximité"
+      },
+      "computed": {
+        "system": "Le temps avance par pas de 0,1 s. À chaque pas, chacune des 8000 personnes regarde qui est debout près d’elle, et toutes décident en même temps.",
+        "counter": "Chaque personne a un compteur. Il saute à 1 quand l’entraînement suffit, compte la réaction, la station debout et le repos, puis revient à 0.",
+        "solved": "Comme seuls comptent des places et des pas entiers, la vitesse change par sauts et non en continu. La page trouve le plus petit groupe par essais : elle coupe l’intervalle en deux jusqu’à fixer la limite.",
+        "own": "La règle, les poids et les temps viennent des travaux de Farkas, Helbing et Vicsek. Trois choses diffèrent ici. Le hasard manque, pour que chaque essai finisse de la même façon. L’anneau a 20 rangs au lieu de 80. Et l’attention d’un côté est bien plus forte que chez eux ; elle est choisie pour donner la vitesse mesurée. Chez Farkas et Vicsek, il compte aussi que l’on voie la vague venir.",
+        "left_out": "Absents du modèle : les différences entre les gens, l’envie de voir arriver la vague, les escaliers, les trous et les places vides. Et personne ne se lasse. C’est pourquoi la vague tourne ici sans fin, mais pas dans un stade."
+      }
+    },
+    "checks": {
+      "cases": {
+        "stadiumwave": {
+          "pace": {
+            "title": "20 places par seconde",
+            "setting": "Le départ de la page, après 10 s.",
+            "reads": "D’après les vidéos : environ 12 m/s ou 20 places par seconde.",
+            "why": "Vérifie que la vague garde sa vitesse sur 160 places. L’attention d’un côté est choisie pour cette vitesse ; ce n’est pas une prédiction."
+          },
+          "width": {
+            "title": "Quelle est la largeur de la bande ?",
+            "setting": "Le départ de la page, après 10 s.",
+            "reads": "D’après les vidéos : 6 à 12 m, environ 15 places.",
+            "why": "Vérifie la largeur, que personne n’a réglée. Le modèle donne 20 places, le haut de ce qui a été mesuré."
+          },
+          "even": {
+            "title": "Les deux côtés à égalité : 15 places par seconde",
+            "setting": "Attention d’un côté 0 %, après 8 s.",
+            "reads": "Trois colonnes devant la vague, on ressent 23,7 %, quatre devant seulement 16,2 %.",
+            "why": "Vérifie la vitesse avec les poids additionnés à la main.",
+            "step": "On additionne les poids de toutes les places jusqu’à 9 places de distance, puis ceux situés à 3 colonnes ou plus d’un côté. Leur part dépasse le seuil de 23 %, celle à partir de 4 colonnes reste en dessous. Donc 3 places en 0,2 s."
+          },
+          "again": {
+            "title": "Après 20 s, elle revient",
+            "setting": "Le départ de la page, après 25 s.",
+            "reads": "400 places, 20 par seconde.",
+            "why": "Vérifie l’anneau : la même personne bondit de nouveau exactement un tour plus tard.",
+            "step": "Wikipédia dit que la vague continue si les premiers sont de nouveau prêts. Ils le sont après 3,2 s, et le tour dure 400 places divisées par 20 places par seconde."
+          },
+          "stopped": {
+            "title": "Un repos trop long l’éteint",
+            "setting": "Repos 30 s, après 25 s.",
+            "reads": "Le tour dure 20 s, le repos 30 s.",
+            "why": "Vérifie qu’après un tour plus personne n’est debout."
+          },
+          "meeting": {
+            "title": "Deux vagues s’éteignent l’une l’autre",
+            "setting": "Attention d’un côté 0 % ; le bouton montre l’essai après 13 s, le compte va jusqu’à 25 s.",
+            "reads": "Nombre de fois où se lève la personne juste en face du groupe : une.",
+            "why": "Vérifie que les vagues ne se traversent pas comme sur l’eau.",
+            "step": "Farkas et Vicsek décrivent deux vagues égales en sens opposés. En face, chacune rencontre des gens qui viennent de se lever avec l’autre. Qui se repose arrête une vague."
+          }
+        }
+      },
+      "symbols": {
+        "stadiumwave_v": "vitesse en places par seconde",
+        "stadiumwave_T": "durée d’un tour",
+        "stadiumwave_b": "largeur de la bande debout, en places",
+        "stadiumwave_k": "colonnes qui suivent d’un coup",
+        "stadiumwave_tau": "temps de réaction",
+        "stadiumwave_S": "part des poids situés à k colonnes ou plus d’un côté",
+        "stadiumwave_U": "places de tout le tour",
+        "stadiumwave_Trest": "temps de repos",
+        "stadiumwave_n": "personnes encore debout",
+        "stadiumwave_m": "nombre de fois où se lève la personne en face du groupe"
+      }
+    }
+  }
+}

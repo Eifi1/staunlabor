@@ -1,0 +1,186 @@
+{
+  "experiments": {
+    "topspin": {
+      "at": {
+        "hit": "Lei è sulla linea di fondo di un campo da tennis e colpisce a 108 km/h. La palla deve superare la rete e cadere prima della linea dall’altra parte, al massimo a 23,77 m.",
+        "spin": "Topspin è un effetto in avanti: la parte superiore della palla gira nel senso del volo. Così la palla scende prima che con lo stesso colpo senza effetto.",
+        "you": "Lei sceglie l’effetto, l’angolo, la velocità e l’altezza del colpo. Tratteggiato vede lo stesso colpo senza effetto."
+      },
+      "view_court": "Il campo da tennis di lato: il percorso della palla sopra la rete e dopo il rimbalzo, e tratteggiato lo stesso colpo senza effetto",
+      "view_window": "Quali angoli cadono in campo secondo l’effetto, e il colpo impostato ora",
+      "view_trick": "Schizzo: dietro una palla in topspin l’aria viene deviata verso l’alto e la palla è spinta verso il basso",
+      "play": {
+        "title": "Colpisca",
+        "hint": "Ogni cursore avvia un nuovo colpo. Quanto piatto e quanto alto può colpire, con l’effetto e senza?",
+        "topspin": "Topspin",
+        "no_spin": "Senza effetto",
+        "hard": "Più forte, più topspin",
+        "spin": "Effetto",
+        "spin_hint": "Giri al secondo. Sopra lo zero è topspin, sotto lo zero effetto all’indietro, nel tennis detto slice.",
+        "angle": "Angolo",
+        "angle_hint": "Con quale inclinazione la palla lascia la racchetta, misurata dall’orizzontale.",
+        "speed": "Velocità del colpo",
+        "height": "Altezza del colpo",
+        "court": "Superficie",
+        "clay": "Terra rossa",
+        "grass": "Erba",
+        "land_tile": "Cade dopo",
+        "land_note": "La linea è a 23,77 m.",
+        "land_net": "se non ci fosse la rete",
+        "net_tile": "Sopra il bordo della rete",
+        "net_note": "sotto zero: più in basso",
+        "net_none": "non arriva fino alla rete",
+        "window_tile": "Margine per l’angolo",
+        "window_note": "da {{low}}° a {{high}}°; senza effetto {{plain}}°",
+        "window_none": "Nessun angolo cade in campo. Senza effetto: {{plain}}°",
+        "force_tile": "Forza dovuta all’effetto",
+        "force_down": "verso il basso, al colpo; la palla pesa 0,56 N",
+        "force_up": "verso l’alto, al colpo; la palla pesa 0,56 N",
+        "force_none": "Senza effetto non c’è.",
+        "after_tile": "Velocità dopo il rimbalzo",
+        "after_note": "prima {{before}}; stessa caduta senza effetto {{plain}} km/h",
+        "kick_tile": "Poi rimbalza fino a",
+        "kick_note": "calcolato senza aria",
+        "out_note": "solo per palle che cadono in campo",
+        "caption": "A metà della velocità reale. Le altezze sono allungate e la palla è ingrandita. La freccia è la forza dovuta all’effetto. Ciò che vola più lontano esce dall’immagine.",
+        "status": {
+          "in": "In campo: la palla cade {{m}} m prima della linea di fondo.",
+          "net": "Rete: la palla non passa.",
+          "long": "Fuori: la palla cade {{m}} m oltre la linea di fondo.",
+          "plain_in": "Lo stesso colpo senza effetto: in campo, {{m}} m prima della linea.",
+          "plain_net": "Lo stesso colpo senza effetto: in rete.",
+          "plain_long": "Lo stesso colpo senza effetto: fuori, {{m}} m oltre la linea.",
+          "still": "Non gira, quindi nessun effetto la spinge."
+        }
+      },
+      "scene": {
+        "spun": "questo colpo",
+        "plain": "senza effetto",
+        "net": "rete",
+        "line": "linea di fondo",
+        "time": "{{t}} s",
+        "force": "forza",
+        "air": "aria"
+      },
+      "chart": {
+        "caption": "In grigio: gli angoli che cadono in campo a questa velocità e altezza. Il punto è il suo colpo.",
+        "spin": "Giri al secondo",
+        "flat": "troppo piatto: rete",
+        "steep": "troppo alto: fuori"
+      },
+      "sweet": {
+        "answer": "Perché la palla getta l’aria verso l’alto. La sua parte superiore gira contro l’aria che passa, quella inferiore va con essa. In basso l’aria resta quindi più a lungo attaccata alla palla e dietro di essa viene deviata verso l’alto. Chi getta aria verso l’alto è spinto verso il basso. È l’effetto Magnus. Nel colpo di questa pagina sono 0,33 N all’inizio, il 59 % del peso della palla, e il peso si aggiunge.",
+        "caption": "La palla di lato, vola verso destra. L’aria è uno schizzo, non è calcolata.",
+        "window": "Questo aiuta perché un colpo può fallire in due modi: troppo piatto finisce in rete, troppo alto va fuori. Da 1 m di altezza e a 108 km/h, in questo modello senza effetto cadono in campo solo gli angoli da 4,0° a 8,2°. Con 40 giri al secondo sono da 6,6° a 15,0°, circa il doppio del margine. A 144 km/h restano 1,4° senza effetto e 4,7° con 50 giri.",
+        "kick": "Anche senza effetto si può colpire lo stesso punto, con un colpo più piatto, a 5,1°. Ma passa solo 23 cm sopra la rete invece di 71 cm. E arriva più piatto, a 13° invece di 20°. Sulla terra rossa poi rimbalza a 0,8 m, la palla in topspin a 1,4 m."
+      },
+      "model": {
+        "intro": "Sulla palla in volo agiscono il suo peso e l’aria. L’aria la frena e, se gira, la spinge anche di traverso al volo.",
+        "forces": "Entrambe le forze dell’aria crescono con il quadrato della velocità. L è la forza di Magnus: verso il basso con il topspin, verso l’alto con l’effetto all’indietro.",
+        "lift": "Conta quanto velocemente la rotazione muove la pelle della palla rispetto al volo. Il coefficiente resta sempre sotto 0,5. Nel colpo di questa pagina la pelle va a 8,3 m/s e il coefficiente è 0,18.",
+        "drag": "Anche l’effetto frena: nel colpo di questa pagina il coefficiente di resistenza sale da 0,55 a 0,69. Entrambe le formule sono date dal fisico Rod Cross, la seconda da misure di A. Stepanek.",
+        "measured": "Quanto è vero? Cross e C. Lindsey hanno filmato palle da tennis in volo. Quando la pelle andava da 0,14 a 0,53 volte la velocità della palla, trovarono coefficienti di Magnus da 0,1 a 0,3, molto diversi da un colpo all’altro. La formula lì dà da 0,11 a 0,26.",
+        "bounce": "Nel rimbalzo conta il punto che tocca il suolo. Senza effetto striscia alla piena velocità della palla, con il topspin più lentamente. Se la palla fa presa, perde la parte della seconda riga. Ma l’attrito non può togliere più della terza riga: allora la palla striscia fino in fondo.",
+        "courts": "Nel colpo di questa pagina la velocità sulla terra rossa scende da 63 a 47 km/h. Se la palla arrivasse allo stesso modo ma senza effetto, resterebbero 33 km/h. Sull’erba rimbalza meno in alto, 0,9 m invece di 1,4 m. Come una palla possa perfino tornare indietro nel rimbalzo lo mostra"
+      },
+      "computed": {
+        "motion": "Il peso tira verso il basso, la resistenza contro il volo, la forza di Magnus di traverso.",
+        "solved": "Si calcola con il metodo di Runge-Kutta a passi di 10 ms, una volta con l’effetto e una senza. La palla pesa 57 g e ha un raggio di 3,3 cm. La rete è alta 0,914 m al centro e sta a 11,887 m dalla linea di fondo. La pagina cerca gli angoli limite per bisezione.",
+        "ground": "Per la terra rossa valgono qui e_y = 0,85 e μ = 0,9, per l’erba 0,675 e 0,55. Per la terra sono i numeri di Cross, e 0,9 è il massimo che indica; per l’erba è il centro dei suoi intervalli. e_x = 0,2 è il centro di ciò che indica per la maggior parte delle palle. La palla vale come sfera cava sottile.",
+        "disagree": "Le misure si contraddicono: in volo Cross e Lindsey trovarono un coefficiente di resistenza intorno a 0,51 che non cresceva con l’effetto. Calcolando così, con 40 giri al secondo restano 6,8° di margine invece di 8,4°, e senza effetto 4,0° invece di 4,2°. Il vantaggio si riduce, ma resta.",
+        "left_out": "Tralasciati: il vento, l’effetto laterale, i colpi incrociati, la grandezza della palla alla rete e sulla linea, e il fatto che la rotazione si indebolisce in volo. Per palle lente con moltissimo topspin la pagina va oltre le misure. Lo stesso effetto di lato invece che verso il basso lo mostra"
+      },
+      "symbols": {
+        "L": "forza di Magnus, di traverso al volo",
+        "D": "resistenza dell’aria, contro il volo",
+        "rho": "densità dell’aria, 1,21",
+        "CL": "coefficiente della forza di Magnus",
+        "CD": "coefficiente di resistenza",
+        "A": "sezione della palla",
+        "v": "velocità della palla",
+        "u": "velocità della pelle dovuta all’effetto",
+        "r": "raggio della palla, 0,033",
+        "omega": "velocità di rotazione, l’effetto",
+        "s": "velocità del punto che tocca il suolo",
+        "vx": "velocità lungo il suolo al rimbalzo",
+        "dv": "velocità che la palla perde lungo il suolo",
+        "ex": "parte con cui il punto di contatto torna indietro, 0,2",
+        "mu": "coefficiente di attrito del suolo",
+        "ey": "parte della velocità verso il basso che torna verso l’alto",
+        "w": "velocità verso il basso al rimbalzo",
+        "m": "massa della palla, 0,057",
+        "vec_v": "velocità come freccia; con il punto, la sua variazione",
+        "g": "accelerazione di gravità, verso il basso",
+        "vhat": "direzione del volo, una freccia di lunghezza 1",
+        "nhat": "freccia di lunghezza 1 di traverso al volo, verso il basso con il topspin"
+      }
+    },
+    "checks": {
+      "cases": {
+        "topspin": {
+          "level": {
+            "title": "Colpita in orizzontale: 10,85 m",
+            "setting": "108 km/h, 20 giri al secondo, da 1 m di altezza, in orizzontale. Immagini che la rete non ci sia.",
+            "reads": "Rod Cross calcola per questo colpo 10,85 m fino al rimbalzo.",
+            "why": "Verifica insieme il volo e la forza di Magnus. La pagina ottiene 10,79 m. Cross usa le stesse formule: questo verifica il calcolo, non la natura."
+          },
+          "spun": {
+            "title": "Il margine con il topspin: 6,4°",
+            "setting": "108 km/h, 20 giri al secondo, da 1 m di altezza.",
+            "reads": "Cross: la palla va colpita ad almeno 5,5° e al massimo a 11,9°.",
+            "why": "Verifica il cuore della pagina. Ottiene 6,7°, da 5,5° a 12,2°."
+          },
+          "plain": {
+            "title": "Il margine senza effetto: 4,1°",
+            "setting": "Lo stesso colpo senza effetto.",
+            "reads": "Cross: da 4,0° a 8,1°.",
+            "why": "Il valore di confronto. La pagina ottiene 4,2°, da 4,0° a 8,2°."
+          },
+          "lift": {
+            "title": "Il coefficiente della forza di Magnus: 0,20",
+            "setting": "30 m/s e 300 rad/s, cioè 48 giri al secondo.",
+            "reads": "Cross calcola questo esempio: la pelle va a 9,9 m/s, il coefficiente è 0,20.",
+            "why": "Verifica se la formula è stata ripresa bene."
+          },
+          "drag": {
+            "title": "La frenata a 30 m/s: 1,026 N",
+            "setting": "108 km/h senza effetto.",
+            "reads": "Cross: 0,00114 per il quadrato della velocità, 1,026 N a 30 m/s.",
+            "why": "Quasi il doppio del peso della palla. La pagina ottiene 1,025 N; Cross arrotonda strada facendo."
+          },
+          "bounce": {
+            "title": "Dopo il rimbalzo: 13,0 m/s",
+            "setting": "Il colpo di questa pagina, sulla terra rossa.",
+            "reads": "Dalla regola di Cross per le palle che fanno presa e dalla sfera cava, risolto a mano.",
+            "why": "Verifica il calcolo del rimbalzo, non la natura: un segno sbagliato dell’effetto si noterebbe qui.",
+            "step": "Il punto di contatto torna indietro con 0,2 della sua velocità. Il momento angolare rispetto a esso si conserva. Sono due equazioni per la velocità e la rotazione dopo."
+          }
+        }
+      },
+      "symbols": {
+        "topspin_L": "forza di Magnus, di traverso al volo",
+        "topspin_D": "resistenza dell’aria, contro il volo",
+        "topspin_rho": "densità dell’aria, 1,21",
+        "topspin_CL": "coefficiente della forza di Magnus",
+        "topspin_CD": "coefficiente di resistenza",
+        "topspin_A": "sezione della palla",
+        "topspin_v": "velocità della palla",
+        "topspin_u": "velocità della pelle dovuta all’effetto",
+        "topspin_r": "raggio della palla, 0,033",
+        "topspin_omega": "velocità di rotazione, l’effetto",
+        "topspin_m": "massa della palla, 0,057",
+        "topspin_vecv": "velocità come freccia; con il punto, la sua variazione",
+        "topspin_g": "accelerazione di gravità, verso il basso",
+        "topspin_vhat": "direzione del volo, una freccia di lunghezza 1",
+        "topspin_nhat": "freccia di lunghezza 1 di traverso al volo, verso il basso con il topspin",
+        "topspin_ex": "parte con cui il punto di contatto torna indietro, 0,2",
+        "topspin_vx": "velocità lungo il suolo al rimbalzo",
+        "topspin_alpha": "margine per l’angolo",
+        "topspin_a2": "angolo massimo che cade ancora in campo",
+        "topspin_a1": "angolo minimo che supera la rete",
+        "topspin_v1": "velocità lungo il suolo dopo",
+        "topspin_u1": "velocità della pelle dovuta all’effetto dopo"
+      }
+    }
+  }
+}

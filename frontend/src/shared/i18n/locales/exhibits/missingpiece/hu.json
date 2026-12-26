@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "missingpiece": {
+      "notes": "C Cisz D Esz E F Fisz G Gisz A B H",
+      "at": {
+        "cough": "Ha egy kimondott mondatból kivágunk egy hangot, és köhögést teszünk a helyére, a legtöbben mégis az egész szót hallják. Richard Warren 1970-ben próbálta ki: 20 emberből 19 nem vette észre, hogy hiányzik valami. Itt egy dallammal tesszük, mert a hangokat meg lehet számolni.",
+        "try": "Kapcsolja be a hangot, és hallgassa meg a dallamot csenddel, majd zajjal a résben. Aztán hagyjon kevesebb szomszédot megszólalni: a kép jobb oldalán látja, mennyit tud még a modell. És próbálja ki a kisorsolt hangokat. Nem mindenki hallja ugyanazt."
+      },
+      "view_tune": "Egy dallam tömbökként, jobbra az idő, felfelé a hangmagasság, egy réssel; mellette, mennyire valószínű benne az egyes hang.",
+      "view_trick": "Átlagosan hány hang közül kellene még választani egy dallamnál és kisorsolt hangoknál, szomszédok nélkül, az előttiekkel és mindkét oldaliakkal.",
+      "view": {
+        "chance": "Esély",
+        "percent": "{{value}}%",
+        "hole": "rés"
+      },
+      "trick": {
+        "none": "szomszéd nélkül",
+        "before": "csak az előttiek",
+        "both": "előtte és utána",
+        "axis": "választható hangok",
+        "caption": "Ennyi egyformán valószínű hang közül kellene választani a modellben: mértani közép az összes hangra, mindegyiket egyszer kihagyva. A tengelyen minden lépés tízszeres."
+      },
+      "play": {
+        "title": "Töltse ki a rést",
+        "hint": "Minden hang ugyanolyan hosszú, mert a modell nem ismer ritmust. A kör ismétlődik, amíg meg nem állítja.",
+        "tune": "Dallam",
+        "tunes": {
+          "ode": "Örömóda",
+          "twinkle": "Hull a pelyhes",
+          "scale": "Skála",
+          "pair": "Három hang",
+          "dice": "Kisorsolt hangok"
+        },
+        "filling": "A résben szól",
+        "fillings": {
+          "silence": "semmi",
+          "noise": "zaj",
+          "guess": "a tipp"
+        },
+        "next": "Következő rés",
+        "cut": "Melyik hang hiányzik",
+        "cut_hint": "Balról számolva.",
+        "before": "Hallott hangok előtte",
+        "before_hint": "Ennyi hang szól közvetlenül a rés előtt. A halványak némák.",
+        "after": "Hallott hangok utána",
+        "after_hint": "Ennyi hang szól közvetlenül a rés után. 0-nál a modellnek ki kell találnia, mi következik.",
+        "sound_hint": "Először vegye halkra: a zaj sokkal hangosabb a dallamnál. Mindkettőt a böngészője számolja, semmit sem tárolunk.",
+        "caption": "A szaggatott keret a hiányzó hang. Jobbra, ugyanabban a magasságban az esélye áll a modellben; az erős sáv a legjobb tipp.",
+        "place_tile": "A hiányzó hang helyezése",
+        "bits_tile": "Meglepetés",
+        "spare_tile": "Ennyivel lehetne hangosabb a hang, és még rejtve maradna",
+        "status": {
+          "silence": "A csend elárulja a rést: a hangot hallani lehetett volna.",
+          "noise": "A zaj nem bizonyít semmit: a modellben elfedte volna a hangot.",
+          "guess": "A résben most a modell tippje szól: {{guess}}.",
+          "alone": "Egyetlen szomszéd hang sem szól.",
+          "right": "A legjobban illő hang: {{guess}}, {{best}}%. Éppen ez hiányzik.",
+          "wrong": "A legjobban illő hang: {{guess}}, {{best}}%. A hiányzó azonban: {{note}}, {{share}}%, {{place}}. hely.",
+          "close": "Szinte egyformán illik {{guess}} és {{note}}, {{best}}% mindkettő. A hiányzó: {{note}}."
+        },
+        "over_tile": "Ennyivel lenne a hang a hallásküszöb felett"
+      },
+      "sweet": {
+        "answer": "Két dolog kell hozzá. A zaj elfedi a rést: többé semmi sem bizonyítja, hogy ott hiányzik valami. A környezet pedig megmondja, mi illik oda. A kettőből az agy a kézenfekvőt hozza ki: a hang ott volt, csak takarásban.",
+        "numbers": "A kép mutatja, mennyit tud a környezet. Szomszédok nélkül az Örömódában 20 hang közül kellene választani. Az előttiek 5-öt hagynak meg, a két oldaliak 3-at. Tehát az is segít, ami a rés után jön, pedig később szól.",
+        "wrong": "Kisorsolt hangoknál ugyanez a tudás félrevezet: szomszédok nélkül 19, mindegyikkel 457, rosszabb, mint vakon nyúlni az oldal 25 hangja közé. Amit kiegészítünk, azt nem halljuk, hanem várjuk."
+      },
+      "model": {
+        "intro": "Egy számítógép is tud így tippelni, ha tudja, hogyan épülnek fel a dallamok. David Temperley 6149 európai népdalt számlált végig, és három szabályt talált: egy dal szűk tartományban marad, kis lépésekben halad, és tartja magát egy hangnemhez. A hangokat félhangokban számolja, a középső C a 60-as.",
+        "note": "Ennyire valószínű az x hang az y után: közel a dal közepéhez, közel az előző hanghoz, és gyakori a hangnemben. Az első hangnál a középső rész elmarad.",
+        "note_numbers": "Dúrban az alaphang a hangok 18,4%-a, a kvint 21,4%, az alaphang feletti félhang 0,1%.",
+        "tune": "Egy egész hangsor annyira valószínű, mint az összes hangja egymás után. A hangnemet és a közepet nem ismerjük, ezért mind a 24 hangnemre és minden középre összegzünk. A dúr 88%-kal, a moll 12%-kal számít.",
+        "hole": "A résbe a modell sorra beteszi az oldal 25 hangjának mindegyikét, és megkérdezi, mennyire valószínű így az egész sor. Az összeggel osztva ez adja minden hang esélyét: a Bayes-szabály. Ez a lépés levezetett; Temperley csak a következő hangot kérdezi.",
+        "hole_numbers": "Az oldal kezdetén az E hiányzik az Örömódából. Az összes szomszédjával a modell 39,2%-ot ad neki, egyetlen szomszéd nélkül 5,5%-ot. E dallam 15 hangjából 11-et eltalál, és a helyes mindig a három legjobb között van. Más dallamok kevésbé fekszenek neki: a „Hull a pelyhes” 14 hangjából 3-at talál el.",
+        "hidden": "Ennyivel lehetett volna hangosabb a hiányzó hang, és a zaj még mindig elfedte volna. A zajból csak az számít, ami a fül hangra figyelő szűrőjébe esik. Az oldal pontosabban számol, a szűrő alakjával és a hallásküszöbbel.",
+        "hidden_numbers": "A dallam 55 dB-es, a zaj 75 dB-es 220 és 622 Hz között. Az E így 7,8 dB-lel van az alatt, amit a zaj elfed. Csendben 46,2 dB-lel lenne az éppen hallható felett.",
+        "speech": "Hogy a zaj segíti a megértést, azt beszéddel mérték meg. Egy 2020-as vizsgálatban 20 felnőttnek újra meg újra elnémuló mondatokat játszottak. Egy listában tíz mondat volt négy-négy kulcsszóval, minden helyesen megismételt egy pontot ért. Csendes résekkel az átlag 22,5 pont volt, zajjal a résekben a hangerőtől függően 25,8 és 32,5 között, a legtöbb a leghangosabbal, 10 dB-lel a beszédhang felett. A zaj egyetlen szót sem hozott vissza, mégis segített.",
+        "music": "Hangokkal bonyolultabb. DeWitt és Samuel 1990-ben azt találta: skálákban és akkordokban a hangnem erősíti a kiegészítést. Ismerős és jól kiszámítható dallamokban viszont kevésbé lehetett megtéveszteni az embereket. A modell tehát azt mondja meg, melyik hang illik oda, nem azt, mennyire biztosan halljuk.",
+        "to_tone": "Mikor fed el egy zaj egy hangot, egyetlen hangra kiszámolva:",
+        "to_streams": "Hogyan fűzi a fül dallammá a hangokat:"
+      },
+      "computed": {
+        "sums": "Nincsenek időlépések és nincs véletlen, csak összegek: 25 hang a résben, 24 hangnem, 49 lehetséges közép. Minden párosításra hangról hangra végigszámoljuk a sort.",
+        "choices": "A hiányzó hang esélyéből következik a meglepetése bitben. Egy dallam összes hangjára vett átlaga, újra darabszámként írva, a fenti kép választható hangjainak száma. 25 fölé is emelkedhet, ha a modell gyakran téved.",
+        "sound": "A hangszóróban a hangok tiszták, felhangok nélkül: azok a zaj fölé esnének, és a hiányuk elárulná a rést. A zaj az egész ütést kitölti, 400 ms-ot.",
+        "left_out": "Kimaradt: a ritmus, az összhang, a mozgás iránya és minden dal, amelyet ismerünk. Ezért a skála negyedik hangjánál a modellnek a G jobban illik, mint az F, 34,7 a 19,9%-kal szemben, pedig a sor egyszerűen emelkedik tovább. És hogy az agy valójában mit tesz, azt nem mondja meg.",
+        "to_entropy": "Mi köze a bitben mért meglepetésnek az üzenetekhez:"
+      },
+      "symbols": {
+        "R": "egy hang esélye az előző után, egy hangnemben, egy közép körül",
+        "x": "hang, félhangokban számolva",
+        "Z": "összeg minden hangra, hogy az esélyek összege 1 legyen",
+        "c": "a dal közepe, 68 körül, szórásnégyzet 13,2",
+        "vr": "a tartomány szórásnégyzete, 29 félhang a négyzeten",
+        "y": "előző hang",
+        "vp": "a lépés szórásnégyzete, 7,2 félhang a négyzeten",
+        "K": "a hang gyakorisága a hangnemben",
+        "P": "egy hangsor valószínűsége",
+        "notes": "a hangok sorban",
+        "k": "hangnem, tizenkét dúr és tizenkét moll",
+        "p": "a hang esélye a résben",
+        "z": "a 25 hang mindegyike, sorra behelyezve",
+        "D": "a hiányzó hang távolsága a leghangosabb elfedett alatt",
+        "N": "a teljes zaj szintje",
+        "b": "a fül szűrőjének szélessége a hangnál",
+        "edges": "a zaj legalacsonyabb és legmagasabb frekvenciája",
+        "L": "a hang szintje",
+        "S": "meglepetés",
+        "W": "választható hangok",
+        "mean": "a meglepetések átlaga a dallam összes hangjára"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "missingpiece_p": "a hang esélye a résben",
+        "missingpiece_P": "egy hangsor valószínűsége",
+        "missingpiece_x": "hang, félhangokban számolva",
+        "missingpiece_z": "a 25 hang mindegyike, sorra behelyezve",
+        "missingpiece_D": "a hiányzó hang távolsága a leghangosabb elfedett alatt",
+        "missingpiece_N": "a teljes zaj szintje",
+        "missingpiece_b": "a fül szűrőjének szélessége a hangnál",
+        "missingpiece_edges": "a zaj legalacsonyabb és legmagasabb frekvenciája",
+        "missingpiece_L": "a hang szintje",
+        "missingpiece_S": "meglepetés",
+        "missingpiece_f": "a hang frekvenciája"
+      },
+      "cases": {
+        "missingpiece": {
+          "temperley": {
+            "title": "A szerző példája: 14,16%",
+            "setting": "Három hang, B, C és D; a harmadik hiányzik, az előtte lévő kettő szól.",
+            "reads": "Temperley, 2006: B és C után a D természetes logaritmusa −1,955. A B ott egy oktávval magasabban áll; csak a közvetlenül a C alatti B-vel jön ki az értéke, ahogy a 2008-as cikke a lépést leírja.",
+            "why": "Az egész modellt egy olyan számon ellenőrzi, amelyet maga a szerző számolt ki."
+          },
+          "page": {
+            "title": "Az oldal kezdetben: 39,23%",
+            "setting": "Örömóda: a hetedik hang hiányzik, az összes többi szól.",
+            "reads": "Temperley, 2008: egy hang esélye a tartomány, a közelség és a hangnem 1-re hozott szorzata; közép 68, szórásnégyzetek 13,2, 29 és 7,2.",
+            "why": "A hiányzó hang esélyét ellenőrzi mindkét oldali szomszédokkal.",
+            "step": "Mind a 25 sort végigszámoljuk, minden hangnemre és minden középre, majd elosztjuk mind a 25 összegével."
+          },
+          "alone": {
+            "title": "Szomszédok nélkül: 5,52%",
+            "setting": "Ugyanaz a hang hiányzik, és más sem szól.",
+            "reads": "Temperley, 2008: egy hang esélye a tartomány, a közelség és a hangnem 1-re hozott szorzata; közép 68, szórásnégyzetek 13,2, 29 és 7,2.",
+            "why": "Azt ellenőrzi, mit tud a modell, mielőtt bármit hallana.",
+            "step": "Csak a tartomány és a hangnem számít, 24 hangnemre és 49 középre összegezve, majd a 25 hang összegével osztva."
+          },
+          "dice": {
+            "title": "Kisorsolva: 9,36 bit",
+            "setting": "Kisorsolt hangok: a harmadik hiányzik, az összes többi szól.",
+            "reads": "Temperley, 2008: egy hang esélye a tartomány, a közelség és a hangnem 1-re hozott szorzata; közép 68, szórásnégyzetek 13,2, 29 és 7,2.",
+            "why": "Azt ellenőrzi, hogy a környezetébe nem illő hang nagy meglepetés.",
+            "step": "Az esélyt ugyanúgy számoljuk, mint kezdetben: 0,15%. A reciproka 2 a 9,36-odikon."
+          },
+          "silence": {
+            "title": "Csendben: −46,19 dB",
+            "setting": "Ugyanaz a dallam, a résben semmi sem szól.",
+            "reads": "Painter és Spanias adja meg a csendbeli hallásküszöb képletét; az E 329,6 Hz-es.",
+            "why": "Azt ellenőrzi, hogy a csend nem fed el egy 55 dB-es hangot: nulla alatt azt jelenti, hallani lehetett volna."
+          },
+          "noise": {
+            "title": "Zajban: 7,78 dB",
+            "setting": "Az oldal kezdetben, zaj a résben.",
+            "reads": "A határ rögzített arány a szűrőben lévő zajhoz, Scharf szerint 0,4; a szűrő 24,7 · (4,37 · f + 1) Hz széles, f kHz-ben.",
+            "why": "Azt ellenőrzi, hogy a zaj elfedte volna a hiányzó hangot.",
+            "step": "75 dB 402 Hz-re elosztva hertzenként 48,95 dB. A 60,3 Hz-es szűrő 17,80 dB-t ad hozzá, a 0,4-es arány 3,98 dB-t elvesz. Ebből megy le a hang 55 dB-je."
+          }
+        }
+      }
+    }
+  }
+}

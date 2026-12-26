@@ -1,0 +1,141 @@
+{
+  "experiments": {
+    "smallworld": {
+      "view": "{{people}} persone in un anello con i loro legami, {{moved}} dei quali spostati, e un cammino più breve da lei alla meta",
+      "view_letters": "Quante delle 64 lettere sono arrivate attraverso quanti intermediari, in media {{mean}}",
+      "you": "lei",
+      "goal": "meta",
+      "letters_axis": "intermediari",
+      "at": {
+        "ring": "Cento persone formano un anello. Ognuna conosce solo le due più vicine da ogni lato. Per raggiungere qualcuno di fronte bisogna passare di mano in mano: 25 strette di mano.",
+        "move": "Ora qualcuno scambia un vicino con un conoscente in un punto qualsiasi dell’anello. Sposti il cursore verso destra e guardi che cosa succede al cammino."
+      },
+      "play": {
+        "title": "Spostare i legami",
+        "hint": "Sposti i legami uno alla volta o li lasci scorrere. Tocchi un punto per scegliere un’altra meta.",
+        "dice": "Ridistribuire",
+        "caption": "Più un punto è intenso, meno strette di mano ci sono fino a lei. La linea spessa è un cammino più breve verso la meta, quelle sottili colorate sono legami spostati.",
+        "moved": "Legami spostati",
+        "moved_hint": "Un legame spostato conserva un capo. L’altro va a una persona estratta a caso.",
+        "one_more": "Uno in più",
+        "other": "Posto della meta",
+        "other_hint": "Contato da lei in senso orario.",
+        "people": "Persone nell’anello",
+        "friends": "Conoscenti a testa",
+        "mean": "Strette di mano in media",
+        "farthest": "Strette di mano al massimo",
+        "clique": "Conoscenti che si conoscono",
+        "share": "Spostati"
+      },
+      "status": {
+        "way": "Fino alla meta ci sono {{steps}} strette di mano.",
+        "known": "La meta la conosce lei stesso: una stretta di mano.",
+        "none": "Nessun cammino porta alla meta.",
+        "mean": "In media su tutte le coppie: {{mean}}.",
+        "apart": "Coppie senza cammino, escluse dalla media: {{pairs}}."
+      },
+      "curve": {
+        "title": "I cammini crollano, le cerchie restano",
+        "hint": "La stessa città, da un solo legame spostato fino a tutti.",
+        "mean": "strette di mano in media",
+        "clique": "conoscenti che si conoscono",
+        "left": "in % dell’anello",
+        "share": "legami spostati in %",
+        "caption": "Le due linee mostrano quanto resta del valore dell’anello intatto. Verticale tratteggiata: la sua impostazione."
+      },
+      "sweet": {
+        "answer": "Nessuno l’ha misurato per il mondo intero. Quel che c’è indica circa cinque o sei strette di mano in media, di più per alcune coppie. Il modello spiega perché possono essere così poche: bastano pochi conoscenti che stanno lontano.",
+        "one": "Un solo legame spostato può fare molto. Nella prima città il cammino verso la persona di fronte scende con il primo da 25 a 17 strette di mano, con il secondo a 11. La scorciatoia non serve solo ai suoi due capi, ma anche ai loro vicini e ai vicini di questi.",
+        "few": "In questa città bastano dieci dei 200 legami per dimezzare il cammino medio, da 12,9 a 6,1. Le cerchie quasi non se ne accorgono: invece del 50 % dei conoscenti di una persona, si conoscono ancora il 45 %. Spostando tutti i legami il cammino si accorcia solo di poco, a 3,5, ma delle cerchie resta il 3 %.",
+        "letters": "Nel 1969 Jeffrey Travers e Stanley Milgram pubblicarono un esperimento con delle lettere. 296 persone del Nebraska e di Boston dovevano far arrivare uno scritto a un agente di borsa tramite conoscenti personali. 217 lo spedirono, 64 lettere arrivarono. Tra partenza e meta c’erano in media 5,2 persone, cioè 6,2 strette di mano.",
+        "caption": "Le 64 lettere arrivate, lette dalla figura del 1969. Tratteggiata: la loro media. Quanto sarebbero state lunghe quelle perdute non si sa. Le catene lunghe si spezzano più facilmente, perciò la media vera può essere più alta.",
+        "facebook": "Nel 2011 fu analizzato Facebook, che contava allora 721 milioni di persone. Dall’una all’altra c’erano in media 4,74 passi. Non ogni amicizia lì è una stretta di mano, e il mondo è più grande di Facebook.",
+        "world": "Un calcolo approssimativo mostra quanto dipende dai legami lontani. Supponiamo 8 miliardi di persone, ognuna delle quali ne conosce altre 100. Se ognuno conosce solo i vicini, il cammino è lunghissimo. Se i conoscenti sono distribuiti a caso, bastano circa cinque passi, perché moltiplicare cinque volte per cento dà 10 miliardi.",
+        "world_title": "Il mondo, a spanne",
+        "world_ring": "tutti solo con i vicini",
+        "world_random": "tutti legati a caso"
+      },
+      "model": {
+        "intro": "Il modello è di Duncan Watts e Steven Strogatz, del 1998. Le persone sono punti, le conoscenze linee. Si contano le linee del cammino più breve, qui chiamate strette di mano.",
+        "ring": "Nell’anello intatto il cammino medio cresce con il numero di persone. La formula vale per anelli grandi.",
+        "random": "Se tutti i legami sono casuali, ogni passo moltiplica le persone raggiunte all’incirca per il numero di conoscenti. Per questo il cammino cresce solo con il logaritmo. La formula dice come cresce, non il valore esatto.",
+        "size": "La differenza si vede ingrandendo la città. Con 500 persone invece di 100, e quattro conoscenti a testa, il cammino medio nell’anello sale da 12,9 a 62,9. Con tutti i legami spostati, nella prima città sale solo da 3,5 a 4,8.",
+        "circle": "Nell’anello molti conoscenti di una persona si conoscono anche tra loro. Quale parte siano dipende solo da quanti ne conosce ciascuno.",
+        "cubed": "Tre persone si conoscono ancora tutte se nessuno dei loro tre legami è stato spostato. Da qui la terza potenza. Con pochi legami spostati, quasi tutto resta com’era.",
+        "why": "Perché non basta una grande cerchia di amici? Perché i conoscenti dei miei conoscenti sono spesso di nuovo le stesse persone. Solo chi conosce qualcuno lontano porta persone nuove a portata di mano.",
+        "real": "Watts e Strogatz trovarono lo stesso schema in reti vere. Tra 225 226 attori di cinema, legati da film in comune, c’erano in media 3,65 passi, e la parte dei conoscenti che si conoscono era del 79 %. Con altrettanti legami casuali sarebbero 2,99 passi e lo 0,027 %.",
+        "epidemic_link": "Per cammini brevi corre in fretta anche una malattia. Questa pagina suppone che tutti incontrino tutti:",
+        "pagerank_link": "Un’altra rete in cui i legami decidono tutto:"
+      },
+      "computed": {
+        "moves": "Il browser mescola tutti i legami dell’anello e li sposta uno dopo l’altro. Un capo resta, l’altro va a una persona a caso non ancora conosciuta. Nell’articolo ogni legame viene spostato con una probabilità fissa. Qui è un numero fisso, così ogni legame in più si aggiunge nella stessa città.",
+        "ways": "Da ogni persona la ricerca si allarga passo per passo: prima i conoscenti, poi i loro. Ne risultano tutti i cammini più brevi, e da questi la media su tutte le coppie.",
+        "left_out": "Molto è tralasciato. Alcuni conoscono moltissima gente, i più poca. I conoscenti vengono dal lavoro, dalla famiglia e dal quartiere, non da un anello. E nessuno vede l’intera rete: una lettera quindi non trova per forza il cammino più breve."
+      },
+      "symbols": {
+        "L": "strette di mano sul cammino più breve, in media su tutte le coppie",
+        "n": "numero di persone",
+        "k": "conoscenti a testa",
+        "ln": "logaritmo naturale",
+        "C0": "parte dei conoscenti che si conoscono, nell’anello intatto",
+        "C": "parte dei conoscenti che si conoscono",
+        "p": "parte dei legami spostati, da 0 a 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smallworld": {
+          "sketch": {
+            "title": "Venti persone, contate a mano",
+            "setting": "20 persone, 4 conoscenti a testa, niente spostato.",
+            "reads": "Le strette di mano da una persona alle altre 19, in media.",
+            "why": "Verifica il conteggio dei cammini. A mano: 55/19 = 2,895.",
+            "step": "Da ogni lato ci sono nove persone. A due a due distano 1, 2, 3 e 4 strette di mano, la nona 5. Fanno 25 per lato. Si aggiunge la persona di fronte con 5, in tutto 55."
+          },
+          "ring": {
+            "title": "Un anello grande: 25 strette di mano",
+            "setting": "500 persone, 10 conoscenti a testa, niente spostato.",
+            "reads": "Il cammino medio nell’anello senza scorciatoie.",
+            "why": "Verifica uno dei casi limite. A mano: 500/(2 · 10) = 25, sulla pagina 25,45, perché contano solo strette di mano intere. È ammesso il 2 %."
+          },
+          "clique": {
+            "title": "Due terzi si conoscono",
+            "setting": "500 persone, 10 conoscenti a testa, niente spostato.",
+            "reads": "La parte dei conoscenti di una persona che si conoscono anche tra loro.",
+            "why": "Verifica il conteggio delle cerchie. A mano: 3 · 8/(4 · 9) = 0,667."
+          },
+          "cubed": {
+            "title": "Un decimo spostato, le cerchie tengono",
+            "setting": "500 persone, 10 conoscenti a testa, 250 legami su 2500 spostati.",
+            "reads": "La stessa parte dopo aver spostato un legame su dieci.",
+            "why": "Verifica lo spostamento. A mano: 0,667 · 0,9³ = 0,486, sulla pagina 0,491. È ammesso il 5 %, perché è una sola città estratta a caso."
+          },
+          "random": {
+            "title": "Tutto spostato: quasi tre",
+            "setting": "500 persone, 10 conoscenti a testa, tutti i 2500 legami spostati.",
+            "reads": "Il cammino medio quando tutti i legami sono casuali.",
+            "why": "Verifica l’altro caso limite. A mano: ln 500/ln 10 = 2,70, sulla pagina 2,94. La formula è un’approssimazione, perciò è ammesso il 10 %."
+          },
+          "letters": {
+            "title": "Le lettere del 1969: 5,2 intermediari",
+            "setting": "Le 64 lettere arrivate, lette dalla figura.",
+            "reads": "La media delle persone tra partenza e meta.",
+            "why": "Verifica la lettura della figura. 330 persone su 64 lettere fanno 5,16; l’articolo dà 5,2, arrotondato. È ammesso l’1 %."
+          }
+        }
+      },
+      "symbols": {
+        "smallworld_L": "strette di mano sul cammino più breve, in media",
+        "smallworld_S": "somma delle strette di mano fino alle nove persone di un lato",
+        "smallworld_n": "numero di persone",
+        "smallworld_k": "conoscenti a testa",
+        "smallworld_C0": "parte dei conoscenti che si conoscono, nell’anello intatto",
+        "smallworld_C": "parte dei conoscenti che si conoscono",
+        "smallworld_p": "parte dei legami spostati",
+        "smallworld_Z": "intermediari, in media",
+        "smallworld_z": "persone tra partenza e meta di una lettera",
+        "smallworld_N": "numero di lettere con altrettanti intermediari"
+      }
+    }
+  }
+}

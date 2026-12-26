@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "tesseract": {
+      "view_shadow": "L’ombra del cubo a quattro dimensioni: 16 vertici e 32 spigoli nello spazio, due dei suoi otto cubi a colori, A e B",
+      "view_sheet": "Un cubo comune sotto la stessa luce e la sua ombra piatta su un foglio",
+      "view_trick": "La grandezza delle ombre di A e B durante mezzo giro: A comincia grande, passa per lo zero a 70,5° e finisce piccola; B fa il contrario",
+      "at": {
+        "shadow": "Sotto una lampada un cubo di fil di ferro getta sul tavolo un’ombra piatta: un quadrato in un quadrato. Un cubo con una direzione in più delle nostre tre getterebbe la sua ombra nello spazio: un cubo in un cubo.",
+        "here": "Un corpo così non ce l’ha nessuno, ma ci si può fare i conti come con uno comune. Qui lo gira sotto la lampada e cammina intorno alla sua ombra. Due dei suoi otto cubi sono a colori e si chiamano A e B."
+      },
+      "play": {
+        "title": "Girare il corpo sotto la lampada",
+        "hint": "Giri il corpo e guardi A: il cubo esterno diventa quello interno. «A piatta» si ferma nel momento in cui la sua ombra non ha volume.",
+        "start": "Gira",
+        "flatten": "A piatta",
+        "pose": "Sotto la lampada c’è",
+        "poses": {
+          "cell": "un cubo",
+          "face": "una faccia",
+          "edge": "uno spigolo",
+          "corner": "un vertice"
+        },
+        "light": "Luce",
+        "lights": {
+          "lamp": "Lampada",
+          "sun": "Sole"
+        },
+        "turn": "Rotazione",
+        "turn_hint": "Gira il corpo nel piano di x e w, la quarta direzione. y e z restano come sono.",
+        "second": "Seconda rotazione",
+        "second_hint": "Gira poi nel piano di y e w.",
+        "third": "Terza rotazione",
+        "third_hint": "Gira infine nel piano di z e w. Il cubo comune non ha questa rotazione.",
+        "lamp": "Distanza della lampada in spigoli",
+        "lamp_hint": "Misurata dal centro del corpo. Più la lampada è vicina, più all’inizio il cubo interno è piccolo rispetto a quello esterno.",
+        "yaw": "Camminare intorno all’ombra",
+        "yaw_hint": "Gira solo il Suo sguardo. Nell’ombra non cambia nulla.",
+        "caption_shadow": "L’ombra è un solido nello spazio, visto qui di lato. Gli spigoli spessi sono di A e B, quelli sottili uniscono i due.",
+        "caption_sheet": "Lo stesso con una direzione in meno: un cubo comune sotto la stessa luce e la sua ombra piatta. Qui A e B sono due delle sue facce.",
+        "a_tile": "Ombra di A (il cubo stesso: 1)",
+        "b_tile": "Ombra di B (il cubo stesso: 1)",
+        "whole_tile": "Ombra intera",
+        "facing_tile": "Cubi rivolti alla luce, su 8",
+        "status": {
+          "a_outside": "A è fuori, B ci sta dentro. Le loro ombre hanno volume {{a}} e {{b}}, anche se i due cubi sono uguali: B è solo più lontano dalla lampada.",
+          "b_outside": "Ora B è fuori e A ci sta dentro. A ha ormai solo volume {{a}}, B ha {{b}}. A è rovesciato come un guanto: sinistra e destra sono scambiate.",
+          "flat_a": "L’ombra di A è piatta: la lampada si trova nello spazio stesso di A. Poco più in là è la propria immagine allo specchio.",
+          "flat_b": "L’ombra di B è piatta: la lampada si trova nello spazio stesso di B. Poco più in là è la propria immagine allo specchio.",
+          "a_front": "A è rivolto alla lampada, B le volta le spalle. Le loro ombre hanno volume {{a}} e {{b}}.",
+          "b_front": "B è rivolto alla lampada, A le volta le spalle. Le ombre di A e B hanno volume {{a}} e {{b}}.",
+          "aside": "A e B voltano entrambi le spalle alla lampada. Le loro ombre hanno volume {{a}} e {{b}}; ora sono altri cubi a essere rivolti alla lampada.",
+          "sun_same": "Alla luce del sole le ombre di A e B coincidono esattamente, entrambe con volume {{a}}. Quale cubo sia più vicino al sole non si vede.",
+          "sun_apart": "Alla luce del sole le ombre di A e B sono uguali, con volume {{a}}, ma spostate.",
+          "sun_flat": "La luce del sole corre esattamente lungo A e B. Entrambe le ombre sono piatte."
+        }
+      },
+      "model": {
+        "body": "Un segmento spostato di lato dà un quadrato. Un quadrato spostato di lato dà un cubo. Spostando il cubo ancora una volta, ad angolo retto con tutte e tre le direzioni, si ottiene il cubo a quattro dimensioni, il tesseratto. La sua quarta direzione w è qui una direzione dello spazio, non il tempo.",
+        "count": "Tante parti di dimensione m ha un cubo di dimensione n. Per n = 4 sono 16 vertici, 32 spigoli, 24 quadrati e 8 cubi.",
+        "turning": "Nel nostro spazio un corpo gira intorno a un asse, e tutto si muove in piani perpendicolari a esso. In quattro dimensioni una rotazione semplice non lascia fermo un asse, ma un piano intero.",
+        "turn": "La prima rotazione mescola x e w. y e z restano come sono. Allo stesso modo la seconda mescola y con w, la terza z con w.",
+        "light": "La lampada sta sopra il centro del corpo nella direzione w. L’ombra cade nello spazio che passa per il centro, dove w è zero. Se quello spazio fosse più in basso, l’ombra sarebbe solo più grande. Tutte le lunghezze sono misurate in spigoli del cubo.",
+        "shadow": "Triangoli simili: un vertice più vicino alla lampada finisce più all’esterno nell’ombra.",
+        "nested": "All’inizio A sta mezzo spigolo sopra il centro, B mezzo spigolo sotto. Con la lampada a 1,5 spigoli, lo spigolo del cubo interno è lungo la metà di quello esterno.",
+        "inside_out": "Gli altri sei cubi sono all’inizio sei tronchi di piramide tra il grande e il piccolo. In realtà anche loro sono cubi tutti uguali. Girando, l’ombra di A diventa prima piatta, poi un tronco di questi e infine il cubo interno.",
+        "flat": "A questa rotazione la lampada si trova esattamente nello spazio di A, come un occhio che vede un foglio di carta di taglio. Per D = 1,5 sono 70,5°. La formula vale quando la seconda e la terza rotazione sono zero."
+      },
+      "computed": {
+        "solved": "La pagina calcola con formule chiuse, senza passi di tempo. Gira 16 vertici, trova le loro ombre e traccia i 32 spigoli tra di esse. L’ombra di ciascuno degli otto cubi viene divisa in sei tetraedri, e da questi segue il suo volume. I cubi rivolti alla luce riempiono l’ombra intera esattamente una volta.",
+        "sun": "Alla luce del sole il volume dell’ombra intera diventa così semplice. Ogni addendo è l’ombra di una coppia di cubi opposti.",
+        "bodies": "Con un cubo verso il sole l’ombra è essa stessa un cubo di volume 1. Con una faccia è un parallelepipedo di 1,41, con uno spigolo un prisma esagonale di 1,73. Con un vertice è un dodecaedro rombico di 2, e alla luce del sole questa è la più grande.",
+        "left_out": "È tralasciato ciò che ha una lampada vera: la sua grandezza, la sua luminosità e i bordi sfumati. Che la luce andrebbe dritta anche in quattro dimensioni è un’ipotesi. La pagina mostra geometria, non un corpo che qualcuno potrebbe costruire."
+      },
+      "sweet": {
+        "answer": "Il corpo stesso non può vederlo nessuno, la sua ombra invece sì. All’inizio è un cubo piccolo in uno grande, uniti vertice con vertice. Dentro ci sono otto cubi della stessa grandezza. Che sembrino diversi e storti dipende solo da come cade l’ombra.",
+        "sheet": "Il cubo comune lo mostra. Anche nella sua ombra c’è un quadrato piccolo in uno grande. Ma il piccolo appartiene a una faccia altrettanto grande, più lontana dalla lampada. In quest’ombra «dentro» vuol dire «più lontano». Dopo mezzo giro i due si sono scambiati di posto.",
+        "flat": "Nello scambio non si strappa nulla. L’ombra di A diventa sempre più sottile, per un momento è del tutto piatta e si riapre dall’altra parte come la propria immagine allo specchio. Un guanto destro diventerebbe sinistro. Il corpo stesso resta rigido.",
+        "screen": "Sullo schermo, tra l’altro, Lei vede l’ombra appiattita ancora una volta. Per questo aiuta camminarle intorno.",
+        "necker_link": "Anche dodici linee piatte lasciano aperto che cosa sta davanti e che cosa dietro:",
+        "rupert_link": "Che cos’altro rivelano le ombre di un cubo comune:"
+      },
+      "trick": {
+        "size": "Ombra (il cubo stesso: 1)",
+        "turn": "Rotazione",
+        "away": "volta le spalle alla lampada",
+        "flat": "{{name}} piatta: {{deg}}°",
+        "caption": "La lampada è a 1,5 spigoli. Dove una curva passa per lo zero, l’ombra si rovescia come un guanto. Sotto lo zero il volume conta come negativo."
+      },
+      "symbols": {
+        "E": "numero delle parti",
+        "n": "dimensione del cubo",
+        "m": "dimensione delle parti contate: 0 per i vertici, 1 per gli spigoli, 2 per le facce, 3 per i cubi",
+        "x": "posizione nella prima direzione, in spigoli",
+        "w": "posizione nella quarta direzione, verso la lampada, in spigoli",
+        "turned": "le stesse posizioni dopo la rotazione",
+        "alpha": "angolo della prima rotazione",
+        "XYZ": "posizione dell’ombra, in spigoli",
+        "xyz": "posizione nelle nostre tre direzioni, in spigoli",
+        "D": "distanza della lampada dal centro, in spigoli",
+        "k": "spigolo del cubo interno diviso per quello del cubo esterno",
+        "V": "volume dell’ombra intera; il cubo stesso ha 1",
+        "u": "quanto la direzione verso il sole punta lungo ciascuna delle quattro direzioni degli spigoli; la sua lunghezza è 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tesseract": {
+          "edges": {
+            "title": "32 spigoli",
+            "setting": "Il corpo non girato.",
+            "reads": "2 alla terza, per 4.",
+            "why": "Verifica che la pagina disegni una volta ogni spigolo del corpo."
+          },
+          "nested": {
+            "title": "Un cubo in un cubo",
+            "setting": "Senza rotazione, lampada a 1,5 spigoli.",
+            "reads": "Il rapporto dei due spigoli, al cubo.",
+            "why": "Verifica l’ombra di B rispetto a quella di A: un ottavo, 0,125.",
+            "step": "Triangoli simili: l’ombra cresce nella misura in cui la distanza dalla lampada diminuisce. A dista 1 spigolo, B 2 spigoli. Quindi lo spigolo interno è lungo la metà e il volume è un ottavo."
+          },
+          "frustum": {
+            "title": "Un tronco dopo un quarto di giro",
+            "setting": "Prima rotazione 90°, lampada a 1,5 spigoli.",
+            "reads": "Il volume di un tronco di piramide quadrata.",
+            "why": "Verifica uno dei sei cubi tra il grande e il piccolo: 0,492.",
+            "step": "Dopo un quarto di giro A si trova dove all’inizio stava uno dei sei cubi laterali. Il cubo grande ha lo spigolo 1,5, il piccolo 0,75. Il tronco tra i due è alto la metà della loro differenza, 0,375."
+          },
+          "flat": {
+            "title": "Un’ombra piatta",
+            "setting": "Prima rotazione 70,53°, lampada a 1,5 spigoli.",
+            "reads": "Se la lampada si trova nello spazio di A, la sua ombra non ha volume.",
+            "why": "Verifica il momento in cui A si rovescia: il volume è 0.",
+            "step": "Lo spazio di A dista mezzo spigolo dal centro. La lampada vi si trova quando la sua distanza, misurata lungo la perpendicolare a quello spazio, è anch’essa mezzo spigolo. A 1,5 il coseno deve quindi essere un terzo."
+          },
+          "cellfirst": {
+            "title": "Un cubo verso il sole",
+            "setting": "Senza rotazione, luce del sole.",
+            "reads": "L’ombra è un cubo di spigolo 1.",
+            "why": "Verifica l’inviluppo nominato dalla fonte: un cubo di volume 1."
+          },
+          "cornerfirst": {
+            "title": "Un vertice verso il sole",
+            "setting": "Rotazioni 45°, 35,26° e 30°, luce del sole.",
+            "reads": "Il volume di un dodecaedro rombico i cui spigoli sono spigoli accorciati del cubo.",
+            "why": "Verifica l’ombra più grande alla luce del sole: 2.",
+            "step": "Le fonti nominano la forma e il suo volume. Con un vertice verso il sole tutti gli spigoli sono ugualmente inclinati rispetto alla luce, ciascuno con il coseno ½. L’ombra di ciascuno è quindi lunga √(1 − ¼) = 0,866."
+          }
+        }
+      },
+      "symbols": {
+        "tesseract_E": "numero degli spigoli",
+        "tesseract_n": "dimensione del corpo, qui 4",
+        "tesseract_m": "dimensione di uno spigolo, 1",
+        "tesseract_D": "distanza della lampada dal centro, in spigoli",
+        "tesseract_q": "volume dell’ombra di B diviso per quello dell’ombra di A",
+        "tesseract_V": "volume dell’ombra intera",
+        "tesseract_VA": "volume dell’ombra di A",
+        "tesseract_a": "spigolo della faccia grande del tronco",
+        "tesseract_b": "spigolo della faccia piccola del tronco",
+        "tesseract_h": "altezza del tronco",
+        "tesseract_s": "spigolo del dodecaedro rombico",
+        "tesseract_alpha": "angolo della prima rotazione"
+      }
+    }
+  }
+}

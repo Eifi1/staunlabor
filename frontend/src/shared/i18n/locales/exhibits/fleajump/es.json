@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "fleajump": {
+      "names": {
+        "spring": "con resorte",
+        "muscle": "solo músculos"
+      },
+      "view_flight": "Las trayectorias de dos pulgas, una con resorte y otra solo con músculos",
+      "view_push": "Dos pulgas al impulsarse, ampliadas, vistas de lado",
+      "view_chart": "La velocidad de despegue según la longitud del impulso",
+      "chart": {
+        "speed": "Velocidad de despegue en m/s",
+        "push": "Longitud del impulso en mm"
+      },
+      "at": {
+        "two": "Dos pulgas con las mismas patas y los mismos músculos compiten a saltar. Ambas se impulsan a lo largo de menos de un milímetro; después tienen las patas estiradas.",
+        "guess": "Una salta solo con la fuerza de sus músculos. La otra deja primero que sus músculos tensen un resorte sin prisa y luego lo suelta. ¿Cuál llega más lejos, y por cuánto?"
+      },
+      "play": {
+        "title": "Dos pulgas saltan",
+        "hint": "Adivine primero cuál llega más lejos y luego ponga en marcha el salto. Después alargue el impulso hasta que la pulga sin resorte iguale a la otra.",
+        "caption": "Ambos saltos a la misma escala, a cámara lenta. Las pulgas están dibujadas demasiado grandes.",
+        "push_caption": "El impulso, mucho más ralentizado aún y dibujado aquí en vertical. El punto dentro de la pulga indica cuánto trabajo guarda el resorte. Debajo se lee cuánto duró el impulso.",
+        "chart_caption": "Horizontal: la velocidad con resorte. Ascendente: lo máximo que logran los músculos solos. En el anillo son iguales. Los puntos muestran su ajuste.",
+        "push": "Longitud del impulso",
+        "push_hint": "Lo que avanza el cuerpo mientras los pies tocan el suelo. 0,91 mm resultan de 1,3 m/s y 1,4 ms, medidos en pulgas de erizo.",
+        "speed": "Velocidad de despegue con resorte",
+        "speed_hint": "Las pulgas de erizo despegan a 1,3 m/s de media; se midieron de 0,9 a 1,85 m/s.",
+        "load": "Tiempo para tensar el resorte",
+        "load_hint": "No hemos encontrado cuánto tarda una pulga en hacerlo. Los 100 ms son un supuesto.",
+        "muscle": "Potencia máxima de los músculos",
+        "muscle_hint": "Por kilogramo de músculo. Los máximos medidos en distintos animales van de 100 a 500 W/kg.",
+        "share": "Parte del cuerpo que es músculo de salto",
+        "share_hint": "El 15 % es una estimación para mantis. Para pulgas no hemos encontrado ningún valor.",
+        "angle": "Ángulo de despegue",
+        "angle_hint": "Medido desde el suelo. En las pulgas de erizo es de 39° de media; con 90° el salto va recto hacia arriba.",
+        "mass": "Masa de la pulga",
+        "mass_hint": "Aquí solo cuenta para el aire, que frena más a una pulga ligera. En el modelo, las más pesadas tienen la misma forma.",
+        "air": "Con aire",
+        "air_hint": "Sin él, ambas vuelan como en el vacío.",
+        "push_tile": "Duración del impulso con resorte",
+        "direct_tile": "Potencia muscular necesaria sin resorte para esta velocidad",
+        "load_tile": "Potencia muscular necesaria para tensar",
+        "alone_tile": "Velocidad máxima solo con músculos",
+        "range_tile": "Distancia con resorte",
+        "range_alone_tile": "Distancia solo con músculos",
+        "height_tile": "Altura con resorte",
+        "height_alone_tile": "Altura solo con músculos",
+        "lengths_note": "{{lengths}} veces su longitud",
+        "left_note": "{{share}} % de la altura sin aire",
+        "status": {
+          "before": "Las mismas patas, los mismos músculos, pero solo una tiene resorte. ¿Cuál llega más lejos?",
+          "load": "Los músculos tensan el resorte; la otra pulga espera.",
+          "push": "Ambas se impulsan desde el suelo.",
+          "flight": "Ambas han despegado.",
+          "with": "Con resorte, {{spring}} m/s; solo con músculos, {{muscle}} m/s como mucho: el impulso es demasiado corto para los músculos.",
+          "without": "Aquí no hace falta resorte: los músculos solos logran hasta {{muscle}} m/s; con resorte son {{spring}} m/s.",
+          "short": "En {{load}} ms el resorte no se tensa lo suficiente: harían falta {{need}} W/kg y los músculos dan {{most}} W/kg como mucho. El salto con resorte que se muestra no es posible así."
+        }
+      },
+      "sweet": {
+        "answer": "Se toma su tiempo antes de salir. El impulso dura solo 1,4 ms. Si los músculos tuvieran que hacer todo el trabajo en ese tiempo, necesitarían en el modelo unos 4000 W/kg, ocho veces lo máximo que dan. Si antes tensan un resorte durante 100 ms, bastan 56 W/kg. Después el resorte devuelve el trabajo unas setenta veces más rápido.",
+        "energy": "A los músculos no les falta trabajo, solo tiempo. Un estudio de 1967 halló en la pulga del conejo: un salto requiere 0,225 µJ y los dos músculos de salto juntos pueden dar 0,39 µJ. El resorte es una almohadilla de resilina, una proteína parecida a la goma, una a cada lado. Las dos juntas podrían guardar 0,8 µJ.",
+        "lengths": "Se dice a menudo que las pulgas saltan doscientas veces su propia longitud. Para las pulgas de erizo medidas, el modelo da menos: 14,0 cm o 78 veces su longitud a la velocidad media, 136 a la más alta, 1,85 m/s. Sin aire serían entonces 190.",
+        "bow": "Con arco y flecha las personas hacen lo mismo, tensar despacio y soltar deprisa:"
+      },
+      "model": {
+        "intro": "Un saltador solo gana velocidad mientras se impulsa. Después lo frenan la gravedad y el aire. En la pulga ese recorrido mide menos de un milímetro. El modelo supone que el resorte empuja con la misma fuerza en todo el recorrido.",
+        "time": "Con un impulso uniforme la velocidad media es la mitad de la final. Con los valores iniciales el impulso dura 1,4 ms y la pulga se acelera unas 95 veces más que en caída libre.",
+        "power": "El trabajo del salto, repartido entre los músculos de salto y el tiempo de que disponen. Cuanto más corto el tiempo, mayor la potencia necesaria. En 1,4 ms serían, con los valores iniciales, unos 4000 W/kg.",
+        "load": "La misma fórmula vale para tensar el resorte. Ahí el tiempo es mucho más largo y la potencia baja en la misma proporción. Que no se pierda nada al tensar y soltar es un supuesto.",
+        "alone": "¿Y sin resorte? El modelo deja que los músculos den su potencia máxima desde el primer momento. Es generoso, pues desde el reposo haría falta una fuerza sin límite.",
+        "cube_root": "Es lo máximo que alcanzan los músculos solos. Con los valores iniciales son 0,59 m/s, el 45 % de la velocidad con resorte. La raíz cúbica lo pone difícil: para el doble de velocidad el impulso ha de ser ocho veces más largo.",
+        "enough": "A partir de esta longitud del impulso, los músculos ya no necesitan resorte. Con los valores iniciales son 9,8 mm. Unas patas largas dan tiempo a los músculos.",
+        "real": "La potencia de un músculo de pulga aquí se supone, no está medida. El resultado cambia poco: incluso con 1200 W/kg, un valor máximo de vertebrados, serían solo 0,79 m/s. En la pulga real el resorte no empuja de manera uniforme: la aceleración crece y vuelve a bajar. La fuerza llega a los pies a través de las patas, que actúan de palancas.",
+        "scaling_link": "Que el tamaño decide la forma del cuerpo lo muestra también esta exposición:"
+      },
+      "computed": {
+        "push": "El impulso y el tensado están en las fórmulas del fondo matemático; no requieren pasos de tiempo. El vuelo se calcula paso a paso, 200 pasos por salto, con el método de Runge y Kutta.",
+        "flight": "Así cambia la velocidad en el vuelo: la gravedad tira hacia abajo y el aire frena con el cuadrado de la velocidad, siempre contra la dirección de vuelo.",
+        "drag": "La fuerza con que frena el aire procede de un experimento de 1979 que disparó pulgas en vertical con un cañón de resorte: a una velocidad que sin aire bastaría para 1 m, una pulga de 0,4 mg subió solo unos 0,4 m. Con los valores iniciales el aire quita en el modelo el 17 % de la distancia y el 10 % de la altura.",
+        "sources": "La velocidad, la duración, el ángulo, la masa y la longitud iniciales son medias de pulgas de erizo, de un estudio de 2011, medidas en imágenes de alta velocidad. De los estudios de 1967 y 1979 solo hemos leído los resúmenes.",
+        "left_out": "Se han omitido: el peso durante el impulso (en la pulga sin resorte, con los valores iniciales, un 5 % del trabajo como mucho), las pérdidas en el resorte y las patas, las volteretas en el vuelo, el viento y el aterrizaje."
+      },
+      "symbols": {
+        "t": "duración del impulso",
+        "s": "longitud del impulso",
+        "v": "velocidad de despegue",
+        "p": "potencia necesaria por kilogramo de músculo de salto",
+        "phi": "parte de la masa corporal que es músculo de salto",
+        "vM": "velocidad máxima solo con músculos",
+        "P": "potencia máxima por kilogramo de músculo",
+        "g": "aceleración de la caída libre",
+        "k": "frenado del aire, según la masa y la forma",
+        "t_any": "tiempo disponible: el del impulso o el del tensado",
+        "s_enough": "longitud del impulso a partir de la cual no hace falta resorte",
+        "u": "velocidad en el vuelo, con su dirección",
+        "t_flight": "tiempo desde el despegue"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "fleajump_t": "duración del impulso",
+        "fleajump_s": "longitud del impulso",
+        "fleajump_v": "velocidad de despegue",
+        "fleajump_p": "potencia necesaria por kilogramo de músculo de salto",
+        "fleajump_phi": "parte de la masa corporal que es músculo de salto",
+        "fleajump_vM": "velocidad máxima solo con músculos",
+        "fleajump_P": "potencia máxima por kilogramo de músculo",
+        "fleajump_g": "aceleración de la caída libre",
+        "fleajump_k": "frenado del aire, según la masa y la forma",
+        "fleajump_R": "distancia del salto sin aire",
+        "fleajump_theta": "ángulo de despegue",
+        "fleajump_eta": "parte de la altura que deja el aire",
+        "fleajump_h": "altura del salto en el aire"
+      },
+      "cases": {
+        "fleajump": {
+          "push_time": {
+            "title": "El impulso de la pulga del conejo: 0,75 ms",
+            "setting": "El impulso mide 0,37 mm; la velocidad final es de 1 m/s.",
+            "reads": "Con un impulso uniforme la velocidad media es la mitad de la final.",
+            "why": "Comprueba la duración del impulso. La fuente da 0,5 mm en 1,0 ms, o sea 1 m/s, y 0,37 mm en 0,75 ms. Con 1 m/s, 0,37 mm tardan 0,74 ms: la fuente redondeó."
+          },
+          "range": {
+            "title": "El salto medio de la pulga de erizo: 169 mm",
+            "setting": "1,3 m/s a 39°, sin aire.",
+            "reads": "El alcance de una parábola sobre suelo llano.",
+            "why": "Comprueba el vuelo sin aire. También la fuente calculó esta distancia, no la midió, y omitió el aire. A mano: 1,3² · sin 78° / 9,81 = 0,169 m."
+          },
+          "air_left": {
+            "title": "El aire deja 0,8 de la altura",
+            "setting": "Recto hacia arriba a 1,55 m/s, una pulga de 0,4 mg.",
+            "reads": "La altura en el aire, dividida por la altura sin aire.",
+            "why": "Comprueba la resistencia del aire en un salto de unos 0,1 m. Se ajustó con otra frase de la misma fuente, la de 0,4 m en lugar de 1 m. Sin aire serían aquí 0,122 m; con aire queda 0,81 de eso."
+          },
+          "straight_up": {
+            "title": "Recto hacia arriba: 0,0757 m",
+            "setting": "La pulga de la página, 1,3 m/s, 90°, con aire.",
+            "reads": "Si el salto va exactamente en vertical, hay una fórmula cerrada para la altura.",
+            "why": "Comprueba los 200 pasos del vuelo. La página halla la misma altura sin usar la fórmula."
+          },
+          "mantis": {
+            "title": "Saltar sin resorte: la mantis",
+            "setting": "68 W/kg, 15 % de músculo de salto, un impulso de 9,1 mm: los animales más jóvenes del estudio.",
+            "reads": "La raíz cúbica de tres veces la parte de músculo, la potencia y el recorrido.",
+            "why": "Comprueba que nuestro cálculo concuerda con el del estudio, en animales que saltan sin resorte. No confirma el modelo: la potencia y el recorrido se calcularon a su vez a partir de los 0,66 m/s en 20,7 ms medidos, el recorrido con el modelo. Resultan 0,653 m/s, pues los valores son medias de varios animales."
+          },
+          "power": {
+            "title": "Lo que el impulso exigiría a los músculos: 4024 W/kg",
+            "setting": "El inicio de la página: 1,3 m/s tras 1,4 ms, 15 % de músculo de salto.",
+            "reads": "La energía de movimiento por kilogramo de pulga, dividida por el tiempo y por la parte de músculo.",
+            "why": "Comprueba la cifra de la que trata la página. A mano: 0,845 J/kg en 1,4 ms, sobre el 15 % de la masa, son 4024 W/kg. Los músculos dan como mucho de 100 a 500 W/kg.",
+            "step": "La velocidad y la duración se midieron en pulgas de erizo. La parte de músculo procede de mantis. La potencia resulta de ello como trabajo entre tiempo."
+          }
+        }
+      }
+    }
+  }
+}

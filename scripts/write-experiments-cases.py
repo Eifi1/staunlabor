@@ -1488,8 +1488,164 @@ iron_handwarmer = importlib.import_module("staunlabor.domain.experiments.iron_ha
 beer_foam = importlib.import_module("staunlabor.domain.experiments.beer_foam")
 # The wave that does not spread: the page's name is ``soliton``, the engine's module ``canal_soliton``.
 canal_soliton = importlib.import_module("staunlabor.domain.experiments.canal_soliton")
+# A star writes what it is made of: the page's name is ``starspectrum``, the engine's module ``star_spectrum``.
+star_spectrum = importlib.import_module("staunlabor.domain.experiments.star_spectrum")
+# The elephants' bass: the page's name is ``elephantcall``, the engine's module ``infrasound_elephant``.
+infrasound_elephant = importlib.import_module("staunlabor.domain.experiments.infrasound_elephant")
+# The fence that only ticks: the page's name is ``electricfence``, the engine's module ``fence_pulse``.
+fence_pulse = importlib.import_module("staunlabor.domain.experiments.fence_pulse")
+# The fridge without a motor: the page's name is ``flamefridge``, the engine's module ``absorption_fridge``.
+absorption_fridge = importlib.import_module("staunlabor.domain.experiments.absorption_fridge")
+# Current without a voltage: the page's name is ``squid``, the engine's module ``squid_ring``.
+squid_ring = importlib.import_module("staunlabor.domain.experiments.squid_ring")
+# Twelve volts make a spark: the page's name is ``ignition``, the engine's module ``inductive_kick``.
+inductive_kick = importlib.import_module("staunlabor.domain.experiments.inductive_kick")
+# The wave at the rope's end: the page's name is ``ropewave``, the engine's module ``rope_reflection``.
+rope_reflection = importlib.import_module("staunlabor.domain.experiments.rope_reflection")
+# The wave in the stadium: the page's name is ``stadiumwave``, the engine's module ``excitable_wave``.
+excitable_wave = importlib.import_module("staunlabor.domain.experiments.excitable_wave")
+# How long an aerial has to be: the page's name is ``antenna``, the engine's module ``dipole_antenna``.
+dipole_antenna = importlib.import_module("staunlabor.domain.experiments.dipole_antenna")
+# The hall that wraps you in: the page's name is ``concerthall``, the engine's module ``early_reflections``.
+early_reflections = importlib.import_module("staunlabor.domain.experiments.early_reflections")
+# The slope after the rain: the page's name is ``landslide``, the engine's module ``slope_stability``.
+slope_stability = importlib.import_module("staunlabor.domain.experiments.slope_stability")
+# The bird that stands still: the page's name is ``hummingbird``, the engine's module ``hover_flight``.
+hover_flight = importlib.import_module("staunlabor.domain.experiments.hover_flight")
+# The lift lifts itself: the page's name is ``liftweight``, the engine's module ``elevator_counterweight``.
+elevator_counterweight = importlib.import_module("staunlabor.domain.experiments.elevator_counterweight")
+# The wall against the slope: the page's name is ``retainingwall``, the engine's module ``retaining_wall``.
+retaining_wall = importlib.import_module("staunlabor.domain.experiments.retaining_wall")
+# The jacket does not warm: the page's name is ``downjacket``, the engine's module ``down_insulation``.
+down_insulation = importlib.import_module("staunlabor.domain.experiments.down_insulation")
+# Two metres in a cell: the page's name is ``dnathread``, the engine's module ``dna_length``.
+dna_length = importlib.import_module("staunlabor.domain.experiments.dna_length")
+# Plastics sorted in a tub: the page's name is ``plasticsort``, the engine's module ``density_sorting``.
+density_sorting = importlib.import_module("staunlabor.domain.experiments.density_sorting")
+# Why cells are small: the page's name is ``cellsize``, the engine's module ``cell_diffusion``.
+cell_diffusion = importlib.import_module("staunlabor.domain.experiments.cell_diffusion")
+# The chimney catches the smoke: the page's name is ``smokefilter``, the engine's module ``electrostatic_precipitator``.
+electrostatic_precipitator = importlib.import_module("staunlabor.domain.experiments.electrostatic_precipitator")
+# A bag full of gas: the page's name is ``gasgenerator``, the engine's module ``gas_generator``.
+gas_generator = importlib.import_module("staunlabor.domain.experiments.gas_generator")
+# Two indicators in step: the page's name is ``blinkers``, the engine's module ``vernier_beat``.
+vernier_beat = importlib.import_module("staunlabor.domain.experiments.vernier_beat")
+# The suitcase on the belt: the page's name is ``conveyor``, the engine's module ``friction_belt``.
+friction_belt = importlib.import_module("staunlabor.domain.experiments.friction_belt")
+# Braking without a skid: the page's name is ``stutterbrake``, the engine's module ``abs_brake``.
+abs_brake = importlib.import_module("staunlabor.domain.experiments.abs_brake")
+# The third tone: the page's name is ``thirdtone``, the engine's module ``difference_tone``.
+difference_tone = importlib.import_module("staunlabor.domain.experiments.difference_tone")
+# Heavier than on Earth: the page's name is ``centrifuge``, the engine's module ``lab_centrifuge``.
+lab_centrifuge = importlib.import_module("staunlabor.domain.experiments.lab_centrifuge")
+# Plucked in the middle: the page's name is ``pluckpoint``, the engine's module ``touched_string``.
+touched_string = importlib.import_module("staunlabor.domain.experiments.touched_string")
+# The hand through the board: the page's name is ``karate``, the engine's module ``board_break``.
+board_break = importlib.import_module("staunlabor.domain.experiments.board_break")
+# How many are there, if one saw five?: the page's name is ``taxinumbers``, the engine's module ``serial_numbers``.
+serial_numbers = importlib.import_module("staunlabor.domain.experiments.serial_numbers")
+# Who likes what you like: the page's name is ``recommender``, the engine's module ``nearest_taste``.
+nearest_taste = importlib.import_module("staunlabor.domain.experiments.nearest_taste")
+# The boat driven by soap: the page's name is ``soapboat``, the engine's module ``soap_boat``.
+soap_boat = importlib.import_module("staunlabor.domain.experiments.soap_boat")
+# Hovering between up and down: the page's name is ``submarine``, the engine's module ``submarine_ballast``.
+submarine_ballast = importlib.import_module("staunlabor.domain.experiments.submarine_ballast")
 # The V behind the ship: the page's name is ``shipwake``, the engine's module ``kelvin_wake``.
 kelvin_wake = importlib.import_module("staunlabor.domain.experiments.kelvin_wake")
+# The Sun on the scales: the page's name is ``weighsun``, the engine's module ``weigh_sun``.
+weigh_sun = importlib.import_module("staunlabor.domain.experiments.weigh_sun")
+# The hailstone and the dent: the page's name is ``hailstone``, the engine's module ``hail_impact``.
+hail_impact = importlib.import_module("staunlabor.domain.experiments.hail_impact")
+# The track bends: the page's name is ``curvedtrack``, the engine's module ``magnetic_track``.
+magnetic_track = importlib.import_module("staunlabor.domain.experiments.magnetic_track")
+# The dots that vanish: the page's name is ``vanishingdots``, the engine's module ``motion_blind``.
+motion_blind = importlib.import_module("staunlabor.domain.experiments.motion_blind")
+# The Earth as a snowball: the page's name is ``snowball``, the engine's module ``ice_albedo``.
+ice_albedo = importlib.import_module("staunlabor.domain.experiments.ice_albedo")
+# Folded, and open in one pull: the page's name is ``origami``, the engine's module ``miura_fold``.
+miura_fold = importlib.import_module("staunlabor.domain.experiments.miura_fold")
+# The rail without a gap: the page's name is ``longrail``, the engine's module ``rail_expansion``.
+rail_expansion = importlib.import_module("staunlabor.domain.experiments.rail_expansion")
+# The peg and the shallow line: the page's name is ``tentpeg``, the engine's module ``tent_guy``.
+tent_guy = importlib.import_module("staunlabor.domain.experiments.tent_guy")
+# The drop on the pane: the page's name is ``rainwindow``, the engine's module ``creeping_drop``.
+creeping_drop = importlib.import_module("staunlabor.domain.experiments.creeping_drop")
+# Among giants: the page's name is ``ebbinghaus``, the engine's module ``ebbinghaus_circles``.
+ebbinghaus_circles = importlib.import_module("staunlabor.domain.experiments.ebbinghaus_circles")
+# The can on its edge: the page's name is ``canedge``, the engine's module ``can_on_edge``.
+can_on_edge = importlib.import_module("staunlabor.domain.experiments.can_on_edge")
+# The wind pushes the water sideways: the page's name is ``upwelling``, the engine's module ``ekman_transport``.
+ekman_transport = importlib.import_module("staunlabor.domain.experiments.ekman_transport")
+# The rainbow on the disc: the page's name is ``cdrainbow``, the engine's module ``cd_grating``.
+cd_grating = importlib.import_module("staunlabor.domain.experiments.cd_grating")
+# The bird that keeps its home clock: the page's name is ``migrationbird``, the engine's module ``sun_compass_route``.
+sun_compass_route = importlib.import_module("staunlabor.domain.experiments.sun_compass_route")
+# Two states of one ocean: the page's name is ``oceancurrent``, the engine's module ``thermohaline``.
+thermohaline = importlib.import_module("staunlabor.domain.experiments.thermohaline")
+# The slide drawn by hand: the page's name is ``fastestslide``, the engine's module ``drawn_slide``.
+drawn_slide = importlib.import_module("staunlabor.domain.experiments.drawn_slide")
+# The speedometer on a bicycle: the page's name is ``bikecomputer``, the engine's module ``bicycle_computer``.
+bicycle_computer = importlib.import_module("staunlabor.domain.experiments.bicycle_computer")
+# Six handshakes round the world: the page's name is ``smallworld``, the engine's module ``small_world``.
+small_world = importlib.import_module("staunlabor.domain.experiments.small_world")
+# The pole goes for a walk: the page's name is ``chandler``, the engine's module ``chandler_wobble``.
+chandler_wobble = importlib.import_module("staunlabor.domain.experiments.chandler_wobble")
+# A day 40 minutes longer: the page's name is ``marsday``, the engine's module ``mars_time``.
+mars_time = importlib.import_module("staunlabor.domain.experiments.mars_time")
+# The gears that know eclipses: the page's name is ``antikythera``, the engine's module ``gear_train_calendar``.
+gear_train_calendar = importlib.import_module("staunlabor.domain.experiments.gear_train_calendar")
+# When a gas will light: the page's name is ``gaslimits``, the engine's module ``flammability_limits``.
+flammability_limits = importlib.import_module("staunlabor.domain.experiments.flammability_limits")
+# One in a hundred billion: the page's name is ``faintsmell``, the engine's module ``odour_threshold``.
+odour_threshold = importlib.import_module("staunlabor.domain.experiments.odour_threshold")
+# The right gear: the page's name is ``bicyclegears``, the engine's module ``bicycle_gearing``.
+bicycle_gearing = importlib.import_module("staunlabor.domain.experiments.bicycle_gearing")
+# The smog that needs the Sun: the page's name is ``smog``, the engine's module ``ozone_smog``.
+ozone_smog = importlib.import_module("staunlabor.domain.experiments.ozone_smog")
+# Glasses that darken by themselves: the page's name is ``photochrom``, the engine's module ``photochromic_lens``.
+photochromic_lens = importlib.import_module("staunlabor.domain.experiments.photochromic_lens")
+# Writing that shows when warmed: the page's name is ``invisibleink``, the engine's module ``lemon_ink``.
+lemon_ink = importlib.import_module("staunlabor.domain.experiments.lemon_ink")
+# A roof cooler than the air: the page's name is ``coolroof``, the engine's module ``white_paint_cooling``.
+white_paint_cooling = importlib.import_module("staunlabor.domain.experiments.white_paint_cooling")
+# Cooking with sunlight: the page's name is ``sunoven``, the engine's module ``solar_cooker``.
+solar_cooker = importlib.import_module("staunlabor.domain.experiments.solar_cooker")
+# The Sun brought down to the sea: the page's name is ``sextant``, the engine's module ``sextant_sight``.
+sextant_sight = importlib.import_module("staunlabor.domain.experiments.sextant_sight")
+# The flush that stops itself: the page's name is ``flush``, the engine's module ``flush_toilet``.
+flush_toilet = importlib.import_module("staunlabor.domain.experiments.flush_toilet")
+# A car on four postcards: the page's name is ``tyrepressure``, the engine's module ``tyre_footprint``.
+tyre_footprint = importlib.import_module("staunlabor.domain.experiments.tyre_footprint")
+# Three balls, one post: the page's name is ``bolas``, the engine's module ``bolas_wrap``.
+bolas_wrap = importlib.import_module("staunlabor.domain.experiments.bolas_wrap")
+# Leaning out of the bend: the page's name is ``leanoff``, the engine's module ``lean_angle``.
+lean_angle = importlib.import_module("staunlabor.domain.experiments.lean_angle")
+# A picture sent in pieces: the page's name is ``packets``, the engine's module ``packet_routing``.
+packet_routing = importlib.import_module("staunlabor.domain.experiments.packet_routing")
+# The chimney with the spiral: the page's name is ``chimneyspiral``, the engine's module ``vortex_lock_in``.
+vortex_lock_in = importlib.import_module("staunlabor.domain.experiments.vortex_lock_in")
+# Round the wall on a motorbike: the page's name is ``wallrider``, the engine's module ``wall_of_death``.
+wall_of_death = importlib.import_module("staunlabor.domain.experiments.wall_of_death")
+# The sensor that noticed nothing: the page's name is ``bombtest``, the engine's module ``quantum_bomb``.
+quantum_bomb = importlib.import_module("staunlabor.domain.experiments.quantum_bomb")
+# The golden ratio, measured: the page's name is ``goldenratio``, the engine's module ``golden_ratio``.
+golden_ratio = importlib.import_module("staunlabor.domain.experiments.golden_ratio")
+# The ball that drops into the court: the page's name is ``topspin``, the engine's module ``topspin_drop``.
+topspin_drop = importlib.import_module("staunlabor.domain.experiments.topspin_drop")
+# The green flash: the page's name is ``greenflash``, the engine's module ``green_flash``.
+green_flash = importlib.import_module("staunlabor.domain.experiments.green_flash")
+# How one counts atoms: the page's name is ``countatoms``, the engine's module ``avogadro_count``.
+avogadro_count = importlib.import_module("staunlabor.domain.experiments.avogadro_count")
+# The bridge on slanting cables: the page's name is ``cablestay``, the engine's module ``cable_stayed``.
+cable_stayed = importlib.import_module("staunlabor.domain.experiments.cable_stayed")
+# The dot that runs on: the page's name is ``overshootdot``, the engine's module ``representational_momentum``.
+representational_momentum = importlib.import_module("staunlabor.domain.experiments.representational_momentum")
+# The Sun that has already set: the page's name is ``sunsetlate``, the engine's module ``horizon_refraction``.
+horizon_refraction = importlib.import_module("staunlabor.domain.experiments.horizon_refraction")
+# A bump in the data: the page's name is ``databump``, the engine's module ``particle_bump``.
+particle_bump = importlib.import_module("staunlabor.domain.experiments.particle_bump")
+# A finger made of points: the page's name is ``fingerprint``, the engine's module ``ridge_matching``.
+ridge_matching = importlib.import_module("staunlabor.domain.experiments.ridge_matching")
 fermi_pasta_ulam = importlib.import_module("staunlabor.domain.experiments.fermi_pasta_ulam")
 # Power from the swell: the page's name is ``wavepower``, the engine's module ``wave_power_buoy``.
 wave_power_buoy = importlib.import_module("staunlabor.domain.experiments.wave_power_buoy")
@@ -1660,6 +1816,60 @@ railway_wheelset = importlib.import_module("staunlabor.domain.experiments.railwa
 secret_sharing = importlib.import_module("staunlabor.domain.experiments.secret_sharing")
 # The sofa round the corner: the page's name is ``sofa``, the engine's module ``moving_sofa``.
 moving_sofa = importlib.import_module("staunlabor.domain.experiments.moving_sofa")
+# The shadow of a four-dimensional cube: the page's name is ``tesseract``, the engine's module ``hypercube``.
+hypercube = importlib.import_module("staunlabor.domain.experiments.hypercube")
+# The stripe across a filmed screen: the page's name is ``rollingshutter``, the engine's module ``rolling_shutter``.
+rolling_shutter = importlib.import_module("staunlabor.domain.experiments.rolling_shutter")
+
+# What is this game worth?: the page's name is ``stpetersburg``, the engine's module ``st_petersburg``.
+st_petersburg = importlib.import_module("staunlabor.domain.experiments.st_petersburg")
+# How many children until a girl?: the page's name is ``firstgirl``, the engine's module ``stopping_rule``.
+stopping_rule = importlib.import_module("staunlabor.domain.experiments.stopping_rule")
+# The missing piece one hears anyway: the page's name is ``missingpiece``, the engine's module ``melody_gap``.
+melody_gap = importlib.import_module("staunlabor.domain.experiments.melody_gap")
+
+# Solids that fill space: the page's name is ``spacefill``, the engine's module ``space_filling``.
+space_filling = importlib.import_module("staunlabor.domain.experiments.space_filling")
+# Throwing to get about: the page's name is ``spacethrow``, the engine's module ``space_throw``.
+space_throw = importlib.import_module("staunlabor.domain.experiments.space_throw")
+# The vocal folds: the page's name is ``vocalfolds``, the engine's module ``vocal_folds``.
+vocal_folds = importlib.import_module("staunlabor.domain.experiments.vocal_folds")
+# The flea that draws a spring: the page's name is ``fleajump``, the engine's module ``flea_jump``.
+flea_jump = importlib.import_module("staunlabor.domain.experiments.flea_jump")
+# The stars that were too faint: the page's name is ``expandingspace``, the engine's module ``supernova_expansion``.
+supernova_expansion = importlib.import_module("staunlabor.domain.experiments.supernova_expansion")
+
+# The chaos game: the page's name is ``chaosgame``, the engine's module ``chaos_game``.
+chaos_game = importlib.import_module("staunlabor.domain.experiments.chaos_game")
+
+# Two thirds for the cooling tower: the page's name is ``coolingtower``, the engine's module ``carnot_limit``.
+carnot_limit = importlib.import_module("staunlabor.domain.experiments.carnot_limit")
+
+# The runner on the water: the page's name is ``waterstrider``, the engine's module ``surface_walker``.
+surface_walker = importlib.import_module("staunlabor.domain.experiments.surface_walker")
+# Colder, and yet bigger: the page's name is ``fourdegrees``, the engine's module ``water_anomaly``.
+water_anomaly = importlib.import_module("staunlabor.domain.experiments.water_anomaly")
+# Does hot water freeze before cold?: the page's name is ``mpemba``, the engine's module ``mpemba_effect``.
+mpemba_effect = importlib.import_module("staunlabor.domain.experiments.mpemba_effect")
+# Power from ebb and flood: the page's name is ``tidalpower``, the engine's module ``tidal_barrage``.
+tidal_barrage = importlib.import_module("staunlabor.domain.experiments.tidal_barrage")
+
+# The hollow ball from a 3D printer: the page's name is ``layerprint``, the engine's module ``layer_printing``.
+layer_printing = importlib.import_module("staunlabor.domain.experiments.layer_printing")
+
+# Oil calms the waves: the page's name is ``oilwave``, the engine's module ``oil_on_waves``.
+oil_on_waves = importlib.import_module("staunlabor.domain.experiments.oil_on_waves")
+# The computer that plays by dice: the page's name is ``randomplayer``, the engine's module ``monte_carlo_tree``.
+monte_carlo_tree = importlib.import_module("staunlabor.domain.experiments.monte_carlo_tree")
+
+# The detour over hydrogen: the page's name is ``hydrogenstore``, the engine's module ``hydrogen_storage``.
+hydrogen_storage = importlib.import_module("staunlabor.domain.experiments.hydrogen_storage")
+
+# Honey that coils itself up: the page's name is ``honeycoil``, the engine's module ``liquid_rope``.
+liquid_rope = importlib.import_module("staunlabor.domain.experiments.liquid_rope")
+
+# The combination lock: the page's name is ``numberlock``, the engine's module ``combination_lock``.
+combination_lock = importlib.import_module("staunlabor.domain.experiments.combination_lock")
 
 TARGET = ROOT / "frontend/src/features/experiments/simulate/cases"
 #: The module that gathers them for `simulate.test.ts`.
@@ -14480,8 +14690,64 @@ def _second_series(out: dict[str, Any]) -> None:
     _flag_cases(out)
     _soliton_cases(out)
     _shipwake_cases(out)
+    _soapboat_cases(out)
+    _submarine_cases(out)
+    _tidalpower_cases(out)
+    _hydrogenstore_cases(out)
+    _fourdegrees_cases(out)
+    _waterstrider_cases(out)
+    _mpemba_cases(out)
+    _oceancurrent_cases(out)
+    _karate_cases(out)
+    _hailstone_cases(out)
+    _gaslimits_cases(out)
+    _curvedtrack_cases(out)
+    _vanishingdots_cases(out)
+    _fastestslide_cases(out)
+    _snowball_cases(out)
+    _weighsun_cases(out)
+    _origami_cases(out)
+    _thirdtone_cases(out)
+    _centrifuge_cases(out)
+    _pluckpoint_cases(out)
+    _longrail_cases(out)
+    _stutterbrake_cases(out)
+    _tentpeg_cases(out)
+    _rainwindow_cases(out)
+    _canedge_cases(out)
+    _ebbinghaus_cases(out)
+    _cdrainbow_cases(out)
+    _conveyor_cases(out)
+    _missingpiece_cases(out)
+    _blinkers_cases(out)
+    _taxinumbers_cases(out)
+    _recommender_cases(out)
+    _gasgenerator_cases(out)
+    _smokefilter_cases(out)
+    _layerprint_cases(out)
+    _honeycoil_cases(out)
+    _chaosgame_cases(out)
+    _randomplayer_cases(out)
+    _numberlock_cases(out)
+    _oilwave_cases(out)
+    _cellsize_cases(out)
+    _plasticsort_cases(out)
+    _dnathread_cases(out)
+    _downjacket_cases(out)
+    _retainingwall_cases(out)
+    _liftweight_cases(out)
+    _hummingbird_cases(out)
+    _landslide_cases(out)
+    _electricfence_cases(out)
+    _squid_cases(out)
+    _elephantcall_cases(out)
+    _starspectrum_cases(out)
+    _concerthall_cases(out)
     _zeeman_cases(out)
     _decaf_cases(out)
+    _rollingshutter_cases(out)
+    _tesseract_cases(out)
+    _spacefill_cases(out)
     _sofa_cases(out)
     _clothesline_cases(out)
     _lottery_cases(out)
@@ -14532,6 +14798,50 @@ def _second_series(out: dict[str, Any]) -> None:
     _driftillusion_cases(out)
     _sprinkler_cases(out)
     _fpu_cases(out)
+    _bolas_cases(out)
+    _bombtest_cases(out)
+    _spacethrow_cases(out)
+    _fleajump_cases(out)
+    _expandingspace_cases(out)
+    _vocalfolds_cases(out)
+    _leanoff_cases(out)
+    _wallrider_cases(out)
+    _packets_cases(out)
+    _goldenratio_cases(out)
+    _topspin_cases(out)
+    _greenflash_cases(out)
+    _sunsetlate_cases(out)
+    _overshootdot_cases(out)
+    _cablestay_cases(out)
+    _countatoms_cases(out)
+    _faintsmell_cases(out)
+    _databump_cases(out)
+    _fingerprint_cases(out)
+    _tyrepressure_cases(out)
+    _flush_cases(out)
+    _chimneyspiral_cases(out)
+    _coolingtower_cases(out)
+    _sextant_cases(out)
+    _sunoven_cases(out)
+    _coolroof_cases(out)
+    _migrationbird_cases(out)
+    _invisibleink_cases(out)
+    _photochrom_cases(out)
+    _smog_cases(out)
+    _bicyclegears_cases(out)
+    _antikythera_cases(out)
+    _marsday_cases(out)
+    _chandler_cases(out)
+    _smallworld_cases(out)
+    _flamefridge_cases(out)
+    _bikecomputer_cases(out)
+    _ropewave_cases(out)
+    _antenna_cases(out)
+    _upwelling_cases(out)
+    _ignition_cases(out)
+    _stpetersburg_cases(out)
+    _firstgirl_cases(out)
+    _stadiumwave_cases(out)
 
 
 #: Who sorts faster?: the page's twenty cards from 1945, sorted and reversed;
@@ -35695,6 +36005,168 @@ def _simpson_cases(out: dict[str, Any]) -> None:
     }
 
 
+def _landslide_cases(out: dict[str, Any]) -> None:
+    """The slope after the rain: gentle, steep and too steep, bare and rooted, shallow and deep, from no rain to a flood; the
+    figures, the water day by day, and the balance dry, half full and full."""
+    e = slope_stability
+    names = (
+        "WATER_KN_M3 SEEP_M_S PORES ABOVE_M RAIN_DAYS END_DAYS DAY_S ROUNDING SLOPE_DEG SOIL_M FRICTION_DEG COHESION_KPA "
+        "DENSITY RAIN_MM"
+    )
+    setups = [
+        e.Setup(slope, soil, friction, roots, density, rain)
+        for slope, friction in ((10.0, 45.0), (18.0, 38.0), (30.0, 38.0), (35.0, 12.0), (38.0, 38.0), (45.0, 10.0))
+        for soil, density in ((0.3, 2.3), (1.0, 1.8), (3.0, 1.5))
+        for roots in (0.0, 5.7, 10.0)
+        for rain in (0.0, 30.0, 50.0, 200.0)
+    ]
+    out["landslide"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "runs": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "levels": [
+            {"setup": asdict(s), "day": day, "level_m": e.level_m(s, day)}
+            for s in setups[:: len(setups) // 24]
+            for day in (0.0, 0.5, 4.1, 7.0, 9.5, 14.0)
+        ],
+        "moments": [
+            {"setup": asdict(s), "level_m": s.soil_m * share, "moment": asdict(e.moment(s, s.soil_m * share))}
+            for s in setups[:: len(setups) // 24]
+            for share in (0.0, 0.5, 1.0)
+        ],
+    }
+
+
+def _hummingbird_cases(out: dict[str, Any]) -> None:
+    """The bird that stands still: the page's birds, and light and heavy ones on short, long, slim and broad wings."""
+    e = hover_flight
+    names = "G RHO STROKE_RAD WAKE MUSCLE LIMIT_J_KG DOVE_J_KG SUGAR_KJ_G NECTAR HUMMINGBIRD_G MASS_G SPAN_CM WIDTH_CM"
+    grid = [
+        e.Bird(mass, span, width)
+        for mass in (2.0, 24.0, 24.5, 500.0, 25_000.0)
+        for span in (8.0, 60.0, 300.0)
+        for width in (0.6, 6.0, 45.0)
+    ]
+    out["hummingbird"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "birds": {key: asdict(bird) for key, bird in e.BIRDS.items()},
+        "runs": [{"bird": asdict(b), "figures": asdict(e.figures(b))} for b in (*e.BIRDS.values(), *grid)],
+    }
+
+
+def _liftweight_cases(out: dict[str, Any]) -> None:
+    """The lift lifts itself: empty to full, without a counterweight, with one that slips and with ones that hold, both ways."""
+    e = elevator_counterweight
+    names = (
+        "G RATED_KG CAR_KG TRAVEL_M SPEED_M_S FRICTION EFFICIENCY START_G MU GROOVE_RAD WRAP_RAD GRIP START LOAD_KG "
+        "WEIGHT_KG"
+    )
+    out["liftweight"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "runs": [
+            {"ride": asdict(r), "figures": asdict(e.figures(r))}
+            for r in (
+                e.Ride(load, weight, way)
+                for load in (0.0, 75.0, 280.0, 360.0, 800.0)
+                for weight in (0.0, 500.0, 1000.0, 1078.0, 1360.0, 1400.0, 1671.0, 1800.0)
+                for way in ("up", "down")
+            )
+        ],
+    }
+
+
+def _retainingwall_cases(out: dict[str, Any]) -> None:
+    """The wall against the slope: low and high, slim and wide, in light and heavy soil, on smooth and rough ground; the figures, and
+    the balance with the water at five heights."""
+    e = retaining_wall
+    names = "WATER_KN_M3 WALL_DENSITY CREST_M SOAK HOLES_M WIDEST_M HALVINGS HEIGHT_M FOOT_M FRICTION_DEG DENSITY GRIP"
+    setups = [
+        e.Setup(height, foot, friction, density, grip)
+        for height in (1.0, 2.0, 2.75, 4.0)
+        for foot in (0.4, 0.7, 1.0, 3.0)
+        for friction, density in ((25.0, 2.1), (30.0, 1.8), (40.0, 1.5))
+        for grip in (0.3, 0.55, 0.7)
+    ]
+    out["retainingwall"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "runs": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "moments": [
+            {"setup": asdict(s), "level_m": s.height_m * share, "moment": asdict(e.moment(s, s.height_m * share))}
+            for s in setups[::7]
+            for share in (0.0, 0.05, 0.3, 0.7, 1.0)
+        ],
+    }
+
+
+def _downjacket_cases(out: dict[str, Any]) -> None:
+    """The jacket does not warm: dry and wet, from none to the thickest, in frost, at naught and in warm air; the figures and
+    what the jacket lets through."""
+    e = down_insulation
+    thicknesses = (0.0, 0.1, 0.73, 2.0, 3.0, 6.0)
+    names = (
+        "WET_W_MK DRY_W_MK WET_LEFT AIR_M2K_W CLO_M2K_W REST_W_M2 SKIN_M2 BREATH SKIN_C WARM_SKIN_C ICE_KG ICE_KG_M3 MELT_J_KG ICE_M "
+        "AIR_C THICKNESS_CM"
+    )
+    out["downjacket"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "runs": [
+            {"setup": asdict(s), "figures": asdict(e.figures(s))}
+            for s in (
+                e.Setup(air, thick, filling)
+                for air in (-30.0, -10.0, 0.0, 1.0, 20.0, 30.0)
+                for thick in thicknesses
+                for filling in ("dry", "wet")
+            )
+        ],
+        "layers": [
+            {"thickness_cm": thick, "filling": filling, "layer": asdict(e.layer(thick, filling))}
+            for thick in thicknesses
+            for filling in ("dry", "wet")
+        ],
+    }
+
+
+def _dnathread_cases(out: dict[str, Any]) -> None:
+    """Two metres in a cell: the human's thread, its longest chromosome, the fork fern's, the sliders' ends, in, half out and
+    out."""
+    e = dna_length
+    threads = [
+        e.Thread(letters, nucleus, pulled)
+        for letters in (0.01, 0.248956422, 3.16, 6.32, 320.9, 400.0)
+        for nucleus in (1.0, 2.4, 6.0, 8.9, 40.0)
+        for pulled in (0.0, 0.37, 1.0)
+    ]
+    names = "TURN_NM PAIRS_A_TURN THICK_NM PAIRS_A_SPOOL PACKED DISC_BYTES BITS_A_PAIR CELLS AU_M FOOTBALL_M LETTERS_BN NUCLEUS_UM"
+    out["dnathread"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "threads": [{"thread": asdict(thread), "figures": asdict(e.figures(thread))} for thread in threads],
+    }
+
+
+def _cellsize_cases(out: dict[str, Any]) -> None:
+    """Why cells are small: every shape from a bacterium to a football, fed and starved, on both sides of the widest, at the
+    sliders' ends; the figures, and the pressure over the depth of the rim and below it."""
+    e = cell_diffusion
+    cells = [
+        e.Cell(shape, wide, use, outside)
+        for shape in e.WAYS
+        for wide in (1.0, 14.0, 268.0, 390.0, 467.0, 1500.0, 220_000.0)
+        for use, outside in ((1.0, 100.0), (0.1, 760.0), (10.0, 10.0))
+    ]
+    rows = []
+    for cell in cells:
+        rim, half = e.rim_um(cell), cell.diameter_um / 2
+        depths = [0.0, 0.3 * rim, 0.7 * rim, rim, (rim + half) / 2, half]
+        rows.append(
+            {
+                "cell": asdict(cell),
+                "figures": asdict(e.figures(cell)),
+                "pressures": [[depth, e.pressure_mmhg(cell, depth, rim)] for depth in depths],
+            }
+        )
+    names = "OXYGEN_M2_S PROTEIN_M2_S USE_M3_KG_S HENRY_MMHG_KG_M3 WAYS DIAMETER_UM USE OUTSIDE_MMHG HALVINGS"
+    out["cellsize"] = {"constants": {name: getattr(e, name) for name in names.split()}, "cells": rows}
+
+
 def _shipwake_cases(out: dict[str, Any]) -> None:
     """The V behind the ship: every craft at its speeds' ends and its usual one, the last also with the sum stopped at 30
     degrees; how many waves and the last of them, the strength on every ray and the figures."""
@@ -35720,6 +36192,2113 @@ def _shipwake_cases(out: dict[str, Any]) -> None:
         "edge_wave_deg": e.edge_wave_deg(),
         "rays": [[float(deg), e.ray_deg(deg)] for deg in range(0, 90, 10)],
     }
+
+
+def _flamefridge_cases(out: dict[str, Any]) -> None:
+    """The fridge without a motor: the page's start, its checks' settings, the sliders' ends and between the table's points."""
+    e = absorption_fridge
+    names = "ZERO_K HOT_C ROOM_C COLD_C HEAT_W SHARES SHARE STEP_K TABLE_FROM_C TABLE_STEP_C AMMONIA MINIBARS"
+    fridges = [e.Fridge(), e.Fridge(share=1.0), e.Fridge(175.0, 24.0, -13.0, 400.0), e.Fridge(room_c=27.0)]
+    fridges += [
+        e.Fridge(hot, room, cold, heat, share)
+        for hot in (60.0, 131.0, 220.0)
+        for room in (15.0, 31.7, 40.0)
+        for cold in (-30.0, -8.2, 8.0)
+        for heat, share in ((50.0, 0.02), (400.0, 1.0))
+    ]
+    out["flamefridge"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "fridges": [{"fridge": asdict(f), "figures": asdict(e.figures(f))} for f in fridges],
+    }
+
+
+def _electricfence_cases(out: dict[str, Any]) -> None:
+    """The fence that only ticks: the page's start, the sliders' ends and between them, their figures and what has flowed at six
+    times; the line and the mains over eight decades of time."""
+    e = fence_pulse
+    names = "VOLTAGE_KV ENERGY_J BODY_OHM INSIDE_OHM PERIOD_S SHARE WEISS_MC WEISS_SLOPE PLATEAU_MC LONG_MA SOCKET_V SOCKET_OHM"
+    fences = [e.Fence()]
+    fences += [e.Fence(u, j, r) for u in (5.0, 7.5, 10.0) for j in (1.0, 2.7, 5.0) for r in (400.0, 1000.0, 2000.0)]
+    out["electricfence"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "fences": [
+            {
+                "fence": asdict(f),
+                "figures": asdict(e.figures(f)),
+                "course": [[t, e.current_a(f, t), e.charge_mc(f, t)] for t in (0.0, 0.001, 0.05, 0.2, 1.0, 5.0)],
+            }
+            for f in fences
+        ],
+        "lines": [[t, e.line_mc(t), e.socket_mc(t)] for t in (0.0, 0.001, 0.5, 20.0, 200.0, 201.0, 2631.0, 2632.0, 1e4, 3e5)],
+    }
+
+
+def _concerthall_cases(out: dict[str, Any]) -> None:
+    """The hall that wraps you in: the page's start, its buttons, a grid with the sliders' ends, and the reverberation still to
+    come at four times."""
+    e = early_reflections
+    page = e.Hall()
+    halls = [page, e.Hall(24.0, 11.0, 11.0, 1.6, 10.0), e.Hall(38.0, 46.0, 17.0, 2.0, 20.0)]
+    halls += [replace(page, seat_m=5.0, focus_db=18.0), replace(page, seat_m=5.0, reverb_s=0.6)]
+    halls += [replace(page, width_m=float(width)) for width in (10, 37.7, 37.8, 54.1, 54.2, 60)]
+    halls += [
+        e.Hall(length, width, height, t, seat, focus)
+        for length, width, height in ((15.0, 10.0, 8.0), (62.0, 50.0, 28.0), (70.0, 60.0, 45.0))
+        for t in (0.5, 2.0, 4.0)
+        for seat in (5.0, min(62.0, e.last_seat_m(length)))
+        for focus in (0.0, 20.0)
+    ]
+    names = "SOUND_M_S EARLY_MS ECHO_MS STAGE_M EAR_M ASIDE BEHIND_M REFLECTED FALL_M FALL_EARLY CLEAR_DB"
+    names += " LENGTH_M WIDTH_M HEIGHT_M REVERB_S SEAT_M FOCUS_DB"
+    out["concerthall"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "halls": [
+            {
+                "hall": asdict(h),
+                "figures": asdict(e.figures(h)),
+                "last_seat_m": e.last_seat_m(h.length_m),
+                "rests": [[ms, e.rest_db(h, ms)] for ms in (0.0, 80.0, 137.5, 350.0)],
+            }
+            for h in halls
+        ],
+    }
+
+
+def _smokefilter_cases(out: dict[str, Any]) -> None:
+    """The chimney catches the smoke: the page's lane switched off and on, below the glow, above the spark and at both, the grain
+    hardest to catch, and every slider at both ends; the figures and the smoke left at a start, a middle and an end of the plates."""
+    e = electrostatic_precipitator
+    page = e.Setup(on=True)
+    setups = [e.Setup(), page]
+    setups += [replace(page, kilovolts=kv) for kv in (13.0, 14.0, 20.0, 35.0, 36.0)]
+    setups += [replace(page, grain_um=um) for um in (0.29, 0.4, 1.0)]
+    setups += [
+        e.Setup(True, *rest) for rest in itertools.product((5.0, 14.0, 35.0, 45.0), e.GRAIN_UM, e.PLATES_M, e.SPEED_M_S)
+    ]
+    out["smokefilter"] = {
+        "constants": {name: getattr(e, name) for name in ("KILOVOLTS", "GRAIN_UM", "PLATES_M", "SPEED_M_S")},
+        "runs": [
+            {
+                "setup": asdict(s),
+                "figures": asdict(e.figures(s)),
+                "left": [[m, e.left_after(s, m)] for m in (0.0, s.plates_m / 3, s.plates_m)],
+            }
+            for s in setups
+        ],
+    }
+
+
+def _gasgenerator_cases(out: dict[str, Any]) -> None:
+    """A bag full of gas: the page's generator, bags just full and never full, today's tablets, and every slider at both ends for
+    both solids; the figures and the bag at moments before the lighting, while it fills and at the end of the clock."""
+    e = gas_generator
+    page = e.Generator()
+    generators = [
+        page,
+        replace(page, grams=50.0),
+        replace(page, tablet_mm=9.0),
+        replace(page, grams=130.0, bag_l=67.0, temp_c=0.0),
+        replace(page, tablet_mm=7.65),
+        replace(page, fuel="guanidine", grams=45.0),
+        replace(page, fuel="guanidine", grams=45.0, tablet_mm=2.0),
+    ]
+    generators += [
+        e.Generator(name, *rest)
+        for name, fuel in e.FUELS.items()
+        for rest in itertools.product(e.GRAMS, e.BAG_L, (fuel.coolest_c, e.TEMP_C[1]), e.TABLET_MM)
+    ]
+    names = "GAS_J_MOL_K AIR_PA ZERO_K LIT_MS DRIVER_MS END_MS GRAMS BAG_L TEMP_C TABLET_MM"
+    out["gasgenerator"] = {
+        "constants": {name: getattr(e, name) for name in names.split()}
+        | {"FUELS": {name: asdict(fuel) for name, fuel in e.FUELS.items()}},
+        "runs": [
+            {
+                "generator": asdict(g),
+                "figures": asdict(e.figures(g)),
+                "moments": [[ms, asdict(e.moment(g, ms))] for ms in (0.0, 15.0, 17.5, 30.0, 45.1, 100.0)],
+            }
+            for g in generators
+        ],
+    }
+
+
+def _missingpiece_cases(out: dict[str, Any]) -> None:
+    """The missing piece: every note of every tune cut out with all others heard, the start with one side or none, a few notes on
+    either side, and silence; and among how many notes one would have to choose in each tune."""
+    e = melody_gap
+    page = e.Setup()
+    setups = [e.Setup(tune, cut) for tune, notes in e.TUNES.items() for cut in range(1, len(notes) + 1)]
+    setups += [replace(page, before=before, after=after) for before in (0, 1, 3, 14) for after in (0, 2, 14)]
+    setups += [replace(page, fill="silence"), e.Setup("scale", 8, 2, 0, "silence")]
+    names = "TUNES MAJOR MINOR MAJOR_SHARE CENTRE_MEAN CENTRE_VAR RANGE_VAR STEP_VAR REACH TONE_DB NOISE_DB NOISE_HZ NOISE_OCT"
+    out["missingpiece"] = {
+        "constants": {name: getattr(e, name) for name in names.split()} | {"PITCHES": list(e.PITCHES)},
+        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "choices": {tune: e.choices(tune) for tune in e.TUNES},
+    }
+
+
+def _rainwindow_cases(out: dict[str, Any]) -> None:
+    """The drop on the pane: the page's, the checks', one that only just runs and one that creeps, and every slider at both ends
+    for the three surfaces; the figures and five moments of the run."""
+    e = creeping_drop
+    page = e.Pane()
+    panes = [page, replace(page, drop_mm=2.08), replace(page, drop_mm=2.5), replace(page, drop_mm=2.5, per_cm2=0.0)]
+    panes += [replace(page, surface="teflon"), e.Pane("teflon", 3.86, 10.0, 0.0), e.Pane("acrylic", 3.5, 70.0, 2.5)]
+    panes += [e.Pane(*ends) for ends in itertools.product(e.SKINS, e.DROP_MM, e.TILT_DEG, e.PER_CM2)]
+    rows = []
+    for pane in panes:
+        run = e.course(pane)
+        times = [share * run[-1].at_s for share in (0.0, 0.123, 0.5, 0.876, 0.999)]
+        moments = [asdict(e.moment(run, at)) for at in times]
+        rows.append({"pane": asdict(pane), "figures": asdict(e.figures(pane)), "moments": moments})
+    names = "G_M_S2 DENSITY_KG_M3 TENSION_N_M VISCOSITY_PA_S SHAPE DROP_MM TILT_DEG PER_CM2 SMALL_MM WAY_MM LONGEST_S STEP_S"
+    out["rainwindow"] = {
+        "constants": {name: getattr(e, name) for name in [*names.split(), "MEASURED_M_S"]}
+        | {"SKINS": {name: asdict(skin) for name, skin in e.SKINS.items()}},
+        "panes": rows,
+    }
+
+
+def _conveyor_cases(out: dict[str, Any]) -> None:
+    """The suitcase on the belt: the page's, the checks', and every slider at both ends with every count of belts; the figures and
+    seven moments of the way, the last after its end."""
+    e = friction_belt
+    page = e.Drop()
+    drops = [replace(page, belts=n) for n in range(1, 6)]
+    drops += [e.Drop(300.0, 1.2, 0.4), replace(page, speed_m_s=3.0, friction=0.7), replace(page, friction=0.1)]
+    drops += [e.Drop(*rest) for rest in itertools.product(e.MASS_KG, e.SPEED_M_S, e.FRICTION, (1, 3, 5))]
+    names = "G0 MASS_KG SPEED_M_S FRICTION BELTS RIDE_M TRACK_M"
+    shares = (0.0, 0.05, 0.2, 0.45, 0.7, 0.93, 1.1)
+    out["conveyor"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "drops": [
+            {
+                "drop": asdict(drop),
+                "figures": asdict(e.figures(drop)),
+                "moments": [[at, asdict(e.moment(drop, at))] for at in (s * e.figures(drop).end_s for s in shares)],
+            }
+            for drop in drops
+        ],
+    }
+
+
+def _tentpeg_cases(out: dict[str, Any]) -> None:
+    """The peg and the shallow line: every peg at slopes and leans to both ends, square to the line and beyond, and no wind."""
+    e = tent_guy
+    ways = [(40.0, 45.0, 0.0), (0.0, 30.0, 15.0), (30.0, 60.0, 60.0), (55.5, 33.3, 47.1)]
+    ways += [(e.WIND_N[1], line, lean) for line in e.LINE_DEG for lean in e.LEAN_DEG]
+    pitches = [e.Pitch(*way, peg) for peg in e.GRIPS_LBF for way in ways]
+    names = "LBF_N GRIPS_LBF MEASURED_LEAN WIND_N LINE_DEG LEAN_DEG"
+    out["tentpeg"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [{"pitch": asdict(p), "figures": asdict(e.figures(p))} for p in pitches],
+    }
+
+
+def _longrail_cases(out: dict[str, Any]) -> None:
+    """The rail without a gap: every rail on the page's ballast, freshly tamped and at the bounds' corners, from cold to hot."""
+    e = rail_expansion
+    ways = [
+        (60.0, 25.0, 12.0, 10.0, 15.0),
+        (60.0, 25.0, 6.0, 5.0, 15.0),
+        (65.0, 25.0, 6.0, 5.0, 3.0),
+        (25.0, 25.0, 6.0, 5.0, 40.0),
+        (-20.0, 40.0, 4.0, 18.0, 1.0),
+        (70.0, 10.0, 4.0, 4.0, 1.0),
+        (70.0, 10.0, 15.0, 18.0, 40.0),
+        (70.0, 20.0, 8.825985, 9.80665, 7.0),
+    ]
+    tracks = [e.Track(*way[:4], rail, way[4]) for rail in e.RAILS for way in ways]
+    names = "KGF_N E_PA ALPHA_K RAILS STRAND_M RAIL_C NEUTRAL_C ACROSS_KN_M ALONG_KN_M PUSH_CM HALF_M CREST"
+    out["longrail"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "bends": [[k / 16, e.bend(k / 16)] for k in range(1, 16)],
+        "rows": [
+            {
+                "track": asdict(t),
+                "figures": asdict(e.figures(t)),
+                "bows": [asdict(e.bow(t, half)) for half in (3.0, 9.5, 21.0)],
+            }
+            for t in tracks
+        ],
+    }
+
+
+def _origami_cases(out: dict[str, Any]) -> None:
+    """Folded, and open in one pull: every slant from closed to open, right angles too, and the panels' numbers at both ends."""
+    e = miura_fold
+    folds = [e.Fold(pull, slant) for slant in (45.0, 60.0, 84.0, 89.0, 90.0) for pull in (0.0, 7.5, 50.0, 81.3, 100.0)]
+    folds += [e.Fold(33.0, 88.0, n, m, t) for n, m, t in ((2, 15, 0.01), (15, 2, 1.0), (15, 15, 0.05), (2, 2, 0.1))]
+    names = "LENGTH_MM WIDTH_MM PULL_PCT SLANT_DEG PANELS SHEET_MM"
+    out["origami"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [{"fold": asdict(f), "figures": asdict(e.figures(f))} for f in folds],
+    }
+
+
+def _weighsun_cases(out: dict[str, Any]) -> None:
+    """The Sun on the scales: every system as measured with its first guess, at the far corners of distance and lap with the least
+    and the most trial weight, and the lap round a mass."""
+    e = weigh_sun
+    rows = []
+    for name, its in e.SYSTEMS.items():
+        rows.append(e.Setup(name, its.distance, its.lap, its.guess))
+        for near, long in itertools.product(e.SPAN, e.SPAN):
+            rows += [e.Setup(name, its.distance * near, its.lap * long, trial) for trial in (its.least, its.most)]
+    names = "G AU_KM DAY_S YEAR_D EARTH_KG SUN_KG SPAN ROUNDING EVEN SATELLITES"
+    out["weighsun"] = {
+        "constants": {name: getattr(e, name) for name in names.split()}
+        | {"SYSTEMS": {name: asdict(its) for name, its in e.SYSTEMS.items()}},
+        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in rows],
+        "laps": [[km, kg, e.lap_of_d(km, kg)] for km, kg in ((384.4e3, 5.9722e24), (149.598e6, 1.988416e30))],
+    }
+
+
+def _snowball_cases(out: dict[str, Any]) -> None:
+    """The snowball: the page's, the checks' and every slider at both ends, with the ice at the ends, at the tipping latitude's two
+    sides and between; the figures, the edge later on, and the Sun that holds an edge."""
+    e = ice_albedo
+    suns, gases = (85.0, 94.0, 95.5, 100.0, 128.0, 135.0), (-15.0, -9.6, 0.0, 41.0, 70.0)
+    worlds = [e.World(*ends) for ends in itertools.product(suns, gases)]
+    lines = (0.0, 0.002, 0.2, 0.3, 0.6, 0.62, 0.8, 0.97, 1.0)
+    names = "SUN_W_M2 OUT_W_M2 OUT_PER_C CARRIED_PER_C OPEN ICE SPREAD EDGE_C PACE STEP_Y NEAR SUN_PCT GAS_W_M2"
+    out["snowball"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [
+            {
+                "world": asdict(world),
+                "line": line,
+                "figures": asdict(e.figures(world, line)),
+                "edge_c": e.edge_c(world, line),
+                "balance_pct": e.balance_pct(world.gas_w_m2, line),
+                "later": [[years, e.advance(world, line, years)] for years in (0.0, 66.7, 1000.0, 40_000.0)],
+            }
+            for world in worlds
+            for line in lines
+        ],
+    }
+
+
+def _vanishingdots_cases(out: dict[str, Any]) -> None:
+    """The vanishing dots: every pattern and brightness with one dot and with three, the picture's widths; runs by lot with what is
+    read of them; and runs written out, among them one without a gap."""
+    e = motion_blind
+    names = "TURNS_PER_S STEPS STEP_DECADES DOTS WIDE_CM DOT_DEG OUT_DEG CROSS_DEG SPACING_DEG CLEAR_DEG PICTURE_DEG LENGTH_S LEAST_S"
+    setups = [e.Setup(p, step, dots) for p in e.TURNS_PER_S for step in range(e.STEPS[0], e.STEPS[1] + 1) for dots in e.DOTS]
+    setups += [e.Setup(wide_cm=wide, dot_deg=dot) for wide in e.WIDE_CM for dot in e.DOT_DEG]
+    lots = []
+    for seed, setup in enumerate((e.Setup(), e.Setup(dots=1), e.Setup("none", 7, 1), e.Setup("static", 1, 3), e.Setup("slow", 4, 3)), 1):
+        dots = e.minute(setup, seed)
+        gone = e.together(dots)
+        told = asdict(e.read(gone, e.LENGTH_S))
+        lots.append({"seed": seed, "setup": asdict(setup), "dots": dots, "together": gone, "reading": told})
+    runs = [([], 30.0), ([(0.0, 12.5)], 12.5), ([(1.5, 2.25), (4.0, 4.0), (9.0, 11.0)], 20.0)]
+    out["vanishingdots"] = {
+        "constants": {name: getattr(e, name) for name in (*names.split(), "WHILES", "SHARES_PCT", "RATES")},
+        "study": {p: [asdict(told) for told in e.study(p)] for p in e.TURNS_PER_S},
+        "setups": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "lots": lots,
+        "runs": [{"spans": spans, "length_s": length, "reading": asdict(e.read(spans, length))} for spans, length in runs],
+    }
+
+
+def _curvedtrack_cases(out: dict[str, Any]) -> None:
+    """The track that bends: the page's positron, its double, the checks', every verdict, and the sliders' corners; of each track every
+    tenth point and the last."""
+    e = magnetic_track
+    page = e.Setup()
+    proton, muon = replace(page, particle="proton"), replace(page, particle="muon")
+    setups = [page, replace(page, plate_mm=0.0), replace(page, charge=-1, from_below=False), replace(page, plate_mm=4.738)]
+    setups += [replace(proton, plate_mm=0.0), replace(proton, momentum_mev=310.4, plate_mm=2.02, charge=-1), proton]
+    setups += [replace(muon, plate_mm=2.0, from_below=False), replace(muon, momentum_mev=150.0), replace(muon, plate_mm=0.0)]
+    ends = itertools.product(("electron", "muon", "proton"), e.MOMENTUM, e.FIELD_T, (1.0, 9.0))
+    setups += [e.Setup(particle, 1, True, *rest) for particle, *rest in ends]
+    rows = []
+    for s in setups:
+        f = e.figures(s)
+        thin = {
+            name: [p for k, p in enumerate(points) if k % 10 == 0 or k == len(points) - 1]
+            for name, points in (("before_cm", f.before_cm), ("after_cm", f.after_cm))
+        }
+        row = {"setup": asdict(s), "points": [len(f.before_cm), len(f.after_cm)], "figures": {**asdict(f), **thin}}
+        rows.append(row)
+    names = "BEND MASS_MEV BETHE_K AIR_LEAST RADIATION_CM HALF_CM MOMENTUM FIELD_T PLATE_MM SEEN AT_REST STEP_SHARE STEP_CM"
+    out["curvedtrack"] = {
+        "constants": {name: getattr(e, name) for name in [*names.split(), "STEP_TURN", "APART_CM"]},
+        "rows": rows,
+    }
+
+
+def _hailstone_cases(out: dict[str, Any]) -> None:
+    """The hailstone and the dent: the page's stones, the wider on either side, both alike, and the bounds' corners."""
+    e = hail_impact
+    ways = [(6.0, 3.0, 0.5), (3.0, 6.0, 0.5), (5.0, 5.0, 0.5), (4.4, 2.5, 1.3), (5.08, 6.7, 0.85)]
+    ways += [(*e.STONE_CM, drag) for drag in e.DRAG] + [(*reversed(e.STONE_CM), drag) for drag in e.DRAG]
+    names = "G ICE_KG_M3 AIR_KG_M3 STONE_CM DRAG NEARLY SHEET_M YIELD_PA SHARE STRETCH BEND RATE RATE_POWER RATE_REF"
+    out["hailstone"] = {
+        "constants": {name: getattr(e, name) for name in [*names.split(), "RATE_ROOT"]},
+        "rows": [{"hail": asdict(h), "figures": asdict(e.figures(h))} for h in (e.Hail(*way) for way in ways)],
+    }
+
+
+def _karate_cases(out: dict[str, Any]) -> None:
+    """The hand through the board: the page's blow, the checks', a push alone, a hand that only lies there, and every slider at
+    both ends for the three boards; the figures and five moments from the hand's coming to the end."""
+    e = board_break
+    page = e.Blow()
+    blows = [page, replace(page, speed_m_s=5.0), replace(page, speed_m_s=6.1), replace(page, speed_m_s=0.0)]
+    blows += [
+        replace(page, push_n=162.0),
+        replace(page, speed_m_s=0.0, push_n=500.0),
+        replace(page, grain="narrow", thick_mm=25.0),
+    ]
+    boards = ((15.0, 30.0), (40.0, 10.0))
+    ends = itertools.product(("wide", "narrow", "along"), boards, e.HAND_KG, (1.3, 14.0), e.PUSH_N)
+    blows += [e.Blow(grain, *board, *hand) for grain, board, *hand in ends]
+    rows = []
+    for blow in blows:
+        shown = e.figures(blow)
+        times = [shown.start_ms, shown.start_ms / 3, shown.bend_ms / 2]
+        times += [(shown.bend_ms + shown.end_ms) / 2, 0.999 * shown.end_ms]
+        moments = [[at, asdict(e.motion(blow, at))] for at in times]
+        rows.append({"blow": asdict(blow), "figures": asdict(shown), "moments": moments})
+    names = "WIDTH_M TEST_SPAN_M TEST_THICK_M DENSITY_KG_M3 MOVING LEAD_MM LEAD_MS SPAN_CM THICK_MM HAND_KG SPEED_M_S PUSH_N"
+    out["karate"] = {
+        "constants": {name: getattr(e, name) for name in names.split()}
+        | {"WOODS": {name: asdict(wood) for name, wood in e.WOODS.items()}},
+        "blows": rows,
+    }
+
+
+def _bolas_cases(out: dict[str, Any]) -> None:
+    """The bola round a post: the page's start, without a spin, all one way, a ball that strikes the post, one that hangs, and
+    the bounds' corners; each with its figures and every ball before the strike, as it happens, slack, winding and at rest."""
+    e = bolas_wrap
+    page = e.Setup()
+    setups = [
+        page,
+        replace(page, spin_s=0.0),
+        replace(page, spin_s=0.0, angle_deg=0.0),
+        replace(page, spin_s=3.0),
+        replace(page, angle_deg=30.0),
+        e.Setup(speed_m_s=5.0, spin_s=0.0, cord_m=1.5, post_m=0.03, angle_deg=120.0),
+        e.Setup(speed_m_s=25.0, spin_s=4.0, cord_m=0.6, post_m=0.15, angle_deg=0.0),
+    ]
+    runs = []
+    for s in setups:
+        f = e.figures(s)
+        times = [-f.before_s, -0.01, 0.0, 0.05, 0.3 * f.run_s, 0.8 * f.run_s, f.run_s, 5.0]
+        places = [[k, t, asdict(e.place(s, k, t))] for k in range(e.BALLS) for t in times]
+        runs.append({"setup": asdict(s), "figures": asdict(f), "places": places})
+    names = "SPEED_M_S SPIN_S CORD_M POST_M ANGLE_DEG BALLS BALL_M STILL_M_S LONGEST_S APPROACH G0"
+    out["bolas"] = {"constants": {name: getattr(e, name) for name in names.split()}, "runs": runs}
+
+
+def _flush_cases(out: dict[str, Any]) -> None:
+    """The flush that stops itself: the page's start, the slow valve, the patent's tank and tube, a bowl left short, and the sliders'
+    ends; each with its figures and the moments on its way, to the end."""
+    e = flush_toilet
+    flushes = [e.Flush(), e.Flush(40.0), e.Flush(75.0, 55.0, 110.0), e.Flush(75.0, 40.0, 75.0)]
+    flushes += [e.Flush(v, d, h) for v in e.VALVE_MM for d in e.BORE_MM for h in e.LEVEL_MM]
+    runs = []
+    for f in flushes:
+        now, moments = e.begin(f), []
+        for steps in (0, 1, 99, 100, 150, 250, 1400, 6000, 20_000):
+            now = e.advance(f, now, steps)
+            moments.append({"steps": steps, "moment": asdict(now), "over": e.is_over(now)})
+        runs.append({"flush": asdict(f), "figures": asdict(e.figures(f)), "moments": moments})
+    names = "G0 TANK_M2 CLOSES_M TAP_M3_S BAND_M SHUT_M BOWL_SHARE SHAPE DEEP_M MOUTH_M LEG_M LOSS RULE_L_S_CM2 STEP_S"
+    names += " VALVE_MM BORE_MM LEVEL_MM HALVINGS"
+    out["flush"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "runs": runs,
+        "levels": [[v, e.above_edge_m(v)] for v in (0.0, 0.0004, 0.0025, 0.0056, 0.01)],
+    }
+
+
+def _tyrepressure_cases(out: dict[str, Any]) -> None:
+    """A car on four postcards: the page's car and bicycle, their sliders' ends and the bounds; the ground under a kilogram,
+    and one real tyre beside the rule."""
+    e = tyre_footprint
+    rigs = [e.Rig(), e.BIKE]
+    rigs += [e.Rig("car", m, p) for m in (900.0, 2200.0) for p in (1.0, 3.5)]
+    rigs += [e.Rig("bike", m, p) for m in (15.0, 150.0) for p in (3.0, 9.0)]
+    rigs += [e.Rig(kind, m, p) for kind in e.WHEELS for m, p in zip(e.MASS_KG, e.BAR, strict=True)]
+    names = "G0 POSTCARD_M WHEELS CAR_WIDTH_M BIKE_LONG MASS_KG BAR GROUNDS_KPA FOCUS FOCUS_AT_BAR"
+    out["tyrepressure"] = {
+        "constants": {name: getattr(e, name) for name in names.split()} | {"BIKE": asdict(e.BIKE)},
+        "rows": [{"rig": asdict(rig), "figures": asdict(e.figures(rig))} for rig in rigs],
+        "per_kg": [[kpa, e.per_kg_cm2(kpa)] for kpa in (3.5, 17.0, 230.0, 620.0)],
+        "compared": e.compared(),
+    }
+
+
+def _tesseract_cases(out: dict[str, Any]) -> None:
+    """The shadow of a four-dimensional cube: the four poses in both lights, the turn at which A is flat, the sliders' ends and
+    some turns between; of each the shadows, the common cube with its own, and the figures."""
+    e = hypercube
+    turns = [*e.POSES.values(), (90.0, 0.0, 0.0), (180.0, 0.0, 0.0), (360.0, 90.0, 90.0), (0.0, 90.0, 0.0)]
+    turns += [(e.figures(e.Setup()).flat_deg, 0.0, 0.0), (24.0, 0.0, 0.0), (133.0, 17.0, 62.0), (287.5, 71.0, 8.0)]
+    lights = ((1.5, "lamp"), (4.0, "lamp"), (2.0, "sun"))
+    setups = [e.Setup(*turn, lamp=lamp, light=light) for turn in turns for lamp, light in lights]
+    names = "LIGHTS TURN_DEG TILT_DEG LAMP POSES CORNERS EDGES"
+    out["tesseract"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "setups": [
+            {
+                "setup": asdict(s),
+                "shadow": e.shadow(s),
+                "body": e.cube(s)[0],
+                "flat": e.cube(s)[1],
+                "figures": asdict(e.figures(s)),
+            }
+            for s in setups
+        ],
+    }
+
+
+def _bicyclegears_cases(out: dict[str, Any]) -> None:
+    """The right gear: the page's start, the flat, slopes on which gears stand still, one on which all do, the sliders' ends;
+    all twenty rides of each and the figures; the line of the legs at six efforts."""
+    e = bicycle_gearing
+    names = "G AIR_KG_M3 WHEEL_M CRANK_M RINGS SPROCKETS ROLLING DRAG_M2 CHAIN OXYGEN"
+    setups = [
+        e.Setup(),
+        e.Setup(ring=34, sprocket=25),
+        e.Setup(slope_pct=0.0, sprocket=15),
+        e.Setup(0.0, 4.0, 50.0, 50, 11),
+        e.Setup(8.0, 2.0, 95.5, 34, 32),
+        e.Setup(12.0, 3.25, 71.0, 34, 28),
+        e.Setup(20.0, 4.0, 130.0, 34, 32),
+        e.Setup(20.0, 1.5, 80.0, 50, 32),
+    ]
+    out["bicyclegears"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "runs": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "legs": [[oxygen, asdict(e.legs(oxygen))] for oxygen in (1.5, 2.0, 2.5, 3.0, 3.5, 4.0)],
+    }
+
+
+def _migrationbird_cases(out: dict[str, Any]) -> None:
+    """The bird that keeps its home clock: both journeys by every compass on the page's course, on others and in the wind, some
+    of them ending at the pole or nowhere; the evenings on the way; the course that leads to the goal; the shortest ways."""
+    e = sun_compass_route
+    names = "JOURNEYS COMPASSES STEP_KM MOST_WIND_KM EARTH_KM MOST_NIGHTS FIRST_DAY EQUINOX_DAY YEAR_DAYS TILT_DEG SUNSET_DEG POLE_DEG"
+    flights = []
+    for journey in e.JOURNEYS:
+        for compass in e.COMPASSES:
+            best = e.best_course(journey, compass)
+            for course, wind in ((best, 0.0), (best, 20.0), (135.4, 0.0), (90.0, -60.0), (354.6, 0.0), (180.0, 60.0)):
+                setup = e.Setup(journey, compass, course, wind)
+                places = ((-54.0, 70.0, 0), (-24.0, 70.0, 0), (120.0, 85.0, 7), (-320.0, -30.0, 100))
+                sights = [[lon, lat, night, asdict(e.sight(setup, (lon, lat), night))] for lon, lat, night in places]
+                flight = {"setup": asdict(setup), "figures": asdict(e.figures(setup)), "sights": sights}
+                flights.append({**flight, "route": asdict(e.route(setup))})
+    out["migrationbird"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "flights": flights,
+        "best": [[j, c, e.best_course(j, c)] for j in e.JOURNEYS for c in e.COMPASSES],
+        "shortest": [[j, steps, e.great_circle(j, steps)] for j in e.JOURNEYS for steps in (1, 2, 12)],
+    }
+
+
+def _oceancurrent_cases(out: dict[str, Any]) -> None:
+    """Two states of one ocean: the page's sea and every slider's ends, under little, middling and much fresh water; the
+    figures and the rest from five differences in salt, and the years with the fresh water growing, falling and staying."""
+    e = thermohaline
+    names = "ALPHA_K BETA_PSU SALT_PSU BOX_M3 FLOW_SV_K BRAKE_SV_PSU SVERDRUP_M3_S YEAR_S STEP_YEARS MOST_YEARS"
+    names += " FRESH_SV CONTRASTS_K MIXINGS_SV RAMP_SV"
+    seas = [
+        e.Sea(fresh, contrast, mixing)
+        for fresh in (0.0, 0.25, 0.6, 1.5)
+        for contrast, mixing in ((20.0, 3.0), (20.0, 0.0), (10.0, 6.0), (25.0, 6.0))
+    ]
+    salts = (0.0, 1.0, 2.5, 4.0, 35.0)
+    out["oceancurrent"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "seas": [
+            {
+                "sea": asdict(sea),
+                "figures": [asdict(e.figures(sea, salt)) for salt in salts],
+                "carried": [e.carried_sv(sea, salt) for salt in salts],
+                "rests": [e.rest_psu(sea, salt) for salt in salts],
+                "later": [
+                    [salt, years, ramp, *e.advance(sea, salt, years, ramp)]
+                    for salt, years, ramp in ((0.4, 9.6, 1), (3.0, 1000.0, -1), (2.0, 333.3, 0), (1.0, 0.0, 1))
+                ],
+            }
+            for sea in seas
+        ],
+    }
+
+
+def _sunoven_cases(out: dict[str, Any]) -> None:
+    """Cooking with sunlight: the page's cooker, one that never boils, two others and the bounds, each cold, half warm and at
+    the boil, in the sun and in the shade, and each some minutes later."""
+    e = solar_cooker
+    cookers = [e.Cooker(), e.Cooker(dish_m=0.4)]
+    cookers += [e.Cooker(1.4, 435.0, 0.23, 1.0, 0.92, 30.8), e.Cooker(1.6, 200.0, 0.6, 4.0, 5.0, 0.0)]
+    bounds = zip(e.DISH_M, e.SUN_W_M2, e.SHARE, e.WATER_KG, e.LOSS_W_K, e.AIR_C, strict=True)
+    cookers += [e.Cooker(*ends) for ends in bounds]
+    rows = []
+    for cooker in cookers:
+        for water in (cooker.air_c, (cooker.air_c + e.BOIL_C) / 2, e.BOIL_C):
+            for shaded in (False, True):
+                later = [[s, e.after(cooker, water, s, shaded)] for s in (0.0, 90.0, 1800.0, 36000.0)]
+                row = {"cooker": asdict(cooker), "water_c": water, "shaded": shaded, "after": later}
+                rows.append(row | {"figures": asdict(e.figures(cooker, water, shaded))})
+    names = "WATER_J_KGK POT_J_K STEAM_J_KG BOIL_C TRUSTED_C DISH_M SUN_W_M2 SHARE WATER_KG LOSS_W_K AIR_C"
+    out["sunoven"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
+
+
+def _taxinumbers_cases(out: dict[str, Any]) -> None:
+    """How many are there, if one saw five?: some hidden towns with one to ten taxis seen, what their numbers and some typed ones
+    say, and the four rules, over all samples and in a thousand towns, for small, middling and large fleets."""
+    e = serial_numbers
+    names = "FLEET_LOW FLEET_HIGH MOST_SEEN MOST_NUMBER TRIAL_LOW TRIAL_HIGH TOWNS BINS RARE HISTORY"
+    towns = [
+        {"seed": seed, "seen": seen, "fleet": e.fleet(seed), "numbers": e.sightings(seed, seen)}
+        for seed in (0, 7, 1994, 1995, 4_294_967_295)
+        for seen in (1, 5, 10)
+    ]
+    typed = [[1], [9999], [1, 2, 3], [60, 19, 42, 40], [20, 31, 43, 78, 92], list(range(9990, 10_000)), [7, 9999]]
+    out["taxinumbers"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "towns": towns,
+        "readings": [
+            {"numbers": numbers, "reading": asdict(e.reading(numbers))}
+            for numbers in [town["numbers"] for town in towns] + typed
+        ],
+        "trials": [
+            {
+                "taxis": taxis,
+                "met": met,
+                "seed": seed,
+                "exact": [asdict(rule) for rule in e.exact(taxis, met)],
+                "trial": asdict(e.trial(taxis, met, seed)),
+            }
+            for taxis, met, seed in ((500, 5, 1994), (500, 1, 1994), (500, 2, 3), (20, 10, 0), (2000, 10, 9), (777, 7, 1995))
+        ],
+    }
+
+
+def _blinkers_cases(out: dict[str, Any]) -> None:
+    """Two indicators in step: the page's pair, the checks', equal ones, the second the quicker, hardly unequal ones and the
+    sliders' ends; the figures, the lamps at moments of the minute, and the caliper at every twentieth of a millimetre."""
+    e = vernier_beat
+    pairs = [(0.72, 0.8, 0.0), (0.72, 0.8, 0.16), (0.8, 0.8, 0.0), (0.8, 0.8, 0.2), (0.8, 0.72, 0.3), (0.99, 1.0, 0.2)]
+    pairs += [(0.63, 0.91, 0.77), *itertools.product(e.PERIOD_S, e.PERIOD_S, e.LATE_S)]
+    times = [0.0, 0.13, 0.361, 3.6, 5.76, 7.2, 14.41, 29.87, 44.4, 60.0]
+    out["blinkers"] = {
+        "constants": {
+            name: getattr(e, name) for name in ("PERIOD_S", "LATE_S", "CLOCK_S", "LIT", "LENGTH_MM", "SLIDE_MM")
+        },
+        "pairs": [
+            {
+                "pair": asdict(pair),
+                "figures": asdict(e.figures(pair)),
+                "moments": [[at, asdict(e.moment(pair, at))] for at in times],
+            }
+            for pair in (e.Pair(*setting) for setting in pairs)
+        ],
+        "readings": [[k / 20, asdict(e.vernier(k / 20))] for k in range(61)],
+    }
+
+
+def _databump_cases(out: dict[str, Any]) -> None:
+    """A bump in the data: the page's start, the draw past five sigma, without a particle, and the bounds' ends; each with its
+    figures, some slices' counts and every slice's strongest bump; the first hundred searches without a particle and their sum."""
+    e = particle_bump
+    empty = e.empty_searches()
+    page = e.Setup()
+    setups = [
+        page,
+        replace(page, data=4.2),
+        replace(page, strength=0.0),
+        e.Setup(data=10.0, strength=2.0, mass_gev=110.0, seed=2012),
+        e.Setup(data=0.1, strength=0.3, mass_gev=150.0, seed=e.MOST_SEED),
+    ]
+    runs = []
+    for s in setups:
+        counts = e.collect(s)
+        runs.append(
+            {
+                "setup": asdict(s),
+                "figures": asdict(e.figures(s, counts, empty)),
+                "counts": [[i, counts[i]] for i in (0, 9, 99)],
+                "path": [e.look(c, (i + 1) / e.SLICES_PER_DATA).sigma for i, c in enumerate(counts)],
+            }
+        )
+    names = "PAIRS EXTRA SMEAR_GEV RANGE_GEV FALL_GEV BIN_GEV BINS WINDOW SLICES_PER_DATA SLICES DATA STRENGTH MASS_GEV"
+    names += " MOST_SEED HINT DISCOVERY SEARCHES SEARCHES_SEED"
+    out["databump"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "runs": runs,
+        "empty": empty[:100],
+        "empty_sum": sum(empty),
+        "ground": [[low, high, e.background(low, high)] for low, high in ((100, 102), (124.5, 128.5), (158, 160))],
+    }
+
+
+def _greenflash_cases(out: dict[str, Any]) -> None:
+    """The green flash: the page's start, the plain air, the bounds' corners; each with its figures, its sky, when some colours
+    set and the light then left."""
+    e = green_flash
+    page = e.Setup()
+    setups = [
+        page,
+        replace(page, warm_k=0.0),
+        replace(page, latitude_deg=0.0, eye_m=2.0),
+        replace(page, latitude_deg=65.0, season="solstice", haze=0.1),
+        e.Setup(latitude_deg=60.0, season="equinox", warm_k=2.0, eye_m=30.0, haze=0.0),
+        replace(page, warm_k=0.1, eye_m=2.0),
+    ]
+    runs = []
+    for s in setups:
+        f, view = e.figures(s), e.sky_over(s.warm_k, s.eye_m)
+        edges = [[nm, e.edge_of(view, nm), e.seconds(s, view, e.edge_of(view, nm))] for nm in (680.0, 560.0, 460.0)]
+        light = e.left_light(f.haze_depth, 560.0)[20:40:5]
+        runs.append({"setup": asdict(s), "figures": asdict(f), "sky": asdict(view), "edges": edges, "light": light})
+    names = "LATITUDE_DEG WARM_K EYE_M HAZE RED_NM GREEN_NM SEMI_ARCMIN FROM_ARCMIN TO_ARCMIN"
+    out["greenflash"] = {"constants": {name: getattr(e, name) for name in names.split()}, "runs": runs}
+
+
+def _rollingshutter_cases(out: dict[str, Any]) -> None:
+    """The stripe across a filmed screen: the page's start, a whole period's exposure, stripes that stand, jump, climb and sink, the
+    lamp and the sliders' ends; of each the figures and three pictures of the film, line by line."""
+    e = rolling_shutter
+    page = e.Setup()
+    setups = [page, replace(page, exposure_ms=1000 / page.light_hz), replace(page, light_hz=179.5, exposure_ms=13.7)]
+    setups += [replace(page, light_hz=180.0, fps=24, duty=0.2), replace(page, light_hz=240.0, exposure_ms=0.1)]
+    setups += [replace(page, light="lamp", light_hz=100.0, fps=fps, readout_ms=16.0) for fps in e.FPS]
+    setups += [e.Setup("lamp", 120.0, 0.5, 25, 40 * 480 / 523, 7.3), e.Setup("lamp", 400.0, 0.95, 24, 40.0, 40.0)]
+    setups += [e.Setup("screen", 90.0, duty, 60, 2.0, exposure) for duty in e.DUTY for exposure in (0.1, 1000 / 60)]
+    names = "LIGHTS LIGHT_HZ READOUT_MS EXPOSURE_MS DUTY FPS FLASHES_HZ"
+    out["rollingshutter"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "setups": [
+            {
+                "setup": asdict(s),
+                "figures": asdict(e.figures(s)),
+                "pictures": [
+                    {"frame": frame, "phase": e.phase(s, frame), "lines": e.picture(s, frame, 23)}
+                    for frame in (0, 1, 217)
+                ],
+            }
+            for s in setups
+        ],
+    }
+
+
+def _sextant_cases(out: dict[str, Any]) -> None:
+    """The Sun brought down to the sea: the page's start, the Sun on the horizon and a minute past it, north, south and overhead,
+    the bounds, and a clock ahead and behind across the date line."""
+    e = sextant_sight
+    sights = [e.Sight(), e.Sight(reading_deg=e.figures(e.Sight()).drum_deg), e.Sight(reading_deg=59.81)]
+    sights += [e.Sight(phi, 12.5, delta, 2.0, 45.0) for phi in e.LATITUDE_DEG for delta in e.DECLINATION_DEG]
+    sights += [e.Sight(phi, 0.0, 10.0, 0.0, 89.7, 7.0) for phi in (9.9, 10.0, 10.1)]
+    sights += [e.Sight(20.0, lam, -5.0, 30.0, r, s) for lam in e.LONGITUDE_DEG for r in e.READING_DEG for s in e.CLOCK_S]
+    names = "DIP_MIN HALF_SUN_MIN BENNETT DEG_PER_HOUR MILE_KM PRACTICE_MILES HORIZON_MIRROR_DEG HALVINGS LATITUDE_DEG"
+    names += " LONGITUDE_DEG DECLINATION_DEG EYE_M READING_DEG CLOCK_S"
+    out["sextant"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [{"sight": asdict(s), "figures": asdict(e.figures(s))} for s in sights],
+    }
+
+
+def _bikecomputer_cases(out: dict[str, Any]) -> None:
+    """The bicycle's speedometer: the page's start, other tyres and lengths, the slowest rides, counting for each gate, the
+    sliders' ends; the figures of each and the wheel and display at moments between the changes."""
+    e = bicycle_computer
+    names = "LOWEST_KMH CRUISE_S BRAKE_MS2 END_S KMH SAME"
+    setups = [
+        e.Setup(),
+        e.Setup(wheel_mm=2136.0),
+        e.Setup(speed_kmh=3.0),
+        e.Setup(speed_kmh=4.0),
+        e.Setup(6.5, 2300.0, 1400.0),
+        e.Setup(40.0, 1400.0, 2400.0),
+        e.Setup(method="count"),
+        e.Setup(5.0, 2105.0, 2105.0, "count", 1),
+        e.Setup(33.3, 1515.0, 2200.0, "count", 2),
+        e.Setup(40.0, 2400.0, 1400.0, "count", 5),
+    ]
+    out["bikecomputer"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "runs": [
+            {
+                "setup": asdict(s),
+                "figures": asdict(e.figures(s)),
+                "moments": [[t, asdict(e.moment(s, t))] for t in (0.0, 1.37, 4.0, 5.13, 6.9, 8.71, 13.3, 16.0)],
+            }
+            for s in setups
+        ],
+    }
+
+
+def _stutterbrake_cases(out: dict[str, Any]) -> None:
+    """Braking without a skid: the page's drive, the checks', every road straight and steered, and the bounds; the figures and
+    every sixtieth sample of both cars' ways."""
+    e = abs_brake
+    drives = [e.Drive(road=road, steer_deg=steer) for road in e.ROADS for steer in (0.0, 1.0, 5.0, 8.0)]
+    drives += [e.Drive(road="gravel", speed_kmh=50.0, steer_deg=3.0, ahead_m=17.0)]
+    drives += [
+        e.Drive(e.SPEED_LEAST, e.STEER_MOST, e.AHEAD_LEAST, "dry"),
+        e.Drive(e.SPEED_MOST, 0.0, e.AHEAD_MOST, "wet"),
+    ]
+    rows = []
+    for drive in drives:
+        shown = asdict(e.figures(drive))
+        for car in ("locked", "antilock"):
+            shown[car]["trace"] = shown[car]["trace"][::60] + shown[car]["trace"][-1:]
+        rows.append({"drive": asdict(drive), "figures": shown})
+    names = "G0 KMH ROADS QUARTER_KG INERTIA RADIUS_M UP_RATE DOWN_RATE TORQUE_MOST SLIP_HIGH SLIP_LOW OFF_KMH LANE_M TURN_DEG"
+    names += " CLEAR_M STEP_S SAMPLE STAND_M_S SPEED_LEAST SPEED_MOST STEER_MOST AHEAD_LEAST AHEAD_MOST"
+    out["stutterbrake"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "drives": rows,
+    }
+
+
+def _plasticsort_cases(out: dict[str, Any]) -> None:
+    """Plastics sorted in a tub: both baths' ends and between, a flake that hangs, talc; the groups that some baths leave."""
+    e = density_sorting
+    names = "PLASTICS TALC_G_CM3 ALCOHOL SALT MOST_TALC_PCT GRAVITY_M_S2 FLAKE_M DRAG DEPTH_M HANGS_G_CM3"
+    tubs = [e.Tub("alcohol", share, talc) for share in (0.0, 5.0, 23.5, 30.4, 40.0, 60.0) for talc in (0.0, 12.0)]
+    tubs += [e.Tub("salt", share, talc) for share in (0.0, 7.9, 14.0, 21.7, 26.0) for talc in (0.0, 13.3, 40.0)]
+    baths = ([], [0.99823], [1.0559, 0.99823], [0.93518, 0.99823, 1.05517, 1.1008], [0.9, 1.4])
+    out["plasticsort"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "tubs": [{"tub": asdict(tub), "figures": asdict(e.figures(tub))} for tub in tubs],
+        "groups": [[talc, row, e.groups(talc, row)] for talc in (0.0, 20.0) for row in baths],
+    }
+
+
+def _recommender_cases(out: dict[str, Any]) -> None:
+    """Who likes what you like: a few readers against both tables, one who cannot be compared and one whose guess leaves the scale
+    among them; and towns at the sliders' ends and between."""
+    e = nearest_taste
+    names = "RATED STARS EIGHT PAPER CROWD NEWCOMERS MOST_RATED GUESSED MIDDLE FILM_SHARE VIEWER_SHARE MOST_TASTE MOST_CHANCE"
+    readers = [e.Setup().stars, (1, 4, 2, 2, 5), (5, 5, 5, 4, 5), (3, 3, 3, 3, 3), (0, 0, 0, 5, 0), (1, 0, 0, 4, 0)]
+    readers += [(1, 5, 0, 2, 4), (5, 4, 5, 5, 5), (1, 2, 1, 1, 1), (4, 2, 1, 5, 1)]
+    towns = [(1994, 0.7, 0.6), (1994, 0.0, 0.0), (1995, 1.0, 1.0), (7, 0.0, 0.6)]
+    towns += [(4_294_967_295, 1.0, 0.0), (3, 0.35, 0.15)]
+    out["recommender"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "guesses": [
+            {"stars": stars, "table": table, "guess": asdict(e.guess(stars, table))}
+            for stars in readers
+            for table in ("eight", "paper")
+        ],
+        "towns": [{"town": town, "misses": e.town(*town)} for town in towns],
+    }
+
+
+def _leanoff_cases(out: dict[str, Any]) -> None:
+    """The bike in the bend: the page's start, its rider in line and outside, no width, slow and standing, more than the
+    tyres hold, and the bounds' corners."""
+    e = lean_angle
+    page = e.Setup()
+    setups = [
+        page,
+        replace(page, shift_cm=0.0),
+        replace(page, shift_cm=-10.0),
+        replace(page, tyre_cm=0.0, shift_cm=0.0),
+        replace(page, speed_kmh=20.0),
+        replace(page, speed_kmh=20.0, shift_cm=-10.0),
+        replace(page, speed_kmh=0.0),
+        replace(page, speed_kmh=120.0),
+        e.Setup(speed_kmh=200.0, radius_m=10.0, shift_cm=30.0, tyre_cm=31.0, height_m=0.5),
+        e.Setup(speed_kmh=200.0, radius_m=200.0, shift_cm=-10.0, tyre_cm=31.0, height_m=0.5),
+        e.Setup(speed_kmh=63.0, radius_m=41.0, shift_cm=22.5, tyre_cm=9.5, height_m=0.8),
+    ]
+    out["leanoff"] = {
+        "constants": {"G": e.G, "RIDER_SHARE": e.RIDER_SHARE, "GRIP": e.GRIP},
+        "runs": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+    }
+
+
+def _elephantcall_cases(out: dict[str, Any]) -> None:
+    """The elephants' bass: noon, even air, night and a lid too weak to help, the sliders' ends; the level over the distance and
+    the rays that stay, leave upwards bent either way, and run straight."""
+    e = infrasound_elephant
+    calls = [e.Call(), e.Call(0.0), e.Call(3.0), e.Call(0.2), e.Call(-0.1, 60.0), e.Call(-1.69, 47.0, 500.0)]
+    calls += [e.Call(k, db, hz) for k in e.WARMER_K for db in e.NEEDS_DB for hz in e.PITCH_HZ]
+    ways = (1.0, 100.0, 985.0, 2500.0, 10_000.0, 30_000.0)
+    rays = [(k, a, m) for k in (-3.0, -1.0, 0.0, 3.0) for a in (0.0, 2.0, 5.0, 8.0) for m in (0.0, 700.0, 3000.0, 20_000.0)]
+    names = "SOUND_0C_M_S GROUND_K LAYER_M CALL_DB NOON_K WARMER_K NEEDS_DB PITCH_HZ FIRST_ROOT ROOTS SERIES_FROM FARTHEST_M HALVINGS"
+    out["elephantcall"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "calls": [
+            {"call": asdict(c), "figures": asdict(e.figures(c)), "levels": [[m, e.level_db(c, m)] for m in ways]} for c in calls
+        ],
+        "rays": [[*ray, e.ray_height_m(*ray)] for ray in rays],
+    }
+
+
+def _spacefill_cases(out: dict[str, Any]) -> None:
+    """Solids that fill space: the seven solids, the walls, and every kit with one piece and with all, closed and pulled apart,
+    as a ring and, where it fills space, as a block; of each the pieces in their places and the figures."""
+    e = space_filling
+    setups = [e.Setup()]
+    for kit, what in e.KITS.items():
+        most = len(what.ring)
+        setups += [e.Setup(kit, 1, 0.25), e.Setup(kit, most, 0.6)]
+        if what.fills:
+            setups.append(e.Setup(kit, most, 0.4, "block"))
+    out["spacefill"] = {
+        "constants": {name: getattr(e, name) for name in ("PULL", "KELVIN_SURFACE", "WEAIRE_PHELAN_SURFACE")},
+        "solids": {name: asdict(solid) for name, solid in e.SOLIDS.items()},
+        "walls": e.walls(),
+        "setups": [
+            {"setup": asdict(s), "pieces": [asdict(piece) for piece in e.pieces(s)], "figures": asdict(e.figures(s))}
+            for s in setups
+        ],
+    }
+
+
+def _squid_cases(out: dict[str, Any]) -> None:
+    """The ring with two gaps: the page's start, the trick's ring, a grid with the sliders' ends, and the voltage along the field."""
+    e = squid_ring
+    rings = [e.Ring(), e.Ring(0.5, 1.0, 20.0), e.Ring(0.55, 1.0, 20.0)]
+    rings += [
+        e.Ring(b, a, i) for b in (0.0, 0.3, 0.9, 1.15, 2.31, 5.0) for a in (0.1, 1.0, 2.7, 4.0) for i in (1.0, 10.0, 19.5, 40.0)
+    ]
+    names = "PLANCK_J_S CHARGE_C FLUX_QUANTUM_WB GAP_UA SHUNT_OHM MILLIONTH_NT FIELD_NT AREA_MM2 BIAS_UA"
+    out["squid"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rings": [
+            {
+                "ring": asdict(r),
+                "figures": asdict(e.figures(r)),
+                "course": [[b, e.voltage_uv(r, b)] for b in (0.0, 0.45, 1.0, 3.33, 5.0)],
+            }
+            for r in rings
+        ],
+    }
+
+
+def _starspectrum_cases(out: dict[str, Any]) -> None:
+    """A star writes what it is made of: the page's start, the notes' Sun, the seven letters' stars and the sliders' ends, the figures
+    of each and every line's ready share."""
+    e = star_spectrum
+    stars = [e.Star(), e.Star(5777.0, 1.5)]
+    warm = (3000.0, 3300.0, 4500.0, 6500.0, 9000.0, 20000.0, 40000.0)
+    stars += [e.Star(t, p) for t in warm for p in (0.1, 20.0, 100.0)]
+    names = "ELECTRON_KG EV_J TEMPERATURE_K ELECTRON_PA CALCIUM_K HYDROGEN_RED HELIUM_YELLOW DARKENING VISIBLE CLASS_FROM_K HALVINGS"
+    out["starspectrum"] = {
+        "constants": {
+            **{name: getattr(e, name) for name in names.split()},
+            "ELEMENTS": {name: asdict(element) for name, element in e.ELEMENTS.items()},
+            "LINES": [asdict(line) for line in e.LINES],
+        },
+        "rows": [
+            {"star": asdict(s), "figures": asdict(e.figures(s)), "ready": [e.ready(line, s) for line in e.LINES]}
+            for s in stars
+        ],
+    }
+
+
+def _stpetersburg_cases(out: dict[str, Any]) -> None:
+    """What is this game worth?: some rows of games from a single one to a million, the first games' tosses, the share that pays a
+    stake back, and the worth of a game with banks and purses at their ends, at powers of two and in between."""
+    e = st_petersburg
+    names = "FIRST MOST_TOSSES MOST_GAMES STEPS STAKE_HIGH BANK_LOW BANK_HIGH WEALTH_LOW WEALTH_HIGH BUFFON WORLD BID"
+    rows = [(1713, 1), (1713, 2), (1713, 17), (1713, 4096), (0, 1000), (4_294_967_295, 777), (1714, 30_000)]
+    out["stpetersburg"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "tosses": [
+            {"seed": seed, "tosses": [e.tosses(seed, game) for game in range(1, 41)]}
+            for seed in (0, 1713, 4_294_967_295)
+        ],
+        "runs": [{"seed": seed, "games": games, "run": asdict(e.run(seed, games))} for seed, games in rows],
+        "covers": [{"stake": stake, "share": e.covers(stake)} for stake in (1, 2, 3, 4, 5, 20, 64, 65, 100)],
+        "banks": [
+            {"bank": bank, "value": e.bank_value(bank)} for bank in (10, 15.5, 16, 2048, 1e6, 2**30, e.WORLD, 1e14)
+        ],
+        "prices": [{"wealth": wealth, "price": e.price(wealth)} for wealth in (10, 63, 64, 1000, 12_345.6, 1e6, 1e9)],
+        "buffon": e.buffon_mean(),
+    }
+
+
+def _firstgirl_cases(out: dict[str, Any]) -> None:
+    """How many children until a girl?: villages under every rule from a single family to some thousands, the first families child by
+    child, and what endlessly many would come to at the sliders' ends and in between."""
+    e = stopping_rule
+    page = e.Setup()
+    villages = [page, replace(page, families=1), replace(page, seed=4_294_967_295, families=777, girl_pct=48.8)]
+    villages += [replace(page, rule=rule, families=3000, most=most) for rule in e.RULES for most in (2, 9, 20)]
+    names = "RULES MOST_LOW MOST_HIGH GIRL_LOW GIRL_HIGH MOST_FAMILIES STEPS ORDERS"
+    out["firstgirl"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "villages": [
+            {"setup": asdict(v), "first": [e.children(v, family) for family in range(1, 21)], "village": asdict(e.village(v))}
+            for v in villages
+        ],
+        "expected": [
+            {"rule": rule, "most": most, "girl_pct": pct, "shares": asdict(e.expected(rule, most, pct))}
+            for rule in e.RULES
+            for most in (2, 7, 12, 20)
+            for pct in (30.0, 48.8, 50.0, 70.0)
+        ],
+    }
+
+
+def _soapboat_cases(out: dict[str, Any]) -> None:
+    """The boat driven by soap: the page's start, camphor, the check's silicone boat, no difference at all, and the sliders' ends
+    together; each with its figures and six moments, the last the end of what is shown."""
+    e = soap_boat
+    page = e.Setup()
+    setups = [page, replace(page, fuel="camphor", drop_mn_m=1.1), replace(page, drop_mn_m=0.0)]
+    setups += [e.Setup("soap", 46.8, 4.5, 1.86, 0.93, 70.0), replace(page, width_cm=5.0), replace(page, draft_mm=1.0)]
+    boats = ((3.0, 1.0, 0.2), (12.0, 5.0, 3.0))
+    setups += [
+        e.Setup(fuel, drop, *boat, dish)
+        for fuel, drop, boat, dish in itertools.product(("soap", "camphor"), (0.1, 47.0), boats, e.DISH_CM)
+    ]
+    rows = []
+    for setup in setups:
+        run = e.track(setup)
+        moments = [[at, asdict(e.moment(setup, run, at))] for at in (0.0, 0.33, 2.0, 9.97, 21.2, 40.0)]
+        rows.append({"setup": asdict(setup), "figures": asdict(e.figures(setup, run)), "moments": moments})
+    names = "WATER_MN_M DENSITY_KG_M3 VISCOSITY_PA_S SKIN BOW SPREAD_CM2_S LEAVES_S STEP_S KEEP END_S"
+    names += " DROP_MN_M LENGTH_CM WIDTH_CM DRAFT_MM DISH_CM"
+    out["soapboat"] = {"constants": {name: getattr(e, name) for name in names.split()}, "runs": rows}
+
+
+def _ignition_cases(out: dict[str, Any]) -> None:
+    """Twelve volts make a spark: the page's start, the sliders' ends and between them, with their figures and the voltage at six
+    moments of the first swing; the current and the voltage while the coil fills."""
+    e = inductive_kick
+    names = "CLOSED_MS BREAK_US TURNS GAP_MM BATTERY_V HENRY OHM OWN_PF CAPACITOR_UF PLUG_PF AIR_KV_MM"
+    setups = [e.Setup(), e.Setup(break_us=239.0), e.Setup(break_us=241.0)]
+    setups += [
+        e.Setup(closed, slow, turns, gap)
+        for closed in (0.5, 5.0, 15.0)
+        for slow in (1.0, 150.0, 10_000.0)
+        for turns in (1.0, 60.0, 200.0)
+        for gap in (1.0, 10.0)
+    ]
+    rows = []
+    for s in setups:
+        f = e.figures(s)
+        moments = [share * f.swing_us for share in (0.0, 0.1, 0.35, 0.5, 0.8, 1.0)]
+        rows.append({"setup": asdict(s), "figures": asdict(f), "course": [[t, e.broken_v(s, t)] for t in moments]})
+    out["ignition"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": rows,
+        "filling": [[t, e.grown_a(t), e.filling_v(80.0, t)] for t in (0.0, 0.3, 4.0, 15.0)],
+    }
+
+
+def _ropewave_cases(out: dict[str, Any]) -> None:
+    """The wave at the rope's end: every end at the page's start and at the sliders' ends, each with the rope's height at
+    places on both ropes and at moments before, in and after the turn."""
+    e = rope_reflection
+    ropes = [(10.0, 100.0, 400.0, 0.15), (10.0, 200.0, 50.0, 0.12), (12.5, 100.0, 100.0, 0.15)]
+    ropes += [(5.0, 200.0, 5000.0, 0.1), (20.0, 50.0, 5.0, 0.2)]
+    setups = [e.Setup(end, *rope) for end in e.ENDS for rope in ropes]
+    rows = []
+    for setup in setups:
+        f = e.figures(setup)
+        moments = [share * f.home_s for share in (0.05, 0.4, 0.9, 1.0)] + [f.arrive_s + 0.3 * setup.flick_s]
+        rows.append(
+            {
+                "setup": asdict(setup),
+                "figures": asdict(f),
+                "heights": [
+                    [x, t, e.displacement_m(setup, x, t)] for x in (0.0, 1.95, 5.3, 6.0, 6.2, 8.0) for t in moments
+                ],
+                "waves": [[x, t, list(e.waves_m(setup, x, t))] for x in (1.95, 6.0, 7.5) for t in moments],
+            }
+        )
+    names = ("LENGTH_M", "HEIGHT_M", "ENDS", "BOUNDS")
+    out["ropewave"] = {"constants": {name: getattr(e, name) for name in names}, "rows": rows}
+
+
+def _ebbinghaus_cases(out: dict[str, Any]) -> None:
+    """Among giants: both rings at the page's start, the bounds, the checks' distances and where small circles change nothing, with
+    their figures; the two curves and what the people saw."""
+    e = ebbinghaus_circles
+    names = "DISC_DEG RING_DEG CIRCLES FITS GAPS_DEG MEASURED GAP_WIDTHS KNOL_FIGURES KNOL_MOST_PCT HAND_PEOPLE ROUNDS CHART_STEPS"
+    setups = [e.Setup(ring, gap) for ring in e.FITS for gap in (0.25, 0.6, 1.0, 1.25, 1.97, 2.0, 3.3, 4.0)]
+    out["ebbinghaus"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "setups": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "rings": [{"ring": r, "curve": e.by_gap(r), "people": [asdict(p) for p in e.measured(r)]} for r in e.FITS],
+        "turning_gap": e.turning_gap(),
+    }
+
+
+def _canedge_cases(out: dict[str, Any]) -> None:
+    """The can on its edge: each can empty, at the page's fillings, near the ends of its range and full, the lightest and the
+    heaviest shell, one that never stands; each on its edge, falling and lying."""
+    e = can_on_edge
+    setups = [e.Setup()]
+    setups += [e.Setup(can, ml) for can in e.CANS for ml in (0.0, 25.0, 31.0, 110.0, 217.0, 220.0, 330.0)]
+    setups += [e.Setup(can, 100.0, g) for can in e.CANS for g in e.SHELL_G]
+    setups += [e.Setup("500", 500.0), e.Setup("500", 130.5, 33.0)]
+    tilt = e.figures(setups[0]).lean_deg
+    names = "INCH_MM SIDE_IN STAND_IN NOSE_IN SHOULDER_IN PROFILE_IN DOME_IN DOME_RADIUS_IN CHIME_DEG PROFILE_DEG"
+    names += " NECK_IN NECK_RADIUS_IN CANS SLICES HALVINGS SHELL_G"
+    out["canedge"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "runs": [
+            {
+                "setup": asdict(s),
+                "figures": asdict(e.figures(s)),
+                "poses": [{"lean_deg": a, "pose": asdict(e.pose(s, a))} for a in (tilt, 61.0, 90.0)],
+            }
+            for s in setups
+        ],
+    }
+
+
+def _cdrainbow_cases(out: dict[str, Any]) -> None:
+    """The rainbow on the disc: the page's setting, its mirror image, the checks', a lamp and an eye that meet in the mirror, the tube
+    at both ends, and every slider's ends for the three discs; the figures, the light of some places and where the orders leave."""
+    e = cd_grating
+    page = e.Setup()
+    setups = [page, replace(page, place_mm=-40.0), replace(page, place_mm=10.0)]
+    setups += [replace(page, lamp_deg=5.0, place_mm=25.0)]
+    setups += [replace(page, disc="dvd", lamp_deg=60.0), replace(page, disc="bluray", lamp_deg=60.0, eye_deg=50.0)]
+    setups += [replace(page, lamp_deg=-20.0, eye_deg=33.0, tube_cm=cm) for cm in e.TUBE_CM]
+    setups += [e.Setup(d, *ends, 60.0, 58.0) for d in e.PITCH_NM for ends in itertools.product(e.LAMP_DEG, e.EYE_DEG)]
+    spots = [(x + 0.5, y + 0.5) for x in range(-55, 56, 11) for y in (-41, -8, 3, 14, 30, 47)]
+    spots += [(30.0, 0.0), (-50.0, 0.0)]
+    names = "PITCH_NM INNER_MM OUTER_MM LAMP_MM EYE_MM THICK_MM LAMP_KELVIN LAMP_DEG EYE_DEG TUBE_CM PLACE_MM SEEN_NM GREEN_NM EXPOSED_NM"
+    out["cdrainbow"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "spots": spots,
+        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s)), "light": e.glow(s, spots)} for s in setups],
+        "leaves": [
+            {"disc": d, "in_deg": a, "nm": nm, "order": m, "out_deg": e.leaves_deg(d, a, nm, m)}
+            for d, a, nm, m in itertools.product(e.PITCH_NM, (-50.0, 0.0, 27.0), (400.0, 640.0), (-2, 1, 3))
+        ],
+    }
+
+
+def _invisibleink_cases(out: dict[str, Any]) -> None:
+    """Writing that shows when warmed: the page's sheet, plain water, warm and cold ones and the bounds, each at moments from the
+    start to the end, and the colours from white to beyond the last measured one."""
+    e = lemon_ink
+    kept = [(180.0, 100.0), (180.0, 1.0), (100.0, 100.0), (150.0, 7.0), (220.0, 300.0)]
+    kept += zip(e.TEMPERATURE_C, e.HEAD_START, strict=True)
+    sheets = [e.Sheet(*warm, seconds) for warm in kept for seconds in (0.0, 1.0, 46.0, 4600.0, 1e6, 1e8)]
+    rows = [
+        {
+            "sheet": asdict(sheet),
+            "ink": e.browning(sheet, True),
+            "paper": e.browning(sheet, False),
+            "figures": asdict(e.figures(sheet)),
+        }
+        for sheet in sheets
+    ]
+    colours = [[delta, list(e.colour(delta))] for delta in (0.0, 2.5, 5.0, 12.0, 29.7, 44.0, 58.0, 59.0, 69.4)]
+    names = "GAS_J_MOLK KELVIN ENERGY_J_MOL MEASURED_C MOST STEEPNESS HALF_H SEEN STAGES"
+    names += " TEMPERATURE_C HEAD_START SECONDS"
+    constants = {name: getattr(e, name) for name in names.split()}
+    out["invisibleink"] = {"constants": constants, "rows": rows, "colours": colours}
+
+
+def _thirdtone_cases(out: dict[str, Any]) -> None:
+    """The third tone: pure, piano's and wide intervals, unison, beats, the octave and near it, the flutes changed about, for the
+    three lines and three levels; the figures and the sound at four moments."""
+    e = difference_tone
+    pairs = [(880.0, 1100.0), (880.0, 880 * 2 ** (1 / 3)), (1000.0, 1200.0), (1000.0, 1500.0)]
+    pairs += [(880.0, 880.0), (880.0, 920.0), (880.0, 1760.0), (880.0, 1740.0)]
+    pairs += [(1000.0, 800.0), (400.0, 2080.0), (1040.0, 400.0)]
+    rows = []
+    bends = ("straight", "one_side", "both_sides")
+    for (first, second), bend, level in itertools.product(pairs, bends, (40.0, 80.0, 100.0)):
+        setup = e.Setup(first, second, level, bend)
+        moments = [[ms, asdict(e.moment(setup, ms))] for ms in (0.0, 0.7, 3.3, 14.9)]
+        rows.append({"setup": asdict(setup), "figures": asdict(e.figures(setup)), "moments": moments})
+    names = "FIRST_HZ SECOND_HZ LEVEL_DB FULL_DB ONE_SIDE_SHARE BOTH_SIDES_SHARE MEASURED_SHARE SLOW_HZ"
+    levels = [[bend, db, e.third_level_db(bend, db)] for bend in bends[1:] for db in (40.0, 71.5, 100.0)]
+    out["thirdtone"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": rows,
+        "levels": levels,
+    }
+
+
+def _spacethrow_cases(out: dict[str, Any]) -> None:
+    """Throwing to get about: the page's start, the wrong way, NASA's drift with ten tools, no drift, a throw that just cancels
+    it, home before all is thrown, too late, and the bounds' corners; each with its figures and places on the way."""
+    e = space_throw
+    page = e.Setup()
+    setups = [
+        page,
+        replace(page, way="towards"),
+        replace(page, drift_m_s=0.76, tools=10),
+        replace(page, drift_m_s=0.0),
+        e.Setup(astronaut_kg=90.0, tool_kg=10.0, tools=1, throw_m_s=5.0, drift_m_s=0.5, gap_m=10.0),
+        e.Setup(astronaut_kg=80.0, tool_kg=20.0, tools=10, throw_m_s=10.0, drift_m_s=0.0, gap_m=5.0),
+        e.Setup(astronaut_kg=300.0, tool_kg=0.5, tools=1, throw_m_s=1.0, drift_m_s=0.0, gap_m=200.0),
+        e.Setup(astronaut_kg=300.0, tool_kg=0.5, tools=10, throw_m_s=1.0, drift_m_s=0.8, gap_m=200.0, way="towards"),
+    ]
+    runs = []
+    for s in setups:
+        f = e.figures(s)
+        places = [[t, asdict(e.place(s, t))] for t in (0.0, 4.0, 10.0, 17.5, 0.8 * f.run_s, f.run_s)]
+        runs.append({"setup": asdict(s), "figures": asdict(f), "places": places})
+    names = "ASTRONAUT_KG TOOL_KG TOOLS THROW_M_S DRIFT_M_S GAP_M THROW_EVERY_S AIR_S WATCH_S STILL_M_S"
+    out["spacethrow"] = {"constants": {name: getattr(e, name) for name in names.split()}, "runs": runs}
+
+
+def _upwelling_cases(out: dict[str, Any]) -> None:
+    """The wind along the coast: the page's coast, both turned winds, a coast in the north and the sliders' ends, each before
+    the wind, on the way, late and at the last day; the layer's profile, where the water went, and the spiral."""
+    e = ekman_transport
+    names = "OMEGA_RAD_S AIR_KG_M3 WATER_KG_M3 REDUCED_G REACH DAY_S KM_M"
+    names += " WIND_M_S LATITUDE_DEG LAYER_M MOST_DAYS FARTHEST_KM HALVINGS"
+    coasts = [
+        e.Coast(*values)
+        for values in (
+            *((6.5, -15.0, 50.0), (-6.5, -15.0, 50.0), (-6.5, 37.0, 50.0), (5.9, 37.0, 33.0)),
+            *((12.0, -10.0, 20.0), (3.0, -60.0, 100.0), (-3.0, -10.0, 20.0), (-12.0, 60.0, 100.0)),
+        )
+    ]
+    places = (0.0, 7.5, 60.0, 150.0)
+    out["upwelling"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "coasts": [
+            {
+                "coast": asdict(coast),
+                "moments": [
+                    {
+                        "days": days,
+                        "figures": asdict(e.figures(coast, days)),
+                        "layer": [[km, e.layer_m(coast, days, km)] for km in places],
+                        "water": [[km, e.water_km(coast, days, km)] for km in places],
+                    }
+                    for days in (0.0, 5.0, 17.3, 40.0)
+                ],
+            }
+            for coast in coasts
+        ],
+        "spiral": [[depth, list(e.spiral(depth))] for depth in (0.0, 0.1, 0.45, 1.0, 2.0)],
+    }
+
+
+def _smog_cases(out: dict[str, Any]) -> None:
+    """The park and the street: night, dawn, morning, midday and the last hour, with no exhaust and with much, little and much of the
+    region's oxidant, no sunshine, some and all."""
+    e = ozone_smog
+    rows = [
+        {"smog": asdict(smog), "figures": asdict(e.figures(smog))}
+        for hour in (0.0, 4.2, 9.3, 12.0, 24.0)
+        for nox in (0.0, 25.0, 80.0, 1000.0)
+        for region in (1.0, 60.0, 300.0)
+        for sun in (0.0, 0.225, 1.0)
+        for smog in (e.Smog(hour, nox, region, sun),)
+    ]
+    names = "RATE_CM3_S RATE_K AIR_K AIR_PA BOLTZMANN_J_K SPLIT_B1 SPLIT_B2 CLEAR_W_M2 CLEAR_HAZE LATITUDE_DEG DECLINATION_DEG LOCAL_SHARE"
+    names += " PARK_NOX_PPB HOUR NOX_PPB OX_PPB SUN RATE_PPB_S"
+    out["smog"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
+
+
+def _photochrom_cases(out: dict[str, Any]) -> None:
+    """The lens that darkens: the page's, the bounds' corners, windows and none, warm and cold, clear, half and wholly open at the start,
+    each at five moments."""
+    e = photochromic_lens
+    rows = [
+        {"lens": asdict(lens), "figures": asdict(e.figures(lens))}
+        for celsius in (*e.TEMPERATURE_C, -10.0, 6.0, 21.0, 35.0)
+        for uv in (0.0, 0.0075, 0.1122, 0.25, 1.0)
+        for start in (0.0, 0.5, 1.0)
+        for seconds in (0.0, 3.3, 60.0, 900.0, 86_400.0)
+        for lens in (e.Lens(celsius, uv, seconds, start),)
+    ]
+    names = "KELVIN WARM_C HALF_WARM_S COLD_C HALF_COLD_S SUN_COOL_C DENSITY_COOL SUN_HOT_C DENSITY_HOT CLEAR WARMTH_K LESS_UV"
+    names += " OPENING_PER_S DENSITY_ALL TEMPERATURE_C UV SECONDS"
+    out["photochrom"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
+
+
+def _wallrider_cases(out: dict[str, Any]) -> None:
+    """The rider on the wall: the page's start, a tenth of a km/h on either side of the least speed, sliding, the record's ride,
+    all the mass at the wall, and the bounds' corners."""
+    e = wall_of_death
+    page = e.Setup()
+    setups = [
+        page,
+        replace(page, speed_kmh=31.7),
+        replace(page, speed_kmh=31.8),
+        replace(page, speed_kmh=25.0),
+        replace(page, speed_kmh=125.8, diameter_m=37.5),
+        replace(page, height_m=0.0),
+        e.Setup(speed_kmh=10.0, diameter_m=40.0, grip=0.3, height_m=0.9),
+        e.Setup(speed_kmh=130.0, diameter_m=6.0, grip=1.2, height_m=0.9),
+        e.Setup(speed_kmh=130.0, diameter_m=40.0, grip=0.3, height_m=0.0),
+        e.Setup(speed_kmh=47.3, diameter_m=13.5, grip=0.55, height_m=0.45),
+    ]
+    out["wallrider"] = {
+        "constants": {"G": e.G, "WAY_M": e.WAY_M, "HALVINGS": e.HALVINGS},
+        "runs": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+    }
+
+
+def _packets_cases(out: dict[str, Any]) -> None:
+    """The picture in pieces: the page's start, one piece at a time, no loss by chance, the most loss, other seeds, and lines cut
+    before and during the sending; the state every ``every`` ms."""
+    e = packet_routing
+    page = e.Setup()
+    runs: list[tuple[Any, tuple[int, ...], dict[int, int], int, int]] = [
+        (page, (), {}, 110, 1_000),
+        (replace(page, loss_percent=0.0), (), {}, 130, 1_000),
+        (replace(page, loss_percent=0.0, most=1), (), {}, 2_300, 7_000),
+        (e.Setup(loss_percent=20.0, most=64, seed=999_999), (), {}, 1_300, 8_000),
+        (e.Setup(loss_percent=5.0, most=20, seed=12), (2,), {}, 390, 3_000),
+        (page, (1, 2), {}, 550, 2_000),
+        (page, (), {160: 1, 230: 5, 300: 2, 900: 1}, 130, 3_000),
+        (page, (), {200: 3, 260: 8, 420: 7, 1_000: 7}, 130, 3_000),
+    ]
+    without = ("setup", "history", "answered", "arrived", "losses")
+    rows = []
+    for setup, cut, cuts, every, until in runs:
+        state = e.begin(setup, cut)
+        shots = []
+        while state.time < until and not e.finished(state):
+            if state.time in cuts:
+                e.toggle(state, cuts[state.time])
+            e.advance(state, 1)
+            if state.time % every == 0:
+                shot = {k: v for k, v in asdict(state).items() if k not in without}
+                shots.append(shot | {"under_way": [[k, *v] for k, v in sorted(state.under_way.items())]})
+        end = {name: getattr(state, name) for name in ("time", "sent", "twice", "whole_ms", "answered", "arrived")}
+        end |= {"losses": [asdict(x) for x in state.losses], "history": state.history}
+        cuts_at = [[ms, line] for ms, line in cuts.items()]
+        rows.append({"setup": asdict(setup), "cut": cut, "toggles": cuts_at, "until": until, "shots": shots, "end": end})
+    names = "PIECES SENDER RECEIVER LINES WAITING TIMEOUT_MS LATER"
+    out["packets"] = {
+        "constants": {n: getattr(e, n) for n in names.split()},
+        "runs": rows,
+        "odds": [[p, asdict(e.odds(replace(page, loss_percent=p)))] for p in (0.0, 0.5, 2.0, 20.0)],
+    }
+
+
+def _antikythera_cases(out: dict[str, Any]) -> None:
+    """The gears that know eclipses: the start, one Metonic cycle, one Saros, a tooth more and one fewer, even axles, the sliders'
+    ends; the signs of the Saros dial; the machine's and the Moon's unevenness round a month."""
+    e = gear_train_calendar
+    names = "MOON_TRAIN LAST_WHEEL APOGEE_TRAIN SAROS_TRAIN PIN_MM YEAR_D SYNODIC_D CENTRE_ARCSEC SAROS_MONTHS "
+    names += "SAROS_TURNS MONTH_UNITS ECLIPSE_YEAR_UNITS FULL_AT NEW_AT NODES NEAR NEAR_SOUTH EARLY"
+    setups = [
+        e.Setup(),
+        e.Setup(0, 0.0),
+        e.Setup(19, 0.0),
+        e.Setup(18, 11.0),
+        e.Setup(1, 0.0, 128),
+        e.Setup(1, 0.0, 126, 0.0),
+        e.Setup(219, 200.5, 127, 2.0),
+        e.Setup(500, 366.0, 134, 0.7),
+        e.Setup(37, 123.4, 120, 1.6),
+    ]
+    out["antikythera"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "runs": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "glyphs": [asdict(sign) for sign in e.glyphs()],
+        "wobble": [[deg, e.wobble_deg(deg, 1.1), e.moon_wobble_deg(deg)] for deg in range(10, 360, 25)],
+    }
+
+
+def _chaosgame_cases(out: dict[str, Any]) -> None:
+    """The chaos game: every polygon by every way of finding a corner, its copies touching, overlapping and apart, few jumps and
+    many; the last twenty places of each, the figures, and the fern's last fifty points."""
+    e = chaos_game
+    setups = [e.Setup()]
+    for sides in range(e.SIDES[0], e.SIDES[1] + 1):
+        touch = e.figures(e.Setup(sides)).touch_share
+        for seed, draw in enumerate(e.DRAWS, start=sides):
+            setups += [
+                e.Setup(sides, touch, draw, 1, seed),
+                e.Setup(sides, 0.4, draw, 12, seed),
+                e.Setup(sides, touch, draw, 1500, 2**32 - seed),
+                e.Setup(sides, 0.75, draw, 1500, seed),
+            ]
+    setups.append(e.Setup(points=e.POINTS[1]))
+    grown = e.fern(2000, 1)
+    out["chaosgame"] = {
+        "constants": {name: getattr(e, name) for name in ("SIDES", "SHARE", "POINTS", "DRAWS", "DEPTH", "NEAR", "FERN")},
+        "corners": [{"sides": sides, "at": e.corners(sides)} for sides in range(e.SIDES[0], e.SIDES[1] + 1)],
+        "setups": [
+            {"setup": asdict(s), "last": [asdict(jump) for jump in e.jumps(s)[-20:]], "figures": asdict(e.figures(s))}
+            for s in setups
+        ],
+        "fern": {"points": 2000, "seed": 1, "last": [asdict(jump) for jump in grown[-50:]]},
+    }
+
+
+def _expandingspace_cases(out: dict[str, Any]) -> None:
+    """The stars that were too faint: matter alone, empty, dark energy alone, both, the bends to either side and growth that neither
+    slows nor speeds up; the points, the allowed universes, the best without a bend, and times back and ahead."""
+    e = supernova_expansion
+    mixtures = ((1.0, 0.0), (0.0, 0.0), (0.0, 1.0), (1.0, 1.0), (0.3, 0.7), (0.3, 0.0), (0.5, 0.25), (0.01, 0.99), (0.2, 0.56))
+    setups = [e.Setup(matter, dark, point) for matter, dark in mixtures for point in (0, 24, 30)]
+    out["expandingspace"] = {
+        "constants": {name: getattr(e, name) for name in ("MATTER", "DARK", "ALLOWED", "HARDLY", "ROUNDING")},
+        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "gaps": [{"matter": matter, "dark": dark, "gaps": e.gaps(matter, dark)} for matter, dark in mixtures],
+        "measured": [asdict(seen) for seen in e.measured()],
+        "spans": [{"above": above, "spans": [asdict(span) for span in e.spans(above)]} for above in (e.ALLOWED, e.HARDLY)],
+        "best_flat": e.best_flat(),
+        "ago": [[z, m, d, e.ago_gyr(z, m, d)] for z in (-0.6, 1.0, 49.0) for m, d in ((1.0, 0.0), (0.3, 0.7))],
+    }
+
+
+def _bombtest_cases(out: dict[str, Any]) -> None:
+    """The sensor that noticed nothing: two splitters to fifty, without a loss to the largest, the sensor in the way and nothing; how
+    the photons end, their way from splitter to splitter, and the first two hundred of one seed."""
+    e = quantum_bomb
+    setups = [e.Setup(way, n, loss) for way in e.WAYS for n in (2, 3, 6, 20) for loss in (0.0, 5.0)]
+    ends = (("sensor", 2, 0.5), ("sensor", 6, 10.0), ("sensor", 50, 0.0), ("empty", 50, 10.0))
+    setups += [e.Setup(way, n, loss) for way, n, loss in ends]
+    names = "WAYS SPLITTERS LOSS_PCT PHOTONS ROUNDING"
+    out["bombtest"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [
+            {
+                "setup": asdict(s),
+                "figures": asdict(e.figures(s)),
+                "course": asdict(e.course(s)),
+                "fates": " ".join(f"{fate.end[0]}{fate.splitter}" for fate in e.fates(s, 7)[:200]),
+            }
+            for s in setups
+        ],
+    }
+
+
+def _topspin_cases(out: dict[str, Any]) -> None:
+    """The ball that drops into the court: the page's shot, without spin, backspin, the harder one, into the net and short of it,
+    grass, no angle that lands in, and every slider at its ends; each with its figures and the way on from the bounce."""
+    e = topspin_drop
+    names = (
+        "BALL_KG RADIUS_M AIR_KG_M3 NET_M COURT_M NET_HIGH_M DRAG_PLAIN GRIP SHARE STEP_S SOUGHT_DEG HALVINGS SPEED_M_S "
+        "SPIN_REV_S ANGLE_DEG HEIGHT_M"
+    )
+    page = e.Stroke()
+    strokes = [page, replace(page, spin_rev_s=0.0), replace(page, spin_rev_s=-20.0), replace(page, court="grass")]
+    strokes += [e.Stroke(40.0, 50.0, 7.0), e.Stroke(30.0, 20.0, 0.0), e.Stroke(30.0, 40.0, 5.0)]
+    strokes += [e.Stroke(25.0, 10.0, -5.0, 0.3), e.Stroke(45.0, 0.0, 3.0, 0.3, "grass")]
+    strokes += [e.Stroke(45.0, 50.0, 25.0, 2.0), e.Stroke(25.0, 50.0, 25.0, 0.3)]
+    rows = []
+    for stroke in strokes:
+        edge = e.edge_m_s(stroke.spin_rev_s)
+        way = e.fly(e.struck(stroke.speed_m_s, stroke.angle_deg, stroke.height_m), edge)
+        on = e.rebound(stroke, way[-1])
+        rows.append(
+            {
+                "stroke": asdict(stroke),
+                "figures": asdict(e.figures(stroke)),
+                "ways": [{"count": len(w), "some": [asdict(m) for m in (*w[::20], w[-1])]} for w in (way, on)],
+            }
+        )
+    out["topspin"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
+
+
+def _goldenratio_cases(out: dict[str, Any]) -> None:
+    """The golden ratio: all three things at tolerances from end to end and for every ratio looked for, few and many sticks, other draws
+    and other pairs shown; the pentagram's points; and the chance of one pair."""
+    e = golden_ratio
+    page = e.Setup()
+    fine = (0.01, 0.4, 2.0, 10.0)
+    setups = [
+        e.Setup(thing, target=target, tolerance_pct=t) for thing in e.THINGS for target in e.TARGETS for t in fine
+    ]
+    setups += [e.Setup("sticks", sticks, seed) for sticks in (2, 3, 20) for seed in (0, 1, 9999)]
+    setups += [replace(page, first=3, second=2), e.Setup("parthenon", first=13, second=4)]
+    names = "TARGETS FOOT_M LEVELS_FT WIDTHS_FT STICKS_MIN STICKS_MAX TOLERANCE_MIN TOLERANCE_MAX SEED_MAX"
+    out["goldenratio"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "pentagram": e.pentagram(),
+        "chances": [(target, t, e.chance(target, t)) for target in e.TARGETS for t in fine],
+    }
+
+
+def _marsday_cases(out: dict[str, Any]) -> None:
+    """A day 40 minutes longer: the start, the clocks half a turn apart, a shift by day, the sliders' ends, other offices; the clocks at
+    the landings, on both sides of a leap second and later."""
+    e = mars_time
+    names = "DAY_S SOL_D EPOCH_JD EPOCH_SOLS EPOCH_SHIFT UNIX_JD LEAPS LAST_UNIX FIRST_SOL LAST_SOL LONGEST_H NIGHT_FROM_H NIGHT_TO_H "
+    names += "BODY_DAY_H"
+    setups = [
+        e.Setup(),
+        e.Setup(1),
+        e.Setup(44),
+        e.Setup(53, 10.5, 12.0),
+        e.Setup(62, 0.0, 1.0),
+        e.Setup(80, 24.0, 12.0, 14.0),
+        e.Setup(33, 7.25, 9.5, 5.5),
+        e.Setup(12, 20.0, 12.0, -12.0),
+    ]
+    landers = {name.upper(): at for name, at in e.LANDERS.items()}
+    moments = [915148800.0, 1073137591.0, 1344230277.0, 1483228799.0, 1483228800.0, 1613681040.0, 1798286400.0, 4102444800.0]
+    out["marsday"] = {
+        "constants": {name: getattr(e, name) for name in names.split()} | {name: asdict(at) for name, at in landers.items()},
+        "runs": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "clocks": [
+            {"unix_s": moment, "lander": asdict(at), "shows": asdict(e.lander_clock(moment, at))}
+            for moment in moments
+            for at in landers.values()
+        ],
+    }
+
+
+def _chimneyspiral_cases(out: dict[str, Any]) -> None:
+    """The chimney in the wind: the page's start, both sides of the lock, two swings possible, each slider's ends and the check
+    cases' settings; the time loop from rest and out of a wide swing, a frame and a minute long."""
+    e = vortex_lock_in
+    names = "DIAMETER_M WALL_M STEEL_KG_M3 MASS_KG_M STEEL_BEAT AIR_KG_M3 STROUHAL LIFT DRAG COUPLING GROWTH CALM STEP_S"
+    names += " HALVINGS BOUNDS BEND_PUSH BEND_PULL LEAST_BAND_M_S"
+    page = e.Setup()
+    setups = [page, e.Setup(3.2), e.Setup(3.6), e.Setup(3.1), e.Setup(3.7), e.Setup(1.0), e.Setup(4.5)]
+    setups += [replace(page, spiral_pct=share) for share in (5.0, 30.0, 50.0)]
+    setups += [replace(page, decrement=damping) for damping in (0.012, 0.1)]
+    setups += [e.Setup(3.6, 0.0, 0.012), e.Setup(4.29, 50.0, 0.1, 16.0), e.Setup(1.8, 20.0, 0.05, 25.0)]
+    wide = (0.05, -0.1, 1.2, 9.0)
+    out["chimneyspiral"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [
+            {
+                "setup": asdict(s),
+                "figures": asdict(e.figures(s)),
+                "runs": [
+                    {"state": state, "seconds": t, "after": after, "reach_mm": e.reach_mm(s, after)}
+                    for state in (e.CALM, wide)
+                    for t in (0.0, 0.016, 7.3)
+                    for after in (e.advance(s, state, t),)
+                ],
+            }
+            for s in setups
+        ],
+    }
+
+
+def _coolingtower_cases(out: dict[str, Any]) -> None:
+    """Two thirds for the cooling tower: the three plants, a perfect machine, the river, and the bounds; and the price of heat."""
+    e = carnot_limit
+    page = e.Setup()
+    setups = [e.plant(name, page) for name in e.PLANTS]
+    setups += [replace(page, share=1.0), replace(page, cold_c=100.0), replace(page, cooling="river", river_m3_s=265.0)]
+    ends = zip(e.HEAT_MW, e.HOT_C, e.COLD_C, e.SHARE, e.RIVER_M3_S, strict=True)
+    setups += [e.Setup(heat, hot, cold, share, "river", river) for heat, hot, cold, share, river in ends]
+    names = "ZERO_C LATENT_J_KG WATER_J_M3_K EVAPORATED PLANTS SUPPLY_C HEAT_MW HOT_C COLD_C SHARE RIVER_M3_S"
+    out["coolingtower"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "plants": [[name, asdict(e.plant(name, page))] for name in e.PLANTS],
+        "prices": [[c, e.heat_price(page, c)] for c in (22.0, *e.SUPPLY_C)],
+    }
+
+
+def _countatoms_cases(out: dict[str, Any]) -> None:
+    """How one counts atoms: the page's start, the best readings, the second sphere, the zoom's end and the bounds; the other ways."""
+    e = avogadro_count
+    page = e.Setup()
+    best = replace(page, diameter_off_nm=0.5)
+    setups = [page, best, replace(best, spacing_off_fm=1.0, zoom=4.1), replace(best, diameter_mm=93.70152626, zoom=8.2)]
+    ends = (e.DIAMETER_MM, e.DIAMETER_OFF_NM, e.SPACING_OFF_FM, e.ZOOM)
+    setups += [e.Setup(*(pair[k] for pair in ends)) for k in (0, 1)]
+    names = "SPACING_PM DENSITY_KG_M3 MOLAR_G_MOL ATOMS_A_BOX TODAY_E23 WIDEST_NM DIAMETER_MM DIAMETER_OFF_NM SPACING_OFF_FM ZOOM"
+    names += " WAYS SPHERES BALANCES MOLAR_PLANCK_E10"
+    out["countatoms"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "modern": [asdict(row) for row in e.modern()],
+    }
+
+
+def _cablestay_cases(out: dict[str, Any]) -> None:
+    """The bridge on slanting cables: the page's start, the harp and one between, half built, the sliders' ends and the bounds."""
+    e = cable_stayed
+    page = e.Setup()
+    setups = [page, replace(page, spread=1.0), replace(page, spread=0.35, built=3), replace(page, cables=3, built=1)]
+    setups += [e.Setup(300.0, 20.0, 12, 12, 1.0), e.Setup(50.0, 120.0, 12, 5), e.Setup(10.0, 5.0, 1, 1), e.Setup(1e3, 1e3, 40, 40)]
+    names = "ROAD_KN_M STRESS_KPA STEEL_KN_M3 TONNE_KN SPAN_TO_HEIGHT ARM_M HEIGHT_M CABLES"
+    out["cablestay"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s)), "stays": [asdict(one) for one in e.stays(s)]} for s in setups],
+    }
+
+
+def _overshootdot_cases(out: dict[str, Any]) -> None:
+    """The dot that runs on: the page's start, the bounds' corners and the study's ends with their figures; the laboratory's
+    times, some runs with the model's answers and their means, and how long the dot is seen."""
+    e = representational_momentum
+    page = e.Setup()
+    seat = 45 / 47.3
+    setups = [
+        page,
+        *(replace(page, speed_pct_s=v) for v in (*e.SPEED_PCT_S, *e.RUN_SPEEDS)),
+        *(replace(page, widths_away=n, speed_pct_s=v) for n in (*e.WIDTHS_AWAY, seat) for v in (3.0, 35.7, 124.99, 130.0)),
+        *(replace(page, run_on_ms=ms) for ms in e.RUN_ON_MS),
+    ]
+    runs = []
+    for seed, setup in ((1, page), (2, page), (3, replace(page, scatter_pct=0.0)), (4, replace(page, run_on_ms=60.0, scatter_pct=3.0))):
+        passes = e.plan(seed)
+        pointed = e.answers(setup, passes, seed)
+        shifts = [e.shift_pct(p.heading, p.end_pct, at) for p, at in zip(passes, pointed, strict=True)]
+        means = [asdict(e.tally(shifts)), asdict(e.tally(shifts[:4]))]
+        plan = [asdict(p) for p in passes]
+        runs.append({"seed": seed, "setup": asdict(setup), "plan": plan, "pointed": pointed, "shifts": shifts, "means": means})
+    names = "WIDTHS_AWAY SPEED_PCT_S RUN_ON_MS SCATTER_PCT RUN_SPEEDS REPEATS WAY_PCT ENDS_PCT BEFORE_MS AFTER_MS LABORATORY"
+    out["overshootdot"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "setups": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "laboratory": [asdict(m) for m in e.laboratory()],
+        "runs": runs,
+        "ways": [[v, e.way_ms(e.WAY_PCT, v)] for v in e.RUN_SPEEDS],
+    }
+
+
+def _sunsetlate_cases(out: dict[str, Any]) -> None:
+    """The Sun that has already set: the page's start, the bounds' corners and the days near the polar circle without one sunset or
+    the other; each with its figures and, at some heights, where the Sun is seen, the lift there and the time since it truly set."""
+    e = horizon_refraction
+    setups = [
+        e.Setup(),
+        e.Setup(latitude_deg=0.0, air_c=-40.0),
+        e.Setup(latitude_deg=60.0, season="summer", air_c=30.0),
+        *(e.Setup(latitude_deg=at, season=day) for at in (65.0, 66.0, 67.0, 70.0) for day in ("summer", "winter")),
+    ]
+    heights = (24.0, 0.0, -16.0, -18.5, -45.0, -60.0)
+    out["sunsetlate"] = {
+        "constants": {name: getattr(e, name) for name in ("LATITUDE_DEG", "AIR_C", "FROM_ARCMIN", "TO_ARCMIN")},
+        "runs": [
+            {
+                "setup": asdict(s),
+                "figures": asdict(e.figures(s)),
+                "heights": [[h, e.seen_arcmin(h, s.air_c), e.lift_arcmin(h, s.air_c), e.since_min(s, h)] for h in heights],
+            }
+            for s in setups
+        ],
+    }
+
+
+def _gaslimits_cases(out: dict[str, Any]) -> None:
+    """When a gas will light: every gas too thin, at its limits, between them and too rich, in the smallest, the page's and the
+    largest room; and shares aired out."""
+    e = flammability_limits
+    setups = [e.Setup()]
+    for name, gas in e.GASES.items():
+        shares = (0.1, gas.lower_pct / e.SMELL_PART, gas.lower_pct, 5.7, gas.upper_pct, 33.3, 90.0)
+        setups += [e.Setup(name, share, room) for share in shares for room in (10.0, 40.0, 200.0)]
+    names = "AIR_PER_OXYGEN LOWER_OF_EXACT UPPER_OF_ROOT SMELL_PART SHARE_PCT ROOM_M3"
+    out["gaslimits"] = {
+        "constants": {name: getattr(e, name) for name in names.split()}
+        | {"GASES": {name: asdict(gas) for name, gas in e.GASES.items()}},
+        "runs": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "aired": [
+            [share, rooms, e.aired_pct(share, rooms)] for share in (0.1, 20.0, 90.0) for rooms in (0.0, 0.5, 3.0)
+        ],
+    }
+
+
+def _faintsmell_cases(out: dict[str, Any]) -> None:
+    """One in a hundred billion: every substance at the page's start, thick, thin and at the rooms' ends; the ladder of the seven."""
+    e = odour_threshold
+    names = "TABLE_K WATER_G_L WATER_G_MOL SNIFF_L SIP_L BOTTLE_L FEWEST MOST_TENTHS ROOM_M3"
+    settings = ((4.0, 50.0), (0.0, 10.0), (12.0, 1000.0), (5.96, 50.0), (8.8, 137.0))
+    setups = [e.Setup(name, tenths, room) for name in e.SUBSTANCES for tenths, room in settings]
+    out["faintsmell"] = {
+        "constants": {name: getattr(e, name) for name in names.split()}
+        | {"SUBSTANCES": {name: asdict(what) for name, what in e.SUBSTANCES.items()}},
+        "runs": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "rungs": [asdict(rung) for rung in e.rungs()],
+    }
+
+
+def _fleajump_cases(out: dict[str, Any]) -> None:
+    """The flea that draws a spring: the page's start, no air, straight up, a push that needs no spring, a spring that is not
+    loaded in time, and the bounds' corners; each with its figures, of the flights' steps every twentieth."""
+    e = flea_jump
+    page = e.Setup()
+    ends = zip(e.SPEED_M_S, e.PUSH_MM, e.LOAD_MS, e.MUSCLE_W_KG, e.SHARE, e.ANGLE_DEG, e.MASS_MG, strict=True)
+    setups = [
+        page,
+        replace(page, air=False),
+        replace(page, angle_deg=90.0),
+        replace(page, push_mm=10.0),
+        replace(page, load_ms=10.0),
+        replace(page, speed_m_s=1.85, mass_mg=0.4),
+        *(e.Setup(*end) for end in ends),
+    ]
+    rows = []
+    for s in setups:
+        figures = asdict(e.figures(s))
+        for who in ("spring", "muscle"):
+            figures[who]["path"] = figures[who]["path"][::20]
+        rows.append({"setup": asdict(s), "figures": figures})
+    names = "SPEED_M_S PUSH_MM LOAD_MS MUSCLE_W_KG SHARE ANGLE_DEG MASS_MG"
+    out["fleajump"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
+
+
+def _smallworld_cases(out: dict[str, Any]) -> None:
+    """Six handshakes round the world: towns of every size with none, some and all links moved, what they measure and a way through
+    each; two curves; the paper's two rules and the letters."""
+    e = small_world
+    names = "PEOPLE FRIENDS CHAINS WORLD WORLD_FRIENDS"
+    setups = [(100, 4, 0, 50, 5), (100, 4, 1, 50, 5), (100, 4, 10, 50, 5), (100, 4, 200, 1, 5), (20, 4, 2, 10, 0), (20, 6, 60, 19, 7)]
+    setups += [(20, 10, 33, 7, 4_294_967_295), (100, 6, 40, 73, 2), (100, 10, 500, 99, 1), (500, 4, 25, 250, 3), (500, 10, 250, 11, 5)]
+
+    def answer(people: int, friends: int, moved: int, other: int, seed: int) -> dict[str, Any]:
+        plan = e.moves(people, friends, seed)
+        known = e.town(people, plan, moved)
+        last = [list(move) for move in plan[-3:]]
+        return {"last": last, "net": asdict(e.measure(known)), "way": e.way(known, 0, other), "far": e.handshakes(known, other)}
+
+    out["smallworld"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "towns": [{"setup": list(setup), **answer(*setup)} for setup in setups],
+        "curves": [{"town": list(town), "rows": e.curve(town[0], e.moves(*town))} for town in ((100, 4, 5), (20, 6, 3))],
+        "rules": [[n, k, e.ring_rule(n, k), e.random_rule(n, k)] for n, k in ((100, 4), (500, 10), (e.WORLD, e.WORLD_FRIENDS))],
+        "letters": e.letters(),
+    }
+
+
+def _chandler_cases(out: dict[str, Any]) -> None:
+    """The pole goes for a walk: the page's start, a rigid Earth, a round of almost a year, each slider's ends, one swing alone and none;
+    the pole at the path's ends and between; the measured path."""
+    e = chandler_wobble
+    names = "MAS_M FIRST_YEAR LAST_YEAR STEP_Y MOST_YIELDING_PCT MOST_CHANDLER_M MOST_YEARLY_M"
+    setups = [e.Setup(), e.Setup(0.0), e.Setup(17.0), e.Setup(29.5), e.Setup(50.0, 8.0, 4.0), e.Setup(12.3, 2.0, 2.0)]
+    setups += [e.Setup(chandler_m=0.0), e.Setup(yearly_m=0.0), e.Setup(30.0, 0.0, 0.0)]
+    out["chandler"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [
+            {
+                "setup": asdict(s),
+                "figures": asdict(e.figures(s)),
+                "places": [[year, asdict(e.pole(s, year))] for year in (1985.0, 1990.47, 1999.97, 2005.0)],
+            }
+            for s in setups
+        ],
+        "measured": [asdict(place) for place in e.measured()],
+    }
+
+
+def _vocalfolds_cases(out: dict[str, Any]) -> None:
+    """The vocal folds: the page's start, a high voice, a wide gap, the sliders' ends, too little breath and locked edges; of each
+    the settled swing at every twelfth part, its overtones and the figures; and the folds stepped on from the push."""
+    e = vocal_folds
+    throats = [e.Throat(), e.Throat(8.0, 1.57), e.Throat(3.0), e.Throat(8.0, 1.0, 1.1), e.Throat(8.0, 1.0, 1.3)]
+    throats += [e.Throat(edges="locked"), e.Throat(1.0, 0.6, 0.1), e.Throat(16.0, 0.6, 3.0), e.Throat(16.0, 2.5, 0.1)]
+    names = "START_CM PRESSURE_CM TENSION GAP_MM LOWER_G UPPER_G LOWER_SPRING UPPER_SPRING JOINT_SPRING FRICTION CONTACT LENGTH_CM "
+    names += "HEIGHT_CM WATER_PA WATER AIR_KG_M3 ONSET_CM_MM STEP_MS SETTLE_MS PARTS OVERTONES"
+    rows = []
+    for throat in throats:
+        swing = e.beat(throat)
+        thinned = swing and {k: v if k == "ms" else v[::12] for k, v in asdict(swing).items()}
+        rows.append(
+            {
+                "throat": asdict(throat),
+                "swing": thinned,
+                "tones": swing and e.harmonics(throat, swing),
+                "figures": asdict(e.figures(throat, swing)),
+                "steps": [[ms, list(e.advance(throat, e.START, ms))] for ms in (0.01, 1.0, 12.5)],
+            }
+        )
+    out["vocalfolds"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
+
+
+def _submarine_cases(out: dict[str, Any]) -> None:
+    """Hovering between up and down: the page's start, in balance, a rigid hull, layers that hold and that do not, the check's heavy
+    boat and the sliders' ends, each with its figures; and three runs with somebody at the pump, every hundredth step."""
+    e = submarine_ballast
+    page = e.Setup()
+    setups = [page, replace(page, offset_m=-1.0), replace(page, offset_m=0.0), replace(page, squeeze_kg_m=0.0)]
+    setups += [replace(page, layer_kg_m3=k) for k in (0.2, 0.4, 1.0)]
+    setups += [replace(page, offset_m=0.0, ballast_kg=5443.0), replace(page, layer_kg_m3=1.0, ballast_kg=1000.0)]
+    setups += [
+        e.Setup(*corner) for corner in itertools.product(e.SQUEEZE_KG_M, e.LAYER_KG_M3, e.OFFSET_M, e.BALLAST_KG)
+    ]
+    runs = []
+    layered, high = replace(page, layer_kg_m3=1.0), replace(page, offset_m=-5.0)
+    for setup, target in ((page, -400.0), (layered, 300.0), (high, 6000.0)):
+        state = e.start(setup)
+        states = [asdict(state)]
+        for k in range(1, 1001):
+            state = e.step(setup, state, 0.0 if k < 200 else target)
+            if k % 100 == 0:
+                states.append(asdict(state))
+        runs.append({"setup": asdict(setup), "target": target, "states": states})
+    names = "MASS_KG INERTIA_KG WATER_KG_M GAIN_KG DRAG PUMP_KG_S TRIM_M TOP_M BOTTOM_M LAYER_M STEP_S END_S"
+    names += " SQUEEZE_KG_M LAYER_KG_M3 OFFSET_M BALLAST_KG"
+    out["submarine"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "runs": runs,
+    }
+
+
+def _tidalpower_cases(out: dict[str, Any]) -> None:
+    """Power from ebb and flood: the page's start, another wait and tide, the checks' settings, the sliders' ends; a run and the waits."""
+    e = tidal_barrage
+    page = e.Plant()
+    plants = [page, replace(page, wait_h=3.7), replace(page, range_m=4.0), e.Plant(10.0, 3.0, 9.0), e.Plant(6.71, 4.0, 240 / 37.2)]
+    plants += [e.Plant(2.0, 6.0, 40.0, 6), e.Plant(2.0, 0.0, 5.0, 48), e.Plant(14.0, 0.0, 40.0, 6), e.Plant(14.0, 6.0, 5.0, 48)]
+    names = "G0 DENSITY TIDE_H EFFICIENCY TURBINE_W TURBINE_M3_S GATES_M3_S TIDE_STEPS STEP_S RATED_M YEAR_H SETTLED_M SETTLING_TIDES"
+    names += " RANGE_M WAIT_H AREA_KM2 TURBINES WAITS"
+    out["tidalpower"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [{"plant": asdict(p), "figures": asdict(e.figures(p))} for p in plants],
+        "course": [asdict(moment) for moment in e.course(page)[::60]],
+        "seas": [[step, e.sea_m(page, step)] for step in (0, 100, 180, 360)],
+        "waits": [asdict(waited) for waited in e.compare(page)[::6]],
+    }
+
+
+def _fourdegrees_cases(out: dict[str, Any]) -> None:
+    """The flask of water with a riser tube: each vessel at both ends, about its turn and part frozen; the maker's readings."""
+    e = water_anomaly
+    states = [(12.0, 0.0), (8.0, 0.0), (5.0, 0.0), (4.1, 0.0), (0.5, 0.0), (0.0, 0.0), (0.0, 0.01), (0.0, 0.5), (0.0, 1.0)]
+    setups = [e.Setup(vessel, temp, frozen) for vessel in e.GAMMA_PER_K for temp, frozen in states]
+    names = "GAMMA_PER_K FLASK_ML BORE_MM TUBE_MM FILL_MM ICE_KG_M3 MOLECULE_KG TEMP_C"
+    names += " READINGS_FROM_C READINGS_STEP_K READINGS_MM"
+    out["fourdegrees"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "levels": [[s.vessel, s.temp_c, s.frozen, e.level_mm(s.vessel, s.temp_c, s.frozen)] for s in setups],
+        "readings": e.readings(),
+        "packing": e.packing(),
+    }
+
+
+def _mpemba_cases(out: dict[str, Any]) -> None:
+    """Hot and cold water in a freezer: the page's start, the checks' settings, lid and wall, the sliders' ends; and the sweeps."""
+    e = mpemba_effect
+    page = e.Setup()
+    setups = [page, replace(page, below_k=0.0), replace(page, lid=True), replace(page, wall_w_m2k=4.5)]
+    setups += [
+        e.Setup(84.7, 21.8, -18.0, 4.5, False, 0.0),
+        e.Setup(80.0, 35.0, -6.5, 0.0, False, 0.0),
+        e.Setup(90.0, 35.0, -18.0, 4.5, True, 0.0),
+        e.Setup(90.0, 35.0, -12.5, 0.0, True, 12.0),
+        e.Setup(40.0, 39.0, -30.0, 10.0, False, 15.0, 9999),
+        e.Setup(99.0, 1.0, -5.0, 0.0, False, 4.5, 0),
+        e.Setup(40.0, 39.0, -5.0, 0.0, True, 4.5, 23),
+    ]
+    names = "HOT_C COLD_C AIR_C WALL_W_M2K MOST_BELOW_K ABOVE_AIR_K MOST_SEED RUNS"
+    out["mpemba"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [
+            {"setup": asdict(s), "run": run, "figures": asdict(e.figures(s, run))}
+            for s, run in [(page, 19), *((s, 0) for s in setups)]
+        ],
+        "sweeps": [{"setup": asdict(s), "rows": e.sweep(s)} for s in (page, setups[2], setups[3])],
+    }
+
+
+def _layerprint_cases(out: dict[str, Any]) -> None:
+    """The hollow ball from a 3D printer: whole, as domes and as bowls, with supports and without, at the start and at the sliders'
+    ends, nothing printed to all of it; the figures and each piece's six lowest and six highest layers."""
+    e = layer_printing
+    builds = ((40.0, 2.0, 0.2, 0.45), (20.0, 5.0, 0.05, 0.8), (20.0, 1.0, 0.3, 0.4), (100.0, 5.0, 0.3, 0.8), (57.0, 3.3, 0.13, 0.6))
+    setups = [e.Setup()]
+    for way in e.WAYS:
+        for number, build in enumerate(builds):
+            for support, done in (("on", 0.0), ("on", 12.5 * (number + 1)), ("off", 85.5), ("off", 100.0)):
+                setups.append(e.Setup(way, *build, support, done))
+    names = "WAYS DIAMETER_MM WALL_MM LAYER_MM WIDTH_MM FILAMENT_MM DENSITY SPEED_MM_S FILL"
+    rows = []
+    for setup in setups:
+        layers = [asdict(rim) for rim in e.rims(setup)]
+        rows.append({"setup": asdict(setup), "figures": asdict(e.figures(setup)), "rims": layers[:6] + layers[-6:]})
+    out["layerprint"] = {"constants": {name: getattr(e, name) for name in names.split()}, "setups": rows}
+
+
+def _oilwave_cases(out: dict[str, Any]) -> None:
+    """Oil on the waves: the page's start, no film, a weak and the stiffest one, over the slider's lengths; each with its figures,
+    three moments and the water's swing at three depths and three phases."""
+    e = oil_on_waves
+    rows = []
+    for wave_cm, film_mn_m in itertools.product((2.0, 5.0, 10.0, 25.3, 60.0), (0.0, 0.5, 7.5, 30.0, 50.0)):
+        setup = e.Setup(wave_cm, film_mn_m)
+        moments = [[at, asdict(e.moment(setup, at))] for at in (0.0, 4.2, 30.0)]
+        drifts = [[mm, phase, list(e.drift(setup, mm, phase))] for mm in (0.0, 0.3, 1.5) for phase in (0.0, 1.0, 4.0)]
+        rows.append({"setup": asdict(setup), "figures": asdict(e.figures(setup)), "moments": moments, "drifts": drifts})
+    names = "GRAVITY_M_S2 DENSITY_KG_M3 VISCOSITY_PA_S TENSION_N_M SWELL_M END_S WAVE_CM FILM_MN_M CHART_CM NARROWINGS"
+    out["oilwave"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
+
+
+def _randomplayer_cases(out: dict[str, Any]) -> None:
+    """The computer that plays by dice: searches by both ways with few games and many, at the start, on the way, in the trap and one
+    square before the end; games by lot; and the shares counted out."""
+    e = monte_carlo_tree
+    places = ("", "4", "4433", "121212", "44444432", e.TRAP, e.TRAP + "5456", e.TRAP + "555556")
+    setups = [e.Setup()]
+    for seed, moves in enumerate(places, start=2):
+        for way in e.WAYS:
+            setups += [e.Setup(moves, e.SIDES[seed % 2], way, games, 2**32 - seed) for games in (10, 100, 1000)]
+    setups += [e.Setup(way=way, games=e.MOST_GAMES) for way in e.WAYS]
+    names = ("COLUMNS", "ROWS", "WAYS", "SIDES", "FEWEST_GAMES", "MOST_GAMES", "EXPLORE", "MOST_EMPTY", "TRAP", "BUDGETS", "RIGHT")
+    out["randomplayer"] = {
+        "constants": {name: getattr(e, name) for name in names},
+        "searches": [{"setup": asdict(s), "search": asdict(e.search(s))} for s in setups],
+        "playouts": [
+            {"moves": moves, "seed": seed, "columns": e.playout(moves, seed)} for moves in places for seed in (1, 2, 3)
+        ],
+        "endless": [
+            {"moves": moves, "columns": [asdict(c) for c in e.endless(moves)]} for moves in places if moves.startswith(e.TRAP)
+        ],
+    }
+
+
+def _antenna_cases(out: dict[str, Any]) -> None:
+    """The aerial: the page's start, the rod's ends, a full wave and the reader's radios, bare and with a coil, and both
+    curves of the chart."""
+    e = dipole_antenna
+    places = [(100.0, 0.05), (100.0, 0.1), (200.0, 0.3), (900.0, 0.47), (1800.0, 0.5), (2442.0, 0.8), (100.0, 1.0)]
+    places += [(30.0, 0.04), (3000.0, 1.5), (100.0, 1.2), (100.0, 1.46)]
+    setups = [e.Setup(coil=coil) for coil in (False, True)]
+    setups += [e.Setup(f, waves * e.wavelength_m(f), coil) for f, waves in places for coil in (False, True)]
+    out["antenna"] = {
+        "constants": {name: getattr(e, name) for name in ("FREQUENCY_MHZ", "WAVES", "RESONANT_WAVES")},
+        "rows": [{"setup": asdict(setup), "figures": asdict(e.figures(setup))} for setup in setups],
+        "bare": [[waves, e.share(waves)] for waves in (0.04, 0.17, 0.25, 0.44, 0.52, 0.66, 0.93, 1.07, 1.31, 1.44, 1.5)],
+        "coils": [[waves, *e.coil_share(waves)] for waves in (0.04, 0.13, 0.25, 0.38, 0.48)],
+    }
+
+
+def _coolroof_cases(out: dict[str, Any]) -> None:
+    """A roof cooler than the air: the page's roof, painted ordinary white and black, under the film, a mirror, damp air and the
+    bounds, each at night, in the morning and at noon."""
+    e = white_paint_cooling
+    roofs = [e.Roof(), e.Roof(0.71, 0.91), e.Roof(0.05, 0.91), e.Roof(film=True), e.Roof(emits=0.05), e.Roof(humidity_pct=80.0)]
+    ends = zip(e.REFLECTS, e.EMITS, e.NOON_W_M2, e.AIR_C, e.HUMIDITY_PCT, e.WIND_M_S, strict=True)
+    roofs += [e.Roof(*end, film=film) for end in ends for film in (False, True)]
+    rows = [
+        {"roof": asdict(roof), "hour": hour, "figures": asdict(e.figures(roof, hour)), "surface_c": e.surface_c(roof, hour)}
+        for roof in roofs
+        for hour in (0.0, 6.0, 8.5, 12.0, 24.0)
+    ]
+    names = "SKY_AT_0 SKY_PER_C OPEN UNDER_FILM SUNRISE_H SUNSET_H REFLECTS EMITS NOON_W_M2 AIR_C HUMIDITY_PCT WIND_M_S"
+    constants = {name: getattr(e, name) for name in names.split()}
+    out["coolroof"] = {"constants": {**constants, "WINDOW": asdict(e.WINDOW)}, "rows": rows}
+
+
+def _stadiumwave_cases(out: dict[str, Any]) -> None:
+    """The stadium's wave: the page's figures for ten crowds, and each crowd's run at some of its steps: who is up, how
+    far the wave has got, when the middle row rose, and a sum over every seat's state and pull that no other crowd has."""
+    e = excitable_wave
+    changes: list[dict[str, float]] = [{}, {"side_pct": 0}, {"side_pct": -90}, {"group": 14}, {"rest_s": 30}, {"rest_s": 0}]
+    changes += [{"side_pct": 50, "threshold_pct": 25, "group": 26}, {"threshold_pct": 45, "side_pct": 0}]
+    changes += [{"threshold_pct": 10, "reaction_s": 0.1, "group": 80}, {"reaction_s": 0.6, "side_pct": 35.0}]
+    rows = []
+    for change in changes:
+        setup = e.Setup(**change)
+        c = e.crowd(setup)
+        run = e.begin(c)
+        moments = []
+        for step in range(221):
+            if step in (0, 1, 7, 40, 135, 220):
+                moments.append(
+                    {
+                        "step": run.step,
+                        "up": run.up,
+                        "spread": run.spread,
+                        "over": e.over(c, run),
+                        "rises": [len(run.rises), sum(at * (seat + 1) for at, seat in run.rises)],
+                        "states": sum(own * (place % 9973 + 1) for place, own in enumerate(run.state)),
+                        "pulls": sum(pull * (place % 101 + 1) for place, pull in enumerate(run.pull)),
+                    }
+                )
+            run = e.advance(c, run)
+        rows.append(
+            {
+                "setup": asdict(setup),
+                "figures": asdict(e.figures(setup)),
+                "shares": [[k, way, e.share(c, k, way)] for k in range(1, 7) for way in (1, -1)],
+                "moments": moments,
+            }
+        )
+    names = "SEATS ROWS MIDDLE STEP_S UP_STEPS LENGTH_SEATS CUT_SEATS UNIT SEAT_M CAUGHT_SEATS TRIAL_SEATS TRIAL_STEPS"
+    constants = {name: getattr(e, name) for name in names.split()}
+    out["stadiumwave"] = {"constants": {**constants, "BOUNDS": e.BOUNDS}, "rows": rows}
+
+
+def _centrifuge_cases(out: dict[str, Any]) -> None:
+    """The spun blood: the page's start, the rotor at rest, each slider's ends; the layers from the mixing to days on, both sides
+    of the place where the plasma's edge meets the pile."""
+    e = lab_centrifuge
+    names = "GRAVITY_M_S2 TUBE_MM CELL_KG_M3 PLASMA_KG_M3 VISCOSITY_PA_S CELL_UM3 SHAPE_DRAG CROWDING HALVINGS BOUNDS"
+    page = e.Setup()
+    ends = [{name: end} for name, both in e.BOUNDS.items() for end in both]
+    setups = [page, *(replace(page, **change) for change in ends), e.Setup(10.0, 12.5, 41.0, 7.0)]
+    out["centrifuge"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+        "paces": [[cells, pull, e.pace_mm_s(cells, pull)] for cells, pull in ((1.0, 1.0), (15.0, 1409.0), (20.0, 4529.0))],
+        "layers": [
+            {
+                "haematocrit_pct": share,
+                "path_mm": path,
+                "edge_mm": e.edge_mm(path, share),
+                "clear_pct": e.clear_pct(path, share),
+                "shares": [[height, e.share_at(height, path, share)] for height in (0.0, 0.5, 7.0, 30.0, 45.0, 70.0)],
+            }
+            for share in (36.0, 45.0, 55.0)
+            for path in (0.0, 0.8, 150.0, 354.0, 2400.0, 5e7)
+        ],
+    }
+
+
+def _pluckpoint_cases(out: dict[str, Any]) -> None:
+    """The plucked and touched string: the simple parts against each other, the ends, places off every node and two partials damped
+    alike; the figures, and the levels and the shape as plucked, just touched, touched for a while and after the finger is gone."""
+    e = touched_string
+    places = (1 / 2, 1 / 3, 1 / 4, 1 / 5, 2 / 5, 7 / 8, 0.05, 0.95, 41 / 120, 3 / 20, 1 / 15)
+    moments = ((0.0, 0.0, 0.0), (0.13, 0.02, 0.02), (0.37, 0.5, 0.4), (2.6, 3.0, 0.1))
+    rows = []
+    for pluck_at, touch_at in itertools.product(places, places):
+        setup = e.Setup(pluck_at, touch_at)
+        then = []
+        for cycles, since, touched in moments:
+            shape = [e.shape_m(setup, xi, cycles, since, touched) for xi in (0.0, 0.07, 0.3, 0.5, 0.92)]
+            then.append([[cycles, since, touched], e.levels(setup, since, touched), shape])
+        rows.append({"setup": asdict(setup), "figures": asdict(e.figures(setup)), "moments": then})
+    out["pluckpoint"] = {
+        "constants": {name: getattr(e, name) for name in ("PARTIALS", "GRIP", "RESTS_S", "HEIGHT_M")},
+        "rows": rows,
+    }
+
+
+def _waterstrider_cases(out: dict[str, Any]) -> None:
+    """The runner on the water: every animal alone, the page's animal at its limits of load and size, with soap and wetted, and the
+    sliders' ends together; each with its figures, and the surface at a leg for five slopes."""
+    e = surface_walker
+    page = e.Setup()
+    setups = [replace(page, animal=animal) for animal in e.ANIMALS]
+    setups += [replace(page, riders=riders) for riders in (10, 13, 14)] + [replace(page, times=times) for times in (3.76, 3.77)]
+    setups += [replace(page, tension_mn_m=36.0, contact_deg=angle) for angle in (168.0, 90.0, 9.0, 8.0, 0.0)]
+    ends = itertools.product(e.ANIMALS, e.TIMES, e.RIDERS, e.TENSION_MN_M, (30.0, 180.0))
+    setups += [e.Setup(*end) for end in ends]
+    rows = [{"setup": asdict(setup), "figures": asdict(e.figures(setup))} for setup in setups]
+    waters = [page, replace(page, tension_mn_m=36.0)]
+    slopes = (0.0, 0.5, 4.05, 60.0, 90.0)
+    lines = [[asdict(water), slope, e.surface(water, slope, 9)] for water in waters for slope in slopes]
+    names = ("DENSITY_KG_M3", "G_M_S2", "TIMES", "RIDERS", "TENSION_MN_M", "CONTACT_DEG")
+    constants: dict[str, Any] = {name: getattr(e, name) for name in names}
+    constants["ANIMALS"] = {name: asdict(build) for name, build in e.ANIMALS.items()}
+    out["waterstrider"] = {"constants": constants, "runs": rows, "lines": lines}
+
+
+def _fastestslide_cases(out: dict[str, Any]) -> None:
+    """The slide drawn by hand: the page's straight one, corners laid on the fastest track and on the arc at both ends of the
+    run, a way that climbs, corners at both bounds; the figures of each and both blocks at moments up to past the finish."""
+    e = drawn_slide
+    names = "DROP_M SHARES RUN_M SHALLOWEST_M HALVINGS LEAST_TURN"
+    slides = [e.Slide(), e.Slide(3.0, (0.3, 0.9, 0.2, 1.4, 0.5))]
+    for run in (1.0, 1.5707963267948966, 3.0, 6.0):
+        slides += [e.Slide(run, e.best_depths(run)), e.Slide(run, e.arc_depths(run))]  # type: ignore[arg-type]
+    slides += [e.Slide(6.0, (0.01,) * 5), e.Slide(6.0, (e.deepest_m(6.0),) * 5)]
+    rows = []
+    for slide in slides:
+        shown = e.figures(slide)
+        times = [share * shown.time_s for share in (0.0, 0.02, 0.3, 0.55, 0.9, 1.1)]
+        rows.append(
+            {
+                "slide": asdict(slide),
+                "figures": asdict(shown),
+                "deepest": e.deepest_m(slide.run_m),
+                "laid": [e.best_depths(slide.run_m), e.arc_depths(slide.run_m)],
+                "places": [[t, asdict(e.place(slide, t)), asdict(e.best_place(slide.run_m, t))] for t in times],
+            }
+        )
+    out["fastestslide"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
+
+
+def _hydrogenstore_cases(out: dict[str, Any]) -> None:
+    """The detour over hydrogen: the page's start, two weeks without wind, the checks' settings, the sliders' ends, one that never pays."""
+    e = hydrogen_storage
+    page = e.Setup()
+    setups = [page, replace(page, hours=336.0, fills=2.0), e.Setup(0.74, 0.0, 0.55, 1.0), replace(page, hours=24.0)]
+    setups += [e.Setup(0.5, 14.0, 0.3, 0.9, 1000.0, 365.0, 20.0), e.Setup(0.9, 0.0, 0.7, 1.0, 1.0, 1.0, 0.0)]
+    setups += [replace(page, fills=26.0, hours=100.0), replace(page, fills=52.0, price_ct=10.0)]
+    names = "HHV_KWH_KG PUT_IN_KWH BATTERY_ROUND_TRIP LAKE_ROUND_TRIP BATTERY_TOTALS LAKE_TOTALS HYDROGEN_TOTALS INTEREST"
+    names += " PAID_OFF_YEARS YEAR_H ELECTROLYSER SQUEEZE_KWH_KG CELL ELECTRONICS HOURS FILLS PRICE_CT LOOKS"
+    out["hydrogenstore"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "rows": [{"setup": asdict(s), "figures": asdict(e.figures(s))} for s in setups],
+    }
+
+
+def _honeycoil_cases(out: dict[str, Any]) -> None:
+    """Honey that coils itself up: the page's start and every kind of coiling, to the sliders' ends; the figures, the thread's number
+    of points and its three highest, and for some liquids the curve against height."""
+    e = liquid_rope
+    ends = [e.Setup(nu, q, d, h) for nu in (5.0, 2000.0) for q in (0.002, 2.0) for d in (0.5, 50.0) for h in (0.3, 30.0)]
+    page = e.Setup()
+    falls = [e.Setup(nu, 0.08, 8.0, h) for nu in (60.0, 350.0) for h in (1.0, 1.5, 3.0, 7.0, 10.0, 24.0)]
+    setups = [page, *falls, e.Setup(1000.0, 0.0038, 0.68, 0.48), e.Setup(300.0, 0.094, 5.0, 20.6), *ends]
+    names = "VISCOSITY_CM2_S FLOW_ML_S OPENING_MM HEIGHT_CM GRAVITY PUSH WEIGHT INERTIA THICKER HOP STEP POINTS"
+    rows = []
+    for setup in setups:
+        shown = e.figures(setup)
+        thread = e.hanging(setup, shown.landing_cm_s)
+        rows.append({"setup": asdict(setup), "figures": asdict(shown), "points": len(thread), "top": thread[-3:]})
+    out["honeycoil"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "setups": rows,
+        "curves": [{"setup": asdict(s), "rows": e.curve(s)} for s in (page, falls[0], setups[13], ends[0])],
+    }
+
+
+def _fingerprint_cases(out: dict[str, Any]) -> None:
+    """A finger made of points: tries of the owner's and of strangers' at the page's start and at the bounds' ends, whole; the phase
+    of a finger's lines at some places; a run's scores and mistakes; the chances of one fixed position."""
+    e = ridge_matching
+    page = e.Setup()
+    tries = [(page, False, 0), (page, True, 5), (page, True, 99), (replace(page, read=0.3), False, 9)]
+    tries += [(e.Setup(read=1.0, seed=1), False, 3), (e.Setup(read=0.5, seed=e.MOST_SEED), True, 20)]
+    finger = e.make_finger(page.seed, 0)
+    runs = []
+    for setup in (page, replace(page, read=0.4, needed=8), e.Setup(needed=30, read=1.0, seed=0)):
+        owner, strangers = e.scores(setup, False, 12), e.scores(setup, True, 12)
+        mistakes = e.errors(setup.needed, owner, strangers)
+        runs.append({"setup": asdict(setup), "owner": owner, "strangers": strangers, "errors": mistakes})
+    names = "PERIOD_MM HALF_WIDTH_MM HALF_HEIGHT_MM POINTS AREA_MM2 APART_MM EDGE_SHARE REACH_MM REACH_DEG SCATTER_MM"
+    names += " SCATTER_DEG SAME_DIRECTION TURN_DEG SHIFT_MM TURN_TRIED_DEG NEEDED READ TRIES MOST_SEED"
+    out["fingerprint"] = {
+        "constants": {name: getattr(e, name) for name in names.split()},
+        "tries": [
+            {"setup": asdict(s), "stranger": stranger, "number": n, "attempt": asdict(e.attempt(s, stranger, n))}
+            for s, stranger, n in tries
+        ],
+        "phase": [[x, y, e.phase(finger, x, y)] for x in (-4.0, 0.3, 5.0) for y in (-6.0, 0.2, 5.5)],
+        "runs": runs,
+        "fixed": [[read, e.fixed_chances(read)] for read in (0.3, page.read, 1.0)],
+    }
+
+
+def _numberlock_cases(out: dict[str, Any]) -> None:
+    """The combination lock: the page's start, the checks' locks and the sliders' ends, both ways; each with its figures, the wheels at
+    the first try, on the way and at the last, and the chances from none to more than all tries."""
+    e = combination_lock
+    locks = ((4, 10, 249), (5, 10, 249), (3, 100, 249), (3, 40, 1), (3, 66, 7), (2, 4, 0), (6, 4, 2**32 - 1), (6, 100, 12345))
+    rows = []
+    for wheels, positions, seed in locks:
+        for way in e.WAYS:
+            setup = e.Setup(wheels, positions, way, 2.0 if positions < 50 else 7.5, seed)
+            shown = e.figures(setup)
+            needed = shown.whole_needed if way == "whole" else shown.wheels_needed
+            stops = sorted({1, min(2, needed), (needed + 1) // 3 or 1, (2 * needed + 1) // 3, max(1, needed - 1), needed})
+            tries = [0, 1, wheels, shown.wheels_most // 2, shown.wheels_most, shown.settings // 3, shown.settings, shown.settings + 1]
+            rows.append(
+                {
+                    "setup": asdict(setup),
+                    "figures": asdict(shown),
+                    "dials": [{"tries": k, "dial": list(e.dial(setup, k))} for k in stops],
+                    "chances": [
+                        {"tries": k, "both": list(both)} for k, both in zip(tries, e.chances(setup, tries), strict=True)
+                    ],
+                }
+            )
+    names = "FEWEST_WHEELS MOST_WHEELS FEWEST_POSITIONS MOST_POSITIONS WAYS SHORTEST_TRY_S LONGEST_TRY_S"
+    out["numberlock"] = {"constants": {name: getattr(e, name) for name in names.split()}, "rows": rows}
 
 
 def only(exhibit: str) -> dict[str, Any]:

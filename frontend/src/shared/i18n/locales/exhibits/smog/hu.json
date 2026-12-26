@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "smog": {
+      "view_scene": "Balra egy park, jobbra egy utca házakkal és egy autóval, fölöttük ugyanaz a Nap. Mindkét hely alatt három sáv: ózon, nitrogén-dioxid és nitrogén-monoxid.",
+      "view_day": "Az ózon egész nap, a parkban és az utcán",
+      "view_nox": "Az ózon és a nitrogén-dioxid aszerint, mennyi kipufogógáz van a levegőben",
+      "view": {
+        "park": "A parkban",
+        "street": "Az utcán",
+        "height": "Napmagasság"
+      },
+      "chart": {
+        "park": "Ózon a parkban",
+        "street": "Ózon az utcán",
+        "hours": "Napidő, óra",
+        "both": "Ózon és NO₂ együtt",
+        "ozone": "Ózon",
+        "no2": "NO₂",
+        "nox": "Nitrogén-oxidok a levegőben (ppb)"
+      },
+      "at": {
+        "places": "Egy júniusi nap, egy park és egy utca, fölöttük ugyanaz a Nap. A park levegőjében több az ózon, mint az autók mellett, pedig a kipufogógáz onnan jön.",
+        "page": "Ezen az oldalon Ön elindítja a napot, több vagy kevesebb autót küld az utcára, és felhőket húz a Nap elé."
+      },
+      "play": {
+        "title": "Egy nap a parkban és az utcán",
+        "hint": "Indítsa el a napot, másodpercenként egy óra telik el. Éjfél után újrakezdődik, amíg meg nem állítja.",
+        "caption": "A számok ppb-ben értendők: ennyi molekula a levegő egymilliárd molekulájából. A sáv 100-nál telik meg, a szám megy tovább.",
+        "chart_caption": "A pont a mostani óra. A modellben az utca levegőjében egész nap ugyanannyi a kipufogógáz.",
+        "traffic": "Mekkora a forgalom?",
+        "little": "Kicsi",
+        "much": "Nagy",
+        "jam": "Igen nagy",
+        "hour": "Napidő",
+        "hour_hint": "12 órakor áll a Nap a legmagasabban. A számítás napja június 21., az északi szélesség 47°.",
+        "nox": "Nitrogén-oxidok az utcán",
+        "nox_hint": "NO és NO₂ együtt. 2000-ben az éves átlag egy nagy londoni utcán 210 ppb volt, egy belvárosi tér kertjében 59, vidéken 9,4. A parkban itt mindig 5.",
+        "sun": "Napfény",
+        "sun_hint": "100 % a derült ég. Minél több a felhő, annál kevesebb fény jut át.",
+        "region": "Ózon, amelyet a levegő hoz",
+        "region_hint": "Ennyi ózon volna a környék levegőjében helyi kipufogógáz nélkül. Szmogos napokon sok; egy londoni tanulmány azokat a napokat számította ózonepizódnak, amelyeken az ózon és az NO₂ együtt több volt 50 ppb-nél.",
+        "ozone_park": "Ózon a parkban",
+        "ozone_street": "Ózon az utcán",
+        "both_park": "Ózon és NO₂ a parkban",
+        "both_street": "Ózon és NO₂ az utcán",
+        "splits": "Ennyiszer hasítana szét a fény egy NO₂-t",
+        "status": {
+          "even": "A két helyen ugyanannyi az ózon a levegőben: {{park}} ppb.",
+          "dark": "Napfény nélkül a parkban {{park}} ppb ózon marad, az utcán {{street}} ppb.",
+          "less": "A parkban {{park}} ppb ózon, az utcán {{street}} ppb. A többi ott az NO₂-ben van."
+        }
+      },
+      "model": {
+        "intro": "A kipufogóból főleg nitrogén-monoxid, NO jön. Ha ózonnal találkozik, elvesz tőle egy oxigénatomot: az NO-ból és az ózonból nitrogén-dioxid, NO₂, és közönséges oxigén lesz. A napfény ezt visszafordítja. Széthasítja az NO₂-t, és a szabad oxigénatom a levegő oxigénjével új ózont alkot.",
+        "balance": "Mindkettő folyamatosan zajlik. Néhány perc múlva annyi ózon keletkezik, amennyit az NO elvesz. Ezt az összefüggést Philip Leightonról nevezték el. A több fény emeli az ózont, a több NO csökkenti.",
+        "sum": "Egyik reakció sem változtatja meg az ózon és az NO₂ összegét. Eltűnik egy ózonmolekula, és megjelenik egy NO₂, meg fordítva. Az összeg az, amit a környék levegője hoz, és ehhez még a helyi nitrogén-oxidok nagyjából egytizede. Így mérték Londonban és környékén.",
+        "smog": "A körfolyamat egymagában nem csinál szmogot, csak ide-oda tolja az ózont. Új ózon akkor keletkezik, ha illékony szerves vegyületek is vannak a levegőben, például oldószerekből, benzinből vagy erdőkből. Napfényben ezek ózonfogyasztás nélkül alakítják vissza az NO-t NO₂-vé. Ez óráktól napokig tart. Az oldal ezt nem számolja, az eredményt Ön állítja be.",
+        "afternoon": "A modellben az utcán délben van a legtöbb ózon, amikor a legerősebb a fény. A valóságban az értékek később a legmagasabbak: a Bajor Környezetvédelmi Hivatal a 13 és 19 óra közötti időt adja meg. Addig új ózon keletkezik."
+      },
+      "computed": {
+        "root": "Ha az összegek ismertek, egy ismeretlen marad: az ózon. Ez egy másodfokú egyenlet pozitív megoldása. Időlépésekre nincs szükség.",
+        "light": "Hogy a fény milyen gyakran hasít szét egy NO₂-molekulát, a napsugárzásból következik. A képletet 1994 és 2008 közötti mérésekhez illesztették. Délben, derült ég alatt 944 W/m² éri a talajt, és egy NO₂ átlagosan 1,7 perc múlva hasad szét, vagyis óránként 34-szer.",
+        "sun": "A Nap magassága a szélességből, a dátumból és az órából következik. Délben 66°.",
+        "settled": "Az egyensúly gyorsan beáll. Ha délben 80 ppb friss nitrogén-oxid keveredik 60 ppb ózont tartalmazó levegőbe, 10 s múlva még 47 ppb ózon van, egy perc múlva 28, két perc múlva 26, a végén 25. Ezért az oldal csak az egyensúlyt számolja.",
+        "assumed": "Feltevés, hogy minden órában 25 °C van, a parkban 5 ppb a nitrogén-oxid, és az utcán éjjel-nappal ugyanannyi a kipufogógáz. Hogy a nitrogén-oxidok egytizede adódik az összeghez, hat mérőhely átlaga.",
+        "left_out": "Nincs benne, hogy a talaj és a levelek ózont vesznek fel, és hogy a szél levegőt hoz és kever. Ezért éjjel a zöldben is csökken az ózon, jobban, mint itt. És ha éjjel az ózon is, az NO is kevés, órákba telik, míg egymásra találnak. Ilyenkor az oldal csak azt mutatja, merre tart a dolog."
+      },
+      "sweet": {
+        "answer": "Vidéken hiányzik a friss kipufogógáz, amely elveszi az ózont. Az utcán ennek nagy része az NO₂-ben van. A modellben délben 57 ppb ózon van a park levegőjében, a nagy forgalmú utcán 25. Ha az NO₂-t is hozzászámoljuk, a két hely hasonló: 60,5 és 68 ppb.",
+        "caption": "A beállított órában és napfényben: minél több a kipufogógáz, annál több ózonból lesz NO₂. Az összeg csak lassan nő. A függőleges vonal az Ön utcája.",
+        "sun": "Csak a Nap szerzi vissza az ózont az NO₂-ből. Éjjel az NO tovább fogyasztja, amíg a kettő közül az egyik el nem fogy. A nagy forgalmú utcán a modellben ez az ózon, a parkban 56 ppb marad. Kis forgalomnál az utcán is marad 42.",
+        "country": "Ha a szél kiviszi a város levegőjét, a kipufogógáz felhígul, és a fény az NO₂-ből megint ózont csinál. Útközben új is keletkezik. Ezért a nyári szmog inkább vidéken van, mint ott, ahonnan az összetevői származnak.",
+        "measured": "A csúcsértékeknél a mért különbség kisebb, mint itt a modellben. 2025-ben a két svájci, városi utcán álló mérőállomáson 131 és 135 µg/m³ volt, a négy vidéki, 1000 m alatti és autópályától távoli állomáson 146 és 163 közötti. A forgalomtól távolabb a városban is ilyen magas volt: Zürichben 148, Luganóban 185. Inkább a forgalom közelsége számít tehát, mint az, hogy város vagy vidék. Ezeket az értékeket az ózonban leggazdagabb hónapban csak az idő 2 %-ában lépte túl a levegő. 1 ppb ózon nagyjából 2 µg/m³.",
+        "shield": "Nagyon magasan ugyanez a gáz véd:"
+      },
+      "symbols": {
+        "O3": "ózon a levegőben",
+        "NO2": "nitrogén-dioxid a levegőben",
+        "NO": "nitrogén-monoxid a levegőben",
+        "j": "az NO₂-molekulák hányada, amelyet a fény másodpercenként széthasít",
+        "k": "milyen gyorsan reagál az NO és az ózon, 0,000426 25 °C-on",
+        "R": "ózon, amelyet a környék levegője hoz",
+        "N": "helyi nitrogén-oxidok, NO és NO₂ együtt",
+        "x": "a keresett ózon",
+        "S": "az ózon és az NO₂ összege",
+        "a": "a két reakció aránya",
+        "G": "napfény vízszintes talajon",
+        "B1": "illesztett szám, 1,47·10⁻⁵",
+        "B2": "illesztett szám, 4,84·10⁻⁹",
+        "s": "a napfény hányada, amelyet a felhők átengednek, 0 és 1 között",
+        "G0": "Haurwitz derült égre szóló képletének száma, 1098",
+        "h": "a Nap magassága a látóhatár fölött",
+        "phi": "földrajzi szélesség, 47°",
+        "delta": "a Nap távolsága az égi egyenlítőtől, 23,44°",
+        "tau": "a szög, amennyit a Föld dél óta elfordult, óránként 15°"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smog": {
+          "forty": {
+            "title": "London éves átlaga 40 ppb nitrogén-oxidnál: 10–15 ppb ózon",
+            "setting": "40 ppb nitrogén-oxid, 35,7 ppb a környékről, 16,7 % napfény.",
+            "reads": "Az ózon az utcán.",
+            "why": "A szerzők Londonra ugyanezt az egyensúlyt számolták ki saját számokkal. Az összehasonlítás alapja a közép, 12,5; ez az oldal 11,8 ppb-t ad."
+          },
+          "level": {
+            "title": "Ugyanannyi ózon, mint NO₂, 25 ppb nitrogén-oxidnál",
+            "setting": "25 ppb nitrogén-oxid, 31,1 ppb a környékről, 22,5 % napfény.",
+            "reads": "Az ózon osztva az NO₂-vel az utcán.",
+            "why": "Így volt 1998 és 1999 novemberében London és környéke hat helyén, „körülbelül” 25 ppb-nél. Ez az oldal 0,91-et ad, de 25 °C-kal számol."
+          },
+          "halves": {
+            "title": "Ugyanannyi NO, mint NO₂, 60 ppb nitrogén-oxidnál",
+            "setting": "60 ppb nitrogén-oxid, 31,1 ppb a környékről, 22,5 % napfény.",
+            "reads": "Az NO osztva az NO₂-vel az utcán.",
+            "why": "Ugyanazon londoni mérések második metszéspontja, „körülbelül” 60 ppb-nél. Ez az oldal 0,99-et ad."
+          },
+          "splits": {
+            "title": "Délben a fény óránként 34,4-szer hasít szét egy NO₂-t",
+            "setting": "Napidő szerint 12 óra, derült ég.",
+            "reads": "Hányszor hasítana szét a fény óránként egy NO₂-t.",
+            "why": "Az utat ellenőrzi a Nap magasságától a hasításig.",
+            "step": "Június 21-én délben a Nap 47 − 23,44 = 23,56°-ra van a zenittől. Haurwitz képlete megadja ehhez a talajra jutó fényt, az illesztett görbe a másodpercenkénti hasításokat. Ez 3600-zal szorozva az óránkénti."
+          },
+          "exhaust": {
+            "title": "A friss kipufogógáz délben 25,5 ppb-t hagy meg",
+            "setting": "80 ppb nitrogén-oxid, 60 ppb a környékről, 12 óra, derült ég.",
+            "reads": "Az ózon az utcán.",
+            "why": "A másodfokú egyenlet megoldását ellenőrzi más úton.",
+            "step": "A kezdet 60 ppb ózon, 72 ppb NO és 8 ppb NO₂. Ezután mindkét reakció negyed óráig halad huszadmásodperces lépésekben, amíg már semmi sem változik."
+          },
+          "night": {
+            "title": "Éjjel 40 ppb nitrogén-oxid mellett 24 ppb ózon marad",
+            "setting": "0 óra, 40 ppb nitrogén-oxid, 60 ppb a környékről.",
+            "reads": "Az ózon az utcán.",
+            "why": "A fény nélküli esetet ellenőrzi, amelyben az NO és az ózon nem marad meg egymás mellett.",
+            "step": "A nitrogén-oxidok kilenctizede NO-ként érkezik, ez 36 ppb. Mindegyik elvesz egy ózonmolekulát: 60 − 36 = 24."
+          }
+        }
+      },
+      "symbols": {
+        "smog_t": "idő",
+        "smog_O3": "ózon a levegőben",
+        "smog_NO2": "nitrogén-dioxid a levegőben",
+        "smog_NO": "nitrogén-monoxid a levegőben",
+        "smog_j": "az NO₂-molekulák hányada, amelyet a fény másodpercenként széthasít",
+        "smog_k": "milyen gyorsan reagál az NO és az ózon, 0,000426 25 °C-on",
+        "smog_R": "ózon, amelyet a környék levegője hoz",
+        "smog_N": "helyi nitrogén-oxidok, NO és NO₂ együtt",
+        "smog_S": "az ózon és az NO₂ összege",
+        "smog_G": "napfény vízszintes talajon",
+        "smog_B1": "illesztett szám, 1,47·10⁻⁵",
+        "smog_B2": "illesztett szám, 4,84·10⁻⁹",
+        "smog_G0": "Haurwitz derült égre szóló képletének száma, 1098",
+        "smog_h": "a Nap magassága a látóhatár fölött",
+        "smog_phi": "földrajzi szélesség, 47°",
+        "smog_delta": "a Nap távolsága az égi egyenlítőtől, 23,44°"
+      }
+    }
+  }
+}

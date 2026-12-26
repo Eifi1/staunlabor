@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "vocalfolds": {
+      "at": {
+        "paper": "Tenez deux feuilles de papier côte à côte et soufflez entre elles. Elles se rapprochent au lieu de s’écarter. On explique souvent la voix de la même façon : dans le larynx se trouvent deux plis, les cordes vocales, et le souffle passe entre eux.",
+        "set": "Vous voyez ici les deux plis de face, en coupe et ralentis 200 fois. Vous réglez la pression du souffle, la tension des plis et leur écartement. Et vous pouvez bloquer leurs bords : alors la voix s’éteint."
+      },
+      "view_folds": "Les deux cordes vocales de face, en coupe : en bas pousse l’air des poumons ; chaque pli a un bord inférieur et un bord supérieur",
+      "view_trace": "L’écart entre les bords inférieurs et entre les bords supérieurs pendant les 30 dernières millisecondes",
+      "view_loop": "La pression sur les bords inférieurs selon leur écart, pendant une oscillation",
+      "scene": {
+        "mouth": "vers la bouche",
+        "lungs": "air des poumons",
+        "width": "Écart entre les bords (mm)",
+        "last": "dernières {{time}}",
+        "lower": "bords inférieurs",
+        "upper": "bords supérieurs"
+      },
+      "chart": {
+        "push": "Pression sur les bords inférieurs (cm d’eau)",
+        "width": "Écart entre les bords inférieurs (mm)",
+        "out": "Aller : la fente s’ouvre",
+        "back": "Retour : la fente se ferme",
+        "none": "Pas d’oscillation, pas de boucle"
+      },
+      "play": {
+        "title": "Faites chanter les plis",
+        "hint": "Bloquez les bords et regardez l’oscillation mourir. Libérez-les. Tendez ensuite les plis, ou ouvrez la fente comme pour respirer.",
+        "edges": "Bord supérieur et bord inférieur",
+        "free": "libres",
+        "locked": "bloqués",
+        "pressure": "Pression du souffle (colonne d’eau)",
+        "pressure_hint": "C’est la hauteur à laquelle cette pression pourrait soulever l’eau dans un tube. 8 cm est la valeur usuelle des sources.",
+        "tension": "Tension des plis",
+        "tension_hint": "1 est la valeur usuelle des sources. Des plis plus tendus sont ici aussi plus légers : tension double, masse moitié moindre.",
+        "gap": "Fente au repos",
+        "gap_hint": "L’écart entre les plis avant qu’ils n’oscillent. Au départ, 0,36 mm, une valeur des sources.",
+        "pitch": "Hauteur du son",
+        "threshold": "Pression nécessaire (colonne d’eau)",
+        "widest": "Ouverture maximale",
+        "shut": "Temps où la fente est fermée",
+        "flow": "Air soufflé en moyenne",
+        "work": "Énergie tirée de l’air, par pli et oscillation",
+        "sound_hint": "Le son brut juste au-dessus des plis, sans gorge ni bouche : un bourdonnement.",
+        "caption": "Les flèches vers l’extérieur montrent la force de l’air sur les bords inférieurs. La forme des plis est simplifiée.",
+        "trace_caption": "Quand les bords sont libres, ceux du bas s’ouvrent et se ferment en premier. Zéro : les bords se touchent.",
+        "status": {
+          "locked": "Les deux bords bougent comme un seul. Dans ce modèle, l’air n’apporte alors rien aux plis, et toute oscillation s’éteint.",
+          "quiet": "Pas de son : avec cette tension et cette fente, le modèle demande au moins {{needs}} cm de pression.",
+          "open": "Les plis oscillent {{pitch}} fois par seconde et laissent toujours une fente ouverte.",
+          "shut": "Les plis oscillent {{pitch}} fois par seconde et ferment la fente à chaque fois."
+        }
+      },
+      "sweet": {
+        "answer": "Comment la gorge fait-elle donc une voix ? Dès que deux plis s’entrouvrent, le souffle les écarte davantage, ils reviennent comme des ressorts, et cela plus de cent fois par seconde. La fente découpe le souffle en bouffées, et ces bouffées sont le son. Aucun nerf ne donne ce rythme. L’air seul l’entretient.",
+        "suction": "L’aspiration entre les feuilles de papier n’explique pas encore cela. Si la force de l’air ne dépendait que de la position des plis, elle les freinerait à l’aller exactement autant qu’elle les aide au retour. Au total il ne resterait rien, et le frottement arrêterait les plis. Le spécialiste de la voix Ingo Titze écrivait en 2019 que la fausse explication survit malgré tout.",
+        "lag": "L’astuce, ce sont deux bords. Celui du haut est en retard sur celui du bas, ici d’environ un huitième d’oscillation. Quand la fente s’ouvre, elle est plus étroite en haut : l’air s’accumule et pousse. Quand elle se ferme, elle est plus large en haut, et la pression sur les bords inférieurs disparaît. Les plis sont donc davantage poussés à l’aller qu’au retour, à chaque oscillation.",
+        "caption": "Une oscillation de vos plis. L’aire dans la boucle représente l’énergie qu’ils prennent à l’air. Quand les bords sont bloqués, il n’y a pas de boucle.",
+        "balance": "Avec les valeurs du départ, l’air pousse en moyenne avec 6,5 cm à l’aller et seulement 0,1 cm au retour. Chaque pli gagne ainsi 17,5 microjoules par oscillation, et en perd autant par frottement. C’est pourquoi l’oscillation garde sa taille. Quand les bords sont bloqués, elle se réduit chaque fois au tiers.",
+        "real": "Selon Titze, une vraie gorge a encore un second aide : la colonne d’air au-dessus des plis a de l’inertie et les tire quand ils se ferment. Elle manque dans ce modèle.",
+        "links": "Comment le bourdonnement devient une voix avec des voyelles :"
+      },
+      "model": {
+        "intro": "Le modèle est d’Ina Steinecke et Hanspeter Herzel (1995). Chaque pli se compose de deux masses superposées, chacune sur un ressort, et un troisième ressort les relie. La gauche et la droite sont pareilles. L’air vient d’en bas et quitte les plis en jet à l’endroit le plus étroit.",
+        "push": "Voilà la force avec laquelle l’air appuie sur les bords inférieurs. Si seuls ceux du haut sont fermés, c’est toute la pression. S’ils sont deux fois moins écartés que ceux du bas, ce sont les trois quarts. S’ils sont autant ou plus écartés, il ne reste rien. Tant que les bords inférieurs sont fermés, le modèle ne compte aucune poussée ; ce sont alors les ressorts qui ouvrent la fente.",
+        "onset": "Il faut au moins cette pression pour que l’oscillation ne meure pas : deux fois plus pour une tension double, et deux fois plus pour une fente double. Au départ, c’est 2,35 cm. Chez l’être humain, il faut environ 2 à 3 cm selon Wikipédia. Avec une fente de 3 mm, le modèle demanderait 19,6 cm. C’est pourquoi vous pouvez respirer, les plis ouverts, sans émettre de son.",
+        "pitch": "Avec les valeurs du départ, les plis oscillent 136 fois par seconde. Les voix d’hommes se situent en moyenne vers 125 Hz, celles des femmes vers 210 Hz. Le modèle atteint 210 Hz si vous réglez la tension sur 1,57. Dans le corps, la cause est que les plis sont plus courts et plus minces ; eux aussi sont plus légers. Plus de souffle n’élève le son que peu, ici de 1,4 Hz par centimètre. Chez l’être humain, c’est 3 à 5 Hz selon une source, sans doute parce que la pression étire aussi les plis.",
+        "sources": "Les équations et les valeurs viennent de deux articles en accès libre, de Zhang et ses collègues (2018) et de Robertson et ses collègues (2016). De l’article de 1995, seul le résumé a été lu."
+      },
+      "computed": {
+        "intro": "Quatre nombres décrivent un pli : la position de ses deux bords et leur vitesse. Deux équations couplées disent la suite.",
+        "system": "L’air pousse la masse du bas, pas celle du haut. Des ressorts et le frottement les retiennent toutes deux, et le ressort commun les tire l’une vers l’autre. Là où les bords se touchent s’ajoute un ressort trois fois plus raide qui les écarte.",
+        "steps": "La page résout les équations par petits pas d’au plus 0,025 ms, selon Runge et Kutta. Après chaque changement, elle fait osciller les plis une demi-seconde à l’avance, moins quand la tension est plus forte, puis mesure une seule oscillation : elle en tire la hauteur, l’ouverture et l’énergie.",
+        "scale": "Les équations cachent un raccourci : avec une tension double et une pression double, le même mouvement va exactement deux fois plus vite. Et seul compte le rapport entre la pression et la tension multipliée par la fente. Un seul nombre fixe suffit donc pour la pression nécessaire ; il a été tiré une fois du calcul.",
+        "sound": "Pour le son, la page calcule la vitesse à laquelle le débit d’air change et la décompose en un son fondamental et 23 harmoniques. Le fondamental est le plus fort.",
+        "left_out": "Absents du modèle : l’air au-dessus et au-dessous des plis avec sa propre résonance, le fait que les plis sont des bandes tendues en couches qui bougent aussi de haut en bas, le frottement de l’air et les petites différences entre gauche et droite."
+      },
+      "symbols": {
+        "p1": "pression sur les bords inférieurs",
+        "p": "pression du souffle",
+        "wmin": "endroit le plus étroit entre les plis",
+        "w1": "écart entre les bords inférieurs",
+        "pmin": "pression nécessaire, en colonne d’eau",
+        "c": "nombre fixe tiré du calcul, 6,53",
+        "Q": "tension des plis, 1 comme dans les sources",
+        "w0": "fente au repos",
+        "x": "écart au repos du bord inférieur et du bord supérieur",
+        "m": "masse du bas et du haut, 0,125 et 0,025 g",
+        "k": "ressorts de la masse du bas et du haut, 80 et 8 N/m",
+        "kc": "ressort entre les deux masses, 25 N/m",
+        "r": "frottement de chaque masse, 0,02 kg/s",
+        "L": "longueur des plis, 14 mm",
+        "d": "hauteur de la masse du bas, 2,5 mm"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "vocalfolds_p1": "pression sur les bords inférieurs",
+        "vocalfolds_p": "pression du souffle",
+        "vocalfolds_wmin": "endroit le plus étroit entre les plis",
+        "vocalfolds_w1": "écart entre les bords inférieurs",
+        "vocalfolds_pmin": "pression nécessaire, en colonne d’eau",
+        "vocalfolds_c": "nombre fixe tiré du calcul, 6,53",
+        "vocalfolds_Q": "tension des plis, 1 comme dans les sources",
+        "vocalfolds_w0": "fente au repos",
+        "vocalfolds_m": "masse du bas et du haut, 0,125 et 0,025 g",
+        "vocalfolds_k": "ressorts de la masse du bas et du haut, 80 et 8 N/m",
+        "vocalfolds_L": "longueur des plis, 14 mm",
+        "vocalfolds_f": "hauteur, oscillations par seconde",
+        "vocalfolds_T": "durée d’une oscillation",
+        "vocalfolds_U": "débit d’air",
+        "vocalfolds_rho": "masse volumique de l’air à 37 °C, 1,138 kg/m³",
+        "vocalfolds_x": "écart après une oscillation",
+        "vocalfolds_x0": "écart au départ, 0,1 mm",
+        "vocalfolds_gamma": "vitesse à laquelle l’oscillation s’éteint",
+        "vocalfolds_r": "frottement d’une masse, 0,02 kg/s ; deux fois, divisé par deux fois la masse"
+      },
+      "cases": {
+        "vocalfolds": {
+          "onset": {
+            "title": "La pression nécessaire : 2 à 3 cm",
+            "setting": "Tension 1, fente 0,36 mm, bords libres. La pression est réglée sur 2,5 cm, juste au-dessus.",
+            "reads": "La pression nécessaire.",
+            "why": "Vérifie si le modèle commence à sonner à une pression semblable à celle qu’il faut à l’être humain. On compare au milieu de l’intervalle ; l’intervalle lui-même est la tolérance."
+          },
+          "man": {
+            "title": "Une voix d’homme : environ 125 Hz",
+            "setting": "Les valeurs du départ : pression 8 cm, tension 1, fente 0,36 mm.",
+            "reads": "La hauteur du son.",
+            "why": "Vérifie si les masses et les ressorts des sources donnent une hauteur humaine. 125 Hz est une moyenne sur beaucoup d’hommes, le modèle un seul pli ; d’où la large tolérance."
+          },
+          "push": {
+            "title": "Deux fois moins ouvert en haut : trois quarts de la pression",
+            "setting": "Pression 8 cm. Les bords inférieurs sont écartés de 1 mm, les supérieurs de 0,5 mm.",
+            "reads": "La pression que la page calcule à cet instant sur les bords inférieurs.",
+            "why": "Vérifie la loi de Bernoulli dans la fente : là où l’air va plus vite, sa pression est plus faible."
+          },
+          "flow": {
+            "title": "L’air par un millimètre : 0,52 litre par seconde",
+            "setting": "Pression 8 cm. L’endroit le plus étroit fait 1 mm de large et 14 mm de long.",
+            "reads": "Le débit d’air que la page calcule à cet instant.",
+            "why": "Vérifie le jet dans la fente. Il va à 37 m/s ; en moyenne il passe moins d’air, car la fente est le plus souvent plus étroite."
+          },
+          "fade": {
+            "title": "Bords bloqués : il reste un tiers après une oscillation",
+            "setting": "Bords bloqués, tension 1. Au départ, les deux bords sont écartés de 0,1 mm du repos.",
+            "reads": "L’écart d’un bord après exactement une oscillation.",
+            "why": "Vérifie les pas du calcul par une formule : bords bloqués, le pli est un simple ressort amorti.",
+            "step": "Les deux masses ensemble font 0,15 g, les deux ressorts 88 N/m. Deux fois 0,02 kg/s de frottement divisé par deux fois la masse donne 133 par seconde. Une oscillation dure 8,33 ms. L’exposant est 1,11, et 0,1 mm devient 0,0329 mm."
+          },
+          "double": {
+            "title": "Tension double, pression double : deux fois plus haut",
+            "setting": "Pression 16 cm et tension 2, comparées à 8 cm et tension 1. La fente reste à 0,36 mm.",
+            "reads": "La hauteur, divisée par celle du départ.",
+            "why": "Vérifie comment la tension entre dans le calcul : elle rend les ressorts plus raides et les masses plus légères.",
+            "step": "Des ressorts doubles et des masses de moitié accélèrent quatre fois plus, le frottement sur une demi-masse deux fois plus. Sur un temps moitié moindre, c’est le même mouvement, si la pression double aussi."
+          }
+        }
+      }
+    }
+  }
+}

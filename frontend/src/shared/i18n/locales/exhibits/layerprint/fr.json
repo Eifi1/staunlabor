@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "layerprint": {
+      "view_section": "La boule en coupe, là où en est l’impression, sur le plateau, avec ses supports",
+      "view_threads": "Le bord des dernières couches, agrandi : fil sur fil",
+      "at": {
+        "printer": "L’imprimante 3D fait fondre un filament de plastique et le dépose par une buse fine. Une couche dessinée, elle continue un peu plus haut. Un corps naît ainsi, fait uniquement de tranches.",
+        "here": "Ici, vous imprimez une boule creuse, entière ou en deux moitiés. La loupe montre si le fil du bord repose encore sur la couche du dessous."
+      },
+      "play": {
+        "title": "Imprimez la boule",
+        "hint": "Laissez grandir la boule et regardez ce qui se passe sous le toit du creux. Imprimez ensuite deux moitiés.",
+        "way": "On imprime",
+        "ways": {
+          "whole": "Boule entière",
+          "domes": "Moitiés, ouverture en bas",
+          "bowls": "Moitiés, ouverture en haut"
+        },
+        "support": "Supports",
+        "supports": {
+          "on": "Les imprimer",
+          "off": "Les omettre"
+        },
+        "done": "Imprimé",
+        "done_hint": "Part des couches déjà posées. Les deux moitiés grandissent en même temps.",
+        "layer": "Hauteur de couche",
+        "layer_hint": "Des couches minces donnent de fines marches et prennent plus de temps.",
+        "width": "Largeur du fil",
+        "width_hint": "Largeur du fil une fois pressé sur la couche du dessous.",
+        "diameter": "Diamètre de la boule",
+        "wall": "Épaisseur de la paroi",
+        "caption_section": "Coupe par le milieu. En tirets, la forme à obtenir ; l’anneau montre où regarde la loupe.",
+        "caption_threads": "La loupe : le bord de la dernière couche et de celles du dessous. En haut, de combien la dernière dépasse la précédente. Les fils rouges ont besoin d’un support.",
+        "tiles": {
+          "held": "Fil du bord posé",
+          "ridge": "Marche à l’extérieur",
+          "limit": "Pente limite sans support, depuis la verticale",
+          "hanging": "Couches qui dépassent trop, par pièce",
+          "wall": "Plastique de la boule",
+          "support": "Plastique des supports",
+          "filament": "Filament de la bobine",
+          "minutes": "Temps d’impression pur"
+        },
+        "status": {
+          "start": "Le plateau est vide. Il y aura {{all}} couches.",
+          "first": "Couche {{n}} sur {{all}} : elle repose sur le plateau.",
+          "resting": "Couche {{n}} sur {{all}} : son bord repose entièrement sur la couche du dessous.",
+          "holds": "Couche {{n}} sur {{all}} : son bord dépasse de {{step}} mm. Au moins la moitié du fil repose, cela tient.",
+          "carried": "Couche {{n}} sur {{all}} : son bord dépasse de {{step}} mm, plus de la moitié du fil est en l’air. Un support le porte.",
+          "sags": "Couche {{n}} sur {{all}} : son bord dépasse de {{step}} mm, plus de la moitié du fil est en l’air. Sans support, il s’affaisse dans ce modèle.",
+          "done_whole": "Terminé. Les supports extérieurs se cassent. Ceux du dedans sont enfermés : {{inside}} g de plastique.",
+          "done_domes": "Terminé. Les supports sont dans les moitiés et se retirent par le bas. Il reste à coller.",
+          "done_bowls": "Terminé. Les supports sont dehors, sous les moitiés, et le creux est vide. Il reste à coller.",
+          "done_off": "Terminé, mais pas réussi. Couches dont le fil du bord était à plus de moitié en l’air, par pièce : {{hung}}."
+        }
+      },
+      "legend": {
+        "wall": "Fil qui tient",
+        "support": "Support",
+        "air": "Plus de la moitié en l’air"
+      },
+      "model": {
+        "slices": "D’abord, un programme découpe la boule en couches plates. Chacune est un anneau : dehors aussi large que la boule à cette hauteur, dedans aussi large que le creux.",
+        "radius": "Le rayon d’une couche à la hauteur z, comptée depuis le centre de la boule. Il vaut dehors et, avec le rayon du creux, dedans aussi.",
+        "rim": "En bas, chaque couche est plus large que la précédente et son bord dépasse. Dans le toit du creux, c’est l’inverse : le bord avance vers l’intérieur, lui aussi au-dessus du vide.",
+        "reach": "Voilà de combien une couche dépasse. Rien pour une paroi verticale, juste une hauteur de couche à 45°, et d’autant plus que la surface est plate.",
+        "half": "Quand le fil du bord tient-il ? Nous prenons une règle de la littérature : quand la moitié au moins de sa largeur repose sur le fil du dessous.",
+        "limit": "C’est la plus forte inclinaison qui tienne sans support dans ce modèle. Pour 0,45 mm de largeur et 0,2 mm de hauteur, 48° depuis la verticale.",
+        "zones": "Une boule a toutes les pentes, du flanc vertical au sommet horizontal. Il y a donc toujours deux zones plates : dehors tout en bas et dedans tout en haut. Des supports se dressent dessous.",
+        "inside": "Voilà l’espace qu’occupe le support dans une boule entière. Plus la pente qui tient encore est forte, plus la colonne est étroite.",
+        "steps": "Même là où tout tient, la surface reste un escalier.",
+        "ridge": "Voilà la hauteur d’une marche, mesurée perpendiculairement à la surface. Sur le flanc raide on la voit à peine, près du sommet elle fait une couche entière."
+      },
+      "computed": {
+        "layers": "La page calcule couche par couche : rayon, dépassement, support. Au départ, il y a 200 couches. Une boule de 100 mm en a 1000 avec des couches de 0,1 mm, et son impression ainsi calculée dure environ 9 heures.",
+        "thread": "Le fil est pris comme un rectangle aux bouts en demi-cercle. Côte à côte, les fils se recouvrent juste assez pour remplir la couche. Nous avons choisi deux valeurs : 60 mm de fil par seconde, et des supports dont l’espace contient 20 % de plastique.",
+        "area": "La section du fil. Pour 0,45 mm de largeur et 0,2 mm de hauteur, 0,081 mm².",
+        "time": "Le plastique divisé par ce qui sort de la buse chaque seconde. Pour la boule du départ, 42 minutes, supports compris.",
+        "filament": "Le même volume en filament sur la bobine, épais de 1,75 mm. Avec ses supports, la boule du départ en prend 5,1 m.",
+        "left_out": "Sont laissés de côté les trajets à vide, le freinage dans les courbes, la déformation au refroidissement et les ponts, c’est-à-dire de courtes distances qu’un fil franchit librement. Les vraies impressions durent donc plus longtemps, et un petit trou dans le toit se ferme aussi sans support."
+      },
+      "table": {
+        "layer": "Hauteur de couche, mm",
+        "slope": "Tient jusqu’à, °",
+        "support": "Supports, g",
+        "time": "Temps, min",
+        "caption": "La même boule entière, de 40 mm, en couches de trois hauteurs. La pente se compte depuis la verticale."
+      },
+      "sweet": {
+        "answer": "On l’imprime anneau par anneau, de bas en haut, et chaque anneau doit reposer sur le précédent. Sur les flancs, cela va de soi. Mais sous le sommet du creux, le toit devient si plat que l’anneau suivant serait presque entièrement en l’air. Il y faut un support, et il ne ressort plus de la boule fermée. Dans notre calcul, 3,5 g dans une boule dont la paroi pèse 11,3 g.",
+        "ways": "C’est pourquoi l’on imprime deux moitiés. Ouverture en bas, on atteint les supports. Ouverture en haut, le creux n’en demande aucun, et dehors 0,67 g suffisent. Le prix est un joint collé. Ou bien on laisse le support dedans : beaucoup de programmes remplissent de toute façon l’intérieur d’un corps d’un treillis lâche.",
+        "thin": "Des couches plus minces aident aussi. Chacune avance moins, et le fil reste aussi large. Dans le modèle, un toit plus plat tient donc, et le support s’amincit. En échange, l’impression dure plus longtemps.",
+        "rule": "Chez ceux qui impriment, la règle empirique est de 45°. Dans le modèle, on la trouve quand le fil est deux fois plus large que la couche n’est haute. Un fabricant, Prusa, donne 45 à 60° selon la buse et les réglages, et jusqu’à 75° pour ses imprimantes au refroidissement très puissant. Avec les valeurs de départ, notre modèle tient jusqu’à 48° ; une imprimante bien refroidie peut davantage. Avec des couches très minces, en revanche, il promet plus que le fabricant : 77° à 0,05 mm. Il ne connaît que la géométrie, ni le refroidissement ni l’affaissement du fil.",
+        "steppermotor_link": "Comment la tête d’impression sait où elle est :",
+        "overhang_link": "Ici aussi, chaque pièce dépasse un peu celle du dessous :"
+      },
+      "symbols": {
+        "r": "rayon de la couche",
+        "R": "rayon de la boule",
+        "z": "hauteur de la couche au-dessus du centre de la boule",
+        "delta": "dépassement sur la couche du dessous",
+        "h": "hauteur de couche",
+        "alpha": "inclinaison de la surface, depuis la verticale",
+        "limit": "plus forte inclinaison qui tient sans support",
+        "w": "largeur du fil",
+        "Vs": "espace du support intérieur",
+        "Ri": "rayon du creux",
+        "s": "hauteur de la marche, perpendiculaire à la surface",
+        "A": "section du fil",
+        "t": "temps d’impression",
+        "V": "volume de plastique, supports compris",
+        "v": "vitesse de la buse",
+        "L": "longueur du filament",
+        "d": "diamètre du filament"
+      }
+    },
+    "checks": {
+      "cases": {
+        "layerprint": {
+          "slope": {
+            "title": "La règle des 45°",
+            "setting": "Hauteur de couche 0,25 mm, largeur du fil 0,5 mm.",
+            "reads": "Une demi-largeur de fil divisée par la hauteur de couche.",
+            "why": "Vérifie la plus forte inclinaison sans support : 45° quand le fil est deux fois plus large que la couche n’est haute.",
+            "step": "La source demande que la moitié du fil repose. Une couche peut donc avancer de w/2 pendant qu’elle monte de h. Le rapport des deux est la tangente de l’inclinaison."
+          },
+          "thread": {
+            "title": "Section du fil",
+            "setting": "Hauteur de couche 0,2 mm, largeur du fil 0,45 mm.",
+            "reads": "Un rectangle et deux demi-cercles.",
+            "why": "Vérifie la section dont découle le temps d’impression : 0,0814 mm²."
+          },
+          "wall": {
+            "title": "Poids de la boule",
+            "setting": "Boule entière, 40 mm, paroi 2 mm, hauteur de couche 0,2 mm.",
+            "reads": "Grande boule moins petite boule, fois la densité.",
+            "why": "Vérifie que 200 anneaux plats pèsent ensemble autant que la coque ronde : 11,26 g."
+          },
+          "spool": {
+            "title": "Un kilogramme de filament",
+            "setting": "La boule entière du départ, avec supports.",
+            "reads": "Masse divisée par la densité et par la section du filament.",
+            "why": "Vérifie comment la page convertit les grammes en mètres : 335 m par kilogramme."
+          },
+          "ridge": {
+            "title": "Hauteur d’une marche",
+            "setting": "La boule du départ, couche 171 sur 200 : 14,1 mm au-dessus du centre.",
+            "reads": "Hauteur de couche fois le cosinus de l’angle entre la verticale et la normale à la surface, pour la boule z sur R.",
+            "why": "Vérifie l’escalier extérieur avec la formule de la littérature : 0,141 mm."
+          },
+          "inside": {
+            "title": "Le support enfermé",
+            "setting": "Boule entière, 40 mm, paroi 2 mm, hauteur de couche 0,2 mm, largeur du fil 0,45 mm.",
+            "reads": "Une colonne à travers le creux, à 20 % en plastique.",
+            "why": "Vérifie le support qui ne ressort plus : 3,5 g. Un écart de 2 % est admis, car la page calcule en couches entières.",
+            "step": "Le support s’étend depuis l’axe aussi loin que le toit est trop plat : jusqu’au rayon Rᵢ · cos α. La part du creux dans cette colonne est le creux entier moins l’anneau autour, dont le volume va comme sin³ α."
+          }
+        }
+      },
+      "symbols": {
+        "layerprint_limit": "plus forte inclinaison sans support, depuis la verticale",
+        "layerprint_w": "largeur du fil",
+        "layerprint_h": "hauteur de couche",
+        "layerprint_A": "section du fil",
+        "layerprint_m": "masse du plastique",
+        "layerprint_rho": "densité du plastique",
+        "layerprint_R": "rayon de la boule",
+        "layerprint_Ri": "rayon du creux",
+        "layerprint_L": "longueur du filament",
+        "layerprint_d": "diamètre du filament",
+        "layerprint_s": "hauteur de la marche",
+        "layerprint_z": "hauteur de la couche au-dessus du centre",
+        "layerprint_f": "part de plastique dans l’espace du support"
+      }
+    }
+  }
+}

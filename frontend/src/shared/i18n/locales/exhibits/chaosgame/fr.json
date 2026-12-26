@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "chaosgame": {
+      "view_game": "Un polygone aux sommets colorés et les points où les sauts sont tombés",
+      "view_fern": "Une fougère faite de points, chacun de la couleur de la règle qui l’a placé",
+      "at": {
+        "rule": "Il faut du papier, une règle et un dé. Dessinez un triangle et un point n’importe où. Tirez un sommet au sort, faites la moitié du chemin vers lui et marquez un nouveau point. On repart de là.",
+        "here": "Ici, c’est l’ordinateur qui saute, jusqu’à 10 000 fois. Vous choisissez les sommets, la longueur du saut et si l’on tire vraiment au sort."
+      },
+      "play": {
+        "title": "Faites sauter le point",
+        "hint": "Commencez par des sauts isolés, puis laissez courir. Essayez ensuite d’autres polygones, et les sommets à tour de rôle.",
+        "other": "Nouveau tirage",
+        "one": "Un saut",
+        "touch": "Les copies se touchent",
+        "sides": "Polygone",
+        "shapes": {
+          "3": "Triangle",
+          "4": "Carré",
+          "5": "Pentagone",
+          "6": "Hexagone"
+        },
+        "draw": "Sommet suivant",
+        "draws": {
+          "free": "Tiré au sort",
+          "no_repeat": "Jamais deux fois le même",
+          "in_turn": "À tour de rôle"
+        },
+        "points": "Sauts",
+        "points_hint": "Nombre de points marqués. On compte combien des petites copies, à {{deep}} sauts de profondeur, ont déjà été touchées.",
+        "share": "Longueur du saut",
+        "share_hint": "Part du chemin jusqu’au sommet que parcourt un saut. Au repère, les copies de sommets voisins se touchent tout juste.",
+        "caption_few": "L’anneau vide est le départ. En tirets, le reste du chemin vers le dernier sommet choisi. Chaque point a la couleur du sommet vers lequel il a sauté.",
+        "caption": "Chaque point a la couleur du sommet vers lequel il a sauté. Les points isolés dans les trous viennent des premiers sauts.",
+        "hit_tile": "Petites copies touchées, sur {{all}}",
+        "covered_tile": "Aire de ces copies",
+        "dimension_tile": "Dimension",
+        "status": {
+          "start": "Le point est au centre. Il n’a pas encore sauté.",
+          "few": "Sauts : {{n}}. Aucun motif n’est encore visible. Deux points de départ différents ne seraient plus qu’à {{left}} % de leur distance.",
+          "overlap": "Sauts : {{n}}. Les {{corners}} copies réduites de la figure se chevauchent, le motif se brouille.",
+          "touch": "Sauts : {{n}}. Il apparaît {{corners}} copies réduites de toute la figure, qui se touchent tout juste.",
+          "apart": "Sauts : {{n}}. Les {{corners}} copies réduites de la figure sont séparées : une fine poussière apparaît.",
+          "full": "Sauts : {{n}}. Les {{corners}} copies se joignent sans trou. Le carré se remplit, il n’y a pas de motif.",
+          "no_repeat": "Sauts : {{n}}. Aucun sommet ne sort deux fois de suite. Il manque donc à chaque copie la pointe près de son propre sommet.",
+          "in_turn": "Sauts : {{n}}. Sans tirage, pas de motif : le point tourne en rond par {{corners}} endroits."
+        }
+      },
+      "model": {
+        "rule": "La règle a deux parties : le tirage nomme un sommet, et le point parcourt une part fixe du chemin vers lui.",
+        "jump": "Le nouvel endroit est l’ancien, déplacé vers le sommet de la part r. Pour le triangle, r vaut un demi.",
+        "start": "L’endroit du départ n’a bientôt plus d’importance. Imaginez deux points de départ qui reçoivent les mêmes sommets : chaque saut réduit leur distance dans le même rapport.",
+        "forget": "Avec des demi-sauts, il reste moins d’un millième de la distance après dix sauts. Seuls les tout premiers points tombent visiblement à côté. Beaucoup les laissent donc de côté.",
+        "copies": "Un saut fait à toute la figure ce qu’il fait à un point : il la réduit et la pousse vers un sommet. Les derniers tirages disent donc où se trouve le point. Le dernier nomme la grande copie, l’avant-dernier la plus petite à l’intérieur, et ainsi de suite.",
+        "area": "Voici l’aire que couvrent les copies, à k sauts de profondeur. Pour le triangle, il en reste chaque fois trois quarts. À cinq sauts, ce sont 243 petits triangles, soit 23,7 % de l’aire en tout. À la fin, il ne reste rien.",
+        "between": "Une figure sans aire, et pourtant plus qu’une ligne : la dimension dit de combien. Une ligne a 1, une surface pleine 2.",
+        "dimension": "Le triangle fait de triangles a 1,585, le carré avec des demi-sauts 2. La formule vaut tant que les copies ne se chevauchent pas."
+      },
+      "computed": {
+        "solved": "La page calcule chaque saut un à un, 10 000 en un instant. Les tirages viennent d’un générateur aléatoire avec un nombre de départ, pour que chaque série puisse être refaite. Dans la première, 85 des 243 petits triangles sont touchés après 100 sauts, et 240 après 1000.",
+        "touch": "À cette longueur de saut, les copies de sommets voisins se touchent tout juste. Le triangle et le carré sont aussi larges que leur côté, ce qui donne un demi. Pour le pentagone, c’est 0,618, pour l’hexagone deux tiers.",
+        "ban": "Si aucun sommet ne peut sortir deux fois de suite, chaque copie contient une copie plus petite de moins. Même le carré reçoit ainsi un motif.",
+        "ban_dimension": "La formule compte alors un sommet de moins. Avec des demi-sauts, le carré atteint 1,585, autant que le triangle à tirage libre.",
+        "left_out": "Sont laissés de côté les sommets aux chances inégales, les sauts au-delà du sommet et d’autres interdictions. Ils donnent d’autres motifs."
+      },
+      "sweet": {
+        "answer": "Ce n’est pas le hasard qui fait le motif, c’est la règle. Chaque saut réduit la figure et la pousse vers un sommet. Aucun saut ne ramène dans le grand trou au milieu du triangle, et ce trou réapparaît partout en plus petit. Le hasard ne fait que remplir : tôt ou tard, chaque suite de sommets se présente, et chaque petite copie finit par être touchée.",
+        "turn": "On le voit quand les sommets viennent à tour de rôle. La suite est alors toujours la même, et dans le triangle le point tourne par trois endroits. Une liste sans aucun hasard suffirait pourtant, si toutes les suites courtes y figurent.",
+        "fern": "D’autres règles donnent d’autres images. Dans son livre « Fractals Everywhere », Michael Barnsley a décrit quatre règles qui réduisent, tournent et aplatissent. On les tire avec des chances inégales. Il en sort une fougère imitée d’une vraie, Asplenium adiantum-nigrum.",
+        "genes": "Au lieu de tirer au sort, on peut faire sauter un texte. En 1990, H. J. Jeffrey a pris les quatre lettres de l’ADN pour les quatre sommets d’un carré. Le tirage le remplit uniformément, un gène en revanche dessine un motif, et chacun est différent.",
+        "galton_link": "Là aussi, une règle met de l’ordre dans le hasard :",
+        "coastline_link": "Une autre ligne qui est plus qu’une ligne :"
+      },
+      "fern": {
+        "stem": "Tige",
+        "rest": "Reste de la fougère",
+        "left": "Feuille du bas, à gauche",
+        "right": "Feuille du bas, à droite",
+        "caption": "8000 points selon quatre règles. Les pourcentages disent combien de fois chaque règle est tirée."
+      },
+      "symbols": {
+        "x": "endroit après n sauts",
+        "next": "endroit après le saut suivant",
+        "c": "sommet tiré au sort",
+        "r": "longueur du saut, en part du chemin jusqu’au sommet",
+        "n": "nombre de sauts",
+        "d0": "distance entre deux points de départ",
+        "dn": "leur distance après n sauts",
+        "N": "nombre de sommets",
+        "k": "à combien de sauts de profondeur on compte",
+        "F": "part de l’aire du polygone",
+        "D": "dimension de la figure",
+        "touch": "longueur du saut à laquelle les copies se touchent",
+        "w": "plus grande largeur du polygone le long d’un côté, en côtés"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chaosgame": {
+          "dimension": {
+            "title": "Dimension du triangle",
+            "setting": "Triangle, demi-sauts, tirage libre.",
+            "reads": "Trois copies, chacune deux fois plus petite.",
+            "why": "Vérifie la dimension avec la littérature : 1,585."
+          },
+          "area": {
+            "title": "Aire après cinq étapes",
+            "setting": "Triangle, demi-sauts, tirage libre.",
+            "reads": "À chaque étape, il reste trois quarts de l’aire.",
+            "why": "Vérifie l’aire des petites copies avec la littérature : 0,2373."
+          },
+          "copies": {
+            "title": "Chaque copie est touchée",
+            "setting": "Triangle, demi-sauts, 10 000 sauts.",
+            "reads": "Nombre de petits triangles, à cinq sauts de profondeur.",
+            "why": "Vérifie que le hasard n’oublie aucun petit triangle : il y en a 243.",
+            "step": "Les sources disent que la figure se compose de 3 copies et que les points la remplissent de façon dense. À cinq étapes, cela fait 3 · 3 · 3 · 3 · 3. Que 10 000 tirages en manquent un est pratiquement exclu."
+          },
+          "pentagon": {
+            "title": "Pentagone qui se touche",
+            "setting": "Pentagone, longueur du saut 0,618.",
+            "reads": "Longueur du saut à laquelle les copies se touchent.",
+            "why": "Vérifie la largeur du pentagone avec une autre formule de la littérature : 0,618."
+          },
+          "hexagon": {
+            "title": "Hexagone qui se touche",
+            "setting": "Hexagone, longueur du saut deux tiers.",
+            "reads": "Longueur du saut à laquelle les copies se touchent.",
+            "why": "Vérifie la largeur de l’hexagone avec une autre formule de la littérature : 0,667."
+          },
+          "turn": {
+            "title": "Sommets à tour de rôle",
+            "setting": "Triangle, demi-sauts, les sommets à tour de rôle.",
+            "reads": "Distance du dernier point à son sommet, en côtés.",
+            "why": "Vérifie où finit la ronde sans tirage : à 0,378 côté du sommet.",
+            "step": "La source donne la moitié du chemin. Quand la ronde se répète, le dernier sommet compte pour quatre septièmes, l’avant-dernier pour deux, le troisième pour un. Il manque donc deux septièmes et un septième de côté jusqu’au dernier sommet, sous un angle de 60°."
+          }
+        }
+      },
+      "symbols": {
+        "chaosgame_D": "dimension de la figure",
+        "chaosgame_F": "part de l’aire du triangle",
+        "chaosgame_M": "nombre de petits triangles",
+        "chaosgame_r": "longueur du saut à laquelle les copies se touchent",
+        "chaosgame_N": "nombre de sommets",
+        "chaosgame_a": "distance au dernier sommet choisi, en côtés"
+      }
+    }
+  }
+}

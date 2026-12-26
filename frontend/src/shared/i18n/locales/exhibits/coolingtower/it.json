@@ -1,0 +1,157 @@
+{
+  "experiments": {
+    "coolingtower": {
+      "at": {
+        "station": "Il reattore di una centrale nucleare produce vapore a 280 °C, e il vapore fa girare una turbina con un generatore. Poi bisogna raffreddarlo, perché torni acqua e possa ricominciare.",
+        "set": "La banda larga è il calore. Scelga quanto è caldo il vapore e quanto è fredda l’acqua di raffreddamento, e guardi quanto diventa elettricità e quanto va nell’aria o nel fiume. All’inizio ci sono all’incirca i dati della centrale nucleare svizzera di Gösgen."
+      },
+      "view_flow": {
+        "tower": "La banda di calore si divide: sopra l’elettricità, sotto il calore residuo verso la torre di raffreddamento",
+        "river": "La banda di calore si divide: sopra l’elettricità, sotto il calore residuo nel fiume"
+      },
+      "view_chart": "Il limite di Carnot secondo la temperatura del vapore, con tre centrali vere e la Sua impostazione",
+      "scene": {
+        "electricity": "Elettricità: {{power}} ({{percent}})",
+        "heat": "{{power}} di calore, {{hot}}",
+        "limit": "al massimo {{percent}}",
+        "waste": "Calore residuo: {{power}} ({{percent}})",
+        "evaporates": "Acqua che evapora: {{litres}} litri al secondo",
+        "warms": "Il fiume si scalda: {{warmer}}"
+      },
+      "chart": {
+        "up": "Elettricità, % del calore",
+        "along": "Vapore, °C",
+        "nuclear": "Gösgen",
+        "coal": "West Thurrock",
+        "geothermal": "Larderello"
+      },
+      "play": {
+        "title": "Dove va il calore?",
+        "hint": "Scelga una centrale o imposti Lei il vapore e l’acqua di raffreddamento. Poi provi una macchina perfetta.",
+        "perfect": "Macchina perfetta",
+        "warmer": "Acqua fredda +10 °C",
+        "caption": "Il calore entra da sinistra; sopra esce l’elettricità, sotto tutto ciò che va raffreddato. Tratteggiato: il massimo che una macchina perfetta potrebbe trasformare in elettricità. Torre e fiume non sono in scala.",
+        "plant": "Centrale",
+        "plant_nuclear": "Nucleare",
+        "plant_coal": "Carbone",
+        "plant_geothermal": "Geotermia",
+        "cooling": "Si raffredda con",
+        "cooling_tower": "Torre",
+        "cooling_river": "Fiume",
+        "hot": "Vapore",
+        "hot_hint": "Quanto è caldo il vapore che arriva alla turbina: 280 °C nella centrale nucleare, 565 °C in quella a carbone. Il modello calcola come se tutto il calore entrasse a questa temperatura.",
+        "cold": "Acqua di raffreddamento",
+        "cold_hint": "Quanto è calda l’acqua che raffredda il vapore. Più è calda, meno elettricità si ottiene.",
+        "share": "Bontà della macchina",
+        "share_hint": "Quanta parte del limite di Carnot raggiunge la macchina. 100 % vorrebbe dire senza attrito e senza nessun’altra perdita. Le tre centrali qui raggiungono dal 49 al 72 %.",
+        "heat": "Calore",
+        "river": "Portata del fiume",
+        "river_hint": "L’Aare a Beznau porta in media 565 m³/s e almeno 265 per 347 giorni l’anno. Il calcolo vale a mescolamento completo. In Svizzera l’acqua di raffreddamento può di regola scaldare un fiume al massimo di 3 °C, di 1,5 °C nelle acque da trote.",
+        "efficiency": "Rendimento",
+        "limit": "Limite di Carnot",
+        "electric": "Elettricità",
+        "waste": "Calore residuo",
+        "litres": "Acqua evaporata",
+        "per_kwh": "Acqua per chilowattora",
+        "warming": "Fiume più caldo di",
+        "status": {
+          "tower": "Di {{heat}} di calore, {{power}} diventano elettricità e {{waste}} vanno nell’aria attraverso la torre di raffreddamento.",
+          "river": "Di {{heat}} di calore, {{power}} diventano elettricità e {{waste}} vanno nel fiume e lo scaldano di {{warmer}}.",
+          "real": "Anche una macchina perfetta dovrebbe cedere {{least}}.",
+          "perfect": "A queste temperature non è possibile avere meno calore residuo."
+        }
+      },
+      "model": {
+        "intro": "Una turbina vive del calore che scorre dal caldo al freddo, come la ruota di un mulino vive dell’acqua che scende. Nel 1824 Sadi Carnot scoprì che bastano le due temperature a porre un limite, comunque sia costruita la macchina.",
+        "limit": "Al massimo questa parte del calore diventa elettricità. Le temperature si contano dallo zero assoluto, −273,15 °C. Per 280 e 22 °C è il 47 %, e senza differenza niente.",
+        "why": "La ragione è l’entropia. Entra nella macchina con il calore e non si può distruggere: deve uscire di nuovo con del calore. Più fuori fa freddo, meno calore basta, ma mai nessuno. Da 280 a 22 °C è ancora il 53 %.",
+        "power": "Una macchina vera raggiunge solo una parte del limite. Nel modello lo dice un solo numero, la bontà: il 72 % per Gösgen.",
+        "waste": "Nessuna energia va perduta: ciò che non diventa elettricità va portato via come calore.",
+        "combined": "Non dappertutto è più della metà. Le migliori centrali a gas, con turbina a gas e a vapore, trasformano in elettricità circa il 64 %: il loro gas è molto più caldo, e il calore residuo della prima turbina muove la seconda. L’elettricità dall’acqua, dal vento e dalle celle solari non viene da una macchina termica di questo tipo."
+      },
+      "computed": {
+        "intro": "Si calcola una centrale che funziona in modo costante; nulla cambia nel tempo. Dal calore residuo segue che cosa fa all’acqua.",
+        "tower": "Nella torre l’acqua calda scende a gocce nell’aria e una piccola parte evapora. La pagina suppone che il 77 % del calore residuo se ne vada così, secondo una regola approssimata per aria a 10 °C; il resto scalda l’aria. All’inizio fanno 628 litri al secondo. Per Gösgen si parla di 400–700.",
+        "river": "Senza torre tutto il calore residuo scalda l’acqua del fiume: all’inizio l’Aare media di 0,84 °C, con una magra di 265 m³/s di 1,8 °C.",
+        "plants": "Da Gösgen vengono il vapore a 280 °C, l’acqua a 22 °C e 1010 MW di elettricità da 3002 MW di calore. La centrale a carbone è West Thurrock in Inghilterra, che raggiungeva il 36 %, quella geotermica Larderello in Italia con il 16 %. La bontà è calcolata da questi valori misurati; il modello non la prevede.",
+        "left_out": "Sono tralasciati: il vapore prende una parte del calore già a temperature più basse e condensa un po’ più caldo dell’acqua di raffreddamento; il calore nei fumi di una centrale a carbone; il tempo atmosferico; le gocce e l’acqua che una torre perde in più; e il fiume che restituisce il suo calore all’aria."
+      },
+      "sweet": {
+        "answer": "Una centrale termica ha bisogno di raffreddamento perché la sua macchina funziona solo con un lato freddo. Una gran parte del calore deve defluire lì: con vapore a 280 °C e acqua a 22 °C anche una macchina perfetta cederebbe il 53 %. Solo con vapore a 317 °C arriverebbe alla metà. La torre di raffreddamento porta questo calore nell’aria.",
+        "caption": "Linea: il limite di Carnot con la Sua acqua di raffreddamento. Ogni macchina deve cedere l’area sopra. Punti: tre centrali vere, quella italiana con un lato freddo di 80 °C. Anello: la Sua impostazione.",
+        "tower": "Andrebbe bene anche un fiume. Beznau non ha una torre: circa 40 000 litri d’acqua dell’Aare al secondo raffreddano i suoi due blocchi e tornano più caldi di 9–10 °C. Nel 1971 il governo svizzero vietò questo raffreddamento per le nuove centrali nucleari; per questo Gösgen e Leibstadt ebbero una torre. Una torre ha bisogno di molta meno acqua di fiume, ma una parte evapora.",
+        "houses": "E scaldare case con il calore residuo? A Gösgen l’acqua di raffreddamento esce a 36 °C; la rete di riscaldamento di Beznau vuole 80 °C d’estate e 125 °C d’inverno. Chi preleva il calore così caldo rinuncia a elettricità: nel modello, con i dati iniziali, da {{summer}} a {{winter}} unità ogni 100 di calore. Per Beznau si parla di meno di 13.",
+        "price": "Tanta elettricità costa ogni unità di calore prelevata più calda: la macchina avrebbe potuto ancora sfruttarla fino alla temperatura dell’acqua fredda.",
+        "links": "Una macchina termica da guardare e una che gira al contrario:"
+      },
+      "symbols": {
+        "limit": "il limite di Carnot: la parte più grande del calore che può diventare elettricità",
+        "Tc": "la temperatura assoluta dell’acqua di raffreddamento",
+        "Th": "la temperatura assoluta del vapore",
+        "P": "l’elettricità che fornisce la centrale",
+        "Q": "il calore che forniscono il reattore o il fuoco",
+        "x": "la parte del calore residuo che fa evaporare acqua, 0,77",
+        "L": "il calore che un chilogrammo d’acqua porta via evaporando",
+        "dT": "di quanto si scalda l’acqua",
+        "rhoc": "il calore che scalda di un grado un metro cubo d’acqua",
+        "V": "l’acqua che passa in un secondo",
+        "g": "la bontà della macchina: quale parte del limite raggiunge",
+        "Qc": "il calore residuo da portare via",
+        "m": "l’acqua che evapora in un secondo",
+        "v": "l’elettricità a cui si rinuncia per unità di calore",
+        "Ts": "la temperatura assoluta a cui si preleva il calore"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "coolingtower_limit": "il limite di Carnot: la parte più grande del calore che può diventare elettricità",
+        "coolingtower_Tc": "la temperatura assoluta dell’acqua di raffreddamento",
+        "coolingtower_Th": "la temperatura assoluta del vapore",
+        "coolingtower_P": "l’elettricità che fornisce la centrale",
+        "coolingtower_Q": "il calore che forniscono il reattore o il fuoco",
+        "coolingtower_x": "la parte del calore residuo che fa evaporare acqua, 0,77",
+        "coolingtower_L": "il calore che un chilogrammo d’acqua porta via evaporando",
+        "coolingtower_dT": "di quanto si scalda l’acqua",
+        "coolingtower_rhoc": "il calore che scalda di un grado un metro cubo d’acqua",
+        "coolingtower_V": "l’acqua che passa in un secondo",
+        "coolingtower_w": "l’acqua evaporata per unità di elettricità"
+      },
+      "cases": {
+        "coolingtower": {
+          "coal": {
+            "title": "Il limite di Carnot di una centrale a carbone: 64 %",
+            "setting": "West Thurrock in Inghilterra: vapore 565 °C, acqua 25 °C.",
+            "reads": "Il limite di Carnot.",
+            "why": "Verifica il limite con una tabella che risale a un manuale. Dà due cifre; la pagina calcola 64,4 %."
+          },
+          "beznau": {
+            "title": "L’acqua di Beznau: più calda di 9–10 °C",
+            "setting": "Due blocchi con in tutto 2260 MW di calore e 730 MW di elettricità, raffreddati con 40 m³ d’acqua dell’Aare al secondo.",
+            "reads": "Di quanto si scalda l’acqua.",
+            "why": "Verifica il calore residuo su un fiume vero. Il rapporto dà 9–10 °C, la pagina calcola 9,15; la quantità d’acqua è arrotondata. Si intende solo l’acqua che passa per la centrale, non tutto il fiume."
+          },
+          "loop": {
+            "title": "L’acqua verso la torre di Gösgen: 1849 MW",
+            "setting": "3002 MW di calore e 1010 MW di elettricità, torre di raffreddamento.",
+            "reads": "Il calore residuo.",
+            "why": "Confronta due vie verso lo stesso calore. L’acqua di raffreddamento porta il 93 % di ciò che resta del calore dopo l’elettricità.",
+            "step": "Nel circuito passano 31,6 m³ al secondo. Arrivano a 22 °C ed escono a 36 °C, più caldi di 14 °C. Un metro cubo vuole 4,18 MJ per ogni grado: 31,6 · 14 · 4,18 = 1849 MW. La pagina calcola 3002 − 1010 = 1992 MW."
+          },
+          "water": {
+            "title": "Acqua per un chilowattora: 2,54 kg",
+            "setting": "Gösgen con 3002 MW di calore e 1010 MW di elettricità, torre di raffreddamento.",
+            "reads": "L’acqua evaporata per chilowattora di elettricità.",
+            "why": "Confronta con il consumo d’acqua delle centrali nucleari americane con torre: 672 galloni per megawattora al centro, le stime vanno da 2,2 a 3,2 kg per chilowattora. La pagina arriva a 2,24."
+          },
+          "half": {
+            "title": "La metà solo a 317 °C",
+            "setting": "Vapore 317,15 °C, acqua 22 °C, macchina perfetta.",
+            "reads": "Il rendimento.",
+            "why": "Verifica il limite in un caso che si può calcolare a mente.",
+            "step": "22 °C sono 295,15 K sopra lo zero assoluto. Il doppio è 590,30 K, cioè 317,15 °C. Se il vapore è caldo il doppio dell’acqua, contando dallo zero assoluto, resta 1 − 1/2 = 1/2."
+          }
+        }
+      }
+    }
+  }
+}

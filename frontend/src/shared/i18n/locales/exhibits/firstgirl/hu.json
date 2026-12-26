@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "firstgirl": {
+      "at": {
+        "village": "Egy kitalált faluban minden család lányt szeretne. Ha az első gyerek lány, annyiban marad. Ha nem, jön még egy, aztán még egy, amíg lány nem születik. Akkor a család megáll.",
+        "question": "Minden oszlop egy család, a legidősebb gyerek van alul. Gondolja végig előbb: ebben a faluban több a lány, több a fiú, vagy ugyanannyi van belőlük? Utána válasszon más szabályt."
+      },
+      "view": {
+        "village": "Az utolsó családok gyerekenként, alattuk a lányok aránya kétféleképpen számolva",
+        "last": "Az utolsó családok, eddig: {{family}}",
+        "share": "a lányok aránya",
+        "families": "a családok száma",
+        "births": "Lányok és fiúk az első, második, harmadik és további gyerekek között",
+        "births_share": "100 családból ennyiben van ilyen gyerek",
+        "order": "hányadik gyerek a családban"
+      },
+      "legend": {
+        "by_child": "az összes gyerek között",
+        "by_family": "a családok átlagában"
+      },
+      "rules": {
+        "girl": "Egy lány",
+        "ahead": "Több lány, mint fiú",
+        "both": "Egy lány és egy fiú",
+        "two": "Két gyerek"
+      },
+      "play": {
+        "title": "Egy szabály minden családnak",
+        "hint": "Válassza ki, mikor álljon meg egy család. Adjon hozzá családokat egyesével, aztán hagyja, hogy sok jöjjön, akár 100 000.",
+        "one": "Egy család",
+        "other": "Más családok",
+        "rule": "Egy család megáll, amint ez megvan:",
+        "caption": "A teli körök lányok, az üres négyzetek fiúk. A pontozott vonal a lány beállított esélye.",
+        "families": "A családok száma",
+        "most": "Legfeljebb ennyi gyerek",
+        "girl": "A lány esélye",
+        "status": {
+          "running": "Jönnek a családok.",
+          "counted": "Családok: {{families}}. Gyerekek: {{children}}, köztük lány: {{girls}}. Ez az összes gyerek {{child}} %-a, a családok átlagában {{family}} %."
+        }
+      },
+      "figures": {
+        "by_child": "Lányok az összes gyerek között",
+        "by_family": "Lányok a családok átlagában",
+        "size": "Gyerekek családonként",
+        "ahead": "Családok, ahol több a lány, mint a fiú",
+        "girl_siblings": "Egy lány testvérei, átlagosan",
+        "boy_siblings": "Egy fiú testvérei, átlagosan",
+        "expected": "hosszú távon {{value}}"
+      },
+      "sweet": {
+        "answer": "Nem. Ebben a modellben a lányok aránya az összes gyerek között hosszú távon egyetlen születés esélye marad, bármilyen szabályt választanak is a családok. Egy kis faluban erősen ingadozik, de az a véletlen műve.",
+        "caption": "Az Ön faluja a választott szabállyal, családok: {{families}}. Teli: lányok, üres: fiúk. Jobbra sosem több a gyerek, gyakran kevesebb, és a két oszlop nagyjából egyforma magas marad, ha sok a család és egyenlők az esélyek.",
+        "next": "A szabály csak arról dönt, kinél lesz még egy gyerek. Arról nem, hogy mi lesz. Egyenlő esélyeknél az első gyerekek fele lány, a másodikok fele is, a harmadikok fele is. Így az összes gyerek fele is az.",
+        "families": "Miért olyan könnyű tévedni? Mert családokban gondolkodunk. Az első szabálynál és egyenlő esélyeknél a családok felében egyetlen gyerek van, egy lány: ott az arány 100 %. A fiúk a kevés nagy családban vannak, és az átlagban mindegyik ilyen család csak egyszer számít. Így jön ki 69,3 %, holott az összes gyerek 50 %-a lány.",
+        "table": "Hosszú távon, családonként legfeljebb {{most}} gyerekkel és {{chance}} % eséllyel a lányra. Az arányok százalékban. A szabály megváltoztatja a gyerekek számát és a családok átlagát, de az utolsó oszlopot nem."
+      },
+      "table": {
+        "name": "Négy szabály összehasonlítva",
+        "rule": "Megállás",
+        "size": "Gyerekek családonként",
+        "by_family": "Lányok, a családok átlaga",
+        "by_child": "Lányok az összes gyerek között"
+      },
+      "model": {
+        "intro": "A modellben minden gyerek ugyanakkora p eséllyel lány, bármi volt is előtte. A család csak a meglévő gyerekeit látja, és akkor dönt, megáll-e. A beállított legnagyobb számnál mindenképpen megáll.",
+        "wald": "Átlagosan ennyi lány van egy családban: a p esély szorozva a gyerekek átlagos számával. Minden olyan szabályra igaz, amely nem lát a jövőbe, amíg a gyerekek átlagos száma véges. Ez a Wald-egyenlet. Ha elosztjuk a gyerekek számával, p marad.",
+        "geometric": "Annak esélye, hogy az n-edik gyerek az első lány: előbb n − 1 fiú, aztán egy lány. Egyenlő esélyeknél a családok felében egy gyerek van, negyedében kettő, nyolcadában három.",
+        "size": "Átlagosan ennyi gyerek kell az első lányig. Ha p = 50 %, akkor kettő: egy lány és átlagosan egy fiú. Tizenkét fiú egymás után 4096 családból csak egyben van.",
+        "own": "A családok átlaga egyenlő esélyeknél. Egy n gyerekes családban egy lány van, vagyis az arány 1/n. Ezt az esélyével szorozva és mindent összeadva a 2 természetes logaritmusa jön ki, 69,3 %. A legfeljebb 12 gyerek ezen szinte semmit sem változtat.",
+        "siblings": "A testvérek is elárulják a szabályt. Az első szabálynál és egyenlő esélyeknél egy lánynak átlagosan egy testvére van, egy fiúnak három. A fiúk ugyanis a nagy családokban élnek.",
+        "ceiling": "A „Több lány, mint fiú” szabálynál és legfeljebb 12 gyereknél a családok 77,4 %-ában lesz végül több a lány, mint a fiú. Hosszú távon mégis ugyanannyi van belőlük: a többi családban 12 gyerek van, és némelyikben sokkal több a fiú. Legfeljebb 20 gyereknél ez a családok 82 %-a, de 4,6 helyett 6,2 gyerekkel. Felső határ nélkül, egyenlő esélyeknél a gyerekek átlagos számának nem volna vége, és a fenti egyenlet már nem állna.",
+        "natural": "A valóságban 100 lányra körülbelül 105 fiú születik. A lány esélye ekkor 48,8 %, és egy családnak átlagosan 2,05 gyerek kellene az elsőig.",
+        "couples": "A modell minden párnak ugyanakkora esélyt ad. Ha ez páronként más volna, a megállás mégis eltolhatná egy kicsit az arányt. Egy számpélda: ha a párok felénél 40 %, a másik felénél 60 % az esély, akkor az első szabállyal a gyerekek 48 %-a lány 50 % helyett, mert az előbbieknek több gyerekük lesz.",
+        "real": "Deepankar Basu és Robert de Jong közgazdászok 2010-ben olyan családokat vizsgáltak, amelyek fiúra várnak. Náluk sem változtat a megállás önmagában a születési arányon. A lányoknak viszont több testvérük van, mint a fiúknak. Ezt Dél-Ázsia, Délkelet-Ázsia és Észak-Afrika sok országában megtalálták.",
+        "game_link": "Egy másik játék, amely az első találatig tart:",
+        "runs_link": "Hányszor esik egymás után ugyanaz az oldala egy érmének:"
+      },
+      "computed": {
+        "drawn": "Itt nincs differenciálegyenlet, csak véletlen. Egy rögzített kezdőértékű véletlengenerátor minden gyereknek ad egy számot. Ha ez a lány esélye alatt van, a gyerek lány. Ha szabályt vált, a családok megtartják a számaikat: azok a gyerekek, akik mindkét szabálynál megvannak, ugyanazok.",
+        "exact": "A „hosszú távon” értékek nem sorsolásból jönnek. Gyerekről gyerekre számoljuk tovább minden lehetséges család esélyét, amíg a szabály vagy a felső határ le nem zárja. Ebből adódik minden átlag.",
+        "left_out": "Kimaradtak az ikrek, a pártól vagy a szülők korától függő esélyek, a halálesetek és a nem bármilyen kiválasztása."
+      },
+      "symbols": {
+        "p": "annak esélye, hogy egy gyerek lány",
+        "N": "egy család gyerekeinek átlagos száma",
+        "M": "egy család lányainak átlagos száma",
+        "P": "annak esélye, hogy az első lány az n-edik gyerek",
+        "n": "a gyerek sorszáma a családban",
+        "a": "a lányok aránya a családok átlagában"
+      }
+    },
+    "checks": {
+      "cases": {
+        "firstgirl": {
+          "children": {
+            "title": "Az első lányig átlagosan két gyerek kell",
+            "setting": "Szabály: egy lány. Legfeljebb 20 gyerek, esély 50 %.",
+            "reads": "Egy osztva az eséllyel.",
+            "why": "A gyerekek átlagos számát ellenőrzi. A forrás nem ismer felső határt, az oldal 20 gyereknél megáll. Ez egy milliomodot jelent."
+          },
+          "own": {
+            "title": "A családok átlagában 69,3 % a lány",
+            "setting": "Szabály: egy lány. Legfeljebb 20 gyerek, esély 50 %.",
+            "reads": "Minden család 1/n aránya, szorozva az esélyével.",
+            "why": "A családonként és nem gyerekenként számolt arányt ellenőrzi. Kézzel: ln 2 = 0,693.",
+            "step": "Az n gyerek esélye 1/2ⁿ, a lányok aránya ekkor 1/n. Az 1/(2ⁿ · n) tagok összege a második forrás szerint ln 2."
+          },
+          "ahead": {
+            "title": "A családok 77,4 %-ában végül több a lány",
+            "setting": "Szabály: több lány, mint fiú. Legfeljebb 12 gyerek, esély 50 %.",
+            "reads": "Minden család, kivéve azokat, ahol a lányok sosem vezetnek.",
+            "why": "Azokat a családokat ellenőrzi, amelyek több lánnyal állnak meg, mint fiúval. Kézzel: 1 − 924/4096 = 77,44 %.",
+            "step": "Tizenkét gyerek 4096-féleképpen követheti egymást. Ezek közül 924-ben egyszer sincs több lány, mint fiú. Csak ezek a családok nem érik el soha a céljukat."
+          },
+          "natural": {
+            "title": "100 lányra 105 fiúval: 2,05 gyerek",
+            "setting": "Szabály: egy lány. Legfeljebb 20 gyerek, esély 48,8 %.",
+            "reads": "Az összes születés osztva a lányokkal.",
+            "why": "A gyerekek átlagos számát ellenőrzi azzal az aránnyal, amely világszerte nagyjából érvényes. Kézzel: 205/100 = 2,05.",
+            "step": "A lány esélye 100/205. Egy osztva ezzel az eséllyel 2,05. A 20 gyerekes felső határ ezen kevesebb mint két milliomodot változtat."
+          },
+          "siblings": {
+            "title": "Egy fiúnak átlagosan három testvére van",
+            "setting": "Szabály: egy lány. Legfeljebb 20 gyerek, esély 50 %.",
+            "reads": "A nagy családokban több a fiú, ezért többször számítanak.",
+            "why": "A testvéreket a fiúk felől számolva ellenőrzi. Kézzel: (2 + 1)/1 = 3. A 20 gyerekes felső határ ezen 19 milliomodot változtat.",
+            "step": "Egy b fiúból és egy lányból álló család minden fiújának b testvért ad. Az összes fiúra átlagolva ez b² átlaga osztva b átlagával. A forrás szerint b átlaga 1, szórásnégyzete 2, tehát b² átlaga 3."
+          },
+          "drawn": {
+            "title": "200 000 gyerek fele lány",
+            "setting": "100 000 család az oldal kezdetétől. Szabály: egy lány, legfeljebb 12 gyerek, esély 50 %.",
+            "reads": "A falu összes lánya osztva az összes gyerekkel.",
+            "why": "A kisorsolt családokat ellenőrzi. Mintegy 200 000 gyereknél az arány 0,11 százalékponttal ingadozik. Ennek háromszorosa megengedett."
+          }
+        }
+      },
+      "symbols": {
+        "firstgirl_N": "egy család gyerekeinek átlagos száma",
+        "firstgirl_p": "annak esélye, hogy egy gyerek lány",
+        "firstgirl_a": "a lányok aránya a családok átlagában",
+        "firstgirl_n": "egy család gyerekeinek száma",
+        "firstgirl_P": "azoknak a családoknak az aránya, ahol több a lány, mint a fiú",
+        "firstgirl_g": "egy fiú testvéreinek átlagos száma",
+        "firstgirl_m": "egy család fiainak átlagos száma",
+        "firstgirl_s": "egy család fiai számának szórásnégyzete",
+        "firstgirl_share": "a lányok aránya az összes gyerek között",
+        "firstgirl_M": "a lányok száma",
+        "firstgirl_K": "a gyerekek száma"
+      }
+    }
+  }
+}

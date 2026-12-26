@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "missingpiece": {
+      "notes": "C C♯ D E♭ E F F♯ G G♯ A B♭ B",
+      "at": {
+        "cough": "Cut one sound out of a spoken sentence and put a cough in its place, and most people still hear the whole word. Richard Warren tried it in 1970: of 20 people, 19 did not notice that anything was missing. Here it is done with a tune, since notes can be counted.",
+        "try": "Switch the sound on and listen to the tune with silence and with noise in the hole. Then let fewer neighbours be heard: at the right of the picture you see how much the model still knows. And try the notes drawn by lot. Not everyone hears the same."
+      },
+      "view_tune": "A tune as blocks, time to the right, pitch up, with a hole; beside it, how likely every note is in the hole.",
+      "view_trick": "Among how many notes one would still have to choose on average, for a tune and for notes drawn by lot, with no neighbours, with those before and with those on both sides.",
+      "view": {
+        "chance": "Chance",
+        "percent": "{{value}}%",
+        "hole": "hole"
+      },
+      "trick": {
+        "none": "no neighbour heard",
+        "before": "only those before",
+        "both": "before and after",
+        "axis": "notes to choose from",
+        "caption": "Among so many equally likely notes one would have to choose in the model, the geometric mean over all notes, each left out once. Every step on the axis is ten times as many."
+      },
+      "play": {
+        "title": "Fill the hole",
+        "hint": "Every note lasts equally long, since the model knows no rhythm. The round repeats until you pause.",
+        "tune": "Tune",
+        "tunes": {
+          "ode": "Ode to Joy",
+          "twinkle": "Twinkle, twinkle",
+          "scale": "Scale",
+          "pair": "Three notes",
+          "dice": "Drawn by lot"
+        },
+        "filling": "In the hole sounds",
+        "fillings": {
+          "silence": "nothing",
+          "noise": "noise",
+          "guess": "the guess"
+        },
+        "next": "Next hole",
+        "cut": "Which note is missing",
+        "cut_hint": "Counted from the left.",
+        "before": "Notes heard before",
+        "before_hint": "So many notes right before the hole sound. The pale ones stay silent.",
+        "after": "Notes heard after",
+        "after_hint": "So many notes right after the hole sound. At 0 the model has to guess what comes next.",
+        "sound_hint": "Turn the volume down first: the noise is much louder than the tune. Your browser computes both, nothing is stored.",
+        "caption": "The dashed frame is the note that is missing. At the right, on the same height, stands its chance in the model; the strong bar is the best guess.",
+        "place_tile": "Rank of the missing note",
+        "bits_tile": "Surprise",
+        "spare_tile": "The note could be louder by this and still be hidden",
+        "status": {
+          "silence": "The silence gives the hole away: the note would have been heard.",
+          "noise": "The noise proves nothing: in the model it would have hidden the note.",
+          "guess": "In the hole now sounds the model’s guess: {{guess}}.",
+          "alone": "No neighbour is heard.",
+          "right": "{{guess}} fits best, with {{best}}%. That is just the note that is missing.",
+          "wrong": "{{guess}} fits best, with {{best}}%. But the missing note is {{note}}: {{share}}%, rank {{place}}.",
+          "close": "{{guess}} and {{note}} fit almost equally well, with {{best}}% each. The missing note is {{note}}."
+        },
+        "over_tile": "The note would lie this far above the hearing threshold"
+      },
+      "sweet": {
+        "answer": "It takes two things. The noise covers the hole: nothing proves any more that something is missing there. And the surroundings say what belongs in it. Out of the two the brain makes what is most plausible: the sound was there, only hidden.",
+        "numbers": "The picture shows how much the surroundings know. Without neighbours it would be a choice among 20 notes in the “Ode to Joy”. The notes before leave 5, those on both sides 3. So what comes after the hole helps too, although it sounds later.",
+        "wrong": "With notes drawn by lot the same knowledge leads astray: 19 without neighbours, 457 with all of them, worse than reaching blindly among the page’s 25 notes. For what one fills in is not heard but expected."
+      },
+      "model": {
+        "intro": "A computer can guess like that if it knows how tunes are built. David Temperley counted through 6149 European folk songs and found three rules: a song stays within a narrow range, it moves in small steps, and it keeps to a key. He counts notes in semitones, middle C being 60.",
+        "note": "So likely is a note x after the note y: close to the song’s middle, close to the note before, and common in the key. For the first note the middle part is left out.",
+        "note_numbers": "In major the keynote makes up 18.4% of the notes, the fifth 21.4%, the note just above the keynote 0.1%.",
+        "tune": "A whole run of notes is as likely as all its notes one after another. Key and middle are not known, so one sums over all 24 keys and all middles. Major counts with 88%, minor with 12%.",
+        "hole": "Into the hole the model puts each of the page’s 25 notes in turn and asks how likely the whole run becomes. Divided by the sum, that is every note’s chance: Bayes’ rule. This step is derived; Temperley asks only for the next note.",
+        "hole_numbers": "At the page’s start the E is missing in the “Ode to Joy”. With all its neighbours the model gives it 39.2%, without a single one 5.5%. Of this tune’s 15 notes it gets 11 right, and the right one is always among the best three. Other tunes suit it less: in “Twinkle, twinkle” it gets 3 of 14.",
+        "hidden": "The missing note could have been so much louder, and the noise would still have hidden it. Only that part of the noise counts which falls into the ear’s filter that listens to the note. The page computes more exactly, with the filter’s shape and the threshold of hearing.",
+        "hidden_numbers": "The tune has 55 dB, the noise 75 dB between 220 and 622 Hz. So the E lies 7.8 dB below what the noise hides. In silence it would lie 46.2 dB above what one can just hear.",
+        "speech": "That the noise helps understanding was measured with speech. In a study of 2020 with 20 adults, sentences fell silent again and again. Each list had ten sentences, each with four keywords, a point for every one repeated correctly. With silent holes the mean was 22.5 points, with noise in them 25.8 to 32.5 depending on its level, most with the loudest, 10 dB above the voice. The noise brought back not a single word and helped all the same.",
+        "music": "With notes it is more tangled. DeWitt and Samuel found in 1990: in scales and chords the key strengthens the filling in. In familiar and predictable tunes, though, people were fooled less. So the model says which note belongs there, not how surely one hears it.",
+        "to_tone": "When a noise hides a tone, worked out for a single tone:",
+        "to_streams": "How the ear joins notes into a tune:"
+      },
+      "computed": {
+        "sums": "No steps in time and no chance, only sums: 25 notes in the hole, 24 keys, 49 possible middles. For every combination the run is worked through note by note.",
+        "choices": "From the missing note’s chance follows its surprise in bits. The mean over all notes of a tune, written as a number again, is the number of notes to choose from in the picture above. It can rise above 25 when the model is often wrong.",
+        "sound": "In the loudspeaker the notes are pure, without overtones: those would lie above the noise, and their absence would give the hole away. The noise fills the whole beat, 400 ms.",
+        "left_out": "Left out: rhythm, harmony, the direction of a movement and every song one knows. That is why, for the scale’s fourth note, G suits the model better than F, with 34.7 against 19.9%, although the row simply goes on rising. And what the brain really does it does not say.",
+        "to_entropy": "What surprise in bits has to do with messages:"
+      },
+      "symbols": {
+        "R": "chance of a note after the one before, in one key about one middle",
+        "x": "note, counted in semitones",
+        "Z": "sum over all notes, so that the chances add up to 1",
+        "c": "middle of the song, about 68, variance 13.2",
+        "vr": "variance of the range, 29 semitones squared",
+        "y": "note before",
+        "vp": "variance of the step, 7.2 semitones squared",
+        "K": "how common the note is in the key",
+        "P": "probability of a run of notes",
+        "notes": "the notes in their order",
+        "k": "key, twelve major and twelve minor",
+        "p": "chance of the note in the hole",
+        "z": "each of the 25 notes, put in by turns",
+        "D": "how far the missing note lies below the loudest hidden one",
+        "N": "level of the whole noise",
+        "b": "width of the ear’s filter at the note",
+        "edges": "lowest and highest frequency in the noise",
+        "L": "level of the note",
+        "S": "surprise",
+        "W": "notes to choose from",
+        "mean": "mean of the surprises over all the tune’s notes"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "missingpiece_p": "chance of the note in the hole",
+        "missingpiece_P": "probability of a run of notes",
+        "missingpiece_x": "note, counted in semitones",
+        "missingpiece_z": "each of the 25 notes, put in by turns",
+        "missingpiece_D": "how far the missing note lies below the loudest hidden one",
+        "missingpiece_N": "level of the whole noise",
+        "missingpiece_b": "width of the ear’s filter at the note",
+        "missingpiece_edges": "lowest and highest frequency in the noise",
+        "missingpiece_L": "level of the note",
+        "missingpiece_S": "surprise",
+        "missingpiece_f": "frequency of the note"
+      },
+      "cases": {
+        "missingpiece": {
+          "temperley": {
+            "title": "The author’s own example: 14.16%",
+            "setting": "Three notes, B♭, C and D; the third is missing, the two before are heard.",
+            "reads": "Temperley, 2006: after B♭ and C, D has the natural logarithm −1.955. The B♭ is written an octave higher there; only with the B♭ just below the C, as his paper of 2008 describes the step, does his value come out.",
+            "why": "Checks the whole model against a number the author worked out himself."
+          },
+          "page": {
+            "title": "The page at its start: 39.23%",
+            "setting": "“Ode to Joy”, the seventh note is missing, all others are heard.",
+            "reads": "Temperley, 2008: a note’s chance is the product of range, proximity and key, scaled to 1; middle 68, variances 13.2, 29 and 7.2.",
+            "why": "Checks the missing note’s chance with neighbours on both sides.",
+            "step": "Each of the 25 runs is worked out whole, for every key and every middle, and divided by the sum of all 25."
+          },
+          "alone": {
+            "title": "Without neighbours: 5.52%",
+            "setting": "The same note is missing, and no other is heard.",
+            "reads": "Temperley, 2008: a note’s chance is the product of range, proximity and key, scaled to 1; middle 68, variances 13.2, 29 and 7.2.",
+            "why": "Checks what the model knows before it hears anything.",
+            "step": "Only range and key count, summed over 24 keys and 49 middles, then divided by the sum of the 25 notes."
+          },
+          "dice": {
+            "title": "Drawn by lot: 9.36 bits",
+            "setting": "Notes drawn by lot, the third is missing, all others are heard.",
+            "reads": "Temperley, 2008: a note’s chance is the product of range, proximity and key, scaled to 1; middle 68, variances 13.2, 29 and 7.2.",
+            "why": "Checks that a note which does not suit its surroundings is a great surprise.",
+            "step": "The chance is worked out as at the start: 0.15%. Its reciprocal is 2 to the power of 9.36."
+          },
+          "silence": {
+            "title": "In silence: −46.19 dB",
+            "setting": "The same tune, nothing sounds in the hole.",
+            "reads": "Painter and Spanias give the formula for the threshold of hearing in quiet; the E has 329.6 Hz.",
+            "why": "Checks that silence does not hide a note of 55 dB: below naught means it would have been heard."
+          },
+          "noise": {
+            "title": "In the noise: 7.78 dB",
+            "setting": "The page at its start, noise in the hole.",
+            "reads": "The limit is a fixed ratio to the noise in the filter, 0.4 after Scharf; the filter is 24.7 · (4.37 · f + 1) Hz wide, f in kHz.",
+            "why": "Checks that the noise would have hidden the missing note.",
+            "step": "75 dB spread over 402 Hz are 48.95 dB per hertz. The filter of 60.3 Hz adds 17.80 dB, the ratio 0.4 takes 3.98 dB away. From that go the note’s 55 dB."
+          }
+        }
+      }
+    }
+  }
+}

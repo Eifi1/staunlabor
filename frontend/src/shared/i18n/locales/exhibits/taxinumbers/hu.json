@@ -1,0 +1,160 @@
+{
+  "experiments": {
+    "taxinumbers": {
+      "view": "Látott taxik a következő számokkal: {{numbers}}, alattuk a számaik egy vonalon és a becslések sávokként",
+      "view_towns": "Mit becsül négy szabály {{towns}} városban, ha mindegyikben {{taxis}} taxi van",
+      "view_gaps": "A látott számok közti hézagok és az átlaguk",
+      "rules": {
+        "largest": "csak a legnagyobb szám",
+        "twice": "az átlag kétszerese − 1",
+        "ends": "legnagyobb + legkisebb − 1",
+        "gap": "legnagyobb + átlagos hézag"
+      },
+      "bars": {
+        "largest": "Legnagyobb szám: {{value}}",
+        "guess": "Az Ön becslése: {{value}}",
+        "rule": "Legnagyobb szám + átlagos hézag: {{value}}",
+        "fleet": "Taxik a városban: {{value}}"
+      },
+      "at": {
+        "town": "Ön egy ismeretlen városba érkezik. A taxikat 1-től kezdve, hézag nélkül számozták. Néhány elhajt Ön előtt, és Ön megjegyzi a számukat.",
+        "question": "Többet nem tud. Hány taxija van a városnak?"
+      },
+      "play": {
+        "title": "Taxikat látni és becsülni",
+        "hint": "Először becsüljön Ön, aztán kérje a választ. Minden városban 100 és 999 közötti számú taxi van.",
+        "more": "Még egy taxi",
+        "town": "Másik város",
+        "caption": "A vonal pontjai a látott számok. A sávok léptéke ugyanaz.",
+        "guess": "Az Ön becslése",
+        "seen": "Látott taxik",
+        "own": "Saját számok",
+        "own_hint": "Számok az Ön városából, vesszővel elválasztva. Hagyja üresen a kitalált városhoz. Semmit nem tárolunk és nem küldünk el.",
+        "own_wrong": "Legfeljebb {{most}} egész számot kérünk 1 és {{highest}} között.",
+        "limit": "Ha {{limit}} taxinál több volna, a legnagyobb látott szám 20 esetből egynél ritkábban lenne ilyen kicsi.",
+        "status": {
+          "start": "Látott taxik: {{seen}}. Legnagyobb szám: {{largest}}. Hány van összesen?",
+          "low": "A becslése túl kicsi: ezt a számú taxit már látta: {{largest}}.",
+          "shown": "Taxik a városban: {{fleet}}. Az Ön becslésének eltérése {{yours}}, a szabályé {{rule}}.",
+          "own": "Látott taxik: {{seen}}. Legnagyobb szám: {{largest}}. A szabály becslése: {{estimate}}."
+        }
+      },
+      "figures": {
+        "largest": "Legnagyobb szám",
+        "gap": "Átlagos hézag",
+        "estimate": "A szabály becslése",
+        "fleet": "Taxik a városban",
+        "limit": "Felső határ"
+      },
+      "towns": {
+        "title": "Ezer város egyszerre",
+        "hint": "Itt ismert a taxik száma, minden városban ugyanannyi. Így látszik, melyik szabály becsül jól.",
+        "caption": "Minél magasabb egy oszlop, annál gyakoribb volt az a becslés. Szaggatott: a valódi szám. Ø a becslések átlaga, ± a jellemző hibájuk.",
+        "taxis": "Taxik minden városban",
+        "met": "Látott taxik városonként",
+        "miss": "A hézagszabály jellemző hibája, számítva",
+        "impossible": "Az átlag kétszerese kisebb egy látott számnál"
+      },
+      "sweet": {
+        "answer": "Vegye a legnagyobb számot, és adja hozzá az átlagos hézagot. Az oldal négy szabálya közül két látott taxitól kezdve sok városra nézve ennek a legkisebb a jellemző hibája. Egy-egy városban más szabály közelebb járhat: 500 taxinál és öt látottnál az esetek több mint harmadában a legnagyobb szám magában.",
+        "gaps": "Minden oszlop azt mutatja, hány szám hiányzik egy látott taxi alatt. A szaggatott vonal az átlaguk. Az utolsó oszlop a legnagyobb szám fölötti becsült hézag.",
+        "why": "A látott számok hézagokra vágják a sort. Hogy melyik lesz nagy és melyik kicsi, az véletlen, és egyik sincs előnyben. Ezért a legnagyobb szám fölötti hézag, amelyet nem látunk, átlagosan ugyanakkora, mint a többi.",
+        "small": "A kisebb számok itt nem játszanak szerepet. Az összes hézag együtt mindig a legnagyobb szám mínusz a látott taxik száma, bárhol is vannak a többiek.",
+        "compare": "Az átlag kétszerese mínusz 1 átlagosan szintén helyes, de jobban szór: 500 taxinál és öt látottnál jellemzően 129-cel téved 84 helyett. És néha lehetetlen: az első 1000 város közül 226-ban kisebb volt egy már látott számnál. A legnagyobb szám magában sohasem túl nagy, de többnyire túl kicsi.",
+        "chart": "A jellemző hiba {{taxis}} taxinál, aszerint, hogy hányat láttunk. Már a második és a harmadik taxi is sokat segít.",
+        "miss": "jellemző hiba",
+        "seen": "látott taxik"
+      },
+      "model": {
+        "intro": "Ebben a modellben a taxik az 1-től N-ig terjedő számokat viselik. Mindegyik egyforma eséllyel a következő, amelyet látunk. Egy már ismert taxi nem számít újra.",
+        "expected": "Ekkora átlagosan a legnagyobb látott szám. A látott számok k + 1 hézagra osztják a sort, és átlagosan mind egyforma. 500 taxinál és öt látottnál ez 417,5.",
+        "rule": "N-re rendezve: a legnagyobb számhoz hozzáadjuk az alatta lévő átlagos hézagot. Az első városban ez öt taxi után 514 + 102 = 616. Valójában 556 taxija van. Sok városra átlagolva a szabály ebben a modellben pontosan helyes.",
+        "spread": "Ennyit téved jellemzően a szabály. 500 taxinál öt látott után 84, tíz után 45.",
+        "limit": "Bal oldalon annak a valószínűsége áll, hogy egy N taxis városban minden látott szám legfeljebb m. A legnagyobb N, amelynél ez még legalább 1/20, a felső határ. Az első városban ez öt taxi után 934. A valódi szám húsz városból legfeljebb egyben nagyobb nála.",
+        "history": "A feladat „German tank problem”, azaz a német tankok problémája néven ismert. A második világháborúban a szövetségesek sorozatszámokból becsülték meg, hány tankot épít Németország havonta. A háború után ezt össze lehetett vetni a német nyilvántartással:",
+        "sober": "A sorozatszámok sem találtak pontosan: 1940 júniusára 47 tankkal többet adtak. A szokásos hírszerzés viszont valamivel több mint nyolcszor annyit mondott, mint amennyi volt. És az igazi munka fáradságosabb volt, mint itt: a sebességváltók számai megszakítás nélkül futottak, az alvázszámokban viszont hézagok voltak a típusok között.",
+        "turing": "Alan Turing és Andrew Gleason 1942-ben egy washingtoni étteremben taxikkal beszélte meg a feladatot. Így írja Cory Simon egy 2023-as cikkben.",
+        "real": "Az igazi taxik nem tartják magukat a modellhez. Aki mindig ugyanannál a taxiállomásnál áll, gyakran ugyanazokat a kocsikat látja. És ahol számok hiányoznak, mert taxik megszűntek, ott a szabály inkább a legnagyobb kiadott számot becsüli, mint a taxik számát.",
+        "guess_link": "Milyen jól becsül sok ember együtt:",
+        "album_link": "Itt is arról van szó, amit még nem láttunk:"
+      },
+      "computed": {
+        "system": "Itt nincs differenciálegyenlet, csak véletlen. Egy rögzített kezdőértékű véletlengenerátor először a taxik számát húzza, 100-tól 999-ig mindet egyforma eséllyel, majd egyik taxit a másik után. A szabály nem ismeri ezeket a határokat.",
+        "draw": "A véletlen szám egy helyet választ a még nem látott számok között. Így egyik taxi sem fordul elő kétszer.",
+        "towns": "Az összehasonlításhoz 1000 várost húzunk. A jellemző hiba a valódi számtól való eltérések négyzetes középértéke. A trükknél látható görbék nem húzásból valók, hanem az összes lehetséges mintára számítottuk őket.",
+        "left_out": "Kimaradtak: a nem 1-től kezdődő vagy hézagos számok, a másoknál gyakrabban látott taxik, és minden, amit a városról már tudunk."
+      },
+      "history": {
+        "table": "Tankok havonta, becsülve és a nyilvántartás szerint",
+        "month": "Hónap",
+        "numbers": "Sorozatszámok",
+        "agents": "Szokásos hírszerzés",
+        "records": "Német nyilvántartás"
+      },
+      "symbols": {
+        "N": "a taxik száma a városban",
+        "k": "a látott taxik száma",
+        "m": "a legnagyobb látott szám",
+        "guess": "becslés N-re",
+        "Em": "a legnagyobb szám átlaga az összes mintára",
+        "sigma": "a szabály jellemző hibája (szórás)",
+        "z": "hely a még nem látott számok között",
+        "j": "a már látott taxik száma",
+        "u": "véletlen szám 0-tól 1 alattig"
+      }
+    },
+    "checks": {
+      "cases": {
+        "taxinumbers": {
+          "four": {
+            "title": "Négy számból 74 lesz",
+            "setting": "Saját számok: 19, 40, 42 és 60.",
+            "reads": "A legnagyobb szám meg az alatta lévő átlagos hézag.",
+            "why": "A szabályt egy közzétett példán ellenőrzi. Kézzel: 60 + 60/4 − 1 = 74."
+          },
+          "column": {
+            "title": "Öt számból körülbelül 109 lesz",
+            "setting": "Saját számok: 20, 31, 43, 78 és 92.",
+            "reads": "A Guardian a szorzás előtt vonja le az 1-et, az oldal szabálya csak utána.",
+            "why": "A szabályt egy újság képletén ellenőrzi. Kézzel: 91 · 6/5 = 109,2, az oldalon 92 · 6/5 − 1 = 109,4. A megengedett eltérés 0,3 %, mert a képletek 1/k-val különböznek."
+          },
+          "limit": {
+            "title": "165-nél több taxi valószínűtlen",
+            "setting": "Saját számok: 20, 31, 43, 78 és 92.",
+            "reads": "Öt taxinál a határ a legnagyobb szám 1,82-szorosa.",
+            "why": "A felső határt ellenőrzi. Kézzel: 92/0,05^(1/5) = 167,5. A forrás úgy számol, mintha egy taxit kétszer is láthatnánk, ezért kicsit többet kap. A megengedett eltérés 2 %."
+          },
+          "largest": {
+            "title": "A legnagyobb szám átlagosan 417,5",
+            "setting": "Ezer város 500 taxival, mindegyikben öt látott.",
+            "reads": "Átlagosan k szám közül a legnagyobb a sor k/(k + 1) részéig ér.",
+            "why": "Azt ellenőrzi, mennyivel kicsi a legnagyobb szám magában. Kézzel: 5 · 501/6 = 417,5."
+          },
+          "spread": {
+            "title": "A szabály jellemzően 84,2-del téved",
+            "setting": "Ezer város 500 taxival, mindegyikben öt látott.",
+            "reads": "A becslés szórása Johnson táblázatából.",
+            "why": "A hézagszabály számított hibáját ellenőrzi. Kézzel: √(495 · 501/35) = 84,2."
+          },
+          "thousand": {
+            "title": "Ezer város átlagában helyes",
+            "setting": "Ezer város 500 taxival, mindegyikben öt látott.",
+            "reads": "A becslés hol túl nagy, hol túl kicsi, de átlagosan helyes.",
+            "why": "A kihúzott városokat ellenőrzi. 1000 becslés átlaga maga is 84,2/√1000 = 2,7-del ingadozik. Ennek háromszorosa megengedett, azaz 1,6 %."
+          }
+        }
+      },
+      "symbols": {
+        "taxinumbers_guess": "becslés a taxik számára",
+        "taxinumbers_N": "a taxik száma a városban",
+        "taxinumbers_m": "a legnagyobb látott szám",
+        "taxinumbers_k": "a látott taxik száma",
+        "taxinumbers_column": "becslés az újság képletével",
+        "taxinumbers_limit": "a taxik számának felső határa",
+        "taxinumbers_Em": "a legnagyobb szám átlaga",
+        "taxinumbers_sigma": "a szabály jellemző hibája",
+        "taxinumbers_Eguess": "a becslés átlaga az összes mintára"
+      }
+    }
+  }
+}

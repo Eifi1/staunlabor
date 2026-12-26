@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "tidalpower": {
+      "view_scene": "Egy gát metszetben, balra a tenger, jobbra a medence, a gátban fent egy zsilip, lent egy turbina",
+      "view_course": "Egy árapály magas vízállástól magas vízállásig: a tenger és a medence vízszintje és a teljesítmény",
+      "view_waits": "Egy apály árama a várakozás függvényében, két különböző magasságú árapálynál",
+      "view": {
+        "since": "{{hours}} h a magas vízállás után",
+        "sea": "Tenger",
+        "basin": "Medence"
+      },
+      "chart": {
+        "sea": "Tenger (m)",
+        "basin": "Medence (m)",
+        "power": "Teljesítmény (MW)",
+        "hours": "Órák a magas vízállás után",
+        "tide": "Árapálykülönbség {{range}} m",
+        "given": "Egy apály árama (MWh)",
+        "along": "Várakozás a magas vízállás után (h)"
+      },
+      "at": {
+        "dam": "Egy gát elzár egy tengeröblöt. A dagály nyitott zsilipeken át megtölti. Magas vízálláskor a zsilipek becsukódnak, kint pedig süllyed a tenger. Bent magasan marad a víz, amíg turbinákon át ki nem engedik. A minta 1966 óta áll a Rance folyón, Bretagne-ban: 24 turbina, összesen 240 MW.",
+        "page": "Ezen az oldalon Ön nyitja meg a turbinákat. Mikor a legjobb?"
+      },
+      "play": {
+        "title": "Kivárni a megfelelő pillanatot",
+        "hint": "Indítsa magas vízálláskor. Ha minden zárva van, kézzel is megnyithatja a turbinákat; különben a beállított várakozás után nyílnak.",
+        "caption": "A tenger és a medence magassága méretarányos, minden más vázlatos. Egy árapály itt 24 másodpercig tart 12 óra 25 perc helyett.",
+        "course_caption": "Egy árapály a beállított várakozással. A magasságot a magas és az alacsony vízállás közepétől mérjük; a függőleges vonal a fenti kép pillanatát jelöli.",
+        "open": "Nyitás most",
+        "wait": "Várakozás a magas vízállás után",
+        "wait_hint": "Eddig maradnak zárva a turbinák.",
+        "range": "Árapálykülönbség",
+        "range_hint": "Ennyivel áll magasabban a tenger magas vízálláskor, mint alacsonykor. A Rance torkolatánál átlagosan 8 m, legfeljebb 13,5 m.",
+        "area": "A medence területe",
+        "area_hint": "A Rance medencéje tele 22 km², és lefelé szűkül. Egy függőleges falú medencébe 13,6 km² mellett fér ugyanannyi.",
+        "turbines": "Turbinák",
+        "turbines_hint": "Mindegyik legfeljebb 10 MW-ot ad. Több turbina gyorsabban üríti a medencét, így érdemes tovább várni.",
+        "tide": "Egy apály árama",
+        "share": "A lehetséges hányada",
+        "best": "Legjobb várakozás",
+        "best_tide": "Áram a legjobb várakozással",
+        "opened": "Esésmagasság nyitáskor",
+        "ran": "A turbinák járnak",
+        "mean": "Átlagos teljesítmény",
+        "year": "Egy évben ilyen árapállyal",
+        "status": {
+          "top": "Magas a vízállás. A zsilipek nyitva maradnak, amíg a tenger a medence szintje alá nem süllyed.",
+          "hold": "Minden zárva, a tenger süllyed. {{head}} m-rel áll a medence szintje alatt.",
+          "run": "A víz {{head}} m-t esik a turbinákon át: {{power}} MW.",
+          "fill": "A dagály megtölti a medencét. Az utolsó apály {{given}} MWh áramot adott."
+        }
+      },
+      "model": {
+        "intro": "A magasan álló víz esés közben munkát végezhet. Az árapályerőmű visszatartja a magas vizet, amíg mellette a tenger elég mélyre nem süllyed.",
+        "energy": "Ennyi energiát adna egy tele medence, ha alacsony vízálláskor egy csapásra kiürülne. Az árapálykülönbség kétszer számít: megszabja, mennyi víz esik és milyen mélyre. Ürülés közben az esésmagasság csökken, átlagosan a felére, innen az ½. Az oldal kezdő értékeivel ez 1216 MWh.",
+        "power": "A teljesítmény a másodpercenkénti víz szorozva az esésmagassággal. Egyszerre kell tehát mindkettő: sok víz és szintkülönbség. A modellben egytized elvész.",
+        "turbines": "Mint minden nyíláson, nagyobb esésnél itt is több víz ömlik át. 4,0 m-től minden turbina leadja a maga 10 MW-ját. Ha a víz még magasabban áll, kevesebbet engednek át, és a teljesítmény nem változik.",
+        "basin": "Ami a turbinákon átfolyik, az hiányzik a medencéből: a vízszintje süllyed. Minél nagyobb a medence, annál lassabban."
+      },
+      "computed": {
+        "steps": "A számítógép egy árapályt 720, egyenként 62 s-os lépésre oszt. Minden lépésben összeveti a tengert és a medencét, engedi folyni a vizet, és összeadja az áramot. Annyi árapályt számol végig, amíg mindegyik olyan nem lesz, mint az előző.",
+        "sea": "A modellben a tenger koszinusz szerint emelkedik és süllyed, a Hold ütemére: 12 h 25 min-enként van magas vízállás.",
+        "filling": "Ha a tenger áll magasabban, H negatív, és a víz a zsilipeken meg a nyitott turbinákon át beömlik. A modellben ez nem ad áramot.",
+        "rance": "A turbinák, a zsilipek és a medence űrtartalma a Rance erőművéé. 3 h várakozással a modell évi 539 GWh-t ad, a valódi erőmű nagyjából 500 GWh-t. A modellben legjobb, 3,7 h várakozással 608 GWh lenne, ami jóval több a valódinál. Hogy ilyen közel van, az tehát részben szerencse, mert a modell elhagy olyasmit is, ami több, és olyasmit is, ami kevesebb áramot adna.",
+        "left_out": "Nem számoltuk: a dagálykori áramtermelést és a szivattyúzást, amely a Rance-nál van; a szökő- és vakárt; a folyót; a javítási szüneteket; azt, hogy a valódi turbinák kis esésnél rosszabbul dolgoznak és előbb leállnak; és hogy a gát kint is megváltoztathatja az árapályt."
+      },
+      "sweet": {
+        "answer": "A titok a türelem. Aki rögtön magas vízálláskor nyit, kis eséssel engedi el a vizet, a modellben ez sosem több 2,7 m-nél: 454 MWh. Aki hat órát vár, annak közel 8 m az esése, de a dagály visszatér, mielőtt a medence kiürül: 616 MWh. A legjobb a kettő között van: ebben a modellben 3,7 h és 862 MWh.",
+        "caption": "Egy medence, két árapály. A pont a legjobb várakozást mutatja.",
+        "square": "Fele akkora árapálykülönbségnél csak negyedannyi energia van a medencében, 304 MWh 1216 helyett. Ezért főleg azok a partok alkalmasak, ahol a tenger sokat emelkedik és süllyed. 4 m-nél jobb tovább várni, 5,0 h-t: a kevés víz hamar kint van, és minden méter esés számít.",
+        "clock": "Ez az áram pontos, de nem a mi óránk szerint: minden apállyal megjön, valamivel több mint egy nap alatt kétszer, és minden nap mintegy 50 perccel később. Közben egyetlen medence semmit sem ad.",
+        "real": "A Rance erőműve többet tud: dagálykor is jár, és időnként vizet szivattyúz a medencébe, amely később mélyebbre esik, mint amennyire felemelték. Ennek az áramnak mégis ára van: a gát mögött iszap rakódik le, a homoki angolnák és a sima lepényhalak pedig eltűntek, a farkassügérek és a tintahalak viszont visszatértek.",
+        "tides": "Miért emelkedik a tenger naponta kétszer:",
+        "fundy": "Miért emelkedik egyes helyeken olyan magasra:",
+        "reservoir": "Hogyan tehető el az áram, amíg szükség lesz rá:"
+      },
+      "symbols": {
+        "W": "a tele medence energiája",
+        "rho": "a tengervíz sűrűsége, 1025 kg/m³",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "A": "a medence területe",
+        "R": "árapálykülönbség",
+        "H": "esésmagasság: medence mínusz tenger",
+        "t": "idő a magas vízállás után",
+        "T": "idő magas vízállástól magas vízállásig, 12,42 h",
+        "P": "teljesítmény",
+        "eta": "az árammá alakuló hányad, 0,9",
+        "Q": "másodpercenként kifolyó víz",
+        "Q0": "az összes turbina legnagyobb átfolyása, turbinánként 275 m³/s",
+        "H0": "esésmagasság, amelytől a turbinák teljes erővel dolgoznak, 4,0 m",
+        "z": "vízszint a medencében",
+        "zsea": "tengerszint az árapály közepe felett",
+        "k": "a zsilipek átfolyása 1 m különbségnél, 4293 m³/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tidalpower": {
+          "basin": {
+            "title": "9 km²-es medence: 4,5 billió joule",
+            "setting": "Árapálykülönbség 10 m, medence 9 km².",
+            "reads": "A tele medence energiája, ha alacsony vízálláskor ürítik.",
+            "why": "Egy kiszámolt példán ellenőrzi a képletet. A forrás két jegyre kerekít."
+          },
+          "pool": {
+            "title": "Árapálytó: négyzetméterenként 1,8 watt",
+            "setting": "Árapálykülönbség 4 m, veszteség nélkül, csak apálykor.",
+            "reads": "A tele medence energiája, elosztva a területre és egy árapály idejére.",
+            "why": "Egy második, független levezetés. Egy fizikusnál 3,6 W/m² jön ki apályra és dagályra együtt, csak apályra a fele. Édesvízzel és 12 h-s árapállyal számol."
+          },
+          "year": {
+            "title": "Egy év a Rance-nál: 500 GWh",
+            "setting": "Az oldal kezdő értékei.",
+            "reads": "Egy év árama, ha minden árapály egyforma.",
+            "why": "Az egész modellt egy valódi erőművel veti össze. 539 GWh-t ad, 8 %-kal többet. A modellben legjobb, 3,7 h várakozással 608 GWh lenne, 22 %-kal több. A közelség tehát részben szerencse: a modell nem szivattyúz, és csak apálykor jár, viszont sosem áll le."
+          },
+          "ebb": {
+            "title": "Egy ausztráliai öböl: 61 % apálykor",
+            "setting": "Árapálykülönbség 6,71 m, 4 h várakozás, 24 turbina 6,5 km²-re.",
+            "reads": "Az áram a tele medence energiájának hányadaként.",
+            "why": "Egy tanulmánnyal veti össze, amely egy teljes év valódi árapályát számolja végig. Az apály és a dagály együttes energiájának 30,37 %-át kapja, vagyis csak az apályénak a 61 %-át. A modell 71 %-ot ad: mások a turbinái, és az árapálya mindig egyforma."
+          },
+          "head": {
+            "title": "Három óra után: 3,79 m esés",
+            "setting": "Árapálykülönbség 8 m, 3 h várakozás.",
+            "reads": "A szintkülönbség a turbinák nyitásakor.",
+            "why": "Külön ellenőrzi a tengert és a várakozást. A modellben a zsilipek 6 perccel a magas vízállás után csukódnak, néhány milliméterrel lejjebb.",
+            "step": "A forrás az árapály hosszát adja meg. Ha a tenger koszinusz szerint süllyed, a medence pedig a magas vízálláson marad, az esés a fél árapálykülönbség szorozva egy mínusz koszinusszal."
+          }
+        }
+      },
+      "symbols": {
+        "tidalpower_W": "a tele medence energiája",
+        "tidalpower_rho": "a tengervíz sűrűsége, 1025 kg/m³",
+        "tidalpower_g": "nehézségi gyorsulás, 9,81 m/s²",
+        "tidalpower_A": "a medence területe",
+        "tidalpower_R": "árapálykülönbség",
+        "tidalpower_H": "esésmagasság: medence mínusz tenger",
+        "tidalpower_t": "idő a magas vízállás után",
+        "tidalpower_T": "idő magas vízállástól magas vízállásig, 12,42 h",
+        "tidalpower_p": "átlagos teljesítmény a medence négyzetméterére",
+        "tidalpower_E": "egy apály árama",
+        "tidalpower_Ea": "egy év árama",
+        "tidalpower_Ta": "egy év, 8766 h",
+        "tidalpower_s": "a lehetséges hányada"
+      }
+    }
+  }
+}

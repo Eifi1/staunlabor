@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "pluckpoint": {
+      "at": {
+        "string": "A steel string a metre long sounds at 110 Hz when plucked. With this fundamental go partials that swing twice, three times, four times as fast. Which of them are there depends on where you pluck.",
+        "finger": "Pluck the string in the middle, then lay a finger very lightly on the same spot. It falls silent. Pluck it elsewhere, and under the same finger it goes on sounding, an octave higher."
+      },
+      "view": {
+        "string": "The string between nut and bridge, the plectrum above it, the finger below",
+        "partials": "The first sixteen partials: how strong they were at the pluck and how strong they are now",
+        "mirror": "Sixteen partials at one place on the string: upwards how well a pluck wakes each there, downwards how strongly the finger damps each there",
+        "nut": "nut",
+        "bridge": "bridge",
+        "zoom": "enlarged {{times}} times",
+        "wakes": "what a pluck wakes here",
+        "takes": "what the finger damps here"
+      },
+      "play": {
+        "title": "Pluck and touch",
+        "hint": "Pluck the string and lay the finger on it. Then choose other places: when does a note remain, and which one?",
+        "pluck": "Pluck",
+        "finger_on": "Finger on",
+        "finger_off": "Finger off",
+        "pluck_at_parts": "Pluck at",
+        "pluck_at": "Plucking point, share of the length from the bridge",
+        "pluck_at_hint": "50 % is the middle. A new place plucks the string anew. The slider snaps to hundred-and-twentieths of the length, so it hits a half, thirds, quarters and fifths exactly.",
+        "touch_at_parts": "Finger at",
+        "touch_at": "Finger's place, share of the length from the bridge",
+        "touch_at_hint": "Once the finger has touched the string, a new place plucks it anew.",
+        "sound_hint": "Plays the first 16 partials as sine tones, each as strong as it pulls on the bridge just now. Higher ones die away faster (assumed).",
+        "volume": "Volume",
+        "caption": "The string swings {{slow}} times slower here than in reality, and {{taller}} times higher. It dies away in real time. What the finger leaves is often small and is then enlarged further.",
+        "partials_caption": "Pull of the first 16 partials on the bridge, compared with the strongest at the pluck. Outline: at the pluck. Filled: now. Cross: missing, as it has a node where the string was plucked. Dot: spared by the finger, as it has a node where the finger lies.",
+        "tone_tile": "Note under the finger",
+        "tone_note": "the lowest partial it leaves",
+        "share_tile": "Strongest partial after 0.5 s",
+        "share_note": "with the finger on, compared with the strongest at the pluck",
+        "fades_tile": "Fundamental under the finger",
+        "fades_note": "falls to 37% this fast; without a finger in 2 s (assumed)",
+        "status": {
+          "ended": "The string has died away. Pluck it again.",
+          "lifted": "The finger is off. What it has damped comes back only with the next pluck.",
+          "missing": "Plucked at {{pluck}}: fundamental {{hz}} Hz. Missing: partials {{gone}}.",
+          "all_there": "Plucked at {{pluck}}: fundamental {{hz}} Hz. None of the first 16 partials is missing.",
+          "left": "The finger at {{touch}} leaves only the partials {{left}}. A note of {{tone}} Hz remains.",
+          "left_one": "Of the first 16 partials the finger at {{touch}} leaves only number {{left}}: {{tone}} Hz.",
+          "silent": "The finger at {{touch}} spares only partials that the pluck at {{pluck}} never made. The string falls silent.",
+          "no_node": "At {{touch}} none of the first 16 partials has a node exactly. The finger damps them all, number {{slowest}} most slowly."
+        }
+      },
+      "sweet": {
+        "answer": "Each partial divides the string into bellies of equal length. Between them lie nodes, which stand still. Where a partial has a node, plucking cannot wake it. And where it has a node, the finger cannot damp it. So at one and the same place plucking and touching choose in exactly opposite ways: the finger spares there only what the pluck never woke. That is why nothing is left.",
+        "caption": "The place at {{at}}, where you plucked. Upwards how far each partial swings there, downwards the square of it: that is how strongly the finger damps it. Bold number: it has a node here, and both are naught.",
+        "helmholtz": "Hermann von Helmholtz described the experiment on a piano: pluck a string in the middle and touch it there at once. It is completely silenced, he wrote, which shows that the even partials were missing. That they must be missing had been shown by Thomas Young.",
+        "play": "Guitarists and violinists use the same for their harmonics. The finger lies lightly at a half, a third or a quarter of the length, and the string is plucked or bowed near its end. None of the low partials has a node there.",
+        "to_timbre": "Which partials sound along, and how strongly, makes the tone colour:"
+      },
+      "model": {
+        "intro": "The string is 1 m long, weighs 2.5 g a metre and is stretched with 121 N. Its fundamental is 110 Hz, the n-th partial n times that. To pluck it, one pulls it 5 mm aside and lets go.",
+        "pluck": "How far each partial swings after the pluck, and so how strongly it pulls on the bridge, where the instrument's body picks it up. If n·β is a whole number, the sine is naught: the partial has a node at the plucking point and is missing. In the middle that is every second one.",
+        "to_pluck": "More about the plucked string's length, tension and shape:",
+        "finger": "In the model the finger is a small shock absorber at a single point: it brakes the string the harder, the faster the string moves there. Its braking force costs each partial energy, in proportion to the square of its swing at that point.",
+        "damping": "How fast the light finger takes the n-th partial's swing. With a node under the finger it is naught. Derived from the power of the braking force, divided by the partial's energy.",
+        "numbers": "How hard a finger really brakes, no source we have read says. The page assumes that its resistance is a fifth of the string's wave impedance. Under a finger in the middle the fundamental then falls to 37% in 22 ms.",
+        "level": "What still pulls on the bridge after the time t. The first factor is the string's own dying away, higher partials faster (assumed: 2 s for the fundamental). The second counts only the time the finger lies on it.",
+        "rule": "With both places written as fractions in lowest terms, the pluck leaves out the multiples of e, and the finger spares the multiples of d. If e does not divide d, the d-th partial remains as the lowest. If e divides d, nothing remains, above all when both places are the same.",
+        "examples": "Finger in the middle, plucked at a quarter: 220 Hz remain, the octave. Finger at a third: 330 Hz. Plucked at a third, finger at a quarter: 440 Hz, two octaves above the fundamental. Plucked in the middle, the string also falls silent under a finger at a quarter, for the fourth partial has a node in the middle too.",
+        "beside": "One need not hit the node exactly. With the finger 8 mm beside the point at a third, it takes the third partial's swing so slowly (to 37% in 3.7 s) that the partial dies away by itself before that (to 37% in 0.67 s, on the assumption above)."
+      },
+      "computed": {
+        "intro": "Each partial is a damped oscillator of its own. The page computes the first sixteen, with closed formulas in the browser.",
+        "mode": "A partial's swing: the damping is made up of the string's own dying away and, while it lies there, the finger. It is so weak that the pitch stays practically the same.",
+        "sum": "The string as drawn is the sum of the sixteen partials.",
+        "exact": "The simple formula for the finger holds only while it touches lightly. Compared with the exact solution for a string with a shock absorber it is at most 1.2% off here, and the pitch shifts by less than 3 cents.",
+        "left_out": "Not in the model: the width and give of the fingertip, the string's stiffness, the plectrum's rounded edge and all partials above the sixteenth. A real fingertip covers more than a point, and according to Joe Wolfe (UNSW) harmonics above about the eighth cannot be played reliably."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pluckpoint": {
+          "middle": {
+            "title": "Plucked and touched in the middle",
+            "setting": "Pluck at 1/2, finger at 1/2, from the start.",
+            "reads": "Helmholtz: plucked at its middle point and touched there at once, the string is completely silenced.",
+            "why": "Checks that nothing is left. The page says that after half a second less than a billionth remains."
+          },
+          "third": {
+            "title": "Plucked and touched at a third",
+            "setting": "Pluck at 1/3, finger at 1/3, from the start.",
+            "reads": "Helmholtz: plucked at a third and touched there at once, the string is silent; the third partial is missing.",
+            "why": "Checks the same silence at another place. The finger damps the fundamental a little less there than in the middle."
+          },
+          "twelfth": {
+            "title": "The third partial alone",
+            "setting": "Pluck at 1/4, finger at 1/3.",
+            "reads": "Helmholtz: to hear the third partial, strike the string in the node of the fourth and touch it in its own. Its pitch follows from length, tension and mass.",
+            "why": "Checks the note that remains under the finger."
+          },
+          "quarter": {
+            "title": "A quarter gives the fourth",
+            "setting": "Pluck at 1/3, finger at 1/4.",
+            "reads": "Joe Wolfe (UNSW): a light touch at a quarter of the length produces the fourth harmonic.",
+            "why": "Checks the rule that 1/n of the length gives the n-th partial."
+          },
+          "power": {
+            "title": "What the finger takes",
+            "setting": "Finger at 1/3, the fundamental.",
+            "reads": "A damper brakes with a force in proportion to the speed. Its resistance here is a fifth of the string's wave impedance.",
+            "why": "Checks the damping by power and energy rather than by the page's formula.",
+            "step": "The mean power of the braking force, divided by the fundamental's energy, gives 66 a second. The swing falls half as fast as the energy: 33."
+          },
+          "passes": {
+            "title": "Waves passing the finger",
+            "setting": "Finger at 1/2, the fundamental.",
+            "reads": "A wave meets the damper. Part goes through, part turns back, the rest is lost.",
+            "why": "Checks whether the finger is light enough for the simple formula. Worked out exactly it is 44.15 a second; the page finds 44.00.",
+            "step": "At each passing the share (2 − g)/(2 + g) of the fundamental is left, 220 times a second. Its logarithm gives the damping."
+          }
+        }
+      },
+      "symbols": {
+        "pluckpoint_n": "number of the partial, 1 is the fundamental",
+        "pluckpoint_a": "swing of the n-th partial after the pluck",
+        "pluckpoint_F": "pull of the n-th partial on the bridge",
+        "pluckpoint_beta": "plucking point, share of the length from the bridge",
+        "pluckpoint_phi": "finger's place, share of the length from the bridge",
+        "pluckpoint_h": "how far the string is pulled aside",
+        "pluckpoint_T": "tension of the string",
+        "pluckpoint_L": "length of the string",
+        "pluckpoint_mu": "mass per metre",
+        "pluckpoint_gamma": "how fast the finger takes the partial's swing",
+        "pluckpoint_R": "the finger's resistance: braking force per speed",
+        "pluckpoint_g": "the finger's resistance compared with the string's wave impedance; 0.2 assumed",
+        "pluckpoint_f1": "frequency of the fundamental",
+        "pluckpoint_t": "time since the pluck",
+        "pluckpoint_tau": "dying-away time of the fundamental without a finger; 2 s assumed",
+        "pluckpoint_tF": "how much of it the finger has lain on the string",
+        "pluckpoint_e": "denominator of the plucking point",
+        "pluckpoint_d": "denominator of the finger's place",
+        "pluckpoint_pq": "numerators of the two fractions",
+        "pluckpoint_f": "frequency of the note that remains",
+        "pluckpoint_q": "displacement of the n-th partial",
+        "pluckpoint_y": "displacement of the string",
+        "pluckpoint_x": "distance from the bridge",
+        "pluckpoint_S": "strongest partial after half a second, compared with the strongest at the pluck"
+      }
+    }
+  }
+}

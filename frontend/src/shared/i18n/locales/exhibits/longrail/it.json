@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "longrail": {
+      "at": {
+        "track": "Lei vede 40 metri di binario dall’alto. Due rotaie d’acciaio sono fissate alle traverse, e le traverse poggiano nella pietra frantumata, il ballast. Le rotaie sono saldate in un unico lungo pezzo, senza spazi per l’estate.",
+        "play": "Lei scalda o raffredda la rotaia e sceglie a quale temperatura è stata posata. Poi spinge il binario di lato. O torna al suo posto, o si piega."
+      },
+      "view_track": "Binario dall’alto con rotaie, traverse e ballast; le frecce mostrano la forza nelle rotaie",
+      "view_scale": "Scala di temperatura della rotaia con tre zone",
+      "view_chart": "Riscaldamento con cui un arco resta fermo, secondo il suo scostamento",
+      "scene": {
+        "heat": "Rotaia a {{rail}}, posata a {{laid}}",
+        "pushes": "Ogni rotaia spinge con {{force}}",
+        "pulls": "Ogni rotaia tira con {{force}}",
+        "calm": "Nessuna forza nelle rotaie",
+        "zone_cold": "più fredda che alla posa: tira",
+        "zone_safe": "più calda: spinge, il binario resta dritto",
+        "zone_hot": "ancora più calda: può bastare una spinta"
+      },
+      "chart": {
+        "shapes": "forme curve in cui il binario può restare",
+        "yours": "il suo riscaldamento dalla posa",
+        "out": "scostamento per lato in cm; altezza: K"
+      },
+      "play": {
+        "title": "Spinga di lato un binario rovente",
+        "hint": "Spinga il binario di lato. Poi scelga il ballast appena rincalzato e spinga di nuovo.",
+        "push": "Spingere",
+        "straighten": "Raddrizzare",
+        "caption": "Di traverso tutto è disegnato otto volte più grande che in lunghezza. Le forze sono date come un peso: 1 t corrisponde a 9,8 kN. Dove va il binario è calcolato, il movimento è solo disegnato.",
+        "scale_caption": "La temperatura della rotaia in °C. La terza zona manca quando comincia solo sopra i 70 °C.",
+        "rail_c": "Temperatura della rotaia",
+        "rail_c_hint": "Al sole la rotaia diventa più calda dell’aria.",
+        "neutral_c": "Posata a",
+        "neutral_c_hint": "A questa temperatura la rotaia è stata fissata. Allora è priva di forza.",
+        "push_cm": "Spinta laterale",
+        "push_cm_hint": "Il binario viene spinto di lato di tanto e poi lasciato.",
+        "across_kn_m": "Il ballast trattiene di lato",
+        "across_kn_m_hint": "La forza con cui ogni metro di binario resiste allo spostamento laterale.",
+        "along_kn_m": "Il ballast trattiene in lungo",
+        "along_kn_m_hint": "La forza con cui ogni metro di binario resiste allo scorrimento in lunghezza.",
+        "settled": "Ballast assestato",
+        "tamped": "Appena rincalzato",
+        "rail": "Profilo della rotaia",
+        "rails": {
+          "s49": "S 49",
+          "uic54": "UIC 54",
+          "uic60": "UIC 60",
+          "re132": "132 RE"
+        },
+        "force": "Forza per rotaia, binario dritto",
+        "stress": "Tensione nell’acciaio",
+        "limit": "Sicuro nel modello fino a",
+        "need": "Spinta sufficiente",
+        "never": "nessuna basta",
+        "free": "Chilometro libero: più lungo di",
+        "end": "Nel ballast: ogni capo avanza di",
+        "status": {
+          "cold": "La rotaia è più fredda che alla posa e ognuna tira con {{force}}. Così il binario non può piegarsi.",
+          "calm": "La rotaia ha la stessa temperatura della posa. Non spinge e non tira.",
+          "safe": "Ogni rotaia spinge con {{force}}. In questo modello il binario torna al suo posto dopo ogni spinta fino a {{limit}}.",
+          "short": "Ogni rotaia spinge con {{force}}. Una spinta di {{push}} è troppo piccola: il binario si piega solo a partire da {{need}}.",
+          "ready": "Ogni rotaia spinge con {{force}}. Una spinta di {{push}} basta: a partire da {{need}} il binario si piega.",
+          "bent": "Il binario si è piegato, {{out}} per lato. Nell’arco ogni rotaia spinge ormai solo con {{left}}."
+        }
+      },
+      "model": {
+        "intro": "L’acciaio caldo occupa più spazio. Una rotaia libera si allunga tanto più quanto più è già lunga e quanto più si scalda.",
+        "growth": "L’allungamento è lunghezza per riscaldamento per un piccolo fattore: ogni metro d’acciaio cresce di poco più di un centesimo di millimetro per grado.",
+        "held": "Nel binario la rotaia non può crescere, perché traverse e ballast la trattengono. Immagini che sia cresciuta liberamente e poi sia stata ricompressa alla lunghezza di prima. Quella forza ora è dentro di lei.",
+        "force": "Rigidezza per sezione per l’allungamento impedito a ogni metro. Qui A vale per le due rotaie insieme. Se la rotaia è più fredda che alla posa, la spinta diventa trazione.",
+        "length": "La lunghezza non compare in questa formula. Se il binario è abbastanza lungo, un chilometro spinge quanto cento. Solo vicino a un capo libero qualcosa si muove, perché lì il ballast deve creare la forza metro dopo metro.",
+        "ends": "Sulla distanza b dal capo libero la forza cresce fino al suo valore pieno. Il capo stesso avanza solo di u.",
+        "example": "Con i valori iniziali, 35 gradi sopra la temperatura di posa: un chilometro libero si allungherebbe di 40 cm, a 70 °C addirittura di 52 cm. Le due rotaie insieme spingono con 130 t. Se il chilometro ha i capi liberi, nel ballast si muovono solo gli ultimi 127 m, e ogni capo avanza di 2,6 cm."
+      },
+      "computed": {
+        "intro": "Nel 1976 l’ingegnere Arnold Kerr trattò le due rotaie come un’unica trave flessibile. Nel modello il ballast si oppone a ogni spostamento con la stessa forza per metro. Il binario piegato è una S di due metà uguali. Il rapporto di Kerr del 1978, su cui si basa questa pagina, mostra solo le curve; le formule sono state ricavate per questa pagina.",
+        "shape": "Un arco lungo richiede meno spinta di uno corto e sporge molto di più: il doppio della lunghezza significa un quarto della spinta e sedici volte lo scostamento.",
+        "length": "Un arco è più lungo della retta che lo sottende. Questa lunghezza la fornisce l’acciaio stesso: nell’arco e accanto la spinta cala, e la rotaia scorre da entrambi i lati contro la tenuta del ballast.",
+        "balance": "In alto, a sinistra c’è la lunghezza ceduta dall’acciaio scaricato, a destra quella che serve a metà dell’arco. Se ne ricava D. Insieme a P dà la spinta prima del cedimento, e quindi il riscaldamento.",
+        "search": "A ogni lunghezza dell’arco corrisponde quindi un solo riscaldamento. La pagina cerca il più piccolo, e i due archi adatti al suo riscaldamento, dimezzando più volte. Se una spinta basta, lo decide solo guardando se va oltre l’arco minore. È una semplificazione di questa pagina.",
+        "compared": "Per il binario di Kerr la pagina trova 48,6, 33,4 e 37,1 gradi di riscaldamento sicuro, secondo il ballast. Nel suo rapporto ci sono 48,5, 33,5 e 37.",
+        "left_out": "Non sono calcolati le curve, i punti già storti, i treni, la resistenza degli attacchi alla rotazione, il ballast che trattiene meno dopo il primo scivolamento e l’acciaio che resta piegato."
+      },
+      "sweet": {
+        "answer": "Due cose tengono dritta la rotaia. È stata fissata a una temperatura media, quindi il giorno più caldo dista solo qualche decina di gradi. E il ballast trattiene le traverse anche di lato.",
+        "why": "Un binario che si incurva si allunga, e così la spinta cala. Sotto un certo riscaldamento ne resta troppo poca per tenere l’arco contro il ballast. Allora, in questo modello, non c’è nessuna forma curva in cui il binario possa restare. Torna al suo posto.",
+        "caption": "Sotto il punto più basso della curva esiste solo il binario dritto. Se la sua linea sta sopra, incontra due archi: la spinta deve arrivare a quello piccolo, e il binario si ferma in quello grande.",
+        "tamped": "La rincalzatura smuove il ballast sotto le traverse e lo ricompatta. Dopo trattiene meno; seguendo l’esempio di Kerr, la pagina prende la metà. Con i valori iniziali il riscaldamento sicuro scende così da 50 a 35 gradi. Lo stesso giorno, a 60 °C, basta allora una spinta di 13 cm. Alcune ferrovie non facevano questi lavori d’estate, scrisse Kerr.",
+        "cold": "D’inverno tutto si inverte. A −20 °C ogni rotaia tira con 84 t. Allora non può piegarsi, ma può rompersi. Per questo non la si posa per il giorno più caldo, ma per una via di mezzo.",
+        "bound": "Il limite vale per un binario dritto ed è prudente: secondo Kerr, dodici binari di prova riscaldati, su traverse di legno, a Karlsruhe si piegarono solo oltre 65 gradi di riscaldamento. Curve e punti storti fanno invece cedere prima un binario, e in questo modello i treni mancano del tutto. Che i binari saldati possano comunque piegarsi lo riporta anche Kerr: in Inghilterra, in calde giornate estive del 1969, questo causò tre deragliamenti.",
+        "ruler": "Un righello si piega senza nulla che lo trattenga di lato. Che cosa conta allora lo mostra"
+      },
+      "symbols": {
+        "dL": "di quanto si allunga la rotaia libera",
+        "alpha": "allungamento dell’acciaio per metro e grado, 1,15 · 10⁻⁵",
+        "L": "lunghezza della rotaia alla posa",
+        "dT": "riscaldamento sopra la temperatura di posa",
+        "N": "spinta nelle due rotaie insieme finché il binario è dritto",
+        "E": "rigidezza dell’acciaio (modulo di Young)",
+        "A": "sezione delle due rotaie insieme",
+        "b": "tratto presso il capo libero in cui il binario si muove",
+        "u": "di quanto avanza il capo libero",
+        "r": "tenuta del ballast in lunghezza, per metro di binario",
+        "p": "tenuta laterale del ballast, per metro di binario",
+        "P": "spinta che resta nell’arco",
+        "D": "di quanto è calata la spinta nell’arco",
+        "v": "massimo scostamento dell’arco",
+        "I": "rigidezza della forma alla flessione laterale, due rotaie (momento d’inerzia dell’area)",
+        "half": "lunghezza di metà dell’arco"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "longrail_dL": "di quanto si allunga la rotaia libera",
+        "longrail_alpha": "allungamento dell’acciaio per metro e grado, 1,15 · 10⁻⁵",
+        "longrail_L": "lunghezza della rotaia alla posa",
+        "longrail_dT": "riscaldamento sopra la temperatura di posa",
+        "longrail_N": "spinta nelle due rotaie insieme finché il binario è dritto",
+        "longrail_E": "rigidezza dell’acciaio (modulo di Young)",
+        "longrail_A": "sezione delle due rotaie insieme",
+        "longrail_b": "tratto presso il capo libero in cui il binario si muove",
+        "longrail_r": "tenuta del ballast in lunghezza, per metro di binario",
+        "longrail_p": "tenuta laterale del ballast, per metro di binario",
+        "longrail_P": "spinta che resta nell’arco",
+        "longrail_D": "di quanto è calata la spinta nell’arco",
+        "longrail_v": "massimo scostamento dell’arco",
+        "longrail_I": "rigidezza della forma alla flessione laterale, due rotaie (momento d’inerzia dell’area)",
+        "longrail_half": "lunghezza di metà dell’arco",
+        "longrail_least": "minimo riscaldamento con cui un arco può restare fermo"
+      },
+      "cases": {
+        "longrail": {
+          "growth": {
+            "title": "Un chilometro, 35 gradi in più: 40,25 cm",
+            "setting": "Posata a 25 °C, ora a 60 °C.",
+            "reads": "Di quanto sarebbe più lungo un chilometro di rotaia libera.",
+            "why": "Verifica la dilatazione da cui parte tutto.",
+            "step": "Kerr indica 1,15 · 10⁻⁵ per grado. Per 100 000 cm e per 35 gradi fa 40,25 cm."
+          },
+          "force": {
+            "title": "La spinta nel binario di Kerr: 202 t",
+            "setting": "Binario di Kerr (132 RE), 50 gradi sopra la temperatura di posa.",
+            "reads": "La spinta delle due rotaie insieme, come peso.",
+            "why": "Verifica la forza sull’esempio di Kerr. Lui arrotonda alla tonnellata, la pagina trova 201,8."
+          },
+          "ends": {
+            "title": "Il capo che si muove: 252 m",
+            "setting": "Binario di Kerr (132 RE), 50 gradi sopra la temperatura di posa, ballast con 7,8 kN/m in lunghezza.",
+            "reads": "Fino a che distanza dal capo libero il binario si muove.",
+            "why": "Verifica che il centro di un binario lungo stia fermo. Kerr ha 252 m, la pagina 252,2."
+          },
+          "settled": {
+            "title": "Ballast indisturbato: sicuro fino a 48,5 gradi",
+            "setting": "Binario di Kerr (132 RE), 50 gradi sopra la temperatura di posa, ballast con 11,8 kN/m di lato e 9,8 kN/m in lunghezza.",
+            "reads": "Il riscaldamento sotto il quale non c’è arco in cui il binario possa restare.",
+            "why": "Verifica il limite di cui parla questa pagina. Kerr lo legge da una curva, la pagina trova 48,6. È ammesso l’uno per cento."
+          },
+          "tamped": {
+            "title": "Appena rincalzato: solo 33,5 gradi",
+            "setting": "Binario di Kerr (132 RE), 50 gradi sopra la temperatura di posa, ballast con 5,9 kN/m di lato e 4,9 kN/m in lunghezza.",
+            "reads": "Il riscaldamento sotto il quale non c’è arco in cui il binario possa restare.",
+            "why": "La stessa verifica con un ballast saldo la metà. La pagina trova 33,4; è ammesso di nuovo l’uno per cento."
+          },
+          "bow": {
+            "title": "Piegato: 32 cm per lato",
+            "setting": "Binario di Kerr (132 RE), 50 gradi sopra la temperatura di posa, ballast con 8,8 kN/m di lato e 9,8 kN/m in lunghezza.",
+            "reads": "Di quanto sporge il binario dopo il cedimento.",
+            "why": "Verifica il maggiore dei due archi. La pagina trova 31,8 cm; è ammesso il due per cento, perché Kerr dà centimetri interi."
+          }
+        }
+      }
+    }
+  }
+}

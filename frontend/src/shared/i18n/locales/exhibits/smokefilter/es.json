@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "smokefilter": {
+      "at": {
+        "lane": "El gas de escape de una central de carbón pasa entre dos largas placas de metal. En el centro cuelgan alambres finos y al final está la chimenea. La alta tensión aún está apagada, y sube humo denso.",
+        "play": "Conecte la alta tensión y mire la chimenea. Haga después los granos de humo cada vez más pequeños. ¿Cuáles pasan con más facilidad?"
+      },
+      "view_lane": "Desde arriba, un pasillo entre dos placas de metal con alambres en el centro, por el que pasan granos de humo; a la derecha, de lado, una chimenea de la que sube humo",
+      "view_left": "El humo que aún queda en el gas, metro a metro: con tensión baja primero deprisa y luego cada vez más despacio",
+      "view_size": "Dos curvas según el tamaño de los granos: hacia 0,3 micrómetros pasa la mayor parte, con granos más pequeños y más grandes pasa menos; con placas el doble de largas, mucho menos",
+      "drawn": {
+        "out": "Sale: {{share}} % del humo",
+        "out_least": "Sale: menos del 0,1 %",
+        "wires": "alambres: {{kv}} kV",
+        "wires_off": "alambres: sin tensión",
+        "plates": "placas: {{metres}} m de largo, a tierra"
+      },
+      "chart": {
+        "metres": "camino entre las placas, m",
+        "left": "aún en el gas, %",
+        "left_caption": "Cada metro más toma casi la misma parte de lo que aún queda. Por eso la curva es cada vez más plana y nunca llega a cero.",
+        "size": "tamaño de los granos, µm",
+        "through": "pasa, %",
+        "short": "placas de 8 m",
+        "long": "placas de 16 m",
+        "size_caption": "Calculado para 30 kV y 1 m por segundo. De izquierda a derecha, el grano se hace cien veces más grande."
+      },
+      "play": {
+        "title": "Conecte el filtro",
+        "hint": "Al conmutar pasan unos segundos hasta que sale el humo anterior.",
+        "caption": "El pasillo se ve desde arriba; la chimenea, de lado. Cuántos granos quedan en las placas, y dónde, está calculado. Su zigzag, su velocidad y su tamaño solo están dibujados.",
+        "power": "Alta tensión",
+        "power_off": "Apagada",
+        "power_on": "Encendida",
+        "grain": "Tamaño de los granos",
+        "grain_hint": "1 µm es una milésima de milímetro. Aquí todos los granos son iguales; el humo real es una mezcla.",
+        "voltage": "Tensión de los alambres",
+        "voltage_hint": "Según la agencia ambiental de EE. UU., la EPA, estos filtros trabajan con 20 a 100 kV, por lo general justo por debajo de la tensión a la que saltan chispas.",
+        "plates": "Longitud de las placas",
+        "plates_hint": "Una placa a la izquierda y otra a la derecha, cada una a 11,4 cm de los alambres.",
+        "speed": "Velocidad del gas",
+        "speed_hint": "Para la ceniza volante, la EPA da como máximo unos 1,5 m por segundo; un gas más rápido vuelve a arrancar el polvo de las placas. Este modelo no lo tiene en cuenta.",
+        "escaped_tile": "Sale por la chimenea",
+        "charges_tile": "Cargas en un grano",
+        "drift_tile": "Velocidad hacia la placa, al final",
+        "seconds_tile": "Tiempo entre las placas",
+        "worst_tile": "Lo más difícil de atrapar",
+        "worst_escaped_tile": "De esos salen",
+        "no_ions": "solo cuando el filtro trabaja",
+        "status": {
+          "off": "El filtro está apagado: todo el humo sale por la chimenea.",
+          "weak": "Falta tensión: por debajo de {{kv}} kV los alambres no dan iones en este modelo, y sale todo el humo.",
+          "sparks": "Demasiada tensión: por encima de {{kv}} kV saltan chispas a las placas. En este modelo el filtro ya no atrapa nada.",
+          "clean": "En este modelo sale por la chimenea menos del 0,1 % del humo.",
+          "works": "En este modelo el {{caught}} % del humo se queda en las placas y el {{escaped}} % sale por la chimenea."
+        }
+      },
+      "model": {
+        "intro": "¿Cómo retiene su humo una central de carbón? No con un colador: carga el humo de electricidad y lo saca del gas. Junto a los alambres finos el campo eléctrico es tan fuerte que allí se forman iones, es decir, partículas cargadas. Viajan hacia las placas y por el camino se pegan a los granos de humo.",
+        "to_ionwind": "Esos iones también empujan el aire:",
+        "charge": "Un grano se carga de dos maneras. La primera parte: el campo lleva iones al grano hasta que su propia carga los repele. Eso crece con su superficie. La segunda parte: los iones chocan con el grano por azar, porque el calor los mantiene en movimiento. Eso crece solo con el diámetro.",
+        "counts": "En 8 s a 30 kV, un grano de 10 µm reúne en el modelo unas 14 500 cargas; uno de 0,1 µm, solo unas 7.",
+        "to_smokealarm": "También aquí el humo atrapa iones:",
+        "drift": "El campo tira del grano cargado y el gas lo frena. Ambos se equilibran, y el grano avanza hacia la placa a velocidad constante. Los granos muy pequeños se cuelan entre las moléculas del gas y se frenan menos: a 0,1 µm eso supone un factor de cuatro.",
+        "to_millikan": "Gotitas cargadas que flotan en un campo:",
+        "deutsch": "El gas forma remolinos y mezcla el humo sin cesar. Por eso las placas toman en cada instante la misma parte de lo que aún queda. La fórmula lleva el nombre de Walter Deutsch, que la dedujo en 1922.",
+        "dust": "En las placas crece una capa de polvo. De vez en cuando se sacude y cae en una tolva. Una parte vuelve al gas, y algo de gas pasa del todo al margen de los campos. Para la ceniza volante, la EPA cuenta de media con un 12 y un 7 %. Un solo campo dejaría pasar así al menos el 18 %; cuatro seguidos, aún el 0,1 %. Nuestro modelo omite ambas cosas.",
+        "soot": "El humo es aquí ceniza volante, la ceniza del carbón. El hollín es más difícil: conduce bien, entrega su carga a la placa enseguida y salta de vuelta al gas."
+      },
+      "computed": {
+        "ions": "De la tensión sale el campo, y del campo la corriente de iones; el número con la quinta potencia está ajustado a gases de centrales eléctricas. La corriente da el número de iones, y este, los dos tiempos en que se carga un grano. El gas está a 149 °C.",
+        "way": "La carga crece por el camino, y con ella la velocidad hacia la placa. Por eso se suma la velocidad a lo largo del tiempo. Se puede hacer sin pasos intermedios; aquí está la parte de la carga debida al campo.",
+        "spark": "Esta regla práctica de la EPA dice cuándo saltan chispas: con 11,4 cm de distancia y 149 °C, a partir de 35 kV. Los alambres empiezan a actuar a 13,8 kV si tienen 2,7 mm de grosor.",
+        "low": "El modelo atrapa los granos pequeños peor que el filtro medido y los más grandes mejor, pues calcula sin pérdidas. Para granos de 0,2 a 4,5 µm, el informe del que proceden las fórmulas aumenta la velocidad hacia la placa con un factor ajustado a mediciones. Esta página lo omite.",
+        "left_out": "También se omiten la carga que el propio humo lleva al campo y las capas de polvo que conducen mal y devuelven descargas. Faltan los granos de menos de 0,1 µm: algunos no reciben ninguna carga."
+      },
+      "sweet": {
+        "share": "El primer truco: la fuerza tira solo del humo, no del gas. Con los valores del principio y la tensión conectada, desde el tercer metro cada metro toma cerca del 40 % de lo que aún queda. Tras 8 m queda el 2,2 %; tras 16 m, aún el 0,03 %.",
+        "size": "El segundo punto sorprende: los más difíciles de atrapar son los granos medianos. Los grandes llevan mucha carga. Los más pequeños llevan poca, pero se cuelan con facilidad por el gas. En medio, hacia 0,3 µm, faltan las dos cosas: en el modelo pasa el 26 %, a 0,1 µm el 19 %, a 3 µm solo el 2,2 %.",
+        "measured": "Así se ha medido también. En el filtro de una central de carbón con la misma superficie de placas para su gas, lo atrapado fue mínimo hacia 0,4 µm: cerca del 91 %. Nuestro modelo da allí el 85 %, calculado justo por debajo de la tensión de las chispas. En peso apenas se nota, pues un grano diez veces más pequeño pesa mil veces menos."
+      },
+      "symbols": {
+        "q": "carga de un grano",
+        "d": "diámetro de un grano",
+        "E": "campo eléctrico: tensión entre distancia",
+        "t": "tiempo entre las placas",
+        "tau": "tiempo hasta que el campo ha cargado el grano a la mitad",
+        "t0": "tiempo tras el cual la carga por choques al azar ya crece despacio",
+        "eps0": "constante eléctrica",
+        "k": "constante de Boltzmann",
+        "T": "temperatura del gas, contada desde −273,15 °C",
+        "e": "carga de un electrón",
+        "w": "velocidad del grano hacia la placa",
+        "Ep": "campo en la placa: E entre 1,75",
+        "C": "corrección para granos pequeños que se cuelan entre las moléculas",
+        "eta": "viscosidad del gas",
+        "n": "humo que aún queda en el gas",
+        "n0": "humo al principio",
+        "A": "superficie de las placas",
+        "Q": "gas que pasa en un segundo",
+        "N": "número de iones en un metro cúbico",
+        "j": "corriente de iones sobre un metro cuadrado de placa",
+        "b": "velocidad de los iones por unidad de campo",
+        "v": "velocidad de los iones por el calor",
+        "s": "distancia del alambre a la placa",
+        "Us": "tensión a la que saltan chispas"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smokefilter": {
+          "spark": {
+            "title": "¿Cuándo saltan chispas?",
+            "setting": "Alambres a 11,4 cm de la placa, gas a 149 °C.",
+            "reads": "EPA, manual de costes del control de la contaminación del aire (2002): 35 000 V con 11,4 cm y 149 °C.",
+            "why": "Comprueba la tensión más alta a la que trabaja este filtro."
+          },
+          "onset": {
+            "title": "¿Cuándo se forman iones?",
+            "setting": "Un alambre de 2,7 mm a 11,4 cm de la placa, gas a 149 °C.",
+            "reads": "EPA: el campo necesario en el alambre y la tensión para ello; 0,6 veces eso en alambres en servicio. Informe para California (1982): un alambre de 2,7 mm.",
+            "why": "Comprueba la tensión por debajo de la cual no ocurre nada.",
+            "step": "La fuente da las fórmulas, pero ningún ejemplo. Se han puesto el alambre de un filtro del informe y las medidas de esta página."
+          },
+          "charge": {
+            "title": "¿Cuántas cargas lleva un grano?",
+            "setting": "Un grano de 0,3 µm, 8 s a 30 kV.",
+            "reads": "Informe para California: la carga como suma de dos partes, que concuerda bastante bien con las mediciones. La EPA calcula igual.",
+            "why": "Comprueba juntas las dos maneras de cargarse, a un tamaño en que ambas cuentan.",
+            "step": "La ecuación del informe incluye además cuánto responde el grano a un campo. Aquí, como en la EPA, se toma como conductor; ese factor es entonces 3."
+          },
+          "steps": {
+            "title": "El camino a pasos pequeños",
+            "setting": "Granos de 3 µm, 30 kV, placas de 8 m, 1 m por segundo.",
+            "reads": "Informe para California: la ley de Deutsch, en cada paso de tiempo con la carga que el grano tiene entonces.",
+            "why": "Comprueba la fórmula que no necesita pasos.",
+            "step": "Los 8 s se dividen en 20 000 pasos. En cada uno el grano avanza con la velocidad que tiene a mitad del paso."
+          },
+          "hardest": {
+            "title": "Lo más difícil de atrapar",
+            "setting": "30 kV, placas de 8 m, 1 m por segundo.",
+            "reads": "EPA: la velocidad hacia la placa suele ser mínima hacia 0,5 µm. Informe para California: lo atrapado es mínimo entre 0,1 y 1 µm.",
+            "why": "Comprueba si los granos medianos son los más difíciles. El modelo halla 0,29 µm; las propias fuentes solo dan valores aproximados."
+          },
+          "plant": {
+            "title": "Medido en una central",
+            "setting": "Granos de 0,4 µm, 35 kV, tanta superficie de placas para el gas como en la central.",
+            "reads": "Informe para California, figura 5.1-1: cerca del 91 % atrapado a 0,4 µm, 160 °C y 70 m² por cada metro cúbico por segundo.",
+            "why": "Compara el modelo con una medición. No se indica la tensión de la central; aquí está justo por debajo de la de las chispas. El modelo atrapa menos, 85 en vez de 91 %."
+          }
+        }
+      },
+      "symbols": {
+        "smokefilter_s": "distancia del alambre a la placa",
+        "smokefilter_T": "temperatura del gas, contada desde −273,15 °C",
+        "smokefilter_d": "diámetro de un grano",
+        "smokefilter_E": "campo eléctrico: tensión entre distancia",
+        "smokefilter_t": "tiempo entre las placas",
+        "smokefilter_share": "parte del humo que pasa",
+        "smokefilter_w": "velocidad del grano hacia la placa",
+        "smokefilter_Us": "tensión a la que saltan chispas",
+        "smokefilter_Uc": "tensión desde la que el alambre da iones",
+        "smokefilter_Ec": "campo necesario en la superficie del alambre",
+        "smokefilter_r": "radio del alambre",
+        "smokefilter_delta": "densidad del gas, comparada con aire a 20 °C",
+        "smokefilter_z": "número de cargas en un grano",
+        "smokefilter_tau": "tiempo hasta que el campo ha cargado el grano a la mitad",
+        "smokefilter_t0": "tiempo tras el cual la carga por choques al azar ya crece despacio",
+        "smokefilter_eps0": "constante eléctrica",
+        "smokefilter_k": "constante de Boltzmann",
+        "smokefilter_e": "carga de un electrón",
+        "smokefilter_wi": "velocidad hacia la placa a mitad del paso i",
+        "smokefilter_dt": "duración de un paso",
+        "smokefilter_AQ": "superficie de placas por cada metro cúbico de gas por segundo"
+      }
+    }
+  }
+}

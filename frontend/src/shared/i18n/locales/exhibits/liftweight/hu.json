@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "liftweight": {
+      "at": {
+        "lift": "Az ember beszáll, megnyom egy gombot, és felmegy. Az aknában közben egy nehéz vastömb lefelé halad. Ugyanazoknak a köteleknek a másik végén lóg, a kötelek pedig fent egy keréken futnak át, amelyet a motor forgat.",
+        "page": "Itt nyitva áll az akna. Tegyen embereket a fülkébe, tegye könnyebbé vagy nehezebbé az ellensúlyt, és indítsa el a liftet. A mérőóra mutatja, mennyi áramot vesz fel vagy ad vissza."
+      },
+      "view_scene": "Nyitott liftakna: balra a fülke az emberekkel, jobbra az ellensúly, fent a kerék a kötelekkel; mellette a motor teljesítménye sávként és a villanyóra",
+      "view_power": "A motor teljesítménye kilowattban a fülke terhelése szerint: felfelé emelkedő, lefelé süllyedő vonal, egy ponttal az Ön útjának",
+      "view_trick": "A legnehezebb út teljesítménye az ellensúly tömege szerint: a vonal 1400 kg-ig csökken, utána nő; egy pont mutatja az Ön ellensúlyát",
+      "scene": {
+        "car": "Fülke: {{kg}} kg",
+        "weight": "Ellensúly: {{kg}} kg",
+        "takes": "A motor felvesz: {{kw}} kW",
+        "gives": "A motor visszaad: {{kw}} kW",
+        "idle": "A motor alig dolgozik",
+        "slips": "A kötél csúszik",
+        "bar_gives": "visszaad",
+        "bar_takes": "felvesz",
+        "meter": "Villanyóra"
+      },
+      "power": {
+        "upward": "felfelé",
+        "downward": "lefelé",
+        "up": "teljesítmény, kW; 0 alatt áram jön vissza",
+        "along": "emberek a fülkében, kg",
+        "caption": "A pont az Ön útja. Ahol a vonalak metszik egymást, a két oldal egyforma nehéz. Ahol hiányoznak, ott csúszik a kötél."
+      },
+      "trick": {
+        "worst": "legnehezebb út",
+        "holds": "A kötél minden terheléssel tart",
+        "up": "szükséges teljesítmény, kW",
+        "along": "ellensúly, kg",
+        "caption": "A legnehezebb út a teli fülke felfelé vagy az üres lefelé. A pont az Ön ellensúlya. A zöld sávon kívül a kötél bizonyos terhelésekkel csúszik; ott a vonal olyan liftre érvényes, amelynek a kötele rögzítve van."
+      },
+      "play": {
+        "title": "Fülke az ellensúly ellen",
+        "hint": "Menjen fel üresen, majd le üresen, és figyelje a mérőórát. Utána ugyanezt teli fülkével. Végül vegye el az ellensúlyt.",
+        "caption": "Egy figura 80 kg-ot jelent. Minden út után a másik irányba megy tovább, és az óra tovább számol. Más ellensúly nullára állítja. A mínusz azt jelenti, hogy áram jön vissza. Az út a rajzon gyorsabb, mint a számításban: valójában 25 másodpercig tart.",
+        "empty": "Üres",
+        "level": "Egyforma nehéz",
+        "full": "Teli",
+        "load": "Emberek",
+        "load_hint": "Mindannyian együtt, kilogrammban. Ez a lift legfeljebb 800 kg-ot vihet. A jelnél a fülke annyit nyom, mint a szokásos ellensúly.",
+        "weight": "Ellensúly",
+        "weight_hint": "Az üres fülke 1000 kg. Az 1360 kg-os jel a fülke és a megengedett terhelés 45 %-a. 0-nál semmi sem lóg a másik végen.",
+        "way": "Út",
+        "up": "felfelé",
+        "down": "lefelé",
+        "ride_tile": "Ez az út",
+        "round_tile": "Oda és vissza",
+        "drum_tile": "Teljesítmény ellensúly nélkül, dobon",
+        "worst_tile": "Legnehezebb út",
+        "grip_tile": "A kötél tapadása, kihasználva",
+        "grip_note": "túl sok, csúszik",
+        "status": {
+          "none": "Ellensúly nélkül a másik végen semmi sem húz. A kerék nem tapad, és a kötél átcsúszik rajta.",
+          "light": "Az ellensúly túl könnyű: induláskor a fülke {{ratio}}-szor olyan erősen húzza a kötelet, és az csúszik. Ezzel a terheléssel a modellben legalább {{kg}} kg kell.",
+          "heavy": "Az ellensúly túl nehéz: induláskor {{ratio}}-szor olyan erősen húzza a kötelet, mint a fülke, és a kötél csúszik. Ezzel a terheléssel a modellben legfeljebb {{kg}} kg lehet.",
+          "idle": "Az egyik oldal {{kg}} kg-mal nehezebb. Ez éppen fedezi a súrlódást, a motornak szinte semmi dolga.",
+          "even": "A két oldal egyforma nehéz. A motor csak a súrlódást győzi le, és {{kw}} kW-ot vesz fel.",
+          "gives_up": "Az ellensúly {{kg}} kg-mal nehezebb, és felhúzza a fülkét. A motor fékez, és {{kw}} kW-ot ad vissza.",
+          "gives_down": "A fülke {{kg}} kg-mal nehezebb, és süllyed. A motor fékez, és {{kw}} kW-ot ad vissza.",
+          "friction": "A nehezebb oldal süllyed, de {{kg}} kg többlet nem elég a súrlódásra. A motor besegít, és {{kw}} kW-ot vesz fel.",
+          "takes_up": "A fülke {{kg}} kg-mal nehezebb az ellensúlynál. Ezt a különbséget emeli a motor, és {{kw}} kW-ot vesz fel.",
+          "takes_down": "Az ellensúly {{kg}} kg-mal nehezebb, és fel kell mennie. A motor felemeli, és {{kw}} kW-ot vesz fel."
+        }
+      },
+      "sweet": {
+        "answer": "Azért, hogy a motornak ne az egész liftet kelljen emelnie, csak a különbséget. Teli fülkével felfelé a modellben 6,4 kW-ot vesz fel. Ha ugyanez a fülke ellensúly nélkül egy dobon lógna, 23,0 kW lenne. Az ellensúly a kötelet is feszíti: e húzás nélkül a kerék nem tapadna.",
+        "back": "Az ellensúly annyit nyom, mint a fülke 360 kg emberrel. Ha 280 kg-nál kevesebb van benne, az ellensúly még a súrlódás ellenében is felhúzza. Ilyenkor a motor fékez, és generátorrá válik; üresen 2,2 kW-ot ad vissza. Ez nem ajándék: lefelé a motornak kellett felemelnie az ellensúlyt, 5,4 kW-tal. Ebből az áramból a modellben 41 % jön vissza.",
+        "half": "A legnehezebb út akkor kéri a legkevesebbet, ha az ellensúly a fülkét és a megengedett terhelés felét egyensúlyozza ki. Itt ez 1400 kg, és 5,9 kW minden útra elég. Szokásosan a fülkét és a terhelés 40–50 %-át veszik.",
+        "grip": "A kötél nincs a kerékhez rögzítve, csak egy ék alakú horonyban fekszik. Ha az egyik oldal sokkal erősebben húz, mint a másik, megcsúszik. A modellben minden terheléssel tart, ha az ellensúly nagyjából 1080 és 1670 kg között van. Az 1360 kg jól közéjük esik.",
+        "honest": "Az áram csak akkor folyik vissza az épületbe, ha a hajtás erre készült. Különben egy ellenállásban hővé válik. A világítás és a vezérlés álló lift mellett is fogyaszt; ezt az oldal nem számolja.",
+        "link_recuperation": "Egy autó is visszanyerhet áramot fékezéskor:",
+        "link_crane": "A toronydarunak is fél terhelésre szánt ellensúlya van:"
+      },
+      "model": {
+        "intro": "A fülke a kerék egyik oldalán lóg, az ellensúly a másikon. Ha a lift mozog, az egyik oldal olyan gyorsan emelkedik, ahogy a másik süllyed.",
+        "power": "Felül az áll, milyen erősen kell a motornak húznia a kötelet, amikor a fülke felfelé megy: a két oldal különbsége és a súrlódás. Alul a hozzá tartozó villamos teljesítmény. Ha F kisebb nullánál, a motor fékez, és áramot ad vissza. Lefelé a fülke és az ellensúly helyet cserél a képletben.",
+        "power_numbers": "Az oldal liftje: a fülke 1000 kg, a megengedett terhelés 800 kg, az ellensúly 1360 kg, 1 m másodpercenként. Üresen a fülkéből 360 kg hiányzik. Felfelé a motor 2,2 kW-ot ad vissza, lefelé 5,4 kW-ot vesz fel.",
+        "fitted": "A súrlódást és a hatásfokot nem ezen a liften mérték. Úgy választottuk őket, hogy egy nagyobb lift két mért értékét adják: üresen lefelé 23 kW-ot vett fel, üresen felfelé 9,0 kW-ot adott vissza. Egy másik liftnek mások a veszteségei.",
+        "grip": "Ennyiszer erősebben húzhatja az egyik oldal a kötelet, mint a másik, mielőtt megcsúszik. A horony beékeli a kötelet, és a kis súrlódási együtthatóból, μ-ből nagyobbat csinál, f-et.",
+        "start": "Induláskor és megálláskor a különbség nő: a nehezebb oldal a súlyánál erősebben húz, a könnyebb gyengébben.",
+        "grip_numbers": "A horony 2,04-szoros húzást tart meg. Üres fülkével, megálláskor az ellensúly 1,66-szor olyan erősen húz, mint a fülke; ez tart. A 0,1-es együttható szándékosan óvatos, egy valódi kötél valószínűleg tovább tartana.",
+        "link_capstan": "Ugyanez a képlet tart meg egy hajót a kikötőbaknál:"
+      },
+      "computed": {
+        "how": "Az oldal képletekkel számol, időlépések nélkül: a lift a teljes 25 m-t egyforma sebességgel teszi meg, és a teljesítménye nem változik.",
+        "energy": "Egy út villamos energiája: teljesítmény szorozva az idővel. 3600 joule egy wattóra.",
+        "sources": "A fülke, a terhelés, az ellensúly, a sebesség és a horony egy liftmérnököknek szánt 2019-es számítási példából való, a két mért érték egy szakcikkből, amely a liftek energiafogyasztásáról szól.",
+        "left_out": "Kimaradt: az induláshoz kellő áram, amelynek egy része megálláskor visszajön; a kötelek súlya, itt 57 kg, amely út közben az egyik oldalról a másikra vándorol; az ajtók, a világítás és a vezérlés; a hidraulikus liftek. Az oldal nem méretezés egy valódi lifthez."
+      },
+      "symbols": {
+        "F": "az erő, amellyel a motor a kötelet húzza",
+        "P": "az üres fülke tömege, 1000 kg",
+        "m": "az emberek tömege",
+        "W": "az ellensúly tömege",
+        "rho": "súrlódás a megengedett terhelés arányában, 0,1",
+        "Q": "megengedett terhelés, 800 kg",
+        "g": "nehézségi gyorsulás, 9,81 m/s²",
+        "N": "a motor villamos teljesítménye",
+        "v": "a lift sebessége, 1 m/s",
+        "eta": "a motor és az elektronika hatásfoka, 0,8",
+        "T1": "a kötél húzása a nehezebb oldalon",
+        "T2": "a kötél húzása a könnyebb oldalon",
+        "f": "a kötél súrlódási együtthatója a horonyban, 0,29",
+        "alpha": "a szög, amelyen a kötél a kerékre fekszik, 2,44 rad vagy 140°",
+        "mu": "a kötél súrlódási együtthatója a keréken, 0,1",
+        "gamma": "az ék alakú horony szöge, 40°",
+        "M1": "a nehezebb oldal tömege",
+        "M2": "a könnyebb oldal tömege",
+        "a": "gyorsulás induláskor, g tizede",
+        "E": "egy út energiája",
+        "H": "az út magassága, 25 m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "liftweight": {
+          "grip": {
+            "title": "A horony 2,04-szoros húzást tart",
+            "setting": "A szokásos ellensúly, 1360 kg.",
+            "reads": "Hányszor erősebben húzhat az egyik oldal, mint a másik.",
+            "why": "A hornyot, a súrlódási együtthatót és az átfogási szöget ellenőrzi azon a számítási példán, amelyből a lift való."
+          },
+          "stop": {
+            "title": "Teli, lefelé, megállítva: 1,67",
+            "setting": "800 kg ember, ellensúly 1360 kg, lefelé.",
+            "reads": "Hányszor erősebben húz a fülke, mint az ellensúly.",
+            "why": "Azt ellenőrzi, mennyit tesz hozzá a megállás. A forrás vészleállást számol, amelyre legfeljebb 1,91-et enged meg. A köteleket is számolja, és kicsit keményebben áll meg, 0,98 helyett 1 m/s²-tel; az oldal 1,62-t kap."
+          },
+          "half": {
+            "title": "Legjobb a fülke és a fél terhelés: 1400 kg",
+            "setting": "800 kg ember, ellensúly 1400 kg, felfelé.",
+            "reads": "Az az ellensúly, amellyel a legnehezebb út a legkevesebbet kéri, 10 kg-os lépésekben keresve.",
+            "why": "Azt ellenőrzi, hogy a teli fülke felfelé és az üres lefelé egyformán nehéz, ha az ellensúly középen van."
+          },
+          "up": {
+            "title": "Egy megmért lift, üresen felfelé: −9,0 kW",
+            "setting": "Üres, ellensúly 1336 kg, felfelé: mint a megmért liftnél, a fülke és a terhelés 42 %-a.",
+            "reads": "Az oldal teljesítménye 4,5-szer.",
+            "why": "Ez és a következő mérés rögzíti a súrlódást és a hatásfokot. Az eset tehát azt mutatja, hogy a kettő összeillik, és nem jóslat.",
+            "step": "A megmért lift 800 helyett 1800 kg-ot visz, és 1 helyett 2 m/s-mal megy. Egyforma arányoknál a teljesítmény mindkettővel nő, együtt 4,5-szeresére."
+          },
+          "down": {
+            "title": "Ugyanaz a lift, üresen lefelé: 23 kW",
+            "setting": "Üres, ellensúly 1336 kg, lefelé.",
+            "reads": "Az oldal teljesítménye 4,5-szer.",
+            "why": "A második mérés, amely a súrlódást és a hatásfokot rögzíti. Mindkét mért érték kerekített.",
+            "step": "Ismét 4,5-szeres, a nagyobb megengedett terhelés és a kétszeres sebesség miatt."
+          },
+          "even": {
+            "title": "Egyforma nehéz: csak súrlódás, 981 W",
+            "setting": "360 kg ember, ellensúly 1360 kg.",
+            "reads": "Amit a motor felvesz.",
+            "why": "Azt ellenőrzi, hogy a két oldal kiegyenlíti egymást, és csak a súrlódás marad, ahogy a forrás leírja.",
+            "step": "A súrlódás 80 kg súlya, 785 N. 1 m/s-nál ez 785 W, a 0,8-es hatásfokkal osztva 981 W."
+          }
+        }
+      },
+      "symbols": {
+        "liftweight_P": "az üres fülke tömege, 1000 kg",
+        "liftweight_Q": "megengedett terhelés, 800 kg",
+        "liftweight_W": "az ellensúly tömege",
+        "liftweight_rho": "súrlódás a megengedett terhelés arányában, 0,1",
+        "liftweight_g": "nehézségi gyorsulás, 9,81 m/s²",
+        "liftweight_v": "a lift sebessége, 1 m/s",
+        "liftweight_eta": "a motor és az elektronika hatásfoka, 0,8",
+        "liftweight_N": "a motor villamos teljesítménye",
+        "liftweight_f": "a kötél súrlódási együtthatója a horonyban, 0,29",
+        "liftweight_alpha": "a szög, amelyen a kötél a kerékre fekszik, 2,44 rad vagy 140°",
+        "liftweight_mu": "a kötél súrlódási együtthatója a keréken, 0,1",
+        "liftweight_gamma": "az ék alakú horony szöge, 40°",
+        "liftweight_T1": "a kötél húzása a nehezebb oldalon",
+        "liftweight_T2": "a kötél húzása a könnyebb oldalon",
+        "liftweight_a": "gyorsulás induláskor, g tizede"
+      }
+    }
+  }
+}

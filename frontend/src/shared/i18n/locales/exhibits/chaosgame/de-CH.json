@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "chaosgame": {
+      "view_game": "Ein Vieleck mit farbigen Ecken und den Punkten, auf denen die Sprünge gelandet sind",
+      "view_fern": "Ein Farn aus Punkten, jeder in der Farbe der Regel, die ihn gesetzt hat",
+      "at": {
+        "rule": "Sie brauchen Papier, Lineal und Würfel. Zeichnen Sie ein Dreieck und irgendwo einen Punkt. Losen Sie eine Ecke aus, gehen Sie den halben Weg dorthin und setzen Sie einen neuen Punkt. Von dort geht es weiter.",
+        "here": "Hier springt der Computer, bis zu 10 000 Mal. Sie wählen die Ecken, die Sprungweite und ob wirklich gelost wird."
+      },
+      "play": {
+        "title": "Lassen Sie den Punkt springen",
+        "hint": "Beginnen Sie mit einzelnen Sprüngen und lassen Sie es dann laufen. Probieren Sie danach andere Vielecke und die Ecken der Reihe nach.",
+        "other": "Neu auslosen",
+        "one": "Ein Sprung",
+        "touch": "Kopien berühren sich",
+        "sides": "Vieleck",
+        "shapes": {
+          "3": "Dreieck",
+          "4": "Quadrat",
+          "5": "Fünfeck",
+          "6": "Sechseck"
+        },
+        "draw": "Nächste Ecke",
+        "draws": {
+          "free": "Ausgelost",
+          "no_repeat": "Nie zweimal dieselbe",
+          "in_turn": "Der Reihe nach"
+        },
+        "points": "Sprünge",
+        "points_hint": "So viele Punkte sind gesetzt. Gezählt wird, wie viele der kleinen Kopien {{deep}} Sprünge tief schon getroffen sind.",
+        "share": "Sprungweite",
+        "share_hint": "Anteil des Wegs bis zur Ecke, den ein Sprung zurücklegt. Bei der Marke berühren sich die Kopien benachbarter Ecken gerade.",
+        "caption_few": "Der leere Ring ist der Start. Gestrichelt ist der Rest des Wegs zur zuletzt gewählten Ecke. Jeder Punkt trägt die Farbe der Ecke, zu der er sprang.",
+        "caption": "Jeder Punkt trägt die Farbe der Ecke, zu der er sprang. Einzelne Punkte in den Löchern stammen von den ersten Sprüngen.",
+        "hit_tile": "Kleine Kopien getroffen, von {{all}}",
+        "covered_tile": "Fläche dieser Kopien",
+        "dimension_tile": "Dimension",
+        "status": {
+          "start": "Der Punkt steht in der Mitte. Noch ist er nicht gesprungen.",
+          "few": "Sprünge: {{n}}. Ein Muster ist noch nicht zu sehen. Zwei verschiedene Startpunkte lägen jetzt nur noch {{left}} % ihres Abstands auseinander.",
+          "overlap": "Sprünge: {{n}}. Die {{corners}} verkleinerten Kopien der Figur überlappen sich, das Muster verschwimmt.",
+          "touch": "Sprünge: {{n}}. Es entstehen {{corners}} verkleinerte Kopien der ganzen Figur, die sich gerade berühren.",
+          "apart": "Sprünge: {{n}}. Die {{corners}} verkleinerten Kopien der Figur liegen getrennt, es entsteht ein feiner Staub.",
+          "full": "Sprünge: {{n}}. Die {{corners}} Kopien schliessen ohne Loch aneinander. Das Quadrat füllt sich, ein Muster gibt es nicht.",
+          "no_repeat": "Sprünge: {{n}}. Keine Ecke kommt zweimal nacheinander. Darum fehlt in jeder Kopie die Spitze bei ihrer eigenen Ecke.",
+          "in_turn": "Sprünge: {{n}}. Ohne Los gibt es kein Muster: Der Punkt läuft im Kreis durch {{corners}} Stellen."
+        }
+      },
+      "model": {
+        "rule": "Die Regel hat zwei Teile: Das Los nennt eine Ecke, und der Punkt legt einen festen Anteil des Wegs dorthin zurück.",
+        "jump": "Der neue Ort ist der alte, um den Anteil r zur Ecke hin verschoben. Beim Dreieck ist r die Hälfte.",
+        "start": "Wo man beginnt, ist bald gleichgültig. Stellen Sie sich zwei Startpunkte vor, die dieselben Ecken bekommen: Jeder Sprung verkürzt ihren Abstand im selben Verhältnis.",
+        "forget": "Bei halben Sprüngen ist nach zehn Sprüngen weniger als ein Tausendstel des Abstands übrig. Nur die ersten paar Punkte liegen sichtbar daneben. Viele lassen sie deshalb weg.",
+        "copies": "Ein Sprung macht mit der ganzen Figur dasselbe wie mit einem Punkt: Er verkleinert sie und schiebt sie in eine Ecke. Wo der Punkt liegt, sagen darum die letzten Lose. Das letzte nennt die grosse Kopie, das vorletzte die kleinere darin und so weiter.",
+        "area": "So viel Fläche decken die Kopien, k Sprünge tief. Beim Dreieck bleiben jedes Mal drei Viertel. Fünf Sprünge tief sind es 243 kleine Dreiecke mit zusammen 23.7 % der Fläche. Am Ende bleibt gar keine.",
+        "between": "Eine Figur ohne Fläche, und doch mehr als eine Linie: Die Dimension sagt, wie viel mehr. Eine Linie hat 1, eine volle Fläche 2.",
+        "dimension": "Das Dreieck aus Dreiecken hat 1.585, das Quadrat mit halben Sprüngen 2. Die Formel gilt, solange die Kopien sich nicht überlappen."
+      },
+      "computed": {
+        "solved": "Die Seite rechnet jeden Sprung einzeln, 10 000 in einem Augenblick. Die Lose stammen aus einem Zufallsgenerator mit Startzahl, damit sich jeder Lauf wiederholen lässt. Beim ersten Lauf sind nach 100 Sprüngen 85 der 243 kleinen Dreiecke getroffen, nach 1000 sind es 240.",
+        "touch": "Bei dieser Sprungweite berühren sich die Kopien benachbarter Ecken gerade. Dreieck und Quadrat sind so breit wie ihre Seite, das gibt die Hälfte. Beim Fünfeck sind es 0.618, beim Sechseck zwei Drittel.",
+        "ban": "Darf keine Ecke zweimal nacheinander kommen, enthält jede Kopie eine kleinere weniger. So bekommt sogar das Quadrat ein Muster.",
+        "ban_dimension": "In der Formel steht dann eine Ecke weniger. Das Quadrat kommt mit halben Sprüngen auf 1.585, gleich viel wie das Dreieck mit freiem Los.",
+        "left_out": "Weggelassen sind Ecken mit verschiedenen Chancen, Sprünge über die Ecke hinaus und andere Verbote. Sie ergeben weitere Muster."
+      },
+      "sweet": {
+        "answer": "Das Muster macht nicht der Zufall, sondern die Regel. Jeder Sprung verkleinert die Figur und schiebt sie in eine Ecke. In das grosse Loch in der Mitte des Dreiecks führt kein Sprung zurück, und verkleinert taucht dieses Loch überall wieder auf. Der Zufall füllt nur aus: Früher oder später kommt jede Folge von Ecken vor, und so wird jede kleine Kopie einmal getroffen.",
+        "turn": "Das sieht man, wenn die Ecken der Reihe nach kommen. Dann gibt es immer nur dieselbe Folge, und der Punkt läuft beim Dreieck durch drei Stellen im Kreis. Eine Liste ohne jeden Zufall würde aber genügen, wenn in ihr alle kurzen Folgen vorkommen.",
+        "fern": "Mit anderen Regeln entstehen andere Bilder. Michael Barnsley beschrieb in seinem Buch «Fractals Everywhere» vier Regeln, die verkleinern, drehen und stauchen. Gelost wird mit ungleichen Chancen. Heraus kommt ein Farn, der einem echten nachempfunden ist, Asplenium adiantum-nigrum.",
+        "genes": "Statt zu losen, kann man auch einen Text springen lassen. H. J. Jeffrey nahm 1990 die vier Buchstaben der DNA als vier Ecken eines Quadrats. Das Los füllt es gleichmässig, ein Gen dagegen zeichnet ein Muster, und jedes sieht anders aus.",
+        "galton_link": "Auch hier ordnet eine Regel den Zufall:",
+        "coastline_link": "Noch eine Linie, die mehr ist als eine Linie:"
+      },
+      "fern": {
+        "stem": "Stiel",
+        "rest": "Restlicher Farn",
+        "left": "Unterstes Blatt links",
+        "right": "Unterstes Blatt rechts",
+        "caption": "8000 Punkte nach vier Regeln. Die Prozente sagen, wie oft jede Regel gelost wird."
+      },
+      "symbols": {
+        "x": "Ort nach n Sprüngen",
+        "next": "Ort nach dem nächsten Sprung",
+        "c": "ausgeloste Ecke",
+        "r": "Sprungweite als Anteil des Wegs zur Ecke",
+        "n": "Zahl der Sprünge",
+        "d0": "Abstand zweier Startpunkte",
+        "dn": "ihr Abstand nach n Sprüngen",
+        "N": "Zahl der Ecken",
+        "k": "wie viele Sprünge tief gezählt wird",
+        "F": "Anteil der Fläche des Vielecks",
+        "D": "Dimension der Figur",
+        "touch": "Sprungweite, bei der sich die Kopien berühren",
+        "w": "grösste Breite des Vielecks längs einer Seite, in Seiten"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chaosgame": {
+          "dimension": {
+            "title": "Dimension des Dreiecks",
+            "setting": "Dreieck, halbe Sprünge, freies Los.",
+            "reads": "Drei Kopien, jede halb so gross.",
+            "why": "Prüft die Dimension gegen die Literatur: 1.585."
+          },
+          "area": {
+            "title": "Fläche nach fünf Stufen",
+            "setting": "Dreieck, halbe Sprünge, freies Los.",
+            "reads": "Bei jeder Stufe bleiben drei Viertel der Fläche.",
+            "why": "Prüft die Fläche der kleinen Kopien gegen die Literatur: 0.2373."
+          },
+          "copies": {
+            "title": "Jede Kopie wird getroffen",
+            "setting": "Dreieck, halbe Sprünge, 10 000 Sprünge.",
+            "reads": "Zahl der kleinen Dreiecke, fünf Sprünge tief.",
+            "why": "Prüft, dass der Zufall kein kleines Dreieck auslässt: Es sind 243.",
+            "step": "Die Quellen sagen, dass die Figur aus 3 Kopien besteht und dass die Punkte sie dicht füllen. Fünf Stufen tief gibt das 3 · 3 · 3 · 3 · 3. Dass 10 000 Lose eines davon verfehlen, ist praktisch ausgeschlossen."
+          },
+          "pentagon": {
+            "title": "Fünfeck, das sich berührt",
+            "setting": "Fünfeck, Sprungweite 0.618.",
+            "reads": "Sprungweite, bei der sich die Kopien berühren.",
+            "why": "Prüft die Breite des Fünfecks gegen eine andere Formel aus der Literatur: 0.618."
+          },
+          "hexagon": {
+            "title": "Sechseck, das sich berührt",
+            "setting": "Sechseck, Sprungweite zwei Drittel.",
+            "reads": "Sprungweite, bei der sich die Kopien berühren.",
+            "why": "Prüft die Breite des Sechsecks gegen eine andere Formel aus der Literatur: 0.667."
+          },
+          "turn": {
+            "title": "Ecken der Reihe nach",
+            "setting": "Dreieck, halbe Sprünge, die Ecken der Reihe nach.",
+            "reads": "Abstand des letzten Punkts von seiner Ecke, in Seiten.",
+            "why": "Prüft, wo der Rundlauf ohne Los endet: 0.378 Seiten von der Ecke.",
+            "step": "Die Quelle nennt den halben Weg. Wiederholt sich die Runde, zählt die letzte Ecke vier Siebtel, die vorletzte zwei, die dritte eins. Zur letzten Ecke fehlen also zwei Siebtel und ein Siebtel einer Seite, im Winkel von 60°."
+          }
+        }
+      },
+      "symbols": {
+        "chaosgame_D": "Dimension der Figur",
+        "chaosgame_F": "Anteil der Fläche des Dreiecks",
+        "chaosgame_M": "Zahl der kleinen Dreiecke",
+        "chaosgame_r": "Sprungweite, bei der sich die Kopien berühren",
+        "chaosgame_N": "Zahl der Ecken",
+        "chaosgame_a": "Abstand zur zuletzt gewählten Ecke, in Seiten"
+      }
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "bolas": {
+      "names": {
+        "ball": "Bola {{number}}"
+      },
+      "view_scene": "Una boleadora vista desde arriba: tres bolas con cuerdas que se unen en un nudo, y un poste",
+      "view_turns": "Cuántas veces ha rodeado cada cuerda el poste, a lo largo del tiempo",
+      "view_split": "La velocidad de una bola, separada en una parte a lo largo de la cuerda y otra transversal",
+      "turns": {
+        "up": "Vueltas en sentido antihorario",
+        "down": "Vueltas en sentido horario",
+        "caption": "Tiempo desde el choque. Cada línea es cada vez más empinada: las vueltas se suceden cada vez más deprisa."
+      },
+      "split": {
+        "cord": "cuerda",
+        "flight": "vuelo",
+        "across": "transversal: queda",
+        "along": "a lo largo: se pierde",
+        "caption": "Una bola vista desde arriba en el momento en que su cuerda se tensa. El dibujo es un esquema y no está a escala."
+      },
+      "at": {
+        "bola": "Una boleadora está hecha de bolas con cuerdas que se unen en un nudo. En Sudamérica se lanzaba para capturar animales: se enrolla en sus patas. Aquí, una boleadora de tres bolas vuela hacia un poste.",
+        "guess": "Mientras vuela, las bolas giran alrededor del nudo. El nudo choca justo con el centro del poste. ¿Qué hacen después las tres bolas?"
+      },
+      "play": {
+        "title": "Lanzar la boleadora",
+        "hint": "Adivine primero hacia dónde irán las tres bolas y luego póngala en marcha. En tiempo real todo termina en dos segundos, por eso la página empieza a cámara lenta.",
+        "spin": "Giros en vuelo",
+        "spin_hint": "Cuántas veces por segundo giran las bolas alrededor del nudo, en sentido antihorario vistas desde arriba. El valor inicial es supuesto.",
+        "speed": "Velocidad de la boleadora",
+        "speed_hint": "Lo rápido que vuela el nudo hacia el poste. El valor inicial es supuesto.",
+        "angle": "Ángulo de la primera cuerda",
+        "angle_hint": "El ángulo entre la cuerda 1 y la dirección de vuelo en el choque. Tras 120° las tres cuerdas vuelven a estar igual.",
+        "cord": "Longitud de una cuerda",
+        "cord_hint": "Del poste a la bola. 1,2 m es la mitad de los ocho pies que Darwin indica para la boleadora más sencilla, de dos bolas.",
+        "post": "Diámetro del poste",
+        "post_hint": "En un poste grueso la cuerda queda enrollada con menos vueltas.",
+        "caption": "Vista desde arriba, sin gravedad. Las líneas de color son los caminos de las bolas desde el choque. Las bolas y los postes delgados están dibujados más grandes de lo que son.",
+        "ball_tile": "Velocidad transversal a la cuerda, bola {{number}}",
+        "turns_tile": "Vueltas hasta que una bola toca el poste",
+        "quicker_tile": "Vueltas por segundo, final frente a inicio",
+        "half_tile": "Tiempo para la primera mitad de las vueltas",
+        "kept_tile": "Energía que queda al tensarse las cuerdas",
+        "status": {
+          "guess": "La boleadora vuela hacia la derecha, hacia el poste. ¿Qué harán las bolas después del choque?",
+          "flying": "La boleadora vuela y gira.",
+          "winding": "El nudo está quieto. Las bolas siguen volando.",
+          "ways": "Bolas en sentido antihorario: {{left}}, en sentido horario: {{right}}.",
+          "turns": "Cada bola que ya toca el poste lo ha rodeado {{turns}} veces.",
+          "under_way": "Aún en camino después de {{seconds}} s: {{balls}}.",
+          "strikes": "Han volado en línea recta contra el poste: {{balls}}.",
+          "hangs": "Sin velocidad transversal a la cuerda, es decir, paradas: {{balls}}.",
+          "sags": "Tan lentas que al principio la cuerda tira menos que el peso de la bola: {{balls}}. En la realidad caerían."
+        },
+        "kept_note": "no todas las cuerdas se tensan"
+      },
+      "sweet": {
+        "answer": "El poste solo detiene el nudo, no las bolas. Ellas siguen volando y, como la cuerda las sujeta, el único camino que les queda es rodear el poste.",
+        "cross": "Con los valores iniciales, dos bolas giran en un sentido y una en el otro. Por eso las cuerdas se cruzan y se sujetan entre sí. Ese cruzarse y sujetarse lo describió ya Darwin, que observó a los gauchos; que las bolas giren en sentidos distintos se deduce de este modelo. Si en vuelo las bolas giran más rápido de lo que vuela la boleadora, las tres van en el mismo sentido.",
+        "faster": "Ninguna bola se acelera con esto. Solo se acorta la cuerda, y con ella cada vuelta. Una bola que al principio da 1,5 vueltas por segundo da al final 26 vueltas por segundo, a la misma velocidad. Por eso la primera mitad de las vueltas ocupa el 72 % del tiempo."
+      },
+      "model": {
+        "intro": "En este modelo ocurren dos cosas: primero cada cuerda se tensa de un tirón, luego se enrolla.",
+        "strike": "Primero el tirón. Una cuerda solo puede tirar en su propia dirección. Le quita a la bola la velocidad a lo largo de la cuerda y le deja la transversal. Esta se compone del giro y del vuelo.",
+        "across": "Esto es lo que le queda a una bola. Si es positivo, gira en sentido antihorario; si es negativo, en sentido horario. Los tres ángulos están separados 120°.",
+        "numbers": "Con los valores iniciales, a la primera bola le quedan 6,9 m/s en sentido horario, a la segunda 11,4 m/s y a la tercera 18,1 m/s en sentido antihorario.",
+        "energy": "Esta es la energía que les queda a las tres bolas juntas, estén como estén las cuerdas en el choque, siempre que ninguna bola vuele en línea recta contra el poste. La energía del giro se conserva entera, la del vuelo a medias. Con los valores iniciales es el 60 %.",
+        "winding": "Ahora el enrollado. La cuerda va recta del borde del poste a la bola, y la bola vuela siempre de través a ella. Por eso la cuerda ni la frena ni la impulsa.",
+        "rate": "Cuántas vueltas por segundo da la bola. La velocidad se mantiene, la cuerda libre se acorta, así que el número crece. Con los valores iniciales, al final es algo más de 17 veces mayor que al principio.",
+        "turns": "Cuántas vueltas da cada bola hasta tocar el poste. La velocidad no aparece: con los valores iniciales son 3,6 vueltas para las tres. La más rápida lo toca a los 0,79 s, la más lenta a los 2,07 s.",
+        "real": "Una boleadora real es más desordenada. Rara vez choca justo el nudo, una cuerda que cede devuelve un poco la bola, y bolas y cuerdas tropiezan entre sí. La gravedad molesta menos aquí: con los valores iniciales, cada cuerda tira desde el principio con más de cuatro veces el peso de su bola. Por debajo de 3,4 m/s sería menos que el propio peso.",
+        "tetherball_link": "Por qué una cuerda que se enrolla no acelera la pelota, y una que se recoge sí:",
+        "capstan_link": "Por qué una cuerda enrollada apenas resbala:"
+      },
+      "computed": {
+        "slack": "Si en el choque una bola vuela hacia el poste, primero su cuerda se afloja. La bola sigue en línea recta hasta que la cuerda vuelve a tensarse al otro lado. El tirón le quita entonces tanta velocidad como le habría quitado de inmediato. Si el camino recto lleva al poste, el cálculo termina ahí.",
+        "slack_time": "Este es el tiempo que la cuerda sigue floja. Para la segunda bola son 0,10 s con los valores iniciales.",
+        "cord": "Cuanto más corta es la cuerda libre, más deprisa se acorta. La solución es una fórmula acabada, sin pasos de tiempo.",
+        "sources": "No hemos encontrado mediciones de una boleadora en vuelo. Por eso los ejemplos comprueban los pasos del modelo, no una boleadora real. La página calcula como mucho 4 s después del choque.",
+        "left_out": "Se han dejado fuera: la gravedad y el aire, la masa, el grosor y el estiramiento de las cuerdas, un choque fuera del nudo, un nudo que resbala y los choques entre bolas y cuerdas. Todas las bolas pesan lo mismo y tienen 3,5 cm de radio, un valor supuesto."
+      },
+      "symbols": {
+        "vq": "velocidad de la bola transversal a la cuerda",
+        "omega": "velocidad angular en vuelo, 2π por los giros por segundo",
+        "l": "longitud de la cuerda del poste a la bola",
+        "V": "velocidad de la boleadora",
+        "phi": "ángulo entre la cuerda y la dirección de vuelo en el choque",
+        "E": "energía de las tres bolas antes del choque",
+        "E1": "energía de las tres bolas cuando todas las cuerdas están tensas",
+        "n": "vueltas por segundo",
+        "s": "longitud libre de la cuerda",
+        "N": "vueltas hasta que la bola toca el poste",
+        "s1": "cuerda libre cuando la bola toca el poste",
+        "a": "radio del poste",
+        "b": "radio de una bola",
+        "t1": "tiempo durante el que la cuerda está floja",
+        "vl": "velocidad de la bola a lo largo de la cuerda",
+        "t": "tiempo desde que la cuerda empieza a enrollarse"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bolas": {
+          "across": {
+            "title": "Transversalmente a la cuerda quedan 14,489 m/s",
+            "setting": "La boleadora de la página, pero lanzada sin giro. En el choque, la cuerda 1 forma 75° con la dirección de vuelo.",
+            "reads": "Cuando una cuerda se tensa, desaparece la velocidad en su dirección. Queda la parte transversal.",
+            "why": "Comprueba la velocidad de la primera bola después del tirón. A mano: 15 · sin 75° = 14,489 m/s."
+          },
+          "half": {
+            "title": "Del vuelo queda la mitad de la energía",
+            "setting": "La boleadora de la página, pero lanzada sin giro.",
+            "reads": "Cada bola conserva solo la velocidad transversal a la cuerda. Su energía crece con el cuadrado del seno.",
+            "why": "Comprueba la energía que queda al tensarse las cuerdas. A mano: (0,933 + 0,067 + 0,5)/3 = 0,5.",
+            "step": "La fuente solo dice que desaparece la velocidad a lo largo de la cuerda. Sin giro, todas las bolas van antes igual de rápido, así que la parte es la media de los tres cuadrados."
+          },
+          "slack": {
+            "title": "La cuerda está floja 0,102 s",
+            "setting": "El inicio de la página, la segunda bola.",
+            "reads": "Con la cuerda floja nada tira de la bola, que vuela en línea recta. La cuerda vuelve a estar tensa cuando la bola está tan lejos como al principio.",
+            "why": "Comprueba cuándo empieza a enrollarse la segunda bola. A mano: posición y velocidad puestas como vectores en la fórmula.",
+            "step": "Las fuentes dicen que una fuerza hacia el centro no cambia el momento angular, y qué quita el tirón. El tiempo se deduce del camino recto a través del círculo."
+          },
+          "kept_speed": {
+            "title": "Al enrollarse se mantiene la velocidad: 18,146 m/s",
+            "setting": "El inicio de la página, la tercera bola, una milésima de segundo antes de tocar el poste.",
+            "reads": "El poste no realiza trabajo sobre la cuerda, ni la cuerda sobre la bola. Al final va tan rápida como al principio.",
+            "why": "Comprueba la velocidad a partir de dos lugares que la página dibuja uno tras otro. A mano: 2π · 1,2 + 15 · sin 45° = 18,146 m/s."
+          },
+          "turns": {
+            "title": "Cada cuerda da 3,601 vueltas",
+            "setting": "El inicio de la página.",
+            "reads": "Una cuerda que se enrolla se acorta exactamente en el arco sobre el que queda apoyada.",
+            "why": "Comprueba las vueltas hasta que una bola toca el poste. A mano: entonces quedan libres 6,9 cm de cuerda. Los otros 1,131 m entre el contorno de 0,314 m dan 3,601."
+          },
+          "winding_time": {
+            "title": "Enrollarse lleva 0,791 s",
+            "setting": "El inicio de la página, la tercera bola.",
+            "reads": "La longitud de la involuta del círculo, dividida por la velocidad de la bola.",
+            "why": "Comprueba cuánto dura el enrollado. A mano: 0,025 · (24² − 1,375²) = 14,353 m, que a 18,146 m/s son 0,791 s.",
+            "step": "La fuente solo da la longitud de la curva. El tramo hasta tocar el poste es la diferencia de dos de esas longitudes. Como la velocidad se mantiene, longitud entre velocidad da el tiempo."
+          }
+        }
+      },
+      "symbols": {
+        "bolas_vq": "velocidad transversal a la cuerda",
+        "bolas_V": "velocidad de la boleadora",
+        "bolas_phi": "ángulo entre la cuerda y la dirección de vuelo",
+        "bolas_E": "energía antes del choque",
+        "bolas_E1": "energía cuando todas las cuerdas están tensas",
+        "bolas_phis": "ángulos de las tres cuerdas",
+        "bolas_p": "lugar de la bola en el choque, desde el nudo",
+        "bolas_u": "velocidad de la bola en el choque",
+        "bolas_t_slack": "tiempo con la cuerda floja",
+        "bolas_vend": "velocidad de la bola al final",
+        "bolas_omega": "velocidad angular en vuelo",
+        "bolas_l": "longitud de la cuerda",
+        "bolas_N": "vueltas",
+        "bolas_s1": "cuerda libre cuando la bola toca el poste",
+        "bolas_a": "radio del poste",
+        "bolas_b": "radio de la bola",
+        "bolas_t_wind": "duración del enrollado",
+        "bolas_w": "cuerda libre dividida por el radio del poste, al principio y al final"
+      }
+    }
+  }
+}

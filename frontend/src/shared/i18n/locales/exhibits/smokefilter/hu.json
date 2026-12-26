@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "smokefilter": {
+      "at": {
+        "lane": "Egy szénerőmű füstgáza két hosszú fémlemez között áramlik át. Középen vékony huzalok lógnak, a végén áll a kémény. A nagyfeszültség még ki van kapcsolva, és sűrű füst száll fel.",
+        "play": "Kapcsolja be a nagyfeszültséget, és figyelje a kéményt. Utána tegye a füst szemcséit egyre kisebbé. Melyek jutnak át a legkönnyebben?"
+      },
+      "view_lane": "Felülnézetben egy folyosó két fémlemez között, középen huzalokkal, amelyen füstszemcsék haladnak át; jobbra, oldalnézetben egy kémény, amelyből füst száll fel",
+      "view_left": "A gázban maradt füst méterről méterre: feszültség alatt eleinte meredeken, majd egyre lassabban csökken",
+      "view_size": "Két görbe a szemcsék mérete szerint: 0,3 mikrométer körül jut át a legtöbb, kisebb és nagyobb szemcséknél kevesebb; kétszer olyan hosszú lemezekkel sokkal kevesebb",
+      "drawn": {
+        "out": "Távozik: a füst {{share}} %-a",
+        "out_least": "Távozik: 0,1 % alatt",
+        "wires": "huzalok: {{kv}} kV",
+        "wires_off": "huzalok: kikapcsolva",
+        "plates": "lemezek: {{metres}} m hosszúak, földelve"
+      },
+      "chart": {
+        "metres": "út a lemezek között, m",
+        "left": "még a gázban, %",
+        "left_caption": "Minden további méter majdnem ugyanakkora részét veszi ki annak, ami még megvan. Ezért a görbe egyre laposabb, és sosem éri el a nullát.",
+        "size": "a szemcsék mérete, µm",
+        "through": "átjut, %",
+        "short": "8 m-es lemezek",
+        "long": "16 m-es lemezek",
+        "size_caption": "30 kV-ra és másodpercenként 1 m-re számolva. Balról jobbra a szemcse százszor nagyobb lesz."
+      },
+      "play": {
+        "title": "Kapcsolja be a szűrőt",
+        "hint": "Átkapcsolás után néhány másodpercig tart, amíg a régi füst áthalad.",
+        "caption": "A folyosót felülről látja, a kéményt oldalról. Hogy hány szemcse marad a lemezeken és hol, az ki van számolva. Cikcakkjuk, tempójuk és méretük csak rajz.",
+        "power": "Nagyfeszültség",
+        "power_off": "Ki",
+        "power_on": "Be",
+        "grain": "A szemcsék mérete",
+        "grain_hint": "1 µm a milliméter ezredrésze. Itt minden szemcse egyforma; az igazi füst vegyes.",
+        "voltage": "A huzalok feszültsége",
+        "voltage_hint": "Az amerikai környezetvédelmi hivatal, az EPA szerint az ilyen szűrők 20–100 kV-tal működnek, általában épp azalatt a feszültség alatt, amelynél szikrák ugranak át.",
+        "plates": "A lemezek hossza",
+        "plates_hint": "Egy lemez balra, egy jobbra, mindkettő 11,4 cm-re a huzaloktól.",
+        "speed": "A gáz sebessége",
+        "speed_hint": "Pernyére az EPA legfeljebb körülbelül másodpercenként 1,5 m-t ad meg; a gyorsabb gáz újra letépi a port a lemezekről. Ezt ez a modell nem számolja bele.",
+        "escaped_tile": "Távozik a kéményből",
+        "charges_tile": "Töltések egy szemcsén",
+        "drift_tile": "Sebesség a lemez felé, a végén",
+        "seconds_tile": "Idő a lemezek között",
+        "worst_tile": "A legnehezebb elkapni",
+        "worst_escaped_tile": "Ezekből távozik",
+        "no_ions": "csak amikor a szűrő működik",
+        "status": {
+          "off": "A szűrő ki van kapcsolva: az összes füst távozik a kéményből.",
+          "weak": "Kevés a feszültség: {{kv}} kV alatt a huzalok ebben a modellben nem adnak ionokat, és az összes füst távozik.",
+          "sparks": "Sok a feszültség: {{kv}} kV fölött szikrák ugranak át a lemezekre. Ebben a modellben a szűrő ekkor már semmit sem fog el.",
+          "clean": "Ebben a modellben a füst kevesebb mint 0,1 %-a távozik a kéményből.",
+          "works": "Ebben a modellben a lemezeken marad a füstből: {{caught}} %, a kéményből távozik: {{escaped}} %."
+        }
+      },
+      "model": {
+        "intro": "Hogyan tartja vissza a füstjét egy szénerőmű? Nem szitával: elektromosan feltölti a füstöt, és kihúzza a gázból. A vékony huzaloknál olyan erős az elektromos mező, hogy ott ionok, vagyis töltött részecskék keletkeznek. Ezek a lemezek felé vándorolnak, és útközben megtapadnak a füst szemcséin.",
+        "to_ionwind": "Az ilyen ionok a levegőt is hajtják:",
+        "charge": "Egy szemcse kétféleképpen töltődik fel. Az első rész: a mező ionokat hajt a szemcsére, amíg annak saját töltése el nem taszítja őket. Ez a felülettel nő. A második rész: az ionok véletlenül ütköznek a szemcsének, mert a hő mozgásban tartja őket. Ez csak az átmérővel nő.",
+        "counts": "30 kV-nál 8 s alatt egy 10 µm-es szemcse a modellben mintegy 14 500 töltést gyűjt, egy 0,1 µm-es csak körülbelül 7-et.",
+        "to_smokealarm": "Itt is a füst fog be ionokat:",
+        "drift": "A mező húzza a töltött szemcsét, a gáz fékezi. A kettő kiegyenlíti egymást, és a szemcse állandó sebességgel halad a lemez felé. A nagyon kis szemcsék átcsúsznak a gáz molekulái között, és kevésbé fékeződnek: 0,1 µm-nél ez négyszeres különbség.",
+        "to_millikan": "Töltött cseppecskék, amelyek egy mezőben lebegnek:",
+        "deutsch": "A gáz örvénylik, és folyton újrakeveri a füstöt. Ezért a lemezek minden pillanatban ugyanakkora részét veszik ki annak, ami még megvan. A képlet Walter Deutsch nevét viseli, aki 1922-ben vezette le.",
+        "dust": "A lemezeken porréteg nő. Időről időre leütögetik, és egy tölcsérbe hullik. Egy része közben visszakerül a gázba, és valamennyi gáz teljesen elkerüli a mezőket. Pernyénél az EPA átlagosan 12 és 7 %-kal számol. Egyetlen mező így legalább 18 %-ot engedne át, négy egymás után még 0,1 %-ot. A modellünk mindkettőt elhagyja.",
+        "soot": "A füst itt pernye, a szén hamuja. A korom nehezebb eset: jól vezet, a lemeznél azonnal leadja a töltését, és visszapattan a gázba."
+      },
+      "computed": {
+        "ions": "A feszültségből adódik a mező, abból az ionok árama; az ötödik hatvány melletti szám erőművek füstgázához van illesztve. Az áram megadja az ionok számát, az pedig a két időt, amely alatt egy szemcse feltöltődik. A gáz 149 °C-os.",
+        "way": "A töltés útközben nő, és vele a lemez felé tartó sebesség. Ezért a sebességet az idő mentén összegezzük. Ez közbenső lépések nélkül is megy; itt a mezőből eredő töltés része áll.",
+        "spark": "Az EPA e hüvelykujjszabálya megmondja, mikor ugranak át szikrák: 11,4 cm távolságnál és 149 °C-on 35 kV-tól. A huzalok 13,8 kV-nál kezdenek hatni, ha 2,7 mm vastagok.",
+        "low": "A modell a kis szemcséket rosszabbul fogja el, mint a mért szűrő, a legnagyobbakat jobban, mert veszteségek nélkül számol. A 0,2 és 4,5 µm közötti szemcséknél a jelentés, amelyből a képletek származnak, egy mérésekhez illesztett tényezővel növeli a lemez felé tartó sebességet. Ez az oldal elhagyja.",
+        "left_out": "Kimarad az a töltés is, amelyet maga a füst visz a mezőbe, és a rosszul vezető porrétegek, amelyek visszasülnek. A 0,1 µm alatti szemcsék hiányoznak: némelyikük egyáltalán nem kap töltést."
+      },
+      "sweet": {
+        "share": "Az első fogás: az erő csak a füstöt húzza, a gázt nem. A kezdeti értékekkel és bekapcsolt feszültséggel a harmadik métertől minden méter körülbelül a 40 %-át veszi ki annak, ami még megvan. 8 m után 2,2 % marad, 16 m után még 0,03 %.",
+        "size": "A második pont meglepő: a közepes szemcséket a legnehezebb elkapni. A nagyok sok töltést hordoznak. A legkisebbek keveset, de könnyen átcsúsznak a gázon. A kettő között, 0,3 µm körül egyik sincs meg: a modellben 26 % jut át, 0,1 µm-nél 19 %, 3 µm-nél csak 2,2 %.",
+        "measured": "Így is mérték. Egy szénerőmű szűrőjén, ahol ugyanannyi lemezfelület jutott a gázra, 0,4 µm körül volt a legkisebb az elfogott rész: mintegy 91 %. A modellünk ott 85 %-ot ad, épp a szikrák feszültsége alatt számolva. Súlyban ez alig látszik, mert egy tízszer kisebb szemcse ezerszer kevesebbet nyom."
+      },
+      "symbols": {
+        "q": "egy szemcse töltése",
+        "d": "egy szemcse átmérője",
+        "E": "elektromos mező: feszültség osztva a távolsággal",
+        "t": "idő a lemezek között",
+        "tau": "idő, amíg a mező félig feltölti a szemcsét",
+        "t0": "idő, amely után a véletlen ütközésekből eredő töltés már csak lassan nő",
+        "eps0": "elektromos állandó",
+        "k": "Boltzmann-állandó",
+        "T": "a gáz hőmérséklete, −273,15 °C-tól számolva",
+        "e": "egy elektron töltése",
+        "w": "a szemcse sebessége a lemez felé",
+        "Ep": "mező a lemeznél: E osztva 1,75-dal",
+        "C": "korrekció a kis szemcsékre, amelyek átcsúsznak a molekulák között",
+        "eta": "a gáz viszkozitása",
+        "n": "a gázban maradt füst",
+        "n0": "füst az elején",
+        "A": "a lemezek felülete",
+        "Q": "egy másodperc alatt átáramló gáz",
+        "N": "az ionok száma egy köbméterben",
+        "j": "az ionok árama egy négyzetméter lemezre",
+        "b": "az ionok sebessége a mező egységére",
+        "v": "az ionok hő okozta sebessége",
+        "s": "a huzal és a lemez távolsága",
+        "Us": "feszültség, amelynél szikrák ugranak át"
+      }
+    },
+    "checks": {
+      "cases": {
+        "smokefilter": {
+          "spark": {
+            "title": "Mikor ugranak át szikrák?",
+            "setting": "Huzalok 11,4 cm-re a lemeztől, 149 °C-os gáz.",
+            "reads": "EPA, a levegőtisztítás költségeinek kézikönyve (2002): 35 000 V 11,4 cm-nél és 149 °C-on.",
+            "why": "Azt a legnagyobb feszültséget ellenőrzi, amelyen ez a szűrő működik."
+          },
+          "onset": {
+            "title": "Mikor keletkeznek ionok?",
+            "setting": "2,7 mm-es huzal 11,4 cm-re a lemeztől, 149 °C-os gáz.",
+            "reads": "EPA: a huzalnál szükséges mező és a hozzá tartozó feszültség; használatban lévő huzaloknál ennek 0,6-szerese. Jelentés Kalifornia számára (1982): 2,7 mm-es huzal.",
+            "why": "Azt a feszültséget ellenőrzi, amely alatt semmi sem történik.",
+            "step": "A forrás megadja a képleteket, de példát nem. Behelyettesítve a jelentés egyik szűrőjének huzala és ennek az oldalnak a méretei állnak."
+          },
+          "charge": {
+            "title": "Hány töltést hordoz egy szemcse?",
+            "setting": "0,3 µm-es szemcse, 8 s 30 kV-nál.",
+            "reads": "Jelentés Kalifornia számára: a töltés két rész összege, ami elég jól egyezik a mérésekkel. Az EPA ugyanígy számol.",
+            "why": "A feltöltődés két módját együtt ellenőrzi, olyan méretnél, ahol mindkettő számít.",
+            "step": "A jelentés egyenletében az is benne van, mennyire reagál a szemcse a mezőre. Itt, ahogy az EPA-nál, vezetőnek számít; ez a tényező ekkor 3."
+          },
+          "steps": {
+            "title": "Az út kis lépésekben",
+            "setting": "3 µm-es szemcsék, 30 kV, 8 m-es lemezek, másodpercenként 1 m.",
+            "reads": "Jelentés Kalifornia számára: Deutsch törvénye, minden időlépésben azzal a töltéssel, amelyet a szemcse akkor hordoz.",
+            "why": "Azt a képletet ellenőrzi, amely lépések nélkül is megvan.",
+            "step": "A 8 s 20 000 lépésre van osztva. Mindegyikben azzal a sebességgel halad a szemcse, amelye a lépés közepén van."
+          },
+          "hardest": {
+            "title": "A legnehezebb elkapni",
+            "setting": "30 kV, 8 m-es lemezek, másodpercenként 1 m.",
+            "reads": "EPA: a lemez felé tartó sebesség általában 0,5 µm körül a legkisebb. Jelentés Kalifornia számára: az elfogott rész 0,1 és 1 µm között a legkisebb.",
+            "why": "Azt ellenőrzi, hogy a közepes szemcsék-e a legnehezebbek. A modell 0,29 µm-t talál; maguk a források is csak közelítő értékeket adnak."
+          },
+          "plant": {
+            "title": "Egy erőműben mérve",
+            "setting": "0,4 µm-es szemcsék, 35 kV, ugyanannyi lemezfelület a gázra, mint az erőműben.",
+            "reads": "Jelentés Kalifornia számára, 5.1-1. ábra: mintegy 91 % elfogva 0,4 µm-nél, 160 °C-on, másodpercenkénti köbméterenként 70 m² lemezzel.",
+            "why": "A modellt egy méréssel veti össze. Az erőmű feszültsége nincs megadva; itt épp a szikráké alatt áll. A modell kevesebbet fog el, 91 helyett 85 %-ot."
+          }
+        }
+      },
+      "symbols": {
+        "smokefilter_s": "a huzal és a lemez távolsága",
+        "smokefilter_T": "a gáz hőmérséklete, −273,15 °C-tól számolva",
+        "smokefilter_d": "egy szemcse átmérője",
+        "smokefilter_E": "elektromos mező: feszültség osztva a távolsággal",
+        "smokefilter_t": "idő a lemezek között",
+        "smokefilter_share": "a füst átjutó része",
+        "smokefilter_w": "a szemcse sebessége a lemez felé",
+        "smokefilter_Us": "feszültség, amelynél szikrák ugranak át",
+        "smokefilter_Uc": "feszültség, amelytől a huzal ionokat ad",
+        "smokefilter_Ec": "szükséges mező a huzal felületén",
+        "smokefilter_r": "a huzal sugara",
+        "smokefilter_delta": "a gáz sűrűsége a 20 °C-os levegőhöz képest",
+        "smokefilter_z": "a töltések száma egy szemcsén",
+        "smokefilter_tau": "idő, amíg a mező félig feltölti a szemcsét",
+        "smokefilter_t0": "idő, amely után a véletlen ütközésekből eredő töltés már csak lassan nő",
+        "smokefilter_eps0": "elektromos állandó",
+        "smokefilter_k": "Boltzmann-állandó",
+        "smokefilter_e": "egy elektron töltése",
+        "smokefilter_wi": "sebesség a lemez felé az i. lépés közepén",
+        "smokefilter_dt": "egy lépés hossza",
+        "smokefilter_AQ": "lemezfelület a gáz másodpercenkénti köbméterére"
+      }
+    }
+  }
+}

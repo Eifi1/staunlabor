@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "packets": {
+      "at": {
+        "phone": "Lei manda una foto a qualcuno. Non viaggia tutta insieme: il Suo apparecchio la taglia in piccoli pezzi numerati, e la rete li passa da un router al successivo. La rete non promette che arrivino tutti.",
+        "here": "Qui vede correre i pezzi, molto rallentati. Tagli una linea mentre sono in viaggio e guardi se l’immagine si completa lo stesso."
+      },
+      "view_net": "La rete di sei router tra mittente e destinatario, e sotto le due immagini",
+      "view_chart": "La finestra del mittente nel tempo",
+      "view_trick": "Quanto si spedisce in media se si perde il {{loss}} % dei pezzi",
+      "line": "Tagliare la linea {{from}}–{{to}}",
+      "sender": "Mittente",
+      "receiver": "Destinatario",
+      "signs": {
+        "piece": "pezzo",
+        "answer": "risposta",
+        "lost": "perso"
+      },
+      "chart": {
+        "axis": "Tempo nella rete, in s",
+        "window": "Finestra, in pezzi",
+        "lost": "un pezzo perso",
+        "caption": "Tanti pezzi possono essere in viaggio insieme senza risposta. Quando il mittente si accorge che ne manca uno, la finestra cala."
+      },
+      "play": {
+        "title": "Spedire un’immagine",
+        "hint": "Tocchi una linea tra i router da A a F per tagliarla, e ancora una volta per ripararla.",
+        "caption": "A sinistra l’originale: a colori ciò che è in viaggio senza risposta, vuoto ciò che è arrivato di sicuro. A destra l’immagine cresce. I pezzi accanto a una linea aspettano che si liberi; se ne disegnano al massimo quattro.",
+        "loss": "Persi per caso",
+        "loss_hint": "Tanti pezzi su 100 spariscono in media lungo la strada. Si aggiungono quelli per cui un router non ha posto.",
+        "most": "Al massimo in viaggio insieme",
+        "most_hint": "Pezzi senza risposta. Con 1 il mittente aspetta la risposta dopo ogni pezzo.",
+        "sent": "Spediti",
+        "again": "Di cui rispediti",
+        "lost": "Persi",
+        "twice": "Arrivati due volte",
+        "window": "Finestra",
+        "way": "Senza risposta",
+        "cut_upper": "Tagliare sopra",
+        "mend_upper": "Riparare sopra",
+        "cut_lower": "Tagliare sotto",
+        "mend_lower": "Riparare sotto",
+        "end": "Alla fine",
+        "dice": "Altro caso",
+        "speed": "Più lento della rete",
+        "status": {
+          "start": "Parte il primo pezzo. Il mittente aspetta la risposta.",
+          "flowing": "In viaggio, e finora non si è perso nulla. Ogni risposta fa posto ad altri pezzi.",
+          "lossy": "In viaggio, con perdite. Se manca una risposta, il mittente rispedisce il pezzo.",
+          "silent": "Non è più arrivata nessuna risposta. Il mittente prova con un solo pezzo e ora aspetta fino a {{wait}} s.",
+          "last": "Tutti i pezzi sono arrivati. Il mittente non lo sa ancora, gli mancano delle risposte.",
+          "clean": "L’immagine è intera, dopo {{seconds}} s nella rete. Nessun pezzo ha dovuto essere rispedito.",
+          "whole": "L’immagine è intera, dopo {{seconds}} s nella rete. Per 144 pezzi il mittente ha spedito {{sent}} volte."
+        }
+      },
+      "model": {
+        "answer": "Un’immagine attraversa internet in piccoli pezzi numerati. La rete li passa soltanto avanti e può perderne. L’immagine si completa perché il destinatario conferma ogni pezzo e il mittente rispedisce ciò che resta senza conferma.",
+        "ways": "Un router guarda ogni pezzo per conto suo. Qui lo mette sulla linea per cui arriverebbe prima, contando chi già aspetta. Perciò i pezzi prendono strade diverse e si sorpassano. I numeri dicono al destinatario dove va ciascuno.",
+        "answers": "Se tre pezzi spediti dopo ricevono risposta prima di uno precedente, questo è considerato perso e riparte. Il mittente non sa mai dove un pezzo è sparito. Vede soltanto che manca la risposta.",
+        "window": "Quanti pezzi può spedire il mittente senza aspettare risposte? Non sa quanto regge la rete e procede a tentoni. Il numero permesso si chiama finestra.",
+        "grow": "A ogni risposta la finestra cresce di 1, quindi raddoppia a ogni giro. Sopra una soglia cresce con più cautela, di circa 1 a ogni giro.",
+        "halve": "Se manca un pezzo, il mittente suppone che la rete sia sovraccarica. Soglia e finestra calano alla metà di ciò che è in viaggio in quel momento, ma mai sotto 2.",
+        "silence": "Se non arriva nessuna risposta, per esempio perché le due strade sono tagliate, il mittente ricomincia con un pezzo. Aspetta 0,1 s, poi 0,2 s, poi 0,4 s e così via, per non intasare una rete in difficoltà.",
+        "rate": "Nel tempo in cui un pezzo va e la sua risposta torna arriva al massimo una finestra piena. Per questo una finestra piccola è lenta anche quando le linee sono libere. Con una grande sono le linee stesse a porre il limite.",
+        "numbers": "Con l’impostazione iniziale, nel modello l’immagine è intera dopo 0,93 s, con 150 spedizioni. Da A, 90 pezzi prendono la strada di sopra e 58 quella di sotto. Se potesse essere in viaggio un solo pezzo alla volta, ci vorrebbero 7,15 s.",
+        "real": "L’internet vero è meno variopinto. Una raccomandazione per i router (RFC 2991) consiglia di tenere i pezzi di una trasmissione sulla stessa strada, perché un pezzo sorpassato sembra perso. Quando una linea cade, ci vuole tempo prima che i router lo sappiano; qui lo sanno subito. Le regole della finestra vengono dallo standard RFC 5681. Ce ne sono altre: Linux ne usa di norma una chiamata CUBIC.",
+        "queue": "Perché davanti a una linea si forma una coda:",
+        "hamming": "Come riparare un errore senza richiedere nulla:"
+      },
+      "computed": {
+        "clock": "Si calcola in millisecondi interi. Un pezzo ha 1500 byte, il carico massimo di un pacchetto Ethernet. Una linea interna porta 4 Mbit/s e ci mette 3 ms, più 3 fino a 6 ms di strada. Linee e velocità sono scelte, non misurate.",
+        "choice": "A ogni router, per ogni pezzo, si cercano di nuovo le strade verso la meta sulle linee intere in quel momento. A ogni linea possono aspettare quattro pezzi. Se tutti i posti sono occupati o nessuna linea porta avanti, il pezzo è perso.",
+        "chance": "Il caso è imitato: a ogni spedizione un numero casuale decide se il pezzo sparisce su una delle prime tre linee interne. Perciò la stessa impostazione dà sempre lo stesso svolgimento. Le risposte si perdono solo se la loro linea viene tagliata.",
+        "left_out": "Tralasciati: i pezzi danneggiati, il saluto prima del primo pezzo e il traffico altrui sulle linee. L’attesa di 0,1 s è fissa; lo standard RFC 6298 la ricava dai tempi di andata e ritorno misurati e di regola chiede almeno 1 s."
+      },
+      "sweet": {
+        "trick": "Il trucco sono i numeri. Senza, se dell’immagine si perdesse qualcosa, bisognerebbe rispedire tutto, e di nuovo si perderebbe qualcosa. Con i numeri manca solo un pezzetto, e soltanto quello riparte.",
+        "pieces": "Rispedire solo i pezzi che mancano",
+        "whole": "A ogni perdita rispedire l’immagine intera",
+        "count": "in media {{pieces}} pezzi",
+        "caption": "Con il 2 % di perdite per caso, l’immagine intera arriva senza buchi solo in 5,5 tentativi su 100. In media ce ne vogliono poco più di 18.",
+        "sums": "Un singolo pezzo richiede in media 1/(1 − p) tentativi. L’immagine intera arriva solo se tutti i pezzi hanno fortuna insieme, e ciò diventa più raro con ogni pezzo in più. Entrambe le cose valgono per le sole perdite per caso."
+      },
+      "symbols": {
+        "W": "finestra: tanti pezzi possono essere in viaggio senza risposta",
+        "S": "soglia oltre la quale la finestra cresce più lentamente",
+        "F": "pezzi in viaggio senza risposta in quel momento",
+        "R": "pezzi che arrivano al secondo",
+        "T": "andata e ritorno: andata con il pezzo, ritorno con la risposta",
+        "A": "spedizioni in media se riparte solo ciò che manca",
+        "B": "pezzi spediti in media se riparte l’immagine intera",
+        "N": "pezzi dell’immagine, 144",
+        "p": "quota dei pezzi persi per caso"
+      }
+    },
+    "checks": {
+      "cases": {
+        "packets": {
+          "one_by_one": {
+            "title": "Un pezzo alla volta",
+            "setting": "Nessuna perdita, al massimo un pezzo in viaggio.",
+            "reads": "Calcolato a mano: 6750 ms finché l’immagine è intera.",
+            "why": "Verifica la strada più corta, la risposta e l’attesa.",
+            "step": "La fonte dice: al massimo una finestra per ogni andata e ritorno. Con un pezzo nella finestra sono 143 andate e ritorni da 47 ms e infine un’andata di 29 ms. I due tempi sono la somma delle cinque linee della strada di sopra."
+          },
+          "doubling": {
+            "title": "Quattro giri di raddoppio",
+            "setting": "Nessuna perdita per caso, la finestra dopo 230 ms.",
+            "reads": "Dopo 1 + 2 + 4 + 8 risposte la finestra è a 16.",
+            "why": "Verifica che la finestra cresca di 1 a ogni risposta."
+          },
+          "halving": {
+            "title": "La prima battuta d’arresto",
+            "setting": "L’impostazione iniziale, la finestra subito dopo il primo calo.",
+            "reads": "Erano in viaggio 32 pezzi e uno è appena stato confermato: la metà di 31 è 15,5.",
+            "why": "Verifica che cosa fa il mittente quando manca un pezzo."
+          },
+          "backoff": {
+            "title": "Nessuna strada passa",
+            "setting": "Tagliate le due linee dopo A, il quarto tentativo.",
+            "reads": "Aspetta 100, 200 e 400 ms, in tutto 700 ms.",
+            "why": "Verifica che l’attesa raddoppi ogni volta."
+          },
+          "in_pieces": {
+            "title": "Di nuovo solo ciò che manca",
+            "setting": "2 % di perdite per caso.",
+            "reads": "Calcolato a mano: 146,94 spedizioni in media.",
+            "why": "Verifica la spesa quando ogni pezzo conta per sé.",
+            "step": "La fonte dà la probabilità che un pezzo arrivi al k-esimo tentativo. Ogni numero di tentativi si moltiplica per la sua probabilità, si somma tutto e si prende 144 volte."
+          },
+          "whole": {
+            "title": "Sempre l’immagine intera",
+            "setting": "Di nuovo 2 % di perdite per caso.",
+            "reads": "Calcolato a mano: 2641 pezzi in media.",
+            "why": "Verifica che cosa fanno risparmiare i numeri.",
+            "step": "Che tutti i 144 pezzi passino insieme è 0,98 moltiplicato 144 volte, cioè 5,5 %. Con questa probabilità si calcola come per il singolo pezzo."
+          }
+        }
+      },
+      "symbols": {
+        "packets_t": "tempo",
+        "packets_h": "andata di un pezzo",
+        "packets_T0": "prima attesa, 100",
+        "packets_k": "numero di tentativi",
+        "packets_q": "probabilità che passi l’immagine intera",
+        "packets_N": "pezzi dell’immagine, 144",
+        "packets_p": "quota dei pezzi persi per caso",
+        "packets_W": "finestra: tanti pezzi possono essere in viaggio senza risposta",
+        "packets_T": "andata e ritorno: andata con il pezzo, ritorno con la risposta",
+        "packets_F": "pezzi in viaggio senza risposta in quel momento",
+        "packets_A": "spedizioni in media se riparte solo ciò che manca",
+        "packets_B": "pezzi spediti in media se riparte l’immagine intera"
+      }
+    }
+  }
+}

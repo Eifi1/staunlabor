@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "chaosgame": {
+      "view_game": "A polygon with coloured corners and the points where the jumps landed",
+      "view_fern": "A fern made of points, each in the colour of the rule that put it there",
+      "at": {
+        "rule": "You need paper, a ruler and a die. Draw a triangle and a point anywhere. Draw a corner by lot, go half the way to it and make a new point. Carry on from there.",
+        "here": "Here the computer does the jumping, up to 10,000 times. You choose the corners, the length of the jump, and whether lots are really drawn."
+      },
+      "play": {
+        "title": "Let the point jump",
+        "hint": "Begin with single jumps, then let it run. After that, try other polygons, and the corners in turn.",
+        "other": "Draw anew",
+        "one": "One jump",
+        "touch": "Copies touch",
+        "sides": "Polygon",
+        "shapes": {
+          "3": "Triangle",
+          "4": "Square",
+          "5": "Pentagon",
+          "6": "Hexagon"
+        },
+        "draw": "Next corner",
+        "draws": {
+          "free": "By lot",
+          "no_repeat": "Never the same twice",
+          "in_turn": "In turn"
+        },
+        "points": "Jumps",
+        "points_hint": "So many points are set. What is counted is how many of the small copies, {{deep}} jumps deep, have been hit.",
+        "share": "Length of a jump",
+        "share_hint": "The share of the way to the corner that a jump covers. At the mark the copies of neighbouring corners just touch.",
+        "caption_few": "The empty ring is the start. Dashed is the rest of the way to the corner chosen last. Each point has the colour of the corner it jumped towards.",
+        "caption": "Each point has the colour of the corner it jumped towards. Single points in the holes are from the first jumps.",
+        "hit_tile": "Small copies hit, of {{all}}",
+        "covered_tile": "Area of these copies",
+        "dimension_tile": "Dimension",
+        "status": {
+          "start": "The point stands in the middle. It has not jumped yet.",
+          "few": "Jumps: {{n}}. There is no pattern to be seen yet. Two different starting points would now be only {{left}}% of their distance apart.",
+          "overlap": "Jumps: {{n}}. The {{corners}} smaller copies of the figure overlap, and the pattern blurs.",
+          "touch": "Jumps: {{n}}. {{corners}} smaller copies of the whole figure appear, and they just touch.",
+          "apart": "Jumps: {{n}}. The {{corners}} smaller copies of the figure lie apart: a fine dust appears.",
+          "full": "Jumps: {{n}}. The {{corners}} copies join without a hole. The square fills up, and there is no pattern.",
+          "no_repeat": "Jumps: {{n}}. No corner comes twice in a row. So each copy lacks the tip at its own corner.",
+          "in_turn": "Jumps: {{n}}. Without lots there is no pattern: the point goes round through {{corners}} places."
+        }
+      },
+      "model": {
+        "rule": "The rule has two parts: the lot names a corner, and the point covers a fixed share of the way to it.",
+        "jump": "The new place is the old one, moved towards the corner by the share r. For the triangle r is one half.",
+        "start": "Where you begin soon makes no difference. Imagine two starting points that are given the same corners: every jump shortens the distance between them by the same factor.",
+        "forget": "With half jumps, less than a thousandth of the distance is left after ten jumps. Only the first few points lie visibly off the figure. Many people leave them out for that reason.",
+        "copies": "A jump does to the whole figure what it does to a point: it shrinks it and pushes it into a corner. So the last lots tell where the point lies. The last one names the large copy, the one before it the smaller copy inside, and so on.",
+        "area": "This is how much area the copies cover, k jumps deep. For the triangle three quarters are left each time. Five jumps deep there are 243 small triangles with 23.7% of the area between them. In the end none is left.",
+        "between": "A figure without area, and yet more than a line: the dimension says how much more. A line has 1, a full area 2.",
+        "dimension": "The triangle made of triangles has 1.585, the square with half jumps 2. The formula holds as long as the copies do not overlap."
+      },
+      "computed": {
+        "solved": "The page works out every jump one by one, 10,000 in a moment. The lots come from a random generator with a starting number, so that every run can be repeated. In the first run, 85 of the 243 small triangles have been hit after 100 jumps, and 240 after 1000.",
+        "touch": "At this length of jump the copies of neighbouring corners just touch. The triangle and the square are as wide as their side, which gives one half. For the pentagon it is 0.618, for the hexagon two thirds.",
+        "ban": "If no corner may come twice in a row, each copy holds one smaller copy fewer. That gives even the square a pattern.",
+        "ban_dimension": "The formula then has one corner fewer. With half jumps the square comes to 1.585, as much as the triangle with free lots.",
+        "left_out": "Left out are corners with unequal chances, jumps past the corner, and other bans. They give further patterns."
+      },
+      "sweet": {
+        "answer": "It is not chance that makes the pattern but the rule. Every jump shrinks the figure and pushes it into a corner. No jump leads back into the large hole in the middle of the triangle, and smaller versions of this hole turn up everywhere. Chance only fills in: sooner or later every sequence of corners comes up, and so every small copy is hit at some point.",
+        "turn": "You can see this when the corners come in turn. Then there is only ever the same sequence, and in the triangle the point goes round through three places. Yet a list without any chance would do, provided that all short sequences occur in it.",
+        "fern": "Other rules make other pictures. In his book “Fractals Everywhere” Michael Barnsley described four rules that shrink, turn and squeeze. The lots have unequal chances. Out comes a fern modelled on a real one, Asplenium adiantum-nigrum.",
+        "genes": "Instead of drawing lots, you can let a text do the jumping. In 1990 H. J. Jeffrey took the four letters of DNA as the four corners of a square. Lots fill it evenly, whereas a gene draws a pattern, and each one looks different.",
+        "galton_link": "Here, too, a rule gives chance an order:",
+        "coastline_link": "Another line that is more than a line:"
+      },
+      "fern": {
+        "stem": "Stem",
+        "rest": "Rest of the fern",
+        "left": "Lowest leaf on the left",
+        "right": "Lowest leaf on the right",
+        "caption": "8000 points by four rules. The percentages say how often each rule is drawn."
+      },
+      "symbols": {
+        "x": "place after n jumps",
+        "next": "place after the next jump",
+        "c": "corner drawn by lot",
+        "r": "length of a jump as a share of the way to the corner",
+        "n": "number of jumps",
+        "d0": "distance between two starting points",
+        "dn": "their distance after n jumps",
+        "N": "number of corners",
+        "k": "how many jumps deep the count goes",
+        "F": "share of the polygon’s area",
+        "D": "dimension of the figure",
+        "touch": "length of jump at which the copies touch",
+        "w": "greatest width of the polygon along a side, in sides"
+      }
+    },
+    "checks": {
+      "cases": {
+        "chaosgame": {
+          "dimension": {
+            "title": "Dimension of the triangle",
+            "setting": "Triangle, half jumps, free lots.",
+            "reads": "Three copies, each half the size.",
+            "why": "Checks the dimension against the literature: 1.585."
+          },
+          "area": {
+            "title": "Area after five stages",
+            "setting": "Triangle, half jumps, free lots.",
+            "reads": "At each stage three quarters of the area are left.",
+            "why": "Checks the area of the small copies against the literature: 0.2373."
+          },
+          "copies": {
+            "title": "Every copy is hit",
+            "setting": "Triangle, half jumps, 10,000 jumps.",
+            "reads": "Number of small triangles, five jumps deep.",
+            "why": "Checks that chance leaves out no small triangle: there are 243.",
+            "step": "The sources say that the figure consists of 3 copies and that the points fill it densely. Five stages deep, that is 3 · 3 · 3 · 3 · 3. That 10,000 lots miss one of them is practically impossible."
+          },
+          "pentagon": {
+            "title": "Pentagon that touches",
+            "setting": "Pentagon, length of jump 0.618.",
+            "reads": "Length of jump at which the copies touch.",
+            "why": "Checks the width of the pentagon against another formula from the literature: 0.618."
+          },
+          "hexagon": {
+            "title": "Hexagon that touches",
+            "setting": "Hexagon, length of jump two thirds.",
+            "reads": "Length of jump at which the copies touch.",
+            "why": "Checks the width of the hexagon against another formula from the literature: 0.667."
+          },
+          "turn": {
+            "title": "Corners in turn",
+            "setting": "Triangle, half jumps, the corners in turn.",
+            "reads": "Distance of the last point from its corner, in sides.",
+            "why": "Checks where the round without lots ends: 0.378 sides from the corner.",
+            "step": "The source gives the half way. Once the round repeats itself, the last corner counts four sevenths, the one before two, the third one. So two sevenths and one seventh of a side are missing to the last corner, at an angle of 60°."
+          }
+        }
+      },
+      "symbols": {
+        "chaosgame_D": "dimension of the figure",
+        "chaosgame_F": "share of the triangle’s area",
+        "chaosgame_M": "number of small triangles",
+        "chaosgame_r": "length of jump at which the copies touch",
+        "chaosgame_N": "number of corners",
+        "chaosgame_a": "distance to the corner chosen last, in sides"
+      }
+    }
+  }
+}

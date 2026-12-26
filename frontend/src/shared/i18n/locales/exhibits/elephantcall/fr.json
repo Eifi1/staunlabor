@@ -1,0 +1,147 @@
+{
+  "experiments": {
+    "elephantcall": {
+      "at": {
+        "savanna": "Le soir dans la savane. Une éléphante appelle, d’un son si grave qu’un humain n’en entend que peu ou rien. À des kilomètres de là, un autre troupeau dresse les oreilles.",
+        "set": "Vous étendez une couche d’air chaud au-dessus de la plaine ou vous l’enlevez. Vous voyez où va le son et jusqu’où l’on entend l’appel."
+      },
+      "view_savanna": "La savane de profil : à gauche un éléphant appelle, ses rayons sonores partent vers la droite, quatre troupeaux se tiennent à 2 à 20 km",
+      "view_area": "La savane vue d’en haut : le cercle où l’on entend l’appel et, en tirets, celui de midi",
+      "view_chart": "Quel niveau garde l’appel de 100 m à 30 km : à midi, dans un air uniforme et la nuit",
+      "scene": {
+        "heard": "On l’entend jusqu’à {{way}}",
+        "air": "En tirets : à 100 m, {{top}}. Au sol : {{ground}}",
+        "area": "On l’entend sur {{area}}"
+      },
+      "play": {
+        "title": "Posez un couvercle d’air chaud",
+        "hint": "Comparez midi et une nuit claire. Rendez ensuite la nuit un peu plus bruyante ou l’appel plus aigu.",
+        "noon": "Midi",
+        "night": "Nuit claire",
+        "caption": "Les rayons sont épais jusqu’où l’on entend l’appel ; leur couleur montre si la couche les retient ou s’ils s’échappent. Les hauteurs sont dessinées environ {{stretch}} fois plus grandes que les distances, si bien que des rayons peu inclinés paraissent raides. Les éléphants sont beaucoup trop grands.",
+        "area_caption": "Vue d’en haut, sans vent. Le point est l’éléphant qui appelle, le cercle en tirets montre midi.",
+        "warmer": "Air à 100 m de haut plus chaud de",
+        "warmer_hint": "Par rapport à l’air au sol. Un moins signifie : plus frais en haut, comme par une journée ensoleillée. 1 K est une différence d’un degré.",
+        "needs": "L’appel doit arriver avec",
+        "needs_hint": "Pour que l’autre troupeau le distingue des bruits alentour. Les 47 dB du début sont choisis pour que midi donne 2,5 km. Plus signifie : un milieu plus bruyant ou une ouïe moins fine.",
+        "pitch": "Hauteur de l’appel",
+        "pitch_hint": "On a mesuré des appels de 14 à 35 Hz. 500 Hz sont dans le domaine de la voix humaine.",
+        "range": "Portée",
+        "area": "Surface où on l’entend",
+        "travel": "Temps de trajet jusque-là",
+        "wave": "Longueur d’onde",
+        "limit": "Retenu jusqu’à cet angle",
+        "fade": "Perte dans l’ombre sonore, au loin",
+        "status": {
+          "shadow": "En haut l’air est plus frais, et le son s’écarte du sol. Dans ce modèle, on entend l’appel jusqu’à {{way}}.",
+          "even": "L’air est partout à la même température, rien ne courbe le son. Dans ce modèle, on entend l’appel jusqu’à {{way}}.",
+          "weak": "Il y a de l’air plus chaud en haut, mais à cette distance il n’aide pas encore. Dans ce modèle, on entend l’appel jusqu’à {{way}}.",
+          "lid": "L’air chaud du haut retient près du sol le son peu incliné. Dans ce modèle, on entend l’appel jusqu’à {{way}}, soit {{times}} fois la distance de midi ({{noon}})."
+        }
+      },
+      "chart": {
+        "level": "Niveau sonore (dB)",
+        "way": "Distance (km)",
+        "noon": "Midi, 1 K plus frais en haut : {{way}}",
+        "even": "Même température partout : {{way}}",
+        "night": "Nuit, 3 K plus chaud en haut : {{way}}"
+      },
+      "sweet": {
+        "answer": "Comment donc les éléphants s’appellent-ils à des kilomètres ? Fort, dans le grave, et surtout par nuit claire. Une source donne pour l’appel le plus fort mesuré 117 dB à 1 m. Le son grave ne perd presque rien dans l’air. Et la nuit, une couche d’air plus chaud recouvre l’air froid du sol.",
+        "lid": "Cette couche est l’astuce. Sans elle, le son se répartit de tous côtés et vers le haut, et à chaque doublement de la distance il manque 6 dB. Sous elle, la partie peu inclinée reste près du sol et ne se répartit plus que sur les côtés. Ce sont alors 3 dB. Ainsi, dans ce modèle, les 2,5 km de midi deviennent 10 km la nuit : quatre fois plus loin, sur environ 17 fois la surface. Mais le niveau nécessaire est choisi pour que midi donne 2,5 km, et les 3 K sont supposés. Avec 50 dB au lieu de 47, ce ne serait plus que 2,7 fois la distance de midi.",
+        "caption": "Votre appel dans trois airs. En tirets, ce qu’il faut à l’autre troupeau ; les points montrent jusqu’où cela porte. La nuit, après le premier kilomètre, la courbe descend deux fois moins vite, tant que l’appel est grave.",
+        "noise": "En revanche, la nuit est sensible. Si l’appel doit arriver seulement 3 dB plus fort, par exemple à cause des bruissements alentour, les 10 km tombent à 5,1 km. À midi, 2,5 km ne deviennent que 1,9 km.",
+        "bass": "Et pourquoi dans le grave ? Un appel aussi fort à 500 Hz porterait dans ce modèle à 2,5 km la nuit et à 1,3 km à midi. L’air absorbe davantage les sons aigus, et à midi les ondes graves se glissent mieux le long du sol dans l’ombre sonore. Seul le trajet compte ici : la finesse de l’ouïe selon la hauteur du son n’y est pas.",
+        "real": "Que des éléphants répondent à un appel est attesté jusqu’à 2,5 km ; des essais ont fait conclure à au moins 4 km. Les 10 km sont, chez les spécialistes aussi, calculés et non observés. Que les éléphants règlent leurs appels sur l’air n’était, selon un article de 2018, étayé par aucune donnée.",
+        "links": "La même chose au-dessus d’un lac et dans la mer :"
+      },
+      "model": {
+        "intro": "Le modèle prend une plaine au sol dur, sans vent. L’air est à 15 °C au sol, et sa température change régulièrement jusqu’à 100 m de haut. C’est la hauteur de la couche nocturne selon un article sur les éléphants.",
+        "even": "Dans un air uniforme, le niveau baisse avec la distance parce que le son se répartit ; s’y ajoute ce que l’air absorbe. À 15 Hz, ce n’est que 0,005 dB par kilomètre, à 500 Hz 2,4 dB. De l’appel de 117 dB, il reste ainsi 47 dB à 3,2 km.",
+        "bend": "Le son va plus vite dans l’air chaud et se courbe vers le côté plus froid. Le jour, le sol est chaud et l’air du haut plus frais : le son se courbe vers le haut et laisse au sol une ombre sonore. Par nuit claire, le sol refroidit l’air le plus bas, et le son revient. En Namibie, on a constaté que cette couche se forme avant le coucher du soleil et se défait à son lever.",
+        "limit": "Ce qui part moins incliné que cet angle est retenu. Avec 3 K de plus à 100 m de haut, c’est 5,8°, soit un dixième du son. Le plus raide de ces rayons revient au sol après 3,9 km.",
+        "gain": "Ce dixième ne remplit que la couche et non tout le ciel. L’appel est donc d’autant plus fort que dans un air uniforme ; à 10 km, ce sont 10 dB. Déduit, non mesuré.",
+        "weak": "Près de celui qui appelle, la couche n’aide pas encore. Ce n’est qu’à partir d’environ 1 km que G dépasse zéro pour 3 K ; avant, la page calcule comme dans un air uniforme.",
+        "sources": "En 1995, Michael Garstang et ses collègues ont calculé plus finement, avec de l’air mesuré en Namibie. Chez eux, l’appel porte la nuit plus de deux fois plus loin, et le plus loin une à deux heures après le coucher du soleil, par nuit claire, plutôt froide et sans vent ; plus de 10 km sont alors probables, disent-ils. Selon un second article, la surface croît et décroît en un jour jusqu’à dix fois. Seuls les résumés des deux ont été lus ici."
+      },
+      "computed": {
+        "intro": "Pour la nuit, les formules ci-dessus suffisent. À midi, aucun rayon n’atteint le sol au loin. Pourtant ce n’y est pas silencieux : une onde se glisse le long du sol dans l’ombre.",
+        "share": "Cette part de la pression sonore subsiste dans l’ombre, comparée à un air uniforme. La somme compte 80 termes ; au loin, seul le premier reste, et l’appel perd autant à chaque kilomètre, environ 2,7 dB de plus à 15 Hz et 1 K.",
+        "place": "Voilà à quelle profondeur dans l’ombre se trouve l’autre troupeau. La fréquence est sous la racine cubique : un appel huit fois plus aigu s’éteint au loin deux fois plus vite.",
+        "range": "La portée est cherchée : entre 1 m et 100 km, l’intervalle est coupé en deux 60 fois, jusqu’à ce que l’appel ait tout juste le niveau qu’il faut à l’autre troupeau.",
+        "assumed": "Deux nombres sont supposés. Les 47 dB sont choisis pour que midi donne les 2,5 km attestés. Les 3 K de la nuit sont une valeur ronde. Qu’il en sorte justement 10 km ne confirme donc rien. L’ouïe a été mesurée chez un éléphant : à 16 Hz, il lui fallait 65 dB. Le son le plus grave ne s’entendrait alors qu’à 400 m. Les éléphants entendent-ils mieux en plein air, ou perçoivent-ils aussi des sons plus aigus de l’appel ? Le modèle ne le dit pas.",
+        "waves": "Pour un son aussi grave, les rayons sont une image grossière : ses ondes ont 22,7 m de long, la couche n’a guère plus de quatre ondes de haut. Un calcul avec des ondes au lieu de rayons donne au sol, à 10 km, 3 dB de plus que cette page.",
+        "left_out": "Ne sont pas dans le modèle : le sol meuble, les arbres et les collines, le vent, qui porte le son dans un sens et pas dans l’autre, les tourbillons, les harmoniques de l’appel et le fait que l’air change surtout près du sol."
+      },
+      "symbols": {
+        "L": "niveau sonore au sol à la distance D",
+        "L1": "niveau de l’appel à 1 m, 117 dB",
+        "D": "distance de l’éléphant qui appelle",
+        "D1": "distance à laquelle l’appel est mesuré, 1 m",
+        "theta": "plus grand angle avec le sol que la couche retient",
+        "H": "hauteur de la couche, 100 m",
+        "R": "rayon avec lequel l’air courbe un rayon peu incliné",
+        "W": "part de la pression sonore qui subsiste dans l’ombre",
+        "a": "ce que l’air absorbe à chaque mètre",
+        "c0": "vitesse du son au sol",
+        "cH": "vitesse du son à 100 m de haut",
+        "G": "de combien plus fort que dans un air uniforme",
+        "x": "à quelle profondeur dans l’ombre, sans unité",
+        "zn": "nombres fixes, les zéros de la dérivée de la fonction d’Airy sans leur signe : 1,019, 3,248, etc.",
+        "i": "l’unité imaginaire, i² = −1",
+        "f": "fréquence de l’appel"
+      }
+    },
+    "checks": {
+      "cases": {
+        "elephantcall": {
+          "ear": {
+            "title": "L’ouïe mesurée : 398 m",
+            "setting": "Air partout à la même température, un appel de 16 Hz, et le troupeau a besoin de 65 dB.",
+            "reads": "La portée.",
+            "why": "Vérifie la répartition dans un air uniforme : 6 dB de moins à chaque doublement. Les 65 dB sont le seuil d’audition du seul éléphant dont l’ouïe a été mesurée."
+          },
+          "fade": {
+            "title": "Perte dans l’ombre : 11,9 dB par kilomètre",
+            "setting": "À 100 m de haut, 1,69 K plus frais, un son de 500 Hz. La vitesse du son baisse alors de 0,01 m/s par mètre de hauteur.",
+            "reads": "La perte dans l’ombre sonore, au loin.",
+            "why": "Vérifie l’onde qui se glisse le long du sol avec un rapport de 1955. Il donne 44 dB par mille sur sol mou et 2,3 fois moins sur sol dur. Son propre exemple pour un sol dur, 12,5 dB, ne s’y accorde pas ; son tableau de mesures, si."
+          },
+          "top": {
+            "title": "Le rayon retenu le plus raide : 100 m de haut",
+            "setting": "À 100 m de haut, 3 K plus chaud. Le rayon part à 5,8°.",
+            "reads": "La plus grande hauteur du rayon, après 1,97 km.",
+            "why": "Vérifie les arcs dessinés avec la loi de la réfraction : le rayon limite doit se retourner exactement au bord supérieur de la couche.",
+            "step": "La vitesse du son croît de 340,28 à 342,04 m/s sur 100 m. Le rayon est 340,28 · 100 / 1,767 = 19 260 m. Le cosinus de l’angle est 340,28 / 342,04, donc R divisé par le cosinus dépasse R d’exactement 100 m."
+          },
+          "night": {
+            "title": "Nuit, à 10 km : 47,1 dB",
+            "setting": "À 100 m de haut, 3 K plus chaud, un appel de 15 Hz.",
+            "reads": "Le niveau sonore au sol à 10 km.",
+            "why": "Vérifie ce qu’apporte la couche. Dans la source, tout le son reste dans la couche ; ici, seulement la partie qui part assez peu inclinée.",
+            "step": "10 km, c’est 80 dB de moins qu’à 1 m ; il reste 37 dB. Le sinus de 5,83° est 0,1015. Fois 10 000 m sur 100 m, cela donne 10,15, soit 10,1 dB de plus."
+          },
+          "noon": {
+            "title": "Midi, à 10 km : 20,6 dB",
+            "setting": "À 100 m de haut, 1 K plus frais, un appel de 15 Hz.",
+            "reads": "Le niveau sonore au sol à 10 km.",
+            "why": "Vérifie la somme des ondes rampantes avec trois zéros tirés de tables au lieu des 80 de la page.",
+            "step": "Le rayon est 57 580 m, d’où x = 3,47. La racine de πx est 3,30, la somme 0,046, donc W = 0,152. C’est 16,4 dB de moins que les 37 dB dans un air uniforme."
+          }
+        }
+      },
+      "symbols": {
+        "elephantcall_L": "niveau sonore au sol à la distance D",
+        "elephantcall_L1": "niveau de l’appel à 1 m, 117 dB",
+        "elephantcall_D": "distance de l’éléphant qui appelle",
+        "elephantcall_D1": "distance à laquelle l’appel est mesuré, 1 m",
+        "elephantcall_theta": "plus grand angle avec le sol que la couche retient",
+        "elephantcall_H": "hauteur de la couche, 100 m",
+        "elephantcall_R": "rayon avec lequel l’air courbe un rayon peu incliné",
+        "elephantcall_W": "part de la pression sonore qui subsiste dans l’ombre",
+        "elephantcall_b": "perte dans l’ombre sur sol dur",
+        "elephantcall_bs": "perte dans l’ombre sur sol mou"
+      }
+    }
+  }
+}

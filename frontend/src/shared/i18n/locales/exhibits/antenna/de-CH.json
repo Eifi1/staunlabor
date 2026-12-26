@@ -1,0 +1,165 @@
+{
+  "experiments": {
+    "antenna": {
+      "at": {
+        "rod": "Ein Metallstab, in der Mitte geteilt, steht in einer Radiowelle. Die Welle schiebt die Elektronen im Stab hin und her. In der Mitte sitzt der Empfänger und bekommt davon mehr oder weniger ab.",
+        "you": "Wählen Sie, was Sie empfangen möchten, und ändern Sie die Länge des Stabs. Am Anfang ist er 15 cm lang, etwa wie ein Handy, und soll UKW empfangen. Das geht fast gar nicht. Bei welcher Länge schwingt er richtig mit?"
+      },
+      "view_scene": "Eine Radiowelle, darunter ein in der Mitte geteilter Metallstab mit einem Band, das den Strom darauf zeigt, und unten der Empfänger",
+      "view_chart": "Kurve: wie viel beim Empfänger ankommt, je nach Länge des Stabs in Wellenlängen, ohne und mit Spule",
+      "view_rods": "Die passenden Stäbe für UKW, Digitalradio, zwei Handynetze und WLAN untereinander im selben Massstab",
+      "scene": {
+        "half": "halbe Welle: {{cm}}",
+        "receiver": "Empfänger",
+        "rod": "Stab: {{cm}}"
+      },
+      "chart": {
+        "coil": "mit Spule",
+        "bare": "ohne Spule",
+        "share": "kommt an, %",
+        "waves": "Länge des Stabs in Wellenlängen",
+        "caption": "Wie viel beim Empfänger ankommt, verglichen mit einem verlustfreien, angepassten Stab von genau einer halben Welle. Der Punkt ist Ihr Stab. In Wellenlängen gemessen gilt die Kurve im Modell für jede Frequenz."
+      },
+      "play": {
+        "title": "Ein Stab in der Welle",
+        "hint": "Ändern Sie die Länge, bis das farbige Band anschwillt. Wechseln Sie dann vom Radio zum Handy.",
+        "fit": "Passende Länge",
+        "service": "Empfangen",
+        "services": {
+          "fm": "UKW-Radio",
+          "dab": "Digitalradio",
+          "phone900": "Handy 900",
+          "phone1800": "Handy 1800",
+          "wifi": "WLAN"
+        },
+        "caption": "Das farbige Band zeigt, wie stark der Strom an jeder Stelle des Stabs hin und her geht. Das Bild ist immer gleich viele Wellenlängen breit; wie gross das in Wirklichkeit ist, sagt der Balken unten links.",
+        "length": "Länge des Stabs",
+        "length_hint": "Von Spitze zu Spitze. Der Regler reicht von einem Fünfundzwanzigstel der Welle bis zu anderthalb Wellen.",
+        "frequency": "Frequenz",
+        "frequency_hint": "Wie oft die Welle pro Sekunde schwingt. Je öfter, desto kürzer ist sie. Ist der Stab danach zu lang oder zu kurz für das Modell, wird er angepasst.",
+        "coil": "Spule am Fuss des Stabs",
+        "coil_hint": "Bringt einen zu kurzen Stab in Takt. An einem Stab, der lang genug ist, bewirkt sie hier nichts.",
+        "share": "Kommt beim Empfänger an",
+        "heat": "Heizt die Spule, beim Senden",
+        "no_coil": "keine Spule im Einsatz",
+        "waves": "Länge in Wellen",
+        "wave": "Ganze Welle",
+        "fit_long": "Passende Länge",
+        "radiation": "Widerstand R",
+        "reactance": "Blindwiderstand X",
+        "status": {
+          "short": "Zu kurz: Der Strom ist nicht im Takt der Welle. Es kommen {{got}} % an.",
+          "fits": "Der Stab schwingt mit, er ist rund eine halbe Welle lang. Es kommen {{got}} % an.",
+          "long": "Zu lang: Der Strom ist nicht mehr im Takt der Welle. Es kommen {{got}} % an.",
+          "full": "Rund eine ganze Welle lang: Auf beiden Hälften fliesst Strom, in der Mitte beim Empfänger nur wenig.",
+          "three": "Rund anderthalb Wellen lang: Der Stab schwingt wieder mit, in drei Bäuchen. Es kommen {{got}} % an.",
+          "coil": "Die Spule bringt den kurzen Stab in Takt: Es kommen {{got}} % an statt {{bare}} %."
+        }
+      },
+      "sweet": {
+        "answer": "Weil ihre Wellen kurz sind. Ein Stab schwingt am besten mit, wenn er knapp eine halbe Welle lang ist. Die Welle von UKW ist 3 m lang, die eines Handys bei 1800 MHz 17 cm, achtzehnmal kürzer. Darum schrumpft auch der Stab auf ein Achtzehntel.",
+        "caption": "Die passenden Stäbe im selben Massstab: UKW bei 100 MHz, Digitalradio bei 200 MHz, Handy bei 900 und 1800 MHz, WLAN bei 2442 MHz.",
+        "why": "Warum gerade die halbe Welle? Der Strom läuft fast mit Lichtgeschwindigkeit den Stab entlang, kehrt an der Spitze um und läuft zurück. Hin und zurück über einen Stab von einer halben Welle macht eine ganze Welle. Dann ist der Strom wieder da, wenn die Welle den nächsten Stoss gibt, wie bei einer Schaukel.",
+        "phone": "In einem Handy steckt kein solcher Stab. Oft genügt eine Viertelwelle, bei 1800 MHz 4 cm, wenn eine Metallfläche daneben die andere Hälfte ersetzt. Verbreitet ist ein Metallstreifen, der umgebogen neben der Leiterplatte liegt.",
+        "short": "Es geht auch kürzer, aber das kostet. Halb so lang wie passend, liefert der Stab im Modell noch 1 %. Mit einer Spule sind es 64 %. Bei 15 cm für UKW hilft auch sie wenig: 2 % kommen an, denn die Spule hat selber einen Widerstand."
+      },
+      "model": {
+        "intro": "Eine Radiowelle ist Licht, das man nicht sieht: ein elektrisches Feld, das hin und her schwingt und mit Lichtgeschwindigkeit läuft. Liegt ein Metallstab in Richtung des Feldes, treibt es die Elektronen darin hin und her.",
+        "half": "Die passende Länge ist rund die halbe Wellenlänge, und die ist die Lichtgeschwindigkeit geteilt durch die doppelte Frequenz.",
+        "half_numbers": "Bei UKW, 100 MHz, ist die halbe Welle 150 cm lang, beim Handy mit 1800 MHz 8.3 cm. Der Stab der Seite ist ein Tausendstel der Welle dick, bei UKW 3 mm. Er passt schon 4 % unter der halben Welle, bei 144 cm und 8.0 cm.",
+        "against": "Zwei Dinge halten den Strom auf. Der Stab sendet selbst wieder Wellen aus, und das bremst wie ein Widerstand R. Und an den Spitzen staut sich Ladung, während der Strom ringsum ein Magnetfeld aufbaut. Beides bringt ihn aus dem Takt, in entgegengesetzter Richtung. Was überwiegt, sagt der Blindwiderstand X. Rund um die halbe Welle heisst unter null zu kurz, über null zu lang. Wo X null ist, passt der Stab. Zwischen 1.1 und 1.4 Wellen liegt X wieder unter null, obwohl der Stab zu lang ist.",
+        "share": "Der Anteil, der beim Empfänger ankommt. Oben steht, wie viel Spannung der Stab einfängt, unten, was dem Strom im Weg ist.",
+        "share_numbers": "Beim passenden Stab ist R gleich 65 Ω und X gleich null: 99 % kommen an. Bei genau einer halben Welle ist X gleich 42.5 Ω, und es sind 92 %.",
+        "short": "Ein kurzer Stab sendet schlecht: Halb so lang heisst ein Viertel des Widerstands R. Die Formel gilt bis etwa ein Zehntel der Wellenlänge.",
+        "coil": "Eine Spule hebt X auf, hat aber selbst den Widerstand ihres Drahts. Beim Senden heizt der Anteil h die Spule. Beim Empfang geht derselbe Anteil verloren.",
+        "coil_numbers": "Ein Zehntel der Welle, 30 cm bei UKW: Der Stab hat 2 Ω, der Draht der Spule 13 Ω. 87 % der Leistung heizen die Spule. Es kommen 12 % an, ohne Spule 0.03 %. Dass die Spule die Güte 100 hat, ist eine Annahme dieser Seite.",
+        "to_string": "Auch eine Schnur steht nur bei bestimmten Längen oder Zugkräften in Bäuchen:",
+        "to_radio": "Wie ein Radio aus allen Wellen an der Antenne einen Sender herausholt:",
+        "to_fmradio": "Wie UKW die Melodie in die Welle packt:",
+        "to_wifihole": "Warum der Empfang im Zimmer eine Handbreit weiter ein anderer ist:"
+      },
+      "computed": {
+        "system": "Gerechnet wird ein gerader Stab, frei im Raum, mit der Welle von der Seite. Der Strom darauf hat die Form eines Stücks Sinuskurve.",
+        "current": "Der Strom an jeder Stelle: null an beiden Spitzen, denn dort kann er nicht weiter.",
+        "solved": "Aus dieser Form folgen R und X als fertige Formeln mit Sinus- und Kosinusintegralen, die der Browser als Reihe ausrechnet. Zeitschritte braucht es keine. Laut Wikipedia stimmt das Verfahren auf etwa 10 % genau, solange die Welle mehr als 60-mal so lang ist wie der Stab dick; hier ist sie tausendmal so lang. Der Empfänger ist auf 73 Ω eingestellt, mit Spule auf das, was Stab und Spule zusammen haben.",
+        "left_out": "Nicht gerechnet sind der Widerstand des Stabs selbst, Boden, Wände, Hand und Gehäuse und Wellen aus anderen Richtungen. Bei einer ganzen Welle lässt das Modell in der Mitte gar keinen Strom durch, ein echter Stab ein wenig. Ein kurzer Stab mit Spule empfängt zudem nur einen schmalen Bereich von Frequenzen; das zeigt die Seite nicht."
+      },
+      "symbols": {
+        "l": "Länge des Stabs von Spitze zu Spitze",
+        "lambda": "Wellenlänge",
+        "c": "Lichtgeschwindigkeit",
+        "f": "Frequenz",
+        "p": "Anteil, der ankommt, verglichen mit einem angepassten Stab von genau einer halben Welle",
+        "R": "Widerstand, mit dem der Stab Wellen aussendet",
+        "X": "Blindwiderstand: wie stark der Strom aus dem Takt ist",
+        "R0": "Widerstand R bei genau einer halben Welle und zugleich der des Empfängers, 73.1 Ω",
+        "h": "Anteil der Leistung, der die Spule heizt",
+        "Rc": "Widerstand des Spulendrahts",
+        "Q": "Güte der Spule, hier 100",
+        "I": "Strom an der Stelle z",
+        "I0": "Strom im Bauch",
+        "z": "Abstand von der Mitte des Stabs"
+      }
+    },
+    "checks": {
+      "cases": {
+        "antenna": {
+          "half": {
+            "title": "Eine halbe Welle UKW: 1.5 m",
+            "setting": "100 MHz, der Stab eine halbe Welle lang.",
+            "reads": "Lichtgeschwindigkeit geteilt durch die doppelte Frequenz.",
+            "why": "Prüft die halbe Wellenlänge mitten im UKW-Band."
+          },
+          "resistance": {
+            "title": "Eine halbe Welle hat 73 Ω",
+            "setting": "100 MHz, der Stab genau eine halbe Welle lang.",
+            "reads": "Der Widerstand folgt aus allem, was der Stab ringsum aussendet; das Integral fasst es zusammen.",
+            "why": "Prüft den Widerstand R. Das Integral ist hier von Hand mit der Simpsonregel summiert."
+          },
+          "reactance": {
+            "title": "Genau eine halbe Welle ist ein wenig zu lang",
+            "setting": "100 MHz, der Stab genau eine halbe Welle lang.",
+            "reads": "Der ganze Stab hat das Doppelte eines halben, der auf einer Metallfläche steht.",
+            "why": "Prüft den Blindwiderstand X, 42.5 Ω. Die Klammer, die Wikipedia neben die 21.25 Ω setzt, ergäbe 54 Ω; die Zahl stimmt, die Klammer nicht."
+          },
+          "short": {
+            "title": "Ein Zehntel der Welle hat nur 2 Ω",
+            "setting": "100 MHz, der Stab ein Zehntel der Welle lang, 30 cm.",
+            "reads": "Der Widerstand wächst mit dem Quadrat der Länge.",
+            "why": "Prüft den kurzen Stab. Die Formel nimmt an, der Strom falle gleichmässig ab; die Seite rechnet mit dem Sinus und erhält 1 % mehr."
+          },
+          "cut": {
+            "title": "Die Faustregel fürs Zuschneiden: 143 cm",
+            "setting": "100 MHz, der Stab 143 cm lang.",
+            "reads": "143 geteilt durch die Frequenz in MHz gibt die Länge in Metern.",
+            "why": "Prüft die passende Länge. Die Regel gilt für übliche Dicken; der Stab der Seite passt bei 144 cm."
+          },
+          "coil": {
+            "title": "Kurzer Stab: 87 % heizen die Spule",
+            "setting": "100 MHz, der Stab ein Zehntel der Welle lang, mit Spule.",
+            "reads": "Der Widerstand des Spulendrahts geteilt durch den gesamten Widerstand.",
+            "why": "Prüft, was die Spule kostet.",
+            "step": "Der Stab ist hundertmal so lang wie dick. Das gibt einen Blindwiderstand von 1377 Ω, doppelt so viel wie beim halben Stab auf einer Metallfläche. Der Draht der Spule hat bei Güte 100 ein Hundertstel davon, 13.8 Ω. Daneben stehen 1.97 Ω, mit denen der Stab sendet. Beide Formeln der Quellen sind Näherungen für kurze Stäbe, darum die Abweichung von unter 1 %."
+          }
+        }
+      },
+      "symbols": {
+        "antenna_zeta": "Wellenwiderstand des leeren Raums, 376.73 Ω",
+        "antenna_theta": "Winkel, über den summiert wird",
+        "antenna_quarter": "Blindwiderstand eines Stabs von einer Viertelwelle auf einer Metallfläche",
+        "antenna_fMHz": "Frequenz in MHz",
+        "antenna_d": "Dicke des Stabs",
+        "antenna_l": "Länge des Stabs von Spitze zu Spitze",
+        "antenna_lambda": "Wellenlänge",
+        "antenna_R": "Widerstand, mit dem der Stab Wellen aussendet",
+        "antenna_c": "Lichtgeschwindigkeit",
+        "antenna_f": "Frequenz",
+        "antenna_R0": "Widerstand R bei genau einer halben Welle und zugleich der des Empfängers, 73.1 Ω",
+        "antenna_X": "Blindwiderstand: wie stark der Strom aus dem Takt ist",
+        "antenna_h": "Anteil der Leistung, der die Spule heizt",
+        "antenna_Rc": "Widerstand des Spulendrahts",
+        "antenna_Q": "Güte der Spule, hier 100"
+      }
+    }
+  }
+}

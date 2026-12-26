@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "electricfence": {
+      "at": {
+        "fence": "Un recinto elettrico fa tic: circa una volta al secondo l’apparecchio manda nel filo un impulso di alcune migliaia di volt. Chi tocca il filo stando con i piedi a terra chiude il circuito e prende una scossa.",
+        "page": "Qui una mano è sul filo, e Lei guarda dentro il millisecondo in cui accade tutto. Sotto si vede quanta carica elettrica attraversa il corpo, a confronto con una presa di corrente.",
+        "model": "È un modello di calcolo e non dice che cosa sia innocuo. A un recinto vero contano l’apparecchio, la pelle, le scarpe, il terreno e la persona."
+      },
+      "view_scene": "Un recinto elettrico visto di lato: l’apparecchio con il suo picchetto di terra, il filo e una persona accanto",
+      "view_current": "La corrente attraverso il corpo durante un impulso",
+      "view_charge": "La carica passata dal recinto e dalla presa, e la linea da cui nel modello inizia la fibrillazione",
+      "view_trick": "La corrente di due impulsi di uguale energia, uno a 5 e uno a 10 kilovolt",
+      "scene": {
+        "device": "Elettrificatore",
+        "volts": "nell’impulso {{v}} kV",
+        "amps": "nell’impulso {{v}} A nel corpo",
+        "none": "nessuna corrente nel corpo",
+        "rod": "Picchetto",
+        "back": "ritorno attraverso la terra",
+        "caption": "Nell’apparecchio il condensatore si riempie per un secondo e l’impulso lo svuota. Il lampo è molto allungato: qui dura 0,2 s."
+      },
+      "chart": {
+        "current": "Corrente attraverso il corpo, in ampere",
+        "socket_a": "Presa: {{v}} A",
+        "ms": "Millisecondi",
+        "current_caption": "Così passa la corrente quando qualcuno tocca il filo. L’area colorata è la carica.",
+        "charge": "Carica passata, in millicoulomb",
+        "since": "Tempo dall’inizio",
+        "fence": "recinto, un impulso",
+        "socket": "presa, 230 V attraverso 1000 Ω",
+        "line": "da qui fibrillazione nel modello",
+        "charge_caption": "I due assi vanno in potenze di dieci. La curva del recinto si appiattisce appena il condensatore è vuoto. La presa continua a fornire e raggiunge la linea nel punto segnato."
+      },
+      "play": {
+        "title": "Una mano sul filo",
+        "hint": "Lasci l’energia com’è e raddoppi la tensione: che cosa fa la carica? Poi cambi la resistenza del corpo.",
+        "hand": "La mano",
+        "hand_on": "sul filo",
+        "hand_off": "lontana dal filo",
+        "voltage": "Tensione del filo non toccato",
+        "voltage_hint": "La guida «Sichere Weidezäune» indica per gli apparecchi da 12 volt un massimo da 7 a 15 kV, secondo il modello.",
+        "energy": "Energia nel condensatore",
+        "energy_hint": "Secondo la stessa guida gli apparecchi da 12 volt accumulano da 1 a 8 J.",
+        "body": "Resistenza del corpo",
+        "body_hint": "Dalla mano fino al terreno. La norma prova con 500 Ω. Kroll e altri calcolano da 400 Ω per un bambino scalzo a 2000 Ω per un adulto che tocca soltanto il recinto.",
+        "peak": "Corrente all’inizio",
+        "touched": "Tensione del filo toccato",
+        "duration": "Durata dell’impulso",
+        "charge": "Carica per impulso",
+        "given": "Energia nel corpo per impulso",
+        "nearest": "Quota massima della linea",
+        "status": {
+          "away": "Nessuno tocca il filo: nell’impulso è a {{kv}} kV, ma nel corpo non passa corrente.",
+          "under": "{{amps}} A all’inizio, quasi finito dopo {{ms}} ms: {{charge}} mC. In questo modello è al massimo il {{share}} % della carica da cui inizia la fibrillazione.",
+          "over": "{{amps}} A all’inizio, quasi finito dopo {{ms}} ms: {{charge}} mC. In questo modello l’impulso arriva al {{share}} % della carica da cui inizia la fibrillazione."
+        }
+      },
+      "model": {
+        "intro": "Visto dal recinto, l’apparecchio è qui un solo condensatore carico, un serbatoio di carica elettrica. In realtà in mezzo c’è un trasformatore, che prima alza la tensione. Al posto suo, del filo e del picchetto sta una resistenza di 500 Ω. Questo valore l’abbiamo scelto noi: con un corpo di 500 Ω restano così sul filo 4 degli 8 kV. La guida «Sichere Weidezäune» indica da 3,5 a 5 kV per gli apparecchi da 12 volt.",
+        "capacitor": "Energia e tensione stabiliscono quanto è grande il condensatore, visto dal recinto: 3 J a 8 kV danno 94 nF.",
+        "current": "La corrente è massima all’inizio, 8 A, poi cala. Dopo il tempo τ, qui 0,094 ms, ne resta il 37 %.",
+        "charge": "Ciò che era nel condensatore passa una volta: 0,75 mC. La resistenza del corpo non compare. Cambia quanto è forte e quanto dura la corrente, non la carica.",
+        "body": "Corpo e apparecchio si dividono l’energia secondo la loro resistenza, qui 1,5 J ciascuno. La norma conta come durata di un impulso il tempo più breve che contiene il 95 % della sua energia: 0,14 ms. Se si allungasse il secondo a un giorno, la corrente passerebbe per 12 secondi.",
+        "rules": "Una norma limita questi apparecchi, la IEC 60335-2-76. Abbiamo letto l’edizione indiana del 1999. Permette al massimo un impulso al secondo e, per gli apparecchi di media potenza, al massimo 5 J in una resistenza di prova di 500 Ω.",
+        "limits": "Quando inizia la fibrillazione ventricolare? Nelle scosse brevi conta la carica. Panescu e altri (2015) hanno riunito prove su animali e altri studi in un modello: 1 mC per un microsecondo, di più per scosse più lunghe. Altri mettono più in alto il limite per gli impulsi brevi: un brevetto cita 2,5 mC come regola in Nuova Zelanda, Kroll e altri (2020) citano 4 mC come proposta. La linea quindi non separa l’innocuo dal mortale. Con 5 kV e 5 J l’impulso arriva qui al 124 % della linea e resta comunque sotto i 5 J della norma.",
+        "left_out": "Non sono calcolati la pelle e le scarpe per sé, il percorso nel corpo, il momento del battito e l’erba sul filo. Gli impulsi veri salgono in modo meno brusco."
+      },
+      "computed": {
+        "closed": "Per l’impulso ci sono formule già pronte. Ogni posizione dei cursori viene ricalcolata, senza passi di tempo. La linea è fatta di tre pezzi.",
+        "line": "Per le scosse brevi la linea parte da 1 mC e cresce di 0,494 mC per millisecondo. Poi resta a 100 mC, e per le scosse lunghe vale una corrente di 38 mA. Per la corrente alternata della presa conta il valore efficace per il tempo.",
+        "nearest": "Quando la carica è più vicina alla linea? Il lato sinistro con x cala soltanto, quindi dimezzando più volte si trova il punto. Per l’impulso dell’inizio è dopo 0,30 ms, con il 63 %.",
+        "joined": "Del lavoro abbiamo letto solo il riassunto. La pendenza di 0,494 viene da diapositive di Maytum (2018). Il riassunto fa valere i 100 mC già da 10 ms; noi prolunghiamo il primo pezzo finché li raggiunge. Nel confronto tra recinto e presa non cambia nulla."
+      },
+      "sweet": {
+        "answer": "Perché dopo un istante non arriva più niente. Il condensatore dell’apparecchio è vuoto in una frazione di millisecondo. Nel modello all’inizio passano 8 A, 35 volte più che dalla presa attraverso 1000 Ω. Dopo 0,14 ms l’impulso è quasi finito, e sono passati 0,75 mC. La corrente quindi non è piccola, è breve. Solo in media sull’intero secondo è minuscola: 0,75 mA.",
+        "time": "Se continuasse a piena forza, la linea del modello sarebbe raggiunta dopo 0,13 ms. L’impulso arriva al massimo al 63 %. La presa non smette: la sua carica raggiunge la linea dopo 0,43 s. Anche la pausa aiuta. Impulsi distanti più di 0,3 s contano per il cuore uno per uno, scrive Maytum sulla norma IEC TS 60479-2.",
+        "volts": "E tutti quei volt? Il recinto ne ha bisogno perché una scintilla attraversi il pelo. Non portano più carica: a parità di energia, tensione doppia vuol dire metà carica.",
+        "harm": "Questo non lo rende innocuo. Un’energia d’impulso troppo alta può eventualmente nuocere alla salute, soprattutto di bambini o malati, dice la guida «Sichere Weidezäune». Le morti ai recinti agricoli sono molto rare secondo Burke e altri (2017), ma ci sono. E i recinti sempre sotto alta tensione, come quello al confine tra Belgio e Paesi Bassi nella Prima guerra mondiale, hanno ucciso molte persone.",
+        "feel": "Quanta poca corrente si sente già:",
+        "defib": "Un condensatore che mette fine alla fibrillazione:",
+        "rcd": "Che cosa deve staccare in tempo la presa:"
+      },
+      "trick": {
+        "low": "5 kV: 1,2 mC",
+        "high": "10 kV: 0,6 mC",
+        "caption": "Due impulsi con 3 J ciascuno nel condensatore, attraverso 500 Ω. L’area sotto la curva è la carica."
+      },
+      "symbols": {
+        "E": "energia nel condensatore",
+        "C": "capacità del condensatore, vista dal recinto",
+        "U0": "tensione del filo non toccato",
+        "I": "corrente attraverso il corpo",
+        "t": "tempo dall’inizio",
+        "Ri": "resistenza di apparecchio, filo e picchetto, 500 Ω",
+        "R": "resistenza del corpo",
+        "tau": "tempo finché la corrente è scesa al 37 %",
+        "Q": "carica che passa in tutto",
+        "ER": "energia che riceve il corpo",
+        "T95": "durata dell’impulso: contiene il 95 % dell’energia",
+        "QF": "carica da cui nel modello inizia la fibrillazione",
+        "QW": "questa carica per scosse brevissime, 1 mC",
+        "k": "quanto si aggiunge per millisecondo, 0,494 mC",
+        "QP": "questa carica per scosse di media durata, 100 mC",
+        "IL": "corrente da cui inizia la fibrillazione per scosse lunghe, 38 mA",
+        "x": "tempo, in multipli di τ",
+        "cc": "crescita della linea nel tempo τ, divisa per il suo inizio"
+      }
+    },
+    "checks": {
+      "cases": {
+        "electricfence": {
+          "touched": {
+            "title": "4000 volt sul filo toccato",
+            "setting": "Il recinto dell’inizio: 8 kV, 3 J, 500 Ω.",
+            "reads": "La tensione si divide tra apparecchio e corpo secondo la resistenza.",
+            "why": "Verifica quanta tensione resta al contatto. La guida indica da 3500 a 5000 volt a 500 Ω; si confronta con il centro, ed è ammesso tutto l’intervallo. La resistenza interna è scelta in modo che il valore cada in questo intervallo; si verifica quindi solo come si divide la tensione."
+          },
+          "charge": {
+            "title": "5 J a 10 kV: un millicoulomb",
+            "setting": "Un condensatore pieno: 10 kV, 5 J, 500 Ω.",
+            "reads": "Due volte l’energia, diviso la tensione.",
+            "why": "Verifica che tutta la carica attraversi una volta il corpo.",
+            "step": "Da E = ½CU² segue C = 2E/U². Nel condensatore c’è la carica CU, cioè 2E/U = 10 J/10 000 V = 1 mC."
+          },
+          "duration": {
+            "title": "L’impulso dura 0,14 ms",
+            "setting": "Il recinto dell’inizio: 8 kV, 3 J, 500 Ω.",
+            "reads": "Metà del tempo di decadimento per il logaritmo di 20.",
+            "why": "Verifica la durata come la conta la norma: il tempo più breve con il 95 % dell’energia.",
+            "step": "L’energia va con il quadrato della corrente, il resto cala come e^(−2t/τ). Resta il 5 % quando 2t/τ = ln 20. Con τ = 0,09375 ms si ottengono 0,1404 ms."
+          },
+          "short": {
+            "title": "1 mC per un microsecondo",
+            "setting": "La linea a sinistra nel grafico in basso. Il recinto è come all’inizio.",
+            "reads": "L’inizio della linea e un po’ di crescita.",
+            "why": "Verifica l’estremo sinistro della linea con il modello di Panescu e altri."
+          },
+          "long": {
+            "title": "10 coulomb in cinque minuti",
+            "setting": "La linea a 300 s, molto a destra del disegno. Il recinto è come all’inizio.",
+            "reads": "Una corrente di 38 mA per il tempo.",
+            "why": "Verifica l’altro estremo della linea. La pagina ottiene 11,4 coulomb, perché i 38 mA sono già nella fonte un’approssimazione."
+          },
+          "socket": {
+            "title": "La presa raggiunge la linea dopo 435 ms",
+            "setting": "230 V attraverso 1000 Ω. Il recinto è come all’inizio.",
+            "reads": "La carica della linea, divisa per la corrente.",
+            "why": "Verifica il punto in cui le due curve si incontrano.",
+            "step": "230 V attraverso 1000 Ω fanno passare 0,23 A. Tra 10 ms e 5 s la linea della fonte sta a 100 mC. 100 mC diviso 0,23 A fanno 435 ms."
+          }
+        }
+      },
+      "symbols": {
+        "electricfence_UR": "tensione del filo toccato",
+        "electricfence_U0": "tensione del filo non toccato",
+        "electricfence_R": "resistenza del corpo",
+        "electricfence_Ri": "resistenza di apparecchio, filo e picchetto, 500 Ω",
+        "electricfence_Q": "carica che passa in tutto",
+        "electricfence_E": "energia nel condensatore",
+        "electricfence_T95": "durata dell’impulso: contiene il 95 % dell’energia",
+        "electricfence_tau": "tempo finché la corrente è scesa al 37 %",
+        "electricfence_QF": "carica da cui nel modello inizia la fibrillazione",
+        "electricfence_QW": "questa carica per scosse brevissime, 1 mC",
+        "electricfence_k": "quanto si aggiunge per millisecondo, 0,494 mC",
+        "electricfence_t": "tempo dall’inizio",
+        "electricfence_IL": "corrente da cui inizia la fibrillazione per scosse lunghe, 38 mA",
+        "electricfence_U": "tensione della presa, 230 V"
+      }
+    }
+  }
+}

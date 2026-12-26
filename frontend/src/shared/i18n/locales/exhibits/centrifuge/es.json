@@ -1,0 +1,185 @@
+{
+  "experiments": {
+    "centrifuge": {
+      "at": {
+        "blood": "Si se deja en reposo un tubo de sangre que no puede coagularse, los glóbulos rojos se hunden despacio. Arriba queda un líquido amarillento, el plasma. En un laboratorio nadie quiere esperar tanto. Allí el tubo va a una centrífuga.",
+        "you": "Aquí hay dos tubos iguales: uno está en la gradilla, el otro gira. Deje correr el tiempo y compárelos. Después cambie la velocidad."
+      },
+      "view_scene": "Arriba, la centrífuga de lado, con los tubos inclinados hacia fuera; abajo, el tubo de la gradilla junto al de la centrífuga",
+      "view_clear": "Dos curvas: cuánto plasma está claro al cabo de cuánto tiempo, en la centrífuga y mucho más tarde en la gradilla",
+      "view_half": "Dos rectas que bajan: cuánto tarda la mitad del plasma según el tirón, para grupos y para células sueltas",
+      "units": {
+        "s": "s",
+        "min": "min",
+        "h": "h",
+        "day": "día",
+        "days": "días",
+        "rpm": "rpm"
+      },
+      "scene": {
+        "clear": "{{p}} % claro",
+        "rack": "en la gradilla",
+        "spun": "en la centrífuga",
+        "speed": "{{rpm}} rpm · {{rcf}} g",
+        "since": "desde la mezcla"
+      },
+      "chart": {
+        "clear": "Plasma claro, %",
+        "time": "Tiempo desde la mezcla",
+        "rack": "en la gradilla",
+        "spun": "en la centrífuga",
+        "caption": "Qué parte del plasma está clara sobre las células si la velocidad actual vale desde el principio. Cada marca del eje del tiempo es un múltiplo de la anterior. Los puntos son los dos tubos en este momento."
+      },
+      "play": {
+        "title": "Dos tubos de sangre",
+        "hint": "Deje correr el tiempo o avance diez minutos de golpe. Después compare con un día.",
+        "ten_minutes": "+10 min",
+        "one_day": "+1 día",
+        "caption": "El tiempo corre 20 veces más rápido que en la realidad. El tubo de la derecha está dibujado de pie para compararlo; arriba está tal como gira. La línea clara entre el plasma y las células representa los glóbulos blancos y las plaquetas. Solo está dibujada, no calculada.",
+        "rpm": "Velocidad de giro",
+        "rpm_hint": "Vueltas por minuto. Al doble de velocidad, el tirón es cuatro veces mayor. A 0 la centrífuga está parada y ambos tubos sienten solo la Tierra.",
+        "radius_cm": "Distancia al eje",
+        "radius_cm_hint": "Del eje al centro del tubo inclinado hacia fuera. Al doble de distancia, el tirón es el doble.",
+        "cells": "Células pegadas entre sí",
+        "cells_hint": "En el plasma los glóbulos rojos se pegan unos a otros. En sangre en reposo, una medición apuntó a grupos de al menos unas 15. Cuántas siguen juntas en la centrífuga es aquí una suposición. Con 1, cada célula se hunde sola. Un cambio vuelve a mezclar.",
+        "haematocrit_pct": "Parte de células en la sangre",
+        "haematocrit_pct_hint": "El hematocrito: qué parte de la sangre son glóbulos rojos. Cuantos más hay, más se frenan entre sí. Un cambio vuelve a mezclar.",
+        "rcf": "Tirón hacia fuera",
+        "crowd": "Así de rápido se hunden las células al principio",
+        "alone": "Así de rápido se hundiría un grupo solo",
+        "clear": "Plasma claro en la centrífuga",
+        "half": "Medio plasma claro, centrífuga",
+        "rack_half": "Medio plasma claro, gradilla",
+        "same": "La gradilla llegaría igual de lejos tras",
+        "status": {
+          "mixed": "Los dos tubos están recién mezclados.",
+          "standing": "La centrífuga está parada. Ambos tubos sienten ahora solo la gravedad de la Tierra. En la centrífuga está claro el {{spun}} % del plasma, en la gradilla el {{rack}} %.",
+          "spinning": "En la centrífuga está claro el {{spun}} % del plasma, en la gradilla el {{rack}} %.",
+          "separated": "En la centrífuga la sangre está casi separada: está claro el {{spun}} % del plasma. En la gradilla es el {{rack}} %."
+        }
+      },
+      "sweet": {
+        "answer": "Una centrífuga no hace nada nuevo. Hace que todo pese más, y lo más denso recibe un tirón más fuerte hacia fuera. Los glóbulos rojos son solo un 5 % más densos que el plasma. Por eso en la Tierra apenas se hunden. A 3000 vueltas por minuto el tirón es 1409 veces mayor, y se hunden 1409 veces más rápido.",
+        "why": "Así las células se juntan fuera, en el fondo del tubo, y el plasma se queda dentro, es decir, arriba. Entre ambos queda una capa clara y fina de glóbulos blancos y plaquetas.",
+        "caption": "Cuánto tarda en el modelo en quedar clara la mitad del plasma, con un 45 % de células. Los puntos: a la izquierda en la gradilla, a la derecha en la centrífuga a 3000 rpm. Ambos ejes avanzan por múltiplos.",
+        "exchange": "En el modelo solo cuenta una cosa: tirón por tiempo. Diez minutos en esta centrífuga hacen tanto como 9,8 días en la gradilla. La mitad del plasma está clara tras minuto y medio en vez de 35 horas, si las células se pegan de 15 en 15. Si cada célula se hunde sola, son 9,2 minutos en vez de 9 días.",
+        "speed": "Por eso las instrucciones de laboratorio suelen dar el tirón en g y no la velocidad de giro. La misma velocidad tira más en una centrífuga más grande."
+      },
+      "half": {
+        "title": "Tiempo hasta que medio plasma está claro",
+        "axis": "Tirón; 1 es el de la Tierra",
+        "lone": "células sueltas",
+        "clumps": "grupos de 15 células"
+      },
+      "model": {
+        "circle": "Lo que gira en círculo quiere seguir recto. Dentro del tubo eso se siente como un tirón hacia fuera. Crece con la distancia al eje y con el cuadrado de la velocidad de giro.",
+        "pull": "El tirón hacia fuera, medido con el de la Tierra. También se llama fuerza centrífuga relativa.",
+        "both": "Con 3000 vueltas por minuto a 14 cm resultan 1409 g. Además, la Tierra sigue tirando hacia abajo. El tubo cuelga suelto y se orienta en la dirección en que tiran ambas juntas. Aquí queda casi horizontal.",
+        "cell": "Sobre una célula en el plasma actúan dos fuerzas. Lo que pesa más que el mismo volumen de plasma la lleva hacia abajo. El líquido viscoso la frena. Casi al instante se hunde a velocidad constante.",
+        "stokes": "Así de rápido se hunde una esfera según la ley de Stokes. En la gradilla, a es igual a g; en la centrífuga es mayor en la misma medida. El glóbulo rojo es plano; f lo tiene en cuenta.",
+        "clump": "Una célula sola se hunde 0,46 µm por segundo en la gradilla. Para un tubo de 80 mm necesitaría dos días. Un grupo de 15 células se hunde unas 6 veces más rápido, porque con el tamaño el peso crece más deprisa que el freno.",
+        "crowd": "Pero en la sangre las células no se hunden solas. Donde quieren bajar, el plasma tiene que subir entre ellas. Eso las frena a todas.",
+        "slowed": "El apiñamiento según Richardson y Zaki. Con un 45 % de células se hunden unas 16 veces más despacio que una sola.",
+        "measured": "Los números de la célula y del plasma son de Zhbanov y Yang. También midieron: en agua salada, donde nada se pega, el borde bajó 0,06 µm por segundo; la fórmula da 0,057. Otro trabajo, sobre sangre en la centrífuga, cuenta con células que se hunden 7 veces más rápido que una sola de aquí, y así concuerda con los experimentos. Eso queda cerca de los grupos de 15.",
+        "rack_test": "La rapidez con que la sangre se hunde en la gradilla es ya un análisis, la velocidad de sedimentación. En una inflamación las células se pegan más, y va más rápido. Pero también puede deberse a otras causas. En una gradilla real los grupos siguen creciendo, y la sangre se asienta más bien como un gel suelto. Por eso las horas en la gradilla son aquí las del modelo; la sangre real puede hundirse mucho más rápido.",
+        "to_spindryer": "La misma fuerza saca el agua de la ropa:",
+        "to_oxygen": "Para qué sirven los glóbulos rojos:"
+      },
+      "symbols": {
+        "RCF": "tirón hacia fuera como múltiplo del de la Tierra",
+        "omega": "velocidad angular, 2π por las vueltas por segundo",
+        "r": "distancia del centro del tubo al eje",
+        "g": "gravedad de la Tierra, 9,81",
+        "v": "velocidad de una célula o de un grupo solo",
+        "rhoc": "densidad de los glóbulos rojos, 1095",
+        "rhop": "densidad del plasma, 1045",
+        "a": "aceleración a lo largo del tubo, g · √(1 + RCF²)",
+        "R": "radio de una esfera con el volumen de la célula, 2,78 µm, o del grupo",
+        "eta": "viscosidad del plasma a 24 °C, 0,00165",
+        "f": "corrección por la forma plana, 1,111",
+        "w": "velocidad en el apiñamiento",
+        "phi": "parte del volumen que son células en ese lugar",
+        "n": "exponente medido, 4,65",
+        "u": "rapidez con que sube del fondo una capa con la parte φ",
+        "t": "momento en que el borde del plasma llega a esta capa",
+        "phi0": "parte de células al mezclar",
+        "H": "altura de la sangre, 80 mm",
+        "h": "altura del borde sobre el fondo"
+      },
+      "computed": {
+        "pile": "Primero el borde entre el plasma y las células baja a velocidad constante. Mientras tanto, abajo se amontonan las células y el montón crece hacia arriba. Cuando llega al borde, todo sigue ya solo despacio: cuanto más juntas están las células, más le cuesta salir al plasma.",
+        "edge": "Según la teoría de Kynch, cada capa con una parte fija φ sube a velocidad fija. La página busca la capa a la que el borde llega justo en el tiempo t; eso da su altura h.",
+        "path": "Todo depende solo del camino v · t que un grupo habría bajado solo. Por eso la página lleva para cada tubo solo ese camino, aunque usted cambie la velocidad sobre la marcha.",
+        "recipe": "Una comparación con la práctica: unas instrucciones de laboratorio para obtener plasma piden 10 minutos entre 1000 y 2000 g. En el modelo está claro entonces del 78 al 84 % del plasma si las células se pegan de 15 en 15, y del 39 al 63 % si cada una se hunde sola.",
+        "left_out": "No está en el modelo: que a 14 cm de distancia el tirón es un 29 % más débil arriba en la sangre y un 29 % más fuerte en el fondo que en el medio; el arranque y el frenado; los grupos que crecen o se deshacen; la pared del tubo. La ley del apiñamiento vale para esferas duras. Los glóbulos rojos son blandos y se dejan apretar más. Por eso una centrífuga real seguramente exprime el último resto de plasma más rápido que el modelo."
+      }
+    },
+    "checks": {
+      "cases": {
+        "centrifuge": {
+          "rcf": {
+            "title": "3000 vueltas tiran con 1409 g",
+            "setting": "A 14 cm del eje, 3000 rpm.",
+            "reads": "La regla práctica para el tirón, con la distancia en milímetros.",
+            "why": "Comprueba el tirón hacia fuera. La regla práctica está redondeada."
+          },
+          "lone": {
+            "title": "Una célula sola: 0,459 µm/s",
+            "setting": "Centrífuga parada, cada célula sola.",
+            "reads": "Una esfera con el volumen de un glóbulo rojo, con la corrección por la forma plana.",
+            "why": "Comprueba densidades, viscosidad y tamaño con la tabla de la fuente."
+          },
+          "crowd": {
+            "title": "40 veces más despacio en el apiñamiento",
+            "setting": "55 % de células.",
+            "reads": "Cuánto más rápido se hundiría una célula sola.",
+            "why": "Comprueba la ley del apiñamiento. La fuente redondea 41 a 40."
+          },
+          "clump": {
+            "title": "15 células se hunden 6,1 veces más rápido",
+            "setting": "Grupos de 15 células.",
+            "reads": "Un grupo frente a una célula sola.",
+            "why": "Comprueba cómo cuenta el tamaño. La fuente va al revés, de la proporción 6,1 a unas 15 células."
+          },
+          "volume": {
+            "title": "No se pierde ninguna célula",
+            "setting": "Tras 10 minutos a 3000 rpm.",
+            "reads": "Todas las células del fondo al borde, como altura sin plasma entre ellas.",
+            "why": "Comprueba las capas del tubo: juntas deben contener tantas células como al mezclar.",
+            "step": "La parte de células se suma a lo largo de la altura. No entra ni sale nada, así que queda el 45 % de 80 mm."
+          },
+          "minutes": {
+            "title": "10 minutos son 9,8 días",
+            "setting": "3000 rpm, 14 cm.",
+            "reads": "Cuánto necesita la gradilla para lo mismo.",
+            "why": "Comprueba que solo cuenta tirón por tiempo.",
+            "step": "La velocidad crece en la misma medida que el tirón. El de la Tierra y el de fuera forman un ángulo recto, de ahí la raíz."
+          }
+        }
+      },
+      "symbols": {
+        "centrifuge_rcf": "tirón hacia fuera como múltiplo del de la Tierra",
+        "centrifuge_r": "distancia al eje",
+        "centrifuge_Nr": "vueltas por minuto",
+        "centrifuge_v": "velocidad a solas",
+        "centrifuge_rhoc": "densidad de los glóbulos rojos, 1095",
+        "centrifuge_rhop": "densidad del plasma, 1045",
+        "centrifuge_g": "gravedad de la Tierra, 9,81",
+        "centrifuge_R": "radio de una esfera con el volumen de la célula",
+        "centrifuge_eta": "viscosidad del plasma, 0,00165",
+        "centrifuge_f": "corrección por la forma plana, 1,111",
+        "centrifuge_w": "velocidad en el apiñamiento",
+        "centrifuge_phi": "parte del volumen que son células",
+        "centrifuge_vN": "velocidad del grupo",
+        "centrifuge_v1": "velocidad de una célula",
+        "centrifuge_N": "células del grupo",
+        "centrifuge_x": "altura sobre el fondo",
+        "centrifuge_h": "altura del borde del plasma",
+        "centrifuge_phi0": "parte de células al mezclar",
+        "centrifuge_H": "altura de la sangre",
+        "centrifuge_t1": "tiempo en la gradilla",
+        "centrifuge_t": "tiempo en la centrífuga"
+      }
+    }
+  }
+}

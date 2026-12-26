@@ -1,0 +1,150 @@
+{
+  "experiments": {
+    "tidalpower": {
+      "view_scene": "Un barrage en coupe, la mer à gauche, le bassin à droite ; dans le barrage, une vanne en haut et une turbine en bas",
+      "view_course": "Une marée, de pleine mer à pleine mer : les niveaux de la mer et du bassin et la puissance",
+      "view_waits": "L’électricité d’un reflux selon l’attente, pour deux marées de hauteur différente",
+      "view": {
+        "since": "{{hours}} h après la pleine mer",
+        "sea": "Mer",
+        "basin": "Bassin"
+      },
+      "chart": {
+        "sea": "Mer (m)",
+        "basin": "Bassin (m)",
+        "power": "Puissance (MW)",
+        "hours": "Heures après la pleine mer",
+        "tide": "Marnage {{range}} m",
+        "given": "Électricité d’un reflux (MWh)",
+        "along": "Attente après la pleine mer (h)"
+      },
+      "at": {
+        "dam": "Un barrage ferme une baie. Le flux la remplit par des vannes ouvertes. À la pleine mer, les vannes se ferment et dehors la mer descend. Dedans, l’eau reste haute jusqu’à ce qu’on la laisse sortir par des turbines. Le modèle se trouve depuis 1966 sur la Rance, en Bretagne : 24 turbines, 240 MW en tout.",
+        "page": "Sur cette page, c’est vous qui ouvrez les turbines. Quel est le meilleur moment ?"
+      },
+      "play": {
+        "title": "Attendre le bon moment",
+        "hint": "Commencez à la pleine mer. Dès que tout est fermé, vous pouvez ouvrir les turbines à la main ; sinon, elles s’ouvrent après l’attente réglée.",
+        "caption": "Les hauteurs de la mer et du bassin sont à l’échelle, le reste est schématique. Une marée dure ici 24 secondes au lieu de 12 heures et 25 minutes.",
+        "course_caption": "Une marée avec l’attente réglée. Les hauteurs se comptent à partir du milieu entre pleine et basse mer ; le trait vertical marque le moment de l’image ci-dessus.",
+        "open": "Ouvrir",
+        "wait": "Attente après la pleine mer",
+        "wait_hint": "Pendant ce temps, les turbines restent fermées.",
+        "range": "Marnage",
+        "range_hint": "La différence de hauteur de la mer entre pleine et basse mer. Sur la Rance, 8 m en moyenne et 13,5 m au plus.",
+        "area": "Surface du bassin",
+        "area_hint": "Le bassin de la Rance mesure 22 km² quand il est plein et se rétrécit vers le bas. Un bassin aux parois verticales contient autant avec 13,6 km².",
+        "turbines": "Turbines",
+        "turbines_hint": "Chacune fournit au plus 10 MW. Avec plus de turbines, le bassin se vide plus vite, et il vaut la peine d’attendre plus longtemps.",
+        "tide": "Électricité d’un reflux",
+        "share": "Part du possible",
+        "best": "Meilleure attente",
+        "best_tide": "Électricité avec la meilleure attente",
+        "opened": "Chute à l’ouverture",
+        "ran": "Turbines en marche",
+        "mean": "Puissance moyenne",
+        "year": "Sur un an de telles marées",
+        "status": {
+          "top": "C’est la pleine mer. Les vannes restent ouvertes jusqu’à ce que la mer passe sous le niveau du bassin.",
+          "hold": "Tout est fermé, la mer descend. Elle est {{head}} m plus bas que le bassin.",
+          "run": "L’eau tombe de {{head}} m à travers les turbines : {{power}} MW.",
+          "fill": "Le flux remplit le bassin. Le dernier reflux a donné {{given}} MWh d’électricité."
+        }
+      },
+      "model": {
+        "intro": "Une eau haute peut fournir du travail en tombant. Une usine marémotrice retient la pleine mer jusqu’à ce que la mer, à côté, soit assez basse.",
+        "energy": "C’est l’énergie d’un bassin plein qui se viderait d’un coup à basse mer. Le marnage compte deux fois : il fixe combien d’eau tombe et de quelle hauteur. Pendant la vidange, la chute diminue, en moyenne de moitié, d’où le facteur ½. Avec les valeurs du début de la page, cela fait 1216 MWh.",
+        "power": "La puissance est le débit d’eau multiplié par la chute. Il faut donc les deux à la fois : beaucoup d’eau et une différence de hauteur. Dans le modèle, un dixième se perd.",
+        "turbines": "Comme à travers toute ouverture, plus la chute est grande, plus il passe d’eau. Dès 4,0 m, chaque turbine fournit ses 10 MW. Si l’eau est encore plus haute, on en laisse passer moins et la puissance reste la même.",
+        "basin": "Ce qui passe par les turbines manque au bassin : son niveau baisse. Plus le bassin est grand, plus c’est lent."
+      },
+      "computed": {
+        "steps": "L’ordinateur découpe une marée en 720 pas de 62 s. À chaque pas, il compare la mer et le bassin, laisse couler l’eau et additionne l’électricité. Il calcule autant de marées qu’il en faut pour que chacune ressemble à la précédente.",
+        "sea": "Dans le modèle, la mer monte et descend comme un cosinus, au rythme de la Lune : une pleine mer toutes les 12 h 25 min.",
+        "filling": "Quand la mer est plus haute, H est négatif et l’eau entre par les vannes et les turbines ouvertes. Dans le modèle, cela ne donne pas d’électricité.",
+        "rance": "Les turbines, les vannes et le contenu du bassin sont ceux de la Rance. Avec 3 h d’attente, le modèle donne 539 GWh par an, la vraie usine environ 500 GWh. Avec la meilleure attente du modèle, 3,7 h, ce serait 608 GWh, nettement trop. Une telle proximité tient donc en partie à la chance, car le modèle néglige des choses qui donnent plus d’électricité et d’autres qui en donnent moins.",
+        "left_out": "Ne sont pas calculés : le turbinage au flux et le pompage, qui existent sur la Rance ; les vives-eaux et les mortes-eaux ; le fleuve ; les arrêts pour réparation ; le fait que de vraies turbines travaillent moins bien sous une faible chute et s’arrêtent avant ; et le fait que le barrage peut changer la marée au-dehors."
+      },
+      "sweet": {
+        "answer": "Le secret, c’est la patience. Si l’on ouvre dès la pleine mer, l’eau s’en va avec peu de chute, dans le modèle jamais plus de 2,7 m : 454 MWh. Si l’on attend six heures, la chute est de près de 8 m, mais le flux revient avant que le bassin soit vide : 616 MWh. Le meilleur est entre les deux : dans ce modèle, 3,7 h et 862 MWh.",
+        "caption": "Un bassin, deux marées. Le point marque la meilleure attente.",
+        "square": "Avec un marnage deux fois plus petit, le bassin ne contient qu’un quart de l’énergie, 304 au lieu de 1216 MWh. C’est pourquoi conviennent surtout les côtes où la mer monte et descend beaucoup. À 4 m, mieux vaut attendre plus longtemps, 5,0 h : peu d’eau est vite sortie, et chaque mètre de chute compte.",
+        "clock": "Ce courant est ponctuel, mais pas à notre montre : il vient à chaque reflux, deux fois en un peu plus d’un jour, et chaque jour environ 50 minutes plus tard. Entre-temps, un bassin seul ne donne rien.",
+        "real": "L’usine de la Rance sait faire plus : elle tourne aussi au flux, et elle pompe parfois dans le bassin de l’eau qui tombera ensuite de plus haut qu’on ne l’a élevée. Ce courant a pourtant son prix : la vase se dépose derrière le barrage, et les lançons et les plies ont disparu, tandis que les bars et les seiches sont revenus.",
+        "tides": "Pourquoi la mer monte deux fois par jour :",
+        "fundy": "Pourquoi elle monte si haut à certains endroits :",
+        "reservoir": "Comment garder l’électricité jusqu’à ce qu’on en ait besoin :"
+      },
+      "symbols": {
+        "W": "énergie du bassin plein",
+        "rho": "masse volumique de l’eau de mer, 1025 kg/m³",
+        "g": "accélération de la pesanteur, 9,81 m/s²",
+        "A": "surface du bassin",
+        "R": "marnage",
+        "H": "chute : bassin moins mer",
+        "t": "temps après la pleine mer",
+        "T": "temps de pleine mer à pleine mer, 12,42 h",
+        "P": "puissance",
+        "eta": "part qui devient de l’électricité, 0,9",
+        "Q": "eau qui sort par seconde",
+        "Q0": "débit maximal de toutes les turbines, 275 m³/s chacune",
+        "H0": "chute à partir de laquelle les turbines tournent à pleine puissance, 4,0 m",
+        "z": "niveau du bassin",
+        "zsea": "niveau de la mer au-dessus du milieu de la marée",
+        "k": "débit des vannes pour 1 m de différence, 4293 m³/s"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tidalpower": {
+          "basin": {
+            "title": "Bassin de 9 km² : 4,5 billions de joules",
+            "setting": "Marnage 10 m, bassin 9 km².",
+            "reads": "L’énergie du bassin plein, vidé à basse mer.",
+            "why": "Vérifie la formule sur un exemple résolu. La source arrondit à deux chiffres."
+          },
+          "pool": {
+            "title": "Un bassin de marée : 1,8 watt par mètre carré",
+            "setting": "Marnage 4 m, sans pertes, au reflux seulement.",
+            "reads": "L’énergie du bassin plein, répartie sur la surface et la durée d’une marée.",
+            "why": "Une seconde démonstration, indépendante. Un physicien trouve 3,6 W/m² pour le flux et le reflux ensemble, la moitié pour le reflux seul. Il compte avec de l’eau douce et des marées de 12 h."
+          },
+          "year": {
+            "title": "Un an sur la Rance : 500 GWh",
+            "setting": "Les valeurs du début de la page.",
+            "reads": "L’électricité d’une année de marées toutes pareilles.",
+            "why": "Compare tout le modèle à une vraie usine. Il donne 539 GWh, 8 % de plus. Avec la meilleure attente du modèle, 3,7 h, ce serait 608 GWh, 22 % de trop. Cette proximité tient donc en partie à la chance : le modèle ne pompe pas et ne tourne qu’au reflux, mais il ne s’arrête jamais non plus."
+          },
+          "ebb": {
+            "title": "Une baie d’Australie : 61 % au reflux",
+            "setting": "Marnage 6,71 m, 4 h d’attente, 24 turbines pour 6,5 km².",
+            "reads": "L’électricité comme part de l’énergie du bassin plein.",
+            "why": "Compare avec une étude qui calcule une année entière de vraies marées. Elle trouve 30,37 % de l’énergie du flux et du reflux ensemble, soit 61 % de celle du reflux seul. Le modèle donne 71 % : ses turbines sont différentes et ses marées toujours les mêmes."
+          },
+          "head": {
+            "title": "Après trois heures : 3,79 m de chute",
+            "setting": "Marnage 8 m, 3 h d’attente.",
+            "reads": "La différence de hauteur à l’ouverture des turbines.",
+            "why": "Vérifie séparément la mer et l’attente. Dans le modèle, les vannes se ferment 6 minutes après la pleine mer, quelques millimètres plus bas.",
+            "step": "La source donne la durée de la marée. Si la mer descend comme un cosinus et que le bassin reste à la pleine mer, la chute est la moitié du marnage fois un moins le cosinus."
+          }
+        }
+      },
+      "symbols": {
+        "tidalpower_W": "énergie du bassin plein",
+        "tidalpower_rho": "masse volumique de l’eau de mer, 1025 kg/m³",
+        "tidalpower_g": "accélération de la pesanteur, 9,81 m/s²",
+        "tidalpower_A": "surface du bassin",
+        "tidalpower_R": "marnage",
+        "tidalpower_H": "chute : bassin moins mer",
+        "tidalpower_t": "temps après la pleine mer",
+        "tidalpower_T": "temps de pleine mer à pleine mer, 12,42 h",
+        "tidalpower_p": "puissance moyenne par mètre carré de bassin",
+        "tidalpower_E": "électricité d’un reflux",
+        "tidalpower_Ea": "électricité d’une année",
+        "tidalpower_Ta": "une année, 8766 h",
+        "tidalpower_s": "part du possible"
+      }
+    }
+  }
+}

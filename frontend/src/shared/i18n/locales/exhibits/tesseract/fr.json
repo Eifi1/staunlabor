@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "tesseract": {
+      "view_shadow": "L’ombre du cube à quatre dimensions : 16 sommets et 32 arêtes dans l’espace, deux de ses huit cubes en couleur, A et B",
+      "view_sheet": "Un cube ordinaire sous la même lumière et son ombre plate sur une feuille",
+      "view_trick": "La taille des ombres de A et de B sur un demi-tour : A commence grande, passe par zéro à 70,5° et finit petite ; B fait l’inverse",
+      "at": {
+        "shadow": "Sous une lampe, un cube en fil de fer jette une ombre plate sur la table : un carré dans un carré. Un cube qui aurait une direction de plus que nos trois jetterait son ombre dans l’espace : un cube dans un cube.",
+        "here": "Personne ne possède un tel corps, mais on peut calculer avec lui comme avec un cube ordinaire. Ici, vous le tournez sous la lampe et vous faites le tour de son ombre. Deux de ses huit cubes sont en couleur et s’appellent A et B."
+      },
+      "play": {
+        "title": "Tourner le corps sous la lampe",
+        "hint": "Tournez le corps et regardez A : le cube extérieur devient le cube intérieur. « A plat » s’arrête au moment où son ombre n’a pas de volume.",
+        "start": "Tourner",
+        "flatten": "A plat",
+        "pose": "Sous la lampe se trouve",
+        "poses": {
+          "cell": "un cube",
+          "face": "une face",
+          "edge": "une arête",
+          "corner": "un sommet"
+        },
+        "light": "Lumière",
+        "lights": {
+          "lamp": "Lampe",
+          "sun": "Soleil"
+        },
+        "turn": "Rotation",
+        "turn_hint": "Tourne le corps dans le plan de x et de w, la quatrième direction. y et z restent comme ils sont.",
+        "second": "Deuxième rotation",
+        "second_hint": "Tourne ensuite dans le plan de y et de w.",
+        "third": "Troisième rotation",
+        "third_hint": "Tourne enfin dans le plan de z et de w. Le cube ordinaire n’a pas cette rotation.",
+        "lamp": "Distance de la lampe en arêtes",
+        "lamp_hint": "Mesurée depuis le milieu du corps. Plus la lampe est proche, plus le cube intérieur est petit au départ par rapport au cube extérieur.",
+        "yaw": "Faire le tour de l’ombre",
+        "yaw_hint": "Ne tourne que votre regard. Rien ne change dans l’ombre.",
+        "caption_shadow": "L’ombre est un solide dans l’espace, vu ici de côté. Les arêtes épaisses sont celles de A et de B, les fines relient les deux.",
+        "caption_sheet": "La même chose avec une direction de moins : un cube ordinaire sous la même lumière et son ombre plate. A et B sont ici deux de ses faces.",
+        "a_tile": "Ombre de A (le cube lui-même : 1)",
+        "b_tile": "Ombre de B (le cube lui-même : 1)",
+        "whole_tile": "Ombre entière",
+        "facing_tile": "Cubes tournés vers la lumière, sur 8",
+        "status": {
+          "a_outside": "A est à l’extérieur, B est logé dedans. Leurs ombres ont pour volume {{a}} et {{b}}, bien que les deux cubes soient de même taille : B est seulement plus loin de la lampe.",
+          "b_outside": "Maintenant B est à l’extérieur et A est logé dedans. A n’a plus qu’un volume de {{a}}, B a {{b}}. A est retourné comme un gant : la gauche et la droite sont échangées.",
+          "flat_a": "L’ombre de A est plate : la lampe se trouve dans l’espace même de A. Un peu plus loin, elle est sa propre image dans un miroir.",
+          "flat_b": "L’ombre de B est plate : la lampe se trouve dans l’espace même de B. Un peu plus loin, elle est sa propre image dans un miroir.",
+          "a_front": "A est tourné vers la lampe, B lui tourne le dos. Leurs ombres ont pour volume {{a}} et {{b}}.",
+          "b_front": "B est tourné vers la lampe, A lui tourne le dos. Les ombres de A et de B ont pour volume {{a}} et {{b}}.",
+          "aside": "A et B tournent tous deux le dos à la lampe. Leurs ombres ont pour volume {{a}} et {{b}} ; ce sont d’autres cubes qui sont maintenant tournés vers la lampe.",
+          "sun_same": "Au soleil, les ombres de A et de B se recouvrent exactement, toutes deux avec un volume de {{a}}. On ne voit pas quel cube est le plus proche du soleil.",
+          "sun_apart": "Au soleil, les ombres de A et de B sont de même taille, avec un volume de {{a}}, mais décalées.",
+          "sun_flat": "La lumière du soleil passe exactement le long de A et de B. Les deux ombres sont plates."
+        }
+      },
+      "model": {
+        "body": "Un segment déplacé de côté donne un carré. Un carré déplacé de côté donne un cube. Déplacez encore une fois le cube, à angle droit des trois directions, et vous obtenez le cube à quatre dimensions, le tesseract. Sa quatrième direction w est ici une direction de l’espace, pas le temps.",
+        "count": "Voilà combien de parties de dimension m possède un cube de dimension n. Pour n = 4, ce sont 16 sommets, 32 arêtes, 24 carrés et 8 cubes.",
+        "turning": "Dans notre espace, un corps tourne autour d’un axe, et tout se déplace dans des plans perpendiculaires. En quatre dimensions, une rotation simple ne laisse pas immobile un axe, mais un plan entier.",
+        "turn": "La première rotation mélange x et w. y et z restent comme ils sont. De même, la deuxième mélange y avec w, et la troisième z avec w.",
+        "light": "La lampe se trouve au-dessus du milieu du corps dans la direction w. L’ombre tombe dans l’espace qui passe par le milieu, là où w est nul. Si cet espace était plus bas, l’ombre serait seulement plus grande. Toutes les longueurs sont mesurées en arêtes du cube.",
+        "shadow": "Triangles semblables : un sommet plus proche de la lampe se retrouve plus à l’extérieur dans l’ombre.",
+        "nested": "Au départ, A est une demi-arête au-dessus du milieu, B une demi-arête au-dessous. Avec la lampe à 1,5 arête, l’arête du cube intérieur est deux fois plus courte que celle du cube extérieur.",
+        "inside_out": "Les six autres cubes sont au départ six troncs de pyramide entre le grand et le petit. En réalité, eux aussi sont tous des cubes égaux. Quand le corps tourne, l’ombre de A devient d’abord plate, puis un tel tronc, et enfin le cube intérieur.",
+        "flat": "À cette rotation, la lampe se trouve exactement dans l’espace de A, comme un œil qui voit une feuille de papier par la tranche. Pour D = 1,5, cela fait 70,5°. La formule vaut quand la deuxième et la troisième rotation sont nulles."
+      },
+      "computed": {
+        "solved": "La page calcule avec des formules toutes faites, sans pas de temps. Elle tourne 16 sommets, trouve leurs ombres et trace les 32 arêtes entre elles. L’ombre de chacun des huit cubes est découpée en six tétraèdres, qui donnent son volume. Les cubes tournés vers la lumière remplissent l’ombre entière exactement une fois.",
+        "sun": "Au soleil, le volume de l’ombre entière devient aussi simple que cela. Chaque terme est l’ombre d’une paire de cubes opposés.",
+        "bodies": "Avec un cube vers le soleil, l’ombre est elle-même un cube de volume 1. Avec une face, c’est un pavé de 1,41, avec une arête un prisme hexagonal de 1,73. Avec un sommet, c’est un dodécaèdre rhombique de 2, et au soleil c’est la plus grande.",
+        "left_out": "On laisse de côté ce qu’a une vraie lampe : sa taille, sa luminosité et les bords flous. Que la lumière irait tout droit aussi en quatre dimensions est une hypothèse. La page montre de la géométrie, pas un corps que quelqu’un pourrait construire."
+      },
+      "sweet": {
+        "answer": "Le corps lui-même, personne ne peut le voir, mais son ombre, si. Au départ, c’est un petit cube dans un grand, reliés sommet à sommet. Il y a là huit cubes de même taille. S’ils paraissent inégaux et de travers, cela vient seulement de la projection de l’ombre.",
+        "sheet": "Le cube ordinaire en montre l’exemple. Dans son ombre aussi, un petit carré se trouve dans un grand. Mais le petit appartient à une face de même taille, plus éloignée de la lampe. Dans cette ombre, « dedans » veut dire « plus loin ». Après un demi-tour, les deux ont échangé leur place.",
+        "flat": "Rien ne se déchire pendant l’échange. L’ombre de A devient de plus en plus mince, elle est un instant tout à fait plate, puis se rouvre de l’autre côté comme sa propre image dans un miroir. Un gant droit deviendrait un gant gauche. Le corps lui-même reste rigide.",
+        "screen": "À l’écran, d’ailleurs, vous voyez l’ombre aplatie une fois de plus. C’est pourquoi il est utile d’en faire le tour.",
+        "necker_link": "Douze lignes plates, elles aussi, ne disent pas ce qui est devant et ce qui est derrière :",
+        "rupert_link": "Ce que révèlent encore les ombres d’un cube ordinaire :"
+      },
+      "trick": {
+        "size": "Ombre (le cube lui-même : 1)",
+        "turn": "Rotation",
+        "away": "dos à la lampe",
+        "flat": "{{name}} plat : {{deg}}°",
+        "caption": "La lampe est à 1,5 arête. Là où une courbe passe par zéro, l’ombre se retourne comme un gant. Au-dessous de zéro, le volume est compté négativement."
+      },
+      "symbols": {
+        "E": "nombre de parties",
+        "n": "dimension du cube",
+        "m": "dimension des parties comptées : 0 pour les sommets, 1 pour les arêtes, 2 pour les faces, 3 pour les cubes",
+        "x": "position dans la première direction, en arêtes",
+        "w": "position dans la quatrième direction, vers la lampe, en arêtes",
+        "turned": "les mêmes positions après la rotation",
+        "alpha": "angle de la première rotation",
+        "XYZ": "position de l’ombre, en arêtes",
+        "xyz": "position dans nos trois directions, en arêtes",
+        "D": "distance de la lampe au milieu, en arêtes",
+        "k": "arête du cube intérieur divisée par celle du cube extérieur",
+        "V": "volume de l’ombre entière ; le cube lui-même a 1",
+        "u": "part de la direction du soleil le long de chacune des quatre directions d’arête ; sa longueur est 1"
+      }
+    },
+    "checks": {
+      "cases": {
+        "tesseract": {
+          "edges": {
+            "title": "32 arêtes",
+            "setting": "Le corps non tourné.",
+            "reads": "2 puissance 3, fois 4.",
+            "why": "Vérifie que la page dessine une fois chaque arête du corps."
+          },
+          "nested": {
+            "title": "Un cube dans un cube",
+            "setting": "Sans rotation, lampe à 1,5 arête.",
+            "reads": "Le rapport des deux arêtes, au cube.",
+            "why": "Vérifie l’ombre de B par rapport à celle de A : un huitième, 0,125.",
+            "step": "Triangles semblables : l’ombre grandit dans la mesure où la distance à la lampe diminue. A en est à 1 arête, B à 2 arêtes. L’arête intérieure est donc deux fois plus courte, et le volume est un huitième."
+          },
+          "frustum": {
+            "title": "Un tronc après un quart de tour",
+            "setting": "Première rotation 90°, lampe à 1,5 arête.",
+            "reads": "Le volume d’un tronc de pyramide à base carrée.",
+            "why": "Vérifie l’un des six cubes entre le grand et le petit : 0,492.",
+            "step": "Après un quart de tour, A est là où se trouvait au départ l’un des six cubes latéraux. Le grand cube a pour arête 1,5, le petit 0,75. Le tronc entre eux a pour hauteur la moitié de leur différence, 0,375."
+          },
+          "flat": {
+            "title": "Une ombre plate",
+            "setting": "Première rotation 70,53°, lampe à 1,5 arête.",
+            "reads": "Si la lampe se trouve dans l’espace de A, son ombre n’a pas de volume.",
+            "why": "Vérifie le moment où A se retourne : le volume est 0.",
+            "step": "L’espace de A est à une demi-arête du milieu. La lampe s’y trouve quand sa distance, mesurée le long de la perpendiculaire à cet espace, est aussi d’une demi-arête. À 1,5, le cosinus doit donc valoir un tiers."
+          },
+          "cellfirst": {
+            "title": "Un cube vers le soleil",
+            "setting": "Sans rotation, au soleil.",
+            "reads": "L’ombre est un cube d’arête 1.",
+            "why": "Vérifie l’enveloppe que nomme la source : un cube de volume 1."
+          },
+          "cornerfirst": {
+            "title": "Un sommet vers le soleil",
+            "setting": "Rotations 45°, 35,26° et 30°, au soleil.",
+            "reads": "Le volume d’un dodécaèdre rhombique dont les arêtes sont des arêtes raccourcies du cube.",
+            "why": "Vérifie la plus grande ombre au soleil : 2.",
+            "step": "Les sources donnent la forme et son volume. Avec un sommet vers le soleil, toutes les arêtes sont également inclinées par rapport à la lumière, chacune avec le cosinus ½. L’ombre de chacune a donc pour longueur √(1 − ¼) = 0,866."
+          }
+        }
+      },
+      "symbols": {
+        "tesseract_E": "nombre d’arêtes",
+        "tesseract_n": "dimension du corps, ici 4",
+        "tesseract_m": "dimension d’une arête, 1",
+        "tesseract_D": "distance de la lampe au milieu, en arêtes",
+        "tesseract_q": "volume de l’ombre de B divisé par celui de l’ombre de A",
+        "tesseract_V": "volume de l’ombre entière",
+        "tesseract_VA": "volume de l’ombre de A",
+        "tesseract_a": "arête de la grande face du tronc",
+        "tesseract_b": "arête de la petite face du tronc",
+        "tesseract_h": "hauteur du tronc",
+        "tesseract_s": "arête du dodécaèdre rhombique",
+        "tesseract_alpha": "angle de la première rotation"
+      }
+    }
+  }
+}

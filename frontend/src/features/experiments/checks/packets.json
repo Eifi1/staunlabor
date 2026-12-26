@@ -1,0 +1,134 @@
+[
+ {
+  "key": "one_by_one",
+  "unit": "ms",
+  "expected": 6750.0,
+  "measured": 6750.0,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "loss_percent": 0.0,
+   "most": 1.0,
+   "seed": 4.0,
+   "cut": ""
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “TCP tuning”, §Window size",
+    "url": "https://en.wikipedia.org/wiki/TCP_tuning",
+    "quote": "Because TCP transmits data up to the window size before waiting for the acknowledgements, the full bandwidth of the network may not always get used. The limitation caused by window size can be calculated as follows: Throughput ≤ RWIN/RTT"
+   }
+  ]
+ },
+ {
+  "key": "doubling",
+  "unit": "",
+  "expected": 16.0,
+  "measured": 16.0,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "loss_percent": 0.0,
+   "most": 64.0,
+   "seed": 4.0,
+   "cut": ""
+  },
+  "sources": [
+   {
+    "cite": "M. Allman, V. Paxson, E. Blanton, “TCP Congestion Control”, RFC 5681, 2009, §3.1",
+    "url": "https://www.rfc-editor.org/rfc/rfc5681.txt",
+    "quote": "During slow start, a TCP increments cwnd by at most SMSS bytes for each ACK received that cumulatively acknowledges new data."
+   }
+  ]
+ },
+ {
+  "key": "halving",
+  "unit": "",
+  "expected": 15.5,
+  "measured": 15.5,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "loss_percent": 2.0,
+   "most": 64.0,
+   "seed": 4.0,
+   "cut": ""
+  },
+  "sources": [
+   {
+    "cite": "M. Allman, V. Paxson, E. Blanton, “TCP Congestion Control”, RFC 5681, 2009, §3.1",
+    "url": "https://www.rfc-editor.org/rfc/rfc5681.txt",
+    "quote": "ssthresh = max (FlightSize / 2, 2*SMSS) … where, as discussed above, FlightSize is the amount of outstanding data in the network."
+   }
+  ]
+ },
+ {
+  "key": "backoff",
+  "unit": "ms",
+  "expected": 700.0,
+  "measured": 700.0,
+  "deviation": 0.0,
+  "tolerance": 1e-09,
+  "derived": false,
+  "setting": {
+   "loss_percent": 2.0,
+   "most": 64.0,
+   "seed": 4.0,
+   "cut": "1 2"
+  },
+  "sources": [
+   {
+    "cite": "V. Paxson, M. Allman, J. Chu, M. Sargent, “Computing TCP's Retransmission Timer”, RFC 6298, 2011, §5",
+    "url": "https://www.rfc-editor.org/rfc/rfc6298.txt",
+    "quote": "The host MUST set RTO <- RTO * 2 (\"back off the timer\")."
+   }
+  ]
+ },
+ {
+  "key": "in_pieces",
+  "unit": "",
+  "expected": 146.93877551,
+  "measured": 146.93877551,
+  "deviation": 1.93425522512e-16,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "loss_percent": 2.0,
+   "most": 64.0,
+   "seed": 4.0,
+   "cut": ""
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Geometric distribution”",
+    "url": "https://en.wikipedia.org/wiki/Geometric_distribution",
+    "quote": "Its probability mass function depends on its parameterization and support. When supported on ℕ, the probability mass function is P(X=k)=(1−p)^(k−1) p where k=1,2,3,… is the number of trials and p is the probability of success in each trial."
+   }
+  ]
+ },
+ {
+  "key": "whole",
+  "unit": "",
+  "expected": 2641.23833724,
+  "measured": 2641.23833724,
+  "deviation": 5.33733274984e-15,
+  "tolerance": 1e-09,
+  "derived": true,
+  "setting": {
+   "loss_percent": 2.0,
+   "most": 64.0,
+   "seed": 4.0,
+   "cut": ""
+  },
+  "sources": [
+   {
+    "cite": "Wikipedia, “Geometric distribution”",
+    "url": "https://en.wikipedia.org/wiki/Geometric_distribution",
+    "quote": "Its probability mass function depends on its parameterization and support. When supported on ℕ, the probability mass function is P(X=k)=(1−p)^(k−1) p where k=1,2,3,… is the number of trials and p is the probability of success in each trial."
+   }
+  ]
+ }
+]

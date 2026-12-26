@@ -1,0 +1,182 @@
+{
+  "experiments": {
+    "retainingwall": {
+      "at": {
+        "wall": "Un muro al pie de un jardín contiene el suelo que tiene detrás. Durante años no se mueve. Luego llueve mucho tiempo, y el muro resbala hacia delante o vuelca. El suelo sigue siendo el mismo. ¿Qué empuja ahora?",
+        "page": "Aquí se ve un muro de hormigón en corte, con el suelo a su izquierda. Haga que llueva: el agua llena los poros detrás del muro. Abra después los agujeros del pie e inténtelo otra vez. La altura, el pie y el suelo los ajusta usted.",
+        "no_guide": "Esta página no puede decir si un muro real aguanta: calcula uno muy simplificado."
+      },
+      "view_scene": "Corte de un muro con suelo y agua detrás; encima, dos barras para el empuje y para la sujeción en el pie",
+      "view_factor": "Sujeción dividida por empuje según la altura del agua: las dos curvas, contra el deslizamiento y contra el vuelco, bajan; por debajo de uno el muro cede",
+      "view_push": "Tres barras para el empuje sobre el muro: sin agua, con un suelo solo más pesado y con agua hasta arriba",
+      "scene": {
+        "push": "Empuje: {{kn}} kN",
+        "hold": "Sujeción al pie: {{kn}} kN",
+        "tip": "Sujeción contra el vuelco: {{factor}} veces",
+        "level": "Agua: {{level}} m",
+        "metre": "1 m"
+      },
+      "chart": {
+        "up": "Sujeción dividida por empuje",
+        "slide": "contra el deslizamiento",
+        "tip": "contra el vuelco",
+        "even": "1: por debajo, el muro cede",
+        "water": "Agua detrás del muro, m",
+        "caption": "El punto es el momento actual, en la más baja de las dos curvas. Los valores superiores a 3 no se dibujan.",
+        "drained": "sin agua: {{kn}} kN",
+        "heavier": "si el suelo solo pesara más: {{kn}} kN",
+        "soaked": "agua hasta arriba: {{kn}} kN",
+        "by_soil": "de los granos",
+        "by_water": "del agua"
+      },
+      "play": {
+        "title": "Lluvia detrás del muro",
+        "hint": "Haga que llueva o mueva el control «Agua detrás del muro».",
+        "holes": "Agujeros en el pie",
+        "holes_closed": "cerrados",
+        "holes_open": "abiertos",
+        "enough": "Pie bastante ancho",
+        "caption": "El muro y el suelo están dibujados a la misma escala; las fuerzas valen para un metro de muro. En naranja empujan los granos, en azul el agua; cuanto más ancha la superficie, más fuerte. La página no calcula con qué rapidez sube el agua ni cómo se mueve luego el muro.",
+        "water": "Agua detrás del muro",
+        "water_hint": "Hasta esta altura están llenos los poros. Con los agujeros abiertos, el agua se queda a la altura de ellos, 0,1 m.",
+        "foot": "Anchura del pie",
+        "foot_hint": "Arriba el muro tiene siempre 0,4 m de grosor. Un pie más ancho lo hace más pesado.",
+        "height": "Altura del muro",
+        "height_hint": "Hasta la superficie del suelo que hay detrás.",
+        "friction": "Ángulo de rozamiento del suelo",
+        "friction_hint": "Cuanto mayor es, más se sujeta el suelo solo. La arena suelta tiene unos 30° a 35°.",
+        "density": "Densidad del suelo",
+        "density_hint": "Sin el agua que trae la lluvia. Lleno de agua son 0,2 t/m³ más.",
+        "grip": "Rozamiento en el pie",
+        "grip_hint": "Cuánto empuje retiene en el terreno cada unidad de peso. Para hormigón sobre arena gruesa y grava, un manual da de 0,55 a 0,60.",
+        "dry_tile": "empuje sin agua",
+        "full_tile": "empuje con agua hasta arriba",
+        "ratio_tile": "veces más empuje",
+        "critical_tile": "cede a partir de esta agua",
+        "critical_none": "aguanta incluso con agua hasta arriba",
+        "foot_holes_tile": "pie necesario con agujeros",
+        "foot_full_tile": "pie necesario sin agujeros",
+        "foot_none": "más ancho que 20 m",
+        "status": {
+          "holds": "Con {{level}} m de agua el muro aguanta: la sujeción es {{factor}} veces la necesaria.",
+          "drained": "El agua que aún llega sale por los agujeros.",
+          "even_full": "Aguantaría incluso con agua hasta arriba.",
+          "gave_slide": "Con {{level}} m de agua el muro ha resbalado hacia delante: el empuje era tan grande como el rozamiento en el pie.",
+          "gave_tip": "Con {{level}} m de agua el muro ha volcado sobre su borde delantero.",
+          "weak_slide": "Este muro resbala incluso sin agua: es demasiado ligero.",
+          "weak_tip": "Este muro vuelca incluso sin agua: su pie es demasiado estrecho."
+        }
+      },
+      "sweet": {
+        "answer": "Los granos rozan entre sí. Por eso el suelo se sujeta en gran parte solo, y con esta arena solo empuja contra el muro un tercio de su peso. El agua no conoce ese rozamiento: empuja hacia los lados tanto como hacia abajo, con todo su peso.",
+        "caption": "Su muro, tres veces. Las longitudes están a la misma escala.",
+        "weight": "¿No es que el suelo mojado simplemente pesa más? También, pero influye poco: un 11 % más de empuje en el muro del principio de la página. Dentro del agua, los granos incluso empujan menos, porque ella sostiene una parte de ellos: 6,5 en vez de 11,8 kN. Pero el agua misma empuja con 19,6 kN. En total son 2,2 veces más. Según el suelo que elija aquí, son de 1,8 a 3,5 veces.",
+        "half": "Para eso no hace falta que se llene. Sin agua, este muro sujeta 1,54 veces lo necesario, y resbala en cuanto el agua llega a la mitad, a 1,01 m. Volcar, volcaría más tarde; con un pie más estrecho sobre un terreno más áspero vuelca primero.",
+        "holes": "En este modelo ayudan dos caminos: más muro o menos agua. Contra el agua hasta arriba, el pie tendría que medir 2,78 m de ancho, más que la altura del muro. Con agujeros en el pie bastan 0,59 m, si no se deja margen. Por eso los muros de contención suelen tener pequeños agujeros, o grava y un tubo detrás.",
+        "honest": "Que a menudo la culpa es del agua lo muestra una recopilación de 320 muros dañados de otro tipo, en los que láminas o mallas de plástico sujetan el suelo: en el 63 % la causa fue el agua. Casi todos estaban mal proyectados o construidos.",
+        "link_sandpile": "Hasta qué pendiente se sostiene la arena sin ningún muro:"
+      },
+      "model": {
+        "intro": "Sobre un metro de muro empuja lo que hay detrás, con más fuerza cuanto más abajo. El muro aguanta solo por su peso: este lo aprieta contra el terreno y le da allí rozamiento.",
+        "share": "La parte de su peso con la que el suelo empuja hacia un lado en cuanto el muro cede un poco. A 30° es exactamente un tercio; a 40°, solo 0,22.",
+        "dry": "El empuje sin agua. Crece con el cuadrado de la altura: un muro el doble de alto debe soportar cuatro veces más.",
+        "water": "Si hay agua en los poros, se añade su presión. A la vez, el agua sostiene una parte de los granos, y esa parte ya no empuja.",
+        "wet": "Las dos cosas juntas: el empuje como sin agua y, además, el de un líquido algo más ligero que el agua.",
+        "numbers": "En el muro del principio de la página son 11,8 kN sin agua y 26,2 kN con agua hasta arriba. Por cada metro que deba subir hacen falta aquí 200 mm de agua. Si llueve menos, el resto tiene que llegar de la ladera.",
+        "slide": "La sujeción contra el deslizamiento: el rozamiento en el pie dividido por el empuje. Por debajo de 1 el muro resbala.",
+        "lift": "El agua también presiona bajo el pie y levanta un poco el muro; cuando ha llegado arriba, le quita 9,8 de sus 33,0 kN. Para un proyecto, el manual exige al menos 1,5 contra el deslizamiento. El muro del principio de la página lo cumple sin agua y con agujeros.",
+        "link_dam": "Un muro que solo tiene agua detrás:",
+        "link_landslide": "Lo que hace el agua con una ladera sin muro:"
+      },
+      "computed": {
+        "how": "La página calcula con fórmulas, sin pasos de tiempo. El nivel de agua con el que cede el muro y el pie necesario los halla dividiendo el intervalo por la mitad una y otra vez.",
+        "tip": "La sujeción contra el vuelco: con qué fuerza el peso hace girar el muro hacia atrás sobre su borde delantero, dividida por lo que lo tumba. Por debajo de 1 vuelca.",
+        "sources": "El empuje, la presión del agua, el rozamiento en el pie y el peso del hormigón están en un manual de la autoridad de carreteras de Estados Unidos, la FHWA; la densidad del suelo arenoso, en una lista de la TU Bergakademie Freiberg. Elegidos para esta página son las medidas del muro, los 0,2 t/m³ de agua en los poros y dos supuestos: la presión bajo el pie baja de manera uniforme hasta cero delante, y los agujeros tragan todo lo que llega.",
+        "left_out": "Se deja fuera: el suelo arcilloso o húmedo se pega y se sujeta aún mejor. El suelo también roza contra el propio muro y hay suelo delante de su pie. Un jardín en pendiente, la helada, las cargas y las raíces empujan además. En un terreno blando el borde delantero se hunde y el muro vuelca antes. Los agujeros atascados no ayudan."
+      },
+      "symbols": {
+        "K": "parte de su peso con la que el suelo empuja hacia un lado",
+        "phi": "ángulo de rozamiento del suelo",
+        "F": "empuje sobre un metro de muro",
+        "gamma": "peso del suelo sin agua, densidad por 9,81",
+        "H": "altura del muro",
+        "Gamma": "peso del líquido imaginado, aquí 7,2 kN/m³",
+        "h": "altura del agua detrás del muro",
+        "gammaw": "peso del agua, 9,81 kN/m³",
+        "s": "densidad que añade el agua en los poros, dividida por la del agua, 0,2",
+        "S": "sujeción contra el deslizamiento",
+        "mu": "rozamiento en el pie",
+        "W": "peso de un metro de muro",
+        "U": "empuje hacia arriba bajo el pie",
+        "b": "anchura del pie",
+        "T": "sujeción contra el vuelco",
+        "x": "distancia del centro de masa al borde delantero",
+        "M": "lo que hace girar el muro sobre su borde delantero"
+      }
+    },
+    "checks": {
+      "cases": {
+        "retainingwall": {
+          "share": {
+            "title": "Un tercio del peso empuja hacia un lado",
+            "setting": "Ángulo de rozamiento 30°.",
+            "reads": "El empuje sin agua: el peso por esta parte.",
+            "why": "Comprueba esa parte con la segunda forma de la fórmula, que figura al lado en el manual."
+          },
+          "pressure": {
+            "title": "Bajo doce pies de agua la presión es de 35,9 kPa",
+            "setting": "Muro de 3,66 m de alto, agua hasta arriba.",
+            "reads": "Presión del agua en el pie.",
+            "why": "Comprueba la presión del agua con un ejemplo del manual, 748,8 libras por pie cuadrado. La diferencia viene del peso redondeado del agua."
+          },
+          "double": {
+            "title": "Con agua el empuje es 2,22 veces mayor",
+            "setting": "Ángulo de rozamiento 30°, densidad 1,8 t/m³, lleno de agua 2,0 t/m³.",
+            "reads": "«veces más empuje».",
+            "why": "Comprueba que el agua sostiene los granos y a la vez empuja ella misma.",
+            "step": "Lleno de agua empujan un tercio de 2,0 − 1,0 y, además, toda el agua, 1,0; sin agua, un tercio de 1,8. Eso da 1,333 dividido por 0,6."
+          },
+          "slides": {
+            "title": "Sin agua el muro sujeta 1,54 veces",
+            "setting": "Muro de 2 m de alto, pie de 1 m, rozamiento en el pie 0,55.",
+            "reads": "Sujeción contra el deslizamiento, sin agua.",
+            "why": "Comprueba juntos el peso, el rozamiento y el empuje: 0,55 por 33,0 kN frente a 11,8 kN."
+          },
+          "half": {
+            "title": "Con 1,01 m de agua resbala",
+            "setting": "Muro de 2 m de alto, pie de 1 m, rozamiento en el pie 0,55.",
+            "reads": "«cede a partir de esta agua».",
+            "why": "Comprueba dónde se igualan sujeción y empuje cuando el agua está también bajo el pie.",
+            "step": "Se igualan sujeción y empuje. Es una ecuación de segundo grado para la altura del agua: 0,3667 h² + 0,275 h = 0,648."
+          },
+          "tips": {
+            "title": "Un muro estrecho vuelca con 1,03 m",
+            "setting": "Muro de 2 m de alto, pie de 0,7 m, rozamiento en el pie 0,7.",
+            "reads": "«cede a partir de esta agua».",
+            "why": "Comprueba el vuelco con un segundo cálculo que suma la presión franja a franja.",
+            "step": "El muro se divide en franjas finas. Se suma la presión sobre cada una por su altura sobre el pie, y además el empuje hacia arriba. Se busca la altura del agua con la que la suma equilibra justo el peso."
+          }
+        }
+      },
+      "symbols": {
+        "retainingwall_K": "parte de su peso con la que el suelo empuja hacia un lado",
+        "retainingwall_phi": "ángulo de rozamiento del suelo",
+        "retainingwall_F": "empuje sobre un metro de muro",
+        "retainingwall_gamma": "peso del suelo sin agua, densidad por 9,81",
+        "retainingwall_H": "altura del muro",
+        "retainingwall_Gamma": "peso del líquido imaginado, aquí 7,2 kN/m³",
+        "retainingwall_h": "altura del agua detrás del muro",
+        "retainingwall_gammaw": "peso del agua, 9,81 kN/m³",
+        "retainingwall_S": "sujeción contra el deslizamiento",
+        "retainingwall_mu": "rozamiento en el pie",
+        "retainingwall_W": "peso de un metro de muro",
+        "retainingwall_b": "anchura del pie",
+        "retainingwall_x": "distancia del centro de masa al borde delantero",
+        "retainingwall_p": "presión del agua en el pie",
+        "retainingwall_F1": "empuje con agua hasta arriba",
+        "retainingwall_F0": "empuje sin agua",
+        "retainingwall_gamma1": "peso del suelo lleno de agua"
+      }
+    }
+  }
+}

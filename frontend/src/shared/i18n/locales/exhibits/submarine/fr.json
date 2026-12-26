@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "submarine": {
+      "at": {
+        "boat": "Un sous-marin se trouve en mer, moteurs arrêtés, à 50 m de profondeur. Un réservoir contient juste assez d’eau pour qu’il n’ait ni à descendre ni à monter. Seulement, il est un mètre trop bas.",
+        "you": "Vous lâchez le bateau et actionnez la pompe : de l’eau dans le réservoir l’alourdit, de l’eau en moins l’allège. Essayez de le garder dix minutes entre 40 et 60 m."
+      },
+      "view_sea": "Le sous-marin de côté à sa profondeur, les 50 mètres en tirets",
+      "play": {
+        "title": "Tenez le bateau",
+        "hint": "Une seconde ici vaut une minute en mer. Le bateau reste immobile jusqu’à ce que vous le lâchiez.",
+        "caption": "Bateau et profondeur à la même échelle, 50 m en tirets. Plus l’eau du bas est foncée, plus elle est dense.",
+        "boats": {
+          "steel": "Coque d’acier",
+          "rigid": "Coque rigide",
+          "layered": "Eau dense en bas"
+        },
+        "ballast": "Eau dans le réservoir",
+        "ballast_hint": "Combien de plus ou de moins qu’à l’équilibre à 50 m. En route, vous réglez le but ; la pompe déplace 454 kg par minute.",
+        "offset": "Départ : trop bas de",
+        "offset_hint": "En dessous de zéro, le bateau est trop haut.",
+        "squeeze": "Perte due à la pression",
+        "squeeze_hint": "L’eau porte le bateau d’autant moins par mètre de profondeur, parce que la coque rétrécit. Repères : une coque lourde de 1943, une légère et un vieux bateau ramené à la même taille.",
+        "layer": "Plus dense en bas de",
+        "layer_hint": "Entre 40 et 60 m, la densité de l’eau augmente d’autant, parce qu’elle devient plus froide ou plus salée.",
+        "status": {
+          "ready": "Le bateau est à {{depth}} m et attend.",
+          "sinks": "Le bateau est à {{depth}} m et descend à {{speed}} cm/s.",
+          "rises": "Le bateau est à {{depth}} m et monte à {{speed}} cm/s.",
+          "still": "Le bateau est à {{depth}} m et bouge à peine.",
+          "heavy": "Ici, il est trop lourd de {{kg}} kg.",
+          "light": "Ici, il est trop léger de {{kg}} kg.",
+          "even": "Ici, il pèse autant que l’eau déplacée.",
+          "top": "Après {{minutes}} min, le bateau est monté à {{depth}} m. L’essai s’arrête ici.",
+          "bottom": "Après {{minutes}} min, le bateau est descendu à {{depth}} m. L’essai s’arrête ici.",
+          "over": "Deux heures sont passées, le bateau est à {{depth}} m. L’essai s’arrête ici."
+        },
+        "tiles": "Les chiffres",
+        "slope_tile": "Plus lourd par mètre",
+        "slope_heavier": "à 50 m ; il s’échappe",
+        "slope_lighter": "à 50 m ; il revient",
+        "slope_even": "à 50 m ; presque égal",
+        "doubling_tile": "L’écart double en",
+        "swing_tile": "Un aller-retour en",
+        "pace_note": "près de 50 m, pompe arrêtée",
+        "reach_tile": "Lâché jusqu’à la fin",
+        "reach_top": "à 10 m",
+        "reach_bottom": "à 90 m",
+        "reach_never": "Il reste entre les deux pendant deux heures.",
+        "arrival_tile": "Vitesse à la fin",
+        "deep_tile": "Trop lourd à 90 m",
+        "deep_note": "réservoir comme à l’équilibre ; sous zéro, trop léger",
+        "pump_tile": "Temps de pompage pour cela",
+        "pump_note": "à 454 kg par minute",
+        "needed_tile": "Couche qui suffit juste",
+        "needed_note": "plus dense de 40 à 60 m ; à zéro, aucune n’est requise",
+        "settled_tile": "Vitesse où la traînée équilibre",
+        "settled_note": "pour ce qui est en trop ou manque au départ"
+      },
+      "chart": {
+        "view": "De combien le bateau est trop lourd ou trop léger à chaque profondeur",
+        "light": "trop léger : monte",
+        "heavy": "trop lourd : descend",
+        "kg": "Poids en trop (kg)",
+        "caption": "Le point est le bateau. L’eau dans le réservoir pousse toute la ligne vers la droite."
+      },
+      "sweet": {
+        "hill": "Le bateau n’est pas dans un creux mais sur une bosse. Un mètre plus bas, l’eau serre la coque un peu plus. Elle déplace moins d’eau et est donc moins portée, mais pèse autant. Ainsi chaque écart éloigne le bateau davantage. L’équilibrer très exactement n’aide pas : il faut corriger sans cesse.",
+        "steel": "Coque d’acier : s’échappe",
+        "rigid": "Coque rigide : revient",
+        "layered": "Eau dense en bas : est retenu",
+        "caption": "À droite le bateau est trop lourd, à gauche trop léger. Si la ligne descend vers la droite à 50 m, rien ne le retient.",
+        "water": "L’eau aussi est comprimée en profondeur et devient un peu plus dense. Cela aide, mais pas assez pour ces bateaux : elle rend 7,6 kg par mètre, la coque en perd 38,7. Une coque parfaitement rigide, elle, resterait d’elle-même, dans le modèle, près de sa profondeur.",
+        "layer": "Souvent, l’eau du bas est plus froide ou plus salée, donc plus dense. Elle porte alors davantage le bateau qui descend. Pour le bateau du début de la page, il suffit dans le modèle que l’eau gagne 0,26 kg par mètre cube entre 40 et 60 m. Un mètre cube d’eau de mer pèse un peu plus d’une tonne.",
+        "condition": "À gauche, ce que la couche porte en plus par mètre ; à droite, ce qui manque au bateau par mètre. Si la gauche l’emporte, il revient de lui-même.",
+        "used": "Avec 1 kg par mètre cube, le bateau du modèle oscille lentement autour des 50 m, un aller-retour en 7,7 minutes. Des sous-marins s’en sont servis : le rapport sur lequel repose cette page en compte des dizaines qui se sont posés sur une telle couche pendant la Seconde Guerre mondiale, l’un d’eux 17 heures. Trop d’eau dans le réservoir, et le bateau passe à travers.",
+        "to_lake": "Pourquoi l’eau froide est le plus souvent en bas, et quand elle ne l’est pas :"
+      },
+      "model": {
+        "balance": "L’eau porte un bateau avec une force égale au poids de l’eau déplacée. Sous l’eau, un bateau ne reste donc en suspens que s’il pèse exactement autant que cette eau. Avec un réservoir que l’on remplit ou que l’on vide à la pompe, l’équipage règle le poids.",
+        "squeeze": "Ce bateau pèse 2450 tonnes en plongée. À 50 m, il est en équilibre. Chaque mètre de plus rétrécit un peu la coque : elle déplace 38,7 kg d’eau en moins. En même temps, l’eau y est un peu plus dense et porte 7,6 kg de plus. Il manque donc 31 kg par mètre.",
+        "excess": "Voilà de combien le bateau est trop lourd : ce qui s’est ajouté dans le réservoir, et la poussée manquante multipliée par le chemin vers le bas. Au-dessus de 50 m, cela devient un manque.",
+        "grows": "Un mètre trop bas, cela ne fait que 31 kg sur 2450 tonnes. Le bateau se met en mouvement presque sans qu’on le remarque. Mais l’écart grandit comme une épargne à intérêts composés : dans le modèle, un petit écart, une fois lancé, double toutes les 88 secondes environ si le bateau entraîne autant d’eau qu’il pèse. Un grand met plus de temps, parce que l’eau freine.",
+        "doubling": "C’est le temps dans lequel un petit écart double, tant que la résistance de l’eau reste faible. Plus de masse inerte ralentit, une coque plus souple accélère.",
+        "pump": "Laissé à lui-même, le bateau du modèle est à 90 m après 12 minutes, et trop lourd de 1244 kg. Les pomper dehors prend 2,7 minutes, et pendant ce temps il descend encore. Qui intervient tôt n’en a pas fini non plus : en pompant 400 kg à 55 m sans plus rien faire, on arrive à 10 m après 17 minutes.",
+        "real": "Un sous-marin en route a la tâche plus facile : ses barres de plongée le guident dans l’eau comme un avion dans l’air. Ici, il est à l’arrêt. En réalité, il ressent aussi chaque vague, chaque fuite et chaque changement de température.",
+        "to_diver": "La même chose en petit, avec une bulle d’air dans une bouteille :"
+      },
+      "computed": {
+        "intro": "Le calcul avance par pas d’une demi-seconde : de combien le bateau est trop lourd à cet instant, comment cela change son mouvement, ce que la pompe a fait entre-temps.",
+        "motion": "À gauche, masse fois accélération ; à droite, le poids en trop et la résistance de l’eau, qui croît avec le carré de la vitesse.",
+        "source": "Les chiffres viennent d’un rapport de 1946 sur des sous-marins américains de la Seconde Guerre mondiale. Les bateaux à coque légère perdaient en moyenne 948 kg sur 30,5 m, l’eau déjà comptée, et pomper 454 kg prenait jusqu’à une minute.",
+        "assumed": "Hypothèses : le bateau entraîne autant d’eau qu’il pèse lui-même. Le réservoir se remplit aussi vite qu’on le vide. Nous avons choisi la résistance pour qu’un bateau trop lourd de 1406 kg atteigne 15,2 cm/s, comme dans le rapport. À 5443 kg, le modèle donne 30 cm/s ; on a mesuré 25. À 227 kg, il irait à 6,1 cm/s, le rapport indique 1,7 : en mer, les petits écarts évoluent plus lentement qu’ici.",
+        "left_out": "Laissés de côté : barres et hélice, vagues et courants, air emprisonné, la hauteur de la coque, sur laquelle une couche se répartit, et l’eau des réservoirs, qui devient peu à peu aussi froide que la couche et fait descendre le bateau un peu plus."
+      },
+      "symbols": {
+        "dm": "poids en trop du bateau",
+        "w": "eau ajoutée dans le réservoir",
+        "s": "poussée que la coque perd par mètre",
+        "c": "ce que l’eau plus dense rend par mètre",
+        "z": "profondeur du bateau",
+        "z0": "profondeur d’équilibre, 50 m",
+        "t2": "temps de doublement de l’écart",
+        "I": "masse du bateau et de l’eau entraînée",
+        "g": "accélération de la pesanteur",
+        "b": "résistance divisée par la vitesse au carré",
+        "v": "vitesse vers le bas",
+        "K": "volume du bateau",
+        "drho": "supplément de densité de l’eau sous la couche",
+        "h": "épaisseur de la couche, 20 m"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "submarine_dm": "poids en trop du bateau",
+        "submarine_s": "poussée que la coque perd par mètre",
+        "submarine_c": "ce que l’eau plus dense rend par mètre",
+        "submarine_t2": "temps de doublement de l’écart",
+        "submarine_I": "masse du bateau et de l’eau entraînée",
+        "submarine_b": "résistance divisée par la vitesse au carré",
+        "submarine_v": "vitesse vers le bas",
+        "submarine_K": "volume du bateau",
+        "submarine_drho": "supplément de densité de l’eau sous la couche",
+        "submarine_h": "épaisseur de la couche, 20 m",
+        "submarine_dz": "différence de profondeur",
+        "submarine_T": "temps d’un aller-retour",
+        "submarine_k": "ce que le bateau perd en poids par mètre",
+        "submarine_x": "distance sous 50 m",
+        "submarine_x0": "cette distance au départ",
+        "submarine_beta": "rapidité avec laquelle la résistance s’établit en chemin"
+      },
+      "cases": {
+        "submarine": {
+          "water": {
+            "title": "Ce que rend l’eau plus dense",
+            "setting": "Coque rigide, sans couche.",
+            "reads": "Le rapport compte 512 livres de poussée en plus sur 100 pieds de profondeur, soit 232 kg sur 30,5 m.",
+            "why": "Vérifie de combien l’eau se densifie sous la pression. Les facteurs imprimés donnent 511,2 livres au lieu des 512 imprimées ; d’où les 0,2 % admis."
+          },
+          "layer": {
+            "title": "Ce qu’une couche porte en plus",
+            "setting": "Coque d’acier, eau du bas plus dense de 0,4 kg/m³.",
+            "reads": "Lors d’une plongée de mesure, l’eau est devenue plus dense de 0,0004 ; le rapport l’évalue à 2160 livres, 980 kg.",
+            "why": "Vérifie combien l’eau plus dense porte le bateau : sur toute la couche de 40 à 60 m."
+          },
+          "sinking": {
+            "title": "Cinq tonnes et demie de trop",
+            "setting": "Coque d’acier, sans couche, départ à 50 m avec 5443 kg de trop dans le réservoir.",
+            "reads": "Un bateau trop lourd de 12 000 livres descendait à 50 pieds par minute, 25,4 cm/s.",
+            "why": "Vérifie la résistance sur une mesure. Elle est ajustée à une autre ligne du même tableau ; seule sa croissance avec le carré de la vitesse est donc testée. Le modèle est 18 % au-dessus ; 20 % sont admis."
+          },
+          "doubling": {
+            "title": "À quelle vitesse l’écart grandit",
+            "setting": "Coque d’acier, sans couche, départ 0,1 m trop bas.",
+            "reads": "Le rapport donne la perte de 2090 livres sur 100 pieds et dit que tout écart s’agrandit de lui-même. Il ne donne pas le temps.",
+            "why": "Vérifie les pas de temps de la page avec la formule. Pour cela, le bateau calculé part seulement un millième de millimètre trop bas, afin que la résistance n’intervienne pas.",
+            "step": "Masse fois accélération égale à la poussée manquante donne une croissance comme à intérêts composés ; ln 2 en fait le temps d’un doublement."
+          },
+          "swing": {
+            "title": "De haut en bas dans la couche",
+            "setting": "Coque d’acier, eau du bas plus dense de 1 kg/m³, départ 1 m trop bas.",
+            "reads": "Le rapport dit que dans une eau assez dense en bas, un bateau revient de lui-même à sa profondeur. Il ne dit pas combien dure l’oscillation.",
+            "why": "Vérifie qu’une couche ramène le bateau dans le modèle, et avec quelle lenteur. Ici aussi, le bateau calculé part à un millième de millimètre seulement.",
+            "step": "Ce que la couche porte en plus par mètre, moins ce qui manque au bateau par mètre, agit comme un ressort ; le temps s’ensuit comme pour un poids au bout d’un ressort."
+          },
+          "speed": {
+            "title": "Sa vitesse à 90 m",
+            "setting": "Coque d’acier, sans couche, départ 1 m trop bas, personne à la pompe.",
+            "reads": "Le rapport donne la perte avec la profondeur et la vitesse d’un bateau trop lourd de 3100 livres. La vitesse à 90 m n’en découle que par le calcul.",
+            "why": "Vérifie tout le trajet avec résistance : la page le calcule pas à pas, la formule d’un coup.",
+            "step": "Écrite selon le chemin et non selon le temps, l’équation du carré de la vitesse devient linéaire et se résout."
+          }
+        }
+      }
+    }
+  }
+}

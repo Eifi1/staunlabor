@@ -1,0 +1,191 @@
+{
+  "experiments": {
+    "curvedtrack": {
+      "at": {
+        "chamber": "A charged particle flies through a flat cloud chamber and leaves a track of droplets. The chamber stands between the poles of a magnet, so the track is bent. A plate of lead lies across the middle.",
+        "play": "You choose the particle, its charge and the side it comes from. Then you change the lead, the momentum and the magnetic field, and read from the track what it gives away."
+      },
+      "view_chamber": "The chamber with the bent track and the plate of lead",
+      "view_chart": "Droplets per centimetre against momentum for electron, muon and proton",
+      "view_twin": "The same track without and with the plate of lead",
+      "names": {
+        "electron_plus": "Positron",
+        "electron_minus": "Electron",
+        "muon_plus": "Antimuon",
+        "muon_minus": "Muon",
+        "proton_plus": "Proton",
+        "proton_minus": "Antiproton"
+      },
+      "scene": {
+        "lead": "Lead"
+      },
+      "chart": {
+        "drops": "Droplets per cm (fastest particle = 1)",
+        "momentum": "Momentum (MeV/c)",
+        "electron": "Electron",
+        "muon": "Muon",
+        "proton": "Proton",
+        "caption": "Filled dot: your particle before the lead. Ring: behind it, if it gets through and still has at least 10 MeV/c. The sign of the charge makes no difference here."
+      },
+      "twin": {
+        "without": "without lead",
+        "with": "with lead",
+        "plus": "positron from below",
+        "minus": "or electron from above",
+        "only": "only positron from below",
+        "caption": "On the left both arrows fit the same track. On the right the curve above the lead is tighter, so the particle came from below."
+      },
+      "play": {
+        "title": "Send a particle through",
+        "hint": "Swap charge and direction at once: first without lead, then with 6 mm. Let the particle fly: you see it in extreme slow motion.",
+        "swap": "Flip both",
+        "caption": "The crosses show that the magnetic field points into the picture. The arrow gives the direction of flight, which a photograph does not show. More droplets are drawn as a thicker line, but not to scale.",
+        "particle": "Particle",
+        "charge": "Charge",
+        "plus": "plus",
+        "minus": "minus",
+        "way": "Comes from",
+        "below": "below",
+        "above": "above",
+        "from_below": "{{name}} from below",
+        "from_above": "{{name}} from above",
+        "plate": "Thickness of the lead plate",
+        "plate_hint": "0 means no plate.",
+        "momentum": "Momentum before the lead",
+        "momentum_hint": "It says how much impetus the particle has. MeV/c is particle physics’ unit for it.",
+        "field": "Magnetic field",
+        "field_hint": "1.5 tesla is what Carl Anderson had in 1932 in the photograph of the first positron.",
+        "tiles": "Your particle before the lead",
+        "radius": "Radius of the bend",
+        "impulse": "Momentum",
+        "kinetic": "Kinetic energy",
+        "speed": "Share of the speed of light",
+        "drops": "Droplets, times as many",
+        "lost": "Lost in the lead",
+        "reach": "How far a proton would get",
+        "reach_behind": "in the gas, bent as the track behind the lead",
+        "reach_before": "in the gas, bent as the track in the middle of the chamber",
+        "behind": "behind it: {{value}}",
+        "held_back": "does not get through",
+        "status": {
+          "twin": "One track, two readings: {{one}} or {{two}}. The bend alone does not tell which is right.",
+          "barely": "Behind the lead the radius is less than a tenth smaller: {{before}} before, {{after}} behind. If you cannot see that, two readings remain: {{one}} or {{two}}.",
+          "reads": "Before the lead the radius is {{before}}, behind it {{after}}. Tighter means less momentum, so the particle came from the side with the wide curve. The bend then fits: {{one}}.",
+          "slows": "Already in the gas the track gets tighter and denser towards its end: the particle slows down. That gives the direction away: {{one}}.",
+          "stopped": "The lead stops the particle, and the track ends at the plate. Here it was: {{one}}."
+        }
+      },
+      "model": {
+        "intro": "A magnetic field always pushes a moving charged particle at right angles to its motion. It makes it neither faster nor slower, it only steers it round a circle.",
+        "bend": "In this picture plus is pushed to the left, as seen by the particle, and minus to the right. The circle’s radius grows with the momentum: twice the momentum, twice the radius. Both hold close to the speed of light too.",
+        "numbers": "At 1.5 T, 63 MeV/c gives a radius of 14.0 cm. With 500 MeV/c it is 111 cm, and over the chamber’s 17 cm the track strays only 3 mm from a straight line.",
+        "drops": "A slow particle spends longer near each atom of the gas and knocks out more electrons, on which droplets grow. In this model their number goes as one over the square of the speed.",
+        "mass": "Bend and droplets together give the mass. At 63 MeV/c a positron is almost as fast as light, a muon half as fast, and a proton has 6.7 % of the speed of light. Its track is 223 times as dense as the positron’s. At 500 MeV/c electron and muon already look almost alike, while the proton’s track is still 4.5 times as dense. Only at much higher momentum do all three look the same.",
+        "lead": "In lead, an electron or positron radiates the more energy the more it has. A nearly fixed loss through collisions comes on top. In this model a positron of 63 MeV/c has 16.9 MeV/c left after 6 mm, and the radius shrinks from 14.0 to 3.8 cm.",
+        "heavy": "Muons and protons hardly radiate here. They lose energy through collisions, the slow ones most: a muon of 63 MeV/c gets stuck in 6 mm of lead, one of 300 MeV/c gives up only 7.7 MeV there."
+      },
+      "computed": {
+        "intro": "The track is worked out from the lead in small steps, forwards to its end and backwards to where it came in. Two quantities change on the way:",
+        "steps": "On the left the direction turns, the faster the smaller the momentum. On the right the kinetic energy falls. Each step takes at most 2 % of the energy and uses the value at its middle.",
+        "bethe_intro": "For muons and protons the loss comes from the Bethe equation, here without its correction for dense materials:",
+        "bethe": "The loss depends almost only on the speed and the material. At speeds below the one at which the loss is greatest the equation no longer holds; there the page keeps that greatest value. Electrons lose a fixed 2.2 keV per centimetre in the gas.",
+        "tested": "The ranges of protons in air agree with the tables of the American institute NIST to 7 %, that in lead at 47 MeV to 3 %.",
+        "real": "The formula for the lead is an approximation and takes somewhat too much: by NIST’s table for electrons about 19 MeV are left after 6 mm, not 16. Both are averages. A single particle can lose much more or much less: Anderson’s positron still had 23 MeV. For the gas the page takes air at normal pressure.",
+        "left_out": "Left out are: collisions that kink the track, the bend inside the lead, hits on atomic nuclei, the muon’s decay, flights at a slant to the picture, and everything a droplet needs to grow."
+      },
+      "sweet": {
+        "trick": "The side of the bend gives the charge away only if you know the direction of flight. A positron from below and an electron from above leave the same track.",
+        "lead": "The lead solves the riddle. It takes momentum from the particle, so the curve behind it is tighter. Where it is tighter is where the particle was heading. After that the side gives away the charge, the radius the momentum, and the density of the droplets whether the particle was slow.",
+        "anderson": "That is how Carl Anderson recognised the positron in 1932. A proton bent like the track behind his plate would be slow and get only about 5 mm through the gas, he wrote; this model gives 3.8 mm. But the track was more than 50 mm long.",
+        "link": "More of this:"
+      },
+      "symbols": {
+        "F": "force on the particle",
+        "q": "electric charge of the particle",
+        "v": "speed of the particle",
+        "B": "strength of the magnetic field",
+        "p": "momentum of the particle",
+        "r": "radius of the bend",
+        "n": "droplets per centimetre",
+        "n0": "droplets per centimetre at the speed of light",
+        "beta": "speed as a share of the speed of light",
+        "m": "mass of the particle",
+        "c": "speed of light",
+        "E": "energy behind the lead, rest energy included",
+        "E0": "energy before the lead, rest energy included",
+        "Ec": "critical energy of lead: 7.43 for electrons, 7.16 for positrons",
+        "x": "thickness of the lead",
+        "X0": "radiation length of lead, 0.5612 cm",
+        "phi": "direction of flight as an angle",
+        "s": "distance flown",
+        "T": "kinetic energy",
+        "S": "energy lost per distance",
+        "rho": "density of the material",
+        "K": "fixed number of the Bethe equation, 0.307075",
+        "ZA": "nuclear charge over atomic mass of the material",
+        "L": "logarithm from the second line",
+        "gamma": "energy including rest energy, over the rest energy",
+        "me": "rest energy of the electron, 0.511 MeV",
+        "W": "largest loss in a single collision",
+        "I": "mean excitation energy of the material: air 85.7 eV, lead 823 eV"
+      }
+    },
+    "checks": {
+      "cases": {
+        "curvedtrack": {
+          "bend": {
+            "title": "63 MeV/c at 1.5 T: 14.0 cm",
+            "setting": "Positron of 63 MeV/c, 1.5 T.",
+            "reads": "The radius before the lead.",
+            "why": "Checks the bend against the Particle Data Group’s rule of thumb. The page has 14.01 cm, because the rule rounds 0.29979 to 0.3."
+          },
+          "reach": {
+            "title": "A proton gets 7.9 cm far",
+            "setting": "Proton of 2.1 MeV, so 62.8 MeV/c, no lead.",
+            "reads": "The path in air until it stops.",
+            "why": "Checks the slowing in the gas against NIST’s table. The page has 7.60 cm, 4 % less."
+          },
+          "same_bend": {
+            "title": "Bent like Anderson’s positron: 4 mm",
+            "setting": "Positron of 63 MeV/c behind 4.74 mm of lead. In the model that leaves it Anderson’s 23 MeV/c.",
+            "reads": "How far a proton with the same bend would get in the gas.",
+            "why": "Checks the conclusion that the track was no proton. NIST has 4.0 mm, the page 3.8 mm. Anderson named 5 mm and saw more than 50 mm."
+          },
+          "lead": {
+            "title": "Through 2 mm of lead: 35 instead of 50 MeV",
+            "setting": "Proton of 50 MeV, so 310 MeV/c, before 2.02 mm of lead.",
+            "reads": "The kinetic energy behind the lead.",
+            "why": "Checks the slowing in lead. The thickness is the difference between NIST’s two ranges. The page has 34.6 MeV."
+          },
+          "least": {
+            "title": "The least loss in lead",
+            "setting": "Muon of 328 MeV/c before 2 mm of lead.",
+            "reads": "The energy lost in the lead.",
+            "why": "Checks the loss where it is smallest: 12.74 MeV per centimetre. The page has 2.58 MeV, because it leaves out a correction."
+          },
+          "radiated": {
+            "title": "What the positron keeps: 16.4 MeV",
+            "setting": "Positron of 63 MeV/c before 6 mm of lead.",
+            "reads": "The kinetic energy behind the lead.",
+            "why": "Checks the page’s formula against 100,000 small steps.",
+            "step": "The loss by radiation is the energy over the radiation length; the loss by collisions is, by Rossi’s definition, the critical energy over the same length. Both together, taken off step by step over 6 mm, leave 16.9 MeV, and 16.4 MeV without the rest energy."
+          }
+        }
+      },
+      "symbols": {
+        "curvedtrack_p": "momentum",
+        "curvedtrack_B": "magnetic field",
+        "curvedtrack_r": "radius of the bend",
+        "curvedtrack_R": "range from NIST’s table",
+        "curvedtrack_rho": "density of the material",
+        "curvedtrack_x": "path in air",
+        "curvedtrack_plate": "thickness of the lead",
+        "curvedtrack_dE": "energy lost",
+        "curvedtrack_S": "loss per distance",
+        "curvedtrack_E": "energy including rest energy",
+        "curvedtrack_Ec": "critical energy of lead",
+        "curvedtrack_X0": "radiation length of lead"
+      }
+    }
+  }
+}

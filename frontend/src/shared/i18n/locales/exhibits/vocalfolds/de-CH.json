@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "vocalfolds": {
+      "at": {
+        "paper": "Halten Sie zwei Blätter Papier nebeneinander und blasen Sie dazwischen. Sie gehen zusammen statt auseinander. Oft wird so auch die Stimme erklärt: Im Kehlkopf liegen zwei Falten, die Stimmlippen, und der Atem strömt zwischen ihnen hindurch.",
+        "set": "Hier sehen Sie die beiden Falten von vorne, aufgeschnitten und 200-mal verlangsamt. Sie stellen ein, wie stark der Atem drückt, wie straff die Falten sind und wie weit sie offen stehen. Und Sie können ihre Kanten verkleben: Dann verstummt die Stimme."
+      },
+      "view_folds": "Die beiden Stimmlippen von vorne im Schnitt: unten drückt die Luft aus der Lunge, jede Falte hat eine untere und eine obere Kante",
+      "view_trace": "Der Abstand zwischen den unteren und zwischen den oberen Kanten in den letzten 30 Millisekunden",
+      "view_loop": "Der Druck auf die unteren Kanten über ihrem Abstand, während einer Schwingung",
+      "scene": {
+        "mouth": "zum Mund",
+        "lungs": "Luft aus der Lunge",
+        "width": "Abstand der Kanten (mm)",
+        "last": "die letzten {{time}}",
+        "lower": "untere Kanten",
+        "upper": "obere Kanten"
+      },
+      "chart": {
+        "push": "Druck auf die unteren Kanten (cm Wasser)",
+        "width": "Abstand der unteren Kanten (mm)",
+        "out": "Hinweg: Der Spalt geht auf",
+        "back": "Rückweg: Der Spalt geht zu",
+        "none": "Keine Schwingung, keine Schleife"
+      },
+      "play": {
+        "title": "Bringen Sie die Falten zum Klingen",
+        "hint": "Verkleben Sie die Kanten und sehen Sie zu, wie die Schwingung stirbt. Geben Sie sie wieder frei. Spannen Sie dann die Falten, oder öffnen Sie den Spalt wie zum Atmen.",
+        "edges": "Obere und untere Kante",
+        "free": "beweglich",
+        "locked": "verklebt",
+        "pressure": "Druck des Atems (Wassersäule)",
+        "pressure_hint": "So hoch könnte dieser Druck Wasser in einem Rohr heben. 8 cm sind der übliche Wert der Quellen.",
+        "tension": "Spannung der Falten",
+        "tension_hint": "1 ist der übliche Wert der Quellen. Straffere Falten sind hier auch leichter: doppelte Spannung, halbe Masse.",
+        "gap": "Spalt in Ruhe",
+        "gap_hint": "So weit stehen die Falten auseinander, bevor sie schwingen. Am Anfang sind es 0.36 mm, ein Wert der Quellen.",
+        "pitch": "Tonhöhe",
+        "threshold": "Nötiger Druck (Wassersäule)",
+        "widest": "Grösste Öffnung",
+        "shut": "Zeit, in der der Spalt zu ist",
+        "flow": "Atemluft im Mittel",
+        "work": "Energie aus der Luft, je Falte und Schwingung",
+        "sound_hint": "Der rohe Ton gleich über den Falten, ohne Rachen und Mund: ein Schnarren.",
+        "caption": "Die Pfeile nach aussen zeigen, wie stark die Luft auf die unteren Kanten drückt. Die Form der Falten ist vereinfacht.",
+        "trace_caption": "Bei beweglichen Kanten gehen die unteren zuerst auf und zuerst zu. Null heisst: Die Kanten berühren sich.",
+        "status": {
+          "locked": "Beide Kanten bewegen sich als eine. So gibt die Luft den Falten in diesem Modell nichts, und jede Schwingung stirbt aus.",
+          "quiet": "Kein Ton: Bei dieser Spannung und diesem Spalt braucht es im Modell mindestens {{needs}} cm Druck.",
+          "open": "Die Falten schwingen {{pitch}}-mal in der Sekunde und lassen immer einen Spalt offen.",
+          "shut": "Die Falten schwingen {{pitch}}-mal in der Sekunde und schliessen den Spalt jedes Mal."
+        }
+      },
+      "sweet": {
+        "answer": "Wie also macht die Kehle eine Stimme? Sobald sich zwei Falten einen Spalt weit öffnen, drückt der Atem sie weiter auseinander, sie federn zurück, und das über hundertmal in der Sekunde. So zerhackt der Spalt den Atem in Stösse, und die Stösse sind der Ton. Kein Nerv gibt diesen Takt vor. Die Luft allein hält ihn in Gang.",
+        "suction": "Der Sog zwischen den Papierblättern erklärt das noch nicht. Hinge die Kraft der Luft nur davon ab, wo die Falten gerade sind, dann bremste sie die Falten auf dem Hinweg genau so viel, wie sie ihnen auf dem Rückweg hilft. Unter dem Strich bliebe nichts, und die Reibung brächte die Falten zur Ruhe. Der Stimmforscher Ingo Titze schrieb 2019, die falsche Erklärung lebe trotzdem weiter.",
+        "lag": "Der Trick sind zwei Kanten. Die obere hinkt der unteren hinterher, hier um etwa eine Achtelschwingung. Geht der Spalt auf, ist er oben enger, und die Luft staut sich und drückt. Geht er zu, ist er oben weiter, und der Druck auf die unteren Kanten fällt weg. So bekommen die Falten auf dem Hinweg mehr Schub als auf dem Rückweg, bei jeder Schwingung.",
+        "caption": "Eine Schwingung Ihrer Falten. Die Fläche in der Schleife steht für die Energie, die sie der Luft abnehmen. Bei verklebten Kanten gibt es keine Schleife.",
+        "balance": "Mit den Werten vom Anfang drückt die Luft auf dem Hinweg im Mittel mit 6.5 cm, auf dem Rückweg mit nur 0.1 cm. Jede Falte gewinnt so 17.5 Mikrojoule je Schwingung, und ebenso viel verliert sie durch Reibung. Darum bleibt die Schwingung gleich gross. Mit verklebten Kanten schrumpft sie bei jedem Mal auf ein Drittel.",
+        "real": "Eine echte Kehle hat laut Titze noch einen zweiten Helfer: Die Luftsäule über den Falten ist träge und zieht beim Schliessen mit. Sie fehlt in diesem Modell.",
+        "links": "Wie aus dem Schnarren eine Stimme mit Vokalen wird:"
+      },
+      "model": {
+        "intro": "Das Modell stammt von Ina Steinecke und Hanspeter Herzel (1995). Jede Falte besteht aus zwei Massen übereinander, jede an einer Feder, und eine dritte Feder verbindet sie. Links und rechts sind gleich. Die Luft kommt von unten und löst sich an der engsten Stelle als Strahl von den Falten.",
+        "push": "So stark drückt die Luft auf die unteren Kanten. Sind nur die oberen zu, ist es der ganze Druck. Sind sie halb so weit offen wie die unteren, sind es drei Viertel. Sind sie gleich weit offen oder weiter, bleibt nichts. Solange die unteren Kanten zu sind, rechnet das Modell keinen Druck; dann öffnen die Federn den Spalt.",
+        "onset": "Mindestens so viel Druck braucht es, damit die Schwingung nicht ausstirbt: doppelt so viel bei doppelter Spannung und doppelt so viel bei doppeltem Spalt. Am Anfang sind es 2.35 cm. Beim Menschen sind laut Wikipedia etwa 2 bis 3 cm nötig. Steht der Spalt 3 mm offen, bräuchte es im Modell 19.6 cm. Darum können Sie mit offenen Falten atmen, ohne zu tönen.",
+        "pitch": "Mit den Werten vom Anfang schwingen die Falten 136-mal in der Sekunde. Männerstimmen liegen im Mittel bei rund 125 Hz, Frauenstimmen bei 210 Hz. Auf 210 Hz kommt das Modell, wenn Sie die Spannung auf 1.57 stellen. Im Körper sind kürzere und dünnere Falten der Grund; auch sie sind leichter. Mehr Atemdruck hebt den Ton nur wenig, hier um 1.4 Hz je Zentimeter. Beim Menschen sind es laut einer Quelle 3 bis 5 Hz, wohl weil der Druck die Falten auch dehnt.",
+        "sources": "Die Gleichungen und Werte sind aus zwei frei lesbaren Arbeiten übernommen, von Zhang und anderen (2018) und von Robertson und anderen (2016). Von der Arbeit von 1995 selbst wurde nur die Zusammenfassung gelesen."
+      },
+      "computed": {
+        "intro": "Vier Zahlen beschreiben eine Falte: wo ihre beiden Kanten sind und wie schnell sie sich bewegen. Zwei gekoppelte Gleichungen sagen, wie es weitergeht.",
+        "system": "Auf die untere Masse drückt die Luft, auf die obere nicht. Beide werden von Federn und Reibung zurückgehalten, und die gemeinsame Feder zieht sie zueinander. Wo sich die Kanten berühren, kommt eine dreimal so steife Feder dazu, die sie auseinanderdrückt.",
+        "steps": "Die Seite löst die Gleichungen in kleinen Schritten von höchstens 0.025 ms, nach Runge und Kutta. Nach jeder Änderung lässt sie die Falten im Voraus eine halbe Sekunde schwingen, bei höherer Spannung kürzer, und misst dann eine einzige Schwingung aus: Daraus kommen Tonhöhe, Öffnung und Energie.",
+        "scale": "Eine Abkürzung steckt in den Gleichungen: Bei doppelter Spannung und doppeltem Druck läuft dieselbe Bewegung genau doppelt so schnell. Und es zählt nur, wie gross der Druck gegen Spannung mal Spalt ist. Darum genügt für den nötigen Druck eine einzige feste Zahl; sie wurde einmal aus der Rechnung bestimmt.",
+        "sound": "Für den Ton rechnet die Seite aus, wie schnell sich der Luftstrom ändert, und zerlegt das in den Grundton und 23 Obertöne. Der Grundton ist der stärkste.",
+        "left_out": "Nicht im Modell: die Luft über und unter den Falten mit ihrem eigenen Klang, dass die Falten geschichtete, gespannte Bänder sind und sich auch auf und ab bewegen, die Reibung der Luft und kleine Unterschiede zwischen links und rechts."
+      },
+      "symbols": {
+        "p1": "Druck auf die unteren Kanten",
+        "p": "Druck des Atems",
+        "wmin": "engste Stelle zwischen den Falten",
+        "w1": "Abstand der unteren Kanten",
+        "pmin": "nötiger Druck, als Wassersäule",
+        "c": "feste Zahl aus der Rechnung, 6.53",
+        "Q": "Spannung der Falten, 1 wie in den Quellen",
+        "w0": "Spalt in Ruhe",
+        "x": "wie weit die untere und die obere Kante aus der Ruhelage sind",
+        "m": "untere und obere Masse, 0.125 und 0.025 g",
+        "k": "Federn der unteren und der oberen Masse, 80 und 8 N/m",
+        "kc": "Feder zwischen den beiden Massen, 25 N/m",
+        "r": "Reibung jeder Masse, 0.02 kg/s",
+        "L": "Länge der Falten, 14 mm",
+        "d": "Höhe der unteren Masse, 2.5 mm"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "vocalfolds_p1": "Druck auf die unteren Kanten",
+        "vocalfolds_p": "Druck des Atems",
+        "vocalfolds_wmin": "engste Stelle zwischen den Falten",
+        "vocalfolds_w1": "Abstand der unteren Kanten",
+        "vocalfolds_pmin": "nötiger Druck, als Wassersäule",
+        "vocalfolds_c": "feste Zahl aus der Rechnung, 6.53",
+        "vocalfolds_Q": "Spannung der Falten, 1 wie in den Quellen",
+        "vocalfolds_w0": "Spalt in Ruhe",
+        "vocalfolds_m": "untere und obere Masse, 0.125 und 0.025 g",
+        "vocalfolds_k": "Federn der unteren und der oberen Masse, 80 und 8 N/m",
+        "vocalfolds_L": "Länge der Falten, 14 mm",
+        "vocalfolds_f": "Tonhöhe, Schwingungen in der Sekunde",
+        "vocalfolds_T": "Dauer einer Schwingung",
+        "vocalfolds_U": "Luftstrom",
+        "vocalfolds_rho": "Dichte der Luft bei 37 °C, 1.138 kg/m³",
+        "vocalfolds_x": "Ausschlag nach einer Schwingung",
+        "vocalfolds_x0": "Ausschlag am Anfang, 0.1 mm",
+        "vocalfolds_gamma": "wie schnell die Schwingung schwindet",
+        "vocalfolds_r": "Reibung einer Masse, 0.02 kg/s; zwei davon durch zweimal die Masse"
+      },
+      "cases": {
+        "vocalfolds": {
+          "onset": {
+            "title": "Der nötige Druck: 2 bis 3 cm",
+            "setting": "Spannung 1, Spalt 0.36 mm, bewegliche Kanten. Der Druck ist auf 2.5 cm gestellt, knapp darüber.",
+            "reads": "Den nötigen Druck.",
+            "why": "Prüft, ob das Modell bei einem Druck zu tönen beginnt, wie ihn Menschen brauchen. Verglichen wird mit der Mitte des Bereichs; der Bereich selbst ist die Toleranz."
+          },
+          "man": {
+            "title": "Eine Männerstimme: rund 125 Hz",
+            "setting": "Die Werte vom Anfang: 8 cm Druck, Spannung 1, Spalt 0.36 mm.",
+            "reads": "Die Tonhöhe.",
+            "why": "Prüft, ob Massen und Federn der Quellen eine menschliche Tonhöhe ergeben. 125 Hz ist ein Mittel über viele Männer, das Modell eine einzelne Falte; darum die weite Toleranz."
+          },
+          "push": {
+            "title": "Oben halb so weit offen: drei Viertel des Drucks",
+            "setting": "8 cm Druck. Die unteren Kanten stehen 1 mm auseinander, die oberen 0.5 mm.",
+            "reads": "Den Druck, den die Seite in diesem Augenblick auf die unteren Kanten rechnet.",
+            "why": "Prüft das Gesetz von Bernoulli im Spalt: Wo die Luft schneller strömt, ist ihr Druck kleiner."
+          },
+          "flow": {
+            "title": "Luft durch einen Millimeter: 0.52 Liter in der Sekunde",
+            "setting": "8 cm Druck. Die engste Stelle ist 1 mm weit und 14 mm lang.",
+            "reads": "Den Luftstrom, den die Seite in diesem Augenblick rechnet.",
+            "why": "Prüft den Strahl im Spalt. Er ist 37 m/s schnell; im Mittel über eine Schwingung fliesst weniger, weil der Spalt meist enger ist."
+          },
+          "fade": {
+            "title": "Verklebte Kanten: nach einer Schwingung noch ein Drittel",
+            "setting": "Verklebte Kanten, Spannung 1. Beide Kanten sind am Anfang 0.1 mm aus der Ruhelage gestossen.",
+            "reads": "Den Ausschlag einer Kante nach genau einer Schwingung.",
+            "why": "Prüft die Schritte der Rechnung an einer Formel: Mit verklebten Kanten ist die Falte eine einfache gedämpfte Feder.",
+            "step": "Beide Massen zusammen sind 0.15 g, beide Federn 88 N/m. Zweimal 0.02 kg/s Reibung durch zweimal die Masse gibt 133 je Sekunde. Eine Schwingung dauert 8.33 ms. Der Exponent ist 1.11, und 0.1 mm werden zu 0.0329 mm."
+          },
+          "double": {
+            "title": "Doppelt gespannt, doppelt gedrückt: doppelt so hoch",
+            "setting": "16 cm Druck und Spannung 2, verglichen mit 8 cm und Spannung 1. Der Spalt bleibt bei 0.36 mm.",
+            "reads": "Die Tonhöhe, geteilt durch die vom Anfang.",
+            "why": "Prüft, wie die Spannung in die Rechnung eingeht: Sie macht die Federn steifer und die Massen leichter.",
+            "step": "Doppelte Federn und halbe Massen beschleunigen viermal so stark, die Reibung auf halbe Masse doppelt so stark. Auf einer halb so langen Zeit ist das dieselbe Bewegung, wenn auch der Druck doppelt ist."
+          }
+        }
+      }
+    }
+  }
+}

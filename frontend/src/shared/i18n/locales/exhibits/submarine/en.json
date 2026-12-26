@@ -1,0 +1,177 @@
+{
+  "experiments": {
+    "submarine": {
+      "at": {
+        "boat": "A submarine lies in the sea with its engines stopped, 50 m down. One of its tanks holds just enough water that it should neither sink nor rise. Only it lies one metre too deep.",
+        "you": "You let the boat go and work the pump: water into the tank makes it heavier, water out makes it lighter. Try to keep it between 40 and 60 m for ten minutes."
+      },
+      "view_sea": "The submarine from the side at its depth, 50 metres dashed",
+      "play": {
+        "title": "Hold the boat",
+        "hint": "One second here is one minute in the sea. The boat lies still until you let it go.",
+        "caption": "Boat and depth to the same scale, 50 m dashed. The darker the water below, the denser it is.",
+        "boats": {
+          "steel": "Steel hull",
+          "rigid": "Rigid hull",
+          "layered": "Dense water below"
+        },
+        "ballast": "Water in the tank",
+        "ballast_hint": "How much more or less than in balance at 50 m. Under way you set the goal; the pump moves 454 kg a minute.",
+        "offset": "Start: too deep by",
+        "offset_hint": "Below zero the boat lies too high.",
+        "squeeze": "Loss through pressure",
+        "squeeze_hint": "The water carries the boat by this much less per metre of depth, because the hull shrinks. Marks: a heavy hull of 1943, a light one, and an old boat converted to the same size.",
+        "layer": "Denser below by",
+        "layer_hint": "Between 40 and 60 m the water grows denser by this much, because it gets colder or saltier.",
+        "status": {
+          "ready": "The boat lies at {{depth}} m and waits.",
+          "sinks": "The boat is at {{depth}} m and sinking at {{speed}} cm/s.",
+          "rises": "The boat is at {{depth}} m and rising at {{speed}} cm/s.",
+          "still": "The boat is at {{depth}} m and hardly moving.",
+          "heavy": "Here it is {{kg}} kg too heavy.",
+          "light": "Here it is {{kg}} kg too light.",
+          "even": "Here it weighs as much as the water it pushes aside.",
+          "top": "After {{minutes}} min the boat has risen to {{depth}} m. The run ends here.",
+          "bottom": "After {{minutes}} min the boat has sunk to {{depth}} m. The run ends here.",
+          "over": "Two hours are over, the boat is at {{depth}} m. The run ends here."
+        },
+        "tiles": "The numbers",
+        "slope_tile": "Heavier per metre of depth",
+        "slope_heavier": "at 50 m; it runs away",
+        "slope_lighter": "at 50 m; it comes back",
+        "slope_even": "at 50 m; as good as equal",
+        "doubling_tile": "Distance doubles in",
+        "swing_tile": "Once up and down in",
+        "pace_note": "near 50 m, pump off",
+        "reach_tile": "Let go until the end",
+        "reach_top": "at 10 m",
+        "reach_bottom": "at 90 m",
+        "reach_never": "It stays between for two hours.",
+        "arrival_tile": "Speed at the end",
+        "deep_tile": "Too heavy at 90 m",
+        "deep_note": "with the tank as in balance; below zero too light",
+        "pump_tile": "Pumping time for that",
+        "pump_note": "at 454 kg a minute",
+        "needed_tile": "Layer that just holds",
+        "needed_note": "denser by this from 40 to 60 m; at zero none is needed",
+        "settled_tile": "Speed at which drag holds",
+        "settled_note": "for what is too much or too little at the start"
+      },
+      "chart": {
+        "view": "How much too heavy or too light the boat is at every depth",
+        "light": "too light: up",
+        "heavy": "too heavy: down",
+        "kg": "Excess weight (kg)",
+        "caption": "The dot is the boat. Water in the tank pushes the whole line to the right."
+      },
+      "sweet": {
+        "hill": "The boat does not sit in a hollow but on a hilltop. One metre deeper the water presses the hull a little tighter. It pushes less water aside and is carried less, yet weighs the same. So every deviation drives the boat further away. Balancing it very exactly does not help; one has to keep correcting.",
+        "steel": "Steel hull: runs away",
+        "rigid": "Rigid hull: comes back",
+        "layered": "Dense water below: is held",
+        "caption": "On the right the boat is too heavy, on the left too light. If the line runs down to the right at 50 m, nothing holds it.",
+        "water": "The water too is compressed at depth and so gets a little denser. That helps, but with these boats not enough: it gives back 7.6 kg a metre, while the hull loses 38.7 kg. A perfectly rigid hull, on the other hand, would in the model stay near its depth by itself.",
+        "layer": "Often the water below is colder or saltier and therefore denser. Then it carries the sinking boat more strongly. For the boat from the start of the page it is enough in the model if the water between 40 and 60 m gets denser by 0.26 kg per cubic metre. A cubic metre of sea water weighs a good tonne.",
+        "condition": "On the left what the layer carries more per metre; on the right what the boat lacks per metre. If the left is larger, it comes back by itself.",
+        "used": "With 1 kg per cubic metre the boat in the model swings slowly about the 50 m, once up and down in 7.7 minutes. Submarines have used this: the report this page rests on counts scores that settled on such a layer in the Second World War, one of them for 17 hours. Too much water in the tank, and the boat falls through.",
+        "to_lake": "Why cold water mostly lies at the bottom, and when it does not:"
+      },
+      "model": {
+        "balance": "Water carries a boat with as much force as the water it pushes aside weighs. So a boat under water hovers only if it is exactly as heavy as that water. With a tank that takes water in, or from which it is pumped out, the crew sets the weight.",
+        "squeeze": "This boat weighs 2,450 tonnes submerged. At 50 m it is in balance. Every metre deeper makes the hull a little smaller: it pushes aside 38.7 kg less water. At the same time the water there is slightly denser and carries 7.6 kg more. So 31 kg per metre are missing.",
+        "excess": "This is how much too heavy the boat is: what was added in the tank, and the missing lift times the way down. Higher than 50 m it turns into too little.",
+        "grows": "One metre too deep that is only 31 kg on 2,450 tonnes. The boat starts to move almost unnoticeably. But the distance grows like savings with compound interest: in the model a small one, once under way, doubles about every 88 seconds if the boat drags along as much water as it weighs. A large one takes longer, because the water brakes.",
+        "doubling": "In this time a small distance doubles, as long as the drag of the water is still small. More inert mass makes it slower, a softer hull faster.",
+        "pump": "Left alone, the boat in the model is at 90 m after 12 minutes and 1,244 kg too heavy there. Pumping that out takes 2.7 minutes, and meanwhile it sinks on. Whoever steps in early is not done either: pump out 400 kg at 55 m and leave it at that, and after 17 minutes the boat arrives at 10 m.",
+        "real": "A submarine under way has it easier: its diving planes steer it in the water like an aeroplane in the air. Here it is standing still. In reality it also feels every wave, every leak and every change in warmth.",
+        "to_diver": "The same on a small scale, with an air bubble in a bottle:"
+      },
+      "computed": {
+        "intro": "The calculation goes in steps of half a second: how much too heavy the boat is just now, how that changes its motion, how much the pump has managed meanwhile.",
+        "motion": "On the left mass times acceleration, on the right the excess weight and the drag of the water, which grows with the square of the speed.",
+        "source": "The numbers come from a report of 1946 on American submarines of the Second World War. The boats with a light hull lost 948 kg over 30.5 m on average, the water already counted in, and pumping out 454 kg took up to a minute.",
+        "assumed": "Assumed: the boat drags along as much water as it weighs itself. The tank fills as fast as it is pumped empty. We chose the drag so that a boat 1,406 kg too heavy reaches 15.2 cm/s, as in the report. At 5,443 kg the model gives 30 cm/s; 25 were measured. At 227 kg it would come to 6.1 cm/s, the report has 1.7: small deviations run more slowly in the sea than here.",
+        "left_out": "Left out: planes and propeller, waves and currents, trapped air, the height of the hull, over which a layer spreads out, and the water in the tanks, which slowly gets as cold as the layer and lets the boat settle deeper."
+      },
+      "symbols": {
+        "dm": "excess weight of the boat",
+        "w": "water added in the tank",
+        "s": "lift the hull loses per metre",
+        "c": "what the denser water gives back per metre",
+        "z": "depth of the boat",
+        "z0": "depth of the balance, 50 m",
+        "t2": "time in which the distance doubles",
+        "I": "mass of the boat and the water it drags along",
+        "g": "acceleration of gravity",
+        "b": "drag over the speed squared",
+        "v": "speed downward",
+        "K": "volume of the boat",
+        "drho": "by this the water below the layer is denser",
+        "h": "thickness of the layer, 20 m"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "submarine_dm": "excess weight of the boat",
+        "submarine_s": "lift the hull loses per metre",
+        "submarine_c": "what the denser water gives back per metre",
+        "submarine_t2": "time in which the distance doubles",
+        "submarine_I": "mass of the boat and the water it drags along",
+        "submarine_b": "drag over the speed squared",
+        "submarine_v": "speed downward",
+        "submarine_K": "volume of the boat",
+        "submarine_drho": "by this the water below the layer is denser",
+        "submarine_h": "thickness of the layer, 20 m",
+        "submarine_dz": "difference in depth",
+        "submarine_T": "time for once up and down",
+        "submarine_k": "how much lighter the boat gets per metre of depth",
+        "submarine_x": "distance below 50 m",
+        "submarine_x0": "this distance at the start",
+        "submarine_beta": "how quickly the drag catches up along the way"
+      },
+      "cases": {
+        "submarine": {
+          "water": {
+            "title": "What the denser water gives back",
+            "setting": "Rigid hull, no layer.",
+            "reads": "The report reckons 512 pounds more lift over 100 feet of depth, that is 232 kg over 30.5 m.",
+            "why": "Tests how much denser the water gets through pressure. The printed factors give 511.2 pounds instead of the printed 512; hence the 0.2 % allowed."
+          },
+          "layer": {
+            "title": "What a layer carries more",
+            "setting": "Steel hull, water below denser by 0.4 kg/m³.",
+            "reads": "On a test dive the water became denser by 0.0004; the report puts that at 2,160 pounds, 980 kg.",
+            "why": "Tests how strongly denser water carries the boat: across the whole layer from 40 to 60 m."
+          },
+          "sinking": {
+            "title": "Five and a half tonnes too heavy",
+            "setting": "Steel hull, no layer, start at 50 m with 5,443 kg too much in the tank.",
+            "reads": "A boat 12,000 pounds too heavy sank at 50 feet a minute, 25.4 cm/s.",
+            "why": "Tests the drag against a measurement. It is fitted to another line of the same table, so only its growth with the square of the speed is tested. The model lies 18 % above; 20 % are allowed."
+          },
+          "doubling": {
+            "title": "How fast the distance grows",
+            "setting": "Steel hull, no layer, start 0.1 m too deep.",
+            "reads": "The report gives the loss of 2,090 pounds over 100 feet and says that every deviation makes itself larger. It does not give the time.",
+            "why": "Tests the page’s time steps against the formula. For this the calculated boat starts only a thousandth of a millimetre too deep, so that drag plays no part.",
+            "step": "Mass times acceleration equal to the missing lift gives growth like compound interest; ln 2 turns it into the time for one doubling."
+          },
+          "swing": {
+            "title": "Up and down in the layer",
+            "setting": "Steel hull, water below denser by 1 kg/m³, start 1 m too deep.",
+            "reads": "The report says that in water that is dense enough below a boat returns to its depth by itself. It does not say how long it swings.",
+            "why": "Tests that a layer brings the boat back in the model, and how slowly. Here too the calculated boat starts only a thousandth of a millimetre off.",
+            "step": "What the layer carries more per metre, less what the boat lacks per metre, acts like a spring; the time follows as for a weight on a spring."
+          },
+          "speed": {
+            "title": "How fast it is at 90 m",
+            "setting": "Steel hull, no layer, start 1 m too deep, nobody at the pump.",
+            "reads": "The report gives the loss with depth and the speed of a boat 3,100 pounds too heavy. The speed at 90 m follows from these only by calculation.",
+            "why": "Tests the whole run with drag: the page calculates it in steps, the formula in one go.",
+            "step": "Taken along the way instead of over time, the equation for the square of the speed becomes linear and can be solved."
+          }
+        }
+      }
+    }
+  }
+}

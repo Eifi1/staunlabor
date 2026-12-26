@@ -1,0 +1,166 @@
+{
+  "experiments": {
+    "flamefridge": {
+      "at": {
+        "fridge": "En muchas caravanas hay una nevera que funciona con gas. Detrás arde una pequeña llama y dentro hace frío. No hay motor y prácticamente no se oye nada. En algunas habitaciones de hotel, un aparato así es el minibar. Allí calienta la electricidad en lugar de la llama.",
+        "page": "Aquí ve el aparato de lado, con los tubos detrás de la pared trasera. Por ellos circula amoníaco: como vapor, como líquido y disuelto en agua. Usted ajusta la llama, el frío y la habitación.",
+        "model": "Se calculan las cantidades de calor, las presiones y el límite que ninguna máquina así supera. Qué parte alcanza un aparato la hemos elegido para que se ajuste a las neveras pequeñas."
+      },
+      "view_ring": "La nevera de lado, abierta en corte: dentro el evaporador frío, detrás los tubos, abajo a la derecha el hervidor sobre la llama",
+      "view_pressure": "Dos barras de igual longitud: en el condensador toda la presión es del amoníaco, en el evaporador la mayor parte es del hidrógeno",
+      "view_limit": "Calor del frío por calor de la llama según la temperatura del hervidor: el límite y lo alcanzado",
+      "view_trick": "Electricidad que gastan dos minibares en un día, en barras: sin motor y con compresor",
+      "scene": {
+        "liquid": "líquido",
+        "vapour": "vapor",
+        "dissolved": "disuelto en agua",
+        "boiler": "Hervidor: la llama expulsa el amoníaco del agua.",
+        "condenser": "Condensador: el vapor se hace líquido y calienta la habitación.",
+        "evaporator": "Evaporador: el amoníaco se evapora y se lleva calor.",
+        "absorber": "Absorbedor: el agua se traga el vapor y calienta la habitación.",
+        "caption": "Por la línea discontinua el agua vuelve del hervidor al absorbedor. El circuito propio del hidrógeno entre 3 y 4 no está dibujado. El ritmo es de libre elección."
+      },
+      "pressure": {
+        "ammonia": "amoníaco",
+        "hydrogen": "hidrógeno",
+        "caption": "La presión es casi igual en todo el anillo, pues nada comprime. En 3 el hidrógeno pone la mayor parte. Por eso el amoníaco puede evaporarse allí en frío. Está dibujada la presión más baja a la que el amoníaco aún se condensa en 2."
+      },
+      "chart": {
+        "ratio": "Calor del frío por calor de la llama",
+        "boiler": "Temperatura del hervidor, en °C",
+        "limit": "límite entre estas temperaturas",
+        "reached": "alcanzado",
+        "caption": "Cuanto más caliente el hervidor, más alto el límite. Se supone que la máquina alcanza siempre la misma parte de él."
+      },
+      "play": {
+        "title": "Calentar para enfriar",
+        "hint": "Haga la habitación más cálida o el interior más frío: ¿cuánto calor saca entonces la misma llama? Ponga la parte en 100 % para ver el límite.",
+        "hot": "Temperatura en el hervidor",
+        "hot_hint": "Un aparato medido en Londres funcionaba a entre 150 y 200 °C.",
+        "heat": "Calor de la llama",
+        "heat_hint": "Lo que llega de él al hervidor. Según la Wikipedia en alemán, en las neveras corrientes son unos 120 W.",
+        "cold": "Temperatura en el evaporador",
+        "room": "Temperatura en la habitación",
+        "share": "Parte alcanzada del límite",
+        "share_hint": "El 8 % es elección nuestra. Con él sale al principio la relación de 0,2 que se da para los aparatos pequeños. Ninguna máquina real alcanza el 100 %.",
+        "ratio": "Del frío por julio de la llama",
+        "limit": "Como máximo posible",
+        "ammonia": "Amoníaco evaporado",
+        "total": "Presión en el anillo, como mínimo",
+        "status": {
+          "real": "La llama da {{heat}} W. Del frío salen otros {{drawn}} W y la habitación recibe ambos: {{out}} W. Del frío serían posibles como máximo {{most}} W.",
+          "limit": "En el límite: la llama da {{heat}} W, del frío salen {{drawn}} W, la habitación recibe {{out}} W. A estas temperaturas no es posible sacar del frío más de {{most}} W."
+        }
+      },
+      "model": {
+        "intro": "La máquina conoce tres temperaturas: caliente en el hervidor, templada en la habitación, fría en el evaporador. El calor entra por dos sitios, por la llama y en el frío. Sale por uno, hacia la habitación.",
+        "balance": "Nada desaparece. Al principio son 120 W de la llama y 24 W del frío, es decir, 144 W hacia la habitación.",
+        "engine": "El calor que cae de lo caliente a lo templado podría hacer trabajo por el camino. De 175 a 25 °C es como máximo un tercio, el 33 %. De 120 W salen, pues, como máximo 40 W.",
+        "limit": "Con ese trabajo se podría mover una máquina frigorífica ideal. De −10 a 25 °C sube 7,5 J de calor por cada julio de trabajo. Ambas cosas juntas dan el límite: 2,5 J del frío por cada julio de la llama. Todas las temperaturas cuentan en kelvin, es decir, desde el cero absoluto.",
+        "share": "Los aparatos reales se quedan muy por debajo. Con el 8 % del límite sale 0,2. Que esa parte no cambie al variar las temperaturas es una suposición.",
+        "measured": "La Wikipedia en alemán da para los aparatos pequeños una relación de unos 0,2. En 2017 Najjaran y otros midieron un aparato en Londres y obtuvieron de 0,11 a 0,26, según la potencia de calefacción. En el centro de sus temperaturas nuestro modelo da 0,19.",
+        "left_out": "No se calculan el agua que hierve junto con el amoníaco, el camino del hidrógeno ni el calor que se pierde con los gases de combustión. El modelo tampoco dice cuánto debe calentarse el hervidor para que salga siquiera amoníaco. Por eso, en el extremo izquierdo de la curva es demasiado amable."
+      },
+      "computed": {
+        "closed": "Para todo hay fórmulas hechas, sin pasos de tiempo. La presión de vapor y el contenido de calor del amoníaco son del WebBook del NIST, un valor cada 5 °C.",
+        "pressure": "En el modelo el amoníaco se condensa 10 K por encima de la temperatura de la habitación, a 35 °C. Para eso hacen falta al menos 13,5 bar en todo el anillo. La presión real la fija la carga de fábrica: el aparato medido en Londres tenía 23,8 bar. En el evaporador, a −10 °C, el amoníaco tiene como máximo 2,9 bar. El resto, al menos 10,6 bar, lo pone el hidrógeno.",
+        "ammonia": "Cada gramo de amoníaco se lleva 1084 J en el evaporador. Para 24 W se evaporan 80 g por hora, siempre la misma carga una y otra vez.",
+        "entropy": "La entropía mide cuánto se ha repartido la energía. En conjunto no puede disminuir. En el límite no se crea ninguna, al principio son 0,12 W/K. De esta condición se sigue el límite."
+      },
+      "sweet": {
+        "answer": "La llama no enfría por sí misma. Hace frío porque dentro se evapora amoníaco y se lleva calor. Ese vapor tiene que irse, o la evaporación se detiene. Detrás se lo traga el agua. La llama lo saca de nuevo del agua hirviéndola, y la vuelta empieza otra vez.",
+        "pump": "En una nevera corriente, un compresor retira el vapor y lo comprime. Aquí lo hacen el agua, la llama y el hidrógeno. Hasta el agua sube sin bomba: las burbujas de vapor la empujan tubo arriba.",
+        "more": "Lo sorprendente es el límite: un julio de la llama podría sacar del frío más de un julio, al principio hasta 2,5. Pues el calor no se produce, solo se sube. En este modelo son 0,2.",
+        "silence": "¿Para qué entonces? Con gas no necesita electricidad, y es silenciosa. En el hotel, donde la calienta la electricidad, se paga por el silencio: en el catálogo de un fabricante, el minibar sin motor gasta 3,2 veces la electricidad del que lleva compresor, y tiene menos espacio. La electricidad podría dar toda su energía como trabajo. Quien solo calienta con ella lo desperdicia.",
+        "heatpump": "La misma subida, con compresor:",
+        "fridgeopen": "Lo que hace en la cocina el calor de detrás:"
+      },
+      "trick": {
+        "absorption": "sin motor: {{kwh}} kWh al día, {{db}} dB(A), {{litres}} litros",
+        "compressor": "con compresor: {{kwh}} kWh al día, {{db}} dB(A), {{litres}} litros",
+        "caption": "Dos minibares de Dometic, serie HiPro Care, según el catálogo del fabricante. La barra es la electricidad."
+      },
+      "symbols": {
+        "Qg": "calor de la llama, por segundo",
+        "Qe": "calor sacado del frío, por segundo",
+        "Qo": "calor a la habitación, por segundo",
+        "W": "trabajo que podría dar como máximo, por segundo",
+        "Tg": "temperatura en el hervidor",
+        "To": "temperatura en la habitación",
+        "Te": "temperatura en el evaporador",
+        "zetamax": "calor del frío por calor de la llama, como máximo",
+        "zeta": "calor del frío por calor de la llama",
+        "g": "parte alcanzada del límite",
+        "p": "presión en el anillo, como mínimo",
+        "ps": "presión de vapor del amoníaco a esa temperatura",
+        "pH": "parte del hidrógeno en la presión del evaporador, como mínimo",
+        "dT": "cuánto más caliente que la habitación está el condensador, 10 K",
+        "m": "amoníaco que se evapora por segundo",
+        "q": "calor que se lleva un gramo de amoníaco",
+        "S": "entropía que se crea por segundo"
+      }
+    },
+    "checks": {
+      "cases": {
+        "flamefridge": {
+          "limit": {
+            "title": "Como máximo 2,5 julios por uno",
+            "setting": "175 °C en el hervidor, 25 °C en la habitación, −10 °C en el evaporador, parte del 100 %.",
+            "reads": "El rendimiento de la máquina térmica ideal por el coeficiente de la máquina frigorífica ideal.",
+            "why": "Comprueba el límite entre tres temperaturas con los valores puestos a mano.",
+            "step": "En kelvin son 448,15, 298,15 y 263,15. La primera fracción es 150/448,15, la segunda 263,15/35. Su producto es 2,5165."
+          },
+          "reversible": {
+            "title": "En el límite no se crea entropía",
+            "setting": "Las mismas temperaturas, parte del 100 %.",
+            "reads": "La entropía que recibe la habitación, menos la que viene de la llama y del frío.",
+            "why": "Comprueba que el límite está justo donde lo pone el segundo principio.",
+            "step": "Una máquina reversible no cambia la entropía en conjunto. Con el balance del calor se sigue la fórmula del límite, y la suma debe ser cero."
+          },
+          "small": {
+            "title": "Neveras pequeñas: unos 0,2",
+            "setting": "La nevera del principio.",
+            "reads": "La parte elegida por el límite.",
+            "why": "Muestra lo bien que la parte elegida del 8 % encaja con el dato de la Wikipedia en alemán. Se eligió para ello, así que no es una predicción."
+          },
+          "unit": {
+            "title": "Un aparato medido: de 0,11 a 0,26",
+            "setting": "El centro de las temperaturas medidas: 175 °C en el hervidor, −13 °C en el evaporador, 24 °C en la habitación, y 400 W.",
+            "reads": "La misma parte por el límite a estas temperaturas.",
+            "why": "Compara el modelo con una serie de medidas de Londres. Da 0,19; se compara con el centro y se admite todo el intervalo."
+          },
+          "pressure": {
+            "title": "14,3 bar a 37 °C",
+            "setting": "Una habitación a 27 °C, lo demás como al principio.",
+            "reads": "La presión de vapor del amoníaco 10 K por encima de la temperatura de la habitación.",
+            "why": "Comprueba la presión entre dos valores de la tabla con el que da el NIST para justo esa temperatura."
+          },
+          "ammonia": {
+            "title": "80 gramos de amoníaco por hora",
+            "setting": "La nevera del principio.",
+            "reads": "El calor sacado del frío, dividido por lo que se lleva un gramo.",
+            "why": "Comprueba cuánto amoníaco tiene que evaporarse para el frío.",
+            "step": "El vapor a −10 °C contiene 1595,9 J/g, el líquido a 35 °C 511,56 J/g. La diferencia es 1084 J/g. 24,16 W entre 1084 J/g, por 3600 s, son 80,2 g."
+          }
+        }
+      },
+      "symbols": {
+        "flamefridge_Tg": "temperatura en el hervidor",
+        "flamefridge_To": "temperatura en la habitación",
+        "flamefridge_Te": "temperatura en el evaporador",
+        "flamefridge_Qg": "calor de la llama, por segundo",
+        "flamefridge_Qe": "calor sacado del frío, por segundo",
+        "flamefridge_Qo": "calor a la habitación, por segundo",
+        "flamefridge_zeta": "calor del frío por calor de la llama",
+        "flamefridge_g": "parte alcanzada del límite",
+        "flamefridge_zetamax": "calor del frío por calor de la llama, como máximo",
+        "flamefridge_S": "entropía que se crea por segundo",
+        "flamefridge_p": "presión en el anillo, como mínimo",
+        "flamefridge_ps": "presión de vapor del amoníaco a esa temperatura",
+        "flamefridge_dT": "cuánto más caliente que la habitación está el condensador, 10 K",
+        "flamefridge_m": "amoníaco que se evapora por segundo",
+        "flamefridge_q": "calor que se lleva un gramo de amoníaco"
+      }
+    }
+  }
+}

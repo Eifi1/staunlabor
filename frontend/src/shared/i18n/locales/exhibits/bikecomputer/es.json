@@ -1,0 +1,161 @@
+{
+  "experiments": {
+    "bikecomputer": {
+      "at": {
+        "bicycle": "En un radio hay un pequeño imán; en la horquilla, un interruptor. En cada vuelta de la rueda el imán pasa una vez junto al interruptor, y el pequeño ordenador del manillar recibe un clic. No se entera de nada más.",
+        "here": "Aquí una bicicleta rueda a ritmo constante, frena y se para. Usted ve cómo calcula el ordenador, cambia de neumático, introduce un perímetro equivocado y le deja medir el tiempo entre clics o contar los clics."
+      },
+      "view_wheel": "La rueda delantera con el imán y el interruptor, y al lado la pantalla del ordenador",
+      "view_ride": "Todo el recorrido: velocidad real, pantalla y clics a lo largo del tiempo",
+      "view_methods": "Lo que la pantalla puede mostrar a cada velocidad si mide o si cuenta",
+      "play": {
+        "title": "Rodar, frenar, parar",
+        "hint": "Elija el neumático, el perímetro introducido y la velocidad. La pantalla solo dispone de los clics y de ese perímetro.",
+        "caption": "La rueda delantera a mitad de velocidad. Arriba a la derecha, ampliado, el interruptor de la horquilla: se cierra mientras el imán está a su lado.",
+        "open": "interruptor abierto",
+        "closed": "cerrado: clic",
+        "display": "pantalla",
+        "truly": "en realidad",
+        "method": "El ordenador",
+        "method_time": "mide el tiempo",
+        "method_count": "cuenta clics",
+        "gate": "Cuenta durante",
+        "tyre": "Neumático (anchura-llanta en mm)",
+        "correct": "Corregir",
+        "entered": "Perímetro introducido",
+        "entered_hint": "Lo que el ordenador cree que avanza la rueda en una vuelta. La marca indica el perímetro del neumático elegido.",
+        "speed": "Velocidad antes de frenar",
+        "speed_hint": "La bicicleta va a esta velocidad durante cuatro segundos y luego frena.",
+        "clock": "Momento del recorrido",
+        "clock_hint": "Deslice para recorrer el trayecto. Mientras tanto, el movimiento se detiene.",
+        "period": "Tiempo entre dos clics",
+        "error": "Error por el perímetro",
+        "hundred": "Cuenta por 100 km reales",
+        "step": "Un clic más añade",
+        "patience": "Espera el siguiente clic",
+        "stop": "La bicicleta se para a los",
+        "zero": "La pantalla queda en 0 a los",
+        "status": {
+          "slow": "Marcha constante a {{truly}} km/h: al ordenador le salen menos de 4,0 km/h y muestra 0.",
+          "right": "Marcha constante: un clic cada {{period}} s, {{metres}} m cada vez. Son {{display}} km/h, y a esa velocidad va la bicicleta.",
+          "close": "El perímetro introducido se desvía un {{error}} %. En la pantalla redondeada no se nota: {{display}} km/h.",
+          "high": "El perímetro introducido es demasiado grande: la pantalla dice {{display}} en vez de {{truly}} km/h, un {{error}} % de más.",
+          "low": "El perímetro introducido es demasiado pequeño: la pantalla dice {{display}} en vez de {{truly}} km/h, un {{error}} % de menos.",
+          "jump": "Número de clics en {{gate}} s: {{fewest}} o {{most}}. La pantalla solo puede decir {{low}} o {{high}} km/h; la bicicleta va a {{truly}}.",
+          "even": "Número de clics en {{gate}} s: siempre {{most}}. La pantalla dice {{high}} km/h; la bicicleta va a {{truly}}.",
+          "lag": "Tras frenar, la bicicleta está parada y la pantalla no se queda en 0 hasta {{lag}} s después."
+        }
+      },
+      "chart": {
+        "axis": "segundos desde el inicio",
+        "caption": "Entre dos clics (rayas de abajo) la pantalla no cambia, aunque la bicicleta ya vaya mucho más despacio. La línea discontinua es el momento mostrado arriba."
+      },
+      "model": {
+        "answer": "La bicicleta no sabe nada de velocidad. Solo nota cuándo la rueda ha dado otra vuelta. En cada vuelta la rueda desarrolla su perímetro sobre la calzada, o sea una distancia conocida. Distancia entre tiempo es la velocidad.",
+        "switch": "El interruptor suele ser de láminas (reed): dos finas lengüetas de metal en un tubito de vidrio que, en el campo del imán, se atraen y se tocan. Otros sensores notan el campo magnético sin piezas móviles:",
+        "rule": "La velocidad mostrada es el perímetro introducido dividido entre el tiempo que separa dos clics.",
+        "example": "Una rueda con neumático de 25 mm avanza 2,105 m en una vuelta. Si da un clic cada 0,379 s, la bicicleta va a 20 km/h.",
+        "share": "Si la rueda avanza en realidad otra longitud, la pantalla se equivoca justo en esa proporción, a cualquier velocidad y en cualquier distancia.",
+        "tyre": "Quien pasa de neumáticos de 25 a 28 mm sin introducir nada nuevo avanza 2,136 m por clic, y el ordenador sigue calculando con 2,105. Muestra 19,7 en vez de 20 km/h y por 100 km cuenta solo 98,5.",
+        "tables": "El perímetro suele leerse en una tabla. Dos tablas publicadas dan al mismo neumático de 25 mm 2105 y 2146 mm, casi un 2 % de diferencia. Lo que avanza de verdad la rueda depende también de la presión y del peso de la persona. Lo sabe con exactitud quien se sube, deja rodar la rueda una vuelta en línea recta y mide la distancia.",
+        "silence": "Entre dos clics el ordenador no sabe nada. Y cuando la bicicleta está parada ya no llega ningún clic, tampoco uno que avise del alto. Solo puede esperar. Cuanto más dura el silencio, más despacio tiene que haber ido la rueda desde el último clic.",
+        "wait": "Tras esta espera, la rueda ha ido de media más despacio que la velocidad más baja que muestra el ordenador. Entonces muestra 0.",
+        "lag": "Para su ciclocomputador Velo 9, CatEye indica 4,0 km/h como velocidad más baja por encima de cero. La página usa ese valor y con esta rueda espera 1,9 s. Si aquí la bicicleta frena desde 20 km/h, ya está parada y la pantalla sigue diciendo 11,3 km/h durante 0,66 s: la velocidad de la última vuelta completa.",
+        "count": "El otro camino: contar los clics durante un tiempo fijo. El número de clics por el perímetro, dividido entre el tiempo de conteo, vuelve a dar una velocidad, pero solo en clics enteros.",
+        "real": "Los fabricantes rara vez dicen qué hace un ordenador concreto entre dos clics. También podría promediar varias vueltas: la pantalla temblaría menos y se retrasaría más. La página muestra los dos caminos más sencillos.",
+        "gps": "Un aparato con GPS no necesita el perímetro. Halla su posición con las señales de satélites:"
+      },
+      "computed": {
+        "ride": "El recorrido es inventado: cuatro segundos a velocidad constante y luego la bicicleta frena a 2 m/s² hasta pararse, 16 s en total. Antes ya iba igual de rápido. El último clic antes del inicio queda media vuelta atrás.",
+        "reads": "A cada clic le corresponde una distancia rodada. De ella sale el momento: en la marcha constante, dividiendo; al frenar, con la fórmula de la distancia de frenado.",
+        "display": "La pantalla se obtiene de los momentos de los clics: al medir, un número nuevo en cada clic y un 0 tras la espera; al contar, un número nuevo al final de cada tiempo de conteo. El navegador lo calcula sin pasos de tiempo.",
+        "left_out": "No se calcula: un interruptor que rebota o se salta un clic, ruedas bloqueadas que patinan, un trazado sinuoso, la finura del reloj ni cómo cambia el perímetro con la presión y la carga. La frenada, los tiempos de conteo y el momento del primer clic son supuestos."
+      },
+      "sweet": {
+        "trick": "Lo más obvio sería contar los clics: tantos en un segundo, por el perímetro. Pero solo hay clics enteros. A 20 km/h son 2 o 3 en un segundo, y la pantalla saltaría entre 15,2 y 22,7 km/h. Por eso se le da la vuelta a la pregunta: no cuántos clics en un segundo, sino cuánto tiempo para un clic. Un reloj divide con mucha más finura que un puñado de clics.",
+        "axis": "velocidad real (km/h)",
+        "timed": "midiendo tiempo",
+        "counted": "contando 1 s",
+        "caption": "Si el ordenador cuenta durante un segundo, solo puede mostrar los escalones horizontales. Los puntos: las dos posibilidades a 20 km/h.",
+        "longer": "Contar más tiempo hace los escalones más finos y la pantalla más lenta. Con 5 s los escalones son de 1,5 km/h, pero cuando la bicicleta ha frenado desde 20 km/h, en el modelo pasan otros 8,2 s hasta que la pantalla queda en 0."
+      },
+      "symbols": {
+        "V": "velocidad mostrada",
+        "Cset": "perímetro introducido",
+        "T": "tiempo entre dos clics",
+        "v": "velocidad real",
+        "C": "perímetro real: avance por vuelta",
+        "tw": "espera hasta el 0",
+        "Vmin": "velocidad más baja mostrada",
+        "n": "número de clics en el tiempo de conteo",
+        "G": "tiempo de conteo",
+        "sn": "distancia rodada en el clic",
+        "tn": "momento del clic",
+        "nth": "número de orden del clic",
+        "tb": "inicio de la frenada, 4",
+        "a": "deceleración de frenado, 2"
+      }
+    },
+    "checks": {
+      "cases": {
+        "bikecomputer": {
+          "ticks": {
+            "title": "Dos marcas de tiempo de un sensor inalámbrico",
+            "setting": "Un perímetro de 210,5 cm; entre dos clics pasan 388 pulsos de 1/1024 s.",
+            "reads": "La fórmula del fabricante del chip da 20,0 km/h.",
+            "why": "Comprueba la regla básica con los clics de la página."
+          },
+          "tables": {
+            "title": "Dos tablas, un neumático",
+            "setting": "La rueda avanza 2105 mm (CatEye) y se han introducido 2146 mm (Wikipedia en alemán).",
+            "reads": "2146 entre 2105: un 1,95 % de más.",
+            "why": "Comprueba el error por el perímetro. Está dentro del uno o dos por ciento que se cita para las tablas."
+          },
+          "course": {
+            "title": "Corregido en un recorrido medido",
+            "setting": "Neumático de 28 mm, 2136 mm, con 2105 mm aún en el ordenador; 100 km recorridos.",
+            "reads": "Distancia real entre distancia mostrada, por el perímetro antiguo: 2136 mm.",
+            "why": "Comprueba la distancia contada: la corrección debe devolver el perímetro real."
+          },
+          "slowest": {
+            "title": "La velocidad más baja",
+            "setting": "Una rueda de 2,155 m y la velocidad más baja del Velo 9 de CatEye, 4,0 km/h.",
+            "reads": "Una vuelta dura entonces 1,94 s.",
+            "why": "Comprueba cuánto espera el ordenador un clic.",
+            "step": "Perímetro entre velocidad, con 4,0 km/h como 4000 m en 3600 s. Que el ordenador espere justo ese tiempo es nuestra lectura del dato del fabricante."
+          },
+          "whole": {
+            "title": "Un clic más",
+            "setting": "Una rueda de 2,105 m, contando durante un segundo.",
+            "reads": "Un clic más son 7,578 km/h más.",
+            "why": "Comprueba los escalones al contar.",
+            "step": "Al contar, el número es incierto hasta en un clic. Un clic son 2,105 m, es decir 2,105 m/s en un segundo."
+          },
+          "standstill": {
+            "title": "La pantalla se retrasa",
+            "setting": "Frenada desde 20 km/h, con el perímetro de 2,105 m bien introducido.",
+            "reads": "La pantalla pasa a 0 a los 0,66 s de pararse.",
+            "why": "Comprueba juntos los clics, la frenada y la espera.",
+            "step": "Calculado hacia atrás desde la parada: el resto del camino tras el último clic requiere 1,23 s y la espera es de 1,89 s; queda la diferencia."
+          }
+        }
+      },
+      "symbols": {
+        "bikecomputer_V": "velocidad mostrada",
+        "bikecomputer_Cset": "perímetro introducido",
+        "bikecomputer_tw": "espera hasta el 0",
+        "bikecomputer_C": "perímetro real: avance por vuelta",
+        "bikecomputer_Vmin": "velocidad más baja mostrada",
+        "bikecomputer_G": "tiempo de conteo",
+        "bikecomputer_a": "deceleración de frenado, 2",
+        "bikecomputer_e": "error de la pantalla, como proporción",
+        "bikecomputer_C1": "perímetro corregido",
+        "bikecomputer_d": "distancia real",
+        "bikecomputer_dshown": "distancia mostrada",
+        "bikecomputer_dV": "escalón de la pantalla",
+        "bikecomputer_dt": "tiempo desde la parada hasta el 0",
+        "bikecomputer_x": "camino desde el último clic hasta la parada"
+      }
+    }
+  }
+}

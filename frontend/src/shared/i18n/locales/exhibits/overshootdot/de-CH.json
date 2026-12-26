@@ -1,0 +1,178 @@
+{
+  "experiments": {
+    "overshootdot": {
+      "at": {
+        "look": "Ein heller Punkt läuft durch ein dunkles Bild und erlischt mitten auf seinem Weg, ohne Vorwarnung.",
+        "point": "Zeigen Sie auf die Stelle, an der er erlosch. Zwölfmal, bei drei Geschwindigkeiten, nach rechts und nach links. Erst am Schluss erfahren Sie, wie weit Sie danebenlagen.",
+        "own": "Ihre Antworten bleiben auf dieser Seite: Nichts wird gespeichert, nichts gesendet. Es ist ein Spiel mit der Wahrnehmung, kein Sehtest."
+      },
+      "view": {
+        "scene": "Dunkles Bild, durch das der Punkt läuft und in dem Sie auf eine Stelle zeigen",
+        "tries": "Ihre zwölf Antworten in drei Zeilen, eine für jede Geschwindigkeit: rechts von der Mitte zu weit voraus, links zu weit zurück",
+        "places": "Nahaufnahme: wo der Punkt erlosch, wohin ihn die Regel setzt und wohin die Personen im Labor zeigten",
+        "chart": "Wie weit zu weit gezeigt wurde, über der Geschwindigkeit: das Labor, die Regel und Ihre Mittelwerte",
+        "lead": "Neun Balken: die Nachlaufzeit im Labor, von 50 ms beim langsamsten Punkt bis 15 ms beim schnellsten"
+      },
+      "run": {
+        "title": "Wo erlosch der Punkt?",
+        "hint": "Schauen Sie dem Punkt nach. Nach dem Erlöschen bleibt es eine halbe Sekunde dunkel, dann zeigen Sie auf die Stelle.",
+        "start": "Start",
+        "stop": "Anhalten",
+        "again": "Diesen Durchgang noch einmal zeigen",
+        "model": "Das Modell antworten lassen",
+        "caption": "Klicken oder tippen Sie auf die Stelle, oder stellen Sie das Kreuz mit dem Regler ein. Gezählt wird nur, wie weit rechts oder links sie liegt.",
+        "cross": "Kreuz",
+        "cross_hint": "Der Ort im Bild, von 0 % am linken Rand bis 100 % am rechten. Der Regler ersetzt das Zeigen, etwa wenn Sie mit der Tastatur arbeiten.",
+        "take": "Hier erlosch er",
+        "tiles": "Im Mittel zu weit voraus",
+        "private": "Gemessen wird in Prozent der Bildbreite. Unter null heisst: zu weit zurück.",
+        "speeds": {
+          "25": "langsam, 25 %/s",
+          "50": "mittel, 50 %/s",
+          "100": "schnell, 100 %/s"
+        },
+        "status": {
+          "idle": "Starten Sie den Lauf und schauen Sie dem Punkt nach.",
+          "look": "Durchgang {{n}} von {{all}}: Schauen Sie dem Punkt nach.",
+          "ask": "Durchgang {{n}} von {{all}}: Wo erlosch der Punkt? Zeigen Sie auf die Stelle.",
+          "stopped": "Angehalten. Ihre bisherigen Antworten sind noch da.",
+          "you": "Ihre zwölf Antworten:",
+          "model": "Zwölf Antworten des Modells:",
+          "ahead": "im Mittel {{pct}} % der Bildbreite zu weit voraus, ± {{band}} %. Null liegt ausserhalb dieses Bereichs: Der Fehler hat eine Richtung.",
+          "back": "im Mittel {{pct}} % der Bildbreite zu weit zurück, ± {{band}} %. Null liegt ausserhalb dieses Bereichs: Der Fehler hat eine Richtung, aber nicht die übliche.",
+          "open": "im Mittel {{pct}} % der Bildbreite, ± {{band}} %. Null liegt in diesem Bereich: Das kann noch Zufall sein. Ein zweiter Lauf hilft."
+        }
+      },
+      "tries": {
+        "caption": "Prozent der Bildbreite, nach dem zwölften Durchgang. Punkte: einzelne Antworten. Raute: ihr Mittelwert, das blasse Band sein 95-%-Bereich. Was über 8 % hinausgeht, steht am Rand.",
+        "back": "zu weit zurück",
+        "ahead": "zu weit voraus"
+      },
+      "play": {
+        "title": "Läuft er immer gleich lange weiter?",
+        "hint": "Die einfachste Regel: Man zeigt dorthin, wo der Punkt eine feste Zeit später gewesen wäre. Vergleichen Sie sie mit dem, was 27 Studierende in einem Labor in Trier taten.",
+        "caption": "Ein Ausschnitt von 14 % der Bildbreite. Ring: Hier erlosch der Punkt. Heller Punkt: Dorthin setzt ihn die Regel. Blaue Raute: das Mittel aus dem Labor bei dieser Geschwindigkeit, falls dort gemessen.",
+        "speed": "Geschwindigkeit",
+        "speed_hint": "In Prozent der Bildbreite pro Sekunde. Die Marken sind die drei Geschwindigkeiten Ihres Laufs.",
+        "run_on": "Nachlaufzeit",
+        "run_on_hint": "So lange läuft der Punkt nach der Regel weiter. Bei 50 ms trifft sie den langsamsten Punkt des Labors, bei 15 ms den schnellsten.",
+        "seat": "Abstand in Bildbreiten",
+        "seat_hint": "Wie oft die Breite des Bildes zwischen Ihr Auge und den Bildschirm passt. Schätzen genügt. Daraus wird der Winkel, in dem das Labor misst.",
+        "scatter": "Streuung des Modells",
+        "scatter_hint": "Wie weit eine Antwort des Modells neben der nächsten liegt, in Prozent der Bildbreite. Eine angenommene Zahl; sie wirkt nur, wenn Sie das Modell antworten lassen.",
+        "ahead_tile": "Regel: zu weit um",
+        "angle_tile": "Regel, als Winkel",
+        "lab_tile": "Labor, als Winkel",
+        "time_tile": "Labor, als Nachlaufzeit",
+        "width_tile": "Bildbreite, als Winkel",
+        "speed_tile": "Geschwindigkeit am Auge",
+        "status": {
+          "same": "Bei {{speed}} °/s setzt die Regel den Punkt {{rule}} Bogenminuten zu weit. Das passt ungefähr zum Labor: {{lab}}.",
+          "more": "Bei {{speed}} °/s setzt die Regel den Punkt {{rule}} Bogenminuten zu weit. Das ist mehr als im Labor: {{lab}}.",
+          "less": "Bei {{speed}} °/s setzt die Regel den Punkt {{rule}} Bogenminuten zu weit. Das ist weniger als im Labor: {{lab}}.",
+          "none": "Ohne Nachlaufzeit setzt die Regel den Punkt dorthin, wo er erlosch. Im Labor zeigten die Personen bei {{speed}} °/s im Mittel {{lab}} Bogenminuten zu weit.",
+          "silent": "Bei {{speed}} °/s setzt die Regel den Punkt {{rule}} Bogenminuten zu weit. So langsam oder so schnell wurde im Labor nicht gemessen."
+        }
+      },
+      "chart": {
+        "laboratory": "Labor, 27 Personen",
+        "rule": "die Regel",
+        "own": "Ihr Lauf oder der des Modells",
+        "shift": "zu weit um, in Bogenminuten",
+        "speed": "Geschwindigkeit am Auge, °/s",
+        "caption": "Eine Bogenminute ist ein Sechzigstel Grad. Blasse Fläche: die Standardabweichung zwischen den Personen, nach oben und unten. Gestrichelt: die eingestellte Geschwindigkeit, bis 80 °/s. Die Höhe passt sich Ihrem Lauf an; was über 480 Bogenminuten hinausgeht, steht am Rand."
+      },
+      "lead": {
+        "time": "Nachlaufzeit, ms",
+        "speed": "Geschwindigkeit am Auge, °/s",
+        "caption": "Dieselbe Messung, jede Verschiebung durch ihre Geschwindigkeit geteilt: Mittel aus 27 Personen."
+      },
+      "sweet": {
+        "answer": "Zwei Gründe sind gut belegt, und keiner allein genügt. Die Augen folgen dem Punkt und rollen weiter, wenn er schon weg ist. Und der Kopf rechnet damit, dass eine Bewegung weitergeht.",
+        "eyes": "Für die Augen spricht: Wer den Blick auf einer festen Stelle hält, zeigt bei einem stetig laufenden Punkt weniger oder gar nicht mehr zu weit. Aber auch bei einzelnen Standbildern und bei Tönen gibt es den Fehler, und dort hilft diese Erklärung nicht.",
+        "expect": "Für die Erwartung spricht: Zu weit zeigte man in Versuchen nur, wenn der Punkt voraussichtlich in derselben Richtung weiterlief, nicht aber, wenn man eine Umkehr erwartete. Endgültig geklärt ist die Frage nicht.",
+        "time": "Überraschend ist die Zeit. Schneller heisst zwar weiter: im Labor 6 Bogenminuten beim langsamsten Punkt, 62 beim schnellsten. Doch der war 35-mal so schnell und nur zehnmal so weit verschoben. Als Zeit gerechnet läuft der Punkt also immer kürzer weiter, 50 ms bei 2 °/s und noch 15 ms bei 69 °/s.",
+        "flashlag": "Ein naher Verwandter, vielleicht sogar derselbe Effekt:"
+      },
+      "model": {
+        "history": "Jennifer Freyd und Ronald Finke zeigten 1984 drei Rechtecke nacheinander, jedes etwas weiter gedreht. Ein viertes hielt man eher für gleich wie das dritte, wenn es etwas weiter gedreht war, als wenn es etwas zurückgedreht war. Sie nannten das nach dem Schwung bewegter Dinge «representational momentum». Timothy Hubbard und Jamshed Bharucha liessen 1988 mit der Computermaus auf die Stelle zeigen, an der ein laufendes Ziel verschwand: Man zeigte etwas zu weit, und umso weiter, je schneller es war.",
+        "study": "Hier vergleicht die Seite mit einer Messung, die Simon Merz 2022 veröffentlichte. 27 Studierende sahen ein helles Quadrat mit neun Geschwindigkeiten über einen dunklen Bildschirm laufen und zeigten danach mit der Maus auf sein Ende.",
+        "rule": "Die Regel: Der Punkt wird um so viel zu weit gesehen, wie er in der Nachlaufzeit noch gelaufen wäre. 1° sind 60 Bogenminuten.",
+        "fails": "Eine Regel ist noch keine Erklärung, und diese hält nicht. Mit 30 ms setzt sie den langsamen Punkt Ihres Laufs zu wenig weit und den schnellen zu weit, verglichen mit dem Labor (bei 2.5 Bildbreiten Abstand). Keine einzelne Nachlaufzeit passt zu allen Geschwindigkeiten.",
+        "angle": "Das Labor misst in Winkeln am Auge. Wie breit ein Bild dort erscheint, folgt aus dem Abstand, gezählt in Bildbreiten.",
+        "home": "Derselbe Versuch lief auch bei 31 Personen am eigenen Computer. Auch sie zeigten im Mittel zu weit, bei vergleichbaren Geschwindigkeiten aber knapp ein Drittel so weit wie im Labor. Rechnen Sie bei sich also eher mit kleinen Zahlen. Die Personen unterscheiden sich zudem stark: Bei den sechs langsamsten Geschwindigkeiten ist die Standardabweichung grösser als der Mittelwert."
+      },
+      "symbols": {
+        "d": "wie weit zu weit der Punkt gesehen wird, als Winkel am Auge",
+        "v": "Geschwindigkeit des Punktes am Auge",
+        "T": "Nachlaufzeit",
+        "phi": "Winkel, unter dem die ganze Bildbreite erscheint",
+        "n": "Abstand vom Bild, in Bildbreiten",
+        "x": "wie weit voraus gezeigt wurde, in Prozent der Bildbreite",
+        "r": "Richtung des Punktes: 1 nach rechts, −1 nach links",
+        "p": "Ort, auf den gezeigt wurde, vom linken Rand aus",
+        "e": "Ort, an dem der Punkt erlosch, vom linken Rand aus",
+        "Delta": "halbe Breite des 95-%-Bereichs",
+        "t": "Wert aus der Tabelle der t-Verteilung: 3.182 für vier Antworten, 2.201 für zwölf",
+        "s": "Standardabweichung der Antworten",
+        "N": "Anzahl der Antworten"
+      },
+      "computed": {
+        "run": "Jede der drei Geschwindigkeiten kommt viermal vor, zweimal nach rechts und zweimal nach links. Wo der Punkt erlischt, wird gelost.",
+        "shift": "Gezählt wird in Laufrichtung. Wer immer etwas zu weit rechts zeigt, liegt einmal voraus und einmal zurück; im Mittel hebt sich das auf.",
+        "band": "So genau ist der Mittelwert bekannt. Liegt null im Bereich, ist die Richtung des Fehlers noch offen. Beim Mittel aller zwölf steckt auch der Unterschied zwischen den Geschwindigkeiten in der Standardabweichung.",
+        "model": "Das Modell zeigt nach der Regel und streut dabei zufällig. Es ist kein nachgebautes Auge, es zeigt nur, wie ein Lauf aussehen kann. Zwischen den gemessenen Geschwindigkeiten des Labors verbindet die Seite die Mittelwerte mit geraden Strecken.",
+        "screen": "Ein Bildschirm zeigt den Punkt in Sprüngen. Als Ende gilt darum die Stelle, an der er zuletzt gezeichnet wurde. Dass gleiche Anteile der Bildbreite gleiche Winkel sind, ist eine Näherung; die Studie rechnet ebenso.",
+        "left_out": "Nicht enthalten sind die Blickbewegungen und die Wartezeit bis zum Zeigen. Auch dass die Personen im Labor rund 5 Bogenminuten zu tief zeigten, lässt die Seite weg: Sie zählt nur waagrecht."
+      }
+    },
+    "checks": {
+      "cases": {
+        "overshootdot": {
+          "screen": {
+            "title": "Der Bildschirm des Labors: 55.45°",
+            "setting": "45 cm vor einem 47.3 cm breiten Bild, das sind 0.95 Bildbreiten.",
+            "reads": "Der Winkel, unter dem die ganze Breite erscheint.",
+            "why": "Prüft die Umrechnung vom Abstand in einen Winkel, auf der jeder Vergleich mit dem Labor beruht."
+          },
+          "speed": {
+            "title": "Zehn Pixel pro Bild: 19.80 °/s",
+            "setting": "Derselbe Platz; der Punkt springt 10 von 1680 Pixeln pro Bild, bei 60 Bildern pro Sekunde. Das sind 35.7 % der Breite pro Sekunde.",
+            "reads": "Der Anteil der Breite, der in einer Sekunde durchlaufen wird, mal der Winkel der Breite.",
+            "why": "Prüft, dass die Seite Geschwindigkeiten gleich umrechnet wie die Studie."
+          },
+          "seen": {
+            "title": "450 Pixel weit zu sehen: 750 ms",
+            "setting": "Der Punkt springt 10 Pixel pro Bild über einen Weg von 450 Pixeln, also 26.8 % der Breite.",
+            "reads": "Der Weg geteilt durch die Geschwindigkeit.",
+            "why": "Prüft die Uhr, nach der der Punkt auch in Ihrem Lauf erlischt."
+          },
+          "slow": {
+            "title": "Der langsamste Punkt: 50 ms",
+            "setting": "Ein Pixel pro Bild, 1.98 °/s; die Personen zeigten 5.94 Bogenminuten zu weit.",
+            "reads": "Die Verschiebung im Labor, geteilt durch die Geschwindigkeit.",
+            "why": "Prüft das eine Ende der Reihe und die Umrechnung von Bogenminuten in Grad.",
+            "step": "Die Studie nennt Verschiebung und Geschwindigkeit, nicht die Zeit. 5.94 Bogenminuten sind 0.099°. Bei 1.98 °/s braucht der Punkt dafür 0.05 s."
+          },
+          "fast": {
+            "title": "Der schnellste Punkt: 15 ms",
+            "setting": "35 Pixel pro Bild, 69.31 °/s; die Personen zeigten 62.22 Bogenminuten zu weit.",
+            "reads": "Die Verschiebung im Labor, geteilt durch die Geschwindigkeit.",
+            "why": "Prüft das andere Ende: Die Verschiebung ist zehnmal so gross wie beim langsamsten Punkt, die Zeit aber viel kürzer.",
+            "step": "62.22 Bogenminuten sind 1.037°. Bei 69.31 °/s sind das 0.015 s. Auch diese Zeit steht nicht in der Studie, sie folgt aus ihren beiden Zahlen."
+          }
+        }
+      },
+      "symbols": {
+        "overshootdot_phi": "Winkel, unter dem die ganze Bildbreite erscheint",
+        "overshootdot_n": "Abstand vom Bild, in Bildbreiten",
+        "overshootdot_u": "Geschwindigkeit in Prozent der Bildbreite pro Sekunde",
+        "overshootdot_v": "Geschwindigkeit am Auge",
+        "overshootdot_d": "Verschiebung nach vorn, als Winkel am Auge",
+        "overshootdot_T": "Nachlaufzeit",
+        "overshootdot_t": "Zeit, in der der Punkt zu sehen ist",
+        "overshootdot_w": "Weg des Punktes, in Prozent der Bildbreite"
+      }
+    }
+  }
+}

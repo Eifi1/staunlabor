@@ -1,0 +1,153 @@
+{
+  "experiments": {
+    "spacethrow": {
+      "names": {
+        "ship": "Schiff"
+      },
+      "view_scene": "Ein Raumschiff, eine Astronautin mit ihren Werkzeugen und der Abstand zwischen beiden",
+      "view_gap": "Der Abstand der Astronautin vom Schiff im Lauf der Zeit",
+      "gap": {
+        "axis": "Abstand vom Schiff in m",
+        "caption": "Zeit seit dem ersten Wurf. Jeder Punkt ist ein Wurf: Dort knickt die Linie."
+      },
+      "at": {
+        "adrift": "Eine Astronautin hat sich vom Schiff gelöst und treibt langsam fort. Um sie herum ist nichts, woran sie sich festhalten oder abstossen könnte. Aber sie hat Werkzeug dabei.",
+        "guess": "Alle zehn Sekunden kann sie ein Werkzeug werfen. In welche Richtung muss es fliegen, damit sie zum Schiff kommt, und reicht ein einziges?"
+      },
+      "play": {
+        "title": "Zum Schiff zurück",
+        "hint": "Wählen Sie die Wurfrichtung, raten Sie, was geschieht, und starten Sie dann. Der erste Wurf fällt sofort.",
+        "way": "Sie wirft",
+        "way_away": "vom Schiff weg",
+        "way_towards": "zum Schiff hin",
+        "tools": "Zahl der Werkzeuge",
+        "tools_hint": "Sie wirft eines nach dem anderen, alle zehn Sekunden. Dieser Takt ist angenommen.",
+        "tool": "Masse eines Werkzeugs",
+        "tool_hint": "Drei zu 4 kg sind zusammen etwa so schwer wie die Werkzeugtasche von 13 kg, die 2008 an der Raumstation davonschwebte.",
+        "throw": "Wurftempo",
+        "throw_hint": "So schnell entfernt sich das Werkzeug nach dem Wurf von ihr. 5 m/s stammen aus einer Schulbuchaufgabe. Mit steifen Handschuhen könnte es weniger sein.",
+        "drift": "Tempo, mit dem sie abtreibt",
+        "drift_hint": "So schnell entfernt sie sich vor dem ersten Wurf vom Schiff. Eine Arbeit im NASA-Archiv nennt 0.76 m/s als mögliches Tempo.",
+        "gap": "Abstand am Anfang",
+        "gap_hint": "Vom Schiff bis zu ihr beim ersten Wurf.",
+        "astronaut": "Masse mit Anzug",
+        "astronaut_hint": "Ohne die Werkzeuge. 225 kg sind eine Person von 80 kg (angenommen) im Raumanzug der ISS mit 145 kg.",
+        "caption": "Der Pfeil über ihr zeigt, wohin sie treibt, der farbige neben ihr kurz nach jedem Wurf, wohin das Werkzeug fliegt. Schiff, Astronautin und Werkzeuge sind grösser gezeichnet, als es zum Abstand passt.",
+        "first_tile": "Tempo aus dem ersten Wurf",
+        "gain_tile": "Tempo aus allen Würfen",
+        "bundle_tile": "Alles in einem Wurf, gleiches Wurftempo",
+        "same_work_tile": "Alles in einem Wurf, Arbeit eines Einzelwurfs",
+        "limit_tile": "Gleiche Masse in endlos vielen Teilchen",
+        "home_speed_tile": "Tempo zum Schiff, wenn alles geworfen ist",
+        "home_tile": "Beim Schiff nach",
+        "status": {
+          "guess": "Sie treibt vom Schiff fort. Was geschieht, wenn sie wirft?",
+          "guess_still": "Sie schwebt reglos neben dem Schiff. Was geschieht, wenn sie wirft?",
+          "thrown": "Geworfen: {{thrown}} von {{tools}}.",
+          "leaving": "Sie entfernt sich vom Schiff.",
+          "coming": "Sie kommt dem Schiff näher.",
+          "standing": "Sie steht still.",
+          "home": "Nach {{seconds}} s ist sie beim Schiff.",
+          "turned": "Zum Schiff hin bewegt sie sich seit Wurf Nummer {{number}}.",
+          "late": "Sie kommt dem Schiff näher, aber zu langsam: Angenommen ist, dass sie nur noch die Reserve des Anzugs hat, und die ist nach {{minutes}} min leer.",
+          "lost": "Alles ist geworfen, und sie entfernt sich weiter vom Schiff.",
+          "stands": "Alles ist geworfen, und sie steht still. Zum Schiff kommt sie so nicht."
+        }
+      },
+      "sweet": {
+        "answer": "Vom Schiff weg. Was sie wirft, stösst sie ab, und zwar in die Gegenrichtung. Sie braucht dafür keinen Halt und keine Luft, nur etwas, das sie hergeben kann. Mit den Startwerten bremst der erste Wurf sie nur, erst der zweite dreht sie um.",
+        "parts": "Nacheinander oder alles auf einmal? Bei gleichem Wurftempo macht das wenig aus: Drei Würfe geben 0.258 m/s, einer mit allem gibt 0.253 m/s. Steckt sie in den grossen Wurf aber nur die Arbeit eines einzelnen, fliegt das schwere Bündel langsamer, und ihr bleiben 0.149 m/s.",
+        "jet": "Noch mehr bringt, was schneller davonfliegt. Der Rettungsrucksack der NASA ändert das Tempo mit 1.4 kg Stickstoff um rund 3 m/s. Dieselben 1.4 kg, mit 5 m/s von Hand geworfen, brächten nur etwa ein Hundertstel davon. Nach demselben Prinzip fliegt eine Rakete:"
+      },
+      "model": {
+        "intro": "Von aussen wirkt in diesem Modell keine Kraft. Dann bleibt der Impuls von allem zusammen, Masse mal Geschwindigkeit, immer gleich. Bekommt das Werkzeug welchen in die eine Richtung, bekommt sie gleich viel in die andere.",
+        "one": "So viel Tempo gibt ihr ein Wurf. Weil sie viel schwerer ist als das Werkzeug, bleibt es klein: Mit den Startwerten sind es beim ersten Wurf 0.084 m/s, weniger als die 0.1 m/s, mit denen sie abtreibt.",
+        "lighter": "Nach jedem Wurf ist sie etwas leichter, und der nächste gibt ihr etwas mehr: 0.084, 0.086 und 0.087 m/s.",
+        "sum": "Wirft sie vom Schiff weg, zählen alle Würfe zusammen, und das Abtreiben geht davon ab. Mit den Startwerten bleiben 0.158 m/s zum Schiff hin.",
+        "time": "So lange dauert der Rest des Wegs nach dem letzten Wurf. Mit den Startwerten sind es dann noch 9.45 m, also 60 s, und mit den 20 s bis zum letzten Wurf 80 s.",
+        "together": "Der gemeinsame Schwerpunkt von Astronautin und Werkzeugen merkt von alldem nichts. Er treibt weiter mit 0.1 m/s vom Schiff fort.",
+        "real": "Echte Astronautinnen sind angeleint. Falls die Leine nicht hält, tragen sie an der Raumstation einen kleinen Rucksack mit Gasdüsen, SAFER. Gebraucht wurde er im Notfall bisher nie. Er kann auch das Taumeln stoppen, das ein Wurf neben dem Schwerpunkt auslöst und das hier fehlt. Bei 0.76 m/s Abtreiben reichen drei Werkzeuge nicht. Zehn zu 4 kg brächten sie im Modell in 15 min zurück.",
+        "docking_link": "Das Modell gilt weit weg von jedem Planeten. Auf einer Umlaufbahn um die Erde biegt sich der Weg: Nach 80 s geradeaus liegt man bis zu 9 % der Strecke daneben, später viel mehr. Wie man dort ankommt:",
+        "boatwalk_link": "Auch im Boot schiebt man sich selbst fort, wenn man losgeht:"
+      },
+      "computed": {
+        "steps": "Zwischen zwei Würfen bewegt sich alles gleichmässig geradeaus. Die Seite setzt die Strecken von Wurf zu Wurf aneinander, ohne Zeitschritte.",
+        "limit": "Mehr ist mit dieser Masse und diesem Wurftempo nicht zu holen, auch nicht in endlos vielen Teilchen. Das ist die Raketengleichung. Mit den Startwerten sind es 0.260 m/s, kaum mehr als mit drei Würfen.",
+        "work": "Diese Arbeit steckt in einem Wurf. Für ein Werkzeug sind es mit den Startwerten 49 J. Mit derselben Arbeit fliegen alle drei zusammen nur mit 2.9 m/s davon.",
+        "sources": "Abstand, Abtreiben und Wurftempo am Anfang stammen aus einer Schulbuchaufgabe, die Masse des Anzugs und die Reserve von 30 min aus Wikipedia. Dass ihr nur noch diese Reserve bleibt, ist angenommen; sonst reicht der Anzug rund 8 Stunden. Eine Messung an einem echten Wurf im All haben wir nicht gefunden: Die Beispiele prüfen das Modell, keine Rettung.",
+        "left_out": "Weggelassen sind: das Taumeln, die Umlaufbahn, die Leine und die Gasdüsen, die Anziehung des Schiffs, und dass schwere Dinge die Hand langsamer verlassen als leichte. Alles geschieht auf einer Geraden. Wirft sie zum Schiff hin, würde das Werkzeug dort aufschlagen, auch das fehlt."
+      },
+      "symbols": {
+        "dv": "Änderung ihres Tempos durch einen Wurf",
+        "u": "Wurftempo, von ihr aus gesehen",
+        "m": "Masse eines Werkzeugs",
+        "M": "Masse von ihr und allem, was sie vor dem Wurf noch hat",
+        "v": "ihr Tempo zum Schiff hin nach allen Würfen",
+        "M_first": "Masse von ihr und allen Werkzeugen am Anfang",
+        "v0": "Tempo, mit dem sie am Anfang abtreibt",
+        "t": "Zeit vom letzten Wurf bis zum Schiff",
+        "d": "Abstand vom Schiff beim letzten Wurf",
+        "vinf": "Tempo aus endlos vielen kleinen Würfen",
+        "M1": "Masse von ihr ohne Werkzeuge",
+        "W": "Arbeit eines Wurfs",
+        "m_thrown": "Masse, die geworfen wird"
+      }
+    },
+    "checks": {
+      "cases": {
+        "spacethrow": {
+          "exercise": {
+            "title": "Mit einer Tasche von 10 kg zurück: 22.5 s",
+            "setting": "100 kg samt Tasche, 10 m vom Schiff, 0.1 m/s vom Schiff weg. Die Tasche fliegt mit 5 m/s, vom Schiff aus gesehen; von ihr aus sind es 5.44 m/s.",
+            "reads": "Der Impuls vor dem Wurf ist gleich dem Impuls von Tasche und Astronautin danach. Daraus folgt ihr Tempo und aus dem Abstand die Zeit.",
+            "why": "Prüft die Zeit bis zum Schiff bei einem einzigen Wurf. Von Hand: (50 − 10)/90 = 0.444 m/s, für 10 m also 22.5 s.",
+            "step": "Das Buch stellt nur die Aufgabe, eine Lösung steht nicht dabei. Wir lesen die 100 kg samt Tasche und die 5 m/s vom Schiff aus. Dann folgt die Zeit aus der Erhaltung des Impulses."
+          },
+          "minutes": {
+            "title": "200 m, bevor die Luft ausgeht: 225 s",
+            "setting": "80 kg ohne Werkzeugkasten, 200 m von der Station, in Ruhe. Der Kasten von 10 kg fliegt mit 8 m/s fort, von ihr aus gesehen.",
+            "reads": "Vorher ist der Impuls null. Also bekommt sie so viel wie der Kasten, nur in die Gegenrichtung. Die Lösung der Aufgabe nennt 0.89 m/s und 225 s.",
+            "why": "Prüft eine zweite Aufgabe, mit weitem Weg. Von Hand: 8 · 10/90 = 0.889 m/s, für 200 m also 225 s. Das sind 3.75 min, die 4 min Luft der Aufgabe reichen."
+          },
+          "momentum": {
+            "title": "Der Impuls von allem bleibt: 23.7 kg·m/s",
+            "setting": "Der Start der Seite, 25 s nach dem ersten Wurf. Alle drei Werkzeuge sind unterwegs.",
+            "reads": "Vorher treiben alle 237 kg mit 0.1 m/s vom Schiff fort. Nach den Würfen ergeben Werkzeuge und Astronautin zusammen denselben Impuls.",
+            "why": "Prüft die Orte, die die Seite zeichnet: Aus zwei Orten im Abstand von 1 s folgen alle vier Geschwindigkeiten. Von Hand: 237 · 0.1 = 23.7 kg·m/s."
+          },
+          "limit": {
+            "title": "Mehr als 0.260 m/s gibt es nicht",
+            "setting": "12 kg, in 10 000 Teile geteilt und mit je 5 m/s geworfen. Die Astronautin hat 225 kg.",
+            "reads": "Viele kleine Würfe nähern sich der Raketengleichung.",
+            "why": "Prüft die Summe über die Würfe. Von Hand: 5 · ln(237/225) = 0.260 m/s. Auch 10 000 Würfe sind nicht endlos viele, darum fehlen rund drei Millionstel."
+          },
+          "work": {
+            "title": "Alles auf einmal, Arbeit eines Wurfs: 0.149 m/s",
+            "setting": "Der Start der Seite. Alle drei Werkzeuge fliegen zusammen, geworfen mit der Arbeit eines einzelnen Wurfs.",
+            "reads": "Die Quelle rechnet mit der Arbeit pro Masse, die fortfliegt. Hier verteilen sich 49.2 J auf 12 kg.",
+            "why": "Prüft den Vergleich mit einem einzigen grossen Wurf. Von Hand: Das Bündel fliegt mit 2.94 m/s fort, mal 12/237 sind es 0.149 m/s.",
+            "step": "Die Quelle gibt die Formel für ein Stück Treibstoff. Die Arbeit eines Einzelwurfs folgt aus derselben Formel mit 4 kg und 5 m/s."
+          }
+        }
+      },
+      "symbols": {
+        "spacethrow_M": "Masse von allem vor dem Wurf",
+        "spacethrow_v0": "Tempo, mit dem alles am Anfang abtreibt",
+        "spacethrow_m": "Masse eines Werkzeugs",
+        "spacethrow_w": "Tempo des Werkzeugs, vom Schiff aus gesehen",
+        "spacethrow_v": "Tempo der Astronautin zum Schiff hin",
+        "spacethrow_d": "Abstand vom Schiff",
+        "spacethrow_t": "Zeit bis zum Schiff",
+        "spacethrow_p": "Impuls von allem zusammen, vom Schiff weg gezählt",
+        "spacethrow_ws": "Tempo der drei Werkzeuge, vom Schiff weg",
+        "spacethrow_M1": "Masse der Astronautin ohne Werkzeuge",
+        "spacethrow_vinf": "Tempo aus endlos vielen kleinen Würfen",
+        "spacethrow_u": "Wurftempo, von ihr aus gesehen",
+        "spacethrow_dv": "Änderung ihres Tempos",
+        "spacethrow_veff": "Tempo, das der Arbeit pro geworfener Masse entspricht",
+        "spacethrow_B": "Masse aller Werkzeuge",
+        "spacethrow_W": "Arbeit eines Einzelwurfs"
+      }
+    }
+  }
+}

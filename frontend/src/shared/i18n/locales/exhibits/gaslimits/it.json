@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "gaslimits": {
+      "at": {
+        "known": "Su un fornello il gas non brucia nel tubo, ma solo dove si aggiunge abbastanza aria. E una traccia di gas in molta aria non brucia affatto. In mezzo c’è un intervallo in cui brucia tutta la miscela.",
+        "here": "Qui mescola quattro gas all’aria di una stanza e vede, su un campione in un tubo, se una fiamma lo attraversa. È solo un calcolo, e i numeri non valgono come limite di sicurezza per una stanza vera."
+      },
+      "view_room": "Una stanza, la sua aria come punti di gas, ossigeno e resto, e accanto un campione in un tubo",
+      "view_limits": "L’intervallo in cui ciascuno dei quattro gas brucia nell’aria, e la Sua miscela",
+      "view_chart": "Quanto metano trova abbastanza ossigeno, secondo la sua quota nella miscela",
+      "gases": {
+        "methane": "Metano",
+        "propane": "Propano",
+        "butane": "Butano",
+        "hydrogen": "Idrogeno"
+      },
+      "scene": {
+        "room": "Stanza di {{room}} m³ con {{litres}} L di gas",
+        "sample": "Campione",
+        "lean": "troppo poco gas",
+        "burns": "brucia",
+        "rich": "troppo gas",
+        "gas": "Gas",
+        "oxygen": "Ossigeno",
+        "rest": "Resto dell’aria"
+      },
+      "play": {
+        "title": "Mescoli gas e aria",
+        "hint": "Regoli quanto gas c’è nell’aria. Oppure faccia entrare aria fresca e guardi la miscela diluirsi.",
+        "caption": "Ogni punto vale un quarto di punto percentuale dell’aria della stanza. A destra un campione in un tubo, acceso dal basso.",
+        "gas": "Gas",
+        "share": "Gas nell’aria",
+        "share_hint": "In percentuale del volume. Il cursore è logaritmico: tratti uguali sono fattori uguali.",
+        "room": "Stanza",
+        "room_hint": "Una stanza di 16 m² alta 2,5 m ha 40 m³.",
+        "smell": "Si deve sentire da (norma USA)",
+        "lower": "Limite inferiore",
+        "upper": "Limite superiore",
+        "airing": "Volumi di aria fresca fino al limite inferiore",
+        "parts": "Su 100 parti, {{gas}} sono gas e {{oxygen}} ossigeno. C’è ossigeno per bruciare {{burnable}} parti di gas.",
+        "spot": "Una fuga non si mescola in modo uniforme: già 1 L di questo gas basta per un massimo di {{spot}} L di miscela che brucia.",
+        "status": {
+          "rich": "Troppo gas: nessuna fiamma attraversa questa miscela. Se si aggiunge aria, potrà bruciare.",
+          "burns": "Questa miscela brucia: basta una scintilla e la fiamma la attraversa.",
+          "lean": "In media troppo poco gas per una fiamma. Ma si dovrebbe sentirne l’odore, se contiene l’odorante chiesto dalla norma USA.",
+          "faint": "In media troppo poco gas per una fiamma, e forse anche per sentirne l’odore."
+        }
+      },
+      "limits": {
+        "axis": "Gas nell’aria, % (ogni linea dieci volte tanto)",
+        "now": "ora",
+        "caption": "Intenso: qui la miscela brucia. Chiaro: qui si dovrebbe già sentire il gas, con un odorante secondo la norma USA. Tratteggiata: la Sua miscela."
+      },
+      "chart": {
+        "up": "trova ossigeno, % della miscela",
+        "across": "Metano nella miscela, %",
+        "burns": "brucia"
+      },
+      "model": {
+        "answer": "Con il metano, il componente principale del gas naturale, una fiamma attraversa la miscela quando il gas ne è dal 5 al 15 %. In una stanza di 40 m³ sono da 2000 a 6000 L, distribuiti in modo uniforme. Di propano basta il 2,1 %, cioè 840 L. Al di sotto alla fiamma manca il combustibile, molto al di sopra l’ossigeno.",
+        "not_even": "Da qui non si ricava una quantità innocua, perché una fuga non distribuisce il suo gas in modo uniforme. L’Ufficio delle miniere degli Stati Uniti, da cui vengono i numeri, fa un esempio: 1 L di metano in un recipiente di 100 L è in media l’1 %, troppo poco per bruciare. Eppure in alto nel recipiente può formarsi una miscela che brucia.",
+        "smell": "Il gas naturale di per sé quasi non ha odore. Dopo l’esplosione di una scuola a New London, in Texas, nel 1937, negli Stati Uniti si chiese di aggiungervi un odorante. Oggi il gas nelle condotte di distribuzione vi si deve sentire bene a un quinto del limite inferiore. Per il metano è l’1 %, che in 40 m³ sono 400 L. Non sempre ci si può contare: altri odori possono coprire l’odorante.",
+        "advice": "Per l’odore di gas, l’organizzazione di crisi del Cantone di Basilea Città consigliava (nel 2021): niente fiamme né scintille, non accendere nulla di elettrico, non telefonare da casa, aprire finestre e porte, chiudere il gas, avvisare gli altri bussando e non suonando, lasciare la casa e chiamare i pompieri solo fuori dalla zona di pericolo, in Svizzera al 118.",
+        "litres": "Tanto gas c’è nella stanza se è distribuito ovunque in modo uguale. Un metro cubo sono 1000 L.",
+        "exact": "La quota esatta: bruciando si consumano sia il gas sia l’ossigeno. Nell’aria c’è una molecola di ossigeno ogni 4,773.",
+        "numbers": "Una molecola di metano ha bisogno di due di ossigeno, il che dà il 9,5 %. Il propano ne vuole cinque, perciò è solo il 4,0 %. Con l’idrogeno una basta per due, il che dà il 29,5 %.",
+        "net": "Quanto corre una fiamma così e che cosa la ferma:",
+        "nose": "Quanto poco odorante il naso avverte ancora:"
+      },
+      "computed": {
+        "closed": "Sono tutte formule chiuse. I limiti stessi sono misurati, non calcolati: in aria a 25 °C e a pressione normale.",
+        "airing": "Così scende la quota quando entra aria fresca e si mescola subito con tutto. Dopo un volume della stanza ne resta ancora più di un terzo.",
+        "rule": "L’Ufficio delle miniere trovò questa regola pratica per il metano e i suoi parenti, tra cui propano e butano. Per il metano dà 5,2 e 14,8 %; misurati sono 5,0 e 15,0 %.",
+        "hydrogen": "L’idrogeno non la rispetta. La regola darebbe dal 16 al 26 %; misurati sono dal 4 al 75 %.",
+        "measured": "I limiti dipendono anche da come si misura. Wikipedia dà per il metano un limite inferiore di 4,4 invece di 5,0 %.",
+        "left_out": "Non calcolati: dove si raccoglie il gas nella stanza, come calore, pressione e più ossigeno spostano i limiti, che cosa accende il gas e con quanta forza brucia."
+      },
+      "sweet": {
+        "trick": "Troppo gas non vuol dire sicuro. Diluendo con aria un 20 % di metano fin sotto il 5 %, la strada passa sempre per l’intervallo in cui brucia.",
+        "caption": "Metano: quanto ne trova abbastanza ossigeno per bruciare. Solo nell’intervallo ombreggiato corre una fiamma.",
+        "why": "A sinistra della punta manca gas, a destra ossigeno. Una fiamma deve scaldare abbastanza lo strato successivo perché bruci anch’esso. Al limite inferiore ci riesce ancora con poco più della metà della quota esatta. A destra avanza gas che non brucia e che pure viene scaldato. Dove finisca esattamente, la curva non lo dice. Questo è misurato.",
+        "crossing": "Dal limite superiore a quello inferiore, nel modello servono 1,1 volumi di aria fresca per il metano e 2,9 per l’idrogeno. Per tutto quel tempo la miscela potrebbe bruciare. Questo non è un argomento contro la finestra aperta, ma contro ogni scintilla."
+      },
+      "symbols": {
+        "G": "gas nella stanza",
+        "c": "quota di gas nell’aria della stanza",
+        "V": "volume della stanza",
+        "C": "quota esatta di gas",
+        "nu": "molecole di ossigeno per una molecola di gas",
+        "cn": "quota dopo n volumi di aria fresca",
+        "c0": "quota all’inizio",
+        "n": "volumi di aria fresca",
+        "L": "limite inferiore",
+        "U": "limite superiore"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gaslimits_C": "quota esatta di gas",
+        "gaslimits_nu": "molecole di ossigeno per una molecola di gas",
+        "gaslimits_L": "limite inferiore",
+        "gaslimits_U": "limite superiore",
+        "gaslimits_G": "gas nella stanza",
+        "gaslimits_V": "volume della stanza",
+        "gaslimits_n": "volumi di aria fresca"
+      },
+      "cases": {
+        "gaslimits": {
+          "exact": {
+            "title": "Metano e aria, in quota esatta",
+            "setting": "Metano, 9,5 % nell’aria, stanza di 40 m³.",
+            "reads": "La quota in cui si consumano sia gas sia ossigeno: 9,48 %.",
+            "why": "Verifica il conto delle molecole con la tabella dell’Ufficio delle miniere USA."
+          },
+          "hydrogen": {
+            "title": "Idrogeno e aria, in quota esatta",
+            "setting": "Idrogeno, 29,5 % nell’aria, stanza di 40 m³.",
+            "reads": "Una parte di idrogeno per 2,39 di aria: 29,50 %.",
+            "why": "Verifica la stessa formula su un gas molto diverso e un’altra fonte."
+          },
+          "lower": {
+            "title": "La regola pratica, in basso",
+            "setting": "Propano, 2,1 % nell’aria, stanza di 40 m³.",
+            "reads": "Misurato: 2,1 %. La regola dà 2,2 %.",
+            "why": "Verifica la regola su una misura. È una media su molti gas, perciò è ammesso il 6 % di scarto."
+          },
+          "upper": {
+            "title": "La regola pratica, in alto",
+            "setting": "Metano, 15 % nell’aria, stanza di 40 m³.",
+            "reads": "Misurato: 15,0 %. La regola dà 14,8 %.",
+            "why": "Verifica la regola all’altro estremo. È ammesso il 2 % di scarto."
+          },
+          "smell": {
+            "title": "Da quando si deve sentire",
+            "setting": "Metano, 1 % nell’aria, stanza di 40 m³.",
+            "reads": "Un quinto del limite inferiore, in tutta la stanza: 400 L.",
+            "why": "Verifica il passaggio dalla quota ai litri.",
+            "step": "40 m³ sono 40 000 L. Di questi il 5 %, il limite misurato, e di ciò un quinto, come chiede la norma USA."
+          },
+          "crossing": {
+            "title": "Da troppo a troppo poco",
+            "setting": "Metano, 15 % nell’aria, stanza di 40 m³.",
+            "reads": "Volumi di aria fresca dal limite superiore a quello inferiore: 1,099.",
+            "why": "Verifica per quanto la miscela può ancora bruciare mentre si arieggia.",
+            "step": "15 diviso 5 fa 3. La verifica calcola il logaritmo naturale di 3 per una seconda via, come il doppio dell’arcotangente iperbolica di un mezzo."
+          }
+        }
+      }
+    }
+  }
+}

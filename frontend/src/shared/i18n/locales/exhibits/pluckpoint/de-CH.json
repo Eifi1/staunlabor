@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "pluckpoint": {
+      "at": {
+        "string": "Eine Stahlsaite, einen Meter lang, klingt beim Zupfen mit 110 Hz. Mit diesem Grundton schwingen Teiltöne mit, doppelt, dreimal, viermal so schnell. Welche dabei sind, hängt davon ab, wo Sie zupfen.",
+        "finger": "Zupfen Sie die Saite in der Mitte und legen Sie dann einen Finger ganz leicht an dieselbe Stelle. Sie verstummt. Zupfen Sie sie anderswo, klingt sie unter demselben Finger eine Oktave höher weiter."
+      },
+      "view": {
+        "string": "Die Saite zwischen Sattel und Steg, darüber das Plektrum, darunter der Finger",
+        "partials": "Die ersten sechzehn Teiltöne: wie stark sie beim Zupfen waren und wie stark sie jetzt sind",
+        "mirror": "Sechzehn Teiltöne an einer Stelle der Saite: nach oben, wie gut das Zupfen dort jeden weckt, nach unten, wie stark der Finger dort jeden dämpft",
+        "nut": "Sattel",
+        "bridge": "Steg",
+        "zoom": "{{times}}-mal vergrössert",
+        "wakes": "was das Zupfen hier weckt",
+        "takes": "was der Finger hier dämpft"
+      },
+      "play": {
+        "title": "Zupfen und berühren",
+        "hint": "Zupfen Sie die Saite und legen Sie den Finger auf. Wählen Sie dann andere Stellen: Wann bleibt ein Ton übrig, und welcher?",
+        "pluck": "Zupfen",
+        "finger_on": "Finger auf",
+        "finger_off": "Finger weg",
+        "pluck_at_parts": "Zupfen bei",
+        "pluck_at": "Zupfstelle, Anteil der Länge ab dem Steg",
+        "pluck_at_hint": "50 % ist die Mitte. Eine neue Stelle zupft die Saite neu. Der Regler rastet auf Hundertzwanzigsteln der Länge ein, also genau auf Hälfte, Dritteln, Vierteln und Fünfteln.",
+        "touch_at_parts": "Finger bei",
+        "touch_at": "Fingerstelle, Anteil der Länge ab dem Steg",
+        "touch_at_hint": "Hat der Finger die Saite schon berührt, zupft eine neue Stelle sie neu.",
+        "sound_hint": "Spielt die ersten 16 Teiltöne als Sinustöne, jeden so stark, wie er gerade am Steg zieht. Höhere klingen schneller aus (Annahme).",
+        "volume": "Lautstärke",
+        "caption": "Die Saite schwingt hier {{slow}}-mal langsamer als in Wirklichkeit und {{taller}}-mal höher. Das Abklingen läuft in echter Zeit. Was der Finger übrig lässt, ist oft klein und wird dann zusätzlich vergrössert.",
+        "partials_caption": "Zug der ersten 16 Teiltöne am Steg, verglichen mit dem stärksten beim Zupfen. Umriss: beim Zupfen. Gefüllt: jetzt. Kreuz: fehlt, weil er an der Zupfstelle einen Knoten hat. Punkt: Der Finger verschont ihn, weil er an der Fingerstelle einen Knoten hat.",
+        "tone_tile": "Ton unter dem Finger",
+        "tone_note": "der tiefste Teilton, den er übrig lässt",
+        "share_tile": "Stärkster Teilton nach 0.5 s",
+        "share_note": "mit Finger, verglichen mit dem stärksten beim Zupfen",
+        "fades_tile": "Grundton unter dem Finger",
+        "fades_note": "so rasch fällt er auf 37 %; ohne Finger in 2 s (angenommen)",
+        "status": {
+          "ended": "Die Saite ist verklungen. Zupfen Sie sie neu.",
+          "lifted": "Der Finger ist weg. Was er gedämpft hat, kommt erst mit dem nächsten Zupfen zurück.",
+          "missing": "Gezupft bei {{pluck}}: Grundton {{hz}} Hz. Es fehlen die Teiltöne {{gone}}.",
+          "all_there": "Gezupft bei {{pluck}}: Grundton {{hz}} Hz. Von den ersten 16 Teiltönen fehlt keiner.",
+          "left": "Der Finger bei {{touch}} lässt nur die Teiltöne {{left}} übrig. Es bleibt ein Ton von {{tone}} Hz.",
+          "left_one": "Der Finger bei {{touch}} lässt von den ersten 16 Teiltönen nur den {{left}}. übrig: {{tone}} Hz.",
+          "silent": "Der Finger bei {{touch}} verschont nur Teiltöne, die beim Zupfen bei {{pluck}} gar nicht entstanden sind. Die Saite verstummt.",
+          "no_node": "Bei {{touch}} hat keiner der ersten 16 Teiltöne genau einen Knoten. Der Finger dämpft alle, am langsamsten den {{slowest}}."
+        }
+      },
+      "sweet": {
+        "answer": "Jeder Teilton teilt die Saite in gleich lange Bäuche. Dazwischen liegen Knoten, die stillstehen. Wo ein Teilton einen Knoten hat, kann das Zupfen ihn nicht wecken. Und wo er einen Knoten hat, kann der Finger ihn nicht dämpfen. Zupfen und Berühren wählen also an derselben Stelle genau umgekehrt aus: Der Finger verschont dort nur, was das Zupfen gar nicht geweckt hat. Darum bleibt nichts übrig.",
+        "caption": "Die Stelle bei {{at}}, an der Sie gezupft haben. Nach oben, wie weit jeder Teilton dort schwingt, nach unten das Quadrat davon: So stark dämpft ihn der Finger. Fette Zahl: Hier hat er einen Knoten, und beides ist null.",
+        "helmholtz": "Hermann von Helmholtz beschrieb den Versuch am Klavier: eine Saite in der Mitte zupfen und sofort dort berühren. Sie verstumme völlig, schrieb er, und das beweise, dass die geraden Teiltöne gefehlt hätten. Dass sie fehlen müssen, hatte Thomas Young gezeigt.",
+        "play": "An der Gitarre und an der Geige nutzt man dasselbe für die Flageoletttöne. Der Finger liegt leicht auf der Hälfte, einem Drittel oder einem Viertel der Länge, und gezupft oder gestrichen wird nahe am Ende. Dort hat keiner der tiefen Teiltöne einen Knoten.",
+        "to_timbre": "Welche Teiltöne wie stark mitklingen, macht die Klangfarbe aus:"
+      },
+      "model": {
+        "intro": "Die Saite ist 1 m lang, wiegt 2.5 g je Meter und ist mit 121 N gespannt. Ihr Grundton hat 110 Hz, der n-te Teilton n-mal so viel. Gezupft wird, indem man sie 5 mm zur Seite zieht und loslässt.",
+        "pluck": "Wie weit jeder Teilton nach dem Zupfen schwingt und wie stark er damit am Steg zieht, wo der Klangkörper ihn abnimmt. Ist n·β eine ganze Zahl, so ist der Sinus null: Der Teilton hat an der Zupfstelle einen Knoten und fehlt. In der Mitte trifft das jeden zweiten.",
+        "to_pluck": "Mehr zu Länge, Spannung und Form der gezupften Saite:",
+        "finger": "Der Finger ist im Modell ein kleiner Stossdämpfer an einer einzigen Stelle: Er bremst die Saite umso stärker, je schneller sie sich dort bewegt. Seine Bremskraft kostet jeden Teilton Energie, und zwar im Verhältnis zum Quadrat seiner Schwingung an dieser Stelle.",
+        "damping": "So rasch nimmt der leichte Finger dem n-ten Teilton die Schwingung. Mit einem Knoten unter dem Finger ist es null. Hergeleitet aus der Leistung der Bremskraft, geteilt durch die Energie des Teiltons.",
+        "numbers": "Wie fest ein Finger wirklich bremst, sagt keine Quelle, die wir gelesen haben. Die Seite nimmt an, dass sein Widerstand ein Fünftel des Wellenwiderstands der Saite beträgt. Dann fällt der Grundton unter einem Finger in der Mitte in 22 ms auf 37 %.",
+        "level": "Was nach der Zeit t noch am Steg zieht. Der erste Faktor ist das Ausklingen der Saite selbst, höhere Teiltöne schneller (Annahme: 2 s für den Grundton). Der zweite zählt nur die Zeit, in der der Finger liegt.",
+        "rule": "Schreibt man beide Stellen als gekürzte Brüche, so fehlen nach dem Zupfen die Vielfachen von e, und der Finger verschont die Vielfachen von d. Teilt e die Zahl d nicht, bleibt der d-te Teilton als tiefster übrig. Teilt e die Zahl d, bleibt nichts, vor allem wenn beide Stellen gleich sind.",
+        "examples": "Finger in der Mitte, gezupft bei einem Viertel: Es bleiben 220 Hz, die Oktave. Finger bei einem Drittel: 330 Hz. Gezupft bei einem Drittel, Finger bei einem Viertel: 440 Hz, zwei Oktaven über dem Grundton. In der Mitte gezupft, verstummt die Saite auch unter einem Finger bei einem Viertel, denn der vierte Teilton hat in der Mitte ebenfalls einen Knoten.",
+        "beside": "Genau treffen muss man den Knoten nicht. Liegt der Finger 8 mm neben dem Drittel, nimmt er dem dritten Teilton die Schwingung so langsam (auf 37 % in 3.7 s), dass dieser vorher von selbst verklingt (auf 37 % in 0.67 s, nach der Annahme oben)."
+      },
+      "computed": {
+        "intro": "Jeder Teilton ist für sich ein gedämpfter Schwinger. Die Seite rechnet die ersten sechzehn, mit geschlossenen Formeln im Browser.",
+        "mode": "Die Schwingung eines Teiltons: Die Dämpfung besteht aus dem Ausklingen der Saite und, solange er liegt, dem Finger. Sie ist so schwach, dass die Tonhöhe praktisch gleich bleibt.",
+        "sum": "Die gezeichnete Saite ist die Summe der sechzehn Teiltöne.",
+        "exact": "Die einfache Formel für den Finger gilt nur, solange er leicht aufliegt. Verglichen mit der genauen Lösung für eine Saite mit einem Stossdämpfer weicht sie hier um höchstens 1.2 % ab, und die Tonhöhe verschiebt sich um weniger als 3 Cent.",
+        "left_out": "Nicht im Modell: die Breite und das Nachgeben der Fingerkuppe, die Steifheit der Saite, das Plektrum mit seiner runden Kante und alle Teiltöne über dem sechzehnten. Eine echte Fingerkuppe deckt mehr als einen Punkt ab, und nach Joe Wolfe (UNSW) lassen sich Flageoletttöne über etwa dem achten nicht mehr zuverlässig spielen."
+      }
+    },
+    "checks": {
+      "cases": {
+        "pluckpoint": {
+          "middle": {
+            "title": "In der Mitte gezupft und berührt",
+            "setting": "Zupfen bei 1/2, Finger bei 1/2, von Anfang an.",
+            "reads": "Helmholtz: In der Mitte gezupft und sofort dort berührt, verstummt die Saite völlig.",
+            "why": "Prüft, dass nichts übrig bleibt. Die Seite sagt: Nach einer halben Sekunde ist weniger als ein Milliardstel da."
+          },
+          "third": {
+            "title": "Am Drittel gezupft und berührt",
+            "setting": "Zupfen bei 1/3, Finger bei 1/3, von Anfang an.",
+            "reads": "Helmholtz: Am Drittel gezupft und sofort dort berührt, ist die Saite still; der dritte Teilton fehlt.",
+            "why": "Prüft dieselbe Stille an einer anderen Stelle. Der Finger dämpft den Grundton dort etwas schwächer als in der Mitte."
+          },
+          "twelfth": {
+            "title": "Der dritte Teilton allein",
+            "setting": "Zupfen bei 1/4, Finger bei 1/3.",
+            "reads": "Helmholtz: Um den dritten Teilton zu hören, schlägt man die Saite im Knoten des vierten an und berührt sie in seinem eigenen. Sein Ton folgt aus Länge, Spannung und Masse.",
+            "why": "Prüft den Ton, der unter dem Finger bleibt."
+          },
+          "quarter": {
+            "title": "Ein Viertel ergibt den vierten",
+            "setting": "Zupfen bei 1/3, Finger bei 1/4.",
+            "reads": "Joe Wolfe (UNSW): Eine leichte Berührung bei einem Viertel der Länge erzeugt den vierten Teilton.",
+            "why": "Prüft die Regel, dass 1/n der Länge den n-ten Teilton ergibt."
+          },
+          "power": {
+            "title": "Was der Finger wegnimmt",
+            "setting": "Finger bei 1/3, der Grundton.",
+            "reads": "Ein Dämpfer bremst mit einer Kraft, die der Geschwindigkeit entspricht. Sein Widerstand ist hier ein Fünftel des Wellenwiderstands der Saite.",
+            "why": "Prüft die Dämpfung über Leistung und Energie statt über die Formel der Seite.",
+            "step": "Die mittlere Leistung der Bremskraft, geteilt durch die Energie des Grundtons, ergibt 66 je Sekunde. Die Schwingung nimmt halb so rasch ab wie die Energie: 33."
+          },
+          "passes": {
+            "title": "Wellen, die am Finger vorbeilaufen",
+            "setting": "Finger bei 1/2, der Grundton.",
+            "reads": "Eine Welle trifft auf den Dämpfer. Ein Teil geht durch, ein Teil kehrt um, der Rest ist verloren.",
+            "why": "Prüft, ob der Finger leicht genug ist für die einfache Formel. Genau gerechnet sind es 44.15 je Sekunde, die Seite rechnet 44.00.",
+            "step": "Vom Grundton bleibt bei jedem Durchgang der Anteil (2 − g)/(2 + g), 220-mal in der Sekunde. Der Logarithmus davon ergibt die Dämpfung."
+          }
+        }
+      },
+      "symbols": {
+        "pluckpoint_n": "Nummer des Teiltons, 1 ist der Grundton",
+        "pluckpoint_a": "Schwingungsweite des n-ten Teiltons nach dem Zupfen",
+        "pluckpoint_F": "Zug des n-ten Teiltons am Steg",
+        "pluckpoint_beta": "Zupfstelle, Anteil der Länge ab dem Steg",
+        "pluckpoint_phi": "Fingerstelle, Anteil der Länge ab dem Steg",
+        "pluckpoint_h": "wie weit die Saite beim Zupfen ausgelenkt wird",
+        "pluckpoint_T": "Spannkraft der Saite",
+        "pluckpoint_L": "Länge der Saite",
+        "pluckpoint_mu": "Masse je Meter",
+        "pluckpoint_gamma": "wie rasch der Finger dem Teilton die Schwingung nimmt",
+        "pluckpoint_R": "Widerstand des Fingers: Bremskraft je Geschwindigkeit",
+        "pluckpoint_g": "Widerstand des Fingers, verglichen mit dem Wellenwiderstand der Saite; 0.2 angenommen",
+        "pluckpoint_f1": "Frequenz des Grundtons",
+        "pluckpoint_t": "Zeit seit dem Zupfen",
+        "pluckpoint_tau": "Ausklingzeit des Grundtons ohne Finger; 2 s angenommen",
+        "pluckpoint_tF": "wie lange der Finger davon aufgelegen hat",
+        "pluckpoint_e": "Nenner der Zupfstelle",
+        "pluckpoint_d": "Nenner der Fingerstelle",
+        "pluckpoint_pq": "Zähler der beiden Brüche",
+        "pluckpoint_f": "Frequenz des Tons, der bleibt",
+        "pluckpoint_q": "Auslenkung des n-ten Teiltons",
+        "pluckpoint_y": "Auslenkung der Saite",
+        "pluckpoint_x": "Abstand vom Steg",
+        "pluckpoint_S": "stärkster Teilton nach einer halben Sekunde, verglichen mit dem stärksten beim Zupfen"
+      }
+    }
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "experiments": {
+    "leanoff": {
+      "at": {
+        "bend": "On the race track the rider slides off the seat before the bend and hangs beside the machine, on the inside, until his knee scrapes along the tarmac. It looks as if he wanted to pull the bike down further. The opposite is true.",
+        "here": "Here a motorbike rides through a right-hand bend, seen from behind. You move the rider off the seat: inwards, outwards or not at all. Speed and bend stay the same. Watch what the bike does."
+      },
+      "view_bend": "A motorbike and its rider from behind in a right-hand bend",
+      "view_chart": "The lean over the speed",
+      "view_trick": "Three riders in the same bend, each sitting differently",
+      "legend": {
+        "bike": "Motorbike: {{deg}}°",
+        "inline": "Motorbike, rider in line: {{deg}}°",
+        "line": "Tyre to centre of mass: {{deg}}°"
+      },
+      "play": {
+        "title": "Lean into the bend",
+        "hint": "Choose how the rider sits. The sliders set speed, bend and tyres.",
+        "seat": "How the rider sits",
+        "seats": {
+          "outside": "outside",
+          "inline": "in line",
+          "inside": "inside"
+        },
+        "caption": "Lean and tyres to scale, body and machine simplified. The dot is the common centre of mass. The knee is drawn so that it never goes below the road. If the bend asks for more grip than the tyres have, the picture stops at the fastest speed possible.",
+        "shift": "Rider moved inwards",
+        "shift_hint": "How far the rider’s centre of mass lies beside the middle of the motorbike. Minus means outwards, away from the inside of the bend.",
+        "speed": "Speed",
+        "speed_hint": "Steady through the whole bend, neither speeding up nor braking.",
+        "radius": "Radius of the bend",
+        "radius_hint": "A tight bend has a small radius.",
+        "tyre": "Width of the tyres",
+        "tyre_hint": "The mean of front and rear. Zero is an imagined tyre as thin as a line.",
+        "height": "Height of the centre of mass",
+        "height_hint": "Of motorbike and rider together, above the road, with the bike upright.",
+        "lean": "Lean of the motorbike",
+        "inline_lean": "With the rider in line",
+        "faster": "Speed at the lean of “in line”",
+        "faster_note": "the tyres hold no more",
+        "grip": "Grip the tyres need",
+        "grip_note": "the model gives 1.2 at most",
+        "hold": "Fastest in this bend",
+        "status": {
+          "slides": "This bend asks for a grip of {{needs}}, the tyres give {{grip}} at most. Faster than {{kmh}} km/h is not possible here, however the rider sits.",
+          "inline": "The rider sits in line with the motorbike. It leans {{lean}}°, because of the wide tyres {{added}}° more than the line from tyre to centre of mass.",
+          "even": "The rider sits in line with the motorbike, and it leans as far as the line from tyre to centre of mass: {{lean}}°.",
+          "inside": "The rider hangs on the inside. The motorbike leans only {{lean}}° instead of {{inline}}°, which is {{apart}}° less.",
+          "outside": "The rider stays outside. The motorbike has to lean {{lean}}° instead of {{inline}}°, which is {{apart}}° more.",
+          "away": "At so slow a speed the bend hardly needs any lean. The rider hangs on the inside, and to balance him the motorbike leans {{lean}}° outwards."
+        }
+      },
+      "chart": {
+        "axis": "speed in km/h",
+        "limit": "grip {{grip}}: the end",
+        "caption": "The colours as in the picture above, the dot is your motorbike. The level stroke shows how the speed changes at the same lean."
+      },
+      "model": {
+        "answer": "Racers hang off to the inside so that the motorbike has to lean less. Then footrests and fairing touch the ground later, or they ride faster at the same lean. The bend itself gets no easier: what it asks for depends on speed and radius alone.",
+        "line": "In a bend, weight and centrifugal force together pull at a slant, down and outwards. Nobody falls over if this pull points from the common centre of mass to exactly where the tyre touches the road. How far this line slants is set by speed and radius; the mass cancels out.",
+        "grip": "The same number is the grip the tyres need: sideways force over load. On dry asphalt, peak values of 1.2 have been measured for motorcycle tyres. With that, every line in the model ends at 50.2°. How the rider sits changes nothing about it.",
+        "tyre_intro": "Now the tyre has a width. Leaned over, it no longer stands on its middle but on its side, a little further in. For the line to arrive there, the motorbike has to lean further than the line:",
+        "tyre": "The wider the tyre and the lower the centre of mass, the more is added. The tyre’s cross-section is taken as a circle here.",
+        "body_intro": "In the model the rider is a third of the whole mass. If he moves sideways, the common centre of mass moves a third as far. It then lies beside the middle of the motorbike, and the machine may stand more upright:",
+        "body": "The second part is the tyre again, the third the body. They work against each other.",
+        "numbers": "At 90 km/h and a radius of 70 m the line slants by 42.3°. Tyres 16 cm wide add about 6°: 48.3°. If the rider hangs 15 cm inside, a good 5° go again: 42.7°. If he stays 10 cm outside and pushes the machine down into the bend beneath him, it needs 51.9°. Or he keeps the 48.3° and rides at 98 km/h hanging off; but then the tyres have to hold 1.08 instead of 0.91.",
+        "racing": "Hanging off became common with wide tyres: according to Wikipedia, they grew wider in the 1970s, and that changed cornering technique. A few, such as John Surtees, were hanging off as early as the 1950s. Today MotoGP machines lean up to 65°, the series says. That takes racing tyres that hold better than the 1.2 here: a line of only 60° already asks for 1.7.",
+        "real": "In tests on a car park two motorbikes nearly always leaned further than the simple formula says. The width of the tyres explained part of it, not all, and the values scattered widely. For a rider hanging off we found no measurement. A thesis from TU Delft gives, out of a more detailed model, about 1° for 5 cm, without stating the masses; here it is 1.8°. And this is a model, not riding instruction.",
+        "countersteer": "How the motorbike comes to lean at all:",
+        "wheelie": "What the centre of mass does when one opens the throttle:"
+      },
+      "computed": {
+        "backwards": "These are all closed formulas; nothing is worked out step by step. For the speed at the same lean the sum runs backwards: the motorbike keeps the lean it has with the rider in line, the rider moves sideways, and the new place of the centre of mass tells which speed it fits.",
+        "reads": "x says how far inside the centre of mass lies, y how high, both seen from where the tyre touches the road. If it lies further in and lower, a higher speed fits. The speed the grip allows is the most.",
+        "assumed": "Motorbike and rider together have a mass of 240 kg, as in a racing model from Berkeley. Assumed are the rider’s 80 kg with his gear, the centre of mass 0.6 m above the road and the tyres’ width of 16 cm. In that model the common centre of mass moves 5 cm sideways at most; here that is 15 cm for the rider.",
+        "left_out": "Not reckoned: the gyroscopic forces of the wheels, which ask for a little more lean; that the body also comes down as it hangs off; the tyres’ true shape and their give; the difference between front and rear; springs, air and banked bends; and that parts of the motorbike touch the road."
+      },
+      "sweet": {
+        "trick": "The bend does not lay down how far the motorbike leans. It only lays down where the common centre of mass is: on the line. How motorbike and rider share themselves out there is free. If the body goes in, the machine comes up.",
+        "outside": "outside",
+        "inline": "in line",
+        "inside": "inside",
+        "caption": "The same bend, the same speed, the same line: 90 km/h, a radius of 70 m. Below each, the lean of the motorbike.",
+        "not_grip": "Hanging off makes no more grip in this model. The tyres have to hold exactly as much sideways."
+      },
+      "symbols": {
+        "phi": "slant of the line from the tyre to the common centre of mass, from the vertical",
+        "mu0": "lean of the motorbike with the rider in line",
+        "mu": "lean of the motorbike",
+        "t": "half the tyre’s width",
+        "h": "height of the common centre of mass, the motorbike upright",
+        "rho": "distance of the centre of mass from the middle of the tyre’s cross-section",
+        "d": "distance of the common centre of mass from the middle of the motorbike",
+        "s": "the rider’s way inwards",
+        "x": "centre of mass inwards, from the tyre’s contact",
+        "y": "height of the centre of mass above the road",
+        "v": "speed",
+        "g": "gravitational acceleration, 9.81",
+        "r": "radius of the bend"
+      }
+    },
+    "checks": {
+      "cases": {
+        "leanoff": {
+          "lean": {
+            "title": "The simple bend",
+            "setting": "10 m/s, a radius of 10 m, tyres without a width, rider in line.",
+            "reads": "The source gives 45.6°.",
+            "why": "Checks the slant of the line."
+          },
+          "wide_tyre": {
+            "title": "A tyre of 12 inches",
+            "setting": "Centre of mass at 26 inches, the line slants by 25°, rider in line.",
+            "reads": "The source gives 7.28° more.",
+            "why": "Checks what a wide tyre does."
+          },
+          "narrow_tyre": {
+            "title": "A tyre of 6 inches",
+            "setting": "As before, with tyres half as wide.",
+            "reads": "The source gives 3.16° more.",
+            "why": "Checks that the width does not simply act in proportion."
+          },
+          "grip": {
+            "title": "Where the tyres give out",
+            "setting": "Grip 1.2, a flat bend with a radius of 250 feet, which is 76.2 m.",
+            "reads": "The source gives 67 miles an hour, or 107.8 km/h.",
+            "why": "Checks the fastest speed in the bend."
+          },
+          "hang": {
+            "title": "The rider hanging off",
+            "setting": "90 km/h, a radius of 70 m, tyres of 16 cm, rider 15 cm inside.",
+            "reads": "Worked out by hand: 42.74°.",
+            "why": "Checks the lean with the rider beside the seat.",
+            "step": "Motorbike and rider stand on the tyre’s contact as two masses: 160 kg at a height of 0.5 m, 80 kg at 0.8 m. The lean is found by halving until the weights turn inwards as strongly as the centrifugal forces turn outwards."
+          },
+          "faster": {
+            "title": "Faster at the same lean",
+            "setting": "The same bend. The motorbike leans as with the rider in line, but he hangs 15 cm inside.",
+            "reads": "Worked out by hand: 98.2 km/h.",
+            "why": "Checks the sum run backwards.",
+            "step": "Again with two masses: the lean without hanging off is found by halving and held, then in the same way the speed at which the turning effects cancel with the rider hanging off."
+          }
+        }
+      },
+      "symbols": {
+        "leanoff_mu": "lean of the motorbike",
+        "leanoff_phi": "slant of the line from the tyre to the common centre of mass, from the vertical",
+        "leanoff_v": "speed",
+        "leanoff_r": "radius of the bend",
+        "leanoff_g": "gravitational acceleration, 9.81",
+        "leanoff_t": "half the tyre’s width",
+        "leanoff_h": "height of the common centre of mass, the motorbike upright",
+        "leanoff_M": "mass of the motorbike and of the rider",
+        "leanoff_x": "how far inside the centre of mass of motorbike and rider lies, from the tyre’s contact",
+        "leanoff_y": "how high it lies above the road"
+      }
+    }
+  }
+}

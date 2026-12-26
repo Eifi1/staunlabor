@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "rollingshutter": {
+      "view_film": "Une image du film : un paysage parcouru de bandes sombres horizontales",
+      "view_time": "La lumière au fil du temps en bandes claires et, en biais par-dessus, quand chaque ligne de la caméra est ouverte ; à droite, la clarté des lignes",
+      "view_trick": "La lumière qui manque à la bande la plus sombre selon le temps de pose : rien à 10, 20 et 30 ms, et de moins en moins entre les deux",
+      "at": {
+        "phone": "Si vous filmez un écran avec un téléphone, des bandes sombres traversent parfois l’image. À l’œil nu, on n’en voit rien.",
+        "here": "Ici, vous réglez vous-même la lumière et la caméra. En haut défile le film ; dessous, on voit quand la lumière est allumée et quand chaque ligne de l’image est exposée."
+      },
+      "play": {
+        "title": "Filmer une lumière qui clignote",
+        "hint": "Déplacez d’abord un peu la lumière : à un multiple de la cadence d’images, les bandes sont immobiles ; à côté, elles montent ou descendent. Changez ensuite la pose.",
+        "clean": "Sans bandes",
+        "light": "On filme",
+        "lights": {
+          "screen": "Écran",
+          "lamp": "Lampe"
+        },
+        "fps": "Images par seconde",
+        "light_hz": "Lumière par seconde",
+        "light_hz_hint": "Combien de fois la lumière vient en une seconde. Une lampe sur le secteur à 50 Hz vient 100 fois, à 60 Hz 120 fois.",
+        "duty": "Durée allumée",
+        "duty_hint": "La part du temps où l’éclairage de l’écran est allumé. Plus elle est petite, plus l’écran paraît sombre. La lampe n’en a pas : sa lumière enfle et retombe. Ici, elle s’éteint tout à fait deux fois par cycle du secteur ; une lampe à filament ne faiblit qu’un peu, et ses bandes sont bien plus pâles.",
+        "exposure": "Pose",
+        "exposure_hint": "Combien de temps chaque ligne recueille la lumière, au plus la durée d’une image.",
+        "readout": "Lecture",
+        "readout_hint": "Combien de temps après la première ligne vient le tour de la dernière. Les 20 ms du début sont supposées ; les caméras diffèrent sur ce point.",
+        "caption_film": "Une image du film. Chaque ligne est noircie selon la lumière qui lui manque par rapport à la plus claire.",
+        "caption_time": "Vers la droite le temps, vers le bas les lignes. En couleur : la lumière est allumée. En biais : la durée d’ouverture de chaque ligne, pour cette image et la suivante.",
+        "real_time": "Le film défile en temps réel.",
+        "slowed": "Le film défile {{times}} fois plus lentement, pour que rien ici ne clignote vite.",
+        "stripes_tile": "Bandes dans l’image",
+        "lacking_tile": "Lumière qui manque à la plus sombre",
+        "passes_tile": "Bandes qui passent en un endroit",
+        "speed_tile": "Vitesse en hauteurs d’image",
+        "status": {
+          "none": "Aucune bande visible : toutes les lignes recueillent pratiquement la même lumière, chacune pendant {{periods}} périodes.",
+          "part_still": "Moins d’une bande tient dans l’image, et elle est immobile.",
+          "part": "Moins d’une bande tient dans l’image : l’image entière s’éclaircit et s’assombrit {{passes}} fois par seconde.",
+          "still": "Les bandes sont immobiles : d’une image à l’autre passent exactement {{whole}} périodes de la lumière. Il manque à la bande la plus sombre {{dark}} % de la lumière.",
+          "half": "D’une image à l’autre, les bandes sautent de la moitié de leur écart. On ne peut pas dire si elles montent ou descendent.",
+          "up": "Les bandes montent. En chaque endroit, il en passe une {{passes}} fois par seconde. Il manque à la plus sombre {{dark}} % de la lumière.",
+          "down": "Les bandes descendent. En chaque endroit, il en passe une {{passes}} fois par seconde. Il manque à la plus sombre {{dark}} % de la lumière."
+        }
+      },
+      "model": {
+        "light": "On assombrit beaucoup d’écrans en éteignant et en rallumant très vite leur éclairage. Plus il reste éteint à chaque fois, plus l’image paraît sombre. Certains ne le font que 180 fois par seconde. L’œil fond le plus souvent cela en une lumière régulière.",
+        "camera": "La caméra d’un téléphone ne prend généralement pas son image d’un seul coup. Elle expose une ligne après l’autre, de haut en bas. Dans l’image finie se suivent donc des lignes d’instants différents.",
+        "open": "C’est à cet instant qu’une ligne s’ouvre : le temps jusqu’au début de son image et celui du chemin dans l’image s’ajoutent.",
+        "stripes": "Voilà combien de bandes contient l’image. Pendant que la caméra la lit, la lumière vient ce nombre de fois. La pose n’y change rien.",
+        "rolling": "Entre deux images aussi, du temps passe. Si ce sont exactement des périodes entières de la lumière, chaque ligne retrouve la même chose et les bandes ne bougent pas. S’il y a un reste, elles avancent de ce reste.",
+        "passes": "Voilà combien de fois une bande passe en un endroit de l’image. Si la valeur est positive, les bandes montent ; si elle est négative, elles descendent. À 180,5 Hz et 30 images par seconde, elle vaut 0,5.",
+        "speed": "Voilà de combien de hauteurs d’image les bandes montent en une seconde. Avec les valeurs du début, une bande met 7,2 s à traverser toute l’image.",
+        "moving": "Pour la même raison, une telle caméra déforme ce qui va vite : une clôture à côté de la voiture qui roule penche, et une hélice paraît tordue. Là aussi, chaque ligne appartient à un autre instant."
+      },
+      "computed": {
+        "solved": "La page calcule avec des formules closes, sans pas de temps. Pour 120 lignes, elle détermine la lumière qui tombe pendant que la ligne est ouverte.",
+        "screen": "La lumière de la ligne la plus claire et de la plus sombre devant un écran, rapportée à celle d’un écran toujours allumé. Les périodes entières comptent autant pour chaque ligne. Seul le reste peut tomber dans le clair ou dans le sombre.",
+        "lamp": "La même chose pour la lampe, dont la lumière enfle et retombe comme le carré d’un sinus. Plus vaut pour la ligne la plus claire, moins pour la plus sombre. Que la lampe s’éteigne tout à fait deux fois par cycle du secteur est une hypothèse. Les lampes diffèrent beaucoup : la lumière d’une lampe à filament ne baisse qu’un peu, et ses bandes sont bien plus pâles.",
+        "film": "Si une bande passait plus de 2,5 fois par seconde, le film clignoterait. La page le montre alors autant de fois plus lentement qu’il faut pour en rester là. Les chiffres valent toujours pour le temps réel.",
+        "left_out": "Sont laissés de côté les écrans qui s’allument eux-mêmes ligne par ligne, comme les tubes cathodiques et beaucoup d’écrans à diodes organiques : le nombre de bandes y est différent. Manquent aussi la rémanence, le bruit et les corrections d’une vraie caméra."
+      },
+      "sweet": {
+        "answer": "L’écran clignote vraiment, mais trop vite pour l’œil. La caméra expose ses lignes l’une après l’autre. Certaines attrapent plus de lumière, d’autres moins, et un clignotement dans le temps devient ainsi une bande dans l’image. Si les images ne suivent pas tout à fait le clignotement, les bandes se déplacent.",
+        "exposure": "Elles disparaissent si chaque ligne reste ouverte exactement un nombre entier de périodes. Chacune voit alors autant de clair et de sombre, quel que soit son début. Avec une lampe sur le secteur à 50 Hz, c’est 1/100 s, 1/50 s et ainsi de suite.",
+        "clean": "Avec ces temps de pose, il n’y a pas de bandes. La cadence d’images n’y joue aucun rôle.",
+        "still": "Une cadence d’images bien choisie ne fait qu’arrêter les bandes. À 25 images par seconde et une lumière à 100 Hz, elles sont immobiles, mais toujours là.",
+        "strobe_link": "La même chose avec une roue au lieu de bandes :",
+        "sampling_link": "Et ce qui se passe si l’on mesure un son trop rarement :"
+      },
+      "trick": {
+        "lacking": "Lumière qui manque à la plus sombre, en %",
+        "exposure": "Pose en ms",
+        "screen": "Écran, moitié du temps",
+        "lamp": "Lampe sur le secteur",
+        "caption": "Une lumière qui vient 100 fois par seconde. À 10, 20 et 30 ms, rien ne manque. À 15 ms, il manque la moitié devant l’écran et 35 % devant la lampe. Cette lampe s’éteint tout à fait par moments."
+      },
+      "time": {
+        "lines": "Lignes, de haut en bas",
+        "light": "Lumière et lignes ouvertes",
+        "picture": "Image",
+        "axis": "Temps en ms"
+      },
+      "symbols": {
+        "t": "instant où la ligne s’ouvre",
+        "k": "numéro de l’image, à partir de 0",
+        "F": "images par seconde",
+        "y": "place de la ligne : 0 en haut, 1 en bas",
+        "T": "temps de la première ligne à la dernière",
+        "n": "nombre de bandes dans l’image",
+        "f": "combien de fois la lumière vient par seconde",
+        "s": "bandes par seconde en un endroit",
+        "N": "nombre entier pour lequel s est le plus près de zéro",
+        "v": "vitesse vers le haut, en hauteurs d’image par seconde",
+        "E": "temps de pose d’une ligne",
+        "m": "nombre entier de périodes",
+        "H": "lumière de la ligne la plus claire",
+        "h": "lumière de la ligne la plus sombre",
+        "x": "temps de pose en périodes de la lumière",
+        "r": "reste de la pose, plus petit qu’une période",
+        "D": "part du temps où l’écran est allumé"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollingshutter": {
+          "vga": {
+            "title": "4,4 bandes dans l’image",
+            "setting": "Lampe à 120 Hz, 25 images par seconde, 36,7 ms de la première ligne à la dernière.",
+            "reads": "La lumière par seconde fois le temps de lecture.",
+            "why": "Vérifie le nombre de bandes sur la caméra calculée dans un brevet : 480 de ses 523 lignes forment l’image."
+          },
+          "cycle": {
+            "title": "Ouverte une période entière",
+            "setting": "Lampe à 100 Hz, pose de 10 ms.",
+            "reads": "Si la pose dure une période, il ne manque rien à la bande la plus sombre.",
+            "why": "Vérifie que les bandes disparaissent entièrement avec cette pose."
+          },
+          "still": {
+            "title": "Des bandes immobiles",
+            "setting": "Lampe à 100 Hz, 25 images par seconde.",
+            "reads": "Si la lumière est un multiple entier de la cadence d’images, la vitesse est nulle.",
+            "why": "Vérifie que chaque image montre les bandes au même endroit. La source dit : si l’on soustrait deux telles images, il ne reste aucune bande."
+          },
+          "passes": {
+            "title": "Dix fois par seconde",
+            "setting": "Lampe à 100 Hz, 30 images par seconde.",
+            "reads": "Le plus petit écart de la lumière à un multiple de la cadence d’images.",
+            "why": "Vérifie combien de fois une bande passe en un endroit : 10 fois par seconde.",
+            "step": "La source nomme toutes les fréquences que l’échantillonnage ne distingue pas : on ajoute ou on retire des multiples de la cadence d’images. De 100 Hz, il reste ainsi 10 Hz comme plus petite valeur, car 90 est trois fois 30."
+          },
+          "lamp": {
+            "title": "Des bandes sombres sous la lampe",
+            "setting": "Lampe qui s’éteint tout à fait par moments, à 100 Hz, pose de 4 ms.",
+            "reads": "Un moins le rapport de la lumière la plus sombre à la plus claire.",
+            "why": "Vérifie ce qui manque à la bande la plus sombre : 0,862, soit 86 %.",
+            "step": "La formule de la source contient un cosinus qui varie d’une ligne à l’autre entre 1 et −1. Ses deux extrémités donnent la ligne la plus claire et la plus sombre. Son f est la fréquence du secteur, 50 Hz ; la lumière vient deux fois plus souvent."
+          },
+          "climb": {
+            "title": "La vitesse de leur montée",
+            "setting": "Écran à 180,5 Hz, 30 images par seconde, 20 ms de lecture.",
+            "reads": "Le reste par seconde, divisé par le nombre de bandes dans l’image.",
+            "why": "Vérifie la vitesse : 0,139 hauteur d’image par seconde.",
+            "step": "Selon la source, la vitesse dépend de l’avance de la lumière dans sa période entre deux images. Ce sont ici 6 périodes et un soixantième. La hauteur de l’image mesure 3,61 périodes, et cela se produit 30 fois par seconde."
+          }
+        }
+      },
+      "symbols": {
+        "rollingshutter_f": "combien de fois la lumière vient par seconde",
+        "rollingshutter_F": "images par seconde",
+        "rollingshutter_T": "temps de la première ligne à la dernière",
+        "rollingshutter_n": "nombre de bandes dans l’image",
+        "rollingshutter_E": "temps de pose d’une ligne",
+        "rollingshutter_q": "part de la lumière qui manque à la bande la plus sombre",
+        "rollingshutter_s": "bandes par seconde en un endroit",
+        "rollingshutter_N": "nombre entier",
+        "rollingshutter_v": "vitesse vers le haut, en hauteurs d’image par seconde",
+        "rollingshutter_a": "moitié de l’angle que parcourt la lumière pendant la pose"
+      }
+    }
+  }
+}

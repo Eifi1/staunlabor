@@ -1,0 +1,173 @@
+{
+  "experiments": {
+    "missingpiece": {
+      "notes": "Do Do♯ Re Mi♭ Mi Fa Fa♯ Sol Sol♯ La Si♭ Si",
+      "at": {
+        "cough": "Si de una frase hablada se recorta un sonido y se pone una tos en su lugar, la mayoría oye aun así la palabra entera. Richard Warren lo probó en 1970: de 20 personas, 19 no notaron que faltara algo. Aquí se hace con una melodía, porque las notas se pueden contar.",
+        "try": "Active el sonido y escuche la melodía con silencio y con ruido en el hueco. Después deje oír menos notas vecinas: a la derecha del dibujo ve cuánto sabe aún el modelo. Y pruebe las notas sorteadas. No todos oyen lo mismo."
+      },
+      "view_tune": "Una melodía en bloques, el tiempo hacia la derecha, la altura hacia arriba, con un hueco; al lado, lo probable que es cada nota en él.",
+      "view_trick": "Entre cuántas notas habría que elegir aún de media, en una melodía y en notas sorteadas, sin vecinas, con las de antes y con las de ambos lados.",
+      "view": {
+        "chance": "Probabilidad",
+        "percent": "{{value}} %",
+        "hole": "hueco"
+      },
+      "trick": {
+        "none": "sin oír vecinas",
+        "before": "solo las de antes",
+        "both": "antes y después",
+        "axis": "notas para elegir",
+        "caption": "Entre tantas notas igual de probables habría que elegir en el modelo, media geométrica sobre todas las notas, quitada cada una una vez. Cada paso del eje es diez veces más."
+      },
+      "play": {
+        "title": "Llene el hueco",
+        "hint": "Todas las notas duran lo mismo, porque el modelo no conoce el ritmo. La ronda se repite hasta que usted la detenga.",
+        "tune": "Melodía",
+        "tunes": {
+          "ode": "Oda a la alegría",
+          "twinkle": "Estrellita",
+          "scale": "Escala",
+          "pair": "Tres notas",
+          "dice": "Notas sorteadas"
+        },
+        "filling": "En el hueco suena",
+        "fillings": {
+          "silence": "nada",
+          "noise": "ruido",
+          "guess": "la conjetura"
+        },
+        "next": "Hueco siguiente",
+        "cut": "Qué nota falta",
+        "cut_hint": "Contada desde la izquierda.",
+        "before": "Notas oídas antes",
+        "before_hint": "Suenan tantas notas justo antes del hueco. Las pálidas callan.",
+        "after": "Notas oídas después",
+        "after_hint": "Suenan tantas notas justo después del hueco. Con 0, el modelo debe adivinar qué viene.",
+        "sound_hint": "Baje primero el volumen: el ruido es mucho más fuerte que la melodía. Su navegador calcula ambos, no se guarda nada.",
+        "caption": "El marco discontinuo es la nota que falta. A la derecha, a la misma altura, está su probabilidad en el modelo; la barra intensa es la mejor conjetura.",
+        "place_tile": "Puesto de la nota que falta",
+        "bits_tile": "Sorpresa",
+        "spare_tile": "La nota podría sonar así de más fuerte y seguir oculta",
+        "status": {
+          "silence": "El silencio delata el hueco: la nota se habría oído.",
+          "noise": "El ruido no prueba nada: en el modelo habría ocultado la nota.",
+          "guess": "En el hueco suena ahora la conjetura del modelo: {{guess}}.",
+          "alone": "No se oye ninguna nota vecina.",
+          "right": "La que mejor encaja es {{guess}}, con {{best}} %. Es justo la nota que falta.",
+          "wrong": "La que mejor encaja es {{guess}}, con {{best}} %. Pero falta {{note}}: {{share}} %, puesto {{place}}.",
+          "close": "{{guess}} y {{note}} encajan casi igual de bien, con {{best}} % cada una. Falta {{note}}."
+        },
+        "over_tile": "La nota estaría así de por encima del umbral de audición"
+      },
+      "sweet": {
+        "answer": "Hacen falta dos cosas. El ruido tapa el hueco: ya nada prueba que ahí falte algo. Y el entorno dice qué va en él. Con ambas, el cerebro toma lo más verosímil: el sonido estaba, solo que oculto.",
+        "numbers": "El dibujo muestra cuánto sabe el entorno. Sin vecinas, en la «Oda a la alegría» habría que elegir entre 20 notas. Las de antes dejan 5, las de ambos lados 3. Lo que viene tras el hueco también ayuda, aunque suene después.",
+        "wrong": "Con notas sorteadas, el mismo saber despista: 19 sin vecinas, 457 con todas, peor que elegir a ciegas entre las 25 notas de la página. Lo que se completa no se oye, se espera."
+      },
+      "model": {
+        "intro": "Un ordenador puede adivinar así si sabe cómo se construyen las melodías. David Temperley hizo el recuento de 6149 canciones populares europeas y halló tres reglas: una canción se queda en un ámbito estrecho, avanza a pasos pequeños y respeta una tonalidad. Cuenta las notas en semitonos; el do central es 60.",
+        "note": "Así de probable es una nota x tras la nota y: cerca del centro de la canción, cerca de la nota anterior y frecuente en la tonalidad. Para la primera nota se omite la parte central.",
+        "note_numbers": "En modo mayor, la tónica supone el 18,4 % de las notas, la quinta el 21,4 %, la nota justo encima de la tónica el 0,1 %.",
+        "tune": "Una serie entera es tan probable como todas sus notas una tras otra. Tonalidad y centro no se conocen, así que se suma sobre las 24 tonalidades y todos los centros. El modo mayor cuenta un 88 %, el menor un 12 %.",
+        "hole": "En el hueco, el modelo pone una tras otra las 25 notas de la página y pregunta lo probable que resulta toda la serie. Dividido por la suma, eso da la probabilidad de cada nota: la regla de Bayes. Este paso es deducido; Temperley solo pregunta por la nota siguiente.",
+        "hole_numbers": "Al inicio de la página falta el mi en la «Oda a la alegría». Con todas sus vecinas, el modelo le da un 39,2 %; sin ninguna, un 5,5 %. De las 15 notas de esta melodía acierta 11, y la correcta está siempre entre las tres mejores. Otras melodías se le dan peor: en «Estrellita» acierta 3 de 14.",
+        "hidden": "La nota que falta podría haber sido así de más fuerte y el ruido aún la habría ocultado. Solo cuenta la parte del ruido que cae en el filtro del oído que escucha la nota. La página calcula con más exactitud, con la forma del filtro y el umbral de audición.",
+        "hidden_numbers": "La melodía tiene 55 dB, el ruido 75 dB entre 220 y 622 Hz. Así, el mi queda 7,8 dB por debajo de lo que oculta el ruido. En silencio estaría 46,2 dB por encima de lo que apenas se oye.",
+        "speech": "Que el ruido ayuda a entender se midió con el habla. En un estudio de 2020 con 20 adultos, las frases enmudecían una y otra vez. Cada lista tenía diez frases, cada una con cuatro palabras clave, un punto por cada una bien repetida. Con huecos en silencio la media fue de 22,5 puntos; con ruido en ellos, de 25,8 a 32,5 según su nivel, y la mayor con el más fuerte, 10 dB por encima de la voz. El ruido no devolvió ni una palabra y aun así ayudó.",
+        "music": "Con notas es más enredado. DeWitt y Samuel hallaron en 1990 que, en escalas y acordes, la tonalidad refuerza el completar. En melodías conocidas y previsibles, en cambio, uno se dejaba engañar menos. El modelo dice, pues, qué nota va ahí, no con qué seguridad se oye.",
+        "to_tone": "Cuándo un ruido oculta un tono, calculado para uno solo:",
+        "to_streams": "Cómo une el oído las notas en una melodía:"
+      },
+      "computed": {
+        "sums": "Ni pasos en el tiempo ni azar, solo sumas: 25 notas en el hueco, 24 tonalidades, 49 centros posibles. Para cada combinación se recorre la serie nota a nota.",
+        "choices": "De la probabilidad de la nota que falta sale su sorpresa en bits. La media sobre todas las notas de una melodía, escrita otra vez como cantidad, es el número de notas para elegir del dibujo de arriba. Puede pasar de 25 si el modelo falla a menudo.",
+        "sound": "En el altavoz las notas son puras, sin armónicos: estos quedarían por encima del ruido y su falta delataría el hueco. El ruido llena todo el pulso, 400 ms.",
+        "left_out": "Se omite: el ritmo, la armonía, la dirección de un movimiento y toda canción que uno conoce. Por eso, para la cuarta nota de la escala, al modelo le encaja mejor sol que fa, con 34,7 frente a 19,9 %, aunque la serie simplemente sigue subiendo. Y lo que hace de verdad el cerebro no lo dice.",
+        "to_entropy": "Qué tiene que ver la sorpresa en bits con los mensajes:"
+      },
+      "symbols": {
+        "R": "probabilidad de una nota tras la anterior, en una tonalidad y con un centro",
+        "x": "nota, contada en semitonos",
+        "Z": "suma sobre todas las notas, para que las probabilidades sumen 1",
+        "c": "centro de la canción, en torno a 68, varianza 13,2",
+        "vr": "varianza del ámbito, 29 semitonos al cuadrado",
+        "y": "nota anterior",
+        "vp": "varianza del paso, 7,2 semitonos al cuadrado",
+        "K": "frecuencia de la nota en la tonalidad",
+        "P": "probabilidad de una serie de notas",
+        "notes": "las notas en su orden",
+        "k": "tonalidad, doce mayores y doce menores",
+        "p": "probabilidad de la nota en el hueco",
+        "z": "cada una de las 25 notas, puesta por turno",
+        "D": "distancia de la nota que falta bajo la más fuerte que se oculta",
+        "N": "nivel de todo el ruido",
+        "b": "anchura del filtro del oído en la nota",
+        "edges": "frecuencia más baja y más alta del ruido",
+        "L": "nivel de la nota",
+        "S": "sorpresa",
+        "W": "notas para elegir",
+        "mean": "media de las sorpresas sobre todas las notas de la melodía"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "missingpiece_p": "probabilidad de la nota en el hueco",
+        "missingpiece_P": "probabilidad de una serie de notas",
+        "missingpiece_x": "nota, contada en semitonos",
+        "missingpiece_z": "cada una de las 25 notas, puesta por turno",
+        "missingpiece_D": "distancia de la nota que falta bajo la más fuerte que se oculta",
+        "missingpiece_N": "nivel de todo el ruido",
+        "missingpiece_b": "anchura del filtro del oído en la nota",
+        "missingpiece_edges": "frecuencia más baja y más alta del ruido",
+        "missingpiece_L": "nivel de la nota",
+        "missingpiece_S": "sorpresa",
+        "missingpiece_f": "frecuencia de la nota"
+      },
+      "cases": {
+        "missingpiece": {
+          "temperley": {
+            "title": "El ejemplo del autor: 14,16 %",
+            "setting": "Tres notas, si♭, do y re; falta la tercera, se oyen las dos de antes.",
+            "reads": "Temperley, 2006: tras si♭ y do, re tiene el logaritmo natural −1,955. Allí el si♭ figura una octava más arriba; solo con el si♭ justo bajo el do, como describe el paso su artículo de 2008, sale su valor.",
+            "why": "Comprueba todo el modelo con un número que calculó el propio autor."
+          },
+          "page": {
+            "title": "La página al inicio: 39,23 %",
+            "setting": "«Oda a la alegría»: falta la séptima nota, se oyen todas las demás.",
+            "reads": "Temperley, 2008: la probabilidad de una nota es el producto de ámbito, cercanía y tonalidad, llevado a 1; centro 68, varianzas 13,2, 29 y 7,2.",
+            "why": "Comprueba la probabilidad de la nota que falta con vecinas a ambos lados.",
+            "step": "Se calcula entera cada una de las 25 series, para cada tonalidad y cada centro, y se divide por la suma de las 25."
+          },
+          "alone": {
+            "title": "Sin vecinas: 5,52 %",
+            "setting": "Falta la misma nota y no se oye ninguna otra.",
+            "reads": "Temperley, 2008: la probabilidad de una nota es el producto de ámbito, cercanía y tonalidad, llevado a 1; centro 68, varianzas 13,2, 29 y 7,2.",
+            "why": "Comprueba lo que sabe el modelo antes de oír nada.",
+            "step": "Solo cuentan ámbito y tonalidad, sumados sobre 24 tonalidades y 49 centros, y luego divididos por la suma de las 25 notas."
+          },
+          "dice": {
+            "title": "Por sorteo: 9,36 bits",
+            "setting": "Notas sorteadas: falta la tercera, se oyen todas las demás.",
+            "reads": "Temperley, 2008: la probabilidad de una nota es el producto de ámbito, cercanía y tonalidad, llevado a 1; centro 68, varianzas 13,2, 29 y 7,2.",
+            "why": "Comprueba que una nota que no encaja con su entorno sorprende mucho.",
+            "step": "La probabilidad se calcula como al inicio: 0,15 %. Su inverso es 2 elevado a 9,36."
+          },
+          "silence": {
+            "title": "En silencio: −46,19 dB",
+            "setting": "La misma melodía, en el hueco no suena nada.",
+            "reads": "Painter y Spanias dan la fórmula del umbral de audición en silencio; el mi tiene 329,6 Hz.",
+            "why": "Comprueba que el silencio no oculta una nota de 55 dB: bajo cero significa que se habría oído."
+          },
+          "noise": {
+            "title": "En el ruido: 7,78 dB",
+            "setting": "La página al inicio, ruido en el hueco.",
+            "reads": "El límite es una relación fija con el ruido en el filtro, 0,4 según Scharf; el filtro tiene 24,7 · (4,37 · f + 1) Hz de ancho, f en kHz.",
+            "why": "Comprueba que el ruido habría ocultado la nota que falta.",
+            "step": "75 dB repartidos en 402 Hz son 48,95 dB por hercio. El filtro de 60,3 Hz añade 17,80 dB, la relación 0,4 quita 3,98 dB. De eso se restan los 55 dB de la nota."
+          }
+        }
+      }
+    }
+  }
+}

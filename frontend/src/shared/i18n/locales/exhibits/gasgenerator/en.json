@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "gasgenerator": {
+      "at": {
+        "bag": "A steering wheel with an airbag, seen from the side. In the can behind it lie tablets of sodium azide. After the impact they are lit and fall apart, and that gives nitrogen, the main part of air. By then the driver is already on his way forwards.",
+        "play": "Let the impact run, slowed down fifty times. Then make the tablets twice as large, or take the substance that is in most airbags today. Is the bag still full in time?"
+      },
+      "view_bag": "A steering wheel from the side, on its left a can with tablets, on its right an airbag and a driver moving forwards",
+      "view_fill": "What is in the bag over 100 milliseconds: once lit it rises steeply at first, then more slowly, until the bag is full",
+      "view_size": "Two rising straight lines: the larger the tablets, the later the bag is full, and later still with guanidine nitrate than with sodium azide",
+      "drawn": {
+        "clock": "{{ms}} ms after the impact",
+        "waits": "not yet lit",
+        "burnt": "{{share}}% of the tablets burnt",
+        "tablets": "tablets",
+        "bag": "bag: {{litres}} L",
+        "pressure": "pressure: {{atm}} atm"
+      },
+      "chart": {
+        "time": "time after the impact, ms",
+        "litres": "content, L",
+        "blown": "what is in the bag",
+        "full": "full",
+        "lit": "lit",
+        "driver": "driver at the bag",
+        "fill_caption": "The dot shows the moment you see above. The clock stops after 100 ms.",
+        "size": "size of the tablets, mm",
+        "full_at": "bag full, ms after the impact",
+        "azide": "sodium azide",
+        "guanidine": "guanidine nitrate",
+        "size_caption": "Worked out for 60 L and 150 °C, with 80 g of sodium azide and with 45 g of guanidine nitrate. Below the dashed line the bag is ready before the driver."
+      },
+      "play": {
+        "title": "Fire the airbag",
+        "hint": "One second here is 20 milliseconds of the impact. As soon as you change something, it starts again.",
+        "caption": "Wheel and bag are to the same scale, the tablets are enlarged. The driver's way is only sketched. That he is at the bag after about 50 ms is what the magazine Scientific American says.",
+        "fuel": "Tablets of",
+        "azide": "sodium azide (then)",
+        "guanidine": "guanidine nitrate (now)",
+        "tablet": "Size of the tablets",
+        "tablet_hint": "As high as they are wide. In the model they burn inwards from every side.",
+        "grams": "Mass of the tablets",
+        "grams_hint": "Pure sodium azide or guanidine nitrate. What else real tablets contain is not counted.",
+        "bag": "Size of the bag",
+        "bag_hint": "According to Wikipedia, drivers' airbags held some 35 to 65 litres; on the passenger's side it is 80 to 120.",
+        "temp": "Temperature of the gas",
+        "temp_hint": "Wikipedia gives about 150 °C for the gas that streams into the bag. With guanidine nitrate the slider begins at 100 °C, since part of that gas is steam.",
+        "gas_tile": "Gas at the air's pressure",
+        "solid_tile": "Room as a solid",
+        "times_tile": "Times larger it becomes",
+        "needed_tile": "Needed for this bag",
+        "full_tile": "Full after lighting in",
+        "end_tile": "Pressure at the end, without vents",
+        "never": "does not fill",
+        "status": {
+          "early": "In this model the bag is full {{at}} ms after the impact. That is enough: the driver arrives after about 50 ms.",
+          "late": "Too late: in this model the bag is full only {{at}} ms after the impact. The driver arrives after about 50 ms.",
+          "never": "There is too little gas: in this model the bag gets only {{share}}% full."
+        }
+      },
+      "model": {
+        "intro": "How does an airbag fill so fast? The gas is not pumped in. It only comes into being at the impact, out of a solid, and that burns away in many small tablets from every side at once.",
+        "reaction": "When sodium azide gets hot enough, it falls apart into sodium and nitrogen. Two units give three molecules of nitrogen.",
+        "sodium": "Sodium is very reactive and must not be left over. So the tablets contained other substances that bind it, such as potassium nitrate and silicon dioxide. That gives another fifteenth of nitrogen, which this model leaves out.",
+        "volume": "How much room a gas needs depends on the number of its molecules and on the temperature, not on which gas it is. One mole of sodium azide weighs 65 g and gives 1.5 moles of nitrogen.",
+        "warm": "Warmth helps. At 0 °C, 60 L would take 116 g of sodium azide in the model; at 150 °C 75 g are enough. Scientific American gives 130 g for 67 L, which is right at 0 °C. Wikipedia gives 50 to 80 g for the driver's airbag, which fits hot gas.",
+        "to_warm": "Why warm gas needs more room:",
+        "burns": "Every tablet is as high as it is wide and shrinks all round, by the same way in every second. At first its surface is largest, so that is when most gas comes. The fraction grows to 1 at most; then all is burnt.",
+        "pressure": "At first the bag unfolds at the pressure of the air. Only when it is full does the pressure rise, with the values at the top of the page to 1.07 atm. A real airbag has vents through which the gas escapes again at once. That is how it gives way when the driver falls into it.",
+        "to_airbag": "What crumple zone, belt and airbag do for the stopping:",
+        "later": "Most airbags today hold guanidine nitrate. Every unit gives five molecules of gas: three of steam and two of nitrogen. Carbon is left behind. That is the reaction as Wikipedia has it; according to its German edition the tablets also hold some copper nitrate.",
+        "toxic": "Sodium azide is very poisonous. That is why other substances were sought from the early 1990s on.",
+        "to_powder": "Gas out of a powder, but at leisure:"
+      },
+      "computed": {
+        "full": "Turned round, this gives the time until the bag is full. A tablet of 4.5 mm burns for 50 ms at 45 mm per second. After 30 ms 94% of it is gone, and that is enough for 60 L.",
+        "clock": "To this come 15 ms from the impact to the lighting, a figure from the German Wikipedia. So here the bag is full after 45 ms; the same source says 50.",
+        "short": "The model's times are rather too short. For 2 mm and 20 mm per second, the patent the burning rates come from reckons with about 100 ms, the model with 50. The model has all tablets burn from the same instant and always equally fast. But the patent's rates hold only at one particular pressure in the can.",
+        "tank": "A test from another patent: 80 g of tablets with azide fill a closed tank of 60 L. After 20 ms 51% of the final pressure was there, after about 85 ms all of it. A tablet that burns for 85 ms in the model is 55% gone after 20 ms. But the tablets in the test were flatter, 6.35 mm wide and 2.03 mm high. At the 21.5 mm per second the patent gives for them they would be gone after only 47 ms: here too, reckoned times are too short.",
+        "left_out": "Left out are the bag's vents, the cooling of the gas, and whatever else the tablets contain."
+      },
+      "sweet": {
+        "solid": "The first trick: the gas is packed as a solid. 80 g of sodium azide are 43 cm³, just under three tablespoons. At 150 °C they become 64 litres of nitrogen, nearly 1500 times as much.",
+        "small": "The second trick: many small tablets. They burn only at the surface, inwards at about 45 mm per second. Tablets half the size are gone in half the time. This page chose the 4.5 mm at the start so that the bag is full 30 ms after lighting. Scientific American gives 30 ms from the moment the sensor detects the impact to the full bag. With 9 mm it takes 60 ms, and the driver is faster.",
+        "today": "Guanidine nitrate gives more gas per gram: 45 g do as much as 80 g of sodium azide. But such tablets burn more slowly, at 20 mm per second in one of the patent's examples. For the same 30 ms they may be only 2 mm in size in the model."
+      },
+      "symbols": {
+        "NaN3": "sodium azide",
+        "Na": "sodium",
+        "N2": "nitrogen, a gas",
+        "V": "volume of the gas at the air's pressure",
+        "nu": "moles of gas from one mole of solid: 1.5 for sodium azide, 5 for guanidine nitrate",
+        "m": "mass of the solid",
+        "M": "mass of one mole of it",
+        "R": "gas constant",
+        "T": "temperature of the gas, counted from −273.15 °C",
+        "p0": "pressure of the air",
+        "s": "share of the tablets burnt",
+        "r": "how far a surface burns in a second",
+        "t": "time since the lighting",
+        "d": "size of a tablet at the start",
+        "guanidine": "guanidine nitrate",
+        "H2O": "water, here as steam",
+        "C": "carbon",
+        "tv": "time from the lighting until the bag is full",
+        "Vb": "size of the bag"
+      }
+    },
+    "checks": {
+      "cases": {
+        "gasgenerator": {
+          "handful": {
+            "title": "A handful of sodium azide",
+            "setting": "130 g, 0 °C, the air's pressure.",
+            "reads": "Scientific American (1999): a handful, 130 g, gives 67 litres of nitrogen.",
+            "why": "Checks how much gas the solid gives. The source names no temperature; its figure fits 0 °C."
+          },
+          "lab": {
+            "title": "An example from the chemistry lab",
+            "setting": "173 g in a bag of 75 L, 25 °C.",
+            "reads": "Florida State University, laboratory manual: 75.0 L at 1.30 atm and 25.0 °C take about 173 g of sodium azide.",
+            "why": "Checks the pressure in the full bag, at another temperature."
+          },
+          "hot": {
+            "title": "The same litres, but hot",
+            "setting": "67 L at 150 °C.",
+            "reads": "Scientific American: 130 g for 67 L. Wikipedia (de): the gas streams into the bag at about 150 °C.",
+            "why": "Checks how much less solid hot gas takes. The deviation comes from the source's rounded litres.",
+            "step": "At the same pressure the volume grows with the temperature, counted from −273.15 °C. So the same litres take 273.15/423.15 of the mass; this supposes that the source reckons at 0 °C."
+          },
+          "today": {
+            "title": "Today's substance",
+            "setting": "45 g of guanidine nitrate, 150 °C.",
+            "reads": "Wikipedia: one unit gives three molecules of steam and two of nitrogen.",
+            "why": "Checks the gas from guanidine nitrate, steam included.",
+            "step": "By the atomic masses one mole weighs 122.084 g, and it gives five moles of gas. The volume follows from the gas law."
+          },
+          "tank": {
+            "title": "A test in a closed tank",
+            "setting": "Tablets of 7.65 mm, 35 ms after the impact, that is 20 ms after the lighting.",
+            "reads": "Patent US 4,836,255: 12.9 N/cm² after 20 ms, 25.3 N/cm² at the end, after about 85 ms.",
+            "why": "Checks whether the gas comes as unevenly as was measured: much at first, then less and less. The model is 8% higher.",
+            "step": "The tablets in the test were flat, 6.35 mm wide and 2.03 mm high, and the patent gives 21.5 mm per second for them. The model only knows tablets as high as they are wide. So this is not the real one but one that burns for 85 ms in the model at 45 mm per second; only the share that is there after 20 ms is compared. That is why the tolerance is wide."
+          },
+          "layers": {
+            "title": "Layer by layer",
+            "setting": "80 g, 60 L, 150 °C, tablets of 4.5 mm.",
+            "reads": "Patent US 6,406,060: tablets with azide burn at about 45 to 50 mm per second.",
+            "why": "Checks the formula for the time until the bag is full against a sum.",
+            "step": "A tablet is cut into 5000 thin layers, each made of two lids and a side. Their volumes are added up until there is enough gas for 60 L."
+          }
+        }
+      },
+      "symbols": {
+        "gasgenerator_V": "volume of the gas at the air's pressure",
+        "gasgenerator_m": "mass of the solid",
+        "gasgenerator_M": "mass of one mole of it",
+        "gasgenerator_R": "gas constant",
+        "gasgenerator_T": "temperature of the gas, counted from −273.15 °C",
+        "gasgenerator_p0": "pressure of the air",
+        "gasgenerator_p": "pressure in the bag",
+        "gasgenerator_Vb": "size of the bag",
+        "gasgenerator_m0": "mass needed at 0 °C",
+        "gasgenerator_T0": "0 °C, counted from −273.15 °C",
+        "gasgenerator_pt": "pressure in the tank at time t after the lighting",
+        "gasgenerator_k": "number of layers burnt",
+        "gasgenerator_dk": "size of the tablet at layer k",
+        "gasgenerator_dx": "thickness of a layer",
+        "gasgenerator_d": "size of the tablet at the start",
+        "gasgenerator_tv": "time until the bag is full",
+        "gasgenerator_r": "how far a surface burns in a second"
+      }
+    }
+  }
+}

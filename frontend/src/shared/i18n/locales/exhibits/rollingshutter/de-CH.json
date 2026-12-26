@@ -1,0 +1,163 @@
+{
+  "experiments": {
+    "rollingshutter": {
+      "view_film": "Ein Bild des Films: eine Landschaft, über die waagrechte dunkle Streifen laufen",
+      "view_time": "Das Licht über der Zeit als helle Bänder und schräg darüber, wann jede Zeile der Kamera offen ist; rechts, wie hell die Zeilen werden",
+      "view_trick": "Wie viel Licht dem dunkelsten Streifen fehlt, über der Belichtungszeit: bei 10, 20 und 30 ms nichts, dazwischen immer weniger",
+      "at": {
+        "phone": "Filmen Sie einen Bildschirm mit dem Handy, laufen manchmal dunkle Streifen durchs Bild. Mit blossem Auge sehen Sie davon nichts.",
+        "here": "Hier stellen Sie das Licht und die Kamera selbst ein. Oben läuft der Film, darunter steht, wann das Licht an ist und wann jede Zeile des Bildes belichtet wird."
+      },
+      "play": {
+        "title": "Ein blinkendes Licht filmen",
+        "hint": "Verschieben Sie zuerst das Licht ein wenig: Bei einem Vielfachen der Bildrate stehen die Streifen still, daneben steigen oder sinken sie. Ändern Sie danach die Belichtung.",
+        "clean": "Streifen weg",
+        "light": "Gefilmt wird",
+        "lights": {
+          "screen": "Bildschirm",
+          "lamp": "Lampe"
+        },
+        "fps": "Bilder pro Sekunde",
+        "light_hz": "Licht pro Sekunde",
+        "light_hz_hint": "So oft kommt das Licht in einer Sekunde. Eine Lampe am Netz mit 50 Hz kommt 100-mal, mit 60 Hz 120-mal.",
+        "duty": "Leuchtdauer",
+        "duty_hint": "Der Anteil der Zeit, in dem die Beleuchtung des Bildschirms an ist. Je kleiner er ist, desto dunkler wirkt der Bildschirm. Die Lampe hat ihn nicht: Ihr Licht schwillt an und ab. Hier geht sie dabei zweimal je Netzperiode ganz aus; eine Glühlampe wird nur wenig dunkler, ihre Streifen sind viel blasser.",
+        "exposure": "Belichtung",
+        "exposure_hint": "So lange sammelt jede Zeile Licht, höchstens so lange, wie ein Bild dauert.",
+        "readout": "Auslesen",
+        "readout_hint": "So viel später als die erste Zeile kommt die letzte an die Reihe. Die 20 ms zu Beginn sind angenommen; Kameras unterscheiden sich darin.",
+        "caption_film": "Ein Bild des Films. Jede Zeile ist so weit geschwärzt, wie ihr Licht gegen die hellste fehlt.",
+        "caption_time": "Nach rechts die Zeit, nach unten die Zeilen. Farbig: Das Licht ist an. Schräg: So lange ist jede Zeile offen, für dieses Bild und das nächste.",
+        "real_time": "Der Film läuft in Echtzeit.",
+        "slowed": "Der Film läuft {{times}}-mal langsamer, damit hier nichts schnell blitzt.",
+        "stripes_tile": "Streifen im Bild",
+        "lacking_tile": "Dem dunkelsten fehlt an Licht",
+        "passes_tile": "Streifen, die an einer Stelle vorbeiziehen",
+        "speed_tile": "Tempo in Bildhöhen",
+        "status": {
+          "none": "Keine Streifen zu sehen: Alle Zeilen sammeln praktisch gleich viel Licht, jede über {{periods}} Perioden.",
+          "part_still": "Weniger als ein Streifen passt ins Bild, und er steht still.",
+          "part": "Weniger als ein Streifen passt ins Bild: Das ganze Bild wird {{passes}}-mal pro Sekunde heller und dunkler.",
+          "still": "Die Streifen stehen still: Von Bild zu Bild vergehen genau {{whole}} Perioden des Lichts. Dem dunkelsten Streifen fehlen {{dark}} % des Lichts.",
+          "half": "Von Bild zu Bild springen die Streifen um ihren halben Abstand. Ob sie steigen oder sinken, lässt sich nicht sagen.",
+          "up": "Die Streifen steigen. An jeder Stelle zieht {{passes}}-mal pro Sekunde einer vorbei. Dem dunkelsten fehlen {{dark}} % des Lichts.",
+          "down": "Die Streifen sinken. An jeder Stelle zieht {{passes}}-mal pro Sekunde einer vorbei. Dem dunkelsten fehlen {{dark}} % des Lichts."
+        }
+      },
+      "model": {
+        "light": "Viele Bildschirme werden dunkler gestellt, indem ihre Beleuchtung schnell aus- und eingeschaltet wird. Je länger sie jedes Mal aus ist, desto dunkler wirkt das Bild. Manche tun das nur 180-mal pro Sekunde. Das Auge verschmilzt das meist zu gleichmässigem Licht.",
+        "camera": "Die Kamera eines Handys nimmt ihr Bild meist nicht auf einmal auf. Sie belichtet eine Zeile nach der anderen, von oben nach unten. Im fertigen Bild stehen also Zeilen aus verschiedenen Augenblicken untereinander.",
+        "open": "In diesem Augenblick öffnet sich eine Zeile: Die Zeit bis zum Beginn ihres Bildes und die Zeit für den Weg durch das Bild zählen zusammen.",
+        "stripes": "So viele Streifen stehen im Bild. Während die Kamera es ausliest, kommt das Licht so oft. Die Belichtung ändert daran nichts.",
+        "rolling": "Zwischen zwei Bildern vergeht ebenfalls Zeit. Sind es genau ganze Perioden des Lichts, trifft jede Zeile wieder dasselbe an, und die Streifen stehen. Bleibt ein Rest, rücken sie um diesen Rest weiter.",
+        "passes": "So oft zieht an einer Stelle des Bildes ein Streifen vorbei. Ist der Wert positiv, steigen die Streifen, ist er negativ, sinken sie. Bei 180.5 Hz und 30 Bildern pro Sekunde ist er 0.5.",
+        "speed": "So viele Bildhöhen steigen die Streifen in einer Sekunde. Mit den Werten vom Beginn braucht einer 7.2 s durch das ganze Bild.",
+        "moving": "Aus demselben Grund verbiegt eine solche Kamera, was sich schnell bewegt: Ein Zaun neben dem fahrenden Auto steht schief, und ein Propeller sieht krumm aus. Auch dort gehört jede Zeile zu einem anderen Augenblick."
+      },
+      "computed": {
+        "solved": "Die Seite rechnet mit fertigen Formeln, ohne Zeitschritte. Für 120 Zeilen bestimmt sie, wie viel Licht in die Zeit fällt, in der die Zeile offen ist.",
+        "screen": "Das Licht der hellsten und der dunkelsten Zeile vor einem Bildschirm, gemessen an einem, der immer leuchtet. Die ganzen Perioden zählen für jede Zeile gleich. Nur der Rest kann ins Helle oder ins Dunkle fallen.",
+        "lamp": "Dasselbe für die Lampe, deren Licht als Quadrat eines Sinus an- und abschwillt. Plus gilt für die hellste Zeile, minus für die dunkelste. Dass die Lampe dabei zweimal je Netzperiode ganz dunkel wird, ist eine Annahme. Lampen unterscheiden sich stark: Das Licht einer Glühlampe sinkt nur wenig, und ihre Streifen sind viel blasser.",
+        "film": "Zöge ein Streifen öfter als 2.5-mal pro Sekunde vorbei, blitzte der Film. Dann zeigt ihn die Seite so viele Male langsamer, dass es dabei bleibt. Die Zahlen gelten immer für die echte Zeit.",
+        "left_out": "Weggelassen sind Bildschirme, die selbst Zeile um Zeile aufleuchten, wie Röhrenbildschirme und viele mit organischen Leuchtdioden: Bei ihnen ist die Zahl der Streifen anders. Auch das Nachleuchten, das Rauschen und die Korrekturen einer echten Kamera fehlen."
+      },
+      "sweet": {
+        "answer": "Der Bildschirm blinkt wirklich, nur zu schnell für das Auge. Die Kamera belichtet ihre Zeilen nacheinander. Manche Zeilen erwischen mehr Licht, andere weniger, und so wird aus einem Blinken in der Zeit ein Streifen im Bild. Passen die Bilder nicht genau zum Blinken, wandern die Streifen.",
+        "exposure": "Sie verschwinden, wenn jede Zeile genau eine ganze Zahl von Perioden lang offen ist. Dann sieht jede gleich viel Hell und Dunkel, gleich wann sie beginnt. Bei einer Lampe am Netz mit 50 Hz sind das 1/100 s, 1/50 s und so weiter.",
+        "clean": "Bei diesen Belichtungszeiten gibt es keine Streifen. Die Bildrate spielt dafür keine Rolle.",
+        "still": "Eine passende Bildrate hält die Streifen nur an. Bei 25 Bildern pro Sekunde und Licht mit 100 Hz stehen sie still, sind aber noch da.",
+        "strobe_link": "Dasselbe mit einem Rad statt mit Streifen:",
+        "sampling_link": "Und was geschieht, wenn man einen Ton zu selten misst:"
+      },
+      "trick": {
+        "lacking": "Dem dunkelsten Streifen fehlt, in %",
+        "exposure": "Belichtung in ms",
+        "screen": "Bildschirm, halbe Zeit an",
+        "lamp": "Lampe am Netz",
+        "caption": "Ein Licht, das 100-mal pro Sekunde kommt. Bei 10, 20 und 30 ms fehlt nichts. Bei 15 ms fehlt vor dem Bildschirm die Hälfte, vor der Lampe 35 %. Diese Lampe wird zwischendurch ganz dunkel."
+      },
+      "time": {
+        "lines": "Zeilen, von oben nach unten",
+        "light": "Licht und offene Zeilen",
+        "picture": "Bild",
+        "axis": "Zeit in ms"
+      },
+      "symbols": {
+        "t": "Augenblick, in dem sich die Zeile öffnet",
+        "k": "Nummer des Bildes, ab 0",
+        "F": "Bilder pro Sekunde",
+        "y": "Lage der Zeile: 0 oben, 1 unten",
+        "T": "Zeit von der ersten Zeile bis zur letzten",
+        "n": "Zahl der Streifen im Bild",
+        "f": "wie oft das Licht pro Sekunde kommt",
+        "s": "Streifen pro Sekunde an einer Stelle",
+        "N": "ganze Zahl, bei der s am nächsten bei null liegt",
+        "v": "Tempo nach oben, in Bildhöhen pro Sekunde",
+        "E": "Belichtungszeit einer Zeile",
+        "m": "ganze Zahl von Perioden",
+        "H": "Licht der hellsten Zeile",
+        "h": "Licht der dunkelsten Zeile",
+        "x": "Belichtungszeit in Perioden des Lichts",
+        "r": "Rest der Belichtung, kleiner als eine Periode",
+        "D": "Anteil der Zeit, in dem der Bildschirm leuchtet"
+      }
+    },
+    "checks": {
+      "cases": {
+        "rollingshutter": {
+          "vga": {
+            "title": "4.4 Streifen im Bild",
+            "setting": "Lampe mit 120 Hz, 25 Bilder pro Sekunde, 36.7 ms von der ersten Zeile bis zur letzten.",
+            "reads": "Das Licht pro Sekunde mal die Zeit für das Auslesen.",
+            "why": "Prüft die Zahl der Streifen an der Kamera, die eine Patentschrift vorrechnet: 480 von 523 Zeilen werden zum Bild."
+          },
+          "cycle": {
+            "title": "Eine ganze Periode lang offen",
+            "setting": "Lampe mit 100 Hz, Belichtung 10 ms.",
+            "reads": "Ist die Belichtung eine Periode lang, fehlt dem dunkelsten Streifen nichts.",
+            "why": "Prüft, dass die Streifen bei dieser Belichtung ganz verschwinden."
+          },
+          "still": {
+            "title": "Streifen, die stehen",
+            "setting": "Lampe mit 100 Hz, 25 Bilder pro Sekunde.",
+            "reads": "Ist das Licht ein ganzes Vielfaches der Bildrate, ist das Tempo null.",
+            "why": "Prüft, dass jedes Bild die Streifen an derselben Stelle zeigt. Die Quelle sagt: Zieht man zwei solche Bilder voneinander ab, bleibt kein Streifen."
+          },
+          "passes": {
+            "title": "Zehnmal pro Sekunde",
+            "setting": "Lampe mit 100 Hz, 30 Bilder pro Sekunde.",
+            "reads": "Der kleinste Abstand des Lichts von einem Vielfachen der Bildrate.",
+            "why": "Prüft, wie oft ein Streifen an einer Stelle vorbeizieht: 10-mal pro Sekunde.",
+            "step": "Die Quelle nennt alle Frequenzen, die sich beim Abtasten nicht unterscheiden: Man zählt Vielfache der Bildrate dazu oder weg. Von 100 Hz bleiben so 10 Hz als kleinster Betrag, denn 90 ist dreimal 30."
+          },
+          "lamp": {
+            "title": "Dunkle Streifen unter der Lampe",
+            "setting": "Lampe, die zwischendurch ganz dunkel wird, mit 100 Hz, Belichtung 4 ms.",
+            "reads": "Eins minus das Verhältnis des dunkelsten zum hellsten Licht.",
+            "why": "Prüft, wie viel dem dunkelsten Streifen fehlt: 0.862, also 86 %.",
+            "step": "Die Formel der Quelle hat einen Kosinus, der von Zeile zu Zeile zwischen 1 und −1 wechselt. Die beiden Enden geben die hellste und die dunkelste Zeile. Ihr f ist die Netzfrequenz, 50 Hz; das Licht kommt doppelt so oft."
+          },
+          "climb": {
+            "title": "So schnell steigen sie",
+            "setting": "Bildschirm mit 180.5 Hz, 30 Bilder pro Sekunde, 20 ms Auslesen.",
+            "reads": "Der Rest pro Sekunde, geteilt durch die Zahl der Streifen im Bild.",
+            "why": "Prüft das Tempo: 0.139 Bildhöhen pro Sekunde.",
+            "step": "Laut der Quelle hängt das Tempo davon ab, wie weit das Licht zwischen zwei Bildern in seiner Periode weiterrückt. Das sind hier 6 Perioden und ein Sechzigstel. Die Bildhöhe ist 3.61 Perioden lang, und das geschieht 30-mal pro Sekunde."
+          }
+        }
+      },
+      "symbols": {
+        "rollingshutter_f": "wie oft das Licht pro Sekunde kommt",
+        "rollingshutter_F": "Bilder pro Sekunde",
+        "rollingshutter_T": "Zeit von der ersten Zeile bis zur letzten",
+        "rollingshutter_n": "Zahl der Streifen im Bild",
+        "rollingshutter_E": "Belichtungszeit einer Zeile",
+        "rollingshutter_q": "Anteil des Lichts, der dem dunkelsten Streifen fehlt",
+        "rollingshutter_s": "Streifen pro Sekunde an einer Stelle",
+        "rollingshutter_N": "ganze Zahl",
+        "rollingshutter_v": "Tempo nach oben, in Bildhöhen pro Sekunde",
+        "rollingshutter_a": "halber Winkel, den das Licht während der Belichtung durchläuft"
+      }
+    }
+  }
+}

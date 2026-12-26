@@ -1,0 +1,151 @@
+{
+  "experiments": {
+    "gaslimits": {
+      "at": {
+        "known": "On a gas hob the gas does not burn in the pipe, only where enough air joins it. And a trace of gas in a lot of air does not burn at all. In between lies a range in which the whole mixture burns.",
+        "here": "Here you mix four gases into the air of a room and see from a sample in a tube whether a flame runs through it. It is only computed, and the numbers are no safety limit for a real room."
+      },
+      "view_room": "A room, its air as dots of gas, oxygen and the rest, beside it a sample of it in a tube",
+      "view_limits": "The range in which each of the four gases burns in air, and your mixture",
+      "view_chart": "How much methane finds enough oxygen, over its share of the mixture",
+      "gases": {
+        "methane": "Methane",
+        "propane": "Propane",
+        "butane": "Butane",
+        "hydrogen": "Hydrogen"
+      },
+      "scene": {
+        "room": "{{room}} m³ room with {{litres}} L of gas",
+        "sample": "Sample in a tube",
+        "lean": "too little gas",
+        "burns": "burns",
+        "rich": "too much gas",
+        "gas": "Gas",
+        "oxygen": "Oxygen",
+        "rest": "Rest of the air"
+      },
+      "play": {
+        "title": "Mix gas and air",
+        "hint": "Set how much gas is in the air. Or let fresh air in and watch the mixture thin out.",
+        "caption": "Each dot stands for a quarter of a percent of the air in the room. On the right a sample of it in a tube, lit at the bottom.",
+        "gas": "Gas",
+        "share": "Gas in the air",
+        "share_hint": "In percent by volume. The slider is logarithmic: equal steps along it are equal factors.",
+        "room": "Room",
+        "room_hint": "A room of 16 m² that is 2.5 m high has 40 m³.",
+        "smell": "To be smelled from (US rule)",
+        "lower": "Lower limit",
+        "upper": "Upper limit",
+        "airing": "Rooms full of fresh air to the lower limit",
+        "parts": "Of 100 parts, {{gas}} are gas and {{oxygen}} oxygen. Enough oxygen to burn is there for {{burnable}} parts of gas.",
+        "spot": "A leak does not mix evenly: a single 1 L of this gas is enough for up to {{spot}} L of burnable mixture.",
+        "status": {
+          "rich": "Too much gas: no flame runs through this mixture. Once air mixes in, it can burn.",
+          "burns": "This mixture burns: a spark is enough, and the flame runs through it.",
+          "lean": "On average too little gas for a flame. But one should smell it, if a warning smell has been added as the US rule asks.",
+          "faint": "On average too little gas for a flame, and perhaps too little to smell as well."
+        }
+      },
+      "limits": {
+        "axis": "Gas in the air, % (each line ten times more)",
+        "now": "now",
+        "caption": "Strong: here the mixture burns. Pale: here the gas should already be smelled, with a warning smell as the US rule asks. Dashed: your mixture."
+      },
+      "chart": {
+        "up": "finds enough oxygen, % of the mixture",
+        "across": "Methane in the mixture, %",
+        "burns": "burns"
+      },
+      "model": {
+        "answer": "With methane, the main part of natural gas, a flame runs through the mixture when 5 to 15% of it is gas. In a room of 40 m³ that is 2000 to 6000 L, evenly spread. Of propane 2.1% is enough, 840 L. Below that the flame lacks fuel, far above it oxygen.",
+        "not_even": "No harmless amount can be read from this, for a leak does not spread its gas evenly. The US Bureau of Mines, from which the numbers come, gives an example: 1 L of methane in a vessel of 100 L is 1% on average, too little to burn. Still, a burnable mixture can form near the top of the vessel.",
+        "smell": "Natural gas has almost no smell of its own. After a school in New London, Texas, exploded in 1937, people in the US pressed for a warning smell to be added. Today the gas in distribution lines there must be readily smelled at a fifth of the lower limit. For methane that is 1%, in 40 m³ it is 400 L. One cannot always rely on it: other smells can mask the warning.",
+        "advice": "For a smell of gas, the crisis organisation of the canton of Basel-Stadt advised (as of 2021): no flames and no sparks, switch on nothing electrical, do not telephone from the house, open windows and doors, turn off the gas, warn others by knocking rather than ringing, leave the house, and call the fire brigade only once out of the danger area, in Switzerland on 118.",
+        "litres": "This much gas is in the room if it is spread evenly everywhere. A cubic metre is 1000 L.",
+        "exact": "The exactly matching share: gas and oxygen are both used up in burning. In air there is one molecule of oxygen in every 4.773.",
+        "numbers": "A molecule of methane needs two of oxygen, which makes 9.5%. Propane needs five, so it is only 4.0%. With hydrogen one is enough for two, which makes 29.5%.",
+        "net": "How fast such a flame runs, and what stops it:",
+        "nose": "How little of the warning smell a nose still notices:"
+      },
+      "computed": {
+        "closed": "All of it is closed formulas. The limits themselves are measured, not computed: in air of 25 °C at normal pressure.",
+        "airing": "This is how the share falls when fresh air comes in and mixes with everything at once. After one room full, a good third is still there.",
+        "rule": "The Bureau of Mines found this rule of thumb for methane and its relatives, propane and butane among them. For methane it gives 5.2 and 14.8%, measured are 5.0 and 15.0%.",
+        "hydrogen": "Hydrogen does not keep to it. The rule would give 16 to 26%, measured are 4 to 75%.",
+        "measured": "The limits also depend on how one measures. Wikipedia gives 4.4 instead of 5.0% as the lower limit of methane.",
+        "left_out": "Not computed: where in the room the gas gathers, how heat, pressure and more oxygen shift the limits, what lights the gas and how fiercely it burns."
+      },
+      "sweet": {
+        "trick": "Too much gas is not the same as safe. When 20% methane is thinned with air to below 5%, the way always leads through the range in which it burns.",
+        "caption": "Methane: how much of it finds enough oxygen to burn. Only in the shaded range does a flame run.",
+        "why": "Left of the peak gas is lacking, right of it oxygen. A flame has to make the next layer hot enough to burn as well. At the lower limit that still works with a good half of the exactly matching share. On the right some gas is left that does not burn and yet is warmed along. Where exactly it ends, the curve does not say. That is measured.",
+        "crossing": "From the upper to the lower limit the model takes 1.1 rooms full of fresh air for methane, 2.9 for hydrogen. All that while the mixture could burn. That speaks not against the open window but against any spark."
+      },
+      "symbols": {
+        "G": "gas in the room",
+        "c": "share of gas in the room’s air",
+        "V": "volume of the room",
+        "C": "exactly matching share of gas",
+        "nu": "molecules of oxygen for one molecule of gas",
+        "cn": "share after n rooms full of fresh air",
+        "c0": "share at the start",
+        "n": "rooms full of fresh air",
+        "L": "lower limit",
+        "U": "upper limit"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "gaslimits_C": "exactly matching share of gas",
+        "gaslimits_nu": "molecules of oxygen for one molecule of gas",
+        "gaslimits_L": "lower limit",
+        "gaslimits_U": "upper limit",
+        "gaslimits_G": "gas in the room",
+        "gaslimits_V": "volume of the room",
+        "gaslimits_n": "rooms full of fresh air"
+      },
+      "cases": {
+        "gaslimits": {
+          "exact": {
+            "title": "Methane and air, exactly matched",
+            "setting": "Methane, 9.5% in the air, a room of 40 m³.",
+            "reads": "The share at which gas and oxygen are both used up: 9.48%.",
+            "why": "Checks the count of molecules against the table of the US Bureau of Mines."
+          },
+          "hydrogen": {
+            "title": "Hydrogen and air, exactly matched",
+            "setting": "Hydrogen, 29.5% in the air, a room of 40 m³.",
+            "reads": "One part of hydrogen to 2.39 parts of air: 29.50%.",
+            "why": "Checks the same formula on a very different gas and another source."
+          },
+          "lower": {
+            "title": "The rule of thumb, below",
+            "setting": "Propane, 2.1% in the air, a room of 40 m³.",
+            "reads": "Measured: 2.1%. The rule gives 2.2%.",
+            "why": "Checks the rule against a measurement. It is an average over many gases, so 6% off is allowed."
+          },
+          "upper": {
+            "title": "The rule of thumb, above",
+            "setting": "Methane, 15% in the air, a room of 40 m³.",
+            "reads": "Measured: 15.0%. The rule gives 14.8%.",
+            "why": "Checks the rule at the other end. 2% off is allowed."
+          },
+          "smell": {
+            "title": "From when it must smell",
+            "setting": "Methane, 1% in the air, a room of 40 m³.",
+            "reads": "A fifth of the lower limit, in the whole room: 400 L.",
+            "why": "Checks the way from the share to the litres.",
+            "step": "40 m³ are 40,000 L. Of that 5%, the measured limit, and of that a fifth, as the US rule asks."
+          },
+          "crossing": {
+            "title": "From too much to too little",
+            "setting": "Methane, 15% in the air, a room of 40 m³.",
+            "reads": "Rooms full of fresh air from the upper to the lower limit: 1.099.",
+            "why": "Checks how long the mixture stays burnable while it is aired.",
+            "step": "15 over 5 is 3. The check works out the natural logarithm of 3 by a second road, as twice the inverse hyperbolic tangent of one half."
+          }
+        }
+      }
+    }
+  }
+}

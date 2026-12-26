@@ -1,0 +1,175 @@
+{
+  "experiments": {
+    "longrail": {
+      "at": {
+        "track": "You see 40 metres of track from above. Two steel rails are clipped to sleepers, and the sleepers lie in crushed stone, the ballast. The rails are welded into one long piece, with no gaps for the summer.",
+        "play": "You make the rail hot or cold and choose the temperature at which it was laid. Then you push the track aside. Either it springs back, or it buckles."
+      },
+      "view_track": "Track from above with rails, sleepers and ballast; arrows show the force in the rails",
+      "view_scale": "Scale of the rail’s temperature with three ranges",
+      "view_chart": "The warming at which a bow stays at rest, plotted against how far out it stands",
+      "scene": {
+        "heat": "Rail at {{rail}}, laid at {{laid}}",
+        "pushes": "Each rail pushes with {{force}}",
+        "pulls": "Each rail pulls with {{force}}",
+        "calm": "No force in the rails",
+        "zone_cold": "colder than laid: the rail pulls",
+        "zone_safe": "warmer: it pushes, the track stays straight",
+        "zone_hot": "hotter still: a push can be enough"
+      },
+      "chart": {
+        "shapes": "bent shapes the track can rest in",
+        "yours": "your warming above the laying temperature",
+        "out": "out to each side in cm; height: warming in K"
+      },
+      "play": {
+        "title": "Push a hot track aside",
+        "hint": "Push the track aside. Then choose the freshly tamped ballast and push again.",
+        "push": "Push aside",
+        "straighten": "Straighten",
+        "caption": "Sideways everything is drawn eight times as large as lengthwise. The forces are given as a weight: 1 t stands for 9.8 kN. Where the track goes is computed, the motion on the way is only drawn.",
+        "scale_caption": "The rail’s temperature in °C. The third range is missing when it starts only above 70 °C.",
+        "rail_c": "Temperature of the rail",
+        "rail_c_hint": "In the sun a rail gets hotter than the air.",
+        "neutral_c": "Laid at",
+        "neutral_c_hint": "At this temperature the rail was clipped down. It is then free of force.",
+        "push_cm": "Push to the side",
+        "push_cm_hint": "The track is pushed aside this far and then let go.",
+        "across_kn_m": "Ballast holds sideways",
+        "across_kn_m_hint": "The force with which each metre of track resists being shifted sideways.",
+        "along_kn_m": "Ballast holds lengthwise",
+        "along_kn_m_hint": "The force with which each metre of track resists sliding along its own direction.",
+        "settled": "Settled ballast",
+        "tamped": "Freshly tamped",
+        "rail": "Rail profile",
+        "rails": {
+          "s49": "S 49",
+          "uic54": "UIC 54",
+          "uic60": "UIC 60",
+          "re132": "132 RE"
+        },
+        "force": "Force per rail while straight",
+        "stress": "Stress in the steel",
+        "limit": "Safe in the model up to",
+        "need": "Push that is enough",
+        "never": "none is enough",
+        "free": "Free kilometre: longer by",
+        "end": "In ballast: each end creeps",
+        "status": {
+          "cold": "The rail is colder than when it was laid, and each one pulls with {{force}}. The track cannot buckle this way.",
+          "calm": "The rail is as warm as when it was laid. It neither pushes nor pulls.",
+          "safe": "Each rail pushes with {{force}}. In this model the track springs back after any push up to {{limit}}.",
+          "short": "Each rail pushes with {{force}}. A push of {{push}} is too small: the track buckles only from {{need}} on.",
+          "ready": "Each rail pushes with {{force}}. A push of {{push}} is enough: from {{need}} on the track buckles.",
+          "bent": "The track has buckled, {{out}} to each side. In the bow each rail now pushes with only {{left}}."
+        }
+      },
+      "model": {
+        "intro": "Warm steel needs more room. A free rail grows the more, the longer it is already and the more it warms up.",
+        "growth": "The growth is length times warming times a small factor: each metre of steel grows by a little over a hundredth of a millimetre per degree.",
+        "held": "In the track the rail cannot grow, because sleepers and ballast hold it. Imagine that it grew freely and was then pressed back to its old length. The force for that is now inside it.",
+        "force": "Stiffness times cross-section times the growth prevented per metre. Here A stands for both rails together. When the rail is colder than when it was laid, the push becomes a pull.",
+        "length": "The length does not appear in this formula. If the track is long enough, one kilometre pushes as hard as a hundred. Only near a free end does anything move, because there the ballast has to build up the force metre by metre.",
+        "ends": "Over the distance b from the free end the force grows to its full value. The end itself creeps out by only u.",
+        "example": "With the values at the start, 35 degrees above the laying temperature: a free kilometre would be 40 cm longer, at 70 °C even 52 cm. Both rails together push with 130 t. If the kilometre has free ends, only the outermost 127 m move in the ballast, and each end creeps 2.6 cm."
+      },
+      "computed": {
+        "intro": "In 1976 the engineer Arnold Kerr treated both rails as one single flexible beam. In the model the ballast resists every shift with the same force per metre. The buckled track is an S made of two equal halves. Kerr’s report of 1978, on which this page rests, shows only the curves; the formulas for them were derived for this page.",
+        "shape": "A long bow needs less push than a short one and stands out much farther: twice as long means a quarter of the push and sixteen times as far.",
+        "length": "A bow is longer than the straight line beneath it. The steel itself supplies that length: in the bow and beside it the push eases, and rail slides in from both sides against the hold of the ballast.",
+        "balance": "On top, the left side is the length the eased steel gives and the right side the length one half of the bow needs. That yields D. Together with P it makes up the push before buckling, and so the warming.",
+        "search": "So each length of the bow belongs to exactly one warming. The page finds the smallest of these, and the two bows that fit your warming, by halving again and again. Whether a push is enough it decides only by whether it reaches farther than the smaller bow. That is a simplification of this page.",
+        "compared": "For Kerr’s own track the page finds 48.6, 33.4 and 37.1 degrees of safe warming, depending on the ballast. His report has 48.5, 33.5 and 37.",
+        "left_out": "Not computed: curves, spots that are bent already, trains, the clips’ resistance to twisting, ballast that holds less after the first slip, and steel that stays bent."
+      },
+      "sweet": {
+        "answer": "Two things keep the rail straight. It was clipped down at a middling temperature, so the hottest day is only a few dozen degrees away from it. And the ballast holds the sleepers sideways as well.",
+        "why": "A track that bows out gets longer, and that eases the push. Below a certain warming too little push is left to hold the bow against the ballast. Then, in this model, there is no bent shape for the track to rest in. It springs back.",
+        "caption": "Below the lowest point of the curve there is only the straight track. When your line lies above it, it meets two bows: a push has to reach the small one, and the track comes to rest in the large one.",
+        "tamped": "Tamping loosens the ballast under the sleepers and packs it anew. Afterwards it holds less; following Kerr’s example the page takes half. With the values at the start this lowers the safe warming from 50 to 35 degrees. On the same day with 60 °C a push of 13 cm is then enough. Some railways did no such work in summer, Kerr wrote.",
+        "cold": "In winter everything is reversed. At −20 °C each rail pulls with 84 t. It cannot buckle then, but it can break. That is why it is laid not for the hottest day but for the middle.",
+        "bound": "The limit holds for a straight track and is cautious: according to Kerr, twelve heated test tracks on wooden sleepers in Karlsruhe buckled only at more than 65 degrees of warming. Curves and crooked spots, on the other hand, make a track give way sooner, and trains are missing from this model altogether. That welded tracks can buckle all the same is in Kerr’s report too: in England this led to three derailments on hot summer days in 1969.",
+        "ruler": "A ruler buckles with nothing holding it from the side. What counts then is shown by"
+      },
+      "symbols": {
+        "dL": "how much longer the free rail gets",
+        "alpha": "growth of the steel per metre and degree, 1.15 · 10⁻⁵",
+        "L": "length of the rail when laid",
+        "dT": "warming above the laying temperature",
+        "N": "push in both rails together while the track is straight",
+        "E": "stiffness of the steel (Young’s modulus)",
+        "A": "cross-section of both rails together",
+        "b": "stretch at the free end over which the track moves",
+        "u": "how far the free end creeps out",
+        "r": "hold of the ballast lengthwise, per metre of track",
+        "p": "hold of the ballast sideways, per metre of track",
+        "P": "push that is left in the bow",
+        "D": "by how much the push in the bow has eased",
+        "v": "how far out the bow stands at most",
+        "I": "stiffness of the shape against sideways bending, both rails (second moment of area)",
+        "half": "length of one half of the bow"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "longrail_dL": "how much longer the free rail gets",
+        "longrail_alpha": "growth of the steel per metre and degree, 1.15 · 10⁻⁵",
+        "longrail_L": "length of the rail when laid",
+        "longrail_dT": "warming above the laying temperature",
+        "longrail_N": "push in both rails together while the track is straight",
+        "longrail_E": "stiffness of the steel (Young’s modulus)",
+        "longrail_A": "cross-section of both rails together",
+        "longrail_b": "stretch at the free end over which the track moves",
+        "longrail_r": "hold of the ballast lengthwise, per metre of track",
+        "longrail_p": "hold of the ballast sideways, per metre of track",
+        "longrail_P": "push that is left in the bow",
+        "longrail_D": "by how much the push in the bow has eased",
+        "longrail_v": "how far out the bow stands at most",
+        "longrail_I": "stiffness of the shape against sideways bending, both rails (second moment of area)",
+        "longrail_half": "length of one half of the bow",
+        "longrail_least": "smallest warming at which a bow can rest"
+      },
+      "cases": {
+        "longrail": {
+          "growth": {
+            "title": "A kilometre, 35 degrees warmer: 40.25 cm",
+            "setting": "Laid at 25 °C, now at 60 °C.",
+            "reads": "How much longer a free kilometre of rail would be.",
+            "why": "Checks the expansion everything starts from.",
+            "step": "Kerr gives 1.15 · 10⁻⁵ per degree. Times 100,000 cm times 35 degrees makes 40.25 cm."
+          },
+          "force": {
+            "title": "The push in Kerr’s track: 202 t",
+            "setting": "Kerr’s track (132 RE), 50 degrees above the laying temperature.",
+            "reads": "The push in both rails together, as a weight.",
+            "why": "Checks the force on Kerr’s own example. He rounds to whole tonnes, the page gets 201.8."
+          },
+          "ends": {
+            "title": "The end that moves: 252 m",
+            "setting": "Kerr’s track (132 RE), 50 degrees above the laying temperature, ballast holding 7.8 kN/m lengthwise.",
+            "reads": "How far from the free end the track moves at all.",
+            "why": "Checks that the middle of a long track stands still. Kerr has 252 m, the page 252.2."
+          },
+          "settled": {
+            "title": "Undisturbed ballast: safe up to 48.5 degrees",
+            "setting": "Kerr’s track (132 RE), 50 degrees above the laying temperature, ballast holding 11.8 kN/m sideways and 9.8 kN/m lengthwise.",
+            "reads": "The warming below which there is no bow for the track to rest in.",
+            "why": "Checks the limit this page is about. Kerr reads it off a curve, the page gets 48.6. One per cent is allowed."
+          },
+          "tamped": {
+            "title": "Freshly tamped: only 33.5 degrees left",
+            "setting": "Kerr’s track (132 RE), 50 degrees above the laying temperature, ballast holding 5.9 kN/m sideways and 4.9 kN/m lengthwise.",
+            "reads": "The warming below which there is no bow for the track to rest in.",
+            "why": "The same check with ballast that holds half as firmly. The page gets 33.4, one per cent is allowed again."
+          },
+          "bow": {
+            "title": "Buckled: 32 cm to each side",
+            "setting": "Kerr’s track (132 RE), 50 degrees above the laying temperature, ballast holding 8.8 kN/m sideways and 9.8 kN/m lengthwise.",
+            "reads": "How far out the track stands after buckling.",
+            "why": "Checks the larger of the two bows. The page gets 31.8 cm; two per cent are allowed, because Kerr gives whole centimetres."
+          }
+        }
+      }
+    }
+  }
+}

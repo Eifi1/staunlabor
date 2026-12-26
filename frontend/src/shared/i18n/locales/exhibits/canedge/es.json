@@ -1,0 +1,149 @@
+{
+  "experiments": {
+    "canedge": {
+      "at": {
+        "trick": "Un truco de fiesta: alguien bebe parte de la lata, la inclina sobre el canto inferior, la suelta y ahí se queda, inclinada. Sin pegamento ni hilo. Con una lata llena no funciona, y con una vacía tampoco.",
+        "here": "Aquí usted sostiene la lata inclinada sobre su canto. Elija cuánta agua hay dentro y suéltela."
+      },
+      "view_edge": "Lata cortada, inclinada sobre la mesa, con el agua y el centro de masa",
+      "view_chart": "Posición del centro de masa según la cantidad de agua",
+      "view_trick": "La misma lata inclinada: vacía, llena a un tercio y llena",
+      "strip": "Centro de masa sobre la mesa, en color el canto",
+      "play": {
+        "title": "Ponerla de canto",
+        "hint": "Elija una lata, eche agua y suéltela. Si se sostiene, puede seguir cambiando el agua hasta que vuelque.",
+        "can": "Lata",
+        "caption": "El punto es el centro de masa común de lata y agua; la línea discontinua baja de él a la mesa. La escala de abajo está ampliada y vale para la lata sobre su canto; 0 es el pie interior. La lata se considera cerrada. La caída está solo dibujada, no calculada.",
+        "water": "Agua en la lata",
+        "water_hint": "De vacía a la cantidad impresa en la lata.",
+        "shell": "Peso de la lata vacía",
+        "shell_hint": "Una lata pequeña de aluminio pesa unos 14 g.",
+        "let_go": "Soltar",
+        "hold": "Sujetar",
+        "lowest": "Se sostiene desde",
+        "highest": "Se sostiene hasta",
+        "share": "Parte del contenido que sirve",
+        "tilt": "Inclinación sobre el canto",
+        "contact": "Distancia entre los dos pies",
+        "brim": "Llena hasta el borde",
+        "status": {
+          "held_over": "Usted sujeta la lata. Su centro de masa está sobre el canto, a {{mm}} mm del pie exterior.",
+          "held_beside": "Usted sujeta la lata. Su centro de masa está fuera del canto, {{mm}} mm más allá del pie exterior.",
+          "stands": "La lata se sostiene sola. A su centro de masa le quedan {{mm}} mm hasta el pie exterior.",
+          "never": "La lata vuelca de lado. Con lo que pesa vacía, no se sostiene con ninguna cantidad de agua.",
+          "too_little": "Muy poca agua: el centro de masa está {{mm}} mm fuera del canto y la lata vuelca de lado.",
+          "too_much": "Demasiada agua: el centro de masa está {{mm}} mm fuera del canto y la lata vuelca de lado."
+        }
+      },
+      "chart": {
+        "axis": "Agua en ml",
+        "caption": "A cuántos milímetros del pie interior está el centro de masa. La banda de color es el canto: la lata solo se sostiene mientras la línea va por dentro."
+      },
+      "model": {
+        "answer": "La lata se queda porque su canto no es una línea, sino un escalón estrecho, y porque un poco de agua lleva el centro de masa justo encima de ese escalón. Vacía lo tiene demasiado alto, y llena también. Entre medias está lo bastante bajo.",
+        "step": "Abajo la lata tiene un anillo estrecho, sobre el que suele estar de pie, y más afuera un hombro redondeado. Inclinada, toca la mesa con ambos: dos pies, en el modelo a 8,5 mm uno de otro, con una inclinación de 38,9°. Se sostiene mientras el centro de masa común esté sobre el tramo entre los pies:",
+        "rule": "x es la posición del centro de masa, medida sobre la mesa desde el pie interior. Es la media ponderada de la posición de la lata y la del agua. Si x supera b, la lata vuelca de lado.",
+        "water": "En una lata inclinada, alto significa también lejos hacia fuera. El centro de masa de la lata vacía está a media altura y, por tanto, fuera del canto. La primera agua se junta abajo, cerca de los pies, y lo trae de vuelta. Si entra más, la superficie sube, el agua nueva queda cada vez más alta y vuelve a empujar el centro de masa hacia fuera.",
+        "numbers": "En la lata de 330 ml está 8,4 mm fuera del canto cuando está vacía y 7,5 mm cuando está llena. Con 26 a 219 ml de agua se sostiene en el modelo. Lo más cerca del pie interior está con unos 100 ml, algo menos de un tercio.",
+        "tall": "Las latas altas son más delicadas. La de 500 ml solo se sostiene con 55 a 204 ml, si también pesa 14 g vacía. A partir de 34 g no serviría ninguna cantidad.",
+        "chance": "¿Hay que acertar con precisión? No. En la lata de 330 ml sirve el 59 % del contenido. Quien la dejara con una cantidad al azar, todas igual de probables, tendría en el modelo una lata que se sostiene en 59 de cada 100 casos.",
+        "real": "El ingeniero Said Shakerin escribió en 2013 que con la lata de 12 onzas, 355 ml, sirve cualquier cantidad entre unos 40 y 210 ml. El modelo da de 31 a 218 ml. La diferencia puede deberse a la mano, pues en los extremos la lata se sostiene por un pelo también en el modelo, o a que su lata tuviera un fondo algo distinto. Las demostraciones de dos universidades usan unos 150 y 165 ml y aconsejan probar un poco con otras latas.",
+        "forks": "Un centro de masa que cuelga bajo el apoyo en vez de estar encima:",
+        "crane": "La misma regla, mucho más grande:"
+      },
+      "computed": {
+        "tilt_intro": "En el corte, anillo y hombro son dos arcos de círculo. La inclinación resulta de que la mesa toca ambos por debajo:",
+        "tilt": "La primera parte es la dirección de un centro de círculo al otro; la segunda tiene en cuenta que el hombro es mucho más redondo que el anillo.",
+        "slices_intro": "La superficie del agua queda horizontal también en la lata inclinada. Por eso se corta la lata a través de su eje en 400 rodajas. En cada una, el agua está a un lado de una línea recta:",
+        "slices": "Es el área mojada de una rodaja. De todas juntas salen la cantidad y el centro de masa del agua. La altura de la superficie se busca dividiendo por la mitad hasta que la cantidad cuadra.",
+        "assumed": "Las medidas del fondo vienen de la patente de un fabricante para una lata de 12 onzas; las alturas y el cuello, de datos de fabricantes y vendedores. Se supone que las tres latas tienen el mismo fondo, que el centro de masa de la lata vacía está a media altura y que un mililitro pesa un gramo.",
+        "left_out": "No se calcula: el vaivén del agua, el empujón al soltar, la caída, las abolladuras ni una mesa blanda. Tampoco están la abertura y la anilla. Desplazan un poco el centro de masa hacia un lado; por eso una lata real a veces rueda sobre su canto hasta una posición preferida. En el modelo se sostiene igual en todas las direcciones."
+      },
+      "sweet": {
+        "trick": "Aquí el agua no es un lastre que solo añade peso. Lo que cuenta es dónde está. Con un tercio de agua, casi toda queda baja y cerca de los pies.",
+        "caption": "La misma lata de 330 ml, con la misma inclinación. La plomada muestra si el centro de masa está sobre el canto.",
+        "try": "Y para probarlo no hace falta un vaso medidor: el margen es tan amplio que bastan unos buenos tragos.",
+        "stands": "se sostiene",
+        "falls": "se cae"
+      },
+      "symbols": {
+        "x": "posición del centro de masa común, desde el pie interior",
+        "b": "distancia entre los dos pies",
+        "m": "masa de la lata vacía",
+        "M": "masa del agua",
+        "xD": "posición del centro de masa de la lata vacía, desde el pie interior",
+        "xW": "posición del centro de masa del agua, desde el pie interior",
+        "beta": "inclinación de la lata sobre su canto",
+        "a": "cuánto más afuera está el centro del círculo del hombro que el del anillo",
+        "u": "cuánto más arriba está",
+        "R": "radio del hombro",
+        "rho": "radio del redondeo del anillo",
+        "A": "área mojada de una rodaja",
+        "r": "radio de la rodaja",
+        "q": "distancia de la línea del agua al eje"
+      }
+    },
+    "checks": {
+      "cases": {
+        "canedge": {
+          "contact": {
+            "title": "Dos pies",
+            "setting": "Lata de 355 ml, sobre su canto.",
+            "reads": "La fuente dice alrededor de 1 cm.",
+            "why": "Comprueba la anchura del canto. El modelo da 8,5 mm."
+          },
+          "lowest": {
+            "title": "El agua justa",
+            "setting": "Lata de 355 ml, 40 ml de agua.",
+            "reads": "La fuente da unos 40 ml como cantidad mínima.",
+            "why": "Comprueba el extremo inferior. El modelo da 31 ml, donde el centro de masa está justo en el límite. Que la fuente dé más puede deberse a la mano o a un fondo de la lata algo distinto."
+          },
+          "highest": {
+            "title": "Todavía no demasiada",
+            "setting": "Lata de 355 ml, 210 ml de agua.",
+            "reads": "La fuente da unos 210 ml como cantidad máxima.",
+            "why": "Comprueba el extremo superior. El modelo da 218 ml, también justo en el límite."
+          },
+          "tilt": {
+            "title": "Cuánto se inclina",
+            "setting": "El fondo según la patente.",
+            "reads": "Calculado a mano: 38,9°.",
+            "why": "Comprueba la fórmula de la inclinación.",
+            "step": "La patente da posición y radio de ambos redondeos. Dividiendo por la mitad se busca la inclinación con la que sus puntos más bajos quedan a la misma altura."
+          },
+          "empty": {
+            "title": "La lata vacía",
+            "setting": "Lata de 330 ml, sin agua.",
+            "reads": "Calculado a mano: 16,9 mm desde el pie interior; el exterior está a 8,5 mm.",
+            "why": "Comprueba por qué se cae la lata vacía.",
+            "step": "El centro de masa está a la mitad de los 115,2 mm. Con la inclinación de la patente se baja a plomo a la mesa."
+          },
+          "brim": {
+            "title": "Lo que cabe",
+            "setting": "Lata de 355 ml, llena hasta el borde.",
+            "reads": "Calculado a mano: 384,6 ml.",
+            "why": "Comprueba la forma de la lata. El modelo da 386,7 ml; el cuello real es curvo.",
+            "step": "A los 355 ml se suma el espacio vacío de encima, de 0,46 pulgadas de alto según la ficha, calculado como tronco de cono en el cuello."
+          }
+        }
+      },
+      "symbols": {
+        "canedge_b": "distancia entre los dos pies",
+        "canedge_m": "masa de la lata vacía",
+        "canedge_M": "masa del agua",
+        "canedge_xD": "posición del centro de masa de la lata vacía, desde el pie interior",
+        "canedge_xW": "posición del centro de masa del agua, desde el pie interior",
+        "canedge_beta": "inclinación de la lata sobre su canto",
+        "canedge_a": "cuánto más afuera está el centro del círculo del hombro que el del anillo",
+        "canedge_u": "cuánto más arriba está",
+        "canedge_R": "radio del hombro",
+        "canedge_rho": "radio del redondeo del anillo",
+        "canedge_H": "altura de la lata",
+        "canedge_rS": "radio del anillo sobre el que está de pie",
+        "canedge_V": "contenido hasta el borde",
+        "canedge_h": "altura del espacio vacío",
+        "canedge_r12": "radio del cuello arriba y abajo del espacio vacío"
+      }
+    }
+  }
+}

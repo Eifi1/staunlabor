@@ -1,0 +1,181 @@
+{
+  "experiments": {
+    "liftweight": {
+      "at": {
+        "lift": "Man steigt ein, drückt einen Knopf und fährt hinauf. Im Schacht fährt gleichzeitig ein schwerer Eisenblock hinunter. Er hängt am anderen Ende der gleichen Seile, und die Seile laufen oben über ein Rad, das der Motor dreht.",
+        "page": "Hier steht der Schacht offen. Setzen Sie Leute in die Kabine, machen Sie das Gegengewicht leichter oder schwerer, und lassen Sie den Lift fahren. Der Zähler zeigt, wie viel Strom er nimmt oder zurückgibt."
+      },
+      "view_scene": "Offener Liftschacht: links die Kabine mit Leuten, rechts das Gegengewicht, oben das Rad mit den Seilen; daneben die Leistung des Motors als Balken und der Stromzähler",
+      "view_power": "Leistung des Motors in Kilowatt über der Last in der Kabine: aufwärts eine steigende, abwärts eine fallende Linie, mit einem Punkt für Ihre Fahrt",
+      "view_trick": "Leistung der strengsten Fahrt über der Masse des Gegengewichts: Die Linie fällt bis 1400 kg und steigt danach; ein Punkt zeigt Ihr Gegengewicht",
+      "scene": {
+        "car": "Kabine: {{kg}} kg",
+        "weight": "Gegengewicht: {{kg}} kg",
+        "takes": "Motor nimmt {{kw}} kW",
+        "gives": "Motor gibt {{kw}} kW",
+        "idle": "Motor braucht fast nichts",
+        "slips": "Das Seil rutscht",
+        "bar_gives": "gibt zurück",
+        "bar_takes": "nimmt",
+        "meter": "Stromzähler"
+      },
+      "power": {
+        "upward": "aufwärts",
+        "downward": "abwärts",
+        "up": "Leistung, kW; unter 0 kommt Strom zurück",
+        "along": "Leute in der Kabine, kg",
+        "caption": "Der Punkt ist Ihre Fahrt. Wo die Linien sich kreuzen, sind beide Seiten gleich schwer. Wo sie fehlen, rutscht das Seil."
+      },
+      "trick": {
+        "worst": "strengste Fahrt",
+        "holds": "Das Seil hält mit jeder Last",
+        "up": "nötige Leistung, kW",
+        "along": "Gegengewicht, kg",
+        "caption": "Die strengste Fahrt ist die volle Kabine hinauf oder die leere hinunter. Der Punkt ist Ihr Gegengewicht. Ausserhalb des grünen Streifens rutscht das Seil bei mancher Last; dort gilt die Linie für einen Lift, dessen Seil festgemacht ist."
+      },
+      "play": {
+        "title": "Kabine gegen Gegengewicht",
+        "hint": "Fahren Sie leer hinauf, dann leer hinunter, und schauen Sie auf den Zähler. Danach mit voller Kabine. Nehmen Sie zum Schluss das Gegengewicht weg.",
+        "caption": "Eine Figur steht für 80 kg. Nach jeder Fahrt geht es in die andere Richtung weiter, und der Zähler zählt mit. Ein anderes Gegengewicht stellt ihn auf null. Ein Minus heisst, dass Strom zurückkommt. Die Fahrt ist schneller gezeichnet als gerechnet: In Wirklichkeit dauert sie 25 Sekunden.",
+        "empty": "Leer",
+        "level": "Gleich schwer",
+        "full": "Voll",
+        "load": "Leute",
+        "load_hint": "Alle zusammen, in Kilogramm. Mehr als 800 kg sind in diesem Lift nicht erlaubt. Bei der Marke wiegt die Kabine so viel wie das übliche Gegengewicht.",
+        "weight": "Gegengewicht",
+        "weight_hint": "Die leere Kabine wiegt 1000 kg. Die Marke bei 1360 kg ist die Kabine und 45 % der erlaubten Last. Bei 0 hängt nichts am anderen Ende.",
+        "way": "Fahrt",
+        "up": "aufwärts",
+        "down": "abwärts",
+        "ride_tile": "Diese Fahrt",
+        "round_tile": "Hin und zurück",
+        "drum_tile": "Leistung ohne Gegengewicht, an einer Trommel",
+        "worst_tile": "Strengste Fahrt",
+        "grip_tile": "Griff des Seils, gebraucht",
+        "grip_note": "zu viel, es rutscht",
+        "status": {
+          "none": "Ohne Gegengewicht zieht am anderen Ende nichts. Das Rad hat keinen Griff, und das Seil rutscht durch.",
+          "light": "Das Gegengewicht ist zu leicht: Beim Anfahren zieht die Kabine {{ratio}}-mal so stark am Seil, und es rutscht. Mit dieser Last braucht es im Modell mindestens {{kg}} kg.",
+          "heavy": "Das Gegengewicht ist zu schwer: Beim Anfahren zieht es {{ratio}}-mal so stark am Seil wie die Kabine, und das Seil rutscht. Mit dieser Last sind es im Modell höchstens {{kg}} kg.",
+          "idle": "Eine Seite ist {{kg}} kg schwerer. Das deckt gerade die Reibung, und der Motor hat fast nichts zu tun.",
+          "even": "Beide Seiten sind gleich schwer. Der Motor überwindet nur die Reibung und nimmt {{kw}} kW.",
+          "gives_up": "Das Gegengewicht ist {{kg}} kg schwerer und zieht die Kabine hinauf. Der Motor bremst und gibt {{kw}} kW zurück.",
+          "gives_down": "Die Kabine ist {{kg}} kg schwerer und sinkt. Der Motor bremst und gibt {{kw}} kW zurück.",
+          "friction": "Die schwerere Seite sinkt, aber {{kg}} kg mehr reichen nicht für die Reibung. Der Motor hilft nach und nimmt {{kw}} kW.",
+          "takes_up": "Die Kabine ist {{kg}} kg schwerer als das Gegengewicht. Diesen Unterschied hebt der Motor und nimmt {{kw}} kW.",
+          "takes_down": "Das Gegengewicht ist {{kg}} kg schwerer und muss hinauf. Der Motor hebt es und nimmt {{kw}} kW."
+        }
+      },
+      "sweet": {
+        "answer": "Damit der Motor nicht den ganzen Lift heben muss, sondern nur den Unterschied. Mit voller Kabine nimmt er aufwärts im Modell 6.4 kW. Hinge die gleiche Kabine ohne Gegengewicht an einer Trommel, wären es 23.0 kW. Und das Gegengewicht spannt das Seil: Ohne diesen Zug hätte das Rad keinen Griff.",
+        "back": "Das Gegengewicht wiegt so viel wie die Kabine mit 360 kg Leuten. Sind weniger als 280 kg darin, zieht es sie sogar gegen die Reibung hinauf. Dann bremst der Motor und wird zum Generator; leer gibt er 2.2 kW zurück. Geschenkt ist das nicht: Auf der Fahrt hinunter musste er das Gegengewicht heben, mit 5.4 kW. Von diesem Strom kommen im Modell 41 % wieder.",
+        "half": "Am wenigsten verlangt die strengste Fahrt, wenn das Gegengewicht die Kabine und die halbe erlaubte Last aufwiegt. Hier sind das 1400 kg, und 5.9 kW genügen für jede Fahrt. Üblich sind die Kabine und 40 bis 50 % der Last.",
+        "grip": "Das Seil ist am Rad nicht festgemacht, es liegt nur in einer keilförmigen Rille. Zieht eine Seite viel stärker als die andere, rutscht es. Im Modell hält es mit jeder Last, wenn das Gegengewicht zwischen etwa 1080 und 1670 kg wiegt. Die 1360 kg liegen gut dazwischen.",
+        "honest": "Zurück ins Haus fliesst der Strom nur, wenn der Antrieb dafür gebaut ist. Sonst wird er in einem Widerstand zu Wärme. Licht und Steuerung brauchen auch Strom, wenn der Lift steht; das rechnet die Seite nicht.",
+        "link_recuperation": "Auch ein Auto kann beim Bremsen Strom zurückholen:",
+        "link_crane": "Ein Gegengewicht, das für die halbe Last gebaut ist, hat auch der Baukran:"
+      },
+      "model": {
+        "intro": "Die Kabine hängt auf der einen Seite des Rads, das Gegengewicht auf der anderen. Fährt der Lift, steigt die eine Seite so schnell, wie die andere sinkt.",
+        "power": "Oben steht, wie stark der Motor am Seil ziehen muss, wenn die Kabine hinauffährt: der Unterschied der beiden Seiten und die Reibung. Unten steht der Strom dazu. Ist F kleiner als null, bremst der Motor und gibt Strom zurück. Abwärts tauschen Kabine und Gegengewicht die Plätze in der Formel.",
+        "power_numbers": "Der Lift der Seite: Kabine 1000 kg, erlaubte Last 800 kg, Gegengewicht 1360 kg, 1 m in der Sekunde. Leer fehlen der Kabine 360 kg. Aufwärts gibt der Motor 2.2 kW zurück, abwärts nimmt er 5.4 kW.",
+        "fitted": "Reibung und Wirkungsgrad sind nicht an diesem Lift gemessen. Sie sind so gewählt, dass sie zwei Messwerte eines grösseren Lifts treffen: Leer hinunter nahm er 23 kW, leer hinauf gab er 9.0 kW zurück. Ein anderer Lift hat andere Verluste.",
+        "grip": "So viel stärker darf eine Seite am Seil ziehen als die andere, bevor es rutscht. Die Rille klemmt das Seil ein und macht aus der kleinen Reibungszahl μ eine grössere, f.",
+        "start": "Beim Anfahren und beim Anhalten wird der Unterschied grösser: Die schwerere Seite zieht stärker als ihr Gewicht, die leichtere schwächer.",
+        "grip_numbers": "Die Rille hält das 2.04-Fache. Leer zieht das Gegengewicht beim Anhalten 1.66-mal so stark wie die Kabine; das hält. Die Reibungszahl 0.1 ist mit Absicht vorsichtig, ein echtes Seil hielte wohl länger.",
+        "link_capstan": "Die gleiche Formel hält ein Schiff an einem Poller:"
+      },
+      "computed": {
+        "how": "Die Seite rechnet mit Formeln, ohne Zeitschritte: Der Lift fährt die ganzen 25 m gleich schnell, und seine Leistung bleibt gleich.",
+        "energy": "Der Strom für eine Fahrt: Leistung mal Fahrzeit. 3600 Joule sind eine Wattstunde.",
+        "sources": "Kabine, Last, Gegengewicht, Tempo und Rille stammen aus einem Rechenbeispiel für Liftbauer von 2019, die zwei Messwerte aus einem Fachaufsatz über den Energiebedarf von Liften.",
+        "left_out": "Weggelassen: der Strom zum Anfahren, der beim Anhalten zum Teil zurückkommt; das Gewicht der Seile, hier 57 kg, das während der Fahrt von einer Seite zur anderen wandert; Türen, Licht und Steuerung; Lifte mit Hydraulik. Die Seite ist keine Berechnung für einen echten Lift."
+      },
+      "symbols": {
+        "F": "Kraft, mit der der Motor am Seil zieht",
+        "P": "Masse der leeren Kabine, 1000 kg",
+        "m": "Masse der Leute",
+        "W": "Masse des Gegengewichts",
+        "rho": "Reibung als Anteil der erlaubten Last, 0.1",
+        "Q": "erlaubte Last, 800 kg",
+        "g": "Fallbeschleunigung, 9.81 m/s²",
+        "N": "elektrische Leistung des Motors",
+        "v": "Tempo des Lifts, 1 m/s",
+        "eta": "Wirkungsgrad von Motor und Elektronik, 0.8",
+        "T1": "Zug am Seil auf der schwereren Seite",
+        "T2": "Zug am Seil auf der leichteren Seite",
+        "f": "Reibungszahl des Seils in der Rille, 0.29",
+        "alpha": "Winkel, über den das Seil am Rad anliegt, 2.44 rad oder 140°",
+        "mu": "Reibungszahl von Seil auf Rad, 0.1",
+        "gamma": "Winkel der keilförmigen Rille, 40°",
+        "M1": "Masse der schwereren Seite",
+        "M2": "Masse der leichteren Seite",
+        "a": "Beschleunigung beim Anfahren, ein Zehntel von g",
+        "E": "Energie einer Fahrt",
+        "H": "Höhe der Fahrt, 25 m"
+      }
+    },
+    "checks": {
+      "cases": {
+        "liftweight": {
+          "grip": {
+            "title": "Die Rille hält das 2.04-Fache",
+            "setting": "Das übliche Gegengewicht, 1360 kg.",
+            "reads": "Um wie viel stärker eine Seite ziehen darf als die andere.",
+            "why": "Prüft Rille, Reibungszahl und Umschlingung am Rechenbeispiel, aus dem der Lift stammt."
+          },
+          "stop": {
+            "title": "Voll hinunter und angehalten: 1.67",
+            "setting": "800 kg Leute, Gegengewicht 1360 kg, abwärts.",
+            "reads": "Wie viel stärker die Kabine zieht als das Gegengewicht.",
+            "why": "Prüft, was das Anhalten ausmacht. Die Quelle rechnet einen Nothalt, für den sie höchstens 1.91 zulässt. Sie zählt die Seile mit und hält etwas strenger an, mit 1 statt 0.98 m/s²; die Seite kommt auf 1.62."
+          },
+          "half": {
+            "title": "Am besten die Kabine und die halbe Last: 1400 kg",
+            "setting": "800 kg Leute, Gegengewicht 1400 kg, aufwärts.",
+            "reads": "Das Gegengewicht, mit dem die strengste Fahrt am wenigsten verlangt, gesucht in Schritten von 10 kg.",
+            "why": "Prüft, dass volle Kabine hinauf und leere hinunter gleich streng werden, wenn das Gegengewicht in der Mitte liegt."
+          },
+          "up": {
+            "title": "Ein gemessener Lift, leer hinauf: −9.0 kW",
+            "setting": "Leer, Gegengewicht 1336 kg, aufwärts: wie beim gemessenen Lift die Kabine und 42 % der Last.",
+            "reads": "Die Leistung der Seite mal 4.5.",
+            "why": "Mit diesem und dem nächsten Messwert sind Reibung und Wirkungsgrad festgelegt. Der Fall zeigt also, dass beide zusammen passen, und ist keine Vorhersage.",
+            "step": "Der gemessene Lift trägt 1800 statt 800 kg und fährt 2 statt 1 m/s. Bei gleichen Anteilen wächst die Leistung mit beiden, zusammen auf das 4.5-Fache."
+          },
+          "down": {
+            "title": "Der gleiche Lift, leer hinunter: 23 kW",
+            "setting": "Leer, Gegengewicht 1336 kg, abwärts.",
+            "reads": "Die Leistung der Seite mal 4.5.",
+            "why": "Der zweite Messwert, mit dem Reibung und Wirkungsgrad festgelegt sind. Beide Messwerte sind gerundet.",
+            "step": "Wieder das 4.5-Fache, für mehr erlaubte Last und doppeltes Tempo."
+          },
+          "even": {
+            "title": "Gleich schwer: nur Reibung, 981 W",
+            "setting": "360 kg Leute, Gegengewicht 1360 kg.",
+            "reads": "Was der Motor nimmt.",
+            "why": "Prüft, dass sich die beiden Seiten aufheben und nur die Reibung bleibt, wie es die Quelle beschreibt.",
+            "step": "Die Reibung ist das Gewicht von 80 kg, 785 N. Bei 1 m/s sind das 785 W, geteilt durch den Wirkungsgrad 0.8 gibt 981 W."
+          }
+        }
+      },
+      "symbols": {
+        "liftweight_P": "Masse der leeren Kabine, 1000 kg",
+        "liftweight_Q": "erlaubte Last, 800 kg",
+        "liftweight_W": "Masse des Gegengewichts",
+        "liftweight_rho": "Reibung als Anteil der erlaubten Last, 0.1",
+        "liftweight_g": "Fallbeschleunigung, 9.81 m/s²",
+        "liftweight_v": "Tempo des Lifts, 1 m/s",
+        "liftweight_eta": "Wirkungsgrad von Motor und Elektronik, 0.8",
+        "liftweight_N": "elektrische Leistung des Motors",
+        "liftweight_f": "Reibungszahl des Seils in der Rille, 0.29",
+        "liftweight_alpha": "Winkel, über den das Seil am Rad anliegt, 2.44 rad oder 140°",
+        "liftweight_mu": "Reibungszahl von Seil auf Rad, 0.1",
+        "liftweight_gamma": "Winkel der keilförmigen Rille, 40°",
+        "liftweight_T1": "Zug am Seil auf der schwereren Seite",
+        "liftweight_T2": "Zug am Seil auf der leichteren Seite",
+        "liftweight_a": "Beschleunigung beim Anfahren, ein Zehntel von g"
+      }
+    }
+  }
+}

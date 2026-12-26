@@ -1,0 +1,168 @@
+{
+  "experiments": {
+    "recommender": {
+      "view": "Tabella delle stelle: in alto la sua riga con la stima per il western, {{guess}}, sotto altre {{others}} righe, ciascuna con la sua somiglianza con lei",
+      "view_pushes": "Come gli altri spingono la stima dalla sua media {{mean}} a {{guess}}",
+      "alike": "simile",
+      "you": "Lei",
+      "films": {
+        "space": "Spazio",
+        "love": "Amore",
+        "heist": "Rapina",
+        "horror": "Horror",
+        "animals": "Animali",
+        "western": "Western"
+      },
+      "rules": {
+        "film": "media del film",
+        "strict": "media del film, adattata alla sua severità",
+        "like": "pesata per somiglianza"
+      },
+      "at": {
+        "rate": "Lei dà stelle a cinque generi di film, secondo i suoi gusti: spazio, amore, rapina, horror, animali. Del western non dice nulla. Eppure lì compare subito un numero.",
+        "others": "Il calcolo non sa nulla dei film. Conosce solo le stelle di altre otto persone, che abbiamo inventato. Con lei ci azzecca?"
+      },
+      "play": {
+        "title": "Valutare cinque film, far indovinare il sesto",
+        "hint": "Imposti le sue stelle e osservi la stima per il western. Nulla viene salvato o inviato.",
+        "turn": "Capovolgere tutto",
+        "again": "Torna all’inizio",
+        "caption": "A destra si legge quanto è simile il giudizio: +1 vuol dire esattamente come lei, −1 esattamente al contrario, 0 né l’uno né l’altro.",
+        "unseen": "0 vuol dire: non visto. Allora il film non conta.",
+        "table": "Gli altri",
+        "tables": {
+          "eight": "Otto inventati",
+          "paper": "Esempio del 1994"
+        },
+        "paper": "Un esempio dall’articolo scientifico del 1994. Lì Ken, Lee, Meg e Nan valutano messaggi in rete, non film. Lei è Ken: 1, 5, 0, 2 e 4 stelle. Nan non ha valutato il sesto e perciò non conta.",
+        "guess": "Stima per lei",
+        "everyone": "Media degli altri"
+      },
+      "status": {
+        "none": "Ancora nessun confronto possibile. Servono due film a cui lei dà un numero diverso di stelle e che anche altri hanno valutato.",
+        "guess": "Stima per il western: {{stars}} stelle. Con il peso maggiore: {{names}}.",
+        "edge": "Il calcolo dà {{value}}, ma la scala finisce a {{stars}}."
+      },
+      "town": {
+        "title": "La stima ci azzecca?",
+        "hint": "Una città inventata: 200 persone hanno visto tutti i film, 100 nuovi arrivati solo alcuni. Per ogni nuovo arrivato si stimano altri dieci film e si confrontano con le stelle che dà lui stesso.",
+        "other": "Un’altra città",
+        "miss": "errore tipico in stelle",
+        "films": "film valutati",
+        "caption": "Più la linea è bassa, migliore è la stima. Tratteggio verticale: il numero di film impostato.",
+        "rated": "Film valutati da un nuovo arrivato",
+        "taste": "Differenza dei gusti",
+        "taste_hint": "Di tante stelle il gusto personale sposta tipicamente una valutazione. A 0 tutti hanno lo stesso.",
+        "chance": "Caso in ogni valutazione",
+        "chance_hint": "Di tante stelle una valutazione varia tipicamente senza alcun motivo, per esempio secondo l’umore.",
+        "figures": "Errore tipico in stelle"
+      },
+      "sweet": {
+        "answer": "Questo metodo non sa nulla di film. Cerca persone le cui stelle salgono e scendono con le sue e guarda che cosa hanno dato al film che lei non conosce ancora.",
+        "opposite": "Chi giudica sempre al contrario aiuta altrettanto. All’inizio di questa pagina conta di più Dan, con −0,91. Dan dà al western una sola stella, 1,8 in meno della propria media. Questo alza la stima per lei di 0,29 stelle.",
+        "none": "Appena un confronto è possibile, qui si vede chi spinge la stima e in quale direzione.",
+        "caption": "Dalla sua media alla stima. Il primo numero dice quanto è simile il giudizio, il secondo di quanto il western sta sopra o sotto la media propria di quella persona. Due segni uguali spingono in su, due diversi in giù.",
+        "own_mean": "Si calcola con le distanze dalla propria media. Perciò non importa se qualcuno è severo: dia una stella in più a tutti e cinque i film e la stima sale di una stella, finché tutto resta sulla scala da 1 a 5. Le somiglianze restano uguali.",
+        "few": "Cinque film però sono pochi. Nella prima città qui sopra, dopo due film la stima sbaglia tipicamente di 1,01 stelle, non meglio della media del film con 0,99. Dopo cinque film sono 0,92, dopo quaranta 0,71. Questi numeri derivano dalle ipotesi della città.",
+        "same": "E dove tutti hanno lo stesso gusto, le differenze di somiglianza sono solo caso. Pesare in base a esse fa allora danno finché i film sono pochi: con differenza 0, nella prima città, dopo cinque film la stima sbaglia di 0,85 stelle, la media adattata alla severità solo di 0,71. Nella maggior parte delle altre città il divario è minore, e dopo quaranta film è sparito."
+      },
+      "pushes": {
+        "mean": "La sua media",
+        "guess": "Stima"
+      },
+      "model": {
+        "intro": "Il metodo si chiama filtraggio collaborativo. Presuppone che chi finora ha giudicato in modo simile lo farà probabilmente anche con il prossimo film. Spesso è vero, ma non sempre.",
+        "likeness": "La somiglianza di due persone è la correlazione delle loro stelle su tutti i film che entrambe hanno valutato. Sta tra −1 e +1. Con due soli film in comune è sempre −1 o +1, purché entrambe abbiano dato loro un numero diverso di stelle. Questo dice ancora poco.",
+        "guess": "La stima parte dalla sua media. Vi si aggiunge di quanto le stelle degli altri per il sesto film si scostano dalla loro media, pesato con la somiglianza. Un peso negativo capovolge lo scostamento. Ciò che risulta sotto 1 o sopra 5 viene portato al bordo della scala.",
+        "history": "Così calcolava nel 1994 GroupLens, un servizio per i messaggi dei gruppi di discussione in rete. L’esempio dell’articolo scientifico si può scegliere sopra: per Ken si prevede 4,56, perché Meg giudica proprio come lui e Lee quasi al contrario.",
+        "factors": "Un secondo metodo cerca tratti nascosti. Ogni film e ogni persona riceve alcuni numeri, scelti in modo che insieme diano il meglio possibile le stelle note. Nessuno dice prima che cosa significano.",
+        "hidden": "Con questa formula danno le loro stelle le persone della città inventata; si aggiunge il caso e si arrotonda a stelle intere da 1 a 5. La stima non conosce la formula, vede solo le stelle.",
+        "prize": "Per un concorso Netflix pubblicò più di 100 milioni di valutazioni di circa 480 000 utenti. Nel 2009 un milione di dollari andò a una squadra che stimava circa il 10 % meglio del metodo di Netflix stessa.",
+        "real": "Dove non ci sono stelle, i servizi si basano sul comportamento: che cosa uno compra, guarda o cerca. Oggi la maggior parte mescola più metodi. Questa pagina ne mostra solo uno.",
+        "bubble": "Così la scelta si restringe sempre di più? Ricercatori di GroupLens lo hanno esaminato nel 2014 sul servizio di film MovieLens. Con il tempo le raccomandazioni si sono davvero ristrette, e anche i film valutati. Ma tra chi seguiva le raccomandazioni si sono ristretti meno che tra chi non le usava.",
+        "guess_link": "Anche qui molti insieme sanno più di uno solo:",
+        "pagerank_link": "Anche qui una tabella di collegamenti decide che cosa sta in cima:"
+      },
+      "computed": {
+        "system": "Qui non c’è nessuna equazione differenziale. Ogni modifica alle sue stelle ricalcola le somiglianze e la stima, direttamente nel browser.",
+        "town": "Per la città un generatore casuale con un inizio fisso estrae i numeri nascosti di ogni film e di ogni persona, e poi ogni valutazione. Dei nuovi arrivati la stima vede solo i primi film. La si misura su altri dieci.",
+        "miss": "L’errore tipico è la radice della media dei quadrati degli scostamenti. La media è presa su 100 nuovi arrivati e dieci film ciascuno.",
+        "left_out": "Sono tralasciati: i vuoti nella tabella dei 200, i dati sui film stessi, i gusti che cambiano e l’apprendimento dei numeri nascosti dalle stelle."
+      },
+      "symbols": {
+        "w": "somiglianza di due persone, da −1 a +1",
+        "a": "le sue stelle per un film",
+        "abar": "la sua media",
+        "b": "stelle dell’altra persona per lo stesso film",
+        "bbar": "media dell’altra persona",
+        "guess": "stelle stimate",
+        "b6": "stelle dell’altra persona per il sesto film",
+        "r": "valutazione in stelle, prima dell’arrotondamento",
+        "mu": "media su tutti i film e tutte le persone, in stelle",
+        "f": "parte del film, in stelle: alcuni piacciono di più a tutti",
+        "s": "parte della persona, in stelle: alcune danno di più a tutti i film",
+        "p": "due preferenze della persona",
+        "q": "due tratti del film",
+        "F": "errore tipico in stelle",
+        "n": "numero di valutazioni stimate",
+        "given": "stelle date davvero"
+      }
+    },
+    "checks": {
+      "cases": {
+        "recommender": {
+          "ken": {
+            "title": "Per Ken si prevede 4,56",
+            "setting": "Esempio del 1994, le sue stelle: 1, 5, 0, 2, 4.",
+            "reads": "La media di Ken più gli scostamenti pesati di Lee e Meg.",
+            "why": "Verifica la stima sull’esempio dell’articolo scientifico. A mano: 3 + (2 · 1 + 1 · 0,8)/(1 + 0,8) = 4,56."
+          },
+          "lee": {
+            "title": "Lee giudica quasi al contrario: −0,8",
+            "setting": "Esempio del 1994, le sue stelle: 1, 5, 0, 2, 4.",
+            "reads": "La correlazione di Ken e Lee sui quattro messaggi che entrambi hanno valutato.",
+            "why": "Verifica una somiglianza negativa. A mano: (−2 − 2 − 2 − 2)/(√10 · √10) = −0,8."
+          },
+          "meg": {
+            "title": "Meg giudica proprio come Ken: 1",
+            "setting": "Esempio del 1994, le sue stelle: 1, 5, 0, 2, 4.",
+            "reads": "La correlazione di Ken e Meg sui due messaggi che entrambi hanno valutato.",
+            "why": "Verifica che contino solo i messaggi in comune. A mano: Ken dà 1 e 5, Meg 2 e 4; gli scostamenti sono −2, 2 e −1, 1, quindi 4/(√8 · √2) = 1."
+          },
+          "turned": {
+            "title": "Tutto capovolto dà 1,44",
+            "setting": "Esempio del 1994, le sue stelle: 5, 1, 0, 4, 2.",
+            "reads": "Ogni stella s diventa 6 − s, e così anche la stima.",
+            "why": "Verifica che con le stelle si capovolga ogni segno. A mano: 6 − 4,56 = 1,44.",
+            "step": "Ogni a diventa 6 − a e la media 6 meno la media. Ogni scostamento cambia segno, e con esso ogni somiglianza e ogni spinta. Resta 6 meno la vecchia stima."
+          },
+          "strict": {
+            "title": "Una stella più severi, una stella più in basso",
+            "setting": "Otto inventati, le sue stelle: 4, 2, 3, 3, 1.",
+            "reads": "La stima per chi dà una stella in meno a tutti i film.",
+            "why": "Verifica che la severità non cambi la somiglianza. Per 5, 3, 4, 4, 2 il calcolo con un’altra routine di correlazione dà 4,46, quindi qui 3,46.",
+            "step": "Una detrazione fissa sparisce da ogni scostamento dalla media. Le somiglianze restano uguali; solo la propria media davanti alla somma scende di uno."
+          },
+          "shares": {
+            "title": "Senza gusti e senza caso resta 0,577",
+            "setting": "Prima città, differenza dei gusti 0, caso 0.",
+            "reads": "L’errore della media del film quando le persone differiscono solo per severità.",
+            "why": "Verifica la città estratta. A mano: √(0,5² + 1/12) = 0,577, sulla pagina 0,573. È ammesso il 10 %, perché 100 nuovi arrivati e dieci film lasciano un po’ di caso.",
+            "step": "La severità varia tipicamente di 0,5 stelle. L’arrotondamento a stelle intere aggiunge uno scostamento uniforme da −½ a ½, con varianza 1/12. Le varianze indipendenti si sommano."
+          }
+        }
+      },
+      "symbols": {
+        "recommender_w": "somiglianza di due persone",
+        "recommender_a": "proprie stelle per un film",
+        "recommender_b": "stelle dell’altra persona per lo stesso film",
+        "recommender_abar": "propria media",
+        "recommender_bbar": "media dell’altra persona",
+        "recommender_guess": "stelle stimate",
+        "recommender_turned": "stelle stimate dopo la modifica",
+        "recommender_F": "errore tipico della media del film, in stelle",
+        "recommender_s": "grandezza tipica della severità, in stelle"
+      }
+    }
+  }
+}

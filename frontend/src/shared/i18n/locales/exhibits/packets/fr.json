@@ -1,0 +1,156 @@
+{
+  "experiments": {
+    "packets": {
+      "at": {
+        "phone": "Vous envoyez une photo à quelqu’un. Elle ne voyage pas d’un bloc : votre appareil la découpe en petits morceaux numérotés, et le réseau les passe d’un routeur au suivant. Le réseau ne promet pas que tous arrivent.",
+        "here": "Ici, vous voyez courir les morceaux, très ralentis. Coupez une ligne pendant qu’ils sont en route et regardez si l’image se complète malgré tout."
+      },
+      "view_net": "Le réseau de six routeurs entre l’expéditeur et le destinataire, avec les deux images dessous",
+      "view_chart": "La fenêtre de l’expéditeur au fil du temps",
+      "view_trick": "Ce qui est envoyé en moyenne quand {{loss}} % des morceaux se perdent",
+      "line": "Couper la ligne {{from}}–{{to}}",
+      "sender": "Expéditeur",
+      "receiver": "Destinataire",
+      "signs": {
+        "piece": "morceau",
+        "answer": "réponse",
+        "lost": "perdu"
+      },
+      "chart": {
+        "axis": "Temps dans le réseau, en s",
+        "window": "Fenêtre, en morceaux",
+        "lost": "un morceau perdu",
+        "caption": "Autant de morceaux peuvent être en route à la fois sans réponse. Quand l’expéditeur remarque qu’il en manque un, la fenêtre chute."
+      },
+      "play": {
+        "title": "Envoyer une image",
+        "hint": "Touchez une ligne entre les routeurs A à F pour la couper, et encore une fois pour la réparer.",
+        "caption": "À gauche, l’original : en couleur, ce qui est en route sans réponse ; vide, ce qui est arrivé à coup sûr. À droite, l’image grandit. Les morceaux à côté d’une ligne attendent qu’elle se libère ; quatre au plus sont dessinés.",
+        "loss": "Perte par hasard",
+        "loss_hint": "Autant de morceaux sur 100 disparaissent en moyenne en route. S’y ajoutent ceux pour lesquels un routeur n’a pas de place.",
+        "most": "Au plus en route à la fois",
+        "most_hint": "Morceaux sans réponse. À 1, l’expéditeur attend la réponse après chaque morceau.",
+        "sent": "Envoyés",
+        "again": "Dont renvoyés",
+        "lost": "Perdus",
+        "twice": "Arrivés deux fois",
+        "window": "Fenêtre",
+        "way": "Sans réponse",
+        "cut_upper": "Couper en haut",
+        "mend_upper": "Réparer en haut",
+        "cut_lower": "Couper en bas",
+        "mend_lower": "Réparer en bas",
+        "end": "À la fin",
+        "dice": "Autre hasard",
+        "speed": "Plus lent que le réseau",
+        "status": {
+          "start": "Le premier morceau part. L’expéditeur attend la réponse.",
+          "flowing": "En route, et rien n’est perdu jusqu’ici. Chaque réponse fait de la place pour d’autres morceaux.",
+          "lossy": "En route, avec des pertes. Si une réponse manque, l’expéditeur renvoie le morceau.",
+          "silent": "Plus aucune réponse n’est venue. L’expéditeur essaie avec un seul morceau et attend maintenant jusqu’à {{wait}} s.",
+          "last": "Tous les morceaux sont là. L’expéditeur ne le sait pas encore, il lui manque des réponses.",
+          "clean": "L’image est entière, après {{seconds}} s dans le réseau. Aucun morceau n’a dû être renvoyé.",
+          "whole": "L’image est entière, après {{seconds}} s dans le réseau. Pour 144 morceaux, l’expéditeur a envoyé {{sent}} fois."
+        }
+      },
+      "model": {
+        "answer": "Une image traverse internet en petits morceaux numérotés. Le réseau ne fait que les passer et peut en perdre. L’image se complète parce que le destinataire confirme chaque morceau et que l’expéditeur renvoie ce qui reste sans confirmation.",
+        "ways": "Un routeur regarde chaque morceau pour lui-même. Ici, il le met sur la ligne par laquelle il arriverait le plus tôt, en comptant ceux qui attendent déjà. Les morceaux prennent donc des chemins différents et se dépassent. Les numéros disent au destinataire où va chacun.",
+        "answers": "Si trois morceaux envoyés plus tard reçoivent leur réponse avant un morceau plus ancien, celui-ci est tenu pour perdu et repart. L’expéditeur n’apprend jamais où un morceau a disparu. Il voit seulement que la réponse manque.",
+        "window": "Combien de morceaux l’expéditeur peut-il envoyer sans attendre de réponses ? Il ne sait pas ce que le réseau supporte et avance à tâtons. Le nombre permis s’appelle la fenêtre.",
+        "grow": "À chaque réponse, la fenêtre grandit de 1 : elle double donc à chaque tour. Au-dessus d’un seuil, elle grandit plus prudemment, d’environ 1 par tour.",
+        "halve": "S’il manque un morceau, l’expéditeur suppose que le réseau est surchargé. Le seuil et la fenêtre tombent à la moitié de ce qui est en route à cet instant, mais jamais au-dessous de 2.",
+        "silence": "Si aucune réponse ne vient, par exemple parce que les deux chemins sont coupés, l’expéditeur recommence avec un morceau. Il attend 0,1 s, puis 0,2 s, puis 0,4 s et ainsi de suite, pour ne pas engorger un réseau en difficulté.",
+        "rate": "Pendant l’aller d’un morceau et le retour de sa réponse, il arrive au plus une fenêtre pleine. Une petite fenêtre est donc lente même quand les lignes sont libres. Avec une grande, ce sont les lignes elles-mêmes qui limitent.",
+        "numbers": "Avec le réglage de départ, l’image est entière dans le modèle après 0,93 s, avec 150 envois. Depuis A, 90 morceaux prennent le chemin du haut et 58 celui du bas. Si un seul morceau à la fois pouvait être en route, il faudrait 7,15 s.",
+        "real": "L’internet réel est moins varié. Une recommandation pour les routeurs (RFC 2991) conseille de garder les morceaux d’une transmission sur le même chemin, car un morceau dépassé ressemble à un morceau perdu. Quand une ligne tombe, il faut du temps pour que les routeurs le sachent ; ici, ils le savent aussitôt. Les règles de la fenêtre viennent du standard RFC 5681. Il y en a d’autres : Linux en utilise par défaut une appelée CUBIC.",
+        "queue": "Pourquoi une file se forme devant une ligne :",
+        "hamming": "Comment réparer une erreur sans redemander :"
+      },
+      "computed": {
+        "clock": "Le calcul se fait en millisecondes entières. Un morceau compte 1500 octets, la plus grande charge d’un paquet Ethernet. Une ligne intérieure débite 4 Mbit/s et met 3 ms pour lui, plus 3 à 6 ms de trajet. Lignes et vitesses sont choisies, non mesurées.",
+        "choice": "À chaque routeur, les chemins vers le but sont cherchés à nouveau pour chaque morceau, par les lignes intactes à cet instant. Quatre morceaux peuvent attendre à chaque ligne. Si toutes les places sont prises ou qu’aucune ligne ne mène plus loin, le morceau est perdu.",
+        "chance": "Le hasard est imité : à chaque envoi, un nombre aléatoire décide si le morceau disparaît sur l’une des trois premières lignes intérieures. Le même réglage donne donc toujours le même déroulement. Les réponses ne se perdent que si leur ligne est coupée.",
+        "left_out": "Laissés de côté : les morceaux abîmés, les salutations avant le premier morceau et le trafic des autres sur les lignes. Le délai de 0,1 s est fixe ; le standard RFC 6298 le tire des allers-retours mesurés et demande en règle générale au moins 1 s."
+      },
+      "sweet": {
+        "trick": "L’astuce, ce sont les numéros. Sans eux, si une partie de l’image se perdait, il faudrait tout renvoyer, et de nouveau quelque chose se perdrait. Avec des numéros, il ne manque qu’un petit morceau, et lui seul repart.",
+        "pieces": "Renvoyer seulement les morceaux manquants",
+        "whole": "À chaque perte, renvoyer toute l’image",
+        "count": "{{pieces}} morceaux en moyenne",
+        "caption": "Avec 2 % de perte par hasard, l’image entière n’arrive sans trou que dans 5,5 essais sur 100. En moyenne, il faut un peu plus de 18 essais.",
+        "sums": "Un seul morceau demande en moyenne 1/(1 − p) essais. L’image entière n’arrive que si tous les morceaux ont de la chance en même temps, ce qui devient plus rare à chaque morceau de plus. Les deux valent pour les pertes par hasard seules."
+      },
+      "symbols": {
+        "W": "fenêtre : autant de morceaux peuvent être en route sans réponse",
+        "S": "seuil à partir duquel la fenêtre grandit plus lentement",
+        "F": "morceaux en route sans réponse à cet instant",
+        "R": "morceaux qui arrivent par seconde",
+        "T": "aller-retour : l’aller du morceau, le retour de la réponse",
+        "A": "envois en moyenne si seul ce qui manque repart",
+        "B": "morceaux envoyés en moyenne si toute l’image repart",
+        "N": "morceaux de l’image, 144",
+        "p": "part des morceaux perdus par hasard"
+      }
+    },
+    "checks": {
+      "cases": {
+        "packets": {
+          "one_by_one": {
+            "title": "Un morceau après l’autre",
+            "setting": "Aucune perte, au plus un morceau en route.",
+            "reads": "Calculé à la main : 6750 ms jusqu’à ce que l’image soit entière.",
+            "why": "Vérifie le chemin le plus court, la réponse et l’attente de celle-ci.",
+            "step": "La source dit : au plus une fenêtre par aller-retour. Avec un morceau dans la fenêtre, cela fait 143 allers-retours de 47 ms et pour finir un aller de 29 ms. Les deux temps sont la somme des cinq lignes du chemin du haut."
+          },
+          "doubling": {
+            "title": "Quatre tours de doublement",
+            "setting": "Aucune perte par hasard, la fenêtre après 230 ms.",
+            "reads": "Après 1 + 2 + 4 + 8 réponses, la fenêtre est à 16.",
+            "why": "Vérifie que la fenêtre grandit de 1 à chaque réponse."
+          },
+          "halving": {
+            "title": "Le premier revers",
+            "setting": "Le réglage de départ, la fenêtre juste après sa première chute.",
+            "reads": "Il y avait 32 morceaux en route, l’un vient d’être confirmé : la moitié de 31 est 15,5.",
+            "why": "Vérifie ce que fait l’expéditeur quand un morceau manque."
+          },
+          "backoff": {
+            "title": "Aucun chemin ne passe",
+            "setting": "Les deux lignes après A coupées, le quatrième essai.",
+            "reads": "Il attend 100, 200 et 400 ms, soit 700 ms en tout.",
+            "why": "Vérifie que l’attente double chaque fois."
+          },
+          "in_pieces": {
+            "title": "Seulement ce qui manque",
+            "setting": "2 % de perte par hasard.",
+            "reads": "Calculé à la main : 146,94 envois en moyenne.",
+            "why": "Vérifie la dépense quand chaque morceau compte pour lui-même.",
+            "step": "La source donne la probabilité qu’un morceau arrive au k-ième essai. Chaque nombre d’essais est multiplié par sa probabilité, le tout est additionné et pris 144 fois."
+          },
+          "whole": {
+            "title": "Toujours l’image entière",
+            "setting": "De nouveau 2 % de perte par hasard.",
+            "reads": "Calculé à la main : 2641 morceaux en moyenne.",
+            "why": "Vérifie ce que les numéros épargnent.",
+            "step": "Que les 144 morceaux passent à la fois, c’est 0,98 multiplié 144 fois, donc 5,5 %. Avec cette probabilité, on calcule comme pour un seul morceau."
+          }
+        }
+      },
+      "symbols": {
+        "packets_t": "temps",
+        "packets_h": "aller d’un morceau",
+        "packets_T0": "première attente, 100",
+        "packets_k": "nombre d’essais",
+        "packets_q": "probabilité que toute l’image passe",
+        "packets_N": "morceaux de l’image, 144",
+        "packets_p": "part des morceaux perdus par hasard",
+        "packets_W": "fenêtre : autant de morceaux peuvent être en route sans réponse",
+        "packets_T": "aller-retour : l’aller du morceau, le retour de la réponse",
+        "packets_F": "morceaux en route sans réponse à cet instant",
+        "packets_A": "envois en moyenne si seul ce qui manque repart",
+        "packets_B": "morceaux envoyés en moyenne si toute l’image repart"
+      }
+    }
+  }
+}

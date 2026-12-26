@@ -1,0 +1,171 @@
+{
+  "experiments": {
+    "starspectrum": {
+      "at": {
+        "light": "Davanti a Lei c’è la luce di una stella, aperta in un arcobaleno. Vi mancano alcuni colori sottilissimi: righe scure. Sotto si vede, per sei elementi, dove stanno le loro righe.",
+        "turn": "Lei rende la stella più calda o più fredda. La miscela dei suoi gas resta sempre la stessa. Eppure le righe vanno e vengono."
+      },
+      "view_spectrum": "La luce di una stella come arcobaleno con righe scure; sotto, la luminosità per colore e le righe di sei elementi",
+      "view_chart": "Quale parte degli atomi è pronta ad assorbire luce, secondo la temperatura della stella",
+      "view_trick": "Per quattro elementi del Sole: quanti atomi ci sono e quanti possono assorbire luce",
+      "view": {
+        "light": "Luce",
+        "bright": "Luminosità"
+      },
+      "elements": {
+        "hydrogen": "idrogeno",
+        "helium": "elio",
+        "sodium": "sodio",
+        "magnesium": "magnesio",
+        "calcium": "calcio",
+        "iron": "ferro"
+      },
+      "play": {
+        "title": "Scaldare una stella",
+        "hint": "Scelga una lettera o scaldi piano la stella. Quando sono più scure le righe dell’idrogeno?",
+        "letters": "Classe della stella, da calda a fredda",
+        "caption": "In alto l’arcobaleno è disegnato ovunque ugualmente chiaro, perché contino solo le righe. La curva mostra la distribuzione vera nel modello, tratteggiata senza righe. Sotto: tratti forti dove la stella mostra le righe di un elemento. Larghezza e oscurità di una riga seguono una scala scelta.",
+        "chart_caption": "Quanti atomi possono assorbire ora luce per la loro riga, ogni curva rispetto al proprio massimo. Ca⁺ e He⁺ hanno perso un elettrone. Linea verticale: la Sua stella.",
+        "temperature": "Temperatura della stella",
+        "temperature_hint": "Alla superficie, in kelvin: gradi Celsius più 273. Il Sole ha 5772 K.",
+        "pressure": "Pressione degli elettroni liberi",
+        "pressure_hint": "Più il gas è rarefatto, più facilmente i suoi atomi perdono elettroni. Nel Sole sono circa 1,5 Pa; la pagina comincia con 20 Pa per tutte le stelle.",
+        "hydrogen_tile": "Idrogeno: pronti su 1 miliardo di atomi",
+        "calcium_tile": "Calcio: pronto per le sue righe viola",
+        "bare_tile": "Idrogeno senza elettrone",
+        "best_tile": "Righe dell’idrogeno più forti a",
+        "peak_tile": "Colore più brillante senza righe a",
+        "status": {
+          "star": "{{kelvin}} K, classe {{letter}}.",
+          "seen": "Si mostrano: {{seen}}. La riga più scura è a {{nm}} nm.",
+          "hidden": "Nel gas, ma qui appena o per nulla visibili: {{hidden}}.",
+          "nothing": "In questa immagine non si vede quasi nessuna riga. Eppure i sei elementi sono tutti nel gas."
+        }
+      },
+      "sort": {
+        "title": "Ordinare cinque stelle",
+        "hint": "Tocchi le stelle dalla più calda alla più fredda, solo in base alle righe. Attenzione: l’idrogeno da solo inganna. Toccando di nuovo si toglie la stella.",
+        "other": "Altre cinque stelle",
+        "star": "Stella {{number}}",
+        "place": "posto {{place}}",
+        "next": "Prossima stella: posto {{place}}, contando dalla più calda.",
+        "right": "Tutto giusto: ecco le classi, da calda a fredda.",
+        "wrong": "Al posto giusto: {{right}} su {{all}}. A destra ci sono ora classe e temperatura."
+      },
+      "model": {
+        "intro": "La superficie di una stella splende in tutti i colori. Uscendo, la luce attraversa un gas rarefatto. Lì ogni atomo assorbe solo certi colori. Dove mancano restano righe scure.",
+        "step_intro": "Un atomo può avere solo certe energie, come i gradini di una scala. Le righe visibili dell’idrogeno le assorbe solo un atomo già sul secondo gradino, 10,2 eV sopra il primo. Un elettronvolt (eV) è l’energia che un elettrone guadagna con una tensione di un volt.",
+        "boltzmann": "L’equazione di Boltzmann: la parte degli atomi su un gradino. Più il gradino è alto e il gas è freddo, meno ce ne sono.",
+        "loss_intro": "Il calore strappa agli atomi anche elettroni. Un atomo di idrogeno senza elettrone non assorbe più righe. Un atomo di calcio senza il suo elettrone più esterno ne ha invece di nuove: le due scure nel viola.",
+        "saha": "L’equazione di Saha: quanti atomi hanno perso un elettrone per ognuno che l’ha ancora. Calore e gas rarefatto rendono grande il rapporto. L abbrevia la parentesi elevata a tre mezzi.",
+        "both": "Insieme danno la collina dell’idrogeno nel grafico in alto. Nel Sole solo un atomo di idrogeno su 200 milioni sta sul secondo gradino. Con più calore sono di più. Ma a 9900 K e 20 Pa circa due terzi hanno già perso l’elettrone, e in stelle ancora più calde le righe tornano deboli.",
+        "dark_intro": "Quanto diventa scura una riga dipende da tre cose: quanti atomi dell’elemento ci sono, quanti sono pronti e quanto facilmente assorbono la luce.",
+        "dark": "Al centro della riga resta della luce la parte e elevato a meno τ. Il numero K = 10⁸ è uguale per tutte le righe e scelto a occhio: rende leggibile il disegno, ma non è misurato."
+      },
+      "computed": {
+        "intro": "Per ogni riga la pagina calcola le due parti e le moltiplica. Il tempo non c’entra. Va cercata solo la cima dell’idrogeno: lì un po’ più di calore porta sul secondo gradino tanti atomi quanti ne priva dell’elettrone.",
+        "best": "La condizione per la cima, risolta dimezzando più volte. A 20 Pa è a 9870 K, a 0,1 Pa a 7670 K e a 100 Pa a 10 790 K.",
+        "data": "Le posizioni delle righe e le energie vengono dalla banca dati del NIST, la miscela da una tabella per il Sole. Le somme Z sono prese per circa 5800 K e restano fisse; in realtà crescono con la temperatura.",
+        "left_out": "Molto è tralasciato. Le stelle vere hanno molte più righe, e nelle più fredde molecole come l’ossido di titanio coprono intere bande di colore. Il gas attenua anche l’arcobaleno stesso, nelle stelle calde diversamente che nelle fredde. E non ogni stella ha esattamente la miscela del Sole. Le intensità qui sono quindi un confronto, non una misura."
+      },
+      "sweet": {
+        "answer": "Lo si legge nella luce. Ogni elemento assorbe colori in posti ben precisi, e in laboratorio si può misurare quali. Così la posizione delle righe scure nomina l’elemento. Quanto ce n’è lo rivela solo un calcolo: bisogna sapere quanto è calda la stella e quale parte degli atomi può assorbire luce.",
+        "sun": "Il trucco con il Sole: su 500 000 atomi di idrogeno ne ha solo uno di calcio, eppure nel modello le righe del calcio sono le più scure. Infatti 84 atomi di calcio su 100 sono pronti, dell’idrogeno solo uno su 200 milioni. Così per ogni atomo di idrogeno pronto ce ne sono circa 340 di calcio. L’elio, il secondo elemento più abbondante, nel modello non mostra alcuna riga.",
+        "caption": "Il Sole nel modello. Anello: atomi per ognuno di idrogeno. Punto: quanti di essi possono assorbire luce. Ogni linea verso sinistra è mille volte meno. Per l’elio il punto sta molto fuori, a sinistra.",
+        "payne": "Cecilia Payne lo calcolò nel 1925 nella sua tesi di dottorato: le stelle appaiono diverse soprattutto perché hanno temperature diverse. E idrogeno ed elio sono di gran lunga i più abbondanti. L’astronomo Henry Norris Russell le sconsigliò di affermarlo per il Sole. Quattro anni dopo arrivò allo stesso risultato per un’altra via.",
+        "letters": "Per questo anche la serie O B A F G K M è così in disordine. All’inizio le lettere indicavano quanto sono forti le righe dell’idrogeno. Annie Jump Cannon le riordinò, e ne venne una serie da calda a fredda."
+      },
+      "links": {
+        "balmer": "Quali righe appartengono a quale elemento, confrontate con lampade:",
+        "glow": "Da dove viene l’arcobaleno prima che manchino le righe:",
+        "starlife": "Perché le stelle calde sono così rare:",
+        "hubble": "Le stesse righe, spostate verso il rosso, in galassie lontane:"
+      },
+      "symbols": {
+        "a": "la parte degli atomi su questo gradino",
+        "g": "in quanti modi un atomo può stare su questo gradino",
+        "Z": "lo stesso numero sommato su tutti i gradini, quelli alti con meno peso",
+        "E": "quanto il gradino sta sopra il più basso",
+        "k": "la costante di Boltzmann",
+        "T": "la temperatura della stella",
+        "N": "atomi con l’elettrone e senza",
+        "Pe": "la pressione degli elettroni liberi",
+        "Zp": "Z per l’atomo senza l’elettrone",
+        "L": "quanti posti trova un elettrone libero in un metro cubo",
+        "chi": "l’energia che stacca l’elettrone dall’atomo",
+        "me": "la massa dell’elettrone",
+        "h": "la costante di Planck",
+        "tau": "quanto il gas assorbe la luce della riga",
+        "K": "la scala scelta, uguale per tutte le righe",
+        "A": "atomi dell’elemento per ognuno di idrogeno",
+        "f": "quanto facilmente un atomo pronto assorbe la luce",
+        "n": "la parte pronta: il prodotto delle due parti",
+        "I": "la luce con la riga e senza",
+        "E2": "l’altezza del secondo gradino dell’idrogeno, 10,2 eV",
+        "y": "la parte di idrogeno senza elettrone",
+        "kT": "l’energia termica a questa temperatura"
+      }
+    },
+    "checks": {
+      "symbols": {
+        "starspectrum_T": "la temperatura della stella",
+        "starspectrum_E": "quanto il gradino sta sopra il più basso",
+        "starspectrum_kT": "l’energia termica a questa temperatura",
+        "starspectrum_Pe": "la pressione degli elettroni liberi",
+        "starspectrum_n": "la parte pronta: il prodotto delle due parti",
+        "starspectrum_y": "la parte di idrogeno senza elettrone",
+        "starspectrum_N": "atomi con l’elettrone e senza",
+        "starspectrum_chi": "l’energia che stacca l’elettrone dall’atomo",
+        "starspectrum_me": "la massa dell’elettrone",
+        "starspectrum_h": "la costante di Planck",
+        "starspectrum_A": "atomi dell’elemento per ognuno di idrogeno",
+        "starspectrum_Z": "il numero pesato di gradini, con e senza l’elettrone",
+        "starspectrum_nCa": "la parte pronta del calcio",
+        "starspectrum_nH": "la parte pronta dell’idrogeno",
+        "starspectrum_lambda": "la lunghezza d’onda della luce più brillante",
+        "starspectrum_b": "la costante di Wien, arrotondata"
+      },
+      "cases": {
+        "starspectrum": {
+          "peak": {
+            "title": "Righe dell’idrogeno più forti: a 9900 K",
+            "setting": "Una stella di 9900 K, pressione degli elettroni 20 Pa.",
+            "reads": "La temperatura alla quale più atomi di idrogeno sono pronti.",
+            "why": "Verifica Boltzmann e Saha insieme sul risultato principale della pagina. Le dispense leggono la cima su una curva, perciò è ammesso l’1 %."
+          },
+          "hydrogen": {
+            "title": "Idrogeno pronto nel Sole: uno su 200 milioni",
+            "setting": "Il Sole delle dispense: 5777 K, pressione degli elettroni 1,5 Pa.",
+            "reads": "Quanti atomi di idrogeno ci sono per uno che può assorbire luce visibile.",
+            "why": "Verifica l’equazione di Boltzmann sul secondo gradino. Le dispense arrotondano a 200 milioni."
+          },
+          "ionized": {
+            "setting": "Il Sole delle dispense: 5777 K, pressione degli elettroni 1,5 Pa.",
+            "title": "Calcio nel Sole: 918 senza l’elettrone per uno con",
+            "reads": "Il rapporto tra gli atomi di calcio che hanno perso un elettrone e quelli interi.",
+            "why": "Verifica l’equazione di Saha su un atomo pesante. Le dispense prendono 1,32 e 2,30 per le somme Z, la pagina 1,36 e 2,35 dal NIST; da qui il piccolo scarto."
+          },
+          "calcium": {
+            "setting": "Il Sole delle dispense: 5777 K, pressione degli elettroni 1,5 Pa.",
+            "title": "Calcio pronto contro idrogeno pronto: circa 400 a 1",
+            "reads": "Quanti atomi di calcio pronti ci sono per uno di idrogeno pronto.",
+            "why": "Verifica il trucco della pagina. La pagina ottiene 335 perché conta anche due gradini bassi del calcio con atomi che non sono pronti. Le dispense li tralasciano."
+          },
+          "wien": {
+            "title": "Colore più brillante del Sole senza righe: 502 nm",
+            "setting": "Il Sole della pagina: 5772 K, pressione degli elettroni 20 Pa.",
+            "reads": "La lunghezza d’onda alla quale la curva tratteggiata è più alta.",
+            "why": "Verifica con la legge di Wien il bagliore da cui sono ritagliate le righe."
+          },
+          "helium": {
+            "setting": "Il Sole della pagina: 5772 K, pressione degli elettroni 20 Pa.",
+            "title": "Elio pronto nel Sole: quasi nessuno",
+            "reads": "La parte degli atomi di elio che può assorbire luce gialla a 587,6 nm.",
+            "why": "Verifica perché nell’immagine manca il secondo elemento più abbondante del Sole.",
+            "step": "Secondo il NIST il gradino sta a 20,96 eV e ha 9 posti, il più basso uno. Quasi tutti gli atomi stanno in basso e hanno entrambi gli elettroni. La parte è quindi 9 volte il fattore di Boltzmann."
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "experiments": {
+    "stpetersburg": {
+      "at": {
+        "game": "En el bote hay 2 francos. Usted lanza una moneda. Si sale cruz, el bote se dobla y vuelve a lanzar. Si sale cara, la partida termina y el bote es suyo.",
+        "question": "Por cada partida paga una apuesta. Piénselo primero: ¿cuánto valdría para usted una partida? Aquí el dinero solo se calcula, no es de verdad."
+      },
+      "view": {
+        "game": "Los lanzamientos de la última partida y, debajo, el pago medio de todas las partidas hasta ahora",
+        "number": "Partida {{game}}",
+        "paid": "Pago: {{paid}} francos",
+        "mean": "Francos por partida, media de todas hasta ahora",
+        "games": "partidas jugadas",
+        "steps": "Lo que aportan a la media las partidas de uno, dos, tres y más lanzamientos",
+        "share": "Aporte a la media, francos por partida",
+        "tosses": "lanzamientos de la partida",
+        "worth": "El valor de una partida según el dinero de la banca y según la fortuna propia",
+        "francs": "Francos por partida",
+        "money": "francos en la banca o fortuna propia"
+      },
+      "legend": {
+        "mean": "pago medio",
+        "rule": "regla aproximada de Feller",
+        "stake": "su apuesta"
+      },
+      "play": {
+        "title": "Fijar una apuesta y jugar",
+        "hint": "Fije su apuesta. Juegue luego unas partidas una a una y después deje correr muchas, hasta algo más de un millón.",
+        "one": "Una partida",
+        "other": "Otros lanzamientos",
+        "caption": "Arriba, la última partida: los anillos son cruz, la moneda llena es cara. Abajo, cada marca del eje supone cien veces más partidas.",
+        "stake": "Su apuesta por partida",
+        "francs": "francos",
+        "games": "Partidas jugadas",
+        "status": {
+          "running": "Las partidas están en marcha.",
+          "won": "Tras la partida {{games}}: {{mean}} francos por partida de media. Con una apuesta de {{stake}} francos, usted gana {{balance}} francos.",
+          "lost": "Tras la partida {{games}}: {{mean}} francos por partida de media. Con una apuesta de {{stake}} francos, usted pierde {{balance}} francos.",
+          "even": "Tras la partida {{games}}: {{mean}} francos por partida de media. Con una apuesta de {{stake}} francos, usted ni gana ni pierde."
+        }
+      },
+      "figures": {
+        "mean": "Francos por partida, de media",
+        "largest": "Mayor pago",
+        "balance": "Ganancia tras todas las apuestas",
+        "covers": "Probabilidad de que una partida cubra la apuesta"
+      },
+      "worth": {
+        "title": "Lo que queda del infinito",
+        "hint": "Ninguna banca tiene dinero infinito, y a quien ya posee mucho un franco le importa menos. Cualquiera de las dos cosas hace pequeño el valor del juego.",
+        "caption": "Cada marca del eje supone mil veces más dinero. Las dos líneas casi coinciden.",
+        "by_bank": "media, si la banca tiene esa cantidad",
+        "by_wealth": "precio según Bernoulli, si uno posee esa cantidad",
+        "says_bank": "Con esta banca, una partida paga {{value}} francos de media.",
+        "says_wealth": "Con esta fortuna, según Bernoulli, una partida vale la pena hasta {{value}} francos.",
+        "bank": "Dinero de la banca",
+        "wealth": "Su fortuna",
+        "francs": "francos"
+      },
+      "sweet": {
+        "answer": "No hay un único precio correcto. Pero aquí la media engaña: la mitad de las partidas paga solo 2 francos, y solo una de cada 16 cubre una apuesta de 20 francos. Quien juega una sola vez recibe casi seguro poco.",
+        "caption": "Sus partidas hasta ahora: {{games}}. Las barras muestran cuánto aportaron a la media las partidas cortas y las largas; las de un lanzamiento, {{first}} francos. En trazos: el franco que cada longitud aporta a la larga.",
+        "why": "Cada lanzamiento más es la mitad de probable, pero paga el doble. Por eso cada longitud aporta lo mismo: un franco por partida. Hay infinitas longitudes, así que la suma no tiene fin.",
+        "rare": "Pero esos francos solo los ve quien llega a vivir las partidas largas. Una partida de 20 lanzamientos o más se da, en promedio, una vez en algo más de 500 000 partidas. Hasta entonces faltan las barras de la derecha.",
+        "many": "Por eso la media crece con el número de partidas, pero despacio: cada duplicación añade cerca de un franco. Según la regla aproximada de Feller, una apuesta de 10 francos es justa para 1024 partidas, y una de 20 francos solo para cerca de un millón."
+      },
+      "model": {
+        "intro": "En este modelo la moneda es equilibrada y la partida dura hasta que sale cara. Si sale en el primer lanzamiento se pagan 2 francos, en el segundo 4, en el tercero 8, y así sucesivamente.",
+        "endless": "Cada pago por su probabilidad, todo sumado. Cada término es 1, y hay infinitos. El valor esperado es mayor que cualquier número.",
+        "feller": "Esto pagan aproximadamente N partidas de media. William Feller demostró que, cuantas más partidas, menos probable es que el cociente entre los dos lados quede lejos de 1. Pero eso va muy despacio. Mil partidas suelen dar una media algo mayor que 10 francos, en ocho de cada diez series entre 9 y 27. E incluso tras un millón de partidas, una sola ganancia grande puede llevar la media muy por encima de la regla.",
+        "bank": "Si la banca solo tiene W francos y paga como mucho todo lo que tiene, la suma se corta. Con un millón de francos son 20,91 francos por partida, con mil millones 30,86. Si la banca tuviera lo que produjo el mundo entero en 2020, 83,8 billones de dólares, serían {{world}}.",
+        "utility": "Daniel Bernoulli no contó los francos, sino lo que significan para uno: doblar la fortuna debe contar siempre lo mismo, se sea pobre o rico. Eso hace el logaritmo. Se busca la apuesta c con la que el juego, de media, todavía vale justo la pena. Quien posee 1000 francos debería pagar como mucho 10,95 francos; quien posee un millón, 20,87.",
+        "open": "Con eso la cuestión no queda zanjada. Karl Menger mostró en 1934 que, si los pagos crecen aún más deprisa, la contradicción vuelve también con la medida de Bernoulli.",
+        "people": "La gente ofrece todavía menos. En un experimento publicado en 2009, la mediana de lo que ofrecieron veinte personas por una partida real fue de {{bid}} dólares. Allí el bote empezaba en 1 dólar. Los investigadores sospechan que uno se guía por la partida del medio y no por la media.",
+        "history": "Nicolás Bernoulli planteó el problema en una carta de 1713, todavía con un dado. Gabriel Cramer lo pasó a una moneda en 1728. El nombre viene de la Academia de San Petersburgo: en su revista escribió Daniel Bernoulli sobre él en 1738. Su bote empezaba en un ducado, y opinaba que cualquier persona sensata vendería con gusto su oportunidad por veinte ducados.",
+        "buffon": "El naturalista Buffon hizo que un niño lanzara 2048 partidas. Su bote empezaba en un escudo, una moneda de plata. De media, las partidas pagaron {{mean}} escudos. Con 2 francos en el primer bote serían 9,8 francos.",
+        "ruin_link": "Lo que pasa cuando el dinero se acaba jugando:",
+        "runs_link": "Cuántas veces seguidas sale el mismo lado de una moneda:"
+      },
+      "buffon": {
+        "table": "Las 2048 partidas de Buffon según lo que pagaron",
+        "paid": "Escudos",
+        "counted": "contadas",
+        "expected": "esperadas de media",
+        "more": "más"
+      },
+      "computed": {
+        "system": "Aquí no hay ninguna ecuación diferencial, solo azar. Un generador de números aleatorios con un valor inicial fijo da para cada partida un número de 32 ceros y unos. Cero significa cruz, uno significa cara.",
+        "draw": "El primer uno termina la partida tras n lanzamientos. Si las 32 cifras son cero, el lanzamiento 33 cuenta como cara. Eso ocurre una vez en algo más de cuatro mil millones de partidas.",
+        "price": "La apuesta de Bernoulli se encuentra por bisección: el intervalo en el que debe estar se parte cincuenta veces por la mitad. De la suma infinita bastan para ello 60 términos.",
+        "left_out": "Se ha dejado fuera: el tiempo que duran las partidas largas, una banca que no paga, el dinero prestado y otras reglas con las que se puede decidir. El precio según Bernoulli supone una banca sin límite."
+      },
+      "symbols": {
+        "n": "número de lanzamientos de una partida",
+        "E": "valor esperado del pago, en francos",
+        "mean": "pago medio por partida, en francos",
+        "N": "número de partidas jugadas",
+        "EW": "valor esperado con una banca finita, en francos",
+        "W": "dinero de la banca, en francos",
+        "L": "número de botes que la banca puede pagar enteros",
+        "w": "fortuna propia antes de la partida, en francos",
+        "c": "apuesta más alta que aún vale la pena, en francos",
+        "x": "pago, en francos"
+      }
+    },
+    "checks": {
+      "cases": {
+        "stpetersburg": {
+          "thousand": {
+            "title": "Con 1000 francos se paga como mucho 10,95",
+            "setting": "Fortuna propia: 1000 francos.",
+            "reads": "La apuesta con la que el logaritmo de la fortuna queda igual de media.",
+            "why": "Comprueba el precio según Bernoulli con un valor publicado. Con c = 10,95 la suma da casi exactamente cero."
+          },
+          "million": {
+            "title": "Con un millón se paga como mucho 20,88",
+            "setting": "Fortuna propia: un millón de francos.",
+            "reads": "Una fortuna mil veces mayor hace que el juego valga solo unos 10 francos más.",
+            "why": "Comprueba el mismo precio con mucha fortuna. La fuente da 20,88 y la página obtiene 20,874. Se admite un 0,05 %."
+          },
+          "bank": {
+            "title": "Una banca con 2048 francos paga 12 de media",
+            "setting": "Dinero de la banca: 2048 francos.",
+            "reads": "Once botes que aportan un franco cada uno y toda la banca para el resto.",
+            "why": "Comprueba el juego con una banca finita. En la fuente el bote empieza en 1 dólar y termina en 1024, y la media es de 6 dólares. Aquí todo es el doble. A mano: 11 + 2048/2048 = 12.",
+            "step": "Cada bote de 2 a 2048 francos aporta un franco, es decir, L = 11. Una partida que sigue tras once lanzamientos se da una vez en 2048 partidas y recibe toda la banca."
+          },
+          "covered": {
+            "title": "Una cuarta parte de las partidas cubre 5 francos",
+            "setting": "Apuesta: 5 francos.",
+            "reads": "Todas las partidas salvo las que pagan 2 o 4 francos.",
+            "why": "Comprueba la probabilidad de que una partida cubra su apuesta. Tres cuartas partes de las partidas pagan como mucho 4 francos; el resto paga 8 o más."
+          },
+          "first": {
+            "title": "Las partidas más cortas aportan un franco",
+            "setting": "4096 partidas, con los lanzamientos del principio de la página.",
+            "reads": "Lo que aportan a la media las partidas de un lanzamiento.",
+            "why": "Comprueba las partidas sorteadas. La mitad debería pagar solo 2 francos, es decir, aportar un franco por partida. Con 4096 partidas eso varía un 1,6 %. Se admite el triple."
+          },
+          "buffon": {
+            "title": "Las partidas de Buffon pagaron 4,9 escudos de media",
+            "setting": "2048 partidas, tantas como las de Buffon, pero con lanzamientos propios. Su media es otra, pues cada serie sale distinta. El 4,9 procede de la tabla de las partidas de Buffon.",
+            "reads": "Todos los pagos contados, divididos por el número de partidas.",
+            "why": "Comprueba la media de Buffon con las cifras sueltas que transmite Poisson. A mano: 10 057/2048 = 4,91."
+          }
+        }
+      },
+      "symbols": {
+        "stpetersburg_w": "fortuna propia, en francos",
+        "stpetersburg_c": "apuesta más alta, en francos",
+        "stpetersburg_n": "número de lanzamientos de una partida",
+        "stpetersburg_E": "pago medio con esta banca, en francos",
+        "stpetersburg_L": "número de botes que la banca puede pagar enteros",
+        "stpetersburg_W": "dinero de la banca, en francos",
+        "stpetersburg_P": "probabilidad de que una partida pague al menos 5 francos",
+        "stpetersburg_e1": "aporte de las partidas de un lanzamiento, en francos por partida",
+        "stpetersburg_mean": "pago medio, en escudos",
+        "stpetersburg_a": "número de partidas de n lanzamientos"
+      }
+    }
+  }
+}
