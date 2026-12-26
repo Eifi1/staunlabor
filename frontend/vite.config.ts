@@ -44,6 +44,8 @@ function linkPagesPlugin(): Plugin {
   };
 }
 
+const vendorChunk = kitManualChunks();
+
 export default defineConfig({
   define: { __APP_VERSION__: JSON.stringify(APP_VERSION) },
   resolve: {
@@ -53,18 +55,24 @@ export default defineConfig({
     dedupe: ["react", "react-dom", "zustand", "recharts", "sonner", "react-router"],
   },
   plugins: [react(), tailwindcss(), linkPagesPlugin()],
-  // Every JSON file one string for JSON.parse, not a tree of source the bundler keeps:
-  // with 745 exhibits in seven languages the build's heap held 3.9 GB and ran out at
-  // 4; so it holds 3.65, and package.json's `bundle` gives it 5 of the cloud builder's 8.
-  json: { stringify: true, namedExports: false },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        // Vendor chunks by where a module lives, so a deploy that changes the
-        // site's own code does not make every reader download React again;
-        // recharts and KaTeX only with the pages that draw them. The kit's
-        // table (0.67), which took this one's.
-        manualChunks: kitManualChunks(),
+        codeSplitting: {
+          // A group takes what it names and nothing with it: its dependencies along, the
+          // charts' chunk held helpers the shell needs too, and every page loaded recharts.
+          includeDependenciesRecursively: false,
+          groups: [
+            // Vendor chunks by where a module lives, so a deploy that changes the
+            // site's own code does not make every reader download React again;
+            // recharts and KaTeX only with the pages that draw them. The kit's
+            // table (0.67), which took this one's.
+            { name: (id) => vendorChunk(id) ?? null, priority: 1 },
+            // What every page starts with, in one file and not in a hundred: some page
+            // shares each part of it, and the bundler gave each part a chunk of its own.
+            { name: "site", tags: ["$initial"] },
+          ],
+        },
       },
     },
   },

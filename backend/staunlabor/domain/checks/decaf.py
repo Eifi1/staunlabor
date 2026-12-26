@@ -11,7 +11,9 @@ from __future__ import annotations
 from staunlabor.domain.checks import Case, Source
 from staunlabor.domain.experiments import supercritical_decaf as engine
 
-_PATENT_CITE = "S. N. Katz et al., US Patent 4,820,537, “Method for decaffeinating coffee with a supercritical fluid” (1989)"
+_PATENT_CITE = (
+    "S. N. Katz et al., US Patent 4,820,537, “Method for decaffeinating coffee with a supercritical fluid” (1989)"
+)
 _PATENT_URL = "https://patents.google.com/patent/US4820537A/en"
 _NIST = Source(
     cite="NIST Chemistry WebBook, SRD 69, “Thermophysical Properties of Fluid Systems”, carbon dioxide, isotherm at 85 °C",

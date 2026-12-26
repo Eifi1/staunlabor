@@ -11967,6 +11967,8 @@ class EchosounderIn(_In):
     salt: float = Field(ge=25, le=40, default=35.0)
     place: float = Field(ge=-1, le=1, default=-1.0)
     tilt_deg: float = Field(ge=0, le=25, default=20.0)
+
+
 # ── pencil or diamond ────────────────────────────────────────────────────────
 # No route: the page asks the port (``simulate/diamond.ts``).
 
@@ -12200,6 +12202,7 @@ class SuperballIn(_In):
     spin_s: float = Field(ge=-20, le=20, default=0.0)
     grip: float = Field(ge=-1, le=1, default=0.76)
     lift: float = Field(ge=0.6, le=1, default=0.96)
+
 
 # ── raw or boiled ────────────────────────────────────────────────────────────
 # No route: the page asks the port (``simulate/eggspin.ts``).
@@ -12490,6 +12493,7 @@ class StepvoltageIn(_In):
     distance_m: float = Field(ge=3, le=100, default=20.0)
     span_m: float = Field(ge=0.1, le=2, default=0.6)
     angle_deg: float = Field(ge=0, le=90, default=0.0)
+
 
 # ── full in seconds, empty in minutes ────────────────────────────────────────
 # No route: the page asks the port (``simulate/supercapacitor.ts``).

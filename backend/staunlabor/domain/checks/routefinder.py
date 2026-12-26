@@ -80,7 +80,7 @@ def _street_s(here: int, there: int, fast_kmh: float) -> float:
     (r1, c1), (r2, c2) = divmod(here, 21), divmod(there, 21)
     if {r1, r2} == {7, 8} and c1 not in (4, 11, 16):
         return math.inf
-    fast = c1 == c2 and c1 in (4, 16) or r1 == r2 == 2
+    fast = (c1 == c2 and c1 in (4, 16)) or r1 == r2 == 2
     return 3.6 * 500 / (fast_kmh if fast else 30.0)
 
 

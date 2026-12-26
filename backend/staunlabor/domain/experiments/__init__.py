@@ -3657,9 +3657,9 @@ from staunlabor.domain.experiments.hamming_code import figures as hamming_figure
 from staunlabor.domain.experiments.hamming_code import send as hamming_send
 from staunlabor.domain.experiments.hand_spinner import figures as spinner_figures
 from staunlabor.domain.experiments.hanging_cable import figures as suspension_figures
-from staunlabor.domain.experiments.harmonic_timbre import figures as timbre_figures
 from staunlabor.domain.experiments.hard_disk import fetch as harddisk_fetch
 from staunlabor.domain.experiments.hard_disk import figures as harddisk_figures
+from staunlabor.domain.experiments.harmonic_timbre import figures as timbre_figures
 from staunlabor.domain.experiments.harmonograph import Harmonograph, HarmonographPendulum, nearest_ratio
 from staunlabor.domain.experiments.harmonograph import draw as harmonograph_draw
 from staunlabor.domain.experiments.harmonograph import figures as harmonograph_figures
@@ -4115,14 +4115,14 @@ from staunlabor.domain.experiments.quantum_key import figures as photonkey_figur
 from staunlabor.domain.experiments.quantum_random import figures as quantumdice_figures
 from staunlabor.domain.experiments.quantum_random import mirror as quantumdice_mirror
 from staunlabor.domain.experiments.quantum_random import watch as quantumdice_watch
-from staunlabor.domain.experiments.quantum_zeno import figures as quantumzeno_figures
-from staunlabor.domain.experiments.quantum_zeno import found as quantumzeno_found
-from staunlabor.domain.experiments.quantum_zeno import moment as quantumzeno_moment
 from staunlabor.domain.experiments.quantum_teleportation import attempt as teleportation_attempt
 from staunlabor.domain.experiments.quantum_teleportation import figures as teleportation_figures
 from staunlabor.domain.experiments.quantum_teleportation import measured_fidelity as teleportation_measured_fidelity
 from staunlabor.domain.experiments.quantum_teleportation import tally as teleportation_tally
 from staunlabor.domain.experiments.quantum_tunnel import figures as tunnel_figures
+from staunlabor.domain.experiments.quantum_zeno import figures as quantumzeno_figures
+from staunlabor.domain.experiments.quantum_zeno import found as quantumzeno_found
+from staunlabor.domain.experiments.quantum_zeno import moment as quantumzeno_moment
 from staunlabor.domain.experiments.quartz_watch import figures as quartz_figures
 from staunlabor.domain.experiments.quicksand_buoyancy import figures as quicksand_figures
 from staunlabor.domain.experiments.race import CurveKind, Race, RaceBall, cycloid_through
@@ -5277,8 +5277,8 @@ __all__ = [
     "heatpack_figures",
     "heatpipe_figures",
     "heatpump_figures",
-    "height_at",
     "heavywater_figures",
+    "height_at",
     "helicopter_figures",
     "helicopter_step",
     "helium_figures",
@@ -5335,10 +5335,10 @@ __all__ = [
     "io_figures",
     "io_place",
     "io_tide",
-    "iontrap_edge_q",
-    "iontrap_figures",
     "iodineclock_figures",
     "iodineclock_moment",
+    "iontrap_edge_q",
+    "iontrap_figures",
     "ionwind_figures",
     "islands_begin",
     "islands_figures",
@@ -6142,6 +6142,10 @@ __all__ = [
     "weighearth_run",
     "weighearth_weigh",
     "weightless_figures",
+    "welding_figures",
+    "welding_paces",
+    "welding_pool",
+    "welding_section",
     "well_circular_period",
     "well_circular_speed",
     "well_energy",
@@ -6149,10 +6153,6 @@ __all__ = [
     "wetbulb_edge",
     "wetbulb_figures",
     "whalesong_figures",
-    "welding_figures",
-    "welding_paces",
-    "welding_pool",
-    "welding_section",
     "wheel_bounce",
     "wheelie_figures",
     "wheels_cut_m",
